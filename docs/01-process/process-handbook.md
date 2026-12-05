@@ -2,8 +2,8 @@
 id: PROC-001
 title: Process Handbook
 type: process
-status: approved (v0.1 in PR #1), v0.2 in review
-version: 0.2
+status: approved (v0.2), v0.3 in review
+version: 0.3
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -126,6 +126,8 @@ Every requirement shall be necessary, appropriate, unambiguous, complete, singul
 | `phase`, when present, is `pilot`, `launch` or `later`. | Error |
 | STK and SYS have a `phase`, and BG have a `measure`. | Warning |
 
+Coverage gaps, meaning approved requirements that do not yet have children or test cases, are expected while the level below is written. They are grouped into one warning line per rule.
+
 `npm run trace:matrix` writes the traceability matrix to `build/trace-matrix.md`. CI attaches it to every run. Commits reference requirements and work packages through the `Refs` trailer described in section 8.
 
 ## 6. Baselines and change control
@@ -236,3 +238,4 @@ Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`.
 |---|---|---|
 | 0.1 | 2026-12-05 | First draft based on D-028 to D-034. Approved by the PO through the merge of PR #1. |
 | 0.2 | 2026-12-05 | Added the attributes `phase`, `measure` and `target` and their trace rules. The PO approves pull requests by merging them (D-101). |
+| 0.3 | 2026-12-05 | Coverage gaps are grouped into one warning line per rule. |

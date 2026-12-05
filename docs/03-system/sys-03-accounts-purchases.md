@@ -1,0 +1,564 @@
+---
+id: SYRS-001.3
+title: System Requirements - Accounts and Purchases
+type: specification
+part of: SYRS-001
+status: approved
+version: 1.0
+date: 2026-12-05
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# System Requirements: Accounts and Purchases
+
+Definitions are in [syrs.md](syrs.md) section 5.
+
+Learner accounts have no passwords. In production mode, the learner signs in with their eID. In the pilot, testers sign in with a one-time code sent by email (D-102). There is therefore no password to forget: a learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
+
+## 1. Identity and sign-in
+
+### SYS-070 BankID verification
+
+The system shall verify the learner's identity with Swedish BankID, through the eID broker, before granting access to a paid package.
+
+```req
+id: SYS-070
+title: BankID verification
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-021
+sources: D-019, D-102, Q-043
+verification: test
+rationale: Access tied to a verified person cannot be passed on when the learner is done (D-019). BankID comes at the public launch (D-102). How learners without BankID buy is open in Q-043.
+```
+
+### SYS-071 Nordic eIDs
+
+The system shall accept the national eID of Norway, Denmark and Finland for learners who buy packages for those countries.
+
+```req
+id: SYS-071
+title: Nordic eIDs
+type: constraint
+status: approved
+priority: must
+phase: later
+parents: STK-021, STK-042
+sources: D-006, D-019
+verification: test
+rationale: D-019 chose an eID broker that also covers the other Nordic eIDs, for the expansion in D-006.
+```
+
+### SYS-072 One account per person
+
+The system shall link at most one learner account to each verified person.
+
+```req
+id: SYS-072
+title: One account per person
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-021
+sources: D-019
+verification: test
+rationale: One account per person makes the identity check meaningful.
+```
+
+### SYS-073 No passwords for learners
+
+Learner accounts shall have no password; in production mode, the learner shall sign in with the eID that verified their identity.
+
+```req
+id: SYS-073
+title: No passwords for learners
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-021, STK-057
+sources: D-019
+verification: test
+rationale: There is no password to forget, reuse or share. In the pilot, testers sign in with an email code instead (SYS-157).
+```
+
+### SYS-074 Restore on a new device
+
+When the learner signs in on a new or reset device, the system shall restore their purchases, progress and settings within 60 seconds on a connection of at least 10 Mbit/s.
+
+```req
+id: SYS-074
+title: Restore on a new device
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-022
+sources: D-020
+verification: test
+rationale: This replaces the usual "forgot password" flow: changing or losing a phone loses nothing.
+```
+
+### SYS-075 Signed-in devices
+
+The system shall show the learner the devices that are signed in to their account and let the learner sign out any of them.
+
+```req
+id: SYS-075
+title: Signed-in devices
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-057, STK-022
+verification: test
+rationale: A learner who loses a phone can lock it out from another device.
+```
+
+### SYS-076 Device limit
+
+The system shall allow at most 3 devices to be signed in to a learner account at the same time, and shall sign out the least recently used device when a fourth device signs in.
+
+```req
+id: SYS-076
+title: Device limit
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-021, STK-022
+sources: D-019, D-020
+verification: test
+rationale: Three devices cover a phone, a tablet and a replacement phone, while making it harder to share an account.
+```
+
+### SYS-077 Same data on all devices
+
+The system shall show a change in purchases or progress on the learner's other signed-in devices within 60 seconds when the devices are online.
+
+```req
+id: SYS-077
+title: Same data on all devices
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-022
+sources: D-020
+verification: test
+rationale: Learners switch between devices during the day.
+```
+
+### SYS-078 Verified email address
+
+The system shall verify an email address with a one-time code before using it, and shall let the learner change their email address in the same way.
+
+```req
+id: SYS-078
+title: Verified email address
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-054, STK-053
+sources: D-102
+verification: test
+rationale: Receipts and notices must reach the right person. In the pilot, the email address is also how the tester signs in (D-102).
+```
+
+### SYS-079 Minimum age
+
+The system shall refuse to create a learner account for a person younger than 15, using the date of birth from the verified identity.
+
+```req
+id: SYS-079
+title: Minimum age
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-023
+sources: D-021
+verification: test
+rationale: D-021 sets 15 as the lower limit. In the pilot, the PO chooses whom to invite.
+```
+
+### SYS-080 Free tier without an account
+
+The system shall let a learner use the free tier without creating an account.
+
+```req
+id: SYS-080
+title: Free tier without an account
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-025
+sources: D-017
+verification: test
+rationale: Asking for an eID before trying would stop many from trying (BG-005). Free progress stays on the device and carries over (SYS-096).
+```
+
+## 2. Guardians and supervisors
+
+### SYS-081 Invite a guardian or supervisor
+
+The system shall let the learner invite a guardian or supervisor with a link, and revoke the access at any time.
+
+```req
+id: SYS-081
+title: Invite a guardian or supervisor
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-024
+sources: D-021, OPP-05
+verification: test
+rationale: The learner decides who sees their progress.
+```
+
+### SYS-082 Guardian sign-in
+
+A guardian or supervisor shall sign in with BankID or with a one-time code sent to the email address that received the invitation.
+
+```req
+id: SYS-082
+title: Guardian sign-in
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-024, STK-057
+verification: test
+rationale: The access is read-only, so an email code is enough and the guardian needs no eID. There is no password here either.
+```
+
+### SYS-083 What a guardian or supervisor sees
+
+A guardian or supervisor shall see only the learner's progress per test area, readiness estimate, exam simulation results and study plan.
+
+```req
+id: SYS-083
+title: What a guardian or supervisor sees
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-024, STK-045
+verification: test
+rationale: Coach conversations and personal data stay private.
+```
+
+## 3. Purchases
+
+### SYS-084 Package offer
+
+The system shall offer each package, and a bundle of all packages for the country, with access periods of 3, 6 and 12 months at prices set by the business owner.
+
+```req
+id: SYS-084
+title: Package offer
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-016
+verification: test
+rationale: This is the pricing model in D-016. Prices are a business setting.
+```
+
+### SYS-085 Access period
+
+Access shall start at payment and end when the access period ends, without renewal or further charge.
+
+```req
+id: SYS-085
+title: Access period
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-016, OPP-10
+verification: test
+rationale: No hidden renewal builds trust.
+```
+
+### SYS-086 Access end notice
+
+The system shall show the end date of each access and notify the learner 7 days before it ends.
+
+```req
+id: SYS-086
+title: Access end notice
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-026
+verification: test
+rationale: Without renewal, learners need to know when their access ends.
+```
+
+### SYS-087 Extending access
+
+When the learner buys access to a package they already have access to, the system shall extend the access from its current end date.
+
+```req
+id: SYS-087
+title: Extending access
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-026
+verification: test
+rationale: A learner who extends early shall not lose the remaining days.
+```
+
+### SYS-088 Web checkout
+
+The system shall offer a checkout outside the app stores with payment by Swish and by card.
+
+```req
+id: SYS-088
+title: Web checkout
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-027
+sources: D-018
+verification: test
+rationale: Web checkout is the cheapest channel (D-018). In the pilot, it runs in test mode (SYS-160).
+```
+
+### SYS-089 In-app purchase
+
+The system shall offer the packages as in-app purchases in the App Store and Google Play.
+
+```req
+id: SYS-089
+title: In-app purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-028
+sources: D-018
+verification: test
+rationale: The stores require in-app purchase for consumer digital content used in the app (D-018).
+```
+
+### SYS-090 One entitlement for all channels
+
+A purchase made through any channel shall give the same access on all of the learner's devices.
+
+```req
+id: SYS-090
+title: One entitlement for all channels
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-022, STK-027, STK-028
+sources: D-020
+verification: test
+rationale: A learner who buys on the web shall have access in the app, and the reverse.
+```
+
+### SYS-091 Information before payment
+
+Before the buyer pays, the system shall show the price including VAT, the access period, the conditions of the pass guarantee and the information on the right of withdrawal.
+
+```req
+id: SYS-091
+title: Information before payment
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-054, STK-029
+verification: inspection
+rationale: Swedish consumer law requires this information before a distance contract is made.
+```
+
+### SYS-092 Consent to immediate access
+
+Before payment, the system shall ask the buyer to agree to immediate access and to confirm that the right of withdrawal is thereby lost, and shall record the answer with the purchase.
+
+```req
+id: SYS-092
+title: Consent to immediate access
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-054
+verification: test
+rationale: Without this consent, the buyer keeps a 14-day right of withdrawal after using the content.
+```
+
+### SYS-093 Receipt
+
+The system shall send the buyer a receipt by email with the seller's details, the package, the access period, the price and the VAT amount.
+
+```req
+id: SYS-093
+title: Receipt
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-054
+verification: test
+rationale: Consumer law requires a confirmation on a durable medium, and bookkeeping requires a receipt.
+```
+
+### SYS-094 Refund
+
+The business owner shall be able to refund a purchase in full, which ends the access it gave.
+
+```req
+id: SYS-094
+title: Refund
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-029, STK-054
+verification: test
+rationale: Refunds are needed for the pass guarantee and for consumer complaints.
+```
+
+### SYS-095 Free tier contents
+
+The free tier shall give access to a set of questions and one exam simulation per package, both chosen by the business owner.
+
+```req
+id: SYS-095
+title: Free tier contents
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-025
+sources: D-017
+verification: test
+rationale: The size of the free tier is a business setting that the PO can tune.
+```
+
+### SYS-096 Free progress carries over
+
+When a free-tier learner creates an account or buys, the system shall keep the progress they made in the free tier.
+
+```req
+id: SYS-096
+title: Free progress carries over
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-025
+verification: test
+rationale: Losing progress at purchase would punish the learners we want to convert.
+```
+
+### SYS-097 Gift codes
+
+The system shall let a buyer buy a gift code that gives a package with a stated access period to the person who redeems it.
+
+```req
+id: SYS-097
+title: Gift codes
+type: functional
+status: approved
+priority: could
+phase: later
+parents: STK-031
+sources: D-020
+verification: test
+rationale: Parents and relatives often pay for a licence.
+```
+
+## 4. Pass guarantee
+
+### SYS-098 Engagement log
+
+The system shall log, per learner and package, each question answered, each exam simulation taken with its result, and the study time per day.
+
+```req
+id: SYS-098
+title: Engagement log
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-030
+sources: D-015
+verification: test
+rationale: Guarantee claims are judged against logged engagement (D-015).
+```
+
+### SYS-099 Guarantee eligibility
+
+The system shall decide guarantee eligibility from the engagement log, using the guarantee conditions that applied when the package was bought.
+
+```req
+id: SYS-099
+title: Guarantee eligibility
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-029, STK-030
+sources: D-015
+verification: test
+rationale: Conditions can change, but a buyer keeps the conditions they bought under. The PO sets the conditions before the public launch.
+```
+
+### SYS-100 Guarantee claim
+
+The system shall let a learner claim the guarantee by reporting a failed official test within the period stated in the conditions.
+
+```req
+id: SYS-100
+title: Guarantee claim
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-029
+verification: test
+rationale: Claiming shall be simple for learners who meet the conditions.
+```
+
+### SYS-101 Claim review
+
+The system shall show the business owner each claim with the eligibility result and a summary of the engagement log, and let the business owner approve or reject it.
+
+```req
+id: SYS-101
+title: Claim review
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-030
+sources: D-015
+verification: test
+rationale: The business owner makes the final decision on each refund.
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-05 | First version with SYS-070 to SYS-101, approved by the PO's merge. |
