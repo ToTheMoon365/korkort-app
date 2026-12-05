@@ -4,7 +4,7 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,11 +26,11 @@ title: Supported platforms
 type: constraint
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: STK-041
-sources: D-026
+sources: D-026, D-103
 verification: test
-rationale: These versions cover the large majority of phones in use, including older phones that many young learners have.
+rationale: These versions cover the large majority of phones in use, including older phones that many young learners have. In the pilot, Android is enough (D-103), see SYS-161 and SYS-168.
 ```
 
 ### SYS-130 Cold start time
@@ -452,3 +452,4 @@ rationale: The product shows no ads (STK-048), and tracking components would col
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-129 to SYS-154, approved by the PO's merge. |
+| 1.1 | 2026-12-05 | Change request for D-103: SYS-129 moved to the launch. |
