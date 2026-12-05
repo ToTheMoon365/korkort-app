@@ -2,12 +2,12 @@
 id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
-status: review
-version: 0.1
+status: approved
+version: 1.0
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-039, INC-001, INC-002, INC-004
+sources: D-001 to D-042, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -73,10 +73,10 @@ Kortklar shall be validated with invited testers in a closed pilot for car B bef
 ```req
 id: BG-001
 title: Validated product in a closed pilot
-status: review
+status: approved
 measure: Pilot exit criteria for tester activity, willingness to pay, tester rating and handling of reported content errors.
-target: To be set by the PO in Q-040.
-sources: D-001, D-003, D-036, D-038, D-039, Q-040
+target: All five criteria in D-040: at least 20 invited testers use the app for at least four weeks; at least 50% of them still use it every week in week four; at least 60% would pay for it; an average tester rating of at least 4 out of 5; every reported content error resolved within 7 days.
+sources: D-001, D-003, D-036, D-038, D-039, D-040
 ```
 
 ### BG-002 Paying learners
@@ -86,10 +86,10 @@ Kortklar shall gain paying learners in Sweden during the first 12 months after t
 ```req
 id: BG-002
 title: Paying learners
-status: review
+status: approved
 measure: Number of learners who have bought at least one package in the first 12 months after the public launch.
-target: To be set by the PO in Q-041.
-sources: D-002, D-016, Q-041
+target: 3,000 paying learners in the first 12 months after the Swedish public launch (D-041).
+sources: D-002, D-016, D-041
 ```
 
 ### BG-003 Learners pass the official test
@@ -99,10 +99,10 @@ Learners who use Kortklar shall pass the official theory test at the first attem
 ```req
 id: BG-003
 title: Learners pass the official test
-status: review
+status: approved
 measure: First-attempt pass rate among users who report their official result, compared with Trafikverket's national pass rate for the same year and category (40.6% for B in 2025).
-target: To be set by the PO in Q-041.
-sources: D-002, D-009, Q-041
+target: At least 60% first-attempt pass rate among users who report their result (D-041).
+sources: D-002, D-009, D-041
 ```
 
 ### BG-004 Highly rated product
@@ -112,10 +112,10 @@ Kortklar shall be among the highest-rated theory apps in the stores of the count
 ```req
 id: BG-004
 title: Highly rated product
-status: review
+status: approved
 measure: Average rating in the App Store and Google Play per country.
-target: To be set by the PO in Q-041.
-sources: D-002, Q-041
+target: An average rating of at least 4.6 in both the App Store and Google Play (D-041).
+sources: D-002, D-041
 ```
 
 ### BG-005 Reach through the free tier
@@ -125,10 +125,10 @@ Kortklar shall attract learners through a free tier and convert them to paying l
 ```req
 id: BG-005
 title: Reach through the free tier
-status: review
+status: approved
 measure: Downloads, monthly active free users, the share of free users who buy within 30 days and the reasons users give for stopping.
-target: To be set by the PO in Q-041.
-sources: D-002, D-017, Q-041
+target: 30,000 downloads and at least 8% of free users buying within 30 days, in the first 12 months after the Swedish public launch (D-041, D-002).
+sources: D-002, D-017, D-041
 ```
 
 ### BG-006 Nordic expansion
@@ -138,10 +138,10 @@ Kortklar shall be sold in Norway, Denmark and Finland after Sweden, in that orde
 ```req
 id: BG-006
 title: Nordic expansion
-status: review
+status: approved
 measure: Countries with a launched package and paying learners.
-target: To be set by the PO in Q-041.
-sources: D-006, Q-041
+target: Norway launched within 12 months after the Swedish public launch (D-041).
+sources: D-006, D-041
 ```
 
 ### BG-007 Driving school channel
@@ -151,10 +151,10 @@ Kortklar shall win driving schools as customers, so that schools choose Kortklar
 ```req
 id: BG-007
 title: Driving school channel
-status: review
+status: approved
 measure: Number of driving schools with active licences and the number of their learners.
-target: To be set by the PO in Q-041.
-sources: D-005, D-035, Q-041
+target: 5 driving schools with active licences within 24 months after the Swedish public launch (D-041).
+sources: D-005, D-035, D-041
 ```
 
 ## 5. Stakeholder requirements
@@ -169,7 +169,7 @@ The learner shall be able to practise multiple-choice theory questions from a pu
 id: STK-001
 title: Practice questions
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -185,7 +185,7 @@ The learner shall see whether an answer is correct immediately after answering i
 id: STK-002
 title: Immediate feedback in practice
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -201,7 +201,7 @@ The learner shall get an explanation of why the chosen answer option is right or
 id: STK-003
 title: Explanation for the chosen option
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -217,7 +217,7 @@ The learner shall be able to see the provision in a statute, ordinance or agency
 id: STK-004
 title: Legal source for every question
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-004
@@ -233,7 +233,7 @@ The learner shall be able to take an exam simulation that follows the authority'
 id: STK-005
 title: Exam simulation
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -249,7 +249,7 @@ The learner shall get practice questions selected from their own results, so tha
 id: STK-006
 title: Adaptive practice
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -265,12 +265,12 @@ The learner shall be able to ask a follow-up question about a question or an exp
 id: STK-007
 title: AI coach
 type: functional
-status: review
+status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: BG-003, BG-002
-sources: D-008, D-014, OPP-04, Q-042
-rationale: AI is the key differentiator (D-008, D-014). Live AI calls have a running cost, so whether the coach is part of the pilot depends on the PO's answer to Q-042.
+sources: D-008, D-014, D-042, OPP-04
+rationale: AI is the key differentiator (D-008, D-014), so the pilot shall show it. The PO approved the live coach in the pilot within a monthly cost cap (D-042), see STK-055.
 ```
 
 ### STK-008 Readiness estimate
@@ -281,7 +281,7 @@ The learner shall be able to see an estimate of their readiness to pass the offi
 id: STK-008
 title: Readiness estimate
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: BG-003
@@ -297,7 +297,7 @@ The learner shall be able to see their results per test area over time.
 id: STK-009
 title: Progress per test area
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -313,7 +313,7 @@ The learner shall be able to study the road signs that the package's test covers
 id: STK-010
 title: Road signs
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -329,7 +329,7 @@ The learner shall be able to read the theory that the package's test covers, org
 id: STK-011
 title: Theory sections
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-003
@@ -345,7 +345,7 @@ The learner shall be able to enter a planned test date and get a daily study pla
 id: STK-012
 title: Study plan
 type: functional
-status: review
+status: approved
 priority: should
 phase: launch
 parents: BG-003
@@ -361,7 +361,7 @@ The learner shall be able to study with video questions and video explanations.
 id: STK-013
 title: Video content
 type: functional
-status: review
+status: approved
 priority: could
 phase: later
 parents: BG-003
@@ -377,7 +377,7 @@ The learner shall be able to report a suspected error in a question or an explan
 id: STK-014
 title: Report a suspected error
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-004, BG-001
@@ -393,7 +393,7 @@ The learner shall be able to report the date and the result of their official th
 id: STK-015
 title: Report the official test result
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-001
@@ -411,7 +411,7 @@ The learner shall be able to use the interface and all package content in Swedis
 id: STK-016
 title: Launch languages
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-002
@@ -427,7 +427,7 @@ The learner shall be able to switch the language of the current question and its
 id: STK-017
 title: Language per question
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-002
@@ -443,7 +443,7 @@ The learner shall be able to have questions, answer options and explanations rea
 id: STK-018
 title: Read-aloud
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003
@@ -459,7 +459,7 @@ The learner apps shall conform to WCAG 2.2 level AA.
 id: STK-019
 title: Accessibility
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-004
@@ -475,7 +475,7 @@ The learner shall be able to use a purchased package without a network connectio
 id: STK-020
 title: Offline use
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-003, BG-004
@@ -493,7 +493,7 @@ The learner shall verify their identity with BankID, or with the national eID in
 id: STK-021
 title: Verified identity for paid access
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -509,7 +509,7 @@ The learner shall be able to use the same account and purchases on all their dev
 id: STK-022
 title: One account on all devices
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -525,7 +525,7 @@ A learner aged 15 or older shall be able to have their own account.
 id: STK-023
 title: Own account from age 15
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -541,7 +541,7 @@ The learner shall be able to give a guardian or supervisor read access to their 
 id: STK-024
 title: Guardian or supervisor link
 type: functional
-status: review
+status: approved
 priority: should
 phase: launch
 parents: BG-003, BG-002
@@ -557,7 +557,7 @@ A prospective learner shall be able to try a limited set of questions and one ex
 id: STK-025
 title: Free tier
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-005
@@ -573,7 +573,7 @@ The learner shall be able to buy access to one package or to all packages for 3,
 id: STK-026
 title: Time-limited packages
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -589,7 +589,7 @@ The learner shall be able to pay with Swish or card outside the app stores.
 id: STK-027
 title: Swish and card payment
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -605,7 +605,7 @@ The learner shall be able to buy a package inside the iOS and Android apps.
 id: STK-028
 title: In-app purchase
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002
@@ -621,7 +621,7 @@ A learner who meets the published study conditions and fails the official theory
 id: STK-029
 title: Pass guarantee
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002, BG-003
@@ -637,7 +637,7 @@ The business owner shall be able to check a guarantee claim against the learner'
 id: STK-030
 title: Guarantee check
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002
@@ -653,7 +653,7 @@ A buyer shall be able to give a package to another person through a gift code.
 id: STK-031
 title: Gift codes
 type: functional
-status: review
+status: approved
 priority: could
 phase: later
 parents: BG-002
@@ -669,7 +669,7 @@ The purchase flow shall comply with Swedish consumer law for digital content, in
 id: STK-054
 title: Consumer law in purchases
 type: constraint
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002
@@ -686,7 +686,7 @@ No question or explanation shall reach learners before it has been verified agai
 id: STK-032
 title: Content verified against its source
 type: quality
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-004
@@ -702,7 +702,7 @@ A responsible person shall approve each content release before learners can see 
 id: STK-033
 title: Approved content releases
 type: quality
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-004
@@ -718,7 +718,7 @@ All learning content shall be original work or material that is free to use, suc
 id: STK-034
 title: Original content
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -734,7 +734,7 @@ The content editor shall be able to create, review, version and publish content 
 id: STK-035
 title: Web-based content tool
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-003, BG-006
@@ -750,7 +750,7 @@ The content editor shall be able to publish new or changed content to learners w
 id: STK-036
 title: Content updates without an app release
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-003
@@ -768,7 +768,7 @@ The business owner shall be able to see downloads, active users, free-tier use, 
 id: STK-037
 title: Product metrics
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001, BG-002, BG-005
@@ -784,7 +784,7 @@ The business owner shall be able to learn why users stop using the product.
 id: STK-038
 title: Reasons for stopping
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001, BG-005
@@ -802,7 +802,7 @@ A driving school shall be able to buy licences for its learners and give them ac
 id: STK-039
 title: School licences
 type: functional
-status: review
+status: approved
 priority: should
 phase: later
 parents: BG-007
@@ -818,7 +818,7 @@ A driving instructor shall be able to see the progress of the learners in their 
 id: STK-040
 title: Teacher view
 type: functional
-status: review
+status: approved
 priority: should
 phase: later
 parents: BG-007
@@ -836,7 +836,7 @@ The learner apps shall run on iOS and Android phones.
 id: STK-041
 title: iOS and Android
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -852,7 +852,7 @@ The business owner shall be able to add packages for another country, with that 
 id: STK-042
 title: Country-specific packages
 type: functional
-status: review
+status: approved
 priority: must
 phase: later
 parents: BG-006
@@ -868,7 +868,7 @@ The business owner shall be able to add a package for another licence with a the
 id: STK-043
 title: More licence packages
 type: functional
-status: review
+status: approved
 priority: must
 phase: later
 parents: BG-002
@@ -884,7 +884,7 @@ All personal data shall be stored and processed within the EU/EEA.
 id: STK-044
 title: Personal data in the EU/EEA
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002, BG-007
@@ -900,7 +900,7 @@ The product shall collect only the personal data that the functions used by the 
 id: STK-045
 title: Data minimisation
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-002
@@ -916,7 +916,7 @@ The user shall be able to access, correct and delete their personal data from wi
 id: STK-053
 title: Personal data rights
 type: constraint
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002, BG-004
@@ -932,7 +932,7 @@ The product shall serve 50,000 monthly active users and shall be able to grow to
 id: STK-046
 title: Capacity
 type: quality
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002, BG-005
@@ -948,12 +948,28 @@ The learner shall be able to practise and take exam simulations when the AI func
 id: STK-047
 title: Practice without AI
 type: quality
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-003, BG-004
 sources: D-014
 rationale: AI is business-critical (D-014), so an AI outage shall not stop core study.
+```
+
+### STK-055 AI cost cap
+
+The product shall stop making paid AI calls for the rest of the month when their cost reaches the monthly cap approved by the business owner.
+
+```req
+id: STK-055
+title: AI cost cap
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: BG-001
+sources: D-039, D-042
+rationale: The PO approved live AI calls in the pilot only within a hard cap of at most SEK 500 per month (D-042). When the cap is reached, practice continues without the coach, see STK-047.
 ```
 
 ### STK-048 No advertising
@@ -964,7 +980,7 @@ The product shall show no advertising.
 id: STK-048
 title: No advertising
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-004
@@ -982,7 +998,7 @@ The pilot shall contain the car B package for Sweden only.
 id: STK-049
 title: Pilot scope
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001
@@ -998,7 +1014,7 @@ The pilot shall be available only to testers invited by the PO.
 id: STK-050
 title: Closed pilot
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001
@@ -1014,7 +1030,7 @@ Invited testers shall be able to install the pilot on iOS and Android without th
 id: STK-051
 title: Pilot installation without store accounts
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001
@@ -1030,26 +1046,27 @@ The pilot shall run without recurring or one-off costs, except costs that the PO
 id: STK-052
 title: Pilot at zero cost
 type: constraint
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: BG-001
-sources: D-039
-rationale: The PO decided that the pilot starts free (D-039).
+sources: D-039, D-042
+rationale: The PO decided that the pilot starts free (D-039). The live AI coach is the first approved cost, within a cap (D-042).
 ```
 
-## 6. Open questions
+## 6. Answered questions
 
-The PO's answers to these questions complete the business goals. They are listed in section I of [questions-iteration-0.md](../00-inception/questions-iteration-0.md).
+The PO's answers to these questions completed the business goals. The questions are in section I of [questions-iteration-0.md](../00-inception/questions-iteration-0.md).
 
-| ID | Question | Affects |
-|---|---|---|
-| Q-040 | Pilot exit criteria | BG-001 |
-| Q-041 | Targets for the business goals | BG-002 to BG-007 |
-| Q-042 | Live AI coach in the pilot | STK-007, STK-052 |
+| ID | Question | Decision | Affects |
+|---|---|---|---|
+| Q-040 | Pilot exit criteria | D-040 | BG-001 |
+| Q-041 | Targets for the business goals | D-041 | BG-002 to BG-007 |
+| Q-042 | Live AI coach in the pilot | D-042 | STK-007, STK-052, STK-055 |
 
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-05 | First draft with BG-001 to BG-007 and STK-001 to STK-054. |
+| 1.0 | 2026-12-05 | Baseline. Targets for BG-001 to BG-007 from D-040 and D-041. STK-007 moved to the pilot and STK-055 added (D-042). All requirements approved. |
