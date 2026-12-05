@@ -161,15 +161,18 @@ const push = (map, k, v) => (map.get(k) ?? map.set(k, []).get(k)).push(v);
 for (const r of reqs) for (const p of r.parents ?? []) push(children, p, r.id);
 for (const t of tests) for (const v of t.verifies ?? []) push(testsOf, v, t);
 
+// Coverage gaps are expected while the level below is being written, so they
+// are grouped into one warning line per rule instead of one line per id.
+const gaps = new Map();
 for (const r of reqs) {
   if (!r.level || r.attrs.status === 'deprecated') continue;
   const st = r.attrs.status;
   const L = LEVELS[r.level];
   const tcs = testsOf.get(r.id) ?? [];
-  if (L.child && APPROVED_OR_LATER.includes(st) && !(children.get(r.id) ?? []).length) warn(r.loc, `${r.id}: ${st} but has no ${L.child} children`);
+  if (L.child && APPROVED_OR_LATER.includes(st) && !(children.get(r.id) ?? []).length) push(gaps, `${st} ${r.level} without ${L.child} children`, r.id);
   if (!['SYS', 'SWR'].includes(r.level)) continue;
   if (['implemented', 'verified'].includes(st) && !tcs.length) err(r.loc, `${r.id}: ${st} but no test case verifies it`);
-  else if (st === 'approved' && !tcs.length) warn(r.loc, `${r.id}: approved but no test case yet`);
+  else if (st === 'approved' && !tcs.length) push(gaps, `approved ${r.level} without test cases`, r.id);
   if (st === 'verified' && tcs.length && !tcs.some((t) => t.attrs.status === 'passed')) err(r.loc, `${r.id}: verified but no test case has passed`);
 }
 
@@ -193,7 +196,13 @@ if (opt.matrix) {
 }
 
 for (const w of warnings) console.log(`WARN  ${w}`);
+let gapCount = 0;
+for (const [rule, ids] of gaps) {
+  gapCount += ids.length;
+  console.log(`WARN  ${ids.length} ${rule}: ${ids.join(', ')}`);
+}
 for (const e of errors) console.log(`ERROR ${e}`);
 const counts = Object.keys(LEVELS).map((k) => `${k} ${reqs.filter((r) => r.level === k).length}`).join(', ');
-console.log(`Trace: ${counts}, TC ${tests.length}. ${errors.length} error(s), ${warnings.length} warning(s).`);
-process.exit(errors.length || (opt.strict && warnings.length) ? 1 : 0);
+const total = warnings.length + gapCount;
+console.log(`Trace: ${counts}, TC ${tests.length}. ${errors.length} error(s), ${total} warning(s), of which ${gapCount} coverage gaps.`);
+process.exit(errors.length || (opt.strict && total) ? 1 : 0);
