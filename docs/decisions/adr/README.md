@@ -4,6 +4,8 @@ An ADR records one architecture decision: the context, the decision, its consequ
 
 An accepted ADR is not edited. A changed decision gets a new ADR that supersedes the old one, and the old ADR's status is set to `superseded by ADR-nnn`.
 
+Library and tool choices within the ADRs are listed in the [tools landscape](../tools-landscape.md), which is updated with every dependency change.
+
 ## Index
 
 | ID | Title | Status |
@@ -19,6 +21,9 @@ Planned, in this order:
 | ADR-004 | eID broker | BankID, Freja eID and the Nordic eIDs at the launch (SYS-070, SYS-071, SYS-163). |
 | ADR-005 | AI provider for the coach | EU processing (SYS-138), quality (SYS-031) and the cost estimate the PO approves before live calls (D-042). |
 | ADR-006 | Read-aloud voices | Somali voices are missing on many devices (SYS-059). |
+| ADR-007 | Payment provider | Web checkout (SYS-088) with Swedish payment methods, test mode in the pilot (SYS-160) and no card data in our systems (SYS-152). |
+| ADR-008 | Web content tool | The content system's web tool at the launch (ADR-001, section 3). |
+| ADR-009 | In-app purchases and push notifications | Store purchases at the launch (SYS-089) and push reminders (SYS-046) through a service that meets SYS-139. |
 
 ## Template
 

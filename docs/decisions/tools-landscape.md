@@ -1,0 +1,297 @@
+---
+id: TOOLS
+title: Tools Landscape
+type: register
+status: living document
+version: 1.0
+date: 2026-12-05
+owner: Claude (senior systems engineer)
+approver: Product Owner
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, ADR-001, ADR-002
+---
+
+# Tools Landscape
+
+This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
+
+## 1. How to read it
+
+| Ring | Meaning |
+|---|---|
+| Adopt | The default. Use it for new work. |
+| Trial | Used in one place, with an exit criterion that decides between Adopt and Hold. |
+| Assess | Worth watching. Not used until a pull request moves it to Trial or Adopt. |
+| Hold | Not used for new work, for the reason given. |
+
+Sections 6 and 8 are proposals. Their rings take effect when ADR-003 is accepted.
+
+In the learner app tables, the column **Expo Go** says whether a library runs in Expo Go. **built in** means Expo Go includes it. **JS** means it is plain JavaScript and runs anywhere. **no** means it needs our own build.
+
+## 2. Principles
+
+1. **A proven core on the newest stable versions.** The product rests on mature, widely used tools, kept on their newest stable versions. New tools enter through Trial with an exit criterion, never straight into the core.
+2. **Few dependencies.** A platform feature or a little code of our own comes before a new library.
+3. **One language.** TypeScript in strict mode for all code (ADR-002).
+4. **Only Expo Go libraries in the pilot app.** A runtime library in the learner app must be built into Expo Go or be plain JavaScript (ADR-002). The Android APK is already our own build. The limit only keeps the iPhone path open (D-103).
+5. **The feel is measured, not guessed.** Animations run on the UI thread and are measured on the reference devices against SYS-004, SYS-130 and SYS-131.
+6. **Privacy and the EU by default.** No advertising or tracking components (SYS-154). A service that processes personal data needs a data processing agreement that keeps the processing in the EU/EEA (SYS-139).
+7. **Free during the pilot.** Every tool and service is open source or on a free plan (D-039, SYS-162). A paid plan needs the PO's approval first.
+
+## 3. Languages and runtimes
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| TypeScript, strict | Adopt | All code | `strict` and `noUncheckedIndexedAccess`. `any` only with a comment that says why. |
+| TypeScript 7, native compiler | Trial | Type checking | Stable since July 2026 and about ten times faster than TypeScript 6. Its programmatic API is not stable until 7.1. Exit: lint, tests and Expo tooling all work with it. Until then TypeScript 6 is the project compiler. |
+| SQL | Adopt | SQLite on the device, PostgreSQL in the backend | Queries through Drizzle. Plain SQL only in migrations. |
+| Hermes | Adopt | JavaScript engine of the app | The React Native default. |
+| Node.js 26 | Adopt | Backend, tools and CI | The current LTS line. CI runs Node.js 24 today and moves with the first code pull request. Expo SDK 58 needs at least 22.13. |
+| YAML | Adopt | Pilot content files | Validated against the content schema in CI. |
+| Kotlin, Swift | Hold | Native modules | Only through the Expo Modules API, and not in the pilot (ADR-002). |
+| Other languages | Hold | – | One language for a small team (D-004). |
+
+## 4. Learner app (APP)
+
+### 4.1 Platform
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| Expo SDK 58 (React Native 0.88, React 19.3) | Adopt | built in | App platform | The newest SDK that Expo Go supports (ADR-002). New Architecture only. |
+| Expo Router | Adopt | built in | Navigation and deep links | Typed routes and native stack transitions. |
+| React Compiler | Adopt | JS | Automatic memoisation | Fewer re-renders without hand-written `useMemo` and `useCallback`. |
+| @shopify/flash-list 2 | Adopt | built in | Long lists | Recycles rows, so lists of hundreds of questions scroll smoothly. |
+| expo-image | Adopt | built in | Images | Disk cache, placeholders and cross-fades. Content images in WebP or AVIF. |
+| react-native-safe-area-context | Adopt | built in | Edge-to-edge layout | – |
+| expo-secure-store | Adopt | built in | Sign-in tokens | SYS-150. |
+| expo-web-browser | Adopt | built in | Web checkout, privacy notice and terms | Opens pages in the system browser. |
+| expo-network | Adopt | built in | Online state for sync | – |
+| expo-updates with EAS Update | Adopt | built in | Over-the-air updates | Runtime version policy `fingerprint`, so an update only reaches builds with matching native code. Staged rollouts, and rollback if crashes rise. |
+| expo-notifications | Trial | built in | Local study reminders (SYS-046) | Local notifications only. Push notifications are decided in ADR-009. Exit: reminders fire reliably on the reference Android device. |
+| @expo/ui | Assess | check | SwiftUI and Jetpack Compose controls | Beta. For native controls that React Native lacks. |
+
+### 4.2 Design system and styling
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| Own design system on `StyleSheet` | Adopt | built in | All screens | Typed tokens for colour, spacing, type, radius and motion in `apps/learner/src/design/`, and a small set of own components. Light and dark themes that meet WCAG 2.2 AA (SYS-062, SYS-065). Shadows and filters are plain style props on the New Architecture, so no styling library is needed. |
+| Logical layout properties | Adopt | built in | Right-to-left layout | `marginStart`, `paddingEnd`, `start` and `end` instead of left and right, so Arabic mirrors without extra code (SYS-055). |
+| Scalable text | Adopt | built in | Accessibility | All text follows the system text size up to 200% (SYS-064), and layouts are tested at 200%. |
+| react-native-svg | Adopt | built in | Vector graphics and icons | – |
+| Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own. ISC licence. |
+| A Latin and Arabic font pair | Assess | built in | Brand typography | Chosen with the design system, under the SIL Open Font Licence. Candidates: IBM Plex Sans with IBM Plex Sans Arabic, or Noto Sans with Noto Sans Arabic. System fonts until then. |
+| Storybook for React Native | Assess | JS | Component catalogue | Useful once the design system has more than a handful of components. |
+| NativeWind | Assess | JS | Tailwind classes in React Native | Fast to write, but adds a build step and a runtime layer that must follow every SDK upgrade. |
+| Unistyles 3 | Assess | no | Styling with a native core | Very fast, but needs our own build. An option for the launch. |
+| Tamagui, React Native Paper, gluestack UI | Hold | – | Component kits | They bring their own look or compiler. The product needs its own look and only a small set of components. |
+
+### 4.3 Animation and feel
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| react-native-reanimated 4 | Adopt | built in | All animation | Runs on the UI thread. CSS-style transitions and keyframes for state changes, springs for gestures, and layout animations for lists and panels. |
+| react-native-worklets | Adopt | built in | Code on the UI thread | Required by Reanimated 4. |
+| react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example swiping between questions in review and dragging to dismiss. |
+| @shopify/react-native-skia | Adopt | built in | Custom graphics | Readiness gauge, progress charts and celebration particles, drawn on the GPU. |
+| expo-haptics | Adopt | built in | Haptic feedback | See the motion rules below. |
+| Native stack and form sheets | Adopt | built in | Screen transitions and bottom sheets | Expo Router's native transitions, and sheets with snap points, without an extra library. |
+| Lottie files played by Skia | Trial | built in | Designer-made animations | Skia can play Lottie files (Skottie). The lottie-react-native module is not confirmed in Expo Go. Exit: the first animation plays smoothly on the reference Android device. |
+| @gorhom/bottom-sheet | Assess | JS | Custom sheets | Only if native form sheets cannot meet a design. |
+| Rive | Assess | no | Interactive animation, such as a mascot that reacts | Made for interactive character animation, but needs our own build. An option for the launch. |
+| Moti, react-native-animatable, React Native's Animated API | Hold | – | Other animation APIs | One animation system. Reanimated 4 covers them. |
+
+#### Motion rules
+
+1. **The UI thread does the work.** Animations use Reanimated, Skia or native transitions, never state updates on the JavaScript thread.
+2. **Feedback starts at once.** Touch feedback starts on touch-down. Answer feedback shows within 300 ms (SYS-004), and so does the next question (SYS-131).
+3. **Full frame rate.** The study flow keeps the display's frame rate on the reference devices, 60 Hz or 120 Hz where the screen supports it, without dropped frames. Flashlight measures this on Android.
+4. **Motion has a job.** It confirms an answer, shows progress or guides the eye. The exam simulation stays calm like the real test, with no celebrations or effects until the result.
+5. **Tokens set the timing.** Touch and selection take 100 to 150 ms and transitions 200 to 300 ms. Gestures use springs. Celebrations last at most about 1.2 s, and a tap skips them.
+6. **Nothing blocks.** Every animation can be interrupted, and input is never locked while one runs.
+7. **Haptics with restraint.** A light tick on selection, and a success or error pattern on answer feedback. Haptics follow the system setting and can be turned off in the app.
+8. **Reduce motion is respected.** When the system setting is on, movement becomes a fade.
+9. **No waiting for local content.** Study screens render from the local store in their first frame, without spinners or empty placeholders (SYS-131). Skeletons are only for network content, and coach replies appear as they stream in.
+10. **Motion follows the reading direction.** What slides in from the start edge comes from the right in Arabic.
+
+### 4.4 Data, state and offline
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| expo-sqlite | Adopt | built in | Local store | Content, answer events, exam sessions and settings (SYS-066, SYS-067). |
+| Drizzle ORM | Adopt | JS | Typed queries and migrations | The same tool as the backend. Migrations ship in the app and are tested from every released schema version. Live queries refresh screens when data changes. |
+| expo-sqlite key-value store | Adopt | built in | Small preferences | Replaces AsyncStorage. |
+| TanStack Query | Adopt | JS | Server calls | Sync, entitlements, surveys and the coach, with retries and online and offline handling. |
+| Zustand | Adopt | JS | Shared UI state | Anything that must survive a restart, such as an exam in progress, is stored in SQLite instead. |
+| Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored data are parsed, never trusted. |
+| Own event sync | Adopt | JS | Sync of answers | Append-only events with time-ordered UUIDv7 IDs and idempotent upload (ADR-001, principle 3). |
+| expo-crypto and @noble/curves | Adopt | built in, JS | Checking signed content releases | SHA-256 hashes natively, and Ed25519 signatures with an audited library without dependencies. |
+| react-hook-form | Trial | JS | Forms: sign-in code, error report and survey | Exit: kept if it makes validation with Zod simpler than plain state. |
+| react-native-mmkv | Hold | no | Fast key-value store | Needs our own build. The SQLite key-value store is enough. |
+| PowerSync, ElectricSQL, WatermelonDB | Hold | – | Sync engines and offline databases | They add a vendor or native code for a problem that append-only events already solve. |
+| Redux, AsyncStorage for data | Hold | – | Older state and storage patterns | Zustand, TanStack Query and SQLite cover them. |
+
+### 4.5 Languages and read-aloud
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| i18next with react-i18next | Adopt | JS | Interface texts in Swedish, English, Arabic and Somali (SYS-053) | Plural rules use `Intl.PluralRules`, with a polyfill where Hermes lacks it. Arabic has six plural forms, and tests cover all of them. |
+| expo-localization | Adopt | built in | Device language and region | – |
+| Writing direction per text block | Adopt | built in | Content in mixed directions | The layout direction follows the interface language and changes on restart. Question texts carry their own writing direction, so a learner can switch a question's language (SYS-056) or show Swedish and Arabic side by side (SYS-057) without a restart. |
+| expo-speech | Adopt | built in | Read-aloud with the device's voices (SYS-059) | – |
+| expo-audio | Adopt | built in | Generated audio | For languages without device voices, such as Somali (ADR-006). |
+| Lingui | Assess | JS | Compile-time translations with ICU messages | Smaller runtime, but i18next has the larger ecosystem. |
+
+## 5. Shared core and content (CMS)
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| `packages/core` in plain TypeScript | Adopt | Exam assembly, mastery, spaced repetition and readiness | No React or platform code, and full unit test coverage (ADR-002). |
+| FSRS (ts-fsrs) | Trial | Spaced repetition | The open FSRS algorithm that Anki also uses. MIT licence. Exit: it fits the mastery and readiness model in the software requirements. |
+| Zod 4 in `packages/content-schema` | Adopt | Content and API contracts | One schema for files, bundles and the API. JSON Schema is exported for editors and the AI gateway. |
+| yaml | Adopt | Reading content files | – |
+| unified and remark | Adopt | Rich text in explanations | Compiled at build time into a small typed tree that the app renders with its own components. No Markdown parser in the app. |
+| sharp | Adopt | Images in the content build | AVIF or WebP at the sizes the app needs. |
+| Ed25519 with `node:crypto` | Adopt | Signing content releases | The private key never enters the repository. |
+| Payload CMS, Strapi, Directus | Assess | Web content tool for the launch | Decided in ADR-008. Directus has a source-available licence that needs a check. |
+
+## 6. Backend (API), proposed
+
+ADR-003 confirms this section and also chooses the EU host and region.
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| Node.js 26 | Adopt | Runtime | – |
+| Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. |
+| PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
+| Drizzle ORM | Adopt | Data access and migrations | The same tool as the app. |
+| pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
+| Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Exit: it passes a security review against ASVS level 2 (SYS-151). |
+| pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
+| NestJS | Assess | Alternative framework | A familiar structure, but heavier. Compared in ADR-003. |
+| tRPC, oRPC | Hold | TypeScript-only APIs | An OpenAPI contract also serves the schools' systems later. |
+
+## 7. AI services (AI)
+
+ADR-005 chooses the provider, model, SDK and evaluation tools, together with the cost estimate that the PO approves before any live call (D-042). These parts are already fixed:
+
+- The app never calls an AI provider. All calls go through the gateway (ADR-001, principle 6).
+- The gateway validates the model's structured output with Zod before anything reaches the app.
+- Replies stream to the app through `expo/fetch`, which supports streamed responses.
+- The evaluation sets for answer quality and safety live in the repository and run in CI whenever a prompt or the model changes.
+
+## 8. Web pages (WEB) and admin (ADM), proposed
+
+ADR-003 confirms this section together with the hosting.
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| Astro | Adopt | Public pages: checkout, privacy notice and terms | Static pages with almost no JavaScript, which any EU host can serve. |
+| Tailwind CSS 4 | Adopt | Styling of the web pages and the admin | – |
+| Vite, React, TanStack Router and shadcn/ui | Assess | Admin web app at the launch | In the pilot, admin functions are scripts (ADR-001). |
+
+## 9. Testing
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| Vitest | Adopt | Unit and integration tests for the core, content schema, backend and tools | Fast, with native TypeScript and ES modules. |
+| fast-check | Adopt | Property-based tests of the core | Checks rules over thousands of generated cases. Examples: an exam never repeats a question and always follows the exam format, and the same events give the same progress in whatever order they arrive. |
+| Jest with jest-expo | Adopt | Component tests in the app | The test setup that Expo supports. |
+| React Native Testing Library | Adopt | Component tests by role and label | Finding elements by accessibility role also tests what screen readers announce. |
+| Mock Service Worker | Adopt | Network mocks | The same request handlers in app and web tests. |
+| Maestro | Adopt | End-to-end tests of the Android app | Flows in YAML, on the emulator in CI and on the reference device. System test cases are automated here where possible. |
+| Playwright | Adopt | End-to-end tests of the web pages and the admin | – |
+| Screen reader review | Adopt | TalkBack, and VoiceOver from the launch | Changed screens are checked by ear before each delivery, because tests cannot judge what is spoken. |
+| Flashlight | Trial | Performance score on Android | Measures frame rate and CPU during Maestro flows. Exit: stable results on the reference device for SYS-130 and SYS-131. |
+| Reassure | Assess | Render-time regression tests | – |
+| StrykerJS | Assess | Mutation testing of the core | Shows whether the tests catch real faults. |
+| Detox | Hold | End-to-end tests | Maestro needs no changes to the app and is easier to keep green. |
+
+## 10. Code quality
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| ESLint with flat config | Adopt | Linting | Expo's rules, typescript-eslint with type-aware rules, and the React Hooks rules, which include the React Compiler checks. |
+| Prettier | Adopt | Formatting | – |
+| knip | Adopt | Unused files, exports and dependencies | Runs in CI. |
+| Biome, Oxlint | Assess | Faster linting and formatting | Adopt when they cover the React Compiler and Expo rules. |
+
+## 11. Build, release and CI
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| pnpm 11 | Adopt | Package manager and workspaces | Catalogs keep one version of each dependency across the repository. The repository moves from npm with the first workspace package. The supply chain settings are in section 12. |
+| GitHub Actions | Adopt | CI | From the first code pull request, third-party actions are pinned to a full commit SHA with least-privilege permissions. |
+| EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). |
+| EAS Update | Adopt | Over-the-air updates | See expo-updates in section 4.1. |
+| Expo Atlas | Adopt | Bundle analysis | Each release stays within a size budget that is set at the first release. |
+| Dependabot | Adopt | Security alerts, security updates and weekly grouped version updates | Built into GitHub, with a seven-day cooldown. Packages that the Expo SDK manages are upgraded with the SDK instead. |
+| Turborepo | Assess | Task caching | When CI takes more than about ten minutes. |
+| Renovate | Assess | Dependency updates | More flexible grouping than Dependabot, but a third-party app with write access to the repository. |
+
+## 12. Security and supply chain
+
+| Tool or setting | Ring | Use | Notes |
+|---|---|---|---|
+| pnpm `minimumReleaseAge: 10080` | Adopt | No package version younger than seven days is installed | Most malicious versions are found and removed within hours or days. Security fixes have an exception in the process handbook, section 12. |
+| pnpm `allowBuilds` and `strictDepBuilds` | Adopt | Only listed packages may run install scripts | Install scripts are a common attack path. |
+| pnpm `blockExoticSubdeps` | Adopt | No git or tarball URLs among transitive dependencies | On by default in pnpm 11 and never turned off. |
+| pnpm `trustPolicy: no-downgrade` | Trial | Fails an install when a package's publishing trust drops | Catches a version published without the provenance its earlier versions had. Exit: no false alarms in two months. |
+| Lockfile with frozen installs | Adopt | Reproducible installs | CI installs with `--frozen-lockfile`. |
+| gitleaks | Adopt | Secret scanning | In CI on every pull request, and in the commit hook where it is installed. |
+| Dependabot alerts and `pnpm audit` | Adopt | Known vulnerabilities | CI fails on high or critical advisories in dependencies that ship. |
+| `pnpm licenses list` | Adopt | Licence check | CI fails on a shipped licence outside the allow-list in the process handbook. |
+| Signed content releases | Adopt | Content integrity | Ed25519, see sections 4.4 and 5 (ADR-001, principle 2). |
+| OWASP MASVS (MAS-L1) and ASVS level 2 | Adopt | Security verification (SYS-151) | Checked before the launch. |
+| MobSF | Trial | Static scan of the Android APK | Before the pilot starts and before every store release. Exit: the scan runs on every release build. |
+| Semgrep Community Edition, OSV-Scanner | Assess | Code and dependency scanning | – |
+
+## 13. Observability
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| Own pseudonymous events | Adopt | Product metrics | Built from the answer events (ADR-001, principle 8). No third-party analytics. |
+| Sentry, EU data region | Trial | Crash and error reports from the app and the backend | Measures crash-free sessions (SYS-132). No personal data and no session replay. Native crashes are captured in our own Android build. Exit: ADR-003 confirms that it meets SYS-139. Otherwise GlitchTip, self-hosted in the EU, takes its place. |
+| OpenTelemetry | Assess | Traces and metrics across services | When there is more than one service. |
+| Firebase Analytics and Crashlytics, Google Analytics, Amplitude, Mixpanel, Meta SDK, advertising SDKs | Hold | Third-party analytics, tracking and advertising | SYS-138, SYS-139 and SYS-154. |
+
+## 14. Hold across areas
+
+| Tool | Reason |
+|---|---|
+| Axios | `fetch` is built in everywhere, so it is one dependency less. |
+| Moment.js, Lodash | Replaced by `Intl` and built-in JavaScript methods. |
+| expo-av | Replaced by expo-audio and expo-video. |
+| Unmaintained packages | No releases or answered issues for a year means no security fixes either. |
+
+## 15. Open decisions
+
+| ADR | Decides | Needed before |
+|---|---|---|
+| ADR-003 | Backend framework, EU hosting and region, email delivery and crash reporting | The first backend work |
+| ADR-004 | eID broker for BankID, Freja eID and the Nordic eIDs | The launch |
+| ADR-005 | AI provider, model, SDK and evaluation tools, with the cost estimate for the PO (D-042) | The first live coach call |
+| ADR-006 | Read-aloud voices, above all Somali | The read-aloud work |
+| ADR-007 | Payment provider for web checkout (SYS-088), including Swedish payment methods | The checkout work |
+| ADR-008 | Web content tool | The launch |
+| ADR-009 | In-app purchases (SYS-089) and push notifications | The launch |
+
+## Sources
+
+- [Expo SDK reference, v58.0.0](https://docs.expo.dev/versions/latest/)
+- [Expo: react-native-reanimated](https://docs.expo.dev/versions/latest/sdk/reanimated/)
+- [Expo: @shopify/react-native-skia](https://docs.expo.dev/versions/latest/sdk/skia/)
+- [Expo: @shopify/flash-list](https://docs.expo.dev/versions/latest/sdk/flash-list/)
+- [Expo: react-native-gesture-handler](https://docs.expo.dev/versions/latest/sdk/gesture-handler/)
+- [Expo: the expo package and expo/fetch](https://docs.expo.dev/versions/latest/sdk/expo/)
+- [Expo SDK 57 changelog](https://expo.dev/changelog/sdk-57)
+- [pnpm: mitigating supply chain attacks](https://pnpm.io/supply-chain-security)
+- [Socket: pnpm 10.16 adds a minimum release age](https://socket.dev/blog/pnpm-10-16-adds-new-setting-for-delayed-dependency-updates)
+- [GitHub: Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+- [Microsoft: announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+- [Node.js: evolving the release schedule](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule)
+- [InfoQ: State of React Native 2024 survey](https://www.infoq.com/news/2025/04/state-react-native-survey-2024)
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-05 | First version. Approved by the PO's merge. |
