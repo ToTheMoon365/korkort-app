@@ -3,8 +3,8 @@ id: INC-004
 titel: Konkurrentanalys Teoricentralen
 typ: underlag
 iteration: 0
-status: utkast, granskning av premiumkontot återstår
-version: 0.1
+status: utkast
+version: 0.2
 datum: 2026-12-05
 författare: Claude (utkast)
 granskare: Produktägare
@@ -78,7 +78,7 @@ B, B96, BE, AM, moped klass II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snös
 
 ## 8. Granskning av premiumkontot
 
-**Status:** väntar på webbläsaråtkomst eller skärmdumpar.
+**Status:** genomförd 2026-12-05 i produktägarens inloggade webbsession via Claude in Chrome, med personbil B som aktiv behörighet. Granskningen var skrivskyddad: inga prov eller övningar startades, inga inställningar ändrades, inga formulär sparades och ingenting köptes. Inga frågor, texter eller bilder har kopierats, och inga personuppgifter från kontot förs in här. Mobilappen granskades inte.
 
 **Regler för granskningen:**
 - Granskningen är skrivskyddad. Vi öppnar och läser sidor, men startar inga prov, ändrar inga inställningar, skickar inga meddelanden och köper ingenting.
@@ -87,17 +87,26 @@ B, B96, BE, AM, moped klass II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snös
 
 | Område | Vad vi tittar efter | Fynd |
 |---|---|---|
-| Översikt | Vad som visas först: progress, provberedskap, rekommendationer och påminnelser | – |
-| Paket och premium | Vad premium innehåller jämfört med grundnivån, giltighetstid och hur paketen visas | – |
-| Övningslägen | Typer av prov, tidsgräns, provsimulering och ämnesprov | – |
-| Frågor | Text, bild och video, förklaringar, svårighetsgrad och felrapportering | – |
-| AI-vägledning | Hur AI väljer frågor och vad den rekommenderar | – |
-| Teoribok | Struktur, uppläsning, markering och språk | – |
-| Statistik | Resultat per område, historik och prognos inför provet | – |
-| Trafikskolekoppling | Bokning, meddelanden och lärarens insyn | – |
-| Konto | Inloggning, profil, notiser och integritetsinställningar | – |
-| Tillgänglighet och språk | Språkbyte, textstorlek, mörkt läge och uppläsning | – |
-| Brister | Buggar, långsamma vyer och otydliga flöden | – |
+| Översikt | Vad som visas först: progress, provberedskap, rekommendationer och påminnelser | Hälsning med trafikskolans namn och en väljare för behörighet. Tre mätare: lästa kapitel, andel avklarade frågor och en indikator för provberedskap. Därunder genvägar till läsa, öva, spel, bokningar, utbildningskort, vägmärken, checklista och ordlista, samt en länk till Transportstyrelsens Mina sidor. Inga påminnelser syntes. |
+| Paket och premium | Vad premium innehåller jämfört med grundnivån, giltighetstid och hur paketen visas | Teorimaterialet visas per behörighet med ett utgångsdatum, alltså tidsbegränsad åtkomst. Ingen jämförelse med en grundnivå och ingen butik syntes. Appen är vitmärkt: skolans namn står i hälsningen och skolans bolagsuppgifter och kontakt i sidfoten. Eleven köper alltså genom skolan. |
+| Övningslägen | Typer av prov, tidsgräns, provsimulering och ämnesprov | En karusell med svaga ämnen som bildkort med en mätare per ämne. En daglig utmaning som räknar dagar i rad. Snabbval för obesvarade, felbesvarade, sparade och slumpade frågor. En provbyggare med tre typer: övningsprov, prov per tagg och slutprov, med val av ämne och antal frågor. Tidsgräns och provsimulering granskades inte eftersom det kräver att ett prov startas. |
+| Frågor | Text, bild och video, förklaringar, svårighetsgrad och felrapportering | Inte granskat, eftersom det kräver att ett prov startas. Statistiken visar storleken: cirka 1 265 frågor för B, plus 338 kapitelfrågor kopplade till boken. |
+| AI-vägledning | Hur AI väljer frågor och vad den rekommenderar | Ingen synlig AI. Anpassningen består av svaghetskarusellen och listorna över felbesvarade frågor. |
+| Teoribok | Struktur, uppläsning, markering och språk | En digital bok per behörighet med 50 kapitel i avsnitt. Kapitlen har foton, en ljudspelare med inspelad uppläsning och val av hastighet, kapitelfrågor i slutet och markering av avklarade kapitel. Boken har sökfunktion. Omslaget anger flera språk, men ingen språkväljare hittades i webben. Egna markeringar och anteckningar hittades inte. |
+| Statistik | Resultat per område, historik och prognos inför provet | Lästa kapitel, besvarade frågor och andel rätt, felbesvarade frågor nu och totalt, godkända övningsprov och slutprov, genomsnittlig tid och poäng på slutprov. Ett staplat diagram per provområde med sex områden. De använder begreppet inkonsekventa svar för frågor som besvarats både rätt och fel. Ingen prognos för provdagen utöver beredskapsmätaren. |
+| Trafikskolekoppling | Bokning, meddelanden och lärarens insyn | Eleven bokar körlektioner och kurser och kan prenumerera på sina bokningar som kalenderflöde. Ett utbildningskort visar lärarens kommentarer från lektionerna. Utbildningsbehörigheter visas per elev. Meddelanden syntes inte. |
+| Konto | Inloggning, profil, notiser och integritetsinställningar | Inställningarna har fyra delar: allmänt, utbildning, rapporter och säkerhet. Profilen samlar personnummer, kontaktuppgifter, adress och profilbild. Utseendet kan vara system, ljust eller mörkt. Notisinställningar syntes inte. |
+| Tillgänglighet och språk | Språkbyte, textstorlek, mörkt läge och uppläsning | Mörkt och ljust läge. Uppläsning i boken, i checklistan och för vägmärkesgrupperna. Ingen synlig språkväljare och ingen inställning för textstorlek i webben. |
+| Övrigt | Funktioner utanför checklistan | Två spel: en teoriduell mot andra elever och ett spel om vägmärken. En checklista för hela vägen till körkortet med uppläsning och avbockning. En sökbar ordlista. Ett vägmärkesbibliotek per kategori. |
+| Brister | Buggar, långsamma vyer och otydliga flöden | Svaghetskarusellen visade tomma rutor de första sekunderna. Filväljaren i profilen visar engelsk standardtext i ett svenskt gränssnitt. Ingen språkväljare, ingen AI och ingen förklarande coach syns. Profilen samlar mer personuppgifter än vad teoriträning kräver. |
+
+### 8.1 Lärdomar för Kortklar
+
+1. **Grundnivå som skolor förväntar sig:** bok med uppläsning, kapitelfrågor, provbyggare med slutprov, statistik per provområde, vägmärkesbibliotek, ordlista, checklista, bokning och lärarkommentarer. Skolfunktionerna behövs först när vi säljer till skolor, men elevfunktionerna behövs från start.
+2. **Där vi kan bli tydligt bättre:** AI som förklarar varför ett svar är fel och väljer nästa fråga, språkbyte per fråga med arabiska och somaliska, en prognos för provdagen, repetition som anpassar sig i stället för statiska listor, och offline.
+3. **Affär:** vitmärkning per skola är en del av erbjudandet till skolorna. Vår skolmodell bör kunna visa skolans varumärke.
+4. **Integritet:** vi samlar bara in det som behövs. Det blir ett argument mot en konkurrent som samlar personnummer och adress i profilen.
+5. **Mått:** begreppet inkonsekventa svar är ett bra mått på osäker kunskap. Vi utformar ett eget mått på behärskning per fråga och provområde.
 
 ## 9. Källor
 
