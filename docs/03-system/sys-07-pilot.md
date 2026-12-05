@@ -4,7 +4,7 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -15,6 +15,8 @@ approver: Product Owner
 These requirements apply in pilot mode only (see [syrs.md](syrs.md) section 4). Where they differ from a requirement for production mode, they take precedence during the pilot.
 
 The pilot has no BankID (D-102). Testers sign in with a one-time code sent by email, so there are no passwords in the pilot either.
+
+The pilot runs on Android. iPhone is best effort through Expo Go (D-103).
 
 ### SYS-155 Pilot content
 
@@ -120,7 +122,7 @@ rationale: The pilot handles no real money (D-039), and real payments need a com
 
 ### SYS-161 Pilot installation
 
-Invited testers shall be able to install the pilot on their own iOS and Android phones by following written instructions, without store developer accounts.
+Invited testers shall be able to install the pilot on their own phones with Android 9 or later by following written instructions, without store developer accounts.
 
 ```req
 id: SYS-161
@@ -130,9 +132,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-051
-sources: D-038
+sources: D-038, D-103
 verification: demonstration
-rationale: This avoids the store fees during the pilot. D-038 plans Expo Go on iOS and an installation file on Android. A technical spike confirms before the pilot that Expo Go on iOS can open the pilot for invited testers at no cost.
+rationale: An installation file avoids the store fees during the pilot (D-038). The pilot runs on Android (D-103); iPhone is covered by SYS-168.
 ```
 
 ### SYS-162 Free plans only
@@ -152,8 +154,26 @@ verification: inspection
 rationale: The pilot starts free (D-039). The live AI coach is the only approved cost, within its cap (D-042).
 ```
 
+### SYS-168 Pilot on iPhone
+
+Invited testers shall be able to run the pilot on iPhone through Expo Go.
+
+```req
+id: SYS-168
+title: Pilot on iPhone
+type: constraint
+status: approved
+priority: could
+phase: pilot
+parents: STK-041
+sources: D-038, D-103
+verification: demonstration
+rationale: Best effort (D-103). The work stops if a short, timeboxed check shows that Expo Go on iOS cannot open the pilot for invited testers at no cost. iOS is required from the public launch (STK-041).
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-155 to SYS-162, approved by the PO's merge. |
+| 1.1 | 2026-12-05 | Change request for D-103: SYS-161 limited to Android and SYS-168 added for iPhone as best effort. |

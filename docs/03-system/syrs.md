@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.2, D-001 to D-043, D-102
+sources: STRS-001 v1.3, D-001 to D-043, D-102, D-103
 ---
 
 # System Requirements Specification
@@ -30,7 +30,7 @@ The requirements are split by area. Each file has its own change log.
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security | SYS-129 to SYS-154 |
-| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162 |
+| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168 |
 
 ## 3. System context
 
@@ -65,7 +65,7 @@ flowchart LR
 
 | Mode | Description |
 |---|---|
-| Pilot | Closed to invited testers. Car B for Sweden only. Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
+| Pilot | Closed to invited testers. Car B for Sweden only. Runs on Android; iPhone only as best effort (D-103). Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
 | Production | Public. Sign-in with BankID, real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
 
 Learners never have a password in either mode, so there is no "forgot password" flow. A learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
@@ -87,7 +87,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | Coach | The AI function that answers the learner's follow-up questions. |
 | Business owner | The PO in the role of owner of the business. |
 | Approver | A person with the right to approve content releases. In the pilot, the PO (D-037). |
-| Reference devices | iPhone SE (2nd generation) on iOS 16 and Samsung Galaxy A14 with 4 GB RAM on its original Android version. Performance requirements are measured on these. |
+| Reference devices | iPhone SE (2nd generation) on iOS 16 and Samsung Galaxy A14 with 4 GB RAM on its original Android version. Performance requirements are measured on these. In the pilot, the Android device is enough (D-103). |
 | p95 | The 95th percentile of the measured values. |
 
 ## 6. Verification methods
@@ -101,7 +101,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-167 system requirements: 101 for the pilot, 55 for the public launch and 11 for later. 127 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-058 has at least one system requirement.
+168 system requirements: 101 for the pilot, 56 for the public launch and 11 for later. 127 are must, 36 should and 5 could. Every stakeholder requirement STK-001 to STK-058 has at least one system requirement.
 
 ## Change log
 
@@ -109,3 +109,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-162, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added, SYS-070 and SYS-076 changed. |
+| 1.2 | 2026-12-05 | Change request for D-103: the pilot runs on Android. SYS-129 moved to the launch, SYS-161 changed and SYS-168 added. |
