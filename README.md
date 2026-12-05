@@ -1,25 +1,29 @@
-# Kortklar (arbetsnamn)
+# Kortklar (working name)
 
-Teoriträning för körkort och andra licenser med teoriprov. iOS och Android först, med målet att konkurrera i Sverige och hela Norden.
+Theory practice for driving licences and other licences with theory tests. iOS and Android first, with the goal of competing in Sweden and across the Nordics.
 
 ## Status
 
-Iteration 0 (inception). Produktägarens svar är införda som beslut i [beslutsloggen](docs/decisions/decision-log.md). Processgrunden finns som utkast. Alla frågor i [fragor-iteration-0.md](docs/00-inception/fragor-iteration-0.md) är besvarade. Inga krav är baslinjerade ännu, och nästa steg är intressentkraven (StRS).
+Iteration 0 (inception). The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md). The process foundation exists as a draft. All questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. No requirements are baselined yet, and the next step is the stakeholder requirements (StRS).
 
-## Kom igång
+## Language
 
-Kräver Node 22 eller senare och git.
+All project documentation, requirements, code and commits are in English (D-029, D-100), so that any English-speaking developer can take over. App texts are written in the supported languages. Store names and quotes from Swedish sources stay in the original language.
+
+## Getting started
+
+Requires Node 22 or later and git.
 
 ```sh
 git clone <repo-url> korkort-app
 cd korkort-app
-npm run setup        # aktiverar git-hooks i .githooks
-npm run trace        # kontrollerar kravens spårbarhet
+npm run setup        # enables the git hooks in .githooks
+npm run trace        # checks requirements traceability
 ```
 
-## Demo av en release
+## Demo of a release
 
-Varje release-gren `release/RBnnn` ska alltid gå att bygga och demoa från en ren klon:
+Every release branch `release/RBnnn` shall always build and demo from a clean clone:
 
 ```sh
 git switch release/RB001
@@ -27,38 +31,38 @@ npm ci
 npm run demo
 ```
 
-Appen finns inte ännu. Kommandot `demo` läggs till med det första arbetspaketet som innehåller kod, och CI ser till att det fungerar på varje release-gren.
+The app does not exist yet. The `demo` command is added with the first work package that contains code, and CI makes sure it works on every release branch.
 
-## Mappstruktur
+## Folder structure
 
-| Sökväg | Innehåll |
+| Path | Contents |
 |---|---|
-| [docs/00-inception/](docs/00-inception/) | Marknadsanalys, frågor till produktägaren, namnförslag, konkurrentfördjupning |
-| [docs/01-process/](docs/01-process/) | Processhandboken: krav, utveckling, test, git och AI-agenter |
-| docs/02-stakeholder/ | Affärsmål (BG) och intressentkrav (STK) |
-| docs/03-system/ | Systemkrav (SYS) |
-| docs/04-software/ | Mjukvarukrav per delsystem (SWR) |
-| docs/05-test/ | Testfall (TC) |
-| [docs/decisions/](docs/decisions/) | Beslutslogg och arkitekturbeslut (ADR) |
-| [tools/](tools/) | Spårbarhetskontroll och git-kontroller utan externa beroenden |
-| [.claude/skills/](.claude/skills/) | Skills som övervakar krav-, utvecklings- och git-processen |
-| [.github/](.github/) | CI och mall för pull requests |
+| [docs/00-inception/](docs/00-inception/) | Market analysis, questions to the Product Owner, name proposals, competitor deep dive |
+| [docs/01-process/](docs/01-process/) | The process handbook: requirements, development, test, git and AI agents |
+| docs/02-stakeholder/ | Business goals (BG) and stakeholder requirements (STK) |
+| docs/03-system/ | System requirements (SYS) |
+| docs/04-software/ | Software requirements per subsystem (SWR) |
+| docs/05-test/ | Test cases (TC) |
+| [docs/decisions/](docs/decisions/) | Decision log and architecture decision records (ADR) |
+| [tools/](tools/) | Traceability check and git checks without external dependencies |
+| [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
+| [.github/](.github/) | CI and the pull request template |
 
-Mappar utan länk skapas när de första kraven skrivs.
+Folders without a link are created when the first requirements are written.
 
-## Arbetssätt
+## Way of working
 
-Allt beskrivs i [processhandboken](docs/01-process/process-handbook.md). Kort sammanfattat:
+Everything is described in the [process handbook](docs/01-process/process-handbook.md). In short:
 
-- Kraven följer kedjan BG, STK, SYS, SWR och TC. Varje krav har ett unikt ID och en förälder, och `npm run trace` kontrollerar kedjan lokalt och i CI.
-- Arbetet flödar kontinuerligt i epics (EP) som bryts ner i arbetspaket (WP). Produktägaren bestämmer vad som levereras.
-- `main` är skyddad. Arbete sker på korta grenar som `feat/WP-012-exam-timer` och mergas med squash efter granskning.
-- Commits följer Conventional Commits. Typerna feat, fix, req, perf, refactor och test kräver en rad `Refs:` med krav, arbetspaket eller beslut.
-- Konkurrentmaterial och skärmdumpar läggs bara i `.research/`, som git ignorerar, och committas aldrig.
+- Requirements follow the chain BG, STK, SYS, SWR and TC. Every requirement has a unique ID and a parent, and `npm run trace` checks the chain locally and in CI.
+- Work flows continuously in epics (EP) that are broken down into work packages (WP). The Product Owner decides what ships.
+- `main` is protected. Work happens on short branches such as `feat/WP-012-exam-timer` and is squash-merged after review.
+- Commits follow Conventional Commits. The types feat, fix, req, perf, refactor and test require a `Refs:` line with a requirement, work package or decision.
+- Competitor material and screenshots go only in `.research/`, which git ignores, and are never committed.
 
-| Kommando | Gör |
+| Command | Does |
 |---|---|
-| `npm run trace` | Kontrollerar spårbarheten |
-| `npm run trace:matrix` | Skriver spårbarhetsmatrisen till build/ |
-| `npm run check:branch -- <namn>` | Kontrollerar ett grennamn |
-| `npm run check:commits -- <från>..<till>` | Kontrollerar commits i ett intervall |
+| `npm run trace` | Checks traceability |
+| `npm run trace:matrix` | Writes the traceability matrix to build/ |
+| `npm run check:branch -- <name>` | Checks a branch name |
+| `npm run check:commits -- <from>..<to>` | Checks the commits in a range |

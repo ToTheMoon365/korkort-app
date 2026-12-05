@@ -1,16 +1,16 @@
-# Råmaterial från konkurrenter, t.ex. skärmdumpar. Får aldrig committas:
-# innehållet är upphovsrättsskyddat. Våra egna analyser ligger i docs/.
+# Raw competitor material, e.g. screenshots. Must never be committed:
+# the content is protected by copyright. Our own analyses live in docs/.
 .research/
 
-# OS och editor
+# OS and editor
 .DS_Store
 Thumbs.db
 .vscode/
 
-# Genererat och beroenden
+# Generated files and dependencies
 build/
 node_modules/
 
-# Hemligheter
+# Secrets
 .env
 .env.*
