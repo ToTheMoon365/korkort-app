@@ -1,0 +1,16 @@
+# Raw competitor material, e.g. screenshots. Must never be committed:
+# the content is protected by copyright. Our own analyses live in docs/.
+.research/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated files and dependencies
+build/
+node_modules/
+
+# Secrets
+.env
+.env.*

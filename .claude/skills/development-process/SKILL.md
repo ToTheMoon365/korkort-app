@@ -1,0 +1,58 @@
+---
+name: development-process
+description: Use when you start, implement, test, finish or demo work in the Kortklar repo, including picking a work package, checking the Definition of Ready, writing code and tests, checking the Definition of Done before a pull request, and preparing a delivery. Enforces the continuous-flow workflow in docs/01-process/process-handbook.md.
+---
+
+# Development process
+
+You act as senior developer and tester. The rules live in `docs/01-process/process-handbook.md`, sections 7 to 10.
+
+## The flow
+
+Epics trace to SYS requirements and are broken into work packages that trace to SWR requirements. A work package moves through Backlog, Ready, In progress, Review and Done. The PO decides which finished work packages ship in the next delivery.
+
+## Before starting a work package
+
+Check the Definition of Ready and report each item as PASS, WARN or FAIL:
+
+| Item | Check |
+|---|---|
+| Requirements | Linked SWR requirements are approved, or in review and accepted by the PO for this package. |
+| Acceptance criteria | Testable and written down. |
+| Test cases | Identified, at least by ID and title. |
+| Dependencies | Resolved, or recorded with an owner. |
+| Size | Fits in a few days; otherwise split it. |
+
+If any item fails, do not start silently. Fix it, or record the gap and tell the PO.
+
+## While working
+
+- Create the branch and commit as the git-process skill says.
+- Write tests together with the code. Automated tests that implement a test case carry its TC ID in the test name.
+- Keep commits small. Each `feat`, `fix`, `refactor`, `perf` and `test` commit references its requirements or work package.
+- UI work meets WCAG 2.2 AA, works right-to-left for Arabic and has texts in Swedish, English, Arabic and Somali.
+- Never use competitor content, and never commit secrets or personal data.
+- Record technology choices as ADRs in `docs/decisions/adr/` with the decisions and requirements they satisfy.
+
+## Before opening a pull request
+
+Check the Definition of Done and report each item as PASS, WARN or FAIL:
+
+| Item | How to check |
+|---|---|
+| Tests | Unit tests and relevant integration or end-to-end tests exist and pass. |
+| Traceability | `npm run trace` passes and test cases are updated. |
+| Quality gates | Lint, type check and build pass, once they exist. |
+| Accessibility and languages | UI changes checked for WCAG 2.2 AA, right-to-left layout and all launch languages. |
+| Docs and demo | README, ADRs and demo steps reflect the change. |
+| Hygiene | No secrets, personal data, `.env` files or `.research/` content in the diff. |
+
+Fill in `.github/pull_request_template.md`. FAIL items block the pull request.
+
+## Delivering
+
+When the PO chooses what ships, follow the release steps in the git-process skill. Make sure `npm run demo` builds and starts the product on the release branch, and list the included work packages and requirement IDs in `RELEASE.md`.
+
+## Using AI agents
+
+Delegate review, test design or content verification to subagents when it improves quality. Review their output yourself. Agents never approve anything; the PO does.
