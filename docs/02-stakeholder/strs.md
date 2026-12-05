@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -487,7 +487,7 @@ rationale: Learners often study on buses, trains and in cars (D-023).
 
 ### STK-021 Verified identity for paid access
 
-The learner shall verify their identity with BankID, or with the national eID in another Nordic country, before getting access to a paid package.
+Access to a paid package shall be tied to a person verified with BankID, another Swedish eID or the national eID of another Nordic country.
 
 ```req
 id: STK-021
@@ -497,8 +497,8 @@ status: approved
 priority: must
 phase: launch
 parents: BG-002
-sources: D-019, D-102
-rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). BankID comes at the public launch; pilot testers sign in by email and get access through their invitation (D-102).
+sources: D-019, D-043, D-102
+rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). BankID comes at the public launch; pilot testers sign in by email and get access through their invitation (D-102). Adults without BankID can use another Swedish eID, and a guardian can buy for a learner under 18 without BankID, see STK-058 (D-043).
 ```
 
 ### STK-022 One account on all devices
@@ -674,6 +674,22 @@ priority: must
 phase: launch
 parents: BG-002
 rationale: The Distance Contracts Act (2005:59) gives consumers a 14-day right of withdrawal. For digital content, the right ends only if the consumer agrees to immediate delivery and confirms that the right is lost. The pilot has no real purchases.
+```
+
+### STK-058 Purchase by a guardian
+
+A guardian with BankID shall be able to buy access for a learner aged 15 to 17 who has no BankID.
+
+```req
+id: STK-058
+title: Purchase by a guardian
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: BG-002
+sources: D-021, D-043
+rationale: BankID requires a Swedish personal identity number, and not every learner under 18 has BankID. Without this, those learners could not buy (Q-043).
 ```
 
 ### 5.4 Content
@@ -1102,3 +1118,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 0.1 | 2026-12-05 | First draft with BG-001 to BG-007 and STK-001 to STK-054. |
 | 1.0 | 2026-12-05 | Baseline. Targets for BG-001 to BG-007 from D-040 and D-041. STK-007 moved to the pilot and STK-055 added (D-042). All requirements approved. |
 | 1.1 | 2026-12-05 | Change request from the SyRS work: STK-056 (responsive and stable apps) and STK-057 (protection of accounts and personal data) added, because performance, stability and security requirements had no stakeholder parent. STK-021 moved from the pilot to the public launch and scenario S-5 updated, because the pilot has no BankID (D-102). Approved by the PO's merge. |
+| 1.2 | 2026-12-05 | Change request for D-043: STK-021 now covers other Swedish eIDs, and STK-058 lets a guardian buy for a learner under 18 without BankID. Approved by the PO's merge. |

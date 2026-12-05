@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.6
+version: 0.7
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -59,6 +59,7 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-040 | The pilot is successful when all five criteria are met: at least 20 invited testers use the app for at least four weeks; at least 50% of them still use it every week in week four; at least 60% answer in a survey that they would pay for it; testers rate it at least 4 out of 5 on average; and every reported content error is resolved within 7 days. | Q-040 | Decided | 2026-12-05 |
 | D-041 | Targets counted from the Swedish public launch: 3,000 paying learners in the first 12 months; at least 60% first-attempt pass rate among users who report their result; an average rating of at least 4.6 in both stores; 30,000 downloads and at least 8% of free users buying within 30 days; Norway launched within 12 months; 5 driving schools with active licences within 24 months. | Q-041 | Decided | 2026-12-05 |
 | D-042 | The pilot includes the live AI coach. Its paid AI calls have a hard monthly cap of at most SEK 500, enforced by the backend. Claude presents a cost estimate based on the chosen provider's current prices, and the PO gives the final go before live calls are switched on. | Q-042 | Decided | 2026-12-05 |
+| D-043 | Learners without BankID: a guardian with BankID can buy for a learner aged 15 to 17 who has no BankID. The learner then signs in with a one-time code sent to their own email address, and the account can be signed in on only one device at a time. Adults without BankID can verify with another Swedish eID, such as Freja eID. | Q-043 | Decided | 2026-12-05 |
 | D-100 | All project documentation is written in English, including inception material, the README, process documents and decision records, so that an English-speaking developer can take over the project. This extends D-029. Store names, legal terms and quotes from Swedish sources may stay in the original language. Conversation with the PO stays in Swedish. | PO request in chat | Decided | 2026-12-05 |
 | D-101 | The PO approves a pull request by merging it. GitHub does not let the author of a pull request approve it, and pull requests are opened from the PO's account, so branch protection requires the CI check but no review approval. Claude never merges. | PR #1 | Delegated | 2026-12-05 |
 | D-102 | The pilot has no BankID. BankID comes at the public launch. Pilot testers sign in with a one-time code sent by email and get the car B package through their invitation, so there are no passwords in the pilot either. This amends D-039, which planned the BankID test environment for the pilot. | PO in chat | Decided | 2026-12-05 |
