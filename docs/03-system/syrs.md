@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.3, D-001 to D-043, D-102, D-103
+sources: STRS-001 v1.3, D-001 to D-043, D-102 to D-104
 ---
 
 # System Requirements Specification
@@ -110,3 +110,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-162, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added, SYS-070 and SYS-076 changed. |
 | 1.2 | 2026-12-05 | Change request for D-103: the pilot runs on Android. SYS-129 moved to the launch, SYS-161 changed and SYS-168 added. |
+| 1.3 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database from the pilot. |

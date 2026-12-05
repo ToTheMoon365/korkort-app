@@ -12,12 +12,12 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 |---|---|---|
 | [ADR-001](ADR-001-system-architecture.md) | System architecture and subsystems | accepted |
 | [ADR-002](ADR-002-learner-app-technology.md) | Technology for the learner app and shared code | accepted |
+| [ADR-003](ADR-003-backend-and-hosting.md) | Backend technology and hosting | accepted |
 
 Planned, in this order:
 
 | ID | Title | Why it needs its own ADR |
 |---|---|---|
-| ADR-003 | Backend technology and hosting | EU region and free tiers for the pilot (SYS-138, SYS-162) need current vendor facts. |
 | ADR-004 | eID broker | BankID, Freja eID and the Nordic eIDs at the launch (SYS-070, SYS-071, SYS-163). |
 | ADR-005 | AI provider for the coach | EU processing (SYS-138), quality (SYS-031) and the cost estimate the PO approves before live calls (D-042). |
 | ADR-006 | Read-aloud voices | Somali voices are missing on many devices (SYS-059). |
