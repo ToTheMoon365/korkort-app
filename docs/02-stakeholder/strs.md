@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -62,7 +62,7 @@ A requirement with a later phase can still constrain the design from the start. 
 
 **S-4 Content update.** Transportstyrelsen changes a rule. The content editor updates the affected questions and their sources, the change is verified and approved, and learners get the new content without updating the app.
 
-**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, log in with test BankID and buy packages with test payments. The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
+**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The team tests the purchase flow with test payments. The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
 
 ## 4. Business goals
 
@@ -495,10 +495,10 @@ title: Verified identity for paid access
 type: constraint
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: BG-002
-sources: D-019, D-039
-rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). The pilot uses the BankID test environment (D-039).
+sources: D-019, D-102
+rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). BankID comes at the public launch; pilot testers sign in by email and get access through their invitation (D-102).
 ```
 
 ### STK-022 One account on all devices
@@ -988,6 +988,37 @@ sources: D-017, A-003
 rationale: Ads disturb concentration and lower trust. The free tier is ad-free too (D-017).
 ```
 
+### STK-056 Responsive and stable apps
+
+The learner shall be able to use the learner apps without delays or crashes that interrupt their study.
+
+```req
+id: STK-056
+title: Responsive and stable apps
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: BG-004, BG-001
+rationale: Recent reviews of the leading competitor describe instability and screens that stay empty while loading. Stability drives the store rating (BG-004). The SyRS sets the measurable limits.
+```
+
+### STK-057 Protection of accounts and personal data
+
+The product shall protect accounts and personal data against unauthorised access.
+
+```req
+id: STK-057
+title: Protection of accounts and personal data
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: BG-002, BG-007
+sources: A-001
+rationale: GDPR requires appropriate security for personal data, and learners, guardians and schools must be able to trust the product with identity and payment-related data.
+```
+
 ### 5.8 Pilot constraints
 
 ### STK-049 Pilot scope
@@ -1070,3 +1101,4 @@ The PO's answers to these questions completed the business goals. The questions 
 |---|---|---|
 | 0.1 | 2026-12-05 | First draft with BG-001 to BG-007 and STK-001 to STK-054. |
 | 1.0 | 2026-12-05 | Baseline. Targets for BG-001 to BG-007 from D-040 and D-041. STK-007 moved to the pilot and STK-055 added (D-042). All requirements approved. |
+| 1.1 | 2026-12-05 | Change request from the SyRS work: STK-056 (responsive and stable apps) and STK-057 (protection of accounts and personal data) added, because performance, stability and security requirements had no stakeholder parent. STK-021 moved from the pilot to the public launch and scenario S-5 updated, because the pilot has no BankID (D-102). Approved by the PO's merge. |
