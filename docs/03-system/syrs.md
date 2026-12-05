@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.1, D-001 to D-042, D-102
+sources: STRS-001 v1.2, D-001 to D-043, D-102
 ---
 
 # System Requirements Specification
@@ -26,7 +26,7 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, AI coach, study content, learner reports | SYS-001 to SYS-052 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, pass guarantee | SYS-070 to SYS-101 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security | SYS-129 to SYS-154 |
@@ -101,10 +101,11 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-162 system requirements: 101 for the pilot, 50 for the public launch and 11 for later. 123 are must, 35 should and 4 could. Every stakeholder requirement STK-001 to STK-057 has at least one system requirement.
+167 system requirements: 101 for the pilot, 55 for the public launch and 11 for later. 127 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-058 has at least one system requirement.
 
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-162, approved by the PO's merge. |
+| 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added, SYS-070 and SYS-076 changed. |

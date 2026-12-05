@@ -4,7 +4,7 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Definitions are in [syrs.md](syrs.md) section 5.
 
-Learner accounts have no passwords. In production mode, the learner signs in with their eID. In the pilot, testers sign in with a one-time code sent by email (D-102). There is therefore no password to forget: a learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
+Learner accounts have no passwords. In production mode, the learner signs in with their eID. In the pilot, testers sign in with a one-time code sent by email (D-102). There is therefore no password to forget: a learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075). Learners without BankID are covered in section 5 (D-043).
 
 ## 1. Identity and sign-in
 
@@ -30,9 +30,9 @@ status: approved
 priority: must
 phase: launch
 parents: STK-021
-sources: D-019, D-102, Q-043
+sources: D-019, D-043, D-102
 verification: test
-rationale: Access tied to a verified person cannot be passed on when the learner is done (D-019). BankID comes at the public launch (D-102). How learners without BankID buy is open in Q-043.
+rationale: Access tied to a verified person cannot be passed on when the learner is done (D-019). BankID comes at the public launch (D-102). Learners without BankID are covered in section 5 (D-043).
 ```
 
 ### SYS-071 Nordic eIDs
@@ -121,7 +121,7 @@ rationale: A learner who loses a phone can lock it out from another device.
 
 ### SYS-076 Device limit
 
-The system shall allow at most 3 devices to be signed in to a learner account at the same time, and shall sign out the least recently used device when a fourth device signs in.
+The system shall allow at most 3 devices to be signed in at the same time to a learner account verified with the learner's own eID, and shall sign out the least recently used device when a fourth device signs in.
 
 ```req
 id: SYS-076
@@ -133,7 +133,7 @@ phase: launch
 parents: STK-021, STK-022
 sources: D-019, D-020
 verification: test
-rationale: Three devices cover a phone, a tablet and a replacement phone, while making it harder to share an account.
+rationale: Three devices cover a phone, a tablet and a replacement phone, while making it harder to share an account. Accounts bought by a guardian allow one device (SYS-166).
 ```
 
 ### SYS-077 Same data on all devices
@@ -557,8 +557,98 @@ verification: test
 rationale: The business owner makes the final decision on each refund.
 ```
 
+## 5. Learners without BankID
+
+These requirements implement D-043. They apply from the public launch, because the pilot has no BankID (D-102).
+
+### SYS-163 Freja eID
+
+The system shall accept Freja eID, in addition to BankID, for verifying the identity of a learner aged 18 or older.
+
+```req
+id: SYS-163
+title: Freja eID
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: STK-021
+sources: D-043
+verification: test
+rationale: D-043 lets adults without BankID use another Swedish eID. Freja eID is an approved Swedish eID, and the ADR for the eID broker confirms that the broker covers it.
+```
+
+### SYS-164 Purchase by a guardian
+
+The system shall let a guardian verified with BankID buy a package for a learner aged 15 to 17 who has no BankID, and link the access to the learner's account.
+
+```req
+id: SYS-164
+title: Purchase by a guardian
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-058, STK-023
+sources: D-021, D-043
+verification: test
+rationale: The guardian states the learner's date of birth and confirms that they are the learner's guardian. Checking guardianship against the population register is not planned, so the guardian's verified identity carries the responsibility. A guardian can buy for several learners, for example siblings.
+```
+
+### SYS-165 Sign-in after a guardian purchase
+
+A learner whose access was bought by a guardian shall sign in with a one-time code sent to the learner's own verified email address.
+
+```req
+id: SYS-165
+title: Sign-in after a guardian purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-058
+sources: D-043
+verification: test
+rationale: There is no password here either. The email address is verified as in SYS-078.
+```
+
+### SYS-166 One device after a guardian purchase
+
+The system shall allow only one signed-in device at a time on an account whose access was bought by a guardian, and shall sign out the other device when a new device signs in.
+
+```req
+id: SYS-166
+title: One device after a guardian purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-058, STK-021
+sources: D-043
+verification: test
+rationale: Without the learner's own eID, a single device makes the account harder to share (D-043). Moving to a new phone still works: signing in on it signs out the old one.
+```
+
+### SYS-167 Moving to the learner's own eID
+
+When a learner whose access was bought by a guardian verifies with their own eID, the system shall keep the account's access and progress and apply the rules for eID-verified accounts.
+
+```req
+id: SYS-167
+title: Moving to the learner's own eID
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-058, STK-022
+sources: D-043
+verification: test
+rationale: Learners often get BankID later, for example at 18, and shall lose nothing when they do.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-070 to SYS-101, approved by the PO's merge. |
+| 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added for learners without BankID. SYS-070 now cites D-043, and SYS-076 applies to accounts verified with the learner's own eID. |
