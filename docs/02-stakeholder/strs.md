@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -854,10 +854,10 @@ title: iOS and Android
 type: constraint
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: BG-002
-sources: D-026, D-038
-rationale: The product vision targets both platforms. The SyRS sets the supported operating system versions.
+sources: D-026, D-038, D-103
+rationale: The product vision targets both platforms. The SyRS sets the supported operating system versions. The pilot runs on Android, with iPhone only as best effort (D-103).
 ```
 
 ### STK-042 Country-specific packages
@@ -1071,7 +1071,7 @@ rationale: A closed pilot needs no company, store accounts or production BankID,
 
 ### STK-051 Pilot installation without store accounts
 
-Invited testers shall be able to install the pilot on iOS and Android without the business owner paying for store developer accounts.
+Invited testers shall be able to install the pilot on Android phones without the business owner paying for store developer accounts.
 
 ```req
 id: STK-051
@@ -1081,8 +1081,8 @@ status: approved
 priority: must
 phase: pilot
 parents: BG-001
-sources: D-038, D-039
-rationale: Expo Go on iOS and an installable package on Android avoid the store fees during the pilot (D-038).
+sources: D-038, D-039, D-103
+rationale: An installable package on Android avoids the store fees during the pilot (D-038). iPhone is best effort in the pilot, through Expo Go if it works at no cost (D-103).
 ```
 
 ### STK-052 Pilot at zero cost
@@ -1119,3 +1119,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.0 | 2026-12-05 | Baseline. Targets for BG-001 to BG-007 from D-040 and D-041. STK-007 moved to the pilot and STK-055 added (D-042). All requirements approved. |
 | 1.1 | 2026-12-05 | Change request from the SyRS work: STK-056 (responsive and stable apps) and STK-057 (protection of accounts and personal data) added, because performance, stability and security requirements had no stakeholder parent. STK-021 moved from the pilot to the public launch and scenario S-5 updated, because the pilot has no BankID (D-102). Approved by the PO's merge. |
 | 1.2 | 2026-12-05 | Change request for D-043: STK-021 now covers other Swedish eIDs, and STK-058 lets a guardian buy for a learner under 18 without BankID. Approved by the PO's merge. |
+| 1.3 | 2026-12-05 | Change request for D-103: the pilot runs on Android. STK-041 moved to the launch and STK-051 limited to Android. Approved by the PO's merge. |
