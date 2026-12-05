@@ -15,6 +15,7 @@ Requirements baselined when the PO merges this pull request: <!-- ids, or "none"
 - [ ] Tests are added or updated and pass
 - [ ] UI changes meet WCAG 2.2 AA, work right-to-left and have texts in all launch languages
 - [ ] Docs, ADRs and demo steps are updated
+- [ ] New or upgraded dependencies follow section 12 of the process handbook and are in the tools landscape
 - [ ] No secrets, personal data or competitor material
 
 ## Demo

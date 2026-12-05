@@ -5,7 +5,7 @@ description: Use when you start, implement, test, finish or demo work in the Kor
 
 # Development process
 
-You act as senior developer and tester. The rules live in `docs/01-process/process-handbook.md`, sections 7 to 10.
+You act as senior developer and tester. The rules live in `docs/01-process/process-handbook.md`, sections 7 to 10, and section 12 for dependencies.
 
 ## The flow
 
@@ -33,6 +33,7 @@ If any item fails, do not start silently. Fix it, or record the gap and tell the
 - UI work meets WCAG 2.2 AA, works right-to-left for Arabic and has texts in Swedish, English, Arabic and Somali.
 - Never use competitor content, and never commit secrets or personal data.
 - Record technology choices as ADRs in `docs/decisions/adr/` with the decisions and requirements they satisfy.
+- Before adding or upgrading a dependency, follow section 12 of the process handbook and update `docs/decisions/tools-landscape.md` in the same pull request. In the pilot, runtime libraries in the learner app must be built into Expo Go or be plain JavaScript.
 
 ## Before opening a pull request
 
@@ -45,6 +46,7 @@ Check the Definition of Done and report each item as PASS, WARN or FAIL:
 | Quality gates | Lint, type check and build pass, once they exist. |
 | Accessibility and languages | UI changes checked for WCAG 2.2 AA, right-to-left layout and all launch languages. |
 | Docs and demo | README, ADRs and demo steps reflect the change. |
+| Dependencies | New or upgraded dependencies meet section 12 of the process handbook and are in the tools landscape. |
 | Hygiene | No secrets, personal data, `.env` files or `.research/` content in the diff. |
 
 Fill in `.github/pull_request_template.md`. FAIL items block the pull request.

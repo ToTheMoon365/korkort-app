@@ -2,12 +2,12 @@
 id: PROC-001
 title: Process Handbook
 type: process
-status: approved (v0.2), v0.3 in review
-version: 0.3
+status: approved
+version: 0.4
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034
+sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, ADR-002
 ---
 
 # Process Handbook
@@ -214,6 +214,7 @@ Refs: SWR-APP-012, WP-012
 | Branch name | git-process skill warns | Pull request branch; blocks |
 | Traceability | requirements-process skill warns | Blocks on errors |
 | Lint, type check, tests, build | development-process skill warns | Blocks, once code exists |
+| Dependencies: licences, advisories, unused packages and secrets (section 12) | development-process skill warns | Blocks, once code exists |
 
 ## 10. AI agents
 
@@ -232,6 +233,43 @@ Agents never approve anything. Claude reviews their output, and the PO approves.
 
 Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`.
 
+## 12. Dependencies
+
+The [tools landscape](../decisions/tools-landscape.md) lists every language, library, service and tool with its ring: Adopt, Trial, Assess or Hold. These rules keep the dependencies few, current and safe. Dependabot, the pnpm settings and the dependency checks in CI are set up in the first pull request that adds code.
+
+### Adding a dependency
+
+A pull request that adds a dependency also adds it to the tools landscape as Adopt or Trial. Its description answers these questions:
+
+1. **Need:** Which requirement or work package needs it, and why is a platform feature or a little code of our own not enough?
+2. **Expo Go:** During the pilot, is a runtime library for the learner app built into Expo Go or plain JavaScript (ADR-002)?
+3. **Licence:** If it ships, is its licence on the allow-list below?
+4. **Health:** Was it released in the last 12 months, or is it small and stable with no open security issues? Is it maintained by more than one person or by a company?
+5. **Size:** What does it add to the app bundle, measured with Expo Atlas?
+6. **Security:** Does it have known advisories? Does it run an install script? Install scripts are allowed only for packages added to `allowBuilds` with a reason.
+7. **Privacy:** Does it send anything to third parties (SYS-154)? A service that processes personal data must meet SYS-139.
+
+Development tools answer questions 1, 4 and 6.
+
+### Licences
+
+Everything that ships in the app, the backend or the web pages uses one of these licences: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, or SIL OFL 1.1 for fonts. Any other licence needs a PO decision in the decision log. Tools that only run in development or CI may use any open-source licence.
+
+### Versions and updates
+
+- **Lockfile.** `pnpm-lock.yaml` is committed, and CI installs with `--frozen-lockfile`.
+- **One version per dependency.** Versions shared by several packages are kept in pnpm catalogs.
+- **The seven-day rule.** pnpm installs no version younger than seven days (`minimumReleaseAge: 10080`), and Dependabot waits seven days before it proposes a new version (`cooldown`).
+- **Security fixes are not delayed.** Dependabot security updates skip the cooldown. If the fixed version is younger than seven days, the pull request adds the package to `minimumReleaseAgeExclude` with the advisory ID, and the exception is removed once the version is seven days old.
+- **Weekly updates.** Dependabot opens grouped pull requests once a week for development tools, shipped libraries and GitHub Actions. CI must pass, and the PO merges them like any other pull request.
+- **Expo SDK upgrades.** Packages that the Expo SDK manages are not updated one by one. The SDK is upgraded in its own pull request with `npx expo install --fix` as soon as Expo Go supports the new SDK, because Expo Go only supports recent SDKs (ADR-002).
+- **GitHub Actions.** Third-party actions are pinned to a full commit SHA, with the version in a comment.
+- **Removal.** knip reports unused dependencies in CI, and they are removed.
+
+### Changing a ring
+
+A pull request that moves a tool to another ring updates the tools landscape and gives the reason. Moving an adopted tool to Hold also plans its replacement. A choice that changes the architecture needs an ADR.
+
 ## Change log
 
 | Version | Date | Change |
@@ -239,3 +277,4 @@ Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`.
 | 0.1 | 2026-12-05 | First draft based on D-028 to D-034. Approved by the PO through the merge of PR #1. |
 | 0.2 | 2026-12-05 | Added the attributes `phase`, `measure` and `target` and their trace rules. The PO approves pull requests by merging them (D-101). |
 | 0.3 | 2026-12-05 | Coverage gaps are grouped into one warning line per rule. |
+| 0.4 | 2026-12-05 | Added section 12 with the rules for adding and updating dependencies and the licence allow-list, and a dependency row in section 9. Approved by the PO's merge. |
