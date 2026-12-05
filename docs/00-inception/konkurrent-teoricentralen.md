@@ -1,10 +1,10 @@
----
+| Brister |undefined| Svaghetskarusellen och provsidan visade tomma rutor de första sekunderna. Filväljaren i profilen visar engelsk standardtext i ett svenskt gränssnitt. Sifferraden i provet gick inte att klicka på i vårt test, så vi fick bläddra med pilarna. Förklaringarna är statiska och saknar källa. Vägmärkesspelet visar inte rätt svar efter ett misstag, så eleven lär sig inget av felet. Ingen språkväljare, ingen AI och ingen förklarande coach syns. || Övrigt |undefined| Två spel. I teoriduellen utmanar eleven andra elever, och den testades inte. I vägmärkesspelet visas namnet på ett märke och eleven väljer rätt märke bland fyra innan en tidsstapel tar slut. Snabbare svar ger fler poäng, och ett fel eller en för sen gissning avslutar rundan. Därefter visas en topplista med användarnamn, men inte vilket märke som var rätt. Dessutom finns en checklista för hela vägen till körkortet med uppläsning och avbockning, en sökbar ordlista och ett vägmärkesbibliotek per kategori. || Konto |undefined| Inställningarna har fyra delar: allmänt, utbildning, rapporter och säkerhet. Profilen innehåller personnummer, kontaktuppgifter, adress och profilbild. Enligt produktägaren kommer uppgifterna från inskrivningen på trafikskolan, som behöver dem i sin administration. Utseendet kan vara system, ljust eller mörkt. Notisinställningar syntes inte. || Frågor |undefined| Frågan och svarsalternativen står till vänster och en stor bild till höger, som kan visas i helskärm. Frågor utan egen bild visar en logotyp i stället. Tre eller fyra alternativ med ett rätt svar. Uppläsning finns för frågan, för varje alternativ och för förklaringen. Eleven kan markera en fråga och bläddra med pilar, och en räknare visar besvarade, obesvarade och markerade frågor. Efter ett svar går appen direkt vidare till nästa fråga utan återkoppling, som på det riktiga provet. Efter rättningen visas godkänt eller underkänt, antal rätt, en stapel per provområde och en lista som kan filtreras på rätt, fel och markerade. I varje fråga markeras rätt svar och en kort förklaring visas. Förklaringen är densamma oavsett vilket fel svar eleven valde och saknar källhänvisning. Frågebanken omfattar cirka 1 265 frågor för B, plus 338 kapitelfrågor kopplade till boken. || Övningslägen |undefined| En karusell med svaga ämnen som bildkort. Varje ämne är en finkornig tagg med nivån låg, mellan eller hög. En daglig utmaning som räknar dagar i rad. Snabbval för obesvarade, felbesvarade, sparade och slumpade frågor. En provbyggare med tre typer: övningsprov med 5, 10, 25, 50 eller 70 frågor, blandat eller per provområde; prov per tagg; och slutprov med tidsgränsen 50, 75 eller 90 minuter. Övningsprovet har ingen synlig tidtagning. |---
 id: INC-004
 titel: Konkurrentanalys Teoricentralen
 typ: underlag
 iteration: 0
 status: utkast
-version: 0.2
+version: 0.3
 datum: 2026-12-05
 författare: Claude (utkast)
 granskare: Produktägare
@@ -78,10 +78,10 @@ B, B96, BE, AM, moped klass II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snös
 
 ## 8. Granskning av premiumkontot
 
-**Status:** genomförd 2026-12-05 i produktägarens inloggade webbsession via Claude in Chrome, med personbil B som aktiv behörighet. Granskningen var skrivskyddad: inga prov eller övningar startades, inga inställningar ändrades, inga formulär sparades och ingenting köptes. Inga frågor, texter eller bilder har kopierats, och inga personuppgifter från kontot förs in här. Mobilappen granskades inte.
+**Status:** genomförd 2026-12-05 i produktägarens inloggade webbsession via Claude in Chrome, med personbil B som aktiv behörighet. Första genomgången var skrivskyddad. Därefter tillät produktägaren att prov och spel startades, och vi gjorde ett blandat övningsprov med 10 frågor och en runda i vägmärkesspelet. Inget slutprov startades, ingen teoriduell mot andra elever, inga inställningar ändrades, inga formulär sparades och ingenting köptes. Inga frågor, texter eller bilder har kopierats, och inga personuppgifter från kontot förs in här. Mobilappen granskades inte.
 
 **Regler för granskningen:**
-- Granskningen är skrivskyddad. Vi öppnar och läser sidor, men startar inga prov, ändrar inga inställningar, skickar inga meddelanden och köper ingenting.
+- Granskningen är skrivskyddad om produktägaren inte säger annat. Vi ändrar inga inställningar, skickar inga meddelanden, utmanar inga andra användare och köper ingenting.
 - Vi beskriver funktioner och upplevelse med egna ord. Inga frågor, texter eller bilder kopieras till vårt material.
 - Skärmdumpar sparas bara i `.research/teoricentralen/`, som git ignorerar.
 
@@ -102,11 +102,12 @@ B, B96, BE, AM, moped klass II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snös
 
 ### 8.1 Lärdomar för Kortklar
 
-1. **Grundnivå som skolor förväntar sig:** bok med uppläsning, kapitelfrågor, provbyggare med slutprov, statistik per provområde, vägmärkesbibliotek, ordlista, checklista, bokning och lärarkommentarer. Skolfunktionerna behövs först när vi säljer till skolor, men elevfunktionerna behövs från start.
-2. **Där vi kan bli tydligt bättre:** AI som förklarar varför ett svar är fel och väljer nästa fråga, språkbyte per fråga med arabiska och somaliska, en prognos för provdagen, repetition som anpassar sig i stället för statiska listor, och offline.
+1. **Grundnivå som skolor förväntar sig:** bok med uppläsning, kapitelfrågor, provbyggare med slutprov och valbar förlängd provtid, statistik per provområde, vägmärkesbibliotek, ordlista, checklista, bokning och lärarkommentarer. Skolfunktionerna behövs först när vi säljer till skolor, men elevfunktionerna behövs från start.
+2. **Där vi kan bli tydligt bättre:** förklaringar som utgår från just det fel eleven gjorde och hänvisar till källan, AI som svarar på följdfrågor och väljer nästa fråga, språkbyte per fråga med arabiska och somaliska, en prognos för provdagen, repetition som anpassar sig i stället för statiska listor, och offline.
 3. **Affär:** vitmärkning per skola är en del av erbjudandet till skolorna. Vår skolmodell bör kunna visa skolans varumärke.
-4. **Integritet:** vi samlar bara in det som behövs. Det blir ett argument mot en konkurrent som samlar personnummer och adress i profilen.
+4. **Personuppgifter:** i skolmodellen skriver skolan in eleven med personnummer och adress, eftersom skolan behöver dem i sin administration. Vår skolmodell behöver samma uppgifter. För privatister samlar vi bara in det som behövs.
 5. **Mått:** begreppet inkonsekventa svar är ett bra mått på osäker kunskap. Vi utformar ett eget mått på behärskning per fråga och provområde.
+6. **Två lägen för återkoppling:** provläge utan återkoppling som på det riktiga provet, och ett träningsläge med förklaring direkt efter varje svar. Spel ska visa rätt svar efter ett misstag.
 
 ## 9. Källor
 
