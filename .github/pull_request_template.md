@@ -1,0 +1,26 @@
+## What and why
+
+<!-- What changes, and which need it serves. -->
+
+## Traceability
+
+Refs: <!-- SYS, SWR, TC, WP or D ids -->
+
+Requirements baselined by approving this pull request: <!-- ids, or "none" -->
+
+## Definition of Done
+
+- [ ] The branch name and all commits follow the git process
+- [ ] Requirements and test cases are updated, and `npm run trace` passes
+- [ ] Tests are added or updated and pass
+- [ ] UI changes meet WCAG 2.2 AA, work right-to-left and have texts in all launch languages
+- [ ] Docs, ADRs and demo steps are updated
+- [ ] No secrets, personal data or competitor material
+
+## Demo
+
+<!-- How the PO can see the change. -->
+
+## Warnings from checks
+
+<!-- Trace or review warnings that remain, with a reason. -->

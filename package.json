@@ -1,0 +1,17 @@
+{
+  "name": "kortklar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kortklar (working name): theory training for driving licences in the Nordics",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "git config core.hooksPath .githooks",
+    "trace": "node tools/trace/trace.mjs",
+    "trace:matrix": "node tools/trace/trace.mjs --matrix build/trace-matrix.md",
+    "check:branch": "node tools/git/check-branch.mjs",
+    "check:commits": "node tools/git/commitlint.mjs --range"
+  }
+}

@@ -1,0 +1,16 @@
+# Råmaterial från konkurrenter, t.ex. skärmdumpar. Får aldrig committas:
+# innehållet är upphovsrättsskyddat. Våra egna analyser ligger i docs/.
+.research/
+
+# OS och editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Genererat och beroenden
+build/
+node_modules/
+
+# Hemligheter
+.env
+.env.*
