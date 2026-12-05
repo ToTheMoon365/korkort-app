@@ -4,7 +4,7 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -139,7 +139,7 @@ rationale: An installation file avoids the store fees during the pilot (D-038). 
 
 ### SYS-162 Free plans only
 
-In the pilot, every external service shall run on a free plan or in test mode, except the AI calls approved in D-042.
+In the pilot, every external service shall run on a free plan or in test mode, except the AI calls approved in D-042 and the managed database approved in D-104.
 
 ```req
 id: SYS-162
@@ -149,9 +149,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-052
-sources: D-039, D-042
+sources: D-039, D-042, D-104
 verification: inspection
-rationale: The pilot starts free (D-039). The live AI coach is the only approved cost, within its cap (D-042).
+rationale: The pilot starts free (D-039). The live AI coach, within its cap (D-042), and the managed database (D-104) are the only approved costs.
 ```
 
 ### SYS-168 Pilot on iPhone
@@ -177,3 +177,4 @@ rationale: Best effort (D-103). The work stops if a short, timeboxed check shows
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-155 to SYS-162, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-103: SYS-161 limited to Android and SYS-168 added for iPhone as best effort. |
+| 1.2 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database that the PO approved. |

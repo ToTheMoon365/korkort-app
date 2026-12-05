@@ -3,16 +3,16 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.0
-date: 2026-12-05
+version: 1.1
+date: 2026-12-06
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, ADR-001, ADR-002
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, ADR-001, ADR-002, ADR-003
 ---
 
 # Tools Landscape
 
-This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
+This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md), [ADR-003](adr/ADR-003-backend-and-hosting.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
 
 ## 1. How to read it
 
@@ -23,7 +23,7 @@ This register lists the languages, libraries, services and tools the system uses
 | Assess | Worth watching. Not used until a pull request moves it to Trial or Adopt. |
 | Hold | Not used for new work, for the reason given. |
 
-Sections 6 and 8 are proposals. Their rings take effect when ADR-003 is accepted.
+ADR-003 decides sections 6 and 8, including the hosting.
 
 In the learner app tables, the column **Expo Go** says whether a library runs in Expo Go. **built in** means Expo Go includes it. **JS** means it is plain JavaScript and runs anywhere. **no** means it needs our own build.
 
@@ -98,6 +98,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | @gorhom/bottom-sheet | Assess | JS | Custom sheets | Only if native form sheets cannot meet a design. |
 | Rive | Assess | no | Interactive animation, such as a mascot that reacts | Made for interactive character animation, but needs our own build. An option for the launch. |
 | Moti, react-native-animatable, React Native's Animated API | Hold | – | Other animation APIs | One animation system. Reanimated 4 covers them. |
+| Motion (motion.dev) | Hold | no | Web animation library | It animates HTML, SVG and WebGL, not React Native views. Reanimated 4 covers the same needs in the app. Motion is assessed for the web pages in section 8. |
 
 #### Motion rules
 
@@ -153,9 +154,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Ed25519 with `node:crypto` | Adopt | Signing content releases | The private key never enters the repository. |
 | Payload CMS, Strapi, Directus | Assess | Web content tool for the launch | Decided in ADR-008. Directus has a source-available licence that needs a check. |
 
-## 6. Backend (API), proposed
+## 6. Backend (API) and hosting
 
-ADR-003 confirms this section and also chooses the EU host and region.
+Decided in ADR-003. All personal data is processed on Scaleway in the Paris region.
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
@@ -166,8 +167,15 @@ ADR-003 confirms this section and also chooses the EU host and region.
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
 | Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Exit: it passes a security review against ASVS level 2 (SYS-151). |
 | pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
+| Scaleway Serverless Containers | Adopt | API and web pages | Scales to zero in the pilot, within the free allowance. At least two instances from the launch. |
+| Scaleway Managed Database for PostgreSQL | Adopt | Database | From the pilot (D-104), with a standby node from the launch. |
+| Scaleway Transactional Email | Adopt | Sign-in codes and invitations | Needs our own sending domain. |
+| Scaleway Container Registry | Adopt | Private container images | – |
+| Scaleway Object Storage | Adopt | Signed content releases from the launch | – |
+| Scaleway Cockpit | Adopt | Backend logs and metrics | – |
 | NestJS | Assess | Alternative framework | A familiar structure, but heavier. Compared in ADR-003. |
 | tRPC, oRPC | Hold | TypeScript-only APIs | An OpenAPI contract also serves the schools' systems later. |
+| AWS, Google Cloud, Azure, Supabase, Neon, Aiven's free plan | Hold | Hosting | See the alternatives in ADR-003. |
 
 ## 7. AI services (AI)
 
@@ -178,14 +186,15 @@ ADR-005 chooses the provider, model, SDK and evaluation tools, together with the
 - Replies stream to the app through `expo/fetch`, which supports streamed responses.
 - The evaluation sets for answer quality and safety live in the repository and run in CI whenever a prompt or the model changes.
 
-## 8. Web pages (WEB) and admin (ADM), proposed
+## 8. Web pages (WEB) and admin (ADM)
 
-ADR-003 confirms this section together with the hosting.
+Decided in ADR-003. In the pilot, the API container serves the static pages.
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | Astro | Adopt | Public pages: checkout, privacy notice and terms | Static pages with almost no JavaScript, which any EU host can serve. |
 | Tailwind CSS 4 | Adopt | Styling of the web pages and the admin | – |
+| Motion | Assess | Animation on the web pages and in the admin | Free and open source. Motion+ is a paid add-on and is not needed. |
 | Vite, React, TanStack Router and shadcn/ui | Assess | Admin web app at the launch | In the pilot, admin functions are scripts (ADR-001). |
 
 ## 9. Testing
@@ -249,7 +258,9 @@ ADR-003 confirms this section together with the hosting.
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | Own pseudonymous events | Adopt | Product metrics | Built from the answer events (ADR-001, principle 8). No third-party analytics. |
-| Sentry, EU data region | Trial | Crash and error reports from the app and the backend | Measures crash-free sessions (SYS-132). No personal data and no session replay. Native crashes are captured in our own Android build. Exit: ADR-003 confirms that it meets SYS-139. Otherwise GlitchTip, self-hosted in the EU, takes its place. |
+| Own crash and error reports | Adopt | Crash-free sessions (SYS-132) and JavaScript errors in the pilot | Pseudonymous events through the API, so no extra processor (ADR-003). Stack traces are made readable with the source maps of each build. |
+| Sentry (EU data region), GlitchTip | Assess | Dedicated crash reporting from the launch | Reconsidered before the launch (ADR-003). Sentry only if its agreement meets SYS-139. GlitchTip can run on Scaleway. |
+| Scaleway Cockpit | Adopt | Backend logs and metrics | Platform logs and metrics, with alerts from the launch. |
 | OpenTelemetry | Assess | Traces and metrics across services | When there is more than one service. |
 | Firebase Analytics and Crashlytics, Google Analytics, Amplitude, Mixpanel, Meta SDK, advertising SDKs | Hold | Third-party analytics, tracking and advertising | SYS-138, SYS-139 and SYS-154. |
 
@@ -266,7 +277,6 @@ ADR-003 confirms this section together with the hosting.
 
 | ADR | Decides | Needed before |
 |---|---|---|
-| ADR-003 | Backend framework, EU hosting and region, email delivery and crash reporting | The first backend work |
 | ADR-004 | eID broker for BankID, Freja eID and the Nordic eIDs | The launch |
 | ADR-005 | AI provider, model, SDK and evaluation tools, with the cost estimate for the PO (D-042) | The first live coach call |
 | ADR-006 | Read-aloud voices, above all Somali | The read-aloud work |
@@ -295,3 +305,4 @@ ADR-003 confirms this section together with the hosting.
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version. Approved by the PO's merge. |
+| 1.1 | 2026-12-06 | ADR-003 decides the backend and web sections and adds hosting on Scaleway. Own crash and error reports in the pilot. Motion added for the web pages and put on Hold for the app. Approved by the PO's merge. |
