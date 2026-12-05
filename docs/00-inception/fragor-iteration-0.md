@@ -3,8 +3,8 @@ id: INC-002
 titel: Frågor och antaganden inför systemkraven
 typ: underlag
 iteration: 0
-status: besvarad, uppföljning Q-036 till Q-039 och Q-022 väntar
-version: 0.3
+status: besvarad
+version: 0.4
 datum: 2026-12-05
 författare: Claude (utkast)
 granskare: Produktägare
@@ -12,7 +12,7 @@ granskare: Produktägare
 
 # Frågor och antaganden inför systemkraven
 
-Svaren från 2026-12-05 är införda och beslutsloggen finns i [decision-log.md](../decisions/decision-log.md). Svara i chatten med frågans nummer. Skriv "ok" om du godtar förslaget, annars ditt eget svar. Svaren förs in under **Svar** och blir spårbara beslut med ID D-xxx som systemkraven hänvisar till.
+Alla svar från 2026-12-05 är införda, även uppföljningen i avsnitt H, och beslutsloggen finns i [decision-log.md](../decisions/decision-log.md). Svara i chatten med frågans nummer. Skriv "ok" om du godtar förslaget, annars ditt eget svar. Svaren förs in under **Svar** och blir spårbara beslut med ID D-xxx som systemkraven hänvisar till.
 
 Frågorna Q-005, Q-006, Q-010, Q-012, Q-016, Q-019 och Q-035 styr systemkraven mest.
 
@@ -162,7 +162,7 @@ Frågorna Q-005, Q-006, Q-010, Q-012, Q-016, Q-019 och Q-035 styr systemkraven m
 - **Fråga:** Behövs en webbversion för elever?
 - **Varför:** Flera konkurrenter har webb och synk mellan enheter.
 - **Förslag:** Inte i första releasen. Redaktörs- och adminverktyg blir webb oavsett.
-- **Svar (2026-12-05):** Ja. Kommentar: oklart om svaret betyder webbversion i första releasen eller att förslaget godtas. Förtydligande begärt. Beslut: D-022.
+- **Svar (2026-12-05):** Ja. Förtydligat samma dag: vi kan vänta. Ingen webbversion för elever i första releasen. Beslut: D-022.
 
 ### Q-023 Offline
 - **Fråga:** Ska appen fungera utan uppkoppling?
@@ -246,25 +246,25 @@ Frågorna Q-005, Q-006, Q-010, Q-012, Q-016, Q-019 och Q-035 styr systemkraven m
 - **Fråga:** Ska piloten bara innehålla personbil B, eller alla fem kategorierna?
 - **Varför:** Varje kategori kräver eget innehåll och en egen provsimulering. Fler kategorier förlänger tiden till pilot.
 - **Förslag:** Bara B i piloten. Därefter moped AM och MC A, sist lastbil C och buss D.
-- **Svar:** –
+- **Svar (2026-12-05):** Ok, bara personbil B i piloten. Därefter moped AM och MC A, sist lastbil C och buss D. Beslut: D-036.
 
 ### Q-037 Innehåll utan trafiklärare
 - **Fråga:** Godkänner du att AI skriver egna frågor utifrån offentliga källor, att en andra AI-agent verifierar varje fråga mot källan och att du som produktägare godkänner stickprov före publicering?
 - **Varför:** Teoricentralens frågor och texter är upphovsrättsskyddade, och en frågebank skyddas dessutom som sammanställning enligt 49 § upphovsrättslagen. Kontot kan användas för att analysera funktioner, men inte innehållet. Lagar, förordningar och myndighetsföreskrifter, där kursplanerna och vägmärkena ingår, har inget upphovsrättsskydd enligt 9 § upphovsrättslagen.
 - **Förslag:** Varje fråga hänvisar till den paragraf den bygger på. Det gör innehållet spårbart och förklaringarna trovärdiga. En trafiklärare granskar när intäkterna tillåter.
-- **Svar:** –
+- **Svar (2026-12-05):** Godkänt, i alla fall under pilotfasen så att vi får en känsla för appen. Upplägget prövas igen före publik lansering. Beslut: D-037.
 
 ### Q-038 Pilotens form och bolaget
 - **Fråga:** Ska piloten vara sluten med inbjudna testare via TestFlight och Google Plays interna test, eller publik i butikerna? När startar vi bolaget?
 - **Varför:** BankID i produktion, betalning med Swish och kort och ett App Store-konto som organisation kräver ett bolag. I en sluten pilot kan testarna logga in med e-post eller test-BankID.
 - **Förslag:** Sluten pilot med 20 till 50 elever i fyra till sex veckor. Bolaget startas före den publika lanseringen.
-- **Svar:** –
+- **Svar (2026-12-05):** Jag vet inte. Beslutet delegeras därför till Claude utifrån svaret på Q-039: sluten pilot med inbjudna testare, distribuerad gratis via Expo Go på iPhone och installationsfil på Android. Inget bolag behövs under piloten. Bolaget blir en beslutspunkt före publik lansering. Beslut: D-038.
 
 ### Q-039 Driftbudget i piloten
 - **Fråga:** Hur mycket får driften kosta per månad under piloten?
 - **Varför:** AI-anrop, BankID-inloggningar, molndrift och utvecklarkonton kostar löpande. Budgeten styr modellval och arkitektur för AI-funktionerna.
 - **Förslag:** Ett tak per månad som AI-funktionerna designas för att hålla sig under.
-- **Svar:** –
+- **Svar (2026-12-05):** Allt ska börja gratis. Med pilot menas en demo och en testversion. Beslut: D-039.
 
 ## Antaganden
 

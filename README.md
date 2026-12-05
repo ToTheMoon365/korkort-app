@@ -4,7 +4,7 @@ Teoriträning för körkort och andra licenser med teoriprov. iOS och Android f�
 
 ## Status
 
-Iteration 0 (inception). Produktägarens svar är införda som beslut i [beslutsloggen](docs/decisions/decision-log.md). Processgrunden finns som utkast. Inga krav är baslinjerade ännu, och nästa steg är intressentkraven (StRS) när de sista frågorna i [fragor-iteration-0.md](docs/00-inception/fragor-iteration-0.md) är besvarade.
+Iteration 0 (inception). Produktägarens svar är införda som beslut i [beslutsloggen](docs/decisions/decision-log.md). Processgrunden finns som utkast. Alla frågor i [fragor-iteration-0.md](docs/00-inception/fragor-iteration-0.md) är besvarade. Inga krav är baslinjerade ännu, och nästa steg är intressentkraven (StRS).
 
 ## Kom igång
 

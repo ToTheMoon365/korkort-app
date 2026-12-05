@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.1
+version: 0.2
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,9 +26,9 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-007 | Launch languages are Swedish, English, Arabic and Somali. Read-aloud and per-question language switching exist from the start. Arabic requires right-to-left layout. | Q-007 | Decided | 2026-12-05 |
 | D-008 | The main competitive advantages are AI, content quality and language breadth. | Q-008 | Decided | 2026-12-05 |
 | D-009 | The key learner pain is static, repetitive questions. Practice shall be varied and adaptive. | Q-009 | Decided | 2026-12-05 |
-| D-010 | The categories in demand are car B, moped AM, motorcycle A, bus D and truck C. The platform supports any theory test as a package. Pilot scope is open in Q-036. | Q-010 | Decided | 2026-12-05 |
+| D-010 | The categories in demand are car B, moped AM, motorcycle A, bus D and truck C. The platform supports any theory test as a package. Pilot scope is set in D-036. | Q-010 | Decided | 2026-12-05 |
 | D-011 | A package contains questions with explanations, theory sections, road signs, images, read-aloud and an exam simulation that matches the authority's test. Video comes later. | Q-011 | Decided | 2026-12-05 |
-| D-012 | There is no budget for driving-instructor review during the pilot, and free material is used. Competitor content, including Teoricentralen's, is never used. The content strategy is open in Q-037. | Q-012 | Pending | 2026-12-05 |
+| D-012 | There is no budget for driving-instructor review during the pilot, and free material is used. Competitor content, including Teoricentralen's, is never used. The content strategy is set in D-037. | Q-012 | Decided | 2026-12-05 |
 | D-013 | A web-based content tool exists in addition to the app. | Q-013 | Decided | 2026-12-05 |
 | D-014 | AI is business-critical. The AI capabilities are the core of the product and need high availability and quality. | Q-014 | Decided | 2026-12-05 |
 | D-015 | A pass guarantee is offered, with eligibility based on logged learner engagement. | Q-015 | Decided | 2026-12-05 |
@@ -38,7 +38,7 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-019 | Paid access is bound to a verified person through BankID, via an eID broker that also covers the other Nordic eIDs, to prevent account sharing. | Q-019 | Decided | 2026-12-05 |
 | D-020 | One account works on all devices. Gift codes and school codes come later. | Q-020 | Decided | 2026-12-05 |
 | D-021 | Learners from age 15 have their own accounts and can link a guardian or supervisor. | Q-021 | Decided | 2026-12-05 |
-| D-022 | Student web version: the answer is ambiguous and needs clarification. | Q-022 | Pending | 2026-12-05 |
+| D-022 | There is no student web version in release 1. The content tool and the admin tools are web-based regardless. | Q-022 | Decided | 2026-12-05 |
 | D-023 | Purchased packages work fully offline and sync when online. | Q-023 | Decided | 2026-12-05 |
 | D-024 | Accessibility target is WCAG 2.2 level AA. | Q-024 | Decided | 2026-12-05 |
 | D-025 | Capacity target is 50,000 monthly active users in year one, with headroom to grow tenfold. | Q-025 | Decided | 2026-12-05 |
@@ -52,3 +52,7 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-033 | Protected main, short-lived feature branches, pull requests, Conventional Commits with requirement references and semantic versioning. Release branches `release/RBnnn` are always buildable and demoable with one command. | Q-033 | Decided | 2026-12-05 |
 | D-034 | Process skills guide and warn locally, and CI blocks violations. Commit messages are also checked by a local hook, because they are expensive to fix after a push. | Q-034 | Delegated | 2026-12-05 |
 | D-035 | Long term, the product is sold through driving schools together with a business system. Short term, it is sold directly to learners, with school licences, activation codes and a basic teacher view designed in from the start. | Q-035 | Decided | 2026-12-05 |
+| D-036 | The pilot contains car B only. Moped AM and motorcycle A follow, then truck C and bus D. | Q-036 | Decided | 2026-12-05 |
+| D-037 | For the pilot, AI agents write original questions from public sources such as statutes, regulations and official syllabi. Every question cites the provision it is based on. A second AI agent verifies each question against its source, and the PO approves samples before publication. The approach is reviewed before public launch, and a driving instructor reviews content when revenue allows. | Q-037 | Decided | 2026-12-05 |
+| D-038 | The pilot is closed and limited to invited testers. It is distributed at no cost: through Expo Go on iOS and an installable package on Android, without store developer accounts. No company is needed during the pilot. Forming the company is a PO decision gate before public launch, because real payments, production BankID and store publishing require it. Recommended size: 20 to 50 testers for four to six weeks. | Q-038 | Delegated | 2026-12-05 |
+| D-039 | The pilot, meaning a demo and a test version, runs at zero cost. It uses free service tiers, the BankID test environment and payment providers in test mode. AI content is generated by the development agents, so it has no running cost. Any recurring or one-off cost, such as store developer accounts or live AI calls from the app, requires PO approval first. | Q-039 | Decided | 2026-12-05 |
