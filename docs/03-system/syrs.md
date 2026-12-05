@@ -1,0 +1,110 @@
+---
+id: SYRS-001
+title: System Requirements Specification
+type: specification
+status: approved
+version: 1.0
+date: 2026-12-05
+owner: Claude (senior systems engineer)
+approver: Product Owner
+sources: STRS-001 v1.1, D-001 to D-042, D-102
+---
+
+# System Requirements Specification
+
+## 1. Purpose and scope
+
+This specification states the system requirements (SYS) for Kortklar (working name), following ISO/IEC/IEEE 29148. Every system requirement traces to one or more stakeholder requirements in the [StRS](../02-stakeholder/strs.md). The software requirements (SWR) per subsystem trace to these system requirements.
+
+System requirements say what the system shall do and how well, not how it is built. Technology appears only as a constraint with a decision as its source. The architecture decision records (ADRs) choose the solution and allocate each requirement to subsystems.
+
+## 2. Document map
+
+The requirements are split by area. Each file has its own change log.
+
+| File | Area | IDs |
+|---|---|---|
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, AI coach, study content, learner reports | SYS-001 to SYS-052 |
+| [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, pass guarantee | SYS-070 to SYS-101 |
+| [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
+| [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
+| [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security | SYS-129 to SYS-154 |
+| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162 |
+
+## 3. System context
+
+The diagram shows the logical parts of the system and its external actors. The parts are not the final subsystems; the architecture decides those.
+
+```mermaid
+flowchart LR
+  L[Learner] --> APP[Learner apps for iOS and Android]
+  G[Guardian or supervisor] --> APP
+  APP <--> BE[Kortklar backend]
+  E[Content editor and approver] --> CT[Content tool]
+  CT --> BE
+  O[Business owner] --> AD[Admin functions]
+  SC[Driving school, later] --> AD
+  AD --> BE
+  BE <--> EID[eID broker: BankID and Nordic eIDs]
+  BE <--> PAY[Payment providers: Swish and card]
+  APP <--> STORE[App Store and Google Play]
+  BE <--> AI[AI model provider in the EU]
+  BE --> MSG[Email and push notification services]
+```
+
+| External system | Used for | Phase |
+|---|---|---|
+| eID broker | Identity verification with BankID, later the Nordic eIDs (D-019) | From the public launch (D-102) |
+| Payment providers | Swish and card payments outside the stores (D-018) | Test mode in the pilot |
+| App Store and Google Play | Distribution and in-app purchase (D-018) | From the public launch |
+| AI model provider | The AI coach and content generation (D-014) | Pilot, within the cost cap (D-042) |
+| Email and push services | Sign-in codes, receipts, reminders | Pilot |
+
+## 4. System modes
+
+| Mode | Description |
+|---|---|
+| Pilot | Closed to invited testers. Car B for Sweden only. Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
+| Production | Public. Sign-in with BankID, real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
+
+Learners never have a password in either mode, so there is no "forgot password" flow. A learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
+
+A requirement applies in both modes unless it says otherwise. The `phase` attribute says when a requirement is first needed (StRS section 1).
+
+## 5. Definitions
+
+| Term | Definition |
+|---|---|
+| Package | A product that the learner buys access to: one licence category in one country, for example car B in Sweden. |
+| Test area | A part of the syllabus that the authority's test is divided into. Each question belongs to exactly one test area. |
+| Knowledge point | The single fact or rule that a question tests. Several questions can test the same knowledge point. |
+| Content item | A question, a road sign, a theory section or a cited provision, with all its language versions. |
+| Content release | A set of approved content changes that reaches learners together. |
+| Practice mode | Study where the learner gets feedback after each answer. |
+| Exam simulation | Study that follows the authority's test format, with feedback only after submission. |
+| Mastery estimate | The system's estimate of how well the learner knows a question, from the learner's answer history. |
+| Coach | The AI function that answers the learner's follow-up questions. |
+| Business owner | The PO in the role of owner of the business. |
+| Approver | A person with the right to approve content releases. In the pilot, the PO (D-037). |
+| Reference devices | iPhone SE (2nd generation) on iOS 16 and Samsung Galaxy A14 with 4 GB RAM on its original Android version. Performance requirements are measured on these. |
+| p95 | The 95th percentile of the measured values. |
+
+## 6. Verification methods
+
+| Method | Used when |
+|---|---|
+| test | The requirement is verified by executing the system, automated where possible. Test cases are written in `docs/05-test/`. |
+| inspection | The requirement is verified by reviewing a design, configuration, content record or document. |
+| analysis | The requirement is verified by calculation or by evaluating monitoring data over a period. |
+| demonstration | The requirement is verified by showing the function to the PO without measuring it. |
+
+## 7. Summary
+
+162 system requirements: 101 for the pilot, 50 for the public launch and 11 for later. 123 are must, 35 should and 4 could. Every stakeholder requirement STK-001 to STK-057 has at least one system requirement.
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-05 | First version with SYS-001 to SYS-162, approved by the PO's merge. |

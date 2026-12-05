@@ -3,8 +3,8 @@ id: INC-002
 title: Questions and Assumptions for the System Requirements
 type: input
 iteration: 0
-status: answered
-version: 0.7
+status: open (section J)
+version: 0.8
 date: 2026-12-05
 author: Claude (draft)
 reviewer: Product Owner
@@ -296,6 +296,14 @@ These questions complete the business goals in [strs.md](../02-stakeholder/strs.
 - **Proposal:** Yes, with a hard monthly spending cap that the backend enforces, at most SEK 500 per month. I present a cost estimate based on the provider's current prices before you approve. If the answer is no, the coach comes at the public launch.
 - **Answer (2026-12-05):** Ok. The cap is approved in principle, and the PO gives the final go after the cost estimate. Decision: D-042.
 
+## J. Questions from the system requirements
+
+### Q-043 Learners without BankID
+- **Question:** How shall learners without BankID buy access and sign in after the public launch?
+- **Why:** D-019 binds paid access to BankID. That also means learners have no password to forget: on a new phone they sign in with BankID and get everything back (SYS-073, SYS-074). But BankID requires a Swedish personal identity number, and not every learner under 18 has BankID. Without an alternative, these learners cannot buy. The question does not affect the pilot, which has no BankID (D-102).
+- **Proposal:** A guardian with BankID can buy for a learner under 18 who lacks BankID. The learner signs in with a one-time code sent to their own email address, and the account is limited to one signed-in device at a time to make sharing harder. Adults without BankID can use another Swedish eID that the eID broker covers, such as Freja eID.
+- **Answer:** Open. Needed before the public launch.
+
 ## Assumptions
 
 The assumptions apply until the Product Owner says otherwise. They become requirements or decisions when confirmed.
@@ -337,3 +345,4 @@ Business goals (BG)
 | 0.5 | 2026-12-05 | Translated to English (D-100). |
 | 0.6 | 2026-12-05 | Section I with Q-040 to Q-042 added from the stakeholder requirements. |
 | 0.7 | 2026-12-05 | Answers to Q-040 to Q-042 recorded. |
+| 0.8 | 2026-12-05 | Section J with Q-043 added from the system requirements. |
