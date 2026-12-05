@@ -3,8 +3,8 @@ id: INC-002
 title: Questions and Assumptions for the System Requirements
 type: input
 iteration: 0
-status: answered
-version: 0.5
+status: open (section I)
+version: 0.6
 date: 2026-12-05
 author: Claude (draft)
 reviewer: Product Owner
@@ -268,6 +268,34 @@ Questions Q-005, Q-006, Q-010, Q-012, Q-016, Q-019 and Q-035 drive the system re
 - **Proposal:** A monthly cap that the AI features are designed to stay under.
 - **Answer (2026-12-05):** Everything shall start free. By pilot I mean a demo and a test version. Decision: D-039.
 
+## I. Questions from the stakeholder requirements
+
+These questions complete the business goals in [strs.md](../02-stakeholder/strs.md). The proposals are starting points. The PO can accept, adjust or replace each value.
+
+### Q-040 Pilot exit criteria
+- **Question:** When is the pilot good enough for you to decide on company formation and public launch?
+- **Why:** BG-001 needs measurable exit criteria. Without them, the pilot has no clear end and the launch decision rests on gut feeling.
+- **Proposal:** The pilot is successful when all five criteria are met: at least 20 invited testers use the app for at least four weeks; at least 50% of them still use it every week in week four; at least 60% answer in a survey that they would pay for it; testers rate it at least 4 out of 5 on average; and every reported content error is resolved within 7 days.
+- **Answer:** Open.
+
+### Q-041 Targets for the business goals
+- **Question:** Which targets shall the business goals BG-002 to BG-007 have?
+- **Why:** You chose what to measure in D-002, but not the target values. The targets decide how we prioritise and when a goal is met.
+- **Proposal:** Counted from the Swedish public launch:
+  - BG-002: 3,000 paying learners in the first 12 months.
+  - BG-003: at least 60% first-attempt pass rate among users who report their result, against 40.6% nationally.
+  - BG-004: an average rating of at least 4.6 in both stores (Teoricentralen has 4.7).
+  - BG-005: 30,000 downloads and at least 8% of free users buying within 30 days.
+  - BG-006: Norway launched within 12 months.
+  - BG-007: 5 driving schools with active licences within 24 months.
+- **Answer:** Open.
+
+### Q-042 Live AI coach in the pilot
+- **Question:** Shall the pilot include the live AI coach (STK-007), where learners ask follow-up questions and get answers in real time?
+- **Why:** AI is our key differentiator (D-008, D-014), so the pilot should show it. But every question to the coach is a paid call to an AI service, and D-039 requires your approval for any cost. Explanations written in advance by the development agents cost nothing and are in the pilot anyway.
+- **Proposal:** Yes, with a hard monthly spending cap that the backend enforces, at most SEK 500 per month. I present a cost estimate based on the provider's current prices before you approve. If the answer is no, the coach comes at the public launch.
+- **Answer:** Open.
+
 ## Assumptions
 
 The assumptions apply until the Product Owner says otherwise. They become requirements or decisions when confirmed.
@@ -307,3 +335,4 @@ Business goals (BG)
 | 0.3 | 2026-12-05 | PO answers to Q-001 to Q-035 recorded, follow-up questions Q-036 to Q-039 added. |
 | 0.4 | 2026-12-05 | Answers to Q-022 and Q-036 to Q-039 recorded. |
 | 0.5 | 2026-12-05 | Translated to English (D-100). |
+| 0.6 | 2026-12-05 | Section I with Q-040 to Q-042 added from the stakeholder requirements. |

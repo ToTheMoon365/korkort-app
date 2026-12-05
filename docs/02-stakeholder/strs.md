@@ -1,0 +1,1055 @@
+---
+id: STRS-001
+title: Stakeholder Requirements Specification
+type: specification
+status: review
+version: 0.1
+date: 2026-12-05
+owner: Claude (senior systems engineer)
+approver: Product Owner
+sources: D-001 to D-039, INC-001, INC-002, INC-004
+---
+
+# Stakeholder Requirements Specification
+
+## 1. Purpose and scope
+
+This specification states the business goals (BG) and the stakeholder requirements (STK) for Kortklar (working name), following ISO/IEC/IEEE 29148. It is the parent of the system requirements (SyRS) in `docs/03-system/`.
+
+Kortklar is a theory practice product for driving licences and other licences with theory tests. Learners buy one, several or all packages and log in on iOS and Android. It starts with a closed pilot for car B in Sweden, then a public launch in Sweden, then Norway, Denmark and Finland. In the long term, it adds a business system for driving schools.
+
+The requirements are derived from the PO's decisions in [decision-log.md](../decisions/decision-log.md), the [market analysis](../00-inception/market-analysis.md) and the [Teoricentralen review](../00-inception/competitor-teoricentralen.md).
+
+### Delivery phases
+
+Every stakeholder requirement has a `phase` attribute that says when it is first needed:
+
+| Phase | Meaning |
+|---|---|
+| `pilot` | Needed in the closed pilot for car B in Sweden (D-036 to D-039). |
+| `launch` | Needed for the public launch in Sweden. |
+| `later` | Needed after the public launch, for example for new countries or driving schools. |
+
+A requirement with a later phase can still constrain the design from the start. The rationale says so where it applies.
+
+### Out of scope
+
+- A web version for learners in the first release (D-022).
+- A full business system for driving schools with booking, payment and communication. Selling it is a long-term goal (BG-007), but building it is a separate PO decision after the first release (D-035).
+- Booking of driving lessons and the practical driving test.
+
+## 2. Stakeholders
+
+| Stakeholder | Description | Main interests |
+|---|---|---|
+| Learner | A person studying for a theory test, privately or alongside a driving school. Includes learners who study in a second language. | Pass the official test at the first attempt, study anywhere, understand mistakes, pay a fair price. |
+| Young learner | A learner aged 15 to 17. | As the learner, plus safe handling of a minor's data. |
+| Guardian or supervisor | A parent or an approved supervisor for private practice driving. | See the learner's progress and know when the learner is ready. |
+| Business owner | The PO acting as owner of the business. | Revenue, cost control, product metrics, protection against account sharing and refund abuse. |
+| Content editor | Prepares and publishes learning content. In the pilot, AI agents write and verify content and the PO approves it (D-037). | A traceable and verifiable content flow. |
+| Driving school and instructor | Future customers who buy licences and follow their learners (D-035). | Learners who pass, insight into each learner, little administration. |
+| Authorities | Trafikverket sets the test format. Transportstyrelsen sets the rules and syllabi. Their equivalents in the other Nordic countries. Not users. | Correct and current content. |
+| External services | App stores, payment providers, the eID broker and the AI provider. Not users. | Their terms and interfaces constrain the product. |
+| Regulators | The data protection authority (IMY) and the authorities supervising accessibility and consumer law. Not users. | GDPR, the Accessibility Act and consumer protection. |
+
+## 3. Operational scenarios
+
+**S-1 Private learner preparing for the B test.** Sara, 17, verifies her identity with BankID, buys three months of car B and practises on the bus without a connection. After each answer she sees why her choice was right or wrong and which provision of the rules it comes from. The app gives her more questions from her weak areas. A week before the test, the readiness view shows that she is ready in every area except right of way, so she practises that. After the test she reports that she passed.
+
+**S-2 Learner who studies in a second language.** Abdi takes the official test in Swedish but understands traffic rules better in Somali. He reads each question in Swedish and switches a hard question to Somali without leaving it. He has explanations read aloud and asks the AI coach a follow-up question about one he does not understand.
+
+**S-3 Supervisor.** Sara's father is her supervisor for practice driving. Sara gives him access to her progress, and he can see which areas she still needs to practise before they book the test.
+
+**S-4 Content update.** Transportstyrelsen changes a rule. The content editor updates the affected questions and their sources, the change is verified and approved, and learners get the new content without updating the app.
+
+**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, log in with test BankID and buy packages with test payments. The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
+
+## 4. Business goals
+
+### BG-001 Validated product in a closed pilot
+
+Kortklar shall be validated with invited testers in a closed pilot for car B before the public launch, so that the PO can decide on launch, company formation and costs based on evidence.
+
+```req
+id: BG-001
+title: Validated product in a closed pilot
+status: review
+measure: Pilot exit criteria for tester activity, willingness to pay, tester rating and handling of reported content errors.
+target: To be set by the PO in Q-040.
+sources: D-001, D-003, D-036, D-038, D-039, Q-040
+```
+
+### BG-002 Paying learners
+
+Kortklar shall gain paying learners in Sweden during the first 12 months after the public launch.
+
+```req
+id: BG-002
+title: Paying learners
+status: review
+measure: Number of learners who have bought at least one package in the first 12 months after the public launch.
+target: To be set by the PO in Q-041.
+sources: D-002, D-016, Q-041
+```
+
+### BG-003 Learners pass the official test
+
+Learners who use Kortklar shall pass the official theory test at the first attempt more often than the national average.
+
+```req
+id: BG-003
+title: Learners pass the official test
+status: review
+measure: First-attempt pass rate among users who report their official result, compared with Trafikverket's national pass rate for the same year and category (40.6% for B in 2025).
+target: To be set by the PO in Q-041.
+sources: D-002, D-009, Q-041
+```
+
+### BG-004 Highly rated product
+
+Kortklar shall be among the highest-rated theory apps in the stores of the countries where it is sold.
+
+```req
+id: BG-004
+title: Highly rated product
+status: review
+measure: Average rating in the App Store and Google Play per country.
+target: To be set by the PO in Q-041.
+sources: D-002, Q-041
+```
+
+### BG-005 Reach through the free tier
+
+Kortklar shall attract learners through a free tier and convert them to paying learners.
+
+```req
+id: BG-005
+title: Reach through the free tier
+status: review
+measure: Downloads, monthly active free users, the share of free users who buy within 30 days and the reasons users give for stopping.
+target: To be set by the PO in Q-041.
+sources: D-002, D-017, Q-041
+```
+
+### BG-006 Nordic expansion
+
+Kortklar shall be sold in Norway, Denmark and Finland after Sweden, in that order, with country-specific packages.
+
+```req
+id: BG-006
+title: Nordic expansion
+status: review
+measure: Countries with a launched package and paying learners.
+target: To be set by the PO in Q-041.
+sources: D-006, Q-041
+```
+
+### BG-007 Driving school channel
+
+Kortklar shall win driving schools as customers, so that schools choose Kortklar over Teoricentralen in the long term.
+
+```req
+id: BG-007
+title: Driving school channel
+status: review
+measure: Number of driving schools with active licences and the number of their learners.
+target: To be set by the PO in Q-041.
+sources: D-005, D-035, Q-041
+```
+
+## 5. Stakeholder requirements
+
+### 5.1 Study and practice
+
+### STK-001 Practice questions
+
+The learner shall be able to practise multiple-choice theory questions from a purchased package.
+
+```req
+id: STK-001
+title: Practice questions
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-011
+rationale: Practising questions is the core activity of theory study and the main reason learners buy a package.
+```
+
+### STK-002 Immediate feedback in practice
+
+The learner shall see whether an answer is correct immediately after answering in practice mode.
+
+```req
+id: STK-002
+title: Immediate feedback in practice
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-011
+rationale: Immediate feedback strengthens learning. The exam simulation withholds feedback until the end to mirror the official test, see STK-005.
+```
+
+### STK-003 Explanation for the chosen option
+
+The learner shall get an explanation of why the chosen answer option is right or wrong, specific to that option.
+
+```req
+id: STK-003
+title: Explanation for the chosen option
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-011, D-014, OPP-04
+rationale: One shared explanation for all wrong options does not address the misunderstanding behind a specific choice. The competitor review found this gap.
+```
+
+### STK-004 Legal source for every question
+
+The learner shall be able to see the provision in a statute, ordinance or agency regulation that each question and its explanation are based on.
+
+```req
+id: STK-004
+title: Legal source for every question
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-004
+sources: D-037, OPP-01, A-002
+rationale: A cited source makes AI-written content verifiable and explanations credible. No reviewed competitor cites sources.
+```
+
+### STK-005 Exam simulation
+
+The learner shall be able to take an exam simulation that follows the authority's current test format for the package, including the number of questions, the pass mark and the time limit.
+
+```req
+id: STK-005
+title: Exam simulation
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-011, A-004, OPP-03
+rationale: Realistic rehearsal prepares learners for the conditions of the official test.
+```
+
+### STK-006 Adaptive practice
+
+The learner shall get practice questions selected from their own results, so that weak areas are practised more and mastered questions return less often.
+
+```req
+id: STK-006
+title: Adaptive practice
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-009, D-014, OPP-04
+rationale: The PO's main complaint about existing apps is static questions that repeat themselves (D-009).
+```
+
+### STK-007 AI coach
+
+The learner shall be able to ask a follow-up question about a question or an explanation and get an answer based on the cited source.
+
+```req
+id: STK-007
+title: AI coach
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-003, BG-002
+sources: D-008, D-014, OPP-04, Q-042
+rationale: AI is the key differentiator (D-008, D-014). Live AI calls have a running cost, so whether the coach is part of the pilot depends on the PO's answer to Q-042.
+```
+
+### STK-008 Readiness estimate
+
+The learner shall be able to see an estimate of their readiness to pass the official test, overall and per test area.
+
+```req
+id: STK-008
+title: Readiness estimate
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: BG-003
+sources: OPP-03
+rationale: Learners and supervisors want to know when to book the test. Each failed attempt costs SEK 420 to 520.
+```
+
+### STK-009 Progress per test area
+
+The learner shall be able to see their results per test area over time.
+
+```req
+id: STK-009
+title: Progress per test area
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: OPP-03
+rationale: Results per area show the learner where to focus and form the basis of the readiness estimate.
+```
+
+### STK-010 Road signs
+
+The learner shall be able to study the road signs that the package's test covers.
+
+```req
+id: STK-010
+title: Road signs
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-011
+rationale: Road signs are a core part of the test. Swedish road signs are set in regulations and are free to use.
+```
+
+### STK-011 Theory sections
+
+The learner shall be able to read the theory that the package's test covers, organised by test area.
+
+```req
+id: STK-011
+title: Theory sections
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-003
+sources: D-011
+rationale: Learners need theory to understand the questions, and driving schools expect a theory book. In the pilot, explanations and cited sources carry the theory.
+```
+
+### STK-012 Study plan
+
+The learner shall be able to enter a planned test date and get a daily study plan that leads to readiness by that date.
+
+```req
+id: STK-012
+title: Study plan
+type: functional
+status: review
+priority: should
+phase: launch
+parents: BG-003
+sources: OPP-03
+rationale: A plan towards a date keeps learners active. The competitor offers only a fixed study order.
+```
+
+### STK-013 Video content
+
+The learner shall be able to study with video questions and video explanations.
+
+```req
+id: STK-013
+title: Video content
+type: functional
+status: review
+priority: could
+phase: later
+parents: BG-003
+sources: D-011
+rationale: D-011 defers video. Video makes it possible to train hazard perception, which the competitor and British apps offer.
+```
+
+### STK-014 Report a suspected error
+
+The learner shall be able to report a suspected error in a question or an explanation from the question itself.
+
+```req
+id: STK-014
+title: Report a suspected error
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-004, BG-001
+sources: OPP-01
+rationale: Errors in questions are the most common criticism of competitors. Reports feed the content quality loop and a pilot exit criterion.
+```
+
+### STK-015 Report the official test result
+
+The learner shall be able to report the date and the result of their official theory test.
+
+```req
+id: STK-015
+title: Report the official test result
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-001
+sources: D-002, D-015
+rationale: The pass rate of our users is a year-one goal (D-002), and the pass guarantee needs the result (D-015).
+```
+
+### 5.2 Language and accessibility
+
+### STK-016 Launch languages
+
+The learner shall be able to use the interface and all package content in Swedish, English, Arabic and Somali.
+
+```req
+id: STK-016
+title: Launch languages
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-002
+sources: D-007, OPP-02
+rationale: Many learners study in a second language, and the PO chose these launch languages (D-007). Arabic requires right-to-left layout.
+```
+
+### STK-017 Language per question
+
+The learner shall be able to switch the language of the current question and its explanation without leaving the question.
+
+```req
+id: STK-017
+title: Language per question
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-002
+sources: D-007, OPP-02
+rationale: Learners often take the official test in one language but understand a hard question better in another. The competitor switches the whole material in settings, and only for B.
+```
+
+### STK-018 Read-aloud
+
+The learner shall be able to have questions, answer options and explanations read aloud in the selected language.
+
+```req
+id: STK-018
+title: Read-aloud
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-007, D-011
+rationale: Read-aloud helps learners with dyslexia or limited reading skills, and the official test offers Swedish read-aloud.
+```
+
+### STK-019 Accessibility
+
+The learner apps shall conform to WCAG 2.2 level AA.
+
+```req
+id: STK-019
+title: Accessibility
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-004
+sources: D-024
+rationale: The PO chose WCAG 2.2 AA regardless of the Accessibility Act's exemption for microenterprises (D-024). The competitor's image answer options have no text for screen readers.
+```
+
+### STK-020 Offline use
+
+The learner shall be able to use a purchased package without a network connection.
+
+```req
+id: STK-020
+title: Offline use
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-003, BG-004
+sources: D-023
+rationale: Learners often study on buses, trains and in cars (D-023).
+```
+
+### 5.3 Accounts and purchases
+
+### STK-021 Verified identity for paid access
+
+The learner shall verify their identity with BankID, or with the national eID in another Nordic country, before getting access to a paid package.
+
+```req
+id: STK-021
+title: Verified identity for paid access
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-019, D-039
+rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). The pilot uses the BankID test environment (D-039).
+```
+
+### STK-022 One account on all devices
+
+The learner shall be able to use the same account and purchases on all their devices.
+
+```req
+id: STK-022
+title: One account on all devices
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-020
+rationale: Learners switch between phone and tablet, and the PO decided one account across devices (D-020).
+```
+
+### STK-023 Own account from age 15
+
+A learner aged 15 or older shall be able to have their own account.
+
+```req
+id: STK-023
+title: Own account from age 15
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-021
+rationale: Many learners start studying at 15 to 17. In Sweden, a child can consent to information society services from age 13.
+```
+
+### STK-024 Guardian or supervisor link
+
+The learner shall be able to give a guardian or supervisor read access to their progress.
+
+```req
+id: STK-024
+title: Guardian or supervisor link
+type: functional
+status: review
+priority: should
+phase: launch
+parents: BG-003, BG-002
+sources: D-021, OPP-05
+rationale: The mandatory introductory course for supervisors was abolished in August 2026, so supervisors need other insight into the learner's progress.
+```
+
+### STK-025 Free tier
+
+A prospective learner shall be able to try a limited set of questions and one exam simulation free of charge.
+
+```req
+id: STK-025
+title: Free tier
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-005
+sources: D-017
+rationale: A free sample lets learners judge the quality before buying (D-017).
+```
+
+### STK-026 Time-limited packages
+
+The learner shall be able to buy access to one package or to all packages for 3, 6 or 12 months, without automatic renewal.
+
+```req
+id: STK-026
+title: Time-limited packages
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-016, D-039, OPP-10
+rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. The pilot runs payments in test mode (D-039).
+```
+
+### STK-027 Swish and card payment
+
+The learner shall be able to pay with Swish or card outside the app stores.
+
+```req
+id: STK-027
+title: Swish and card payment
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-018, D-039
+rationale: Web checkout is the cheapest channel, and Swish is a common way to pay in Sweden (D-018). The pilot uses test mode (D-039).
+```
+
+### STK-028 In-app purchase
+
+The learner shall be able to buy a package inside the iOS and Android apps.
+
+```req
+id: STK-028
+title: In-app purchase
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-002
+sources: D-018, D-038
+rationale: The stores require in-app purchase for consumer digital content (D-018). Store developer accounts need a company, so this comes at the public launch (D-038).
+```
+
+### STK-029 Pass guarantee
+
+A learner who meets the published study conditions and fails the official theory test shall be able to get a refund.
+
+```req
+id: STK-029
+title: Pass guarantee
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-002, BG-003
+sources: D-015, OPP-10
+rationale: Pass guarantees are standard among the Nordic leaders and lower the risk of buying (D-015).
+```
+
+### STK-030 Guarantee check
+
+The business owner shall be able to check a guarantee claim against the learner's logged study activity.
+
+```req
+id: STK-030
+title: Guarantee check
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-002
+sources: D-015
+rationale: Without logged engagement, learners who did not study could claim refunds (D-015).
+```
+
+### STK-031 Gift codes
+
+A buyer shall be able to give a package to another person through a gift code.
+
+```req
+id: STK-031
+title: Gift codes
+type: functional
+status: review
+priority: could
+phase: later
+parents: BG-002
+sources: D-020
+rationale: Parents and relatives often pay for a licence. D-020 defers gift codes.
+```
+
+### STK-054 Consumer law in purchases
+
+The purchase flow shall comply with Swedish consumer law for digital content, including the rules on the right of withdrawal.
+
+```req
+id: STK-054
+title: Consumer law in purchases
+type: constraint
+status: review
+priority: must
+phase: launch
+parents: BG-002
+rationale: The Distance Contracts Act (2005:59) gives consumers a 14-day right of withdrawal. For digital content, the right ends only if the consumer agrees to immediate delivery and confirms that the right is lost. The pilot has no real purchases.
+```
+
+### 5.4 Content
+
+### STK-032 Content verified against its source
+
+No question or explanation shall reach learners before it has been verified against its cited source.
+
+```req
+id: STK-032
+title: Content verified against its source
+type: quality
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-004
+sources: D-014, D-037
+rationale: AI-written content can be wrong. D-037 requires a second AI agent to verify each question against its source.
+```
+
+### STK-033 Approved content releases
+
+A responsible person shall approve each content release before learners can see it.
+
+```req
+id: STK-033
+title: Approved content releases
+type: quality
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-004
+sources: D-037
+rationale: D-037 requires the PO to approve samples before publication. A driving instructor takes over this role when revenue allows.
+```
+
+### STK-034 Original content
+
+All learning content shall be original work or material that is free to use, such as statutes and agency regulations.
+
+```req
+id: STK-034
+title: Original content
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-012, D-037, A-002
+rationale: Competitors' questions are protected by copyright and as a compilation under section 49 of the Swedish Copyright Act. Statutes and agency regulations are free to use under section 9.
+```
+
+### STK-035 Web-based content tool
+
+The content editor shall be able to create, review, version and publish content in a web-based tool.
+
+```req
+id: STK-035
+title: Web-based content tool
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-003, BG-006
+sources: D-013
+rationale: The content flow must be traceable and scale to more packages and countries (D-013). In the pilot, content is kept as files in the repository and reviewed through pull requests.
+```
+
+### STK-036 Content updates without an app release
+
+The content editor shall be able to publish new or changed content to learners without a new app release.
+
+```req
+id: STK-036
+title: Content updates without an app release
+type: functional
+status: review
+priority: must
+phase: launch
+parents: BG-003
+sources: OPP-09, A-004
+rationale: Rules and test formats change, for example through directive (EU) 2025/2205. Learners shall not study outdated rules while waiting for store review.
+```
+
+### 5.5 Business insight
+
+### STK-037 Product metrics
+
+The business owner shall be able to see downloads, active users, free-tier use, conversion to paid and paying users over time.
+
+```req
+id: STK-037
+title: Product metrics
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-001, BG-002, BG-005
+sources: D-002
+rationale: These are the year-one measures the PO asked for (D-002), and the pilot exit criteria build on them.
+```
+
+### STK-038 Reasons for stopping
+
+The business owner shall be able to learn why users stop using the product.
+
+```req
+id: STK-038
+title: Reasons for stopping
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: BG-001, BG-005
+sources: D-002
+rationale: The PO asked to know why people choose not to continue (D-002).
+```
+
+### 5.6 Driving schools
+
+### STK-039 School licences
+
+A driving school shall be able to buy licences for its learners and give them access with activation codes.
+
+```req
+id: STK-039
+title: School licences
+type: functional
+status: review
+priority: should
+phase: later
+parents: BG-007
+sources: D-035, OPP-07
+rationale: The school channel is the long-term goal (D-005, D-035). The account and entitlement model shall allow school licences from the start so that the channel does not need a rebuild.
+```
+
+### STK-040 Teacher view
+
+A driving instructor shall be able to see the progress of the learners in their school.
+
+```req
+id: STK-040
+title: Teacher view
+type: functional
+status: review
+priority: should
+phase: later
+parents: BG-007
+sources: D-035, OPP-07
+rationale: Schools choose a platform that shows them how their learners are doing (D-035).
+```
+
+### 5.7 Platform and quality
+
+### STK-041 iOS and Android
+
+The learner apps shall run on iOS and Android phones.
+
+```req
+id: STK-041
+title: iOS and Android
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: D-026, D-038
+rationale: The product vision targets both platforms. The SyRS sets the supported operating system versions.
+```
+
+### STK-042 Country-specific packages
+
+The business owner shall be able to add packages for another country, with that country's test format and languages, without changing the app code.
+
+```req
+id: STK-042
+title: Country-specific packages
+type: functional
+status: review
+priority: must
+phase: later
+parents: BG-006
+sources: D-006, OPP-06
+rationale: The country order is Sweden, Norway, Denmark and Finland (D-006), and each country has its own test format and languages. The content model shall allow this from the start.
+```
+
+### STK-043 More licence packages
+
+The business owner shall be able to add a package for another licence with a theory test, such as moped, motorcycle, truck, bus or taxi, without changing the app code.
+
+```req
+id: STK-043
+title: More licence packages
+type: functional
+status: review
+priority: must
+phase: later
+parents: BG-002
+sources: D-010, D-036, OPP-08
+rationale: D-010 lists the categories in demand and requires a generic platform. D-036 sets the order after the pilot.
+```
+
+### STK-044 Personal data in the EU/EEA
+
+All personal data shall be stored and processed within the EU/EEA.
+
+```req
+id: STK-044
+title: Personal data in the EU/EEA
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-002, BG-007
+sources: D-027, A-001
+rationale: GDPR and the trust of learners and schools. This includes AI processing of what learners write to the coach (D-027).
+```
+
+### STK-045 Data minimisation
+
+The product shall collect only the personal data that the functions used by the person need.
+
+```req
+id: STK-045
+title: Data minimisation
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-002
+sources: A-001
+rationale: Data minimisation is a GDPR principle. Private learners give only what their functions need. School enrolment data comes with the school model.
+```
+
+### STK-053 Personal data rights
+
+The user shall be able to access, correct and delete their personal data from within the product.
+
+```req
+id: STK-053
+title: Personal data rights
+type: constraint
+status: review
+priority: must
+phase: launch
+parents: BG-002, BG-004
+sources: A-001
+rationale: GDPR gives these rights to every user, and Apple requires that an account created in an app can be deleted in the app. During the pilot, the PO handles requests manually.
+```
+
+### STK-046 Capacity
+
+The product shall serve 50,000 monthly active users and shall be able to grow to 500,000 without a redesign.
+
+```req
+id: STK-046
+title: Capacity
+type: quality
+status: review
+priority: must
+phase: launch
+parents: BG-002, BG-005
+sources: D-025
+rationale: This is the PO's capacity target (D-025). The SyRS sets response times at this load.
+```
+
+### STK-047 Practice without AI
+
+The learner shall be able to practise and take exam simulations when the AI functions are unavailable.
+
+```req
+id: STK-047
+title: Practice without AI
+type: quality
+status: review
+priority: must
+phase: pilot
+parents: BG-003, BG-004
+sources: D-014
+rationale: AI is business-critical (D-014), so an AI outage shall not stop core study.
+```
+
+### STK-048 No advertising
+
+The product shall show no advertising.
+
+```req
+id: STK-048
+title: No advertising
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-004
+sources: D-017, A-003
+rationale: Ads disturb concentration and lower trust. The free tier is ad-free too (D-017).
+```
+
+### 5.8 Pilot constraints
+
+### STK-049 Pilot scope
+
+The pilot shall contain the car B package for Sweden only.
+
+```req
+id: STK-049
+title: Pilot scope
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-001
+sources: D-036
+rationale: One package shortens the time to the pilot (D-036).
+```
+
+### STK-050 Closed pilot
+
+The pilot shall be available only to testers invited by the PO.
+
+```req
+id: STK-050
+title: Closed pilot
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-001
+sources: D-038
+rationale: A closed pilot needs no company, store accounts or production BankID, and lets us fix errors before the public sees them (D-038).
+```
+
+### STK-051 Pilot installation without store accounts
+
+Invited testers shall be able to install the pilot on iOS and Android without the business owner paying for store developer accounts.
+
+```req
+id: STK-051
+title: Pilot installation without store accounts
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-001
+sources: D-038, D-039
+rationale: Expo Go on iOS and an installable package on Android avoid the store fees during the pilot (D-038).
+```
+
+### STK-052 Pilot at zero cost
+
+The pilot shall run without recurring or one-off costs, except costs that the PO has approved in advance.
+
+```req
+id: STK-052
+title: Pilot at zero cost
+type: constraint
+status: review
+priority: must
+phase: pilot
+parents: BG-001
+sources: D-039
+rationale: The PO decided that the pilot starts free (D-039).
+```
+
+## 6. Open questions
+
+The PO's answers to these questions complete the business goals. They are listed in section I of [questions-iteration-0.md](../00-inception/questions-iteration-0.md).
+
+| ID | Question | Affects |
+|---|---|---|
+| Q-040 | Pilot exit criteria | BG-001 |
+| Q-041 | Targets for the business goals | BG-002 to BG-007 |
+| Q-042 | Live AI coach in the pilot | STK-007, STK-052 |
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-05 | First draft with BG-001 to BG-007 and STK-001 to STK-054. |
