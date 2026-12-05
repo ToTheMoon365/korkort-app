@@ -6,7 +6,7 @@
 
 Refs: <!-- SYS, SWR, TC, WP or D ids -->
 
-Requirements baselined by approving this pull request: <!-- ids, or "none" -->
+Requirements baselined when the PO merges this pull request: <!-- ids, or "none" -->
 
 ## Definition of Done
 

@@ -28,6 +28,7 @@ title: Exam simulation
 type: functional
 status: draft
 priority: must
+phase: pilot
 parents: STK-004
 sources: D-011
 verification: test
@@ -66,7 +67,7 @@ FAIL items block the pull request. WARN items go into the pull request descripti
 - `draft` and `review` requirements may be edited freely on the branch.
 - `approved` and later requirements change only through a `req/` branch, a change-log entry in the document and PO approval. Never edit an approved statement silently.
 - Deprecate instead of deleting.
-- Only the PO's approval of a pull request moves requirements to `approved`. Say in the pull request description which requirements the approval baselines.
+- Only the PO's merge of a pull request moves requirements to `approved` (D-101). Set them to `approved` in the pull request once the PO has accepted the content, and say in the description which requirements the merge baselines.
 
 ## Test cases
 

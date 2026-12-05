@@ -32,6 +32,7 @@ const REQ_STATUS = ['draft', 'review', 'approved', 'implemented', 'verified', 'd
 const TC_STATUS = ['draft', 'approved', 'passed', 'failed', 'blocked'];
 const PRIORITY = ['must', 'should', 'could', 'wont'];
 const VERIFICATION = ['test', 'inspection', 'analysis', 'demonstration'];
+const PHASE = ['pilot', 'launch', 'later'];
 const APPROVED_OR_LATER = ['approved', 'implemented', 'verified'];
 
 const errors = [];
@@ -122,6 +123,9 @@ for (const r of reqs) {
   if (L.priority && !PRIORITY.includes(a.priority)) err(r.loc, `${r.id}: priority must be one of ${PRIORITY.join(', ')}`);
   if (L.verification && !VERIFICATION.includes(a.verification)) err(r.loc, `${r.id}: verification must be one of ${VERIFICATION.join(', ')}`);
   if (L.shall && r.statement && !/\bshall\b/i.test(r.statement)) warn(r.loc, `${r.id}: the statement should use "shall"`);
+  if (a.phase && !PHASE.includes(a.phase)) err(r.loc, `${r.id}: phase must be one of ${PHASE.join(', ')}`);
+  if (['STK', 'SYS'].includes(r.level) && !a.phase) warn(r.loc, `${r.id}: missing phase`);
+  if (r.level === 'BG' && !a.measure) warn(r.loc, `${r.id}: missing measure`);
   if (r.level !== 'BG' && !a.rationale) warn(r.loc, `${r.id}: missing rationale`);
   for (const s of list(a.sources)) if (!SOURCE_RE.test(s)) warn(r.loc, `${r.id}: unrecognised source ${s}`);
   if (!L.parent) {
@@ -173,10 +177,10 @@ if (opt.matrix) {
   const order = Object.keys(LEVELS);
   const rows = reqs.filter((r) => r.level).sort((x, y) => order.indexOf(x.level) - order.indexOf(y.level) || x.id.localeCompare(y.id));
   let md = `# Traceability matrix\n\nGenerated ${new Date().toISOString()} by tools/trace/trace.mjs. Do not edit.\n\n`;
-  md += '| ID | Title | Status | Parents | Children | Test cases |\n|---|---|---|---|---|---|\n';
+  md += '| ID | Title | Status | Priority | Phase | Parents | Children | Test cases |\n|---|---|---|---|---|---|---|---|\n';
   for (const r of rows) {
     const tcs = (testsOf.get(r.id) ?? []).map((t) => `${t.id} (${t.attrs.status})`).join(', ');
-    md += `| ${r.id} | ${cell(r.attrs.title)} | ${cell(r.attrs.status)} | ${r.parents.join(', ')} | ${(children.get(r.id) ?? []).join(', ')} | ${tcs} |\n`;
+    md += `| ${r.id} | ${cell(r.attrs.title)} | ${cell(r.attrs.status)} | ${cell(r.attrs.priority)} | ${cell(r.attrs.phase)} | ${r.parents.join(', ')} | ${(children.get(r.id) ?? []).join(', ')} | ${tcs} |\n`;
   }
   md += '\n## Test cases\n\n| ID | Title | Status | Verifies |\n|---|---|---|---|\n';
   for (const t of [...tests].sort((x, y) => x.id.localeCompare(y.id))) {

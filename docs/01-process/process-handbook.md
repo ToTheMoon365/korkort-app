@@ -2,8 +2,8 @@
 id: PROC-001
 title: Process Handbook
 type: process
-status: draft, awaiting PO approval
-version: 0.1
+status: approved (v0.1 in PR #1), v0.2 in review
+version: 0.2
 date: 2026-12-05
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -57,6 +57,7 @@ title: Exam simulation
 type: functional
 status: draft
 priority: must
+phase: pilot
 parents: STK-004
 sources: D-011, OPP-03
 verification: test
@@ -75,6 +76,9 @@ rationale: Learners need realistic rehearsal to pass at the first attempt.
 | `sources` | optional | Decisions, questions, assumptions, ADRs, opportunities or risks. |
 | `verification` | SYS, SWR | `test`, `inspection`, `analysis`, `demonstration` |
 | `rationale` | STK, SYS, SWR | Why the requirement exists. |
+| `phase` | STK, SYS | When the requirement is first needed: `pilot`, `launch` or `later`. See the StRS for definitions. |
+| `measure` | BG | What is measured to show that the goal is met. |
+| `target` | BG | The value to reach, or the open question that will set it. |
 
 Test cases use the same pattern with a `test` block:
 
@@ -119,6 +123,8 @@ Every requirement shall be necessary, appropriate, unambiguous, complete, singul
 | A `verified` SYS or SWR has at least one `passed` test case. | Error |
 | An `approved` requirement has children at the level below and, for SYS and SWR, a test case. | Warning |
 | STK, SYS and SWR statements contain "shall" and a rationale. | Warning |
+| `phase`, when present, is `pilot`, `launch` or `later`. | Error |
+| STK and SYS have a `phase`, and BG have a `measure`. | Warning |
 
 `npm run trace:matrix` writes the traceability matrix to `build/trace-matrix.md`. CI attaches it to every run. Commits reference requirements and work packages through the `Refs` trailer described in section 8.
 
@@ -180,7 +186,8 @@ Refs: SWR-APP-012, WP-012
 
 - The title follows the commit format, because pull requests are squash-merged.
 - The description follows `.github/pull_request_template.md`, including requirement IDs and demo steps.
-- CI must pass and the PO must approve before merge.
+- CI must pass before merge.
+- The PO approves a pull request by merging it (D-101). Pull requests are opened from the PO's GitHub account, and GitHub does not let an author approve their own pull request. Branch protection therefore requires the passing CI check but no review approval. Claude never merges.
 
 ### Releases
 
@@ -227,4 +234,5 @@ Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`.
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1 | 2026-12-05 | First draft based on D-028 to D-034. |
+| 0.1 | 2026-12-05 | First draft based on D-028 to D-034. Approved by the PO through the merge of PR #1. |
+| 0.2 | 2026-12-05 | Added the attributes `phase`, `measure` and `target` and their trace rules. The PO approves pull requests by merging them (D-101). |
