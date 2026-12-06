@@ -3,16 +3,16 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.1
+version: 1.2
 date: 2026-12-06
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, ADR-001, ADR-002, ADR-003
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001, ADR-002, ADR-003, ADR-005
 ---
 
 # Tools Landscape
 
-This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md), [ADR-003](adr/ADR-003-backend-and-hosting.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
+This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md), [ADR-003](adr/ADR-003-backend-and-hosting.md), [ADR-005](adr/ADR-005-ai-provider.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
 
 ## 1. How to read it
 
@@ -23,7 +23,7 @@ This register lists the languages, libraries, services and tools the system uses
 | Assess | Worth watching. Not used until a pull request moves it to Trial or Adopt. |
 | Hold | Not used for new work, for the reason given. |
 
-ADR-003 decides sections 6 and 8, including the hosting.
+ADR-003 decides sections 6 and 8, including the hosting. ADR-005 decides section 7.
 
 In the learner app tables, the column **Expo Go** says whether a library runs in Expo Go. **built in** means Expo Go includes it. **JS** means it is plain JavaScript and runs anywhere. **no** means it needs our own build.
 
@@ -175,16 +175,29 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Scaleway Cockpit | Adopt | Backend logs and metrics | – |
 | NestJS | Assess | Alternative framework | A familiar structure, but heavier. Compared in ADR-003. |
 | tRPC, oRPC | Hold | TypeScript-only APIs | An OpenAPI contract also serves the schools' systems later. |
-| AWS, Google Cloud, Azure, Supabase, Neon, Aiven's free plan | Hold | Hosting | See the alternatives in ADR-003. |
+| AWS, Google Cloud, Azure, Supabase, Neon, Aiven's free plan | Hold | Hosting | See the alternatives in ADR-003. AWS is used only for the AI calls, through Bedrock (ADR-005). |
 
 ## 7. AI services (AI)
 
-ADR-005 chooses the provider, model, SDK and evaluation tools, together with the cost estimate that the PO approves before any live call (D-042). These parts are already fixed:
+Decided in ADR-005. AI processing happens only in EU regions (SYS-138).
+
+| Tool | Ring | Use | Notes |
+|---|---|---|---|
+| Claude Haiku 5.5 on Amazon Bedrock, EU inference profile | Adopt | The coach | Chosen by the PO (D-105). Processed in six EU regions, and Bedrock stores no prompts or answers. |
+| `@anthropic-ai/bedrock-sdk` | Adopt | Calls from the AI gateway | Anthropic's TypeScript SDK for Bedrock, on the `bedrock-runtime` endpoint. |
+| Claude's citations feature | Adopt | Answers that cite the provision they rely on (SYS-030) | Cannot be combined with structured output. |
+| Own evaluation runner in `tools/eval/` | Adopt | Quality and safety tests (SYS-031, SYS-034) | Runs the evaluation sets through the gateway's code in CI. |
+| Claude Sonnet 5.5 | Assess | Fallback model | Used if Haiku 5.5 fails the quality tests, after the PO's approval (D-105). |
+| Claude on Vertex AI's EU endpoint | Assess | Second route | The same 10% premium for EU processing (ADR-005). |
+| Mistral AI, Scaleway Generative APIs | Assess | EU-based alternatives | Compared through the same quality tests if needed (ADR-005). |
+| Anthropic's API directly | Hold | – | No EU-only processing (SYS-138). |
+
+These rules apply to all AI work:
 
 - The app never calls an AI provider. All calls go through the gateway (ADR-001, principle 6).
-- The gateway validates the model's structured output with Zod before anything reaches the app.
+- The gateway checks that each citation points to a source it sent, and validates the events it sends to the app with Zod.
 - Replies stream to the app through `expo/fetch`, which supports streamed responses.
-- The evaluation sets for answer quality and safety live in the repository and run in CI whenever a prompt or the model changes.
+- The evaluation sets for answer quality and safety live in the repository and run in CI whenever the instructions or the model change.
 
 ## 8. Web pages (WEB) and admin (ADM)
 
@@ -278,7 +291,6 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | ADR | Decides | Needed before |
 |---|---|---|
 | ADR-004 | eID broker for BankID, Freja eID and the Nordic eIDs | The launch |
-| ADR-005 | AI provider, model, SDK and evaluation tools, with the cost estimate for the PO (D-042) | The first live coach call |
 | ADR-006 | Read-aloud voices, above all Somali | The read-aloud work |
 | ADR-007 | Payment provider for web checkout (SYS-088), including Swedish payment methods | The checkout work |
 | ADR-008 | Web content tool | The launch |
@@ -306,3 +318,4 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 |---|---|---|
 | 1.0 | 2026-12-05 | First version. Approved by the PO's merge. |
 | 1.1 | 2026-12-06 | ADR-003 decides the backend and web sections and adds hosting on Scaleway. Own crash and error reports in the pilot. Motion added for the web pages and put on Hold for the app. Approved by the PO's merge. |
+| 1.2 | 2026-12-06 | ADR-005 decides the AI section: Claude Haiku 5.5 on Amazon Bedrock's EU inference profile, Claude's citations feature instead of structured output, and an own evaluation runner. Approved by the PO's merge. |
