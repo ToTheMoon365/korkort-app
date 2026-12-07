@@ -1,0 +1,101 @@
+---
+id: TCS-001.WEB
+title: Test Cases - Web Pages (WEB)
+type: specification
+part of: TCS-001
+status: approved
+version: 1.0
+date: 2026-12-07
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# Test Cases: Web Pages (WEB)
+
+Test cases for the public web pages. System tests run with Playwright against the test backend and Mollie's test mode. Some web requirements are verified together with the API in [tc-api.md](tc-api.md).
+
+This file has 6 test cases: 5 system, 1 review.
+
+## 1. Web checkout
+
+### TC-WEB-001 Package choice
+
+Open the web checkout. Expected: the packages, the country bundle and the access periods of 3, 6 and 12 months appear with the prices from the API.
+
+```test
+id: TC-WEB-001
+title: Package choice
+verifies: SWR-WEB-001, SYS-084
+level: system
+status: approved
+```
+
+### TC-WEB-002 Hosted payment and result
+
+Pay once with Swish and once with a card in Mollie's test mode, and cancel a third payment. Expected: the buyer is sent to Mollie's hosted checkout with Swish and card, and the result page shows success or failure from the order status in the API.
+
+```test
+id: TC-WEB-002
+title: Hosted payment and result
+verifies: SWR-WEB-004, SYS-088, SYS-152, SWR-WEB-006
+level: system
+status: approved
+```
+
+### TC-WEB-003 No card fields
+
+Search the code of the web pages for input fields for card details. Expected: none is found.
+
+```test
+id: TC-WEB-003
+title: No card fields
+verifies: SWR-WEB-005, SYS-152
+level: review
+status: approved
+```
+
+### TC-WEB-004 eID, information and consent before payment
+
+In production mode, open the checkout without signing in, sign in through the local OIDC test server, and try to continue without the consent. Expected: eID sign-in is required, the price with VAT, the access period, the guarantee conditions and the withdrawal information are shown, and payment cannot start without the consent.
+
+```test
+id: TC-WEB-004
+title: eID, information and consent before payment
+verifies: SWR-WEB-007, SYS-088, SYS-070, SWR-WEB-008, SYS-091, SWR-WEB-009, SYS-092
+level: system
+status: approved
+```
+
+## 2. Information pages
+
+### TC-WEB-005 Privacy notice, terms and languages
+
+Open the privacy notice and the terms of use in all four languages. Expected: each page shows its version and date, and the Arabic pages are laid out from right to left.
+
+```test
+id: TC-WEB-005
+title: Privacy notice, terms and languages
+verifies: SWR-WEB-014, SYS-144, SWR-WEB-015, SYS-053
+level: system
+status: approved
+```
+
+## 3. Privacy and security
+
+### TC-WEB-006 No third-party resources
+
+Load every page with Playwright and record all network requests. Expected: every request goes to our own host.
+
+```test
+id: TC-WEB-006
+title: No third-party resources
+verifies: SWR-WEB-016, SYS-138, SYS-141
+level: system
+status: approved
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-07 | First version, approved by the PO's merge. |

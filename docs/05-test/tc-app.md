@@ -1,0 +1,1345 @@
+---
+id: TCS-001.APP
+title: Test Cases - Learner App (APP)
+type: specification
+part of: TCS-001
+status: approved
+version: 1.0
+date: 2026-12-07
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# Test Cases: Learner App (APP)
+
+Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
+
+This file has 107 test cases: 19 unit, 9 component, 2 integration, 68 system, 6 review, 3 analysis.
+
+## 1. Practice
+
+### TC-APP-001 Practice scope
+
+Sign in as a test learner with access to the test package and switch to flight mode. Start practice with all test areas and answer 30 questions, then start practice with test area B. Expected: every question comes from the newest release of the test package on the device, no network request is made, and the second session shows only questions from area B.
+
+```test
+id: TC-APP-001
+title: Practice scope
+verifies: SWR-APP-001, SYS-001, SWR-APP-002
+level: system
+status: approved
+```
+
+### TC-APP-002 Question screen
+
+Render the question screen for a question with an image and four options and for a question without an image and with two options. Expected: the text, the image when there is one and all options are shown, and selecting an option clears any other selection.
+
+```test
+id: TC-APP-002
+title: Question screen
+verifies: SWR-APP-003, SYS-002
+level: component
+status: approved
+```
+
+### TC-APP-003 Image zoom
+
+Tap the image of a test question, pinch to zoom and pan. Expected: the image opens in full screen, zooms to at least three times its size, pans, and closes back to the question.
+
+```test
+id: TC-APP-003
+title: Image zoom
+verifies: SWR-APP-004, SYS-003
+level: system
+status: approved
+```
+
+### TC-APP-004 Feedback time
+
+On the reference Android device, answer 100 practice questions in a Maestro flow while Flashlight measures the time from tap to feedback. Expected: the chosen option is marked correct or incorrect and the correct option highlighted within 300 ms at p95.
+
+```test
+id: TC-APP-004
+title: Feedback time
+verifies: SWR-APP-005, SYS-004
+level: system
+status: approved
+```
+
+### TC-APP-005 Saved questions
+
+Save two questions from the question screen and one from the explanation screen, remove one of them, and start practice with saved questions. Expected: the session contains exactly the two questions still saved.
+
+```test
+id: TC-APP-005
+title: Saved questions
+verifies: SWR-APP-006, SYS-005, SWR-APP-007
+level: system
+status: approved
+```
+
+### TC-APP-006 Practise mistakes
+
+Give the core a history in which Q1 and Q2 were last answered wrong, and Q3 was answered wrong and later right. Expected: a mistakes session contains Q1 and Q2 and not Q3.
+
+```test
+id: TC-APP-006
+title: Practise mistakes
+verifies: SWR-APP-008, SYS-006
+level: unit
+status: approved
+```
+
+## 2. Explanations and sources
+
+### TC-APP-007 Explanation of the chosen option
+
+Answer a test question with each of its options in turn, first in Swedish and then in Arabic. Expected: each time, the explanation of the chosen option is shown in the content language shown.
+
+```test
+id: TC-APP-007
+title: Explanation of the chosen option
+verifies: SWR-APP-009, SYS-007
+level: system
+status: approved
+```
+
+### TC-APP-008 Source references
+
+Render the explanation of a question with two source references. Expected: both references are shown with the name of the statute or regulation, its number and the section, for example "Trafikförordningen (1998:1276) 3 kap. 18 §".
+
+```test
+id: TC-APP-008
+title: Source references
+verifies: SWR-APP-010, SYS-010
+level: component
+status: approved
+```
+
+### TC-APP-009 Provision wording offline
+
+In flight mode, tap a source reference under an explanation. Expected: the wording of the provision opens from the package data on the device.
+
+```test
+id: TC-APP-009
+title: Provision wording offline
+verifies: SWR-APP-011, SYS-011
+level: system
+status: approved
+```
+
+## 3. Exam simulation
+
+### TC-APP-010 Exam assembly
+
+Assemble 1,000 exams from the test package with fixed random seeds. Expected: every exam has exactly the number of questions per test area that the test format defines, only published questions, and never two questions with the same knowledge point.
+
+```test
+id: TC-APP-010
+title: Exam assembly
+verifies: SWR-APP-012, SYS-012, SWR-APP-023, SYS-019
+level: unit
+status: approved
+```
+
+### TC-APP-011 Scored questions and pass mark
+
+Assemble 1,000 exams, and score answer sets with one correct scored answer fewer than the pass mark, exactly the pass mark and one more. Expected: every exam has exactly the defined number of scored questions, the scored questions vary between exams, the exam data that the screens get does not reveal them, and only the last two answer sets pass.
+
+```test
+id: TC-APP-011
+title: Scored questions and pass mark
+verifies: SWR-APP-013, SWR-APP-014
+level: unit
+status: approved
+```
+
+### TC-APP-012 No feedback during the exam
+
+With sound and haptics on, answer every question of an exam simulation, half of them wrong. Expected: no screen, sound or vibration shows whether an answer is correct before submission.
+
+```test
+id: TC-APP-012
+title: No feedback during the exam
+verifies: SWR-APP-015, SYS-014
+level: system
+status: approved
+```
+
+### TC-APP-013 Remaining time
+
+Render each exam screen with 9 minutes and 5 seconds left. Expected: every screen shows 9:05, and the time counts down every second.
+
+```test
+id: TC-APP-013
+title: Remaining time
+verifies: SWR-APP-016, SYS-015
+level: component
+status: approved
+```
+
+### TC-APP-014 Submission at the time limit
+
+Start an exam with the normal time limit of the test format, answer three questions, close the app until the limit has passed and open it again. Expected: the exam was submitted with the three answers, and the result is shown.
+
+```test
+id: TC-APP-014
+title: Submission at the time limit
+verifies: SWR-APP-017, SYS-015
+level: system
+status: approved
+```
+
+### TC-APP-015 Exam survives a restart
+
+Answer five questions of an exam, force-stop the app and start it again. Expected: the exam continues with the five answers and the correct remaining time.
+
+```test
+id: TC-APP-015
+title: Exam survives a restart
+verifies: SWR-APP-018
+level: system
+status: approved
+```
+
+### TC-APP-016 Exam navigation
+
+In an exam, answer questions 1 to 5, open the overview, go to question 9 and answer it, then go back to question 2 and change its answer. Expected: the overview marks questions 1 to 5 and 9 as answered, and the changed answer counts at submission.
+
+```test
+id: TC-APP-016
+title: Exam navigation
+verifies: SWR-APP-019, SYS-016
+level: system
+status: approved
+```
+
+### TC-APP-017 Exam result and review
+
+Submit an exam with known answers. Expected: the result shows pass or fail, the number of correct scored answers with the pass mark and the share correct per test area, and the review shows every question with the learner's answer, the correct answer and the explanation.
+
+```test
+id: TC-APP-017
+title: Exam result and review
+verifies: SWR-APP-020, SYS-017, SWR-APP-021
+level: system
+status: approved
+```
+
+### TC-APP-018 Extended time
+
+Start an exam in the test package and choose the first extended time limit. Expected: the choice offers the normal and both extended limits of the test format, and the exam is submitted when the chosen limit is reached.
+
+```test
+id: TC-APP-018
+title: Extended time
+verifies: SWR-APP-022, SYS-018
+level: system
+status: approved
+```
+
+## 4. Adaptive practice and readiness
+
+### TC-APP-019 Mastery estimate
+
+Feed the core 10,000 random answer histories. Expected: every estimate stays between 0 and 1, depends only on the answer events of its own question, never falls after a correct answer and never rises after a wrong answer.
+
+```test
+id: TC-APP-019
+title: Mastery estimate
+verifies: SWR-APP-024, SYS-020
+level: unit
+status: approved
+```
+
+### TC-APP-020 Adaptive selection
+
+Give the core a learner with 5 due questions, 10 questions below the threshold of 0.8 and 50 other questions, and repeat with the threshold set to 0.6. Expected: the due and weak questions come first, and other questions come only when none of those are left.
+
+```test
+id: TC-APP-020
+title: Adaptive selection
+verifies: SWR-APP-025, SYS-021
+level: unit
+status: approved
+```
+
+### TC-APP-021 Repetition intervals
+
+Answer one question correctly in three separate sessions, then wrongly. Repeat the wrong answer with a session that ends after 5 more questions. Expected: each correct answer gives a longer interval than the one before, and after the wrong answer the question is due again after 20 further questions, or at the start of the next session when the session ends first.
+
+```test
+id: TC-APP-021
+title: Repetition intervals
+verifies: SWR-APP-026, SYS-022, SWR-APP-027, SYS-023
+level: unit
+status: approved
+```
+
+### TC-APP-022 No immediate repeats
+
+Run adaptive practice over a scope of 50 questions and over a scope of 12 questions. Expected: with 50 questions, no question repeats within 20 questions; with 12, questions repeat only as often as the small scope requires.
+
+```test
+id: TC-APP-022
+title: No immediate repeats
+verifies: SWR-APP-028, SYS-023
+level: unit
+status: approved
+```
+
+### TC-APP-023 Guess marking
+
+Mark a correct answer as a guess, and give the same answer without the mark in an identical history. Expected: the mark is stored in the answer event, and the estimate rises less with the mark than without it.
+
+```test
+id: TC-APP-023
+title: Guess marking
+verifies: SWR-APP-029, SYS-024, SWR-APP-030
+level: unit
+status: approved
+```
+
+### TC-APP-024 Readiness calibration in simulation
+
+Simulate 1,000 learners with known true knowledge, run their practice and exam simulations, and compare the core's readiness estimate with their simulated pass rate. Expected: the mean estimate is within 5 percentage points of the simulated pass rate.
+
+```test
+id: TC-APP-024
+title: Readiness calibration in simulation
+verifies: SWR-APP-031, SYS-025
+level: analysis
+status: approved
+```
+
+### TC-APP-025 Readiness per test area
+
+Render the readiness view with estimates for each test area. Expected: the expected share correct of each area is shown next to the overall estimate.
+
+```test
+id: TC-APP-025
+title: Readiness per test area
+verifies: SWR-APP-032, SYS-025
+level: component
+status: approved
+```
+
+### TC-APP-026 Minimum data for readiness
+
+Render the readiness view for a learner with 149 answers, one with 150 answers but only 9 in one area, and one with 150 answers and at least 10 in each area. Expected: only the third learner sees the estimate, and the others see how many more answers they need.
+
+```test
+id: TC-APP-026
+title: Minimum data for readiness
+verifies: SWR-APP-033, SYS-026
+level: component
+status: approved
+```
+
+### TC-APP-027 Progress per test area
+
+Give the core a history with known answers from 40 days and 10 days ago. Expected: for each area, the number answered, the share whose latest answer is correct and the change against 30 days earlier match hand-calculated values.
+
+```test
+id: TC-APP-027
+title: Progress per test area
+verifies: SWR-APP-034, SYS-028
+level: unit
+status: approved
+```
+
+## 5. AI coach
+
+### TC-APP-028 Ask the coach
+
+From a practice explanation and from an exam review in Arabic content, write a coach question, using the gateway's recorded model responses. Expected: 500 characters can be entered but not a 501st, and the request carries the question ID and the content language Arabic.
+
+```test
+id: TC-APP-028
+title: Ask the coach
+verifies: SWR-APP-035, SYS-029, SWR-APP-036, SYS-032
+level: system
+status: approved
+```
+
+### TC-APP-029 Streaming display
+
+Feed the coach view a stream of five parts with 500 ms between them. Expected: the first part is shown when it arrives, and each further part is added to it.
+
+```test
+id: TC-APP-029
+title: Streaming display
+verifies: SWR-APP-037, SYS-036
+level: component
+status: approved
+```
+
+### TC-APP-030 Cited provisions
+
+Get a recorded coach answer that cites two provisions. Expected: both provisions appear under the answer, and each opens its wording when tapped.
+
+```test
+id: TC-APP-030
+title: Cited provisions
+verifies: SWR-APP-038, SYS-030
+level: system
+status: approved
+```
+
+### TC-APP-031 AI notice and label
+
+As a new learner, open the coach and ask two questions. Expected: the AI notice appears and must be acknowledged before the first question, it does not appear again, and both answers carry the AI label.
+
+```test
+id: TC-APP-031
+title: AI notice and label
+verifies: SWR-APP-039, SYS-035, SWR-APP-040
+level: system
+status: approved
+```
+
+### TC-APP-032 Coach questions left
+
+With the daily limit set to 3, ask three coach questions. Expected: the count shows 2, 1 and 0, and after the third question the app says that the daily limit is reached.
+
+```test
+id: TC-APP-032
+title: Coach questions left
+verifies: SWR-APP-041, SYS-037
+level: system
+status: approved
+```
+
+### TC-APP-033 Coach unavailable
+
+Make a coach question fail through flight mode, a gateway error, a reached cap and an AI timeout in turn. Expected: each time the app says that the coach is temporarily unavailable, and practice, exams and progress keep working.
+
+```test
+id: TC-APP-033
+title: Coach unavailable
+verifies: SWR-APP-042, SYS-040
+level: system
+status: approved
+```
+
+## 6. Study content
+
+### TC-APP-034 Road sign library
+
+Open the road sign library of the test package. Expected: all signs of the package appear, grouped by category, each with its image, name and meaning in the content language shown.
+
+```test
+id: TC-APP-034
+title: Road sign library
+verifies: SWR-APP-043, SYS-041
+level: system
+status: approved
+```
+
+### TC-APP-035 Road sign practice
+
+Play sign-to-name and name-to-sign practice and answer one item wrongly in each. Expected: every item offers four choices, and after a wrong choice the correct sign is shown with its name and meaning.
+
+```test
+id: TC-APP-035
+title: Road sign practice
+verifies: SWR-APP-044, SYS-042, SWR-APP-045, SWR-APP-046
+level: system
+status: approved
+```
+
+### TC-APP-036 Theory sections
+
+Open the theory of the test package, then answer a question that links to a theory section and tap the link. Expected: the sections are grouped by test area and open from the device, and the link opens the linked section with one tap.
+
+```test
+id: TC-APP-036
+title: Theory sections
+verifies: SWR-APP-047, SYS-043, SWR-APP-048, SYS-044
+level: system
+status: approved
+```
+
+### TC-APP-037 Planned test date
+
+Set a planned test date, change it and remove it. Expected: each change is saved and shown at once.
+
+```test
+id: TC-APP-037
+title: Planned test date
+verifies: SWR-APP-049, SYS-045, SYS-052
+level: component
+status: approved
+```
+
+### TC-APP-038 Study plan
+
+Give the core 200 unanswered questions, 30 due questions and a test date 20 days ahead, then move the date to 10 days ahead. Expected: the plan spreads the questions over the days left, and it is recomputed at the first start of each day and after the change.
+
+```test
+id: TC-APP-038
+title: Study plan
+verifies: SWR-APP-050, SYS-045
+level: unit
+status: approved
+```
+
+### TC-APP-039 Study reminders
+
+Turn on reminders at 18:00 with a study plan, and start a session at 10:00 on one of the planned days. Expected: a local notification is scheduled at 18:00 on each planned day, and the one for the day with the session is cancelled.
+
+```test
+id: TC-APP-039
+title: Study reminders
+verifies: SWR-APP-051, SYS-046
+level: system
+status: approved
+```
+
+### TC-APP-040 Video media
+
+Open a test question with a video and an explanation with a video block. Expected: both videos play, pause and open in full screen.
+
+```test
+id: TC-APP-040
+title: Video media
+verifies: SWR-APP-052, SYS-047
+level: system
+status: approved
+```
+
+## 7. Reports from learners
+
+### TC-APP-041 Error report
+
+In flight mode, report an error with the category "wrong answer" and a comment, then reconnect. Expected: the comment takes 500 characters but not a 501st, the report is kept on the device, and the API receives it at the next sync with the question ID, the content version and the content language shown.
+
+```test
+id: TC-APP-041
+title: Error report
+verifies: SWR-APP-053, SYS-048, SWR-APP-054
+level: system
+status: approved
+```
+
+### TC-APP-042 Resolution notice
+
+Mark a learner's report as fixed in the admin and start the learner's app twice. Expected: a notice with the question and the outcome is shown at the first start only.
+
+```test
+id: TC-APP-042
+title: Resolution notice
+verifies: SWR-APP-055, SYS-050
+level: system
+status: approved
+```
+
+### TC-APP-043 Official result report
+
+Set the planned test date to yesterday, start the app and report a failed first attempt for car B. Expected: the app asks for the result at the first start after the date, and the API receives the date, category, attempt number, result and the readiness estimate on the test date.
+
+```test
+id: TC-APP-043
+title: Official result report
+verifies: SWR-APP-056, SYS-051, SWR-APP-057, SYS-052
+level: system
+status: approved
+```
+
+## 8. Languages
+
+### TC-APP-044 Interface language
+
+Start the app on a device set to Somali, then on a device set to German, and change the language to Arabic in the settings. Expected: the app starts in Somali and in Swedish respectively, and shows every text in Arabic after the change.
+
+```test
+id: TC-APP-044
+title: Interface language
+verifies: SWR-APP-058, SYS-053
+level: system
+status: approved
+```
+
+### TC-APP-045 Missing translation fails the build
+
+Remove one Somali text and one Arabic plural form from the translation files and run the build. Expected: the build fails and names both keys.
+
+```test
+id: TC-APP-045
+title: Missing translation fails the build
+verifies: SWR-APP-059, SYS-053
+level: unit
+status: approved
+```
+
+### TC-APP-046 Right-to-left
+
+Use Arabic as the interface language, then show Arabic content with English as the interface language. Expected: every screen is mirrored with direction-dependent icons flipped, and Arabic content is right-aligned in both cases.
+
+```test
+id: TC-APP-046
+title: Right-to-left
+verifies: SWR-APP-060, SYS-055, SWR-APP-061, SYS-056
+level: system
+status: approved
+```
+
+### TC-APP-047 Language switch per question
+
+Answer a question in Swedish and switch it to Somali. Expected: the question, the options and the explanation change to Somali with one action, and the given answer stays selected.
+
+```test
+id: TC-APP-047
+title: Language switch per question
+verifies: SWR-APP-062, SYS-056
+level: system
+status: approved
+```
+
+### TC-APP-048 Two languages side by side
+
+Turn on English as the second language under Swedish. Expected: the question and its options appear in both languages, English below Swedish.
+
+```test
+id: TC-APP-048
+title: Two languages side by side
+verifies: SWR-APP-063, SYS-057
+level: system
+status: approved
+```
+
+## 9. Read-aloud
+
+### TC-APP-049 Read-aloud with device voices
+
+On a device with Swedish and English voices but no Arabic voice, use read-aloud in Swedish, English and Arabic. Expected: the question, each option and the explanation are read in Swedish and English, and for Arabic the app explains how to install a voice instead of reading with another language's voice.
+
+```test
+id: TC-APP-049
+title: Read-aloud with device voices
+verifies: SWR-APP-064, SYS-059, SWR-APP-065
+level: system
+status: approved
+```
+
+### TC-APP-050 Somali audio and speed
+
+Use read-aloud on a Somali question at speeds 0.75 and 1.5, and on a Swedish question at 1.25. Expected: the Somali audio files of the shown content version play, and both kinds of reading follow the chosen speed.
+
+```test
+id: TC-APP-050
+title: Somali audio and speed
+verifies: SWR-APP-066, SYS-059, SWR-APP-067, SYS-060
+level: system
+status: approved
+```
+
+### TC-APP-051 Somali audio offline
+
+Download the Somali audio of the test package, then use read-aloud in flight mode. Expected: the size is shown before the download, and the audio plays without a connection.
+
+```test
+id: TC-APP-051
+title: Somali audio offline
+verifies: SWR-APP-068, SYS-061
+level: system
+status: approved
+```
+
+## 10. Accessibility
+
+### TC-APP-052 Accessibility audit
+
+Before each delivery, go through every screen with TalkBack and the automated accessibility checks, and from the launch also with VoiceOver, against the WCAG 2.2 A and AA criteria as applied by EN 301 549 clause 11. Expected: no open failure, and the result is recorded in the delivery's test report.
+
+```test
+id: TC-APP-052
+title: Accessibility audit
+verifies: SWR-APP-069, SYS-062
+level: review
+status: approved
+```
+
+### TC-APP-053 Accessible names and touch targets
+
+Run the automated accessibility checks over every component in each of its states. Expected: every interactive element has an accessible name, role and state, and a touch target of at least 44 by 44 dp.
+
+```test
+id: TC-APP-053
+title: Accessible names and touch targets
+verifies: SWR-APP-070, SYS-062, SWR-APP-071
+level: component
+status: approved
+```
+
+### TC-APP-054 Image text alternatives
+
+With TalkBack on, move through a question with image options and a question whose image is needed to answer. Expected: TalkBack reads the text alternative from the content for each image.
+
+```test
+id: TC-APP-054
+title: Image text alternatives
+verifies: SWR-APP-072, SYS-063
+level: system
+status: approved
+```
+
+### TC-APP-055 Text size 200%
+
+Set the system text size to 200% and go through every screen. Expected: all text scales, and all content and functions stay reachable.
+
+```test
+id: TC-APP-055
+title: Text size 200%
+verifies: SWR-APP-073, SYS-064
+level: system
+status: approved
+```
+
+### TC-APP-056 Appearance setting
+
+Switch the system between light and dark, then choose dark in the app and switch the system to light. Expected: the app follows the system until the learner chooses, and keeps the learner's choice afterwards.
+
+```test
+id: TC-APP-056
+title: Appearance setting
+verifies: SWR-APP-074, SYS-065
+level: system
+status: approved
+```
+
+### TC-APP-057 Contrast
+
+Measure the contrast of every text and control boundary on every screen in both appearances. Expected: all values meet the WCAG 2.2 AA contrast ratios.
+
+```test
+id: TC-APP-057
+title: Contrast
+verifies: SWR-APP-075, SYS-065, SYS-062
+level: review
+status: approved
+```
+
+## 11. Offline use and sync
+
+### TC-APP-058 Offline package
+
+Install the test package, switch to flight mode, and use practice, an exam simulation, explanations, road signs, theory and progress. Expected: everything works without a connection.
+
+```test
+id: TC-APP-058
+title: Offline package
+verifies: SWR-APP-076, SYS-066
+level: system
+status: approved
+```
+
+### TC-APP-059 Answers as events
+
+Answer a question and inspect the local store before the feedback appears. Expected: an event with an ID made on the device, the question ID, the content version, the answer and the time is already stored, and the store refuses any change to it.
+
+```test
+id: TC-APP-059
+title: Answers as events
+verifies: SWR-APP-077, SYS-067
+level: unit
+status: approved
+```
+
+### TC-APP-060 Event upload
+
+Answer 50 questions offline, reconnect, and make the test backend drop the confirmation of the first upload. Expected: all events reach the API, an event is marked confirmed only after the API has confirmed it, and the repeated upload stores no event twice.
+
+```test
+id: TC-APP-060
+title: Event upload
+verifies: SWR-APP-078, SYS-067, SWR-API-006
+level: integration
+status: approved
+```
+
+### TC-APP-061 Offline access period
+
+Check access with the last entitlement check 29 and 31 days ago, and with an access period that ended yesterday. Expected: the package is usable at 29 days, locked at 31 days, and locked after the end of the access period whatever the check.
+
+```test
+id: TC-APP-061
+title: Offline access period
+verifies: SWR-APP-079, SYS-068
+level: unit
+status: approved
+```
+
+### TC-APP-062 Package size
+
+Install the car B package in each content language and measure its storage without audio. Expected: at most 150 MB per language.
+
+```test
+id: TC-APP-062
+title: Package size
+verifies: SWR-APP-080, SYS-069
+level: analysis
+status: approved
+```
+
+## 12. Accounts and sign-in
+
+### TC-APP-063 Email sign-in
+
+Enter the email address of an invited tester, then the code from the test mailbox. Expected: the tester is signed in, and a second use of the same code is refused.
+
+```test
+id: TC-APP-063
+title: Email sign-in
+verifies: SWR-APP-081, SYS-157, SYS-165, SWR-API-009
+level: system
+status: approved
+```
+
+### TC-APP-064 Terms before account creation
+
+Start sign-up as a new tester and try to continue without accepting the terms, then accept them; later open the privacy notice from the settings. Expected: no account is created before the terms are accepted, and the current notice and terms open from the settings.
+
+```test
+id: TC-APP-064
+title: Terms before account creation
+verifies: SWR-APP-082, SYS-144, SWR-APP-083
+level: system
+status: approved
+```
+
+### TC-APP-065 Credentials in secure storage
+
+Inspect the code and a device backup of the pilot build. Expected: session tokens are stored only through expo-secure-store and appear in no file of the local store, no log and no crash report.
+
+```test
+id: TC-APP-065
+title: Credentials in secure storage
+verifies: SWR-APP-084, SYS-150
+level: review
+status: approved
+```
+
+### TC-APP-066 Restore on a new device
+
+Sign in on a fresh emulator as a test learner with 20,000 answer events, over a connection throttled to 10 Mbit/s. Expected: entitlements, settings and progress are shown within 60 seconds of sign-in.
+
+```test
+id: TC-APP-066
+title: Restore on a new device
+verifies: SWR-APP-085, SYS-074, SWR-API-066
+level: system
+status: approved
+```
+
+### TC-APP-067 Same data on two devices
+
+Sign in on two emulators, answer questions and change a setting on the first. Put the second in the background and bring it back. Expected: the second shows the answers and the setting within 60 seconds while in the foreground, and starts a sync within 2 seconds of returning.
+
+```test
+id: TC-APP-067
+title: Same data on two devices
+verifies: SWR-APP-086, SYS-077, SWR-APP-087, SWR-API-065
+level: system
+status: approved
+```
+
+### TC-APP-068 Change of email address
+
+Change the email address to a new test address and enter a wrong code, then the right code. Expected: the address changes only after the right code, and the old address receives a notice.
+
+```test
+id: TC-APP-068
+title: Change of email address
+verifies: SWR-APP-088, SYS-078, SWR-API-015
+level: system
+status: approved
+```
+
+### TC-APP-069 eID sign-in
+
+Sign in with eID against the local OIDC test server. Expected: the app opens the platform's authentication session, returns signed in, and stores only the API's session, with no eID broker token on the device.
+
+```test
+id: TC-APP-069
+title: eID sign-in
+verifies: SWR-APP-089, SYS-070, SYS-073, SWR-API-017
+level: system
+status: approved
+```
+
+### TC-APP-070 Signed-in devices
+
+Sign in on two devices and sign out the second from the first while the second has unconfirmed answers. Expected: the list shows both devices with name, platform and last use, the second shows the sign-in screen, and its unconfirmed answers are uploaded when the same account signs in again.
+
+```test
+id: TC-APP-070
+title: Signed-in devices
+verifies: SWR-APP-090, SYS-075, SWR-APP-091, SYS-076, SYS-166, SWR-API-025
+level: system
+status: approved
+```
+
+### TC-APP-071 Guardian role
+
+Sign in as a guardian linked to a test learner. Expected: the app shows only progress per test area, the readiness estimate, exam results and the study plan, and offers no study function.
+
+```test
+id: TC-APP-071
+title: Guardian role
+verifies: SWR-APP-092, SYS-083, SWR-API-032, SYS-081
+level: system
+status: approved
+```
+
+### TC-APP-072 Invite and revoke a guardian
+
+Invite a guardian by email, then revoke the access while the guardian is signed in. Expected: the invitation is listed and emailed, and after the revocation the guardian's next request gets no learner data.
+
+```test
+id: TC-APP-072
+title: Invite and revoke a guardian
+verifies: SWR-APP-093, SYS-081, SWR-APP-094, SWR-API-030, SYS-082
+level: system
+status: approved
+```
+
+### TC-APP-073 Free tier without an account
+
+Install the app and use it without signing in. Expected: only the free-tier questions and the free-tier exam simulation are open, the rest is shown as locked, and progress is stored on the device.
+
+```test
+id: TC-APP-073
+title: Free tier without an account
+verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-API-062
+level: system
+status: approved
+```
+
+### TC-APP-074 Free progress kept
+
+Answer 20 free-tier questions without an account, then sign in. Expected: the 20 answers appear in the account, also on a second device.
+
+```test
+id: TC-APP-074
+title: Free progress kept
+verifies: SWR-APP-097, SYS-096, SWR-API-063
+level: system
+status: approved
+```
+
+### TC-APP-075 School link
+
+Accept a school's link as a learner, then remove it. Expected: the school sees the learner's progress only while the link is accepted.
+
+```test
+id: TC-APP-075
+title: School link
+verifies: SWR-APP-098, SWR-API-079, SYS-128, SYS-127
+level: system
+status: approved
+```
+
+## 13. Purchases and access
+
+### TC-APP-076 Pilot checkout
+
+In the pilot build, buy car B for 3 months with the Mollie test card. Expected: the web checkout opens with a checkout token, shows the test mode notice, and the entitlement reaches the app after payment.
+
+```test
+id: TC-APP-076
+title: Pilot checkout
+verifies: SWR-APP-099, SYS-088, SYS-160, SWR-WEB-002, SWR-WEB-003
+level: system
+status: approved
+```
+
+### TC-APP-077 Access from entitlements only
+
+Give the app's access check an invitation entitlement, a web purchase, a store purchase and an expired entitlement. Expected: access follows only validity, whatever the source.
+
+```test
+id: TC-APP-077
+title: Access from entitlements only
+verifies: SWR-APP-100, SYS-090, SYS-159
+level: unit
+status: approved
+```
+
+### TC-APP-078 In-app purchase
+
+Buy a package in the Google Play test environment and in App Store sandbox with test accounts. Expected: the products are offered as a consumable and a non-renewing subscription, the purchase carries the account's purchase ID, the API verifies it before the entitlement, and the App Store transaction is finished only after the API's confirmation.
+
+```test
+id: TC-APP-078
+title: In-app purchase
+verifies: SWR-APP-101, SYS-089, SWR-APP-102, SWR-APP-103, SWR-API-045, SWR-API-046, SYS-090
+level: system
+status: approved
+```
+
+### TC-APP-079 Information and consent before an in-app purchase
+
+Start an in-app purchase and try to continue without the consent. Expected: the access period, the guarantee conditions and the withdrawal information are shown before the payment sheet, the sheet does not open without the consent, and the API stores the consent with the purchase.
+
+```test
+id: TC-APP-079
+title: Information and consent before an in-app purchase
+verifies: SWR-APP-104, SYS-091, SWR-APP-105, SYS-092
+level: system
+status: approved
+```
+
+### TC-APP-080 No web checkout in store builds
+
+Search the store build's code and texts for checkout links and web prices. Expected: none are found.
+
+```test
+id: TC-APP-080
+title: No web checkout in store builds
+verifies: SWR-APP-106
+level: review
+status: approved
+```
+
+### TC-APP-081 Access end notice
+
+Give a learner an entitlement that ends in 8 days, then move the clock 1 day ahead. Expected: the settings show the end date, the home screen notice appears from 7 days before the end, and a local notification is scheduled for that day when notifications are allowed.
+
+```test
+id: TC-APP-081
+title: Access end notice
+verifies: SWR-APP-107, SYS-086, SWR-APP-108, SWR-APP-109
+level: system
+status: approved
+```
+
+### TC-APP-082 Session events
+
+Run three study sessions of known length on two days. Expected: start and end events with the package are stored and synced, and the API's engagement log shows the study time per day.
+
+```test
+id: TC-APP-082
+title: Session events
+verifies: SWR-APP-110, SWR-API-055, SYS-098
+level: unit
+status: approved
+```
+
+### TC-APP-083 Guarantee claim
+
+Claim the guarantee inside and outside the claim period of the conditions. Expected: the claim with the test date reaches the API inside the period and is refused outside it.
+
+```test
+id: TC-APP-083
+title: Guarantee claim
+verifies: SWR-APP-111, SYS-100, SWR-API-058
+level: system
+status: approved
+```
+
+## 14. Content updates
+
+### TC-APP-084 Pilot content through app updates
+
+Publish an EAS Update with a content release that withdraws one question and corrects another, and restart the pilot app twice. Expected: after the update is applied, the withdrawn question no longer appears and the corrected text is shown.
+
+```test
+id: TC-APP-084
+title: Pilot content through app updates
+verifies: SWR-APP-112, SWR-CMS-034, SYS-110
+level: system
+status: approved
+```
+
+### TC-APP-085 Withdrawn questions
+
+Install a release that no longer contains a question the learner has answered. Expected: the question is left out of practice, exams and readiness, and its answer events stay in the store.
+
+```test
+id: TC-APP-085
+title: Withdrawn questions
+verifies: SWR-APP-113, SYS-110
+level: unit
+status: approved
+```
+
+### TC-APP-086 Content release update
+
+Publish a new release of the test package to the test storage and open the app, then interrupt the download once. Expected: the app asks for the latest release, downloads it in the background while study continues, and switches only after all files are verified.
+
+```test
+id: TC-APP-086
+title: Content release update
+verifies: SWR-APP-114, SYS-112, SWR-APP-115, SWR-API-060, SWR-API-061
+level: system
+status: approved
+```
+
+### TC-APP-087 Signature check
+
+Offer the app a correctly signed release, one with a changed file, one with a wrong signature and one signed with another key. Expected: only the first is installed.
+
+```test
+id: TC-APP-087
+title: Signature check
+verifies: SWR-APP-116, SYS-105, SYS-112, SWR-CMS-044
+level: unit
+status: approved
+```
+
+### TC-APP-088 Exam format from the release
+
+Change the test format in a release to 14 questions with a pass mark of 10 and install it. Expected: new exams follow the new format without any change to the app.
+
+```test
+id: TC-APP-088
+title: Exam format from the release
+verifies: SWR-APP-117, SYS-113
+level: unit
+status: approved
+```
+
+### TC-APP-089 Package catalogue
+
+Add a second test package as data and a price, without app or API code changes. Expected: the package appears in the app's list and can be bought.
+
+```test
+id: TC-APP-089
+title: Package catalogue
+verifies: SWR-APP-118, SYS-115, SWR-API-053, SWR-CMS-039
+level: system
+status: approved
+```
+
+### TC-APP-090 Local formats
+
+Render dates, numbers and prices with Swedish, English, Arabic and Somali as the interface language. Expected: each follows the conventions of the language and country.
+
+```test
+id: TC-APP-090
+title: Local formats
+verifies: SWR-APP-119, SYS-117, SWR-WEB-013
+level: component
+status: approved
+```
+
+## 15. Surveys and reasons for stopping
+
+### TC-APP-091 In-app survey
+
+Create a survey for one group of test learners and start the app of a learner in the group and of one outside it, twice each. Expected: only the learner in the group sees the survey, once, and can answer or dismiss it.
+
+```test
+id: TC-APP-091
+title: In-app survey
+verifies: SWR-APP-120, SYS-120, SWR-API-072, SWR-ADM-013
+level: system
+status: approved
+```
+
+### TC-APP-092 Reason after a break
+
+Open the app after moving the clock 14 days past the last use, then after 13 days for another learner. Expected: only the first learner is asked for a reason, can skip it, and an answer reaches the API with the pseudonymous ID.
+
+```test
+id: TC-APP-092
+title: Reason after a break
+verifies: SWR-APP-121, SYS-121, SWR-API-074
+level: system
+status: approved
+```
+
+### TC-APP-093 Reason when deleting the account
+
+Start deleting an account. Expected: the app asks for the reason with options and free text, and the learner can skip it.
+
+```test
+id: TC-APP-093
+title: Reason when deleting the account
+verifies: SWR-APP-122
+level: system
+status: approved
+```
+
+## 16. Privacy rights
+
+### TC-APP-094 Download own data
+
+Request the data export of a test learner with purchases, answers, coach conversations and a survey answer, and share the file. Expected: a JSON file with every item that the data inventory lists for accounts is saved through the share sheet.
+
+```test
+id: TC-APP-094
+title: Download own data
+verifies: SWR-APP-123, SYS-145, SWR-API-084
+level: system
+status: approved
+```
+
+### TC-APP-095 Correct own data
+
+Change the email address, the interface language and a setting. Expected: each change is saved and shown on a second device.
+
+```test
+id: TC-APP-095
+title: Correct own data
+verifies: SWR-APP-124, SYS-146
+level: system
+status: approved
+```
+
+### TC-APP-096 Delete account
+
+Delete a test account from the app. Expected: the confirmation states what is deleted and that it cannot be undone, all devices are signed out at once, and the account's personal data is erased or anonymised by the next daily job, except purchase records.
+
+```test
+id: TC-APP-096
+title: Delete account
+verifies: SWR-APP-125, SYS-147, SWR-API-085
+level: system
+status: approved
+```
+
+## 17. Performance and reliability
+
+### TC-APP-097 Cold start
+
+On the reference Android device, cold-start a release build 20 times in flight mode and 20 times online. Expected: the home screen appears within 2.5 seconds at p95, with no wait for the network.
+
+```test
+id: TC-APP-097
+title: Cold start
+verifies: SWR-APP-126, SYS-130, SWR-APP-127
+level: system
+status: approved
+```
+
+### TC-APP-098 Next question time
+
+On the reference Android device, run a Maestro flow of 100 questions with images while Flashlight measures the transitions. Expected: the next question is shown within 300 ms at p95, with no empty image placeholder.
+
+```test
+id: TC-APP-098
+title: Next question time
+verifies: SWR-APP-128, SYS-131, SWR-APP-129
+level: system
+status: approved
+```
+
+### TC-APP-099 Study without the backend
+
+Block the API and the AI service at the network level and use practice, an exam, explanations and progress. Expected: everything works, and only the coach is shown as unavailable.
+
+```test
+id: TC-APP-099
+title: Study without the backend
+verifies: SWR-APP-130, SYS-137
+level: system
+status: approved
+```
+
+### TC-APP-100 Crash reports and crash-free rate
+
+Start the app 10 times and force a crash in 2 of the sessions, one of them offline. Expected: the API receives the app sessions and both crash reports with app version, system version and stack trace and without personal data, and the weekly crash-free share for these sessions is 80%.
+
+```test
+id: TC-APP-100
+title: Crash reports and crash-free rate
+verifies: SWR-APP-131, SWR-APP-132, SYS-132, SWR-APP-133, SYS-153, SWR-API-075
+level: integration
+status: approved
+```
+
+### TC-APP-101 Crash-free sessions in the pilot
+
+Each week of the pilot, read the crash-free share from the API. Expected: at least 99.5% of the sessions end without a crash.
+
+```test
+id: TC-APP-101
+title: Crash-free sessions in the pilot
+verifies: SYS-132
+level: analysis
+status: approved
+```
+
+## 18. Platforms and distribution
+
+### TC-APP-102 Supported versions
+
+Install and run the smoke flow on emulators with Android 9 and the newest Android, and from the launch on iOS 16 and the newest iOS. Expected: the flow passes on all of them.
+
+```test
+id: TC-APP-102
+title: Supported versions
+verifies: SWR-APP-134, SYS-129
+level: system
+status: approved
+```
+
+### TC-APP-103 Pilot installation
+
+Follow the Swedish instructions on a clean Android 9 phone: install the APK from the preview build, sign in, then publish an update and restart the app twice. Expected: a tester can install and sign in without help, and the update is applied at the next start.
+
+```test
+id: TC-APP-103
+title: Pilot installation
+verifies: SWR-APP-135, SWR-APP-136, SWR-APP-137, SYS-161
+level: system
+status: approved
+```
+
+### TC-APP-104 Pilot in Expo Go
+
+Open the pilot project in Expo Go on an iPhone with a member account of the Expo organisation and run the smoke flow. Expected: the flow passes.
+
+```test
+id: TC-APP-104
+title: Pilot in Expo Go
+verifies: SWR-APP-138, SYS-168
+level: system
+status: approved
+```
+
+## 19. Security
+
+### TC-APP-105 HTTPS only
+
+Inspect the app configuration and try an http address for the API. Expected: cleartext traffic is disabled and only HTTPS with TLS 1.2 or later is used.
+
+```test
+id: TC-APP-105
+title: HTTPS only
+verifies: SWR-APP-139
+level: review
+status: approved
+```
+
+### TC-APP-106 Deny list of trackers
+
+Add a package from the deny list as a transitive dependency on a test branch. Expected: CI fails and names the package.
+
+```test
+id: TC-APP-106
+title: Deny list of trackers
+verifies: SWR-APP-140, SYS-154
+level: unit
+status: approved
+```
+
+### TC-APP-107 App security review
+
+Before the launch and each major release, review the app against OWASP MASVS with the MAS-L1 profile, including a MobSF scan of the release build. Expected: no open high finding, and all findings with their resolution are recorded in the repository.
+
+```test
+id: TC-APP-107
+title: App security review
+verifies: SWR-APP-141, SYS-151
+level: review
+status: approved
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
