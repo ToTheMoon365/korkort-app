@@ -3,11 +3,11 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.3, SRS-001 v1.1, ADR-001 to ADR-009, PROC-001
+sources: SYRS-001 v1.4, SRS-001 v1.1, ADR-001 to ADR-009, PROC-001
 ---
 
 # Test Plan
@@ -113,3 +113,4 @@ An error in the content that a learner reports follows the error report flow of 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | The sources name SyRS 1.4, which the test cases were written against. Approved by the PO's merge. |

@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.4
-date: 2026-12-05
+version: 0.5
+date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, ADR-002
@@ -229,9 +229,11 @@ Claude may delegate work to specialist subagents. Their definitions are added to
 
 Agents never approve anything. Claude reviews their output, and the PO approves.
 
+Every Claude Code session that starts in the repository loads `CLAUDE.md` from the repository root. It sums up the roles and the hard rules and points to this handbook, the decision log and the board. If it ever differs from this handbook, the handbook applies.
+
 ## 11. Setup
 
-Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`.
+Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`. The README lists the tools that a new machine needs.
 
 ## 12. Dependencies
 
@@ -278,3 +280,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.2 | 2026-12-05 | Added the attributes `phase`, `measure` and `target` and their trace rules. The PO approves pull requests by merging them (D-101). |
 | 0.3 | 2026-12-05 | Coverage gaps are grouped into one warning line per rule. |
 | 0.4 | 2026-12-05 | Added section 12 with the rules for adding and updating dependencies and the licence allow-list, and a dependency row in section 9. Approved by the PO's merge. |
+| 0.5 | 2026-12-07 | Section 10 describes `CLAUDE.md`, and section 11 points to the setup steps in the README. Approved by the PO's merge. |

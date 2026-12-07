@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+This file guides Claude Code sessions in this repository. The rules live in the [process handbook](docs/01-process/process-handbook.md) and the [decision log](docs/decisions/decision-log.md). This file sums them up and says where things are.
+
+Claude's local memory may be missing or out of date, for example on a new machine. The repository, the issues and the board on GitHub are the source of truth for the state of the project.
+
+## Roles
+
+- The Product Owner (PO) sets the goals, decides what ships and approves every pull request by merging it (D-101).
+- Claude is the senior systems engineer, developer and tester. Claude makes the technical decisions and records them as ADRs or decisions with a short reason. Ask the PO only about product scope, priorities, money, the legal entity and the go or no-go of a release.
+- Claude never merges a pull request and never pushes to `main` or `release/*`.
+
+## Language
+
+- Talk with the PO in Swedish (D-029).
+- Write everything in the repository in English: documents, requirements, code, comments, commits, pull requests and issues (D-100).
+
+## Hard rules
+
+- Never copy or paraphrase questions or texts from competitors. Raw competitor material goes only in `.research/`, which git ignores. Laws, regulations and official syllabi may be used.
+- When you look at a competitor's product, only look. Never send messages, change settings, save forms, challenge other users or buy anything, and start a test only when the PO allows it.
+- Never commit secrets, `.env` files or personal data.
+- Any cost needs the PO's approval first (D-039). The live AI model is called only within the monthly cap and after the quality gate (D-042, D-105, ADR-005).
+- Requirement and test case IDs are fixed. Add new IDs at the end, and never renumber or reuse an ID.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Process: roles, requirements, workflow, git, checks and dependencies | [docs/01-process/process-handbook.md](docs/01-process/process-handbook.md) |
+| Decisions, ADRs and the tools landscape | [docs/decisions/](docs/decisions/) |
+| Requirements: StRS, SyRS and SRS | [docs/02-stakeholder/](docs/02-stakeholder/), [docs/03-system/](docs/03-system/), [docs/04-software/](docs/04-software/) |
+| Test plan and test cases | [docs/05-test/](docs/05-test/) |
+| Epics (EP-nnn) and work packages (WP-nnn) | GitHub issues with the labels `epic` and `work package` |
+| Board with the columns Backlog, Ready, In progress, Review and Done | https://github.com/users/ToTheMoon365/projects/1 |
+
+The skills in `.claude/skills/` apply the process: `requirements-process`, `development-process` and `git-process`.
+
+## How a work package flows
+
+1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7).
+2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
+3. Commit with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below before you push.
+4. Open a pull request with the template, link the issue so that the merge closes it, and move the card to Review.
+5. The PO merges, and the board moves the card to Done.
+
+New issues are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <issue-url>`. The GitHub CLI needs the `project` scope for this.
+
+## Checks
+
+| Command | Does |
+|---|---|
+| `npm run setup` | Activates the git hooks. Run it once per clone. |
+| `npm run trace` | Checks the traceability chain. |
+| `npm run check:branch -- <name>` | Checks a branch name. |
+| `npm run check:commits -- origin/main..HEAD` | Checks the commit messages on a branch. |
+
+CI runs the same checks as "Process checks" and builds as "Build". Both must pass, and the branch must be up to date with `main`, before the PO can merge.
