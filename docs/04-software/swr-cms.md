@@ -4,7 +4,7 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 22 software requirements: 17 for the pilot, 4 for the launch and 1 for later.
+This file has 48 software requirements: 32 for the pilot, 14 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -396,8 +396,451 @@ verification: test
 rationale: Many learners have phones with little free storage.
 ```
 
+## 7. Content model and states
+
+### SWR-CMS-023 Question model
+
+The content schema shall define a question with its package, test area, knowledge point, text, media, answer options, correct option, explanation per option, source references, language versions, version and state.
+
+```req
+id: SWR-CMS-023
+title: Question model
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-102
+sources: D-011, D-037
+verification: test
+rationale: Every part of a question is needed for practice, exams, explanations and verification.
+```
+
+### SWR-CMS-024 Schema validation
+
+The content checks shall reject a content file that does not validate against the content schema.
+
+```req
+id: SWR-CMS-024
+title: Schema validation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-102, SYS-109
+verification: test
+rationale: Invalid content must never reach a release.
+```
+
+### SWR-CMS-025 Content states
+
+The content schema shall give every content item one of the states draft, verified, approved and withdrawn.
+
+```req
+id: SWR-CMS-025
+title: Content states
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-103
+sources: D-037
+verification: test
+rationale: The state shows how far an item has come in the verification flow (D-037).
+```
+
+### SWR-CMS-026 Verification before approval
+
+The content checks shall reject an item in the state verified or approved that lacks a passed verification record for any of its language versions or cited provisions.
+
+```req
+id: SWR-CMS-026
+title: Verification before approval
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-103, SYS-104
+sources: D-037
+verification: test
+rationale: No item can skip verification (D-037).
+```
+
+### SWR-CMS-027 Approved items only
+
+The content build shall put only item versions in the state approved into a release.
+
+```req
+id: SWR-CMS-027
+title: Approved items only
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-103
+verification: test
+rationale: Only verified and approved content reaches learners (SYS-103).
+```
+
+### SWR-CMS-028 Published state
+
+The content system shall record an item version as published from the time that an approved content release first contains it.
+
+```req
+id: SWR-CMS-028
+title: Published state
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-103, SYS-105
+sources: D-037
+verification: test
+rationale: Learners get an item only through an approved release, so publication is a fact of the release.
+```
+
+### SWR-CMS-029 Verification record
+
+The content schema shall store, for each item version, language version and cited provision, a verification record with the result, the verifier and the time, where the verifier is a named person or an AI agent with its model name.
+
+```req
+id: SWR-CMS-029
+title: Verification record
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-104
+sources: D-037
+verification: test
+rationale: Each verification must be traceable to who or what verified it (D-037).
+```
+
+### SWR-CMS-030 Release approval in the pilot
+
+In the pilot, the content build shall build releases only from the main branch, to which only the approver can merge.
+
+```req
+id: SWR-CMS-030
+title: Release approval in the pilot
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-105
+sources: D-037
+verification: inspection
+rationale: The approver's merge of the release pull request is the approval (ADR-001, section 3).
+```
+
+### SWR-CMS-031 Review sample
+
+For each content release, the content build shall draw a random sample of 10% of the new or changed items, at least 20 items or all items if fewer, and list the sample with its random seed for the approver.
+
+```req
+id: SWR-CMS-031
+title: Review sample
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-106
+sources: D-037
+verification: test
+rationale: The approver reviews a sample instead of every item (D-037), and the seed makes the sample reproducible.
+```
+
+### SWR-CMS-032 Content origin
+
+The content checks shall reject an item that does not state whether it is original work or comes from a named free source, and whether AI took part in writing it.
+
+```req
+id: SWR-CMS-032
+title: Content origin
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-107
+sources: D-012, A-002
+verification: test
+rationale: We must be able to show that no content is copied (D-012).
+```
+
+### SWR-CMS-033 Version numbers
+
+The content build shall give each changed item a new version number and keep every published version in the release archive.
+
+```req
+id: SWR-CMS-033
+title: Version numbers
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-108
+verification: test
+rationale: Answers and error reports point to the exact version that the learner saw.
+```
+
+### SWR-CMS-034 Withdraw a question
+
+The content build shall leave items in the state withdrawn out of the next release.
+
+```req
+id: SWR-CMS-034
+title: Withdraw a question
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-110
+verification: test
+rationale: A wrong question can be taken out at once.
+```
+
+### SWR-CMS-035 Checks on every pull request
+
+In the pilot, CI shall run the content checks on every pull request and block the merge when a check fails.
+
+```req
+id: SWR-CMS-035
+title: Checks on every pull request
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-109
+verification: inspection
+rationale: Errors are caught before a release is built.
+```
+
+## 8. Packages
+
+### SWR-CMS-036 Package definition
+
+The content schema shall define a package by its country, licence category, content languages, test areas and exam format.
+
+```req
+id: SWR-CMS-036
+title: Package definition
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-114
+sources: D-010
+verification: test
+rationale: New packages are data, not code (D-010). Prices are kept in the API's price table.
+```
+
+### SWR-CMS-037 Pilot package
+
+In the pilot, the content shall contain only the car B package for Sweden.
+
+```req
+id: SWR-CMS-037
+title: Pilot package
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-155
+sources: D-036
+verification: inspection
+rationale: The pilot is limited to car B (D-036).
+```
+
+### SWR-CMS-038 Free tier selection
+
+The content schema shall mark the questions and the fixed exam simulation of a package that belong to its free tier.
+
+```req
+id: SWR-CMS-038
+title: Free tier selection
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-095
+sources: D-017
+verification: test
+rationale: The business owner chooses the free tier as content (D-017).
+```
+
+### SWR-CMS-039 New package release
+
+The content build shall build a release for a new package without changes to the code of the app or the API.
+
+```req
+id: SWR-CMS-039
+title: New package release
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-115
+sources: D-010
+verification: test
+rationale: New countries and categories are added as content (D-006, D-010).
+```
+
+## 9. Content tool and releases from the launch
+
+### SWR-CMS-040 Web content tool
+
+From the launch, content editors and approvers shall work in Payload CMS 3 in `apps/cms/` through a web browser.
+
+```req
+id: SWR-CMS-040
+title: Web content tool
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-111
+sources: ADR-008, D-013
+verification: inspection
+rationale: Editors need a web tool when the content grows (D-013, ADR-008).
+```
+
+### SWR-CMS-041 Roles in the content tool
+
+The content tool shall give each staff user the role editor or approver, and let only approvers approve a release.
+
+```req
+id: SWR-CMS-041
+title: Roles in the content tool
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-111, SYS-105
+sources: ADR-008
+verification: test
+rationale: Approval stays with the people who have that right (D-037).
+```
+
+### SWR-CMS-042 Pilot content import
+
+Before the launch, the content system shall import the pilot's content files into the content tool with their versions, states and verification records.
+
+```req
+id: SWR-CMS-042
+title: Pilot content import
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-111, SYS-108
+sources: ADR-008
+verification: test
+rationale: The history of the pilot content must not be lost.
+```
+
+### SWR-CMS-043 Agent access
+
+The content tool shall let AI agents create drafts and verification records through its REST API, with one API key per agent.
+
+```req
+id: SWR-CMS-043
+title: Agent access
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-104, SYS-111
+sources: ADR-008
+verification: test
+rationale: AI agents write and verify content at scale, and each key can be revoked (ADR-008).
+```
+
+### SWR-CMS-044 Release signing
+
+The content build shall sign every approved release with Ed25519, with a private key kept outside the repository and outside the content tool's database.
+
+```req
+id: SWR-CMS-044
+title: Release signing
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-105, SYS-112
+sources: ADR-008
+verification: test
+rationale: The app installs only signed releases.
+```
+
+### SWR-CMS-045 Release storage
+
+The content build shall upload each signed release to Object Storage in Scaleway's Paris region.
+
+```req
+id: SWR-CMS-045
+title: Release storage
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-112
+sources: ADR-008
+verification: test
+rationale: The API gives devices access to the releases from there.
+```
+
+### SWR-CMS-046 Content tool in the EU
+
+The content tool and its database shall run in Scaleway's Paris region.
+
+```req
+id: SWR-CMS-046
+title: Content tool in the EU
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-138
+sources: ADR-008
+verification: inspection
+rationale: The content tool holds staff accounts, which are personal data (SYS-138).
+```
+
+### SWR-CMS-047 Content tool over HTTPS
+
+The content tool shall be served only over HTTPS with TLS 1.2 or later.
+
+```req
+id: SWR-CMS-047
+title: Content tool over HTTPS
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-148
+verification: test
+rationale: Staff sign in and work with unpublished content through it.
+```
+
+### SWR-CMS-048 Content tool security review
+
+Before the public launch and before each major release, the content tool shall pass a review against OWASP ASVS level 2, with the findings and their resolution recorded in the repository.
+
+```req
+id: SWR-CMS-048
+title: Content tool security review
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-151
+sources: ADR-008
+verification: inspection
+rationale: A compromised content tool could publish wrong rules to every learner.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Added SWR-CMS-023 to SWR-CMS-048 for SYS-070 to SYS-168, approved by the PO's merge. |
