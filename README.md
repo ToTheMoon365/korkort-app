@@ -4,7 +4,7 @@ Theory practice for driving licences and other licences with theory tests. iOS a
 
 ## Status
 
-Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The stakeholder requirements (StRS) and system requirements (SyRS) are baselined. The architecture and technology choices are recorded in ADRs and in the [tools landscape](docs/decisions/tools-landscape.md). The next step is the software requirements for each subsystem.
+Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The requirements are baselined: the stakeholder requirements (StRS), the system requirements (SyRS), the 356 software requirements (SRS) and the [test plan](docs/05-test/test-plan.md) with 216 test cases. The architecture and technology choices are recorded in ADR-001 to ADR-009 and in the [tools landscape](docs/decisions/tools-landscape.md). The backlog is in GitHub issues and on the project board. The next step is WP-001, the repository skeleton and CI.
 
 ## Language
 
@@ -12,14 +12,16 @@ All project documentation, requirements, code and commits are in English (D-029,
 
 ## Getting started
 
-Requires Node 22 or later and git.
+Requires git and Node 22 or later. Working with Claude Code also needs the GitHub CLI.
 
 ```sh
-git clone <repo-url> korkort-app
+git clone https://github.com/ToTheMoon365/korkort-app.git korkort-app
 cd korkort-app
 npm run setup        # enables the git hooks in .githooks
 npm run trace        # checks requirements traceability
 ```
+
+To work with Claude Code, sign in to the GitHub CLI with access to the project board (`gh auth login --scopes project`). Start Claude Code in the repository folder, so that it loads [CLAUDE.md](CLAUDE.md) and the skills in `.claude/skills/`.
 
 ## Demo of a release
 
@@ -41,14 +43,13 @@ The app does not exist yet. The `demo` command is added with the first work pack
 | [docs/01-process/](docs/01-process/) | The process handbook: requirements, development, test, git and AI agents |
 | [docs/02-stakeholder/](docs/02-stakeholder/) | Business goals (BG) and stakeholder requirements (STK) |
 | [docs/03-system/](docs/03-system/) | System requirements (SYS) |
-| docs/04-software/ | Software requirements per subsystem (SWR) |
-| docs/05-test/ | Test cases (TC) |
+| [docs/04-software/](docs/04-software/) | Software requirements per subsystem (SWR) |
+| [docs/05-test/](docs/05-test/) | Test plan and test cases (TC) |
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR) and the [tools landscape](docs/decisions/tools-landscape.md) |
 | [tools/](tools/) | Traceability check and git checks without external dependencies |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
+| [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI and the pull request template |
-
-Folders without a link are created when their first documents are written.
 
 ## Way of working
 
