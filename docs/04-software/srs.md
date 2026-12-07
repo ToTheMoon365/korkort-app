@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers SYS-001 to SYS-069: practice, explanations, exam simulation, adaptive practice, the AI coach, study content, learner reports, languages, read-aloud, accessibility and offline use. A later version adds the software requirements for SYS-070 to SYS-168 and for the web pages. Until then, the trace check reports those system requirements as coverage gaps.
+This version covers all system requirements, SYS-001 to SYS-168. Every system requirement has at least one software requirement.
 
 ## 2. Document map
 
@@ -26,12 +26,12 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-080 | 80 |
-| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-008 | 8 |
-| [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-021 | 21 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-022 | 22 |
-| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-006 | 6 |
-| swr-web.md | Web pages (WEB) | Not written yet | 0 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-141 | 141 |
+| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-098 | 98 |
+| [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-048 | 48 |
+| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-024 | 24 |
+| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-019 | 19 |
 
 New requirements get the next free number in their file. An ID is never reused or renumbered, also when a requirement is deleted.
 
@@ -47,16 +47,18 @@ The subject of each requirement names the part that must meet it:
 | the gateway | The AI gateway, a module of the API (ADR-005). |
 | the evaluation runner | The program in `tools/eval/` that runs the evaluation sets through the gateway's code (ADR-005). |
 | the content checks | The automated checks of content. In the pilot they run in CI on every pull request. From the launch they run in the release build (ADR-008). |
-| the content build | The step that turns approved content into a signed content release (ADR-001, principle 2). |
+| the content build | The step that turns approved content into a content release (ADR-001, principle 2). |
 | the content schema | The schema in `packages/content-schema`, which defines every content item. |
-| the admin | The admin functions: scripts or one small page in the pilot, a web app from the launch. |
-| CI, the repository | The development process. Used for constraints on how the product is built and tested. |
+| the content system, the content tool | The content system is the schema, the checks and the build together. The content tool is Payload CMS, used from the launch (ADR-008). |
+| the admin, the school portal | The admin functions: scripts or one small page in the pilot, a web app from the launch. The school portal is the part of the admin for driving schools, later. |
+| the web checkout, the web pages | The public web pages (WEB). The web checkout is the part of them where buyers pay. |
+| CI, the repository, the data inventory | The development process and its documents. Used for constraints on how the product is built, tested and documented. |
 
 The attribute block has the same attributes as in the SyRS. `parents` lists the system requirements that the requirement refines. `sources` lists the decisions, ADRs and assumptions that it depends on.
 
 The `phase` attribute says when a requirement is first needed. No software requirement is needed earlier than all of its parents.
 
-All requirements in this version have the status `approved`. They are baselined when the PO merges the pull request that adds them. After that, a requirement changes only through a `req/` branch and a pull request (process handbook, section 6).
+All requirements in this specification have the status `approved`. They are baselined when the PO merges the pull request that adds them. After that, a requirement changes only through a `req/` branch and a pull request (process handbook, section 6).
 
 ## 4. Definitions
 
@@ -64,14 +66,20 @@ The definitions in the SyRS, section 5, apply. This specification adds these ter
 
 | Term | Definition |
 |---|---|
-| Session | A period of study. It starts when the learner starts practice, adaptive practice or an exam simulation. It ends when the learner leaves it, or when the app has been in the background for more than 30 minutes. |
+| Session, study session | A period of study. It starts when the learner starts practice, adaptive practice or an exam simulation. It ends when the learner leaves it, or when the app has been in the background for more than 30 minutes. |
+| App session | The time from when the app is started or brought to the foreground until it has been in the background for more than 30 minutes or is closed. Active users and the crash-free rate are counted from app sessions. |
 | Answer event | The record of one answer. It has an ID made on the device and the content version that the question was shown in. It never changes after it is stored (ADR-001, principle 3). |
-| Local store | The database on the device that holds the installed content releases and the learner's answer events. |
-| Confirmed event | An answer event that the API has acknowledged as stored. |
+| Session event | The record of the start and end of a study session, synced like answer events. |
+| Local store | The database on the device that holds the installed content releases and the learner's events. |
+| Confirmed event | An event that the API has acknowledged as stored. |
+| Checkout token | A short-lived token from the API that the pilot app passes to the web checkout, so that the purchase is linked to the signed-in account (ADR-007). |
+| Purchase ID | A random ID per account that the app passes to the stores with each in-app purchase, so that the API can link the purchase to the account (ADR-009). |
+| Release archive | The store of every published content release, so that any version that a learner saw can be shown again. |
+| Guarantee conditions | The versioned conditions of the pass guarantee that decide eligibility from the engagement log (D-015). |
 
 ## 5. Changes to the allocation
 
-ADR-001, section 5, allocates each system requirement to subsystems. Writing the software requirements refined that allocation for these system requirements. The table shows the current allocation; ADR-001 is not changed.
+ADR-001, section 5, allocates each system requirement to subsystems. Writing the software requirements refined that allocation for the system requirements below. The table shows the current allocation; ADR-001 is not changed.
 
 | System requirement | ADR-001 | Now | Why |
 |---|---|---|---|
@@ -87,19 +95,45 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-046 | APP, API | APP | Reminders are local notifications, so the API has no part in them (ADR-009). |
 | SYS-059 | APP, CMS | APP, CMS, API | In the pilot, the API serves the Somali audio when it is first played (ADR-006). |
 | SYS-063 | APP | APP, CMS | The content checks require a text alternative in every language. |
-
-Some requirements in this version also refine SYS-109, SYS-113, SYS-131 and SYS-162. The later version adds the rest of their software requirements.
+| SYS-070 | API, APP | API, APP, WEB | The web checkout asks for eID sign-in before payment. |
+| SYS-071, SYS-072, SYS-079, SYS-082, SYS-163, SYS-167 | API, APP | API | The app's eID and email sign-in work the same for every case, so only the API's rules differ. |
+| SYS-084 | API, WEB | API, WEB, ADM | The business owner sets the prices in the admin. |
+| SYS-085, SYS-087, SYS-093 | API, WEB | API | The API sets the access period and sends the receipt. The web pages only show the result. |
+| SYS-086 | API, WEB | APP | The app shows the end date and schedules a local notification (ADR-009). |
+| SYS-088, SYS-160 | API, WEB | API, WEB, APP | In the pilot, the app opens the checkout with a checkout token. |
+| SYS-091 | API, WEB | APP, WEB | The app shows the information before an in-app purchase. The API has no part in it. |
+| SYS-092 | API, WEB | API, WEB, APP | The app asks for the consent before an in-app purchase. |
+| SYS-095 | APP, ADM | APP, CMS | The free tier is marked in the content, so it reaches the app with the content release. |
+| SYS-099 | API, APP | API | The API decides eligibility. The app only sends the claim (SYS-100). |
+| SYS-105, SYS-110 | CMS | CMS, APP | The app installs only signed releases and leaves withdrawn questions out. |
+| SYS-108 | CMS, API, APP | CMS, API | The app already stores the content version with each answer (SWR-APP-077). |
+| SYS-113 | CMS, API, APP | CMS, APP | The API has no part in the exam format. |
+| SYS-115 | CMS, API | CMS, API, APP | The app lists the packages from the API's catalogue. |
+| SYS-118 | API, ADM | API, ADM, APP | The app reports app sessions for the active-user counts. |
+| SYS-128 | API, ADM | API, APP | The learner accepts and removes a school's link in the app. |
+| SYS-132, SYS-150 | APP | APP, API | The API computes the crash-free rate and ends sessions after 90 days without use. |
+| SYS-138 | All six | API, AI, CMS, WEB | The app and the admin keep no personal data in data centres of their own. |
+| SYS-139 | All six | API | One data inventory covers every external service. |
+| SYS-141 | API | API, WEB | The web pages load nothing from third parties. |
+| SYS-146 | API, APP | APP | The app uses the API's functions for email changes and settings. |
+| SYS-148, SYS-151 | All six | API, APP, CMS, ADM, WEB | The gateway is part of the API and is covered by the API's requirements. |
+| SYS-149 | API, ADM | API | The API enforces two-factor authentication for every admin function. |
+| SYS-153 | All six | API, AI, APP | The content tool, the admin and the web pages handle none of the data that SYS-153 names. |
+| SYS-157 | API, ADM | API, APP | The app has the sign-in screen. The admin only sends the invitations (SYS-156). |
+| SYS-159 | API, ADM | API, ADM, APP | The app gives access from the entitlement that the invitation created. |
+| SYS-162 | All six | API, CMS | One list in the repository covers every external service, and the content build keeps Somali audio within the free allowance. |
 
 ## 6. Verification methods
 
-The methods are the same as in the SyRS, section 6. Every requirement with the method `test` gets at least one test case in `docs/05-test/`. Until those test cases exist, the trace check reports the requirements as coverage gaps.
+The methods are the same as in the SyRS, section 6. Every requirement gets at least one test case in `docs/05-test/`, whatever its verification method. The test plan in the same folder describes the test levels and how test cases are run.
 
 ## 7. Summary
 
-137 software requirements for SYS-001 to SYS-069: 114 for the pilot, 21 for the public launch and 2 for later. 97 are must, 35 should and 5 could. Every system requirement from SYS-001 to SYS-069 has at least one software requirement.
+356 software requirements: 221 for the pilot, 114 for the public launch and 21 for later. 280 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-168 has at least one software requirement.
 
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version with the software requirements for SYS-001 to SYS-069, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Software requirements for SYS-070 to SYS-168 and the new file swr-web.md. New terms and allocation changes. Approved by the PO's merge. |

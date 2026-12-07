@@ -4,7 +4,7 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The admin gives the business owner and staff their functions: invitations, metri
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 6 software requirements: 6 for the pilot, 0 for the launch and 0 for later.
+This file has 24 software requirements: 15 for the pilot, 5 for the launch and 4 for later.
 
 ## 1. AI coach settings
 
@@ -121,8 +121,319 @@ verification: test
 rationale: The pilot exit criteria require every reported error to be resolved within 7 days (D-040).
 ```
 
+## 3. Invitations and testers
+
+### SWR-ADM-007 Create invitations
+
+The admin shall let the business owner create invitations for a list of email addresses with an end date of the pilot access, and send them by email.
+
+```req
+id: SWR-ADM-007
+title: Create invitations
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-156, SYS-159
+sources: D-038
+verification: test
+rationale: The pilot is by invitation only (D-038).
+```
+
+### SWR-ADM-008 Invitation list
+
+The admin shall list the invitations with their state: sent, used or expired.
+
+```req
+id: SWR-ADM-008
+title: Invitation list
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-156
+verification: test
+rationale: The business owner follows who has joined.
+```
+
+### SWR-ADM-009 Move a tester's account
+
+The admin shall let the business owner move a tester's account to a new email address.
+
+```req
+id: SWR-ADM-009
+title: Move a tester's account
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-158
+sources: D-102
+verification: test
+rationale: Testers without BankID can lose access to their email (D-102).
+```
+
+## 4. Metrics and surveys
+
+### SWR-ADM-010 Metrics view
+
+The admin shall show the daily product metrics for a chosen period and export them as CSV.
+
+```req
+id: SWR-ADM-010
+title: Metrics view
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-118
+sources: D-041
+verification: test
+rationale: The business owner follows the business goals (D-041).
+```
+
+### SWR-ADM-011 Store downloads
+
+The admin shall import the daily downloads per store from App Store Connect and the Google Play Console.
+
+```req
+id: SWR-ADM-011
+title: Store downloads
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-118
+verification: test
+rationale: The stores count downloads, not the app.
+```
+
+### SWR-ADM-012 Pilot exit report
+
+The admin shall show the pilot exit report with the measures of D-040 and, for each measure, whether its criterion is met.
+
+```req
+id: SWR-ADM-012
+title: Pilot exit report
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-119
+sources: D-040
+verification: test
+rationale: The PO decides on the launch from the report (D-040).
+```
+
+### SWR-ADM-013 Create a survey
+
+The admin shall let the business owner create a survey of up to 5 questions, each a single choice, a rating from 1 to 5 or a free text, and select its target group.
+
+```req
+id: SWR-ADM-013
+title: Create a survey
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-120
+sources: D-040
+verification: test
+rationale: Short surveys get answers.
+```
+
+### SWR-ADM-014 Survey results
+
+The admin shall show the answers to each survey with the count per option and the mean rating.
+
+```req
+id: SWR-ADM-014
+title: Survey results
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-120
+verification: test
+rationale: The results feed the pilot exit report.
+```
+
+### SWR-ADM-015 Reasons for stopping
+
+The admin shall show the reasons for stopping with the count per option and the free texts.
+
+```req
+id: SWR-ADM-015
+title: Reasons for stopping
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-121
+verification: test
+rationale: The business owner sees why learners leave.
+```
+
+## 5. Prices, refunds and the guarantee
+
+### SWR-ADM-016 Price setting
+
+The admin shall let the business owner set the price of each package and of the country bundle for each access period.
+
+```req
+id: SWR-ADM-016
+title: Price setting
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-016
+verification: test
+rationale: Prices are a business decision (D-016).
+```
+
+### SWR-ADM-017 Refunds
+
+The admin shall let the business owner refund a web purchase or a Google Play purchase in full.
+
+```req
+id: SWR-ADM-017
+title: Refunds
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-094
+sources: ADR-007, ADR-009
+verification: test
+rationale: The business owner handles refunds in one place. Only Apple refunds App Store purchases (ADR-009).
+```
+
+### SWR-ADM-018 Claim review
+
+The admin shall show each guarantee claim with the eligibility result, the result of each condition and a summary of the engagement log, and let the business owner approve or reject it.
+
+```req
+id: SWR-ADM-018
+title: Claim review
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-101
+sources: D-015
+verification: test
+rationale: The business owner decides each claim on the facts (D-015).
+```
+
+## 6. School portal
+
+### SWR-ADM-019 Licence orders
+
+The admin shall let the business owner register a school's licence order with its package, access period, number of licences and invoice reference.
+
+```req
+id: SWR-ADM-019
+title: Licence orders
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-125
+sources: D-018
+verification: test
+rationale: Schools pay by invoice (D-018).
+```
+
+### SWR-ADM-020 School users
+
+The school portal shall let a school administrator invite and remove instructors.
+
+```req
+id: SWR-ADM-020
+title: School users
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-124
+sources: D-035
+verification: test
+rationale: Schools manage their own staff.
+```
+
+### SWR-ADM-021 School activation codes
+
+The school portal shall let a school administrator create activation codes from the school's licences and see which codes are used.
+
+```req
+id: SWR-ADM-021
+title: School activation codes
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-126
+sources: D-035
+verification: test
+rationale: The school hands out its licences.
+```
+
+### SWR-ADM-022 Teacher view
+
+The school portal shall show an instructor, for each learner linked to the school, the progress per test area, the readiness estimate and the exam simulation results.
+
+```req
+id: SWR-ADM-022
+title: Teacher view
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-127
+sources: D-035
+verification: test
+rationale: Instructors follow their students (D-035).
+```
+
+## 7. Security
+
+### SWR-ADM-023 Admin security review
+
+Before the public launch and before each major release, the admin shall pass a review against OWASP ASVS level 2, with the findings and their resolution recorded in the repository.
+
+```req
+id: SWR-ADM-023
+title: Admin security review
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-151
+verification: inspection
+rationale: The admin gives access to personal data and refunds.
+```
+
+### SWR-ADM-024 Admin over HTTPS
+
+The admin web app shall be served only over HTTPS with TLS 1.2 or later.
+
+```req
+id: SWR-ADM-024
+title: Admin over HTTPS
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-148
+verification: test
+rationale: The admin shows personal data.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Added SWR-ADM-007 to SWR-ADM-024 for SYS-070 to SYS-168, approved by the PO's merge. |

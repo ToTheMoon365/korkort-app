@@ -1,0 +1,347 @@
+---
+id: SRS-001.WEB
+title: Software Requirements - Web Pages (WEB)
+type: specification
+part of: SRS-001
+status: approved
+version: 1.0
+date: 2026-12-07
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# Software Requirements: Web Pages (WEB)
+
+The web pages are the public pages: the web checkout, the privacy notice and the terms of use (ADR-001). They are static pages built with Astro, with almost no JavaScript (tools landscape). The checkout calls the API, and the API creates the payment at Mollie (ADR-007). There is no web app for learners (D-022).
+
+Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
+
+This file has 19 software requirements: 11 for the pilot, 5 for the launch and 3 for later.
+
+## 1. Web checkout
+
+### SWR-WEB-001 Package choice
+
+The web checkout shall show the packages, the country bundle and the access periods of 3, 6 and 12 months with the prices from the API.
+
+```req
+id: SWR-WEB-001
+title: Package choice
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-016
+verification: test
+rationale: The buyer chooses what to buy (D-016).
+```
+
+### SWR-WEB-002 Checkout token in the pilot
+
+In the pilot, the web checkout shall accept a purchase only with a valid checkout token from the app.
+
+```req
+id: SWR-WEB-002
+title: Checkout token in the pilot
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088
+sources: ADR-007
+verification: test
+rationale: The token links the purchase to the tester's account (ADR-007).
+```
+
+### SWR-WEB-003 Test mode notice
+
+In the pilot, the web checkout shall state on every page that payments are made in test mode and that no money is charged.
+
+```req
+id: SWR-WEB-003
+title: Test mode notice
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-160
+sources: D-039
+verification: test
+rationale: Testers must not believe that they pay real money (D-039).
+```
+
+### SWR-WEB-004 Hosted payment
+
+The web checkout shall send the buyer to Mollie's hosted checkout with Swish and card as payment methods.
+
+```req
+id: SWR-WEB-004
+title: Hosted payment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088, SYS-152
+sources: ADR-007
+verification: test
+rationale: Card details are entered only at the payment provider (SYS-152).
+```
+
+### SWR-WEB-005 No card fields
+
+The web pages shall contain no input field for card details.
+
+```req
+id: SWR-WEB-005
+title: No card fields
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-152
+verification: inspection
+rationale: Card data never passes through our pages.
+```
+
+### SWR-WEB-006 Payment result
+
+After payment, the web checkout shall show whether the payment succeeded, from the order status in the API, and tell the buyer that the access is ready in the app.
+
+```req
+id: SWR-WEB-006
+title: Payment result
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088
+sources: ADR-007
+verification: test
+rationale: The buyer knows the result at once.
+```
+
+### SWR-WEB-007 eID sign-in before payment
+
+From the launch, the web checkout shall require the buyer to sign in with eID before payment.
+
+```req
+id: SWR-WEB-007
+title: eID sign-in before payment
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-088, SYS-070
+sources: ADR-004, ADR-007
+verification: test
+rationale: Each purchase must belong to a verified identity (SYS-070).
+```
+
+### SWR-WEB-008 Information before payment
+
+Before the buyer goes to payment, the web checkout shall show the price including VAT, the access period, the conditions of the pass guarantee and the information on the right of withdrawal.
+
+```req
+id: SWR-WEB-008
+title: Information before payment
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-091
+verification: test
+rationale: Consumer law requires the information before payment.
+```
+
+### SWR-WEB-009 Consent before payment
+
+The web checkout shall let the buyer continue to payment only after the buyer has agreed to immediate access and confirmed that the right of withdrawal is thereby lost.
+
+```req
+id: SWR-WEB-009
+title: Consent before payment
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-092
+verification: test
+rationale: The consent must be given before payment.
+```
+
+### SWR-WEB-010 Guardian purchase
+
+The web checkout shall let a buyer who signed in with BankID buy a package for a learner aged 15 to 17 by entering the learner's email address and date of birth.
+
+```req
+id: SWR-WEB-010
+title: Guardian purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-164
+sources: D-043
+verification: test
+rationale: Guardians can buy for learners without BankID (D-043).
+```
+
+### SWR-WEB-011 Gift purchase
+
+The web checkout shall let a buyer buy a gift code for a package and access period, and show the code after payment.
+
+```req
+id: SWR-WEB-011
+title: Gift purchase
+type: functional
+status: approved
+priority: could
+phase: later
+parents: SYS-097
+sources: D-020
+verification: test
+rationale: Gifts are a sales channel (D-020).
+```
+
+### SWR-WEB-012 Prices in the country's currency
+
+The web checkout shall show each price in the currency of the package's country.
+
+```req
+id: SWR-WEB-012
+title: Prices in the country's currency
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-116
+sources: D-006
+verification: test
+rationale: Buyers in each country pay in their own currency (D-006).
+```
+
+### SWR-WEB-013 Local formats
+
+The web pages shall format dates, numbers and prices by the conventions of the page language and the package's country.
+
+```req
+id: SWR-WEB-013
+title: Local formats
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-117
+verification: test
+rationale: Familiar formats avoid misunderstandings.
+```
+
+## 2. Information pages
+
+### SWR-WEB-014 Privacy notice and terms
+
+The web pages shall publish the current privacy notice and terms of use, each with its version and date.
+
+```req
+id: SWR-WEB-014
+title: Privacy notice and terms
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-144
+verification: test
+rationale: The app links to them, and people can read them before they install.
+```
+
+### SWR-WEB-015 Page languages
+
+The web pages shall be available in Swedish, English, Arabic and Somali, with a right-to-left layout in Arabic.
+
+```req
+id: SWR-WEB-015
+title: Page languages
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-144, SYS-053
+sources: D-007
+verification: test
+rationale: Buyers and learners read the same languages as in the app (D-007).
+```
+
+## 3. Privacy and security
+
+### SWR-WEB-016 No third-party resources
+
+The web pages shall load no scripts, fonts, images or tracking pixels from third parties.
+
+```req
+id: SWR-WEB-016
+title: No third-party resources
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-138, SYS-141
+sources: A-003
+verification: test
+rationale: Third-party resources send visitors' data to others, and without them no cookie banner is needed.
+```
+
+### SWR-WEB-017 HTTPS only
+
+The web pages shall be served only over HTTPS with TLS 1.2 or later and with HTTP Strict Transport Security.
+
+```req
+id: SWR-WEB-017
+title: HTTPS only
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-148
+verification: test
+rationale: Personal data must be encrypted in transit.
+```
+
+### SWR-WEB-018 Hosting in the EU/EEA
+
+The web pages shall be served from a host in the EU/EEA.
+
+```req
+id: SWR-WEB-018
+title: Hosting in the EU/EEA
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-138
+sources: D-027
+verification: inspection
+rationale: Visitors' data stays in the EU/EEA (D-027).
+```
+
+### SWR-WEB-019 Web security review
+
+Before the public launch and before each major release, the web checkout shall pass a review against OWASP ASVS level 2, with the findings and their resolution recorded in the repository.
+
+```req
+id: SWR-WEB-019
+title: Web security review
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-151
+verification: inspection
+rationale: The checkout handles identities and payments.
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-07 | First version, approved by the PO's merge. |

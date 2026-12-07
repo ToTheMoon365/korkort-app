@@ -4,7 +4,7 @@ title: Software Requirements - AI Services (AI)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The AI services subsystem is the coach gateway and its evaluation (ADR-001, ADR-
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 21 software requirements: 21 for the pilot, 0 for the launch and 0 for later.
+This file has 26 software requirements: 26 for the pilot, 0 for the launch and 0 for later.
 
 ## 1. Answers
 
@@ -375,8 +375,94 @@ verification: inspection
 rationale: Every change that can affect answers is tested before it is merged.
 ```
 
+## 4. Privacy
+
+### SWR-AI-022 No personal data to the model
+
+The gateway shall send the model no account ID, name, identity number, email address or other contact detail.
+
+```req
+id: SWR-AI-022
+title: No personal data to the model
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-143
+sources: D-042, ADR-005
+verification: test
+rationale: The AI service needs only the content and the question (SYS-143).
+```
+
+### SWR-AI-023 Contact details removed from questions
+
+Before it sends a question to the model, the gateway shall replace email addresses, phone numbers and Swedish identity numbers in the question text with a placeholder.
+
+```req
+id: SWR-AI-023
+title: Contact details removed from questions
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-143
+sources: ADR-005
+verification: test
+rationale: Learners sometimes type their own details.
+```
+
+### SWR-AI-024 Conversation retention
+
+The gateway shall delete a stored coach conversation 90 days after its last message.
+
+```req
+id: SWR-AI-024
+title: Conversation retention
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-143
+verification: test
+rationale: Conversations are kept only as long as they help the learner (SYS-143).
+```
+
+### SWR-AI-025 No conversation text in logs
+
+The gateway shall log token counts, costs and error codes, but never the text of coach questions or answers.
+
+```req
+id: SWR-AI-025
+title: No conversation text in logs
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-153
+verification: test
+rationale: Coach conversations can contain personal matters.
+```
+
+### SWR-AI-026 AI processing in the EU
+
+The gateway shall call the model only through Amazon Bedrock's EU inference profile from the eu-west-3 region.
+
+```req
+id: SWR-AI-026
+title: AI processing in the EU
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-138
+sources: ADR-005
+verification: inspection
+rationale: AI processing stays in the EU/EEA (SYS-138, ADR-005).
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Added SWR-AI-022 to SWR-AI-026 for SYS-070 to SYS-168, approved by the PO's merge. |
