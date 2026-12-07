@@ -4,8 +4,8 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.1
-date: 2026-12-05
+version: 1.2
+date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -187,7 +187,7 @@ rationale: D-027 requires an EU region. This also limits the choice of AI provid
 
 ### SYS-139 Processors
 
-Every service that processes personal data for the system shall be covered by a data processing agreement that keeps the processing within the EU/EEA.
+Every service that processes personal data on behalf of the system shall be covered by a data processing agreement that keeps the processing within the EU/EEA.
 
 ```req
 id: SYS-139
@@ -199,7 +199,7 @@ phase: pilot
 parents: STK-044
 sources: D-027
 verification: inspection
-rationale: GDPR requires an agreement with every processor.
+rationale: GDPR requires an agreement with every processor. Services that are independent controllers of the data they receive, such as the eID broker, the payment provider and the app stores, sign no such agreement; the privacy notice names them as recipients (SYS-144).
 ```
 
 ### SYS-140 Identity number not readable
@@ -453,3 +453,4 @@ rationale: The product shows no ads (STK-048), and tracking components would col
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-129 to SYS-154, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-103: SYS-129 moved to the launch. |
+| 1.2 | 2026-12-07 | Clarification: SYS-139 applies to services that process personal data on behalf of the system. Independent controllers are named in the privacy notice instead (ADR-004, ADR-007, ADR-009). |
