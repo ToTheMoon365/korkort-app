@@ -1,0 +1,403 @@
+---
+id: SRS-001.CMS
+title: Software Requirements - Content System (CMS)
+type: specification
+part of: SRS-001
+status: approved
+version: 1.0
+date: 2026-12-07
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# Software Requirements: Content System (CMS)
+
+The content system holds the content schema, the content pipeline with its checks, and the build of signed content releases (ADR-001). In the pilot, content is kept as YAML files in `content/` and reviewed through pull requests. From the launch, editors and approvers work in Payload CMS (ADR-008). Where a requirement says "the content checks", the checks run in CI on every pull request in the pilot and in the release build from the launch. Where it says "the content schema", it means the schema in `packages/content-schema`.
+
+Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
+
+This file has 22 software requirements: 17 for the pilot, 4 for the launch and 1 for later.
+
+## 1. Questions, explanations and sources
+
+### SWR-CMS-001 Answer options
+
+The content checks shall reject a question with fewer than two or more than five answer options, or without exactly one correct option.
+
+```req
+id: SWR-CMS-001
+title: Answer options
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-002, SYS-109
+verification: test
+rationale: The app relies on the multiple-choice format of the theory test.
+```
+
+### SWR-CMS-002 Explanation for every option
+
+The content checks shall reject a content release in which a published question lacks an explanation for any of its answer options in any content language.
+
+```req
+id: SWR-CMS-002
+title: Explanation for every option
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-008, SYS-109
+verification: test
+rationale: The app shows the explanation of whatever option the learner chooses (SYS-007).
+```
+
+### SWR-CMS-003 Source reference
+
+The content checks shall reject a published question without a source reference, or with a source reference that lacks the name, the number or the section of the provision.
+
+```req
+id: SWR-CMS-003
+title: Source reference
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-009, SYS-109
+sources: D-037
+verification: test
+rationale: The reference makes each question verifiable, for example "Trafikförordningen (1998:1276) 3 kap. 18 §".
+```
+
+### SWR-CMS-004 Provision wording in the release
+
+Each content release shall contain the wording of every provision that a published question of the package cites.
+
+```req
+id: SWR-CMS-004
+title: Provision wording in the release
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-011
+verification: test
+rationale: The app shows the wording offline (SYS-011).
+```
+
+## 2. Exam formats
+
+### SWR-CMS-005 Exam format consistency
+
+The content checks shall reject an exam format whose numbers of questions per test area do not add up to its total number of questions, or whose number of scored questions or pass mark is larger than that total.
+
+```req
+id: SWR-CMS-005
+title: Exam format consistency
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-012, SYS-113
+sources: A-004
+verification: test
+rationale: The app assembles exams from the format and must be able to trust it.
+```
+
+### SWR-CMS-006 Car B exam format
+
+The car B package for Sweden shall define the exam format as 70 questions, of which 65 are scored, a pass mark of 52 correct scored answers and a time limit of 50 minutes.
+
+```req
+id: SWR-CMS-006
+title: Car B exam format
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-013
+sources: A-004
+verification: inspection
+rationale: This is Trafikverket's current format for the B theory test.
+```
+
+### SWR-CMS-007 Format checked against the authority
+
+A content release that changes an exam format shall be approved only together with a record of the check against the authority's current format, with the date and the address of the source.
+
+```req
+id: SWR-CMS-007
+title: Format checked against the authority
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-013, SYS-113
+sources: A-004
+verification: inspection
+rationale: Authorities change test formats, and the change must be traceable.
+```
+
+### SWR-CMS-008 Extended time limits for car B
+
+The exam format of the car B package shall list the extended time limits of 75 and 90 minutes.
+
+```req
+id: SWR-CMS-008
+title: Extended time limits for car B
+type: constraint
+status: approved
+priority: should
+phase: pilot
+parents: SYS-018
+verification: inspection
+rationale: Trafikverket offers adapted tests with extended time. The values are content data and can change with the package.
+```
+
+### SWR-CMS-009 Enough knowledge points per test area
+
+The content checks shall reject a content release in which a test area has fewer distinct knowledge points among its published questions than the exam format's number of questions for that area.
+
+```req
+id: SWR-CMS-009
+title: Enough knowledge points per test area
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-019, SYS-012
+verification: test
+rationale: Otherwise the app cannot assemble an exam with one question per knowledge point.
+```
+
+## 3. Study content
+
+### SWR-CMS-010 Theory sections
+
+The content schema shall store each theory section with its package, test area, title, text and images, in every content language.
+
+```req
+id: SWR-CMS-010
+title: Theory sections
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-043
+sources: D-011
+verification: test
+rationale: The app shows theory organised by test area.
+```
+
+### SWR-CMS-011 Link from a question to theory
+
+The content checks shall reject a question that links to a theory section that is not part of the same content release.
+
+```req
+id: SWR-CMS-011
+title: Link from a question to theory
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-044
+verification: test
+rationale: A link to theory must always open.
+```
+
+### SWR-CMS-012 Video in the content model
+
+The content schema shall allow a video as the media of a question and as a block of an explanation.
+
+```req
+id: SWR-CMS-012
+title: Video in the content model
+type: functional
+status: approved
+priority: could
+phase: later
+parents: SYS-047
+sources: D-011
+verification: test
+rationale: Video is deferred (D-011), but the content model shall not block it.
+```
+
+## 4. Languages and translations
+
+### SWR-CMS-013 All content languages
+
+The content checks shall reject a content release in which a published question, answer option, explanation, road sign name or theory section lacks a text in Swedish, English, Arabic or Somali.
+
+```req
+id: SWR-CMS-013
+title: All content languages
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-054, SYS-109
+sources: D-007
+verification: test
+rationale: Every learner must get the whole package in their language.
+```
+
+### SWR-CMS-014 Translation verification
+
+The content checks shall reject a content release in which a translated language version of a published item has no passed verification record against the Swedish original of the same item version.
+
+```req
+id: SWR-CMS-014
+title: Translation verification
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-058
+sources: D-037
+verification: test
+rationale: A translation can change the meaning of a traffic rule, and AI translation is used in the pilot.
+```
+
+### SWR-CMS-015 Text alternatives in every language
+
+The content checks shall reject an image answer option, or a question image marked as needed to answer, that lacks a text alternative in any content language.
+
+```req
+id: SWR-CMS-015
+title: Text alternatives in every language
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-063
+verification: test
+rationale: The app reads the text alternative to screen reader users (SYS-063).
+```
+
+## 5. Read-aloud audio
+
+### SWR-CMS-016 Somali audio generation
+
+The content build shall generate an MP3 file, mono at 16 kHz and 32 kbit/s, with the voice so-SO-UbaxNeural for the Somali text of every published question, answer option and explanation.
+
+```req
+id: SWR-CMS-016
+title: Somali audio generation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-059
+sources: ADR-006
+verification: test
+rationale: Many devices have no Somali voice, so Somali is read from generated audio (ADR-006).
+```
+
+### SWR-CMS-017 Speech text
+
+Before synthesis, the content build shall replace symbols and abbreviations in the Somali text with words, using a list kept in the repository.
+
+```req
+id: SWR-CMS-017
+title: Speech text
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-059
+sources: ADR-006
+verification: test
+rationale: The Somali voices do not support pronunciation lexicons, so the text itself must be speakable.
+```
+
+### SWR-CMS-018 Audio only for new texts
+
+The content build shall name each audio file by a hash of its speech text and voice, and shall generate audio only for speech texts that have no file yet.
+
+```req
+id: SWR-CMS-018
+title: Audio only for new texts
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-059, SYS-162
+sources: ADR-006
+verification: test
+rationale: Regenerating unchanged texts would waste the free allowance.
+```
+
+### SWR-CMS-019 Free allowance for audio
+
+The content build shall stop generating audio before the characters generated in the current month would exceed the free allowance of the voice service, and shall list the texts that remain.
+
+```req
+id: SWR-CMS-019
+title: Free allowance for audio
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-162
+sources: ADR-006, D-039
+verification: test
+rationale: The pilot runs at zero cost, and paid use needs the PO's approval (D-039).
+```
+
+### SWR-CMS-020 Audio for every Somali text
+
+The content checks shall reject a content release in which a published Somali text lacks its audio file.
+
+```req
+id: SWR-CMS-020
+title: Audio for every Somali text
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-059, SYS-109
+sources: ADR-006
+verification: test
+rationale: Read-aloud must work for every Somali text that learners see.
+```
+
+### SWR-CMS-021 Somali audio download
+
+The content build shall package the Somali audio of each package as a separate download, and shall list its size and the hash of every audio file in the release manifest.
+
+```req
+id: SWR-CMS-021
+title: Somali audio download
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-061
+sources: ADR-006
+verification: test
+rationale: The app shows the size before the download and verifies every file (ADR-001, principle 2).
+```
+
+## 6. Package size
+
+### SWR-CMS-022 Images for the app
+
+The content build shall convert every image to AVIF or WebP at the sizes the app displays, and shall fail when the car B package in one content language exceeds 150 MB without audio.
+
+```req
+id: SWR-CMS-022
+title: Images for the app
+type: quality
+status: approved
+priority: should
+phase: launch
+parents: SYS-069
+verification: test
+rationale: Many learners have phones with little free storage.
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
