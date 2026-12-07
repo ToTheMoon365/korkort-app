@@ -1,0 +1,363 @@
+---
+id: TCS-001.CMS
+title: Test Cases - Content System (CMS)
+type: specification
+part of: TCS-001
+status: approved
+version: 1.0
+date: 2026-12-07
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# Test Cases: Content System (CMS)
+
+Test cases for the content schema, the content checks and the content build. Unit tests run with Vitest on the test package and on fixtures that each contain one deliberate fault. The [test plan](test-plan.md) describes the test package and the environments.
+
+This file has 27 test cases: 16 unit, 7 integration, 1 system, 3 review.
+
+## 1. Questions, explanations and sources
+
+### TC-CMS-001 Answer options
+
+Run the checks on questions with 1, 2, 5 and 6 options and with 0, 1 and 2 correct options. Expected: only the questions with 2 to 5 options and exactly one correct option pass.
+
+```test
+id: TC-CMS-001
+title: Answer options
+verifies: SWR-CMS-001, SYS-002, SYS-109
+level: unit
+status: approved
+```
+
+### TC-CMS-002 Explanation for every option
+
+Run the checks on a release in which one option of one question lacks its Somali explanation. Expected: the release is rejected, and the missing explanation is named.
+
+```test
+id: TC-CMS-002
+title: Explanation for every option
+verifies: SWR-CMS-002, SYS-008, SYS-109
+level: unit
+status: approved
+```
+
+### TC-CMS-003 Source reference
+
+Run the checks on questions without a source reference and with references that lack the name, the number or the section. Expected: each is rejected, and "Trafikförordningen (1998:1276) 3 kap. 18 §" passes.
+
+```test
+id: TC-CMS-003
+title: Source reference
+verifies: SWR-CMS-003, SYS-009, SYS-109
+level: unit
+status: approved
+```
+
+### TC-CMS-004 Provision wording in the release
+
+Build a release of the test package. Expected: it contains the wording of every provision that a published question cites.
+
+```test
+id: TC-CMS-004
+title: Provision wording in the release
+verifies: SWR-CMS-004
+level: integration
+status: approved
+```
+
+## 2. Exam formats
+
+### TC-CMS-005 Exam format consistency
+
+Run the checks on a format whose area counts do not add up to its total, on formats whose scored count or pass mark exceeds the total, and on a release with fewer knowledge points in an area than the format needs. Expected: each is rejected, and the test format passes.
+
+```test
+id: TC-CMS-005
+title: Exam format consistency
+verifies: SWR-CMS-005, SYS-012, SYS-113, SWR-CMS-009, SYS-019
+level: unit
+status: approved
+```
+
+### TC-CMS-006 Car B exam format
+
+Compare the car B format with Trafikverket's current information and with the release's check record. Expected: 70 questions, 65 scored, a pass mark of 52, 50 minutes, extended limits of 75 and 90 minutes, and a check record with the date and the address of the source.
+
+```test
+id: TC-CMS-006
+title: Car B exam format
+verifies: SWR-CMS-006, SYS-013, SWR-CMS-007, SYS-113, SWR-CMS-008, SYS-018
+level: review
+status: approved
+```
+
+## 3. Study content
+
+### TC-CMS-007 Theory, links and video
+
+Validate theory sections in every content language, a question that links to a theory section outside the release, and a question with a video and an explanation with a video block. Expected: the theory sections and the video media validate, and the link outside the release is rejected.
+
+```test
+id: TC-CMS-007
+title: Theory, links and video
+verifies: SWR-CMS-010, SYS-043, SWR-CMS-011, SYS-044, SWR-CMS-012, SYS-047
+level: unit
+status: approved
+```
+
+## 4. Languages and translations
+
+### TC-CMS-008 All content languages
+
+Remove the Somali text of one road sign name and of one theory section in a release. Expected: the release is rejected, and both items are named.
+
+```test
+id: TC-CMS-008
+title: All content languages
+verifies: SWR-CMS-013, SYS-054, SYS-109
+level: unit
+status: approved
+```
+
+### TC-CMS-009 Translation verification
+
+Change the Swedish original of a verified item and keep its Arabic translation with the old verification record. Expected: the release is rejected until the translation has a passed record against the new version.
+
+```test
+id: TC-CMS-009
+title: Translation verification
+verifies: SWR-CMS-014, SYS-058
+level: unit
+status: approved
+```
+
+### TC-CMS-010 Text alternatives in every language
+
+Remove the Arabic text alternative of an image option and of a question image that is needed to answer. Expected: the release is rejected, and both are named.
+
+```test
+id: TC-CMS-010
+title: Text alternatives in every language
+verifies: SWR-CMS-015, SYS-063
+level: unit
+status: approved
+```
+
+## 5. Read-aloud audio and images
+
+### TC-CMS-011 Somali audio build
+
+Build the audio of the test package against a stub of the voice service, then change one Somali text and build again. Expected: there is an MP3 file, mono at 16 kHz and 32 kbit/s with the voice so-SO-UbaxNeural, for every Somali question, option and explanation, symbols and abbreviations from the list are sent as words, files are named by hash, and the second build generates only the changed text.
+
+```test
+id: TC-CMS-011
+title: Somali audio build
+verifies: SWR-CMS-016, SYS-059, SWR-CMS-017, SWR-CMS-018, SYS-162
+level: integration
+status: approved
+```
+
+### TC-CMS-012 Free allowance for audio
+
+Set the characters used this month just below the free allowance and build texts that would exceed it. Expected: generation stops before the allowance is exceeded, and the remaining texts are listed.
+
+```test
+id: TC-CMS-012
+title: Free allowance for audio
+verifies: SWR-CMS-019, SYS-162
+level: unit
+status: approved
+```
+
+### TC-CMS-013 Audio for every Somali text
+
+Delete one audio file from the test release. Expected: the release is rejected.
+
+```test
+id: TC-CMS-013
+title: Audio for every Somali text
+verifies: SWR-CMS-020, SYS-059, SYS-109
+level: unit
+status: approved
+```
+
+### TC-CMS-014 Somali audio download
+
+Build a release of the test package. Expected: the Somali audio is a separate download, and the manifest lists its size and the hash of every audio file.
+
+```test
+id: TC-CMS-014
+title: Somali audio download
+verifies: SWR-CMS-021, SYS-061
+level: integration
+status: approved
+```
+
+### TC-CMS-015 Images for the app
+
+Build the car B package, then add images until one language exceeds 150 MB without audio. Expected: every image is AVIF or WebP at the sizes the app displays, and the second build fails.
+
+```test
+id: TC-CMS-015
+title: Images for the app
+verifies: SWR-CMS-022, SYS-069
+level: integration
+status: approved
+```
+
+## 6. Content model and states
+
+### TC-CMS-016 Question model
+
+Validate a complete question and copies that each lack one field of the model. Expected: the complete question passes, and each copy is rejected with the missing field named.
+
+```test
+id: TC-CMS-016
+title: Question model
+verifies: SWR-CMS-023, SYS-102, SWR-CMS-024
+level: unit
+status: approved
+```
+
+### TC-CMS-017 States and verification records
+
+Validate items in each state, an item in an unknown state, and a verified item whose Arabic version lacks a passed record for one cited provision. Expected: only draft, verified, approved and withdrawn are accepted, the incomplete item is rejected, and a complete record holds the result, the verifier with the model name for an AI agent, and the time.
+
+```test
+id: TC-CMS-017
+title: States and verification records
+verifies: SWR-CMS-025, SYS-103, SWR-CMS-026, SYS-104, SWR-CMS-029
+level: unit
+status: approved
+```
+
+### TC-CMS-018 Release contents and versions
+
+Build a release from items in every state and approve it, then change one item and build the next release. Expected: only approved item versions are in the first release and are recorded as published from its approval, the changed item gets a new version number, and both versions remain in the release archive.
+
+```test
+id: TC-CMS-018
+title: Release contents and versions
+verifies: SWR-CMS-027, SWR-CMS-028, SWR-CMS-033, SYS-108
+level: integration
+status: approved
+```
+
+### TC-CMS-019 Release approval in the pilot
+
+Inspect the branch protection of main and the release workflow. Expected: releases are built only from main, only the approver can merge to main, and the content checks are required on every pull request.
+
+```test
+id: TC-CMS-019
+title: Release approval in the pilot
+verifies: SWR-CMS-030, SYS-105, SWR-CMS-035, SYS-109
+level: review
+status: approved
+```
+
+### TC-CMS-020 Review sample
+
+Draw samples for releases with 10, 150 and 1,000 new or changed items, twice with the same seed. Expected: samples of 10, 20 and 100 items, and the same seed gives the same sample.
+
+```test
+id: TC-CMS-020
+title: Review sample
+verifies: SWR-CMS-031, SYS-106
+level: unit
+status: approved
+```
+
+### TC-CMS-021 Content origin
+
+Validate items without an origin, with "original", with a named free source, and without the flag for AI participation. Expected: the items without an origin or without the flag are rejected.
+
+```test
+id: TC-CMS-021
+title: Content origin
+verifies: SWR-CMS-032, SYS-107
+level: unit
+status: approved
+```
+
+## 7. Packages
+
+### TC-CMS-022 Package definition
+
+Validate the test package definition and copies that each lack one field. Expected: the country, licence category, content languages, test areas and exam format are required.
+
+```test
+id: TC-CMS-022
+title: Package definition
+verifies: SWR-CMS-036, SYS-114
+level: unit
+status: approved
+```
+
+### TC-CMS-023 Pilot package
+
+List the packages in the pilot's content folder and release. Expected: only car B for Sweden.
+
+```test
+id: TC-CMS-023
+title: Pilot package
+verifies: SWR-CMS-037, SYS-155
+level: review
+status: approved
+```
+
+### TC-CMS-024 Free tier selection
+
+Mark 50 questions and one fixed exam simulation of the test package as free. Expected: the release lists exactly these as the free tier.
+
+```test
+id: TC-CMS-024
+title: Free tier selection
+verifies: SWR-CMS-038
+level: unit
+status: approved
+```
+
+## 8. Content tool and releases from the launch
+
+### TC-CMS-025 Content tool roles and import
+
+Import the pilot content into the content tool, then sign in as an editor and as an approver. Expected: every item keeps its versions, states and verification records, and only the approver can approve a release.
+
+```test
+id: TC-CMS-025
+title: Content tool roles and import
+verifies: SWR-CMS-040, SYS-111, SWR-CMS-041, SWR-CMS-042
+level: system
+status: approved
+```
+
+### TC-CMS-026 Agent access
+
+Create a draft and a verification record through the REST API with an agent's key, then revoke the key. Expected: both are created with the agent named, and the revoked key is refused.
+
+```test
+id: TC-CMS-026
+title: Agent access
+verifies: SWR-CMS-043
+level: integration
+status: approved
+```
+
+### TC-CMS-027 Release signing and storage
+
+Approve a release in the content tool. Expected: it is signed with Ed25519 with a key that is neither in the repository nor in the database, and it is uploaded to Object Storage in the Paris region.
+
+```test
+id: TC-CMS-027
+title: Release signing and storage
+verifies: SWR-CMS-044, SWR-CMS-045
+level: integration
+status: approved
+```
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
