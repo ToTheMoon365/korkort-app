@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The backend is one TypeScript service on Scaleway in the Paris region (ADR-003).
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 8 software requirements: 5 for the pilot, 3 for the launch and 0 for later.
+This file has 98 software requirements: 44 for the pilot, 46 for the launch and 8 for later.
 
 ## 1. Reports from learners
 
@@ -155,8 +155,1526 @@ verification: test
 rationale: In the pilot, Somali audio is downloaded when it is first played (ADR-006).
 ```
 
+## 3. Sign-in and sessions
+
+### SWR-API-009 One-time codes
+
+The API shall send a sign-in code of 6 digits to the email address, valid for 10 minutes and for one use.
+
+```req
+id: SWR-API-009
+title: One-time codes
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-157, SYS-078, SYS-165
+sources: ADR-001
+verification: test
+rationale: Short-lived codes for one use are safe without passwords (ADR-001, principle 5).
+```
+
+### SWR-API-010 Wrong code attempts
+
+The API shall invalidate a sign-in code after 5 wrong attempts.
+
+```req
+id: SWR-API-010
+title: Wrong code attempts
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-157
+verification: test
+rationale: Guessing a code must not be practical.
+```
+
+### SWR-API-011 Code sending limit
+
+The API shall send at most 5 sign-in codes per email address per hour.
+
+```req
+id: SWR-API-011
+title: Code sending limit
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-157, SYS-162
+verification: test
+rationale: The limit stops abuse and keeps email sending within the free plan.
+```
+
+### SWR-API-012 Invitation required in the pilot
+
+In the pilot, the API shall create an account only for an email address that has an unused invitation sent less than 30 days earlier.
+
+```req
+id: SWR-API-012
+title: Invitation required in the pilot
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-156
+sources: D-038
+verification: test
+rationale: The pilot is closed to invited testers (D-038).
+```
+
+### SWR-API-013 Invitation entitlement
+
+When an invited tester's account is created, the API shall give it an entitlement to the car B package with the source invitation, valid until the end date in the invitation.
+
+```req
+id: SWR-API-013
+title: Invitation entitlement
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-159, SYS-123
+sources: D-039
+verification: test
+rationale: Testers get access without payment (D-039).
+```
+
+### SWR-API-014 Device session expiry
+
+The API shall end a device session after 90 days without a request from the device.
+
+```req
+id: SWR-API-014
+title: Device session expiry
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-150
+verification: test
+rationale: Old sessions on lost or sold devices must stop working.
+```
+
+### SWR-API-015 Verified email change
+
+The API shall replace an account's email address only after the code sent to the new address has been entered, and shall then send a notice to the old address.
+
+```req
+id: SWR-API-015
+title: Verified email change
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-078
+verification: test
+rationale: The notice warns the learner if someone else changed the address.
+```
+
+### SWR-API-016 Pilot account move
+
+When the business owner moves a tester's account to a new email address, the API shall keep the account's entitlements and answer events and end all its device sessions.
+
+```req
+id: SWR-API-016
+title: Pilot account move
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-158
+sources: D-102
+verification: test
+rationale: A tester who loses access to their email keeps their progress (D-102).
+```
+
+### SWR-API-017 eID verification
+
+The API shall verify identities through Idura Verify with OpenID Connect and the authorization code flow with PKCE.
+
+```req
+id: SWR-API-017
+title: eID verification
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-070
+sources: ADR-004
+verification: test
+rationale: Idura gives BankID and the other eIDs through one standard interface (ADR-004).
+```
+
+### SWR-API-018 eID by age
+
+The API shall accept BankID for every learner and Freja eID only for a person aged 18 or older.
+
+```req
+id: SWR-API-018
+title: eID by age
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-163, SYS-070
+sources: ADR-004, D-043
+verification: test
+rationale: Freja eID is accepted for adults only (D-043).
+```
+
+### SWR-API-019 Purchases need a verified identity
+
+The API shall grant an entitlement from a purchase only to an account verified with an eID or to a learner account that a guardian's purchase is linked to.
+
+```req
+id: SWR-API-019
+title: Purchases need a verified identity
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-070, SYS-164
+sources: D-043
+verification: test
+rationale: Paid access follows a verified identity (SYS-070, SYS-164).
+```
+
+### SWR-API-020 Identity number as keyed hash
+
+The API shall store the identity number only as an HMAC-SHA-256 hash with a key that is kept in the secret store, separate from the database.
+
+```req
+id: SWR-API-020
+title: Identity number as keyed hash
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-140, SYS-072
+sources: ADR-004
+verification: test
+rationale: A leaked database then reveals no identity numbers (SYS-140).
+```
+
+### SWR-API-021 One account per person
+
+When an eID verification gives the identity hash of an existing account, the API shall sign in to that account instead of creating a new one.
+
+```req
+id: SWR-API-021
+title: One account per person
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-072
+verification: test
+rationale: Each person has one account (SYS-072).
+```
+
+### SWR-API-022 Minimum age
+
+The API shall refuse to create an account when the date of birth from the eID gives an age below 15 on the day of sign-in.
+
+```req
+id: SWR-API-022
+title: Minimum age
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-079
+sources: D-021
+verification: test
+rationale: Learners must be at least 15 (D-021).
+```
+
+### SWR-API-023 Learner sign-in with eID
+
+In production mode, the API shall sign in to an eID-verified learner account only through eID verification of the same person.
+
+```req
+id: SWR-API-023
+title: Learner sign-in with eID
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-073
+verification: test
+rationale: Learners have no passwords, and the eID protects the account (SYS-073).
+```
+
+### SWR-API-024 No passwords
+
+The API shall offer learner accounts no sign-in method that uses a password.
+
+```req
+id: SWR-API-024
+title: No passwords
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-073
+verification: inspection
+rationale: Without passwords there is nothing to forget, leak or reset.
+```
+
+### SWR-API-025 Device list
+
+The API shall keep the device name, platform and time of last use of each device session, and shall end a session when the learner signs it out from another device.
+
+```req
+id: SWR-API-025
+title: Device list
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-075
+verification: test
+rationale: The learner controls where the account is signed in.
+```
+
+### SWR-API-026 Device limit
+
+When a fourth device signs in to an eID-verified account, the API shall end the session of the least recently used device.
+
+```req
+id: SWR-API-026
+title: Device limit
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-076
+sources: D-020
+verification: test
+rationale: Three devices cover a phone, a tablet and a spare, and the limit stops account sharing.
+```
+
+### SWR-API-027 One device for guardian-bought access
+
+When a device signs in to an account whose access a guardian bought, the API shall end the sessions of all other devices of the account.
+
+```req
+id: SWR-API-027
+title: One device for guardian-bought access
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-166
+sources: D-043
+verification: test
+rationale: Without the learner's own eID, one device at a time stops sharing (D-043).
+```
+
+### SWR-API-028 Moving to the learner's own eID
+
+When a learner whose access a guardian bought verifies with their own eID, the API shall add the eID to the account, keep its entitlements and answer events, and apply the device limit of eID-verified accounts.
+
+```req
+id: SWR-API-028
+title: Moving to the learner's own eID
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-167
+sources: D-043
+verification: test
+rationale: The learner keeps everything when they get their own eID.
+```
+
+### SWR-API-029 Nordic eIDs
+
+The API shall accept the national eIDs that Idura offers for Norway, Denmark and Finland for packages of those countries.
+
+```req
+id: SWR-API-029
+title: Nordic eIDs
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-071
+sources: D-006, D-019
+verification: test
+rationale: Learners in each country use their own eID (D-006).
+```
+
+## 4. Guardians and supervisors
+
+### SWR-API-030 Guardian invitation
+
+The API shall send a guardian invitation link, valid for 7 days, to the email address that the learner entered.
+
+```req
+id: SWR-API-030
+title: Guardian invitation
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-081, SYS-082
+sources: D-021
+verification: test
+rationale: The link reaches only the intended person.
+```
+
+### SWR-API-031 Guardian sign-in
+
+The API shall let a guardian or supervisor sign in with BankID or with a one-time code sent to the email address that received the invitation.
+
+```req
+id: SWR-API-031
+title: Guardian sign-in
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-082
+verification: test
+rationale: Supervisors may not have BankID.
+```
+
+### SWR-API-032 Guardian view data
+
+For a guardian or supervisor, the API shall return only the learner's progress per test area, readiness estimate, exam simulation results and study plan, computed with the core, and only while the learner's link is active.
+
+```req
+id: SWR-API-032
+title: Guardian view data
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-083, SYS-081
+verification: test
+rationale: The guardian sees what helps them support the learner and nothing more.
+```
+
+## 5. Packages, prices and purchases
+
+### SWR-API-033 Price table
+
+The API shall keep a price table with the price of each package and of the country bundle for access periods of 3, 6 and 12 months.
+
+```req
+id: SWR-API-033
+title: Price table
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-084, SYS-114
+sources: D-016
+verification: test
+rationale: Prices are business data that the business owner sets (D-016).
+```
+
+### SWR-API-034 Order amount from the price table
+
+The API shall create each Mollie payment with the amount from its own price table, never from the request.
+
+```req
+id: SWR-API-034
+title: Order amount from the price table
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088
+sources: ADR-007
+verification: test
+rationale: A buyer must not be able to set their own price.
+```
+
+### SWR-API-035 Payment confirmed with Mollie
+
+On a Mollie webhook, the API shall fetch the payment from Mollie by its ID and grant the entitlement only when the payment's status is paid.
+
+```req
+id: SWR-API-035
+title: Payment confirmed with Mollie
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088
+sources: ADR-007
+verification: test
+rationale: The webhook carries only an ID, so a forged call cannot create a paid order (ADR-007).
+```
+
+### SWR-API-036 One entitlement per payment
+
+The API shall grant one entitlement per paid payment, also when the webhook for the payment arrives several times.
+
+```req
+id: SWR-API-036
+title: One entitlement per payment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-085
+sources: ADR-007
+verification: test
+rationale: Mollie repeats webhooks, and a repeat must not double the access.
+```
+
+### SWR-API-037 Access period
+
+The API shall start a purchased entitlement at the time of payment and end it when the access period has passed, without renewal or further charge.
+
+```req
+id: SWR-API-037
+title: Access period
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-085
+sources: D-016
+verification: test
+rationale: Packages are time-limited without automatic renewal (D-016).
+```
+
+### SWR-API-038 Country bundle
+
+For a paid country bundle, the API shall grant an entitlement to every package of the country with the bundle's access period.
+
+```req
+id: SWR-API-038
+title: Country bundle
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-016
+verification: test
+rationale: The bundle is one purchase of all packages (D-016).
+```
+
+### SWR-API-039 Test mode in the pilot
+
+In the pilot, the API shall refuse to start when its Mollie API key is a live key.
+
+```req
+id: SWR-API-039
+title: Test mode in the pilot
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-160
+sources: D-039
+verification: test
+rationale: No real payments may happen in the pilot (D-039).
+```
+
+### SWR-API-040 No card data
+
+The API shall never receive, store or log card numbers.
+
+```req
+id: SWR-API-040
+title: No card data
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-152
+sources: ADR-007
+verification: inspection
+rationale: Card details are entered only in Mollie's hosted checkout (ADR-007).
+```
+
+### SWR-API-041 One entitlement model
+
+The API shall store every entitlement with its account, package, start, end and source, where the source is one of invitation, web purchase, store purchase, guardian purchase, school licence and gift code.
+
+```req
+id: SWR-API-041
+title: One entitlement model
+type: constraint
+status: approved
+priority: should
+phase: pilot
+parents: SYS-123, SYS-090
+sources: ADR-001, D-035
+verification: inspection
+rationale: School licences can then be added without changing the model (D-035).
+```
+
+### SWR-API-042 Extending access
+
+When the account already has a valid entitlement to the package, the API shall start the new entitlement at the end of the current one.
+
+```req
+id: SWR-API-042
+title: Extending access
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-087
+verification: test
+rationale: Buying early must not waste days.
+```
+
+### SWR-API-043 Consent stored
+
+The API shall store with each order the buyer's agreement to immediate access and confirmation that the right of withdrawal is lost, with the time.
+
+```req
+id: SWR-API-043
+title: Consent stored
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-092
+verification: test
+rationale: The record proves the consent if the buyer later wants to withdraw.
+```
+
+### SWR-API-044 Receipt
+
+After a paid web purchase, the API shall email the buyer a receipt with the seller's name, organisation number and address, the package, the access period, the price and the VAT amount.
+
+```req
+id: SWR-API-044
+title: Receipt
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-093
+sources: ADR-007
+verification: test
+rationale: Consumer and bookkeeping rules require a receipt.
+```
+
+### SWR-API-045 Store purchase verification
+
+The API shall verify each App Store purchase with the App Store Server API and each Google Play purchase with the Google Play Developer API before it grants the entitlement.
+
+```req
+id: SWR-API-045
+title: Store purchase verification
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-089
+sources: ADR-009
+verification: test
+rationale: Purchase data from a device is never trusted (ADR-009).
+```
+
+### SWR-API-046 Store purchase linked to the account
+
+The API shall grant the entitlement of a store purchase to the account whose purchase ID matches the purchase's appAccountToken or obfuscatedAccountId.
+
+```req
+id: SWR-API-046
+title: Store purchase linked to the account
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-090
+sources: ADR-009
+verification: test
+rationale: The purchase then reaches the right account on all devices.
+```
+
+### SWR-API-047 Google Play consumption
+
+The API shall consume a Google Play purchase only after it has stored the entitlement.
+
+```req
+id: SWR-API-047
+title: Google Play consumption
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-089
+sources: ADR-009
+verification: test
+rationale: Consuming first could lose a paid purchase if the API stopped in between.
+```
+
+### SWR-API-048 Store refunds end access
+
+The API shall end an entitlement when App Store Server Notifications report a refund of its purchase or the Google Play Voided Purchases API lists the purchase.
+
+```req
+id: SWR-API-048
+title: Store refunds end access
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-094
+sources: ADR-009
+verification: test
+rationale: A refunded purchase gives no access (SYS-094).
+```
+
+### SWR-API-049 Web refund
+
+When the business owner refunds a web purchase, the API shall refund the full amount through Mollie and end the entitlement that the purchase gave.
+
+```req
+id: SWR-API-049
+title: Web refund
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-094
+sources: ADR-007
+verification: test
+rationale: A refunded purchase gives no access (SYS-094).
+```
+
+### SWR-API-050 Guardian purchase
+
+After a paid guardian purchase, the API shall link the entitlement to the learner account of the email address that the guardian entered, and shall create that account if it does not exist.
+
+```req
+id: SWR-API-050
+title: Guardian purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-164
+sources: D-043
+verification: test
+rationale: A guardian can buy for a learner without BankID (D-043).
+```
+
+### SWR-API-051 Learner age in a guardian purchase
+
+The API shall accept a guardian purchase only when the learner's date of birth stated by the guardian gives an age of 15 to 17 on the day of purchase.
+
+```req
+id: SWR-API-051
+title: Learner age in a guardian purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-164, SYS-079
+sources: D-021, D-043
+verification: test
+rationale: The guardian route is for minors from 15 (D-021, D-043).
+```
+
+### SWR-API-052 Gift codes
+
+The API shall create a gift code for one use for each paid gift purchase, and grant its package and access period to the account that redeems it, starting at redemption.
+
+```req
+id: SWR-API-052
+title: Gift codes
+type: functional
+status: approved
+priority: could
+phase: later
+parents: SYS-097
+sources: D-020
+verification: test
+rationale: Gifts are a sales channel (D-020).
+```
+
+### SWR-API-053 Package catalogue
+
+The API shall provide a catalogue of the packages offered in each country, read from the content releases and the price table.
+
+```req
+id: SWR-API-053
+title: Package catalogue
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-115
+sources: D-010
+verification: test
+rationale: A new package then needs no app update (D-010).
+```
+
+### SWR-API-054 Prices in the country's currency
+
+The API's price table shall hold each price in the currency of the package's country.
+
+```req
+id: SWR-API-054
+title: Prices in the country's currency
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-116
+sources: D-006
+verification: test
+rationale: Learners in each country pay in their own currency (D-006).
+```
+
+## 6. Pass guarantee
+
+### SWR-API-055 Engagement log
+
+The API shall keep for each account and package a log of every answered question, every exam simulation with its result and the study time per day, computed from the answer and session events.
+
+```req
+id: SWR-API-055
+title: Engagement log
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-098
+sources: D-015
+verification: test
+rationale: Guarantee eligibility is decided from logged engagement (D-015).
+```
+
+### SWR-API-056 Conditions kept with the purchase
+
+The API shall store with each purchase the version of the guarantee conditions that applied at the time of purchase.
+
+```req
+id: SWR-API-056
+title: Conditions kept with the purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-099
+sources: D-015
+verification: test
+rationale: A later change of the conditions must not affect earlier buyers.
+```
+
+### SWR-API-057 Eligibility decision
+
+For each guarantee claim, the API shall decide eligibility by applying the purchase's guarantee conditions to the engagement log, and shall store the result of each condition.
+
+```req
+id: SWR-API-057
+title: Eligibility decision
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-099
+sources: D-015
+verification: test
+rationale: The decision must be consistent and explainable.
+```
+
+### SWR-API-058 Claim period
+
+The API shall accept a guarantee claim only within the claim period stated in the purchase's guarantee conditions.
+
+```req
+id: SWR-API-058
+title: Claim period
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-100
+verification: test
+rationale: The conditions limit when a claim can be made.
+```
+
+### SWR-API-059 Claim decision
+
+The API shall store the business owner's decision on each claim with the time and the staff account.
+
+```req
+id: SWR-API-059
+title: Claim decision
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-101
+sources: D-015
+verification: test
+rationale: Every decision can be traced afterwards.
+```
+
+## 7. Content delivery
+
+### SWR-API-060 Latest release
+
+The API shall return the latest approved content release of each package and language, with its version and the address of its manifest.
+
+```req
+id: SWR-API-060
+title: Latest release
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-112
+sources: ADR-001
+verification: test
+rationale: The app checks for corrections each time it opens with a connection.
+```
+
+### SWR-API-061 Access to release files
+
+The API shall give a device links to the files of a package's content release only when the device's account has a valid entitlement to the package, except for the free-tier files, and each link shall expire after one hour.
+
+```req
+id: SWR-API-061
+title: Access to release files
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-112
+sources: ADR-003
+verification: test
+rationale: Paid content is only for paying learners.
+```
+
+### SWR-API-062 Free tier without sign-in
+
+The API shall serve the free-tier content of each package without sign-in.
+
+```req
+id: SWR-API-062
+title: Free tier without sign-in
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-080
+sources: D-017
+verification: test
+rationale: The free tier works without an account (SYS-080).
+```
+
+### SWR-API-063 Free answers added at sign-in
+
+The API shall add the answer events made on a device before sign-in to the account that the device signs in to.
+
+```req
+id: SWR-API-063
+title: Free answers added at sign-in
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-096
+verification: test
+rationale: Progress from the free tier is kept (SYS-096).
+```
+
+### SWR-API-064 Content version of answers
+
+The API shall store the content version with each answer event.
+
+```req
+id: SWR-API-064
+title: Content version of answers
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-108
+verification: test
+rationale: Every answer points to the exact version that the learner saw (SYS-108).
+```
+
+## 8. Sync between devices
+
+### SWR-API-065 Changes from other devices
+
+In each sync response, the API shall return the answer events, settings and entitlements that changed since the device's previous sync.
+
+```req
+id: SWR-API-065
+title: Changes from other devices
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-077
+sources: ADR-001
+verification: test
+rationale: Every device shows the same data within 60 seconds (SYS-077).
+```
+
+### SWR-API-066 Restore data
+
+The API shall let a signed-in device download all settings, entitlements and answer events of the account.
+
+```req
+id: SWR-API-066
+title: Restore data
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-074
+verification: test
+rationale: A new device restores everything from the account (SYS-074).
+```
+
+### SWR-API-067 Restore time
+
+The API shall return the restore data of an account with 20,000 answer events within 10 seconds at p95.
+
+```req
+id: SWR-API-067
+title: Restore time
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: SYS-074
+verification: test
+rationale: The app has 60 seconds for the whole restore (SYS-074).
+```
+
+### SWR-API-068 Settings stored
+
+The API shall store the learner's interface language, content language, read-aloud settings, reminder times and appearance.
+
+```req
+id: SWR-API-068
+title: Settings stored
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-074, SYS-077
+verification: test
+rationale: Settings follow the learner to a new device.
+```
+
+## 9. Metrics, surveys and reports
+
+### SWR-API-069 Product metrics
+
+Every day, the API shall compute for the previous day the new accounts, the daily, weekly and monthly active users, the active free-tier users, the purchases, the paying users and the share of free-tier users who bought within 30 days.
+
+```req
+id: SWR-API-069
+title: Product metrics
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-118
+sources: D-002, D-041
+verification: test
+rationale: The metrics measure the business goals (D-002, D-041).
+```
+
+### SWR-API-070 Pseudonymous analytics
+
+The API shall store analytics events with a pseudonymous ID that differs from the account ID, and with no name, identity number, email address or text written by the learner.
+
+```req
+id: SWR-API-070
+title: Pseudonymous analytics
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-122
+verification: test
+rationale: Product analytics must not identify a learner (SYS-122).
+```
+
+### SWR-API-071 Pilot exit measures
+
+Every week, the API shall compute the pilot exit measures of D-040: active testers per week, the share of testers active in every week up to week four, the survey results on willingness to pay and on rating, and the resolution time of each error report.
+
+```req
+id: SWR-API-071
+title: Pilot exit measures
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-119
+sources: D-040
+verification: test
+rationale: The PO decides on the launch from these measures (D-040).
+```
+
+### SWR-API-072 Survey delivery
+
+The API shall include an active survey in the sync response of each account in the survey's target group that has not answered or dismissed it.
+
+```req
+id: SWR-API-072
+title: Survey delivery
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-120
+verification: test
+rationale: The survey reaches the selected learners without a push service.
+```
+
+### SWR-API-073 Survey answers
+
+The API shall store survey answers with the pseudonymous analytics ID, separate from the account data.
+
+```req
+id: SWR-API-073
+title: Survey answers
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-120, SYS-122
+verification: test
+rationale: Survey results are analysed without names.
+```
+
+### SWR-API-074 Reasons for stopping
+
+The API shall store each reason for stopping with the chosen options, the free text and the pseudonymous analytics ID.
+
+```req
+id: SWR-API-074
+title: Reasons for stopping
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-121
+sources: D-002
+verification: test
+rationale: The reasons are analysed together with the metrics.
+```
+
+### SWR-API-075 Crash-free sessions
+
+The API shall store crash reports and compute each week the share of app sessions that ended without a crash.
+
+```req
+id: SWR-API-075
+title: Crash-free sessions
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-132
+sources: ADR-003
+verification: test
+rationale: SYS-132 is measured from our own data (ADR-003).
+```
+
+## 10. Schools
+
+### SWR-API-076 School organisations
+
+The API shall let a driving school have an organisation account with administrator and instructor users.
+
+```req
+id: SWR-API-076
+title: School organisations
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-124
+sources: D-035
+verification: test
+rationale: Schools are the long-term sales channel (D-035).
+```
+
+### SWR-API-077 School licences
+
+The API shall store each school licence order with its package, access period, number of licences and invoice reference.
+
+```req
+id: SWR-API-077
+title: School licences
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-125
+sources: D-018, D-035
+verification: test
+rationale: Schools pay by invoice outside the stores (D-018).
+```
+
+### SWR-API-078 Activation codes
+
+The API shall create activation codes for one use from a school's licences, each giving one learner an entitlement with the source school licence.
+
+```req
+id: SWR-API-078
+title: Activation codes
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-126
+sources: D-035
+verification: test
+rationale: The school hands out access to its students (D-035).
+```
+
+### SWR-API-079 Sharing with a school
+
+The API shall return a learner's data to a school only while the learner holds a licence from the school or has accepted the school's link.
+
+```req
+id: SWR-API-079
+title: Sharing with a school
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-128, SYS-127
+verification: test
+rationale: The learner controls who sees their progress (SYS-128).
+```
+
+## 11. Privacy and security
+
+### SWR-API-080 Data in the EU/EEA
+
+The API's containers, database, backups, email sending and object storage shall run in Scaleway's Paris region.
+
+```req
+id: SWR-API-080
+title: Data in the EU/EEA
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-138
+sources: D-027, ADR-003
+verification: inspection
+rationale: Personal data stays in the EU/EEA (D-027).
+```
+
+### SWR-API-081 Data inventory
+
+The repository shall contain a data inventory that lists every personal data item that the system stores, with its purpose, legal basis, storage location and retention.
+
+```req
+id: SWR-API-081
+title: Data inventory
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-141
+sources: A-001
+verification: inspection
+rationale: The system may collect only what the inventory lists (SYS-141).
+```
+
+### SWR-API-082 External services in the data inventory
+
+The data inventory shall list every external service that receives personal data, with its role as processor or independent controller, its data processing agreement, its processing locations and its transfer basis.
+
+```req
+id: SWR-API-082
+title: External services in the data inventory
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-139, SYS-141
+sources: D-027
+verification: inspection
+rationale: Compliance with SYS-139 is checked service by service.
+```
+
+### SWR-API-083 Retention
+
+Every day, the API shall delete or anonymise the personal data of accounts whose last entitlement ended more than 24 months earlier, keeping only the purchase records that the Bookkeeping Act requires.
+
+```req
+id: SWR-API-083
+title: Retention
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-142
+verification: test
+rationale: Data that is no longer needed must not be kept (SYS-142).
+```
+
+### SWR-API-084 Data export
+
+The API shall produce an export of the account's personal data as JSON that contains every item listed in the data inventory for accounts.
+
+```req
+id: SWR-API-084
+title: Data export
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-145
+verification: test
+rationale: The export must be complete to meet the right of access.
+```
+
+### SWR-API-085 Account deletion
+
+Within 30 days of a deletion request, the API shall erase or anonymise the account's personal data, keeping only the purchase records that the Bookkeeping Act requires, and shall end all device sessions of the account at once.
+
+```req
+id: SWR-API-085
+title: Account deletion
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-147
+verification: test
+rationale: The right to erasure has a deadline (SYS-147).
+```
+
+### SWR-API-086 Encryption in transit
+
+The API shall accept connections only over HTTPS with TLS 1.2 or later.
+
+```req
+id: SWR-API-086
+title: Encryption in transit
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-148
+verification: test
+rationale: Personal data must be encrypted in transit.
+```
+
+### SWR-API-087 Encryption at rest
+
+The managed database and its backups shall be encrypted at rest.
+
+```req
+id: SWR-API-087
+title: Encryption at rest
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-148
+sources: ADR-003
+verification: inspection
+rationale: A stolen disk or backup reveals nothing.
+```
+
+### SWR-API-088 Staff two-factor authentication
+
+The API shall require an individual staff account with two-factor authentication for every admin function and every content tool function.
+
+```req
+id: SWR-API-088
+title: Staff two-factor authentication
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-149
+verification: test
+rationale: Staff access must be personal and hard to steal (SYS-149).
+```
+
+### SWR-API-089 Staff access log
+
+The API shall log every staff access to personal data with the staff account, the time, the action and the affected account, and shall keep the log for 12 months.
+
+```req
+id: SWR-API-089
+title: Staff access log
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-149
+verification: test
+rationale: Every access can be reviewed afterwards.
+```
+
+### SWR-API-090 Two-factor authentication at service providers
+
+Every staff account at an external service that holds personal data or keys of the system shall use two-factor authentication.
+
+```req
+id: SWR-API-090
+title: Two-factor authentication at service providers
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-149
+verification: inspection
+rationale: A console account at a provider gives access to all data.
+```
+
+### SWR-API-091 Logs without sensitive data
+
+The API's logs shall contain no identity numbers, payment data, sign-in codes, session tokens or text of coach conversations.
+
+```req
+id: SWR-API-091
+title: Logs without sensitive data
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-153
+verification: test
+rationale: Logs are read by many people and kept for a long time.
+```
+
+### SWR-API-092 Free plans in the pilot
+
+In the pilot, the repository shall list every external service with its plan, and every service except Amazon Bedrock and the managed database shall be on a free plan or in test mode.
+
+```req
+id: SWR-API-092
+title: Free plans in the pilot
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-162
+sources: D-039, D-104
+verification: inspection
+rationale: The pilot runs at zero cost except the approved items (D-039, D-042, D-104).
+```
+
+### SWR-API-093 Backend security review
+
+Before the public launch and before each major release, the API shall pass a review against OWASP ASVS level 2, with the findings and their resolution recorded in the repository.
+
+```req
+id: SWR-API-093
+title: Backend security review
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-151
+verification: inspection
+rationale: The backend holds identities and purchases.
+```
+
+## 12. Performance and capacity
+
+### SWR-API-094 Response time
+
+The API shall complete requests other than coach requests within 500 ms at p95 under the load of SYS-134, measured with a load test in an environment equal to production.
+
+```req
+id: SWR-API-094
+title: Response time
+type: quality
+status: approved
+priority: must
+phase: launch
+parents: SYS-133
+verification: test
+rationale: Sync and purchases must feel instant (SYS-133).
+```
+
+### SWR-API-095 Peak load
+
+The API shall serve 500 requests per second with the request mix of 5,000 simultaneously active learners, with less than 0.1% failed requests, in a load test.
+
+```req
+id: SWR-API-095
+title: Peak load
+type: quality
+status: approved
+priority: must
+phase: launch
+parents: SYS-134
+sources: D-025
+verification: test
+rationale: This is the expected peak at 50,000 monthly active users (D-025).
+```
+
+### SWR-API-096 Stateless containers
+
+The API shall keep no state in a container's memory or disk between requests.
+
+```req
+id: SWR-API-096
+title: Stateless containers
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-135
+sources: ADR-003
+verification: inspection
+rationale: More containers can then serve ten times the load without code changes (SYS-135).
+```
+
+### SWR-API-097 Health check
+
+The API shall provide a health endpoint that reports whether the database can be reached.
+
+```req
+id: SWR-API-097
+title: Health check
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-136
+sources: ADR-003
+verification: test
+rationale: The container platform and the uptime monitor detect failures within minutes.
+```
+
+### SWR-API-098 Availability
+
+The API's sign-in, purchase and sync functions shall be available 99.5% of each calendar month, excluding announced maintenance of at most 4 hours, measured every minute by an uptime monitor.
+
+```req
+id: SWR-API-098
+title: Availability
+type: quality
+status: approved
+priority: must
+phase: launch
+parents: SYS-136
+verification: analysis
+rationale: Learners must be able to sign in, buy and sync when they need to.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Added SWR-API-009 to SWR-API-098 for SYS-070 to SYS-168, approved by the PO's merge. |

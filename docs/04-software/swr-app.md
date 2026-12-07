@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
+version: 1.1
 date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 80 software requirements: 65 for the pilot, 14 for the launch and 1 for later.
+This file has 141 software requirements: 93 for the pilot, 44 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1353,8 +1353,1036 @@ verification: test
 rationale: Many learners have phones with little free storage.
 ```
 
+## 12. Accounts and sign-in
+
+### SWR-APP-081 Email sign-in
+
+The app shall let a person sign in by entering their email address and the one-time code that the API sends to that address.
+
+```req
+id: SWR-APP-081
+title: Email sign-in
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-157, SYS-165
+sources: ADR-001
+verification: test
+rationale: Email codes are the sign-in method of the pilot and of learners whose access a guardian bought (ADR-001, principle 5).
+```
+
+### SWR-APP-082 Terms before account creation
+
+Before the API creates an account, the app shall show the privacy notice and the terms of use and require the person to accept the terms.
+
+```req
+id: SWR-APP-082
+title: Terms before account creation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-144
+verification: test
+rationale: People must know how their data is used before they give it.
+```
+
+### SWR-APP-083 Privacy notice in the settings
+
+The app shall show the current privacy notice and terms of use from its settings.
+
+```req
+id: SWR-APP-083
+title: Privacy notice in the settings
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-144
+verification: test
+rationale: The information must stay available after the account is created.
+```
+
+### SWR-APP-084 Credentials in secure storage
+
+The app shall keep session tokens only in expo-secure-store, never in the local store, logs or crash reports.
+
+```req
+id: SWR-APP-084
+title: Credentials in secure storage
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-150
+sources: ADR-002
+verification: inspection
+rationale: The platform's secure storage protects the credentials if the device is lost.
+```
+
+### SWR-APP-085 Restore after sign-in
+
+After sign-in on a device without the learner's data, the app shall show the learner's entitlements, settings and progress within 60 seconds on a connection of 10 Mbit/s, for a learner with 20,000 answer events.
+
+```req
+id: SWR-APP-085
+title: Restore after sign-in
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: SYS-074
+sources: ADR-001
+verification: test
+rationale: A new phone must feel like the old one at once. Package content may continue to download afterwards.
+```
+
+### SWR-APP-086 Sync while in the foreground
+
+While the app is in the foreground with a connection, it shall sync with the API within 5 seconds after a new answer, setting change or purchase, and at least every 25 seconds otherwise.
+
+```req
+id: SWR-APP-086
+title: Sync while in the foreground
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-077
+sources: ADR-009
+verification: test
+rationale: A change then reaches the learner's other online devices within 60 seconds without a push service (ADR-009).
+```
+
+### SWR-APP-087 Sync on return to the foreground
+
+When the app returns to the foreground with a connection, it shall start a sync within 2 seconds.
+
+```req
+id: SWR-APP-087
+title: Sync on return to the foreground
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-077
+verification: test
+rationale: A device that was in the background must catch up at once.
+```
+
+### SWR-APP-088 Change of email address
+
+The app shall let the learner change their email address, with effect only after the learner has entered the one-time code sent to the new address.
+
+```req
+id: SWR-APP-088
+title: Change of email address
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-078
+verification: test
+rationale: An unverified address could lock the learner out or send their codes to someone else.
+```
+
+### SWR-APP-089 eID sign-in
+
+The app shall start eID sign-in in the platform's authentication session on the API's sign-in page, and shall receive only the API's session, never the eID broker's tokens.
+
+```req
+id: SWR-APP-089
+title: eID sign-in
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-070, SYS-073
+sources: ADR-004
+verification: test
+rationale: The tokens from the eID broker stay on the server (ADR-004).
+```
+
+### SWR-APP-090 Signed-in devices
+
+The app shall list the devices signed in to the account with their name, platform and last use, and let the learner sign out any of them.
+
+```req
+id: SWR-APP-090
+title: Signed-in devices
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-075
+verification: test
+rationale: A learner who loses a phone can lock it out from another device.
+```
+
+### SWR-APP-091 Session ended by the API
+
+When the API reports that the device's session has ended, the app shall show the sign-in screen and keep the unconfirmed answer events until the same account signs in again on the device.
+
+```req
+id: SWR-APP-091
+title: Session ended by the API
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-075, SYS-076, SYS-166
+verification: test
+rationale: A device signed out from elsewhere must stop showing the account, but no answer may be lost.
+```
+
+### SWR-APP-092 Guardian role
+
+When a guardian or supervisor is signed in, the app shall show only the learner's progress per test area, readiness estimate, exam simulation results and study plan, without any study functions.
+
+```req
+id: SWR-APP-092
+title: Guardian role
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-083
+sources: D-021
+verification: test
+rationale: The guardian follows the learner without seeing or changing anything else (D-021).
+```
+
+### SWR-APP-093 Invite a guardian
+
+The app shall let the learner invite a guardian or supervisor by entering their email address, and shall list the active invitations and links.
+
+```req
+id: SWR-APP-093
+title: Invite a guardian
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-081
+sources: D-021
+verification: test
+rationale: Guardians and supervisors help many young learners (D-021).
+```
+
+### SWR-APP-094 Revoke a guardian
+
+The app shall let the learner revoke a guardian's or supervisor's access at any time.
+
+```req
+id: SWR-APP-094
+title: Revoke a guardian
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-081
+verification: test
+rationale: The learner decides who sees their progress.
+```
+
+### SWR-APP-095 Free tier without an account
+
+The app shall let a learner use the free tier without signing in, with the progress stored only on the device.
+
+```req
+id: SWR-APP-095
+title: Free tier without an account
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-080
+sources: D-017
+verification: test
+rationale: Trying the app without an account lowers the threshold to start (D-017).
+```
+
+### SWR-APP-096 Free tier contents
+
+Without a valid entitlement to a package, the app shall offer only the package's free-tier questions and its free-tier exam simulation, and show the rest of the package as locked.
+
+```req
+id: SWR-APP-096
+title: Free tier contents
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-095
+sources: D-017
+verification: test
+rationale: The free tier shows the product without giving it away (D-017).
+```
+
+### SWR-APP-097 Free progress kept
+
+When a learner who used the free tier signs in, the app shall upload the answer events made without an account to the learner's account.
+
+```req
+id: SWR-APP-097
+title: Free progress kept
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-096
+verification: test
+rationale: Progress from the free tier must not be lost when the learner buys.
+```
+
+### SWR-APP-098 School link
+
+The app shall let the learner accept a driving school's link and remove it at any time.
+
+```req
+id: SWR-APP-098
+title: School link
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-128
+sources: D-035
+verification: test
+rationale: The learner decides whether a school sees their progress.
+```
+
+## 13. Purchases and access
+
+### SWR-APP-099 Pilot checkout
+
+In the pilot, the app shall open the web checkout in the browser with a checkout token from the API that links the purchase to the signed-in account.
+
+```req
+id: SWR-APP-099
+title: Pilot checkout
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-088, SYS-160
+sources: ADR-007
+verification: test
+rationale: The pilot has no eID, so the token tells the checkout which account buys (ADR-007).
+```
+
+### SWR-APP-100 Access from entitlements only
+
+The app shall decide access to a package only from the entitlements that the API returns, regardless of how the access was given.
+
+```req
+id: SWR-APP-100
+title: Access from entitlements only
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-090, SYS-159
+sources: ADR-001
+verification: test
+rationale: One entitlement model gives the same access on every device (ADR-001, principle 4).
+```
+
+### SWR-APP-101 In-app purchase
+
+The app shall offer every package and access period as an in-app purchase through expo-iap: a non-renewing subscription in the App Store and a consumable one-time product in Google Play.
+
+```req
+id: SWR-APP-101
+title: In-app purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-089
+sources: ADR-009
+verification: test
+rationale: Learners who find the app in a store expect to pay there (D-018, ADR-009).
+```
+
+### SWR-APP-102 Account link in store purchases
+
+The app shall pass the account's purchase ID as appAccountToken in App Store purchases and as obfuscatedAccountId in Google Play purchases.
+
+```req
+id: SWR-APP-102
+title: Account link in store purchases
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-089, SYS-090
+sources: ADR-009
+verification: test
+rationale: The API can then link every store purchase to the right account.
+```
+
+### SWR-APP-103 Store purchase sent for verification
+
+After a completed store purchase, the app shall send the purchase to the API, and shall finish an App Store transaction only after the API has confirmed the entitlement.
+
+```req
+id: SWR-APP-103
+title: Store purchase sent for verification
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-089
+sources: ADR-009
+verification: test
+rationale: An unfinished transaction is delivered again, so no purchase is lost if the app stops.
+```
+
+### SWR-APP-104 Information before an in-app purchase
+
+Before the store's payment sheet opens, the app shall show the access period, the conditions of the pass guarantee and the information on the right of withdrawal.
+
+```req
+id: SWR-APP-104
+title: Information before an in-app purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-091
+verification: test
+rationale: Consumer law requires the information before payment. The store's payment sheet shows the price including VAT.
+```
+
+### SWR-APP-105 Consent before an in-app purchase
+
+Before the store's payment sheet opens, the app shall ask the buyer to agree to immediate access and to confirm that the right of withdrawal is thereby lost, and shall send the answer to the API with the purchase.
+
+```req
+id: SWR-APP-105
+title: Consent before an in-app purchase
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-092
+verification: test
+rationale: Without the consent, the buyer could withdraw after using the content.
+```
+
+### SWR-APP-106 No web checkout in store builds
+
+Builds distributed through the App Store or Google Play shall contain no link to the web checkout and no mention of its prices.
+
+```req
+id: SWR-APP-106
+title: No web checkout in store builds
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-089
+sources: ADR-009
+verification: inspection
+rationale: The store rules do not allow steering buyers to other payment methods from the app (ADR-009).
+```
+
+### SWR-APP-107 Access end date
+
+The app shall show the end date of each entitlement in its settings.
+
+```req
+id: SWR-APP-107
+title: Access end date
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-086
+verification: test
+rationale: The learner knows how long the access lasts.
+```
+
+### SWR-APP-108 Access end notice
+
+The app shall show a notice on its home screen from 7 days before the end of an entitlement until the end.
+
+```req
+id: SWR-APP-108
+title: Access end notice
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-086
+verification: test
+rationale: The learner can extend in time.
+```
+
+### SWR-APP-109 Access end notification
+
+When the learner has allowed notifications, the app shall schedule a local notification for 7 days before the end of each entitlement.
+
+```req
+id: SWR-APP-109
+title: Access end notification
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-086
+sources: ADR-009
+verification: test
+rationale: Notifications are local, so no push service is needed (ADR-009).
+```
+
+### SWR-APP-110 Session events
+
+The app shall record the start and end of every study session with its package as session events, and sync them like answer events.
+
+```req
+id: SWR-APP-110
+title: Session events
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-098
+sources: D-015
+verification: test
+rationale: The engagement log needs the study time per day (SYS-098).
+```
+
+### SWR-APP-111 Guarantee claim
+
+The app shall let the learner claim the pass guarantee for a package by stating the date of a failed official test.
+
+```req
+id: SWR-APP-111
+title: Guarantee claim
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-100
+sources: D-015
+verification: test
+rationale: The guarantee is part of the offer (D-015).
+```
+
+## 14. Content updates
+
+### SWR-APP-112 Pilot content through app updates
+
+In the pilot, the app shall receive new content releases through EAS Update.
+
+```req
+id: SWR-APP-112
+title: Pilot content through app updates
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-110
+sources: ADR-003
+verification: test
+rationale: Object Storage is not used in the pilot, so the content ships with the app (ADR-003).
+```
+
+### SWR-APP-113 Withdrawn questions
+
+When a new content release no longer contains a question, the app shall leave the question out of practice, exam simulations and the readiness estimate, and keep the learner's answer events for it.
+
+```req
+id: SWR-APP-113
+title: Withdrawn questions
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-110
+verification: test
+rationale: A withdrawn question may be wrong, but the history must stay complete.
+```
+
+### SWR-APP-114 Check for content releases
+
+When the app is opened with a connection, it shall ask the API for the latest content release of every package with a valid entitlement and of the free tier.
+
+```req
+id: SWR-APP-114
+title: Check for content releases
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-112
+sources: ADR-001
+verification: test
+rationale: Corrections reach learners without an app update (SYS-112).
+```
+
+### SWR-APP-115 Background installation
+
+The app shall download a newer content release in the background and switch to it only after every file has been downloaded and verified.
+
+```req
+id: SWR-APP-115
+title: Background installation
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-112
+verification: test
+rationale: A half-downloaded release must never be shown, and study must not be interrupted.
+```
+
+### SWR-APP-116 Signature check
+
+The app shall install a content release only when its Ed25519 signature verifies with a public key built into the app and every file matches the SHA-256 hash in the release manifest.
+
+```req
+id: SWR-APP-116
+title: Signature check
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-105, SYS-112
+sources: ADR-008
+verification: test
+rationale: Only releases approved by a person can reach learners (SYS-105).
+```
+
+### SWR-APP-117 Exam format from the release
+
+The core shall take the number of questions, the scored questions, the pass mark, the time limits and the questions per test area only from the exam format in the installed content release.
+
+```req
+id: SWR-APP-117
+title: Exam format from the release
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-113
+sources: A-004
+verification: test
+rationale: A format change then needs only a content release (SYS-113).
+```
+
+### SWR-APP-118 Package catalogue
+
+The app shall list the packages that the API's package catalogue offers for the learner's country.
+
+```req
+id: SWR-APP-118
+title: Package catalogue
+type: functional
+status: approved
+priority: must
+phase: later
+parents: SYS-115
+sources: D-010
+verification: test
+rationale: A new package then appears without an app update (D-010).
+```
+
+### SWR-APP-119 Local formats
+
+The app shall format dates, numbers and prices by the conventions of the learner's interface language and country.
+
+```req
+id: SWR-APP-119
+title: Local formats
+type: functional
+status: approved
+priority: should
+phase: later
+parents: SYS-117
+verification: test
+rationale: Familiar formats avoid misunderstandings, for example of dates.
+```
+
+## 15. Surveys and reasons for stopping
+
+### SWR-APP-120 In-app survey
+
+When the sync response contains a survey for the learner, the app shall show the survey once at the next app start and let the learner answer or dismiss it.
+
+```req
+id: SWR-APP-120
+title: In-app survey
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-120
+sources: D-040
+verification: test
+rationale: The pilot exit criteria rely on survey answers (D-040).
+```
+
+### SWR-APP-121 Reason after a break
+
+When the learner opens the app after 14 days or more without use, the app shall ask for the reason, with predefined options and a free text field, and let the learner skip the question.
+
+```req
+id: SWR-APP-121
+title: Reason after a break
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-121
+sources: D-002
+verification: test
+rationale: Reasons for stopping show what to improve (D-002).
+```
+
+### SWR-APP-122 Reason when deleting the account
+
+When the learner starts to delete their account, the app shall ask for the reason, with predefined options and a free text field, and let the learner skip the question.
+
+```req
+id: SWR-APP-122
+title: Reason when deleting the account
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-121, SYS-147
+verification: test
+rationale: The reason matters most when the learner leaves for good.
+```
+
+## 16. Privacy rights
+
+### SWR-APP-123 Download own data
+
+The app shall let the user download the export of their personal data from the API as a JSON file, and save or share it with the platform's share sheet.
+
+```req
+id: SWR-APP-123
+title: Download own data
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-145
+verification: test
+rationale: The GDPR gives the right of access and to data portability.
+```
+
+### SWR-APP-124 Correct own data
+
+The app shall let the user correct the personal data that they have entered: their email address, interface language and settings.
+
+```req
+id: SWR-APP-124
+title: Correct own data
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-146
+verification: test
+rationale: The GDPR gives the right to rectification. Names and identity numbers are not stored (ADR-004).
+```
+
+### SWR-APP-125 Delete account
+
+The app shall let the user delete their account after a confirmation that states what is deleted and that it cannot be undone.
+
+```req
+id: SWR-APP-125
+title: Delete account
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-147
+verification: test
+rationale: The GDPR gives the right to erasure, and a deletion must not happen by mistake.
+```
+
+## 17. Performance and reliability
+
+### SWR-APP-126 Cold start
+
+The app shall show the home screen within 2.5 seconds of a cold start at p95 on the reference Android device, measured over 20 starts of a release build.
+
+```req
+id: SWR-APP-126
+title: Cold start
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: SYS-130
+verification: test
+rationale: A slow start makes the app feel broken (SYS-130).
+```
+
+### SWR-APP-127 Home screen without the network
+
+The app shall render the home screen from the local store without waiting for any network request.
+
+```req
+id: SWR-APP-127
+title: Home screen without the network
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-130, SYS-137
+sources: ADR-001
+verification: test
+rationale: The network is the least predictable part of a start.
+```
+
+### SWR-APP-128 Next question time
+
+The app shall show the next question within 300 ms at p95 on the reference Android device, measured over 100 questions in a Maestro flow.
+
+```req
+id: SWR-APP-128
+title: Next question time
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: SYS-131
+verification: test
+rationale: Quick transitions keep the learner in the flow (SYS-131).
+```
+
+### SWR-APP-129 Image preloading
+
+During practice and exam simulations, the app shall load the images of the next 3 questions before they are shown.
+
+```req
+id: SWR-APP-129
+title: Image preloading
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-131
+verification: test
+rationale: The next question then has no empty placeholder.
+```
+
+### SWR-APP-130 Study without the backend
+
+The app shall keep practice, exam simulations, explanations and progress working when the API and the AI service are unreachable, and shall show only the coach as unavailable.
+
+```req
+id: SWR-APP-130
+title: Study without the backend
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-137
+sources: D-014
+verification: test
+rationale: Study must never depend on the network (SYS-137).
+```
+
+### SWR-APP-131 App session events
+
+The app shall report the start of every app session to the API with the pseudonymous analytics ID, the app version and the platform, at the next sync if it is offline.
+
+```req
+id: SWR-APP-131
+title: App session events
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-132, SYS-118
+verification: test
+rationale: Active users and the crash-free rate are counted from app sessions.
+```
+
+### SWR-APP-132 Crash reports
+
+The app shall send a report of every crash and unhandled error to the API with the app version, the operating system version and the stack trace, at the next start if it cannot be sent at once.
+
+```req
+id: SWR-APP-132
+title: Crash reports
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-132
+sources: ADR-003
+verification: test
+rationale: Our own crash reports measure SYS-132 without a third-party tracker (ADR-003).
+```
+
+### SWR-APP-133 No personal data in crash reports
+
+The app's crash and error reports shall contain no email address, sign-in code, session token, coach text or free text written by the learner.
+
+```req
+id: SWR-APP-133
+title: No personal data in crash reports
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-153
+verification: test
+rationale: Developers read the reports, and they must not expose learners.
+```
+
+## 18. Platforms and distribution
+
+### SWR-APP-134 Supported versions
+
+The app shall install and run on iOS 16 and later and on Android 9 (API level 28) and later.
+
+```req
+id: SWR-APP-134
+title: Supported versions
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-129
+sources: D-026
+verification: test
+rationale: These versions cover the phones that learners have (D-026).
+```
+
+### SWR-APP-135 Pilot APK
+
+The pilot app shall be built as an installable APK with the EAS Build preview profile.
+
+```req
+id: SWR-APP-135
+title: Pilot APK
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-161
+sources: ADR-002
+verification: inspection
+rationale: Testers install it without a store (ADR-002).
+```
+
+### SWR-APP-136 Pilot updates over the air
+
+The pilot app shall download EAS Update updates for its runtime version and apply them at the next start.
+
+```req
+id: SWR-APP-136
+title: Pilot updates over the air
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-161
+sources: ADR-002
+verification: test
+rationale: Fixes reach testers without a new installation (ADR-002).
+```
+
+### SWR-APP-137 Installation instructions
+
+The repository shall contain installation instructions for testers in Swedish, with the steps to download the APK, allow the installation and sign in.
+
+```req
+id: SWR-APP-137
+title: Installation instructions
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-161
+sources: D-038
+verification: inspection
+rationale: Testers install the app without help from a developer.
+```
+
+### SWR-APP-138 Pilot in Expo Go
+
+The pilot app shall run in Expo Go on iPhone, using only native libraries that Expo Go includes.
+
+```req
+id: SWR-APP-138
+title: Pilot in Expo Go
+type: constraint
+status: approved
+priority: could
+phase: pilot
+parents: SYS-168
+sources: ADR-002, D-103
+verification: test
+rationale: iPhone testers can join as best effort (D-103).
+```
+
+## 19. Security
+
+### SWR-APP-139 HTTPS only
+
+The app shall connect to the API only over HTTPS with TLS 1.2 or later.
+
+```req
+id: SWR-APP-139
+title: HTTPS only
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-148
+verification: test
+rationale: Personal data must be encrypted in transit.
+```
+
+### SWR-APP-140 No advertising or tracking libraries
+
+CI shall fail when the app's dependency tree contains a package from the deny list of advertising and tracking libraries kept in the repository.
+
+```req
+id: SWR-APP-140
+title: No advertising or tracking libraries
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-154
+sources: A-003
+verification: test
+rationale: A tracker can enter through a transitive dependency without anyone noticing.
+```
+
+### SWR-APP-141 App security review
+
+Before the public launch and before each major release, the app shall pass a review against OWASP MASVS with the MAS-L1 profile, with the findings and their resolution recorded in the repository.
+
+```req
+id: SWR-APP-141
+title: App security review
+type: constraint
+status: approved
+priority: must
+phase: launch
+parents: SYS-151
+verification: inspection
+rationale: Learners trust the app with their identity and their payments.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-07 | Added SWR-APP-081 to SWR-APP-141 for SYS-070 to SYS-168, approved by the PO's merge. |
