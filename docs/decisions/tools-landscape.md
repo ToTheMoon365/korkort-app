@@ -3,16 +3,16 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.2
-date: 2026-12-06
+version: 1.3
+date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001, ADR-002, ADR-003, ADR-005
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
 ---
 
 # Tools Landscape
 
-This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md), [ADR-003](adr/ADR-003-backend-and-hosting.md), [ADR-005](adr/ADR-005-ai-provider.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
+This register lists the languages, libraries, services and tools the system uses, and the ones it avoids. It is the technology radar for all subsystems. ADRs record the large decisions ([ADR-001](adr/ADR-001-system-architecture.md), [ADR-002](adr/ADR-002-learner-app-technology.md), [ADR-003](adr/ADR-003-backend-and-hosting.md), [ADR-004](adr/ADR-004-eid-broker.md), [ADR-005](adr/ADR-005-ai-provider.md), [ADR-006](adr/ADR-006-read-aloud-voices.md), [ADR-007](adr/ADR-007-payment-provider.md), [ADR-008](adr/ADR-008-web-content-tool.md), [ADR-009](adr/ADR-009-in-app-purchases-and-notifications.md)). This register records the choices within them. A pull request that adds, removes or replaces a dependency updates this register in the same change ([process handbook](../01-process/process-handbook.md), section 12).
 
 ## 1. How to read it
 
@@ -23,7 +23,7 @@ This register lists the languages, libraries, services and tools the system uses
 | Assess | Worth watching. Not used until a pull request moves it to Trial or Adopt. |
 | Hold | Not used for new work, for the reason given. |
 
-ADR-003 decides sections 6 and 8, including the hosting. ADR-005 decides section 7.
+ADR-003 decides sections 6 and 8, including the hosting, and ADR-005 decides section 7. ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add the eID broker, the read-aloud voices, the payment provider, the web content tool, and in-app purchases and notifications.
 
 In the learner app tables, the column **Expo Go** says whether a library runs in Expo Go. **built in** means Expo Go includes it. **JS** means it is plain JavaScript and runs anywhere. **no** means it needs our own build.
 
@@ -66,7 +66,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | expo-web-browser | Adopt | built in | Web checkout, privacy notice and terms | Opens pages in the system browser. |
 | expo-network | Adopt | built in | Online state for sync | – |
 | expo-updates with EAS Update | Adopt | built in | Over-the-air updates | Runtime version policy `fingerprint`, so an update only reaches builds with matching native code. Staged rollouts, and rollback if crashes rise. |
-| expo-notifications | Trial | built in | Local study reminders (SYS-046) | Local notifications only. Push notifications are decided in ADR-009. Exit: reminders fire reliably on the reference Android device. |
+| expo-notifications | Trial | built in | Local notifications: study reminders (SYS-046) and the notice before an access ends (SYS-086) | Local notifications only (ADR-009). Exit: reminders fire reliably on the reference Android device. |
+| expo-iap | Adopt | no | In-app purchases from the launch (SYS-089) | StoreKit 2 and Google Play Billing 8, MIT licence. Not in the pilot app, which sells nothing through the stores (ADR-009). |
+| Push notifications through Expo's push service, FCM or APNs | Hold | – | Messages started by the server | No requirement needs them, and local notifications cover the reminders (ADR-009). |
 | @expo/ui | Assess | check | SwiftUI and Jetpack Compose controls | Beta. For native controls that React Native lacks. |
 
 ### 4.2 Design system and styling
@@ -137,8 +139,8 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | i18next with react-i18next | Adopt | JS | Interface texts in Swedish, English, Arabic and Somali (SYS-053) | Plural rules use `Intl.PluralRules`, with a polyfill where Hermes lacks it. Arabic has six plural forms, and tests cover all of them. |
 | expo-localization | Adopt | built in | Device language and region | – |
 | Writing direction per text block | Adopt | built in | Content in mixed directions | The layout direction follows the interface language and changes on restart. Question texts carry their own writing direction, so a learner can switch a question's language (SYS-056) or show Swedish and Arabic side by side (SYS-057) without a restart. |
-| expo-speech | Adopt | built in | Read-aloud with the device's voices (SYS-059) | – |
-| expo-audio | Adopt | built in | Generated audio | For languages without device voices, such as Somali (ADR-006). |
+| expo-speech | Adopt | built in | Read-aloud in Swedish, English and Arabic with the device's voices (SYS-059) | The app checks that the device has a voice for the language before it speaks (ADR-006). |
+| expo-audio | Adopt | built in | Read-aloud in Somali from generated audio (SYS-059, SYS-061) | MP3 files from the content build, played at the speeds in SYS-060 (ADR-006). |
 | Lingui | Assess | JS | Compile-time translations with ICU messages | Smaller runtime, but i18next has the larger ecosystem. |
 
 ## 5. Shared core and content (CMS)
@@ -152,7 +154,10 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | unified and remark | Adopt | Rich text in explanations | Compiled at build time into a small typed tree that the app renders with its own components. No Markdown parser in the app. |
 | sharp | Adopt | Images in the content build | AVIF or WebP at the sizes the app needs. |
 | Ed25519 with `node:crypto` | Adopt | Signing content releases | The private key never enters the repository. |
-| Payload CMS, Strapi, Directus | Assess | Web content tool for the launch | Decided in ADR-008. Directus has a source-available licence that needs a check. |
+| Payload CMS 3 | Trial | Web content tool from the launch (SYS-111) | MIT licence, on PostgreSQL through Drizzle, in `apps/cms/` (ADR-008). Exit: a release built from the imported pilot content contains the same items as the last release built from the files, and the PO has approved a release in the tool. |
+| Next.js | Trial | Framework of Payload in `apps/cms/` | Used only because Payload is built on it. The public web pages use Astro (section 8). Same exit as Payload. |
+| Azure AI Speech, voice `so-SO-UbaxNeural` | Adopt | Somali audio in the content build (SYS-059) | Free tier of 0.5 million characters a month, in an EU region. It receives only content text, never learner data (ADR-006). |
+| Strapi, Directus, Keystatic, hosted content services | Hold | Web content tool | See the alternatives in ADR-008. Directus's licence is outside the allow-list. |
 
 ## 6. Backend (API) and hosting
 
@@ -173,6 +178,12 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Scaleway Container Registry | Adopt | Private container images | – |
 | Scaleway Object Storage | Adopt | Signed content releases from the launch | – |
 | Scaleway Cockpit | Adopt | Backend logs and metrics | – |
+| Idura Verify | Adopt | eID broker from the launch: BankID, Freja eID and later the Nordic eIDs | OpenID Connect through Better Auth. The test environment is free, and the paid plan starts at the launch after the PO's approval (ADR-004). |
+| Signicat, Scrive eID Hub | Assess | Alternative eID brokers | They publish no prices for our eIDs (ADR-004). |
+| Mollie | Adopt | Web checkout with Swish and cards (SYS-088) | Hosted checkout, test mode in the pilot (SYS-160) and no monthly fee (ADR-007). |
+| Stripe | Assess | Alternative payment provider | A US company whose privacy policy describes transfers outside the EEA (ADR-007). |
+| App Store Server API, Google Play Developer API | Adopt | Verification of in-app purchases from the launch | Our own verification without a third-party purchase service (ADR-009). |
+| RevenueCat and similar purchase services | Hold | In-app purchase verification | US services that would receive account IDs and purchase data (ADR-009). |
 | NestJS | Assess | Alternative framework | A familiar structure, but heavier. Compared in ADR-003. |
 | tRPC, oRPC | Hold | TypeScript-only APIs | An OpenAPI contract also serves the schools' systems later. |
 | AWS, Google Cloud, Azure, Supabase, Neon, Aiven's free plan | Hold | Hosting | See the alternatives in ADR-003. AWS is used only for the AI calls, through Bedrock (ADR-005). |
@@ -288,13 +299,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 
 ## 15. Open decisions
 
-| ADR | Decides | Needed before |
-|---|---|---|
-| ADR-004 | eID broker for BankID, Freja eID and the Nordic eIDs | The launch |
-| ADR-006 | Read-aloud voices, above all Somali | The read-aloud work |
-| ADR-007 | Payment provider for web checkout (SYS-088), including Swedish payment methods | The checkout work |
-| ADR-008 | Web content tool | The launch |
-| ADR-009 | In-app purchases (SYS-089) and push notifications | The launch |
+None at the moment. A requirement that needs a new technology decision adds a row here, with the ADR that will decide it.
 
 ## Sources
 
@@ -319,3 +324,4 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | 1.0 | 2026-12-05 | First version. Approved by the PO's merge. |
 | 1.1 | 2026-12-06 | ADR-003 decides the backend and web sections and adds hosting on Scaleway. Own crash and error reports in the pilot. Motion added for the web pages and put on Hold for the app. Approved by the PO's merge. |
 | 1.2 | 2026-12-06 | ADR-005 decides the AI section: Claude Haiku 5.5 on Amazon Bedrock's EU inference profile, Claude's citations feature instead of structured output, and an own evaluation runner. Approved by the PO's merge. |
+| 1.3 | 2026-12-07 | ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add Idura as the eID broker, device voices with generated Somali audio, Mollie for the web checkout, Payload as the web content tool, expo-iap with our own purchase verification, and local notifications only. Approved by the PO's merge. |

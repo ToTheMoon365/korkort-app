@@ -13,17 +13,14 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 | [ADR-001](ADR-001-system-architecture.md) | System architecture and subsystems | accepted |
 | [ADR-002](ADR-002-learner-app-technology.md) | Technology for the learner app and shared code | accepted |
 | [ADR-003](ADR-003-backend-and-hosting.md) | Backend technology and hosting | accepted |
+| [ADR-004](ADR-004-eid-broker.md) | eID broker for BankID, Freja eID and the Nordic eIDs | accepted |
 | [ADR-005](ADR-005-ai-provider.md) | AI provider and model for the coach | accepted |
+| [ADR-006](ADR-006-read-aloud-voices.md) | Read-aloud voices | accepted |
+| [ADR-007](ADR-007-payment-provider.md) | Payment provider for the web checkout | accepted |
+| [ADR-008](ADR-008-web-content-tool.md) | Web content tool | accepted |
+| [ADR-009](ADR-009-in-app-purchases-and-notifications.md) | In-app purchases and notifications | accepted |
 
-Planned, in this order:
-
-| ID | Title | Why it needs its own ADR |
-|---|---|---|
-| ADR-004 | eID broker | BankID, Freja eID and the Nordic eIDs at the launch (SYS-070, SYS-071, SYS-163). |
-| ADR-006 | Read-aloud voices | Somali voices are missing on many devices (SYS-059). |
-| ADR-007 | Payment provider | Web checkout (SYS-088) with Swedish payment methods, test mode in the pilot (SYS-160) and no card data in our systems (SYS-152). |
-| ADR-008 | Web content tool | The content system's web tool at the launch (ADR-001, section 3). |
-| ADR-009 | In-app purchases and push notifications | Store purchases at the launch (SYS-089) and push reminders (SYS-046) through a service that meets SYS-139. |
+No further ADRs are planned. A decision that changes the architecture gets a new ADR (process handbook, section 12).
 
 ## Template
 
