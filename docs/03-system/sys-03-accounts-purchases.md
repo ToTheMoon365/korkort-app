@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.1
-date: 2026-12-05
+version: 1.2
+date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -408,7 +408,7 @@ rationale: Without this consent, the buyer keeps a 14-day right of withdrawal af
 
 ### SYS-093 Receipt
 
-The system shall send the buyer a receipt by email with the seller's details, the package, the access period, the price and the VAT amount.
+For a purchase outside the app stores, the system shall send the buyer a receipt by email with the seller's details, the package, the access period, the price and the VAT amount.
 
 ```req
 id: SYS-093
@@ -418,13 +418,14 @@ status: approved
 priority: must
 phase: launch
 parents: STK-054
+sources: ADR-009
 verification: test
-rationale: Consumer law requires a confirmation on a durable medium, and bookkeeping requires a receipt.
+rationale: Consumer law requires a confirmation on a durable medium, and bookkeeping requires a receipt. For in-app purchases, the app store sends the receipt (ADR-009).
 ```
 
 ### SYS-094 Refund
 
-The business owner shall be able to refund a purchase in full, which ends the access it gave.
+The business owner shall be able to refund in full a purchase made outside the App Store, and every refund shall end the access that the purchase gave.
 
 ```req
 id: SYS-094
@@ -434,8 +435,9 @@ status: approved
 priority: must
 phase: launch
 parents: STK-029, STK-054
+sources: ADR-007, ADR-009
 verification: test
-rationale: Refunds are needed for the pass guarantee and for consumer complaints.
+rationale: Refunds are needed for the pass guarantee and for consumer complaints. Only Apple can refund App Store purchases, so the business owner refers those buyers to Apple (ADR-009).
 ```
 
 ### SYS-095 Free tier contents
@@ -652,3 +654,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-070 to SYS-101, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added for learners without BankID. SYS-070 now cites D-043, and SYS-076 applies to accounts verified with the learner's own eID. |
+| 1.2 | 2026-12-07 | Clarification: SYS-093 applies to purchases outside the app stores, and the business owner refunds purchases outside the App Store (SYS-094). The stores send their own receipts, and only Apple can refund App Store purchases (ADR-009). |

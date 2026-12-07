@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.3
-date: 2026-12-05
+version: 1.4
+date: 2026-12-07
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.3, D-001 to D-043, D-102 to D-104
+sources: STRS-001 v1.3, D-001 to D-043, D-102 to D-104, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -50,7 +50,7 @@ flowchart LR
   BE <--> PAY[Payment providers: Swish and card]
   APP <--> STORE[App Store and Google Play]
   BE <--> AI[AI model provider in the EU]
-  BE --> MSG[Email and push notification services]
+  BE --> MSG[Email service]
 ```
 
 | External system | Used for | Phase |
@@ -59,7 +59,7 @@ flowchart LR
 | Payment providers | Swish and card payments outside the stores (D-018) | Test mode in the pilot |
 | App Store and Google Play | Distribution and in-app purchase (D-018) | From the public launch |
 | AI model provider | The AI coach and content generation (D-014) | Pilot, within the cost cap (D-042) |
-| Email and push services | Sign-in codes, receipts, reminders | Pilot |
+| Email service | Sign-in codes, invitations and receipts. Reminders are local notifications on the device (ADR-009). | Pilot |
 
 ## 4. System modes
 
@@ -111,3 +111,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added, SYS-070 and SYS-076 changed. |
 | 1.2 | 2026-12-05 | Change request for D-103: the pilot runs on Android. SYS-129 moved to the launch, SYS-161 changed and SYS-168 added. |
 | 1.3 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database from the pilot. |
+| 1.4 | 2026-12-07 | Clarifications after ADR-004, ADR-007 and ADR-009: SYS-093 and SYS-094 leave out what only the app stores can do, SYS-139 applies to processors, and the system context has no push service. |
