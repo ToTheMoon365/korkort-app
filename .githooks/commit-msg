@@ -1,3 +1,3 @@
 #!/bin/sh
-# Checks the commit message against the git process. Activated by: npm run setup
+# Checks the commit message against the git process. pnpm install activates it.
 exec node "$(git rev-parse --show-toplevel)/tools/git/commitlint.mjs" --file "$1"

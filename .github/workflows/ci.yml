@@ -1,53 +1,139 @@
+# Checks for every pull request and for main and release branches (process
+# handbook, section 9). Actions are pinned to full commit SHAs, and each job
+# gets only the read permissions it needs.
 name: ci
 
 on:
   push:
     branches: [main, 'release/**']
   pull_request:
+  workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   process:
     name: Process checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version-file: .node-version
+          package-manager-cache: false
+      # Dependabot names its branches and writes its commit messages itself.
       - name: Branch name
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: node tools/git/check-branch.mjs "$HEAD_REF"
       - name: Commit messages
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/git/commitlint.mjs --range "$BASE_SHA..$HEAD_SHA"
+      - name: Linked issue
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node tools/git/check-pr-link.mjs "$PR_NUMBER"
       - name: Traceability
         run: node tools/trace/trace.mjs --matrix build/trace-matrix.md
       - name: Upload traceability matrix
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trace-matrix
           path: build/trace-matrix.md
           if-no-files-found: ignore
+          retention-days: 30
+      - name: Secrets in the git history
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --output "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose .
+      # A pull request that changes only documents skips the Build job, which
+      # then counts as passed. Pushes to main and release branches always build.
+      - name: Find out whether code changed
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] ||
+            git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep --quiet --invert-match -E '^docs/|\.md$'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     name: Build
-    runs-on: ubuntu-latest
     needs: process
+    if: needs.process.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      EXPO_NO_TELEMETRY: '1'
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
-      - name: Build
-        run: npm run build --if-present
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+      - name: Install
+        id: install
+        run: pnpm install --frozen-lockfile
+      # The checks below run even when an earlier check fails, so that one run
+      # reports every problem.
+      - name: Lint and formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint
+      - name: Type check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck
+      - name: Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test
+      - name: Unused files, exports and dependencies
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm knip
+      - name: Advertising and tracking libraries
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check:trackers
+      - name: Bundle the app and check the licences of shipped packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check:licences
+      - name: Security advisories
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check:audit

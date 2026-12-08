@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.3
-date: 2026-12-07
+version: 1.4
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
@@ -41,11 +41,11 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
-| TypeScript, strict | Adopt | All code | `strict` and `noUncheckedIndexedAccess`. `any` only with a comment that says why. |
+| TypeScript 6.0, strict | Adopt | All code | `strict` and `noUncheckedIndexedAccess` in one base config, `tsconfig.base.json`. `any` only with a comment that says why. Version 6.0, because typescript-eslint supports only versions below 6.1. |
 | TypeScript 7, native compiler | Trial | Type checking | Stable since July 2026 and about ten times faster than TypeScript 6. Its programmatic API is not stable until 7.1. Exit: lint, tests and Expo tooling all work with it. Until then TypeScript 6 is the project compiler. |
 | SQL | Adopt | SQLite on the device, PostgreSQL in the backend | Queries through Drizzle. Plain SQL only in migrations. |
 | Hermes | Adopt | JavaScript engine of the app | The React Native default. |
-| Node.js 26 | Adopt | Backend, tools and CI | The current LTS line. CI runs Node.js 24 today and moves with the first code pull request. Expo SDK 58 needs at least 22.13. |
+| Node.js 26 | Adopt | Backend, tools and CI | The current LTS line, named in `.node-version` for local machines and CI. The checks in `tools/deps/` are TypeScript that Node.js runs directly through type stripping. Expo SDK 58 needs at least 22.13. |
 | YAML | Adopt | Pilot content files | Validated against the content schema in CI. |
 | Kotlin, Swift | Hold | Native modules | Only through the Expo Modules API, and not in the pilot (ADR-002). |
 | Other languages | Hold | – | One language for a small team (D-004). |
@@ -56,8 +56,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 
 | Tool | Ring | Expo Go | Use | Notes |
 |---|---|---|---|---|
-| Expo SDK 58 (React Native 0.88, React 19.3) | Adopt | built in | App platform | The newest SDK that Expo Go supports (ADR-002). New Architecture only. |
-| Expo Router | Adopt | built in | Navigation and deep links | Typed routes and native stack transitions. |
+| Expo SDK 58 (React Native 0.88, React 19.3) | Adopt | built in | App platform | The newest SDK that Expo Go supports (ADR-002). New Architecture only. The SDK sets the versions of React, React Native and the Expo packages, and react-dom is declared with the SDK's version because Expo Router needs it as a peer. |
+| Expo Router | Adopt | built in | Navigation and deep links | Typed routes and native stack transitions. Needs react-native-screens, expo-linking and expo-constants. |
+| expo-status-bar | Adopt | built in | Status bar style | – |
 | React Compiler | Adopt | JS | Automatic memoisation | Fewer re-renders without hand-written `useMemo` and `useCallback`. |
 | @shopify/flash-list 2 | Adopt | built in | Long lists | Recycles rows, so lists of hundreds of questions scroll smoothly. |
 | expo-image | Adopt | built in | Images | Disk cache, placeholders and cross-fades. Content images in WebP or AVIF. |
@@ -90,9 +91,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 
 | Tool | Ring | Expo Go | Use | Notes |
 |---|---|---|---|---|
-| react-native-reanimated 4 | Adopt | built in | All animation | Runs on the UI thread. CSS-style transitions and keyframes for state changes, springs for gestures, and layout animations for lists and panels. |
-| react-native-worklets | Adopt | built in | Code on the UI thread | Required by Reanimated 4. |
-| react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example swiping between questions in review and dragging to dismiss. |
+| react-native-reanimated 4 | Adopt | built in | All animation | Runs on the UI thread. CSS-style transitions and keyframes for state changes, springs for gestures, and layout animations for lists and panels. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
+| react-native-worklets | Adopt | built in | Code on the UI thread | Required by Reanimated 4. Declared in the app with the Expo SDK's version, because Reanimated needs it as a peer (process handbook, section 12). |
+| react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example swiping between questions in review and dragging to dismiss. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
 | @shopify/react-native-skia | Adopt | built in | Custom graphics | Readiness gauge, progress charts and celebration particles, drawn on the GPU. |
 | expo-haptics | Adopt | built in | Haptic feedback | See the motion rules below. |
 | Native stack and form sheets | Adopt | built in | Screen transitions and bottom sheets | Expo Router's native transitions, and sheets with snap points, without an extra library. |
@@ -225,10 +226,10 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
-| Vitest | Adopt | Unit and integration tests for the core, content schema, backend and tools | Fast, with native TypeScript and ES modules. |
+| Vitest 5 | Adopt | Unit and integration tests for the core, content schema, backend and tools | Fast, with native TypeScript and ES modules. One run covers every package through the root `projects` setting. |
 | fast-check | Adopt | Property-based tests of the core | Checks rules over thousands of generated cases. Examples: an exam never repeats a question and always follows the exam format, and the same events give the same progress in whatever order they arrive. |
-| Jest with jest-expo | Adopt | Component tests in the app | The test setup that Expo supports. |
-| React Native Testing Library | Adopt | Component tests by role and label | Finding elements by accessibility role also tests what screen readers announce. |
+| Jest 30 with jest-expo | Adopt | Component tests in the app | The test setup that Expo supports. jest-expo builds on @react-native/jest-preset, and tests import `describe`, `it` and `expect` from @jest/globals. |
+| React Native Testing Library 14 | Adopt | Component tests by role and label | Finding elements by accessibility role also tests what screen readers announce. `render` is async, and it renders through test-renderer, which replaces the react-test-renderer that React 19 deprecated. |
 | Mock Service Worker | Adopt | Network mocks | The same request handlers in app and web tests. |
 | Maestro | Adopt | End-to-end tests of the Android app | Flows in YAML, on the emulator in CI and on the reference device. System test cases are automated here where possible. |
 | Playwright | Adopt | End-to-end tests of the web pages and the admin | – |
@@ -242,17 +243,18 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
-| ESLint with flat config | Adopt | Linting | Expo's rules, typescript-eslint with type-aware rules, and the React Hooks rules, which include the React Compiler checks. |
-| Prettier | Adopt | Formatting | – |
-| knip | Adopt | Unused files, exports and dependencies | Runs in CI. |
+| ESLint 10 with flat config | Adopt | Linting | typescript-eslint with its strict and stylistic type-aware rules, eslint-plugin-react-hooks 7, which includes the React Compiler checks, eslint-plugin-expo, and eslint-config-prettier. eslint-config-expo is not used, because its React and import plugins do not support ESLint 10 yet. |
+| Prettier 3 | Adopt | Formatting | Lines of up to 100 characters and single quotes. Markdown is not reformatted. |
+| knip 6 | Adopt | Unused files, exports and dependencies | Runs in CI. Its Expo plugin reads the app config. |
 | Biome, Oxlint | Assess | Faster linting and formatting | Adopt when they cover the React Compiler and Expo rules. |
 
 ## 11. Build, release and CI
 
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
-| pnpm 11 | Adopt | Package manager and workspaces | Catalogs keep one version of each dependency across the repository. The repository moves from npm with the first workspace package. The supply chain settings are in section 12. |
-| GitHub Actions | Adopt | CI | From the first code pull request, third-party actions are pinned to a full commit SHA with least-privilege permissions. |
+| pnpm 12 | Adopt | Package manager and workspaces | Catalogs keep one version of each dependency across the repository. The version is pinned in `packageManager`, and Corepack provides it. Version 12 because it has been the current major since August 2026, it fails on misspelled settings, and Dependabot supports it with lockfile format v9. The supply chain settings are in section 12. |
+| GitHub Actions | Adopt | CI | Every action is pinned to a full commit SHA with its version in a comment. The workflow has no permissions by default, and each job may only read the repository. |
+| pnpm/action-setup | Adopt | pnpm in CI | Installs the pnpm version in `packageManager` and caches the package store. |
 | EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). |
 | EAS Update | Adopt | Over-the-air updates | See expo-updates in section 4.1. |
 | Expo Atlas | Adopt | Bundle analysis | Each release stays within a size budget that is set at the first release. |
@@ -266,12 +268,14 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 |---|---|---|---|
 | pnpm `minimumReleaseAge: 10080` | Adopt | No package version younger than seven days is installed | Most malicious versions are found and removed within hours or days. Security fixes have an exception in the process handbook, section 12. |
 | pnpm `allowBuilds` and `strictDepBuilds` | Adopt | Only listed packages may run install scripts | Install scripts are a common attack path. |
-| pnpm `blockExoticSubdeps` | Adopt | No git or tarball URLs among transitive dependencies | On by default in pnpm 11 and never turned off. |
+| pnpm `blockExoticSubdeps` | Adopt | No git or tarball URLs among transitive dependencies | On by default since pnpm 11, and set explicitly in `pnpm-workspace.yaml`. |
 | pnpm `trustPolicy: no-downgrade` | Trial | Fails an install when a package's publishing trust drops | Catches a version published without the provenance its earlier versions had. Exit: no false alarms in two months. |
 | Lockfile with frozen installs | Adopt | Reproducible installs | CI installs with `--frozen-lockfile`. |
-| gitleaks | Adopt | Secret scanning | In CI on every pull request, and in the commit hook where it is installed. |
-| Dependabot alerts and `pnpm audit` | Adopt | Known vulnerabilities | CI fails on high or critical advisories in dependencies that ship. |
-| `pnpm licenses list` | Adopt | Licence check | CI fails on a shipped licence outside the allow-list in the process handbook. |
+| gitleaks | Adopt | Secret scanning | "Process checks" scans the whole git history on every run. CI downloads a pinned version and verifies its SHA-256 checksum. |
+| Dependabot alerts and `pnpm audit` | Adopt | Known vulnerabilities | `pnpm check:audit` fails CI on high or critical advisories in any dependency, because development tools run in CI next to the code. |
+| Own licence check (`pnpm check:licences`) | Adopt | Licence check | CI fails when a package that ships has a licence outside the allow-list in the process handbook. A package ships if it has code in the Android or iOS JavaScript bundle or native code that autolinking links into the app. |
+| Own tracker deny list (`pnpm check:trackers`) | Adopt | No advertising or tracking libraries in the app (SWR-APP-140) | CI fails when the app's dependency tree contains a listed package, and names the path to it. |
+| `pnpm licenses list` | Hold | Licence check | It lists the whole dependency tree, build tools included, so it cannot tell what ships. |
 | Signed content releases | Adopt | Content integrity | Ed25519, see sections 4.4 and 5 (ADR-001, principle 2). |
 | OWASP MASVS (MAS-L1) and ASVS level 2 | Adopt | Security verification (SYS-151) | Checked before the launch. |
 | MobSF | Trial | Static scan of the Android APK | Before the pilot starts and before every store release. Exit: the scan runs on every release build. |
@@ -325,3 +329,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.1 | 2026-12-06 | ADR-003 decides the backend and web sections and adds hosting on Scaleway. Own crash and error reports in the pilot. Motion added for the web pages and put on Hold for the app. Approved by the PO's merge. |
 | 1.2 | 2026-12-06 | ADR-005 decides the AI section: Claude Haiku 5.5 on Amazon Bedrock's EU inference profile, Claude's citations feature instead of structured output, and an own evaluation runner. Approved by the PO's merge. |
 | 1.3 | 2026-12-07 | ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add Idura as the eID broker, device voices with generated Somali audio, Mollie for the web checkout, Payload as the web content tool, expo-iap with our own purchase verification, and local notifications only. Approved by the PO's merge. |
+| 1.4 | 2026-12-08 | WP-001 sets the versions in use: pnpm 12 instead of 11, TypeScript 6.0, ESLint 10 without eslint-config-expo, Vitest 5, Jest 30 and React Native Testing Library 14. Node.js 26 now runs in CI. Adds pnpm/action-setup, expo-status-bar, the own licence check and the tracker deny list. `pnpm licenses list` moves to Hold. |

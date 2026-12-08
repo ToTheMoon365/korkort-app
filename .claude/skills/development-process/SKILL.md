@@ -43,8 +43,8 @@ Check the Definition of Done and report each item as PASS, WARN or FAIL:
 | Item | How to check |
 |---|---|
 | Tests | Unit tests and relevant integration or end-to-end tests exist and pass. |
-| Traceability | `npm run trace` passes and test cases are updated. |
-| Quality gates | Lint, type check and build pass, once they exist. |
+| Traceability | `pnpm trace` passes and test cases are updated. |
+| Quality gates | `pnpm check` passes: lint, type check, tests, knip and the dependency checks. |
 | Accessibility and languages | UI changes checked for WCAG 2.2 AA, right-to-left layout and all launch languages. |
 | Docs and demo | README, ADRs and demo steps reflect the change. |
 | Dependencies | New or upgraded dependencies meet section 12 of the process handbook and are in the tools landscape. |
@@ -54,7 +54,7 @@ Complete `.github/pull_request_template.md`, remove the Progress section, mark t
 
 ## Delivering
 
-When the PO chooses what ships, follow the release steps in the git-process skill. Make sure `npm run demo` builds and starts the product on the release branch, and list the included work packages and requirement IDs in `RELEASE.md`.
+When the PO chooses what ships, follow the release steps in the git-process skill. Make sure `pnpm demo` builds and starts the product on the release branch, and list the included work packages and requirement IDs in `RELEASE.md`.
 
 ## Using AI agents
 

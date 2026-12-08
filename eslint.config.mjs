@@ -1,0 +1,62 @@
+// ESLint for the whole repository (tools landscape, section 10): type-aware
+// typescript-eslint rules for all TypeScript, the React Hooks and React
+// Compiler rules and Expo's rules for the learner app, and Prettier last so
+// that formatting is left to Prettier.
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier/flat';
+import expo from 'eslint-plugin-expo';
+import reactHooks from 'eslint-plugin-react-hooks';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+export default defineConfig(
+  globalIgnores([
+    '**/dist/',
+    '**/.expo/',
+    'build/',
+    'coverage/',
+    'apps/learner/android/',
+    'apps/learner/ios/',
+  ]),
+  js.configs.recommended,
+  tseslint.configs.strictTypeChecked,
+  tseslint.configs.stylisticTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      // Only real booleans in conditions. In React Native, `{count && <Text />}`
+      // renders the number 0 outside a Text component and crashes the screen.
+      '@typescript-eslint/strict-boolean-expressions': [
+        'error',
+        { allowString: false, allowNumber: false, allowNullableObject: true },
+      ],
+    },
+  },
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['apps/learner/jest.config.js'],
+    languageOptions: { sourceType: 'commonjs' },
+  },
+  {
+    files: ['apps/learner/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks, expo },
+    rules: {
+      ...reactHooks.configs['recommended-latest'].rules,
+      'expo/no-dynamic-env-var': 'error',
+      'expo/no-env-var-destructuring': 'error',
+      'expo/prefer-box-shadow': 'error',
+      'expo/use-dom-exports': 'error',
+    },
+  },
+  prettier,
+);

@@ -2,6 +2,8 @@
 
 <!-- What changes, and which need it serves. -->
 
+Closes #<!-- the issue of the work package, or write "Part of #n" when more pull requests follow -->
+
 ## Traceability
 
 Refs: <!-- SYS, SWR, TC, WP or D ids -->
@@ -11,7 +13,7 @@ Requirements baselined when the PO merges this pull request: <!-- ids, or "none"
 ## Definition of Done
 
 - [ ] The branch name and all commits follow the git process
-- [ ] Requirements and test cases are updated, and `npm run trace` passes
+- [ ] Requirements and test cases are updated, and `pnpm trace` passes
 - [ ] Tests are added or updated and pass
 - [ ] UI changes meet WCAG 2.2 AA, work right-to-left and have texts in all launch languages
 - [ ] Docs, ADRs and demo steps are updated

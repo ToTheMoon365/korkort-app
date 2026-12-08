@@ -1,0 +1,6 @@
+// Expo's base sets the module and JSX options for Metro, and the repository's
+// base adds the strictness that all code shares.
+{
+  "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "include": ["app", "src"]
+}

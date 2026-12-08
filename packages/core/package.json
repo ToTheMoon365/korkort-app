@@ -1,0 +1,16 @@
+{
+  "name": "@kortklar/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The shared domain core: exam assembly, mastery, spaced repetition and readiness, without user interface or platform code (ADR-001, principle 7).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

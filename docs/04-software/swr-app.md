@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -2355,7 +2355,7 @@ CI shall fail when the app's dependency tree contains a package from the deny li
 id: SWR-APP-140
 title: No advertising or tracking libraries
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-154
@@ -2386,3 +2386,4 @@ rationale: Learners trust the app with their identity and their payments.
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-APP-081 to SWR-APP-141 for SYS-070 to SYS-168, approved by the PO's merge. |
+| 1.2 | 2026-12-08 | SWR-APP-140 is verified: WP-001 added the tracker check to CI, and TC-APP-106 passes. |

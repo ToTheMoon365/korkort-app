@@ -4,14 +4,39 @@
   "private": true,
   "description": "Kortklar (working name): theory training for driving licences in the Nordics",
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
-    "setup": "git config core.hooksPath .githooks",
+    "prepare": "node tools/git/setup-hooks.mjs",
     "trace": "node tools/trace/trace.mjs",
     "trace:matrix": "node tools/trace/trace.mjs --matrix build/trace-matrix.md",
     "check:branch": "node tools/git/check-branch.mjs",
-    "check:commits": "node tools/git/commitlint.mjs --range"
+    "check:commits": "node tools/git/commitlint.mjs --range",
+    "check:trackers": "node tools/deps/check-trackers.ts",
+    "check:licences": "node tools/deps/check-licences.ts",
+    "check:audit": "pnpm audit --audit-level high",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm check:trackers && pnpm check:licences && pnpm check:audit",
+    "format": "prettier --write .",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
+    "test": "vitest run && pnpm --filter @kortklar/learner test",
+    "knip": "knip",
+    "demo": "pnpm --filter @kortklar/learner start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "catalog:",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-expo": "^1.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "knip": "^6.49.0",
+    "prettier": "^3.10.1",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "catalog:"
   }
 }

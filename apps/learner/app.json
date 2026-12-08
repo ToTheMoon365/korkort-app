@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Kortklar",
+    "slug": "kortklar",
+    "version": "0.0.0",
+    "scheme": "kortklar",
+    "platforms": ["android", "ios"],
+    "orientation": "portrait",
+    "updates": {
+      "enabled": false
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

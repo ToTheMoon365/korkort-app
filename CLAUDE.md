@@ -41,7 +41,7 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7).
 2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
 3. Commit in small steps with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below, and push after every commit that builds.
-4. After the first commit, open a draft pull request with the template and link the issue so that the merge closes it. Keep its Progress section current, so that any computer can resume the work (handbook, section 7).
+4. After the first commit, open a draft pull request with the template, and write `Closes #n` with the issue number so that the merge closes it. CI fails a pull request that names no issue. Keep its Progress section current, so that any computer can resume the work (handbook, section 7).
 5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move the card to Review.
 6. The PO merges, and the board moves the card to Done.
 
@@ -49,11 +49,14 @@ New issues are not added to the board automatically. Add each one with `gh proje
 
 ## Checks
 
+The tools need Node.js 26 and pnpm 12; the README says how to install them. `pnpm install` also activates the git hooks.
+
 | Command | Does |
 |---|---|
-| `npm run setup` | Activates the git hooks. Run it once per clone. |
-| `npm run trace` | Checks the traceability chain. |
-| `npm run check:branch -- <name>` | Checks a branch name. |
-| `npm run check:commits -- origin/main..HEAD` | Checks the commit messages on a branch. |
+| `pnpm check` | Runs every check of the Build job: lint, type check, tests, knip, trackers, licences and audit. |
+| `pnpm trace` | Checks the traceability chain. |
+| `pnpm check:branch <name>` | Checks a branch name. |
+| `pnpm check:commits origin/main..HEAD` | Checks the commit messages on a branch. |
+| `pnpm demo` | Starts the learner app in Expo. |
 
-CI runs the same checks as "Process checks" and builds as "Build". Both must pass, and the branch must be up to date with `main`, before the PO can merge.
+CI runs the process checks and a secret scan as "Process checks", and the checks of `pnpm check` as "Build". Both must pass, and the branch must be up to date with `main`, before the PO can merge. A pull request that changes only documents skips "Build".
