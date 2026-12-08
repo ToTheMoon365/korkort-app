@@ -33,4 +33,4 @@ ffmpeg -f lavfi -i "color=c=0x1f6feb:s=64x64:d=1:r=10" -c:v libx264 -pix_fmt yuv
   content/media/test-video.mp4
 ```
 
-The Somali audio files are not here yet. The content build adds them in WP-003 (SWR-CMS-016).
+The Somali audio files are not here yet. They come with the audio build of SWR-CMS-016, which no work package covers yet. It belongs to EP-009, Languages, read-aloud and accessibility.
