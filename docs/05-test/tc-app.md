@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1323,7 +1323,7 @@ id: TC-APP-106
 title: Deny list of trackers
 verifies: SWR-APP-140, SYS-154
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-107 App security review
@@ -1343,3 +1343,4 @@ status: approved
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-08 | TC-APP-106 passed: the automated tests in `tools/deps/trackers.test.ts` run the tracker check on a tree with a listed package as a transitive dependency, and the check fails and names the package and its path (WP-001). |
