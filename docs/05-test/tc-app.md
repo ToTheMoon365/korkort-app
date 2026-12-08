@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 107 test cases: 19 unit, 9 component, 2 integration, 68 system, 6 review, 3 analysis.
+This file has 108 test cases: 19 unit, 9 component, 2 integration, 69 system, 6 review, 3 analysis.
 
 ## 1. Practice
 
@@ -1338,9 +1338,22 @@ level: review
 status: approved
 ```
 
+### TC-APP-108 Open-source notices
+
+Build the app for each platform of the release, open the open-source notices from the settings, and compare the list with the packages that `pnpm check:licences` finds and with the native libraries of that build. Expected: every package and native library appears with its name, version and licence text, and the list names nothing that the app does not contain.
+
+```test
+id: TC-APP-108
+title: Open-source notices
+verifies: SWR-APP-142, SYS-169
+level: system
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | TC-APP-106 passed: the automated tests in `tools/deps/trackers.test.ts` run the tracker check on a tree with a listed package as a transitive dependency, and the check fails and names the package and its path (WP-001). |
+| 1.2 | 2026-12-08 | Change request for D-107: TC-APP-108 verifies the open-source notices. |

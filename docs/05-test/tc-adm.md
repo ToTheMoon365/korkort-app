@@ -4,8 +4,8 @@ title: Test Cases - Admin (ADM)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the admin functions. In the pilot they test the admin scripts against the test backend. From the launch they run as Playwright tests of the admin web app. Some admin requirements are verified together with the API in [tc-api.md](tc-api.md) and [tc-ai.md](tc-ai.md).
 
-This file has 5 test cases: 1 integration, 4 system.
+This file has 6 test cases: 1 integration, 5 system.
 
 ## 1. Error reports
 
@@ -84,8 +84,23 @@ level: system
 status: approved
 ```
 
+## 5. Open-source notices
+
+### TC-ADM-006 Open-source notices in the admin
+
+Build the admin web app, open the open-source notices from the menu, and compare the list with the third-party scripts and fonts in the build output. Expected: every package and font appears with its name, version and licence text, and the list names nothing that the admin does not send.
+
+```test
+id: TC-ADM-006
+title: Open-source notices in the admin
+verifies: SWR-ADM-025, SYS-169
+level: system
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-08 | Change request for D-107: TC-ADM-006 verifies the open-source notices. |

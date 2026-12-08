@@ -4,7 +4,7 @@ Theory practice for driving licences and other licences with theory tests. iOS a
 
 ## Status
 
-Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The requirements are baselined: the stakeholder requirements (StRS), the system requirements (SyRS), the 356 software requirements (SRS) and the [test plan](docs/05-test/test-plan.md) with 216 test cases. The architecture and technology choices are recorded in ADR-001 to ADR-009 and in the [tools landscape](docs/decisions/tools-landscape.md). The backlog is in GitHub issues and on the project board. Development has started with WP-001, the repository skeleton and CI, and the board shows the work in progress.
+Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The requirements are baselined: the stakeholder requirements (StRS), the system requirements (SyRS), the 359 software requirements (SRS) and the [test plan](docs/05-test/test-plan.md) with 219 test cases. The architecture and technology choices are recorded in ADR-001 to ADR-009 and in the [tools landscape](docs/decisions/tools-landscape.md). The backlog is in GitHub issues and on the project board. Development has started with WP-001, the repository skeleton and CI, and the board shows the work in progress.
 
 ## Language
 

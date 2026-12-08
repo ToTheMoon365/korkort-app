@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.4
-date: 2026-12-07
+version: 1.5
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.3, D-001 to D-043, D-102 to D-104, ADR-004, ADR-007, ADR-009
+sources: STRS-001 v1.4, D-001 to D-043, D-102 to D-104, D-107, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -29,7 +29,7 @@ The requirements are split by area. Each file has its own change log.
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
-| [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security | SYS-129 to SYS-154 |
+| [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169 |
 | [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168 |
 
 ## 3. System context
@@ -101,7 +101,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-168 system requirements: 101 for the pilot, 56 for the public launch and 11 for later. 127 are must, 36 should and 5 could. Every stakeholder requirement STK-001 to STK-058 has at least one system requirement.
+169 system requirements: 102 for the pilot, 56 for the public launch and 11 for later. 128 are must, 36 should and 5 could. Every stakeholder requirement STK-001 to STK-059 has at least one system requirement.
 
 ## Change log
 
@@ -112,3 +112,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.2 | 2026-12-05 | Change request for D-103: the pilot runs on Android. SYS-129 moved to the launch, SYS-161 changed and SYS-168 added. |
 | 1.3 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database from the pilot. |
 | 1.4 | 2026-12-07 | Clarifications after ADR-004, ADR-007 and ADR-009: SYS-093 and SYS-094 leave out what only the app stores can do, SYS-139 applies to processors, and the system context has no push service. |
+| 1.5 | 2026-12-08 | Change request for D-107: SYS-169 (open-source notices in the learner apps, the web pages and the admin) for STK-059. |

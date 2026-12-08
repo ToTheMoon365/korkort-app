@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.11
+version: 0.12
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -67,3 +67,4 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-104 | The pilot's database runs on Scaleway's managed PostgreSQL from the start, at about €12 to €13 per month before VAT, plus a few cents per month for private container images. Everything else stays on free plans. A billing alert at €15 per month warns of anything more, and further costs need PO approval first. Production uses the same setup (ADR-003). This amends D-039. | PO in chat | Decided | 2026-12-06 |
 | D-105 | The pilot's AI coach uses Claude Haiku 5.5 through Amazon Bedrock's EU inference profile (ADR-005). The estimate is about SEK 18 per month at expected use and at most about SEK 255 per month if all 50 testers ask 20 questions every day. VAT counts within the SEK 500 cap. The PO chose the model with this estimate in hand, which approves the cost under D-042. Live calls start only after the coach passes the quality tests (SYS-031, SYS-034). If Haiku 5.5 fails them in any language, Claude proposes Claude Sonnet 5.5 with a new estimate and the PO decides. Development calls and evaluation runs are paid from the same cap. | PO in chat | Decided | 2026-12-06 |
 | D-106 | Work can be resumed from any computer and in any new session at any moment, because the PO works on more than one computer. GitHub holds the state of the work, not a local machine: the work branch is pushed after every commit that builds, and a draft pull request keeps a Progress section with what is done, the next step and the open questions (process handbook, section 7). | PO in chat | Decided | 2026-12-08 |
+| D-107 | The learner apps show the copyright and licence notices of the open-source software that they contain, from the pilot on. The licences of the libraries apply to every copy that is distributed, so also to the pilot APK for the testers. | PO in chat | Decided | 2026-12-08 |

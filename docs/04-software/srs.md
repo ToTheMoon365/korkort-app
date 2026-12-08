@@ -3,11 +3,11 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.3, ADR-001 to ADR-009
+sources: SYRS-001 v1.5, ADR-001 to ADR-009, D-107
 ---
 
 # Software Requirements Specification
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers all system requirements, SYS-001 to SYS-168. Every system requirement has at least one software requirement.
+This version covers all system requirements, SYS-001 to SYS-169. Every system requirement has at least one software requirement.
 
 ## 2. Document map
 
@@ -26,12 +26,12 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-141 | 141 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-142 | 142 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-098 | 98 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-048 | 48 |
-| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-024 | 24 |
-| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-019 | 19 |
+| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-025 | 25 |
+| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-020 | 20 |
 
 New requirements get the next free number in their file. An ID is never reused or renumbered, also when a requirement is deleted.
 
@@ -122,6 +122,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-157 | API, ADM | API, APP | The app has the sign-in screen. The admin only sends the invitations (SYS-156). |
 | SYS-159 | API, ADM | API, ADM, APP | The app gives access from the entitlement that the invitation created. |
 | SYS-162 | All six | API, CMS | One list in the repository covers every external service, and the content build keeps Somali audio within the free allowance. |
+| SYS-169 | – | APP, WEB, ADM | SYS-169 came after ADR-001 (D-107). Each part shows the notices of the open-source software that it sends to the user's device. |
 
 ## 6. Verification methods
 
@@ -129,7 +130,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-356 software requirements: 221 for the pilot, 114 for the public launch and 21 for later. 280 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-168 has at least one software requirement.
+359 software requirements: 223 for the pilot, 115 for the public launch and 21 for later. 283 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-169 has at least one software requirement.
 
 ## Change log
 
@@ -137,3 +138,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 |---|---|---|
 | 1.0 | 2026-12-07 | First version with the software requirements for SYS-001 to SYS-069, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Software requirements for SYS-070 to SYS-168 and the new file swr-web.md. New terms and allocation changes. Approved by the PO's merge. |
+| 1.2 | 2026-12-08 | Change request for D-107: SWR-APP-142, SWR-WEB-020 and SWR-ADM-025 for SYS-169, which came after ADR-001. |
