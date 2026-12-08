@@ -1,0 +1,8 @@
+// The test package is read with Node.js in tests, so it may use Node.js APIs.
+{
+  "extends": "../../tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src"]
+}

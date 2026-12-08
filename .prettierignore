@@ -5,3 +5,7 @@
 
 # pnpm writes the lockfile.
 pnpm-lock.yaml
+
+# The test package is written by its generator, and a test checks that the
+# files are what the generator writes.
+packages/test-package/content/

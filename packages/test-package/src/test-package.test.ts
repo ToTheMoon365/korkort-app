@@ -1,0 +1,121 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { formatProblem, validateContent } from '@kortklar/content-schema';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+
+import { committedFiles, shape, testPackageFiles } from './content.ts';
+import { listFiles, loadTestPackage, testPackageFolder } from './index.ts';
+
+describe('the test package', () => {
+  it('passes every content check', () => {
+    expect(() => loadTestPackage()).not.toThrow();
+  });
+
+  it('has the shape that the test plan, section 5, gives', () => {
+    const { definition, questions, roadSigns, theorySections } = loadTestPackage();
+    expect(definition.contentLanguages).toEqual(['sv', 'en', 'ar', 'so']);
+    expect(definition.testAreas).toHaveLength(shape.testAreas);
+    for (const area of definition.testAreas) {
+      const inArea = questions.filter((question) => question.testArea === area.id);
+      expect(inArea).toHaveLength(shape.questionsPerArea);
+      expect(new Set(inArea.map((question) => question.knowledgePoint)).size).toBe(
+        shape.knowledgePointsPerArea,
+      );
+      expect(theorySections.filter((section) => section.testArea === area.id)).toHaveLength(
+        shape.theorySectionsPerArea,
+      );
+    }
+    expect(roadSigns).toHaveLength(shape.roadSigns);
+    expect(questions.filter((question) => question.media?.type === 'video')).toHaveLength(1);
+    expect(definition.examFormat).toEqual({
+      questions: 12,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 10,
+      extendedTimeLimitsMinutes: [15, 18],
+      questionsPerTestArea: { 'area-1': 4, 'area-2': 4, 'area-3': 4 },
+    });
+    const items = [...questions, ...roadSigns, ...theorySections];
+    expect(items.every((item) => item.state === 'approved')).toBe(true);
+  });
+
+  it('covers 2 to 5 options, a needed image, image options and a video', () => {
+    const { questions } = loadTestPackage();
+    expect(new Set(questions.map((question) => question.options.length))).toEqual(
+      new Set([2, 3, 4, 5]),
+    );
+    expect(questions.some((question) => question.media?.neededToAnswer === true)).toBe(true);
+    expect(questions.some((question) => question.options.some((option) => option.image))).toBe(
+      true,
+    );
+  });
+
+  it('holds exactly the files that the generator writes', () => {
+    const generated = testPackageFiles();
+    const expected = [...generated.keys(), ...committedFiles];
+    expect(new Set(listFiles(testPackageFolder))).toEqual(new Set(expected));
+    for (const [file, text] of generated) {
+      expect(readFileSync(path.join(testPackageFolder, file), 'utf8'), file).toBe(text);
+    }
+  });
+
+  it('has every media file that its content names', () => {
+    const { questions, roadSigns } = loadTestPackage();
+    const named = [
+      ...questions.flatMap((question) => [
+        question.media?.file,
+        ...question.options.map((option) => option.image?.file),
+      ]),
+      ...roadSigns.map((sign) => sign.image),
+    ].filter((file) => file !== undefined);
+    for (const file of new Set(named)) {
+      expect(existsSync(path.join(testPackageFolder, file)), file).toBe(true);
+    }
+  });
+
+  it('TC-CMS-022 requires the country, licence category, content languages, test areas and exam format', () => {
+    const definition: unknown = parse(
+      readFileSync(path.join(testPackageFolder, 'package.yaml'), 'utf8'),
+    );
+    expect(validateContent(definition).problems).toEqual([]);
+    for (const field of [
+      'country',
+      'licenceCategory',
+      'contentLanguages',
+      'testAreas',
+      'examFormat',
+    ]) {
+      const copy = { ...(definition as Record<string, unknown>) };
+      Reflect.deleteProperty(copy, field);
+      expect(validateContent(copy).problems.map(formatProblem)).toEqual([
+        `test: ${field}: is required (SWR-CMS-036)`,
+      ]);
+    }
+  });
+});
+
+describe('loadTestPackage', () => {
+  it('throws with every problem when a file fails the checks', () => {
+    const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-test-package-'));
+    try {
+      writeFileSync(path.join(folder, 'package.yaml'), 'kind: package\nid: test\n');
+      expect(() => loadTestPackage(folder)).toThrow(
+        /fails the content checks:\ntest: country: is required \(SWR-CMS-036\)/,
+      );
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
+
+  it('throws when the package definition is missing', () => {
+    const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-test-package-'));
+    try {
+      expect(() => loadTestPackage(folder)).toThrow(/package\.yaml is missing/);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
+});
