@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -27,7 +27,7 @@ id: TC-CMS-001
 title: Answer options
 verifies: SWR-CMS-001, SYS-002, SYS-109
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-002 Explanation for every option
@@ -39,7 +39,7 @@ id: TC-CMS-002
 title: Explanation for every option
 verifies: SWR-CMS-002, SYS-008, SYS-109
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-003 Source reference
@@ -51,7 +51,7 @@ id: TC-CMS-003
 title: Source reference
 verifies: SWR-CMS-003, SYS-009, SYS-109
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-004 Provision wording in the release
@@ -117,7 +117,7 @@ id: TC-CMS-008
 title: All content languages
 verifies: SWR-CMS-013, SYS-054, SYS-109
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-009 Translation verification
@@ -129,7 +129,7 @@ id: TC-CMS-009
 title: Translation verification
 verifies: SWR-CMS-014, SYS-058
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-010 Text alternatives in every language
@@ -141,7 +141,7 @@ id: TC-CMS-010
 title: Text alternatives in every language
 verifies: SWR-CMS-015, SYS-063
 level: unit
-status: approved
+status: passed
 ```
 
 ## 5. Read-aloud audio and images
@@ -217,7 +217,7 @@ id: TC-CMS-016
 title: Question model
 verifies: SWR-CMS-023, SYS-102, SWR-CMS-024
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-017 States and verification records
@@ -229,7 +229,7 @@ id: TC-CMS-017
 title: States and verification records
 verifies: SWR-CMS-025, SYS-103, SWR-CMS-026, SYS-104, SWR-CMS-029
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-018 Release contents and versions
@@ -277,7 +277,7 @@ id: TC-CMS-021
 title: Content origin
 verifies: SWR-CMS-032, SYS-107
 level: unit
-status: approved
+status: passed
 ```
 
 ## 7. Packages
@@ -291,7 +291,7 @@ id: TC-CMS-022
 title: Package definition
 verifies: SWR-CMS-036, SYS-114
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-023 Pilot package
@@ -361,3 +361,4 @@ status: approved
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-08 | TC-CMS-001, -002, -003, -008, -009, -010, -016, -017, -021 and -022 passed in WP-002. They are Vitest tests in packages/content-schema and packages/test-package that carry their IDs. |

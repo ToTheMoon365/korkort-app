@@ -132,7 +132,8 @@ describe('translation verification', () => {
     const renewedExceptArabic = passedRecords(2).filter(
       (record) => !isArabicAgainstOriginal(record),
     );
-    let question = changed(approvedQuestion(), ['version'], 2);
+    let question = changed(approvedQuestion(), ['state'], 'verified');
+    question = changed(question, ['version'], 2);
     question = changed(question, ['text', 'sv'], 'Which answer is right? (sv)');
     question = changed(question, ['verifications'], [...passedRecords(1), ...renewedExceptArabic]);
     expect(problems(question)).toEqual([
