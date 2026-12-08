@@ -16,11 +16,16 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    # A dependency goes into the first group that it matches. Dependabot counts
+    # the entries of the pnpm catalog as production dependencies, so the
+    # development tools in the catalog are excluded from the shipped libraries
+    # by name. Add a development tool here when it moves into the catalog.
     groups:
-      development-tools:
-        dependency-type: development
       shipped-libraries:
         dependency-type: production
+        exclude-patterns: ['@types/node', 'typescript', 'vitest']
+      development-tools:
+        patterns: ['*']
     # The Expo SDK sets the versions of these packages. They change together
     # in an SDK upgrade with `npx expo install --fix`, not one by one.
     ignore:
@@ -34,6 +39,11 @@ updates:
       - dependency-name: react-native
       - dependency-name: react-native-*
       - dependency-name: '@react-native/*'
+      # typescript-eslint supports only TypeScript versions below 6.1, and
+      # TypeScript 7 is in Trial (tools landscape, section 3). Remove this
+      # rule when typescript-eslint supports a newer version.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
 
   - package-ecosystem: github-actions
     directory: /

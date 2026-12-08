@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.4
+version: 1.5
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -42,7 +42,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | TypeScript 6.0, strict | Adopt | All code | `strict` and `noUncheckedIndexedAccess` in one base config, `tsconfig.base.json`. `any` only with a comment that says why. Version 6.0, because typescript-eslint supports only versions below 6.1. |
-| TypeScript 7, native compiler | Trial | Type checking | Stable since July 2026 and about ten times faster than TypeScript 6. Its programmatic API is not stable until 7.1. Exit: lint, tests and Expo tooling all work with it. Until then TypeScript 6 is the project compiler. |
+| TypeScript 7, native compiler | Trial | Type checking | Stable since July 2026 and about ten times faster than TypeScript 6. Its programmatic API is not stable until 7.1. Exit: lint, tests and Expo tooling all work with it. Until then TypeScript 6 is the project compiler, and Dependabot proposes only its patch versions. |
 | SQL | Adopt | SQLite on the device, PostgreSQL in the backend | Queries through Drizzle. Plain SQL only in migrations. |
 | Hermes | Adopt | JavaScript engine of the app | The React Native default. |
 | Node.js 26 | Adopt | Backend, tools and CI | The current LTS line, named in `.node-version` for local machines and CI. The checks in `tools/deps/` are TypeScript that Node.js runs directly through type stripping. Expo SDK 58 needs at least 22.13. |
@@ -330,3 +330,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.2 | 2026-12-06 | ADR-005 decides the AI section: Claude Haiku 5.5 on Amazon Bedrock's EU inference profile, Claude's citations feature instead of structured output, and an own evaluation runner. Approved by the PO's merge. |
 | 1.3 | 2026-12-07 | ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add Idura as the eID broker, device voices with generated Somali audio, Mollie for the web checkout, Payload as the web content tool, expo-iap with our own purchase verification, and local notifications only. Approved by the PO's merge. |
 | 1.4 | 2026-12-08 | WP-001 sets the versions in use: pnpm 12 instead of 11, TypeScript 6.0, ESLint 10 without eslint-config-expo, Vitest 5, Jest 30 and React Native Testing Library 14. Node.js 26 now runs in CI. Adds pnpm/action-setup, expo-status-bar, the own licence check and the tracker deny list. `pnpm licenses list` moves to Hold. |
+| 1.5 | 2026-12-08 | Dependabot proposes only patch versions of TypeScript while TypeScript 7 is in Trial, because typescript-eslint does not support it yet (#53). |
