@@ -28,6 +28,7 @@ If any item fails, do not start silently. Fix it, or record the gap and tell the
 ## While working
 
 - Create the branch and commit as the git-process skill says.
+- Keep the work resumable from any computer (D-106): push after every commit that builds, open a draft pull request after the first commit, and update its Progress section with what is done, the next step and the open questions at every push.
 - Write tests together with the code. Automated tests that implement a test case carry its TC ID in the test name.
 - Keep commits small. Each `feat`, `fix`, `refactor`, `perf` and `test` commit references its requirements or work package.
 - UI work meets WCAG 2.2 AA, works right-to-left for Arabic and has texts in Swedish, English, Arabic and Somali.
@@ -35,7 +36,7 @@ If any item fails, do not start silently. Fix it, or record the gap and tell the
 - Record technology choices as ADRs in `docs/decisions/adr/` with the decisions and requirements they satisfy.
 - Before adding or upgrading a dependency, follow section 12 of the process handbook and update `docs/decisions/tools-landscape.md` in the same pull request. In the pilot, runtime libraries in the learner app must be built into Expo Go or be plain JavaScript.
 
-## Before opening a pull request
+## Before marking the pull request ready
 
 Check the Definition of Done and report each item as PASS, WARN or FAIL:
 
@@ -49,7 +50,7 @@ Check the Definition of Done and report each item as PASS, WARN or FAIL:
 | Dependencies | New or upgraded dependencies meet section 12 of the process handbook and are in the tools landscape. |
 | Hygiene | No secrets, personal data, `.env` files or `.research/` content in the diff. |
 
-Fill in `.github/pull_request_template.md`. FAIL items block the pull request.
+Complete `.github/pull_request_template.md`, remove the Progress section, mark the pull request ready and move the card to Review. FAIL items block the pull request.
 
 ## Delivering
 
