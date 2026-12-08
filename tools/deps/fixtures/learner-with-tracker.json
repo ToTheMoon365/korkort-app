@@ -1,0 +1,19 @@
+[
+  {
+    "name": "@kortklar/learner",
+    "version": "0.0.0",
+    "private": true,
+    "dependencies": {
+      "example-ui-kit": {
+        "from": "example-ui-kit",
+        "version": "1.0.0",
+        "dependencies": {
+          "react-native-fbsdk-next": {
+            "from": "react-native-fbsdk-next",
+            "version": "13.4.1"
+          }
+        }
+      }
+    }
+  }
+]
