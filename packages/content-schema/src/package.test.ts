@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+
+import { changed, inAllLanguages, removed } from './fixtures.ts';
+import { formatProblem, validateContent } from './index.ts';
+
+const definition = {
+  kind: 'package',
+  id: 'se-b',
+  country: 'SE',
+  licenceCategory: 'B',
+  contentLanguages: ['sv', 'en', 'ar', 'so'],
+  testAreas: [
+    { id: 'area-1', name: inAllLanguages('Area 1') },
+    { id: 'area-2', name: inAllLanguages('Area 2') },
+  ],
+  examFormat: {
+    questions: 8,
+    scored: 6,
+    passMark: 5,
+    timeLimitMinutes: 10,
+    extendedTimeLimitsMinutes: [15, 18],
+    questionsPerTestArea: { 'area-1': 4, 'area-2': 4 },
+  },
+};
+
+function problems(input: unknown): string[] {
+  return validateContent(input).problems.map(formatProblem);
+}
+
+describe('package definitions', () => {
+  it('accept a complete definition', () => {
+    expect(problems(definition)).toEqual([]);
+  });
+
+  it('require Swedish, the language of the originals, and each language once', () => {
+    expect(problems(changed(definition, ['contentLanguages'], ['en', 'en']))).toEqual([
+      'se-b: contentLanguages: must include Swedish, the language of the originals (SWR-CMS-036)',
+      'se-b: contentLanguages: lists en twice (SWR-CMS-036)',
+    ]);
+  });
+
+  it('require the name of each test area in every content language', () => {
+    expect(problems(removed(definition, 'testAreas', 1, 'name', 'so'))).toEqual([
+      'se-b: testAreas[1].name.so: the name of test area area-2 lacks Somali (SWR-CMS-036)',
+    ]);
+  });
+
+  it('require the exam format to name exactly the test areas of the package', () => {
+    const format = ['examFormat', 'questionsPerTestArea'];
+    expect(problems(changed(definition, format, { 'area-1': 4, 'area-3': 4 }))).toEqual([
+      'se-b: examFormat.questionsPerTestArea: has no number for test area area-2 (SWR-CMS-036)',
+      'se-b: examFormat.questionsPerTestArea.area-3: names test area area-3, which the package does not have (SWR-CMS-036)',
+    ]);
+  });
+
+  it('reject an unknown country code or licence category', () => {
+    expect(problems(changed(definition, ['country'], 'Sweden'))).toEqual([
+      'se-b: country: must be a two-letter country code, for example SE (SWR-CMS-036)',
+    ]);
+    expect(problems(changed(definition, ['licenceCategory'], 'b'))).toEqual([
+      'se-b: licenceCategory: must be a licence category in capitals, for example B or AM (SWR-CMS-036)',
+    ]);
+  });
+});
