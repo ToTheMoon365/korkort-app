@@ -4,22 +4,21 @@
 // Usage: node tools/deps/check-trackers.ts [--tree <file>]
 // Without --tree, it asks pnpm for the app's tree. With --tree, it reads the
 // output of `pnpm list --json --depth Infinity` from a file.
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { runPnpm } from './run.ts';
 import { findTrackers, parseDenylist, type ProjectNode } from './trackers.ts';
 
 const appPackage = '@kortklar/learner';
 const denylistFile = new URL('tracker-denylist.json', import.meta.url);
+const repoRoot = path.resolve(import.meta.dirname, '../..');
 
 const { values } = parseArgs({ options: { tree: { type: 'string' } } });
 const listing =
   values.tree === undefined
-    ? execFileSync('pnpm', ['list', '--filter', appPackage, '--depth', 'Infinity', '--json'], {
-        encoding: 'utf8',
-        maxBuffer: 256 * 1024 * 1024,
-      })
+    ? runPnpm(['list', '--filter', appPackage, '--depth', 'Infinity', '--json'], repoRoot)
     : readFileSync(values.tree, 'utf8');
 
 const projects = JSON.parse(listing) as ProjectNode[];

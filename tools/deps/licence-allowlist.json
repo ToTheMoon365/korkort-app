@@ -1,0 +1,20 @@
+{
+  "$comment": [
+    "Licences allowed for code that ships to users (process handbook, section 12).",
+    "Identifiers are SPDX licence identifiers. OFL-1.1 is for fonts only.",
+    "Any other licence for a shipped package needs a PO decision in the decision log.",
+    "An approved exception names the package, its exact licence text and the decision."
+  ],
+  "allowed": [
+    "MIT",
+    "ISC",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "0BSD",
+    "CC0-1.0",
+    "BlueOak-1.0.0",
+    "OFL-1.1"
+  ],
+  "exceptions": []
+}

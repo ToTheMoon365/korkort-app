@@ -15,6 +15,7 @@
     "check:branch": "node tools/git/check-branch.mjs",
     "check:commits": "node tools/git/commitlint.mjs --range",
     "check:trackers": "node tools/deps/check-trackers.ts",
+    "check:licences": "node tools/deps/check-licences.ts",
     "format": "prettier --write .",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck",

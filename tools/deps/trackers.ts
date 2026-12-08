@@ -1,5 +1,6 @@
 // Finds advertising and tracking libraries in a dependency tree, so that CI
 // keeps them out of the learner app (SYS-154, SWR-APP-140).
+import { isRecord, isText } from './guards.ts';
 
 /** One entry of the deny list. A name that ends in "/*" covers a whole scope. */
 export interface DenylistEntry {
@@ -91,12 +92,4 @@ export function findTrackers(project: ProjectNode, denylist: readonly DenylistEn
 
 function hasChildren(node: DependencyNode): boolean {
   return dependencyFields.some((field) => Object.keys(node[field] ?? {}).length > 0);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isText(value: unknown): value is string {
-  return typeof value === 'string' && value.trim() !== '';
 }
