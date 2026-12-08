@@ -4,8 +4,9 @@
   "private": true,
   "description": "Kortklar (working name): theory training for driving licences in the Nordics",
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "setup": "git config core.hooksPath .githooks",
@@ -13,5 +14,19 @@
     "trace:matrix": "node tools/trace/trace.mjs --matrix build/trace-matrix.md",
     "check:branch": "node tools/git/check-branch.mjs",
     "check:commits": "node tools/git/commitlint.mjs --range"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "catalog:",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-expo": "^1.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "knip": "^6.49.0",
+    "prettier": "^3.10.1",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "catalog:"
   }
 }

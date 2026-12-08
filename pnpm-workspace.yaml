@@ -1,0 +1,38 @@
+# Workspace packages and pnpm settings. The rules behind the settings are in
+# section 12 of the process handbook. pnpm 12 fails on an unknown key in this
+# file, so a misspelled setting cannot switch a rule off without anyone noticing.
+
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+  - tools
+
+# No version younger than seven days is installed. Because the setting is
+# explicit, a range without a mature version fails instead of falling back.
+minimumReleaseAge: 10080
+
+# A security fix younger than seven days is listed here with its advisory ID,
+# and the entry is removed once the version is seven days old.
+minimumReleaseAgeExclude: []
+
+# An install fails when a package's publishing trust drops (Trial).
+trustPolicy: no-downgrade
+
+# Transitive dependencies may not come from git or tarball URLs.
+blockExoticSubdeps: true
+
+# Only the packages listed in allowBuilds may run install scripts, and an
+# unreviewed install script fails the install. Each entry gives its reason.
+strictDepBuilds: true
+allowBuilds:
+  # Jest's file watcher. Its script only compiles from source when
+  # npm_config_build_from_source is set; prebuilt binaries for macOS, Linux
+  # and Windows arrive as optional dependencies.
+  '@parcel/watcher': false
+
+# One version of each dependency that several packages share.
+catalog:
+  '@types/node': ^26.6.11
+  typescript: ~6.0.3
+  vitest: ^5.1.2

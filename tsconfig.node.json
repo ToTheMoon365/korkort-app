@@ -1,0 +1,14 @@
+// For code that Node.js 26 runs directly through type stripping: the API,
+// the tools and the shared packages. Relative imports keep their .ts extension,
+// which Node.js, Metro and Vitest all resolve.
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": []
+  }
+}

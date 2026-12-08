@@ -9,7 +9,21 @@ Thumbs.db
 
 # Generated files and dependencies
 build/
+dist/
+coverage/
 node_modules/
+*.tsbuildinfo
+
+# Expo: generated types, caches, and native projects that Expo generates
+# from the app config instead of keeping them in the repository
+.expo/
+expo-env.d.ts
+.metro-health-check*
+/apps/learner/android/
+/apps/learner/ios/
+*.apk
+*.aab
+*.ipa
 
 # Secrets
 .env
