@@ -8,7 +8,7 @@ export interface DenylistEntry {
 }
 
 /** A package in the tree that `pnpm list --json --depth Infinity` prints. */
-export interface DependencyNode {
+interface DependencyNode {
   readonly version?: string;
   readonly dependencies?: Readonly<Record<string, DependencyNode>>;
   readonly devDependencies?: Readonly<Record<string, DependencyNode>>;
@@ -32,14 +32,14 @@ const dependencyFields = ['dependencies', 'devDependencies', 'optionalDependenci
 
 /** Reads the deny list file and rejects entries without a name or a reason. */
 export function parseDenylist(json: unknown): DenylistEntry[] {
-  if (!isRecord(json) || !Array.isArray(json['packages'])) {
+  if (!isRecord(json) || !Array.isArray(json.packages)) {
     throw new Error('the deny list needs a "packages" array');
   }
-  return json['packages'].map((item: unknown, index): DenylistEntry => {
-    if (!isRecord(item) || !isText(item['name']) || !isText(item['reason'])) {
+  return json.packages.map((item: unknown, index): DenylistEntry => {
+    if (!isRecord(item) || !isText(item.name) || !isText(item.reason)) {
       throw new Error(`deny list entry ${String(index)} needs a non-empty "name" and "reason"`);
     }
-    return { name: item['name'], reason: item['reason'] };
+    return { name: item.name, reason: item.reason };
   });
 }
 

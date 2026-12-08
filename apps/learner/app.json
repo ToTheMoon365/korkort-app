@@ -6,7 +6,9 @@
     "scheme": "kortklar",
     "platforms": ["android", "ios"],
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "updates": {
+      "enabled": false
+    },
     "plugins": ["expo-router"],
     "experiments": {
       "reactCompiler": true

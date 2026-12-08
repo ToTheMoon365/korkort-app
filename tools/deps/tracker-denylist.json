@@ -2,7 +2,10 @@
   "$comment": "Advertising and tracking libraries that the learner app shall never contain (SYS-154, SWR-APP-140). CI checks the app's whole dependency tree against this list. A name that ends in /* covers every package in that scope. Each entry gives its reason. An entry is removed only through a decision in the decision log.",
   "packages": [
     { "name": "react-native-google-mobile-ads", "reason": "Google Mobile Ads: advertising" },
-    { "name": "@react-native-firebase/admob", "reason": "Google AdMob through Firebase: advertising" },
+    {
+      "name": "@react-native-firebase/admob",
+      "reason": "Google AdMob through Firebase: advertising"
+    },
     { "name": "react-native-admob", "reason": "Google AdMob: advertising" },
     { "name": "expo-ads-admob", "reason": "Google AdMob for Expo: advertising" },
     { "name": "expo-ads-facebook", "reason": "Meta Audience Network for Expo: advertising" },
@@ -10,31 +13,88 @@
     { "name": "react-native-applovin-max", "reason": "AppLovin MAX: advertising" },
     { "name": "react-native-appodeal", "reason": "Appodeal: advertising" },
     { "name": "react-native-yandex-mobile-ads", "reason": "Yandex Mobile Ads: advertising" },
-    { "name": "react-native-appsflyer", "reason": "AppsFlyer: install attribution and cross-app tracking" },
-    { "name": "react-native-adjust", "reason": "Adjust: install attribution and cross-app tracking" },
-    { "name": "react-native-branch", "reason": "Branch: install attribution and cross-app tracking" },
-    { "name": "react-native-kochava-tracker", "reason": "Kochava: install attribution and cross-app tracking" },
-    { "name": "singular-react-native", "reason": "Singular: install attribution and cross-app tracking" },
-    { "name": "react-native-tenjin", "reason": "Tenjin: install attribution and cross-app tracking" },
-    { "name": "expo-tracking-transparency", "reason": "Reads the advertising ID and asks for cross-app tracking permission" },
-    { "name": "react-native-tracking-transparency", "reason": "Reads the advertising ID and asks for cross-app tracking permission" },
+    {
+      "name": "react-native-appsflyer",
+      "reason": "AppsFlyer: install attribution and cross-app tracking"
+    },
+    {
+      "name": "react-native-adjust",
+      "reason": "Adjust: install attribution and cross-app tracking"
+    },
+    {
+      "name": "react-native-branch",
+      "reason": "Branch: install attribution and cross-app tracking"
+    },
+    {
+      "name": "react-native-kochava-tracker",
+      "reason": "Kochava: install attribution and cross-app tracking"
+    },
+    {
+      "name": "singular-react-native",
+      "reason": "Singular: install attribution and cross-app tracking"
+    },
+    {
+      "name": "react-native-tenjin",
+      "reason": "Tenjin: install attribution and cross-app tracking"
+    },
+    {
+      "name": "expo-tracking-transparency",
+      "reason": "Reads the advertising ID and asks for cross-app tracking permission"
+    },
+    {
+      "name": "react-native-tracking-transparency",
+      "reason": "Reads the advertising ID and asks for cross-app tracking permission"
+    },
     { "name": "react-native-idfa", "reason": "Reads the advertising ID" },
     { "name": "@sparkfabrik/react-native-idfa-aaid", "reason": "Reads the advertising ID" },
     { "name": "react-native-advertising-id", "reason": "Reads the advertising ID" },
     { "name": "react-native-fbsdk-next", "reason": "Meta SDK: advertising and cross-app tracking" },
     { "name": "react-native-fbsdk", "reason": "Meta SDK: advertising and cross-app tracking" },
     { "name": "expo-facebook", "reason": "Meta SDK for Expo: advertising and cross-app tracking" },
-    { "name": "@react-native-firebase/analytics", "reason": "Google Analytics for Firebase: third-party tracking (tools landscape, section 13)" },
-    { "name": "@react-native-firebase/crashlytics", "reason": "Firebase Crashlytics: third-party tracking (tools landscape, section 13)" },
-    { "name": "expo-firebase-analytics", "reason": "Google Analytics for Firebase for Expo: third-party tracking" },
-    { "name": "react-native-google-analytics-bridge", "reason": "Google Analytics: third-party tracking" },
-    { "name": "@amplitude/*", "reason": "Amplitude: third-party product tracking (tools landscape, section 13)" },
-    { "name": "expo-analytics-amplitude", "reason": "Amplitude for Expo: third-party product tracking" },
-    { "name": "mixpanel-react-native", "reason": "Mixpanel: third-party product tracking (tools landscape, section 13)" },
-    { "name": "@segment/*", "reason": "Segment: forwards events to advertising and analytics services" },
-    { "name": "expo-analytics-segment", "reason": "Segment for Expo: forwards events to advertising and analytics services" },
+    {
+      "name": "@react-native-firebase/analytics",
+      "reason": "Google Analytics for Firebase: third-party tracking (tools landscape, section 13)"
+    },
+    {
+      "name": "@react-native-firebase/crashlytics",
+      "reason": "Firebase Crashlytics: third-party tracking (tools landscape, section 13)"
+    },
+    {
+      "name": "expo-firebase-analytics",
+      "reason": "Google Analytics for Firebase for Expo: third-party tracking"
+    },
+    {
+      "name": "react-native-google-analytics-bridge",
+      "reason": "Google Analytics: third-party tracking"
+    },
+    {
+      "name": "@amplitude/*",
+      "reason": "Amplitude: third-party product tracking (tools landscape, section 13)"
+    },
+    {
+      "name": "expo-analytics-amplitude",
+      "reason": "Amplitude for Expo: third-party product tracking"
+    },
+    {
+      "name": "mixpanel-react-native",
+      "reason": "Mixpanel: third-party product tracking (tools landscape, section 13)"
+    },
+    {
+      "name": "@segment/*",
+      "reason": "Segment: forwards events to advertising and analytics services"
+    },
+    {
+      "name": "expo-analytics-segment",
+      "reason": "Segment for Expo: forwards events to advertising and analytics services"
+    },
     { "name": "@braze/*", "reason": "Braze: marketing engagement with user tracking" },
-    { "name": "react-native-appboy-sdk", "reason": "Braze, formerly Appboy: marketing engagement with user tracking" },
-    { "name": "react-native-onesignal", "reason": "OneSignal: marketing messages with user tracking" }
+    {
+      "name": "react-native-appboy-sdk",
+      "reason": "Braze, formerly Appboy: marketing engagement with user tracking"
+    },
+    {
+      "name": "react-native-onesignal",
+      "reason": "OneSignal: marketing messages with user tracking"
+    }
   ]
 }

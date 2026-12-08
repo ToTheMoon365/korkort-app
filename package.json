@@ -13,7 +13,14 @@
     "trace": "node tools/trace/trace.mjs",
     "trace:matrix": "node tools/trace/trace.mjs --matrix build/trace-matrix.md",
     "check:branch": "node tools/git/check-branch.mjs",
-    "check:commits": "node tools/git/commitlint.mjs --range"
+    "check:commits": "node tools/git/commitlint.mjs --range",
+    "check:trackers": "node tools/deps/check-trackers.ts",
+    "format": "prettier --write .",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
+    "test": "vitest run && pnpm --filter @kortklar/learner test",
+    "knip": "knip",
+    "demo": "pnpm --filter @kortklar/learner start"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

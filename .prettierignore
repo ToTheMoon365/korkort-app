@@ -1,0 +1,7 @@
+# Prettier also skips everything in .gitignore.
+
+# The documents are written by hand, and Prettier would re-align every table.
+*.md
+
+# pnpm writes the lockfile.
+pnpm-lock.yaml

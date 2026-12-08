@@ -90,7 +90,10 @@ describe('deny list of advertising and tracking libraries', () => {
         second: {
           version: '1.0.0',
           dependencies: {
-            shared: { version: '2.0.0', dependencies: { 'react-native-branch': { version: '6.0.0' } } },
+            shared: {
+              version: '2.0.0',
+              dependencies: { 'react-native-branch': { version: '6.0.0' } },
+            },
           },
         },
       },
