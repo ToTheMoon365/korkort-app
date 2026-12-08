@@ -1,0 +1,36 @@
+# @kortklar/test-package
+
+The synthetic test package of the [test plan](../../docs/05-test/test-plan.md), section 5, for the tests of every subsystem. It is written only for testing and never shipped.
+
+- `content/` is a content folder in the format of [@kortklar/content-schema](../content-schema/README.md). It has 3 test areas, each with 30 questions, 15 knowledge points and 2 theory sections, and 12 road signs. Every item is approved and has all four languages.
+- The questions cover 2 to 5 options, an image that is needed to answer, image options and one video.
+- The exam format has 12 questions, 4 per test area, of which 10 are scored. The pass mark is 8, the time limit 10 minutes and the extended limits 15 and 18 minutes.
+- The texts are synthetic and cite a fictional statute, Testförordningen (2026:1).
+
+```ts
+import { loadTestPackage } from '@kortklar/test-package';
+
+const { definition, questions, roadSigns, theorySections } = loadTestPackage();
+```
+
+`loadTestPackage` reads every file through the content checks and throws with every problem if one fails.
+
+## Changing the test package
+
+The files come from [src/content.ts](src/content.ts). Change the generator, not the files, and run:
+
+```sh
+pnpm --filter @kortklar/test-package generate
+```
+
+A test fails when the files differ from what the generator writes.
+
+The video `content/media/test-video.mp4` is binary, so the generator keeps it but does not write it. It was made with this command:
+
+```sh
+ffmpeg -f lavfi -i "color=c=0x1f6feb:s=64x64:d=1:r=10" -c:v libx264 -pix_fmt yuv420p \
+  -movflags +faststart -an -map_metadata -1 -fflags +bitexact -flags:v +bitexact \
+  content/media/test-video.mp4
+```
+
+The Somali audio files are not here yet. The content build adds them in WP-003 (SWR-CMS-016).

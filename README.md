@@ -60,7 +60,8 @@ pnpm demo
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR) and the [tools landscape](docs/decisions/tools-landscape.md) |
 | [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
 | [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |
-| [packages/content-schema/](packages/content-schema/) | The content schema and the checks on single items |
+| [packages/content-schema/](packages/content-schema/) | The content schema and the checks on single items, with the content file format |
+| [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
 | [tools/](tools/) | Traceability, git and dependency checks |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
