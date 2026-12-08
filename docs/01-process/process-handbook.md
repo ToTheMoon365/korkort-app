@@ -3,11 +3,11 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.5
-date: 2026-12-07
+version: 0.6
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, ADR-002
+sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
 ---
 
 # Process Handbook
@@ -157,6 +157,15 @@ Work flows continuously. Epics group system capabilities and trace to SYS requir
 - Documentation and demo steps are updated.
 - No secrets, personal data or competitor material are committed.
 
+**Handover between computers and sessions**
+
+Work can be resumed from any computer and in any new session at any moment (D-106). GitHub holds the state of the work, because local files and Claude's local memory stay on one machine.
+
+- Commit in small steps, and push the work branch after every commit that builds. Finished work never stays only on one machine.
+- Open the pull request as a draft after the first commit, and link the work package issue. While it is a draft, its description starts with a section "Progress" that lists what is done, the next step and the open questions. Update the section at every push.
+- When the Definition of Done passes, remove the Progress section, complete the template, mark the pull request ready for review and move the card to Review.
+- To resume, open the card in In progress, read the Progress section of its draft pull request and switch to its branch.
+
 ## 8. Git process
 
 ### Branches
@@ -281,3 +290,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.3 | 2026-12-05 | Coverage gaps are grouped into one warning line per rule. |
 | 0.4 | 2026-12-05 | Added section 12 with the rules for adding and updating dependencies and the licence allow-list, and a dependency row in section 9. Approved by the PO's merge. |
 | 0.5 | 2026-12-07 | Section 10 describes `CLAUDE.md`, and section 11 points to the setup steps in the README. Approved by the PO's merge. |
+| 0.6 | 2026-12-08 | Section 7 adds the handover rule from D-106: push after every commit that builds, and keep a Progress section in a draft pull request, so that any computer can resume the work. Approved by the PO's merge. |
