@@ -4,8 +4,8 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.2
-date: 2026-12-07
+version: 1.3
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -447,6 +447,23 @@ verification: inspection
 rationale: The product shows no ads (STK-048), and tracking components would collect data the product does not need.
 ```
 
+### SYS-169 Open-source notices
+
+The learner apps, the web pages and the admin shall show the copyright and licence notices of the open-source software that they send to the user's device.
+
+```req
+id: SYS-169
+title: Open-source notices
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-059
+sources: D-107
+verification: test
+rationale: Licences such as MIT, BSD and Apache-2.0 allow the software to be distributed on the condition that its notices come with every copy. The apps, the web pages and the admin all send copies of such software to the users' devices.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -454,3 +471,4 @@ rationale: The product shows no ads (STK-048), and tracking components would col
 | 1.0 | 2026-12-05 | First version with SYS-129 to SYS-154, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-103: SYS-129 moved to the launch. |
 | 1.2 | 2026-12-07 | Clarification: SYS-139 applies to services that process personal data on behalf of the system. Independent controllers are named in the privacy notice instead (ADR-004, ADR-007, ADR-009). |
+| 1.3 | 2026-12-08 | Change request for D-107: SYS-169 adds the open-source notices in the learner apps, the web pages and the admin. |

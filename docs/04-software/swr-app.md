@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 141 software requirements: 93 for the pilot, 44 for the launch and 4 for later.
+This file has 142 software requirements: 94 for the pilot, 44 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -2380,6 +2380,23 @@ verification: inspection
 rationale: Learners trust the app with their identity and their payments.
 ```
 
+### SWR-APP-142 Open-source notices in the settings
+
+The app shall show, from its settings, the open-source software that it contains, with the name, version and full licence text of each package and native library.
+
+```req
+id: SWR-APP-142
+title: Open-source notices in the settings
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-169
+sources: D-107
+verification: test
+rationale: The licence texts carry the copyright notices that the licences require in every copy, and a list generated from the build stays complete when dependencies change.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2387,3 +2404,4 @@ rationale: Learners trust the app with their identity and their payments.
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-APP-081 to SWR-APP-141 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | SWR-APP-140 is verified: WP-001 added the tracker check to CI, and TC-APP-106 passes. |
+| 1.3 | 2026-12-08 | Change request for D-107: SWR-APP-142 adds the open-source notices in the settings. |

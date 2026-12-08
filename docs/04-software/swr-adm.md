@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The admin gives the business owner and staff their functions: invitations, metri
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 24 software requirements: 15 for the pilot, 5 for the launch and 4 for later.
+This file has 25 software requirements: 15 for the pilot, 6 for the launch and 4 for later.
 
 ## 1. AI coach settings
 
@@ -431,9 +431,28 @@ verification: test
 rationale: The admin shows personal data.
 ```
 
+## 8. Open-source notices
+
+### SWR-ADM-025 Open-source notices in the admin
+
+The admin web app shall show, from its menu, the open-source software that it sends to the browser, with the name, version and full licence text of each package and font.
+
+```req
+id: SWR-ADM-025
+title: Open-source notices in the admin
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-169
+verification: test
+rationale: From the launch, the admin is a web app (ADR-001, section 3), so each user's browser gets a copy of its code. With the school portal, users outside the company get one too.
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-ADM-007 to SWR-ADM-024 for SYS-070 to SYS-168, approved by the PO's merge. |
+| 1.2 | 2026-12-08 | Change request for D-107: SWR-ADM-025 adds the open-source notices. |

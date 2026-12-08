@@ -4,8 +4,8 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The web pages are the public pages: the web checkout, the privacy notice and the
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 19 software requirements: 11 for the pilot, 5 for the launch and 3 for later.
+This file has 20 software requirements: 12 for the pilot, 5 for the launch and 3 for later.
 
 ## 1. Web checkout
 
@@ -272,6 +272,22 @@ verification: test
 rationale: Buyers and learners read the same languages as in the app (D-007).
 ```
 
+### SWR-WEB-020 Open-source notices on the web pages
+
+The web pages shall link from every page to a page that lists the open-source software that the pages send to the browser, with the name, version and full licence text of each package and font.
+
+```req
+id: SWR-WEB-020
+title: Open-source notices on the web pages
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-169
+verification: test
+rationale: The pages send little third-party code, but each script and font that they send is a copy that needs its notices. A list generated from the build stays complete when dependencies change.
+```
+
 ## 3. Privacy and security
 
 ### SWR-WEB-016 No third-party resources
@@ -345,3 +361,4 @@ rationale: The checkout handles identities and payments.
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-08 | Change request for D-107: SWR-WEB-020 adds the open-source notices. |

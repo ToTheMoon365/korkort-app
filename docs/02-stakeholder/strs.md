@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.3
-date: 2026-12-05
+version: 1.4
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -1035,6 +1035,22 @@ sources: A-001
 rationale: GDPR requires appropriate security for personal data, and learners, guardians and schools must be able to trust the product with identity and payment-related data.
 ```
 
+### STK-059 Licence terms of third-party software
+
+The product shall meet the licence terms of the third-party software that it contains.
+
+```req
+id: STK-059
+title: Licence terms of third-party software
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: BG-001, BG-002
+sources: D-107
+rationale: Open-source licences such as MIT, BSD and Apache-2.0 require the copyright and licence notices to come with every copy of the software, and the pilot APK for the testers is already a copy (D-107).
+```
+
 ### 5.8 Pilot constraints
 
 ### STK-049 Pilot scope
@@ -1120,3 +1136,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.1 | 2026-12-05 | Change request from the SyRS work: STK-056 (responsive and stable apps) and STK-057 (protection of accounts and personal data) added, because performance, stability and security requirements had no stakeholder parent. STK-021 moved from the pilot to the public launch and scenario S-5 updated, because the pilot has no BankID (D-102). Approved by the PO's merge. |
 | 1.2 | 2026-12-05 | Change request for D-043: STK-021 now covers other Swedish eIDs, and STK-058 lets a guardian buy for a learner under 18 without BankID. Approved by the PO's merge. |
 | 1.3 | 2026-12-05 | Change request for D-103: the pilot runs on Android. STK-041 moved to the launch and STK-051 limited to Android. Approved by the PO's merge. |
+| 1.4 | 2026-12-08 | Change request for D-107: STK-059 requires the product to meet the licence terms of the third-party software that it contains. |

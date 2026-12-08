@@ -4,8 +4,8 @@ title: Test Cases - Web Pages (WEB)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the public web pages. System tests run with Playwright against the test backend and Mollie's test mode. Some web requirements are verified together with the API in [tc-api.md](tc-api.md).
 
-This file has 6 test cases: 5 system, 1 review.
+This file has 7 test cases: 6 system, 1 review.
 
 ## 1. Web checkout
 
@@ -80,6 +80,18 @@ level: system
 status: approved
 ```
 
+### TC-WEB-007 Open-source notices on the web pages
+
+Build the web pages, follow the link to the open-source notices from every page, and compare the list with the third-party scripts and fonts in the build output. Expected: every page links to the list, every package and font appears with its name, version and licence text, and the list names nothing that the pages do not send.
+
+```test
+id: TC-WEB-007
+title: Open-source notices on the web pages
+verifies: SWR-WEB-020, SYS-169
+level: system
+status: approved
+```
+
 ## 3. Privacy and security
 
 ### TC-WEB-006 No third-party resources
@@ -99,3 +111,4 @@ status: approved
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-08 | Change request for D-107: TC-WEB-007 verifies the open-source notices. |

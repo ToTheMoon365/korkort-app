@@ -3,11 +3,11 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.4, SRS-001 v1.1, ADR-001 to ADR-009, PROC-001
+sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
 ---
 
 # Test Plan
@@ -22,14 +22,14 @@ Each file holds the test cases of one subsystem and has its own change log.
 
 | File | Subsystem | Test cases |
 |---|---|---|
-| [tc-app.md](tc-app.md) | Learner app | 107 |
+| [tc-app.md](tc-app.md) | Learner app | 108 |
 | [tc-api.md](tc-api.md) | Backend | 54 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
 | [tc-cms.md](tc-cms.md) | Content system | 27 |
-| [tc-adm.md](tc-adm.md) | Admin | 5 |
-| [tc-web.md](tc-web.md) | Web pages | 6 |
+| [tc-adm.md](tc-adm.md) | Admin | 6 |
+| [tc-web.md](tc-web.md) | Web pages | 7 |
 
-The 216 test cases verify all 356 software requirements and all 168 system requirements. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 219 test cases verify all 359 software requirements and all 169 system requirements. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -114,3 +114,4 @@ An error in the content that a learner reports follows the error report flow of 
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | The sources name SyRS 1.4, which the test cases were written against. Approved by the PO's merge. |
+| 1.2 | 2026-12-08 | Change request for D-107: TC-APP-108, TC-WEB-007 and TC-ADM-006 for the open-source notices. |
