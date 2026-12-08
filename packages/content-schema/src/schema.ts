@@ -14,7 +14,7 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
 
 const count = z.int({ error: 'must be a whole number' });
 
-/** A file in the package's media folder. The content build checks that it exists. */
+/** A file in the media folder of the package. The schema checks the name, not that the file exists. */
 const imageFile = z.string().regex(/^media\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpg|png|svg|webp)$/, {
   error: 'must be an image in the media folder, for example media/sign-a1.svg',
 });
