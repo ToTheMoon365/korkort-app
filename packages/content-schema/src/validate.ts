@@ -47,10 +47,11 @@ function toProblem(issue: Issue, item: string, kind: string | undefined): Conten
   // outside an enum. Both read better as one message.
   const absent = issue.input === undefined || issue.input === null;
   const missing = absent && (issue.code === 'invalid_type' || issue.code === 'invalid_value');
+  const empty = missing && issue.path.length === 0;
   return {
     item,
     path: formatPath(issue.path),
-    message: missing ? 'is required' : issue.message,
+    message: empty ? 'is empty' : missing ? 'is required' : issue.message,
     requirement: requirementFor(issue.path, kind),
   };
 }

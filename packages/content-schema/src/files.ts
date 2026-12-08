@@ -13,19 +13,29 @@ import { validateContent, type ValidationResult } from './validate.ts';
  */
 export function readContentFile(fileName: string, text: string): ValidationResult {
   const name = fileName.split(/[\\/]/).pop() ?? fileName;
-  const document = parseDocument(text, { prettyErrors: true, uniqueKeys: true });
-  const yamlErrors = [...document.errors, ...document.warnings];
-  if (yamlErrors.length > 0) {
-    const problems = yamlErrors.map((error) => ({
+  const unreadable = (messages: string[]): ValidationResult => ({
+    content: undefined,
+    problems: messages.map((message) => ({
       item: name,
       path: '',
-      message: error.message,
+      message,
       requirement: 'SWR-CMS-024',
-    }));
-    return { content: undefined, problems };
+    })),
+  });
+
+  const document = parseDocument(text, { prettyErrors: true, uniqueKeys: true });
+  const yamlErrors = [...document.errors, ...document.warnings];
+  if (yamlErrors.length > 0) return unreadable(yamlErrors.map((error) => error.message));
+
+  let data: unknown;
+  try {
+    // Throws when aliases expand too far, which guards against alias bombs.
+    data = document.toJS();
+  } catch (error) {
+    return unreadable([error instanceof Error ? error.message : String(error)]);
   }
 
-  const result = validateContent(document.toJS(), name);
+  const result = validateContent(data, name);
   const { content } = result;
   if (content !== undefined) {
     const expected = content.kind === 'package' ? 'package.yaml' : `${content.id}.yaml`;

@@ -35,6 +35,24 @@ describe('content files', () => {
     expect(problems[0]?.message).toMatch(/line \d+/);
   });
 
+  it('says that an empty file is empty', () => {
+    const { problems } = readContentFile('questions/q-1.yaml', '# nothing yet\n');
+    expect(problems.map(formatProblem)).toEqual(['q-1.yaml: is empty (SWR-CMS-024)']);
+  });
+
+  it('rejects aliases that expand too far instead of crashing', () => {
+    const levels = ['a: &a [x, x, x, x, x, x, x, x, x, x]'];
+    for (const name of 'bcdefg') {
+      const previous = levels.at(-1)?.charAt(0) ?? 'a';
+      levels.push(`${name}: &${name} [${Array(10).fill(`*${previous}`).join(', ')}]`);
+    }
+    const { content, problems } = readContentFile('q-1.yaml', `${levels.join('\n')}\n`);
+    expect(content).toBeUndefined();
+    expect(problems.map(formatProblem)).toEqual([
+      expect.stringMatching(/^q-1\.yaml: .*alias.* \(SWR-CMS-024\)$/i),
+    ]);
+  });
+
   it('names the file in problems when the content has no ID', () => {
     const { problems } = readContentFile('questions/broken.yaml', 'kind: question\n');
     expect(problems.map(formatProblem)).toContain('broken.yaml: id: is required (SWR-CMS-023)');
