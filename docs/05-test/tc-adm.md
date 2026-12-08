@@ -93,7 +93,7 @@ Build the admin web app, open the open-source notices from the menu, and compare
 ```test
 id: TC-ADM-006
 title: Open-source notices in the admin
-verifies: SWR-ADM-025, SYS-169
+verifies: SWR-ADM-025
 level: system
 status: approved
 ```
