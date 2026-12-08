@@ -4,7 +4,7 @@ Theory practice for driving licences and other licences with theory tests. iOS a
 
 ## Status
 
-Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The requirements are baselined: the stakeholder requirements (StRS), the system requirements (SyRS), the 356 software requirements (SRS) and the [test plan](docs/05-test/test-plan.md) with 216 test cases. The architecture and technology choices are recorded in ADR-001 to ADR-009 and in the [tools landscape](docs/decisions/tools-landscape.md). The backlog is in GitHub issues and on the project board. The next step is WP-001, the repository skeleton and CI.
+Iteration 0 (inception) is complete, and all questions in [questions-iteration-0.md](docs/00-inception/questions-iteration-0.md) are answered. The Product Owner's answers are recorded as decisions in the [decision log](docs/decisions/decision-log.md), and the process handbook is approved. The requirements are baselined: the stakeholder requirements (StRS), the system requirements (SyRS), the 356 software requirements (SRS) and the [test plan](docs/05-test/test-plan.md) with 216 test cases. The architecture and technology choices are recorded in ADR-001 to ADR-009 and in the [tools landscape](docs/decisions/tools-landscape.md). The backlog is in GitHub issues and on the project board. Development has started with WP-001, the repository skeleton and CI, and the board shows the work in progress.
 
 ## Language
 
@@ -12,14 +12,26 @@ All project documentation, requirements, code and commits are in English (D-029,
 
 ## Getting started
 
-Requires git and Node 22 or later. Working with Claude Code also needs the GitHub CLI.
+Requires git, Node.js 26 and pnpm 12 on macOS, Windows or Linux. Working with Claude Code also needs the GitHub CLI.
 
-```sh
-git clone https://github.com/ToTheMoon365/korkort-app.git korkort-app
-cd korkort-app
-npm run setup        # enables the git hooks in .githooks
-npm run trace        # checks requirements traceability
-```
+1. Install Node.js 26. The file `.node-version` names the version, and version managers read it. With [fnm](https://github.com/Schniz/fnm), run `fnm install` and `fnm use` in the repository folder.
+2. Install Corepack, which Node.js no longer includes from version 25, and let it provide the pnpm version that `package.json` pins. On Windows with Node.js in Program Files, run these in a terminal opened as administrator.
+
+   ```sh
+   npm install --global corepack
+   corepack enable pnpm
+   ```
+
+3. Clone the repository and install. The install also activates the git hooks in `.githooks/`.
+
+   ```sh
+   git clone https://github.com/ToTheMoon365/korkort-app.git korkort-app
+   cd korkort-app
+   pnpm install
+   pnpm check
+   ```
+
+`pnpm check` runs every check that the Build job in CI runs. It takes about a minute.
 
 To work with Claude Code, sign in to the GitHub CLI with access to the project board (`gh auth login --scopes project`). Start Claude Code in the repository folder, so that it loads [CLAUDE.md](CLAUDE.md) and the skills in `.claude/skills/`.
 
@@ -29,11 +41,11 @@ Every release branch `release/RBnnn` shall always build and demo from a clean cl
 
 ```sh
 git switch release/RB001
-npm ci
-npm run demo
+pnpm install --frozen-lockfile
+pnpm demo
 ```
 
-The app does not exist yet. The `demo` command is added with the first work package that contains code, and CI makes sure it works on every release branch.
+`pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator.
 
 ## Folder structure
 
@@ -46,16 +58,20 @@ The app does not exist yet. The `demo` command is added with the first work pack
 | [docs/04-software/](docs/04-software/) | Software requirements per subsystem (SWR) |
 | [docs/05-test/](docs/05-test/) | Test plan and test cases (TC) |
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR) and the [tools landscape](docs/decisions/tools-landscape.md) |
-| [tools/](tools/) | Traceability check and git checks without external dependencies |
+| [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
+| [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |
+| [packages/content-schema/](packages/content-schema/) | The content schema and the checks on single items |
+| [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
+| [tools/](tools/) | Traceability, git and dependency checks |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
-| [.github/](.github/) | CI and the pull request template |
+| [.github/](.github/) | CI, Dependabot and the pull request template |
 
 ## Way of working
 
 Everything is described in the [process handbook](docs/01-process/process-handbook.md). In short:
 
-- Requirements follow the chain BG, STK, SYS, SWR and TC. Every requirement has a unique ID and a parent, and `npm run trace` checks the chain locally and in CI.
+- Requirements follow the chain BG, STK, SYS, SWR and TC. Every requirement has a unique ID and a parent, and `pnpm trace` checks the chain locally and in CI.
 - Work flows continuously in epics (EP) that are broken down into work packages (WP). The Product Owner decides what ships.
 - `main` is protected. Work happens on short branches such as `feat/WP-012-exam-timer` and is squash-merged after review.
 - Commits follow Conventional Commits. The types feat, fix, req, perf, refactor and test require a `Refs:` line with a requirement, work package or decision.
@@ -64,7 +80,17 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 
 | Command | Does |
 |---|---|
-| `npm run trace` | Checks traceability |
-| `npm run trace:matrix` | Writes the traceability matrix to build/ |
-| `npm run check:branch -- <name>` | Checks a branch name |
-| `npm run check:commits -- <from>..<to>` | Checks the commits in a range |
+| `pnpm demo` | Starts the learner app in the Expo development server |
+| `pnpm check` | Runs every check of the Build job in CI |
+| `pnpm lint` | Runs ESLint and checks the formatting |
+| `pnpm format` | Formats the files with Prettier |
+| `pnpm typecheck` | Type checks every package |
+| `pnpm test` | Runs the tests: Vitest, and Jest for the app |
+| `pnpm knip` | Finds unused files, exports and dependencies |
+| `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
+| `pnpm check:licences` | Bundles the app and checks the licences of the packages that ship |
+| `pnpm check:audit` | Fails on high or critical security advisories |
+| `pnpm trace` | Checks traceability |
+| `pnpm trace:matrix` | Writes the traceability matrix to build/ |
+| `pnpm check:branch <name>` | Checks a branch name |
+| `pnpm check:commits <from>..<to>` | Checks the commits in a range |

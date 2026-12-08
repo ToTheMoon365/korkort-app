@@ -3,7 +3,7 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.6
+version: 0.7
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -112,7 +112,7 @@ Every requirement shall be necessary, appropriate, unambiguous, complete, singul
 
 ## 5. Traceability rules
 
-`npm run trace` checks the rules below. Errors block CI; warnings are listed in the pull request.
+`pnpm trace` checks the rules below. Errors block CI; warnings are listed in the pull request.
 
 | Rule | Severity |
 |---|---|
@@ -128,7 +128,7 @@ Every requirement shall be necessary, appropriate, unambiguous, complete, singul
 
 Coverage gaps, meaning approved requirements that do not yet have children or test cases, are expected while the level below is written. They are grouped into one warning line per rule.
 
-`npm run trace:matrix` writes the traceability matrix to `build/trace-matrix.md`. CI attaches it to every run. Commits reference requirements and work packages through the `Refs` trailer described in section 8.
+`pnpm trace:matrix` writes the traceability matrix to `build/trace-matrix.md`. CI attaches it to every run. Commits reference requirements and work packages through the `Refs` trailer described in section 8.
 
 ## 6. Baselines and change control
 
@@ -151,7 +151,7 @@ Work flows continuously. Epics group system capabilities and trace to SYS requir
 **Definition of Done for a work package**
 - The code is merged to main through a pull request approved by the PO.
 - Unit tests and relevant integration or end-to-end tests are added and pass.
-- Test cases are updated and `npm run trace` passes.
+- Test cases are updated and `pnpm trace` passes.
 - Lint, type check and build pass in CI.
 - UI changes meet WCAG 2.2 AA (D-024), work right-to-left for Arabic (D-007) and have texts in all launch languages.
 - Documentation and demo steps are updated.
@@ -176,6 +176,8 @@ Work can be resumed from any computer and in any new session at any moment (D-10
 | `<type>/<ref>-<slug>` | Short-lived work | Types: `feat`, `fix`, `req`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, `spike`. `ref` is a work package or issue when one exists, for example `feat/WP-012-exam-timer`. Merged within a few days. |
 | `release/RBnnn` | A delivery chosen by the PO | Cut from main. Always buildable and demoable with one command. Receives only fixes cherry-picked from main. |
 | `hotfix/<ref>-<slug>` | Urgent fix of a release | Merged into the release branch and into main. |
+
+Dependabot names its own branches (`dependabot/...`) and writes its own commit messages, so CI does not check them against these rules.
 
 ### Commits
 
@@ -206,7 +208,7 @@ Refs: SWR-APP-012, WP-012
 2. Claude cuts `release/RBnnn` from main. Numbers run from RB001 upwards.
 3. The release branch sets the version in `package.json` and lists the included work packages and requirement IDs in `RELEASE.md`. Versions follow SemVer and stay at 0.y.z until public launch.
 4. CI builds every push to a release branch.
-5. Anyone can demo a release with `git switch release/RBnnn`, `npm ci` and `npm run demo`.
+5. Anyone can demo a release with `git switch release/RBnnn`, `pnpm install --frozen-lockfile` and `pnpm demo`.
 6. When the PO accepts the delivery, the release branch is tagged `vX.Y.Z`. The tag is the baseline.
 
 ### Never
@@ -221,9 +223,13 @@ Refs: SWR-APP-012, WP-012
 |---|---|---|
 | Commit message format and `Refs` | `commit-msg` hook blocks | Every commit in a pull request; blocks |
 | Branch name | git-process skill warns | Pull request branch; blocks |
-| Traceability | requirements-process skill warns | Blocks on errors |
-| Lint, type check, tests, build | development-process skill warns | Blocks, once code exists |
-| Dependencies: licences, advisories, unused packages and secrets (section 12) | development-process skill warns | Blocks, once code exists |
+| Traceability | `pnpm trace` | Blocks on errors |
+| Secrets in the git history | Not checked | gitleaks; blocks |
+| Lint, formatting, type check and tests | `pnpm check` | Blocks |
+| The app bundles for Android and iOS | `pnpm check:licences` | Blocks |
+| Dependencies: tracking libraries, licences, security advisories and unused packages (section 12) | `pnpm check` | Blocks |
+
+CI runs the first four rows as "Process checks" and the rest as "Build". A pull request that changes only files in `docs/` and Markdown files skips "Build", which then counts as passed. Pushes to `main` and release branches always run both.
 
 ## 10. AI agents
 
@@ -242,11 +248,11 @@ Every Claude Code session that starts in the repository loads `CLAUDE.md` from t
 
 ## 11. Setup
 
-Run `npm run setup` once after cloning. It activates the hooks in `.githooks/`. The README lists the tools that a new machine needs.
+The README lists the tools that a new machine needs: git, Node.js 26 and pnpm 12. `pnpm install` activates the hooks in `.githooks/`, and `pnpm check` runs the checks of the "Build" job.
 
 ## 12. Dependencies
 
-The [tools landscape](../decisions/tools-landscape.md) lists every language, library, service and tool with its ring: Adopt, Trial, Assess or Hold. These rules keep the dependencies few, current and safe. Dependabot, the pnpm settings and the dependency checks in CI are set up in the first pull request that adds code.
+The [tools landscape](../decisions/tools-landscape.md) lists every language, library, service and tool with its ring: Adopt, Trial, Assess or Hold. These rules keep the dependencies few, current and safe. Dependabot (`.github/dependabot.yml`), the pnpm settings (`pnpm-workspace.yaml`) and the dependency checks in `tools/deps/` apply them.
 
 ### Adding a dependency
 
@@ -266,6 +272,8 @@ Development tools answer questions 1, 4 and 6.
 
 Everything that ships in the app, the backend or the web pages uses one of these licences: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, or SIL OFL 1.1 for fonts. Any other licence needs a PO decision in the decision log. Tools that only run in development or CI may use any open-source licence.
 
+`pnpm check:licences` enforces the list for the learner app. A package ships if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. Build tools such as Metro and Babel do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. Native libraries that Gradle and CocoaPods add are not npm packages and are outside the check.
+
 ### Versions and updates
 
 - **Lockfile.** `pnpm-lock.yaml` is committed, and CI installs with `--frozen-lockfile`.
@@ -273,7 +281,9 @@ Everything that ships in the app, the backend or the web pages uses one of these
 - **The seven-day rule.** pnpm installs no version younger than seven days (`minimumReleaseAge: 10080`), and Dependabot waits seven days before it proposes a new version (`cooldown`).
 - **Security fixes are not delayed.** Dependabot security updates skip the cooldown. If the fixed version is younger than seven days, the pull request adds the package to `minimumReleaseAgeExclude` with the advisory ID, and the exception is removed once the version is seven days old.
 - **Weekly updates.** Dependabot opens grouped pull requests once a week for development tools, shipped libraries and GitHub Actions. CI must pass, and the PO merges them like any other pull request.
-- **Expo SDK upgrades.** Packages that the Expo SDK manages are not updated one by one. The SDK is upgraded in its own pull request with `npx expo install --fix` as soon as Expo Go supports the new SDK, because Expo Go only supports recent SDKs (ADR-002).
+- **Security advisories.** `pnpm check:audit` fails CI on a high or critical advisory in any dependency, development tools included, because they run in CI next to the code. An advisory that does not affect the project is ignored with `--ignore <GHSA ID>` in the script, and the pull request gives the reason.
+- **Expo SDK upgrades.** Packages that the Expo SDK manages are not updated one by one, and Dependabot ignores them. The SDK is upgraded in its own pull request with `npx expo install --fix` as soon as Expo Go supports the new SDK, because Expo Go only supports recent SDKs (ADR-002).
+- **Native peers.** When a package needs a native module as a peer dependency, such as `react-native-reanimated`, which the drawer in Expo Router needs, the app declares it with the version that the Expo SDK names. Otherwise pnpm installs the newest version, which the SDK may not support, and autolinking builds it into the app.
 - **GitHub Actions.** Third-party actions are pinned to a full commit SHA, with the version in a comment.
 - **Removal.** knip reports unused dependencies in CI, and they are removed.
 
@@ -291,3 +301,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.4 | 2026-12-05 | Added section 12 with the rules for adding and updating dependencies and the licence allow-list, and a dependency row in section 9. Approved by the PO's merge. |
 | 0.5 | 2026-12-07 | Section 10 describes `CLAUDE.md`, and section 11 points to the setup steps in the README. Approved by the PO's merge. |
 | 0.6 | 2026-12-08 | Section 7 adds the handover rule from D-106: push after every commit that builds, and keep a Progress section in a draft pull request, so that any computer can resume the work. Approved by the PO's merge. |
+| 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |

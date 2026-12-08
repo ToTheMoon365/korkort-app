@@ -55,7 +55,7 @@ Check every requirement against this list before you consider it done:
 
 Run this whenever you finish a set of requirements, before opening a pull request, or when asked for a review.
 
-1. Run `npm run trace`. Fix every error. List every warning.
+1. Run `pnpm trace`. Fix every error. List every warning.
 2. Check each new or changed requirement against the table above.
 3. Check the set as a whole: does every parent need have children that fully cover it, are there duplicates or conflicts, and does every decision that should constrain the set appear in some `sources`?
 4. Report the result as a table with the columns ID, Check, Result and Fix, where Result is PASS, WARN or FAIL. End with counts and a list of decisions that only the PO can make.
