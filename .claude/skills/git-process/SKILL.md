@@ -34,10 +34,11 @@ Refs: SWR-APP-010, WP-012
 
 ## Pull requests
 
-1. Rebase on `main` and run `npm run trace` and the other checks that exist.
-2. Push the branch and open the pull request with the template. The title follows the commit format.
-3. List requirement IDs, test cases and demo steps in the description.
-4. Wait for green CI and the PO's approval, then squash-merge and delete the branch.
+1. Push the branch after every commit that builds, so that any computer can resume the work (D-106).
+2. After the first commit, open the pull request as a draft with the template, linked to the issue. The title follows the commit format. Start the description with a section "Progress" that lists what is done, the next step and the open questions, and update it at every push.
+3. When the work is done, update the branch with `main` and run `npm run trace` and the other checks that exist.
+4. List requirement IDs, test cases and demo steps in the description, remove the Progress section and mark the pull request ready.
+5. Wait for green CI and the PO's approval. The PO squash-merges, and the branch is deleted.
 
 ## Release branches
 

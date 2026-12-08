@@ -2,7 +2,7 @@
 
 This file guides Claude Code sessions in this repository. The rules live in the [process handbook](docs/01-process/process-handbook.md) and the [decision log](docs/decisions/decision-log.md). This file sums them up and says where things are.
 
-Claude's local memory may be missing or out of date, for example on a new machine. The repository, the issues and the board on GitHub are the source of truth for the state of the project.
+Claude's local memory may be missing or out of date, for example on a new machine. The repository, the issues and the board on GitHub are the source of truth for the state of the project. To resume work, open the card in In progress and read the Progress section of its draft pull request (D-106).
 
 ## Roles
 
@@ -40,9 +40,10 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 
 1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7).
 2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
-3. Commit with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below before you push.
-4. Open a pull request with the template, link the issue so that the merge closes it, and move the card to Review.
-5. The PO merges, and the board moves the card to Done.
+3. Commit in small steps with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below, and push after every commit that builds.
+4. After the first commit, open a draft pull request with the template and link the issue so that the merge closes it. Keep its Progress section current, so that any computer can resume the work (handbook, section 7).
+5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move the card to Review.
+6. The PO merges, and the board moves the card to Done.
 
 New issues are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <issue-url>`. The GitHub CLI needs the `project` scope for this.
 
