@@ -35,7 +35,7 @@ Refs: SWR-APP-010, WP-012
 ## Pull requests
 
 1. Push the branch after every commit that builds, so that any computer can resume the work (D-106).
-2. After the first commit, open the pull request as a draft with the template, linked to the issue. The title follows the commit format. Start the description with a section "Progress" that lists what is done, the next step and the open questions, and update it at every push.
+2. After the first commit, open the pull request as a draft with the template. Its description names the issue with `Closes #n`, or `Part of #n` when more pull requests follow; CI fails a pull request without it. Work without an issue gets one first, added to the board. The title follows the commit format. Start the description with a section "Progress" that lists what is done, the next step and the open questions, and update it at every push.
 3. When the work is done, update the branch with `main` and run `pnpm trace` and `pnpm check`.
 4. List requirement IDs, test cases and demo steps in the description, remove the Progress section and mark the pull request ready.
 5. Wait for green CI and the PO's approval. The PO squash-merges, and the branch is deleted.

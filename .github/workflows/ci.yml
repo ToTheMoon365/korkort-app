@@ -1,6 +1,6 @@
 # Checks for every pull request and for main and release branches (process
 # handbook, section 9). Actions are pinned to full commit SHAs, and each job
-# gets only the permissions it needs.
+# gets only the read permissions it needs.
 name: ci
 
 on:
@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      issues: read
+      pull-requests: read
     outputs:
       code: ${{ steps.changes.outputs.code }}
     steps:
@@ -45,6 +47,13 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/git/commitlint.mjs --range "$BASE_SHA..$HEAD_SHA"
+      - name: Linked issue
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node tools/git/check-pr-link.mjs "$PR_NUMBER"
       - name: Traceability
         run: node tools/trace/trace.mjs --matrix build/trace-matrix.md
       - name: Upload traceability matrix

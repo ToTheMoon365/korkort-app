@@ -41,7 +41,7 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7).
 2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
 3. Commit in small steps with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below, and push after every commit that builds.
-4. After the first commit, open a draft pull request with the template and link the issue so that the merge closes it. Keep its Progress section current, so that any computer can resume the work (handbook, section 7).
+4. After the first commit, open a draft pull request with the template, and write `Closes #n` with the issue number so that the merge closes it. CI fails a pull request that names no issue. Keep its Progress section current, so that any computer can resume the work (handbook, section 7).
 5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move the card to Review.
 6. The PO merges, and the board moves the card to Done.
 

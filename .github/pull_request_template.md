@@ -2,6 +2,8 @@
 
 <!-- What changes, and which need it serves. -->
 
+Closes #<!-- the issue of the work package, or write "Part of #n" when more pull requests follow -->
+
 ## Traceability
 
 Refs: <!-- SYS, SWR, TC, WP or D ids -->

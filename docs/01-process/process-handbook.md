@@ -177,7 +177,7 @@ Work can be resumed from any computer and in any new session at any moment (D-10
 | `release/RBnnn` | A delivery chosen by the PO | Cut from main. Always buildable and demoable with one command. Receives only fixes cherry-picked from main. |
 | `hotfix/<ref>-<slug>` | Urgent fix of a release | Merged into the release branch and into main. |
 
-Dependabot names its own branches (`dependabot/...`) and writes its own commit messages, so CI does not check them against these rules.
+Dependabot names its own branches (`dependabot/...`), writes its own commit messages and opens pull requests without an issue, so CI does not check them against these rules.
 
 ### Commits
 
@@ -199,6 +199,7 @@ Refs: SWR-APP-012, WP-012
 
 - The title follows the commit format, because pull requests are squash-merged.
 - The description follows `.github/pull_request_template.md`, including requirement IDs and demo steps.
+- The description names the issue of the work, so that every change on `main` traces to a card on the board: `Closes #n` when the merge finishes the work package, or `Part of #n` when more pull requests follow. Work that has no issue gets one first.
 - CI must pass before merge.
 - The PO approves a pull request by merging it (D-101). Pull requests are opened from the PO's GitHub account, and GitHub does not let an author approve their own pull request. Branch protection therefore requires the passing CI check but no review approval. Claude never merges.
 
@@ -223,13 +224,14 @@ Refs: SWR-APP-012, WP-012
 |---|---|---|
 | Commit message format and `Refs` | `commit-msg` hook blocks | Every commit in a pull request; blocks |
 | Branch name | git-process skill warns | Pull request branch; blocks |
+| Linked issue | git-process skill warns | Pull request description; blocks |
 | Traceability | `pnpm trace` | Blocks on errors |
 | Secrets in the git history | Not checked | gitleaks; blocks |
 | Lint, formatting, type check and tests | `pnpm check` | Blocks |
 | The app bundles for Android and iOS | `pnpm check:licences` | Blocks |
 | Dependencies: tracking libraries, licences, security advisories and unused packages (section 12) | `pnpm check` | Blocks |
 
-CI runs the first four rows as "Process checks" and the rest as "Build". A pull request that changes only files in `docs/` and Markdown files skips "Build", which then counts as passed. Pushes to `main` and release branches always run both.
+CI runs the first five rows as "Process checks" and the rest as "Build". A pull request that changes only files in `docs/` and Markdown files skips "Build", which then counts as passed. Pushes to `main` and release branches always run both.
 
 ## 10. AI agents
 
@@ -301,4 +303,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.4 | 2026-12-05 | Added section 12 with the rules for adding and updating dependencies and the licence allow-list, and a dependency row in section 9. Approved by the PO's merge. |
 | 0.5 | 2026-12-07 | Section 10 describes `CLAUDE.md`, and section 11 points to the setup steps in the README. Approved by the PO's merge. |
 | 0.6 | 2026-12-08 | Section 7 adds the handover rule from D-106: push after every commit that builds, and keep a Progress section in a draft pull request, so that any computer can resume the work. Approved by the PO's merge. |
-| 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
+| 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 8 requires every pull request to name its issue. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
