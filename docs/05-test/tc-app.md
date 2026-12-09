@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -87,7 +87,7 @@ id: TC-APP-006
 title: Practise mistakes
 verifies: SWR-APP-008, SYS-006
 level: unit
-status: approved
+status: passed
 ```
 
 ## 2. Explanations and sources
@@ -249,7 +249,7 @@ id: TC-APP-019
 title: Mastery estimate
 verifies: SWR-APP-024, SYS-020
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-020 Adaptive selection
@@ -261,7 +261,7 @@ id: TC-APP-020
 title: Adaptive selection
 verifies: SWR-APP-025, SYS-021
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-021 Repetition intervals
@@ -273,7 +273,7 @@ id: TC-APP-021
 title: Repetition intervals
 verifies: SWR-APP-026, SYS-022, SWR-APP-027, SYS-023
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-022 No immediate repeats
@@ -285,7 +285,7 @@ id: TC-APP-022
 title: No immediate repeats
 verifies: SWR-APP-028, SYS-023
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-023 Guess marking
@@ -1358,3 +1358,4 @@ status: approved
 | 1.1 | 2026-12-08 | TC-APP-106 passed: the automated tests in `tools/deps/trackers.test.ts` run the tracker check on a tree with a listed package as a transitive dependency, and the check fails and names the package and its path (WP-001). |
 | 1.2 | 2026-12-08 | Change request for D-107: TC-APP-108 verifies the open-source notices. |
 | 1.3 | 2026-12-09 | TC-APP-010, TC-APP-011 and TC-APP-088 passed: the automated tests in `packages/core/test/exam.test.ts` assemble 1,000 exams from the test package with fixed seeds, score answer sets around the pass mark, and assemble exams from a changed format of 14 questions with a pass mark of 10 (WP-004). |
+| 1.4 | 2026-12-09 | TC-APP-006 and TC-APP-019 to TC-APP-022 passed: the automated tests in `packages/core/test/practice.test.ts` find the mistakes in a history, check 10,000 random answer histories, select from 5 due, 10 weak and 50 other questions at the thresholds 0.8 and 0.6, follow one question through three correct answers and two wrong ones, and run 300 questions over scopes of 50 and 12 (WP-005). |
