@@ -24,8 +24,14 @@ export interface QuestionRecord {
   positionInSession: number;
 }
 
-/** The estimate before the first answer. */
-const prior = 0.5;
+/**
+ * The estimate before the first answer. With it, one correct answer gives
+ * 0.8125, above the default threshold of 0.8, so a question answered
+ * correctly at the first try is not weak, and spaced repetition checks it on
+ * the next day. A question answered wrongly needs two correct answers in a
+ * row: 0.3125, then 0.65625, then 0.828125.
+ */
+const prior = 0.625;
 /** How far one answer moves the estimate towards 1 or 0. */
 const learningRate = 0.5;
 const firstIntervalDays = 1;
@@ -38,12 +44,13 @@ const intervalGrowth = 2.5;
  * from another device count in the right place. Events with the same time
  * keep their order.
  *
- * The mastery estimate is a moving average of the question's own answers: a
- * correct answer moves it halfway towards 1, and a wrong answer halfway
- * towards 0. It therefore stays between 0 and 1, depends only on the
- * question's own events, and a correct answer never lowers it while a wrong
- * answer never raises it (SWR-APP-024). Recent answers weigh most, so a
- * question that the learner has learned recovers quickly.
+ * The mastery estimate is a moving average of the question's own answers. It
+ * starts at 0.625, and each answer moves it halfway towards 1 when correct
+ * and halfway towards 0 when wrong. It therefore stays between 0 and 1 and
+ * depends only on the question's own events, and a correct answer never
+ * lowers it while a wrong answer never raises it (SWR-APP-024). Recent
+ * answers weigh most, so a question that the learner has learned recovers
+ * quickly.
  */
 export function questionRecords(events: readonly AnswerEvent[]): Map<string, QuestionRecord> {
   const records = new Map<string, QuestionRecord>();

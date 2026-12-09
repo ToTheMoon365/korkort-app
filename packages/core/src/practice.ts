@@ -48,13 +48,15 @@ export interface AdaptiveGroups {
   due: string[];
   /** Answered, not due, and with a mastery below the threshold. */
   weak: string[];
-  /** Not yet answered, or mastered and not due. */
-  other: string[];
+  /** Not yet answered. */
+  unanswered: string[];
+  /** Answered, not due, and with a mastery at or above the threshold. */
+  mastered: string[];
 }
 
 /**
- * Sorts the questions of the scope that may come next into due, weak and
- * other questions.
+ * Sorts the questions of the scope that may come next into due, weak,
+ * unanswered and mastered questions.
  *
  * A question shown among the previous 20 questions of the session may not
  * come next (SWR-APP-028). In a scope of 20 questions or fewer, the gap is
@@ -75,14 +77,14 @@ export function adaptiveGroups(request: AdaptiveRequest): AdaptiveGroups {
   const gap = Math.min(repeatGap, scope.length - 1);
   const recent = new Set(gap > 0 ? shown.slice(-gap) : []);
 
-  const groups: AdaptiveGroups = { due: [], weak: [], other: [] };
+  const groups: AdaptiveGroups = { due: [], weak: [], unanswered: [], mastered: [] };
   for (const id of scope) {
     if (recent.has(id)) continue;
     const record = records.get(id);
-    if (record === undefined) groups.other.push(id);
+    if (record === undefined) groups.unanswered.push(id);
     else if (isDue(record, sessionId, shown.length, now)) groups.due.push(id);
     else if (record.mastery < threshold) groups.weak.push(id);
-    else groups.other.push(id);
+    else groups.mastered.push(id);
   }
   return groups;
 }
@@ -90,12 +92,15 @@ export function adaptiveGroups(request: AdaptiveRequest): AdaptiveGroups {
 /**
  * The next question of an adaptive practice session: a due question if there
  * is one, otherwise a weak question, and only otherwise another question
- * (SWR-APP-025). Within a group the choice is random, so practice varies
- * (D-009). Undefined when the scope is empty.
+ * (SWR-APP-025). Of the other questions, those not yet answered come before
+ * the mastered ones, so the learner sees the whole scope before questions
+ * that they know come back early. Within a group the choice is random, so
+ * practice varies (D-009). Undefined when the scope is empty.
  */
 export function nextAdaptiveQuestion(request: AdaptiveRequest, random: Random): string | undefined {
-  const { due, weak, other } = adaptiveGroups(request);
-  return pickOne([due, weak, other].find((group) => group.length > 0) ?? [], random);
+  const { due, weak, unanswered, mastered } = adaptiveGroups(request);
+  const first = [due, weak, unanswered, mastered].find((group) => group.length > 0);
+  return pickOne(first ?? [], random);
 }
 
 function isDue(

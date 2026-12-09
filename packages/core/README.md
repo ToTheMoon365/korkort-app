@@ -32,13 +32,13 @@ Every number comes from the format, so a new format needs only a new content rel
 
 | Rule | Choice | Requirement |
 |---|---|---|
-| Mastery estimate | It starts at 0.5. A correct answer moves it halfway to 1, and a wrong answer halfway to 0. | SWR-APP-024 |
-| Weak question | Answered, with a mastery below the threshold, which is 0.8 unless configured. One correct answer gives 0.75, so a new question needs two correct answers in a row to stop being weak. | SWR-APP-025 |
+| Mastery estimate | It starts at 0.625. A correct answer moves it halfway to 1, and a wrong answer halfway to 0. | SWR-APP-024 |
+| Weak question | Answered, with a mastery below the threshold, which is 0.8 unless configured. One correct answer gives 0.8125, so a question answered correctly at the first try is not weak, and spaced repetition checks it on the next day. After a wrong answer, two correct answers in a row are needed. | SWR-APP-025 |
 | Interval after a correct answer | 1 day, then 2.5 times the previous interval, rounded up: 1, 3, 8, 20 and 50 days. | SWR-APP-026 |
 | After a wrong answer | The interval starts again. The question is due after 20 further questions of the same session, or at once in any later session. | SWR-APP-027 |
 | No immediate repeats | A question shown among the previous 20 of the session does not come next. In a scope of 20 questions or fewer, the gap is one less than the size of the scope, so every question comes once before any comes again. | SWR-APP-028 |
 
-`nextAdaptiveQuestion(request, random)` picks the next question: a due question if there is one, otherwise a weak question, and only otherwise another question. Within each group the choice is random, so that sessions vary (D-009). `adaptiveGroups(request)` returns the three groups, for example to show how many questions are due.
+`nextAdaptiveQuestion(request, random)` picks the next question: a due question if there is one, otherwise a weak question, otherwise a question that the learner has not answered yet, and only then a mastered one. Within each group the choice is random. A session therefore brings new questions, and the mistakes come back after 20 questions, so that sessions vary (D-009). `adaptiveGroups(request)` returns the four groups, for example to show how many questions are due.
 
 `mistakes(events, scope)` returns the questions whose most recent answer was wrong, in any mode, with the oldest mistake first (SWR-APP-008). The scope is the package's questions in the installed release, so questions that a newer release removed stay out.
 

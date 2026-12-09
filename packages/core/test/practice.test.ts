@@ -106,6 +106,16 @@ describe('mastery estimate', () => {
     expect(faults).toEqual([]);
   });
 
+  it('needs one right answer at the first try, or two in a row after a wrong one, to stop a question being weak', () => {
+    const mastery = (...answers: boolean[]) =>
+      questionRecords(
+        answers.map((correct, index) => answer('q', correct, 's', start + index * second)),
+      ).get('q')?.mastery ?? 0;
+    expect(mastery(true)).toBeGreaterThanOrEqual(defaultMasteryThreshold);
+    expect(mastery(false, true)).toBeLessThan(defaultMasteryThreshold);
+    expect(mastery(false, true, true)).toBeGreaterThanOrEqual(defaultMasteryThreshold);
+  });
+
   it('takes the events in the order they were answered, whatever order they arrive in', () => {
     const events = [
       answer('q1', false, 's1', start),
@@ -125,7 +135,7 @@ describe('adaptive selection', () => {
   const unanswered = ids('new', 25);
   const scope = [...due, ...low, ...middle, ...mastered, ...unanswered];
 
-  /** 5 due, 5 weak at 0.5625, 5 weak at 0.75 and 50 others, all from earlier sessions. */
+  /** 5 due, 5 weak at 0.578125, 5 weak at 0.65625 and 50 others, all from earlier sessions. */
   function history(): AnswerEvent[] {
     return [
       // Wrong in an earlier session, so due at once.
@@ -137,19 +147,26 @@ describe('adaptive selection', () => {
           answer(id, true, 'week-before', now - 9 * day),
           answer(id, true, 'earlier', now - 5 * day),
         ]),
-      // Wrong, wrong and right within the hour: 0.5625, due tomorrow.
+      // Wrong, wrong and right within the hour: 0.578125, due tomorrow.
       ...low.flatMap((id) => [
         answer(id, false, 'earlier', now - 3 * hour),
         answer(id, false, 'earlier', now - 2 * hour),
         answer(id, true, 'earlier', now - hour),
       ]),
-      // Right once an hour ago: 0.75, due tomorrow.
-      ...middle.map((id) => answer(id, true, 'earlier', now - hour)),
-      // Right twice: 0.875, due in 3 days.
-      ...mastered.flatMap((id) => [
-        answer(id, true, 'earlier', now - 2 * hour),
+      // Wrong and right within the hour: 0.65625, due tomorrow.
+      ...middle.flatMap((id) => [
+        answer(id, false, 'earlier', now - 2 * hour),
         answer(id, true, 'earlier', now - hour),
       ]),
+      // Right twice: 0.90625, due in 3 days.
+      ...mastered
+        .slice(0, 15)
+        .flatMap((id) => [
+          answer(id, true, 'earlier', now - 2 * hour),
+          answer(id, true, 'earlier', now - hour),
+        ]),
+      // Right at the first try: 0.8125, due tomorrow.
+      ...mastered.slice(15).map((id) => answer(id, true, 'earlier', now - hour)),
     ];
   }
 
@@ -174,10 +191,31 @@ describe('adaptive selection', () => {
     }
   });
 
-  it('selects due questions before weak ones, at random within each group', () => {
-    const groups = adaptiveGroups({ scope, events: history(), sessionId: 'today', now });
-    expect(groups.due.toSorted()).toEqual(due.toSorted());
-    expect(groups.weak).toEqual([...low, ...middle]);
+  it('selects due questions, then weak ones, then unanswered ones before mastered ones, at random within each group', () => {
+    const request = { scope, events: history(), sessionId: 'today', now };
+    expect(adaptiveGroups(request)).toEqual({
+      due,
+      weak: [...low, ...middle],
+      unanswered,
+      mastered,
+    });
+    expect(adaptiveGroups({ ...request, threshold: 0.6 })).toEqual({
+      due,
+      weak: low,
+      unanswered,
+      mastered: [...middle, ...mastered],
+    });
+
+    const shown = practise({
+      ...request,
+      events: history(),
+      startAt: now,
+      count: 20,
+      random: seededRandom(5),
+      isCorrect: () => true,
+    });
+    expect(shown.slice(15).every((id) => unanswered.includes(id))).toBe(true);
+
     const firsts = new Set(
       [1, 2, 3, 4, 5, 6, 7, 8].map((seed) =>
         nextAdaptiveQuestion(
