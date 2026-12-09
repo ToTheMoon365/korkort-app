@@ -277,6 +277,7 @@ describe('no immediate repeats', () => {
   it('TC-APP-022 never repeats a question within 20 questions, and in a small scope only as often as it must', () => {
     for (const [size, gap] of [
       [50, 20],
+      [20, 19],
       [12, 11],
     ] as const) {
       const scope = ids('q', size);

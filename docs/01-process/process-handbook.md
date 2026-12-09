@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.7
-date: 2026-12-08
+version: 0.8
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
@@ -229,6 +229,7 @@ Refs: SWR-APP-012, WP-012
 | Secrets in the git history | Not checked | gitleaks; blocks |
 | Lint, formatting, type check and tests | `pnpm check` | Blocks |
 | The app bundles for Android and iOS | `pnpm check:licences` | Blocks |
+| The app's interface texts are complete in all four languages, with every plural form (SWR-APP-059) | `pnpm check:texts` | Blocks |
 | Dependencies: tracking libraries, licences, security advisories and unused packages (section 12) | `pnpm check` | Blocks |
 
 CI runs the first five rows as "Process checks" and the rest as "Build". A pull request that changes only files in `docs/` and Markdown files skips "Build", which then counts as passed. Pushes to `main` and release branches always run both.
@@ -265,7 +266,7 @@ A pull request that adds a dependency also adds it to the tools landscape as Ado
 3. **Licence:** If it ships, is its licence on the allow-list below?
 4. **Health:** Was it released in the last 12 months, or is it small and stable with no open security issues? Is it maintained by more than one person or by a company?
 5. **Size:** What does it add to the app bundle, measured with Expo Atlas?
-6. **Security:** Does it have known advisories? Does it run an install script? Install scripts are allowed only for packages added to `allowBuilds` with a reason.
+6. **Security:** Does it have known advisories? Does it run an install script? Install scripts are allowed only for packages added to `allowBuilds` with a reason. Does it ship agent skills? They are denied in `permissions`, because only the repository's own skills guide AI agents.
 7. **Privacy:** Does it send anything to third parties (SYS-154)? A service that processes personal data must meet SYS-139.
 
 Development tools answer questions 1, 4 and 6.
@@ -304,3 +305,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.5 | 2026-12-07 | Section 10 describes `CLAUDE.md`, and section 11 points to the setup steps in the README. Approved by the PO's merge. |
 | 0.6 | 2026-12-08 | Section 7 adds the handover rule from D-106: push after every commit that builds, and keep a Progress section in a draft pull request, so that any computer can resume the work. Approved by the PO's merge. |
 | 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 8 requires every pull request to name its issue. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
+| 0.8 | 2026-12-09 | WP-009: section 9 lists the check of the interface texts, and section 12 denies the agent skills that dependencies ship. |

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "tagline": "Get ready for the driving licence theory test",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back",
+    "language": "Language",
+    "languageHint": "The app shows its texts in the language you choose."
+  },
+  "languageNames": {
+    "sv": "Swedish",
+    "en": "English",
+    "ar": "Arabic",
+    "so": "Somali"
+  }
+}

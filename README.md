@@ -45,7 +45,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-`pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator.
+`pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left.
 
 ## Folder structure
 
@@ -88,6 +88,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm typecheck` | Type checks every package |
 | `pnpm test` | Runs the tests: Vitest, and Jest for the app |
 | `pnpm knip` | Finds unused files, exports and dependencies |
+| `pnpm check:texts` | Fails when an interface text of the app lacks a translation or a plural form (SWR-APP-059) |
 | `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
 | `pnpm check:licences` | Bundles the app and checks the licences of the packages that ship |
 | `pnpm check:audit` | Fails on high or critical security advisories |

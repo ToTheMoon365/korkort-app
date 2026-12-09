@@ -9,7 +9,16 @@
     "updates": {
       "enabled": false
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false
+        }
+      ],
+      "expo-sqlite"
+    ],
     "experiments": {
       "reactCompiler": true
     }
