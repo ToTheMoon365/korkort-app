@@ -4,7 +4,7 @@ The content schema, the content checks and the release build (ADR-002, decision 
 
 | Import | Gives |
 |---|---|
-| `@kortklar/content-schema` | The Zod schemas, their types, `validateContent`, the checks and `buildRelease`. It has no YAML, so the app can use it. |
+| `@kortklar/content-schema` | The Zod schemas, their types, `validateContent`, the checks, `buildRelease` and `parseRelease`. It has no YAML, so the app can use it. |
 | `@kortklar/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it. |
 
 ## Content files
@@ -127,6 +127,8 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
 
 A release holds the package definition, the released items with their `publishedAt`, the cited provisions, and the index `published`. The index lists every item version that any release of the package has published, with its first publication time and a fingerprint of its content. Each release therefore knows the whole history, also of withdrawn items.
+
+`parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 
