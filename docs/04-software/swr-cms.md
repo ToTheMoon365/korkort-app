@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -28,7 +28,7 @@ The content checks shall reject a question with fewer than two or more than five
 id: SWR-CMS-001
 title: Answer options
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-002, SYS-109
@@ -44,7 +44,7 @@ The content checks shall reject a content release in which a published question 
 id: SWR-CMS-002
 title: Explanation for every option
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-008, SYS-109
@@ -60,7 +60,7 @@ The content checks shall reject a published question without a source reference,
 id: SWR-CMS-003
 title: Source reference
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-009, SYS-109
@@ -232,7 +232,7 @@ The content checks shall reject a content release in which a published question,
 id: SWR-CMS-013
 title: All content languages
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-054, SYS-109
@@ -249,7 +249,7 @@ The content checks shall reject a content release in which a translated language
 id: SWR-CMS-014
 title: Translation verification
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-058
@@ -266,7 +266,7 @@ The content checks shall reject an image answer option, or a question image mark
 id: SWR-CMS-015
 title: Text alternatives in every language
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-063
@@ -406,7 +406,7 @@ The content schema shall define a question with its package, test area, knowledg
 id: SWR-CMS-023
 title: Question model
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-102
@@ -423,7 +423,7 @@ The content checks shall reject a content file that does not validate against th
 id: SWR-CMS-024
 title: Schema validation
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-102, SYS-109
@@ -439,7 +439,7 @@ The content schema shall give every content item one of the states draft, verifi
 id: SWR-CMS-025
 title: Content states
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-103
@@ -456,7 +456,7 @@ The content checks shall reject an item in the state verified or approved that l
 id: SWR-CMS-026
 title: Verification before approval
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-103, SYS-104
@@ -506,7 +506,7 @@ The content schema shall store, for each item version, language version and cite
 id: SWR-CMS-029
 title: Verification record
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-104
@@ -557,7 +557,7 @@ The content checks shall reject an item that does not state whether it is origin
 id: SWR-CMS-032
 title: Content origin
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-107
@@ -624,7 +624,7 @@ The content schema shall define a package by its country, licence category, cont
 id: SWR-CMS-036
 title: Package definition
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-114
@@ -844,3 +844,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-CMS-023 to SWR-CMS-048 for SYS-070 to SYS-168, approved by the PO's merge. |
+| 1.2 | 2026-12-08 | SWR-CMS-001, -002, -003, -013, -014, -015, -023, -024, -025, -026, -029, -032 and -036 are verified: WP-002 added the content schema and the checks on single items, and their test cases pass. |

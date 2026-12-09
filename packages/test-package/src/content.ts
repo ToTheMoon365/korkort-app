@@ -1,0 +1,302 @@
+// The synthetic test package of the test plan, section 5. Every text file in
+// content/ comes from here: change this file and run
+// `pnpm --filter @kortklar/test-package generate`, never the files.
+//
+// The texts are synthetic. They cite a fictional statute, Testförordningen
+// (2026:1), so that nobody mistakes them for real rules.
+import {
+  againstOriginal,
+  contentLanguages,
+  formatSourceReference,
+  originalLanguage,
+  type ContentFileInput,
+  type ContentLanguage,
+} from '@kortklar/content-schema';
+import { Document, isMap, isScalar, visit } from 'yaml';
+
+type Texts = Record<ContentLanguage, string>;
+type Input<Kind extends ContentFileInput['kind']> = Extract<ContentFileInput, { kind: Kind }>;
+type Source = Input<'question'>['sources'][number];
+
+const testPackageId = 'test';
+
+/** The numbers that the test plan, section 5, gives. */
+export const shape = {
+  testAreas: 3,
+  questionsPerArea: 30,
+  knowledgePointsPerArea: 15,
+  roadSigns: 12,
+  theorySectionsPerArea: 2,
+} as const;
+
+/** Files in content/ that the generator does not write, because they are binary. */
+export const committedFiles: readonly string[] = ['media/test-video.mp4'];
+
+const verifiedAt = '2026-12-01T12:00:00Z';
+const verifier = { kind: 'agent', name: 'test-verifier', model: 'test-model' } as const;
+const statute = { name: 'Testförordningen', number: '2026:1' };
+const letters = ['A', 'B', 'C', 'D', 'E'];
+
+/** Every file of the test package by its path in content/. */
+export function testPackageFiles(): Map<string, string> {
+  const files = new Map<string, string>([['package.yaml', toYaml(definition())]]);
+  for (const area of range(shape.testAreas)) {
+    for (const number of range(shape.questionsPerArea)) {
+      const item = question(area, number);
+      files.set(`questions/${item.id}.yaml`, toYaml(item));
+    }
+    for (const number of range(shape.theorySectionsPerArea)) {
+      const item = theorySection(area, number);
+      files.set(`theory/${item.id}.yaml`, toYaml(item));
+    }
+  }
+  for (const number of range(shape.roadSigns)) {
+    const item = roadSign(number);
+    files.set(`road-signs/${item.id}.yaml`, toYaml(item));
+    files.set(signFile(number), signSvg(number));
+  }
+  return files;
+}
+
+function definition(): Input<'package'> {
+  const areas = range(shape.testAreas).map((area) => ({ id: areaId(area), name: areaName(area) }));
+  return {
+    kind: 'package',
+    id: testPackageId,
+    country: 'SE',
+    licenceCategory: 'B',
+    contentLanguages: [...contentLanguages],
+    testAreas: areas,
+    examFormat: {
+      questions: 12,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 10,
+      extendedTimeLimitsMinutes: [15, 18],
+      questionsPerTestArea: Object.fromEntries(areas.map(({ id }) => [id, 4])),
+    },
+  };
+}
+
+/**
+ * Question `number` of test area `area`. Two questions share each knowledge
+ * point. Most questions have 3 or 4 options, and some 2 or 5. In test area 2,
+ * question 1 has an image that is needed to answer and question 2 has image
+ * options. Question 30 of test area 3 has the video.
+ */
+function question(area: number, number: number): Input<'question'> {
+  const point = Math.ceil(number / 2);
+  const rule = `${String(area)}.${String(point)}`;
+  const source = { ...statute, section: `${String(area)} kap. ${String(point)} §` };
+  const count = optionCount(number);
+  const correct = (number - 1) % count;
+  const imageOptions = area === 2 && number === 2;
+  const options = letters
+    .slice(0, count)
+    .map((letter, index) =>
+      answerOption(letter, index === correct, rule, imageOptions ? index + 2 : undefined),
+    );
+  return {
+    kind: 'question',
+    id: `test-q-${String(area)}-${pad(number)}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    testArea: areaId(area),
+    knowledgePoint: `kp-${String(area)}-${pad(point)}`,
+    text: {
+      sv: `Testfråga ${String(number)} i testområde ${String(area)}: vilket svar är rätt?`,
+      en: `Test question ${String(number)} in test area ${String(area)}: which answer is correct?`,
+      ar: `سؤال الاختبار ${String(number)} في مجال الاختبار ${String(area)}: ما الإجابة الصحيحة؟`,
+      so: `Su'aasha tijaabada ${String(number)} ee qaybta tijaabada ${String(area)}: jawaabtee ayaa sax ah?`,
+    },
+    ...media(area, number),
+    options,
+    sources: [source],
+    origin: { work: 'original', ai: false },
+    verifications: verifications([source]),
+  };
+}
+
+function optionCount(number: number): number {
+  if (number % 10 === 0) return 5;
+  if (number % 10 === 5) return 2;
+  return number % 2 === 1 ? 3 : 4;
+}
+
+function media(area: number, number: number): Pick<Input<'question'>, 'media'> {
+  if (area === 2 && number === 1) {
+    return { media: { type: 'image', file: signFile(1), neededToAnswer: true, alt: signName(1) } };
+  }
+  if (area === 3 && number === 30) {
+    const alt: Texts = {
+      sv: 'En kort testfilm i blått',
+      en: 'A short blue test video',
+      ar: 'فيديو اختبار قصير باللون الأزرق',
+      so: 'Muuqaal tijaabo ah oo gaaban oo buluug ah',
+    };
+    return { media: { type: 'video', file: committedFiles[0] ?? '', neededToAnswer: false, alt } };
+  }
+  return {};
+}
+
+function answerOption(letter: string, correct: boolean, rule: string, sign?: number) {
+  const explanation: Texts = correct
+    ? {
+        sv: `Svar ${letter} är rätt enligt testregel ${rule}.`,
+        en: `Answer ${letter} is correct under test rule ${rule}.`,
+        ar: `الإجابة ${letter} صحيحة وفق قاعدة الاختبار ${rule}.`,
+        so: `Jawaabta ${letter} waa sax sida uu dhigayo xeerka tijaabada ${rule}.`,
+      }
+    : {
+        sv: `Svar ${letter} är fel enligt testregel ${rule}.`,
+        en: `Answer ${letter} is wrong under test rule ${rule}.`,
+        ar: `الإجابة ${letter} خاطئة وفق قاعدة الاختبار ${rule}.`,
+        so: `Jawaabta ${letter} waa khalad sida uu dhigayo xeerka tijaabada ${rule}.`,
+      };
+  const id = letter.toLowerCase();
+  const flag = correct ? { correct: true } : {};
+  if (sign !== undefined) {
+    return { id, ...flag, image: { file: signFile(sign), alt: signName(sign) }, explanation };
+  }
+  const text: Texts = {
+    sv: `Svar ${letter}`,
+    en: `Answer ${letter}`,
+    ar: `الإجابة ${letter}`,
+    so: `Jawaabta ${letter}`,
+  };
+  return { id, ...flag, text, explanation };
+}
+
+function roadSign(number: number): Input<'road-sign'> {
+  const source = { ...statute, section: `9 kap. ${String(number)} §` };
+  return {
+    kind: 'road-sign',
+    id: `test-sign-${pad(number)}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    code: `Z${String(number)}`,
+    name: signName(number),
+    image: signFile(number),
+    sources: [source],
+    origin: { work: 'free-source', source: 'Testkällan: fria testmärken', ai: false },
+    verifications: verifications([source]),
+  };
+}
+
+/** Section 1 of each test area covers its test rules 1 to 8, and section 2 the rules 9 to 15. */
+function theorySection(area: number, number: number): Input<'theory-section'> {
+  const a = String(area);
+  const n = String(number);
+  const first = `${a}.${number === 1 ? '1' : '9'}`;
+  const last = `${a}.${number === 1 ? '8' : String(shape.knowledgePointsPerArea)}`;
+  const source = { ...statute, section: `${a} kap. 1 §` };
+  return {
+    kind: 'theory-section',
+    id: `test-theory-${a}-${n}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    testArea: areaId(area),
+    title: {
+      sv: `Teori ${n} i testområde ${a}`,
+      en: `Theory ${n} in test area ${a}`,
+      ar: `النظرية ${n} في مجال الاختبار ${a}`,
+      so: `Aragtida ${n} ee qaybta tijaabada ${a}`,
+    },
+    text: {
+      sv: `Det här avsnittet förklarar testreglerna ${first} till ${last}.`,
+      en: `This section explains test rules ${first} to ${last}.`,
+      ar: `يشرح هذا القسم قواعد الاختبار من ${first} إلى ${last}.`,
+      so: `Qaybtan waxay sharraxaysaa xeerarka tijaabada ${first} ilaa ${last}.`,
+    },
+    sources: [source],
+    origin: { work: 'original', ai: false },
+    verifications: verifications([source]),
+  };
+}
+
+/** Passed records for every language version: against the provision, and for translations also against the Swedish original. */
+function verifications(sources: Source[]): Input<'question'>['verifications'] {
+  return contentLanguages.flatMap((language) => {
+    const against = sources.map((source) => formatSourceReference(source));
+    if (language !== originalLanguage) against.unshift(againstOriginal);
+    return against.map((what) => ({
+      version: 1,
+      language,
+      against: what,
+      result: 'passed' as const,
+      verifier,
+      at: verifiedAt,
+    }));
+  });
+}
+
+function areaId(area: number): string {
+  return `area-${String(area)}`;
+}
+
+function areaName(area: number): Texts {
+  const a = String(area);
+  return {
+    sv: `Testområde ${a}`,
+    en: `Test area ${a}`,
+    ar: `مجال الاختبار ${a}`,
+    so: `Qaybta tijaabada ${a}`,
+  };
+}
+
+function signName(number: number): Texts {
+  const code = `Z${String(number)}`;
+  return {
+    sv: `Testmärke ${code}`,
+    en: `Test sign ${code}`,
+    ar: `علامة الاختبار ${code}`,
+    so: `Calaamadda tijaabada ${code}`,
+  };
+}
+
+function signFile(number: number): string {
+  return `media/sign-z${String(number)}.svg`;
+}
+
+/** A yellow warning triangle with a red border and the sign's code: clearly a test sign. */
+function signSvg(number: number): string {
+  const code = `Z${String(number)}`;
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Test sign ${code}">`,
+    '  <polygon points="50,6 95,90 5,90" fill="#ffd200" stroke="#c8102e" stroke-width="7" stroke-linejoin="round"/>',
+    `  <text x="50" y="78" font-family="sans-serif" font-size="24" text-anchor="middle">${code}</text>`,
+    '</svg>',
+    '',
+  ].join('\n');
+}
+
+const header =
+  ' Generated by packages/test-package/src/content.ts. Change the generator, not this file.';
+
+/** YAML in block style, with the verifiers and lists of plain values on one line each. */
+function toYaml(value: ContentFileInput): string {
+  const document = new Document(value, { aliasDuplicateObjects: false });
+  document.commentBefore = header;
+  visit(document, {
+    Pair(_, pair) {
+      if (isScalar(pair.key) && pair.key.value === 'verifier' && isMap(pair.value)) {
+        pair.value.flow = true;
+      }
+    },
+    Seq(_, sequence) {
+      if (sequence.items.every((item) => isScalar(item))) sequence.flow = true;
+    },
+  });
+  return document.toString({ lineWidth: 0 });
+}
+
+function range(count: number): number[] {
+  return Array.from({ length: count }, (_, index) => index + 1);
+}
+
+function pad(number: number): string {
+  return String(number).padStart(2, '0');
+}

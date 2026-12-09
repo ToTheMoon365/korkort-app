@@ -1,0 +1,223 @@
+import { z } from 'zod';
+
+import { contentLanguages, type ContentLanguage } from './languages.ts';
+
+// Building blocks.
+
+/** Text with at least one character that is not white space. */
+const text = z.string().regex(/\S/, { error: 'must not be empty' });
+
+/** Lowercase letters and digits in groups joined by single hyphens, for example `area-1`. */
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+  error: 'must be lowercase letters and digits, joined by single hyphens',
+});
+
+const count = z.int({ error: 'must be a whole number' });
+
+/** A file in the media folder of the package. The schema checks the name, not that the file exists. */
+const imageFile = z.string().regex(/^media\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpg|png|svg|webp)$/, {
+  error: 'must be an image in the media folder, for example media/sign-a1.svg',
+});
+const videoFile = z.string().regex(/^media\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/, {
+  error: 'must be an MP4 video in the media folder, for example media/overtaking.mp4',
+});
+
+/**
+ * A text in the content languages. The Swedish original is always there. The
+ * translations may be missing while an item is a draft, and the content checks
+ * require them from the state verified on (SWR-CMS-013).
+ */
+const localizedTextSchema = z.strictObject({
+  sv: text,
+  en: text.optional(),
+  ar: text.optional(),
+  so: text.optional(),
+} satisfies Record<ContentLanguage, z.ZodType>);
+
+/** A provision that an item is based on (SWR-CMS-003). */
+const sourceReferenceSchema = z.strictObject({
+  /** The name of the statute, regulation or syllabus, for example Trafikförordningen. */
+  name: text,
+  /** Its number in the code of statutes or in the authority's series, for example 1998:1276. */
+  number: text,
+  /** The chapter and section, for example 3 kap. 18 §. */
+  section: text,
+});
+
+/** Whether an item is original work or comes from a named free source, and whether AI took part in writing it (SWR-CMS-032). */
+const originSchema = z.discriminatedUnion('work', [
+  z.strictObject({ work: z.literal('original'), ai: z.boolean() }),
+  z.strictObject({ work: z.literal('free-source'), source: text, ai: z.boolean() }),
+]);
+
+/** The states of the verification flow of D-037 (SWR-CMS-025). */
+export const contentStates = ['draft', 'verified', 'approved', 'withdrawn'] as const;
+
+/** The value of `against` in a verification of a translation against the Swedish original. */
+export const againstOriginal = 'original';
+
+/** One verification of one language version of one item version (SWR-CMS-029). */
+const verificationRecordSchema = z.strictObject({
+  /** The item version that was verified. */
+  version: count.min(1),
+  /** The language version that was verified. */
+  language: z.enum(contentLanguages),
+  /**
+   * What the language version was verified against: `original` for a
+   * translation that was compared with the Swedish original, or a cited
+   * provision as formatSourceReference writes it.
+   */
+  against: text,
+  result: z.enum(['passed', 'failed']),
+  /** A named person, or an AI agent with the model that it ran on. */
+  verifier: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('person'), name: text }),
+    z.strictObject({ kind: z.literal('agent'), name: text, model: text }),
+  ]),
+  /** The time of the verification in ISO 8601 with an offset, for example 2026-12-01T12:00:00Z. */
+  at: z.iso.datetime({ offset: true, error: 'must be a time such as 2026-12-01T12:00:00Z' }),
+});
+
+/** The fields that every content item has. */
+const itemFields = {
+  id: slug,
+  /** The ID of the package that the item belongs to. */
+  package: slug,
+  /** Grows by one with each change of the item (SWR-CMS-033). */
+  version: count.min(1),
+  state: z.enum(contentStates),
+  sources: z.array(sourceReferenceSchema).min(1, { error: 'needs at least one source reference' }),
+  origin: originSchema,
+  verifications: z.array(verificationRecordSchema).default([]),
+};
+
+// Questions.
+
+/** The image or video of a question. Video comes later (SWR-CMS-012), but the test package has one. */
+const questionMediaSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('image'),
+    file: imageFile,
+    neededToAnswer: z.boolean(),
+    alt: localizedTextSchema.optional(),
+  }),
+  z.strictObject({
+    type: z.literal('video'),
+    file: videoFile,
+    neededToAnswer: z.boolean(),
+    alt: localizedTextSchema.optional(),
+  }),
+]);
+
+const answerOptionSchema = z.strictObject({
+  /** Stays the same across versions, because the app stores the chosen option with each answer. */
+  id: z.string().regex(/^[a-z]$/, { error: 'must be one lowercase letter' }),
+  text: localizedTextSchema.optional(),
+  image: z.strictObject({ file: imageFile, alt: localizedTextSchema }).optional(),
+  correct: z.boolean().default(false),
+  explanation: localizedTextSchema.optional(),
+});
+
+/** A question with everything that SWR-CMS-023 lists. */
+export const questionSchema = z.strictObject({
+  kind: z.literal('question'),
+  ...itemFields,
+  testArea: slug,
+  /** The single fact or rule that the question tests (SyRS, section 5). */
+  knowledgePoint: slug,
+  text: localizedTextSchema,
+  media: questionMediaSchema.optional(),
+  options: z.array(answerOptionSchema),
+});
+
+// Road signs and theory.
+
+export const roadSignSchema = z.strictObject({
+  kind: z.literal('road-sign'),
+  ...itemFields,
+  /** The sign's code in the regulation, for example A1. */
+  code: text,
+  name: localizedTextSchema,
+  /** The sign itself. Its name serves as the text alternative. */
+  image: imageFile,
+});
+
+/** A theory section. SWR-CMS-010 completes it for the launch. */
+export const theorySectionSchema = z.strictObject({
+  kind: z.literal('theory-section'),
+  ...itemFields,
+  testArea: slug,
+  title: localizedTextSchema,
+  text: localizedTextSchema,
+  images: z.array(z.strictObject({ file: imageFile, alt: localizedTextSchema })).default([]),
+});
+
+// Packages.
+
+/** The format of the exam simulation (SYS-012, SWR-CMS-005). */
+const examFormatSchema = z.strictObject({
+  questions: count.min(1),
+  scored: count.min(1),
+  /** The number of correct scored answers needed to pass. */
+  passMark: count.min(1),
+  timeLimitMinutes: count.min(1),
+  /** The longer time limits that a learner may be granted (SWR-CMS-008). */
+  extendedTimeLimitsMinutes: z.array(count.min(1)).default([]),
+  /** The number of questions that each test area contributes, by test area ID. */
+  questionsPerTestArea: z.record(slug, count.min(0)),
+});
+
+/** A package as SWR-CMS-036 defines it. */
+export const packageSchema = z.strictObject({
+  kind: z.literal('package'),
+  id: slug,
+  /** ISO 3166-1 alpha-2, for example SE. */
+  country: z
+    .string()
+    .regex(/^[A-Z]{2}$/, { error: 'must be a two-letter country code, for example SE' }),
+  /** For example B or AM. */
+  licenceCategory: z.string().regex(/^[A-Z][A-Z0-9]*$/, {
+    error: 'must be a licence category in capitals, for example B or AM',
+  }),
+  contentLanguages: z
+    .array(z.enum(contentLanguages))
+    .min(1, { error: 'needs at least one language' }),
+  testAreas: z
+    .array(z.strictObject({ id: slug, name: localizedTextSchema }))
+    .min(1, { error: 'needs at least one test area' }),
+  examFormat: examFormatSchema,
+});
+
+// Content files.
+
+export const contentItemSchema = z.discriminatedUnion('kind', [
+  questionSchema,
+  roadSignSchema,
+  theorySectionSchema,
+]);
+
+/** Everything that a content file can hold: one item or the package definition. */
+export const contentFileSchema = z.discriminatedUnion('kind', [
+  questionSchema,
+  roadSignSchema,
+  theorySectionSchema,
+  packageSchema,
+]);
+
+export type LocalizedText = z.output<typeof localizedTextSchema>;
+export type SourceReference = z.output<typeof sourceReferenceSchema>;
+export type Origin = z.output<typeof originSchema>;
+export type ContentState = (typeof contentStates)[number];
+export type VerificationRecord = z.output<typeof verificationRecordSchema>;
+export type QuestionMedia = z.output<typeof questionMediaSchema>;
+export type AnswerOption = z.output<typeof answerOptionSchema>;
+export type Question = z.output<typeof questionSchema>;
+export type RoadSign = z.output<typeof roadSignSchema>;
+export type TheorySection = z.output<typeof theorySectionSchema>;
+export type ExamFormat = z.output<typeof examFormatSchema>;
+export type ContentPackage = z.output<typeof packageSchema>;
+export type ContentItem = z.output<typeof contentItemSchema>;
+export type ContentFile = z.output<typeof contentFileSchema>;
+
+/** A content file as it is written, before defaults are filled in. */
+export type ContentFileInput = z.input<typeof contentFileSchema>;

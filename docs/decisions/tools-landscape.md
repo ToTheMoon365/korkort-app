@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.5
+version: 1.6
 date: 2026-12-08
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -150,8 +150,8 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 |---|---|---|---|
 | `packages/core` in plain TypeScript | Adopt | Exam assembly, mastery, spaced repetition and readiness | No React or platform code, and full unit test coverage (ADR-002). |
 | FSRS (ts-fsrs) | Trial | Spaced repetition | The open FSRS algorithm that Anki also uses. MIT licence. Exit: it fits the mastery and readiness model in the software requirements. |
-| Zod 4 in `packages/content-schema` | Adopt | Content and API contracts | One schema for files, bundles and the API. JSON Schema is exported for editors and the AI gateway. |
-| yaml | Adopt | Reading content files | – |
+| Zod 4 in `packages/content-schema` | Adopt | Content and API contracts | One schema for files, bundles and the API, in Zod 4.6 from the pnpm catalog. Strict objects reject misspelled keys. JSON Schema for editors and the AI gateway comes from the same schema. |
+| yaml 2.9 | Adopt | Reading content files, writing the test package | YAML 1.2, so statute numbers such as 1998:1276 stay text, and duplicate keys are errors. It is a separate entry of the content schema, so the app does not bundle it. |
 | unified and remark | Adopt | Rich text in explanations | Compiled at build time into a small typed tree that the app renders with its own components. No Markdown parser in the app. |
 | sharp | Adopt | Images in the content build | AVIF or WebP at the sizes the app needs. |
 | Ed25519 with `node:crypto` | Adopt | Signing content releases | The private key never enters the repository. |
@@ -331,3 +331,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.3 | 2026-12-07 | ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add Idura as the eID broker, device voices with generated Somali audio, Mollie for the web checkout, Payload as the web content tool, expo-iap with our own purchase verification, and local notifications only. Approved by the PO's merge. |
 | 1.4 | 2026-12-08 | WP-001 sets the versions in use: pnpm 12 instead of 11, TypeScript 6.0, ESLint 10 without eslint-config-expo, Vitest 5, Jest 30 and React Native Testing Library 14. Node.js 26 now runs in CI. Adds pnpm/action-setup, expo-status-bar, the own licence check and the tracker deny list. `pnpm licenses list` moves to Hold. |
 | 1.5 | 2026-12-08 | Dependabot proposes only patch versions of TypeScript while TypeScript 7 is in Trial, because typescript-eslint does not support it yet (#53). |
+| 1.6 | 2026-12-08 | WP-002 adds Zod 4.6 and yaml 2.9 to the pnpm catalog. The YAML reader is a separate entry of the content schema. |
