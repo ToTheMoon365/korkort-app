@@ -1,0 +1,39 @@
+import type { LucideIcon } from 'lucide-react-native';
+import { View } from 'react-native';
+
+import { useLanguage } from '../i18n/LanguageProvider';
+
+import { colours, iconSize } from './tokens';
+
+interface IconProps {
+  icon: LucideIcon;
+  /**
+   * Whether the icon points in the reading direction, such as a back arrow
+   * or a chevron to the next screen. Such icons are mirrored when the
+   * interface reads from right to left (SWR-APP-060).
+   */
+  directional?: boolean;
+  colour?: string;
+  testID?: string;
+}
+
+/** A Lucide icon. Icons are decoration: the control around them has the label. */
+export function Icon({
+  icon: Glyph,
+  directional = false,
+  colour = colours.text,
+  testID,
+}: IconProps) {
+  const { direction } = useLanguage();
+  const mirrored = directional && direction === 'rtl';
+  return (
+    <View
+      testID={testID}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      style={{ transform: [{ scaleX: mirrored ? -1 : 1 }] }}
+    >
+      <Glyph color={colour} size={iconSize} />
+    </View>
+  );
+}
