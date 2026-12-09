@@ -169,7 +169,7 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Node.js 26 | Adopt | Runtime | – |
 | Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. |
 | PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
-| Drizzle ORM | Adopt | Data access and migrations | The same tool as the app. |
+| Drizzle ORM | Adopt | Data access and migrations | The app's local store uses plain SQL instead (section 4.4). |
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
 | Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Exit: it passes a security review against ASVS level 2 (SYS-151). |
 | pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
