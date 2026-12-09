@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
-date: 2026-12-08
+version: 1.4
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -210,7 +210,7 @@ The core shall assemble an exam simulation with exactly the number of questions 
 id: SWR-APP-012
 title: Exam assembly
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-012
@@ -227,7 +227,7 @@ The core shall mark as scored exactly the number of questions that the exam form
 id: SWR-APP-013
 title: Scored questions
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-012
@@ -243,7 +243,7 @@ The core shall count an exam simulation as passed when the number of correct sco
 id: SWR-APP-014
 title: Pass mark
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-012
@@ -387,7 +387,7 @@ The core shall not select two questions with the same knowledge point for one ex
 id: SWR-APP-023
 title: One question per knowledge point
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-019
@@ -1965,7 +1965,7 @@ The core shall take the number of questions, the scored questions, the pass mark
 id: SWR-APP-117
 title: Exam format from the release
 type: functional
-status: approved
+status: verified
 priority: must
 phase: launch
 parents: SYS-113
@@ -2405,3 +2405,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.1 | 2026-12-07 | Added SWR-APP-081 to SWR-APP-141 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | SWR-APP-140 is verified: WP-001 added the tracker check to CI, and TC-APP-106 passes. |
 | 1.3 | 2026-12-08 | Change request for D-107: SWR-APP-142 adds the open-source notices in the settings. |
+| 1.4 | 2026-12-09 | SWR-APP-012, SWR-APP-013, SWR-APP-014, SWR-APP-023 and SWR-APP-117 are verified: WP-004 added exam assembly and scoring to the core, and TC-APP-010, TC-APP-011 and TC-APP-088 pass. |
