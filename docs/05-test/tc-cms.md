@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
-date: 2026-12-08
+version: 1.2
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -63,7 +63,7 @@ id: TC-CMS-004
 title: Provision wording in the release
 verifies: SWR-CMS-004
 level: integration
-status: approved
+status: passed
 ```
 
 ## 2. Exam formats
@@ -77,7 +77,7 @@ id: TC-CMS-005
 title: Exam format consistency
 verifies: SWR-CMS-005, SYS-012, SYS-113, SWR-CMS-009, SYS-019
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-006 Car B exam format
@@ -241,7 +241,7 @@ id: TC-CMS-018
 title: Release contents and versions
 verifies: SWR-CMS-027, SWR-CMS-028, SWR-CMS-033, SYS-108
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-CMS-019 Release approval in the pilot
@@ -265,7 +265,7 @@ id: TC-CMS-020
 title: Review sample
 verifies: SWR-CMS-031, SYS-106
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-021 Content origin
@@ -362,3 +362,4 @@ status: approved
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | TC-CMS-001, -002, -003, -008, -009, -010, -016, -017, -021 and -022 passed in WP-002. They are Vitest tests in packages/content-schema and packages/test-package that carry their IDs. |
+| 1.2 | 2026-12-09 | TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 passed: the automated tests in `tools/content/content.test.ts` build releases of the test package into a temporary archive, reject broken formats, too few knowledge points, missing provisions and changes without a new version number, and draw review samples of 10, 150 and 1,000 items (WP-003). |
