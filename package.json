@@ -17,6 +17,7 @@
     "check:trackers": "node tools/deps/check-trackers.ts",
     "check:licences": "node tools/deps/check-licences.ts",
     "check:audit": "pnpm audit --audit-level high",
+    "content:release": "node tools/content/release.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm check:trackers && pnpm check:licences && pnpm check:audit",
     "format": "prettier --write .",
     "lint": "eslint . && prettier --check .",

@@ -5,12 +5,12 @@ The synthetic test package of the [test plan](../../docs/05-test/test-plan.md), 
 - `content/` is a content folder in the format of [@kortklar/content-schema](../content-schema/README.md). It has 3 test areas, each with 30 questions, 15 knowledge points and 2 theory sections, and 12 road signs. Every item is approved and has all four languages.
 - The questions cover 2 to 5 options, an image that is needed to answer, image options and one video.
 - The exam format has 12 questions, 4 per test area, of which 10 are scored. The pass mark is 8, the time limit 10 minutes and the extended limits 15 and 18 minutes.
-- The texts are synthetic and cite a fictional statute, Testförordningen (2026:1).
+- The texts are synthetic and cite a fictional statute, Testförordningen (2026:1). The 57 sections that the items cite each have a provision file with a synthetic wording, so the test package builds a complete release.
 
 ```ts
 import { loadTestPackage } from '@kortklar/test-package';
 
-const { definition, questions, roadSigns, theorySections } = loadTestPackage();
+const { definition, questions, roadSigns, theorySections, provisions } = loadTestPackage();
 ```
 
 `loadTestPackage` reads every file through the content checks and throws with every problem if one fails.

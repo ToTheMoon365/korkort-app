@@ -152,6 +152,27 @@ export const theorySectionSchema = z.strictObject({
   images: z.array(z.strictObject({ file: imageFile, alt: localizedTextSchema })).default([]),
 });
 
+// Provisions.
+
+/**
+ * The wording of a provision that items cite, which each release carries
+ * (SWR-CMS-004). Statutes, regulations and official syllabi may be used as
+ * they are. A provision is matched to the source references of the items by
+ * its name, number and section.
+ */
+export const provisionSchema = z.strictObject({
+  kind: z.literal('provision'),
+  id: slug,
+  package: slug,
+  ...sourceReferenceSchema.shape,
+  /** The official wording, in the language of the statute. */
+  wording: text,
+  /** The web address that the wording was copied from. */
+  source: z.url({ protocol: /^https$/, error: 'must be the https address of the source' }),
+  /** The day the wording was copied, for example 2026-12-01. */
+  retrieved: z.iso.date({ error: 'must be a date such as 2026-12-01' }),
+});
+
 // Packages.
 
 /** The format of the exam simulation (SYS-012, SWR-CMS-005). */
@@ -196,11 +217,12 @@ export const contentItemSchema = z.discriminatedUnion('kind', [
   theorySectionSchema,
 ]);
 
-/** Everything that a content file can hold: one item or the package definition. */
+/** Everything that a content file can hold: one item, a provision or the package definition. */
 export const contentFileSchema = z.discriminatedUnion('kind', [
   questionSchema,
   roadSignSchema,
   theorySectionSchema,
+  provisionSchema,
   packageSchema,
 ]);
 
@@ -216,6 +238,7 @@ export type RoadSign = z.output<typeof roadSignSchema>;
 export type TheorySection = z.output<typeof theorySectionSchema>;
 export type ExamFormat = z.output<typeof examFormatSchema>;
 export type ContentPackage = z.output<typeof packageSchema>;
+export type Provision = z.output<typeof provisionSchema>;
 export type ContentItem = z.output<typeof contentItemSchema>;
 export type ContentFile = z.output<typeof contentFileSchema>;
 

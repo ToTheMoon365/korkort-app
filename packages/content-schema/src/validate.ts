@@ -31,7 +31,7 @@ export function validateContent(input: unknown, name = ''): ValidationResult {
     const content = parsed.data;
     return {
       content,
-      problems: content.kind === 'package' ? checkPackage(content) : checkItem(content),
+      problems: checksFor(content),
     };
   }
   const item = textField(input, 'id') ?? name;
@@ -40,6 +40,18 @@ export function validateContent(input: unknown, name = ''): ValidationResult {
     content: undefined,
     problems: parsed.error.issues.map((issue) => toProblem(issue, item, kind)),
   };
+}
+
+/** The checks on single files that the schema cannot express. A provision has none. */
+function checksFor(content: ContentFile): ContentProblem[] {
+  switch (content.kind) {
+    case 'package':
+      return checkPackage(content);
+    case 'provision':
+      return [];
+    default:
+      return checkItem(content);
+  }
 }
 
 function toProblem(issue: Issue, item: string, kind: string | undefined): ContentProblem {
@@ -61,6 +73,7 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   const byField = typeof field === 'string' ? fieldRequirements[field] : undefined;
   if (byField !== undefined) return byField;
   if (kind === 'package') return 'SWR-CMS-036';
+  if (kind === 'provision') return 'SWR-CMS-004';
   if (kind === 'question') return path.includes('alt') ? 'SWR-CMS-015' : 'SWR-CMS-023';
   return 'SWR-CMS-024';
 }

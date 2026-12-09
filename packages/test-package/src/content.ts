@@ -55,7 +55,33 @@ export function testPackageFiles(): Map<string, string> {
     files.set(`road-signs/${item.id}.yaml`, toYaml(item));
     files.set(signFile(number), signSvg(number));
   }
+  // The questions and theory sections cite chapters 1 to 3, and the road signs chapter 9.
+  const sections = [
+    ...range(shape.testAreas).flatMap((area) =>
+      range(shape.knowledgePointsPerArea).map((point) => [area, point] as const),
+    ),
+    ...range(shape.roadSigns).map((number) => [9, number] as const),
+  ];
+  for (const [chapter, section] of sections) {
+    const item = provision(chapter, section);
+    files.set(`provisions/${item.id}.yaml`, toYaml(item));
+  }
   return files;
+}
+
+/** The wording of one section of the fictional statute, which every release carries (SWR-CMS-004). */
+function provision(chapter: number, section: number): Input<'provision'> {
+  const reference = `${String(chapter)} kap. ${String(section)} §`;
+  return {
+    kind: 'provision',
+    id: `testforordningen-${String(chapter)}-${String(section)}`,
+    package: testPackageId,
+    ...statute,
+    section: reference,
+    wording: `Detta är den påhittade lydelsen av ${reference} i Testförordningen (2026:1). Den finns bara för att testa appen.`,
+    source: 'https://example.com/testforordningen-2026-1',
+    retrieved: '2026-12-01',
+  };
 }
 
 function definition(): Input<'package'> {

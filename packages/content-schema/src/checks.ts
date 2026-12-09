@@ -245,6 +245,45 @@ export function checkPackage(definition: ContentPackage): ContentProblem[] {
       );
     }
   }
+  problems.push(...checkExamFormat(definition));
+  return problems;
+}
+
+/**
+ * The numbers of the exam format must fit together (SWR-CMS-005): the test
+ * areas add up to the number of questions, and neither the scored questions
+ * nor the pass mark exceed it. A pass mark above the scored questions could
+ * never be reached, so it is rejected too.
+ */
+function checkExamFormat(definition: ContentPackage): ContentProblem[] {
+  const { questions, scored, passMark, questionsPerTestArea } = definition.examFormat;
+  const problems: ContentProblem[] = [];
+  const report = (field: string, message: string): void => {
+    problems.push({
+      item: definition.id,
+      path: `examFormat.${field}`,
+      message,
+      requirement: 'SWR-CMS-005',
+    });
+  };
+  const total = Object.values(questionsPerTestArea).reduce((sum, count) => sum + count, 0);
+  if (total !== questions) {
+    report(
+      'questionsPerTestArea',
+      `adds up to ${String(total)}, but the format has ${String(questions)} questions`,
+    );
+  }
+  if (scored > questions) {
+    report('scored', `is ${String(scored)}, more than the ${String(questions)} questions`);
+  }
+  if (passMark > questions) {
+    report('passMark', `is ${String(passMark)}, more than the ${String(questions)} questions`);
+  } else if (passMark > scored) {
+    report(
+      'passMark',
+      `is ${String(passMark)}, more than the ${String(scored)} scored questions, so no one could pass`,
+    );
+  }
   return problems;
 }
 

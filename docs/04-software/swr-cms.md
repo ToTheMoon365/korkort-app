@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
-date: 2026-12-08
+version: 1.3
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -77,7 +77,7 @@ Each content release shall contain the wording of every provision that a publish
 id: SWR-CMS-004
 title: Provision wording in the release
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-011
@@ -95,7 +95,7 @@ The content checks shall reject an exam format whose numbers of questions per te
 id: SWR-CMS-005
 title: Exam format consistency
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-012, SYS-113
@@ -162,7 +162,7 @@ The content checks shall reject a content release in which a test area has fewer
 id: SWR-CMS-009
 title: Enough knowledge points per test area
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-019, SYS-012
@@ -473,7 +473,7 @@ The content build shall put only item versions in the state approved into a rele
 id: SWR-CMS-027
 title: Approved items only
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-103
@@ -489,7 +489,7 @@ The content system shall record an item version as published from the time that 
 id: SWR-CMS-028
 title: Published state
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-103, SYS-105
@@ -540,7 +540,7 @@ For each content release, the content build shall draw a random sample of 10% of
 id: SWR-CMS-031
 title: Review sample
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-106
@@ -574,7 +574,7 @@ The content build shall give each changed item a new version number and keep eve
 id: SWR-CMS-033
 title: Version numbers
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-108
@@ -845,3 +845,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-CMS-023 to SWR-CMS-048 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | SWR-CMS-001, -002, -003, -013, -014, -015, -023, -024, -025, -026, -029, -032 and -036 are verified: WP-002 added the content schema and the checks on single items, and their test cases pass. |
+| 1.3 | 2026-12-09 | SWR-CMS-004, SWR-CMS-005, SWR-CMS-009, SWR-CMS-027, SWR-CMS-028, SWR-CMS-031 and SWR-CMS-033 are verified: WP-003 added the provision files, the release build, the release archive and the review sample, and TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 pass. |
