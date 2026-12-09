@@ -28,7 +28,7 @@ Claude's local memory may be missing or out of date, for example on a new machin
 | What | Where |
 |---|---|
 | Process: roles, requirements, workflow, git, checks and dependencies | [docs/01-process/process-handbook.md](docs/01-process/process-handbook.md) |
-| Decisions, ADRs and the tools landscape | [docs/decisions/](docs/decisions/) |
+| Decisions, ADRs, the tools landscape and the risk register | [docs/decisions/](docs/decisions/) |
 | Requirements: StRS, SyRS and SRS | [docs/02-stakeholder/](docs/02-stakeholder/), [docs/03-system/](docs/03-system/), [docs/04-software/](docs/04-software/) |
 | Test plan and test cases | [docs/05-test/](docs/05-test/) |
 | Epics (EP-nnn) and work packages (WP-nnn) | GitHub issues with the labels `epic` and `work package` |
