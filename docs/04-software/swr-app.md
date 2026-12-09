@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.4
+version: 1.5
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -405,7 +405,7 @@ The core shall keep a mastery estimate between 0 and 1 for each question that th
 id: SWR-APP-024
 title: Mastery estimate
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-020
@@ -421,7 +421,7 @@ In adaptive practice, the core shall select the next question from the questions
 id: SWR-APP-025
 title: Adaptive selection
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-021
@@ -438,7 +438,7 @@ After a correct answer, the core shall schedule the question for repetition afte
 id: SWR-APP-026
 title: Repetition after a correct answer
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-022
@@ -454,7 +454,7 @@ After a wrong answer in adaptive practice, the core shall make the question due 
 id: SWR-APP-027
 title: Repetition after a wrong answer
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-022, SYS-023
@@ -470,7 +470,7 @@ In adaptive practice, the core shall not select a question that was shown among 
 id: SWR-APP-028
 title: No immediate repeats
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-023
@@ -2406,3 +2406,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.2 | 2026-12-08 | SWR-APP-140 is verified: WP-001 added the tracker check to CI, and TC-APP-106 passes. |
 | 1.3 | 2026-12-08 | Change request for D-107: SWR-APP-142 adds the open-source notices in the settings. |
 | 1.4 | 2026-12-09 | SWR-APP-012, SWR-APP-013, SWR-APP-014, SWR-APP-023 and SWR-APP-117 are verified: WP-004 added exam assembly and scoring to the core, and TC-APP-010, TC-APP-011 and TC-APP-088 pass. |
+| 1.5 | 2026-12-09 | SWR-APP-024 to SWR-APP-028 are verified: WP-005 added the mastery estimate, spaced repetition and adaptive selection to the core, and TC-APP-019 to TC-APP-022 pass. SWR-APP-008 stays approved: the core finds the mistakes and TC-APP-006 passes, but the app cannot start a mistakes session until WP-007 adds the screen. |
