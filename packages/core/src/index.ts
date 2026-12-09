@@ -1,3 +1,13 @@
-// The shared domain core (ADR-001, principle 7). Exam assembly arrives with
-// WP-004, and mastery and adaptive practice with WP-005.
-export {};
+// The shared domain core (ADR-001, principle 7): pure TypeScript without user
+// interface or platform code, so that the app and the tests run the same logic.
+export {
+  assembleExam,
+  scoreExam,
+  type AssembledExam,
+  type ExamFormat,
+  type ExamKey,
+  type ExamPaper,
+  type ExamQuestion,
+  type ExamResult,
+} from './exam.ts';
+export { seededRandom, type Random } from './random.ts';

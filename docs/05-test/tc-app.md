@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
-date: 2026-12-08
+version: 1.3
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -139,7 +139,7 @@ id: TC-APP-010
 title: Exam assembly
 verifies: SWR-APP-012, SYS-012, SWR-APP-023, SYS-019
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-011 Scored questions and pass mark
@@ -151,7 +151,7 @@ id: TC-APP-011
 title: Scored questions and pass mark
 verifies: SWR-APP-013, SWR-APP-014
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-012 No feedback during the exam
@@ -1097,7 +1097,7 @@ id: TC-APP-088
 title: Exam format from the release
 verifies: SWR-APP-117, SYS-113
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-089 Package catalogue
@@ -1357,3 +1357,4 @@ status: approved
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | TC-APP-106 passed: the automated tests in `tools/deps/trackers.test.ts` run the tracker check on a tree with a listed package as a transitive dependency, and the check fails and names the package and its path (WP-001). |
 | 1.2 | 2026-12-08 | Change request for D-107: TC-APP-108 verifies the open-source notices. |
+| 1.3 | 2026-12-09 | TC-APP-010, TC-APP-011 and TC-APP-088 passed: the automated tests in `packages/core/test/exam.test.ts` assemble 1,000 exams from the test package with fixed seeds, score answer sets around the pass mark, and assemble exams from a changed format of 14 questions with a pass mark of 10 (WP-004). |
