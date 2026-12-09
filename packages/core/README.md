@@ -1,6 +1,6 @@
 # @kortklar/core
 
-The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, and WP-005 adds mastery and adaptive practice. The learner app and the tests run the same code.
+The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, the mastery estimate and adaptive practice. The learner app and the tests run the same code.
 
 The code in `src` runs on Hermes in the learner app, so it uses only the built-ins of ES2023 and no Node.js or browser APIs. Its `tsconfig.json` enforces this. The tests in `test` run on Node.js and read [the test package](../test-package/) from disk, so they have their own `tsconfig.json` with the Node.js types.
 
@@ -25,3 +25,21 @@ The screens therefore cannot show which questions are scored. `scoreExam(key, is
 Every number comes from the format, so a new format needs only a new content release (SWR-APP-117). A format whose test areas do not add up to its number of questions is refused, and so is a test area with too few questions.
 
 `random` is a function like `Math.random`, which is what the exam screens will pass. The tests pass `seededRandom(seed)`, so that every run gives the same exams.
+
+## Practice
+
+`questionRecords(events)` turns the learner's answer events into one record per answered question. The events count in the order of their `answeredAt`, so an event that another device syncs late lands in the right place.
+
+| Rule | Choice | Requirement |
+|---|---|---|
+| Mastery estimate | It starts at 0.5. A correct answer moves it halfway to 1, and a wrong answer halfway to 0. | SWR-APP-024 |
+| Weak question | Answered, with a mastery below the threshold, which is 0.8 unless configured. One correct answer gives 0.75, so a new question needs two correct answers in a row to stop being weak. | SWR-APP-025 |
+| Interval after a correct answer | 1 day, then 2.5 times the previous interval, rounded up: 1, 3, 8, 20 and 50 days. | SWR-APP-026 |
+| After a wrong answer | The interval starts again. The question is due after 20 further questions of the same session, or at once in any later session. | SWR-APP-027 |
+| No immediate repeats | A question shown among the previous 20 of the session does not come next. In a scope of 20 questions or fewer, the gap is one less than the size of the scope, so every question comes once before any comes again. | SWR-APP-028 |
+
+`nextAdaptiveQuestion(request, random)` picks the next question: a due question if there is one, otherwise a weak question, and only otherwise another question. Within each group the choice is random, so that sessions vary (D-009). `adaptiveGroups(request)` returns the three groups, for example to show how many questions are due.
+
+`mistakes(events, scope)` returns the questions whose most recent answer was wrong, in any mode, with the oldest mistake first (SWR-APP-008). The scope is the package's questions in the installed release, so questions that a newer release removed stay out.
+
+The model is simple on purpose, and it leaves room for what comes later. From the launch, a correct answer marked as a guess will move the estimate less (SWR-APP-030), and the readiness estimate (SWR-APP-031) builds on the mastery estimates.

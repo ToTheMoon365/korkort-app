@@ -1,5 +1,6 @@
 // The shared domain core (ADR-001, principle 7): pure TypeScript without user
 // interface or platform code, so that the app and the tests run the same logic.
+export { questionRecords, type AnswerEvent, type QuestionRecord } from './answers.ts';
 export {
   assembleExam,
   scoreExam,
@@ -10,4 +11,12 @@ export {
   type ExamQuestion,
   type ExamResult,
 } from './exam.ts';
+export {
+  adaptiveGroups,
+  defaultMasteryThreshold,
+  mistakes,
+  nextAdaptiveQuestion,
+  type AdaptiveGroups,
+  type AdaptiveRequest,
+} from './practice.ts';
 export { seededRandom, type Random } from './random.ts';
