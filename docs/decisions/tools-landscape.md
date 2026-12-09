@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.7
+version: 1.8
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -43,7 +43,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 |---|---|---|---|
 | TypeScript 6.0, strict | Adopt | All code | `strict` and `noUncheckedIndexedAccess` in one base config, `tsconfig.base.json`. `any` only with a comment that says why. Version 6.0, because typescript-eslint supports only versions below 6.1. |
 | TypeScript 7, native compiler | Trial | Type checking | Stable since July 2026 and about ten times faster than TypeScript 6. Its programmatic API is not stable until 7.1. Exit: lint, tests and Expo tooling all work with it. Until then TypeScript 6 is the project compiler, and Dependabot proposes only its patch versions. |
-| SQL | Adopt | SQLite on the device, PostgreSQL in the backend | Queries through Drizzle. Plain SQL only in migrations. |
+| SQL | Adopt | SQLite on the device, PostgreSQL in the backend | In the backend, queries through Drizzle and plain SQL only in migrations. In the app, plain SQL in `packages/local-store`, which expo-sqlite runs on the device and Node.js's built-in SQLite runs in the tests. |
 | Hermes | Adopt | JavaScript engine of the app | The React Native default. |
 | Node.js 26 | Adopt | Backend, tools and CI | The current LTS line, named in `.node-version` for local machines and CI. The checks in `tools/deps/` are TypeScript that Node.js runs directly through type stripping. Expo SDK 58 needs at least 22.13. |
 | YAML | Adopt | Pilot content files | Validated against the content schema in CI. |
@@ -121,11 +121,11 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Tool | Ring | Expo Go | Use | Notes |
 |---|---|---|---|---|
 | expo-sqlite | Adopt | built in | Local store | Content, answer events, exam sessions and settings (SYS-066, SYS-067). |
-| Drizzle ORM | Adopt | JS | Typed queries and migrations | The same tool as the backend. Migrations ship in the app and are tested from every released schema version. Live queries refresh screens when data changes. |
+| Drizzle ORM | Hold | JS | Typed queries and migrations in the app | The local store needs few queries, and its schema needs triggers that refuse changes to answer events, which are plain SQL in any case. Plain SQL behind the synchronous interface of expo-sqlite runs the same statements on the device and in Vitest, without an ORM or migration files to bundle. The store's migrations are numbered steps that ship in the app. Revisit when the queries grow or screens need live queries. The backend keeps Drizzle. |
 | expo-sqlite key-value store | Adopt | built in | Small preferences | Replaces AsyncStorage. Keeps the interface language, and reads synchronously, so the first frame shows the right language. |
 | TanStack Query | Adopt | JS | Server calls | Sync, entitlements, surveys and the coach, with retries and online and offline handling. |
 | Zustand | Adopt | JS | Shared UI state | Anything that must survive a restart, such as an exam in progress, is stored in SQLite instead. |
-| Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored data are parsed, never trusted. |
+| Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored preferences are parsed, never trusted. `parseRelease` in the content schema reads every content release, and the local store reads back only what it wrote from a parsed release. |
 | Own event sync | Adopt | JS | Sync of answers | Append-only events with time-ordered UUIDv7 IDs and idempotent upload (ADR-001, principle 3). |
 | expo-crypto and @noble/curves | Adopt | built in, JS | Checking signed content releases | SHA-256 hashes natively, and Ed25519 signatures with an audited library without dependencies. |
 | react-hook-form | Trial | JS | Forms: sign-in code, error report and survey | Exit: kept if it makes validation with Zod simpler than plain state. |
@@ -169,7 +169,7 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Node.js 26 | Adopt | Runtime | – |
 | Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. |
 | PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
-| Drizzle ORM | Adopt | Data access and migrations | The same tool as the app. |
+| Drizzle ORM | Adopt | Data access and migrations | The app's local store uses plain SQL instead (section 4.4). |
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
 | Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Exit: it passes a security review against ASVS level 2 (SYS-151). |
 | pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
@@ -228,6 +228,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 |---|---|---|---|
 | Vitest 5 | Adopt | Unit and integration tests for the core, content schema, backend and tools | Fast, with native TypeScript and ES modules. One run covers every package through the root `projects` setting. |
 | fast-check | Adopt | Property-based tests of the core | Checks rules over thousands of generated cases. Examples: an exam never repeats a question and always follows the exam format, and the same events give the same progress in whatever order they arrive. |
+| Node.js's built-in SQLite | Adopt | Tests of the local store | `node:sqlite` runs the store's SQL in Vitest without a native build. The app runs the same SQL on expo-sqlite. |
 | Jest 30 with jest-expo | Adopt | Component tests in the app | The test setup that Expo supports. jest-expo builds on @react-native/jest-preset, and tests import `describe`, `it` and `expect` from @jest/globals. |
 | React Native Testing Library 14 | Adopt | Component tests by role and label | Finding elements by accessibility role also tests what screen readers announce. `render` is async, and it renders through test-renderer, which replaces the react-test-renderer that React 19 deprecated. |
 | Mock Service Worker | Adopt | Network mocks | The same request handlers in app and web tests. |
@@ -334,3 +335,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.5 | 2026-12-08 | Dependabot proposes only patch versions of TypeScript while TypeScript 7 is in Trial, because typescript-eslint does not support it yet (#53). |
 | 1.6 | 2026-12-08 | WP-002 adds Zod 4.6 and yaml 2.9 to the pnpm catalog. The YAML reader is a separate entry of the content schema. |
 | 1.7 | 2026-12-09 | WP-009 adds i18next 27, react-i18next 18, expo-localization, the SQLite key-value store, react-native-svg and Lucide to the learner app. Hermes provides `Intl.PluralRules`, so no polyfill is needed. The layout direction now changes without a restart, because Expo Go resets React Native's own right-to-left setting. pnpm denies the agent skills that packages ship. |
+| 1.8 | 2026-12-09 | WP-006 moves Drizzle ORM in the app to Hold: the local store uses plain SQL behind the synchronous interface of expo-sqlite, so Node.js's built-in SQLite runs the same SQL in the tests. The content schema adds `parseRelease`, through which the store and the release command read every release. |

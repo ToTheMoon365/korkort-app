@@ -1,0 +1,191 @@
+import {
+  parseRelease,
+  type ContentPackage,
+  type Provision,
+  type Question,
+  type Released,
+  type RoadSign,
+  type TheorySection,
+} from '@kortklar/content-schema';
+
+import type { Database } from './database.ts';
+
+/** What only the content flow needs: the state and the records of origin and verification. */
+type FlowField = 'state' | 'origin' | 'verifications';
+const flowFields: ReadonlySet<string> = new Set<FlowField>(['state', 'origin', 'verifications']);
+
+/** A question as the app shows it: the released version without what only the content flow needs. */
+export type StoredQuestion = Omit<Released<Question>, FlowField>;
+/** A road sign as the app shows it. */
+export type StoredRoadSign = Omit<Released<RoadSign>, FlowField>;
+/** A theory section as the app shows it. */
+export type StoredTheorySection = Omit<Released<TheorySection>, FlowField>;
+
+/** The content release of a package that the device holds. */
+export interface InstalledRelease {
+  package: string;
+  /** The release format in which the release was stored. */
+  format: number;
+  number: number;
+  builtAt: string;
+  installedAt: string;
+  definition: ContentPackage;
+  provisions: Provision[];
+}
+
+interface ReleaseRow {
+  package: string;
+  format: number;
+  number: number;
+  built_at: string;
+  installed_at: string;
+  definition: string;
+  provisions: string;
+}
+
+/**
+ * Installs a content release of a package that comes from outside the store,
+ * such as the release file in the app. It parses the release first, so it
+ * refuses a release in another format or of another shape.
+ *
+ * It installs the release when the device holds no release of the package,
+ * an older one, or one stored in another format by an earlier version of the
+ * app. It replaces that release and all its items in one transaction, so the
+ * app never sees two releases mixed. Answer events stay. Returns whether it
+ * installed the release.
+ */
+export function installRelease(db: Database, data: unknown, installedAt: string): boolean {
+  const release = parseRelease(data);
+  const packageId = release.package.id;
+  const installed = installedRelease(db, packageId);
+  if (installed?.format === release.format && release.number <= installed.number) return false;
+
+  db.withTransactionSync(() => {
+    for (const table of ['questions', 'road_signs', 'theory_sections', 'releases']) {
+      db.runSync(`DELETE FROM ${table} WHERE package = ?`, [packageId]);
+    }
+    db.runSync(
+      `INSERT INTO releases (package, format, number, built_at, installed_at, definition, provisions)
+        VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        packageId,
+        release.format,
+        release.number,
+        release.builtAt,
+        installedAt,
+        JSON.stringify(release.package),
+        JSON.stringify(release.provisions),
+      ],
+    );
+    for (const question of release.questions) {
+      db.runSync(
+        'INSERT INTO questions (package, id, version, test_area, content) VALUES (?, ?, ?, ?, ?)',
+        [packageId, question.id, question.version, question.testArea, shown(question)],
+      );
+    }
+    for (const sign of release.roadSigns) {
+      db.runSync('INSERT INTO road_signs (package, id, version, content) VALUES (?, ?, ?, ?)', [
+        packageId,
+        sign.id,
+        sign.version,
+        shown(sign),
+      ]);
+    }
+    for (const section of release.theorySections) {
+      db.runSync(
+        'INSERT INTO theory_sections (package, id, version, test_area, content) VALUES (?, ?, ?, ?, ?)',
+        [packageId, section.id, section.version, section.testArea, shown(section)],
+      );
+    }
+  });
+  return true;
+}
+
+/** The JSON of an item without what only the content flow needs. */
+function shown(item: object): string {
+  return JSON.stringify(
+    Object.fromEntries(Object.entries(item).filter(([key]) => !flowFields.has(key))),
+  );
+}
+
+/** The release of the package that the device holds, if any. */
+export function installedRelease(db: Database, packageId: string): InstalledRelease | undefined {
+  const [row] = db.getAllSync<ReleaseRow>('SELECT * FROM releases WHERE package = ?', [packageId]);
+  if (row === undefined) return undefined;
+  return {
+    package: row.package,
+    format: row.format,
+    number: row.number,
+    builtAt: row.built_at,
+    installedAt: row.installed_at,
+    definition: JSON.parse(row.definition) as ContentPackage,
+    provisions: JSON.parse(row.provisions) as Provision[],
+  };
+}
+
+/**
+ * The published questions of the package's release on the device, in the
+ * order of their IDs, optionally of one test area only (SWR-APP-002). They
+ * come from the device alone, without a network request.
+ */
+export function publishedQuestions(
+  db: Database,
+  packageId: string,
+  testArea?: string,
+): StoredQuestion[] {
+  return contents(db, 'questions', packageId, testArea) as StoredQuestion[];
+}
+
+/** One published question of the package's release on the device. */
+export function storedQuestion(
+  db: Database,
+  packageId: string,
+  questionId: string,
+): StoredQuestion | undefined {
+  const rows = db.getAllSync<{ content: string }>(
+    'SELECT content FROM questions WHERE package = ? AND id = ?',
+    [packageId, questionId],
+  );
+  return rows.map((row) => JSON.parse(row.content) as StoredQuestion).at(0);
+}
+
+/** The published road signs of the package's release on the device, in the order of their IDs. */
+export function publishedRoadSigns(db: Database, packageId: string): StoredRoadSign[] {
+  return contents(db, 'road_signs', packageId) as StoredRoadSign[];
+}
+
+/**
+ * The published theory sections of the package's release on the device, in
+ * the order of their IDs, optionally of one test area only.
+ */
+export function publishedTheorySections(
+  db: Database,
+  packageId: string,
+  testArea?: string,
+): StoredTheorySection[] {
+  return contents(db, 'theory_sections', packageId, testArea) as StoredTheorySection[];
+}
+
+/**
+ * The items of one table, as the store wrote them from a parsed release. A
+ * change of the release format reinstalls the release (installRelease), so
+ * the stored JSON always has the shape of the current format.
+ */
+function contents(
+  db: Database,
+  table: 'questions' | 'road_signs' | 'theory_sections',
+  packageId: string,
+  testArea?: string,
+): unknown[] {
+  const rows =
+    testArea === undefined
+      ? db.getAllSync<{ content: string }>(
+          `SELECT content FROM ${table} WHERE package = ? ORDER BY id`,
+          [packageId],
+        )
+      : db.getAllSync<{ content: string }>(
+          `SELECT content FROM ${table} WHERE package = ? AND test_area = ? ORDER BY id`,
+          [packageId, testArea],
+        );
+  return rows.map((row): unknown => JSON.parse(row.content));
+}
