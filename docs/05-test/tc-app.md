@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -278,7 +278,7 @@ status: passed
 
 ### TC-APP-022 No immediate repeats
 
-Run adaptive practice over a scope of 50 questions and over a scope of 12 questions. Expected: with 50 questions, no question repeats within 20 questions; with 12, questions repeat only as often as the small scope requires.
+Run adaptive practice over scopes of 50, 20 and 12 questions. Expected: with 50 questions, no question repeats within 20 questions; with 20 and with 12, no question repeats before every other question of the scope has been shown.
 
 ```test
 id: TC-APP-022
@@ -1360,3 +1360,4 @@ status: approved
 | 1.3 | 2026-12-09 | TC-APP-010, TC-APP-011 and TC-APP-088 passed: the automated tests in `packages/core/test/exam.test.ts` assemble 1,000 exams from the test package with fixed seeds, score answer sets around the pass mark, and assemble exams from a changed format of 14 questions with a pass mark of 10 (WP-004). |
 | 1.4 | 2026-12-09 | TC-APP-006 and TC-APP-019 to TC-APP-022 passed: the automated tests in `packages/core/test/practice.test.ts` find the mistakes in a history, check 10,000 random answer histories, select from 5 due, 10 weak and 50 other questions at the thresholds 0.8 and 0.6, follow one question through three correct answers and two wrong ones, and run 300 questions over scopes of 50 and 12 (WP-005). |
 | 1.5 | 2026-12-09 | TC-APP-045 passed: the automated test in `tools/i18n/texts.test.ts` removes one Somali text and one Arabic plural form, and the check and its command fail and name both keys (WP-009). |
+| 1.6 | 2026-12-09 | TC-APP-022 also runs a scope of exactly 20 questions, the edge of the changed SWR-APP-028. |

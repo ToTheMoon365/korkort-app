@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -464,7 +464,7 @@ rationale: Mistakes come back soon, without breaking the rule against immediate 
 
 ### SWR-APP-028 No immediate repeats
 
-In adaptive practice, the core shall not select a question that was shown among the previous 20 questions of the session, unless fewer than 20 questions are available in the session's scope.
+In adaptive practice, the core shall not select a question that was shown among the previous N questions of the session, where N is 20, or one fewer than the number of questions in the session's scope when the scope has 20 questions or fewer.
 
 ```req
 id: SWR-APP-028
@@ -2408,3 +2408,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.4 | 2026-12-09 | SWR-APP-012, SWR-APP-013, SWR-APP-014, SWR-APP-023 and SWR-APP-117 are verified: WP-004 added exam assembly and scoring to the core, and TC-APP-010, TC-APP-011 and TC-APP-088 pass. |
 | 1.5 | 2026-12-09 | SWR-APP-024 to SWR-APP-028 are verified: WP-005 added the mastery estimate, spaced repetition and adaptive selection to the core, and TC-APP-019 to TC-APP-022 pass. SWR-APP-008 stays approved: the core finds the mistakes and TC-APP-006 passes, but the app cannot start a mistakes session until WP-007 adds the screen. |
 | 1.6 | 2026-12-09 | SWR-APP-059 is verified: WP-009 added the build check for the interface texts, and TC-APP-045 passes. SWR-APP-058, SWR-APP-060 and SWR-APP-061 are implemented: the app has the four interface languages, the language setting and right-to-left layout, with component tests. They become verified when the system tests TC-APP-044 and TC-APP-046 pass on the Android emulator. |
+| 1.7 | 2026-12-09 | Change request: SWR-APP-028 could not be met with a scope of exactly 20 questions, because after 20 answers every question was among the previous 20. A scope of 20 or fewer now waits for every other question of the scope, which the core already does. |
