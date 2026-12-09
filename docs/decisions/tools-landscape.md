@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.6
-date: 2026-12-08
+version: 1.7
+date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
@@ -79,8 +79,8 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Own design system on `StyleSheet` | Adopt | built in | All screens | Typed tokens for colour, spacing, type, radius and motion in `apps/learner/src/design/`, and a small set of own components. Light and dark themes that meet WCAG 2.2 AA (SYS-062, SYS-065). Shadows and filters are plain style props on the New Architecture, so no styling library is needed. |
 | Logical layout properties | Adopt | built in | Right-to-left layout | `marginStart`, `paddingEnd`, `start` and `end` instead of left and right, so Arabic mirrors without extra code (SYS-055). |
 | Scalable text | Adopt | built in | Accessibility | All text follows the system text size up to 200% (SYS-064), and layouts are tested at 200%. |
-| react-native-svg | Adopt | built in | Vector graphics and icons | – |
-| Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own. ISC licence. |
+| react-native-svg | Adopt | built in | Vector graphics and icons | Draws the Lucide icons. Declared in the app with the Expo SDK's version, because it is native code. |
+| Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own from `lucide-react-native/icons/<name>`, so the bundle holds only the icons in use. ISC licence. |
 | A Latin and Arabic font pair | Assess | built in | Brand typography | Chosen with the design system, under the SIL Open Font Licence. Candidates: IBM Plex Sans with IBM Plex Sans Arabic, or Noto Sans with Noto Sans Arabic. System fonts until then. |
 | Storybook for React Native | Assess | JS | Component catalogue | Useful once the design system has more than a handful of components. |
 | NativeWind | Assess | JS | Tailwind classes in React Native | Fast to write, but adds a build step and a runtime layer that must follow every SDK upgrade. |
@@ -122,7 +122,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 |---|---|---|---|---|
 | expo-sqlite | Adopt | built in | Local store | Content, answer events, exam sessions and settings (SYS-066, SYS-067). |
 | Drizzle ORM | Adopt | JS | Typed queries and migrations | The same tool as the backend. Migrations ship in the app and are tested from every released schema version. Live queries refresh screens when data changes. |
-| expo-sqlite key-value store | Adopt | built in | Small preferences | Replaces AsyncStorage. |
+| expo-sqlite key-value store | Adopt | built in | Small preferences | Replaces AsyncStorage. Keeps the interface language, and reads synchronously, so the first frame shows the right language. |
 | TanStack Query | Adopt | JS | Server calls | Sync, entitlements, surveys and the coach, with retries and online and offline handling. |
 | Zustand | Adopt | JS | Shared UI state | Anything that must survive a restart, such as an exam in progress, is stored in SQLite instead. |
 | Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored data are parsed, never trusted. |
@@ -137,9 +137,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 
 | Tool | Ring | Expo Go | Use | Notes |
 |---|---|---|---|---|
-| i18next with react-i18next | Adopt | JS | Interface texts in Swedish, English, Arabic and Somali (SYS-053) | Plural rules use `Intl.PluralRules`, with a polyfill where Hermes lacks it. Arabic has six plural forms, and tests cover all of them. |
+| i18next with react-i18next | Adopt | JS | Interface texts in Swedish, English, Arabic and Somali (SYS-053) | One JSON file per language in `apps/learner/src/i18n/texts/`, with the keys typed from the Swedish file. Plural rules use `Intl.PluralRules`, which Hermes provides, so no polyfill is needed. Arabic has six plural forms, and tests cover all of them. `pnpm check:texts` fails the build when a text or a plural form is missing (SWR-APP-059). |
 | expo-localization | Adopt | built in | Device language and region | – |
-| Writing direction per text block | Adopt | built in | Content in mixed directions | The layout direction follows the interface language and changes on restart. Question texts carry their own writing direction, so a learner can switch a question's language (SYS-056) or show Swedish and Arabic side by side (SYS-057) without a restart. |
+| Writing direction per text block | Adopt | built in | Content in mixed directions | The layout direction follows the interface language. The app sets it on the root view of each screen and in Expo Router's `LocaleProvider`, so it changes at once without a restart, also in Expo Go, which resets React Native's own right-to-left setting (`I18nManager`). The native setting stays left to right (`supportsRTL: false` for expo-localization). Text in a given language carries that language's direction, so a learner can switch a question's language (SYS-056) or show Swedish and Arabic side by side (SYS-057). |
 | expo-speech | Adopt | built in | Read-aloud in Swedish, English and Arabic with the device's voices (SYS-059) | The app checks that the device has a voice for the language before it speaks (ADR-006). |
 | expo-audio | Adopt | built in | Read-aloud in Somali from generated audio (SYS-059, SYS-061) | MP3 files from the content build, played at the speeds in SYS-060 (ADR-006). |
 | Lingui | Assess | JS | Compile-time translations with ICU messages | Smaller runtime, but i18next has the larger ecosystem. |
@@ -268,6 +268,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 |---|---|---|---|
 | pnpm `minimumReleaseAge: 10080` | Adopt | No package version younger than seven days is installed | Most malicious versions are found and removed within hours or days. Security fixes have an exception in the process handbook, section 12. |
 | pnpm `allowBuilds` and `strictDepBuilds` | Adopt | Only listed packages may run install scripts | Install scripts are a common attack path. |
+| pnpm `permissions` for agent skills | Adopt | Packages may not install agent skills | Some packages, such as expo-sqlite, ship instructions for AI agents. Only the repository's own skills apply, so `pnpm-workspace.yaml` denies each package's skills. |
 | pnpm `blockExoticSubdeps` | Adopt | No git or tarball URLs among transitive dependencies | On by default since pnpm 11, and set explicitly in `pnpm-workspace.yaml`. |
 | pnpm `trustPolicy: no-downgrade` | Trial | Fails an install when a package's publishing trust drops | Catches a version published without the provenance its earlier versions had. Exit: no false alarms in two months. |
 | Lockfile with frozen installs | Adopt | Reproducible installs | CI installs with `--frozen-lockfile`. |
@@ -332,3 +333,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.4 | 2026-12-08 | WP-001 sets the versions in use: pnpm 12 instead of 11, TypeScript 6.0, ESLint 10 without eslint-config-expo, Vitest 5, Jest 30 and React Native Testing Library 14. Node.js 26 now runs in CI. Adds pnpm/action-setup, expo-status-bar, the own licence check and the tracker deny list. `pnpm licenses list` moves to Hold. |
 | 1.5 | 2026-12-08 | Dependabot proposes only patch versions of TypeScript while TypeScript 7 is in Trial, because typescript-eslint does not support it yet (#53). |
 | 1.6 | 2026-12-08 | WP-002 adds Zod 4.6 and yaml 2.9 to the pnpm catalog. The YAML reader is a separate entry of the content schema. |
+| 1.7 | 2026-12-09 | WP-009 adds i18next 27, react-i18next 18, expo-localization, the SQLite key-value store, react-native-svg and Lucide to the learner app. Hermes provides `Intl.PluralRules`, so no polyfill is needed. The layout direction now changes without a restart, because Expo Go resets React Native's own right-to-left setting. pnpm denies the agent skills that packages ship. |

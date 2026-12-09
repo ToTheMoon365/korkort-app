@@ -31,6 +31,13 @@ allowBuilds:
   # and Windows arrive as optional dependencies.
   '@parcel/watcher': false
 
+# Packages may also bring agent skills, which pnpm would install as
+# instructions for AI agents in this repository. Only the repository's own
+# skills in .claude/skills apply, so every skill from a package is denied.
+permissions:
+  expo-sqlite:
+    skills: false
+
 # One version of each dependency that several packages share.
 catalog:
   '@types/node': ^26.6.11

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "tagline": "Isu diyaari imtixaanka aragtida ee shatiga darawalnimada",
+    "settings": "Dejinta"
+  },
+  "settings": {
+    "title": "Dejinta",
+    "back": "Dib u noqo",
+    "language": "Luqadda",
+    "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato."
+  },
+  "languageNames": {
+    "sv": "Iswiidhish",
+    "en": "Ingiriis",
+    "ar": "Carabi",
+    "so": "Soomaali"
+  }
+}

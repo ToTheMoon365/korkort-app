@@ -1,0 +1,18 @@
+{
+  "start": {
+    "tagline": "Förbered dig inför kunskapsprovet för körkort",
+    "settings": "Inställningar"
+  },
+  "settings": {
+    "title": "Inställningar",
+    "back": "Tillbaka",
+    "language": "Språk",
+    "languageHint": "Appens texter visas på det språk du väljer."
+  },
+  "languageNames": {
+    "sv": "Svenska",
+    "en": "Engelska",
+    "ar": "Arabiska",
+    "so": "Somaliska"
+  }
+}

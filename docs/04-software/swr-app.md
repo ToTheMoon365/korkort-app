@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -969,7 +969,7 @@ The app shall show all interface texts in the interface language that the learne
 id: SWR-APP-058
 title: Interface language
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-053
@@ -986,7 +986,7 @@ The app's build shall fail when an interface text lacks a translation in Swedish
 id: SWR-APP-059
 title: Complete interface translations
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-053
@@ -1003,7 +1003,7 @@ When Arabic is the interface language, the app shall lay out every screen from r
 id: SWR-APP-060
 title: Right-to-left interface
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-055
@@ -1020,7 +1020,7 @@ The app shall show Arabic content text right-aligned in right-to-left direction,
 id: SWR-APP-061
 title: Right-to-left content
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-055, SYS-056
@@ -2407,3 +2407,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.3 | 2026-12-08 | Change request for D-107: SWR-APP-142 adds the open-source notices in the settings. |
 | 1.4 | 2026-12-09 | SWR-APP-012, SWR-APP-013, SWR-APP-014, SWR-APP-023 and SWR-APP-117 are verified: WP-004 added exam assembly and scoring to the core, and TC-APP-010, TC-APP-011 and TC-APP-088 pass. |
 | 1.5 | 2026-12-09 | SWR-APP-024 to SWR-APP-028 are verified: WP-005 added the mastery estimate, spaced repetition and adaptive selection to the core, and TC-APP-019 to TC-APP-022 pass. SWR-APP-008 stays approved: the core finds the mistakes and TC-APP-006 passes, but the app cannot start a mistakes session until WP-007 adds the screen. |
+| 1.6 | 2026-12-09 | SWR-APP-059 is verified: WP-009 added the build check for the interface texts, and TC-APP-045 passes. SWR-APP-058, SWR-APP-060 and SWR-APP-061 are implemented: the app has the four interface languages, the language setting and right-to-left layout, with component tests. They become verified when the system tests TC-APP-044 and TC-APP-046 pass on the Android emulator. |
