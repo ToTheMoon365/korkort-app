@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-09
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -743,7 +743,7 @@ id: TC-APP-059
 title: Answers as events
 verifies: SWR-APP-077, SYS-067
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-060 Event upload
@@ -1361,3 +1361,4 @@ status: approved
 | 1.4 | 2026-12-09 | TC-APP-006 and TC-APP-019 to TC-APP-022 passed: the automated tests in `packages/core/test/practice.test.ts` find the mistakes in a history, check 10,000 random answer histories, select from 5 due, 10 weak and 50 other questions at the thresholds 0.8 and 0.6, follow one question through three correct answers and two wrong ones, and run 300 questions over scopes of 50 and 12 (WP-005). |
 | 1.5 | 2026-12-09 | TC-APP-045 passed: the automated test in `tools/i18n/texts.test.ts` removes one Somali text and one Arabic plural form, and the check and its command fail and name both keys (WP-009). |
 | 1.6 | 2026-12-09 | TC-APP-022 also runs a scope of exactly 20 questions, the edge of the changed SWR-APP-028. |
+| 1.7 | 2026-12-09 | TC-APP-059 passed: the automated test in `packages/local-store/test/store.test.ts` records an answer, finds the event with every field in the store when the feedback can first use it, and has the store refuse to change or delete the event (WP-006). SWR-APP-077 stays approved until the question screen records each answer through the store (WP-007). |
