@@ -1,0 +1,324 @@
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import {
+  buildRelease,
+  checkPackage,
+  formatProblem,
+  formatSourceReference,
+  type ContentPackage,
+  type ContentRelease,
+} from '@kortklar/content-schema';
+import { testPackageFolder } from '@kortklar/test-package';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import {
+  latestRelease,
+  prepareRelease,
+  releaseFile,
+  writeRelease,
+  type PreparedRelease,
+} from './archive.ts';
+import { readPackageFolder } from './folder.ts';
+import { drawReviewSample, reviewSampleSize } from './sample.ts';
+
+const firstBuild = '2026-12-10T08:00:00.000Z';
+const secondBuild = '2026-12-17T08:00:00.000Z';
+const folders: string[] = [];
+
+/** A new empty folder that is removed after the test. */
+function temporaryFolder(): string {
+  const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-content-'));
+  folders.push(folder);
+  return folder;
+}
+
+/** A copy of the test package that a test may change. */
+function packageCopy(): string {
+  const folder = temporaryFolder();
+  cpSync(testPackageFolder, folder, { recursive: true });
+  return folder;
+}
+
+/** Changes a content file of a package copy with a text replacement. */
+function edit(folder: string, file: string, from: string | RegExp, to: string): void {
+  const full = path.join(folder, file);
+  const text = readFileSync(full, 'utf8');
+  const next = text.replace(from, to);
+  if (next === text) throw new Error(`${file} does not contain ${String(from)}.`);
+  writeFileSync(full, next);
+}
+
+function testPackage() {
+  const { content, problems } = readPackageFolder(testPackageFolder);
+  if (content === undefined || problems.length > 0)
+    throw new Error('The test package has problems.');
+  return content;
+}
+
+/** The release that was prepared, or a failure that lists the problems. */
+function built(prepared: PreparedRelease): ContentRelease {
+  if (prepared.release === undefined) {
+    throw new Error(
+      `The release has problems:\n${prepared.problems.map(formatProblem).join('\n')}`,
+    );
+  }
+  return prepared.release;
+}
+
+afterEach(() => {
+  for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
+});
+
+describe('provisions', () => {
+  it('TC-CMS-004 puts the wording of every provision that a released item cites into the release', () => {
+    const { release, problems } = prepareRelease({
+      packageFolder: testPackageFolder,
+      archiveFolder: temporaryFolder(),
+      builtAt: firstBuild,
+      seed: 4,
+    });
+    expect(problems).toEqual([]);
+    const wording = new Map(
+      release?.provisions.map((provision) => [formatSourceReference(provision), provision.wording]),
+    );
+    const items = [
+      ...(release?.questions ?? []),
+      ...(release?.roadSigns ?? []),
+      ...(release?.theorySections ?? []),
+    ];
+    const missing = items.flatMap((item) =>
+      item.sources.map(formatSourceReference).filter((reference) => !wording.has(reference)),
+    );
+    expect(items).toHaveLength(108);
+    expect(missing).toEqual([]);
+
+    const content = testPackage();
+    const withoutOne = {
+      ...content,
+      provisions: content.provisions.filter(({ id }) => id !== 'testforordningen-1-1'),
+    };
+    const { problems: found } = buildRelease(withoutOne, { builtAt: firstBuild });
+    expect(found.map(({ item, requirement }) => `${item} ${requirement}`)).toEqual([
+      'test-q-1-01 SWR-CMS-004',
+      'test-q-1-02 SWR-CMS-004',
+      'test-theory-1-1 SWR-CMS-004',
+      'test-theory-1-2 SWR-CMS-004',
+    ]);
+  });
+});
+
+describe('exam format', () => {
+  it('TC-CMS-005 rejects a format that does not add up, a scored count or pass mark above the total, and too few knowledge points', () => {
+    const { definition } = testPackage();
+    expect(checkPackage(definition)).toEqual([]);
+
+    const withFormat = (change: Partial<ContentPackage['examFormat']>): ContentPackage => ({
+      ...definition,
+      examFormat: { ...definition.examFormat, ...change },
+    });
+    const messages = (changed: ContentPackage) =>
+      checkPackage(changed).map(({ path: field, requirement }) => `${field} ${requirement}`);
+    expect(messages(withFormat({ questions: 13 }))).toEqual([
+      'examFormat.questionsPerTestArea SWR-CMS-005',
+    ]);
+    expect(messages(withFormat({ scored: 13 }))).toEqual(['examFormat.scored SWR-CMS-005']);
+    expect(messages(withFormat({ passMark: 13 }))).toEqual(['examFormat.passMark SWR-CMS-005']);
+    expect(messages(withFormat({ passMark: 11 }))).toEqual(['examFormat.passMark SWR-CMS-005']);
+
+    const content = testPackage();
+    const fewPoints = {
+      ...content,
+      items: content.items.map((item) =>
+        item.kind === 'question' && item.testArea === 'area-2'
+          ? { ...item, knowledgePoint: item.id.endsWith('1') ? 'kp-x' : 'kp-y' }
+          : item,
+      ),
+    };
+    const { problems } = buildRelease(fewPoints, { builtAt: firstBuild });
+    expect(problems).toEqual([
+      {
+        item: 'test',
+        path: 'examFormat.questionsPerTestArea.area-2',
+        message:
+          'takes 4 questions from test area area-2, but its released questions have only 2 knowledge points',
+        requirement: 'SWR-CMS-009',
+      },
+    ]);
+  });
+});
+
+describe('releases and the archive', () => {
+  it('TC-CMS-018 releases only approved item versions, publishes them from their first release, and keeps every version in the archive', () => {
+    const folder = packageCopy();
+    const archive = temporaryFolder();
+    edit(folder, 'questions/test-q-1-01.yaml', 'state: approved', 'state: draft');
+    edit(folder, 'questions/test-q-1-02.yaml', 'state: approved', 'state: verified');
+    edit(folder, 'questions/test-q-1-03.yaml', 'state: approved', 'state: withdrawn');
+
+    const first = prepareRelease({
+      packageFolder: folder,
+      archiveFolder: archive,
+      builtAt: firstBuild,
+      seed: 1,
+    });
+    expect(first.problems).toEqual([]);
+    const release1 = built(first);
+    const ids = release1.questions.map(({ id }) => id);
+    expect(ids).toHaveLength(87);
+    expect(ids).not.toContain('test-q-1-01');
+    expect(ids).not.toContain('test-q-1-02');
+    expect(ids).not.toContain('test-q-1-03');
+    expect(release1.questions.every(({ publishedAt }) => publishedAt === firstBuild)).toBe(true);
+    writeRelease(release1, folder, archive);
+
+    // A new version with its verification records for that version.
+    edit(folder, 'questions/test-q-1-05.yaml', /^version: 1$/m, 'version: 2');
+    edit(folder, 'questions/test-q-1-05.yaml', /- version: 1$/gm, '- version: 2');
+    edit(folder, 'questions/test-q-1-05.yaml', /^( {2}sv: ".*)"$/m, '$1 Ändrad."');
+    const second = prepareRelease({
+      packageFolder: folder,
+      archiveFolder: archive,
+      builtAt: secondBuild,
+      seed: 1,
+    });
+    expect(second.problems).toEqual([]);
+    expect(second.newOrChanged).toEqual(['question/test-q-1-05']);
+    const release2 = built(second);
+    writeRelease(release2, folder, archive);
+
+    const changed = release2.questions.find(({ id }) => id === 'test-q-1-05');
+    expect(changed).toMatchObject({ version: 2, publishedAt: secondBuild });
+    const unchanged = release2.questions.find(({ id }) => id === 'test-q-1-06');
+    expect(unchanged).toMatchObject({ version: 1, publishedAt: firstBuild });
+    expect(Object.keys(release2.published['question/test-q-1-05'] ?? {})).toEqual(['1', '2']);
+
+    const archived = (number: number) =>
+      JSON.parse(
+        readFileSync(path.join(archive, String(number), releaseFile), 'utf8'),
+      ) as ContentRelease;
+    expect(archived(1).questions.find(({ id }) => id === 'test-q-1-05')?.version).toBe(1);
+    expect(archived(2).questions.find(({ id }) => id === 'test-q-1-05')?.version).toBe(2);
+    expect(latestRelease(archive)?.number).toBe(2);
+  });
+
+  it('rejects a changed item without a new version number, and a version number that goes back', () => {
+    const folder = packageCopy();
+    const archive = temporaryFolder();
+    const release = (builtAt: string) => {
+      const prepared = prepareRelease({
+        packageFolder: folder,
+        archiveFolder: archive,
+        builtAt,
+        seed: 1,
+      });
+      return prepared;
+    };
+    writeRelease(built(release(firstBuild)), folder, archive);
+    const original = readFileSync(path.join(folder, 'questions/test-q-1-07.yaml'), 'utf8');
+    edit(folder, 'questions/test-q-1-07.yaml', /^version: 1$/m, 'version: 2');
+    edit(folder, 'questions/test-q-1-07.yaml', /- version: 1$/gm, '- version: 2');
+    edit(folder, 'questions/test-q-1-07.yaml', /^( {2}sv: ".*)"$/m, '$1 Ändrad."');
+    writeRelease(built(release(secondBuild)), folder, archive);
+
+    edit(folder, 'questions/test-q-1-06.yaml', /^( {2}sv: ".*)"$/m, '$1 Ändrad."');
+    writeFileSync(path.join(folder, 'questions/test-q-1-07.yaml'), original);
+    const third = release('2026-12-24T08:00:00.000Z');
+    expect(third.release).toBeUndefined();
+    expect(third.problems).toEqual([
+      {
+        item: 'test-q-1-06',
+        path: 'version',
+        message: 'changed after version 1 was published, so it needs version 2',
+        requirement: 'SWR-CMS-033',
+      },
+      {
+        item: 'test-q-1-07',
+        path: 'version',
+        message: 'is version 1, but version 2 is already published, so it needs version 3',
+        requirement: 'SWR-CMS-033',
+      },
+    ]);
+  });
+
+  it('keeps the published version of an item while its new version waits for approval, and drops a withdrawn item', () => {
+    const folder = packageCopy();
+    const archive = temporaryFolder();
+    const release = (builtAt: string) =>
+      built(prepareRelease({ packageFolder: folder, archiveFolder: archive, builtAt, seed: 1 }));
+    writeRelease(release(firstBuild), folder, archive);
+
+    const file = 'questions/test-q-1-08.yaml';
+    edit(folder, file, /^version: 1$/m, 'version: 2');
+    edit(folder, file, /- version: 1$/gm, '- version: 2');
+    edit(folder, file, /^( {2}sv: ".*)"$/m, '$1 Ändrad."');
+    edit(folder, file, 'state: approved', 'state: verified');
+    edit(folder, 'questions/test-q-1-09.yaml', 'state: approved', 'state: withdrawn');
+    const second = release(secondBuild);
+    writeRelease(second, folder, archive);
+    const eighth = (release: ContentRelease) =>
+      release.questions.find(({ id }) => id === 'test-q-1-08');
+    expect(eighth(second)).toMatchObject({ version: 1, publishedAt: firstBuild });
+    expect(second.questions.map(({ id }) => id)).not.toContain('test-q-1-09');
+
+    edit(folder, file, 'state: verified', 'state: approved');
+    const thirdBuild = '2026-12-24T08:00:00.000Z';
+    expect(eighth(release(thirdBuild))).toMatchObject({ version: 2, publishedAt: thirdBuild });
+  });
+
+  it('never overwrites a release in the archive', () => {
+    const archive = temporaryFolder();
+    const release = built(
+      prepareRelease({
+        packageFolder: testPackageFolder,
+        archiveFolder: archive,
+        builtAt: firstBuild,
+        seed: 1,
+      }),
+    );
+    writeRelease(release, testPackageFolder, archive);
+    expect(() => {
+      writeRelease(release, testPackageFolder, archive);
+    }).toThrow('The archive already has release 1');
+  });
+});
+
+describe('review sample', () => {
+  it('TC-CMS-020 samples 10 %, at least 20 or all items, and repeats with the same seed', () => {
+    const keys = (count: number) =>
+      Array.from({ length: count }, (_, index) => `question/q-${String(index)}`);
+    expect([10, 150, 1000].map((count) => drawReviewSample(keys(count), 31).length)).toEqual([
+      10, 20, 100,
+    ]);
+    expect([0, 20, 21, 200, 201].map(reviewSampleSize)).toEqual([0, 20, 20, 20, 21]);
+
+    const many = keys(1000);
+    const sample = drawReviewSample(many, 31);
+    expect(drawReviewSample(many, 31)).toEqual(sample);
+    expect(drawReviewSample(many.toReversed(), 31)).toEqual(sample);
+    expect(drawReviewSample(many, 32)).not.toEqual(sample);
+    expect(sample.every((key) => many.includes(key))).toBe(true);
+  });
+});
+
+describe('the command', () => {
+  const command = path.join(import.meta.dirname, 'release.ts');
+  const run = (...args: string[]) =>
+    execFileSync(process.execPath, [command, ...args], { encoding: 'utf8', stdio: 'pipe' });
+
+  it('checks without writing, lists the sample with its seed, and fails with the problems of broken content', () => {
+    const archive = temporaryFolder();
+    const output = run(testPackageFolder, '--archive', archive, '--seed', '5', '--check');
+    expect(output).toContain('Release 1 of package test: 90 questions, 12 road signs');
+    expect(output).toContain('Review sample with seed 5: 20 of 108 new or changed items.');
+    expect(latestRelease(archive)).toBeUndefined();
+
+    const folder = packageCopy();
+    rmSync(path.join(folder, 'provisions', 'testforordningen-9-1.yaml'));
+    expect(() => run(folder, '--archive', archive)).toThrow(
+      /test-sign-01: sources\[0\]: cites Testförordningen \(2026:1\) 9 kap\. 1 §/,
+    );
+  });
+});

@@ -60,10 +60,10 @@ pnpm demo
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR) and the [tools landscape](docs/decisions/tools-landscape.md) |
 | [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
 | [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |
-| [packages/content-schema/](packages/content-schema/) | The content schema and the checks on single items, with the content file format |
+| [packages/content-schema/](packages/content-schema/) | The content schema, the content checks and the release build, with the content file format |
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks |
+| [tools/](tools/) | Traceability, git and dependency checks, and the content build |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |
@@ -91,6 +91,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
 | `pnpm check:licences` | Bundles the app and checks the licences of the packages that ship |
 | `pnpm check:audit` | Fails on high or critical security advisories |
+| `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |
 | `pnpm check:branch <name>` | Checks a branch name |

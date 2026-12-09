@@ -1,5 +1,5 @@
-// The content schema and the content checks on single items. The YAML reader
-// is in `@kortklar/content-schema/files`.
+// The content schema, the content checks and the release build. The YAML
+// reader is in `@kortklar/content-schema/files`.
 export { checkItem, checkPackage } from './checks.ts';
 export {
   contentLanguages,
@@ -14,6 +14,7 @@ export {
   contentItemSchema,
   contentStates,
   packageSchema,
+  provisionSchema,
   questionSchema,
   roadSignSchema,
   theorySectionSchema,
@@ -26,6 +27,7 @@ export {
   type ExamFormat,
   type LocalizedText,
   type Origin,
+  type Provision,
   type Question,
   type QuestionMedia,
   type RoadSign,
@@ -33,5 +35,15 @@ export {
   type TheorySection,
   type VerificationRecord,
 } from './schema.ts';
+export {
+  buildRelease,
+  itemKey,
+  releaseFormat,
+  type ContentRelease,
+  type PackageContent,
+  type PublishedVersion,
+  type Released,
+  type ReleaseResult,
+} from './release.ts';
 export { formatSourceReference } from './sources.ts';
 export { validateContent, type ValidationResult } from './validate.ts';

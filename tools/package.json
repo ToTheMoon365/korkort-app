@@ -2,12 +2,17 @@
   "name": "@kortklar/tools",
   "version": "0.0.0",
   "private": true,
-  "description": "Repository tools: traceability, git checks and dependency checks. They run with Node.js and no build step.",
+  "description": "Repository tools: traceability, git checks, dependency checks and the content build. They run with Node.js and no build step.",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@kortklar/content-schema": "workspace:*",
+    "@kortklar/core": "workspace:*"
+  },
   "devDependencies": {
+    "@kortklar/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

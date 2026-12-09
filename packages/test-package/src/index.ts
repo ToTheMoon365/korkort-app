@@ -7,6 +7,7 @@ import {
   formatProblem,
   type ContentPackage,
   type ContentProblem,
+  type Provision,
   type Question,
   type RoadSign,
   type TheorySection,
@@ -21,6 +22,7 @@ export interface TestPackage {
   questions: Question[];
   roadSigns: RoadSign[];
   theorySections: TheorySection[];
+  provisions: Provision[];
 }
 
 /** Reads and checks every content file of the test package, and throws with every problem if one fails. */
@@ -29,6 +31,7 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
   const questions: Question[] = [];
   const roadSigns: RoadSign[] = [];
   const theorySections: TheorySection[] = [];
+  const provisions: Provision[] = [];
   let definition: ContentPackage | undefined;
 
   const files = listFiles(folder).filter((name) => name.endsWith('.yaml'));
@@ -50,6 +53,9 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
       case 'theory-section':
         theorySections.push(content);
         break;
+      case 'provision':
+        provisions.push(content);
+        break;
     }
   }
 
@@ -58,7 +64,7 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
     const lines = [...missing, ...problems.map(formatProblem)];
     throw new Error(`The test package fails the content checks:\n${lines.join('\n')}`);
   }
-  return { definition, questions, roadSigns, theorySections };
+  return { definition, questions, roadSigns, theorySections, provisions };
 }
 
 /** Every file below `folder` as a relative path with forward slashes, in a stable order. */

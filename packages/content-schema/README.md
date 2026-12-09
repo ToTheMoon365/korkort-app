@@ -1,10 +1,10 @@
 # @kortklar/content-schema
 
-The content schema and the content checks on single items (ADR-002, decision 8). The content build, the API and the learner app share it.
+The content schema, the content checks and the release build (ADR-002, decision 8). The content build, the API and the learner app share it.
 
 | Import | Gives |
 |---|---|
-| `@kortklar/content-schema` | The Zod schemas, their types, `validateContent` and the checks. It has no YAML, so the app can use it. |
+| `@kortklar/content-schema` | The Zod schemas, their types, `validateContent`, the checks and `buildRelease`. It has no YAML, so the app can use it. |
 | `@kortklar/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it. |
 
 ## Content files
@@ -16,10 +16,11 @@ package.yaml            the package definition
 questions/<id>.yaml     a question
 road-signs/<id>.yaml    a road sign
 theory/<id>.yaml        a theory section
+provisions/<id>.yaml    the wording of a provision that items cite
 media/                  the images and videos that the items name
 ```
 
-Each file states its `kind`: `package`, `question`, `road-sign` or `theory-section`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
+Each file states its `kind`: `package`, `question`, `road-sign`, `theory-section` or `provision`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
 
 A question has this shape:
 
@@ -90,9 +91,52 @@ verifications:
 
 - From the state `verified` on, every language version needs a passed record against each cited provision (SWR-CMS-026). Every translation also needs one against the Swedish original (SWR-CMS-014). Both apply to the item's current version.
 - `against` is `original`, or the provision as `formatSourceReference` writes it.
-- When an item changes, its version grows by one, and the records of older versions no longer count.
+- When an item changes, its version grows by one, and the records of older versions no longer count. The release build rejects a changed item that keeps its version.
 - The latest record decides, and a failed record wins a tie.
 - A verifier is a person (`kind: person`, `name`) or an AI agent with its model (`kind: agent`, `name`, `model`).
+
+## Provisions
+
+Each release carries the wording of every provision that its items cite (SWR-CMS-004), so the app can show it offline. A provision file holds the wording of one section:
+
+```yaml
+kind: provision
+id: trafikforordningen-3-18
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 18 §
+wording: Den officiella lydelsen av paragrafen.
+source: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/trafikforordning-19981276_sfs-1998-1276/
+retrieved: 2026-12-01
+```
+
+A provision matches a source reference of an item by its `name`, `number` and `section`. `wording` is the official text in the language of the statute, `source` the address it was copied from and `retrieved` the day it was copied.
+
+## Releases
+
+`buildRelease(content, { builtAt, previous })` builds the next release of a package from its folder and the previous release:
+
+- Only item versions in the state `approved` go in (SWR-CMS-027). An item whose new version is still a draft or verified keeps its published version, so it does not disappear while it is changed. A withdrawn item, or one whose file is gone, leaves the release (SWR-CMS-034).
+- An item version is published from the build time of the first release that contains it (SWR-CMS-028).
+- An item that changed after its version was published needs a new version number, and a version number never goes back, not even to an older version's content (SWR-CMS-033).
+- The release carries the wording of every cited provision (SWR-CMS-004).
+- Every test area has at least as many knowledge points among the released questions as the exam format takes questions from it (SWR-CMS-009).
+- Every released question belongs to the package and to one of its test areas (SWR-CMS-023).
+
+The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
+
+A release holds the package definition, the released items with their `publishedAt`, the cited provisions, and the index `published`. The index lists every item version that any release of the package has published, with its first publication time and a fingerprint of its content. Each release therefore knows the whole history, also of withdrawn items.
+
+The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
+
+```sh
+pnpm content:release packages/test-package/content --archive build/archive/test --check
+```
+
+- It lists the review sample of SWR-CMS-031 with its seed: 10 % of the new and changed items, rounded up, but at least 20, or all of them when there are fewer. `--seed <n>` repeats a draw.
+- `--check` writes nothing. Without it, the command adds the release to the archive as `<number>/release.json` with the media files that its items name. It never changes or removes a release that is already there.
+- It exits with 1 when the content has problems, and lists them.
 
 ## Problems
 
