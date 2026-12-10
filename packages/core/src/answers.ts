@@ -71,7 +71,7 @@ export function questionRecords(events: readonly AnswerEvent[]): Map<string, Que
 
 /** The events in the order the learner gave them. */
 export function inAnswerOrder(events: readonly AnswerEvent[]): AnswerEvent[] {
-  return events.toSorted((a, b) => a.answeredAt - b.answeredAt);
+  return [...events].sort((a, b) => a.answeredAt - b.answeredAt);
 }
 
 /**

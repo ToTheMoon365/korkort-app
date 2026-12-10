@@ -1,6 +1,11 @@
 // Expo's base sets the module and JSX options for Metro, and the repository's
-// base adds the strictness that all code shares.
+// base adds the strictness that all code shares. Hermes, the app's JavaScript
+// engine, lacks some built-ins of ES2023, such as Array.prototype.toSorted, so
+// the app is checked against the built-ins of ES2022 instead of Expo's ESNext.
 {
   "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "compilerOptions": {
+    "lib": ["dom", "es2022"]
+  },
   "include": ["app", "src"]
 }

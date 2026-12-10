@@ -25,7 +25,7 @@ export function mistakes(events: readonly AnswerEvent[], scope: readonly string[
     return record !== undefined && !record.last.correct ? [record] : [];
   });
   return wrong
-    .toSorted((a, b) => a.last.answeredAt - b.last.answeredAt)
+    .sort((a, b) => a.last.answeredAt - b.last.answeredAt)
     .map((record) => record.last.questionId);
 }
 
