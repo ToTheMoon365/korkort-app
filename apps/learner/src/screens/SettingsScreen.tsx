@@ -1,10 +1,9 @@
-import { useRouter } from 'expo-router';
-import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import Check from 'lucide-react-native/icons/check';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
+import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
@@ -15,23 +14,10 @@ import { languages, ownNames, type Language } from '../i18n/languages';
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
-  const router = useRouter();
-
-  function goBack() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
-  }
 
   return (
     <Screen>
-      <Pressable
-        accessibilityRole="button"
-        onPress={goBack}
-        style={({ pressed }) => [styles.back, pressed && styles.pressed]}
-      >
-        <Icon icon={ArrowLeft} directional testID="back-arrow" />
-        <AppText>{t('settings.back')}</AppText>
-      </Pressable>
+      <BackButton label={t('common.back')} />
       <AppText variant="title" accessibilityRole="header" style={styles.title}>
         {t('settings.title')}
       </AppText>
@@ -97,15 +83,6 @@ function LanguageOption({ language, selected, onSelect }: LanguageOptionProps) {
 }
 
 const styles = StyleSheet.create({
-  back: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.s,
-    minHeight: minTouchSize,
-    marginTop: spacing.s,
-    paddingEnd: spacing.m,
-  },
   pressed: {
     backgroundColor: colours.pressed,
   },

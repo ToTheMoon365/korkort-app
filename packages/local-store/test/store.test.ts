@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   answerEvents,
+  installedPackages,
   installedRelease,
   installRelease,
   migrate,
@@ -107,6 +108,16 @@ describe('content releases (SWR-APP-002)', () => {
       number: 1,
       definition: { id: 'test', examFormat: { questions: 12 } },
     });
+  });
+
+  it('lists the packages whose releases the device holds', () => {
+    const db = newStore();
+    expect(installedPackages(db)).toEqual([]);
+
+    installRelease(db, testRelease(1), '2026-12-09T11:00:00.000Z');
+    installRelease(db, testRelease(2), '2026-12-10T11:00:00.000Z');
+
+    expect(installedPackages(db)).toEqual(['test']);
   });
 
   it('keeps the road signs and theory sections of the release for use without a connection', () => {

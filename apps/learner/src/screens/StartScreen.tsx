@@ -1,19 +1,23 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Settings from 'lucide-react-native/icons/settings';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
+import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, spacing } from '../design/tokens';
+import { useStudyPackage } from '../practice/useStudyPackage';
 
 // The product name is the same in every language.
 const productName = 'Kortklar';
 
 export function StartScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const release = useStudyPackage();
   return (
     <Screen>
       <View style={styles.hero}>
@@ -21,6 +25,21 @@ export function StartScreen() {
           {productName}
         </AppText>
         <AppText style={styles.centred}>{t('start.tagline')}</AppText>
+      </View>
+      <View style={styles.actions}>
+        {release === undefined ? (
+          <AppText variant="muted" style={styles.centred}>
+            {t('start.noContent')}
+          </AppText>
+        ) : (
+          <Button
+            label={t('start.practise')}
+            onPress={() => {
+              router.push('/practice');
+            }}
+            testID="practise"
+          />
+        )}
       </View>
       <Link href="/settings" asChild>
         <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
@@ -41,6 +60,9 @@ const styles = StyleSheet.create({
   },
   centred: {
     textAlign: 'center',
+  },
+  actions: {
+    marginBottom: spacing.l,
   },
   row: {
     flexDirection: 'row',

@@ -1,13 +1,47 @@
 {
   "start": {
     "tagline": "Isu diyaari imtixaanka aragtida ee shatiga darawalnimada",
-    "settings": "Dejinta"
+    "settings": "Dejinta",
+    "practise": "Ku tababaro",
+    "noContent": "Weli su’aalo kuma jiraan qalabka."
+  },
+  "common": {
+    "back": "Dib u noqo"
   },
   "settings": {
     "title": "Dejinta",
-    "back": "Dib u noqo",
     "language": "Luqadda",
     "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato."
+  },
+  "practice": {
+    "title": "Tababar",
+    "choose": "Dooro waxa aad rabto inaad ku tababarato.",
+    "allAreas": "Dhammaan qaybaha imtixaanka",
+    "mistakes": "Khaladaadkayga",
+    "noMistakes": "Hadda ma jiraan khaladaad aad ku tababarato",
+    "questionCount_one": "{{count}} su’aal",
+    "questionCount_other": "{{count}} su’aalood",
+    "end": "Dhammee",
+    "counts": "La jawaabay: {{answered}} · Sax: {{correct}}",
+    "answer": "Jawaab",
+    "next": "Su’aasha xigta",
+    "correct": "Waa sax!",
+    "incorrect": "Waa khalad",
+    "correctOption": "Jawaabta saxda ah",
+    "yourAnswer": "Jawaabtaada",
+    "explanation": "Sharaxaad",
+    "legalBasis": "Saldhigga sharciga",
+    "openProvision": "Wuxuu muujinayaa qoraalka sharciga",
+    "image": "Sawir",
+    "video": "Fiidiyow",
+    "mediaLater": "Sawirka ama fiidiyowga waxaa lagu muujin doonaa nooc dambe oo abka ah.",
+    "mistakesDone": "Si fiican! Dhammaan khaladaadkaagii si sax ah ayaad uga jawaabtay.",
+    "noQuestions": "Halkan ma jiraan su’aalo lagu tababaro."
+  },
+  "provision": {
+    "swedishOnly": "Qoraalka sharciga waxa uu ku qoran yahay oo keliya af-Iswiidhish.",
+    "retrieved": "Waxaa laga soo qaaday {{source}} {{date}}.",
+    "missing": "Qoraalka sharciga kuma jiro qalabka."
   },
   "languageNames": {
     "sv": "Iswiidhish",

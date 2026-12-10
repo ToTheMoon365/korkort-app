@@ -1,0 +1,212 @@
+import type { Provision } from '@kortklar/content-schema';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import PartyPopper from 'lucide-react-native/icons/party-popper';
+import X from 'lucide-react-native/icons/x';
+import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  AccessibilityInfo,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { Button } from '../design/Button';
+import { Icon } from '../design/Icon';
+import { Screen } from '../design/Screen';
+import { colours, minTouchSize, spacing } from '../design/tokens';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { Feedback } from '../practice/Feedback';
+import { QuestionCard } from '../practice/QuestionCard';
+import { scopeFromParams, type PracticeScope } from '../practice/session';
+import { usePracticeSession } from '../practice/usePracticeSession';
+import { useStudyPackage } from '../practice/useStudyPackage';
+
+/**
+ * A practice session: one question at a time, with feedback, the
+ * explanation and the legal basis after each answer (WP-007). The learner
+ * selects an option and answers with the main button, so a slip of the
+ * finger is not an answer, and ends the session whenever they like.
+ */
+export function PracticeSessionScreen() {
+  const { t } = useTranslation();
+  const release = useStudyPackage();
+  const scope = scopeFromParams(useLocalSearchParams());
+
+  if (release === undefined) {
+    return (
+      <Screen>
+        <SessionBar answered={0} correct={0} />
+        <AppText style={styles.message}>{t('start.noContent')}</AppText>
+      </Screen>
+    );
+  }
+  return <Session packageId={release.package} provisions={release.provisions} scope={scope} />;
+}
+
+interface SessionProps {
+  packageId: string;
+  provisions: readonly Provision[];
+  scope: PracticeScope;
+}
+
+function Session({ packageId, provisions, scope }: SessionProps) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const router = useRouter();
+  const session = usePracticeSession(packageId, scope);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const { question, answer } = session;
+
+  function submit() {
+    const event = session.submit();
+    if (event === undefined) return;
+    AccessibilityInfo.announceForAccessibility(
+      event.correct ? t('practice.correct') : t('practice.incorrect'),
+    );
+  }
+
+  function next() {
+    session.next();
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }
+
+  if (question === undefined) {
+    const finished = scope.kind === 'mistakes' && session.size > 0;
+    return (
+      <Screen>
+        <SessionBar answered={session.answered} correct={session.correct} />
+        <View style={styles.end}>
+          {finished && <Icon icon={PartyPopper} colour={colours.correct} />}
+          <AppText variant="title" accessibilityRole="header" style={styles.centred}>
+            {finished ? t('practice.mistakesDone') : t('practice.noQuestions')}
+          </AppText>
+          <Button
+            label={t('common.back')}
+            onPress={() => {
+              router.back();
+            }}
+          />
+        </View>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <SessionBar answered={session.answered} correct={session.correct} />
+      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+        <QuestionCard
+          question={question}
+          language={language}
+          selected={session.selected}
+          answered={answer?.answer}
+          onSelect={session.select}
+        />
+        {answer !== undefined && (
+          <View
+            onLayout={(event) => {
+              // Brings the feedback into view once, when it appears.
+              scroll.current?.scrollTo({
+                y: event.nativeEvent.layout.y - spacing.l,
+                animated: true,
+              });
+            }}
+          >
+            <Feedback
+              question={question}
+              answer={answer}
+              language={language}
+              provisions={provisions}
+              onOpenProvision={(id) => {
+                router.push({ pathname: '/practice/provision', params: { id } });
+              }}
+            />
+          </View>
+        )}
+      </ScrollView>
+      <View style={styles.actions}>
+        {answer === undefined ? (
+          <Button
+            label={t('practice.answer')}
+            disabled={session.selected === undefined}
+            onPress={submit}
+            testID="answer"
+          />
+        ) : (
+          <Button label={t('practice.next')} onPress={next} testID="next" />
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+/** The top of the session: a way out, and the session's answers so far. */
+function SessionBar({ answered, correct }: { answered: number; correct: number }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  return (
+    <View style={styles.bar}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          if (router.canGoBack()) router.back();
+          else router.replace('/');
+        }}
+        style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+        testID="end-session"
+      >
+        <Icon icon={X} />
+        <AppText>{t('practice.end')}</AppText>
+      </Pressable>
+      <AppText variant="muted" testID="session-counts">
+        {t('practice.counts', { answered, correct })}
+      </AppText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.m,
+    marginTop: spacing.s,
+  },
+  close: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s,
+    minHeight: minTouchSize,
+    paddingEnd: spacing.m,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+  content: {
+    gap: spacing.l,
+    paddingTop: spacing.m,
+    paddingBottom: spacing.l,
+  },
+  actions: {
+    paddingVertical: spacing.m,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colours.divider,
+  },
+  message: {
+    marginTop: spacing.l,
+  },
+  end: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.l,
+  },
+  centred: {
+    textAlign: 'center',
+  },
+});
