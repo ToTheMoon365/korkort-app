@@ -1,0 +1,113 @@
+import type { AnswerEvent } from '@kortklar/core';
+
+import { installedRelease, storedQuestion } from './content.ts';
+import type { Database } from './database.ts';
+import { uuidV7 } from './ids.ts';
+
+/** An answer as the store keeps it: an event that never changes (SWR-APP-077). */
+export interface StoredAnswer extends AnswerEvent {
+  /** A UUID version 7, made on the device. */
+  id: string;
+  package: string;
+  /** The version of the question that the learner answered. */
+  questionVersion: number;
+  /** The number of the content release that held that version. */
+  release: number;
+  /** The ID of the option that the learner chose. */
+  answer: string;
+}
+
+/** What the app knows when the learner answers. */
+export interface NewAnswer {
+  package: string;
+  questionId: string;
+  /** The ID of the option that the learner chose. */
+  answer: string;
+  sessionId: string;
+}
+
+interface AnswerRow {
+  id: string;
+  package: string;
+  question_id: string;
+  question_version: number;
+  release: number;
+  answer: string;
+  correct: number;
+  session_id: string;
+  answered_at: number;
+}
+
+/**
+ * Stores the learner's answer as an event and returns it (SWR-APP-077). The
+ * app shows the feedback from the returned event, so the event is stored
+ * before the feedback appears. Whether the answer is correct comes from the
+ * question on the device, and the event keeps the question's version and the
+ * release, so that a later change of the question cannot change what the
+ * answer meant.
+ */
+export function recordAnswer(
+  db: Database,
+  answer: NewAnswer,
+  at: { now: number; random: Uint8Array },
+): StoredAnswer {
+  const release = installedRelease(db, answer.package);
+  const question = storedQuestion(db, answer.package, answer.questionId);
+  if (release === undefined || question === undefined) {
+    throw new Error(
+      `Question ${answer.questionId} is not in the package ${answer.package} on the device.`,
+    );
+  }
+  const option = question.options.find((candidate) => candidate.id === answer.answer);
+  if (option === undefined) {
+    throw new Error(`Question ${answer.questionId} has no option ${answer.answer}.`);
+  }
+  const event: StoredAnswer = {
+    id: uuidV7(at.now, at.random),
+    package: answer.package,
+    questionId: question.id,
+    questionVersion: question.version,
+    release: release.number,
+    answer: option.id,
+    correct: option.correct,
+    sessionId: answer.sessionId,
+    answeredAt: at.now,
+  };
+  db.runSync(
+    `INSERT INTO answer_events
+      (id, package, question_id, question_version, release, answer, correct, session_id, answered_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      event.id,
+      event.package,
+      event.questionId,
+      event.questionVersion,
+      event.release,
+      event.answer,
+      event.correct ? 1 : 0,
+      event.sessionId,
+      event.answeredAt,
+    ],
+  );
+  return event;
+}
+
+/** Every answer in the package, oldest first, for the core's estimates. */
+export function answerEvents(db: Database, packageId: string): StoredAnswer[] {
+  return db
+    .getAllSync<AnswerRow>(
+      'SELECT * FROM answer_events WHERE package = ? ORDER BY answered_at, id',
+      [packageId],
+    )
+    .map((row) => ({
+      id: row.id,
+      package: row.package,
+      questionId: row.question_id,
+      questionVersion: row.question_version,
+      release: row.release,
+      answer: row.answer,
+      correct: row.correct === 1,
+      sessionId: row.session_id,
+      answeredAt: row.answered_at,
+    }));
+}

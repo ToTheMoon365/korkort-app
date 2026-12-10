@@ -38,7 +38,9 @@ export {
 export {
   buildRelease,
   itemKey,
+  parseRelease,
   releaseFormat,
+  releaseSchema,
   type ContentRelease,
   type PackageContent,
   type PublishedVersion,

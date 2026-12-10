@@ -283,6 +283,28 @@ describe('releases and the archive', () => {
       writeRelease(release, testPackageFolder, archive);
     }).toThrow('The archive already has release 1');
   });
+
+  it('refuses to build on an archived release that it cannot read, and says why', () => {
+    const archive = temporaryFolder();
+    const release = built(
+      prepareRelease({
+        packageFolder: testPackageFolder,
+        archiveFolder: archive,
+        builtAt: firstBuild,
+        seed: 1,
+      }),
+    );
+    const file = path.join(writeRelease(release, testPackageFolder, archive), releaseFile);
+
+    writeFileSync(file, JSON.stringify({ ...release, format: 2 }));
+    expect(() => latestRelease(archive)).toThrow(
+      'is not a release that this build can read. The release has format 2, but this code reads format 1.',
+    );
+    writeFileSync(file, JSON.stringify({ ...release, questions: [{ id: 'q-1' }] }));
+    expect(() => latestRelease(archive)).toThrow(/does not match the release schema/);
+    writeFileSync(file, JSON.stringify({ ...release, number: 3 }));
+    expect(() => latestRelease(archive)).toThrow('is release 3, not release 1.');
+  });
 });
 
 describe('review sample', () => {

@@ -1,0 +1,10 @@
+// The store runs on Hermes in the learner app, so it uses only the built-ins
+// of ES2023 and no Node.js or browser APIs. It reaches SQLite only through
+// the Database interface.
+{
+  "extends": "../../tsconfig.node.json",
+  "compilerOptions": {
+    "lib": ["es2023"]
+  },
+  "include": ["src"]
+}

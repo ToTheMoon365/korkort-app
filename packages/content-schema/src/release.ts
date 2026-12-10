@@ -1,11 +1,16 @@
+import { z } from 'zod';
+
 import type { ContentProblem } from './problems.ts';
-import type {
-  ContentItem,
-  ContentPackage,
-  Provision,
-  Question,
-  RoadSign,
-  TheorySection,
+import {
+  packageSchema,
+  provisionSchema,
+  questionSchema,
+  roadSignSchema,
+  theorySectionSchema,
+  type ContentItem,
+  type ContentPackage,
+  type Provision,
+  type Question,
 } from './schema.ts';
 import { formatSourceReference } from './sources.ts';
 
@@ -15,33 +20,65 @@ export const releaseFormat = 1;
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
 
-/** One item version that a release of the package has published. */
-export interface PublishedVersion {
+const time = z.iso.datetime({ offset: true, error: 'must be a time such as 2026-12-01T12:00:00Z' });
+const publishedAt = { publishedAt: time };
+
+const publishedVersionSchema = z.strictObject({
   /** The build time of the first release that contained the version (SWR-CMS-028). */
-  at: string;
+  at: time,
   /** A fingerprint of the version's content, which shows a change without a new version number (SWR-CMS-033). */
-  fingerprint: string;
-}
+  fingerprint: z.string().min(1),
+});
+
+/** One item version that a release of the package has published. */
+export type PublishedVersion = z.output<typeof publishedVersionSchema>;
 
 /** A content release of one package. The app installs it, and the release archive keeps it. */
-export interface ContentRelease {
-  format: typeof releaseFormat;
+export const releaseSchema = z.strictObject({
+  format: z.literal(releaseFormat),
   /** 1 for the first release of the package, and one more for each release after it. */
-  number: number;
+  number: z.int().min(1),
   /** When the release was built, in ISO 8601. */
-  builtAt: string;
-  package: ContentPackage;
-  questions: Released<Question>[];
-  roadSigns: Released<RoadSign>[];
-  theorySections: Released<TheorySection>[];
+  builtAt: time,
+  package: packageSchema,
+  questions: z.array(questionSchema.extend(publishedAt)),
+  roadSigns: z.array(roadSignSchema.extend(publishedAt)),
+  theorySections: z.array(theorySectionSchema.extend(publishedAt)),
   /** The wording of every provision that the released items cite (SWR-CMS-004). */
-  provisions: Provision[];
+  provisions: z.array(provisionSchema),
   /**
    * Every item version that a release of the package has published, this
    * release included, by item key and version number. Versions stay in it
    * after their item changes or is withdrawn.
    */
-  published: Record<string, Record<string, PublishedVersion>>;
+  published: z.record(z.string(), z.record(z.string(), publishedVersionSchema)),
+});
+
+/** A content release of one package. The app installs it, and the release archive keeps it. */
+export type ContentRelease = z.output<typeof releaseSchema>;
+
+/**
+ * Reads a release that comes from outside the code, such as a file in the
+ * release archive or in the app, because content is parsed and never trusted
+ * (tools landscape, section 4.4). A release in another format, for example
+ * from a newer content build, is refused before its shape is checked, so the
+ * message says what is wrong.
+ */
+export function parseRelease(data: unknown): ContentRelease {
+  const format: unknown =
+    typeof data === 'object' && data !== null ? Reflect.get(data, 'format') : undefined;
+  if (format !== releaseFormat) {
+    throw new Error(
+      `The release has format ${String(format)}, but this code reads format ${String(releaseFormat)}.`,
+    );
+  }
+  const result = releaseSchema.safeParse(data);
+  if (!result.success) {
+    throw new Error(
+      `The release does not match the release schema:\n${z.prettifyError(result.error)}`,
+    );
+  }
+  return result.data;
 }
 
 /** What a package folder holds: the definition, the items in any state and the provisions. */

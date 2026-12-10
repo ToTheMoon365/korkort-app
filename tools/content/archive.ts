@@ -13,7 +13,7 @@ import path from 'node:path';
 
 import {
   buildRelease,
-  releaseFormat,
+  parseRelease,
   type ContentProblem,
   type ContentRelease,
 } from '@kortklar/content-schema';
@@ -87,18 +87,17 @@ export function latestRelease(archiveFolder: string): ContentRelease | undefined
   const latest = numbers.at(-1);
   if (latest === undefined) return undefined;
   const file = path.join(archiveFolder, String(latest), releaseFile);
-  const release: unknown = JSON.parse(readFileSync(file, 'utf8'));
-  if (!isRelease(release, latest)) {
-    throw new Error(`${file} is not release ${String(latest)} in format ${String(releaseFormat)}.`);
+  let release: ContentRelease;
+  try {
+    release = parseRelease(JSON.parse(readFileSync(file, 'utf8')));
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`${file} is not a release that this build can read. ${reason}`, {
+      cause: error,
+    });
+  }
+  if (release.number !== latest) {
+    throw new Error(`${file} is release ${String(release.number)}, not release ${String(latest)}.`);
   }
   return release;
-}
-
-function isRelease(value: unknown, number: number): value is ContentRelease {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    Reflect.get(value, 'format') === releaseFormat &&
-    Reflect.get(value, 'number') === number
-  );
 }
