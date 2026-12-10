@@ -30,6 +30,10 @@ allowBuilds:
   # npm_config_build_from_source is set; prebuilt binaries for macOS, Linux
   # and Windows arrive as optional dependencies.
   '@parcel/watcher': false
+  # The bundler that drizzle-kit uses to read the API's schema files. Its
+  # script only checks the platform binary, which arrives as an optional
+  # dependency.
+  esbuild: false
 
 # Packages may also bring agent skills, which pnpm would install as
 # instructions for AI agents in this repository. Only the repository's own
