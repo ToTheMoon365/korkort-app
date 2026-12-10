@@ -42,7 +42,7 @@ export function QuestionCard({
 }: QuestionCardProps) {
   const text = textIn(question.text, language);
   return (
-    <View style={styles.card}>
+    <View style={styles.card} testID={`question-${question.id}`}>
       <ContentText language={text.language} accessibilityRole="header" style={styles.question}>
         {text.text}
       </ContentText>
