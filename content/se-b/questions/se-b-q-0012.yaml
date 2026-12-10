@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0012
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: lane-choice-at-low-speed-limits
+text:
+  sv: 'Du kör på en väg med två körfält i din riktning, utmärkta med vägmarkering. Den högsta tillåtna hastigheten är 50 km/tim. Vilket körfält får du använda?'
+options:
+  - id: a
+    text:
+      sv: 'Bara det högra körfältet, utom när du kör om.'
+    explanation:
+      sv: 'Fel. Huvudregeln är att köra i körfältet längst till höger. Men där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Det körfält som är lämpligast med hänsyn till den fortsatta färden.'
+    explanation:
+      sv: 'Rätt. Där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden.'
+  - id: c
+    text:
+      sv: 'Bara det vänstra körfältet, eftersom det högra är till för långsamma fordon.'
+    explanation:
+      sv: 'Fel. Det högra körfältet är inte reserverat för långsamma fordon. På den här vägen får du använda det körfält som är lämpligast för den fortsatta färden.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 7 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

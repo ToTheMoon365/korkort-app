@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0001
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: right-hand-rule
+text:
+  sv: 'Du kör fram mot en korsning där det inte finns några vägmärken eller trafiksignaler. En bil närmar sig korsningen från höger. Vem ska släppa fram vem?'
+options:
+  - id: a
+    text:
+      sv: 'Bilen från höger ska släppa fram dig om du är först framme vid korsningen.'
+    explanation:
+      sv: 'Fel. Väjningsplikten beror inte på vem som är först framme. När era kurser skär varandra ska du väja för fordon som kommer från höger.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Du ska släppa fram bilen från höger.'
+    explanation:
+      sv: 'Rätt. När två fordons kurser skär varandra har föraren väjningsplikt mot fordon som närmar sig från höger, om inget annat gäller i korsningen.'
+  - id: c
+    text:
+      sv: 'Den som kör på den bredaste vägen ska släppas fram.'
+    explanation:
+      sv: 'Fel. Vägens bredd avgör inte vem som har väjningsplikt. I en sådan korsning ska du väja för fordon från höger.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 18 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

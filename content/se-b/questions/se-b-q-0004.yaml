@@ -1,0 +1,49 @@
+kind: question
+id: se-b-q-0004
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: leaving-a-filling-station
+text:
+  sv: 'Du ska köra ut på en väg från en bensinstation. Vilka fordon har du väjningsplikt mot?'
+options:
+  - id: a
+    text:
+      sv: 'Du har bara väjningsplikt mot fordon som kommer från höger.'
+    explanation:
+      sv: 'Fel. Högerregeln gäller inte när du kör ut från en bensinstation. Då väjer du för varje fordon vars kurs skär din, oavsett från vilket håll det kommer.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Du har väjningsplikt mot varje fordon på vägen vars kurs skär din.'
+    explanation:
+      sv: 'Rätt. Den som kör in på en väg från en bensinstation, en parkeringsplats, en fastighet eller liknande område har väjningsplikt mot varje fordon vars kurs skär den egna.'
+  - id: c
+    text:
+      sv: 'Fordonen på vägen ska väja för dig om du kommer från deras högra sida.'
+    explanation:
+      sv: 'Fel. Den som kör ut från en bensinstation har väjningsplikt mot fordon vars kurs skär den egna, även när de kommer från vänster.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 21 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 18 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 21 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:10:00Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:10:43Z

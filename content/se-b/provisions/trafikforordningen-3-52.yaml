@@ -1,0 +1,14 @@
+kind: provision
+id: trafikforordningen-3-52
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 52 §
+wording: |-
+  På en väg får fordon stannas eller parkeras endast på högra sidan i färdriktningen. Om det finns järnvägs- eller spårvägsspår på högra sidan, får dock fordon stannas eller parkeras på vägens vänstra sida. På vägar med enkelriktad trafik får fordon även i andra fall stannas eller parkeras på vänstra sidan.
+
+  Ett fordon ska stannas eller parkeras så långt från körbanans mitt som möjligt och i vägens längdriktning. Bestämmelsen om stannande eller parkering i vägens längdriktning gäller dock inte tvåhjuliga fordon inom en uppställningsplats som angetts med vägmarkering. Parkering ska ske utanför körbanan, om vägförhållandena medger det.
+
+  Vid stannande eller parkering på en parkeringsplats, som utom tättbebyggt område är anordnad i omedelbar anslutning till vägen, bör om möjligt en parkeringsplats till höger i färdriktningen användas.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10
