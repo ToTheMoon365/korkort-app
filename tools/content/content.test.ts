@@ -27,6 +27,12 @@ import {
   readDevelopmentRelease,
 } from './development.ts';
 import { readPackageFolder } from './folder.ts';
+import {
+  nextPreviewRelease,
+  previewPackageFolder,
+  previewPackageId,
+  previewReleaseFile,
+} from './preview.ts';
 import { drawReviewSample, reviewSampleSize } from './sample.ts';
 
 const firstBuild = '2026-12-10T08:00:00.000Z';
@@ -390,5 +396,91 @@ describe('the development release of the learner app (WP-006)', () => {
     expect(unversioned.problems.map(({ item, requirement }) => `${item} ${requirement}`)).toEqual([
       'test-q-1-01 SWR-CMS-033',
     ]);
+  });
+});
+
+describe('the preview of the car B drafts in the learner app (WP-045)', () => {
+  /** A copy of the car B folder that a test may change. */
+  function carBCopy(): string {
+    const folder = temporaryFolder();
+    cpSync(previewPackageFolder, folder, { recursive: true });
+    return folder;
+  }
+
+  it('has the content of the car B folder', () => {
+    const previous = readDevelopmentRelease(previewReleaseFile);
+    expect(previous, `${previewReleaseFile} is missing`).toBeDefined();
+    const next = nextPreviewRelease({ previous, builtAt: secondBuild });
+    expect(next.problems.map(formatProblem)).toEqual([]);
+    expect(
+      next.changed,
+      'The car B content changed. Run `pnpm content:dev-release` to update the preview in the app.',
+    ).toBe(false);
+  });
+
+  it('holds every item that is not withdrawn as an approved item of the preview package, with the cited provisions', () => {
+    const folder = carBCopy();
+    edit(folder, 'questions/se-b-q-0002.yaml', /^state: draft$/m, 'state: withdrawn');
+    const { content } = readPackageFolder(folder);
+    const shown = (content?.items ?? []).filter(({ state }) => state !== 'withdrawn');
+    expect(shown.length).toBeGreaterThan(0);
+
+    const { release, problems } = nextPreviewRelease({
+      previous: undefined,
+      builtAt: firstBuild,
+      packageFolder: folder,
+    });
+
+    expect(problems.map(formatProblem)).toEqual([]);
+    expect(release?.package.id).toBe(previewPackageId('se-b'));
+    expect(release?.questions.map(({ id }) => id)).toEqual(shown.map(({ id }) => id).sort());
+    expect(release?.questions.map(({ id }) => id)).not.toContain('se-b-q-0002');
+    const items = [...(release?.questions ?? []), ...(release?.provisions ?? [])];
+    expect(new Set(items.map((item) => item.package))).toEqual(new Set(['se-b-preview']));
+    expect(new Set(release?.questions.map(({ state }) => state))).toEqual(new Set(['approved']));
+    const cited = new Set(
+      release?.questions.flatMap(({ sources }) => sources.map(formatSourceReference)),
+    );
+    expect(new Set(release?.provisions.map(formatSourceReference))).toEqual(cited);
+  });
+
+  it('lets the drafts leave test areas empty, but keeps the other release rules', () => {
+    // The drafts cover one test area, so the content build would fail on SWR-CMS-009.
+    const { content } = readPackageFolder(previewPackageFolder);
+    const testAreas = new Set(
+      content?.items.flatMap((item) => (item.kind === 'question' ? [item.testArea] : [])),
+    );
+    expect(testAreas.size).toBeLessThan(content?.definition.testAreas.length ?? 0);
+
+    const folder = carBCopy();
+    rmSync(path.join(folder, 'provisions', 'trafikforordningen-3-18.yaml'));
+    const missing = nextPreviewRelease({
+      previous: undefined,
+      builtAt: firstBuild,
+      packageFolder: folder,
+    });
+    expect(missing.release).toBeUndefined();
+    expect(new Set(missing.problems.map(({ requirement }) => requirement))).toEqual(
+      new Set(['SWR-CMS-004']),
+    );
+  });
+
+  it('takes the next number when the content changes, and needs no new version number for a changed draft', () => {
+    const first = nextPreviewRelease({ previous: undefined, builtAt: firstBuild });
+    expect(first).toMatchObject({ problems: [], changed: true, release: { number: 1 } });
+    const same = nextPreviewRelease({ previous: first.release, builtAt: secondBuild });
+    expect(same).toEqual({ release: first.release, problems: [], changed: false });
+
+    const folder = carBCopy();
+    edit(folder, 'questions/se-b-q-0001.yaml', 'Vem ska släppa fram vem?', 'Vem ska väja?');
+    const changed = nextPreviewRelease({
+      previous: first.release,
+      builtAt: secondBuild,
+      packageFolder: folder,
+    });
+    expect(changed).toMatchObject({ problems: [], changed: true, release: { number: 2 } });
+    const question = changed.release?.questions.find(({ id }) => id === 'se-b-q-0001');
+    expect(question?.version).toBe(1);
+    expect(question?.text.sv).toContain('Vem ska väja?');
   });
 });

@@ -1,0 +1,1897 @@
+{
+  "format": 1,
+  "number": 2,
+  "builtAt": "2026-12-10T21:06:03.019Z",
+  "package": {
+    "kind": "package",
+    "id": "se-b-preview",
+    "country": "SE",
+    "licenceCategory": "B",
+    "contentLanguages": [
+      "sv",
+      "en",
+      "ar",
+      "so"
+    ],
+    "testAreas": [
+      {
+        "id": "vehicle-and-manoeuvring",
+        "name": {
+          "sv": "Fordonskännedom och manövrering",
+          "en": "Vehicle knowledge and manoeuvring",
+          "ar": "معرفة المركبة والمناورة بها",
+          "so": "Aqoonta gaariga iyo kaxaynta"
+        }
+      },
+      {
+        "id": "environment",
+        "name": {
+          "sv": "Miljö",
+          "en": "Environment",
+          "ar": "البيئة",
+          "so": "Deegaanka"
+        }
+      },
+      {
+        "id": "traffic-safety",
+        "name": {
+          "sv": "Trafiksäkerhet",
+          "en": "Traffic safety",
+          "ar": "السلامة المرورية",
+          "so": "Nabadgelyada taraafikada"
+        }
+      },
+      {
+        "id": "traffic-rules",
+        "name": {
+          "sv": "Trafikregler",
+          "en": "Traffic rules",
+          "ar": "قواعد المرور",
+          "so": "Xeerarka taraafikada"
+        }
+      },
+      {
+        "id": "personal-conditions",
+        "name": {
+          "sv": "Personliga förutsättningar",
+          "en": "Personal conditions",
+          "ar": "الظروف الشخصية",
+          "so": "Xaaladaha shakhsiga ah"
+        }
+      }
+    ],
+    "examFormat": {
+      "questions": 70,
+      "scored": 65,
+      "passMark": 52,
+      "timeLimitMinutes": 50,
+      "extendedTimeLimitsMinutes": [
+        75,
+        90
+      ],
+      "questionsPerTestArea": {
+        "vehicle-and-manoeuvring": 14,
+        "environment": 14,
+        "traffic-safety": 14,
+        "traffic-rules": 14,
+        "personal-conditions": 14
+      }
+    }
+  },
+  "questions": [
+    {
+      "kind": "question",
+      "id": "se-b-q-0001",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "right-hand-rule",
+      "text": {
+        "sv": "Du kör fram mot en korsning där det inte finns några vägmärken eller trafiksignaler. En bil närmar sig korsningen från höger. Vem ska släppa fram vem?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Bilen från höger ska släppa fram dig om du är först framme vid korsningen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Väjningsplikten beror inte på vem som är först framme. När era kurser skär varandra ska du väja för fordon som kommer från höger."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du ska släppa fram bilen från höger."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. När två fordons kurser skär varandra har föraren väjningsplikt mot fordon som närmar sig från höger, om inget annat gäller i korsningen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Den som kör på den bredaste vägen ska släppas fram."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vägens bredd avgör inte vem som har väjningsplikt. I en sådan korsning ska du väja för fordon från höger."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0002",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 5 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 5 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "showing-give-way",
+      "text": {
+        "sv": "Du har väjningsplikt mot trafiken på vägen som du ska köra in på. Hur ska du visa att du tänker väja?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Genom att i god tid sänka hastigheten eller stanna."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Den som har väjningsplikt ska tydligt visa sin avsikt att väja genom att i god tid sänka hastigheten eller stanna."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Genom att blinka med helljuset mot de andra förarna."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Ljussignaler visar inte att du väjer. Du ska visa det genom att i god tid sänka hastigheten eller stanna."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Genom att köra fram till mitten av korsningen och stanna där."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Då står du i vägen för trafiken som du ska väja för. Du ska visa att du väjer redan innan, genom att i god tid sänka hastigheten eller stanna."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0003",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 22 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 22 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:10:43Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "roundabout-entry",
+      "text": {
+        "sv": "Du ska köra in i en cirkulationsplats. En bil som redan kör i cirkulationen närmar sig från vänster. Vem har väjningsplikt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Bilen i cirkulationen, eftersom du kommer från höger."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Högerregeln gäller inte här. Den som kör in i en cirkulationsplats har väjningsplikt mot fordon som redan är i cirkulationen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Ingen av er, ni ska bara anpassa er efter varandra."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Här gäller en tydlig regel: du som kör in har väjningsplikt mot varje fordon som befinner sig i cirkulationen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du, eftersom du kör in i cirkulationsplatsen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En förare som kör in i en cirkulationsplats har väjningsplikt mot varje fordon som befinner sig i cirkulationen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0004",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 21 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:10:00Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:10:43Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "leaving-a-filling-station",
+      "text": {
+        "sv": "Du ska köra ut på en väg från en bensinstation. Vilka fordon har du väjningsplikt mot?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du har bara väjningsplikt mot fordon som kommer från höger."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Högerregeln gäller inte när du kör ut från en bensinstation. Då väjer du för varje fordon vars kurs skär din, oavsett från vilket håll det kommer."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du har väjningsplikt mot varje fordon på vägen vars kurs skär din."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Den som kör in på en väg från en bensinstation, en parkeringsplats, en fastighet eller liknande område har väjningsplikt mot varje fordon vars kurs skär den egna."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Fordonen på vägen ska väja för dig om du kommer från deras högra sida."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Den som kör ut från en bensinstation har väjningsplikt mot fordon vars kurs skär den egna, även när de kommer från vänster."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0005",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 17 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "speed-in-built-up-areas",
+      "text": {
+        "sv": "Vilken är den högsta tillåtna hastigheten inom tättbebyggt område, om inget annat anges?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "30 kilometer i timmen"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. 30 km/tim gäller där kommunen har bestämt det. Om inget annat anges är den högsta tillåtna hastigheten inom tättbebyggt område 50 km/tim."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "50 kilometer i timmen"
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Inom tättbebyggt område får fordon inte föras fortare än 50 km/tim. Kommunen kan bestämma att 30 eller 40 km/tim ska gälla i hela eller delar av området."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "70 kilometer i timmen"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. 70 km/tim är bashastigheten utanför tättbebyggt område. Om inget annat anges är gränsen inom tättbebyggt område 50 km/tim."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0006",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 17 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "base-speed",
+      "text": {
+        "sv": "Du kör utanför tättbebyggt område. Vilken är den högsta tillåtna hastigheten, om inget annat anges?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "70 kilometer i timmen"
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Utanför tättbebyggt område får fordon inte föras fortare än 70 km/tim. Det kallas bashastighet. Högre gränser gäller bara där det anges särskilt, till exempel på motorväg eller där Trafikverket har bestämt det."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "80 kilometer i timmen"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. 80 km/tim gäller bara där det anges särskilt. Om inget annat anges gäller bashastigheten 70 km/tim."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "90 kilometer i timmen"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. 90 km/tim gäller bara där det anges särskilt, till exempel där Trafikverket har bestämt det. Om inget annat anges är gränsen 70 km/tim."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0007",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 14 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 14 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "stopping-within-sight",
+      "text": {
+        "sv": "Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Så fort som hastighetsgränsen tillåter, eftersom den gäller oavsett sikt."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Hastighetsgränsen är den högsta tillåtna hastigheten. Du måste också anpassa hastigheten så att du kan stanna på den sträcka som du ser framför dig."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Något under hastighetsgränsen, så länge du har helljuset på."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det avgörande är inte helljuset utan att du kan stanna på den del av vägen som du kan överblicka."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Inte fortare än att du kan stanna på den del av vägen som du ser framför dig."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Hastigheten får aldrig vara högre än att du behåller kontrollen och kan stanna på den del av vägen som du kan överblicka, och framför varje hinder som går att förutse."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0008",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 15 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 15 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "children-near-the-road",
+      "text": {
+        "sv": "Du ser barn som leker bredvid vägen framför dig. Vad gäller för din hastighet?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du ska hålla en hastighet som är tillräckligt låg med hänsyn till omständigheterna."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. När du närmar dig barn som är på eller bredvid vägen ska du hålla en tillräckligt låg hastighet med hänsyn till omständigheterna."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du behöver bara sänka hastigheten om barnen går ut på vägen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du ska hålla en tillräckligt låg hastighet redan när du närmar dig barn som är på eller bredvid vägen, inte först när de går ut på den."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du får behålla hastigheten om du tutar för att varna barnen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Att tuta ersätter inte kravet på en tillräckligt låg hastighet när barn är på eller bredvid vägen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0009",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 2 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "following-distance",
+      "text": {
+        "sv": "Hur stort avstånd ska du hålla till fordonet framför dig?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Minst tio meter, oavsett hastighet."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om ett visst avstånd i meter. Avståndet ska anpassas så att du inte riskerar att köra på fordonet framför om det saktar in eller stannar."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Så stort att du inte riskerar att köra på det om det saktar in eller stannar."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Avståndet ska anpassas så att det inte finns risk för påkörning om fordonet framför saktar in eller stannar. Det ska också göra det lättare för andra att köra om."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Så litet som möjligt, så att ingen kan köra in framför dig."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Avståndet ska vara så stort att du inte riskerar påkörning, och det ska också göra det lättare för andra att köra om."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0010",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 30 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 30 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "obstacle-when-meeting",
+      "text": {
+        "sv": "På din sida av vägen står en parkerad lastbil, och en bil kommer emot dig. Det finns inte plats för er båda att passera samtidigt. Vem ska stanna?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Den mötande bilen, eftersom den kommer från andra hållet."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Färdriktningen avgör inte. Vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Den av er som kör långsammast."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Hastigheten avgör inte. Den förare som har hindret på sin sida ska stanna om det behövs."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du, eftersom hindret är på din sida."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Om det finns ett hinder vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0011",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 9 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 9 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "solid-line-between-lanes",
+      "text": {
+        "sv": "Två körfält för trafik i samma riktning skiljs åt av en heldragen linje. Du vill byta körfält för att komma till en avfart längre fram. Får du det?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Nej, du får inte byta körfält där en heldragen linje skiljer körfälten åt."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Om en heldragen linje skiljer körfälten åt får byte av körfält inte ske."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Ja, om du blinkar i god tid."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Att blinka gör inte körfältsbytet tillåtet. Där en heldragen linje skiljer körfälten åt får du inte byta körfält."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Ja, om det inte finns några andra fordon i närheten."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet gäller även när vägen är tom. Där en heldragen linje skiljer körfälten åt får du inte byta körfält."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0012",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 7 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "lane-choice-at-low-speed-limits",
+      "text": {
+        "sv": "Du kör på en väg med två körfält i din riktning, utmärkta med vägmarkering. Den högsta tillåtna hastigheten är 50 km/tim. Vilket körfält får du använda?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Bara det högra körfältet, utom när du kör om."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Huvudregeln är att köra i körfältet längst till höger. Men där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Det körfält som är lämpligast med hänsyn till den fortsatta färden."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Bara det vänstra körfältet, eftersom det högra är till för långsamma fordon."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det högra körfältet är inte reserverat för långsamma fordon. På den här vägen får du använda det körfält som är lämpligast för den fortsatta färden."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0013",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 26 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 26 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "left-turn-placement",
+      "text": {
+        "sv": "Du kör på en körbana med trafik i båda riktningarna och ska svänga vänster i en korsning. Var ska du placera bilen inför svängen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Så nära körbanans högra kant som möjligt."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vid högersväng ska bilen föras så nära körbanans högra kant som lämpligen kan ske. Vid vänstersväng ska den vara så nära körbanans mitt som möjligt."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Mitt i ditt körfält, så att trafik kan passera på båda sidor."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vid vänstersväng ska bilen placeras så nära körbanans mitt som möjligt."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Så nära körbanans mitt som möjligt."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Vid vänstersväng ska fordonet föras så nära körbanans mitt som möjligt. På en körbana med enkelriktad trafik ska det i stället föras så nära vänstra kanten som möjligt."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0014",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 24 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "turning-across-oncoming-traffic",
+      "text": {
+        "sv": "Du ska svänga vänster i en korsning, och det kommer mötande trafik. Vad måste du förvissa dig om innan du svänger?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Att svängen kan ske utan hinder för den mötande trafiken."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Den som ska svänga i en vägkorsning ska förvissa sig om att det kan ske utan hinder för mötande trafik och för trafikanterna på den körbana som föraren kör in på."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Att du har blinkat i minst tre sekunder."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Någon sådan tidsgräns finns inte. Det du måste förvissa dig om är att svängen kan ske utan hinder för den mötande trafiken."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Att de mötande förarna har sett dig och saktar in."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du ska inte räkna med att mötande saktar in för dig. Du ska förvissa dig om att svängen kan ske utan hinder för dem."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0015",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 31 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 32 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 31 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "overtaking-on-the-right",
+      "text": {
+        "sv": "Bilen framför dig ska svänga vänster och har tydligt förberett svängen. På vilken sida ska du köra om den?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Till vänster, som vid all omkörning."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Huvudregeln är omkörning till vänster, men när föraren framför svänger till vänster eller tydligt förbereder det ska omkörningen ske till höger."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Till höger."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Omkörning ska ske till höger när föraren av fordonet framför svänger till vänster eller tydligt förbereder en sådan sväng."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du får inte köra om ett fordon som ska svänga."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du får köra om, men till höger och bara om det kan ske utan fara."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0016",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 40 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 40 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "overtaking-at-pedestrian-crossings",
+      "text": {
+        "sv": "Du närmar dig ett obevakat övergångsställe bakom en långsam bil. Får du köra om bilen strax före eller på övergångsstället?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Ja, om det inte finns några gående i närheten."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet gäller även om du inte ser några gående. Fordon får inte köras om strax före eller på ett obevakat övergångsställe."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Ja, om hastighetsgränsen är 30 km/tim eller lägre."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Hastighetsgränsen gör inget undantag. Fordon får inte köras om strax före eller på ett obevakat övergångsställe."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Nej, du får inte köra om strax före eller på ett obevakat övergångsställe."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Fordon får inte köras om strax före eller på ett obevakat övergångsställe, en obevakad cykelpassage eller en cykelöverfart."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0017",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 38 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 32 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 38 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "being-overtaken",
+      "text": {
+        "sv": "Du märker att föraren bakom dig vill köra om dig till vänster. Vad ska du göra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Hålla så långt till höger som möjligt och inte öka hastigheten."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Den som märker att någon vill köra om till vänster ska hålla så långt till höger som möjligt och får inte öka hastigheten eller på något annat sätt försvåra omkörningen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Öka hastigheten, så att omkörningen inte behövs."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du får inte öka hastigheten när någon vill köra om dig. Det försvårar omkörningen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Blinka med helljuset för att visa att vägen framåt är fri."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det är föraren som kör om som ska bedöma om det kan ske utan fara. Du ska hålla till höger och inte försvåra omkörningen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0018",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 53 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 53 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:04:44Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "no-stopping-before-pedestrian-crossings",
+      "text": {
+        "sv": "Inom vilket avstånd före ett övergångsställe får du inte stanna eller parkera?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Fem meter"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet gäller på övergångsstället och inom tio meter före det."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Tio meter"
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Ett fordon får inte stannas eller parkeras på eller inom tio meter före ett övergångsställe, en cykelpassage eller en cykelöverfart."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Tjugo meter"
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet gäller på övergångsstället och inom tio meter före det."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0019",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 52 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 52 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "stopping-on-the-right-side",
+      "text": {
+        "sv": "Du vill parkera på en väg med trafik i båda riktningarna och utan spår för tåg eller spårvagn. På vilken sida av vägen får du parkera, om inget annat anges?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "På vilken sida som helst, om det finns plats."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Om inget annat anges får du på en väg bara stanna eller parkera på högra sidan i färdriktningen. Undantagen är enkelriktade vägar och vägar med spår på högra sidan."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Bara på vänstra sidan, så att du ser den mötande trafiken."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Huvudregeln är den motsatta: på en väg får du bara stanna eller parkera på högra sidan i färdriktningen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Bara på högra sidan i färdriktningen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Om inget annat anges får fordon på en väg stannas eller parkeras bara på högra sidan i färdriktningen. Vänstra sidan är tillåten på en enkelriktad väg eller där det finns spår på högra sidan."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0020",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 45 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 45 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-10T19:09:11Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "bus-leaving-a-stop",
+      "text": {
+        "sv": "Du kör på en gata där den högsta tillåtna hastigheten är 50 km/tim. En buss vid en busshållplats framför dig ger tecken för att köra ut. Vad ska du göra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Sakta ner och ge bussen möjlighet att lämna hållplatsen, och stanna om det behövs."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Där den högsta tillåtna hastigheten är 50 km/tim eller lägre ska du sakta ner och ge bussen möjlighet att lämna hållplatsen när bussföraren ger tecken för att starta. Om det behövs ska du stanna."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Fortsätta i samma fart, eftersom bussen ska väja för dig."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Där den högsta tillåtna hastigheten är 50 km/tim eller lägre ska du ge bussen möjlighet att lämna hållplatsen. Bussföraren ska ändå vara särskilt försiktig."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Köra förbi bussen innan den hinner köra ut."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du ska sakta ner och ge bussen möjlighet att köra ut, inte skynda förbi den."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10T21:06:03.019Z"
+    }
+  ],
+  "roadSigns": [],
+  "theorySections": [],
+  "provisions": [
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-14",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 14 §",
+      "wording": "Ett fordons hastighet skall anpassas till vad trafiksäkerheten kräver. Hänsyn skall tas till väg-, terräng-, väderleks- och siktförhållandena, fordonets skick och belastning samt trafikförhållandena i övrigt. Hastigheten får aldrig vara högre än att föraren behåller kontrollen över fordonet och kan stanna det på den del av den framförvarande vägen eller terrängen som han eller hon kan överblicka och framför varje hinder som går att förutse.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-15",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 15 §",
+      "wording": "Utöver andra fall som anges särskilt skall förare hålla en med hänsyn till omständigheterna tillräckligt låg hastighet\n\n1. inom tättbebyggt område,\n\n2. när sikten är nedsatt på grund av ljus- eller väderleksförhållandena,\n\n3. vid övergångsställen eller andra platser där gående korsar vägen,\n\n4. där korsande fordonstrafik kan förekomma,\n\n5. i skarpa kurvor,\n\n6. vid backkrön och andra ställen där sikten är skymd,\n\n7. vid risk för bländning,\n\n8. vid möte med andra fordon på smala vägar,\n\n9. vid halt väglag,\n\n10. när fordonet närmar sig en spårvagn, en buss eller en skolskjuts som stannats för passagerarnas på- eller avstigning,\n\n11. när fordonet närmar sig barn som uppehåller sig på eller bredvid vägen,\n\n12. när fordonet närmar sig kreatur på vägen,\n\n13. där vägarbete pågår,\n\n14. förbi en olycksplats, samt\n\n15. vid smutsigt väglag där det finns risk för att någon annan trafikant utsätts för smutsstänk.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-17",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 17 §",
+      "wording": "Inom tättbebyggt område får fordon inte föras med högre hastighet än 50 kilometer i timmen.\n\nOm det är motiverat av hänsyn till trafiksäkerheten, framkomligheten eller miljön får kommunen meddela föreskrifter om att den högsta tillåtna hastigheten inom ett tättbebyggt område eller del av ett sådant område ska vara 30 eller 40 kilometer i timmen.\n\nUtom tättbebyggt område får fordon inte föras med högre hastighet än 70 kilometer i timmen (bashastighet).\n\nTrafikverket får meddela föreskrifter om att den högsta tillåtna hastigheten på en väg ska vara 80, 90, 100 eller 110 kilometer i timmen.\n\nBestämmelser om hastighet på motorväg finns i 9 kap. 1 §.\n\nI terräng gäller bestämmelserna i första, andra och tredje styckena endast vid färd med motordrivet fordon.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-18",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 18 §",
+      "wording": "När två fordons kurser skär varandra har förare väjningsplikt mot det fordon som närmar sig från höger utom i de fall som avses i 21-23 §§.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-2",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 2 §",
+      "wording": "Avståndet till ett framförvarande fordon skall anpassas så att det inte finns risk för påkörning om det saktar in eller stannar. Avståndet skall också anpassas så att andra trafikanters omkörning underlättas.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-21",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 21 §",
+      "wording": "En förare som från en väg kör in på en annan väg som är huvudled, motorväg eller motortrafikled och där accelerationsfält saknas, har väjningsplikt mot fordon på den väg föraren kör in på. Väjningsplikten gäller dock inte där föraren kommer in på huvudleden, motorvägen eller motortrafikleden utan att byta körfält.\n\nEn förare har också väjningsplikt mot varje fordon vars kurs skär den egna kursen när föraren kommer in på en väg\n\n1. från en parkeringsplats, en fastighet, en bensinstation eller från något annat liknande område i anslutning till vägen,\n\n2. från en stig, en ägoväg eller någon annan liknande utfartsväg,\n\n3. från en cykelbana, en gågata, ett gångfartsområde, en cykelgata eller från terräng, eller\n\n4. efter att ha korsat en gång- eller cykelbana.\n\nEn förare har dessutom väjningsplikt mot fordon på en körbana när föraren kommer in på den från en vägren eller från en sådan cykelbana som är en del av vägen.\n\nVäjningsplikten enligt första och andra styckena gäller inte cyklande och förare av moped klass II som ska korsa en körbana eller cykelbana på en cykelöverfart.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-22",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 22 §",
+      "wording": "En förare som kör in i en cirkulationsplats har väjningsplikt mot varje fordon som befinner sig i cirkulationen.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-24",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 24 §",
+      "wording": "En förare som skall svänga i en vägkorsning eller skall lämna eller korsa den körbana han eller hon färdas på skall förvissa sig om att det kan ske utan hinder för mötande trafik eller för trafikanterna på den körbana som föraren avser att köra in på.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-26",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 26 §",
+      "wording": "En förare får svänga i en vägkorsning endast om det kan ske utan fara eller onödigt hinder för andra som färdas i samma riktning. Särskild uppmärksamhet skall riktas på den bakomvarande trafiken.\n\nVid högersväng skall ett fordon föras så nära körbanans högra kant som lämpligen kan ske eller, om fordonet förs på vägrenen, så nära vägens högra kant som möjligt.\n\nVid vänstersväng skall ett fordon föras så nära körbanans mitt som möjligt eller, på körbana med enkelriktad trafik, så nära körbanans vänstra kant som möjligt.\n\nEn sväng skall göras så att fordonet, när det lämnar vägkorsningen, befinner sig till höger på den körbana det förs in på.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-30",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 30 §",
+      "wording": "Ett fordon skall vid möte med andra fordon hållas till höger. Förarna skall lämna ett betryggande avstånd i sidled mellan fordonen.\n\nOm det finns något hinder för möte skall den förare stanna som har hindret på sin sida, om det är nödvändigt för att den mötande skall kunna passera.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-31",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 31 §",
+      "wording": "Omkörning skall ske till vänster utom i de fall som avses i 7 § fjärde stycket. Omkörning skall dock ske till höger när föraren av det framförvarande fordonet svänger till vänster eller tydligt förbereder en sådan sväng.\n\nCyklande och mopedförare får köra om andra fordon än cykel och moped till höger.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-32",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 32 §",
+      "wording": "En förare får köra om endast om det kan ske utan fara.\n\nOmkörning får inte ske om föraren av bakomvarande fordon har påbörjat en omkörning.\n\nOmkörning får inte ske till vänster om föraren av framförvarande fordon givit tecken som visar att han eller hon har för avsikt att köra om ett annat fordon eller av andra skäl föra sitt fordon åt vänster.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-38",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 38 §",
+      "wording": "När en förare som färdas på väg uppmärksammar att någon avser att köra om till vänster, skall föraren med iakttagande av bestämmelserna i 7 § hålla så långt till höger som möjligt. Föraren får inte öka hastigheten eller på något annat sätt försvåra omkörningen.\n\nOm ett fordon förs sakta eller upptar stort utrymme och körbanan är smal, krokig eller har en icke obetydlig mötande trafik, skall föraren för att underlätta omkörning minska farten och om det behövs föra fordonet åt sidan så snart detta är möjligt.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-40",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 40 §",
+      "wording": "Fordon eller spårvagnar får inte köras om strax före eller på ett obevakat övergångsställe, en obevakad cykelpassage eller en cykelöverfart.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-45",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 45 §",
+      "wording": "Där den högsta tillåtna hastigheten är 50 kilometer i timmen eller lägre, skall en förare som närmar sig en buss, vars förare ger tecken för att starta från en busshållplats, sakta ner och ge bussen möjlighet att lämna hållplatsen. Om det behövs skall föraren stanna.\n\nBussföraren skall vara särskilt försiktig så att inte fara eller onödig olägenhet uppstår.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-5",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 5 §",
+      "wording": "Förare som har väjningsplikt skall tydligt visa sin avsikt att väja genom att i god tid sänka hastigheten eller stanna.\n\nFöraren får köra vidare endast om det med beaktande av andra trafikanters placering, avståndet till dem och deras hastighet inte uppkommer fara eller hinder.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-52",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 52 §",
+      "wording": "På en väg får fordon stannas eller parkeras endast på högra sidan i färdriktningen. Om det finns järnvägs- eller spårvägsspår på högra sidan, får dock fordon stannas eller parkeras på vägens vänstra sida. På vägar med enkelriktad trafik får fordon även i andra fall stannas eller parkeras på vänstra sidan.\n\nEtt fordon ska stannas eller parkeras så långt från körbanans mitt som möjligt och i vägens längdriktning. Bestämmelsen om stannande eller parkering i vägens längdriktning gäller dock inte tvåhjuliga fordon inom en uppställningsplats som angetts med vägmarkering. Parkering ska ske utanför körbanan, om vägförhållandena medger det.\n\nVid stannande eller parkering på en parkeringsplats, som utom tättbebyggt område är anordnad i omedelbar anslutning till vägen, bör om möjligt en parkeringsplats till höger i färdriktningen användas.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-53",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 53 §",
+      "wording": "Ett fordon får inte stannas eller parkeras\n\n1. på eller inom ett avstånd av tio meter före ett övergångsställe, en cykelpassage eller en cykelöverfart,\n\n2. i en vägkorsning eller inom ett avstånd av tio meter från en korsande körbanas närmaste ytterkant,\n\n3. på eller inom ett avstånd av tio meter före en korsande cykelbana eller gångbana,\n\n4. i en vägport eller tunnel,\n\n5. på eller i närheten av ett backkrön eller i eller i närheten av en kurva där sikten är skymd,\n\n6. längs en heldragen linje som anger gräns mellan körfält, om avståndet mellan fordonet och linjen är mindre än tre meter, såvida inte en streckad linje löper mellan fordonet och den heldragna linjen,\n\n7. i ett cykelfält,\n\n8. i ett spärrområde,\n\n9. i en cirkulationsplats, eller\n\n10. i ett körfält eller en körbana för fordon i linjetrafik m.fl.\n\nFörbudet i första stycket 2 gäller inte fordon i linjetrafik och skolskjuts som stannats för passagerares på- eller avstigning vid sådan busshållplats som enligt lokala trafikföreskrifter ska vara busshållplats och som utmärkts med vägmärke för busshållplats.\n\nYtterligare bestämmelser om stannande i ett körfält eller en körbana för fordon i linjetrafik m.fl. finns i 8 kap. 2 § andra stycket.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-7",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 7 §",
+      "wording": "Vid färd på väg skall fordon föras i det körfält som är längst till höger i färdriktningen och som är avsett för fordonet.\n\nCykel, moped och fordon som är konstruerat för en hastighet av högst 40 kilometer i timmen eller som inte får föras med högre hastighet än 40 kilometer i timmen skall föras så nära som möjligt den högra kanten av vägrenen eller av den bana som används.\n\nOm körbanan är indelad i körfält som anvisats för olika vägvisningsmål genom körfältsvägvisare, får fordon föras i det körfält som är lämpligast med hänsyn till den fortsatta färden.\n\nPå en väg där den högsta tillåtna hastigheten är 70 kilometer i timmen eller lägre och körbanan har minst två körfält för trafik i samma riktning som anges med vägmarkering, får förare använda det körfält som är lämpligast med hänsyn till den fortsatta färden.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-9",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 9 §",
+      "wording": "Om flera körfält för färd i samma riktning är skilda åt genom en vägmarkering, skall hela fordonet föras inom ett av de avskilda fälten. Om en heldragen linje skiljer körfälten åt får byte av körfält inte ske.\n\nOm en körbana har två eller flera körfält för färd i samma riktning och det är tät köbildning i alla körfälten, får endast den förare som färdas i körfältet längst till höger byta körfält. Annan förare får dock byta körfält om föraren skall stanna eller parkera, eller om det behövs för att fordonet skall vara placerat i ett lämpligt körfält när det närmar sig en korsning.\n\nI fall som avses i 7 § fjärde stycket får förare inte byta körfält annat än för att stanna eller parkera fordonet, göra omkörning eller placera fordonet i ett lämpligt körfält före sväng i korsning.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    }
+  ],
+  "published": {
+    "question/se-b-q-0001": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "03dc02bac3b15a"
+      }
+    },
+    "question/se-b-q-0002": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "1ff1e6657861d4"
+      }
+    },
+    "question/se-b-q-0003": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "122fa1c38bed47"
+      }
+    },
+    "question/se-b-q-0004": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "0fb60022768a4a"
+      }
+    },
+    "question/se-b-q-0005": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "0d3e694e93b579"
+      }
+    },
+    "question/se-b-q-0006": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "108ce93b6a0339"
+      }
+    },
+    "question/se-b-q-0007": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "0b87cfe13a1d6f"
+      }
+    },
+    "question/se-b-q-0008": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "0afdeb799ea76b"
+      }
+    },
+    "question/se-b-q-0009": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "086b744e5ec1a6"
+      }
+    },
+    "question/se-b-q-0010": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "1159b920a873b7"
+      }
+    },
+    "question/se-b-q-0011": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "179a363cdcfb72"
+      }
+    },
+    "question/se-b-q-0012": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "129b6a3e7d6ee5"
+      }
+    },
+    "question/se-b-q-0013": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "19069f5be57f38"
+      }
+    },
+    "question/se-b-q-0014": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "03b0333a218fde"
+      }
+    },
+    "question/se-b-q-0015": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "18393dae0709e9"
+      }
+    },
+    "question/se-b-q-0016": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "01a6612d5fcb48"
+      }
+    },
+    "question/se-b-q-0017": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "1d07d6727fae3b"
+      }
+    },
+    "question/se-b-q-0018": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "17dfcbb6420600"
+      }
+    },
+    "question/se-b-q-0019": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "19353f579b0f74"
+      }
+    },
+    "question/se-b-q-0020": {
+      "1": {
+        "at": "2026-12-10T21:06:03.019Z",
+        "fingerprint": "18fc5819c42276"
+      }
+    }
+  }
+}
