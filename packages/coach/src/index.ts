@@ -9,6 +9,7 @@ export {
   type CoachEvent,
   type CoachQuestion,
 } from './protocol.ts';
+export { removeContactDetails, removedDetail } from './privacy.ts';
 export {
   checkCoachQuestion,
   maxQuestionLength,
