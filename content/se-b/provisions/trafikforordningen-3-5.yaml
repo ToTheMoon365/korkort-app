@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-5
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 5 §
+wording: |-
+  Förare som har väjningsplikt skall tydligt visa sin avsikt att väja genom att i god tid sänka hastigheten eller stanna.
+
+  Föraren får köra vidare endast om det med beaktande av andra trafikanters placering, avståndet till dem och deras hastighet inte uppkommer fara eller hinder.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10
