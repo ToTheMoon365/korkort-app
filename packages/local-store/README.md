@@ -2,7 +2,7 @@
 
 The learner's local store on the device (WP-006). It holds the installed content release of each package, with its questions, road signs and theory sections, and the learner's answers as events. Study runs on this store alone, so it is fast and works without a connection (ADR-001, principle 1).
 
-The code in `src` runs on Hermes in the learner app, so it uses only the built-ins of ES2023. It reaches SQLite only through the `Database` interface, which is the synchronous part of expo-sqlite's `SQLiteDatabase`, so the app passes its database as it is. The tests in `test` give the store the SQLite built into Node.js through the same methods, so the same SQL runs in the tests and on the device.
+The code in `src` runs on Hermes in the learner app. Hermes lacks some built-ins of ES2023, such as `Array.prototype.toSorted`, so the code uses only the built-ins of ES2022, which its `tsconfig.json` enforces. It reaches SQLite only through the `Database` interface, which is the synchronous part of expo-sqlite's `SQLiteDatabase`, so the app passes its database as it is. The tests in `test` give the store the SQLite built into Node.js through the same methods, so the same SQL runs in the tests and on the device.
 
 ## Opening the store
 

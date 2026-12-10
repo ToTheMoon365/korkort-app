@@ -2,7 +2,7 @@
 
 The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, the mastery estimate, adaptive practice and road sign practice. The learner app and the tests run the same code.
 
-The code in `src` runs on Hermes in the learner app, so it uses only the built-ins of ES2023 and no Node.js or browser APIs. Its `tsconfig.json` enforces this. The tests in `test` run on Node.js and read [the test package](../test-package/) from disk, so they have their own `tsconfig.json` with the Node.js types.
+The code in `src` runs on Hermes in the learner app. Hermes lacks some built-ins of ES2023, such as `Array.prototype.toSorted`, so the code uses only the built-ins of ES2022 and no Node.js or browser APIs. Its `tsconfig.json` enforces this. The tests in `test` run on Node.js and read [the test package](../test-package/) from disk, so they have their own `tsconfig.json` with the Node.js types.
 
 ## Exam simulations
 

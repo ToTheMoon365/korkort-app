@@ -1,10 +1,11 @@
-// The store runs on Hermes in the learner app, so it uses only the built-ins
-// of ES2023 and no Node.js or browser APIs. It reaches SQLite only through
-// the Database interface.
+// The store runs on Hermes in the learner app. Hermes lacks some built-ins of
+// ES2023, such as Array.prototype.toSorted, so the store uses only the
+// built-ins of ES2022 and no Node.js or browser APIs. It reaches SQLite only
+// through the Database interface.
 {
   "extends": "../../tsconfig.node.json",
   "compilerOptions": {
-    "lib": ["es2023"]
+    "lib": ["es2022"]
   },
   "include": ["src"]
 }
