@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -115,7 +115,7 @@ id: TC-API-008
 title: Sign-in code rules
 verifies: SWR-API-009, SYS-157, SYS-078, SYS-165, SWR-API-010, SWR-API-011
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-009 Invitations in the pilot
@@ -127,7 +127,7 @@ id: TC-API-009
 title: Invitations in the pilot
 verifies: SWR-API-012, SYS-156, SWR-API-013, SYS-159, SYS-123
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-010 Device session expiry
@@ -139,7 +139,7 @@ id: TC-API-010
 title: Device session expiry
 verifies: SWR-API-014, SYS-150
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-011 Pilot account move
@@ -693,3 +693,4 @@ status: approved
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-10 | TC-API-008 to TC-API-010 passed: the automated tests in `services/api/test/` call the API's sign-in routes on PostgreSQL in PGlite with a moved clock. They refuse a code after 10 minutes and after 5 wrong attempts, send no sixth code within the hour, create accounts only with a valid invitation and its car B entitlement, and end a session that rests for 91 days (WP-010). |
