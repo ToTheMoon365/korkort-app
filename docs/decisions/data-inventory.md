@@ -3,11 +3,11 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.1
+version: 0.2
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, A-001, ADR-003 to ADR-009
+sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
 ---
 
 # Data Inventory
@@ -155,7 +155,7 @@ Each item gets a full row in section 4 when its work package starts. Retention i
 |---|---|---|---|---|---|---|
 | SVC-001 | Scaleway: Serverless Containers, Managed Database for PostgreSQL, Transactional Email and Cockpit. Object Storage is added at the launch. | Everything that the API stores or logs (section 4), and the emails. | Scaleway's data processing agreement, which is part of its contract with every customer (ADR-003). | Paris, France (`fr-par`). Transactional Email keeps all its data in France. | None needed. Scaleway is a French company and processes the data in the EU. | Used from the pilot. The database is paid (D-104), and the rest is on free plans. |
 | SVC-002 | Amazon Web Services: Amazon Bedrock with the EU inference profile. | The coach text in PD-011. | AWS's GDPR data processing addendum, which is part of the AWS Service Terms for every customer. It includes the EU standard contractual clauses for any transfer outside the EEA. | Paris, Frankfurt, Stockholm, Milan, Spain and Ireland (ADR-005). | None needed for the processing, which stays in the EU. The standard contractual clauses cover any access from outside the EEA. | Used from the coach's go-live, paid within the cap (D-105). |
-| SVC-003 | Expo: EAS Update, and Expo Go on iPhone. Expo's privacy policy also describes its own use of the update requests, to count installations. | PD-023. | None published. Expo relies on its certification under the EU-U.S. Data Privacy Framework. | United States. | The EU-U.S. Data Privacy Framework. | Not used. It would break SYS-138 and SYS-139 (G-1). |
+| SVC-003 | Expo: EAS Update, and Expo Go on iPhone. Expo's privacy policy also describes its own use of the update requests, to count installations. | PD-023. | None published. Expo relies on its certification under the EU-U.S. Data Privacy Framework. | United States. | The EU-U.S. Data Privacy Framework. | Not used. It would break SYS-138 and SYS-139 (G-1). Our own update server replaces EAS Update (ADR-010), and no tester uses Expo Go, because the pilot runs only on Android (D-110). |
 
 ### 6.2 Independent controllers
 
@@ -177,7 +177,7 @@ These services decide themselves how they use the data they receive. They sign n
 
 | ID | Gap | Handling | Owner | Status |
 |---|---|---|---|---|
-| G-1 | EAS Update and Expo Go would send each tester's IP address and a random installation ID to Expo in the United States (SVC-003). No data processing agreement keeps that processing in the EU/EEA, so it would break SYS-138 and SYS-139. Updates are off in the app today, so nothing is sent yet. | Before WP-012 sets up updates, an ADR decides how the pilot app gets its updates and the APK from the EU, and changes SWR-APP-136. One option is an update server of our own on Scaleway that speaks the Expo Updates protocol. Expo Go always loads the app through Expo, so the PO decides whether iPhone stays in the pilot (D-103). | Claude; the PO for iPhone | Open |
+| G-1 | EAS Update and Expo Go would send each tester's IP address and a random installation ID to Expo in the United States (SVC-003). No data processing agreement keeps that processing in the EU/EEA, so it would break SYS-138 and SYS-139. Updates are off in the app today, so nothing is sent yet. | ADR-010 moves the updates and the APK to our own server on Scaleway, and SWR-APP-136 names that server. WP-012 builds it. The PO decided that iPhone waits for the launch, so no tester uses Expo Go (D-110). | Claude; the PO for iPhone | Closed |
 | G-2 | Better Auth accepts a name and a picture address at the first sign-in. A changed client could therefore store data that this register does not list. | WP-010 part 2 makes the API store an empty name and no picture, with a test. | Claude | Open |
 | G-3 | Expired sign-in codes, old code requests, ended sessions and unused invitations stay in the database until something deletes them. | WP-010 part 2 adds a daily job that deletes them as section 4.1 says. | Claude | Open |
 | G-4 | Request loggers, such as pino-http, log the remote IP address by default. | WP-010 part 2 sets up the API's logger to leave out the IP address, with a test. | Claude | Open |
@@ -194,3 +194,4 @@ None yet.
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | First version (WP-017). It covers the pilot's personal data, the data planned for the launch, the external services and the gaps. |
+| 0.2 | 2026-12-10 | G-1 is closed: our own update server replaces EAS Update (ADR-010), and the pilot runs only on Android (D-110). |

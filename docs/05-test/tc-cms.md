@@ -4,7 +4,7 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -318,6 +318,18 @@ level: review
 status: approved
 ```
 
+### TC-CMS-029 Pilot question bank
+
+Count the questions per test area in the car B content release that the pilot starts with. Expected: at least 300 questions in all, and at least 60 in each of the five test areas.
+
+```test
+id: TC-CMS-029
+title: Pilot question bank
+verifies: SWR-CMS-052, SYS-170
+level: review
+status: approved
+```
+
 ### TC-CMS-024 Free tier selection
 
 Mark 50 questions and one fixed exam simulation of the test package as free. Expected: the release lists exactly these as the free tier.
@@ -376,3 +388,4 @@ status: approved
 | 1.1 | 2026-12-08 | TC-CMS-001, -002, -003, -008, -009, -010, -016, -017, -021 and -022 passed in WP-002. They are Vitest tests in packages/content-schema and packages/test-package that carry their IDs. |
 | 1.2 | 2026-12-09 | TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 passed: the automated tests in `tools/content/content.test.ts` build releases of the test package into a temporary archive, reject broken formats, too few knowledge points, missing provisions and changes without a new version number, and draw review samples of 10, 150 and 1,000 items (WP-003). |
 | 1.3 | 2026-12-10 | WP-014: TC-CMS-028 for the road sign model and the sign categories. TC-CMS-008 also removes the Somali meaning of a road sign, and returns to approved until it passes again. |
+| 1.4 | 2026-12-10 | Change request for D-109: TC-CMS-029 counts the questions of the car B release that the pilot starts with (SWR-CMS-052, SYS-170). |
