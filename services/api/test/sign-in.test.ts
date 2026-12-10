@@ -37,6 +37,8 @@ describe('sign-in codes (SWR-API-009, SWR-API-010, SWR-API-011)', () => {
     const code = lastCode(api, email);
     expect(code).toMatch(/^\d{6}$/);
     expect(api.mailbox.at(-1)?.text).toContain('10 minuter');
+    // The email service keeps subjects, so the code must not be in one.
+    expect(api.mailbox.at(-1)?.subject).not.toMatch(/\d/);
 
     expect((await signIn(api, email, code)).status).toBe(200);
     expect((await signIn(api, email, code)).status).toBe(400);

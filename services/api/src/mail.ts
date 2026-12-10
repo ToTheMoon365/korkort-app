@@ -13,11 +13,16 @@ export interface Mailer {
   send(email: Email): Promise<void>;
 }
 
-/** The email with a sign-in code (SWR-API-009), in Swedish and then in English. */
+/**
+ * The email with a sign-in code (SWR-API-009), in Swedish and then in English.
+ * The code is only in the text. Scaleway keeps the subject of every email in
+ * its sending records (data inventory, PD-021), and no log may hold a code
+ * (SWR-API-091).
+ */
 export function signInCodeEmail(to: string, code: string, validMinutes: number): Email {
   return {
     to,
-    subject: `Din inloggningskod: ${code}`,
+    subject: 'Din inloggningskod till Kortklar',
     text: [
       `Din inloggningskod till Kortklar är ${code}.`,
       `Den gäller i ${String(validMinutes)} minuter och kan användas en gång.`,
