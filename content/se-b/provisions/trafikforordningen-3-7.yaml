@@ -1,0 +1,16 @@
+kind: provision
+id: trafikforordningen-3-7
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 7 §
+wording: |-
+  Vid färd på väg skall fordon föras i det körfält som är längst till höger i färdriktningen och som är avsett för fordonet.
+
+  Cykel, moped och fordon som är konstruerat för en hastighet av högst 40 kilometer i timmen eller som inte får föras med högre hastighet än 40 kilometer i timmen skall föras så nära som möjligt den högra kanten av vägrenen eller av den bana som används.
+
+  Om körbanan är indelad i körfält som anvisats för olika vägvisningsmål genom körfältsvägvisare, får fordon föras i det körfält som är lämpligast med hänsyn till den fortsatta färden.
+
+  På en väg där den högsta tillåtna hastigheten är 70 kilometer i timmen eller lägre och körbanan har minst två körfält för trafik i samma riktning som anges med vägmarkering, får förare använda det körfält som är lämpligast med hänsyn till den fortsatta färden.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10

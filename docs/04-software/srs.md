@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.2
-date: 2026-12-08
+version: 1.3
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, ADR-001 to ADR-009, D-107
@@ -29,7 +29,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 | [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-142 | 142 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-098 | 98 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-048 | 48 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-051 | 51 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-025 | 25 |
 | [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-020 | 20 |
 
@@ -130,7 +130,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-359 software requirements: 223 for the pilot, 115 for the public launch and 21 for later. 283 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-169 has at least one software requirement.
+362 software requirements: 226 for the pilot, 115 for the public launch and 21 for later. 286 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-169 has at least one software requirement.
 
 ## Change log
 
@@ -139,3 +139,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.0 | 2026-12-07 | First version with the software requirements for SYS-001 to SYS-069, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Software requirements for SYS-070 to SYS-168 and the new file swr-web.md. New terms and allocation changes. Approved by the PO's merge. |
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-APP-142, SWR-WEB-020 and SWR-ADM-025 for SYS-169, which came after ADR-001. |
+| 1.3 | 2026-12-10 | WP-014: SWR-CMS-049 to SWR-CMS-051 for the road sign model and the sign categories. |

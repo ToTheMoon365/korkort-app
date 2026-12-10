@@ -3,8 +3,8 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.4
-date: 2026-12-09
+version: 1.5
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
@@ -25,11 +25,11 @@ Each file holds the test cases of one subsystem and has its own change log.
 | [tc-app.md](tc-app.md) | Learner app | 108 |
 | [tc-api.md](tc-api.md) | Backend | 54 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
-| [tc-cms.md](tc-cms.md) | Content system | 27 |
+| [tc-cms.md](tc-cms.md) | Content system | 28 |
 | [tc-adm.md](tc-adm.md) | Admin | 6 |
 | [tc-web.md](tc-web.md) | Web pages | 7 |
 
-The 219 test cases verify all 359 software requirements and all 169 system requirements. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 220 test cases verify all 362 software requirements and all 169 system requirements. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -117,3 +117,4 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.2 | 2026-12-08 | Change request for D-107: TC-APP-108, TC-WEB-007 and TC-ADM-006 for the open-source notices. |
 | 1.3 | 2026-12-08 | The test package is in packages/test-package (WP-002). |
 | 1.4 | 2026-12-09 | The test package carries the wording of the 57 provisions that its items cite, so it builds a complete release (WP-003). |
+| 1.5 | 2026-12-10 | 220 test cases with TC-CMS-028 for the road sign model (WP-014). |

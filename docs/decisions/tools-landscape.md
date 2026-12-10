@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.8
-date: 2026-12-09
+version: 1.9
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
@@ -167,11 +167,13 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | Node.js 26 | Adopt | Runtime | – |
-| Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. |
+| Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. Version 4.13: Hono 5.0 came out on 8 December 2026 and is checked when Dependabot proposes it. |
 | PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
 | Drizzle ORM | Adopt | Data access and migrations | The app's local store uses plain SQL instead (section 4.4). |
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
-| Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Exit: it passes a security review against ASVS level 2 (SYS-151). |
+| node-postgres (pg) | Adopt | PostgreSQL driver of the service | The driver that Drizzle uses on Node.js. Plain JavaScript, without the optional native binding. |
+| drizzle-kit | Adopt | Migrations of the API | Writes a SQL migration in `services/api/drizzle/` from each change to the schema. A development tool. Its esbuild runs without the install script, which only checks the binary. |
+| Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Version 1.7 with its email code and bearer token plugins. Codes are stored hashed, and sessions keep no IP address or user agent. Exit: it passes a security review against ASVS level 2 (SYS-151). |
 | pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
 | Scaleway Serverless Containers | Adopt | API and web pages | Scales to zero in the pilot, within the free allowance. At least two instances from the launch. |
 | Scaleway Managed Database for PostgreSQL | Adopt | Database | From the pilot (D-104), with a standby node from the launch. |
@@ -232,6 +234,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | Jest 30 with jest-expo | Adopt | Component tests in the app | The test setup that Expo supports. jest-expo builds on @react-native/jest-preset, and tests import `describe`, `it` and `expect` from @jest/globals. |
 | React Native Testing Library 14 | Adopt | Component tests by role and label | Finding elements by accessibility role also tests what screen readers announce. `render` is async, and it renders through test-renderer, which replaces the react-test-renderer that React 19 deprecated. |
 | Mock Service Worker | Adopt | Network mocks | The same request handlers in app and web tests. |
+| PGlite | Adopt | Tests of the API on PostgreSQL | PostgreSQL built for WebAssembly, in memory in the test process. The tests run the real migrations and queries, without Docker or a database service in CI. |
 | Maestro | Adopt | End-to-end tests of the Android app | Flows in YAML, on the emulator in CI and on the reference device. System test cases are automated here where possible. |
 | Playwright | Adopt | End-to-end tests of the web pages and the admin | – |
 | Screen reader review | Adopt | TalkBack, and VoiceOver from the launch | Changed screens are checked by ear before each delivery, because tests cannot judge what is spoken. |
@@ -336,3 +339,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.6 | 2026-12-08 | WP-002 adds Zod 4.6 and yaml 2.9 to the pnpm catalog. The YAML reader is a separate entry of the content schema. |
 | 1.7 | 2026-12-09 | WP-009 adds i18next 27, react-i18next 18, expo-localization, the SQLite key-value store, react-native-svg and Lucide to the learner app. Hermes provides `Intl.PluralRules`, so no polyfill is needed. The layout direction now changes without a restart, because Expo Go resets React Native's own right-to-left setting. pnpm denies the agent skills that packages ship. |
 | 1.8 | 2026-12-09 | WP-006 moves Drizzle ORM in the app to Hold: the local store uses plain SQL behind the synchronous interface of expo-sqlite, so Node.js's built-in SQLite runs the same SQL in the tests. The content schema adds `parseRelease`, through which the store and the release command read every release. |
+| 1.9 | 2026-12-10 | WP-010 adds Hono 4.13, Better Auth 1.7, Drizzle ORM 0.45 with node-postgres, and drizzle-kit to the API, and PGlite to its tests. esbuild, which drizzle-kit brings, runs without its install script. |

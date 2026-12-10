@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
-date: 2026-12-09
+version: 1.4
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 48 software requirements: 32 for the pilot, 14 for the launch and 2 for later.
+This file has 51 software requirements: 35 for the pilot, 14 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -222,17 +222,68 @@ verification: test
 rationale: Video is deferred (D-011), but the content model shall not block it.
 ```
 
+### SWR-CMS-049 Road sign model
+
+The content schema shall define a road sign with its package, code, sign category, image, name, meaning, source references, language versions, version and state.
+
+```req
+id: SWR-CMS-049
+title: Road sign model
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-041
+sources: D-011
+verification: test
+rationale: The road sign library shows each sign with its image, name and meaning, grouped by category (SWR-APP-043), and road sign practice asks for the name or the sign (SWR-APP-044, SWR-APP-045).
+```
+
+### SWR-CMS-050 Road sign categories
+
+The content schema shall define the road sign categories of a package in the order in which the app shows them, each with an ID and a name in every content language of the package.
+
+```req
+id: SWR-CMS-050
+title: Road sign categories
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-041
+sources: D-010
+verification: test
+rationale: Countries group their road signs differently, so each package defines its categories as data, as it does its test areas (D-010).
+```
+
+### SWR-CMS-051 Known sign category
+
+The content checks shall reject a content release with a road sign whose sign category is not one of the road sign categories of its package.
+
+```req
+id: SWR-CMS-051
+title: Known sign category
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-041
+sources: D-010
+verification: test
+rationale: A sign in an unknown category would be missing from the library.
+```
+
 ## 4. Languages and translations
 
 ### SWR-CMS-013 All content languages
 
-The content checks shall reject a content release in which a published question, answer option, explanation, road sign name or theory section lacks a text in Swedish, English, Arabic or Somali.
+The content checks shall reject a content release in which a published question, answer option, explanation, road sign name, road sign meaning or theory section lacks a text in Swedish, English, Arabic or Somali.
 
 ```req
 id: SWR-CMS-013
 title: All content languages
 type: functional
-status: verified
+status: approved
 priority: must
 phase: pilot
 parents: SYS-054, SYS-109
@@ -846,3 +897,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.1 | 2026-12-07 | Added SWR-CMS-023 to SWR-CMS-048 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | SWR-CMS-001, -002, -003, -013, -014, -015, -023, -024, -025, -026, -029, -032 and -036 are verified: WP-002 added the content schema and the checks on single items, and their test cases pass. |
 | 1.3 | 2026-12-09 | SWR-CMS-004, SWR-CMS-005, SWR-CMS-009, SWR-CMS-027, SWR-CMS-028, SWR-CMS-031 and SWR-CMS-033 are verified: WP-003 added the provision files, the release build, the release archive and the review sample, and TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 pass. |
+| 1.4 | 2026-12-10 | WP-014: SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 add the road sign category and meaning that the road sign library needs (SWR-APP-043). SWR-CMS-013 adds the road sign meaning to the texts that need every content language, and returns to approved until TC-CMS-008 passes again. Approved by the PO's merge. |

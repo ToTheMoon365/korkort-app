@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0010
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: obstacle-when-meeting
+text:
+  sv: 'På din sida av vägen står en parkerad lastbil, och en bil kommer emot dig. Det finns inte plats för er båda att passera samtidigt. Vem ska stanna?'
+options:
+  - id: a
+    text:
+      sv: 'Den mötande bilen, eftersom den kommer från andra hållet.'
+    explanation:
+      sv: 'Fel. Färdriktningen avgör inte. Vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera.'
+  - id: b
+    text:
+      sv: 'Den av er som kör långsammast.'
+    explanation:
+      sv: 'Fel. Hastigheten avgör inte. Den förare som har hindret på sin sida ska stanna om det behövs.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Du, eftersom hindret är på din sida.'
+    explanation:
+      sv: 'Rätt. Om det finns ett hinder vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 30 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 30 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:04:44Z

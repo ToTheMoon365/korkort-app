@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0019
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: stopping-on-the-right-side
+text:
+  sv: 'Du vill parkera på en väg med trafik i båda riktningarna och utan spår för tåg eller spårvagn. På vilken sida av vägen får du parkera, om inget annat anges?'
+options:
+  - id: a
+    text:
+      sv: 'På vilken sida som helst, om det finns plats.'
+    explanation:
+      sv: 'Fel. Om inget annat anges får du på en väg bara stanna eller parkera på högra sidan i färdriktningen. Undantagen är enkelriktade vägar och vägar med spår på högra sidan.'
+  - id: b
+    text:
+      sv: 'Bara på vänstra sidan, så att du ser den mötande trafiken.'
+    explanation:
+      sv: 'Fel. Huvudregeln är den motsatta: på en väg får du bara stanna eller parkera på högra sidan i färdriktningen.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bara på högra sidan i färdriktningen.'
+    explanation:
+      sv: 'Rätt. Om inget annat anges får fordon på en väg stannas eller parkeras bara på högra sidan i färdriktningen. Vänstra sidan är tillåten på en enkelriktad väg eller där det finns spår på högra sidan.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 52 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

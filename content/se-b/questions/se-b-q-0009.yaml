@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0009
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: following-distance
+text:
+  sv: 'Hur stort avstånd ska du hålla till fordonet framför dig?'
+options:
+  - id: a
+    text:
+      sv: 'Minst tio meter, oavsett hastighet.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om ett visst avstånd i meter. Avståndet ska anpassas så att du inte riskerar att köra på fordonet framför om det saktar in eller stannar.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Så stort att du inte riskerar att köra på det om det saktar in eller stannar.'
+    explanation:
+      sv: 'Rätt. Avståndet ska anpassas så att det inte finns risk för påkörning om fordonet framför saktar in eller stannar. Det ska också göra det lättare för andra att köra om.'
+  - id: c
+    text:
+      sv: 'Så litet som möjligt, så att ingen kan köra in framför dig.'
+    explanation:
+      sv: 'Fel. Avståndet ska vara så stort att du inte riskerar påkörning, och det ska också göra det lättare för andra att köra om.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z
