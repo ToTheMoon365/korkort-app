@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.7
-date: 2026-12-09
+version: 1.8
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1042,7 +1042,7 @@ status: approved
 
 ### TC-APP-084 Pilot content through app updates
 
-Publish an EAS Update with a content release that withdraws one question and corrects another, and restart the pilot app twice. Expected: after the update is applied, the withdrawn question no longer appears and the corrected text is shown.
+Publish an app update with a content release that withdraws one question and corrects another, and restart the pilot app twice. Expected: after the update is applied, the withdrawn question no longer appears and the corrected text is shown.
 
 ```test
 id: TC-APP-084
@@ -1278,7 +1278,7 @@ status: approved
 
 ### TC-APP-103 Pilot installation
 
-Follow the Swedish instructions on a clean Android 9 phone: install the APK from the preview build, sign in, then publish an update and restart the app twice. Expected: a tester can install and sign in without help, and the update is applied at the next start.
+Follow the Swedish instructions on a clean Android 9 phone: download the APK from the web pages, install it and sign in. Then publish an update and restart the app twice. Expected: a tester can install and sign in without help, the update is applied at the next start, and the build's update address is the system's own update server.
 
 ```test
 id: TC-APP-103
@@ -1362,3 +1362,4 @@ status: approved
 | 1.5 | 2026-12-09 | TC-APP-045 passed: the automated test in `tools/i18n/texts.test.ts` removes one Somali text and one Arabic plural form, and the check and its command fail and name both keys (WP-009). |
 | 1.6 | 2026-12-09 | TC-APP-022 also runs a scope of exactly 20 questions, the edge of the changed SWR-APP-028. |
 | 1.7 | 2026-12-09 | TC-APP-059 passed: the automated test in `packages/local-store/test/store.test.ts` records an answer, finds the event with every field in the store when the feedback can first use it, and has the store refuse to change or delete the event (WP-006). SWR-APP-077 stays approved until the question screen records each answer through the store (WP-007). |
+| 1.8 | 2026-12-10 | Change request for ADR-010: TC-APP-084 and TC-APP-103 publish the update with the system's own update server instead of EAS Update, and TC-APP-103 downloads the APK from the web pages and checks the build's update address. |

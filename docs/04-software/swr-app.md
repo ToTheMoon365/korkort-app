@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.7
-date: 2026-12-09
+version: 1.8
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1876,7 +1876,7 @@ rationale: The guarantee is part of the offer (D-015).
 
 ### SWR-APP-112 Pilot content through app updates
 
-In the pilot, the app shall receive new content releases through EAS Update.
+In the pilot, the app shall receive new content releases through the app updates of SWR-APP-136.
 
 ```req
 id: SWR-APP-112
@@ -1886,7 +1886,7 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-110
-sources: ADR-003
+sources: ADR-003, ADR-010
 verification: test
 rationale: Object Storage is not used in the pilot, so the content ships with the app (ADR-003).
 ```
@@ -2280,7 +2280,7 @@ rationale: Testers install it without a store (ADR-002).
 
 ### SWR-APP-136 Pilot updates over the air
 
-The pilot app shall download EAS Update updates for its runtime version and apply them at the next start.
+The pilot app shall download the updates for its runtime version from the system's own update server and apply them at the next start.
 
 ```req
 id: SWR-APP-136
@@ -2290,9 +2290,9 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-161
-sources: ADR-002
+sources: ADR-002, ADR-010
 verification: test
-rationale: Fixes reach testers without a new installation (ADR-002).
+rationale: Fixes reach testers without a new installation (ADR-002). The server runs in the EU, because EAS Update would send testers' data to the United States (SYS-138, ADR-010).
 ```
 
 ### SWR-APP-137 Installation instructions
@@ -2409,3 +2409,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.5 | 2026-12-09 | SWR-APP-024 to SWR-APP-028 are verified: WP-005 added the mastery estimate, spaced repetition and adaptive selection to the core, and TC-APP-019 to TC-APP-022 pass. SWR-APP-008 stays approved: the core finds the mistakes and TC-APP-006 passes, but the app cannot start a mistakes session until WP-007 adds the screen. |
 | 1.6 | 2026-12-09 | SWR-APP-059 is verified: WP-009 added the build check for the interface texts, and TC-APP-045 passes. SWR-APP-058, SWR-APP-060 and SWR-APP-061 are implemented: the app has the four interface languages, the language setting and right-to-left layout, with component tests. They become verified when the system tests TC-APP-044 and TC-APP-046 pass on the Android emulator. |
 | 1.7 | 2026-12-09 | Change request: SWR-APP-028 could not be met with a scope of exactly 20 questions, because after 20 answers every question was among the previous 20. A scope of 20 or fewer now waits for every other question of the scope, which the core already does. |
+| 1.8 | 2026-12-10 | Change request for ADR-010: SWR-APP-136 takes the app updates from the system's own update server instead of EAS Update, and SWR-APP-112 refers to those updates. EAS Update would send testers' IP addresses to Expo in the United States (SYS-138, SYS-139). |

@@ -11,16 +11,17 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 | ID | Title | Status |
 |---|---|---|
 | [ADR-001](ADR-001-system-architecture.md) | System architecture and subsystems | accepted |
-| [ADR-002](ADR-002-learner-app-technology.md) | Technology for the learner app and shared code | accepted |
-| [ADR-003](ADR-003-backend-and-hosting.md) | Backend technology and hosting | accepted |
+| [ADR-002](ADR-002-learner-app-technology.md) | Technology for the learner app and shared code | accepted; decisions 5 and 6 amended by ADR-010 |
+| [ADR-003](ADR-003-backend-and-hosting.md) | Backend technology and hosting | accepted; amended by ADR-010 |
 | [ADR-004](ADR-004-eid-broker.md) | eID broker for BankID, Freja eID and the Nordic eIDs | accepted |
 | [ADR-005](ADR-005-ai-provider.md) | AI provider and model for the coach | accepted |
 | [ADR-006](ADR-006-read-aloud-voices.md) | Read-aloud voices | accepted |
 | [ADR-007](ADR-007-payment-provider.md) | Payment provider for the web checkout | accepted |
 | [ADR-008](ADR-008-web-content-tool.md) | Web content tool | accepted |
 | [ADR-009](ADR-009-in-app-purchases-and-notifications.md) | In-app purchases and notifications | accepted |
+| [ADR-010](ADR-010-updates-from-the-eu.md) | Over-the-air updates and the pilot APK from the EU | accepted |
 
-No further ADRs are planned. A decision that changes the architecture gets a new ADR (process handbook, section 12).
+A decision that changes the architecture gets a new ADR (process handbook, section 12).
 
 ## Template
 
