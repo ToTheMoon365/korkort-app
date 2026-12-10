@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0008
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: children-near-the-road
+text:
+  sv: 'Du ser barn som leker bredvid vägen framför dig. Vad gäller för din hastighet?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Du ska hålla en hastighet som är tillräckligt låg med hänsyn till omständigheterna.'
+    explanation:
+      sv: 'Rätt. När du närmar dig barn som är på eller bredvid vägen ska du hålla en tillräckligt låg hastighet med hänsyn till omständigheterna.'
+  - id: b
+    text:
+      sv: 'Du behöver bara sänka hastigheten om barnen går ut på vägen.'
+    explanation:
+      sv: 'Fel. Du ska hålla en tillräckligt låg hastighet redan när du närmar dig barn som är på eller bredvid vägen, inte först när de går ut på den.'
+  - id: c
+    text:
+      sv: 'Du får behålla hastigheten om du tutar för att varna barnen.'
+    explanation:
+      sv: 'Fel. Att tuta ersätter inte kravet på en tillräckligt låg hastighet när barn är på eller bredvid vägen.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

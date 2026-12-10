@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-38
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 38 §
+wording: |-
+  När en förare som färdas på väg uppmärksammar att någon avser att köra om till vänster, skall föraren med iakttagande av bestämmelserna i 7 § hålla så långt till höger som möjligt. Föraren får inte öka hastigheten eller på något annat sätt försvåra omkörningen.
+
+  Om ett fordon förs sakta eller upptar stort utrymme och körbanan är smal, krokig eller har en icke obetydlig mötande trafik, skall föraren för att underlätta omkörning minska farten och om det behövs föra fordonet åt sidan så snart detta är möjligt.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10

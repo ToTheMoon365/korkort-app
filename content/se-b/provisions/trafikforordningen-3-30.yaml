@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-30
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 30 §
+wording: |-
+  Ett fordon skall vid möte med andra fordon hållas till höger. Förarna skall lämna ett betryggande avstånd i sidled mellan fordonen.
+
+  Om det finns något hinder för möte skall den förare stanna som har hindret på sin sida, om det är nödvändigt för att den mötande skall kunna passera.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10
