@@ -3,11 +3,11 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.11
+version: 1.12
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, ADR-001 to ADR-010
 ---
 
 # Tools Landscape
@@ -23,7 +23,7 @@ This register lists the languages, libraries, services and tools the system uses
 | Assess | Worth watching. Not used until a pull request moves it to Trial or Adopt. |
 | Hold | Not used for new work, for the reason given. |
 
-ADR-003 decides sections 6 and 8, including the hosting, and ADR-005 decides section 7. ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add the eID broker, the read-aloud voices, the payment provider, the web content tool, and in-app purchases and notifications.
+ADR-003 decides sections 6 and 8, including the hosting, and ADR-005 decides section 7. ADR-004, ADR-006, ADR-007, ADR-008 and ADR-009 add the eID broker, the read-aloud voices, the payment provider, the web content tool, and in-app purchases and notifications. ADR-010 moves the over-the-air updates from EAS Update to our own server.
 
 In the learner app tables, the column **Expo Go** says whether a library runs in Expo Go. **built in** means Expo Go includes it. **JS** means it is plain JavaScript and runs anywhere. **no** means it needs our own build.
 
@@ -32,7 +32,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 1. **A proven core on the newest stable versions.** The product rests on mature, widely used tools, kept on their newest stable versions. New tools enter through Trial with an exit criterion, never straight into the core.
 2. **Few dependencies.** A platform feature or a little code of our own comes before a new library.
 3. **One language.** TypeScript in strict mode for all code (ADR-002).
-4. **Only Expo Go libraries in the pilot app.** A runtime library in the learner app must be built into Expo Go or be plain JavaScript (ADR-002). The Android APK is already our own build. The limit only keeps the iPhone path open (D-103).
+4. **Only Expo Go libraries in the pilot app.** A runtime library in the learner app must be built into Expo Go or be plain JavaScript (ADR-002). The Android APK is already our own build, and iPhone waits for the launch (D-110). The limit keeps development and the demo in Expo Go (`pnpm demo`), on any phone and without a build of our own.
 5. **The feel is measured, not guessed.** Animations run on the UI thread and are measured on the reference devices against SYS-004, SYS-130 and SYS-131.
 6. **Privacy and the EU by default.** No advertising or tracking components (SYS-154). A service that processes personal data needs a data processing agreement that keeps the processing in the EU/EEA (SYS-139).
 7. **Free during the pilot.** Every tool and service is open source or on a free plan (D-039, SYS-162). A paid plan needs the PO's approval first.
@@ -66,7 +66,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | expo-secure-store | Adopt | built in | Sign-in tokens | SYS-150. |
 | expo-web-browser | Adopt | built in | Web checkout, privacy notice and terms | Opens pages in the system browser. |
 | expo-network | Adopt | built in | Online state for sync | – |
-| expo-updates with EAS Update | Adopt | built in | Over-the-air updates | Runtime version policy `fingerprint`, so an update only reaches builds with matching native code. Staged rollouts, and rollback if crashes rise. |
+| expo-updates with our own update server | Adopt | built in | Over-the-air updates | The app loads updates from the API with version 1 of the Expo Updates protocol and installs only updates that we signed (ADR-010). Runtime version policy `fingerprint`, so an update only reaches builds with matching native code. A bad update is rolled back to the APK's own code, never below the schema version of the local store. |
 | expo-notifications | Trial | built in | Local notifications: study reminders (SYS-046) and the notice before an access ends (SYS-086) | Local notifications only (ADR-009). Exit: reminders fire reliably on the reference Android device. |
 | expo-iap | Adopt | no | In-app purchases from the launch (SYS-089) | StoreKit 2 and Google Play Billing 8, MIT licence. Not in the pilot app, which sells nothing through the stores (ADR-009). |
 | Push notifications through Expo's push service, FCM or APNs | Hold | – | Messages started by the server | No requirement needs them, and local notifications cover the reminders (ADR-009). |
@@ -260,8 +260,8 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | pnpm 12 | Adopt | Package manager and workspaces | Catalogs keep one version of each dependency across the repository. The version is pinned in `packageManager`, and Corepack provides it. Version 12 because it has been the current major since August 2026, it fails on misspelled settings, and Dependabot supports it with lockfile format v9. The supply chain settings are in section 12. |
 | GitHub Actions | Adopt | CI | Every action is pinned to a full commit SHA with its version in a comment. The workflow has no permissions by default, and each job may only read the repository. |
 | pnpm/action-setup | Adopt | pnpm in CI | Installs the pnpm version in `packageManager` and caches the package store. |
-| EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). |
-| EAS Update | Adopt | Over-the-air updates | See expo-updates in section 4.1. |
+| EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). It receives the repository and no tester data, and testers download each APK from the web pages (ADR-010). |
+| EAS Update | Hold | Over-the-air updates | It would send the IP addresses and installation IDs of testers to Expo in the United States, which SYS-138 and SYS-139 do not allow. Our own update server in the API replaces it (ADR-010, WP-012). |
 | Expo Atlas | Adopt | Bundle analysis | Each release stays within a size budget that is set at the first release. |
 | Dependabot | Adopt | Security alerts, security updates and weekly grouped version updates | Built into GitHub, with a seven-day cooldown. Packages that the Expo SDK manages are upgraded with the SDK instead. |
 | Turborepo | Assess | Task caching | When CI takes more than about ten minutes. |
@@ -342,4 +342,5 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.8 | 2026-12-09 | WP-006 moves Drizzle ORM in the app to Hold: the local store uses plain SQL behind the synchronous interface of expo-sqlite, so Node.js's built-in SQLite runs the same SQL in the tests. The content schema adds `parseRelease`, through which the store and the release command read every release. |
 | 1.9 | 2026-12-10 | WP-010 adds Hono 4.13, Better Auth 1.7, Drizzle ORM 0.45 with node-postgres, and drizzle-kit to the API, and PGlite to its tests. esbuild, which drizzle-kit brings, runs without its install script. |
 | 1.10 | 2026-12-10 | WP-015 adds `@anthropic-ai/sdk` for the types of the model request in the coach core. |
-| 1.11 | 2026-12-10 | WP-007 adds expo-crypto to the learner app for the random bytes of the IDs of answers and sessions. |
+| 1.11 | 2026-12-10 | ADR-010 moves EAS Update to Hold: the app loads signed updates from our own server in the API, and testers download the APK from the web pages. The limit to Expo Go libraries now keeps development and the demo in Expo Go, because iPhone waits for the launch (D-110). |
+| 1.12 | 2026-12-10 | WP-007 adds expo-crypto to the learner app for the random bytes of the IDs of answers and sessions. |

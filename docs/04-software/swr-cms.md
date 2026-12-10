@@ -4,7 +4,7 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.4
+version: 1.5
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -701,6 +701,23 @@ verification: inspection
 rationale: The pilot is limited to car B (D-036).
 ```
 
+### SWR-CMS-052 Pilot question bank
+
+The car B content release that the pilot starts with shall contain at least 300 questions, with at least 60 in each test area.
+
+```req
+id: SWR-CMS-052
+title: Pilot question bank
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-170
+sources: D-109
+verification: inspection
+rationale: The PO set the size of the bank for the pilot (D-109). Every question in a release is approved and in all four content languages (SWR-CMS-013, SWR-CMS-026).
+```
+
 ### SWR-CMS-038 Free tier selection
 
 The content schema shall mark the questions and the fixed exam simulation of a package that belong to its free tier.
@@ -898,3 +915,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.2 | 2026-12-08 | SWR-CMS-001, -002, -003, -013, -014, -015, -023, -024, -025, -026, -029, -032 and -036 are verified: WP-002 added the content schema and the checks on single items, and their test cases pass. |
 | 1.3 | 2026-12-09 | SWR-CMS-004, SWR-CMS-005, SWR-CMS-009, SWR-CMS-027, SWR-CMS-028, SWR-CMS-031 and SWR-CMS-033 are verified: WP-003 added the provision files, the release build, the release archive and the review sample, and TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 pass. |
 | 1.4 | 2026-12-10 | WP-014: SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 add the road sign category and meaning that the road sign library needs (SWR-APP-043). SWR-CMS-013 adds the road sign meaning to the texts that need every content language, and returns to approved until TC-CMS-008 passes again. Approved by the PO's merge. |
+| 1.5 | 2026-12-10 | Change request for D-109: SWR-CMS-052 sets the size of the car B release that the pilot starts with. |

@@ -3,7 +3,7 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.7
+version: 1.8
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -25,11 +25,11 @@ Each file holds the test cases of one subsystem and has its own change log.
 | [tc-app.md](tc-app.md) | Learner app | 109 |
 | [tc-api.md](tc-api.md) | Backend | 54 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
-| [tc-cms.md](tc-cms.md) | Content system | 28 |
+| [tc-cms.md](tc-cms.md) | Content system | 29 |
 | [tc-adm.md](tc-adm.md) | Admin | 6 |
 | [tc-web.md](tc-web.md) | Web pages | 7 |
 
-The 221 test cases verify all 362 software requirements and all 169 system requirements. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 222 test cases verify all 362 software requirements and all 169 system requirements in force. TC-APP-104 verifies only deprecated requirements and is not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -119,4 +119,5 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.4 | 2026-12-09 | The test package carries the wording of the 57 provisions that its items cite, so it builds a complete release (WP-003). |
 | 1.5 | 2026-12-10 | 220 test cases with TC-CMS-028 for the road sign model (WP-014). |
 | 1.6 | 2026-12-10 | The development build of the learner app installs a release of the test package, and a check keeps test content out of production bundles (WP-006). |
-| 1.7 | 2026-12-10 | 221 test cases with TC-APP-109, a system test of the session of mistakes (WP-007). |
+| 1.7 | 2026-12-10 | 221 test cases with TC-CMS-029 for the pilot's question bank (D-109). TC-APP-104 is not run, because the pilot runs only on Android (D-110). System tests run nightly in CI on the emulator, as the PO decided (D-111). |
+| 1.8 | 2026-12-10 | 222 test cases with TC-APP-109, a system test of the session of mistakes (WP-007). |

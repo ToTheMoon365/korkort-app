@@ -3,8 +3,8 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.12
-date: 2026-12-08
+version: 0.13
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -63,8 +63,12 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-100 | All project documentation is written in English, including inception material, the README, process documents and decision records, so that an English-speaking developer can take over the project. This extends D-029. Store names, legal terms and quotes from Swedish sources may stay in the original language. Conversation with the PO stays in Swedish. | PO request in chat | Decided | 2026-12-05 |
 | D-101 | The PO approves a pull request by merging it. GitHub does not let the author of a pull request approve it, and pull requests are opened from the PO's account, so branch protection requires the CI check but no review approval. Claude never merges. | PR #1 | Delegated | 2026-12-05 |
 | D-102 | The pilot has no BankID. BankID comes at the public launch. Pilot testers sign in with a one-time code sent by email and get the car B package through their invitation, so there are no passwords in the pilot either. This amends D-039, which planned the BankID test environment for the pilot. | PO in chat | Decided | 2026-12-05 |
-| D-103 | The pilot runs on Android. iPhone is included only if Expo Go works for invited testers at no cost and with little effort; no more time is spent on it otherwise. iOS is required from the public launch. This amends D-038. | PO in chat | Decided | 2026-12-05 |
+| D-103 | The pilot runs on Android. iPhone is included only if Expo Go works for invited testers at no cost and with little effort; no more time is spent on it otherwise. iOS is required from the public launch. This amends D-038. | PO in chat | Decided, amended by D-110 | 2026-12-05 |
 | D-104 | The pilot's database runs on Scaleway's managed PostgreSQL from the start, at about €12 to €13 per month before VAT, plus a few cents per month for private container images. Everything else stays on free plans. A billing alert at €15 per month warns of anything more, and further costs need PO approval first. Production uses the same setup (ADR-003). This amends D-039. | PO in chat | Decided | 2026-12-06 |
 | D-105 | The pilot's AI coach uses Claude Haiku 5.5 through Amazon Bedrock's EU inference profile (ADR-005). The estimate is about SEK 18 per month at expected use and at most about SEK 255 per month if all 50 testers ask 20 questions every day. VAT counts within the SEK 500 cap. The PO chose the model with this estimate in hand, which approves the cost under D-042. Live calls start only after the coach passes the quality tests (SYS-031, SYS-034). If Haiku 5.5 fails them in any language, Claude proposes Claude Sonnet 5.5 with a new estimate and the PO decides. Development calls and evaluation runs are paid from the same cap. | PO in chat | Decided | 2026-12-06 |
 | D-106 | Work can be resumed from any computer and in any new session at any moment, because the PO works on more than one computer. GitHub holds the state of the work, not a local machine: the work branch is pushed after every commit that builds, and a draft pull request keeps a Progress section with what is done, the next step and the open questions (process handbook, section 7). | PO in chat | Decided | 2026-12-08 |
 | D-107 | The learner apps show the copyright and licence notices of the open-source software that they contain, from the pilot on. The licences of the libraries apply to every copy that is distributed, so also to the pilot APK for the testers. | PO in chat | Decided | 2026-12-08 |
+| D-108 | The car B exam simulation takes 14 questions from each of the five test areas. Trafikverket does not say how many questions each area gives, so the split stays even until real data justify another one. The split is content data in the package definition and can change with a content release (RISK-002). | PO in chat | Decided | 2026-12-10 |
+| D-109 | When the pilot starts, the car B question bank has at least 300 published questions, at least 60 in each test area (SYS-170). Fewer would repeat too soon in practice, and the readiness estimate needs 150 answered questions. | PO in chat | Decided | 2026-12-10 |
+| D-110 | The pilot runs only on Android. iPhone waits for the public launch, where it comes through the App Store. Expo Go would send iPhone testers' data to Expo in the United States, which SYS-138 and SYS-139 do not allow (ADR-010). SYS-168 and SWR-APP-138 are deprecated. This amends D-103. | PO in chat | Decided | 2026-12-10 |
+| D-111 | The system tests run on an Android emulator in a nightly CI job, not on the PO's Mac. The job stays within the free GitHub Actions minutes (D-039, RISK-003). | PO in chat | Decided | 2026-12-10 |

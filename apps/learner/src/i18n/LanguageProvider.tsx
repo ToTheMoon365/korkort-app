@@ -2,8 +2,8 @@
 // (SWR-APP-058, SWR-APP-060). Changing the language changes every text and
 // the direction of every screen at once, without a restart. The app sets the
 // direction itself instead of through React Native's I18nManager, because
-// Expo Go resets I18nManager's setting, and iPhone testers use Expo Go
-// (D-103).
+// Expo Go resets I18nManager's setting, and development and the demo run in
+// Expo Go (ADR-002).
 import { getLocales } from 'expo-localization';
 import { createContext, use, useState, type ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';

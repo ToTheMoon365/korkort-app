@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1302,7 +1302,7 @@ status: approved
 
 ### TC-APP-104 Pilot in Expo Go
 
-Open the pilot project in Expo Go on an iPhone with a member account of the Expo organisation and run the smoke flow. Expected: the flow passes.
+Not run: SWR-APP-138 and SYS-168 are deprecated, because the pilot runs only on Android (D-110). The test case stays for traceability. Open the pilot project in Expo Go on an iPhone with a member account of the Expo organisation and run the smoke flow. Expected: the flow passes.
 
 ```test
 id: TC-APP-104
@@ -1376,4 +1376,5 @@ status: approved
 | 1.7 | 2026-12-09 | TC-APP-059 passed: the automated test in `packages/local-store/test/store.test.ts` records an answer, finds the event with every field in the store when the feedback can first use it, and has the store refuse to change or delete the event (WP-006). SWR-APP-077 stays approved until the question screen records each answer through the store (WP-007). |
 | 1.8 | 2026-12-10 | Change request for ADR-010: TC-APP-084 and TC-APP-103 publish the update with the system's own update server instead of EAS Update, and TC-APP-103 downloads the APK from the web pages and checks the build's update address. |
 | 1.9 | 2026-12-10 | TC-APP-024 passed: the automated test in `packages/core/test/readiness-simulation.test.ts` simulates 1,000 learners who practise with the rules of adaptive practice and take an exam simulation every week, and the mean readiness estimate is 0.3 points from their true pass rate. A second test there keeps each fifth of the learners, ranked by estimate, within 10 points. TC-APP-027 passed: the automated test in `packages/core/test/progress.test.ts` gives answers from 40 and 10 days ago in four areas and matches the hand-calculated counts, shares and changes (WP-018). |
-| 1.10 | 2026-12-10 | TC-APP-008 passed: the automated test in `apps/learner/src/practice/Feedback.test.tsx` renders the explanation of a question with two source references and finds both with the name, the number and the section (WP-007). TC-APP-109 adds a system test of the session of mistakes, as WP-005 planned. |
+| 1.10 | 2026-12-10 | Change request for D-110: TC-APP-104 is not run, because SWR-APP-138 and SYS-168 are deprecated. |
+| 1.11 | 2026-12-10 | TC-APP-008 passed: the automated test in `apps/learner/src/practice/Feedback.test.tsx` renders the explanation of a question with two source references and finds both with the name, the number and the section (WP-007). TC-APP-109 adds a system test of the session of mistakes, as WP-005 planned. |

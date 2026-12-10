@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.5
-date: 2026-12-08
+version: 1.6
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.4, D-001 to D-043, D-102 to D-104, D-107, ADR-004, ADR-007, ADR-009
@@ -30,7 +30,7 @@ The requirements are split by area. Each file has its own change log.
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169 |
-| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168 |
+| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168, SYS-170 |
 
 ## 3. System context
 
@@ -65,7 +65,7 @@ flowchart LR
 
 | Mode | Description |
 |---|---|
-| Pilot | Closed to invited testers. Car B for Sweden only. Runs on Android; iPhone only as best effort (D-103). Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
+| Pilot | Closed to invited testers. Car B for Sweden only. Runs only on Android; iPhone comes with the launch (D-110). Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
 | Production | Public. Sign-in with BankID, real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
 
 Learners never have a password in either mode, so there is no "forgot password" flow. A learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
@@ -101,7 +101,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-169 system requirements: 102 for the pilot, 56 for the public launch and 11 for later. 128 are must, 36 should and 5 could. Every stakeholder requirement STK-001 to STK-059 has at least one system requirement.
+170 system requirements, of which SYS-168 is deprecated. Of the 169 in force, 102 are for the pilot, 56 for the public launch and 11 for later. 129 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-059 has at least one system requirement.
 
 ## Change log
 
@@ -113,3 +113,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.3 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database from the pilot. |
 | 1.4 | 2026-12-07 | Clarifications after ADR-004, ADR-007 and ADR-009: SYS-093 and SYS-094 leave out what only the app stores can do, SYS-139 applies to processors, and the system context has no push service. |
 | 1.5 | 2026-12-08 | Change request for D-107: SYS-169 (open-source notices in the learner apps, the web pages and the admin) for STK-059. |
+| 1.6 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 (the size of the pilot's question bank) added, and SYS-168 (the pilot on iPhone) deprecated. The scope of the pilot says that it runs only on Android. |

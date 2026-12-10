@@ -3,7 +3,7 @@
 # (https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/)
 # and on adapted tests (https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/).
 # Trafikverket names the five test areas but not how many questions each
-# gives, so the split of 14 per area is a proposal for the PO (RISK-002).
+# gives. The PO decided an even split of 14 per area (D-108, RISK-002).
 
 kind: package
 id: se-b
