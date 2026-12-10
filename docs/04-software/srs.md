@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers all system requirements, SYS-001 to SYS-169. Every system requirement has at least one software requirement.
+This version covers all system requirements, SYS-001 to SYS-170. Every system requirement has at least one software requirement.
 
 ## 2. Document map
 
@@ -123,6 +123,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-159 | API, ADM | API, ADM, APP | The app gives access from the entitlement that the invitation created. |
 | SYS-162 | All six | API, CMS | One list in the repository covers every external service, and the content build keeps Somali audio within the free allowance. |
 | SYS-169 | – | APP, WEB, ADM | SYS-169 came after ADR-001 (D-107). Each part shows the notices of the open-source software that it sends to the user's device. |
+| SYS-170 | – | CMS | SYS-170 came after ADR-001 (D-109). The content release that the pilot starts with holds the question bank. |
 
 ## 6. Verification methods
 
@@ -130,7 +131,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-362 software requirements: 226 for the pilot, 115 for the public launch and 21 for later. 286 are must, 68 should and 8 could. Every system requirement from SYS-001 to SYS-169 has at least one software requirement.
+363 software requirements, of which SWR-APP-138 is deprecated. Of the 362 in force, 226 are for the pilot, 115 for the public launch and 21 for later. 287 are must, 68 should and 7 could. Every system requirement from SYS-001 to SYS-170 has at least one software requirement.
 
 ## Change log
 
@@ -140,3 +141,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.1 | 2026-12-07 | Software requirements for SYS-070 to SYS-168 and the new file swr-web.md. New terms and allocation changes. Approved by the PO's merge. |
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-APP-142, SWR-WEB-020 and SWR-ADM-025 for SYS-169, which came after ADR-001. |
 | 1.3 | 2026-12-10 | WP-014: SWR-CMS-049 to SWR-CMS-051 for the road sign model and the sign categories. |
+| 1.4 | 2026-12-10 | Change request for D-109 and D-110: SWR-CMS-052 for SYS-170, which came after ADR-001, and SWR-APP-138 deprecated with SYS-168. |

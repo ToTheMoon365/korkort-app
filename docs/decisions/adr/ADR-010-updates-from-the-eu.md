@@ -1,7 +1,7 @@
 ---
 id: ADR-010
 title: Over-the-air updates and the pilot APK from the EU
-status: accepted
+status: accepted; the PO decided section 3 with D-110
 date: 2026-12-10
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-027, D-038, D-039, D-040, D-103, D-104, A-001, ADR-002, ADR-003

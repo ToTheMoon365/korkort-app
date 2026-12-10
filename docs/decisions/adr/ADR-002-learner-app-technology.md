@@ -1,7 +1,7 @@
 ---
 id: ADR-002
 title: Technology for the learner app and shared code
-status: accepted; decisions 5 and 6 amended by ADR-010
+status: accepted; decisions 5 and 6 amended by ADR-010; decision 6 withdrawn by D-110
 date: 2026-12-05
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-007, D-023, D-026, D-038, D-039, D-103, ADR-001
