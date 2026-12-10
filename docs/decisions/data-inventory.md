@@ -1,0 +1,196 @@
+---
+id: DATA-INV
+title: Data Inventory
+type: register
+status: living document
+version: 0.1
+date: 2026-12-10
+owner: Claude (senior systems engineer)
+approver: Product Owner
+sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, A-001, ADR-003 to ADR-009
+---
+
+# Data Inventory
+
+This register lists every personal data item that the system stores or sends to another service (SYS-141, SWR-API-081). It also lists every external service that receives personal data (SYS-139, SWR-API-082). The system collects only what this register lists. The privacy notice (SYS-144), the data export (SWR-API-084) and the retention job (SWR-API-083) are built from it.
+
+Claude keeps the register current, and the PO approves each change by merging it (D-101). The PO's merge also approves the legal bases in section 3.
+
+## 1. Rules for keeping it current
+
+- A pull request updates this register when it stores a new personal data item, sends one to a service, or adds a service that receives one.
+- The IDs `PD-nnn` and `SVC-nnn` are never reused or renumbered. When the system stops storing an item, the item moves to section 8 with the date.
+- TC-API-043 compares the register with the database schemas, the analytics events and the services. It runs before the pilot starts and before each release.
+- "Personal data" has the meaning of the GDPR: any information about a person who can be identified. Pseudonymous data, such as data under an analytics ID, is personal data while the system can link it to an account.
+
+## 2. Roles, data subjects and scope
+
+**Controller.** The controller decides why and how personal data is processed, and the privacy notice names it.
+
+- The pilot has no company (D-038). The person who runs the pilot, the PO, is therefore the controller (G-6).
+- From the public launch, the company is the controller.
+
+**Data subjects:**
+
+- Testers: the invited learners of the pilot. Learners may be 15 to 17 years old (D-021). In the pilot, the PO chooses whom to invite (SYS-079, G-7).
+- Invited people who have not yet created an account.
+- Staff: the business owner and anyone else with a staff account. In the pilot, this is only the PO.
+- From the launch, also buyers, guardians and supervisors (D-043).
+
+**Scope.** The register covers the following parts of the system and the services they use:
+
+- the learner app;
+- the API, with its database and the AI gateway;
+- the admin;
+- the content build;
+- the web pages.
+
+Development tools, such as GitHub and EAS Build, are in scope where they receive personal data about testers or staff. Messages that the PO sends to testers outside the system are not in this register. The privacy notice covers them as well.
+
+## 3. Legal bases
+
+The register uses three of the legal bases in Article 6(1) of the GDPR. The pilot does not use consent as a legal basis.
+
+| Basis | Article | Used for |
+|---|---|---|
+| Contract | 6(1)(b) | What the service needs in order to do what the terms of use promise: the account, sign-in, study data, the coach and the settings. |
+| Legitimate interest | 6(1)(f) | Uses that the service itself does not need, but that serve the testers and the product. They affect the person little because each one is pseudonymous, short-lived or voluntary. They cover the invitations, the limit on sign-in codes, error reports, surveys, pseudonymous product measures, crash reports, the staff access log and the logs. |
+| Legal obligation | 6(1)(c) | From the launch: purchase records. The Bookkeeping Act (bokföringslagen, 1999:1078, 7 kap. 2 §) requires them to be kept until the end of the seventh year after the calendar year in which the financial year ended. |
+
+From the launch, the system also processes identity numbers. Swedish law allows this without consent only when it is clearly justified by the purpose, the importance of a secure identification, or another considerable reason (lag (2018:218), 3 kap. 10 §). Binding paid access to a verified person (D-019) is such a reason, and the system stores only a keyed hash of the number (SYS-140).
+
+## 4. Personal data in the pilot
+
+These terms are used in the tables:
+
+- **"With the account"** means until 24 months after the account's last entitlement ended (SYS-142, SWR-API-083), or until the account is erased at the person's request (SYS-147, SWR-API-085). In the pilot, the PO handles a request by hand within one month (GDPR, Article 12(3)).
+- **"API database"** is Scaleway's managed PostgreSQL in Paris (SVC-001).
+- **"Device"** is the app's local store, or the platform's secure storage, on the tester's phone. Data on the device stays until the app is removed or its data is cleared, unless the table says otherwise.
+
+### 4.1 Account and sign-in
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-001 | The account (table `users`): a random account ID, the email address, whether the address is verified, and the times of creation and change. | Sign-in with one-time codes, and messages about the account. | Contract | API database | With the account. When the address changes, the old address gets one notice and is not kept. | SWR-API-009, SWR-API-012, SWR-API-015, SWR-API-016, SWR-APP-081 |
+| PD-002 | An invitation (table `invitations`): the email address, the time of sending, the end date of the access, the time of use and the account that used it. | Only invited people get an account in the pilot, and the invitation sets when their access ends. | Legitimate interest: a closed pilot with testers whom the PO chose. Contract once the invitation is used. | API database | A used invitation: with the account. An unused invitation: deleted 30 days after it expired, which is 60 days after it was sent. | SWR-API-012, SWR-API-013, SWR-ADM-007, SWR-ADM-008 |
+| PD-003 | A sign-in code (table `verifications`): a hash of the code, an identifier that contains the email address, the wrong attempts and the expiry time. The code itself goes only into the email. | Sign-in. | Contract | API database | Until it is used, or for 10 minutes. A daily job deletes expired codes (G-3). | SWR-API-009, SWR-API-010 |
+| PD-004 | A request for a code (table `sign_in_code_requests`): the email address and the time. | The limit of 5 codes per address and hour, which stops misuse of the sign-in email. | Legitimate interest | API database | 1 hour. Each new request deletes the requests that are older than an hour, and a daily job deletes the rest (G-3). | SWR-API-011 |
+| PD-005 | A device session (table `sessions`): a random token, its expiry, and the times of creation and last use. The API stores no IP address or user agent with it. The device keeps the token in expo-secure-store. | Keep a device signed in. | Contract | API database, device | Until the device signs out, until 90 days pass without a request, or until the account moves to another address. A daily job deletes ended sessions (G-3). | SWR-API-014, SWR-API-016, SWR-APP-084 |
+| PD-006 | An entitlement (table `entitlements`): the account, the package, the source, the invitation and the end date. | Access to the car B package. | Contract | API database | With the account. | SWR-API-013, SWR-API-041 |
+
+The tables `users` and `accounts` come from Better Auth. The columns `users.name` and `users.image` stay empty, because the pilot collects no names or pictures (G-2). The table `accounts` stays empty in the pilot, because sign-in with email codes creates no row in it. From the launch, it holds the link to the eID.
+
+### 4.2 Study
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-007 | An answer event (table `answer_events` on the device): an ID created on the device, the question ID and version, the content release, the answer, whether it was correct, the study session ID and the time. The answers in an exam simulation are answer events too, and the device keeps an exam in progress. | Progress, adaptive practice, the readiness estimate, exam results, and sync between devices. | Contract | Device, and the API database after sync | Device: until the app is removed. API: with the account. | SWR-APP-018, SWR-APP-077, SWR-API-006, SWR-API-064, SWR-API-065 |
+| PD-008 | Settings: the interface language, the content language, the read-aloud settings, the reminder times and the appearance. | Apply the learner's choices on every device. | Contract | Device, API database | Device: until the app is removed. API: with the account. | SWR-API-065, SWR-API-068 |
+| PD-009 | A report of an official theory test result: the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | API database | With the account. | SWR-APP-056, SWR-API-004 |
+
+### 4.3 AI coach
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-010 | A coach conversation, linked to the account. It holds the learner's questions with contact details replaced, and the coach's answers with the provisions they cite. It also holds the practice question, the language and the time of each message. The number of questions per day, which the daily limit uses, comes from the conversations. | Answer follow-up questions in the same conversation, and apply the daily limit. | Contract | API database | 90 days after the last message. | SWR-AI-002, SWR-AI-009, SWR-AI-023, SWR-AI-024 |
+| PD-011 | The text sent to the model: the question with contact details replaced, the earlier turns of the conversation, the practice question with its explanations, and the wording of the cited provisions. No account ID, name or contact details are sent. | Answer the coach question. | Contract | Amazon Bedrock in the EU (SVC-002) | Not stored. Bedrock's data retention is set to `none`, and invocation logging is off (ADR-005). | SWR-AI-002, SWR-AI-022, SWR-AI-023 |
+
+### 4.4 Reports and measures
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-012 | The analytics ID: a random ID for each account, different from the account ID, and kept with the account. Error reports use it as the account's pseudonymous ID. | Link the pseudonymous data in PD-013 to PD-016 to an account without the account ID. | Legitimate interest | API database, device | With the account. Once it is deleted, the data stored under it is anonymous. | SWR-API-001, SWR-API-070, SWR-APP-131 |
+| PD-013 | Analytics events: the start of each app session with the analytics ID, the app version, the platform and the time. They also include other product events under the analytics ID. They contain no name, identity number, email address or text that the learner wrote. | The pilot exit measures (D-040) and the product metrics. | Legitimate interest | Device until sent, then the API database | Anonymous once the analytics ID is deleted with the account. | SWR-API-069, SWR-API-070, SWR-API-071, SWR-APP-131 |
+| PD-014 | A crash report: the app version, the operating system version, the stack trace, the time and the app session. It contains no email address, sign-in code, session token, coach text or free text (SWR-APP-133). | Find and fix crashes, and measure the share of sessions without a crash (SYS-132). | Legitimate interest | Device until sent, then the API database | 90 days. | SWR-APP-132, SWR-APP-133, SWR-API-075 |
+| PD-015 | An error report: the question ID, the content version, the content language, the category, the comment, the analytics ID and the time. It also holds each change of state with its time. | Correct content errors within 7 days (D-040), and measure how long it takes. | Legitimate interest. Reporting is voluntary. | Device until sent, then the API database | The comment and the analytics ID are deleted with the account. The rest stays as part of the content's history. | SWR-APP-054, SWR-API-001, SWR-API-002 |
+| PD-016 | Survey answers and reasons for stopping: the chosen options, the ratings and the free texts, stored with the analytics ID and apart from the account data. For each account, the API also records whether it answered or dismissed a survey. | The pilot exit measures on willingness to pay and rating (D-040), and the reasons why testers stop. | Legitimate interest. Answering is voluntary. | API database | The free texts and the analytics ID are deleted with the account. The rest is then anonymous. | SWR-ADM-013, SWR-ADM-014, SWR-API-072, SWR-API-073, SWR-API-074, SWR-APP-120 |
+
+### 4.5 Staff and operations
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-017 | A staff account: the email address, the two-factor secret and the role. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. | SWR-API-088, SWR-AI-014 |
+| PD-018 | The staff access log: the staff account, the time, the action and the affected account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. | SWR-API-089 |
+| PD-019 | Application logs: the request, its status and timing, error codes, and the token counts and costs of coach calls. They include the account's random ID where a request needs it. They contain no IP address, identity number, payment data, sign-in code, session token or coach text. | Run the service and find faults. | Legitimate interest | Scaleway Cockpit, Paris (SVC-001) | 7 days, Cockpit's free default for logs. | SWR-API-091, SWR-AI-025 |
+| PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091 |
+| PD-021 | The emails that the API sends: sign-in codes, invitations and notices of a changed address. For each email, Scaleway keeps the recipient address, the subject, the time and the delivery status. It deletes the content once the recipient's mail server accepts it. Subjects carry no code and no other personal data (G-5). | Deliver the email. | Contract. Legitimate interest for invitations. | Scaleway Transactional Email, Paris (SVC-001) | Content: until it is delivered. Sending records: as long as the sending domain is active. The sending records of an erased account are deleted on request to Scaleway's support (G-5). | SWR-API-009, SWR-API-015, SWR-ADM-007 |
+| PD-022 | A verification record of a content item: the result, the verifier and the time. A person is recorded by role, such as "Product Owner", and never by name, because every release carries the records to every device. An AI agent is recorded with its model. | Show who verified each item against its sources (D-037). | Legitimate interest | The repository, and every content release | As long as the release archive keeps the item version. | SWR-CMS-029, SWR-CMS-033 |
+
+### 4.6 Updates and the APK download
+
+| ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
+|---|---|---|---|---|---|---|
+| PD-023 | Requests for an update or for the APK. Each reveals the IP address. With expo-updates, each update request also sends a random installation ID, the platform, the runtime and update versions, the channel and the text of the last launch error. | Deliver new versions of the pilot app. | Contract | Not used yet, because updates are off in the app. With EAS Update, the data would go to Expo in the United States (SVC-003, G-1). | Depends on the server that G-1 chooses. | SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-138 |
+
+### 4.7 Data that is not personal
+
+- Content releases, provisions and the Somali audio files.
+- The month's AI cost total, the daily product metrics and other totals over many learners.
+- Container images.
+
+The app contains no advertising ID and no tracking library (SYS-154, SWR-APP-140).
+
+## 5. Personal data planned for the public launch
+
+Each item gets a full row in section 4 when its work package starts. Retention is "with the account", except where the table says otherwise.
+
+| Data | Purpose | Legal basis | Requirements |
+|---|---|---|---|
+| The identity number as a keyed hash, and the person's ID at the eID broker | One account per person, and paid access bound to a verified person (D-019). | Contract. For the identity number, also lag (2018:218), 3 kap. 10 §. | SWR-API-017, SWR-API-019, SWR-API-020 |
+| The date of birth from the eID | The minimum age of 15, and the choice of eID by age. | Contract | SYS-079, SWR-API-018 |
+| The device list: the device name, the platform and the last use | Let the learner see their devices and sign them out. | Contract | SWR-API-025, SWR-APP-090 |
+| A guardian or supervisor: the email address, the invitation, the link to the learner, and sign-in by eID or email code | The guardian view. | Contract | SWR-API-030, SWR-API-031, SWR-API-032, SWR-APP-093, SWR-APP-094 |
+| A guardian purchase: the learner's email address and date of birth, as the guardian states them | Buy access for a learner aged 15 to 17 (D-043). | Contract | SWR-API-050, SWR-API-051, SWR-WEB-010 |
+| Orders and purchase records: the package, the period, the price and VAT, the buyer, the consent to immediate access, the guarantee conditions and the store purchase IDs | Deliver the purchase, the receipt and any refund. | Contract. Legal obligation for the records that the Bookkeeping Act requires, which are kept for its period. | SWR-API-043 to SWR-API-048, SWR-API-056, SWR-APP-102, SWR-APP-105 |
+| The engagement log, and guarantee claims with their decisions | The pass guarantee (D-015). | Contract | SWR-API-055, SWR-API-057, SWR-API-059, SWR-ADM-018 |
+| Study session events, and answers marked as guesses | The study time per day for the engagement log, and marking guesses. | Contract | SWR-APP-029, SWR-APP-110 |
+| The reason given when deleting the account | Learn why learners leave. | Legitimate interest. Answering is voluntary. | SWR-APP-122 |
+| The data export file | The right of access (SYS-145). | Legal obligation (GDPR, Article 15) | SWR-API-084 |
+
+## 6. External services
+
+### 6.1 Processors
+
+| ID | Service | Personal data it receives | Agreement | Processing locations | Transfer basis | Status |
+|---|---|---|---|---|---|---|
+| SVC-001 | Scaleway: Serverless Containers, Managed Database for PostgreSQL, Transactional Email and Cockpit. Object Storage is added at the launch. | Everything that the API stores or logs (section 4), and the emails. | Scaleway's data processing agreement, which is part of its contract with every customer (ADR-003). | Paris, France (`fr-par`). Transactional Email keeps all its data in France. | None needed. Scaleway is a French company and processes the data in the EU. | Used from the pilot. The database is paid (D-104), and the rest is on free plans. |
+| SVC-002 | Amazon Web Services: Amazon Bedrock with the EU inference profile. | The coach text in PD-011. | AWS's GDPR data processing addendum, which is part of the AWS Service Terms for every customer. It includes the EU standard contractual clauses for any transfer outside the EEA. | Paris, Frankfurt, Stockholm, Milan, Spain and Ireland (ADR-005). | None needed for the processing, which stays in the EU. The standard contractual clauses cover any access from outside the EEA. | Used from the coach's go-live, paid within the cap (D-105). |
+| SVC-003 | Expo: EAS Update, and Expo Go on iPhone. Expo's privacy policy also describes its own use of the update requests, to count installations. | PD-023. | None published. Expo relies on its certification under the EU-U.S. Data Privacy Framework. | United States. | The EU-U.S. Data Privacy Framework. | Not used. It would break SYS-138 and SYS-139 (G-1). |
+
+### 6.2 Independent controllers
+
+These services decide themselves how they use the data they receive. They sign no data processing agreement, and the privacy notice names them as recipients (SYS-139, SYS-144).
+
+| ID | Service | Personal data it receives | Agreement | Processing locations | Transfer basis | Status |
+|---|---|---|---|---|---|---|
+| SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | From the launch. |
+| SVC-005 | Mollie, a hosted checkout with Swish and cards (ADR-007) | None from the system. The buyer enters their payment details at Mollie. | None. Mollie is the controller of the payment data. | The EU. Mollie's privacy statement allows third parties outside the EEA. | Mollie's own: standard contractual clauses for its third parties. | Test mode in the pilot, where only the team makes test payments. Live from the launch. |
+| SVC-006 | Apple App Store and Google Play (ADR-009) | The account's random purchase ID with each purchase. | None. The stores are the controllers of the purchases. | Their own, worldwide. | Their own, as controllers. Checked again before the launch. | From the launch. |
+
+### 6.3 Services that receive no personal data
+
+- **Microsoft Azure AI Speech** receives only content text, when the content build creates the Somali audio (ADR-006).
+- **GitHub** holds the code, the content and CI. It holds no tester data. The content's verification records name people only by role (PD-022).
+- **EAS Build** builds the APK from the repository.
+
+## 7. Gaps and follow-ups
+
+| ID | Gap | Handling | Owner | Status |
+|---|---|---|---|---|
+| G-1 | EAS Update and Expo Go would send each tester's IP address and a random installation ID to Expo in the United States (SVC-003). No data processing agreement keeps that processing in the EU/EEA, so it would break SYS-138 and SYS-139. Updates are off in the app today, so nothing is sent yet. | Before WP-012 sets up updates, an ADR decides how the pilot app gets its updates and the APK from the EU, and changes SWR-APP-136. One option is an update server of our own on Scaleway that speaks the Expo Updates protocol. Expo Go always loads the app through Expo, so the PO decides whether iPhone stays in the pilot (D-103). | Claude; the PO for iPhone | Open |
+| G-2 | Better Auth accepts a name and a picture address at the first sign-in. A changed client could therefore store data that this register does not list. | WP-010 part 2 makes the API store an empty name and no picture, with a test. | Claude | Open |
+| G-3 | Expired sign-in codes, old code requests, ended sessions and unused invitations stay in the database until something deletes them. | WP-010 part 2 adds a daily job that deletes them as section 4.1 says. | Claude | Open |
+| G-4 | Request loggers, such as pino-http, log the remote IP address by default. | WP-010 part 2 sets up the API's logger to leave out the IP address, with a test. | Claude | Open |
+| G-5 | Scaleway keeps the subject and the recipient of every email for as long as the sending domain is active. The sign-in email in #65 puts the code in its subject. | The subject carries no code (fixed in #65). When an account is erased, the PO asks Scaleway's support to delete its sending records. This continues until Scaleway lets customers set the retention, which it plans for 2027. | Claude; the PO | Open |
+| G-6 | The pilot has no company, so the PO is the controller as a private person, and the privacy notice must name them with contact details. | The PO decides before the privacy notice is written. | PO | Open |
+| G-7 | Testers may be 15 to 17 years old. Under föräldrabalken (9 kap. 1 §), a person under 18 cannot take on obligations without a guardian, so a guardian may need to accept the terms of use. | The PO decides whether the pilot invites testers under 18. If the pilot invites only adults, the question does not arise until the launch. | PO | Open |
+
+## 8. Items no longer stored
+
+None yet.
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-10 | First version (WP-017). It covers the pilot's personal data, the data planned for the launch, the external services and the gaps. |

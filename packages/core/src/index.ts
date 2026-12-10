@@ -34,3 +34,9 @@ export {
   type ReadinessRequest,
 } from './progress.ts';
 export { seededRandom, type Random } from './random.ts';
+export {
+  signChoiceCount,
+  signPractice,
+  type PracticeSign,
+  type SignPracticeItem,
+} from './signs.ts';

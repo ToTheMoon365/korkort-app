@@ -1,0 +1,57 @@
+# Content
+
+This folder holds the study content of the packages, in the file format of [@kortklar/content-schema](../packages/content-schema/README.md). In the pilot it holds only the car B package for Sweden (SWR-CMS-037).
+
+| Path | Contents |
+|---|---|
+| [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas and exam format |
+| [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved |
+| [se-b/questions/](se-b/questions/) | The questions, one file per question |
+
+[tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks four things:
+
+- every file passes the content checks;
+- the exam format is right;
+- every cited provision has its wording in the folder;
+- every question has a passed check of its Swedish text against each provision it cites.
+
+## How a question is made
+
+The flow follows D-037.
+
+1. **Source.**
+   - Copy the official wording of each provision into `provisions/`, from Riksdagen's open data or another official source.
+   - Leave out the amendment notes, such as "Förordning (2020:842).".
+   - Never use a competitor's questions or texts (CLAUDE.md).
+2. **Write.** An AI agent writes the question in Swedish from the wording alone, as a draft at version 1, with `origin: { work: original, ai: true }`.
+3. **Check.** A second agent, which did not write the question, checks it. It reads the wording of every cited provision, and the rest of the statute where it matters. It makes five checks:
+   1. the correct option is right;
+   2. every wrong option is wrong;
+   3. every explanation is right and backed by the cited provisions;
+   4. the question cannot be read two ways;
+   5. the Swedish is correct.
+
+   A question that fails is fixed and checked again in full.
+4. **Record.** When the question passes, add one verification record for its Swedish text against each cited provision. The record names the agent, its model and the time of the check (SWR-CMS-029). A change to the text after the check needs a new check before the record is added.
+5. **Translate.** The English, Arabic and Somali versions come later. Each is checked against the Swedish original of the same version (SWR-CMS-014). Only then can the question become verified (SWR-CMS-026).
+6. **Approve.**
+   - A pull request sets the verified questions to approved.
+   - `pnpm content:release` lists a random review sample for the PO (SWR-CMS-031).
+   - The PO approves by merging.
+   - Releases are built only from the main branch (SWR-CMS-030).
+
+## Writing rules
+
+These rules come from the first fact check. There, 3 of 20 questions failed, and most of the notes on the rest were about the same few patterns.
+
+- **One knowledge point per question**, named in `knowledgePoint`. An exam takes each knowledge point at most once (SWR-APP-023). So each test area needs at least as many knowledge points as its share of the exam (SWR-CMS-009).
+- **Three options and exactly one correct.** Spread the correct option over a, b and c. Give every option an explanation that starts with "Rätt." or "Fel." and says why.
+- **Add "om inget annat anges"** when the answer holds only where no sign or local traffic regulation says otherwise. Speed limits, parking and the use of lanes can all be changed by local traffic regulations (chapter 10 of Trafikförordningen).
+- **Make no claim stronger than the source.**
+  - Write "Det finns ingen allmän regel om …", not "Det finns ingen regel om …".
+  - Write "där det anges särskilt" rather than naming one authority, unless the provision names it.
+- **Use the statute's terms and conditions.**
+  - Körbana and väg are not the same, and neither are köra om and köra förbi.
+  - Quote conditions in full, such as "så nära körbanans högra kant som lämpligen kan ske".
+- **Cite every provision that an explanation relies on.** For example, "Högerregeln gäller inte" rests on the exception in 3 kap. 18 §, and "bara om det kan ske utan fara" rests on 3 kap. 32 §.
+- **Look for exceptions before calling an option wrong**, in the same chapter and in the rest of the statute.

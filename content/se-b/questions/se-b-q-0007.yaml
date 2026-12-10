@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0007
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: stopping-within-sight
+text:
+  sv: 'Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?'
+options:
+  - id: a
+    text:
+      sv: 'Så fort som hastighetsgränsen tillåter, eftersom den gäller oavsett sikt.'
+    explanation:
+      sv: 'Fel. Hastighetsgränsen är den högsta tillåtna hastigheten. Du måste också anpassa hastigheten så att du kan stanna på den sträcka som du ser framför dig.'
+  - id: b
+    text:
+      sv: 'Något under hastighetsgränsen, så länge du har helljuset på.'
+    explanation:
+      sv: 'Fel. Det avgörande är inte helljuset utan att du kan stanna på den del av vägen som du kan överblicka.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Inte fortare än att du kan stanna på den del av vägen som du ser framför dig.'
+    explanation:
+      sv: 'Rätt. Hastigheten får aldrig vara högre än att du behåller kontrollen och kan stanna på den del av vägen som du kan överblicka, och framför varje hinder som går att förutse.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 14 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-31
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 31 §
+wording: |-
+  Omkörning skall ske till vänster utom i de fall som avses i 7 § fjärde stycket. Omkörning skall dock ske till höger när föraren av det framförvarande fordonet svänger till vänster eller tydligt förbereder en sådan sväng.
+
+  Cyklande och mopedförare får köra om andra fordon än cykel och moped till höger.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10

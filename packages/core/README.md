@@ -1,6 +1,6 @@
 # @kortklar/core
 
-The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, the mastery estimate and adaptive practice. The learner app and the tests run the same code.
+The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, the mastery estimate, adaptive practice and road sign practice. The learner app and the tests run the same code.
 
 The code in `src` runs on Hermes in the learner app, so it uses only the built-ins of ES2023 and no Node.js or browser APIs. Its `tsconfig.json` enforces this. The tests in `test` run on Node.js and read [the test package](../test-package/) from disk, so they have their own `tsconfig.json` with the Node.js types.
 
@@ -43,6 +43,14 @@ Every number comes from the format, so a new format needs only a new content rel
 `mistakes(events, scope)` returns the questions whose most recent answer was wrong, in any mode, with the oldest mistake first (SWR-APP-008). The scope is the package's questions in the installed release, so questions that a newer release removed stay out.
 
 The model is simple on purpose, and it leaves room for what comes later. From the launch, a correct answer marked as a guess will move the estimate less (SWR-APP-030), and the readiness estimate (SWR-APP-031) builds on the mastery estimates.
+
+## Road sign practice
+
+`signPractice(signs, random)` takes the road signs of the installed content release, each with its ID and sign category, and returns a session: every sign once, in random order, each with four choices in random order, of which exactly one is the sign itself (SWR-APP-044, SWR-APP-045). The same items serve both directions. In sign-to-name practice the screen shows the sign and the names of the four choices, and in name-to-sign practice it shows the name and the images of the four choices.
+
+The three wrong choices come from the sign's own category while it has enough other signs, because signs of one category look alike and are the ones that learners mix up. When the category has too few, the rest come from the other categories at random. A package needs at least four signs, and the function refuses fewer.
+
+The sign category comes with the road sign model of SWR-CMS-049. Until the content schema has it, the function takes the category as part of its input, so it does not depend on the schema.
 
 ## Readiness and progress
 
