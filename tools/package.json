@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@kortklar/content-schema": "workspace:*",
-    "@kortklar/core": "workspace:*"
+    "@kortklar/core": "workspace:*",
+    "@kortklar/test-package": "workspace:*"
   },
   "devDependencies": {
-    "@kortklar/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
