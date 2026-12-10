@@ -325,6 +325,28 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  packages/coach:
+    dependencies:
+      '@kortklar/content-schema':
+        specifier: workspace:*
+        version: link:../content-schema
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@kortklar/test-package':
+        specifier: workspace:*
+        version: link:../test-package
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(jsdom@26.1.0(supports-color@8.1.1))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
   packages/content-schema:
     dependencies:
       yaml:

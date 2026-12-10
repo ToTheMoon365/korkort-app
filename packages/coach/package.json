@@ -1,0 +1,24 @@
+{
+  "name": "@kortklar/coach",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The core of the AI gateway: the coach question check, the grounded model request, the answer events, the daily limit and the cost cap (ADR-005). The API and the evaluation runner run the same code.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/protocol.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit --project test"
+  },
+  "dependencies": {
+    "@kortklar/content-schema": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@kortklar/test-package": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
