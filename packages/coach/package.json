@@ -16,6 +16,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@kortklar/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

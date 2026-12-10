@@ -9,6 +9,8 @@ export {
   type CoachEvent,
   type CoachQuestion,
 } from './protocol.ts';
+export { grounding, type CoachDocument, type DocumentSource, type Grounding } from './grounding.ts';
+export { coachInstructions } from './instructions.ts';
 export { removeContactDetails, removedDetail } from './privacy.ts';
 export {
   checkCoachQuestion,
@@ -16,3 +18,10 @@ export {
   type QuestionCheck,
   type QuestionProblem,
 } from './question.ts';
+export {
+  modelRequest,
+  pilotModel,
+  type CoachTurn,
+  type ModelRequest,
+  type ModelSettings,
+} from './request.ts';

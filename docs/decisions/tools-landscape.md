@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.8
-date: 2026-12-09
+version: 1.9
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, ADR-001 to ADR-009
@@ -197,6 +197,7 @@ Decided in ADR-005. AI processing happens only in EU regions (SYS-138).
 |---|---|---|---|
 | Claude Haiku 5.5 on Amazon Bedrock, EU inference profile | Adopt | The coach | Chosen by the PO (D-105). Processed in six EU regions, and Bedrock stores no prompts or answers. |
 | `@anthropic-ai/bedrock-sdk` | Adopt | Calls from the AI gateway | Anthropic's TypeScript SDK for Bedrock, on the `bedrock-runtime` endpoint. |
+| `@anthropic-ai/sdk` | Adopt | Types of the model request in the coach core | Anthropic's TypeScript SDK, on which the Bedrock SDK builds. The core in `packages/coach` imports only its types, so that the compiler checks the request and the answer events, and lists it as a development dependency. |
 | Claude's citations feature | Adopt | Answers that cite the provision they rely on (SYS-030) | Cannot be combined with structured output. |
 | Own evaluation runner in `tools/eval/` | Adopt | Quality and safety tests (SYS-031, SYS-034) | Runs the evaluation sets through the gateway's code in CI. |
 | Claude Sonnet 5.5 | Assess | Fallback model | Used if Haiku 5.5 fails the quality tests, after the PO's approval (D-105). |
@@ -336,3 +337,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.6 | 2026-12-08 | WP-002 adds Zod 4.6 and yaml 2.9 to the pnpm catalog. The YAML reader is a separate entry of the content schema. |
 | 1.7 | 2026-12-09 | WP-009 adds i18next 27, react-i18next 18, expo-localization, the SQLite key-value store, react-native-svg and Lucide to the learner app. Hermes provides `Intl.PluralRules`, so no polyfill is needed. The layout direction now changes without a restart, because Expo Go resets React Native's own right-to-left setting. pnpm denies the agent skills that packages ship. |
 | 1.8 | 2026-12-09 | WP-006 moves Drizzle ORM in the app to Hold: the local store uses plain SQL behind the synchronous interface of expo-sqlite, so Node.js's built-in SQLite runs the same SQL in the tests. The content schema adds `parseRelease`, through which the store and the release command read every release. |
+| 1.9 | 2026-12-10 | WP-015 adds `@anthropic-ai/sdk` for the types of the model request in the coach core. |
