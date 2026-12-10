@@ -22,6 +22,7 @@ describe('the coach question check (SWR-AI-001)', () => {
     const published = checkCoachQuestion(release, coachQuestion());
     expect(published).toEqual({
       ok: true,
+      release,
       question: release.questions.find(({ id }) => id === 'test-q-1-01'),
     });
 

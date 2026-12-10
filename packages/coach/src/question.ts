@@ -19,7 +19,8 @@ export type QuestionProblem =
   | 'too-long';
 
 export type QuestionCheck =
-  { ok: true; question: Released<Question> } | { ok: false; problem: QuestionProblem };
+  | { ok: true; release: ContentRelease; question: Released<Question> }
+  | { ok: false; problem: QuestionProblem };
 
 /**
  * Checks a coach question against the content release that the app states
@@ -51,5 +52,5 @@ export function checkCoachQuestion(
   if (Array.from(coachQuestion.text).length > maxQuestionLength) {
     return { ok: false, problem: 'too-long' };
   }
-  return { ok: true, question };
+  return { ok: true, release, question };
 }

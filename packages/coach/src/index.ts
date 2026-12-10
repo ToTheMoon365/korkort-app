@@ -24,6 +24,17 @@ export {
   type PriceTable,
   type TokenPrices,
 } from './cost.ts';
+export {
+  askCoach,
+  modelTimeoutMs,
+  type Coach,
+  type CoachInput,
+  type CoachLimits,
+  type CoachLogEntry,
+  type CoachModel,
+  type CoachOutcome,
+  type CoachStore,
+} from './gateway.ts';
 export { grounding, type CoachDocument, type DocumentSource, type Grounding } from './grounding.ts';
 export { coachInstructions } from './instructions.ts';
 export { defaultDailyLimit, questionsLeft, swedishDay, swedishMonth } from './limits.ts';
