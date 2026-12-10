@@ -53,12 +53,15 @@ interface ReleaseRow {
  * app. It replaces that release and all its items in one transaction, so the
  * app never sees two releases mixed. Answer events stay. Returns whether it
  * installed the release.
+ *
+ * A release that the device already holds, or an older one, is ignored
+ * before it is parsed, so the app can offer its release at every start
+ * without reading the whole release each time.
  */
 export function installRelease(db: Database, data: unknown, installedAt: string): boolean {
+  if (holdsAlready(db, data)) return false;
   const release = parseRelease(data);
   const packageId = release.package.id;
-  const installed = installedRelease(db, packageId);
-  if (installed?.format === release.format && release.number <= installed.number) return false;
 
   db.withTransactionSync(() => {
     for (const table of ['questions', 'road_signs', 'theory_sections', 'releases']) {
@@ -99,6 +102,24 @@ export function installRelease(db: Database, data: unknown, installedAt: string)
     }
   });
   return true;
+}
+
+/**
+ * Whether the device holds the release, or a newer one, in the same format.
+ * It reads only the release's format, number and package ID.
+ */
+function holdsAlready(db: Database, data: unknown): boolean {
+  const field = (value: unknown, key: string): unknown =>
+    typeof value === 'object' && value !== null ? Reflect.get(value, key) : undefined;
+  const number = field(data, 'number');
+  const packageId = field(field(data, 'package'), 'id');
+  if (typeof number !== 'number' || typeof packageId !== 'string') return false;
+  const installed = installedRelease(db, packageId);
+  return (
+    installed !== undefined &&
+    installed.format === field(data, 'format') &&
+    number <= installed.number
+  );
 }
 
 /** The JSON of an item without what only the content flow needs. */
