@@ -1,8 +1,9 @@
-// The synthetic test package is never shipped (test plan, section 5). The
-// development build of the learner app carries a release built from it,
-// which Metro keeps out of a production build only while the app loads it in
-// a __DEV__ branch. The licence check bundles the app for production, and
-// this finds test content in those bundles.
+// The synthetic test package is never shipped (test plan, section 5), and
+// neither is the preview of the car B drafts (WP-045). The development build
+// of the learner app carries a release of each, which Metro keeps out of a
+// production build only while the app loads them in a __DEV__ branch. The
+// licence check bundles the app for production, and this finds test content
+// and the preview in those bundles.
 import type { TestPackage } from '@kortklar/test-package';
 
 /** A bundle that Expo exported, with the source paths from its source map. */
@@ -49,5 +50,22 @@ export function findTestContent(bundles: readonly Bundle[], testIds: readonly st
       ...files,
       `${name} has ${String(ids.length)} IDs of items in the test package, such as ${ids.slice(0, 3).join(', ')}`,
     ];
+  });
+}
+
+/**
+ * Lists the bundles that hold the preview of the car B drafts (WP-045), by the
+ * ID of its package. Every item and provision of the preview names that ID,
+ * while a real release of the package has the same item IDs.
+ */
+export function findPreviewContent(
+  bundles: readonly Bundle[],
+  previewPackageIds: readonly string[],
+): string[] {
+  return bundles.flatMap(({ name, code }) => {
+    const text = Buffer.from(code.buffer, code.byteOffset, code.byteLength);
+    return previewPackageIds
+      .filter((id) => text.includes(id))
+      .map((id) => `${name} has the preview package ${id}`);
   });
 }
