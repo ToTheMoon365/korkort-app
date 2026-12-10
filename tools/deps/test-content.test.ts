@@ -1,0 +1,62 @@
+import path from 'node:path';
+
+import { loadTestPackage } from '@kortklar/test-package';
+import { describe, expect, it } from 'vitest';
+
+import { developmentReleaseFile } from '../content/development.ts';
+
+import { findTestContent, testContentIds, type Bundle } from './test-content.ts';
+
+const repoRoot = path.resolve(import.meta.dirname, '../..');
+const testIds = testContentIds(loadTestPackage());
+
+/** A bundle with the given code and source paths. */
+const bundle = (code: string, sources: string[] = []): Bundle => ({
+  name: 'android/entry.hbc',
+  code: new TextEncoder().encode(code),
+  sources,
+});
+
+describe('test content in the bundles', () => {
+  it('knows every item and provision of the test package by an ID that only test content has', () => {
+    expect(testIds).toHaveLength(90 + 12 + 6 + 57);
+    expect(testIds).toEqual(expect.arrayContaining(['test-q-1-01', 'testforordningen-1-1']));
+    expect(
+      testIds.filter((id) => !id.startsWith('test-') && !id.startsWith('testforordningen-')),
+    ).toEqual([]);
+  });
+
+  it('finds source files of the test package and of the development release', () => {
+    // Metro writes the source paths relative to the repository root.
+    const release = path.relative(repoRoot, developmentReleaseFile).replaceAll('\\', '/');
+    expect(release).toBe('apps/learner/src/dev/test-release.json');
+
+    const testFiles = [
+      release,
+      'packages/test-package/src/index.ts',
+      'node_modules/.pnpm/node_modules/@kortklar/test-package/src/index.ts',
+      'C:\\work\\korkort-app\\apps\\learner\\src\\dev\\media.ts',
+    ];
+    const appFiles = [
+      'apps/learner/app/_layout.tsx',
+      'apps/learner/src/content/releases.ts',
+      'apps/learner/src/developer/notes.ts',
+      'packages/local-store/src/content.ts',
+      'node_modules/.pnpm/my-test-package@1.0.0/node_modules/my-test-package/index.js',
+      '__prelude__',
+    ];
+    expect(findTestContent([bundle('', [...appFiles, ...testFiles])], testIds)).toEqual(
+      testFiles.map((file) => `android/entry.hbc has the file ${file}`),
+    );
+  });
+
+  it('finds the IDs of test items in the bundled code, where a bundled release shows', () => {
+    const code = 'x\u0000question/test-q-1-01\u0000test-sign-12\u0000testforordningen-9-1\u0000y';
+    expect(findTestContent([bundle(code)], testIds)).toEqual([
+      'android/entry.hbc has 3 IDs of items in the test package, such as test-q-1-01, test-sign-12, testforordningen-9-1',
+    ]);
+    expect(findTestContent([bundle('SELECT * FROM questions WHERE package = ?')], testIds)).toEqual(
+      [],
+    );
+  });
+});

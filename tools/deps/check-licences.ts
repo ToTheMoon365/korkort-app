@@ -1,5 +1,6 @@
 // CI check: fails when a package that ships in the learner app has a licence
-// outside the allow-list in section 12 of the process handbook.
+// outside the allow-list in section 12 of the process handbook, or when test
+// content reaches the app's production bundles (test plan, section 5).
 //
 // Usage: node tools/deps/check-licences.ts
 //
@@ -13,6 +14,8 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { loadTestPackage } from '@kortklar/test-package';
+
 import { isRecord, isText } from './guards.ts';
 import {
   findLicenceViolations,
@@ -24,6 +27,7 @@ import {
   type ShippedPackage,
 } from './licences.ts';
 import { runNode } from './run.ts';
+import { findTestContent, testContentIds, type Bundle } from './test-content.ts';
 
 const appPackage = '@kortklar/learner';
 const repoRoot = path.resolve(import.meta.dirname, '../..');
@@ -39,9 +43,8 @@ const addFolder = (folder: string, delivery: Delivery): void => {
   folders.set(folder, deliveries);
 };
 
-// Packages with code in the JavaScript bundles. Metro writes the source paths
-// relative to its server root, which is the repository root.
-const bundleSources = (): unknown[] => {
+/** The app's production bundles for Android and iOS, with their source maps. */
+const exportBundles = (): Bundle[] => {
   const outputDir = mkdtempSync(path.join(tmpdir(), 'kortklar-licences-'));
   try {
     const exportArgs = ['export', '--platform', 'android', '--platform', 'ios', '--source-maps'];
@@ -54,21 +57,30 @@ const bundleSources = (): unknown[] => {
     return ['android', 'ios'].flatMap((platform) => {
       const bundleDir = path.join(outputDir, '_expo', 'static', 'js', platform);
       return readdirSync(bundleDir)
-        .filter((name) => name.endsWith('.map'))
-        .flatMap((file) => {
-          const map: unknown = JSON.parse(readFileSync(path.join(bundleDir, file), 'utf8'));
+        .filter((name) => !name.endsWith('.map'))
+        .map((file) => {
+          const mapFile = `${file}.map`;
+          const map: unknown = JSON.parse(readFileSync(path.join(bundleDir, mapFile), 'utf8'));
           if (!isRecord(map) || !Array.isArray(map.sources)) {
-            throw new Error(`the source map ${file} has no "sources" list`);
+            throw new Error(`the source map ${mapFile} has no "sources" list`);
           }
-          return map.sources as unknown[];
+          return {
+            name: `${platform}/${file}`,
+            code: readFileSync(path.join(bundleDir, file)),
+            sources: (map.sources as unknown[]).filter(isText),
+          };
         });
     });
   } finally {
     rmSync(outputDir, { recursive: true, force: true });
   }
 };
-for (const source of bundleSources()) {
-  const root = isText(source) ? packageRoot(source) : undefined;
+const bundles = exportBundles();
+
+// Packages with code in the JavaScript bundles. Metro writes the source paths
+// relative to its server root, which is the repository root.
+for (const source of bundles.flatMap(({ sources }) => sources)) {
+  const root = packageRoot(source);
   if (root !== undefined) {
     // A path with a drive letter is already absolute.
     addFolder(/^[A-Za-z]:\//.test(root) ? root : path.join(repoRoot, root), 'JavaScript bundle');
@@ -170,4 +182,18 @@ if (violations.length === 0) {
       'tools/deps/licence-allowlist.json.',
   );
   process.exitCode = 1;
+}
+
+// The bundles are production bundles, so the test package and the release
+// that the development build carries must be missing from them.
+const testContent = findTestContent(bundles, testContentIds(loadTestPackage()));
+if (testContent.length > 0) {
+  console.error('Test content is in the production bundles of the app (test plan, section 5):');
+  for (const finding of testContent) console.error(`  ${finding}`);
+  console.error(
+    'The app may load test content only in a __DEV__ branch, as apps/learner/src/content/releases.ts does.',
+  );
+  process.exitCode = 1;
+} else {
+  console.log('No test content is in the bundles.');
 }

@@ -1,8 +1,11 @@
-// Helpers that set up the device for a test: its language and the stored
-// choice of interface language.
+// Helpers that set up the device for a test: its language, the stored
+// choice of interface language and the local store.
 import { jest } from '@jest/globals';
 import { getLocales, type Locale } from 'expo-localization';
+import { deleteDatabaseSync } from 'expo-sqlite';
 import Storage from 'expo-sqlite/kv-store';
+
+import { storeName } from '../store/StoreProvider';
 
 /** Sets the language of the device, for example 'so' or 'de'. */
 export function setDeviceLanguage(languageCode: string, textDirection: 'ltr' | 'rtl' = 'ltr') {
@@ -28,4 +31,9 @@ export function setDeviceLanguage(languageCode: string, textDirection: 'ltr' | '
 /** Forgets the stored choice of interface language, as on a new install. */
 export function clearStoredChoices() {
   Storage.clearSync();
+}
+
+/** Removes the local store with its releases and answers, as on a new install. */
+export function deleteStore() {
+  deleteDatabaseSync(storeName);
 }

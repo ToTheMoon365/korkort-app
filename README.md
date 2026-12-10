@@ -47,6 +47,8 @@ pnpm demo
 
 `pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left.
 
+At its first start, the development build installs a release of the synthetic [test package](packages/test-package/README.md) in the app's local store, so that the app has content before the first real release exists. A production build never carries the test package, and `pnpm check:licences` fails if it does.
+
 ## Folder structure
 
 | Path | Contents |
@@ -60,12 +62,13 @@ pnpm demo
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR), the [tools landscape](docs/decisions/tools-landscape.md), the [risk register](docs/decisions/risk-register.md) and the [data inventory](docs/decisions/data-inventory.md) |
 | [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
 | [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |
+| [packages/coach/](packages/coach/) | The core of the AI gateway: the coach question check, the grounded model request, the answer events, the daily limit and the cost cap |
 | [packages/content-schema/](packages/content-schema/) | The content schema, the content checks and the release build, with the content file format |
 | [packages/local-store/](packages/local-store/) | The learner's local store on the device: the installed content releases and the answer events in SQLite |
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks, and the content build |
+| [tools/](tools/) | Traceability, git and dependency checks, the content build and the evaluation of the coach |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |
@@ -92,9 +95,10 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm knip` | Finds unused files, exports and dependencies |
 | `pnpm check:texts` | Fails when an interface text of the app lacks a translation or a plural form (SWR-APP-059) |
 | `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
-| `pnpm check:licences` | Bundles the app and checks the licences of the packages that ship |
+| `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list or when test content ships |
 | `pnpm check:audit` | Fails on high or critical security advisories |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
+| `pnpm content:dev-release` | Builds the release of the test package that the development build of the app installs, after a change to the test package |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |
 | `pnpm check:branch <name>` | Checks a branch name |
