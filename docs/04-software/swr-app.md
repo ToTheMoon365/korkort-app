@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.9
+version: 1.10
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2320,13 +2320,13 @@ The pilot app shall run in Expo Go on iPhone, using only native libraries that E
 id: SWR-APP-138
 title: Pilot in Expo Go
 type: constraint
-status: approved
+status: deprecated
 priority: could
 phase: pilot
 parents: SYS-168
 sources: ADR-002, D-103
 verification: test
-rationale: iPhone testers can join as best effort (D-103).
+rationale: iPhone testers can join as best effort (D-103). Deprecated by D-110: the pilot runs only on Android, because Expo Go would send testers' data to Expo in the United States (ADR-010).
 ```
 
 ## 19. Security
@@ -2411,3 +2411,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.7 | 2026-12-09 | Change request: SWR-APP-028 could not be met with a scope of exactly 20 questions, because after 20 answers every question was among the previous 20. A scope of 20 or fewer now waits for every other question of the scope, which the core already does. |
 | 1.8 | 2026-12-10 | Change request for ADR-010: SWR-APP-136 takes the app updates from the system's own update server instead of EAS Update, and SWR-APP-112 refers to those updates. EAS Update would send testers' IP addresses to Expo in the United States (SYS-138, SYS-139). |
 | 1.9 | 2026-12-10 | SWR-APP-031 is verified: WP-018 added the readiness estimate to the core, and TC-APP-024 passes. SWR-APP-032, SWR-APP-033 and SWR-APP-034 stay approved: the core computes the shares per test area, the answers still needed and the progress per test area, and TC-APP-027 passes, but the app shows them only when the readiness screen comes. |
+| 1.10 | 2026-12-10 | Change request for D-110: SWR-APP-138 (the pilot in Expo Go on iPhone) is deprecated, because the pilot runs only on Android. |

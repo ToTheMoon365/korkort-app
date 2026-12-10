@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.4
-date: 2026-12-08
+version: 1.5
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -856,8 +856,8 @@ status: approved
 priority: must
 phase: launch
 parents: BG-002
-sources: D-026, D-038, D-103
-rationale: The product vision targets both platforms. The SyRS sets the supported operating system versions. The pilot runs on Android, with iPhone only as best effort (D-103).
+sources: D-026, D-038, D-103, D-110
+rationale: The product vision targets both platforms. The SyRS sets the supported operating system versions. The pilot runs only on Android, and iPhone comes with the launch (D-110).
 ```
 
 ### STK-042 Country-specific packages
@@ -1097,8 +1097,8 @@ status: approved
 priority: must
 phase: pilot
 parents: BG-001
-sources: D-038, D-039, D-103
-rationale: An installable package on Android avoids the store fees during the pilot (D-038). iPhone is best effort in the pilot, through Expo Go if it works at no cost (D-103).
+sources: D-038, D-039, D-103, D-110
+rationale: An installable package on Android avoids the store fees during the pilot (D-038). The pilot runs only on Android (D-110).
 ```
 
 ### STK-052 Pilot at zero cost
@@ -1137,3 +1137,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.2 | 2026-12-05 | Change request for D-043: STK-021 now covers other Swedish eIDs, and STK-058 lets a guardian buy for a learner under 18 without BankID. Approved by the PO's merge. |
 | 1.3 | 2026-12-05 | Change request for D-103: the pilot runs on Android. STK-041 moved to the launch and STK-051 limited to Android. Approved by the PO's merge. |
 | 1.4 | 2026-12-08 | Change request for D-107: STK-059 requires the product to meet the licence terms of the third-party software that it contains. |
+| 1.5 | 2026-12-10 | Change request for D-110: the rationales of STK-041 and STK-051 say that the pilot runs only on Android. No statement changes. |

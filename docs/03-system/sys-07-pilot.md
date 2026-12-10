@@ -4,8 +4,8 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.2
-date: 2026-12-05
+version: 1.3
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ These requirements apply in pilot mode only (see [syrs.md](syrs.md) section 4). 
 
 The pilot has no BankID (D-102). Testers sign in with a one-time code sent by email, so there are no passwords in the pilot either.
 
-The pilot runs on Android. iPhone is best effort through Expo Go (D-103).
+The pilot runs only on Android. iPhone comes with the public launch (D-110).
 
 ### SYS-155 Pilot content
 
@@ -134,7 +134,7 @@ phase: pilot
 parents: STK-051
 sources: D-038, D-103
 verification: demonstration
-rationale: An installation file avoids the store fees during the pilot (D-038). The pilot runs on Android (D-103); iPhone is covered by SYS-168.
+rationale: An installation file avoids the store fees during the pilot (D-038). The pilot runs only on Android (D-103, D-110).
 ```
 
 ### SYS-162 Free plans only
@@ -162,13 +162,30 @@ Invited testers shall be able to run the pilot on iPhone through Expo Go.
 id: SYS-168
 title: Pilot on iPhone
 type: constraint
-status: approved
+status: deprecated
 priority: could
 phase: pilot
 parents: STK-041
 sources: D-038, D-103
 verification: demonstration
-rationale: Best effort (D-103). The work stops if a short, timeboxed check shows that Expo Go on iOS cannot open the pilot for invited testers at no cost. iOS is required from the public launch (STK-041).
+rationale: Best effort (D-103). The work stops if a short, timeboxed check shows that Expo Go on iOS cannot open the pilot for invited testers at no cost. iOS is required from the public launch (STK-041). Deprecated by D-110, because Expo Go would send testers' data to Expo in the United States (ADR-010). iPhone comes with the App Store at the launch.
+```
+
+### SYS-170 Pilot question bank
+
+When the pilot starts, the car B package shall contain at least 300 published questions, with at least 60 in each test area.
+
+```req
+id: SYS-170
+title: Pilot question bank
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: STK-001, STK-006, STK-008
+sources: D-109
+verification: inspection
+rationale: A smaller bank repeats too soon in adaptive practice, and the readiness estimate needs 150 answered questions with 10 in each test area (SYS-026). 60 per test area also leaves room for the exam simulation to draw 14 from each area (D-108).
 ```
 
 ## Change log
@@ -178,3 +195,4 @@ rationale: Best effort (D-103). The work stops if a short, timeboxed check shows
 | 1.0 | 2026-12-05 | First version with SYS-155 to SYS-162, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-103: SYS-161 limited to Android and SYS-168 added for iPhone as best effort. |
 | 1.2 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database that the PO approved. |
+| 1.3 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 sets the size of the pilot's question bank, SYS-168 is deprecated, and the introduction and the rationale of SYS-161 say that the pilot runs only on Android. |
