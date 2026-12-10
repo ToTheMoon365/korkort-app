@@ -3,10 +3,12 @@
 // The system test cases TC-APP-001, TC-APP-007, TC-APP-009 and TC-APP-109
 // check the same on a device.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { parseRelease } from '@kortklar/content-schema';
 import { answerEvents } from '@kortklar/local-store';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
+import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
@@ -29,7 +31,18 @@ async function press(name: string | RegExp, role: 'button' | 'link' | 'radio' = 
   await fireEvent.press(screen.getByRole(role, { name }));
 }
 
+/**
+ * The release of the test package alone. The development build also carries
+ * the preview of the car B drafts and practises it first (WP-045), but the
+ * drafts change while the test package stays the same.
+ */
+const testPackageOnly = releases
+  .bundledReleases()
+  .map(parseRelease)
+  .filter((release) => release.package.id === 'test');
+
 beforeEach(() => {
+  jest.spyOn(releases, 'bundledReleases').mockReturnValue(testPackageOnly);
   clearStoredChoices();
   deleteStore();
   setDeviceLanguage('sv');
