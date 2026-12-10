@@ -19,6 +19,20 @@ export {
   type AdaptiveGroups,
   type AdaptiveRequest,
 } from './practice.ts';
+export {
+  areaProgress,
+  estimateReadiness,
+  passProbability,
+  readinessData,
+  readinessMinimumAnswered,
+  readinessMinimumPerArea,
+  type AreaProgress,
+  type AreaReadiness,
+  type ProgressRequest,
+  type Readiness,
+  type ReadinessData,
+  type ReadinessRequest,
+} from './progress.ts';
 export { seededRandom, type Random } from './random.ts';
 export {
   signChoiceCount,

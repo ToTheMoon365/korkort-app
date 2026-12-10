@@ -60,7 +60,7 @@ export function questionRecords(events: readonly AnswerEvent[]): Map<string, Que
     sessionLengths.set(event.sessionId, positionInSession + 1);
     const previous = records.get(event.questionId);
     records.set(event.questionId, {
-      mastery: nextMastery(previous?.mastery ?? prior, event.correct),
+      mastery: masteryAfter(previous?.mastery, event.correct),
       intervalDays: event.correct ? nextInterval(previous?.intervalDays ?? 0) : 0,
       last: event,
       positionInSession,
@@ -74,7 +74,12 @@ export function inAnswerOrder(events: readonly AnswerEvent[]): AnswerEvent[] {
   return events.toSorted((a, b) => a.answeredAt - b.answeredAt);
 }
 
-function nextMastery(mastery: number, correct: boolean): number {
+/**
+ * The mastery estimate after an answer, from the estimate before it, which is
+ * undefined before the first answer (SWR-APP-024).
+ */
+export function masteryAfter(before: number | undefined, correct: boolean): number {
+  const mastery = before ?? prior;
   return correct ? mastery + learningRate * (1 - mastery) : mastery * (1 - learningRate);
 }
 

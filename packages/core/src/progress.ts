@@ -1,0 +1,456 @@
+import { inAnswerOrder, masteryAfter, type AnswerEvent } from './answers.ts';
+import type { ExamFormat, ExamQuestion } from './exam.ts';
+
+/** SWR-APP-033: the readiness estimate needs answers to 150 questions of the package. */
+export const readinessMinimumAnswered = 150;
+/** SWR-APP-033: and to 10 questions in each test area of the exam format. */
+export const readinessMinimumPerArea = 10;
+
+/** SWR-APP-031 uses the exam simulations of the last 30 days, and SWR-APP-034 compares with 30 days earlier. */
+const windowDays = 30;
+const dayMs = 24 * 60 * 60 * 1000;
+
+/**
+ * The lower edges of the ranges of mastery estimates, and of days since a
+ * question's previous answer, in which the learner's own answers calibrate
+ * the mastery estimates.
+ */
+const masteryEdges = [0.4, 0.7, 0.85, 0.95];
+const elapsedDayEdges = [2, 7, 21];
+/** How many answers the mastery estimates themselves count as in a mastery range. */
+const masteryRangeWeight = 10;
+/** How many answers the calibration of a mastery range counts as in each of its time ranges. */
+const elapsedRangeWeight = 10;
+/** First answers lose half their weight in this many days, so recent learning counts most. */
+const firstAnswerHalfLifeDays = 14;
+/** How many first answers the accuracy in all areas counts as in one area. */
+const areaPriorWeight = 5;
+/** How many first answers an accuracy of one half counts as in all areas. */
+const overallPriorWeight = 2;
+/** How many exam answers the estimate from practice counts as against the exam simulations of the last 30 days. */
+const examPriorWeight = 35;
+/**
+ * Gauss–Hermite nodes and weights, with which the probability of passing is
+ * averaged over the uncertainty of the expected shares.
+ */
+const uncertaintyNodes = [
+  [-2.020182870456086, 0.01995324205904591],
+  [-0.9585724646138185, 0.3936193231522412],
+  [0, 0.9453087204829419],
+  [0.9585724646138185, 0.3936193231522412],
+  [2.020182870456086, 0.01995324205904591],
+] as const;
+
+/** The questions of the package that the learner can get, and the learner's answers. */
+export interface ProgressRequest {
+  /** The questions of the package in the installed release. Answers to other questions do not count (SWR-APP-113). */
+  questions: readonly ExamQuestion[];
+  /** All the learner's answer events of the package. */
+  events: readonly AnswerEvent[];
+  /** The time now, in milliseconds since 1970-01-01 UTC. */
+  now: number;
+}
+
+/** The progress in one test area (SWR-APP-034). */
+export interface AreaProgress {
+  testArea: string;
+  /** The questions of the area that the learner has answered at least once. */
+  answered: number;
+  /** The share of those questions whose most recent answer was correct, or undefined when none is answered. */
+  shareCorrect: number | undefined;
+  /**
+   * The share now minus the share 30 days earlier, or undefined when the
+   * learner had answered no question of the area 30 days earlier.
+   */
+  change: number | undefined;
+}
+
+/**
+ * The progress in each test area, in the order in which the areas first occur
+ * among the questions (SWR-APP-034). A question counts once, with its most
+ * recent answer. The share 30 days earlier uses only the answers given until
+ * then.
+ */
+export function areaProgress(request: ProgressRequest): AreaProgress[] {
+  const { questions, events, now } = request;
+  const current = latestCorrect(events, Number.POSITIVE_INFINITY);
+  const earlier = latestCorrect(events, now - windowDays * dayMs);
+  return [...questionsByArea(questions)].map(([testArea, inArea]) => {
+    const shareNow = shareOfCorrect(inArea, current);
+    const shareThen = shareOfCorrect(inArea, earlier);
+    return {
+      testArea,
+      answered: shareNow.answered,
+      shareCorrect: shareNow.share,
+      change:
+        shareNow.share === undefined || shareThen.share === undefined
+          ? undefined
+          : shareNow.share - shareThen.share,
+    };
+  });
+}
+
+/** What the readiness estimate still needs (SWR-APP-033). */
+export interface ReadinessData {
+  /** The questions of the package that the learner has answered. */
+  answered: number;
+  /** The answered questions per test area of the exam format. */
+  answeredPerArea: Readonly<Record<string, number>>;
+  /**
+   * The fewest further questions that the learner must answer before the
+   * estimate can be shown: 0 when there are enough answers.
+   */
+  needed: number;
+}
+
+/**
+ * Counts the answered questions in all and per test area of the format, and
+ * how many more the learner needs: at least 150 questions, and 10 in each test
+ * area. A new question counts towards both, so the learner needs the larger of
+ * the two shortfalls.
+ */
+export function readinessData(request: ProgressRequest & { format: ExamFormat }): ReadinessData {
+  const answeredIds = new Set(request.events.map((event) => event.questionId));
+  const answeredPerArea: Record<string, number> = {};
+  let answered = 0;
+  for (const question of request.questions) {
+    if (!answeredIds.has(question.id)) continue;
+    answered += 1;
+    answeredPerArea[question.testArea] = (answeredPerArea[question.testArea] ?? 0) + 1;
+  }
+  let areaShortfall = 0;
+  for (const area of Object.keys(request.format.questionsPerTestArea)) {
+    answeredPerArea[area] ??= 0;
+    areaShortfall += Math.max(0, readinessMinimumPerArea - (answeredPerArea[area] ?? 0));
+  }
+  const needed = Math.max(Math.max(0, readinessMinimumAnswered - answered), areaShortfall);
+  return { answered, answeredPerArea, needed };
+}
+
+export interface ReadinessRequest extends ProgressRequest {
+  /** The exam format of the installed release. */
+  format: ExamFormat;
+  /** The study sessions that were exam simulations. */
+  examSessionIds: ReadonlySet<string>;
+}
+
+/** The expected share of correct answers in one test area of an exam simulation (SWR-APP-032). */
+export interface AreaReadiness {
+  testArea: string;
+  /** Between 0 and 1. */
+  expectedShare: number;
+}
+
+/** The readiness estimate (SWR-APP-031, SWR-APP-032). */
+export interface Readiness {
+  /** The probability of passing an exam simulation assembled by the format, between 0 and 1. */
+  probability: number;
+  /** The test areas that the format draws questions from, in the format's order. */
+  areas: AreaReadiness[];
+}
+
+/**
+ * Estimates the probability that the learner passes an exam simulation that
+ * the format assembles from the package's questions (SWR-APP-031), and the
+ * expected share of correct answers in each test area (SWR-APP-032).
+ *
+ * 1. A question that the learner has answered counts with its mastery
+ *    estimate (SWR-APP-024), calibrated by the learner's own answers. Every
+ *    answer to a question answered before shows how far the learner's answers
+ *    beat or fell short of the estimate, by range of estimates and by the
+ *    days since the question's previous answer, so that forgetting counts.
+ * 2. A question not yet answered counts with the learner's accuracy on new
+ *    questions of its area: the share of first answers that were correct.
+ *    Recent first answers weigh most, because the learner learns, and an area
+ *    with few first answers leans on the accuracy in all areas.
+ * 3. The exam simulations of the last 30 days correct the estimate. Each exam
+ *    answer is compared with what steps 1 and 2 expected just before it, and
+ *    the mean difference moves every area. Without exam simulations the
+ *    estimate rests on practice alone.
+ * 4. The expected share of an area is the mean over its questions, since an
+ *    exam draws its questions of the area at random. The probability of
+ *    passing counts the answers as independent answers at the areas' shares,
+ *    with the unscored questions chosen at random (`passProbability`).
+ * 5. The estimate allows for its own uncertainty. The fewer exam answers and
+ *    first answers it rests on, the wider the range of shares around the
+ *    expected ones over which it averages the probability of passing.
+ *
+ * The simulation of TC-APP-024 checks the calibration. Show the estimate only
+ * when `readinessData` needs no more answers (SWR-APP-033).
+ */
+export function estimateReadiness(request: ReadinessRequest): Readiness {
+  const model = learnerModel(request);
+  const byArea = questionsByArea(request.questions);
+  const areas = examAreas(request.format).map((testArea) => {
+    const inArea = byArea.get(testArea) ?? [];
+    if (inArea.length === 0) {
+      throw new Error(`Test area ${testArea} of the exam format has no questions.`);
+    }
+    const sum = inArea.reduce((total, question) => total + model.expected(question), 0);
+    return { testArea, expectedShare: clamp(sum / inArea.length + model.examShift) };
+  });
+  const spread = model.spread(areas);
+  let probability = 0;
+  let weights = 0;
+  for (const [node, weight] of uncertaintyNodes) {
+    const offset = node * Math.SQRT2 * spread;
+    const shifted = areas.map((area) => ({
+      ...area,
+      expectedShare: clamp(area.expectedShare + offset),
+    }));
+    probability += weight * passProbability(request.format, shifted);
+    weights += weight;
+  }
+  return { probability: clamp(probability / weights), areas };
+}
+
+/**
+ * The chance that the correct scored answers reach the pass mark, when every
+ * answer is independent and correct with its area's expected share.
+ *
+ * The exam leaves a random choice of its questions unscored, and that choice
+ * does not depend on the answers. With c correct answers among all the exam's
+ * questions, the correct answers among the unscored ones therefore follow the
+ * hypergeometric distribution, and the score is c minus them.
+ */
+export function passProbability(format: ExamFormat, areas: readonly AreaReadiness[]): number {
+  let correctInAll = [1];
+  let questions = 0;
+  for (const testArea of examAreas(format)) {
+    const share = areas.find((area) => area.testArea === testArea)?.expectedShare;
+    if (share === undefined) throw new Error(`Test area ${testArea} has no expected share.`);
+    const count = format.questionsPerTestArea[testArea] ?? 0;
+    correctInAll = convolve(correctInAll, binomial(count, share));
+    questions += count;
+  }
+  const unscored = questions - format.scored;
+  let passing = 0;
+  correctInAll.forEach((chance, correct) => {
+    for (let inUnscored = 0; correct - inUnscored >= format.passMark; inUnscored += 1) {
+      const ways = choose(correct, inUnscored) * choose(questions - correct, unscored - inUnscored);
+      passing += chance * ways;
+    }
+  });
+  return clamp(passing / choose(questions, unscored));
+}
+
+/** The test areas that the format draws questions from, in its order. */
+function examAreas(format: ExamFormat): string[] {
+  return Object.entries(format.questionsPerTestArea)
+    .filter(([, count]) => count > 0)
+    .map(([testArea]) => testArea);
+}
+
+/** Answers that calibrate the mastery estimates: how many, how many correct, and the sum of the estimates before them. */
+interface Tally {
+  answers: number;
+  correct: number;
+  expected: number;
+}
+
+interface LearnerModel {
+  /** The chance that the learner answers the question correctly now, before the exam correction. */
+  expected(question: ExamQuestion): number;
+  /** How far the exam simulations of the last 30 days move every area. */
+  examShift: number;
+  /**
+   * The standard deviation of the expected shares: that of the exam
+   * correction, from the exam answers and the 35 that practice counts as,
+   * and that of the accuracy on new questions, for the unanswered share of
+   * the package.
+   */
+  spread(areas: readonly AreaReadiness[]): number;
+}
+
+/** Steps 1 to 3 of `estimateReadiness`, in one pass over the answers in the order the learner gave them. */
+function learnerModel(request: ReadinessRequest): LearnerModel {
+  const { questions, events, now, examSessionIds } = request;
+  const areaOf = new Map(questions.map((question) => [question.id, question.testArea]));
+  const records = new Map<string, { mastery: number; answeredAt: number }>();
+  const byMastery = masteryEdges.map(emptyTally).concat(emptyTally());
+  const byElapsed = byMastery.map(() => elapsedDayEdges.map(emptyTally).concat(emptyTally()));
+  const firstAnswers = new FirstAnswers();
+  const since = now - windowDays * dayMs;
+  let examDifference = 0;
+  let examAnswers = 0;
+
+  const correction = (mastery: number, days: number): number => {
+    const range = rangeOf(mastery, masteryEdges);
+    const own = byMastery[range] ?? emptyTally();
+    const ownCorrection = (own.correct - own.expected) / (own.answers + masteryRangeWeight);
+    const cell = byElapsed[range]?.[rangeOf(days, elapsedDayEdges)] ?? emptyTally();
+    return (
+      (cell.correct - cell.expected + elapsedRangeWeight * ownCorrection) /
+      (cell.answers + elapsedRangeWeight)
+    );
+  };
+  const expectedAt = (questionId: string, testArea: string, at: number): number => {
+    const record = records.get(questionId);
+    if (record === undefined) return firstAnswers.accuracy(testArea);
+    const days = Math.max(0, (at - record.answeredAt) / dayMs);
+    return clamp(record.mastery + correction(record.mastery, days));
+  };
+
+  for (const event of inAnswerOrder(events)) {
+    const testArea = areaOf.get(event.questionId);
+    if (testArea === undefined) continue;
+    firstAnswers.ageTo(event.answeredAt);
+    if (examSessionIds.has(event.sessionId) && event.answeredAt >= since) {
+      examDifference +=
+        Number(event.correct) - expectedAt(event.questionId, testArea, event.answeredAt);
+      examAnswers += 1;
+    }
+    const record = records.get(event.questionId);
+    if (record === undefined) {
+      firstAnswers.add(testArea, event.correct);
+    } else {
+      const range = rangeOf(record.mastery, masteryEdges);
+      const days = (event.answeredAt - record.answeredAt) / dayMs;
+      for (const tally of [byMastery[range], byElapsed[range]?.[rangeOf(days, elapsedDayEdges)]]) {
+        if (tally === undefined) continue;
+        tally.answers += 1;
+        tally.correct += Number(event.correct);
+        tally.expected += record.mastery;
+      }
+    }
+    records.set(event.questionId, {
+      mastery: masteryAfter(record?.mastery, event.correct),
+      answeredAt: event.answeredAt,
+    });
+  }
+  firstAnswers.ageTo(now);
+
+  return {
+    expected: (question) => expectedAt(question.id, question.testArea, now),
+    examShift: examDifference / (examAnswers + examPriorWeight),
+    spread: (areas) => {
+      const share =
+        areas.reduce((sum, area) => sum + area.expectedShare, 0) / Math.max(1, areas.length);
+      const unanswered = 1 - records.size / Math.max(1, areaOf.size);
+      return Math.sqrt(
+        (share * (1 - share)) / (examAnswers + examPriorWeight) +
+          unanswered ** 2 * firstAnswers.variance(),
+      );
+    },
+  };
+}
+
+/** The first answer to each question, weighted by age: an answer `age` days old weighs 0.5^(age / 14). */
+class FirstAnswers {
+  private readonly byArea = new Map<string, { correct: number; weight: number }>();
+  private correct = 0;
+  private weight = 0;
+  private agedTo = Number.NEGATIVE_INFINITY;
+
+  /** Ages every weight to the time `at`. Earlier times change nothing. */
+  ageTo(at: number): void {
+    if (at <= this.agedTo) return;
+    const factor = Number.isFinite(this.agedTo)
+      ? 0.5 ** ((at - this.agedTo) / dayMs / firstAnswerHalfLifeDays)
+      : 1;
+    for (const sum of this.byArea.values()) {
+      sum.correct *= factor;
+      sum.weight *= factor;
+    }
+    this.correct *= factor;
+    this.weight *= factor;
+    this.agedTo = at;
+  }
+
+  add(testArea: string, correct: boolean): void {
+    const sum = this.byArea.get(testArea) ?? { correct: 0, weight: 0 };
+    sum.correct += Number(correct);
+    sum.weight += 1;
+    this.byArea.set(testArea, sum);
+    this.correct += Number(correct);
+    this.weight += 1;
+  }
+
+  /** The accuracy on new questions of the area, which leans on all areas, which lean on one half. */
+  accuracy(testArea: string): number {
+    const sum = this.byArea.get(testArea) ?? { correct: 0, weight: 0 };
+    return (sum.correct + areaPriorWeight * this.overall()) / (sum.weight + areaPriorWeight);
+  }
+
+  /** The variance of the accuracy in all areas, as an estimate from the weighted first answers. */
+  variance(): number {
+    const overall = this.overall();
+    return (overall * (1 - overall)) / (this.weight + overallPriorWeight);
+  }
+
+  private overall(): number {
+    return (this.correct + overallPriorWeight * 0.5) / (this.weight + overallPriorWeight);
+  }
+}
+
+function emptyTally(): Tally {
+  return { answers: 0, correct: 0, expected: 0 };
+}
+
+/** The index of the range that `value` falls in: the number of lower edges at or below it. */
+function rangeOf(value: number, edges: readonly number[]): number {
+  return edges.filter((edge) => value >= edge).length;
+}
+
+function clamp(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
+function choose(n: number, k: number): number {
+  if (k < 0 || k > n) return 0;
+  let result = 1;
+  for (let index = 1; index <= k; index += 1) result = (result * (n - k + index)) / index;
+  return result;
+}
+
+/** The chances of 0 to n correct answers out of n, each correct with probability p. */
+function binomial(n: number, p: number): number[] {
+  let distribution = [1];
+  for (let index = 0; index < n; index += 1) distribution = convolve(distribution, [1 - p, p]);
+  return distribution;
+}
+
+function convolve(a: readonly number[], b: readonly number[]): number[] {
+  const result = new Array<number>(a.length + b.length - 1).fill(0);
+  a.forEach((x, i) => {
+    b.forEach((y, j) => {
+      result[i + j] = (result[i + j] ?? 0) + x * y;
+    });
+  });
+  return result;
+}
+
+function questionsByArea(questions: readonly ExamQuestion[]): Map<string, ExamQuestion[]> {
+  const byArea = new Map<string, ExamQuestion[]>();
+  for (const question of questions) {
+    const inArea = byArea.get(question.testArea) ?? [];
+    inArea.push(question);
+    byArea.set(question.testArea, inArea);
+  }
+  return byArea;
+}
+
+/** Whether the most recent answer to each question, until `until`, was correct. */
+function latestCorrect(events: readonly AnswerEvent[], until: number): Map<string, boolean> {
+  const latest = new Map<string, boolean>();
+  for (const event of inAnswerOrder(events)) {
+    if (event.answeredAt > until) break;
+    latest.set(event.questionId, event.correct);
+  }
+  return latest;
+}
+
+function shareOfCorrect(
+  inArea: readonly ExamQuestion[],
+  latest: ReadonlyMap<string, boolean>,
+): { answered: number; share: number | undefined } {
+  let answered = 0;
+  let correct = 0;
+  for (const question of inArea) {
+    const last = latest.get(question.id);
+    if (last === undefined) continue;
+    answered += 1;
+    if (last) correct += 1;
+  }
+  return { answered, share: answered === 0 ? undefined : correct / answered };
+}

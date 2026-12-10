@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.8
+version: 1.9
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -309,7 +309,7 @@ id: TC-APP-024
 title: Readiness calibration in simulation
 verifies: SWR-APP-031, SYS-025
 level: analysis
-status: approved
+status: passed
 ```
 
 ### TC-APP-025 Readiness per test area
@@ -345,7 +345,7 @@ id: TC-APP-027
 title: Progress per test area
 verifies: SWR-APP-034, SYS-028
 level: unit
-status: approved
+status: passed
 ```
 
 ## 5. AI coach
@@ -1363,3 +1363,4 @@ status: approved
 | 1.6 | 2026-12-09 | TC-APP-022 also runs a scope of exactly 20 questions, the edge of the changed SWR-APP-028. |
 | 1.7 | 2026-12-09 | TC-APP-059 passed: the automated test in `packages/local-store/test/store.test.ts` records an answer, finds the event with every field in the store when the feedback can first use it, and has the store refuse to change or delete the event (WP-006). SWR-APP-077 stays approved until the question screen records each answer through the store (WP-007). |
 | 1.8 | 2026-12-10 | Change request for ADR-010: TC-APP-084 and TC-APP-103 publish the update with the system's own update server instead of EAS Update, and TC-APP-103 downloads the APK from the web pages and checks the build's update address. |
+| 1.9 | 2026-12-10 | TC-APP-024 passed: the automated test in `packages/core/test/readiness-simulation.test.ts` simulates 1,000 learners who practise with the rules of adaptive practice and take an exam simulation every week, and the mean readiness estimate is 0.3 points from their true pass rate. A second test there keeps each fifth of the learners, ranked by estimate, within 10 points. TC-APP-027 passed: the automated test in `packages/core/test/progress.test.ts` gives answers from 40 and 10 days ago in four areas and matches the hand-calculated counts, shares and changes (WP-018). |

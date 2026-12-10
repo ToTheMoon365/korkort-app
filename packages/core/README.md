@@ -51,3 +51,20 @@ The model is simple on purpose, and it leaves room for what comes later. From th
 The three wrong choices come from the sign's own category while it has enough other signs, because signs of one category look alike and are the ones that learners mix up. When the category has too few, the rest come from the other categories at random. A package needs at least four signs, and the function refuses fewer.
 
 The sign category comes with the road sign model of SWR-CMS-049. Until the content schema has it, the function takes the category as part of its input, so it does not depend on the schema.
+
+## Readiness and progress
+
+`readinessData(request)` counts the questions of the package that the learner has answered, in all and per test area of the exam format, and how many more answers the readiness estimate needs: 150 in all and 10 in each area (SWR-APP-033). A new question counts towards both, so the larger shortfall counts.
+
+`estimateReadiness(request)` estimates the probability of passing an exam simulation that the format assembles, and the expected share of correct answers in each test area (SWR-APP-031, SWR-APP-032). It takes the questions of the installed release, the learner's answer events, the IDs of the sessions that were exam simulations, and the time now. Answers to questions that are not in the release do not count.
+
+| Part | How it counts |
+|---|---|
+| Answered questions | With their mastery estimate, calibrated by the learner's own answers. Each answer to a question answered before shows how far the learner beat or fell short of the estimate, in five ranges of estimates and four ranges of days since the previous answer, so that forgetting counts. Few answers in a range lean on the estimates themselves. |
+| New questions | With the share of correct first answers in the area. A first answer weighs half after 14 days, because the learner learns, and an area with few first answers leans on all areas. |
+| Exam simulations | Each answer in an exam simulation of the last 30 days is compared with what the model expected just before it. The mean difference moves every area. Practice counts as 35 exam answers against it, so one exam moves the estimate about two thirds of the way. |
+| Probability | The answers count as independent at the areas' expected shares, and the unscored questions are a random choice. `passProbability(format, areas)` computes this exactly. The estimate then averages it over the uncertainty of the shares, which is wide with few exam answers or many unanswered questions. |
+
+The simulation of TC-APP-024 checks the calibration. 1,000 simulated learners, each with their own knowledge per test area, practise with the rules of adaptive practice for 14 to 40 days and take an exam simulation every seventh day, and they learn, forget and slip at random. The mean estimate must be within 5 points of their true pass rate, and each fifth of them, ranked by their estimate, within 10 points. With the settings in `test/simulated-learners.ts` the mean is less than 1 point off and each fifth at most 5 points. Changed one at a time, other settings keep the mean within 4 points: forgetting twice as fast, twice as many slips in exams as in practice, learning half or one and a half times as fast, and no or twice the transfer between questions. The fifth with the highest estimates is then up to 9 points too high. With three times as many slips in exams as in practice, the mean is 6 points too high and that fifth 25 points, since practice still counts against the exams and part of the difference remains. From the launch, SYS-027 checks the calibration against the official results that learners report.
+
+`areaProgress(request)` gives for each test area the questions answered, the share whose most recent answer was correct, and the change in that share against 30 days earlier (SWR-APP-034).
