@@ -21,6 +21,11 @@ import {
   writeRelease,
   type PreparedRelease,
 } from './archive.ts';
+import {
+  developmentReleaseFile,
+  nextDevelopmentRelease,
+  readDevelopmentRelease,
+} from './development.ts';
 import { readPackageFolder } from './folder.ts';
 import { drawReviewSample, reviewSampleSize } from './sample.ts';
 
@@ -342,5 +347,48 @@ describe('the command', () => {
     expect(() => run(folder, '--archive', archive)).toThrow(
       /test-sign-01: sources\[0\]: cites Testförordningen \(2026:1\) 9 kap\. 1 §/,
     );
+  });
+});
+
+describe('the development release of the learner app (WP-006)', () => {
+  it('has the content of the test package', () => {
+    const previous = readDevelopmentRelease();
+    expect(previous, `${developmentReleaseFile} is missing`).toBeDefined();
+    const next = nextDevelopmentRelease({ previous, builtAt: secondBuild });
+    expect(next.problems.map(formatProblem)).toEqual([]);
+    expect(
+      next.changed,
+      'The test package changed. Run `pnpm content:dev-release` to update the release in the app.',
+    ).toBe(false);
+  });
+
+  it('keeps the release while the test package stays the same, and takes the next number when it changes', () => {
+    const first = nextDevelopmentRelease({ previous: undefined, builtAt: firstBuild });
+    expect(first).toMatchObject({ problems: [], changed: true, release: { number: 1 } });
+    const same = nextDevelopmentRelease({ previous: first.release, builtAt: secondBuild });
+    expect(same).toEqual({ release: first.release, problems: [], changed: false });
+
+    // An item that leaves the package changes the release, though nothing is new.
+    const folder = packageCopy();
+    rmSync(path.join(folder, 'road-signs', 'test-sign-12.yaml'));
+    const fewer = nextDevelopmentRelease({
+      previous: first.release,
+      builtAt: secondBuild,
+      packageFolder: folder,
+    });
+    expect(fewer).toMatchObject({ problems: [], changed: true, release: { number: 2 } });
+    expect(fewer.release?.roadSigns.map(({ id }) => id)).not.toContain('test-sign-12');
+
+    // A changed item needs a new version number, as in the content build.
+    edit(folder, 'questions/test-q-1-01.yaml', 'Svar A är rätt', 'Svar A stämmer');
+    const unversioned = nextDevelopmentRelease({
+      previous: first.release,
+      builtAt: secondBuild,
+      packageFolder: folder,
+    });
+    expect(unversioned.release).toBeUndefined();
+    expect(unversioned.problems.map(({ item, requirement }) => `${item} ${requirement}`)).toEqual([
+      'test-q-1-01 SWR-CMS-033',
+    ]);
   });
 });

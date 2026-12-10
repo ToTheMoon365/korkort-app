@@ -9,3 +9,7 @@ pnpm-lock.yaml
 # The test package is written by its generator, and a test checks that the
 # files are what the generator writes.
 packages/test-package/content/
+
+# The development release of the learner app is written by
+# tools/content/dev-release.ts, and a test checks that it is current.
+apps/learner/src/dev/

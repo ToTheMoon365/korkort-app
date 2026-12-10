@@ -47,6 +47,8 @@ pnpm demo
 
 `pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left.
 
+At its first start, the development build installs a release of the synthetic [test package](packages/test-package/README.md) in the app's local store, so that the app has content before the first real release exists. A production build never carries the test package, and `pnpm check:licences` fails if it does.
+
 ## Folder structure
 
 | Path | Contents |
@@ -93,9 +95,10 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm knip` | Finds unused files, exports and dependencies |
 | `pnpm check:texts` | Fails when an interface text of the app lacks a translation or a plural form (SWR-APP-059) |
 | `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
-| `pnpm check:licences` | Bundles the app and checks the licences of the packages that ship |
+| `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list or when test content ships |
 | `pnpm check:audit` | Fails on high or critical security advisories |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
+| `pnpm content:dev-release` | Builds the release of the test package that the development build of the app installs, after a change to the test package |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |
 | `pnpm check:branch <name>` | Checks a branch name |

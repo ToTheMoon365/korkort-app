@@ -148,6 +148,43 @@ describe('content releases (SWR-APP-002)', () => {
     expect(publishedQuestions(db, 'test', 'area-3')).toEqual([]);
   });
 
+  it('ignores a release that the device holds, or an older one, without reading it in full', () => {
+    const db = newStore();
+    installRelease(db, testRelease(2), '2026-12-09T11:00:00.000Z');
+    // Only the format, the number and the package ID are read, so these
+    // incomplete releases are ignored instead of refused.
+    expect(
+      installRelease(
+        db,
+        { format: 1, number: 2, package: { id: 'test' } },
+        '2026-12-09T12:00:00.000Z',
+      ),
+    ).toBe(false);
+    expect(
+      installRelease(
+        db,
+        { format: 1, number: 1, package: { id: 'test' } },
+        '2026-12-09T12:00:00.000Z',
+      ),
+    ).toBe(false);
+    // A newer one, or one in another format, is read in full.
+    expect(() =>
+      installRelease(
+        db,
+        { format: 1, number: 3, package: { id: 'test' } },
+        '2026-12-09T12:00:00.000Z',
+      ),
+    ).toThrow(/release schema/);
+    expect(() =>
+      installRelease(
+        db,
+        { format: 2, number: 2, package: { id: 'test' } },
+        '2026-12-09T12:00:00.000Z',
+      ),
+    ).toThrow(/has format 2/);
+    expect(installedRelease(db, 'test')?.installedAt).toBe('2026-12-09T11:00:00.000Z');
+  });
+
   it('refuses a release in a format that the app cannot read, or of another shape, and keeps the release it has', () => {
     const db = newStore();
     installRelease(db, testRelease(1), '2026-12-09T11:00:00.000Z');

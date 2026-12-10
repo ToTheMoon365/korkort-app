@@ -8,6 +8,12 @@ The code in `src` runs on Hermes in the learner app, so it uses only the built-i
 
 Each time the app opens the database, it runs `migrate(db)` before any other call. The schema has one step per version, and SQLite's `user_version` records how many steps the device has run. Each step runs once, in a transaction. A released step never changes: a change to the schema is a new step at the end. The store refuses a database from a newer version of the app.
 
+## In the app
+
+The app opens the store once, in [StoreProvider](../../apps/learner/src/store/StoreProvider.tsx). It opens the SQLite database `kortklar.db`, runs `migrate(db)` and passes every release that the build carries to `installRelease`. Screens get the store with `useStore()`. The development build carries a release of the [test package](../test-package/README.md), and a production build carries none yet.
+
+The store reads releases with the content schema, so the app's production bundle contains the content schema and Zod. For Android, the store, the content schema and Zod add 0.57 MB of Hermes bytecode, 0.21 MB compressed, to a bundle of 2.38 MB, 1.00 MB compressed, without them. About half of Zod's code is its 64 locales and its JSON Schema conversion, which Metro keeps because it does not remove unused exports. The cold-start test of SWR-APP-126 will show whether this needs a change, such as Metro's tree shaking.
+
 ## Content releases
 
 `installRelease(db, data, installedAt)` installs a release that comes from outside the store, such as the release file in the app:
@@ -15,6 +21,8 @@ Each time the app opens the database, it runs `migrate(db)` before any other cal
 1. It reads the release with `parseRelease` from the content schema, so it refuses a release in another format or of another shape.
 2. It installs the release when the device holds no release of the package, an older one, or one that an earlier version of the app stored in another format.
 3. It replaces the release and all its items in one transaction, so the app never sees two releases mixed. The answer events stay.
+
+A release that the device already holds, or an older one, is ignored after a look at its format, number and package ID, before it is parsed. The app can therefore offer its release at every start without reading the whole release each time.
 
 The store keeps what the app shows. It leaves out the state and the records of origin and verification, which only the content flow needs. The readers return items in the order of their IDs:
 

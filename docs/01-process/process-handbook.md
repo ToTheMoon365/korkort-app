@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.8
-date: 2026-12-09
+version: 0.9
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
@@ -229,6 +229,7 @@ Refs: SWR-APP-012, WP-012
 | Secrets in the git history | Not checked | gitleaks; blocks |
 | Lint, formatting, type check and tests | `pnpm check` | Blocks |
 | The app bundles for Android and iOS | `pnpm check:licences` | Blocks |
+| The app's production bundles contain no test content (test plan, section 5) | `pnpm check:licences` | Blocks |
 | The app's interface texts are complete in all four languages, with every plural form (SWR-APP-059) | `pnpm check:texts` | Blocks |
 | Dependencies: tracking libraries, licences, security advisories and unused packages (section 12) | `pnpm check` | Blocks |
 
@@ -306,3 +307,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.6 | 2026-12-08 | Section 7 adds the handover rule from D-106: push after every commit that builds, and keep a Progress section in a draft pull request, so that any computer can resume the work. Approved by the PO's merge. |
 | 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 8 requires every pull request to name its issue. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
 | 0.8 | 2026-12-09 | WP-009: section 9 lists the check of the interface texts, and section 12 denies the agent skills that dependencies ship. |
+| 0.9 | 2026-12-10 | WP-006: section 9 lists the check that no test content reaches the app's production bundles. |
