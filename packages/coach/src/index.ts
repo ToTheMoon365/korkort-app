@@ -9,6 +9,13 @@ export {
   type CoachEvent,
   type CoachQuestion,
 } from './protocol.ts';
+export {
+  answerReader,
+  type AnswerPart,
+  type AnswerReader,
+  type DroppedCitation,
+  type TokenUsage,
+} from './answer.ts';
 export { grounding, type CoachDocument, type DocumentSource, type Grounding } from './grounding.ts';
 export { coachInstructions } from './instructions.ts';
 export { removeContactDetails, removedDetail } from './privacy.ts';
