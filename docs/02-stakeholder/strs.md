@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -692,6 +692,38 @@ sources: D-021, D-043
 rationale: BankID requires a Swedish personal identity number, and not every learner under 18 has BankID. Without this, those learners could not buy (Q-043).
 ```
 
+### STK-061 Access given by the business owner
+
+The business owner shall be able to give a person access to a package without payment.
+
+```req
+id: STK-061
+title: Access given by the business owner
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-001, BG-002
+sources: D-114
+rationale: In the pilot, the business owner gives the testers access through their invitations (STK-050). After the launch, the business owner gives access to partners, reviewers and others of their choice (D-114).
+```
+
+### STK-062 Ending given access
+
+The business owner shall be able to end an access that the business owner gave without payment.
+
+```req
+id: STK-062
+title: Ending given access
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-001, BG-002
+sources: D-114
+rationale: Access that was given by mistake or misused, for example to spread the questions, must stop before its end date (D-114).
+```
+
 ### 5.4 Content
 
 ### STK-032 Content verified against its source
@@ -1051,6 +1083,22 @@ sources: D-107
 rationale: Open-source licences such as MIT, BSD and Apache-2.0 require the copyright and licence notices to come with every copy of the software, and the pilot APK for the testers is already a copy (D-107).
 ```
 
+### STK-060 Corrections without a new installation
+
+The business owner shall be able to deliver corrections of the learner app and its content to the installed apps without the users installing a new version.
+
+```req
+id: STK-060
+title: Corrections without a new installation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-001, BG-004
+sources: D-113
+rationale: Content errors must be fixed within 7 days in the pilot (D-040), and a new version in a store waits for the store's review. The PO asked for over-the-air updates (D-113).
+```
+
 ### 5.8 Pilot constraints
 
 ### STK-049 Pilot scope
@@ -1138,3 +1186,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.3 | 2026-12-05 | Change request for D-103: the pilot runs on Android. STK-041 moved to the launch and STK-051 limited to Android. Approved by the PO's merge. |
 | 1.4 | 2026-12-08 | Change request for D-107: STK-059 requires the product to meet the licence terms of the third-party software that it contains. |
 | 1.5 | 2026-12-10 | Change request for D-110: the rationales of STK-041 and STK-051 say that the pilot runs only on Android. No statement changes. |
+| 1.6 | 2026-12-10 | Change request for D-113 and D-114: STK-060 lets the business owner deliver corrections without a new installation. STK-061 and STK-062 let the business owner give access without payment and end it. |

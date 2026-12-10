@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1295,7 +1295,7 @@ Follow the Swedish instructions on a clean Android 9 phone: download the APK fro
 ```test
 id: TC-APP-103
 title: Pilot installation
-verifies: SWR-APP-135, SWR-APP-136, SWR-APP-137, SYS-161
+verifies: SWR-APP-135, SWR-APP-136, SWR-APP-137, SYS-161, SYS-171
 level: system
 status: approved
 ```
@@ -1308,6 +1308,18 @@ Not run: SWR-APP-138 and SYS-168 are deprecated, because the pilot runs only on 
 id: TC-APP-104
 title: Pilot in Expo Go
 verifies: SWR-APP-138, SYS-168
+level: system
+status: approved
+```
+
+### TC-APP-110 Forged update
+
+Publish an update signed with a key other than the business owner's, and restart the app twice. Expected: the app does not apply the update and keeps running the update it had.
+
+```test
+id: TC-APP-110
+title: Forged update
+verifies: SWR-APP-143, SYS-172
 level: system
 status: approved
 ```
@@ -1378,3 +1390,4 @@ status: approved
 | 1.9 | 2026-12-10 | TC-APP-024 passed: the automated test in `packages/core/test/readiness-simulation.test.ts` simulates 1,000 learners who practise with the rules of adaptive practice and take an exam simulation every week, and the mean readiness estimate is 0.3 points from their true pass rate. A second test there keeps each fifth of the learners, ranked by estimate, within 10 points. TC-APP-027 passed: the automated test in `packages/core/test/progress.test.ts` gives answers from 40 and 10 days ago in four areas and matches the hand-calculated counts, shares and changes (WP-018). |
 | 1.10 | 2026-12-10 | Change request for D-110: TC-APP-104 is not run, because SWR-APP-138 and SYS-168 are deprecated. |
 | 1.11 | 2026-12-10 | TC-APP-008 passed: the automated test in `apps/learner/src/practice/Feedback.test.tsx` renders the explanation of a question with two source references and finds both with the name, the number and the section (WP-007). TC-APP-109 adds a system test of the session of mistakes, as WP-005 planned. |
+| 1.12 | 2026-12-10 | Change request for D-113: TC-APP-110 checks that the app refuses a forged update, and TC-APP-103 also verifies SYS-171. |

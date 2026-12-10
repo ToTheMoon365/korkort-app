@@ -4,8 +4,8 @@ title: Test Cases - Web Pages (WEB)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
-date: 2026-12-08
+version: 1.2
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -66,6 +66,18 @@ level: system
 status: approved
 ```
 
+### TC-WEB-008 Redeeming a free access code
+
+Sign in on the web pages and redeem a free access code for car B. Then open the app with the same account. Expected: the web pages confirm the package and the end date, and the app gives access to car B after its next sync.
+
+```test
+id: TC-WEB-008
+title: Redeeming a free access code
+verifies: SWR-WEB-021, SYS-173
+level: system
+status: approved
+```
+
 ## 2. Information pages
 
 ### TC-WEB-005 Privacy notice, terms and languages
@@ -112,3 +124,4 @@ status: approved
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: TC-WEB-007 verifies the open-source notices. |
+| 1.2 | 2026-12-10 | Change request for D-114: TC-WEB-008 redeems a free access code. |

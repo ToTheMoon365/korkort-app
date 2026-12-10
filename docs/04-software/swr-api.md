@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -131,11 +131,11 @@ title: Entitlements in every sync
 type: functional
 status: approved
 priority: must
-phase: launch
-parents: SYS-068
-sources: ADR-001
+phase: pilot
+parents: SYS-068, SYS-174
+sources: ADR-001, D-114
 verification: test
-rationale: The app needs a recent check to keep a package usable offline.
+rationale: The app needs a recent check to keep a package usable offline. In the pilot, the sync also brings an ended access to the device (SYS-174).
 ```
 
 ### SWR-API-008 Somali audio in the pilot
@@ -697,7 +697,7 @@ rationale: Card details are entered only in Mollie's hosted checkout (ADR-007).
 
 ### SWR-API-041 One entitlement model
 
-The API shall store every entitlement with its account, package, start, end and source, where the source is one of invitation, web purchase, store purchase, guardian purchase, school licence and gift code.
+The API shall store every entitlement with its account, package, start, end and source, where the source is one of invitation, web purchase, store purchase, guardian purchase, school licence, gift code and free access code.
 
 ```req
 id: SWR-API-041
@@ -707,7 +707,7 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-123, SYS-090
-sources: ADR-001, D-035
+sources: ADR-001, D-035, D-114
 verification: inspection
 rationale: School licences can then be added without changing the model (D-035).
 ```
@@ -895,6 +895,40 @@ parents: SYS-097
 sources: D-020
 verification: test
 rationale: Gifts are a sales channel (D-020).
+```
+
+### SWR-API-102 Free access codes
+
+The API shall create free access codes for one use each, and grant a code's package and access period to the account that redeems it, starting at redemption.
+
+```req
+id: SWR-API-102
+title: Free access codes
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-173
+sources: D-114
+verification: test
+rationale: Free access codes work like gift codes without a payment (SWR-API-052), with the source free access code (SWR-API-041).
+```
+
+### SWR-API-103 Ending an entitlement
+
+When the business owner ends an entitlement, the API shall set its end to the time of ending and keep the account and its answer events.
+
+```req
+id: SWR-API-103
+title: Ending an entitlement
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-174
+sources: D-114
+verification: test
+rationale: The next sync then leaves the entitlement out (SWR-API-007), and the learner's history stays if the access is given again.
 ```
 
 ### SWR-API-053 Package catalogue
@@ -1100,6 +1134,57 @@ phase: pilot
 parents: SYS-108
 verification: test
 rationale: Every answer points to the exact version that the learner saw (SYS-108).
+```
+
+### SWR-API-099 Update server
+
+The API shall serve the app's updates with version 1 of the Expo Updates protocol, and answer each request with the latest update for its runtime version and platform.
+
+```req
+id: SWR-API-099
+title: Update server
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-171
+sources: ADR-010, D-113
+verification: test
+rationale: ADR-010 serves the updates from the EU instead of EAS Update. The same server serves the store apps after the launch (D-113).
+```
+
+### SWR-API-100 Signed updates
+
+The publish command shall sign each update of the app with the business owner's code signing key before it stores the update.
+
+```req
+id: SWR-API-100
+title: Signed updates
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-172
+sources: ADR-010
+verification: test
+rationale: The app applies only signed updates (SWR-APP-143). Only CI and the business owner hold the key (ADR-010).
+```
+
+### SWR-API-101 No lower store schema
+
+The publish command shall refuse an update or a rollback that would lower the schema version of the app's local store.
+
+```req
+id: SWR-API-101
+title: No lower store schema
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-171
+sources: ADR-010
+verification: test
+rationale: An app whose local store has a newer schema than its code cannot open the store, so the learner would lose the history on the device (ADR-010).
 ```
 
 ## 8. Sync between devices
@@ -1679,3 +1764,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-API-009 to SWR-API-098 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-10 | SWR-API-010 to SWR-API-014 are verified: WP-010 added sign-in with email codes, invitations, entitlements and device sessions to the API, and TC-API-008 to TC-API-010 pass. SWR-API-009 stays approved until the API sends its emails through Scaleway's Transactional Email. |
+| 1.3 | 2026-12-10 | Change request for D-113 and D-114: SWR-API-099 to SWR-API-101 for the update server and the publish command, SWR-API-102 for free access codes and SWR-API-103 for ending an entitlement. SWR-API-007 is needed from the pilot, and SWR-API-041 adds the source free access code. |

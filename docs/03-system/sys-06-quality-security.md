@@ -4,8 +4,8 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.3
-date: 2026-12-08
+version: 1.4
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -129,6 +129,23 @@ parents: STK-046
 sources: D-025
 verification: analysis
 rationale: D-025 requires headroom to grow tenfold.
+```
+
+### SYS-171 Updates over the air
+
+The system shall deliver new versions of the learner app's code and bundled content to the installed apps of the same native version without a new installation.
+
+```req
+id: SYS-171
+title: Updates over the air
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-060
+sources: D-113, ADR-010
+verification: test
+rationale: Corrections then reach the users within days, without a new APK in the pilot or a store review after the launch. In the pilot, the content ships inside the app (ADR-003).
 ```
 
 ## 2. Availability and resilience
@@ -464,6 +481,23 @@ verification: test
 rationale: Licences such as MIT, BSD and Apache-2.0 allow the software to be distributed on the condition that its notices come with every copy. The apps, the web pages and the admin all send copies of such software to the users' devices.
 ```
 
+### SYS-172 Authentic updates
+
+The learner app shall apply only the updates that the business owner's release process has published.
+
+```req
+id: SYS-172
+title: Authentic updates
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-060, STK-057
+sources: D-113, ADR-010
+verification: test
+rationale: A forged update would run with the app's rights on every device that applies it.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -472,3 +506,4 @@ rationale: Licences such as MIT, BSD and Apache-2.0 allow the software to be dis
 | 1.1 | 2026-12-05 | Change request for D-103: SYS-129 moved to the launch. |
 | 1.2 | 2026-12-07 | Clarification: SYS-139 applies to services that process personal data on behalf of the system. Independent controllers are named in the privacy notice instead (ADR-004, ADR-007, ADR-009). |
 | 1.3 | 2026-12-08 | Change request for D-107: SYS-169 adds the open-source notices in the learner apps, the web pages and the admin. |
+| 1.4 | 2026-12-10 | Change request for D-113: SYS-171 adds updates over the air, and SYS-172 lets the learner app apply only authentic updates. |

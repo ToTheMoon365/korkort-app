@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.2
-date: 2026-12-07
+version: 1.3
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -490,6 +490,40 @@ verification: test
 rationale: Parents and relatives often pay for a licence.
 ```
 
+### SYS-173 Free access codes
+
+The system shall let the business owner create codes that each give one package for a stated access period, without payment, to the account that redeems the code.
+
+```req
+id: SYS-173
+title: Free access codes
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-061
+sources: D-114
+verification: test
+rationale: A code can be given through any channel and works with every sign-in method (D-114). In the pilot, the invitations give the access (SYS-159).
+```
+
+### SYS-174 Ending given access
+
+The system shall let the business owner end an access that an invitation or a free access code gave, before its end date.
+
+```req
+id: SYS-174
+title: Ending given access
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-062
+sources: D-114
+verification: test
+rationale: The business owner can take back access that was given by mistake or misused (D-114). Purchased access ends only through a refund (SYS-094).
+```
+
 ## 4. Pass guarantee
 
 ### SYS-098 Engagement log
@@ -655,3 +689,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.0 | 2026-12-05 | First version with SYS-070 to SYS-101, approved by the PO's merge. |
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added for learners without BankID. SYS-070 now cites D-043, and SYS-076 applies to accounts verified with the learner's own eID. |
 | 1.2 | 2026-12-07 | Clarification: SYS-093 applies to purchases outside the app stores, and the business owner refunds purchases outside the App Store (SYS-094). The stores send their own receipts, and only Apple can refund App Store purchases (ADR-009). |
+| 1.3 | 2026-12-10 | Change request for D-114: SYS-173 adds free access codes, and SYS-174 lets the business owner end access that an invitation or a code gave. |

@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1838,6 +1838,23 @@ verification: test
 rationale: Notifications are local, so no push service is needed (ADR-009).
 ```
 
+### SWR-APP-144 Ended access notice
+
+When an entitlement ends before its end date, the app shall tell the learner at the next sync that the access to the package has ended.
+
+```req
+id: SWR-APP-144
+title: Ended access notice
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-174
+sources: D-114
+verification: test
+rationale: Without a notice, a learner whose access was ended would only find the package closed.
+```
+
 ### SWR-APP-110 Session events
 
 The app shall record the start and end of every study session with its package as session events, and sync them like answer events.
@@ -2278,21 +2295,38 @@ verification: inspection
 rationale: Testers install it without a store (ADR-002).
 ```
 
-### SWR-APP-136 Pilot updates over the air
+### SWR-APP-136 Updates over the air
 
-The pilot app shall download the updates for its runtime version from the system's own update server and apply them at the next start.
+The app shall download the updates for its runtime version from the system's own update server and apply them at the next start.
 
 ```req
 id: SWR-APP-136
-title: Pilot updates over the air
+title: Updates over the air
 type: functional
 status: approved
 priority: must
 phase: pilot
-parents: SYS-161
-sources: ADR-002, ADR-010
+parents: SYS-171
+sources: ADR-002, ADR-010, D-113
 verification: test
-rationale: Fixes reach testers without a new installation (ADR-002). The server runs in the EU, because EAS Update would send testers' data to the United States (SYS-138, ADR-010).
+rationale: Corrections reach the users without a new installation, in the pilot and in the store apps (D-113). The server runs in the EU, because EAS Update would send the users' data to the United States (SYS-138, ADR-010).
+```
+
+### SWR-APP-143 Signed updates only
+
+The app shall apply an update only when its signature verifies against the code signing certificate that the app was built with.
+
+```req
+id: SWR-APP-143
+title: Signed updates only
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-172
+sources: ADR-010
+verification: test
+rationale: Only the holder of the private key can then publish an update (SWR-API-100). expo-updates checks the signature of each update against the certificate in the app.
 ```
 
 ### SWR-APP-137 Installation instructions
@@ -2413,3 +2447,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.9 | 2026-12-10 | SWR-APP-031 is verified: WP-018 added the readiness estimate to the core, and TC-APP-024 passes. SWR-APP-032, SWR-APP-033 and SWR-APP-034 stay approved: the core computes the shares per test area, the answers still needed and the progress per test area, and TC-APP-027 passes, but the app shows them only when the readiness screen comes. |
 | 1.10 | 2026-12-10 | Change request for D-110: SWR-APP-138 (the pilot in Expo Go on iPhone) is deprecated, because the pilot runs only on Android. |
 | 1.11 | 2026-12-10 | WP-007 adds the practice screens. SWR-APP-010 is verified, because TC-APP-008 passes. SWR-APP-077 is verified: the app now shows the feedback from the stored event, and TC-APP-059 passes. SWR-APP-002, SWR-APP-005, SWR-APP-008, SWR-APP-009 and SWR-APP-011 are implemented, and their system test cases follow with the nightly emulator job (D-111). SWR-APP-001 waits for the entitlement from the sign-in (WP-011), and SWR-APP-003 for the question images (WP-007, part 2). |
+| 1.12 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-136 applies to the store apps too and refines SYS-171. SWR-APP-143 applies only signed updates, and SWR-APP-144 tells the learner when an access has ended. |

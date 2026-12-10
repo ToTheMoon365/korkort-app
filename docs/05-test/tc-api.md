@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -410,6 +410,30 @@ level: integration
 status: approved
 ```
 
+### TC-API-057 Free access codes
+
+Create two free access codes for car B with 90 days of access. Redeem the first with account A and then with account B. Redeem the second with account C, whose access to car B ends in 10 days. Expected: account A gets an entitlement with the source free access code for 90 days from the redemption, the redemption by account B is refused, and the new entitlement of account C starts when its current one ends.
+
+```test
+id: TC-API-057
+title: Free access codes
+verifies: SWR-API-102, SWR-API-041, SWR-API-042
+level: integration
+status: approved
+```
+
+### TC-API-058 Ending an entitlement
+
+End the entitlement that a tester's invitation gave, through the admin function, and sync from the tester's device. Expected: the entitlement ends at the time of ending, the sync response no longer lists it, and the account and its answer events remain.
+
+```test
+id: TC-API-058
+title: Ending an entitlement
+verifies: SWR-API-103, SWR-API-007
+level: integration
+status: approved
+```
+
 ## 6. Pass guarantee
 
 ### TC-API-033 Engagement log
@@ -446,6 +470,30 @@ Upload answers given in content versions 3 and 4 of the same question. Expected:
 id: TC-API-035
 title: Content version of answers
 verifies: SWR-API-064, SYS-108
+level: integration
+status: approved
+```
+
+### TC-API-055 Update server
+
+Publish two updates for runtime version 1 on Android and one for runtime version 2. Request the newest update for runtime versions 1, 2 and 3. Expected: each answer has the latest update for its runtime version and platform, with its signature, and runtime version 3 gets no update.
+
+```test
+id: TC-API-055
+title: Update server
+verifies: SWR-API-099
+level: integration
+status: approved
+```
+
+### TC-API-056 Publishing an update
+
+Publish an update with the publish command. Then publish an update whose local store has a lower schema version, and roll back to an update with a lower schema version. Expected: the first update is stored with a signature that verifies against the code signing certificate, and the second update and the rollback are refused with the reason.
+
+```test
+id: TC-API-056
+title: Publishing an update
+verifies: SWR-API-100, SWR-API-101
 level: integration
 status: approved
 ```
@@ -694,3 +742,4 @@ status: approved
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-10 | TC-API-008 to TC-API-010 passed: the automated tests in `services/api/test/` call the API's sign-in routes on PostgreSQL in PGlite with a moved clock. They refuse a code after 10 minutes and after 5 wrong attempts, send no sixth code within the hour, create accounts only with a valid invitation and its car B entitlement, and end a session that rests for 91 days (WP-010). |
+| 1.2 | 2026-12-10 | Change request for D-113 and D-114: TC-API-055 to TC-API-058 for the update server, the publish command, free access codes and ending an entitlement. |

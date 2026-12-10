@@ -4,8 +4,8 @@ title: Test Cases - Admin (ADM)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
-date: 2026-12-08
+version: 1.2
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -40,6 +40,18 @@ Create invitations for three addresses with an end date, use one and let one exp
 id: TC-ADM-002
 title: Invitations
 verifies: SWR-ADM-007, SYS-156, SYS-159, SWR-ADM-008
+level: system
+status: approved
+```
+
+### TC-ADM-007 Ending a tester's access
+
+In the pilot, end a tester's access in the admin while the tester's app is open with a connection. Expected: within 30 seconds, the app closes the car B package and tells the tester that the access has ended. The tester can still sign in.
+
+```test
+id: TC-ADM-007
+title: Ending a tester's access
+verifies: SWR-ADM-026, SWR-APP-144, SYS-174
 level: system
 status: approved
 ```
@@ -98,9 +110,24 @@ level: system
 status: approved
 ```
 
+## 6. Free access codes
+
+### TC-ADM-008 Free access codes in the admin
+
+Create three free access codes for car B with 30 days of access. Redeem one on the web pages and void another. Expected: the list shows the redeemed code with its account, the void code and the unused code, each with its package and access period, and the void code cannot be redeemed.
+
+```test
+id: TC-ADM-008
+title: Free access codes in the admin
+verifies: SWR-ADM-027, SWR-ADM-028, SWR-ADM-029
+level: system
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: TC-ADM-006 verifies the open-source notices. |
+| 1.2 | 2026-12-10 | Change request for D-114: TC-ADM-007 ends a tester's access, and TC-ADM-008 checks the free access codes. |
