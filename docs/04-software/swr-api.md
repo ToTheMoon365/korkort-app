@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -182,7 +182,7 @@ The API shall invalidate a sign-in code after 5 wrong attempts.
 id: SWR-API-010
 title: Wrong code attempts
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-157
@@ -198,7 +198,7 @@ The API shall send at most 5 sign-in codes per email address per hour.
 id: SWR-API-011
 title: Code sending limit
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-157, SYS-162
@@ -214,7 +214,7 @@ In the pilot, the API shall create an account only for an email address that has
 id: SWR-API-012
 title: Invitation required in the pilot
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-156
@@ -231,7 +231,7 @@ When an invited tester's account is created, the API shall give it an entitlemen
 id: SWR-API-013
 title: Invitation entitlement
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-159, SYS-123
@@ -248,7 +248,7 @@ The API shall end a device session after 90 days without a request from the devi
 id: SWR-API-014
 title: Device session expiry
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-150
@@ -1678,3 +1678,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-API-009 to SWR-API-098 for SYS-070 to SYS-168, approved by the PO's merge. |
+| 1.2 | 2026-12-10 | SWR-API-010 to SWR-API-014 are verified: WP-010 added sign-in with email codes, invitations, entitlements and device sessions to the API, and TC-API-008 to TC-API-010 pass. SWR-API-009 stays approved until the API sends its emails through Scaleway's Transactional Email. |
