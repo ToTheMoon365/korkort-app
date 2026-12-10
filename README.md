@@ -65,7 +65,7 @@ pnpm demo
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks, and the content build |
+| [tools/](tools/) | Traceability, git and dependency checks, the content build and the evaluation of the coach |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |
