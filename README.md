@@ -47,6 +47,8 @@ pnpm demo
 
 `pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left.
 
+The start screen leads to practice. Choose all test areas, one test area or your mistakes, then select an option and answer. The app marks your answer as right or wrong, shows the correct option, explains the option you chose and lists the legal basis. Tap a reference to read the wording of the provision, also in flight mode. A session of your mistakes ends when you have answered each of them right.
+
 At its first start, the development build installs a release of the synthetic [test package](packages/test-package/README.md) in the app's local store, so that the app has content before the first real release exists. A production build never carries the test package, and `pnpm check:licences` fails if it does.
 
 ## Folder structure

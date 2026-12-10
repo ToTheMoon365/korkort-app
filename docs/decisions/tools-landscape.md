@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.10
+version: 1.11
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -127,7 +127,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Zustand | Adopt | JS | Shared UI state | Anything that must survive a restart, such as an exam in progress, is stored in SQLite instead. |
 | Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored preferences are parsed, never trusted. `parseRelease` in the content schema reads every content release, and the local store reads back only what it wrote from a parsed release. |
 | Own event sync | Adopt | JS | Sync of answers | Append-only events with time-ordered UUIDv7 IDs and idempotent upload (ADR-001, principle 3). |
-| expo-crypto and @noble/curves | Adopt | built in, JS | Checking signed content releases | SHA-256 hashes natively, and Ed25519 signatures with an audited library without dependencies. |
+| expo-crypto and @noble/curves | Adopt | built in, JS | Random bytes for the IDs of answers and sessions, and checking signed content releases | Random bytes from the platform's secure generator. SHA-256 hashes natively, and Ed25519 signatures with an audited library without dependencies. |
 | react-hook-form | Trial | JS | Forms: sign-in code, error report and survey | Exit: kept if it makes validation with Zod simpler than plain state. |
 | react-native-mmkv | Hold | no | Fast key-value store | Needs our own build. The SQLite key-value store is enough. |
 | PowerSync, ElectricSQL, WatermelonDB | Hold | – | Sync engines and offline databases | They add a vendor or native code for a problem that append-only events already solve. |
@@ -342,3 +342,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.8 | 2026-12-09 | WP-006 moves Drizzle ORM in the app to Hold: the local store uses plain SQL behind the synchronous interface of expo-sqlite, so Node.js's built-in SQLite runs the same SQL in the tests. The content schema adds `parseRelease`, through which the store and the release command read every release. |
 | 1.9 | 2026-12-10 | WP-010 adds Hono 4.13, Better Auth 1.7, Drizzle ORM 0.45 with node-postgres, and drizzle-kit to the API, and PGlite to its tests. esbuild, which drizzle-kit brings, runs without its install script. |
 | 1.10 | 2026-12-10 | WP-015 adds `@anthropic-ai/sdk` for the types of the model request in the coach core. |
+| 1.11 | 2026-12-10 | WP-007 adds expo-crypto to the learner app for the random bytes of the IDs of answers and sessions. |

@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.9
+version: 1.10
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -45,7 +45,7 @@ The app shall draw practice questions only from the published questions of the p
 id: SWR-APP-002
 title: Questions from the local store
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-001, SYS-131
@@ -94,7 +94,7 @@ In practice mode, the app shall mark the chosen option as correct or incorrect a
 id: SWR-APP-005
 title: Feedback time
 type: quality
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-004
@@ -142,7 +142,7 @@ The app shall let the learner start a practice session that contains only the qu
 id: SWR-APP-008
 title: Practise mistakes
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-006
@@ -160,7 +160,7 @@ After each answer in practice mode, the app shall show the explanation of the op
 id: SWR-APP-009
 title: Explanation for the chosen option
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-007
@@ -176,7 +176,7 @@ The app shall show every source reference of the current question with its expla
 id: SWR-APP-010
 title: Source with the explanation
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-010
@@ -192,7 +192,7 @@ The app shall open the wording of a cited provision when the learner taps its so
 id: SWR-APP-011
 title: Provision wording
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-011
@@ -1295,7 +1295,7 @@ The app shall store every answer as an immutable event with an ID created on the
 id: SWR-APP-077
 title: Answers as events
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-067
@@ -2411,3 +2411,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.7 | 2026-12-09 | Change request: SWR-APP-028 could not be met with a scope of exactly 20 questions, because after 20 answers every question was among the previous 20. A scope of 20 or fewer now waits for every other question of the scope, which the core already does. |
 | 1.8 | 2026-12-10 | Change request for ADR-010: SWR-APP-136 takes the app updates from the system's own update server instead of EAS Update, and SWR-APP-112 refers to those updates. EAS Update would send testers' IP addresses to Expo in the United States (SYS-138, SYS-139). |
 | 1.9 | 2026-12-10 | SWR-APP-031 is verified: WP-018 added the readiness estimate to the core, and TC-APP-024 passes. SWR-APP-032, SWR-APP-033 and SWR-APP-034 stay approved: the core computes the shares per test area, the answers still needed and the progress per test area, and TC-APP-027 passes, but the app shows them only when the readiness screen comes. |
+| 1.10 | 2026-12-10 | WP-007 adds the practice screens. SWR-APP-010 is verified, because TC-APP-008 passes. SWR-APP-077 is verified: the app now shows the feedback from the stored event, and TC-APP-059 passes. SWR-APP-002, SWR-APP-005, SWR-APP-008, SWR-APP-009 and SWR-APP-011 are implemented, and their system test cases follow with the nightly emulator job (D-111). SWR-APP-001 waits for the entitlement from the sign-in (WP-011), and SWR-APP-003 for the question images (WP-007, part 2). |
