@@ -5,8 +5,10 @@
 // estimate can be shown (SWR-APP-033). At the end, the truth that the app
 // cannot see gives their chance to pass an exam assembled then.
 
+import { masteryAfter } from '../src/answers.ts';
 import {
   assembleExam,
+  defaultMasteryThreshold,
   readinessMinimumAnswered,
   readinessMinimumPerArea,
   seededRandom,
@@ -77,8 +79,7 @@ export const simulatedFormat: ExamFormat = {
 
 const dayMs = 24 * 60 * 60 * 1000;
 const start = Date.UTC(2027, 0, 4);
-/** SWR-APP-025 to SWR-APP-028, as adaptive practice applies them. */
-const threshold = 0.8;
+/** SWR-APP-027 and SWR-APP-028, as adaptive practice applies them. */
 const repeatGap = 20;
 const examEveryDays = 7;
 const truthExams = 20;
@@ -132,8 +133,8 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
 
     const before = mastery[index] ?? Number.NaN;
     if (Number.isNaN(before)) answeredPerArea[area] = (answeredPerArea[area] ?? 0) + 1;
-    const m = Number.isNaN(before) ? 0.625 : before;
-    mastery[index] = correct ? m + 0.5 * (1 - m) : m * 0.5;
+    mastery[index] = masteryAfter(Number.isNaN(before) ? undefined : before, correct);
+    // 1 day after the first correct answer, then 2.5 times longer (SWR-APP-026).
     const interval = intervalDays[index] ?? 0;
     intervalDays[index] = correct ? (interval === 0 ? 1 : Math.ceil(interval * 2.5)) : 0;
     lastAt[index] = time;
@@ -162,7 +163,7 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
         groups.fresh.push(index);
       } else if (isDue(index, session, position)) {
         groups.due.push(index);
-      } else if (m < threshold) {
+      } else if (m < defaultMasteryThreshold) {
         groups.weak.push(index);
       } else {
         groups.mastered.push(index);
