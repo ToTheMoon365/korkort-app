@@ -310,12 +310,50 @@ describe('answer events (SWR-APP-077)', () => {
     expect(answerEvents(db, 'test')).toEqual([]);
   });
 
-  it('gives each event a unique ID', () => {
+  it('gives each event a unique ID, and refuses a second event with the same ID', () => {
     const db = newStore();
     installRelease(db, testRelease(1), '2026-12-09T11:00:00.000Z');
     const answer = { package: 'test', questionId: 'test-q-1-01', answer: 'a', sessionId: 's' };
-    recordAnswer(db, answer, { now: start, random });
-    expect(() => recordAnswer(db, answer, { now: start, random })).toThrow(/UNIQUE/);
+    const first = recordAnswer(db, answer, { now: start, random });
+    const second = recordAnswer(db, answer, { now: start, random });
+    expect(second.id).not.toBe(first.id);
+
+    expect(() => {
+      db.runSync(
+        `INSERT INTO answer_events
+          (id, package, question_id, question_version, release, answer, correct, session_id, answered_at)
+          VALUES (?, 'test', 'test-q-1-01', 1, 1, 'a', 1, 's', ?)`,
+        [first.id, start + 10],
+      );
+    }).toThrow(/UNIQUE/);
+  });
+
+  it('keeps the answers in order when two come in the same millisecond or the clock goes back', () => {
+    const db = newStore();
+    installRelease(db, testRelease(1), '2026-12-09T11:00:00.000Z');
+    const { right, wrong } = optionsOf('test-q-1-01');
+    const answer = (option: string, now: number) =>
+      recordAnswer(
+        db,
+        { package: 'test', questionId: 'test-q-1-01', answer: option, sessionId: 's' },
+        { now, random },
+      );
+
+    answer(wrong, start);
+    answer(right, start);
+    answer(wrong, start - 60_000);
+    answer(right, start + 5_000);
+
+    const events = answerEvents(db, 'test');
+    expect(events.map((event) => event.answeredAt)).toEqual([
+      start,
+      start + 1,
+      start + 2,
+      start + 5_000,
+    ]);
+    expect(events.map((event) => event.correct)).toEqual([false, true, false, true]);
+    expect(events.map((event) => event.id)).toEqual(events.map((event) => event.id).toSorted());
+    expect(questionRecords(events).get('test-q-1-01')?.last.correct).toBe(true);
   });
 });
 

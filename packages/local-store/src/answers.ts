@@ -45,6 +45,11 @@ interface AnswerRow {
  * question on the device, and the event keeps the question's version and the
  * release, so that a later change of the question cannot change what the
  * answer meant.
+ *
+ * Each answer is later than the previous answer on the device, by at least a
+ * millisecond, so the answers keep their order also when two come in the same
+ * millisecond or the device's clock goes back. The core takes the most recent
+ * answer to a question from this order.
  */
 export function recordAnswer(
   db: Database,
@@ -62,8 +67,9 @@ export function recordAnswer(
   if (option === undefined) {
     throw new Error(`Question ${answer.questionId} has no option ${answer.answer}.`);
   }
+  const answeredAt = Math.max(at.now, latestAnswerTime(db) + 1);
   const event: StoredAnswer = {
-    id: uuidV7(at.now, at.random),
+    id: uuidV7(answeredAt, at.random),
     package: answer.package,
     questionId: question.id,
     questionVersion: question.version,
@@ -71,7 +77,7 @@ export function recordAnswer(
     answer: option.id,
     correct: option.correct,
     sessionId: answer.sessionId,
-    answeredAt: at.now,
+    answeredAt,
   };
   db.runSync(
     `INSERT INTO answer_events
@@ -90,6 +96,15 @@ export function recordAnswer(
     ],
   );
   return event;
+}
+
+/** The time of the latest answer on the device, or -1 when there is none. */
+function latestAnswerTime(db: Database): number {
+  const [row] = db.getAllSync<{ latest: number | null }>(
+    'SELECT MAX(answered_at) AS latest FROM answer_events',
+    [],
+  );
+  return row?.latest ?? -1;
 }
 
 /** Every answer in the package, oldest first, for the core's estimates. */

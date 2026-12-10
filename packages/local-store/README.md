@@ -44,7 +44,7 @@ The store keeps what the app shows. It leaves out the state and the records of o
 | `id` | A UUID version 7 made on the device from the time and 10 random bytes, so that IDs sort by time (RFC 9562) |
 | `questionId`, `questionVersion`, `release` | The question, its version and the release that held it |
 | `answer`, `correct` | The chosen option, and whether it was correct, decided from the question on the device |
-| `sessionId`, `answeredAt` | The session, and the time in milliseconds since 1970 |
+| `sessionId`, `answeredAt` | The session, and the time in milliseconds since 1970. Each answer is at least a millisecond later than the previous answer on the device, so the answers keep their order also when the clock goes back. |
 
 Triggers in the schema refuse any change to an event and any deletion. The upload of SWR-APP-078 will therefore record the API's confirmations in a table of their own. `answerEvents(db, package)` returns the events oldest first, in the shape that the core's estimates take.
 
