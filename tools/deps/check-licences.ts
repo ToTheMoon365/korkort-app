@@ -1,6 +1,7 @@
 // CI check: fails when a package that ships in the learner app has a licence
 // outside the allow-list in section 12 of the process handbook, or when test
-// content reaches the app's production bundles (test plan, section 5).
+// content or the preview of the drafts reaches the app's production bundles
+// (test plan, section 5).
 //
 // Usage: node tools/deps/check-licences.ts
 //
@@ -16,6 +17,9 @@ import path from 'node:path';
 
 import { loadTestPackage } from '@kortklar/test-package';
 
+import { readDevelopmentRelease } from '../content/development.ts';
+import { previewReleaseFile } from '../content/preview.ts';
+
 import { isRecord, isText } from './guards.ts';
 import {
   findLicenceViolations,
@@ -27,7 +31,12 @@ import {
   type ShippedPackage,
 } from './licences.ts';
 import { runNode } from './run.ts';
-import { findTestContent, testContentIds, type Bundle } from './test-content.ts';
+import {
+  findPreviewContent,
+  findTestContent,
+  testContentIds,
+  type Bundle,
+} from './test-content.ts';
 
 const appPackage = '@kortklar/learner';
 const repoRoot = path.resolve(import.meta.dirname, '../..');
@@ -184,16 +193,22 @@ if (violations.length === 0) {
   process.exitCode = 1;
 }
 
-// The bundles are production bundles, so the test package and the release
-// that the development build carries must be missing from them.
-const testContent = findTestContent(bundles, testContentIds(loadTestPackage()));
-if (testContent.length > 0) {
-  console.error('Test content is in the production bundles of the app (test plan, section 5):');
-  for (const finding of testContent) console.error(`  ${finding}`);
+// The bundles are production bundles, so the test package and the two
+// releases that the development build carries must be missing from them.
+const preview = readDevelopmentRelease(previewReleaseFile);
+const developmentContent = [
+  ...findTestContent(bundles, testContentIds(loadTestPackage())),
+  ...findPreviewContent(bundles, preview === undefined ? [] : [preview.package.id]),
+];
+if (developmentContent.length > 0) {
   console.error(
-    'The app may load test content only in a __DEV__ branch, as apps/learner/src/content/releases.ts does.',
+    'Test content or the preview of the drafts is in the production bundles of the app (test plan, section 5):',
+  );
+  for (const finding of developmentContent) console.error(`  ${finding}`);
+  console.error(
+    'The app may load them only in a __DEV__ branch, as apps/learner/src/content/releases.ts does.',
   );
   process.exitCode = 1;
 } else {
-  console.log('No test content is in the bundles.');
+  console.log('Neither test content nor the preview of the drafts is in the bundles.');
 }

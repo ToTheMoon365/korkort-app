@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import {
   answerEvents,
+  installedPackages,
   installedRelease,
   publishedQuestions,
   publishedRoadSigns,
@@ -54,15 +55,25 @@ describe('the local store', () => {
     expect(answerEvents(next, 'test')).toEqual([answer]);
   });
 
-  it('carries the release of the test package only in the development build', () => {
+  it('holds the preview of the car B drafts after the first start of the development build, as the first package (WP-045)', () => {
+    const db = openStore();
+
+    expect(installedRelease(db, 'se-b-preview')).toMatchObject({ number: expect.any(Number) });
+    expect(publishedQuestions(db, 'se-b-preview').length).toBeGreaterThan(0);
+    // The app practises the first package, so the development build shows the drafts.
+    expect(installedPackages(db)).toEqual(['se-b-preview', 'test']);
+  });
+
+  it('carries the preview and the release of the test package only in the development build', () => {
     expect(bundledReleases()).toEqual([
+      expect.objectContaining({ package: expect.objectContaining({ id: 'se-b-preview' }) }),
       expect.objectContaining({ package: expect.objectContaining({ id: 'test' }) }),
     ]);
 
     build.__DEV__ = false;
     expect(bundledReleases()).toEqual([]);
     const db = openStore();
-    expect(installedRelease(db, 'test')).toBeUndefined();
+    expect(installedPackages(db)).toEqual([]);
   });
 });
 

@@ -31,7 +31,7 @@ The development build of the learner app installs a release of the test package 
 pnpm content:dev-release
 ```
 
-It builds on top of the release in the app, as the content build does on top of the archive, so a changed item needs a new version number (SWR-CMS-033), and the release gets the next number, so that a device with the older release installs the new one. A test fails when the release in the app differs from the test package. The release never reaches a production build: the app loads it only when `__DEV__` is true, and `pnpm check:licences` fails when a production bundle contains an ID of a test item.
+It builds on top of the release in the app, as the content build does on top of the archive, so a changed item needs a new version number (SWR-CMS-033), and the release gets the next number, so that a device with the older release installs the new one. A test fails when the release in the app differs from the test package. The release never reaches a production build: the app loads it only when `__DEV__` is true, and `pnpm check:licences` fails when a production bundle contains an ID of a test item. The same command also builds the preview of the car B content, which the development build installs as well ([content/README.md](../../content/README.md)).
 
 The video `content/media/test-video.mp4` is binary, so the generator keeps it but does not write it. It was made with this command:
 

@@ -3,9 +3,15 @@ import path from 'node:path';
 import { loadTestPackage } from '@kortklar/test-package';
 import { describe, expect, it } from 'vitest';
 
-import { developmentReleaseFile } from '../content/development.ts';
+import { developmentReleaseFile, readDevelopmentRelease } from '../content/development.ts';
+import { previewReleaseFile } from '../content/preview.ts';
 
-import { findTestContent, testContentIds, type Bundle } from './test-content.ts';
+import {
+  findPreviewContent,
+  findTestContent,
+  testContentIds,
+  type Bundle,
+} from './test-content.ts';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 const testIds = testContentIds(loadTestPackage());
@@ -31,8 +37,12 @@ describe('test content in the bundles', () => {
     const release = path.relative(repoRoot, developmentReleaseFile).replaceAll('\\', '/');
     expect(release).toBe('apps/learner/src/dev/test-release.json');
 
+    const preview = path.relative(repoRoot, previewReleaseFile).replaceAll('\\', '/');
+    expect(preview).toBe('apps/learner/src/dev/preview-release.json');
+
     const testFiles = [
       release,
+      preview,
       'packages/test-package/src/index.ts',
       'node_modules/.pnpm/node_modules/@kortklar/test-package/src/index.ts',
       'C:\\work\\korkort-app\\apps\\learner\\src\\dev\\media.ts',
@@ -58,5 +68,17 @@ describe('test content in the bundles', () => {
     expect(findTestContent([bundle('SELECT * FROM questions WHERE package = ?')], testIds)).toEqual(
       [],
     );
+  });
+
+  it('finds the preview of the car B drafts by the ID of its package (WP-045)', () => {
+    expect(readDevelopmentRelease(previewReleaseFile)?.package.id).toBe('se-b-preview');
+
+    const code = 'x\u0000se-b-preview\u0000question/se-b-q-0001\u0000y';
+    expect(findPreviewContent([bundle(code)], ['se-b-preview'])).toEqual([
+      'android/entry.hbc has the preview package se-b-preview',
+    ]);
+    // A real release of the package has the same item IDs, but not the ID of the preview.
+    const released = 'x\u0000se-b\u0000question/se-b-q-0001\u0000y';
+    expect(findPreviewContent([bundle(released)], ['se-b-preview'])).toEqual([]);
   });
 });

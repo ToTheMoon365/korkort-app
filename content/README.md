@@ -40,6 +40,18 @@ The flow follows D-037.
    - The PO approves by merging.
    - Releases are built only from the main branch (SWR-CMS-030).
 
+## The preview in the app
+
+The development build of the learner app shows the car B items before they are released (WP-045), so that the PO can try the app with the real questions and review them on a phone. After a change to `se-b/`, update the preview:
+
+```sh
+pnpm content:dev-release
+```
+
+It writes `apps/learner/src/dev/preview-release.json`. The file holds every item that is not withdrawn, in any state, as the package `se-b-preview`, with the wording of the provisions that the items cite. The release rules apply, except that the drafts need not cover the exam format yet (SWR-CMS-009), and a draft needs no new version number when it changes. A test fails when the preview is older than the folder, so every pull request that changes the content also updates the preview.
+
+The preview never reaches a production build. The app loads it only when `__DEV__` is true, and `pnpm check:licences` fails when a production bundle contains the ID of the preview package.
+
 ## Writing rules
 
 These rules come from the first fact check. There, 3 of 20 questions failed, and most of the notes on the rest were about the same few patterns.
