@@ -16,8 +16,17 @@ export {
   type DroppedCitation,
   type TokenUsage,
 } from './answer.ts';
+export {
+  callCost,
+  capReached,
+  pilotMonthlyCap,
+  pilotPrices,
+  type PriceTable,
+  type TokenPrices,
+} from './cost.ts';
 export { grounding, type CoachDocument, type DocumentSource, type Grounding } from './grounding.ts';
 export { coachInstructions } from './instructions.ts';
+export { defaultDailyLimit, questionsLeft, swedishDay, swedishMonth } from './limits.ts';
 export { removeContactDetails, removedDetail } from './privacy.ts';
 export {
   checkCoachQuestion,
