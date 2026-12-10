@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.13
+version: 0.14
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -72,3 +72,6 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-109 | When the pilot starts, the car B question bank has at least 300 published questions, at least 60 in each test area (SYS-170). Fewer would repeat too soon in practice, and the readiness estimate needs 150 answered questions. | PO in chat | Decided | 2026-12-10 |
 | D-110 | The pilot runs only on Android. iPhone waits for the public launch, where it comes through the App Store. Expo Go would send iPhone testers' data to Expo in the United States, which SYS-138 and SYS-139 do not allow (ADR-010). SYS-168 and SWR-APP-138 are deprecated. This amends D-103. | PO in chat | Decided | 2026-12-10 |
 | D-111 | The system tests run on an Android emulator in a nightly CI job, not on the PO's Mac. The job stays within the free GitHub Actions minutes (D-039, RISK-003). | PO in chat | Decided | 2026-12-10 |
+| D-112 | The PO will provide a design document that shows how the apps look. Until it comes, the screens have a simple design so that the app can be tested quickly, and visual design work waits for the document. The rules on accessibility, languages and right-to-left layout apply all the time. | PO in chat | Decided | 2026-12-10 |
+| D-113 | The learner app gets over-the-air updates of its code and bundled content, in the pilot and after the launch, from the system's own update server in the EU (ADR-010). Corrections then reach the users without a new installation (STK-060). | PO in chat | Decided | 2026-12-10 |
+| D-114 | The business owner can give packages away without payment and take the access back (STK-061, STK-062). In the pilot, the business owner can end a tester's access before the end date of the invitation. From the launch, the business owner creates free access codes for a package and an access period, gives them to anyone, and can void an unused code or end the access that a code gave. A code is redeemed on the web pages, because Apple's App Review Guidelines (3.1.1) do not let an app unlock content with its own codes. The access then reaches the app as an entitlement. | PO in chat | Decided | 2026-12-10 |

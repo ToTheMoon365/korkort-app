@@ -3,7 +3,7 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,10 +26,10 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, AI coach, study content, learner reports | SYS-001 to SYS-052 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173, SYS-174 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
-| [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169 |
+| [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
 | [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168, SYS-170 |
 
 ## 3. System context
@@ -101,7 +101,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-170 system requirements, of which SYS-168 is deprecated. Of the 169 in force, 102 are for the pilot, 56 for the public launch and 11 for later. 129 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-059 has at least one system requirement.
+174 system requirements, of which SYS-168 is deprecated. Of the 173 in force, 105 are for the pilot, 57 for the public launch and 11 for later. 133 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-062 has at least one system requirement.
 
 ## Change log
 
@@ -114,3 +114,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.4 | 2026-12-07 | Clarifications after ADR-004, ADR-007 and ADR-009: SYS-093 and SYS-094 leave out what only the app stores can do, SYS-139 applies to processors, and the system context has no push service. |
 | 1.5 | 2026-12-08 | Change request for D-107: SYS-169 (open-source notices in the learner apps, the web pages and the admin) for STK-059. |
 | 1.6 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 (the size of the pilot's question bank) added, and SYS-168 (the pilot on iPhone) deprecated. The scope of the pilot says that it runs only on Android. |
+| 1.7 | 2026-12-10 | Change request for D-113 and D-114: SYS-171 to SYS-174 for STK-060 to STK-062, which add updates over the air and the access that the business owner gives and ends. |

@@ -4,8 +4,8 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-08
+version: 1.2
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -204,6 +204,23 @@ verification: test
 rationale: Gifts are a sales channel (D-020).
 ```
 
+### SWR-WEB-021 Redeem a free access code
+
+The web pages shall let a signed-in learner redeem a free access code for the learner's own account.
+
+```req
+id: SWR-WEB-021
+title: Redeem a free access code
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-173
+sources: D-114
+verification: test
+rationale: Apple's App Review Guidelines (3.1.1) do not let an app unlock content with its own codes. The code is therefore redeemed on the web pages, and the access reaches the app as an entitlement (SWR-APP-100), as section 3.1.3(b) allows for packages that the app also sells.
+```
+
 ### SWR-WEB-012 Prices in the country's currency
 
 The web checkout shall show each price in the currency of the package's country.
@@ -362,3 +379,4 @@ rationale: The checkout handles identities and payments.
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: SWR-WEB-020 adds the open-source notices. |
+| 1.2 | 2026-12-10 | Change request for D-114: SWR-WEB-021 lets a learner redeem a free access code. |

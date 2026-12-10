@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
-date: 2026-12-08
+version: 1.3
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -171,6 +171,23 @@ parents: SYS-158
 sources: D-102
 verification: test
 rationale: Testers without BankID can lose access to their email (D-102).
+```
+
+### SWR-ADM-026 End given access
+
+The admin shall let the business owner end an entitlement whose source is an invitation or a free access code, before its end date.
+
+```req
+id: SWR-ADM-026
+title: End given access
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-174
+sources: D-114
+verification: test
+rationale: The business owner takes back access that they gave (D-114). Purchased access ends only through a refund (SWR-ADM-017).
 ```
 
 ## 4. Metrics and surveys
@@ -449,6 +466,59 @@ verification: test
 rationale: From the launch, the admin is a web app (ADR-001, section 3), so each user's browser gets a copy of its code. With the school portal, users outside the company get one too.
 ```
 
+## 9. Free access codes
+
+### SWR-ADM-027 Create free access codes
+
+The admin shall let the business owner create a stated number of free access codes for one package and one access period.
+
+```req
+id: SWR-ADM-027
+title: Create free access codes
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-173
+sources: D-114
+verification: test
+rationale: The business owner gives the codes to anyone, through any channel (D-114).
+```
+
+### SWR-ADM-028 Free access code list
+
+The admin shall list the free access codes with their package, access period and state, which is unused, redeemed or void, and with the account that redeemed each redeemed code.
+
+```req
+id: SWR-ADM-028
+title: Free access code list
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-173, SYS-174
+sources: D-114
+verification: test
+rationale: The business owner sees who uses the given access and finds the access to end.
+```
+
+### SWR-ADM-029 Void an unused code
+
+The admin shall let the business owner void an unused free access code, so that it can no longer be redeemed.
+
+```req
+id: SWR-ADM-029
+title: Void an unused code
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: SYS-174
+sources: D-114
+verification: test
+rationale: A code that was lost or given to the wrong person can be stopped before anyone redeems it.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -456,3 +526,4 @@ rationale: From the launch, the admin is a web app (ADR-001, section 3), so each
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-ADM-007 to SWR-ADM-024 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-ADM-025 adds the open-source notices. |
+| 1.3 | 2026-12-10 | Change request for D-114: SWR-ADM-026 ends access that the business owner gave, and SWR-ADM-027 to SWR-ADM-029 handle free access codes. |

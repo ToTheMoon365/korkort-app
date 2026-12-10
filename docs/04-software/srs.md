@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.4
+version: 1.5
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers all system requirements, SYS-001 to SYS-170. Every system requirement has at least one software requirement.
+This version covers all system requirements, SYS-001 to SYS-174. Every system requirement has at least one software requirement.
 
 ## 2. Document map
 
@@ -26,12 +26,12 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-142 | 142 |
-| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-098 | 98 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-144 | 144 |
+| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-103 | 103 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-051 | 51 |
-| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-025 | 25 |
-| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-020 | 20 |
+| [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
+| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-021 | 21 |
 
 New requirements get the next free number in their file. An ID is never reused or renumbered, also when a requirement is deleted.
 
@@ -44,6 +44,7 @@ The subject of each requirement names the part that must meet it:
 | the app | The learner app for iOS and Android (ADR-002). |
 | the core | The shared domain core in `packages/core`, which the app uses for exam assembly, mastery and readiness (ADR-001, principle 7). |
 | the API | The backend service (ADR-003). |
+| the publish command | The command in `tools/` that exports, signs and stores an update of the app for the API's update server (ADR-010). |
 | the gateway | The AI gateway, a module of the API (ADR-005). |
 | the evaluation runner | The program in `tools/eval/` that runs the evaluation sets through the gateway's code (ADR-005). |
 | the content checks | The automated checks of content. In the pilot they run in CI on every pull request. From the launch they run in the release build (ADR-008). |
@@ -124,6 +125,10 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-162 | All six | API, CMS | One list in the repository covers every external service, and the content build keeps Somali audio within the free allowance. |
 | SYS-169 | – | APP, WEB, ADM | SYS-169 came after ADR-001 (D-107). Each part shows the notices of the open-source software that it sends to the user's device. |
 | SYS-170 | – | CMS | SYS-170 came after ADR-001 (D-109). The content release that the pilot starts with holds the question bank. |
+| SYS-171 | – | APP, API | SYS-171 came after ADR-001 (D-113). The API serves the updates, and the app applies them (ADR-010). |
+| SYS-172 | – | APP, API | SYS-172 came after ADR-001 (D-113). The publish command signs each update, and the app checks the signature. |
+| SYS-173 | – | ADM, API, WEB | SYS-173 came after ADR-001 (D-114). The admin creates the codes, the web pages redeem them and the API grants the access. |
+| SYS-174 | – | ADM, API, APP | SYS-174 came after ADR-001 (D-114). The admin ends the access, the API ends the entitlement and the app tells the learner. |
 
 ## 6. Verification methods
 
@@ -131,7 +136,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-363 software requirements, of which SWR-APP-138 is deprecated. Of the 362 in force, 226 are for the pilot, 115 for the public launch and 21 for later. 287 are must, 68 should and 7 could. Every system requirement from SYS-001 to SYS-170 has at least one software requirement.
+375 software requirements, of which SWR-APP-138 is deprecated. Of the 374 in force, 234 are for the pilot, 119 for the public launch and 21 for later. 296 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-174 has at least one software requirement.
 
 ## Change log
 
@@ -142,3 +147,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-APP-142, SWR-WEB-020 and SWR-ADM-025 for SYS-169, which came after ADR-001. |
 | 1.3 | 2026-12-10 | WP-014: SWR-CMS-049 to SWR-CMS-051 for the road sign model and the sign categories. |
 | 1.4 | 2026-12-10 | Change request for D-109 and D-110: SWR-CMS-052 for SYS-170, which came after ADR-001, and SWR-APP-138 deprecated with SYS-168. |
+| 1.5 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-143, SWR-APP-144, SWR-API-099 to SWR-API-103, SWR-ADM-026 to SWR-ADM-029 and SWR-WEB-021 for SYS-171 to SYS-174, which came after ADR-001. The conventions name the publish command. |
