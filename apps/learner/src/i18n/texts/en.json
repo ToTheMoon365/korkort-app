@@ -1,13 +1,47 @@
 {
   "start": {
     "tagline": "Get ready for the driving licence theory test",
-    "settings": "Settings"
+    "settings": "Settings",
+    "practise": "Practise",
+    "noContent": "There are no questions on the device yet."
+  },
+  "common": {
+    "back": "Back"
   },
   "settings": {
     "title": "Settings",
-    "back": "Back",
     "language": "Language",
     "languageHint": "The app shows its texts in the language you choose."
+  },
+  "practice": {
+    "title": "Practice",
+    "choose": "Choose what you want to practise.",
+    "allAreas": "All test areas",
+    "mistakes": "My mistakes",
+    "noMistakes": "No mistakes to practise right now",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "end": "End",
+    "counts": "Answered: {{answered}} · Correct: {{correct}}",
+    "answer": "Answer",
+    "next": "Next question",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "correctOption": "Correct answer",
+    "yourAnswer": "Your answer",
+    "explanation": "Explanation",
+    "legalBasis": "Legal basis",
+    "openProvision": "Shows the wording of the law",
+    "image": "Image",
+    "video": "Video",
+    "mediaLater": "The image or video appears in a later version of the app.",
+    "mistakesDone": "Well done! You have answered all your mistakes correctly.",
+    "noQuestions": "There are no questions to practise here."
+  },
+  "provision": {
+    "swedishOnly": "The wording of the law is only available in Swedish.",
+    "retrieved": "Retrieved on {{date}} from {{source}}.",
+    "missing": "The wording of the law is not on the device."
   },
   "languageNames": {
     "sv": "Swedish",

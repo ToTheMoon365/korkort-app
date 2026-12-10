@@ -1,0 +1,47 @@
+import { useRouter } from 'expo-router';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import { Pressable, StyleSheet } from 'react-native';
+
+import { AppText } from './AppText';
+import { Icon } from './Icon';
+import { colours, minTouchSize, spacing } from './tokens';
+
+/**
+ * Goes back to the previous screen, or to the start screen when the app
+ * opened on this screen. The arrow points to the start edge, so it is
+ * mirrored in Arabic (SWR-APP-060).
+ */
+export function BackButton({ label }: { label: string }) {
+  const router = useRouter();
+
+  function goBack() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={goBack}
+      style={({ pressed }) => [styles.back, pressed && styles.pressed]}
+    >
+      <Icon icon={ArrowLeft} directional testID="back-arrow" />
+      <AppText>{label}</AppText>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  back: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.s,
+    minHeight: minTouchSize,
+    marginTop: spacing.s,
+    paddingEnd: spacing.m,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+});

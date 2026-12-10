@@ -78,3 +78,14 @@ jest.mock('expo-sqlite/kv-store', () => {
 jest.mock('expo-localization', () => ({
   getLocales: jest.fn(),
 }));
+
+// Random bytes come from the random generator built into Node.js.
+jest.mock('expo-crypto', () => {
+  const { randomBytes } = jest.requireActual<{ randomBytes: (size: number) => Uint8Array }>(
+    'node:crypto',
+  );
+  return {
+    __esModule: true,
+    getRandomBytes: (count: number) => new Uint8Array(randomBytes(count)),
+  };
+});

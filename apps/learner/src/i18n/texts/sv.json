@@ -1,13 +1,47 @@
 {
   "start": {
     "tagline": "Förbered dig inför kunskapsprovet för körkort",
-    "settings": "Inställningar"
+    "settings": "Inställningar",
+    "practise": "Öva",
+    "noContent": "Det finns inga frågor på enheten ännu."
+  },
+  "common": {
+    "back": "Tillbaka"
   },
   "settings": {
     "title": "Inställningar",
-    "back": "Tillbaka",
     "language": "Språk",
     "languageHint": "Appens texter visas på det språk du väljer."
+  },
+  "practice": {
+    "title": "Öva",
+    "choose": "Välj vad du vill öva på.",
+    "allAreas": "Alla provområden",
+    "mistakes": "Mina fel",
+    "noMistakes": "Inga fel att öva på just nu",
+    "questionCount_one": "{{count}} fråga",
+    "questionCount_other": "{{count}} frågor",
+    "end": "Avsluta",
+    "counts": "Besvarade: {{answered}} · Rätt: {{correct}}",
+    "answer": "Svara",
+    "next": "Nästa fråga",
+    "correct": "Rätt!",
+    "incorrect": "Fel",
+    "correctOption": "Rätt svar",
+    "yourAnswer": "Ditt svar",
+    "explanation": "Förklaring",
+    "legalBasis": "Lagstöd",
+    "openProvision": "Visar lagtexten",
+    "image": "Bild",
+    "video": "Film",
+    "mediaLater": "Bilden eller filmen visas i en senare version av appen.",
+    "mistakesDone": "Bra jobbat! Du har svarat rätt på alla dina fel.",
+    "noQuestions": "Det finns inga frågor att öva på här."
+  },
+  "provision": {
+    "swedishOnly": "Lagtexten finns bara på svenska.",
+    "retrieved": "Hämtad den {{date}} från {{source}}.",
+    "missing": "Lagtexten finns inte på enheten."
   },
   "languageNames": {
     "sv": "Svenska",

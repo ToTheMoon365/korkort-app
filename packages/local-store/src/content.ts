@@ -129,6 +129,16 @@ function shown(item: object): string {
   );
 }
 
+/**
+ * The IDs of the packages whose releases the device holds, in order. The app
+ * offers study in these packages.
+ */
+export function installedPackages(db: Database): string[] {
+  return db
+    .getAllSync<{ package: string }>('SELECT package FROM releases ORDER BY package', [])
+    .map((row) => row.package);
+}
+
 /** The release of the package that the device holds, if any. */
 export function installedRelease(db: Database, packageId: string): InstalledRelease | undefined {
   const [row] = db.getAllSync<ReleaseRow>('SELECT * FROM releases WHERE package = ?', [packageId]);

@@ -1,13 +1,51 @@
 {
   "start": {
     "tagline": "استعد لاختبار النظرية لرخصة القيادة",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "practise": "تدرّب",
+    "noContent": "لا توجد أسئلة على الجهاز بعد."
+  },
+  "common": {
+    "back": "رجوع"
   },
   "settings": {
     "title": "الإعدادات",
-    "back": "رجوع",
     "language": "اللغة",
     "languageHint": "يعرض التطبيق نصوصه باللغة التي تختارها."
+  },
+  "practice": {
+    "title": "التدرّب",
+    "choose": "اختر ما تريد التدرّب عليه.",
+    "allAreas": "جميع مجالات الاختبار",
+    "mistakes": "أخطائي",
+    "noMistakes": "لا توجد أخطاء للتدرّب عليها الآن",
+    "questionCount_zero": "لا توجد أسئلة",
+    "questionCount_one": "سؤال واحد",
+    "questionCount_two": "سؤالان",
+    "questionCount_few": "{{count}} أسئلة",
+    "questionCount_many": "{{count}} سؤالًا",
+    "questionCount_other": "{{count}} سؤال",
+    "end": "إنهاء",
+    "counts": "الإجابات: {{answered}} · الصحيحة: {{correct}}",
+    "answer": "أجب",
+    "next": "السؤال التالي",
+    "correct": "إجابة صحيحة!",
+    "incorrect": "إجابة خاطئة",
+    "correctOption": "الإجابة الصحيحة",
+    "yourAnswer": "إجابتك",
+    "explanation": "الشرح",
+    "legalBasis": "السند القانوني",
+    "openProvision": "يعرض نص القانون",
+    "image": "صورة",
+    "video": "فيديو",
+    "mediaLater": "ستظهر الصورة أو الفيديو في إصدار لاحق من التطبيق.",
+    "mistakesDone": "أحسنت! أجبت إجابة صحيحة عن جميع أخطائك.",
+    "noQuestions": "لا توجد أسئلة للتدرّب عليها هنا."
+  },
+  "provision": {
+    "swedishOnly": "نص القانون متوفر باللغة السويدية فقط.",
+    "retrieved": "تم الحصول عليه في {{date}} من {{source}}.",
+    "missing": "نص القانون غير موجود على الجهاز."
   },
   "languageNames": {
     "sv": "السويدية",

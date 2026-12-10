@@ -2,6 +2,7 @@
 // release of each package and the answer events, in SQLite.
 export { answerEvents, recordAnswer, type NewAnswer, type StoredAnswer } from './answers.ts';
 export {
+  installedPackages,
   installedRelease,
   installRelease,
   publishedQuestions,
