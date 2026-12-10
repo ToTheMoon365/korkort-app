@@ -1,0 +1,55 @@
+# The car B package for Sweden (WP-019). The exam format follows SWR-CMS-006
+# and SWR-CMS-008, from Trafikverket's pages on the knowledge test for B
+# (https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/)
+# and on adapted tests (https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/).
+# Trafikverket names the five test areas but not how many questions each
+# gives, so the split of 14 per area is a proposal for the PO (RISK-002).
+
+kind: package
+id: se-b
+country: SE
+licenceCategory: B
+contentLanguages: [sv, en, ar, so]
+testAreas:
+  - id: vehicle-and-manoeuvring
+    name:
+      sv: Fordonskännedom och manövrering
+      en: Vehicle knowledge and manoeuvring
+      ar: معرفة المركبة والمناورة بها
+      so: Aqoonta gaariga iyo kaxaynta
+  - id: environment
+    name:
+      sv: Miljö
+      en: Environment
+      ar: البيئة
+      so: Deegaanka
+  - id: traffic-safety
+    name:
+      sv: Trafiksäkerhet
+      en: Traffic safety
+      ar: السلامة المرورية
+      so: Nabadgelyada taraafikada
+  - id: traffic-rules
+    name:
+      sv: Trafikregler
+      en: Traffic rules
+      ar: قواعد المرور
+      so: Xeerarka taraafikada
+  - id: personal-conditions
+    name:
+      sv: Personliga förutsättningar
+      en: Personal conditions
+      ar: الظروف الشخصية
+      so: Xaaladaha shakhsiga ah
+examFormat:
+  questions: 70
+  scored: 65
+  passMark: 52
+  timeLimitMinutes: 50
+  extendedTimeLimitsMinutes: [75, 90]
+  questionsPerTestArea:
+    vehicle-and-manoeuvring: 14
+    environment: 14
+    traffic-safety: 14
+    traffic-rules: 14
+    personal-conditions: 14

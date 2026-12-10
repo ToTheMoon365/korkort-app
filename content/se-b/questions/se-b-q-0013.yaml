@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0013
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: left-turn-placement
+text:
+  sv: 'Du kör på en körbana med trafik i båda riktningarna och ska svänga vänster i en korsning. Var ska du placera bilen inför svängen?'
+options:
+  - id: a
+    text:
+      sv: 'Så nära körbanans högra kant som möjligt.'
+    explanation:
+      sv: 'Fel. Vid högersväng ska bilen föras så nära körbanans högra kant som lämpligen kan ske. Vid vänstersväng ska den vara så nära körbanans mitt som möjligt.'
+  - id: b
+    text:
+      sv: 'Mitt i ditt körfält, så att trafik kan passera på båda sidor.'
+    explanation:
+      sv: 'Fel. Vid vänstersväng ska bilen placeras så nära körbanans mitt som möjligt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Så nära körbanans mitt som möjligt.'
+    explanation:
+      sv: 'Rätt. Vid vänstersväng ska fordonet föras så nära körbanans mitt som möjligt. På en körbana med enkelriktad trafik ska det i stället föras så nära vänstra kanten som möjligt.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 26 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:09:11Z

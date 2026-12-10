@@ -63,6 +63,7 @@ pnpm demo
 | [packages/content-schema/](packages/content-schema/) | The content schema, the content checks and the release build, with the content file format |
 | [packages/local-store/](packages/local-store/) | The learner's local store on the device: the installed content releases and the answer events in SQLite |
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
+| [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
 | [tools/](tools/) | Traceability, git and dependency checks, and the content build |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |

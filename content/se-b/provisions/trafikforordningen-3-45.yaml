@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-45
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 45 §
+wording: |-
+  Där den högsta tillåtna hastigheten är 50 kilometer i timmen eller lägre, skall en förare som närmar sig en buss, vars förare ger tecken för att starta från en busshållplats, sakta ner och ge bussen möjlighet att lämna hållplatsen. Om det behövs skall föraren stanna.
+
+  Bussföraren skall vara särskilt försiktig så att inte fara eller onödig olägenhet uppstår.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10
