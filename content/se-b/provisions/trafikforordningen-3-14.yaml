@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-14
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 14 §
+wording: |-
+  Ett fordons hastighet skall anpassas till vad trafiksäkerheten kräver. Hänsyn skall tas till väg-, terräng-, väderleks- och siktförhållandena, fordonets skick och belastning samt trafikförhållandena i övrigt. Hastigheten får aldrig vara högre än att föraren behåller kontrollen över fordonet och kan stanna det på den del av den framförvarande vägen eller terrängen som han eller hon kan överblicka och framför varje hinder som går att förutse.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10

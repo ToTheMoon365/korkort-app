@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
-date: 2026-12-09
+version: 1.3
+date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the content schema, the content checks and the content build. Unit tests run with Vitest on the test package and on fixtures that each contain one deliberate fault. The [test plan](test-plan.md) describes the test package and the environments.
 
-This file has 27 test cases: 16 unit, 7 integration, 1 system, 3 review.
+This file has 28 test cases: 17 unit, 7 integration, 1 system, 3 review.
 
 ## 1. Questions, explanations and sources
 
@@ -106,18 +106,30 @@ level: unit
 status: approved
 ```
 
+### TC-CMS-028 Road sign model and categories
+
+Validate a complete road sign and copies that each lack one field of the model. Validate the test package definition and a copy in which a road sign category lacks its Arabic name. Build a release with a road sign in a category that the package does not define. Expected: the complete sign and the test package definition pass, each copy is rejected with the missing field named, and the release is rejected with the sign named.
+
+```test
+id: TC-CMS-028
+title: Road sign model and categories
+verifies: SWR-CMS-049, SYS-041, SWR-CMS-050, SWR-CMS-051
+level: unit
+status: approved
+```
+
 ## 4. Languages and translations
 
 ### TC-CMS-008 All content languages
 
-Remove the Somali text of one road sign name and of one theory section in a release. Expected: the release is rejected, and both items are named.
+Remove the Somali text of the name of one road sign, of the meaning of another road sign and of one theory section in a release. Expected: the release is rejected, and the three items are named.
 
 ```test
 id: TC-CMS-008
 title: All content languages
 verifies: SWR-CMS-013, SYS-054, SYS-109
 level: unit
-status: passed
+status: approved
 ```
 
 ### TC-CMS-009 Translation verification
@@ -363,3 +375,4 @@ status: approved
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | TC-CMS-001, -002, -003, -008, -009, -010, -016, -017, -021 and -022 passed in WP-002. They are Vitest tests in packages/content-schema and packages/test-package that carry their IDs. |
 | 1.2 | 2026-12-09 | TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 passed: the automated tests in `tools/content/content.test.ts` build releases of the test package into a temporary archive, reject broken formats, too few knowledge points, missing provisions and changes without a new version number, and draw review samples of 10, 150 and 1,000 items (WP-003). |
+| 1.3 | 2026-12-10 | WP-014: TC-CMS-028 for the road sign model and the sign categories. TC-CMS-008 also removes the Somali meaning of a road sign, and returns to approved until it passes again. |

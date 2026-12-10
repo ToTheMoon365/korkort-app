@@ -1,0 +1,8 @@
+// The tests run on Node.js and read the test package from disk.
+{
+  "extends": "../../../tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["."]
+}

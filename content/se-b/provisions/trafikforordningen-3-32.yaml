@@ -1,0 +1,14 @@
+kind: provision
+id: trafikforordningen-3-32
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 32 §
+wording: |-
+  En förare får köra om endast om det kan ske utan fara.
+
+  Omkörning får inte ske om föraren av bakomvarande fordon har påbörjat en omkörning.
+
+  Omkörning får inte ske till vänster om föraren av framförvarande fordon givit tecken som visar att han eller hon har för avsikt att köra om ett annat fordon eller av andra skäl föra sitt fordon åt vänster.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-10

@@ -10,7 +10,9 @@
   "dependencies": {
     "@kortklar/content-schema": "workspace:*",
     "@kortklar/core": "workspace:*",
-    "@kortklar/test-package": "workspace:*"
+    "@kortklar/test-package": "workspace:*",
+    "yaml": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

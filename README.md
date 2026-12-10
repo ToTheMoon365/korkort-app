@@ -59,14 +59,16 @@ At its first start, the development build installs a release of the synthetic [t
 | [docs/03-system/](docs/03-system/) | System requirements (SYS) |
 | [docs/04-software/](docs/04-software/) | Software requirements per subsystem (SWR) |
 | [docs/05-test/](docs/05-test/) | Test plan and test cases (TC) |
-| [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR) and the [tools landscape](docs/decisions/tools-landscape.md) |
+| [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR), the [tools landscape](docs/decisions/tools-landscape.md), the [risk register](docs/decisions/risk-register.md) and the [data inventory](docs/decisions/data-inventory.md) |
 | [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
 | [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |
+| [packages/coach/](packages/coach/) | The core of the AI gateway: the coach question check, the grounded model request, the answer events, the daily limit and the cost cap |
 | [packages/content-schema/](packages/content-schema/) | The content schema, the content checks and the release build, with the content file format |
 | [packages/local-store/](packages/local-store/) | The learner's local store on the device: the installed content releases and the answer events in SQLite |
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
+| [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks, and the content build |
+| [tools/](tools/) | Traceability, git and dependency checks, the content build and the evaluation of the coach |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |

@@ -1,0 +1,10 @@
+// The core runs in the API and in the evaluation runner on Node.js. The
+// protocol module, which the learner app will also use, imports only Zod and
+// the content schema.
+{
+  "extends": "../../tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src"]
+}

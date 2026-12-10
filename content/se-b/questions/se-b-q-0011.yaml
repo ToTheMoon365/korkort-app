@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0011
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: solid-line-between-lanes
+text:
+  sv: 'Två körfält för trafik i samma riktning skiljs åt av en heldragen linje. Du vill byta körfält för att komma till en avfart längre fram. Får du det?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Nej, du får inte byta körfält där en heldragen linje skiljer körfälten åt.'
+    explanation:
+      sv: 'Rätt. Om en heldragen linje skiljer körfälten åt får byte av körfält inte ske.'
+  - id: b
+    text:
+      sv: 'Ja, om du blinkar i god tid.'
+    explanation:
+      sv: 'Fel. Att blinka gör inte körfältsbytet tillåtet. Där en heldragen linje skiljer körfälten åt får du inte byta körfält.'
+  - id: c
+    text:
+      sv: 'Ja, om det inte finns några andra fordon i närheten.'
+    explanation:
+      sv: 'Fel. Förbudet gäller även när vägen är tom. Där en heldragen linje skiljer körfälten åt får du inte byta körfält.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 9 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 9 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-10T19:04:44Z

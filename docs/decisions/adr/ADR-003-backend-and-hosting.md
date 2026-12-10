@@ -1,7 +1,7 @@
 ---
 id: ADR-003
 title: Backend technology and hosting
-status: accepted
+status: accepted; amended by ADR-010
 date: 2026-12-06
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-004, D-025, D-027, D-039, D-042, D-104, ADR-001
