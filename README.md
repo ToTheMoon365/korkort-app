@@ -70,7 +70,7 @@ At its first start, the development build installs two releases in the app's loc
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks, the content build and the evaluation of the coach |
+| [tools/](tools/) | Traceability, git and dependency checks, the content build, the evaluation of the coach and the admin scripts of the pilot |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |
@@ -100,6 +100,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list or when test content or the preview of the drafts ships |
 | `pnpm check:audit` | Fails on high or critical security advisories |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
+| `pnpm admin` | The business owner's admin scripts for invitations and the ending of access in the pilot ([tools/admin](tools/admin/README.md)) |
 | `pnpm content:dev-release` | Builds the two releases that the development build of the app installs, after a change to the test package or to `content/se-b`: the release of the test package and the preview of the car B content |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |

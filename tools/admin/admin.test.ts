@@ -1,0 +1,198 @@
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { addStaff, schema } from '@kortklar/api';
+import { lastCode, sessionOf, signedIn, testApi, type TestApi } from '@kortklar/api/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { addressesIn, runAdmin, usage, type AdminIo } from './admin.ts';
+
+// 10:00 in Stockholm on 10 February 2027.
+const now = new Date('2027-02-10T09:00:00Z');
+const day = 24 * 60 * 60 * 1000;
+const apiUrl = 'https://api.kortklar.example';
+let api: TestApi;
+let folder: string;
+let printed: string[];
+let io: AdminIo;
+
+beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now });
+  api = await testApi();
+  await addStaff(api.db, 'owner@example.org', now);
+  folder = await mkdtemp(path.join(tmpdir(), 'kortklar-admin-'));
+  printed = [];
+  io = {
+    fetch: (url, init) => Promise.resolve(api.app.request(url, init)),
+    // The business owner reads the code in the newest email and types it.
+    ask: () => Promise.resolve(lastCode(api, 'owner@example.org')),
+    print: (line) => {
+      printed.push(line);
+    },
+    sessionFile: path.join(folder, 'kortklar', 'admin-session.json'),
+    apiUrl,
+  };
+});
+
+afterEach(async () => {
+  vi.useRealTimers();
+  await api.close();
+  await rm(folder, { recursive: true, force: true });
+});
+
+/** Runs a command and returns its exit code and what it printed. */
+async function admin(...args: string[]): Promise<{ code: number; output: string }> {
+  printed = [];
+  const code = await runAdmin(args, io);
+  return { code, output: printed.join('\n') };
+}
+
+describe('the admin scripts (SWR-ADM-007, SWR-ADM-008)', () => {
+  it('TC-ADM-002 sends the invitations, and lists them as sent, used and expired', async () => {
+    expect(await admin('sign-in', 'owner@example.org')).toEqual({
+      code: 0,
+      output: `Signed in as owner@example.org at ${apiUrl}.`,
+    });
+
+    expect((await admin('invite', '--until', '2027-06-30', 'expired@example.org')).code).toBe(0);
+    // A month later, two more testers, from a list in a file.
+    vi.setSystemTime(now.getTime() + 31 * day);
+    const list = path.join(folder, 'testers.txt');
+    await writeFile(list, '# The second group\nused@example.org\nSent@Example.org, \n');
+    const second = await admin('invite', '--until', '2027-06-30', '--file', list);
+    expect(second.code).toBe(0);
+    expect(second.output).toContain('2 sent, 0 not sent.');
+    await signedIn(api, 'used@example.org');
+
+    const invitations = api.mailbox.filter(
+      (email) => email.subject === 'Inbjudan att testa Kortklar',
+    );
+    expect(invitations.map((email) => email.to)).toEqual([
+      'expired@example.org',
+      'used@example.org',
+      'sent@example.org',
+    ]);
+    const { code, output } = await admin('invitations');
+    expect(code).toBe(0);
+    const rows = output.split('\n');
+    expect(rows.find((row) => row.includes('expired@example.org'))).toMatch(/^expired /);
+    expect(rows.find((row) => row.includes('used@example.org'))).toMatch(/^used /);
+    expect(rows.find((row) => row.includes('sent@example.org'))).toMatch(/^sent /);
+    expect(rows.find((row) => row.includes('expired@example.org'))).toContain('2027-02-10 10:00');
+    expect(output).toContain('3 invitations: 1 sent, 1 used, 1 expired.');
+  });
+
+  it('keeps the session readable only by its owner, and signs out at the API too', async () => {
+    await admin('sign-in', 'owner@example.org');
+    expect((await stat(io.sessionFile)).mode & 0o777).toBe(0o600);
+    const { token } = JSON.parse(await readFile(io.sessionFile, 'utf8')) as { token: string };
+    expect(await sessionOf(api, token)).not.toBeNull();
+
+    expect(await admin('sign-out')).toEqual({ code: 0, output: 'Signed out.' });
+    expect(await sessionOf(api, token)).toBeNull();
+    expect(await admin('invitations')).toEqual({
+      code: 2,
+      output: 'Sign in first: pnpm admin sign-in <email>',
+    });
+  });
+
+  it('tells which addresses the email service refused', async () => {
+    await admin('sign-in', 'owner@example.org');
+    await api.close();
+    api = await testApi({ undeliverable: ['nobody@example.org'] });
+    await addStaff(api.db, 'owner@example.org', now);
+    await admin('sign-in', 'owner@example.org');
+
+    const { code, output } = await admin(
+      'invite',
+      '--until',
+      '2027-06-30',
+      'nobody@example.org',
+      'anna@example.org',
+    );
+    expect(code).toBe(1);
+    expect(output.split('\n')).toEqual([
+      'Sent to anna@example.org',
+      'Not sent to nobody@example.org: The email service refused nobody@example.org.',
+      '1 sent, 1 not sent. The access ends after 2027-06-30.',
+    ]);
+  });
+
+  it("shows the API's reason when it refuses, and the usage for a wrong command", async () => {
+    await admin('sign-in', 'owner@example.org');
+    expect(await admin('invite', '--until', '2027-01-31', 'anna@example.org')).toEqual({
+      code: 1,
+      output: 'Error: The end date of the access has passed.',
+    });
+    expect(await admin('invite', 'anna@example.org')).toMatchObject({ code: 2 });
+    expect(await admin('help')).toEqual({ code: 2, output: usage });
+    expect((await admin('invite', '--days', '3')).code).toBe(2);
+  });
+});
+
+describe('signing in to the admin scripts', () => {
+  it('refuses a wrong code and an account that is not a staff account', async () => {
+    io.ask = () => Promise.resolve('000000');
+    const wrong = await admin('sign-in', 'owner@example.org');
+    expect(wrong.code).toBe(1);
+    expect(wrong.output).toMatch(/^Error: \S/);
+
+    await api.db.insert(schema.invitations).values({
+      email: 'tester@example.org',
+      sentAt: now,
+      accessEndsOn: '2027-06-30',
+    });
+    io.ask = () => Promise.resolve(lastCode(api, 'tester@example.org'));
+    expect((await admin('sign-in', 'tester@example.org')).code).toBe(0);
+    expect(await admin('invitations')).toEqual({
+      code: 1,
+      output: 'Error: This account is not a staff account.',
+    });
+  });
+
+  it('needs the address of the API', async () => {
+    io.apiUrl = undefined;
+    expect(await admin('sign-in', 'owner@example.org')).toEqual({
+      code: 2,
+      output: 'Usage: pnpm admin sign-in <email> --api <url>, or set KORTKLAR_API_URL.',
+    });
+    expect((await admin('sign-in', 'owner@example.org', '--api', apiUrl)).code).toBe(0);
+  });
+});
+
+describe('ending given access with the admin scripts (SWR-ADM-026)', () => {
+  it('ends the current access of a tester, who keeps the account', async () => {
+    await admin('sign-in', 'owner@example.org');
+    await admin('invite', '--until', '2027-06-30', 'tester@example.org');
+    const tester = await signedIn(api, 'tester@example.org');
+
+    vi.setSystemTime(now.getTime() + day);
+    const { code, output } = await admin('end-access', 'tester@example.org');
+    expect(code).toBe(0);
+    expect(output.split('\n')).toEqual([
+      'Ended se-b from the invitation, which ran until 2027-06-30, at 2027-02-11 10:00.',
+      'tester@example.org keeps the account and can sign in, but has no access.',
+    ]);
+    expect(await sessionOf(api, tester)).not.toBeNull();
+
+    expect(await admin('end-access', 'tester@example.org')).toEqual({
+      code: 0,
+      output: 'tester@example.org has no current access to end.',
+    });
+    expect(await admin('end-access', 'nobody@example.org')).toEqual({
+      code: 1,
+      output: 'Error: There is no account with that address.',
+    });
+  });
+});
+
+describe('lists of addresses', () => {
+  it('reads one or more addresses on each line, separated by spaces, commas or semicolons, without comments', () => {
+    expect(
+      addressesIn(
+        '# testers\na@example.org, b@example.org;c@example.org\n\n d@example.org # late\n',
+      ),
+    ).toEqual(['a@example.org', 'b@example.org', 'c@example.org', 'd@example.org']);
+  });
+});
