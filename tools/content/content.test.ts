@@ -121,6 +121,42 @@ describe('provisions', () => {
   });
 });
 
+describe('road sign categories', () => {
+  it('TC-CMS-028 accepts the test package definition, and rejects a category name without Arabic and a sign in a category that the package lacks', () => {
+    const { definition } = testPackage();
+    expect(checkPackage(definition)).toEqual([]);
+    expect(definition.roadSignCategories.map(({ id }) => id)).toEqual([
+      'sign-category-1',
+      'sign-category-2',
+      'sign-category-3',
+    ]);
+
+    const withoutArabic = packageCopy();
+    edit(withoutArabic, 'package.yaml', /^ {6}ar: فئة الاختبار 2\n/m, '');
+    expect(readPackageFolder(withoutArabic).problems.map(formatProblem)).toEqual([
+      'test: roadSignCategories[1].name.ar: the name of road sign category sign-category-2 lacks Arabic (SWR-CMS-050)',
+    ]);
+
+    const unknownCategory = packageCopy();
+    edit(
+      unknownCategory,
+      'road-signs/test-sign-03.yaml',
+      'category: sign-category-1',
+      'category: sign-category-9',
+    );
+    const { release, problems } = prepareRelease({
+      packageFolder: unknownCategory,
+      archiveFolder: temporaryFolder(),
+      builtAt: firstBuild,
+      seed: 28,
+    });
+    expect(release).toBeUndefined();
+    expect(problems.map(formatProblem)).toEqual([
+      'test-sign-03: category: names road sign category sign-category-9, which the package does not have (SWR-CMS-051)',
+    ]);
+  });
+});
+
 describe('exam format', () => {
   it('TC-CMS-005 rejects a format that does not add up, a scored count or pass mark above the total, and too few knowledge points', () => {
     const { definition } = testPackage();
@@ -307,9 +343,9 @@ describe('releases and the archive', () => {
     );
     const file = path.join(writeRelease(release, testPackageFolder, archive), releaseFile);
 
-    writeFileSync(file, JSON.stringify({ ...release, format: 2 }));
+    writeFileSync(file, JSON.stringify({ ...release, format: 1 }));
     expect(() => latestRelease(archive)).toThrow(
-      'is not a release that this build can read. The release has format 2, but this code reads format 1.',
+      'is not a release that this build can read. The release has format 1, but this code reads format 2.',
     );
     writeFileSync(file, JSON.stringify({ ...release, questions: [{ id: 'q-1' }] }));
     expect(() => latestRelease(archive)).toThrow(/does not match the release schema/);
@@ -359,7 +395,10 @@ describe('the command', () => {
 describe('the development release of the learner app (WP-006)', () => {
   it('has the content of the test package', () => {
     const previous = readDevelopmentRelease();
-    expect(previous, `${developmentReleaseFile} is missing`).toBeDefined();
+    expect(
+      previous,
+      `${developmentReleaseFile} is missing or in an older format. Run \`pnpm content:dev-release\`.`,
+    ).toBeDefined();
     const next = nextDevelopmentRelease({ previous, builtAt: secondBuild });
     expect(next.problems.map(formatProblem)).toEqual([]);
     expect(
@@ -385,6 +424,16 @@ describe('the development release of the learner app (WP-006)', () => {
     expect(fewer).toMatchObject({ problems: [], changed: true, release: { number: 2 } });
     expect(fewer.release?.roadSigns.map(({ id }) => id)).not.toContain('test-sign-12');
 
+    // A release in an older format is no base for the next one, and one in a
+    // newer format is refused.
+    const file = path.join(temporaryFolder(), 'release.json');
+    writeFileSync(file, JSON.stringify({ ...first.release, format: 1 }));
+    expect(readDevelopmentRelease(file)).toBeUndefined();
+    writeFileSync(file, JSON.stringify({ ...first.release, format: 3 }));
+    expect(() => readDevelopmentRelease(file)).toThrow('The release has format 3');
+    writeFileSync(file, JSON.stringify(first.release));
+    expect(readDevelopmentRelease(file)).toEqual(first.release);
+
     // A changed item needs a new version number, as in the content build.
     edit(folder, 'questions/test-q-1-01.yaml', 'Svar A är rätt', 'Svar A stämmer');
     const unversioned = nextDevelopmentRelease({
@@ -409,7 +458,10 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
 
   it('has the content of the car B folder', () => {
     const previous = readDevelopmentRelease(previewReleaseFile);
-    expect(previous, `${previewReleaseFile} is missing`).toBeDefined();
+    expect(
+      previous,
+      `${previewReleaseFile} is missing or in an older format. Run \`pnpm content:dev-release\`.`,
+    ).toBeDefined();
     const next = nextPreviewRelease({ previous, builtAt: secondBuild });
     expect(next.problems.map(formatProblem)).toEqual([]);
     expect(

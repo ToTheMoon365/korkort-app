@@ -10,6 +10,7 @@ import { isDeepStrictEqual } from 'node:util';
 import {
   buildRelease,
   parseRelease,
+  releaseFormat,
   type ContentProblem,
   type ContentRelease,
 } from '@kortklar/content-schema';
@@ -29,19 +30,32 @@ export const developmentReleaseFile = path.join(
   'test-release.json',
 );
 
-/** The development release in the app, or undefined when the app has none yet. */
+/**
+ * The development release in the app, or undefined when the app has none yet
+ * or has one in an older release format. A release in an older format is no
+ * base for the next one: the next release starts the new format at number 1,
+ * and the app installs it because its format differs (installRelease).
+ */
 export function readDevelopmentRelease(
   file: string = developmentReleaseFile,
 ): ContentRelease | undefined {
   if (!existsSync(file)) return undefined;
   try {
-    return parseRelease(JSON.parse(readFileSync(file, 'utf8')));
+    const data: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    if (isOlderFormat(data)) return undefined;
+    return parseRelease(data);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     throw new Error(`\`${file}\` is not a release that this build can read. ${reason}`, {
       cause: error,
     });
   }
+}
+
+function isOlderFormat(data: unknown): boolean {
+  const format: unknown =
+    typeof data === 'object' && data !== null ? Reflect.get(data, 'format') : undefined;
+  return typeof format === 'number' && format < releaseFormat;
 }
 
 export interface NextDevelopmentRelease {

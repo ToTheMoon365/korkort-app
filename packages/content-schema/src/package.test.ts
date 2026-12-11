@@ -13,6 +13,10 @@ const definition = {
     { id: 'area-1', name: inAllLanguages('Area 1') },
     { id: 'area-2', name: inAllLanguages('Area 2') },
   ],
+  roadSignCategories: [
+    { id: 'warning', name: inAllLanguages('Warning signs') },
+    { id: 'prohibitory', name: inAllLanguages('Prohibitory signs') },
+  ],
   examFormat: {
     questions: 8,
     scored: 6,
@@ -43,6 +47,32 @@ describe('package definitions', () => {
     expect(problems(removed(definition, 'testAreas', 1, 'name', 'so'))).toEqual([
       'se-b: testAreas[1].name.so: the name of test area area-2 lacks Somali (SWR-CMS-036)',
     ]);
+  });
+
+  it('TC-CMS-028 requires the name of each road sign category in every content language, and each category once', () => {
+    expect(problems(removed(definition, 'roadSignCategories', 1, 'name', 'ar'))).toEqual([
+      'se-b: roadSignCategories[1].name.ar: the name of road sign category prohibitory lacks Arabic (SWR-CMS-050)',
+    ]);
+    const twice = changed(definition, ['roadSignCategories', 1, 'id'], 'warning');
+    expect(problems(twice)).toEqual([
+      'se-b: roadSignCategories: lists warning twice (SWR-CMS-050)',
+    ]);
+    expect(problems(removed(definition, 'roadSignCategories', 0, 'id'))).toEqual([
+      'se-b: roadSignCategories[0].id: is required (SWR-CMS-050)',
+    ]);
+  });
+
+  it('keep the road sign categories in the order of the definition, and need none', () => {
+    const read = validateContent(definition).content;
+    expect(read?.kind === 'package' && read.roadSignCategories.map(({ id }) => id)).toEqual([
+      'warning',
+      'prohibitory',
+    ]);
+    const withoutSigns = validateContent(removed(definition, 'roadSignCategories'));
+    expect(withoutSigns.problems).toEqual([]);
+    expect(
+      withoutSigns.content?.kind === 'package' && withoutSigns.content.roadSignCategories,
+    ).toEqual([]);
   });
 
   it('require the exam format to name exactly the test areas of the package', () => {

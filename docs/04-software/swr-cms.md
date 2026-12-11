@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.5
-date: 2026-12-10
+version: 1.6
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -230,7 +230,7 @@ The content schema shall define a road sign with its package, code, sign categor
 id: SWR-CMS-049
 title: Road sign model
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-041
@@ -247,7 +247,7 @@ The content schema shall define the road sign categories of a package in the ord
 id: SWR-CMS-050
 title: Road sign categories
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-041
@@ -264,7 +264,7 @@ The content checks shall reject a content release with a road sign whose sign ca
 id: SWR-CMS-051
 title: Known sign category
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-041
@@ -283,7 +283,7 @@ The content checks shall reject a content release in which a published question,
 id: SWR-CMS-013
 title: All content languages
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-054, SYS-109
@@ -916,3 +916,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.3 | 2026-12-09 | SWR-CMS-004, SWR-CMS-005, SWR-CMS-009, SWR-CMS-027, SWR-CMS-028, SWR-CMS-031 and SWR-CMS-033 are verified: WP-003 added the provision files, the release build, the release archive and the review sample, and TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 pass. |
 | 1.4 | 2026-12-10 | WP-014: SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 add the road sign category and meaning that the road sign library needs (SWR-APP-043). SWR-CMS-013 adds the road sign meaning to the texts that need every content language, and returns to approved until TC-CMS-008 passes again. Approved by the PO's merge. |
 | 1.5 | 2026-12-10 | Change request for D-109: SWR-CMS-052 sets the size of the car B release that the pilot starts with. |
+| 1.6 | 2026-12-11 | SWR-CMS-013, SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 are verified: WP-014 adds the sign category and meaning to the road sign, the road sign categories to the package and the release check of the categories, and TC-CMS-008 and TC-CMS-028 pass. |

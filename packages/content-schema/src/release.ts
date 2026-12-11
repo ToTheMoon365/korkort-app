@@ -11,11 +11,16 @@ import {
   type ContentPackage,
   type Provision,
   type Question,
+  type RoadSign,
 } from './schema.ts';
 import { formatSourceReference } from './sources.ts';
 
-/** Grows when the shape of a release changes, so that a reader can tell the shapes apart. */
-export const releaseFormat = 1;
+/**
+ * Grows when the shape of a release changes, so that a reader can tell the
+ * shapes apart. Format 2 added the category and meaning of each road sign and
+ * the road sign categories of the package (WP-014).
+ */
+export const releaseFormat = 2;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -112,6 +117,8 @@ export interface ReleaseResult {
  *   questions as the exam format takes questions from it (SWR-CMS-009).
  * - Every released question belongs to the package and to one of its test
  *   areas (SWR-CMS-023).
+ * - Every released road sign is in one of the package's road sign categories
+ *   (SWR-CMS-051).
  *
  * The caller writes the release only when there are no problems.
  */
@@ -152,8 +159,10 @@ export function buildRelease(
   released.push(...stillPublished(previous, content.items, released));
 
   const questions = byId(released.filter((item) => item.kind === 'question'));
+  const roadSigns = byId(released.filter((item) => item.kind === 'road-sign'));
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
+  problems.push(...checkSignCategories(definition, roadSigns));
   const provisions = citedProvisions(released, content.provisions, problems);
 
   const release: ContentRelease = {
@@ -162,7 +171,7 @@ export function buildRelease(
     builtAt,
     package: definition,
     questions,
-    roadSigns: byId(released.filter((item) => item.kind === 'road-sign')),
+    roadSigns,
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
     provisions,
     published,
@@ -216,6 +225,19 @@ function checkQuestionsBelong(definition: ContentPackage, questions: Question[])
     }
     return problems;
   });
+}
+
+/** A sign in a category that the package does not define would be missing from the library (SWR-CMS-051). */
+function checkSignCategories(definition: ContentPackage, signs: RoadSign[]): ContentProblem[] {
+  const categories = new Set(definition.roadSignCategories.map(({ id }) => id));
+  return signs
+    .filter(({ category }) => !categories.has(category))
+    .map((sign) => ({
+      item: sign.id,
+      path: 'category',
+      message: `names road sign category ${sign.category}, which the package does not have`,
+      requirement: 'SWR-CMS-051',
+    }));
 }
 
 function checkKnowledgePoints(definition: ContentPackage, questions: Question[]): ContentProblem[] {

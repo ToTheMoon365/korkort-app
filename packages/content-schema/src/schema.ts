@@ -132,12 +132,17 @@ export const questionSchema = z.strictObject({
 
 // Road signs and theory.
 
+/** A road sign with everything that SWR-CMS-049 lists. */
 export const roadSignSchema = z.strictObject({
   kind: z.literal('road-sign'),
   ...itemFields,
   /** The sign's code in the regulation, for example A1. */
   code: text,
+  /** The ID of one of the package's road sign categories (SWR-CMS-050). */
+  category: slug,
   name: localizedTextSchema,
+  /** What the sign warns of, forbids, requires or tells. */
+  meaning: localizedTextSchema,
   /** The sign itself. Its name serves as the text alternative. */
   image: imageFile,
 });
@@ -206,6 +211,12 @@ export const packageSchema = z.strictObject({
   testAreas: z
     .array(z.strictObject({ id: slug, name: localizedTextSchema }))
     .min(1, { error: 'needs at least one test area' }),
+  /**
+   * The road sign categories in the order in which the app shows them
+   * (SWR-CMS-050). Countries group their signs differently, so each package
+   * defines its own.
+   */
+  roadSignCategories: z.array(z.strictObject({ id: slug, name: localizedTextSchema })).default([]),
   examFormat: examFormatSchema,
 });
 

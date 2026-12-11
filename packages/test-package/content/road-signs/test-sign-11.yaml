@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z11
+category: sign-category-3
 name:
   sv: Testmärke Z11
   en: Test sign Z11
   ar: علامة الاختبار Z11
   so: Calaamadda tijaabada Z11
+meaning:
+  sv: Testmärke Z11 visar testregel 9.11.
+  en: Test sign Z11 shows test rule 9.11.
+  ar: علامة الاختبار Z11 تبين قاعدة الاختبار 9.11.
+  so: Calaamadda tijaabada Z11 waxay muujisaa xeerka tijaabada 9.11.
 image: media/sign-z11.svg
 sources:
   - name: Testförordningen

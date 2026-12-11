@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z12
+category: sign-category-3
 name:
   sv: Testmärke Z12
   en: Test sign Z12
   ar: علامة الاختبار Z12
   so: Calaamadda tijaabada Z12
+meaning:
+  sv: Testmärke Z12 visar testregel 9.12.
+  en: Test sign Z12 shows test rule 9.12.
+  ar: علامة الاختبار Z12 تبين قاعدة الاختبار 9.12.
+  so: Calaamadda tijaabada Z12 waxay muujisaa xeerka tijaabada 9.12.
 image: media/sign-z12.svg
 sources:
   - name: Testförordningen

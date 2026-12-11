@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z9
+category: sign-category-2
 name:
   sv: Testmärke Z9
   en: Test sign Z9
   ar: علامة الاختبار Z9
   so: Calaamadda tijaabada Z9
+meaning:
+  sv: Testmärke Z9 visar testregel 9.9.
+  en: Test sign Z9 shows test rule 9.9.
+  ar: علامة الاختبار Z9 تبين قاعدة الاختبار 9.9.
+  so: Calaamadda tijaabada Z9 waxay muujisaa xeerka tijaabada 9.9.
 image: media/sign-z9.svg
 sources:
   - name: Testförordningen
