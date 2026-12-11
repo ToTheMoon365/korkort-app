@@ -37,3 +37,12 @@ export function clearStoredChoices() {
 export function deleteStore() {
   deleteDatabaseSync(storeName);
 }
+
+/**
+ * Makes the app behave as a development build, as the tests do by default,
+ * or as a production build, where `__DEV__` is false. A production build
+ * also carries no bundled release.
+ */
+export function setDevelopmentBuild(development: boolean) {
+  Object.assign(globalThis, { __DEV__: development });
+}
