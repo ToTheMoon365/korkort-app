@@ -1,7 +1,7 @@
 {
   "format": 2,
-  "number": 1,
-  "builtAt": "2026-12-11T09:03:39.827Z",
+  "number": 2,
+  "builtAt": "2026-12-11T23:06:14.965Z",
   "package": {
     "kind": "package",
     "id": "se-b-preview",
@@ -148,7 +148,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -218,7 +218,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -305,7 +305,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -392,7 +392,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -462,7 +462,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -532,7 +532,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -602,7 +602,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -672,7 +672,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -742,7 +742,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -812,7 +812,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -882,7 +882,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -952,7 +952,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1022,7 +1022,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1092,7 +1092,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1179,7 +1179,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1249,7 +1249,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1336,7 +1336,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1406,7 +1406,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1476,7 +1476,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     },
     {
       "kind": "question",
@@ -1546,12 +1546,1580 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T09:03:39.827Z"
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0021",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 5 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 5 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "emergency-vehicles",
+      "text": {
+        "sv": "Ett utryckningsfordon närmar sig bakifrån och avger signal med sin larmanordning. Vad ska du göra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Fortsätta som vanligt. Utryckningsfordonet får köra om dig när det kan."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En trafikant ska lämna fri väg för ett utryckningsfordon som avger signal med föreskriven larmanordning."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Lämna fri väg för utryckningsfordonet och stanna om det är nödvändigt."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En trafikant ska lämna fri väg för ett utryckningsfordon som avger signal med föreskriven larmanordning. En förare som ska lämna fri väg ska stanna om det är nödvändigt."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Lämna fri väg bara om du kan göra det utan att sakta ner."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du ska lämna fri väg för utryckningsfordonet även om du måste sakta ner, och stanna om det är nödvändigt."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0022",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 3 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 2 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 3 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "police-directions",
+      "text": {
+        "sv": "I en korsning med trafiksignaler står en polisman och dirigerar trafiken. Polismannen visar att du ska stanna, men trafiksignalen visar grönt för dig. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du ska följa trafiksignalen, eftersom den gäller före polismannens anvisning."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det är tvärtom. En anvisning som ges av en polisman gäller framför trafikreglerna och framför anvisningar som ges genom bland annat trafiksignaler."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du får själv välja om du följer polismannen eller trafiksignalen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En trafikant ska lyda en polismans anvisning för trafiken, och den gäller framför trafiksignalen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du ska stanna, eftersom polismannens anvisning gäller före trafiksignalen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En trafikant ska lyda en polismans anvisning för trafiken. Anvisningen gäller framför trafikreglerna och framför anvisningar som ges genom vägmärken, vägmarkeringar och trafiksignaler."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0023",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 2 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "signals-before-signs",
+      "text": {
+        "sv": "Vid en korsning har du stopplikt enligt ett vägmärke. I korsningen finns också en trafiksignal, och den visar fast grönt sken för dig. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Trafiksignalen gäller före vägmärket, så du behöver inte stanna på grund av stopplikten."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En anvisning genom fast sken i en trafiksignal gäller framför en anvisning om stopplikt eller väjningsplikt som meddelas genom ett vägmärke."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Vägmärket gäller före trafiksignalen, så du ska stanna vid stopplinjen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det är tvärtom. En anvisning genom fast sken i en trafiksignal gäller framför en anvisning om stopplikt som meddelas genom ett vägmärke."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Vägmärket och trafiksignalen gäller lika, så du ska följa den anvisning som är strängast."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Anvisningarna gäller inte lika. En anvisning genom fast sken i en trafiksignal gäller framför en anvisning om stopplikt som meddelas genom ett vägmärke."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0024",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 7 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "railway-crossings",
+      "text": {
+        "sv": "Du närmar dig en järnvägskorsning. Bommarna har börjat fällas, men du ser inget tåg. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du får köra över om du hinner innan bommarna är helt nedfällda."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En trafikant får inte färdas in i en korsning med järnväg när en bom fälls, är fälld eller reses."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du får inte köra in i korsningen, utan ska stanna på betryggande avstånd från korsningen och före bommarna."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En trafikant får inte färdas in i en korsning med järnväg när en bom fälls. Den som inte får färdas in ska stanna på betryggande avstånd från korsningen och före signaler eller bommar."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du får köra över om du först har kontrollerat att inget tåg närmar sig."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet gäller när en bom fälls, är fälld eller reses, även om inget tåg närmar sig."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0025",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "2 kap. 8 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 8 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "duties-after-an-accident",
+      "text": {
+        "sv": "Du har haft del i en trafikolycka, men olyckan var inte ditt fel. Vad måste du göra?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Stanna kvar på platsen och hjälpa skadade efter förmåga."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En trafikant som med eller utan egen skuld haft del i en trafikolycka ska stanna kvar på platsen. I mån av förmåga ska trafikanten hjälpa skadade och medverka till de åtgärder som olyckan skäligen föranleder."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Ingenting, eftersom bara den som orsakade olyckan måste stanna."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Skyldigheten att stanna kvar på platsen gäller den som haft del i olyckan, med eller utan egen skuld."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Stanna bara om någon person har skadats."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Du ska stanna kvar på platsen även när bara egendom har skadats, eftersom du har haft del i olyckan. På begäran av den vars egendom har skadats ska du då till exempel uppge namn och adress."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0026",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 13 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 13 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "passing-traffic-islands",
+      "text": {
+        "sv": "Du kör på en körbana med trafik i båda riktningarna. Mitt på körbanan finns en refug. Hur ska du passera den, om inget annat anges?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Till vänster om refugen, om det inte kommer någon mötande trafik."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En refug mitt på en körbana med trafik i båda riktningarna ska passeras till höger, även när det inte kommer någon mötande trafik."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "På den sida av refugen som ger kortast väg dit du ska."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vägen dit du ska avgör inte sidan. En refug mitt på en körbana med trafik i båda riktningarna ska passeras till höger."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Till höger om refugen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Ett fordon ska passera till höger om en refug eller någon annan anordning placerad i mitten av en körbana med trafik i båda riktningarna."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0027",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 19 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "stopping-at-a-stop-line",
+      "text": {
+        "sv": "Du har stopplikt i en korsning, och det finns en stopplinje. Var ska du stanna?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Där du har bäst sikt över den korsande vägen, i stället för vid stopplinjen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En förare som har stopplikt ska stanna vid stopplinjen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Vid stopplinjen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En förare som har stopplikt ska stanna vid stopplinjen. Om stopplinje saknas ska föraren stanna omedelbart innan han eller hon kör in på den korsande vägen, leden eller spårområdet."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du behöver bara stanna om det kommer trafik på den korsande vägen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En förare som har stopplikt ska stanna vid stopplinjen, även om ingen trafik kommer på den korsande vägen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0028",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 20 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 20 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "not-blocking-intersections",
+      "text": {
+        "sv": "Du har grönt ljus, men kön på andra sidan korsningen står still. Om du kör in i korsningen kan du bli stående där. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du ska anpassa körsättet så att du inte blir stående i korsningen och i onödan hindrar trafiken på den korsande vägen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. När en förare närmar sig eller kör in i en vägkorsning ska körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du får köra in, eftersom grönt ljus ger dig rätt att köra."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Även när du har grönt ljus ska körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du ska köra in i korsningen, så att bilarna bakom dig inte blir stående."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Regeln tar hänsyn till trafiken på den korsande vägen. Körsättet ska anpassas så att det inte uppstår onödigt hinder för den trafiken, om fordonet tvingas stanna i korsningen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0029",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 33 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 33 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "lateral-distance-when-overtaking",
+      "text": {
+        "sv": "Du kör om en cyklist på en landsväg. Hur stort avstånd i sidled ska du hålla till cyklisten?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Minst en halv meter."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om ett visst antal meter. Den som kör om ska lämna ett betryggande avstånd i sidled."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Så litet som möjligt, så att du inte behöver köra ut i det mötande körfältet."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Den som kör om ska lämna ett betryggande avstånd i sidled mellan sitt fordon och det fordon som körs om."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Ett betryggande avstånd."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Den förare som kör om ska lämna ett betryggande avstånd i sidled mellan sitt fordon och det fordon som körs om."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0030",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 39 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 39 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:06:01Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:06:01Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "overtaking-before-intersections",
+      "text": {
+        "sv": "Du närmar dig en fyrvägskorsning där högerregeln gäller. Trafiken i korsningen är inte reglerad av en polisman eller genom trafiksignaler. Får du köra om bilen framför dig till vänster strax före korsningen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Nej, du får inte köra om bilen strax före eller i en sådan vägkorsning."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Omkörning får inte ske strax före eller i en vägkorsning, utom när omkörningen ska ske till höger, när trafiken i korsningen är reglerad av en polisman eller genom trafiksignaler, eller när det framgår av vägmärken eller något annat förhållande att förarna på den korsande vägen har väjningsplikt eller stopplikt. Tvåhjuliga fordon utan sidvagn får dock köras om. Här ska omkörningen ske till vänster, trafiken är inte reglerad av en polisman eller genom trafiksignaler, och det är en bil som ska köras om. Där högerregeln gäller har förare väjningsplikt mot det fordon som närmar sig från höger när två fordons kurser skär varandra. Förarna som kommer från höger på den korsande vägen har alltså inte väjningsplikt mot dig, och därför gäller inget av undantagen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Ja, om du ser att ingen trafik kommer på den korsande vägen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Förbudet mot omkörning strax före eller i en vägkorsning gäller även när du inte ser någon trafik på den korsande vägen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Ja, om den högsta tillåtna hastigheten är högst 50 kilometer i timmen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Hastighetsgränsen är inget undantag. Omkörning får inte ske strax före eller i en vägkorsning, och inget av undantagen gäller när du kör om en bil till vänster strax före en fyrvägskorsning där högerregeln gäller och trafiken inte är reglerad av en polisman eller genom trafiksignaler."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0031",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 43 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 66 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 43 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 66 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "changing-lanes",
+      "text": {
+        "sv": "Du kör på en väg med två körfält i din riktning och vill byta till det vänstra körfältet. Du har gett tecken med körriktningsvisaren. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Förarna i det vänstra körfältet har väjningsplikt mot dig, eftersom du har gett tecken."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om att förarna i det vänstra körfältet har väjningsplikt mot dig för att du har gett tecken. En förare som uppmärksammar att någon annan förare avser att köra in i det körfält han eller hon färdas i ska anpassa hastigheten så att inkörningen underlättas. Men även om du har gett tecken är du skyldig att försäkra dig om att körfältsbytet kan göras utan fara eller onödigt hinder för någon annan."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du får byta körfält bara om det kan ske utan fara eller onödigt hinder för andra vägtrafikanter."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En förare får byta körfält endast om det kan ske utan fara eller onödigt hinder för andra vägtrafikanter. Att ha gett tecken ändrar inte det."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du har företräde om din bil är längre fram än bilen i det vänstra körfältet."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om att den som är längre fram har företräde. Du får byta körfält endast om det kan ske utan fara eller onödigt hinder för andra vägtrafikanter."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0032",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 44 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 44 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "merging-lanes",
+      "text": {
+        "sv": "Två körfält för trafik i samma riktning på en väg löper samman till ett. Vad gäller, om inget annat anges?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Förarna i det högra körfältet har väjningsplikt mot förarna i det vänstra körfältet."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om väjningsplikt när två körfält löper samman. Förarna ska under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Det fordon som är längst fram har alltid företräde."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om att fordonet längst fram har företräde. Förarna ska under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Förarna ska under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Om två körfält löper samman till ett ska förarna under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0033",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 46 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 46 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "reversing",
+      "text": {
+        "sv": "Du kör på en landsväg och har kört förbi en infart. Du vill backa tillbaka till den. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En förare får vända eller backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du får backa om du först sätter på varningsblinkers."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Varningsblinkers ändrar inte regeln. Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Det är alltid förbjudet att backa på en väg."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns inget allmänt förbud mot att backa på väg. Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter. Det finns särskilda förbud mot att vända och backa på motorvägar och motortrafikleder."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0034",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "9 kap. 1 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 9 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "stopping-on-motorways",
+      "text": {
+        "sv": "Du kör på en motorväg och vill ta en paus. Var får du stanna?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "På vägrenen, om du sätter på varningsblinkers."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. På en motorväg får fordon inte stannas eller parkeras annat än på platser som utmärkts med ett vägmärke som parkerings- eller rastplats."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Bara på en plats som är utmärkt med vägmärke som parkerings- eller rastplats."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. På en motorväg får fordon inte stannas eller parkeras annat än på platser som utmärkts med ett vägmärke som parkerings- eller rastplats."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Var som helst, om bilen står helt utanför körbanan."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det räcker inte att bilen står utanför körbanan. På en motorväg får fordon stannas eller parkeras bara på platser som utmärkts med ett vägmärke som parkerings- eller rastplats."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0035",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 60 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 60 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "pedestrians-after-turning",
+      "text": {
+        "sv": "Du svänger höger i en korsning med trafiksignaler. Efter svängen ska du passera ett bevakat övergångsställe. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du har företräde, eftersom du har grönt ljus."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En förare som efter att ha svängt i en korsning ska passera ett bevakat övergångsställe har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du behöver bara väja för gående som redan har kommit halvvägs över."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Väjningsplikten gäller mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du ska köra med låg hastighet och har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. En förare som efter att ha svängt i en korsning ska passera ett bevakat övergångsställe ska köra med låg hastighet. Föraren har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0036",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 61 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 61 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "unguarded-pedestrian-crossings",
+      "text": {
+        "sv": "Du närmar dig ett obevakat övergångsställe. En gående står vid kanten och ska just gå ut på övergångsstället. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Du har väjningsplikt mot den gående."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Vid ett obevakat övergångsställe har en förare väjningsplikt mot gående som gått ut på eller just ska gå ut på övergångsstället."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Den gående ska vänta tills det inte kommer några fordon."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vid ett obevakat övergångsställe har föraren väjningsplikt mot gående som gått ut på eller just ska gå ut på övergångsstället."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du behöver bara väja om den gående redan har gått ut på övergångsstället."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Väjningsplikten gäller också mot gående som just ska gå ut på övergångsstället."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0037",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 61 a §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 61 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 61 a §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 61 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "cycle-crossings",
+      "text": {
+        "sv": "Du närmar dig en cykelöverfart. En cyklist ska just cykla ut på den. Vad gäller?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Cyklisten har väjningsplikt mot dig."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det är tvärtom. Vid en cykelöverfart har föraren väjningsplikt mot cyklande som är ute på eller just ska färdas ut på cykelöverfarten."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Du ska anpassa hastigheten, men du har inte väjningsplikt."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. En förare som närmar sig en obevakad cykelpassage ska anpassa hastigheten så att det inte uppstår fara för cyklande och mopedförare som är ute på cykelpassagen. Vid en cykelöverfart har föraren däremot väjningsplikt."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Du har väjningsplikt mot cyklisten."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Vid en cykelöverfart har en förare väjningsplikt mot cyklande och förare av moped klass II som är ute på eller just ska färdas ut på cykelöverfarten."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0038",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 70 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 70 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "dipping-main-beam",
+      "text": {
+        "sv": "Du kör med helljus på en mörk landsväg, och en bil kommer emot dig. När ska du sluta använda helljuset?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "När föraren av den mötande bilen blinkar med sitt helljus."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det avgörande är inte om den mötande föraren blinkar. Helljus får inte användas på sådant avstånd från ett mötande fordon att dess förare kan bländas."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Innan du är så nära att den mötande föraren kan bländas."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Helljus får inte användas på sådant avstånd från ett mötande fordon att dess förare kan bländas."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "När bilarna är ungefär 50 meter från varandra."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns ingen allmän regel om ett visst antal meter. Helljus får inte användas på sådant avstånd från ett mötande fordon att dess förare kan bländas."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0039",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 69 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 71 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 70 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 69 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 71 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 70 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T13:43:38Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "lights-in-daylight",
+      "text": {
+        "sv": "Du kör bil på en väg mitt på dagen i klart väder. Vilket ljus ska vara tänt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Halvljus, eller annat ljus som räcker för att andra trafikanter ska uppmärksamma bilen."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Vid färd på väg med motordrivna fordon ska halvljus användas. Med bil får i stället annat ljus användas som är tillräckligt för att uppmärksamma andra trafikanter på fordonet, utom under mörker, i gryning eller skymning eller när vädret eller andra omständigheter gör att halvljuset behöver vara tänt."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Inget ljus behöver vara tänt när det är ljust ute."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Vid färd på väg med motordrivna fordon ska halvljus användas. Med bil får i stället annat ljus användas som är tillräckligt för att uppmärksamma andra trafikanter på fordonet, men något ljus ska vara tänt."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Helljus, så att du syns bättre."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Helljus ska användas när förarens synfält med hänsyn till hastigheten annars inte är tillräckligt för att fordonet ska kunna föras säkert. Mitt på dagen i klart väder ska du använda halvljus, eller annat ljus som räcker för att uppmärksamma andra trafikanter på bilen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
+    },
+    {
+      "kind": "question",
+      "id": "se-b-q-0040",
+      "package": "se-b-preview",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "4 kap. 10 e §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": true
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 4 kap. 10 e §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "fact-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T23:04:57Z"
+        }
+      ],
+      "testArea": "traffic-rules",
+      "knowledgePoint": "mobile-phones-while-driving",
+      "text": {
+        "sv": "Du kör bil på en väg. Får du använda mobiltelefonen under körningen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "sv": "Ja, om du bara håller den i handen en kort stund."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Föraren får inte använda mobiltelefon eller annan kommunikationsutrustning på ett sådant sätt att han eller hon håller den i handen."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "sv": "Nej, det är alltid förbjudet, även om du inte håller telefonen i handen."
+          },
+          "correct": false,
+          "explanation": {
+            "sv": "Fel. Det finns inget allmänt förbud mot att använda mobiltelefon när du kör. Föraren får använda mobiltelefon endast om det inte inverkar menligt på förandet av fordonet, och inte på ett sådant sätt att han eller hon håller den i handen."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "sv": "Ja, men bara om det inte inverkar menligt på körningen och du inte håller telefonen i handen när du använder den."
+          },
+          "correct": true,
+          "explanation": {
+            "sv": "Rätt. Vid färd på väg med ett motordrivet fordon får föraren använda mobiltelefon och annan kommunikationsutrustning endast om det inte inverkar menligt på förandet av fordonet. Föraren får inte använda utrustningen på ett sådant sätt att han eller hon håller den i handen."
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11T23:06:14.965Z"
     }
   ],
   "roadSigns": [],
   "theorySections": [],
   "provisions": [
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-2-2",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "2 kap. 2 §",
+      "wording": "En trafikant ska följa anvisningar för trafiken som meddelas genom ett vägmärke, en vägmarkering, en trafiksignal, en ljussignal eller ett sådant tecken av en vakt som avses i 5 kap. 2 § vägmärkesförordningen (2007:90). Om en anvisning innebär en avvikelse från en trafikregel, gäller anvisningen framför regeln.\n\nEn anvisning genom fast sken i en trafiksignal gäller framför en anvisning om stopplikt eller väjningsplikt som meddelas genom ett vägmärke.\n\nEn särskild anvisning för cyklist, förare av moped klass II eller gående gäller för sådan trafikant framför andra anvisningar.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-2-3",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "2 kap. 3 §",
+      "wording": "En trafikant ska lyda en polismans anvisning för trafiken. En anvisning som ges av en polisman gäller framför trafikreglerna och sådana anvisningar som avses i 2 §.\n\nDetta gäller även anvisningar av\n\n1. en bilinspektör, en vägtransportledare eller en trafiknykterhetskontrollant eller av någon annan person som en myndighet har förordnat att övervaka trafiken, ge anvisningar för denna eller utföra punktskattekontroll,\n\n2. en dansk polisman på svenskt territorium på den fasta förbindelsen över Öresund som den definieras i artikel 2 i avtalet av den 6 oktober 1999 mellan Konungariket Sveriges regering och Konungariket Danmarks regering om polisiärt samarbete i Öresundsregionen, eller\n\n3. en finsk polisman som utför uppgifter enligt 4 b kap. lagen (2017:496) om internationellt polisiärt samarbete.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-2-5",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "2 kap. 5 §",
+      "wording": "En trafikant skall lämna fri väg för\n\n1. utryckningsfordon som avger signal med föreskriven larmanordning, och\n\n2. järnvägståg eller spårvagn om inte spårvagnsföraren har väjningsplikt som utmärks genom vägmärke.\n\nFörare som skall lämna fri väg skall stanna om det är nödvändigt.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-2-7",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "2 kap. 7 §",
+      "wording": "En trafikant som har för avsikt att korsa en järnväg eller spårväg skall vara särskilt försiktig och vara uppmärksam på om något tåg eller någon spårvagn närmar sig. Förare av fordon skall anpassa hastigheten så att fordonet kan stannas före korsningen. Korsningen skall passeras utan onödigt dröjsmål.\n\nEn trafikant får inte färdas in i en korsning med järnväg eller spårväg\n\n1. om ett tåg eller en spårvagn närmar sig,\n\n2. när en ljussignal visar rött sken, en ljudsignal ljuder eller en bom fälls, är fälld eller reses, eller\n\n3. om det finns risk för att trafikanten måste stanna i korsningen.\n\nEn trafikant som inte får färdas in i en korsning med järnväg eller spårväg skall stanna på betryggande avstånd från korsningen och före signaler eller bommar.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-2-8",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "2 kap. 8 §",
+      "wording": "En trafikant som med eller utan egen skuld haft del i en trafikolycka ska stanna kvar på platsen. I mån av förmåga ska trafikanten hjälpa skadade och medverka till de åtgärder som olyckan skäligen föranleder. På begäran av någon annan, som haft del i olyckan eller vars egendom skadats vid olyckan, ska trafikanten uppge namn och adress samt lämna upplysningar om händelsen.\n\nOm egendom har skadats och ingen är närvarande som kan ta emot uppgifter och upplysningar, ska trafikanten snarast möjligt underrätta den som lidit skada eller Polismyndigheten. I det senare fallet ska Polismyndigheten underrätta den som lidit skada, om han eller hon är känd eller lätt kan spåras. Har någon person skadats och är skadan inte obetydlig, ska trafikanten snarast möjligt underrätta Polismyndigheten.\n\nOm ett fordon efter en trafikolycka är placerat så att det kan vara till fara eller hinder för trafiken ska trafikanten se till att det omedelbart flyttas till en lämplig plats. Om någon har dött eller skadats svårt får dock fordonet flyttas endast om det utgör en fara för annan trafik. I sådana fall får trafikanten i övrigt inte utplåna spår som kan vara av betydelse för utredningen av olyckan eller på andra sätt ändra förhållandena på olycksplatsen. Trafikanten ska även försöka se till att ingen annan vidtar sådana åtgärder.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-13",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 13 §",
+      "wording": "I en cirkulationsplats skall ett fordon föras motsols i cirkulationen runt rondellen.\n\nEtt fordon skall passera till höger om en refug eller någon annan anordning placerad i mitten av en körbana med trafik i båda riktningarna.\n\nÄr refugen eller anordningen belägen till höger om körbanans mitt eller på en körbana med enkelriktad trafik får den passeras även till vänster om inget annat anges med vägmärke.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
     {
       "kind": "provision",
       "id": "trafikforordningen-3-14",
@@ -1598,6 +3166,17 @@
     },
     {
       "kind": "provision",
+      "id": "trafikforordningen-3-19",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 19 §",
+      "wording": "En förare som har stopplikt eller skall stanna på grund av trafiksignal skall stanna vid stopplinje. Om stopplinje saknas skall föraren stanna omedelbart före signalen eller innan föraren kör in på den korsande vägen, leden eller spårområdet.\n\nBestämmelserna i 5 § andra stycket gäller även förare som har stopplikt.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
       "id": "trafikforordningen-3-2",
       "package": "se-b-preview",
       "name": "Trafikförordningen",
@@ -1606,6 +3185,17 @@
       "wording": "Avståndet till ett framförvarande fordon skall anpassas så att det inte finns risk för påkörning om det saktar in eller stannar. Avståndet skall också anpassas så att andra trafikanters omkörning underlättas.",
       "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
       "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-20",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 20 §",
+      "wording": "När en förare närmar sig eller kör in i en vägkorsning, skall körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
     },
     {
       "kind": "provision",
@@ -1686,6 +3276,17 @@
     },
     {
       "kind": "provision",
+      "id": "trafikforordningen-3-33",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 33 §",
+      "wording": "Den förare som kör om skall lämna ett betryggande avstånd i sidled mellan sitt fordon och det fordon som körs om.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
       "id": "trafikforordningen-3-38",
       "package": "se-b-preview",
       "name": "Trafikförordningen",
@@ -1694,6 +3295,17 @@
       "wording": "När en förare som färdas på väg uppmärksammar att någon avser att köra om till vänster, skall föraren med iakttagande av bestämmelserna i 7 § hålla så långt till höger som möjligt. Föraren får inte öka hastigheten eller på något annat sätt försvåra omkörningen.\n\nOm ett fordon förs sakta eller upptar stort utrymme och körbanan är smal, krokig eller har en icke obetydlig mötande trafik, skall föraren för att underlätta omkörning minska farten och om det behövs föra fordonet åt sidan så snart detta är möjligt.",
       "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
       "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-39",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 39 §",
+      "wording": "Omkörning får inte ske strax före eller i en vägkorsning, utom när\n\n1. omkörningen skall ske till höger,\n\n2. trafiken i vägkorsningen är reglerad av en polisman eller genom trafiksignaler, eller\n\n3. det framgår av vägmärken eller något annat förhållande att förarna på den korsande vägen har väjningsplikt eller stopplikt.\n\nOmkörning får inte heller ske strax före eller i en plankorsning, utom när\n\n1. korsningen har bommar, eller\n\n2. trafiken i korsningen är reglerad genom sådana trafiksignaler som används i vägkorsningar.\n\nDär sikten är skymd vid ett backkrön eller i en kurva får omkörning ske endast om körbanan i färdriktningen har minst två körfält i vilka mötande trafik inte får förekomma eller i andra fall där omkörningen kan ske utan att ett körfält avsett för fordon i mötande färdriktning behöver tas i anspråk.\n\nTvåhjuliga fordon utan sidvagn får dock köras om.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
     },
     {
       "kind": "provision",
@@ -1708,6 +3320,28 @@
     },
     {
       "kind": "provision",
+      "id": "trafikforordningen-3-43",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 43 §",
+      "wording": "En förare får starta från vägkanten, byta körfält eller på annat sätt ändra fordonets placering i sidled endast om det kan ske utan fara eller onödigt hinder för andra vägtrafikanter. Detsamma gäller när en förare stannar eller hastigt minskar farten.\n\nEn förare som uppmärksammar att någon annan förare avser att köra in i det körfält han eller hon färdas i skall anpassa hastigheten så att inkörningen underlättas.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-44",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 44 §",
+      "wording": "Om två körfält löper samman till ett skall förarna under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena. Detta gäller även när två körbanor löper samman.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
       "id": "trafikforordningen-3-45",
       "package": "se-b-preview",
       "name": "Trafikförordningen",
@@ -1716,6 +3350,17 @@
       "wording": "Där den högsta tillåtna hastigheten är 50 kilometer i timmen eller lägre, skall en förare som närmar sig en buss, vars förare ger tecken för att starta från en busshållplats, sakta ner och ge bussen möjlighet att lämna hållplatsen. Om det behövs skall föraren stanna.\n\nBussföraren skall vara särskilt försiktig så att inte fara eller onödig olägenhet uppstår.",
       "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
       "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-46",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 46 §",
+      "wording": "En förare får vända eller backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter.\n\nBestämmelser om förbud mot att vända och backa på motorvägar och motortrafikleder finns i 9 kap. 1 och 2 §§.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
     },
     {
       "kind": "provision",
@@ -1752,6 +3397,61 @@
     },
     {
       "kind": "provision",
+      "id": "trafikforordningen-3-60",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 60 §",
+      "wording": "Vid ett bevakat övergångsställe ska en förare lämna gående som på rätt sätt gått ut på övergångsstället möjlighet att passera. Detta gäller även om föraren får korsa övergångsstället enligt trafiksignaler eller tecken av polisman.\n\nEn förare som efter att ha svängt i en korsning ska passera ett bevakat övergångsställe ska köra med låg hastighet och har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället.\n\nSkyldigheten enligt första och andra styckena vid bevakade övergångsställen gäller även mot cyklande och förare av moped klass II vid bevakade cykelpassager.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-61",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 61 §",
+      "wording": "Vid ett obevakat övergångsställe har en förare väjningsplikt mot gående som gått ut på eller just ska gå ut på övergångsstället.\n\nEn förare som närmar sig en obevakad cykelpassage ska anpassa hastigheten så att det inte uppstår fara för cyklande och mopedförare som är ute på cykelpassagen.\n\nEn förare som ska köra ut ur en cirkulationsplats eller annars efter att ha svängt i en vägkorsning ska passera en obevakad cykelpassage ska köra med låg hastighet och lämna cyklande och mopedförare som är ute på eller just ska färdas ut på cykelpassagen tillfälle att passera.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-61a",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 61 a §",
+      "wording": "Vid en cykelöverfart har en förare väjningsplikt mot cyklande och förare av moped klass II som är ute på eller just ska färdas ut på cykelöverfarten.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-66",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 66 §",
+      "wording": "Även om en förare givit signal eller tecken är han eller hon skyldig att försäkra sig om att den avsedda manövern kan göras utan fara eller onödigt hinder för någon annan.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-69",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 69 §",
+      "wording": "Vid färd på väg med motordrivna fordon ska halvljus användas, om inte annat följer av 68, 70 eller 71 §.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
       "id": "trafikforordningen-3-7",
       "package": "se-b-preview",
       "name": "Trafikförordningen",
@@ -1763,6 +3463,28 @@
     },
     {
       "kind": "provision",
+      "id": "trafikforordningen-3-70",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 70 §",
+      "wording": "Vid färd på väg med bil, traktor b, motorredskap klass I, tung terrängvagn, motorcykel eller moped klass I ska helljus användas, när förarens synfält med hänsyn till fordonets hastighet annars inte är tillräckligt för att fordonet ska kunna föras säkert.\n\nHelljus får inte användas\n\n1. på sträcka där vägen är tillfredsställande belyst,\n\n2. på sådant avstånd från ett mötande fordon att dess förare kan bländas,\n\n3. vid möte med ett spårbundet trafikmedel eller ett fartyg som förs längs vägen, om risk för bländning kan uppstå, eller\n\n4. på ringa avstånd bakom ett annat fordon.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-3-71",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 71 §",
+      "wording": "Vid färd på väg med bil, traktor b, motorredskap klass I, tung terrängvagn, motorcykel eller moped klass I får i stället för halvljus användas annat ljus som är tillräckligt för att uppmärksamma andra trafikanter på fordonet. Detta gäller dock inte vid färd under mörker, i gryning eller skymning eller när väderleksförhållandena eller andra omständigheter föranleder att halvljuset behöver vara tänt.\n\nI dimma och vid kraftig nederbörd får dimljus användas i stället för halvljus.\n\nSådant ljus som avses i första stycket, dimljus eller halvljus får inte användas samtidigt. Förbudet gäller inte vid färd med motorcykel under dagsljus.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
       "id": "trafikforordningen-3-9",
       "package": "se-b-preview",
       "name": "Trafikförordningen",
@@ -1771,127 +3493,269 @@
       "wording": "Om flera körfält för färd i samma riktning är skilda åt genom en vägmarkering, skall hela fordonet föras inom ett av de avskilda fälten. Om en heldragen linje skiljer körfälten åt får byte av körfält inte ske.\n\nOm en körbana har två eller flera körfält för färd i samma riktning och det är tät köbildning i alla körfälten, får endast den förare som färdas i körfältet längst till höger byta körfält. Annan förare får dock byta körfält om föraren skall stanna eller parkera, eller om det behövs för att fordonet skall vara placerat i ett lämpligt körfält när det närmar sig en korsning.\n\nI fall som avses i 7 § fjärde stycket får förare inte byta körfält annat än för att stanna eller parkera fordonet, göra omkörning eller placera fordonet i ett lämpligt körfält före sväng i korsning.",
       "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
       "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-4-10e",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "4 kap. 10 e §",
+      "wording": "Vid färd på väg med ett motordrivet fordon får föraren ägna sig åt aktiviteter som användning av mobiltelefon och annan kommunikationsutrustning endast om det inte inverkar menligt på förandet av fordonet. Föraren får inte använda denna utrustning på ett sådant sätt att han eller hon håller den i handen.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "kind": "provision",
+      "id": "trafikforordningen-9-1",
+      "package": "se-b-preview",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "9 kap. 1 §",
+      "wording": "På en motorväg gäller följande.\n\n1. Endast trafik med motorfordon eller motorfordon med tillkopplat fordon som är konstruerade för och får framföras med en hastighet av minst 40 kilometer i timmen får förekomma. Mopeder klass I får dock inte framföras på en motorväg.\n\n2. Fordon får föras in på en motorväg endast vid vägens början eller på en påfartsväg och föras av motorvägen endast på en avfartsväg eller vid dess slut.\n\n3. Fordon får inte föras på skiljeremsan eller på en tvärgående förbindelseväg mellan körbanorna.\n\n4. Fordon får inte vändas eller backas.\n\n5. Fordon får inte stannas eller parkeras annat än på platser som utmärkts med ett vägmärke som parkerings- eller rastplats. Bussar i linjetrafik får dock stannas vid särskilt anordnade hållplatser.\n\n6. Fordon får inte föras med högre hastighet än 110 kilometer i timmen.\n\nTransportstyrelsen får meddela föreskrifter om att fordon eller fordonståg även i andra fall än som anges i första stycket 1 får föras på motorväg. Föreskrifterna ska vara förenade med sådana villkor att trafiksäkerheten inte äventyras.\n\nTrafikverket får meddela föreskrifter om att den högsta tillåtna hastigheten på en motorväg ska vara 120 kilometer i timmen.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-11"
     }
   ],
   "published": {
     "question/se-b-q-0001": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "03dc02bac3b15a"
       }
     },
     "question/se-b-q-0002": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "1ff1e6657861d4"
       }
     },
     "question/se-b-q-0003": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "122fa1c38bed47"
       }
     },
     "question/se-b-q-0004": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "0fb60022768a4a"
       }
     },
     "question/se-b-q-0005": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "0d3e694e93b579"
       }
     },
     "question/se-b-q-0006": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "108ce93b6a0339"
       }
     },
     "question/se-b-q-0007": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "0b87cfe13a1d6f"
       }
     },
     "question/se-b-q-0008": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "0afdeb799ea76b"
       }
     },
     "question/se-b-q-0009": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "086b744e5ec1a6"
       }
     },
     "question/se-b-q-0010": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "1159b920a873b7"
       }
     },
     "question/se-b-q-0011": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "179a363cdcfb72"
       }
     },
     "question/se-b-q-0012": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "129b6a3e7d6ee5"
       }
     },
     "question/se-b-q-0013": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "19069f5be57f38"
       }
     },
     "question/se-b-q-0014": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "03b0333a218fde"
       }
     },
     "question/se-b-q-0015": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "18393dae0709e9"
       }
     },
     "question/se-b-q-0016": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "01a6612d5fcb48"
       }
     },
     "question/se-b-q-0017": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "1d07d6727fae3b"
       }
     },
     "question/se-b-q-0018": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "17dfcbb6420600"
       }
     },
     "question/se-b-q-0019": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "19353f579b0f74"
       }
     },
     "question/se-b-q-0020": {
       "1": {
-        "at": "2026-12-11T09:03:39.827Z",
+        "at": "2026-12-11T23:06:14.965Z",
         "fingerprint": "18fc5819c42276"
+      }
+    },
+    "question/se-b-q-0021": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "06efa74eeae431"
+      }
+    },
+    "question/se-b-q-0022": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "0bb308cfc6201a"
+      }
+    },
+    "question/se-b-q-0023": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "07e13f3cca12ac"
+      }
+    },
+    "question/se-b-q-0024": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "01ef61f03f2ecf"
+      }
+    },
+    "question/se-b-q-0025": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "162fd33ac1f0e2"
+      }
+    },
+    "question/se-b-q-0026": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "1bb79c511e4177"
+      }
+    },
+    "question/se-b-q-0027": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "09f6f549cead4d"
+      }
+    },
+    "question/se-b-q-0028": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "06ed11ce0d54e7"
+      }
+    },
+    "question/se-b-q-0029": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "10c39fb999cbcf"
+      }
+    },
+    "question/se-b-q-0030": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "1b9a49e50196c4"
+      }
+    },
+    "question/se-b-q-0031": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "0bf853ba26b59e"
+      }
+    },
+    "question/se-b-q-0032": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "19879b0d98d227"
+      }
+    },
+    "question/se-b-q-0033": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "03858c5f1865be"
+      }
+    },
+    "question/se-b-q-0034": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "125cb835e36960"
+      }
+    },
+    "question/se-b-q-0035": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "0b94fe7ae6a270"
+      }
+    },
+    "question/se-b-q-0036": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "007733ed8d979b"
+      }
+    },
+    "question/se-b-q-0037": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "1baf114b504645"
+      }
+    },
+    "question/se-b-q-0038": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "1337008d340fbb"
+      }
+    },
+    "question/se-b-q-0039": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "0df04525cb472e"
+      }
+    },
+    "question/se-b-q-0040": {
+      "1": {
+        "at": "2026-12-11T23:06:14.965Z",
+        "fingerprint": "15cf5a15210616"
       }
     }
   }

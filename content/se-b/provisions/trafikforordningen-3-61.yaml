@@ -1,0 +1,14 @@
+kind: provision
+id: trafikforordningen-3-61
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 61 §
+wording: |-
+  Vid ett obevakat övergångsställe har en förare väjningsplikt mot gående som gått ut på eller just ska gå ut på övergångsstället.
+
+  En förare som närmar sig en obevakad cykelpassage ska anpassa hastigheten så att det inte uppstår fara för cyklande och mopedförare som är ute på cykelpassagen.
+
+  En förare som ska köra ut ur en cirkulationsplats eller annars efter att ha svängt i en vägkorsning ska passera en obevakad cykelpassage ska köra med låg hastighet och lämna cyklande och mopedförare som är ute på eller just ska färdas ut på cykelpassagen tillfälle att passera.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

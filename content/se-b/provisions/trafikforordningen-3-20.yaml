@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-20
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 20 §
+wording: |-
+  När en förare närmar sig eller kör in i en vägkorsning, skall körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

@@ -31,7 +31,7 @@ The flow follows D-037.
    4. the question cannot be read two ways;
    5. the Swedish is correct.
 
-   A question that fails is fixed and checked again in full.
+   A question that fails is fixed and checked again in full. When the checker wrote the wording of the fix, a different agent makes the new check, because no agent checks its own text.
 4. **Record.** When the question passes, add one verification record for its Swedish text against each cited provision. The record names the agent, its model and the time of the check (SWR-CMS-029). A change to the text after the check needs a new check before the record is added.
 5. **Translate.** The English, Arabic and Somali versions come later. Each is checked against the Swedish original of the same version (SWR-CMS-014). Only then can the question become verified (SWR-CMS-026).
 6. **Approve.**

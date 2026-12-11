@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0028
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: not-blocking-intersections
+text:
+  sv: 'Du har grönt ljus, men kön på andra sidan korsningen står still. Om du kör in i korsningen kan du bli stående där. Vad gäller?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Du ska anpassa körsättet så att du inte blir stående i korsningen och i onödan hindrar trafiken på den korsande vägen.'
+    explanation:
+      sv: 'Rätt. När en förare närmar sig eller kör in i en vägkorsning ska körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen.'
+  - id: b
+    text:
+      sv: 'Du får köra in, eftersom grönt ljus ger dig rätt att köra.'
+    explanation:
+      sv: 'Fel. Även när du har grönt ljus ska körsättet anpassas så att det inte uppstår onödigt hinder för trafiken på den korsande vägen, om fordonet tvingas stanna i korsningen.'
+  - id: c
+    text:
+      sv: 'Du ska köra in i korsningen, så att bilarna bakom dig inte blir stående.'
+    explanation:
+      sv: 'Fel. Regeln tar hänsyn till trafiken på den korsande vägen. Körsättet ska anpassas så att det inte uppstår onödigt hinder för den trafiken, om fordonet tvingas stanna i korsningen.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 20 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z
