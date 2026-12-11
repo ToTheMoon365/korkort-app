@@ -49,7 +49,9 @@ pnpm demo
 
 The start screen leads to practice. Choose all test areas, one test area or your mistakes, then select an option and answer. The app marks your answer as right or wrong, shows the correct option, explains the option you chose and lists the legal basis. Tap a reference to read the wording of the provision, also in flight mode. A session of your mistakes ends when you have answered each of them right.
 
-At its first start, the development build installs two releases in the app's local store, so that the app has content before the first real release exists. The first is a preview of the car B questions in [content/se-b](content/README.md), drafts included, and the app practises it. The questions are in Swedish only and cover the test area Trafikregler so far. The second is a release of the synthetic [test package](packages/test-package/README.md), which the automated tests use. A production build carries neither, and `pnpm check:licences` fails if it does.
+At its first start, the development build installs two releases in the app's local store, so that the app has content before the first real release exists. The first is a preview of the car B questions in [content/se-b](content/README.md), drafts included, and the app studies it first. The questions are in Swedish only and cover the test area Trafikregler so far. The second is a release of the synthetic [test package](packages/test-package/README.md), which the automated tests use. A production build carries neither, and `pnpm check:licences` fails if it does.
+
+The start screen also leads to an exam simulation. The preview has too few questions for one, so first choose the test package under Package in the settings, which only the development build shows. The app then shows the exam format: 12 questions, of which 10 count, a pass mark of 8, and 10 minutes, or an extended 15 or 18. During the exam the time left counts down on every screen, no answer is marked right or wrong, and the overview leads to any question. The back action switches between the question and the overview, so the exam ends only when you submit it or the time runs out, also if you close the app in the meantime. The result shows pass or fail, the score, the pass mark and each test area, and the review goes through every question with its explanation.
 
 ## Folder structure
 
@@ -70,7 +72,7 @@ At its first start, the development build installs two releases in the app's loc
 | [packages/test-package/](packages/test-package/) | The synthetic test package of the test plan, for the tests of every subsystem. It is never shipped. |
 | [content/](content/README.md) | The study content: the car B package for Sweden, and how a question is written, checked and recorded |
 | [services/api/](services/api/) | The API: invitations, sign-in and the learner's data |
-| [tools/](tools/) | Traceability, git and dependency checks, the content build and the evaluation of the coach |
+| [tools/](tools/) | Traceability, git and dependency checks, the content build, the evaluation of the coach and the admin scripts of the pilot |
 | [.claude/skills/](.claude/skills/) | Skills that monitor the requirements, development and git processes |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code sessions: roles, hard rules and where things are |
 | [.github/](.github/) | CI, Dependabot and the pull request template |
@@ -100,6 +102,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list or when test content or the preview of the drafts ships |
 | `pnpm check:audit` | Fails on high or critical security advisories |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
+| `pnpm admin` | The business owner's admin scripts for invitations and the ending of access in the pilot ([tools/admin](tools/admin/README.md)) |
 | `pnpm content:dev-release` | Builds the two releases that the development build of the app installs, after a change to the test package or to `content/se-b`: the release of the test package and the preview of the car B content |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |

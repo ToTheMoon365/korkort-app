@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.9
-date: 2026-12-10
+version: 0.10
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
@@ -155,6 +155,7 @@ Work flows continuously. Epics group system capabilities and trace to SYS requir
 - Lint, type check and build pass in CI.
 - UI changes meet WCAG 2.2 AA (D-024), work right-to-left for Arabic (D-007) and have texts in all launch languages.
 - Documentation and demo steps are updated.
+- The data inventory is updated when the work package stores a new personal data item, sends one to a service or adds a service that receives one (SWR-API-081).
 - No secrets, personal data or competitor material are committed.
 
 **Handover between computers and sessions**
@@ -308,3 +309,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 8 requires every pull request to name its issue. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
 | 0.8 | 2026-12-09 | WP-009: section 9 lists the check of the interface texts, and section 12 denies the agent skills that dependencies ship. |
 | 0.9 | 2026-12-10 | WP-006: section 9 lists the check that no test content reaches the app's production bundles. |
+| 0.10 | 2026-12-11 | Section 7: the Definition of Done includes the update of the data inventory (WP-017). |

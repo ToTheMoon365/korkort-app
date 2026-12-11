@@ -1,0 +1,209 @@
+import { assembleExam, examShortfalls } from '@kortklar/core';
+import {
+  ongoingExam,
+  publishedQuestions,
+  startExam,
+  type InstalledRelease,
+} from '@kortklar/local-store';
+import { getRandomBytes } from 'expo-crypto';
+import { Redirect, useRouter } from 'expo-router';
+import Circle from 'lucide-react-native/icons/circle';
+import CircleDot from 'lucide-react-native/icons/circle-dot';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { BackButton } from '../design/BackButton';
+import { Button } from '../design/Button';
+import { Icon } from '../design/Icon';
+import { Screen } from '../design/Screen';
+import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { useStudyPackage } from '../practice/useStudyPackage';
+import { useStore } from '../store/StoreProvider';
+
+/** The random bytes that a UUID version 7 needs. */
+const idBytes = 10;
+
+/**
+ * Where the learner starts an exam simulation that follows the exam format
+ * of the package (SWR-APP-012). When the format lists extended time limits,
+ * the learner chooses the normal limit or an extended one (SWR-APP-022).
+ */
+export function ExamStartScreen() {
+  const { t } = useTranslation();
+  const release = useStudyPackage();
+  if (release === undefined) {
+    return (
+      <Screen>
+        <BackButton label={t('common.back')} />
+        <AppText style={styles.message}>{t('start.noContent')}</AppText>
+      </Screen>
+    );
+  }
+  return <ExamStart release={release} />;
+}
+
+function ExamStart({ release }: { release: InstalledRelease }) {
+  const { t } = useTranslation();
+  const db = useStore();
+  const router = useRouter();
+  const format = release.definition.examFormat;
+  const [questions] = useState(() => publishedQuestions(db, release.package));
+  const [ongoing] = useState(() => ongoingExam(db));
+  const [limit, setLimit] = useState(format.timeLimitMinutes);
+
+  if (ongoing !== undefined) {
+    // The device holds an exam in progress, so the learner continues it.
+    return <Redirect href={{ pathname: '/exam/session', params: { id: ongoing.id } }} />;
+  }
+
+  const ready = examShortfalls(questions, format).length === 0;
+  const limits = [format.timeLimitMinutes, ...format.extendedTimeLimitsMinutes];
+
+  function start() {
+    const exam = startExam(
+      db,
+      {
+        package: release.package,
+        assembled: assembleExam(questions, format, Math.random),
+        timeLimitMinutes: limit,
+      },
+      { now: Date.now(), random: getRandomBytes(idBytes) },
+    );
+    router.replace({ pathname: '/exam/session', params: { id: exam.id } });
+  }
+
+  return (
+    <Screen>
+      <BackButton label={t('common.back')} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" accessibilityRole="header">
+          {t('exam.title')}
+        </AppText>
+        {ready ? (
+          <>
+            <View style={styles.facts}>
+              <AppText>{t('exam.questions', { questions: format.questions })}</AppText>
+              <AppText>{t('exam.scored', { scored: format.scored })}</AppText>
+              <AppText>{t('exam.passMark', { passMark: format.passMark })}</AppText>
+              {limits.length === 1 && (
+                <AppText>
+                  {t('exam.time', { time: t('exam.minutes', { count: format.timeLimitMinutes }) })}
+                </AppText>
+              )}
+            </View>
+            <AppText>{t('exam.rules')}</AppText>
+            {limits.length > 1 && (
+              <View
+                accessibilityRole="radiogroup"
+                accessibilityLabel={t('exam.timeChoice')}
+                style={styles.choice}
+              >
+                <AppText accessibilityRole="header" style={styles.heading}>
+                  {t('exam.timeChoice')}
+                </AppText>
+                <AppText variant="muted">{t('exam.timeHint')}</AppText>
+                {limits.map((minutes, index) => (
+                  <TimeOption
+                    key={minutes}
+                    label={t(index === 0 ? 'exam.normalTime' : 'exam.extendedTime', {
+                      time: t('exam.minutes', { count: minutes }),
+                    })}
+                    selected={minutes === limit}
+                    onSelect={() => {
+                      setLimit(minutes);
+                    }}
+                  />
+                ))}
+              </View>
+            )}
+          </>
+        ) : (
+          <AppText>{t('exam.tooFewQuestions')}</AppText>
+        )}
+      </ScrollView>
+      {ready && (
+        <View style={styles.actions}>
+          <Button label={t('exam.start')} onPress={start} testID="start-exam" />
+        </View>
+      )}
+    </Screen>
+  );
+}
+
+interface TimeOptionProps {
+  label: string;
+  selected: boolean;
+  onSelect: () => void;
+}
+
+function TimeOption({ label, selected, onSelect }: TimeOptionProps) {
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: selected }}
+      onPress={onSelect}
+      style={({ pressed }) => [
+        styles.option,
+        selected ? styles.selected : styles.open,
+        pressed && !selected && styles.pressed,
+      ]}
+    >
+      <Icon
+        icon={selected ? CircleDot : Circle}
+        colour={selected ? colours.accent : colours.mutedText}
+      />
+      <AppText style={styles.optionLabel}>{label}</AppText>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing.m,
+    paddingTop: spacing.m,
+    paddingBottom: spacing.l,
+  },
+  facts: {
+    gap: spacing.xs,
+  },
+  choice: {
+    gap: spacing.s,
+  },
+  heading: {
+    fontWeight: '700',
+  },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.m,
+    minHeight: minTouchSize,
+    padding: spacing.m,
+    borderRadius: radius,
+    borderWidth: 2,
+  },
+  open: {
+    borderColor: colours.divider,
+    backgroundColor: colours.background,
+  },
+  selected: {
+    borderColor: colours.accent,
+    backgroundColor: colours.selected,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+  optionLabel: {
+    flex: 1,
+  },
+  actions: {
+    paddingVertical: spacing.m,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colours.divider,
+  },
+  message: {
+    marginTop: spacing.l,
+  },
+});

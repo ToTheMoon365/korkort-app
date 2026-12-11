@@ -1,6 +1,13 @@
 // The learner's local store on the device (WP-006): the installed content
-// release of each package and the answer events, in SQLite.
-export { answerEvents, recordAnswer, type NewAnswer, type StoredAnswer } from './answers.ts';
+// release of each package, the answer events and the exam simulations
+// (WP-008), in SQLite.
+export {
+  answerEvents,
+  recordAnswer,
+  sessionAnswers,
+  type NewAnswer,
+  type StoredAnswer,
+} from './answers.ts';
 export {
   installedPackages,
   installedRelease,
@@ -15,5 +22,17 @@ export {
   type StoredTheorySection,
 } from './content.ts';
 export type { Database, SqlValue } from './database.ts';
+export {
+  answerExamQuestion,
+  examOutcome,
+  ongoingExam,
+  startExam,
+  storedExam,
+  submitExam,
+  type AreaOutcome,
+  type ExamOutcome,
+  type NewExam,
+  type StoredExam,
+} from './exams.ts';
 export { uuidV7 } from './ids.ts';
 export { migrate, schemaVersion } from './migrations.ts';

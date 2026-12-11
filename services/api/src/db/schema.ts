@@ -108,10 +108,31 @@ export const entitlements = pgTable(
     invitationId: uuid('invitation_id').references(() => invitations.id),
     /** The last day of the access, in Swedish time. */
     endsOn: date('ends_on').notNull(),
+    /**
+     * When the business owner ended the access before its end date
+     * (SWR-API-103). The access then ends at this time, not at the end of
+     * `endsOn`, and the account and its answers stay.
+     */
+    endedAt: time('ended_at'),
     createdAt: time('created_at').notNull(),
   },
-  (table) => [uniqueIndex('entitlements_by_invitation').on(table.invitationId)],
+  (table) => [
+    uniqueIndex('entitlements_by_invitation').on(table.invitationId),
+    index('entitlements_by_user').on(table.userId),
+  ],
 );
+
+/**
+ * The accounts of the business owner and the staff, who may use the admin
+ * functions (SYS-149). Their two-factor authentication follows with
+ * SWR-API-088.
+ */
+export const staff = pgTable('staff', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  addedAt: time('added_at').notNull(),
+});
 
 /** The sign-in code requests of the last hour, for the limit per address (SWR-API-011). */
 export const signInCodeRequests = pgTable(

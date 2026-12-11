@@ -69,6 +69,36 @@ const steps: readonly string[] = [
     SELECT RAISE(ABORT, 'An answer event cannot be deleted.');
   END;
   `,
+  // 2: the exam simulations, with the answers of the exam in progress (WP-008).
+  // A partial index allows one exam in progress on the device. The answers of
+  // an exam become answer events when it is submitted, with the exam's ID as
+  // their session, so the index on the session finds them.
+  `
+  CREATE TABLE exams (
+    id TEXT NOT NULL PRIMARY KEY,
+    package TEXT NOT NULL,
+    release INTEGER NOT NULL,
+    questions TEXT NOT NULL,
+    scored TEXT NOT NULL,
+    pass_mark INTEGER NOT NULL,
+    time_limit_minutes INTEGER NOT NULL,
+    started_at INTEGER NOT NULL,
+    submitted_at INTEGER
+  ) STRICT;
+
+  CREATE UNIQUE INDEX exams_one_in_progress ON exams ((submitted_at IS NULL))
+    WHERE submitted_at IS NULL;
+
+  CREATE TABLE exam_answers (
+    exam_id TEXT NOT NULL REFERENCES exams (id) ON DELETE CASCADE,
+    question_id TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    answered_at INTEGER NOT NULL,
+    PRIMARY KEY (exam_id, question_id)
+  ) STRICT;
+
+  CREATE INDEX answer_events_by_session ON answer_events (session_id);
+  `,
 ];
 
 /** The schema version that this code expects. */
