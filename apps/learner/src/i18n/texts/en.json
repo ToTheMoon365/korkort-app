@@ -3,7 +3,8 @@
     "tagline": "Get ready for the driving licence theory test",
     "settings": "Settings",
     "practise": "Practise",
-    "noContent": "There are no questions on the device yet."
+    "noContent": "There are no questions on the device yet.",
+    "exam": "Take an exam"
   },
   "common": {
     "back": "Back"
@@ -12,6 +13,8 @@
     "title": "Settings",
     "language": "Language",
     "languageHint": "The app shows its texts in the language you choose.",
+    "package": "Package",
+    "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
     "about": "About the app",
     "openSource": "Open-source software"
   },
@@ -50,6 +53,54 @@
     "en": "English",
     "ar": "Arabic",
     "so": "Somali"
+  },
+  "packageNames": {
+    "preview": "Preview of the car B drafts",
+    "test": "Test package"
+  },
+  "exam": {
+    "title": "Exam",
+    "questions": "Questions: {{questions}}",
+    "scored": "Questions that count: {{scored}}",
+    "passMark": "Correct answers needed to pass: {{passMark}}",
+    "time": "Time: {{time}}",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "rules": "You find out which answers were correct only after you hand in the exam. The time keeps running even if you leave the app, and when it runs out, the exam is handed in with the answers you have given.",
+    "timeChoice": "Time for the exam",
+    "timeHint": "If Trafikverket has given you extended time for the test, you can practise with it.",
+    "normalTime": "{{time}}, normal time",
+    "extendedTime": "{{time}}, extended time",
+    "start": "Start the exam",
+    "tooFewQuestions": "The package does not have enough questions for an exam yet.",
+    "notFound": "The exam is not on the device.",
+    "questionOf": "Question {{number}} of {{total}}",
+    "overview": "Overview",
+    "toQuestion": "To the question",
+    "previous": "Previous",
+    "next": "Next",
+    "answeredOf": "Answered: {{answered}} of {{total}}",
+    "questionAnswered": "Question {{number}}, answered",
+    "questionOpen": "Question {{number}}, not answered",
+    "missing": "The question is no longer on the device.",
+    "submit": "Hand in the exam",
+    "confirmTitle": "Do you want to hand in the exam?",
+    "allAnswered": "You have answered every question.",
+    "openCount": "Questions not answered: {{open}}",
+    "confirm": "Hand in",
+    "continue": "Continue the exam",
+    "remaining": "{{minutes}} and {{seconds}} left",
+    "passed": "Passed",
+    "failed": "Failed",
+    "timeRanOut": "The time ran out, and the exam was handed in with the answers you had given.",
+    "score": "Correct answers among the questions that count: {{correct}} of {{scored}}",
+    "perArea": "Correct answers per test area",
+    "areaScore": "{{correct}} of {{questions}} correct ({{percent}}%)",
+    "review": "Go through the exam",
+    "done": "Done",
+    "notAnswered": "Not answered"
   },
   "openSource": {
     "title": "Open-source software",

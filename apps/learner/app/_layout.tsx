@@ -2,14 +2,17 @@ import { LocaleProvider, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
+import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StoreProvider } from '../src/store/StoreProvider';
 
 export default function RootLayout() {
   return (
     <StoreProvider>
-      <LanguageProvider>
-        <Navigator />
-      </LanguageProvider>
+      <StudyPackageProvider>
+        <LanguageProvider>
+          <Navigator />
+        </LanguageProvider>
+      </StudyPackageProvider>
     </StoreProvider>
   );
 }

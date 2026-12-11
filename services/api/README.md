@@ -1,8 +1,8 @@
 # @kortklar/api
 
-The backend (ADR-003). WP-010 adds sign-in for the pilot's invited testers: one-time codes by email, the invitation that lets a tester create an account, the tester's entitlement to car B, and device sessions.
+The backend (ADR-003). WP-010 adds sign-in for the pilot's invited testers: one-time codes by email, the invitation that lets a tester create an account, the tester's entitlement to car B, and device sessions. It also adds the admin functions that invite testers and end their access, which the business owner uses through the scripts in [tools/admin](../../tools/admin/README.md).
 
-The API runs on Node.js 26 with Hono, Better Auth and Drizzle on PostgreSQL. The tests call the API's routes in the test process against PGlite, PostgreSQL built for WebAssembly, so they need no database server.
+The API runs on Node.js 26 with Hono, Better Auth and Drizzle on PostgreSQL. The tests call the API's routes in the test process against PGlite, PostgreSQL built for WebAssembly, so they need no database server. Other packages' tests use the same test API through `@kortklar/api/testing`, as the tests of the admin scripts do.
 
 ## Sign-in
 
@@ -28,7 +28,30 @@ In the pilot, only an address with an unused invitation sent less than 30 days a
 
 At every sign-in, the API uses the valid invitations of the address. For each one it gives the account an entitlement to car B (`se-b`) with the source `invitation`, until the invitation's end date (SWR-API-013). Because this runs at every sign-in, a sign-in that failed between the new account and its entitlement completes at the next one, and a new invitation to an existing account extends the access.
 
-The admin scripts that create and list invitations follow in the second part of WP-010.
+## Admin functions
+
+The admin routes under `/api/admin` need the session of a staff account (SYS-149), sent as a bearer token. Without a session they answer 401, and to an account that is not a staff account 403. Two-factor authentication and the log of staff access follow with SWR-API-088 and SWR-API-089 (WP-036).
+
+| Route | Does |
+|---|---|
+| `POST /api/admin/invitations` with `{ "emails", "accessEndsOn" }` | Stores an invitation for each address and sends it by email (SWR-ADM-007). The addresses are trimmed, put in lowercase and taken once. The end date is a date such as `2027-03-31`, today or later in Sweden. |
+| `GET /api/admin/invitations` | Every invitation, the newest first, with its state: `sent` while it can still create an account, `used`, or `expired` 30 days after sending (SWR-ADM-008) |
+| `GET /api/admin/entitlements?email=` | The entitlements of the account with the address, and whether each holds now |
+| `POST /api/admin/entitlements/<id>/end` | Ends access that the business owner gave before its end date (SWR-ADM-026) |
+
+An invitation is stored only when its email was handed to the email service, so every invitation on the list was sent. The addresses that the service refused come back with the reason, and the answer is 502 when it refused them all.
+
+Ending access sets the entitlement's `ended_at` to the time of ending (SWR-API-103). The access then ends at that time instead of at the end of its last day, and the account, its sessions and its answers stay, so the tester can still sign in and keeps their history if the access is given again. A new invitation to the same address gives a new entitlement at the next sign-in. Only access that the business owner gave can be ended: a purchase ends with a refund (SWR-ADM-017).
+
+### Staff accounts
+
+The table `staff` lists the accounts that may use the admin functions. Only someone who can reach the service's database adds one, so the first staff account comes from the operator:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.org
+```
+
+The command creates the account when the address has none. The staff member then signs in with a code by email, as a tester does.
 
 ## Database
 

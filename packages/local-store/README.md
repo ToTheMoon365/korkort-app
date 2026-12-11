@@ -1,6 +1,6 @@
 # @kortklar/local-store
 
-The learner's local store on the device (WP-006). It holds the installed content release of each package, with its questions, road signs and theory sections, and the learner's answers as events. Study runs on this store alone, so it is fast and works without a connection (ADR-001, principle 1).
+The learner's local store on the device (WP-006). It holds the installed content release of each package, with its questions, road signs and theory sections, the learner's answers as events, and the exam simulations (WP-008). Study runs on this store alone, so it is fast and works without a connection (ADR-001, principle 1).
 
 The code in `src` runs on Hermes in the learner app. Hermes lacks some built-ins of ES2023, such as `Array.prototype.toSorted`, so the code uses only the built-ins of ES2022, which its `tsconfig.json` enforces. It reaches SQLite only through the `Database` interface, which is the synchronous part of expo-sqlite's `SQLiteDatabase`, so the app passes its database as it is. The tests in `test` give the store the SQLite built into Node.js through the same methods, so the same SQL runs in the tests and on the device.
 
@@ -8,9 +8,14 @@ The code in `src` runs on Hermes in the learner app. Hermes lacks some built-ins
 
 Each time the app opens the database, it runs `migrate(db)` before any other call. The schema has one step per version, and SQLite's `user_version` records how many steps the device has run. Each step runs once, in a transaction. A released step never changes: a change to the schema is a new step at the end. The store refuses a database from a newer version of the app.
 
+| Version | Adds |
+|---|---|
+| 1 | The releases with their items, and the answer events (WP-006) |
+| 2 | The exams and the answers of the exam in progress (WP-008) |
+
 ## In the app
 
-The app opens the store once, in [StoreProvider](../../apps/learner/src/store/StoreProvider.tsx). It opens the SQLite database `kortklar.db`, runs `migrate(db)` and passes every release that the build carries to `installRelease`. Screens get the store with `useStore()`. The development build carries a release of the [test package](../test-package/README.md), and a production build carries none yet.
+The app opens the store once, in [StoreProvider](../../apps/learner/src/store/StoreProvider.tsx). It opens the SQLite database `kortklar.db`, runs `migrate(db)` and passes every release that the build carries to `installRelease`. Screens get the store with `useStore()`. The development build carries the preview of the car B drafts (WP-045) and a release of the [test package](../test-package/README.md), and a production build carries none yet.
 
 The store reads releases with the content schema, so the app's production bundle contains the content schema and Zod. For Android, the store, the content schema and Zod add 0.57 MB of Hermes bytecode, 0.21 MB compressed, to a bundle of 2.38 MB, 1.00 MB compressed, without them. About half of Zod's code is its 64 locales and its JSON Schema conversion, which Metro keeps because it does not remove unused exports. The cold-start test of SWR-APP-126 will show whether this needs a change, such as Metro's tree shaking.
 
@@ -46,6 +51,20 @@ The store keeps what the app shows. It leaves out the state and the records of o
 | `answer`, `correct` | The chosen option, and whether it was correct, decided from the question on the device |
 | `sessionId`, `answeredAt` | The session, and the time in milliseconds since 1970. Each answer is at least a millisecond later than the previous answer on the device, so the answers keep their order also when the clock goes back. |
 
-Triggers in the schema refuse any change to an event and any deletion. The upload of SWR-APP-078 will therefore record the API's confirmations in a table of their own. `answerEvents(db, package)` returns the events oldest first, in the shape that the core's estimates take.
+Triggers in the schema refuse any change to an event and any deletion. The upload of SWR-APP-078 will therefore record the API's confirmations in a table of their own. `answerEvents(db, package)` returns the events oldest first, in the shape that the core's estimates take. `sessionAnswers(db, sessionId)` returns the events of one session, oldest first, such as those of a submitted exam.
 
 The app passes `Date.now()` and random bytes, for example from expo-crypto. The tests pass fixed values.
+
+## Exam simulations
+
+An exam is a session whose ID is also the session ID of its answer events (WP-008). The core assembles its questions from the package's exam format, and the store keeps them in order with the time limit that the learner chose.
+
+| Function | Does |
+|---|---|
+| `startExam(db, exam, { now, random })` | Stores a new exam and returns it. The device holds at most one exam in progress, which a partial unique index enforces, and the time limit must be the normal or an extended limit of the exam format (SWR-APP-022). |
+| `ongoingExam(db)`, `storedExam(db, id)` | The exam in progress, or any exam, with its answers. Neither tells which questions are scored (SWR-APP-013). |
+| `answerExamQuestion(db, id, answer, now)` | Stores an answer at once, so that the exam survives a restart of the app (SWR-APP-018). A later answer to the same question replaces it (SWR-APP-019). Nothing tells whether it is correct (SWR-APP-015), and the store refuses an answer once the time has run out. |
+| `submitExam(db, id, { now, randomBytes })` | Turns each answer into an answer event, in the order of the exam, and marks the exam submitted, in one transaction (SWR-APP-017). An exam whose time ran out counts as submitted at its end, also when the app was closed then. |
+| `examOutcome(db, id)` | The result of a submitted exam: pass or fail from the scored questions alone, and the correct answers per test area among all its questions (SWR-APP-020). |
+
+Until submission the answers stay in a table of their own, because the learner may still change them and answer events never change. A question left without an answer gets no event and counts as wrong, and so does a question that a new release removed from the device during the exam.

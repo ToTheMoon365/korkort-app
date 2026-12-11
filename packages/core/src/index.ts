@@ -3,6 +3,7 @@
 export { questionRecords, type AnswerEvent, type QuestionRecord } from './answers.ts';
 export {
   assembleExam,
+  examShortfalls,
   scoreExam,
   type AssembledExam,
   type ExamFormat,
@@ -10,6 +11,7 @@ export {
   type ExamPaper,
   type ExamQuestion,
   type ExamResult,
+  type ExamShortfall,
 } from './exam.ts';
 export {
   adaptiveGroups,

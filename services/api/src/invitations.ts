@@ -1,7 +1,8 @@
-import { and, eq, gt, isNull } from 'drizzle-orm';
+import { and, desc, eq, gt, isNull } from 'drizzle-orm';
 
 import type { Database } from './db/database.ts';
 import { entitlements, invitations, users } from './db/schema.ts';
+import { invitationEmail, type Mailer } from './mail.ts';
 
 /** The package that the pilot's testers get: car B in Sweden (D-036). */
 export const pilotPackage = 'se-b';
@@ -62,4 +63,92 @@ export async function claimInvitations(db: Database, userId: string, now: Date):
       })),
     );
   });
+}
+
+/** The date in Sweden at a time, such as 2027-02-10. */
+export function swedishDate(time: Date): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(time);
+}
+
+/** An invitation as the admin shows it (SWR-ADM-008). */
+export interface InvitationView {
+  id: string;
+  email: string;
+  sentAt: string;
+  /** The last day of the access, in Swedish time. */
+  accessEndsOn: string;
+  /** Sent while it can still create an account, used by an account, or expired unused. */
+  state: 'sent' | 'used' | 'expired';
+  usedAt: string | null;
+}
+
+function invitationView(row: typeof invitations.$inferSelect, now: Date): InvitationView {
+  const expired = row.sentAt.getTime() <= now.getTime() - invitationValidDays * day;
+  return {
+    id: row.id,
+    email: row.email,
+    sentAt: row.sentAt.toISOString(),
+    accessEndsOn: row.accessEndsOn,
+    state: row.usedAt !== null ? 'used' : expired ? 'expired' : 'sent',
+    usedAt: row.usedAt?.toISOString() ?? null,
+  };
+}
+
+/** What the business owner asks for when inviting testers (SWR-ADM-007). */
+export interface NewInvitations {
+  /** Addresses in lowercase, each once. */
+  emails: readonly string[];
+  /** The last day of the access, in Swedish time, such as 2027-03-31. */
+  accessEndsOn: string;
+  /** The web page where testers download the app. */
+  appUrl: string;
+}
+
+/**
+ * Stores an invitation for each address and sends it by email
+ * (SWR-ADM-007). An invitation is stored only when its email was handed to
+ * the email service, so that every invitation on the list was sent. The
+ * other addresses come back with the error, and the business owner can try
+ * them again.
+ */
+export async function sendInvitations(
+  db: Database,
+  mailer: Mailer,
+  request: NewInvitations,
+  now: Date,
+): Promise<{ sent: InvitationView[]; failed: { email: string; error: string }[] }> {
+  const sent: InvitationView[] = [];
+  const failed: { email: string; error: string }[] = [];
+  for (const email of request.emails) {
+    try {
+      const invitation = await db.transaction(async (tx) => {
+        const [row] = await tx
+          .insert(invitations)
+          .values({ email, sentAt: now, accessEndsOn: request.accessEndsOn })
+          .returning();
+        if (row === undefined) throw new Error('The invitation was not stored.');
+        await mailer.send(
+          invitationEmail(email, {
+            accessEndsOn: request.accessEndsOn,
+            validDays: invitationValidDays,
+            appUrl: request.appUrl,
+          }),
+        );
+        return row;
+      });
+      sent.push(invitationView(invitation, now));
+    } catch (error) {
+      failed.push({ email, error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  return { sent, failed };
+}
+
+/** Every invitation with its state, the newest first (SWR-ADM-008). */
+export async function invitationList(db: Database, now: Date): Promise<InvitationView[]> {
+  const rows = await db
+    .select()
+    .from(invitations)
+    .orderBy(desc(invitations.sentAt), invitations.email);
+  return rows.map((row) => invitationView(row, now));
 }

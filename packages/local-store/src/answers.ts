@@ -114,15 +114,29 @@ export function answerEvents(db: Database, packageId: string): StoredAnswer[] {
       'SELECT * FROM answer_events WHERE package = ? ORDER BY answered_at, id',
       [packageId],
     )
-    .map((row) => ({
-      id: row.id,
-      package: row.package,
-      questionId: row.question_id,
-      questionVersion: row.question_version,
-      release: row.release,
-      answer: row.answer,
-      correct: row.correct === 1,
-      sessionId: row.session_id,
-      answeredAt: row.answered_at,
-    }));
+    .map(answerFrom);
+}
+
+/** The answers of one session, oldest first, such as those of a submitted exam. */
+export function sessionAnswers(db: Database, sessionId: string): StoredAnswer[] {
+  return db
+    .getAllSync<AnswerRow>(
+      'SELECT * FROM answer_events WHERE session_id = ? ORDER BY answered_at, id',
+      [sessionId],
+    )
+    .map(answerFrom);
+}
+
+function answerFrom(row: AnswerRow): StoredAnswer {
+  return {
+    id: row.id,
+    package: row.package,
+    questionId: row.question_id,
+    questionVersion: row.question_version,
+    release: row.release,
+    answer: row.answer,
+    correct: row.correct === 1,
+    sessionId: row.session_id,
+    answeredAt: row.answered_at,
+  };
 }

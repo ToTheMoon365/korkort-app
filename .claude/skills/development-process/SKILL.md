@@ -47,6 +47,7 @@ Check the Definition of Done and report each item as PASS, WARN or FAIL:
 | Quality gates | `pnpm check` passes: lint, type check, tests, knip and the dependency checks. |
 | Accessibility and languages | UI changes checked for WCAG 2.2 AA, right-to-left layout and all launch languages. |
 | Docs and demo | README, ADRs and demo steps reflect the change. |
+| Data inventory | `docs/decisions/data-inventory.md` lists every new personal data item and every new service that receives one. |
 | Dependencies | New or upgraded dependencies meet section 12 of the process handbook and are in the tools landscape. |
 | Hygiene | No secrets, personal data, `.env` files or `.research/` content in the diff. |
 

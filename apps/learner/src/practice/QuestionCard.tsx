@@ -23,6 +23,12 @@ interface QuestionCardProps {
   selected: string | undefined;
   /** The option that the learner answered with, once they have answered. */
   answered: string | undefined;
+  /**
+   * Whether the card marks the correct option and the learner's answer. It
+   * does once the learner has answered, and in the review of an exam also for
+   * a question that the learner left without an answer.
+   */
+  revealed?: boolean;
   onSelect: (optionId: string) => void;
 }
 
@@ -31,13 +37,16 @@ interface QuestionCardProps {
  * when it has one, and all its answer options, of which the learner selects
  * exactly one. Once the learner has answered, the card marks the chosen
  * option as correct or incorrect and highlights the correct option
- * (SWR-APP-005). Each mark has an icon and a text as well as a colour.
+ * (SWR-APP-005). Each mark has an icon and a text as well as a colour. In an
+ * exam, the card never marks an answer, and the learner may change it until
+ * the exam is submitted (SWR-APP-015, SWR-APP-019).
  */
 export function QuestionCard({
   question,
   language,
   selected,
   answered,
+  revealed = answered !== undefined,
   onSelect,
 }: QuestionCardProps) {
   const text = textIn(question.text, language);
@@ -57,6 +66,7 @@ export function QuestionCard({
             language={language}
             selected={option.id === selected}
             answered={answered}
+            revealed={revealed}
             onSelect={onSelect}
           />
         ))}
@@ -71,8 +81,9 @@ function stateOf(
   option: AnswerOption,
   selected: boolean,
   answered: string | undefined,
+  revealed: boolean,
 ): OptionState {
-  if (answered === undefined) return selected ? 'selected' : 'open';
+  if (!revealed) return selected ? 'selected' : 'open';
   if (option.correct) return 'correct';
   return option.id === answered ? 'incorrect' : 'closed';
 }
@@ -90,12 +101,13 @@ interface OptionProps {
   language: Language;
   selected: boolean;
   answered: string | undefined;
+  revealed: boolean;
   onSelect: (optionId: string) => void;
 }
 
-function Option({ option, language, selected, answered, onSelect }: OptionProps) {
+function Option({ option, language, selected, answered, revealed, onSelect }: OptionProps) {
   const { t } = useTranslation();
-  const state = stateOf(option, selected, answered);
+  const state = stateOf(option, selected, answered, revealed);
   const text = option.text === undefined ? undefined : textIn(option.text, language);
   const image = option.image === undefined ? undefined : textIn(option.image.alt, language);
   const mark =
@@ -112,10 +124,10 @@ function Option({ option, language, selected, answered, onSelect }: OptionProps)
       accessibilityRole="radio"
       accessibilityLabel={label}
       accessibilityState={{
-        checked: answered === undefined ? selected : option.id === answered,
-        disabled: answered !== undefined,
+        checked: revealed ? option.id === answered : selected,
+        disabled: revealed,
       }}
-      disabled={answered !== undefined}
+      disabled={revealed}
       onPress={() => {
         onSelect(option.id);
       }}

@@ -28,7 +28,6 @@ export function AboutSection() {
 const styles = StyleSheet.create({
   sectionTitle: {
     fontWeight: '700',
-    marginTop: spacing.l,
     marginBottom: spacing.xs,
   },
   row: {

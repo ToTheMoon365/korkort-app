@@ -1,0 +1,148 @@
+import {
+  installedRelease,
+  sessionAnswers,
+  storedExam,
+  storedQuestion,
+  type Database,
+} from '@kortklar/local-store';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { BackButton } from '../design/BackButton';
+import { Button } from '../design/Button';
+import { Screen } from '../design/Screen';
+import { colours, spacing } from '../design/tokens';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { Feedback } from '../practice/Feedback';
+import { QuestionCard } from '../practice/QuestionCard';
+import { useStore } from '../store/StoreProvider';
+
+/** Every question of a submitted exam with the learner's stored answer, if any. */
+function reviewOf(db: Database, examId: string | string[] | undefined) {
+  if (typeof examId !== 'string') return undefined;
+  const exam = storedExam(db, examId);
+  if (exam?.submittedAt === undefined) return undefined;
+  const answers = new Map(sessionAnswers(db, examId).map((event) => [event.questionId, event]));
+  return {
+    items: exam.questionIds.map((id) => ({
+      id,
+      question: storedQuestion(db, exam.package, id),
+      answer: answers.get(id),
+    })),
+    provisions: installedRelease(db, exam.package)?.provisions ?? [],
+  };
+}
+
+/**
+ * The review of a submitted exam (SWR-APP-021): every question in the order
+ * of the exam, with the learner's answer, the correct answer, the explanation
+ * and the legal basis, as practice shows them after an answer.
+ */
+export function ExamReviewScreen() {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const db = useStore();
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const [review] = useState(() => reviewOf(db, id));
+  const [index, setIndex] = useState(0);
+  const scroll = useRef<ScrollViewInstance>(null);
+
+  if (review === undefined) {
+    return (
+      <Screen>
+        <BackButton label={t('common.back')} />
+        <AppText style={styles.message}>{t('exam.notFound')}</AppText>
+      </Screen>
+    );
+  }
+
+  const { items, provisions } = review;
+  const item = items[index];
+
+  function go(to: number) {
+    setIndex(to);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }
+
+  return (
+    <Screen>
+      <BackButton label={t('common.back')} />
+      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+        <AppText variant="muted" testID="question-number">
+          {t('exam.questionOf', { number: index + 1, total: items.length })}
+        </AppText>
+        {item?.question === undefined ? (
+          <AppText>{t('exam.missing')}</AppText>
+        ) : (
+          <>
+            <QuestionCard
+              question={item.question}
+              language={language}
+              selected={undefined}
+              answered={item.answer?.answer}
+              revealed
+              onSelect={() => undefined}
+            />
+            <Feedback
+              question={item.question}
+              answer={item.answer}
+              language={language}
+              provisions={provisions}
+              onOpenProvision={(provisionId) => {
+                router.push({ pathname: '/practice/provision', params: { id: provisionId } });
+              }}
+            />
+          </>
+        )}
+      </ScrollView>
+      <View style={styles.actions}>
+        <View style={styles.half}>
+          <Button
+            variant="secondary"
+            label={t('exam.previous')}
+            disabled={index === 0}
+            onPress={() => {
+              go(index - 1);
+            }}
+            testID="previous"
+          />
+        </View>
+        <View style={styles.half}>
+          <Button
+            label={t('exam.next')}
+            disabled={index === items.length - 1}
+            onPress={() => {
+              go(index + 1);
+            }}
+            testID="next"
+          />
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing.l,
+    paddingTop: spacing.m,
+    paddingBottom: spacing.l,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.m,
+    paddingVertical: spacing.m,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colours.divider,
+  },
+  half: {
+    flex: 1,
+  },
+  message: {
+    marginTop: spacing.l,
+  },
+});

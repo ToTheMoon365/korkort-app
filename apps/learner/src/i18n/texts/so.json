@@ -3,7 +3,8 @@
     "tagline": "Isu diyaari imtixaanka aragtida ee shatiga darawalnimada",
     "settings": "Dejinta",
     "practise": "Ku tababaro",
-    "noContent": "Weli su’aalo kuma jiraan qalabka."
+    "noContent": "Weli su’aalo kuma jiraan qalabka.",
+    "exam": "Gal imtixaan"
   },
   "common": {
     "back": "Dib u noqo"
@@ -12,6 +13,8 @@
     "title": "Dejinta",
     "language": "Luqadda",
     "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato.",
+    "package": "Xirmada",
+    "packageHint": "Dooro xirmada uu abku isticmaalo. Doorashadan waxay ku jirtaa nooca horumarinta oo keliya.",
     "about": "Ku saabsan abka",
     "openSource": "Barnaamijyada il-furan"
   },
@@ -50,6 +53,54 @@
     "en": "Ingiriis",
     "ar": "Carabi",
     "so": "Soomaali"
+  },
+  "packageNames": {
+    "preview": "Horudhac qabyada B",
+    "test": "Xirmada tijaabada"
+  },
+  "exam": {
+    "title": "Imtixaan",
+    "questions": "Su’aalaha: {{questions}}",
+    "scored": "Su’aalaha la xisaabinayo: {{scored}}",
+    "passMark": "Jawaabaha saxda ah ee loo baahan yahay si aad u gudubto: {{passMark}}",
+    "time": "Waqtiga imtixaanka: {{time}}",
+    "minutes_one": "{{count}} daqiiqo",
+    "minutes_other": "{{count}} daqiiqadood",
+    "seconds_one": "{{count}} ilbiriqsi",
+    "seconds_other": "{{count}} ilbiriqsiyood",
+    "rules": "Waxaad ogaan doontaa jawaabaha saxda ah kaliya marka aad dhiibto imtixaanka. Waqtigu wuu socdaa xitaa haddii aad ka baxdo abka, marka uu dhammaadana imtixaanka waxaa lagu dhiibayaa jawaabaha aad bixisay.",
+    "timeChoice": "Waqtiga imtixaanka",
+    "timeHint": "Haddii Trafikverket ay ku siisay waqti dheeraad ah oo imtixaanka ah, waad ku tababaran kartaa.",
+    "normalTime": "{{time}}, waqtiga caadiga ah",
+    "extendedTime": "{{time}}, waqti dheeraad ah",
+    "start": "Bilow imtixaanka",
+    "tooFewQuestions": "Xirmadu weli ma laha su’aalo ku filan oo imtixaan ah.",
+    "notFound": "Imtixaanku kuma jiro qalabka.",
+    "questionOf": "Su’aal {{number}} ee {{total}}",
+    "overview": "Dulmar",
+    "toQuestion": "U noqo su’aasha",
+    "previous": "Hore",
+    "next": "Xiga",
+    "answeredOf": "La jawaabay: {{answered}} ee {{total}}",
+    "questionAnswered": "Su’aal {{number}}, waa laga jawaabay",
+    "questionOpen": "Su’aal {{number}}, lagama jawaabin",
+    "missing": "Su’aashu kuma jirto qalabka mar dambe.",
+    "submit": "Dhiib imtixaanka",
+    "confirmTitle": "Ma rabtaa inaad dhiibto imtixaanka?",
+    "allAnswered": "Waxaad ka jawaabtay dhammaan su’aalaha.",
+    "openCount": "Su’aalo aan laga jawaabin: {{open}}",
+    "confirm": "Dhiib",
+    "continue": "Sii wad imtixaanka",
+    "remaining": "Waxaa haray {{minutes}} iyo {{seconds}}",
+    "passed": "Waad gudubtay",
+    "failed": "Kuma aadan gudbin",
+    "timeRanOut": "Waqtigii wuu dhammaaday, imtixaankana waxaa lagu dhiibay jawaabihii aad bixisay.",
+    "score": "Jawaabaha saxda ah ee su’aalaha la xisaabinayo: {{correct}} ee {{scored}}",
+    "perArea": "Jawaabaha saxda ah ee qayb kasta oo imtixaanka ah",
+    "areaScore": "{{correct}} ee {{questions}} waa sax ({{percent}}%)",
+    "review": "Dib u eeg imtixaanka",
+    "done": "Dhammaad",
+    "notAnswered": "Lagama jawaabin"
   },
   "openSource": {
     "title": "Barnaamijyada il-furan",
