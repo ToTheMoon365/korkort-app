@@ -1,0 +1,12 @@
+{
+  "fromPackage": {
+    "@react-native/asset-utils": "react-native",
+    "@react-native/js-polyfills": "react-native",
+    "@react-native/normalize-colors": "react-native",
+    "@react-native/virtualized-lists": "react-native",
+    "expo-router": "expo"
+  },
+  "fromFile": {
+    "standard-navigation": "licence-texts/standard-navigation.txt"
+  }
+}
