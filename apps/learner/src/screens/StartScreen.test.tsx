@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { render, screen } from '@testing-library/react-native';
 
 import { LanguageProvider } from '../i18n/LanguageProvider';
+import { StudyPackageProvider } from '../practice/StudyPackageProvider';
 import { StoreProvider } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
@@ -16,9 +17,11 @@ beforeEach(() => {
 async function renderStart() {
   await render(
     <StoreProvider>
-      <LanguageProvider>
-        <StartScreen />
-      </LanguageProvider>
+      <StudyPackageProvider>
+        <LanguageProvider>
+          <StartScreen />
+        </LanguageProvider>
+      </StudyPackageProvider>
     </StoreProvider>,
   );
 }
@@ -40,5 +43,11 @@ describe('StartScreen', () => {
     await renderStart();
 
     expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+  });
+
+  it('leads to an exam when the device holds a package', async () => {
+    await renderStart();
+
+    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
   });
 });
