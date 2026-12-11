@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.4
-date: 2026-12-10
+version: 1.5
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -115,7 +115,7 @@ id: TC-CMS-028
 title: Road sign model and categories
 verifies: SWR-CMS-049, SYS-041, SWR-CMS-050, SWR-CMS-051
 level: unit
-status: approved
+status: passed
 ```
 
 ## 4. Languages and translations
@@ -129,7 +129,7 @@ id: TC-CMS-008
 title: All content languages
 verifies: SWR-CMS-013, SYS-054, SYS-109
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-009 Translation verification
@@ -389,3 +389,4 @@ status: approved
 | 1.2 | 2026-12-09 | TC-CMS-004, TC-CMS-005, TC-CMS-018 and TC-CMS-020 passed: the automated tests in `tools/content/content.test.ts` build releases of the test package into a temporary archive, reject broken formats, too few knowledge points, missing provisions and changes without a new version number, and draw review samples of 10, 150 and 1,000 items (WP-003). |
 | 1.3 | 2026-12-10 | WP-014: TC-CMS-028 for the road sign model and the sign categories. TC-CMS-008 also removes the Somali meaning of a road sign, and returns to approved until it passes again. |
 | 1.4 | 2026-12-10 | Change request for D-109: TC-CMS-029 counts the questions of the car B release that the pilot starts with (SWR-CMS-052, SYS-170). |
+| 1.5 | 2026-12-11 | TC-CMS-008 and TC-CMS-028 passed: Vitest tests in packages/content-schema and tools/content that carry their IDs check the road sign model, the road sign categories and the languages of the sign meaning (WP-014). |
