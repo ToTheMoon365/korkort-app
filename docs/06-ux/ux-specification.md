@@ -1,0 +1,671 @@
+---
+id: UXS-001
+title: UX Specification
+type: specification
+status: draft
+version: 0.1
+date: 2026-12-11
+owner: Claude (senior systems engineer)
+approver: Product Owner
+---
+
+# UX Specification
+
+This document is a brief for a UX designer. It describes the screens, flows and components of the Kortklar learner app and of the pilot's web pages. A designer can turn it into flows, wireframes, a visual design and a component library.
+
+The document says what each screen must show and do, and in which states. It does not say how anything should look: that is the designer's work.
+
+Each screen names the software requirements that it serves: SWR-APP for the app and SWR-WEB for the web pages, in [docs/04-software/](../04-software/). The PO has approved the requirements, and tests check them. Where this document and a requirement differ, the requirement applies and this document is corrected. Text marked **Proposal** is a suggestion that the designer may change.
+
+## 1. Scope
+
+| In scope | Out of scope |
+|---|---|
+| The learner app: on Android for the pilot, and also on iPhone from the launch (D-110) | The admin tools, which are command-line scripts in the pilot |
+| The pilot's web pages: checkout in test mode, the privacy notice and terms, and the open-source notices | The content tool (EP-017) and the system for driving schools (EP-020) |
+| The launch screens in short (section 9), so that the design leaves room for them | Logo, brand, marketing site and store listings, unless the PO adds them (section 15) |
+
+The work has three phases:
+
+- **Pilot:** a closed test with invited testers, car B only, on Android (D-036, D-038, D-110).
+- **Launch:** the public launch in Sweden, in both app stores.
+- **Later:** after the launch.
+
+## 2. The product in brief
+
+Kortklar is a working name (D-001). The app helps learners in Sweden pass Trafikverket's theory test (kunskapsprov) for the car licence, category B.
+
+The official test has 70 multiple-choice questions. 65 of them are scored and 5 are trial questions, and the learner cannot tell which ones are trial questions. A learner passes with at least 52 correct answers of the 65. The time limit is 50 minutes, or 75 or 90 minutes for learners with extended time. The questions come from five test areas:
+
+- Fordonskännedom och manövrering (vehicle knowledge and manoeuvring);
+- Miljö (environment);
+- Trafiksäkerhet (traffic safety);
+- Trafikregler (traffic rules);
+- Personliga förutsättningar (personal conditions).
+
+The app offers:
+
+- **Practice** with an explanation for every option and the legal source behind it. The learner can open the wording of the law.
+- **Adaptive practice.** The app chooses the questions that the learner most needs, and repeats them at growing intervals.
+- **An exam simulation** that follows the official format and time limit.
+- **A readiness estimate:** the chance to pass the official test, and the expected result per test area.
+- **An AI coach.** The learner can ask a follow-up question about any question. The answers cite the law and are always marked as AI.
+- **Road signs:** a library and practice.
+- **Four languages:** Swedish, English, Arabic and Somali, with a switch of language per question and read-aloud.
+- **Offline use.** Everything except the coach works without a connection.
+
+The PO sees the main advantages in AI, content quality and the breadth of languages (D-008). The main pain of learners today is static, repetitive questions (D-009).
+
+## 3. Users and how they use the app
+
+| User | Who they are | What they need | Phase |
+|---|---|---|---|
+| Learner | 15 years or older (D-021) and preparing for the car theory test. Many read Swedish as a second language and prefer Arabic, Somali or English (D-007). | Practise in short sessions, understand why an answer is right, know when they are ready, and study in their own language. | Pilot |
+| Pilot tester | A learner whom the PO invites. The pilot needs at least 20 testers for four weeks (D-040). | Install the app, sign in with the invited email address, report errors and answer surveys. | Pilot |
+| Buyer | A learner, or a guardian who buys for a learner aged 15 to 17 (D-043). | Choose a package and an access period, and pay. | Pilot in test mode, launch |
+| Guardian or supervisor | A person whom a learner links to their account (D-021). | Follow the learner's progress. They get no study functions (SWR-APP-092). | Launch |
+
+How the app is used:
+
+- **On a phone**, often in one hand and in short sessions: on the bus, in a break or in the evening.
+- **Often offline** or on a weak connection. Study never waits for the network (SWR-APP-127, SWR-APP-130).
+- **On mid-range Android phones.** The reference device for the performance requirements is a Samsung Galaxy A14 (SWR-APP-126, SWR-APP-128).
+- **By people with different reading skills.** Some read slowly in the language they study in, and they use read-aloud or switch the language of a question.
+- **With TalkBack, VoiceOver or large text** (SWR-APP-069 to SWR-APP-075).
+
+## 4. Design principles
+
+1. **Learning comes first.** A question screen shows the question and its options and nothing that competes with them. Each screen has one main task.
+2. **The app shows why.** Every explanation shows its legal source, and the learner can read the law with one tap.
+3. **Every language is equal.** Arabic, read from right to left, and Somali get the same quality as Swedish. A learner can switch the language of a question with one action and keep the answer (SWR-APP-062).
+4. **The app is honest about AI.** Every coach answer is marked as generated by AI (SWR-APP-039, SWR-APP-040).
+5. **The exam is like the real test.** It gives no sign of right or wrong until the learner submits it (SWR-APP-015).
+6. **The app is accessible from the start.** It meets WCAG 2.2 AA in a light and a dark appearance (SWR-APP-069 to SWR-APP-075).
+7. **The app is calm and respectful.** It has no ads and no tracking (D-017, SWR-APP-140). **Proposal:** no streaks, badges or pressure to come back. The app encourages with facts, such as "12 more answers until your readiness estimate".
+
+## 5. Rules for every screen
+
+### 5.1 Interface language and content language
+
+The app has two kinds of language, and a screen can show both at once.
+
+- **The interface language** is the language of buttons, headings and messages. The learner chooses Swedish, English, Arabic or Somali in the settings. At the first start, the app uses the device language when it is one of the four, and Swedish otherwise (SWR-APP-058).
+- **The content language** is the language of a question, its options and explanations, and the names and meanings of road signs. The learner can switch the current question to another content language with one action, and keeps the answer already given (SWR-APP-062). **Proposal:** the content language follows the interface language until the learner switches it.
+- **The wording of the law is always the official Swedish text**, also when the question is shown in another language. The law has no official translation. The screen must make clear that the text is the Swedish original.
+- The language list shows each language's name in the language itself, such as "العربية" and "Soomaali", and also in the interface language when the two differ. The settings work like this today.
+
+### 5.2 Right to left
+
+- **In Arabic, every screen is mirrored** (SWR-APP-060). This covers the reading order, the back arrow, chevrons, progress bars, lists and swipe gestures.
+- **Arabic content reads right to left also in a left-to-right interface** (SWR-APP-061). A question in Arabic is right-aligned inside a Swedish screen, and a Swedish question is left-aligned inside an Arabic screen. Every content component must handle both directions.
+- **Mixed text keeps its order.** References such as "Trafikförordningen (1998:1276) 3 kap. 17 §" and speeds such as "50 km/tim" appear inside Arabic text.
+- **Icons that point in a direction are mirrored**, such as arrows and chevrons. Icons that show an object are not, such as a clock or a speaker.
+
+### 5.3 Text length
+
+The questions are long, and the screens must never cut a question, an option or an explanation. These are the lengths in characters of the first 60 car B questions, which are drafts, and of their first translations:
+
+| Text | Median | 90th percentile | Longest |
+|---|---|---|---|
+| Question, Swedish | 106 | 158 | 186 |
+| Answer option, Swedish | 56 | 83 | 150 |
+| Explanation of one option, Swedish | 139 | 211 | 541 |
+| Question, English | 133 | 158 | 177 |
+| Explanation of one option, English | 149 | 204 | 276 |
+| Wording of one provision, Swedish | 409 | 912 | 1,324 |
+
+- English texts are about 11 % longer than Swedish ones, and Arabic texts about 5 % shorter. Somali texts are not measured yet. **Proposal:** test the layouts with 1.4 times the Swedish length.
+- Every text wraps, and every screen scrolls when its content does not fit.
+- Buttons grow with their label. Nothing has a fixed width that a translation could overflow.
+- Swedish and Somali have long words, such as "trafiksäkerhetsföreskrifter". Long words must not overflow at 200 % text size.
+- The interface texts are in [apps/learner/src/i18n/texts/](../../apps/learner/src/i18n/texts/). Use the real texts in the designs, and the longest language when you test a layout.
+
+### 5.4 Accessibility
+
+- Every screen meets the WCAG 2.2 success criteria of levels A and AA, as EN 301 549 clause 11 applies them to apps. The app is tested with TalkBack in the pilot, and also with VoiceOver from the launch (SWR-APP-069).
+- Every control has an accessible name, role and state that the screen reader announces (SWR-APP-070). For example, an answer option is a radio button with a checked state, and the save control announces whether the question is saved.
+- Every touch target is at least 44 by 44 dp (SWR-APP-071). The app uses 48 dp today, and the designs should too.
+- Images that carry information needed to answer, and image answer options, have a text alternative from the content (SWR-APP-072).
+- All text scales with the system text size up to 200 %, and every screen keeps all its content and functions at 200 % (SWR-APP-073). Layouts that sit side by side at 100 % must stack at 200 %.
+- The app has a light and a dark appearance. It follows the system setting, and the learner can choose either one in the settings (SWR-APP-074).
+- Text and control borders meet the WCAG 2.2 AA contrast ratios in both appearances (SWR-APP-075): 4.5:1 for normal text, 3:1 for large text and 3:1 for the borders of controls.
+- Colour is never the only sign of a state. Right and wrong always show an icon and a word as well (WCAG 1.4.1).
+- The focus order follows the reading order, and it is mirrored in Arabic.
+- **Proposal:** the screen reader announces the result of an answer when it appears, and animations follow the system's setting for reduced motion.
+
+### 5.5 Offline use and the network
+
+- **Without a connection**, practice, the exam simulation, explanations, provisions, road signs and progress all work (SWR-APP-130).
+- **With a connection only:** sign-in, the coach, checkout and the sending of reports. A report waits on the device until a connection returns (SWR-APP-054).
+- The app syncs in the background (SWR-APP-086, SWR-APP-087), and the learner never has to wait for it. The one exception is the restore after sign-in on a new device (screen S05).
+- **Proposal:** show that the device is offline only where it matters: on the coach, on a report that waits to be sent, and at sign-in. Study screens show no offline banner.
+
+### 5.6 Feedback, sound and vibration
+
+- **In practice**, the app marks the chosen option as right or wrong, and highlights the correct option, within 300 ms of the answer (SWR-APP-005).
+- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). If selecting an option vibrates, every option vibrates the same way.
+- **Proposal:** no sound effects in the pilot.
+
+### 5.7 Interface texts
+
+- The texts are plain, short and friendly, and they address the learner directly ("du" in Swedish).
+- Claude writes the interface texts in all four languages. A native speaker reads the Arabic and Somali before the pilot (RISK-004).
+- No text is part of an image, so that every text can be translated and read aloud.
+
+## 6. Navigation and the map of screens
+
+Today the app is a stack of screens. The start screen leads to Practise, Take an exam and Settings, and every other screen has a back button.
+
+**Proposal:** a home screen that leads to every study function, with a short summary of progress. The alternative is a bottom tab bar, for example with Home, Practise, Exam, Signs and Progress. The designer proposes one, and the PO decides (section 15). The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
+
+The table lists the pilot's screens. "Built" means that a working version exists in the app today. The designer may change everything about how it looks, and its flow where this document allows it.
+
+| ID | Screen | Built today | Work package |
+|---|---|---|---|
+| S01 | Home | A basic start screen | Grows with each work package |
+| S02 | Sign-in: email address | No | WP-011 (#46) |
+| S03 | Sign-in: code | No | WP-011 (#46) |
+| S04 | Accept the terms | No | WP-011 (#46) |
+| S05 | Restore after sign-in | No | WP-026 (#87) |
+| S06 | Choose what to practise | Yes, without saved questions | WP-007 (#42), WP-037 (#98) |
+| S07 | Practice question | Yes, without images, language switch, read-aloud, saving and reports | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
+| S08 | Answer and explanation | Yes, without the coach, saving and reports | WP-007, WP-022 (#83) |
+| S09 | Image in full screen | No | WP-007 (#42) |
+| S10 | Wording of a provision | Yes | WP-007 (#42) |
+| S11 | Exam start | Yes | WP-008 (#43) |
+| S12 | Exam question | Yes | WP-008 (#43) |
+| S13 | Exam overview and submission | Yes | WP-008 (#43) |
+| S14 | Exam result | Yes | WP-008 (#43) |
+| S15 | Exam review | Yes | WP-008 (#43) |
+| S16 | Progress and readiness | No | WP-047 (#122) |
+| S17 | Coach | No | WP-022 (#83) |
+| S18 | Road sign library | No | WP-014 (#67) |
+| S19 | Road sign practice | No | WP-014 (#67) |
+| S20 | Report an error | No | WP-024 (#85) |
+| S21 | Report an official result | No | WP-024 (#85) |
+| S22 | Survey | No | WP-035 (#96) |
+| S23 | Reason after a break | No | WP-035 (#96) |
+| S24 | Settings | Yes, with the language and the open-source notices | Several |
+| S25 | Change the email address | No | WP-027 (#88) |
+| S26 | Privacy notice and terms | No | WP-011 (#46) |
+| S27 | Open-source notices | Yes | WP-013 (#54) |
+| S28 | Access and purchase | No | WP-030 (#91) |
+
+## 7. The screens of the pilot
+
+Each screen lists what it is for, what it shows, what the learner can do, its states and its requirements. The components in brackets, such as (C07), are described in section 10.
+
+### S01 Home
+
+- **Purpose:** the place to start studying and to see how far the learner has come.
+- **Shows:**
+  - the package that the learner studies, such as car B;
+  - an entry to practice, to the exam simulation and to the road signs;
+  - **Proposal:** a summary of progress, such as the readiness estimate or the number of answers still needed for it (S16);
+  - notices when there are any (C25): the access has ended (SWR-APP-144), or an exam is in progress.
+- **Actions:** start or continue practice, start an exam, open the road signs, progress and settings.
+- **States:**
+  - first start with no answers;
+  - normal;
+  - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
+  - no access to the package;
+  - no content on the device, which only a broken installation shows.
+- **Requirements:** SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017.
+
+### S02 Sign-in: email address
+
+- **Purpose:** the first step of signing in. In the pilot, only invited email addresses can create an account (SWR-API-012).
+- **Shows:** an email field (C24), a short explanation that a code is sent by email, and a link to the privacy notice (S26).
+- **Actions:** enter the email address and send the code.
+- **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation.
+- **Requirements:** SWR-APP-081.
+
+### S03 Sign-in: code
+
+- **Purpose:** prove that the learner owns the email address.
+- **Shows:** the address that the code went to, and a field for the 6-digit code (C24), which is valid for 10 minutes and for one use (SWR-API-009).
+- **Actions:** enter the code, send a new code, change the address.
+- **States:** empty; checking; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection.
+- **Proposal:** fill in the code from the email when the platform offers it.
+- **Requirements:** SWR-APP-081.
+
+### S04 Accept the terms
+
+- **Purpose:** before the API creates an account, the person reads the privacy notice and the terms of use and accepts the terms.
+- **Shows:** links to the privacy notice and the terms (S26), and an unchecked choice to accept the terms.
+- **Actions:** accept and continue, or go back.
+- **States:** not accepted, with the continue button disabled; accepted; creating the account; error.
+- **Requirements:** SWR-APP-082.
+
+### S05 Restore after sign-in
+
+- **Purpose:** on a new device, bring back the learner's access, settings and progress.
+- **Shows:** that the app is restoring the learner's data, and how far it has come.
+- **States:** restoring, which may take up to 60 seconds (SWR-APP-085); done; no connection; error with retry.
+- **Requirements:** SWR-APP-085.
+
+### S06 Choose what to practise
+
+- **Purpose:** choose the questions of a practice session.
+- **Shows:** four kinds of session, each with its number of questions:
+  - all test areas;
+  - one test area, chosen from the five;
+  - my mistakes: the questions whose latest answer was wrong;
+  - saved questions.
+- **Actions:** start a session.
+- **States:**
+  - normal;
+  - no mistakes yet, or no saved questions yet (C27);
+  - a test area without questions;
+  - no access to the package.
+- **Notes:** the app chooses the questions adaptively within the chosen scope (SWR-APP-025 to SWR-APP-028). The learner does not choose single questions.
+- **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-025.
+
+### S07 Practice question
+
+- **Purpose:** answer one question.
+- **Shows:**
+  - the question text, and the question image if there is one (C08). The image opens in full screen when tapped (S09).
+  - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image.
+  - the content language and the switch to another language (C12);
+  - read-aloud (C13);
+  - the save control (C14);
+  - the report control (C15);
+  - **Proposal:** where the learner is in the session, such as "Question 4".
+- **Actions:**
+  - select an option and answer;
+  - switch the content language;
+  - read aloud;
+  - save the question;
+  - report an error;
+  - end the session.
+- **States:** no option selected; an option selected; answered, which leads to S08.
+- **Notes:** today the learner selects an option and then taps Answer, so that a slip of the finger does not count. **Proposal:** keep that.
+- **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-053, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129.
+
+### S08 Answer and explanation
+
+- **Purpose:** show whether the answer was right, and why.
+- **Shows:**
+  - right or wrong, with an icon and a word (C09);
+  - the chosen option marked as right or wrong, and the correct option highlighted (C07);
+  - the explanation of the chosen option (C10);
+  - every legal source of the question, which opens the wording (C11, S10);
+  - the entry to the coach (S17);
+  - save, report and read-aloud, as on S07;
+  - the button to the next question.
+- **Actions:** read the explanation or the law, ask the coach, save, report, switch the language, go to the next question.
+- **States:** right; wrong; the coach unavailable (SWR-APP-042).
+- **Notes:** the explanation of each option says why it is right or wrong. **Proposal:** let the learner also read the explanations of the options they did not choose.
+- **Requirements:** SWR-APP-005, SWR-APP-006, SWR-APP-009, SWR-APP-010, SWR-APP-011, SWR-APP-035, SWR-APP-053, SWR-APP-062, SWR-APP-064.
+
+### S09 Image in full screen
+
+- **Purpose:** look at a question image in detail.
+- **Shows:** the image on a full screen, with a close control.
+- **Actions:** zoom to at least three times the size, pan, close.
+- **States:** loading; shown; zoomed.
+- **Requirements:** SWR-APP-004, SWR-APP-072.
+
+### S10 Wording of a provision
+
+- **Purpose:** read the law that an explanation rests on.
+- **Shows:** the name, number and section, such as "Trafikförordningen (1998:1276) 3 kap. 17 §", and the full Swedish wording. Some sections are over 1,300 characters long and have numbered lists.
+- **Actions:** read, scroll, go back. **Proposal:** let the learner select and copy the text.
+- **States:** shown, also without a connection.
+- **Requirements:** SWR-APP-011.
+
+### S11 Exam start
+
+- **Purpose:** prepare the learner for an exam simulation.
+- **Shows:**
+  - the format: 70 questions, of which 65 are scored, 52 correct answers to pass, and 50 minutes;
+  - the rules: no feedback until the exam is submitted, and the time runs on when the learner leaves the app;
+  - the choice of time limit: normal 50 minutes, or extended 75 or 90 minutes for learners who have extended time at Trafikverket.
+- **Actions:** choose the time limit, start the exam, go back.
+- **States:** normal; too few questions for an exam, while the content grows.
+- **Requirements:** SWR-APP-012, SWR-APP-013, SWR-APP-022.
+
+### S12 Exam question
+
+- **Purpose:** answer the questions of the exam under time pressure, like the real test.
+- **Shows:**
+  - the remaining time in minutes and seconds, on every screen of the exam (C16);
+  - the number of the question, such as "Question 12 of 70" (C17);
+  - the question, its image and its options;
+  - previous, next and the overview.
+- **Actions:** select or change an option, go to the previous or next question, open the overview, read aloud, switch the content language.
+- **States:** not answered; answered. The exam shows no right or wrong, anywhere (SWR-APP-015).
+- **Notes:** every answer is stored at once, so the exam survives a restart of the app (SWR-APP-018). When the time runs out, the app submits the exam with the answers given (SWR-APP-017).
+- **Requirements:** SWR-APP-015, SWR-APP-016, SWR-APP-017, SWR-APP-018, SWR-APP-019, SWR-APP-062, SWR-APP-064.
+
+### S13 Exam overview and submission
+
+- **Purpose:** see which questions are answered, go to any question, and submit.
+- **Shows:** all 70 questions, each marked as answered or not answered (C18), the count of answered questions, and the remaining time.
+- **Actions:** go to a question, submit the exam. Submitting asks for confirmation and says how many questions are not answered (C26).
+- **States:** all answered; some not answered; submitting.
+- **Requirements:** SWR-APP-016, SWR-APP-019.
+
+### S14 Exam result
+
+- **Purpose:** tell the learner whether they passed.
+- **Shows:** passed or failed, with an icon and a word; the number of correct scored answers and the pass mark, such as "54 of 65, 52 needed"; and the share of correct answers per test area (C19).
+- **Actions:** review the exam, practise, go home.
+- **States:** passed; failed; submitted when the time ran out.
+- **Requirements:** SWR-APP-020.
+
+### S15 Exam review
+
+- **Purpose:** learn from the exam.
+- **Shows:** every question with the learner's answer, the correct answer and the explanation. A question that was not answered says so.
+- **Actions:** go through the questions, open the law, ask the coach, report an error.
+- **Requirements:** SWR-APP-021, SWR-APP-035, SWR-APP-053.
+
+### S16 Progress and readiness
+
+- **Purpose:** show the learner how ready they are for the official test, and where to improve.
+- **Shows:**
+  - the readiness estimate: the probability of passing an exam today, as a percentage (C21);
+  - for each test area, the expected share of correct answers next to the overall estimate;
+  - for each test area: the number of questions answered, the share whose latest answer was right, and the change in that share compared with 30 days earlier (C20).
+- **States:**
+  - **Not enough data.** The estimate appears only after 150 answers, with at least 10 in each test area. Until then the screen says how many more answers are needed (SWR-APP-033).
+  - **Normal.**
+- **Notes:** the estimate is a probability, not a promise. The text must not suggest a guarantee.
+- **Requirements:** SWR-APP-031, SWR-APP-032, SWR-APP-033, SWR-APP-034.
+
+### S17 Coach
+
+- **Purpose:** let the learner ask a follow-up question about the current question, for example "Why does the right-hand rule not apply here?".
+- **Reached from:** the explanation (S08) and the exam review (S15).
+- **Shows:**
+  - **Before the first question:** a notice that the answers are generated by AI, which the learner must accept (C26).
+  - **The question** that the coach is about.
+  - **A text field** for the learner's question, up to 500 characters, with a counter (C24).
+  - **The answer**, which appears as it arrives (C29). It has a label that says it is generated by AI, and the provisions that it cites appear under it and open their wording.
+  - **The number of questions left today.** The default limit is 20 a day (SWR-AI-009).
+- **Actions:** accept the AI notice, write and send a question, open a cited provision, go back.
+- **States:**
+  - the AI notice;
+  - empty;
+  - sending;
+  - the answer arriving;
+  - the answer complete;
+  - the daily limit reached;
+  - the coach unavailable, because of the network, the service or the monthly cost cap (SWR-APP-042). Everything else keeps working.
+- **Notes:** the coach answers in the content language shown (SWR-APP-036).
+- **Requirements:** SWR-APP-035 to SWR-APP-042.
+
+### S18 Road sign library
+
+- **Purpose:** look up road signs.
+- **Shows:** all signs of the package in their categories, such as warning signs and prohibitory signs. Each sign has its image, name and meaning, in the content language shown (C30).
+- **Actions:** browse the categories, open a sign, start sign practice. **Proposal:** search by name.
+- **Requirements:** SWR-APP-043.
+
+### S19 Road sign practice
+
+- **Purpose:** learn the signs.
+- **Shows:** two kinds of task:
+  - a sign, and four names to choose from;
+  - a name, and four signs to choose from.
+- **Actions:** choose an answer, go to the next sign, end.
+- **States:** before the answer; right; wrong. After a wrong answer, the app shows the correct sign with its name and meaning.
+- **Requirements:** SWR-APP-044, SWR-APP-045, SWR-APP-046.
+
+### S20 Report an error
+
+- **Purpose:** let a learner report a suspected error in a question. The PO fixes the content, and the reports improve its quality.
+- **Reached from:** every question screen and every explanation.
+- **Shows:** one category from a fixed list, and a comment of up to 500 characters, which is optional.
+- **Proposal:** these categories, which the PO confirms (section 15):
+  - the right answer is wrong;
+  - the explanation is wrong or unclear;
+  - the translation is wrong;
+  - the image is wrong or unclear;
+  - something else.
+- **Actions:** choose a category, write a comment, send, cancel.
+- **States:** not complete; sending; sent; saved to send later, when there is no connection (SWR-APP-054).
+- **Requirements:** SWR-APP-053, SWR-APP-054.
+
+### S21 Report an official result
+
+- **Purpose:** after the official test, the learner tells the app how it went. The PO uses the results to check the readiness estimate.
+- **Reached from:** **Proposal:** the settings and the progress screen (S16).
+- **Shows:** the date of the test, the licence category (B), the number of the attempt, and the result, passed or failed.
+- **Actions:** fill in and send, cancel.
+- **States:** not complete; sending; sent; no connection.
+- **Requirements:** SWR-APP-056.
+
+### S22 Survey
+
+- **Purpose:** the PO's short surveys during the pilot. The pilot's success criteria include a survey answer (D-040).
+- **Shows:** once, at the next app start after the survey arrives: its questions and their answer options.
+- **Actions:** answer, or dismiss.
+- **Requirements:** SWR-APP-120.
+
+### S23 Reason after a break
+
+- **Purpose:** learn why learners stop (D-002).
+- **Shows:** when the learner opens the app after 14 days or more without use, the question why, with options and a free text field.
+- **Actions:** answer, or skip.
+- **Proposal:** these options, which the PO confirms (section 15):
+  - I have passed the test;
+  - I took a break;
+  - the app did not help me;
+  - I use another app or book;
+  - something else.
+- **Requirements:** SWR-APP-121.
+
+### S24 Settings
+
+- **Shows:**
+  - the interface language (SWR-APP-058);
+  - the appearance: system, light or dark (SWR-APP-074);
+  - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
+  - the account: the email address and the change of it (S25), and signing out;
+  - the privacy notice and the terms (S26, SWR-APP-083);
+  - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
+  - **Proposal:** reporting the result of an official test (S21).
+- **Notes:** the development build also shows a choice of content package. Learners never see it.
+
+### S25 Change the email address
+
+- **Purpose:** change the address that the learner signs in with.
+- **Shows:** the new address, and then the code sent to it. The change takes effect only when the learner has entered the code.
+- **States:** as on S02 and S03.
+- **Requirements:** SWR-APP-088.
+
+### S26 Privacy notice and terms
+
+- **Shows:** the current privacy notice and the terms of use, each with its version and date. They are long legal texts with headings.
+- **Requirements:** SWR-APP-082, SWR-APP-083.
+
+### S27 Open-source notices
+
+- **Shows:** each open-source package that the app contains, with its name, version and licence. The full licence text opens under each package, in its original language, which is usually English.
+- **Requirements:** SWR-APP-142.
+
+### S28 Access and purchase
+
+- **Purpose:** in the pilot, a learner can try the purchase in test mode. No money is charged.
+- **Shows:** the learner's access to the package and its end date, and a button that opens the web checkout (W01) in the browser.
+- **States:**
+  - access through an invitation;
+  - no access;
+  - the access has ended (SWR-APP-144);
+  - returning from the checkout: the access arrives at the next sync.
+- **Notes:** the app decides access only from what the API returns (SWR-APP-100).
+- **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144.
+
+## 8. Flows of the pilot
+
+These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
+
+1. **First start and sign-in**
+   1. Install the APK (SWR-APP-137).
+   2. The app starts in the device language.
+   3. Sign in with an email address (S02) and a code (S03).
+   4. Accept the terms (S04).
+   5. The app restores the learner's data on a new device (S05).
+   6. Home (S01).
+2. **A practice session**
+   1. Home.
+   2. Choose what to practise (S06).
+   3. Answer a question (S07), read the answer and explanation (S08), and open the law (S10) or ask the coach (S17) if needed.
+   4. Go to the next question, and end the session when the learner wants.
+3. **An exam simulation**
+   1. Home.
+   2. Exam start (S11).
+   3. Answer the questions (S12), using the overview (S13) to move between them.
+   4. Submit, or the time runs out.
+   5. See the result (S14) and review the exam (S15).
+4. **Asking the coach**
+   1. From an explanation (S08) or the exam review (S15), open the coach (S17).
+   2. Accept the AI notice the first time.
+   3. Write a question.
+   4. Read the answer as it arrives, and open a cited provision (S10) if needed.
+5. **Reporting an error**
+   1. From a question or an explanation, open the report (S20).
+   2. Choose a category, write a comment if needed, and send.
+   3. Without a connection, the report is sent later.
+6. **Checkout in the pilot**
+   1. Access and purchase (S28) opens the checkout in the browser (W01).
+   2. The learner pays in test mode.
+   3. The result page (W02) says that the access is ready in the app.
+   4. The app gets the access at the next sync.
+7. **After the official test**
+   1. Settings (S24).
+   2. Report the result (S21).
+
+## 9. The screens of the launch
+
+The launch adds these screens and functions. The pilot design does not need them, but it should leave room for them, for example in the settings and on the home screen.
+
+| Function | What it needs | Requirements |
+|---|---|---|
+| Sign-in with BankID | A sign-in choice and the platform's authentication view | SWR-APP-089 |
+| Free tier without an account | Locked content, and a call to sign in or buy | SWR-APP-095, SWR-APP-096, SWR-APP-097 |
+| In-app purchase | Information on the access period, the pass guarantee and the right of withdrawal, and consent to immediate access | SWR-APP-101 to SWR-APP-105 |
+| End of access | The end date in the settings, and a notice on the home screen 7 days before | SWR-APP-107, SWR-APP-108, SWR-APP-109 |
+| Pass guarantee | A claim with the date of a failed test | SWR-APP-111 |
+| Guardians | Invite and remove a guardian, and a view with progress only | SWR-APP-092, SWR-APP-093, SWR-APP-094 |
+| Devices | A list of signed-in devices that the learner can sign out | SWR-APP-090, SWR-APP-091 |
+| Theory | Theory sections per test area, linked from the explanations | SWR-APP-047, SWR-APP-048 |
+| Study plan | A planned test date, a daily plan and reminders | SWR-APP-049, SWR-APP-050, SWR-APP-051 |
+| Result prompt | A question about the result after the planned test date | SWR-APP-057 |
+| Two languages at once | The question in a second language below the first | SWR-APP-063 |
+| A guess | Marking an answer as a guess | SWR-APP-029 |
+| Notice of a fixed error | The outcome of an error that the learner reported | SWR-APP-055 |
+| Somali audio offline | A download that shows its size first | SWR-APP-068 |
+| Own data | Download, correct and delete own data, with a reason for deleting | SWR-APP-122 to SWR-APP-125 |
+
+Later: video in questions (SWR-APP-052), a catalogue of packages (SWR-APP-118) and a link to a driving school (SWR-APP-098).
+
+## 10. Components
+
+These are the building blocks that the designer specifies with all their variants and states. The names in brackets are the components that exist in [apps/learner/src/design/](../../apps/learner/src/design/) today.
+
+| ID | Component | Used on | Variants and states | Requirements |
+|---|---|---|---|---|
+| C01 | Screen frame (Screen) | All | With and without a back button and a title; scrolling content; light and dark | SWR-APP-073, SWR-APP-074 |
+| C02 | Back button (BackButton) | All but the home screen | Mirrored in Arabic; pressed | SWR-APP-060 |
+| C03 | Button (Button) | All | Primary, secondary and text; pressed, disabled and working | SWR-APP-070, SWR-APP-071 |
+| C04 | Text styles (AppText) | All | Display, title, question, body, small and muted, each at 100 % and 200 % | SWR-APP-073 |
+| C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
+| C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
+| C07 | Answer option | S07, S08, S12, S15, S19 | Text or image option. States: not selected, pressed, selected, chosen and right, chosen and wrong, right but not chosen, after the answer, and in the exam | SWR-APP-003, SWR-APP-005, SWR-APP-015, SWR-APP-072 |
+| C08 | Question with image | S07, S12, S15 | Without an image, with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004 |
+| C09 | Result of an answer | S08 | Right and wrong, each with an icon and a word | SWR-APP-005 |
+| C10 | Explanation | S08, S15 | The explanation text, the sources, and its actions | SWR-APP-009, SWR-APP-010 |
+| C11 | Legal source | S08, S15, S17 | A link with the name, number and section | SWR-APP-010, SWR-APP-011, SWR-APP-038 |
+| C12 | Language switch for a question | S07, S08, S12, S15 | The current content language, and the choice among four | SWR-APP-062 |
+| C13 | Read-aloud | S07, S08, S12 | Ready, reading, paused, and no voice installed, with help to install one | SWR-APP-064, SWR-APP-065, SWR-APP-066, SWR-APP-067 |
+| C14 | Save control | S07, S08 | Saved and not saved | SWR-APP-006 |
+| C15 | Report control | S07, S08, S15 | One state, which opens S20 | SWR-APP-053 |
+| C16 | Remaining time | S12, S13 | Normal. **Proposal:** a low-time variant in the last 5 minutes, which must say nothing about the answers | SWR-APP-016 |
+| C17 | Question position | S12, S15 | "Question 12 of 70", with previous and next | SWR-APP-019 |
+| C18 | Exam overview cell | S13 | Answered, not answered and current. The state is a word or an icon, not only a colour | SWR-APP-019 |
+| C19 | Result per test area | S14 | Five areas with the share of correct answers | SWR-APP-020 |
+| C20 | Progress per test area | S16 | Answered, share right, and change since 30 days earlier: up, down or no change | SWR-APP-034 |
+| C21 | Readiness | S16, and possibly S01 | Not enough data, with the answers still needed; and a probability with a short explanation | SWR-APP-031, SWR-APP-032, SWR-APP-033 |
+| C22 | List row | S06, S24 | Label, value and chevron; with a switch; with a count | SWR-APP-070 |
+| C23 | Choice group | S11, S20, S21, S24 | Radio buttons for one choice; a stepper for the read-aloud speed | SWR-APP-022, SWR-APP-067, SWR-APP-070 |
+| C24 | Text field | S02, S03, S17, S20, S25 | Email, a 6-digit code, and free text with a counter; with a hint and an error | SWR-APP-035, SWR-APP-053, SWR-APP-081 |
+| C25 | Notice | S01, S17, S20, S28 | Information, warning and error, with or without a close control | SWR-APP-042, SWR-APP-144 |
+| C26 | Dialog | S13, S17 | A confirmation, such as submitting the exam; an acknowledgement, such as the AI notice | SWR-APP-019, SWR-APP-039 |
+| C27 | Empty state | S06, S18 | No mistakes, no saved questions, no content | |
+| C28 | Loading | S05 and wherever data loads | A short wait, and a long wait with progress | SWR-APP-085 |
+| C29 | Coach answer | S17 | The learner's question, the answer arriving and complete, the AI label, and the cited provisions | SWR-APP-037, SWR-APP-038, SWR-APP-040 |
+| C30 | Road sign | S18, S19 | In the library with its name and meaning, and as an answer option among four | SWR-APP-043 to SWR-APP-046 |
+
+## 11. The web pages of the pilot
+
+The pilot's web pages let a learner try the purchase in test mode and read the legal texts. They have no account area, and students use the app (D-022).
+
+| ID | Page | Shows and does | Requirements |
+|---|---|---|---|
+| W01 | Checkout | The packages, the bundle of all packages of the country, and the access periods of 3, 6 and 12 months, with their prices from the API. It accepts a purchase only with the token that the app sends, and then sends the buyer to Mollie's hosted payment page with Swish and card. It has no fields for card details. | SWR-WEB-001, SWR-WEB-002, SWR-WEB-004, SWR-WEB-005 |
+| W02 | Payment result | Whether the payment succeeded, and that the access is ready in the app | SWR-WEB-006 |
+| W03 | Privacy notice and terms | The current texts, each with its version and date | SWR-WEB-014 |
+| W04 | Open-source notices | The open-source software that the pages send to the browser, with the name, version and full licence text of each package and font | SWR-WEB-020 |
+
+Every page:
+
+- says that payments are made in test mode and that no money is charged (SWR-WEB-003);
+- links to the open-source notices (SWR-WEB-020);
+- is available in Swedish, English, Arabic and Somali, with a right-to-left layout in Arabic (SWR-WEB-015);
+- loads no scripts, fonts, images or tracking pixels from third parties (SWR-WEB-016). Fonts are served from our own host.
+
+## 12. Requirements without a screen of their own
+
+These pilot requirements shape the design, but no screen shows them on its own:
+
+- **Core logic:** SWR-APP-002, SWR-APP-012, SWR-APP-013, SWR-APP-014, SWR-APP-023, SWR-APP-024, SWR-APP-026, SWR-APP-027, SWR-APP-028.
+- **Data and sync:** SWR-APP-077, SWR-APP-078, SWR-APP-084, SWR-APP-086, SWR-APP-087, SWR-APP-112, SWR-APP-113.
+- **Speed:** SWR-APP-126, SWR-APP-127, SWR-APP-128 and SWR-APP-129. Screens must not need data from the network to appear, and question screens must appear within 300 ms.
+- **Reports and updates:** SWR-APP-131, SWR-APP-132, SWR-APP-133, SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-143.
+- **Security:** SWR-APP-139, SWR-APP-140, SWR-WEB-017, SWR-WEB-018.
+- **The build:** SWR-APP-059, which fails the build when an interface text lacks a translation.
+
+## 13. What exists today
+
+- **The app runs** in the development build with `pnpm demo` (see the README). It holds the real car B questions as a preview, and a synthetic test package. The PO can show the designer the current screens on a phone.
+- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance. Its colours meet the AA contrast ratios: text 17.7:1, muted text 7.6:1, accent 6.7:1, right 6.8:1 and wrong 5.9:1. These are working values, and the designer replaces them.
+- **Icons** come from Lucide, through lucide-react-native. The designer may choose another set, if its licence is on the allow-list in [licence-allowlist.json](../../tools/deps/licence-allowlist.json).
+- **Fonts.** The app uses the system font today. A custom font must be under a licence on the allow-list, such as the SIL Open Font License, and must cover the Swedish and Somali letters and Arabic script. Examples are Noto Sans with Noto Sans Arabic, and IBM Plex Sans with IBM Plex Sans Arabic.
+- **Technology.** The app is built with Expo and React Native. Standard platform behaviour is cheap to build. Custom gestures, animations and effects cost more, and they must not slow down the question screens (SWR-APP-128).
+
+## 14. What the designer delivers
+
+The designer delivers in this order, so that the screens being built can follow the design:
+
+1. **Flows and wireframes for the pilot:** the flows of section 8, and simple wireframes of S01 to S28. The PO approves the navigation (section 15) at this step.
+2. **The visual design of the question screens:** S07, S08, S12 and S13, in light and dark, in Swedish and Arabic, and at 100 % and 200 % text size.
+3. **The component library:** C01 to C30 with every variant and state, in light and dark.
+4. **The design tokens** as named values in light and dark: colours, type sizes, spacing, corner radii and elevation. The names should match [tokens.ts](../../apps/learner/src/design/tokens.ts), or come with a mapping to it. Every colour pair is checked against the contrast ratios of section 5.4.
+5. **The other screens of the pilot,** and the web pages W01 to W04.
+6. **Room for the launch:** the places where the screens of section 9 will go.
+
+Practical notes:
+
+- **Tool.** A design tool that the PO chooses. The free tier of Figma or Penpot is enough for the pilot. Any cost needs the PO's approval first (D-039).
+- **Real texts.** Use the texts in [apps/learner/src/i18n/texts/](../../apps/learner/src/i18n/texts/), and real questions from [content/se-b/questions/](../../content/se-b/questions/).
+- **Images.** Export icons and illustrations as SVG. Images must not contain text.
+- **Review.** Claude checks the designs against the requirements, contrast and right-to-left layout, and the PO approves them.
+
+## 15. Decisions for the PO
+
+| Decision | Options | Needed before |
+|---|---|---|
+| Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
+| The categories of error reports | The proposal in S20, or another list | WP-024 (#85) |
+| The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
+| The brand | Whether the designer also makes a logo and a visual identity for the working name Kortklar (D-001) | The visual design |
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-11 | First draft for the PO's review (WP-046). |
