@@ -8,6 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { addressesIn, runAdmin, usage, type AdminIo } from './admin.ts';
 
+// Each test starts the API on a new PGlite database, which can take several
+// seconds on a busy machine.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
 const day = 24 * 60 * 60 * 1000;
