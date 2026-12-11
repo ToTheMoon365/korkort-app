@@ -109,7 +109,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-017 | A staff account: the email address, the two-factor secret and the role. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. | SWR-API-088, SWR-AI-014 |
+| PD-017 | A staff account: the email address, the two-factor secret and the role. The table `staff` marks an account (PD-001) as a staff account and holds the time when it became one. The two-factor secret follows with SWR-API-088. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. | SWR-API-088, SWR-AI-014 |
 | PD-018 | The staff access log: the staff account, the time, the action and the affected account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. | SWR-API-089 |
 | PD-019 | Application logs: the request, its status and timing, error codes, and the token counts and costs of coach calls. They include the account's random ID where a request needs it. They contain no IP address, identity number, payment data, sign-in code, session token or coach text. | Run the service and find faults. | Legitimate interest | Scaleway Cockpit, Paris (SVC-001) | 7 days, Cockpit's free default for logs. | SWR-API-091, SWR-AI-025 |
 | PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091 |
@@ -195,4 +195,4 @@ None yet.
 |---|---|---|
 | 0.1 | 2026-12-10 | First version (WP-017). It covers the pilot's personal data, the data planned for the launch, the external services and the gaps. |
 | 0.2 | 2026-12-10 | G-1 is closed: our own update server replaces EAS Update (ADR-010), and the pilot runs only on Android (D-110). |
-| 0.3 | 2026-12-11 | WP-010: PD-006 holds the time when the business owner ended an entitlement (SWR-API-103), and PD-005 the staff session that the admin scripts keep. |
+| 0.3 | 2026-12-11 | WP-010: PD-006 holds the time when the business owner ended an entitlement (SWR-API-103), PD-005 the staff session that the admin scripts keep, and PD-017 the table `staff`, which marks the staff accounts. |
