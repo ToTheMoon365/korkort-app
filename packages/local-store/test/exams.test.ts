@@ -17,6 +17,7 @@ import {
   startExam,
   storedExam,
   submitExam,
+  submittedExamIds,
   type Database,
   type StoredExam,
 } from '../src/index.ts';
@@ -301,6 +302,18 @@ describe('submission (SWR-APP-017)', () => {
     );
     expect(sessionAnswers(db, 'practice')).toEqual([practised]);
     expect(answerEvents(db, 'test')).toEqual([practised, ...examAnswers]);
+  });
+
+  it('lists the submitted exams of the package as the sessions of exam simulations (SWR-APP-031)', () => {
+    const db = newStore();
+    const first = begin(db);
+    submitExam(db, first.id, { now: start + minute, randomBytes });
+    const second = begin(db, assembled(db, 2));
+    expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id]));
+
+    submitExam(db, second.id, { now: start + 2 * minute, randomBytes });
+    expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id, second.id]));
+    expect(submittedExamIds(db, 'other')).toEqual(new Set());
   });
 
   it('counts a question that a new release removed during the exam as unanswered', () => {

@@ -132,6 +132,19 @@ export function ongoingExam(db: Database): StoredExam | undefined {
   return row === undefined ? undefined : examFrom(db, row);
 }
 
+/**
+ * The IDs of the package's submitted exams. Their answers are answer events
+ * with the exam's ID as their session, so these are the sessions that the
+ * readiness estimate counts as exam simulations (SWR-APP-031).
+ */
+export function submittedExamIds(db: Database, packageId: string): Set<string> {
+  const rows = db.getAllSync<{ id: string }>(
+    'SELECT id FROM exams WHERE package = ? AND submitted_at IS NOT NULL',
+    [packageId],
+  );
+  return new Set(rows.map((row) => row.id));
+}
+
 /** An exam on the device, in progress or submitted. */
 export function storedExam(db: Database, examId: string): StoredExam | undefined {
   const [row] = db.getAllSync<ExamRow>('SELECT * FROM exams WHERE id = ?', [examId]);

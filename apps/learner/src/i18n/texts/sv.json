@@ -4,7 +4,8 @@
     "settings": "Inställningar",
     "practise": "Öva",
     "noContent": "Det finns inga frågor på enheten ännu.",
-    "exam": "Gör ett prov"
+    "exam": "Gör ett prov",
+    "progress": "Framsteg"
   },
   "common": {
     "back": "Tillbaka"
@@ -99,5 +100,26 @@
     "review": "Gå igenom provet",
     "done": "Klar",
     "notAnswered": "Inte besvarad"
+  },
+  "progress": {
+    "title": "Framsteg",
+    "readiness": "Chans att klara provet",
+    "needed_one": "Svara på {{count}} fråga till, så ser du din chans att klara provet.",
+    "needed_other": "Svara på {{count}} frågor till, så ser du din chans att klara provet.",
+    "neededRule": "Uppskattningen kräver svar på minst {{total}} frågor, varav minst {{perArea}} i varje provområde.",
+    "probability": "{{percent}} %",
+    "estimateNote": "En uppskattning från dina svar och dina prov de senaste 30 dagarna. Den är ingen garanti.",
+    "expectedPerArea": "Väntat resultat per provområde",
+    "expectedShare": "{{percent}} % rätt väntas",
+    "perArea": "Dina svar per provområde",
+    "noAnswers": "Inga svar ännu",
+    "answered_one": "{{count}} fråga besvarad",
+    "answered_other": "{{count}} frågor besvarade",
+    "shareCorrect": "{{percent}} % rätt i det senaste svaret",
+    "changeUp_one": "Upp {{count}} procentenhet på 30 dagar",
+    "changeUp_other": "Upp {{count}} procentenheter på 30 dagar",
+    "changeDown_one": "Ned {{count}} procentenhet på 30 dagar",
+    "changeDown_other": "Ned {{count}} procentenheter på 30 dagar",
+    "changeNone": "Oförändrat på 30 dagar"
   }
 }
