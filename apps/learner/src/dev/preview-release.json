@@ -1,7 +1,7 @@
 {
   "format": 2,
-  "number": 2,
-  "builtAt": "2026-12-11T18:22:15.703Z",
+  "number": 3,
+  "builtAt": "2026-12-11T23:04:28.262Z",
   "package": {
     "kind": "package",
     "id": "se-b-preview",
@@ -109,6 +109,54 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -117,7 +165,7 @@
         "sv": "Du kör fram mot en korsning där det inte finns några vägmärken eller trafiksignaler. En bil närmar sig korsningen från höger. Vem ska släppa fram vem?",
         "en": "You are driving towards a junction where there are no road signs or traffic signals. A car is approaching the junction from the right. Who should let whom go first?",
         "ar": "أنت تقود باتجاه تقاطع لا توجد فيه أي لافتات مرورية أو إشارات مرور ضوئية. وهناك سيارة تقترب من التقاطع من جهة اليمين. مَن يجب أن يسمح لمَن بالمرور أولًا؟",
-        "so": "Waxaad gaariga u wadaa dhanka isgoys aan lahayn calaamado waddo ama nalal taraafiko. Gaari ayaa isgoyska u soo dhowaanaya, isagoo ka imanaya dhinaca midig. Midkiinnee ayay tahay inuu ka kale u oggolaado inuu hormaro?"
+        "so": "Waxaad gaariga u wadaysaa dhanka isgoys aan lahayn calaamado waddo ama nalal taraafiko. Gaari ayaa isgoyska u soo dhowaanaya, isagoo ka imanaya dhinaca midig. Midkiinnee ayay tahay inuu ka kale u oggolaado inuu hormaro?"
       },
       "options": [
         {
@@ -169,7 +217,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -200,6 +248,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 5 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 5 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 5 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -260,7 +380,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -308,6 +428,114 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:10:43Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 22 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 22 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 22 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -368,7 +596,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -416,6 +644,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:10:43Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -456,7 +756,7 @@
             "sv": "Rätt. Den som kör in på en väg från en bensinstation, en parkeringsplats, en fastighet eller liknande område har väjningsplikt mot varje fordon vars kurs skär den egna.",
             "en": "Correct. Anyone who drives onto a road from a filling station, a car park, a property or a similar area has a duty to give way to every vehicle whose path crosses their own.",
             "ar": "صحيح. مَن يدخل إلى طريق قادمًا من محطة وقود أو موقف سيارات أو عقار أو منطقة مماثلة، عليه واجب إفساح الطريق لكل مركبة يتقاطع خط سيرها مع خط سيره.",
-            "so": "Sax. Qofka waddo gelaya isagoo ka imanaya kaalin shidaal, meel gaadiidka la dhigo, guri ama aag kale oo la mid ah, wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo dariiqiisu gooyo dariiqa qofkaas."
+            "so": "Sax. Qofka waddo gelaya isagoo ka imanaya kaalin shidaal, meel gaadiidka la dhigo, dhul gaar ah ama aag kale oo la mid ah, wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo dariiqiisu gooyo dariiqa qofkaas."
           }
         },
         {
@@ -476,7 +776,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -507,6 +807,54 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -529,7 +877,7 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. 30 km/tim gäller där kommunen har bestämt det. Om inget annat anges är den högsta tillåtna hastigheten inom tättbebyggt område 50 km/tim.",
-            "en": "Wrong. 30 km/h applies where the municipality has decided so. Unless otherwise indicated, the speed limit in a built-up area is 50 km/h.",
+            "en": "Wrong. 30 km/h applies where the municipality has decided on it. Unless otherwise indicated, the speed limit in a built-up area is 50 km/h.",
             "ar": "خطأ. يسري حد السرعة 30 كم/ساعة حيث قررت البلدية ذلك. وما لم يُشَر إلى خلاف ذلك، فإن الحد الأقصى للسرعة المسموح بها داخل منطقة عمرانية هو 50 كم/ساعة.",
             "so": "Khalad. 30 km/saacaddii waxay khusaysaa meesha ay dowladda hoose sidaas go'aamisay. Haddii aan si kale loo sheegin, xawaaraha ugu badan ee la oggol yahay gudaha aag dhismo cufan leh waa 50 km/saacaddii."
           }
@@ -567,7 +915,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -598,6 +946,54 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 17 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -620,7 +1016,7 @@
           "correct": true,
           "explanation": {
             "sv": "Rätt. Utanför tättbebyggt område får fordon inte föras fortare än 70 km/tim. Det kallas bashastighet. Högre gränser gäller bara där det anges särskilt, till exempel på motorväg eller där Trafikverket har bestämt det.",
-            "en": "Correct. Outside a built-up area, vehicles must not be driven faster than 70 km/h. This is called the base speed limit. Higher limits apply only where this is specifically indicated, for example on a motorway or where Trafikverket has decided so.",
+            "en": "Correct. Outside a built-up area, vehicles must not be driven faster than 70 km/h. This is called the base speed limit. Higher limits apply only where this is specifically indicated, for example on a motorway or where Trafikverket has decided on it.",
             "ar": "صحيح. خارج منطقة عمرانية لا يجوز قيادة المركبات بسرعة تزيد على 70 كم/ساعة. ويُسمّى ذلك السرعة الأساسية. ولا تسري حدود سرعة أعلى إلا حيث يُشار إلى ذلك تحديدًا، مثلًا على الطريق السريع أو حيث صدر بذلك قرار من Trafikverket.",
             "so": "Sax. Meel ka baxsan aag dhismo cufan leh, lama oggola in gaadiidka lagu wado xawaare ka badan 70 km/saacaddii. Taas waxaa la yiraahdaa xawaaraha aasaasiga ah. Xadad ka sarreeya waxay khuseeyaan oo keliya meelaha si gaar ah loogu sheego, tusaale ahaan waddada xawaaraha sare (motorväg) ama meesha uu Trafikverket sidaas go'aamiyay."
           }
@@ -652,13 +1048,13 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. 90 km/tim gäller bara där det anges särskilt, till exempel där Trafikverket har bestämt det. Om inget annat anges är gränsen 70 km/tim.",
-            "en": "Wrong. 90 km/h applies only where this is specifically indicated, for example where Trafikverket has decided so. Unless otherwise indicated, the limit is 70 km/h.",
+            "en": "Wrong. 90 km/h applies only where this is specifically indicated, for example where Trafikverket has decided on it. Unless otherwise indicated, the limit is 70 km/h.",
             "ar": "خطأ. لا يسري حد السرعة 90 كم/ساعة إلا حيث يُشار إلى ذلك تحديدًا، مثلًا حيث صدر بذلك قرار من Trafikverket. وما لم يُشَر إلى خلاف ذلك، فإن حد السرعة هو 70 كم/ساعة.",
             "so": "Khalad. 90 km/saacaddii waxay khusaysaa oo keliya meesha si gaar ah loogu sheego, tusaale ahaan meesha uu Trafikverket sidaas go'aamiyay. Haddii aan si kale loo sheegin, xadku waa 70 km/saacaddii."
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -689,6 +1085,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 14 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -736,7 +1156,7 @@
           "id": "c",
           "text": {
             "sv": "Inte fortare än att du kan stanna på den del av vägen som du ser framför dig.",
-            "en": "No faster than allows you to stop within the part of the road that you can see ahead of you.",
+            "en": "No faster than a speed at which you can stop within the part of the road that you can see ahead of you.",
             "ar": "بسرعة لا تزيد على ما يُمكّنك من التوقف ضمن الجزء من الطريق الذي تراه أمامك.",
             "so": "Xawaare aan ka badnayn inta aad ku joogsan karto qaybta waddada ee aad hortaada ku aragto."
           },
@@ -744,12 +1164,12 @@
           "explanation": {
             "sv": "Rätt. Hastigheten får aldrig vara högre än att du behåller kontrollen och kan stanna på den del av vägen som du kan överblicka, och framför varje hinder som går att förutse.",
             "en": "Correct. Your speed must never be higher than one at which you keep control and can stop within the part of the road that you can see, and in front of any obstacle that can be foreseen.",
-            "ar": "صحيح. لا يجوز أبدًا أن تكون السرعة أعلى مما يسمح لك بأن تظل مسيطرًا وتتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك، وأمام كل عائق يمكن توقّعه.",
+            "ar": "صحيح. لا يجوز أبدًا أن تكون السرعة أعلى مما يسمح لك بأن تظل مسيطرًا على المركبة وتتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك، وأمام كل عائق يمكن توقّعه.",
             "so": "Sax. Xawaaruhu waa inuusan weligiis ka badnaan inta aad xakamaynta sii haysan karto oo aad ku joogsan karto qaybta waddada ee aad si cad u arki karto, iyo ka hor caqabad kasta oo la saadaalin karo."
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -780,13 +1200,61 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 15 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 15 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
       "knowledgePoint": "children-near-the-road",
       "text": {
         "sv": "Du ser barn som leker bredvid vägen framför dig. Vad gäller för din hastighet?",
-        "en": "You see children playing beside the road ahead of you. What applies to your speed?",
+        "en": "You see children playing beside the road ahead of you. What rule applies to your speed?",
         "ar": "ترى أطفالًا يلعبون بجانب الطريق أمامك. ما الذي ينطبق على سرعتك؟",
         "so": "Waxaad hortaada ku aragtaa carruur ku ciyaaraya waddada dhinaceeda. Maxaa khuseeya xawaarahaaga?"
       },
@@ -840,7 +1308,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -871,6 +1339,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 2 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -931,7 +1471,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -962,6 +1502,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 30 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 30 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 30 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1022,7 +1634,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1053,6 +1665,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 9 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1060,7 +1696,7 @@
       "text": {
         "sv": "Två körfält för trafik i samma riktning skiljs åt av en heldragen linje. Du vill byta körfält för att komma till en avfart längre fram. Får du det?",
         "en": "Two lanes for traffic in the same direction are separated by a solid line. You want to change lanes to reach an exit further ahead. Are you allowed to?",
-        "ar": "يفصل خط متصل بين مسارين لحركة المرور في الاتجاه نفسه. تريد أن تغيّر المسار لتصل إلى مخرج أبعد على الطريق. هل يجوز لك ذلك؟",
+        "ar": "يفصل خط متصل بين مسارين لحركة المرور في الاتجاه نفسه. تريد أن تغيّر المسار لتصل إلى مخرج يقع أمامك على الطريق. هل يجوز لك ذلك؟",
         "so": "Laba haad oo loogu talagalay taraafiko isku jiho u socota waxaa kala qaybiya xarriiq aan go'nayn. Waxaad rabtaa inaad haadka beddesho si aad u gaarto meel waddada laga baxo oo hore ku taal. Ma laguu oggol yahay inaad sidaas samayso?"
       },
       "options": [
@@ -1091,7 +1727,7 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. Att blinka gör inte körfältsbytet tillåtet. Där en heldragen linje skiljer körfälten åt får du inte byta körfält.",
-            "en": "Wrong. Indicating does not make the lane change permitted. Where a solid line separates the lanes, you must not change lanes.",
+            "en": "Wrong. Indicating does not make it permitted to change lanes. Where a solid line separates the lanes, you must not change lanes.",
             "ar": "خطأ. تشغيل إشارة الاتجاه لا يجعل تغيير المسار مسموحًا. حيث يفصل خط متصل بين المسارات، لا يجوز لك تغيير المسار.",
             "so": "Khalad. Shidista nalka leexashada kama dhigto haad-beddelka mid la oggol yahay. Meesha ay xarriiq aan go'nayn kala qaybiso haadadka, laguuma oggola inaad haadka beddesho."
           }
@@ -1113,7 +1749,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1144,6 +1780,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1204,7 +1912,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1235,6 +1943,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 26 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1257,8 +1989,8 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. Vid högersväng ska bilen föras så nära körbanans högra kant som lämpligen kan ske. Vid vänstersväng ska den vara så nära körbanans mitt som möjligt.",
-            "en": "Wrong. When turning right, the car must be driven as close to the right-hand edge of the carriageway as is appropriate. When turning left, it must be as close to the centre of the carriageway as possible.",
-            "ar": "خطأ. عند الانعطاف يمينًا يجب أن تُقاد السيارة على أقرب مسافة مناسبة من الحافة اليمنى لنهر الطريق. وعند الانعطاف يسارًا يجب أن تكون السيارة أقرب ما يمكن إلى منتصف نهر الطريق.",
+            "en": "Wrong. When turning right, the car must be driven as close to the right-hand edge of the carriageway as can suitably be done. When turning left, it must be as close to the centre of the carriageway as possible.",
+            "ar": "خطأ. عند الانعطاف يمينًا يجب أن تُقاد السيارة قريبًا من الحافة اليمنى لنهر الطريق بقدر ما يكون ذلك مناسبًا. وعند الانعطاف يسارًا يجب أن تكون السيارة أقرب ما يمكن إلى منتصف نهر الطريق.",
             "so": "Khalad. Marka aad midig u leexanayso, gaarigu waa inuu u dhowaado cidhifka midig ee jidka gaadiidka intii ay habboon tahay. Marka aad bidix u leexanayso, waa inuu u dhowaado bartamaha jidka gaadiidka intii suurtagal ah."
           }
         },
@@ -1295,7 +2027,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1326,6 +2058,54 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1348,7 +2128,7 @@
           "correct": true,
           "explanation": {
             "sv": "Rätt. Den som ska svänga i en vägkorsning ska förvissa sig om att det kan ske utan hinder för mötande trafik och för trafikanterna på den körbana som föraren kör in på.",
-            "en": "Correct. Anyone who is going to turn at a junction must make sure that this can be done without obstructing oncoming traffic or the road users on the carriageway that the driver is entering.",
+            "en": "Correct. Anyone who is going to turn at a junction must make sure that this can be done without hindering oncoming traffic or the road users on the carriageway that the driver is entering.",
             "ar": "صحيح. يجب على مَن سينعطف عند تقاطع أن يتأكد من أن ذلك يمكن أن يتم دون إعاقة حركة المرور القادمة من الاتجاه المعاكس ولا مستخدمي الطريق على نهر الطريق الذي يدخل إليه السائق.",
             "so": "Sax. Qofka isgoys ka leexan doona waa inuu hubiyo inuu leexan karo isagoon caqabad u noqon taraafikada ka soo horjeedda iyo isticmaalayaasha waddada ee ku jira jidka gaadiidka uu gelayo."
           }
@@ -1364,7 +2144,7 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. Någon sådan tidsgräns finns inte. Det du måste förvissa dig om är att svängen kan ske utan hinder för den mötande trafiken.",
-            "en": "Wrong. There is no such time limit. What you must make sure of is that the turn can be made without obstructing the oncoming traffic.",
+            "en": "Wrong. There is no such time limit. What you must make sure of is that the turn can be made without hindering the oncoming traffic.",
             "ar": "خطأ. لا يوجد حد زمني كهذا. ما يجب أن تتأكد منه هو أن الانعطاف يمكن أن يتم دون إعاقة حركة المرور القادمة من الاتجاه المعاكس.",
             "so": "Khalad. Xad waqti oo noocaas ah ma jiro. Waxa ay tahay inaad hubiso waa inaad leexan karto adigoon caqabad u noqon taraafikada ka soo horjeedda."
           }
@@ -1380,13 +2160,13 @@
           "correct": false,
           "explanation": {
             "sv": "Fel. Du ska inte räkna med att mötande saktar in för dig. Du ska förvissa dig om att svängen kan ske utan hinder för dem.",
-            "en": "Wrong. You must not count on oncoming drivers slowing down for you. You must make sure that the turn can be made without obstructing them.",
+            "en": "Wrong. You must not count on oncoming drivers slowing down for you. You must make sure that the turn can be made without hindering them.",
             "ar": "خطأ. لا ينبغي لك أن تعوّل على أن القادمين من الاتجاه المعاكس سيُبطئون من أجلك. يجب أن تتأكد من أن الانعطاف يمكن أن يتم دون إعاقتهم.",
             "so": "Khalad. Waa inaadan ku tiirsanaan in kuwa ka soo horjeeda ay xawaaraha kuu yareeyaan. Waa inaad hubiso inaad leexan karto adigoon caqabad u noqon iyaga."
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1434,6 +2214,114 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 31 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 31 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 31 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1494,7 +2382,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1525,6 +2413,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 40 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 40 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 40 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1585,7 +2545,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1633,6 +2593,114 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 38 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 38 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 38 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 32 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1693,7 +2761,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1724,6 +2792,54 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:04:44Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 53 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 53 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1764,7 +2880,7 @@
             "sv": "Rätt. Ett fordon får inte stannas eller parkeras på eller inom tio meter före ett övergångsställe, en cykelpassage eller en cykelöverfart.",
             "en": "Correct. A vehicle must not be stopped or parked on or within 10 metres before a pedestrian crossing, a cycle passage (cykelpassage) or a cycle crossing (cykelöverfart).",
             "ar": "صحيح. لا يجوز إيقاف مركبة أو ركنها على ممر مشاة أو ممر دراجات (cykelpassage) أو معبر دراجات (cykelöverfart)، أو ضمن 10 أمتار قبل أيٍّ منها.",
-            "so": "Sax. Lama oggola in gaari ku joogsado ama la dhigo dusha marinka lugeeyayaasha, jidka baaskiillada lagu gudbo (cykelpassage) ama marinka baaskiillada (cykelöverfart), ama 10 mitirka ka horreeya."
+            "so": "Sax. Lama oggola in gaari ku joogsado ama la dhigo dusha marinka lugeeyayaasha, jidka baaskiillada lagu gudbo (cykelpassage) ama marinka baaskiillada (cykelöverfart), ama 10 mitirka ka horreeya mid kasta oo iyaga ka mid ah."
           }
         },
         {
@@ -1784,7 +2900,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1815,6 +2931,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 52 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1869,13 +3009,13 @@
           "correct": true,
           "explanation": {
             "sv": "Rätt. Om inget annat anges får fordon på en väg stannas eller parkeras bara på högra sidan i färdriktningen. Vänstra sidan är tillåten på en enkelriktad väg eller där det finns spår på högra sidan.",
-            "en": "Correct. Unless otherwise indicated, vehicles on a road may be stopped or parked only on the right-hand side in the direction of travel. The left-hand side is allowed on a one-way road or where there are tracks on the right-hand side.",
-            "ar": "صحيح. ما لم يُشَر إلى خلاف ذلك، لا يجوز إيقاف المركبات أو ركنها على الطريق إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. ويُسمح بالجانب الأيسر على طريق ذي اتجاه واحد، أو حيث توجد سكك على الجانب الأيمن.",
+            "en": "Correct. Unless otherwise indicated, vehicles on a road may be stopped or parked only on the right-hand side in the direction of travel. Stopping or parking on the left-hand side is allowed on a one-way road or where there are tracks on the right-hand side.",
+            "ar": "صحيح. ما لم يُشَر إلى خلاف ذلك، لا يجوز إيقاف المركبات أو ركنها على الطريق إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. ويُسمح بالتوقف أو الركن على الجانب الأيسر على طريق ذي اتجاه واحد، أو حيث توجد سكك على الجانب الأيمن.",
             "so": "Sax. Haddii aan si kale loo sheegin, gaariga waxaa loo oggol yahay inuu waddada ku joogsado ama lagu dhigo dhinaca midig oo keliya, marka loo eego jihada socodka. Dhinaca bidix waa la oggol yahay marka waddadu tahay mid hal jiho loo maro, ama marka uu dhinaca midig ku yaal jid tareen ama taraam."
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     },
     {
       "kind": "question",
@@ -1906,6 +3046,78 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-10T19:09:11Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 45 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:29:55Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 45 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:32:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 45 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "translation-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-11T18:34:37Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1966,7 +3178,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T18:22:15.703Z"
+      "publishedAt": "2026-12-11T23:04:28.262Z"
     }
   ],
   "roadSigns": [],
@@ -2196,121 +3408,121 @@
   "published": {
     "question/se-b-q-0001": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "0697fdbc4903fc"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "0ac66ea68e2a9d"
       }
     },
     "question/se-b-q-0002": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "086bb8c8e44eca"
       }
     },
     "question/se-b-q-0003": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "09c470fd773b3f"
       }
     },
     "question/se-b-q-0004": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "1a0cff57aaa520"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "1f65b790e856a5"
       }
     },
     "question/se-b-q-0005": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "0733d15f7f0b36"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "1b80290cb4312a"
       }
     },
     "question/se-b-q-0006": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "16cb4ea07a52d4"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "145f2454d10f5c"
       }
     },
     "question/se-b-q-0007": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "02586673d6df8d"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "0e917f90c42fab"
       }
     },
     "question/se-b-q-0008": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "14e5aa133441fc"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "08c6b05a72a0ea"
       }
     },
     "question/se-b-q-0009": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "1a87d2d07fdd81"
       }
     },
     "question/se-b-q-0010": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "10e16f13f605f6"
       }
     },
     "question/se-b-q-0011": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "19a24a4c81b7e2"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "1f5a0c7902024f"
       }
     },
     "question/se-b-q-0012": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "053981651f37fe"
       }
     },
     "question/se-b-q-0013": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "14b81125557b78"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "0e24def2444862"
       }
     },
     "question/se-b-q-0014": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "0937136a525ef8"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "05a2aa4325da73"
       }
     },
     "question/se-b-q-0015": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "1914a2b8b6024d"
       }
     },
     "question/se-b-q-0016": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "1274f73103a6ce"
       }
     },
     "question/se-b-q-0017": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "1c2fc1886acc4e"
       }
     },
     "question/se-b-q-0018": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "076d3e27c60810"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "0f2b11904d23f8"
       }
     },
     "question/se-b-q-0019": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
-        "fingerprint": "1cea79c4150c82"
+        "at": "2026-12-11T23:04:28.262Z",
+        "fingerprint": "1cb768a1db469d"
       }
     },
     "question/se-b-q-0020": {
       "1": {
-        "at": "2026-12-11T18:22:15.703Z",
+        "at": "2026-12-11T23:04:28.262Z",
         "fingerprint": "1ea74445726ef8"
       }
     }

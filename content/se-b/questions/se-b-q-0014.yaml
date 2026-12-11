@@ -20,7 +20,7 @@ options:
       so: 'Inaad leexan karto adigoon caqabad u noqon taraafikada ka soo horjeedda.'
     explanation:
       sv: 'Rätt. Den som ska svänga i en vägkorsning ska förvissa sig om att det kan ske utan hinder för mötande trafik och för trafikanterna på den körbana som föraren kör in på.'
-      en: 'Correct. Anyone who is going to turn at a junction must make sure that this can be done without obstructing oncoming traffic or the road users on the carriageway that the driver is entering.'
+      en: 'Correct. Anyone who is going to turn at a junction must make sure that this can be done without hindering oncoming traffic or the road users on the carriageway that the driver is entering.'
       ar: 'صحيح. يجب على مَن سينعطف عند تقاطع أن يتأكد من أن ذلك يمكن أن يتم دون إعاقة حركة المرور القادمة من الاتجاه المعاكس ولا مستخدمي الطريق على نهر الطريق الذي يدخل إليه السائق.'
       so: 'Sax. Qofka isgoys ka leexan doona waa inuu hubiyo inuu leexan karo isagoon caqabad u noqon taraafikada ka soo horjeedda iyo isticmaalayaasha waddada ee ku jira jidka gaadiidka uu gelayo.'
   - id: b
@@ -31,7 +31,7 @@ options:
       so: 'In nalka leexashada uu shidnaa ugu yaraan saddex ilbiriqsi.'
     explanation:
       sv: 'Fel. Någon sådan tidsgräns finns inte. Det du måste förvissa dig om är att svängen kan ske utan hinder för den mötande trafiken.'
-      en: 'Wrong. There is no such time limit. What you must make sure of is that the turn can be made without obstructing the oncoming traffic.'
+      en: 'Wrong. There is no such time limit. What you must make sure of is that the turn can be made without hindering the oncoming traffic.'
       ar: 'خطأ. لا يوجد حد زمني كهذا. ما يجب أن تتأكد منه هو أن الانعطاف يمكن أن يتم دون إعاقة حركة المرور القادمة من الاتجاه المعاكس.'
       so: 'Khalad. Xad waqti oo noocaas ah ma jiro. Waxa ay tahay inaad hubiso waa inaad leexan karto adigoon caqabad u noqon taraafikada ka soo horjeedda.'
   - id: c
@@ -42,7 +42,7 @@ options:
       so: 'In darawallada ka soo horjeeda ay ku arkeen oo ay xawaaraha yareynayaan.'
     explanation:
       sv: 'Fel. Du ska inte räkna med att mötande saktar in för dig. Du ska förvissa dig om att svängen kan ske utan hinder för dem.'
-      en: 'Wrong. You must not count on oncoming drivers slowing down for you. You must make sure that the turn can be made without obstructing them.'
+      en: 'Wrong. You must not count on oncoming drivers slowing down for you. You must make sure that the turn can be made without hindering them.'
       ar: 'خطأ. لا ينبغي لك أن تعوّل على أن القادمين من الاتجاه المعاكس سيُبطئون من أجلك. يجب أن تتأكد من أن الانعطاف يمكن أن يتم دون إعاقتهم.'
       so: 'Khalad. Waa inaadan ku tiirsanaan in kuwa ka soo horjeeda ay xawaaraha kuu yareeyaan. Waa inaad hubiso inaad leexan karto adigoon caqabad u noqon iyaga.'
 sources:
@@ -59,3 +59,27 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:04:44Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 24 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 24 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

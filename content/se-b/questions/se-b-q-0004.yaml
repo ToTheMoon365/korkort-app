@@ -33,7 +33,7 @@ options:
       sv: 'Rätt. Den som kör in på en väg från en bensinstation, en parkeringsplats, en fastighet eller liknande område har väjningsplikt mot varje fordon vars kurs skär den egna.'
       en: 'Correct. Anyone who drives onto a road from a filling station, a car park, a property or a similar area has a duty to give way to every vehicle whose path crosses their own.'
       ar: 'صحيح. مَن يدخل إلى طريق قادمًا من محطة وقود أو موقف سيارات أو عقار أو منطقة مماثلة، عليه واجب إفساح الطريق لكل مركبة يتقاطع خط سيرها مع خط سيره.'
-      so: 'Sax. Qofka waddo gelaya isagoo ka imanaya kaalin shidaal, meel gaadiidka la dhigo, guri ama aag kale oo la mid ah, wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo dariiqiisu gooyo dariiqa qofkaas.'
+      so: 'Sax. Qofka waddo gelaya isagoo ka imanaya kaalin shidaal, meel gaadiidka la dhigo, dhul gaar ah ama aag kale oo la mid ah, wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo dariiqiisu gooyo dariiqa qofkaas.'
   - id: c
     text:
       sv: 'Fordonen på vägen ska väja för dig om du kommer från deras högra sida.'
@@ -68,3 +68,39 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:10:43Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 21 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 21 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z

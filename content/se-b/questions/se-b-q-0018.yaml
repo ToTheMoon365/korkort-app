@@ -33,7 +33,7 @@ options:
       sv: 'Rätt. Ett fordon får inte stannas eller parkeras på eller inom tio meter före ett övergångsställe, en cykelpassage eller en cykelöverfart.'
       en: 'Correct. A vehicle must not be stopped or parked on or within 10 metres before a pedestrian crossing, a cycle passage (cykelpassage) or a cycle crossing (cykelöverfart).'
       ar: 'صحيح. لا يجوز إيقاف مركبة أو ركنها على ممر مشاة أو ممر دراجات (cykelpassage) أو معبر دراجات (cykelöverfart)، أو ضمن 10 أمتار قبل أيٍّ منها.'
-      so: 'Sax. Lama oggola in gaari ku joogsado ama la dhigo dusha marinka lugeeyayaasha, jidka baaskiillada lagu gudbo (cykelpassage) ama marinka baaskiillada (cykelöverfart), ama 10 mitirka ka horreeya.'
+      so: 'Sax. Lama oggola in gaari ku joogsado ama la dhigo dusha marinka lugeeyayaasha, jidka baaskiillada lagu gudbo (cykelpassage) ama marinka baaskiillada (cykelöverfart), ama 10 mitirka ka horreeya mid kasta oo iyaga ka mid ah.'
   - id: c
     text:
       sv: 'Tjugo meter'
@@ -59,3 +59,27 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:04:44Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 53 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 53 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z

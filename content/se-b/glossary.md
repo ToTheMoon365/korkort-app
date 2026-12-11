@@ -73,5 +73,6 @@ The English is British English. The Arabic is Modern Standard Arabic. The Somali
 | spårvagn | tram | الترام | taraam (spårvagn) |
 | blinka (med körriktningsvisaren) | indicate | يشغّل إشارة الاتجاه | nalka leexashada shid |
 | tuta | sound the horn | يستخدم البوق | hoon garaac |
+| fastighet | property | عقار | dhul gaar ah |
 | om inget annat anges | unless otherwise indicated | ما لم يُشَر إلى خلاف ذلك | haddii aan si kale loo sheegin |
 | Rätt. / Fel. | Correct. / Wrong. | صحيح. / خطأ. | Sax. / Khalad. |

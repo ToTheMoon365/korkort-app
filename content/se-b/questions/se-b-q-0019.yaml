@@ -42,8 +42,8 @@ options:
       so: 'Dhinaca midig oo keliya, marka loo eego jihada socodka.'
     explanation:
       sv: 'Rätt. Om inget annat anges får fordon på en väg stannas eller parkeras bara på högra sidan i färdriktningen. Vänstra sidan är tillåten på en enkelriktad väg eller där det finns spår på högra sidan.'
-      en: 'Correct. Unless otherwise indicated, vehicles on a road may be stopped or parked only on the right-hand side in the direction of travel. The left-hand side is allowed on a one-way road or where there are tracks on the right-hand side.'
-      ar: 'صحيح. ما لم يُشَر إلى خلاف ذلك، لا يجوز إيقاف المركبات أو ركنها على الطريق إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. ويُسمح بالجانب الأيسر على طريق ذي اتجاه واحد، أو حيث توجد سكك على الجانب الأيمن.'
+      en: 'Correct. Unless otherwise indicated, vehicles on a road may be stopped or parked only on the right-hand side in the direction of travel. Stopping or parking on the left-hand side is allowed on a one-way road or where there are tracks on the right-hand side.'
+      ar: 'صحيح. ما لم يُشَر إلى خلاف ذلك، لا يجوز إيقاف المركبات أو ركنها على الطريق إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. ويُسمح بالتوقف أو الركن على الجانب الأيسر على طريق ذي اتجاه واحد، أو حيث توجد سكك على الجانب الأيمن.'
       so: 'Sax. Haddii aan si kale loo sheegin, gaariga waxaa loo oggol yahay inuu waddada ku joogsado ama lagu dhigo dhinaca midig oo keliya, marka loo eego jihada socodka. Dhinaca bidix waa la oggol yahay marka waddadu tahay mid hal jiho loo maro, ama marka uu dhinaca midig ku yaal jid tareen ama taraam.'
 sources:
   - name: Trafikförordningen
@@ -59,3 +59,15 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
