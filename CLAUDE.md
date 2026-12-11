@@ -31,6 +31,7 @@ Claude's local memory may be missing or out of date, for example on a new machin
 | Decisions, ADRs, the tools landscape, the risk register and the data inventory | [docs/decisions/](docs/decisions/) |
 | Requirements: StRS, SyRS and SRS | [docs/02-stakeholder/](docs/02-stakeholder/), [docs/03-system/](docs/03-system/), [docs/04-software/](docs/04-software/) |
 | Test plan and test cases | [docs/05-test/](docs/05-test/) |
+| UX specification: screens, flows and components for a designer | [docs/06-ux/ux-specification.md](docs/06-ux/ux-specification.md) |
 | Epics (EP-nnn) and work packages (WP-nnn) | GitHub issues with the labels `epic` and `work package` |
 | Board with the columns Backlog, Ready, In progress, Review and Done | https://github.com/users/ToTheMoon365/projects/1 |
 
