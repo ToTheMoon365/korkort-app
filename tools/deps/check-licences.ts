@@ -1,167 +1,34 @@
 // CI check: fails when a package that ships in the learner app has a licence
-// outside the allow-list in section 12 of the process handbook, or when test
-// content or the preview of the drafts reaches the app's production bundles
-// (test plan, section 5).
+// outside the allow-list in section 12 of the process handbook, when the
+// app's open-source notices do not match the packages that ship
+// (SWR-APP-142), or when test content or the preview of the drafts reaches
+// the app's production bundles (test plan, section 5).
 //
 // Usage: node tools/deps/check-licences.ts
 //
-// Two kinds of packages reach the user's device: packages with code in the
-// JavaScript bundles, and packages whose native code autolinking links into
-// the app. The check bundles the app for Android and iOS with source maps to
-// find the first kind, and asks Expo autolinking for the second. Build tools
+// shipped.ts finds the packages that reach the user's device. Build tools
 // such as Metro and Babel stay on the build machine, and section 12 lets them
 // use any open-source licence.
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
 
 import { loadTestPackage } from '@kortklar/test-package';
 
 import { readDevelopmentRelease } from '../content/development.ts';
 import { previewReleaseFile } from '../content/preview.ts';
 
-import { isRecord, isText } from './guards.ts';
 import {
   findLicenceViolations,
   findUnusedExceptions,
-  licenceOf,
-  packageRoot,
   parseLicencePolicy,
   type Delivery,
-  type ShippedPackage,
 } from './licences.ts';
-import { runNode } from './run.ts';
-import {
-  findPreviewContent,
-  findTestContent,
-  testContentIds,
-  type Bundle,
-} from './test-content.ts';
+import { formatNotices, noticesFile, noticesOf } from './notices.ts';
+import { appPackage, findShippedApp } from './shipped.ts';
+import { findPreviewContent, findTestContent, testContentIds } from './test-content.ts';
 
-const appPackage = '@kortklar/learner';
-const repoRoot = path.resolve(import.meta.dirname, '../..');
-const appRoot = path.join(repoRoot, 'apps', 'learner');
-const expoBin = path.join(appRoot, 'node_modules', 'expo', 'bin');
 const policyFile = new URL('licence-allowlist.json', import.meta.url);
 
-/** Package folders, with the ways their code reaches the device. */
-const folders = new Map<string, Set<Delivery>>();
-const addFolder = (folder: string, delivery: Delivery): void => {
-  const deliveries = folders.get(folder) ?? new Set<Delivery>();
-  deliveries.add(delivery);
-  folders.set(folder, deliveries);
-};
-
-/** The app's production bundles for Android and iOS, with their source maps. */
-const exportBundles = (): Bundle[] => {
-  const outputDir = mkdtempSync(path.join(tmpdir(), 'kortklar-licences-'));
-  try {
-    const exportArgs = ['export', '--platform', 'android', '--platform', 'ios', '--source-maps'];
-    try {
-      runNode([path.join(expoBin, 'cli'), ...exportArgs, '--output-dir', outputDir], appRoot);
-    } catch (error) {
-      const output = (error as { stdout?: unknown }).stdout;
-      throw new Error(`${appPackage} did not bundle:\n${String(output)}`, { cause: error });
-    }
-    return ['android', 'ios'].flatMap((platform) => {
-      const bundleDir = path.join(outputDir, '_expo', 'static', 'js', platform);
-      return readdirSync(bundleDir)
-        .filter((name) => !name.endsWith('.map'))
-        .map((file) => {
-          const mapFile = `${file}.map`;
-          const map: unknown = JSON.parse(readFileSync(path.join(bundleDir, mapFile), 'utf8'));
-          if (!isRecord(map) || !Array.isArray(map.sources)) {
-            throw new Error(`the source map ${mapFile} has no "sources" list`);
-          }
-          return {
-            name: `${platform}/${file}`,
-            code: readFileSync(path.join(bundleDir, file)),
-            sources: (map.sources as unknown[]).filter(isText),
-          };
-        });
-    });
-  } finally {
-    rmSync(outputDir, { recursive: true, force: true });
-  }
-};
-const bundles = exportBundles();
-
-// Packages with code in the JavaScript bundles. Metro writes the source paths
-// relative to its server root, which is the repository root.
-for (const source of bundles.flatMap(({ sources }) => sources)) {
-  const root = packageRoot(source);
-  if (root !== undefined) {
-    // A path with a drive letter is already absolute.
-    addFolder(/^[A-Za-z]:\//.test(root) ? root : path.join(repoRoot, root), 'JavaScript bundle');
-  }
-}
-
-// Packages whose native code autolinking links into the app: Expo modules,
-// and React Native libraries together with React Native itself.
-const autolinking = (args: readonly string[]): Record<string, unknown> => {
-  const output: unknown = JSON.parse(
-    runNode([path.join(expoBin, 'autolinking'), ...args, '--json'], appRoot),
-  );
-  if (!isRecord(output)) {
-    throw new Error(`expo-modules-autolinking ${args.join(' ')} did not print a JSON object`);
-  }
-  return output;
-};
-for (const platform of ['android', 'apple']) {
-  for (const module of Object.values(autolinking(['search', '--platform', platform]))) {
-    if (!isRecord(module) || !isText(module.path)) {
-      throw new Error(`an Expo module for ${platform} has no "path"`);
-    }
-    addFolder(module.path, 'native code');
-  }
-}
-for (const platform of ['android', 'ios']) {
-  const config = autolinking(['react-native-config', '--platform', platform]);
-  if (!isText(config.reactNativePath) || !isRecord(config.dependencies)) {
-    throw new Error(
-      `the React Native config for ${platform} has no "reactNativePath" or "dependencies"`,
-    );
-  }
-  addFolder(config.reactNativePath, 'native code');
-  for (const dependency of Object.values(config.dependencies)) {
-    if (!isRecord(dependency) || !isText(dependency.root) || !isRecord(dependency.platforms)) {
-      throw new Error(`a React Native library for ${platform} has no "root" or "platforms"`);
-    }
-    if (dependency.platforms[platform] != null) {
-      addFolder(dependency.root, 'native code');
-    }
-  }
-}
-
-// One entry per package version, with its licence from its package.json.
-const byVersion = new Map<string, ShippedPackage>();
-for (const [folder, deliveries] of folders) {
-  const manifest: unknown = JSON.parse(readFileSync(path.join(folder, 'package.json'), 'utf8'));
-  if (!isRecord(manifest) || !isText(manifest.name) || !isText(manifest.version)) {
-    throw new Error(`${path.join(folder, 'package.json')} has no "name" or "version"`);
-  }
-  const key = `${manifest.name}@${manifest.version}`;
-  const known = byVersion.get(key)?.delivery ?? [];
-  byVersion.set(key, {
-    name: manifest.name,
-    version: manifest.version,
-    licence: licenceOf(manifest),
-    delivery: [...new Set([...known, ...deliveries])].sort(),
-  });
-}
-const shipped = [...byVersion.values()].sort((a, b) =>
-  a.name === b.name ? a.version.localeCompare(b.version) : a.name.localeCompare(b.name),
-);
-
-// A format change in Expo's tools must not turn the check green by finding
-// nothing, and React Native ships both ways in every app.
-const reactNative = shipped.find((item) => item.name === 'react-native');
-if (reactNative?.delivery.length !== 2) {
-  throw new Error(
-    'react-native was not found both in the bundles and among the native modules; ' +
-      'the output of Expo export or autolinking may have changed',
-  );
-}
+const { packages: shipped, bundles } = findShippedApp();
 
 const policy = parseLicencePolicy(JSON.parse(readFileSync(policyFile, 'utf8')));
 const violations = findLicenceViolations(shipped, policy);
@@ -191,6 +58,32 @@ if (violations.length === 0) {
       'tools/deps/licence-allowlist.json.',
   );
   process.exitCode = 1;
+}
+
+// The notices in the app's settings must name every shipped package with its
+// licence text, and nothing else (SWR-APP-142).
+const builtNotices = noticesOf(shipped);
+for (const name of builtNotices.unused) {
+  console.warn(
+    `The licence text source of ${name} is no longer needed; remove it from tools/deps/licence-texts.json.`,
+  );
+}
+if (builtNotices.problems.length > 0) {
+  console.error('The open-source notices lack the licence text of these packages (SWR-APP-142):');
+  for (const problem of builtNotices.problems) console.error(`  ${problem}`);
+  process.exitCode = 1;
+} else if (
+  !existsSync(noticesFile) ||
+  readFileSync(noticesFile, 'utf8') !== formatNotices(builtNotices.notices)
+) {
+  console.error(
+    'The open-source notices in the app do not match the packages that ship. Run `pnpm notices`.',
+  );
+  process.exitCode = 1;
+} else {
+  console.log(
+    `The open-source notices name all ${String(builtNotices.notices.length)} packages with their licence texts.`,
+  );
 }
 
 // The bundles are production bundles, so the test package and the two

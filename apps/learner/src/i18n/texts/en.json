@@ -15,7 +15,9 @@
     "language": "Language",
     "languageHint": "The app shows its texts in the language you choose.",
     "package": "Package",
-    "packageHint": "Choose the package that the app uses. Only the development build offers this choice."
+    "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
+    "about": "About the app",
+    "openSource": "Open-source software"
   },
   "practice": {
     "title": "Practice",
@@ -121,5 +123,11 @@
     "changeDown_one": "Down {{count}} percentage point in 30 days",
     "changeDown_other": "Down {{count}} percentage points in 30 days",
     "changeNone": "No change in 30 days"
+  },
+  "openSource": {
+    "title": "Open-source software",
+    "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
+    "originalLanguage": "The licence texts are shown in their original language.",
+    "versionAndLicence": "Version {{version}} · Licence: {{licence}}"
   }
 }

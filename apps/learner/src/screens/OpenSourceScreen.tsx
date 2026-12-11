@@ -1,0 +1,141 @@
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import ChevronUp from 'lucide-react-native/icons/chevron-up';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { BackButton } from '../design/BackButton';
+import { ContentText } from '../design/ContentText';
+import { Icon } from '../design/Icon';
+import { Screen } from '../design/Screen';
+import { colours, fontSizes, minTouchSize, spacing } from '../design/tokens';
+// Written by `pnpm notices` from the packages that the production bundle
+// contains, and kept up to date by `pnpm check:licences` (SWR-APP-142).
+import notices from '../legal/open-source.json';
+
+type Notice = (typeof notices)[number];
+
+/**
+ * The open-source software that the app contains, with the name, version and
+ * licence of each package. A package opens to show its full licence text,
+ * which keeps its original language (SWR-APP-142).
+ */
+export function OpenSourceScreen() {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+
+  function toggle(name: string) {
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(name)) next.add(name);
+      return next;
+    });
+  }
+
+  return (
+    <Screen>
+      <BackButton label={t('common.back')} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" accessibilityRole="header" style={styles.title}>
+          {t('openSource.title')}
+        </AppText>
+        <AppText>{t('openSource.intro')}</AppText>
+        <AppText variant="muted" style={styles.note}>
+          {t('openSource.originalLanguage')}
+        </AppText>
+        {notices.map((notice) => (
+          <NoticeRow
+            key={notice.name}
+            notice={notice}
+            expanded={open.has(notice.name)}
+            onToggle={() => {
+              toggle(notice.name);
+            }}
+          />
+        ))}
+      </ScrollView>
+    </Screen>
+  );
+}
+
+interface NoticeRowProps {
+  notice: Notice;
+  expanded: boolean;
+  onToggle: () => void;
+}
+
+/**
+ * One package. The names, versions and licence texts are in English, so they
+ * are written from left to right also in Arabic, starting at the start edge of
+ * the interface (SWR-APP-061).
+ */
+function NoticeRow({ notice, expanded, onToggle }: NoticeRowProps) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.notice}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
+        onPress={onToggle}
+        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      >
+        <View style={styles.names}>
+          <ContentText language="en" style={styles.start}>
+            {notice.name}
+          </ContentText>
+          <AppText variant="muted" style={styles.start}>
+            {t('openSource.versionAndLicence', {
+              version: notice.version,
+              licence: notice.licence,
+            })}
+          </AppText>
+        </View>
+        <Icon icon={expanded ? ChevronUp : ChevronDown} />
+      </Pressable>
+      {expanded && (
+        <ContentText language="en" selectable style={styles.licenceText}>
+          {notice.text}
+        </ContentText>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    paddingBottom: spacing.xl,
+  },
+  title: {
+    marginTop: spacing.m,
+    marginBottom: spacing.m,
+  },
+  note: {
+    marginTop: spacing.s,
+    marginBottom: spacing.m,
+  },
+  notice: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colours.divider,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.m,
+    minHeight: minTouchSize,
+    paddingVertical: spacing.s,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+  names: {
+    flex: 1,
+  },
+  start: {
+    alignSelf: 'flex-start',
+  },
+  licenceText: {
+    fontSize: fontSizes.small,
+    paddingBottom: spacing.m,
+  },
+});

@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@kortklar/coach": "workspace:*",
     "@kortklar/content-schema": "workspace:*",
     "@kortklar/core": "workspace:*",
     "@kortklar/test-package": "workspace:*",
