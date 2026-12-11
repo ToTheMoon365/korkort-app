@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z5
+category: sign-category-1
 name:
   sv: Testmärke Z5
   en: Test sign Z5
   ar: علامة الاختبار Z5
   so: Calaamadda tijaabada Z5
+meaning:
+  sv: Testmärke Z5 visar testregel 9.5.
+  en: Test sign Z5 shows test rule 9.5.
+  ar: علامة الاختبار Z5 تبين قاعدة الاختبار 9.5.
+  so: Calaamadda tijaabada Z5 waxay muujisaa xeerka tijaabada 9.5.
 image: media/sign-z5.svg
 sources:
   - name: Testförordningen

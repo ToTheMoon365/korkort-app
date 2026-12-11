@@ -29,6 +29,10 @@ describe('the test package', () => {
       );
     }
     expect(roadSigns).toHaveLength(shape.roadSigns);
+    const perCategory = definition.roadSignCategories.map(
+      (category) => roadSigns.filter((sign) => sign.category === category.id).length,
+    );
+    expect(perCategory).toEqual(shape.roadSignsPerCategory);
     expect(questions.filter((question) => question.media?.type === 'video')).toHaveLength(1);
     expect(definition.examFormat).toEqual({
       questions: 12,

@@ -72,7 +72,8 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   const [field] = path;
   const byField = typeof field === 'string' ? fieldRequirements[field] : undefined;
   if (byField !== undefined) return byField;
-  if (kind === 'package') return 'SWR-CMS-036';
+  if (kind === 'package') return field === 'roadSignCategories' ? 'SWR-CMS-050' : 'SWR-CMS-036';
+  if (kind === 'road-sign') return 'SWR-CMS-049';
   if (kind === 'provision') return 'SWR-CMS-004';
   if (kind === 'question') return path.includes('alt') ? 'SWR-CMS-015' : 'SWR-CMS-023';
   return 'SWR-CMS-024';
