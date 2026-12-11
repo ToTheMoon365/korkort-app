@@ -25,3 +25,19 @@ export function bundledReleases(): unknown[] {
   }
   return [];
 }
+
+/** The interface texts that name the packages of the development build. */
+type DevelopmentPackageName = 'packageNames.preview' | 'packageNames.test';
+
+/**
+ * The interface text that names each package of the development build, by
+ * package ID, for the choice of package in its settings (WP-008). The IDs
+ * stay in the __DEV__ branch, so that a production build holds neither them
+ * nor the choice.
+ */
+export function developmentPackageNames(): Readonly<
+  Partial<Record<string, DevelopmentPackageName>>
+> {
+  if (__DEV__) return { 'se-b-preview': 'packageNames.preview', test: 'packageNames.test' };
+  return {};
+}

@@ -3,7 +3,8 @@
     "tagline": "Förbered dig inför kunskapsprovet för körkort",
     "settings": "Inställningar",
     "practise": "Öva",
-    "noContent": "Det finns inga frågor på enheten ännu."
+    "noContent": "Det finns inga frågor på enheten ännu.",
+    "exam": "Gör ett prov"
   },
   "common": {
     "back": "Tillbaka"
@@ -11,7 +12,9 @@
   "settings": {
     "title": "Inställningar",
     "language": "Språk",
-    "languageHint": "Appens texter visas på det språk du väljer."
+    "languageHint": "Appens texter visas på det språk du väljer.",
+    "package": "Paket",
+    "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen."
   },
   "practice": {
     "title": "Öva",
@@ -48,5 +51,53 @@
     "en": "Engelska",
     "ar": "Arabiska",
     "so": "Somaliska"
+  },
+  "packageNames": {
+    "preview": "Förhandsvisning av B-utkasten",
+    "test": "Testpaketet"
+  },
+  "exam": {
+    "title": "Prov",
+    "questions": "Frågor: {{questions}}",
+    "scored": "Frågor som räknas: {{scored}}",
+    "passMark": "Rätt svar som krävs för godkänt: {{passMark}}",
+    "time": "Provtid: {{time}}",
+    "minutes_one": "{{count}} minut",
+    "minutes_other": "{{count}} minuter",
+    "seconds_one": "{{count}} sekund",
+    "seconds_other": "{{count}} sekunder",
+    "rules": "Du får veta vilka svar som var rätt först när du har lämnat in provet. Tiden fortsätter att gå även om du lämnar appen, och när tiden är slut lämnas provet in med de svar du har gett.",
+    "timeChoice": "Provtid",
+    "timeHint": "Har du fått förlängd provtid hos Trafikverket kan du öva med den.",
+    "normalTime": "{{time}}, ordinarie provtid",
+    "extendedTime": "{{time}}, förlängd provtid",
+    "start": "Starta provet",
+    "tooFewQuestions": "Paketet har ännu inte tillräckligt många frågor för ett prov.",
+    "notFound": "Provet finns inte på enheten.",
+    "questionOf": "Fråga {{number}} av {{total}}",
+    "overview": "Översikt",
+    "toQuestion": "Till frågan",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "answeredOf": "Besvarade: {{answered}} av {{total}}",
+    "questionAnswered": "Fråga {{number}}, besvarad",
+    "questionOpen": "Fråga {{number}}, inte besvarad",
+    "missing": "Frågan finns inte längre på enheten.",
+    "submit": "Lämna in provet",
+    "confirmTitle": "Vill du lämna in provet?",
+    "allAnswered": "Du har svarat på alla frågor.",
+    "openCount": "Obesvarade frågor: {{open}}",
+    "confirm": "Lämna in",
+    "continue": "Fortsätt provet",
+    "remaining": "{{minutes}} och {{seconds}} kvar",
+    "passed": "Godkänt",
+    "failed": "Underkänt",
+    "timeRanOut": "Tiden tog slut, och provet lämnades in med de svar du hade gett.",
+    "score": "Rätt svar bland frågorna som räknas: {{correct}} av {{scored}}",
+    "perArea": "Rätt per provområde",
+    "areaScore": "{{correct}} av {{questions}} rätt ({{percent}} %)",
+    "review": "Gå igenom provet",
+    "done": "Klar",
+    "notAnswered": "Inte besvarad"
   }
 }
