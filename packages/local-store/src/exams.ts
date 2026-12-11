@@ -1,6 +1,6 @@
 import { scoreExam, type AssembledExam, type ExamResult } from '@kortklar/core';
 
-import { recordAnswer } from './answers.ts';
+import { recordAnswer, sessionAnswers } from './answers.ts';
 import { installedRelease, storedQuestion } from './content.ts';
 import type { Database } from './database.ts';
 import { uuidV7 } from './ids.ts';
@@ -214,12 +214,9 @@ export function examOutcome(db: Database, examId: string): ExamOutcome | undefin
   const [row] = db.getAllSync<ExamRow>('SELECT * FROM exams WHERE id = ?', [examId]);
   if (row === undefined || row.submitted_at === null) return undefined;
   const correct = new Set(
-    db
-      .getAllSync<{ question_id: string }>(
-        'SELECT question_id FROM answer_events WHERE session_id = ? AND correct = 1',
-        [examId],
-      )
-      .map((event) => event.question_id),
+    sessionAnswers(db, examId)
+      .filter((event) => event.correct)
+      .map((event) => event.questionId),
   );
   const scoredIds = JSON.parse(row.scored) as string[];
   const result = scoreExam({ scoredIds, passMark: row.pass_mark }, (id) => correct.has(id));
@@ -271,11 +268,9 @@ function answersInProgress(db: Database, examId: string): Partial<Record<string,
 
 /** The answers of a submitted exam, which its answer events hold. */
 function submittedAnswers(db: Database, examId: string): Partial<Record<string, string>> {
-  const rows = db.getAllSync<{ question_id: string; answer: string }>(
-    'SELECT question_id, answer FROM answer_events WHERE session_id = ?',
-    [examId],
+  return Object.fromEntries(
+    sessionAnswers(db, examId).map((event) => [event.questionId, event.answer]),
   );
-  return Object.fromEntries(rows.map((row) => [row.question_id, row.answer]));
 }
 
 function examFrom(db: Database, row: ExamRow): StoredExam {

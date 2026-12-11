@@ -1,7 +1,13 @@
 // The learner's local store on the device (WP-006): the installed content
 // release of each package, the answer events and the exam simulations
 // (WP-008), in SQLite.
-export { answerEvents, recordAnswer, type NewAnswer, type StoredAnswer } from './answers.ts';
+export {
+  answerEvents,
+  recordAnswer,
+  sessionAnswers,
+  type NewAnswer,
+  type StoredAnswer,
+} from './answers.ts';
 export {
   installedPackages,
   installedRelease,

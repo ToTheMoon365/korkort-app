@@ -13,6 +13,7 @@ import {
   publishedQuestions,
   recordAnswer,
   schemaVersion,
+  sessionAnswers,
   startExam,
   storedExam,
   submitExam,
@@ -276,6 +277,30 @@ describe('submission (SWR-APP-017)', () => {
     expect(answerEvents(db, 'test')).toEqual([
       expect.objectContaining({ questionId: first, correct: false }),
     ]);
+  });
+
+  it('keeps the answers of a submitted exam apart from the answers in practice', () => {
+    const db = newStore();
+    const practised = recordAnswer(
+      db,
+      {
+        package: 'test',
+        questionId: 'test-q-1-01',
+        answer: optionsOf('test-q-1-01').right,
+        sessionId: 'practice',
+      },
+      { now: start - minute, random },
+    );
+    const exam = begin(db);
+    answer(db, exam, [0, 1], 'wrong');
+    submitExam(db, exam.id, { now: start + 2 * minute, randomBytes });
+
+    const examAnswers = sessionAnswers(db, exam.id);
+    expect(examAnswers.map((event) => [event.questionId, event.sessionId, event.correct])).toEqual(
+      exam.questionIds.slice(0, 2).map((id) => [id, exam.id, false]),
+    );
+    expect(sessionAnswers(db, 'practice')).toEqual([practised]);
+    expect(answerEvents(db, 'test')).toEqual([practised, ...examAnswers]);
   });
 
   it('counts a question that a new release removed during the exam as unanswered', () => {
