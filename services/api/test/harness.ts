@@ -7,29 +7,41 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
-import { createApp, createAuth, schema, type Email } from '../src/index.ts';
+import { addStaff, createApp, createAuth, schema, type Email, type Mailer } from '../src/index.ts';
 
 export type TestApi = Awaited<ReturnType<typeof testApi>>;
 
 const day = 24 * 60 * 60 * 1000;
 
-export async function testApi() {
+/** The download page that the test API's invitations link to. */
+export const testAppUrl = 'https://kortklar.example/app';
+
+/**
+ * A test API on a new database. `undeliverable` lists addresses to which the
+ * email service refuses to send, as it does when an address does not exist.
+ */
+export async function testApi(options: { undeliverable?: readonly string[] } = {}) {
   const client = new PGlite();
   const db = drizzle({ client, schema });
   await migrate(db, { migrationsFolder: path.join(import.meta.dirname, '..', 'drizzle') });
   const mailbox: Email[] = [];
+  const mailer: Mailer = {
+    send(email) {
+      if (options.undeliverable?.includes(email.to) === true) {
+        return Promise.reject(new Error(`The email service refused ${email.to}.`));
+      }
+      mailbox.push(email);
+      return Promise.resolve();
+    },
+  };
   const auth = createAuth({
     db,
-    mailer: {
-      send(email) {
-        mailbox.push(email);
-        return Promise.resolve();
-      },
-    },
+    mailer,
     secret: randomBytes(32).toString('hex'),
     baseURL: 'http://localhost',
   });
-  return { db, auth, app: createApp(auth), mailbox, close: () => client.close() };
+  const app = createApp({ db, auth, mailer, appUrl: testAppUrl });
+  return { db, auth, app, mailbox, close: () => client.close() };
 }
 
 /** Adds an invitation as the admin will send it (SWR-ADM-007). */
@@ -103,4 +115,27 @@ export async function sessionOf(
     headers: { authorization: `Bearer ${token}` },
   });
   return (await response.json()) as { user: { email: string } } | null;
+}
+
+/** Makes the address a staff account, signs it in and returns the session token. */
+export async function staffSignedIn(api: TestApi, email: string): Promise<string> {
+  await addStaff(api.db, email, new Date());
+  return signedIn(api, email);
+}
+
+/** Calls an admin route with a session token, as the admin scripts do. */
+export function adminRequest(
+  api: TestApi,
+  token: string | undefined,
+  method: 'GET' | 'POST',
+  route: string,
+  body?: object,
+) {
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  if (token !== undefined) headers.authorization = `Bearer ${token}`;
+  return api.app.request(`/api/admin${route}`, {
+    method,
+    headers,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
 }

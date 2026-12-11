@@ -1,0 +1,101 @@
+// The API's admin functions, as the business owner's scripts call them
+// (ADR-001). Every call sends the session of a staff account (SYS-149).
+import type { EntitlementView, InvitationView } from '@kortklar/api';
+
+/** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
+export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
+
+/** An answer from the API that was not a success, with the API's explanation. */
+export class AdminError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'AdminError';
+    this.status = status;
+  }
+}
+
+/** The reason in a refusal: `error` from the admin routes, or `message` from sign-in. */
+function explanationIn(data: unknown): string | undefined {
+  if (typeof data !== 'object' || data === null) return undefined;
+  if ('error' in data && typeof data.error === 'string') return data.error;
+  if ('message' in data && typeof data.message === 'string') return data.message;
+  return undefined;
+}
+
+export interface InvitationResult {
+  sent: InvitationView[];
+  failed: { email: string; error: string }[];
+}
+
+export interface AdminClientOptions {
+  /** The address of the API, such as https://api.kortklar.se. */
+  apiUrl: string;
+  /** The session token of the staff account. */
+  token?: string;
+  fetch?: Fetch;
+}
+
+export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientOptions) {
+  async function call<T>(
+    method: 'GET' | 'POST',
+    route: string,
+    body?: object,
+    accepted: readonly number[] = [200],
+  ): Promise<T> {
+    const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (token !== undefined) headers.authorization = `Bearer ${token}`;
+    const response = await send(new URL(route, apiUrl).toString(), {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    const data: unknown = await response.json().catch(() => null);
+    if (!accepted.includes(response.status)) {
+      throw new AdminError(
+        explanationIn(data) ?? `The API answered with status ${String(response.status)}.`,
+        response.status,
+      );
+    }
+    return data as T;
+  }
+
+  return {
+    /** Asks the API to send a sign-in code to the staff member's address. */
+    async requestCode(email: string): Promise<void> {
+      await call('POST', '/api/auth/email-otp/send-verification-otp', { email, type: 'sign-in' });
+    },
+    /** Signs in with the code from the email, and returns the session token. */
+    async signIn(email: string, code: string): Promise<string> {
+      const { token: session } = await call<{ token: string }>(
+        'POST',
+        '/api/auth/sign-in/email-otp',
+        { email, otp: code },
+      );
+      return session;
+    },
+    /** Invites the addresses and sends the invitations (SWR-ADM-007). */
+    invite(emails: readonly string[], accessEndsOn: string): Promise<InvitationResult> {
+      // 502 means that the email service refused every address.
+      return call('POST', '/api/admin/invitations', { emails, accessEndsOn }, [201, 502]);
+    },
+    /** Every invitation with its state (SWR-ADM-008). */
+    async invitations(): Promise<InvitationView[]> {
+      return (await call<{ invitations: InvitationView[] }>('GET', '/api/admin/invitations'))
+        .invitations;
+    },
+    /** The entitlements of the account with the address. */
+    async entitlements(email: string): Promise<EntitlementView[]> {
+      const route = `/api/admin/entitlements?email=${encodeURIComponent(email)}`;
+      return (await call<{ entitlements: EntitlementView[] }>('GET', route)).entitlements;
+    },
+    /** Ends given access before its end date (SWR-ADM-026). */
+    async endEntitlement(id: string): Promise<EntitlementView> {
+      const route = `/api/admin/entitlements/${encodeURIComponent(id)}/end`;
+      return (await call<{ entitlement: EntitlementView }>('POST', route)).entitlement;
+    },
+  };
+}
+
+export type AdminClient = ReturnType<typeof adminClient>;

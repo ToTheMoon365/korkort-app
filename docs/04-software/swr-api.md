@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
-date: 2026-12-10
+version: 1.4
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -922,7 +922,7 @@ When the business owner ends an entitlement, the API shall set its end to the ti
 id: SWR-API-103
 title: Ending an entitlement
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-174
@@ -1765,3 +1765,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.1 | 2026-12-07 | Added SWR-API-009 to SWR-API-098 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-10 | SWR-API-010 to SWR-API-014 are verified: WP-010 added sign-in with email codes, invitations, entitlements and device sessions to the API, and TC-API-008 to TC-API-010 pass. SWR-API-009 stays approved until the API sends its emails through Scaleway's Transactional Email. |
 | 1.3 | 2026-12-10 | Change request for D-113 and D-114: SWR-API-099 to SWR-API-101 for the update server and the publish command, SWR-API-102 for free access codes and SWR-API-103 for ending an entitlement. SWR-API-007 is needed from the pilot, and SWR-API-041 adds the source free access code. |
+| 1.4 | 2026-12-11 | SWR-API-103 is implemented: the admin routes of WP-010 end an entitlement at the time of ending and keep the account. TC-API-058 follows with the sync (WP-025). |
