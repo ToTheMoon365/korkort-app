@@ -4,7 +4,8 @@
     "settings": "Dejinta",
     "practise": "Ku tababaro",
     "noContent": "Weli su’aalo kuma jiraan qalabka.",
-    "exam": "Gal imtixaan"
+    "exam": "Gal imtixaan",
+    "progress": "Horumarka"
   },
   "common": {
     "back": "Dib u noqo"
@@ -101,6 +102,27 @@
     "review": "Dib u eeg imtixaanka",
     "done": "Dhammaad",
     "notAnswered": "Lagama jawaabin"
+  },
+  "progress": {
+    "title": "Horumarka",
+    "readiness": "Fursadda aad ku gudbayso imtixaanka",
+    "needed_one": "Ka jawaab {{count}} su’aal oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
+    "needed_other": "Ka jawaab {{count}} su’aalood oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
+    "neededRule": "Qiyaastu waxay u baahan tahay jawaabaha ugu yaraan {{total}} su’aalood, oo ugu yaraan {{perArea}} ka mid ah ay ka yimaadaan qayb kasta oo imtixaanka ah.",
+    "probability": "{{percent}}%",
+    "estimateNote": "Waa qiyaas laga sameeyay jawaabahaaga iyo imtixaanadaada 30kii maalmood ee u dambeeyay. Ma aha dammaanad.",
+    "expectedPerArea": "Natiijada la filayo ee qayb kasta oo imtixaanka ah",
+    "expectedShare": "{{percent}}% sax ah ayaa la filayaa",
+    "perArea": "Jawaabahaaga qayb kasta oo imtixaanka ah",
+    "noAnswers": "Weli jawaabo ma jiraan",
+    "answered_one": "{{count}} su’aal ayaa laga jawaabay",
+    "answered_other": "{{count}} su’aalood ayaa laga jawaabay",
+    "shareCorrect": "{{percent}}% sax ah jawaabtii u dambeysay",
+    "changeUp_one": "Kor u kac {{count}} dhibic boqolley 30 maalmood gudahood",
+    "changeUp_other": "Kor u kac {{count}} dhibcood boqolley 30 maalmood gudahood",
+    "changeDown_one": "Hoos u dhac {{count}} dhibic boqolley 30 maalmood gudahood",
+    "changeDown_other": "Hoos u dhac {{count}} dhibcood boqolley 30 maalmood gudahood",
+    "changeNone": "Isbeddel ma jiro 30 maalmood gudahood"
   },
   "openSource": {
     "title": "Barnaamijyada il-furan",

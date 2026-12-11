@@ -1,0 +1,76 @@
+import {
+  answerEvents,
+  publishedQuestions,
+  submittedExamIds,
+  type InstalledRelease,
+} from '@kortklar/local-store';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { BackButton } from '../design/BackButton';
+import { Screen } from '../design/Screen';
+import { spacing } from '../design/tokens';
+import { useStudyPackage } from '../practice/useStudyPackage';
+import { AreaProgressList } from '../progress/AreaProgressList';
+import { ReadinessView } from '../progress/ReadinessView';
+import { progressSummary } from '../progress/summary';
+import { useStore } from '../store/StoreProvider';
+
+/**
+ * How ready the learner is for the official test (SWR-APP-031 to
+ * SWR-APP-033), and the progress in each test area (SWR-APP-034), from the
+ * data on the device.
+ */
+export function ProgressScreen() {
+  const { t } = useTranslation();
+  const release = useStudyPackage();
+  if (release === undefined) {
+    return (
+      <Screen>
+        <BackButton label={t('common.back')} />
+        <AppText style={styles.message}>{t('start.noContent')}</AppText>
+      </Screen>
+    );
+  }
+  return <Progress release={release} />;
+}
+
+function Progress({ release }: { release: InstalledRelease }) {
+  const { t } = useTranslation();
+  const db = useStore();
+  const [summary] = useState(() =>
+    progressSummary({
+      questions: publishedQuestions(db, release.package),
+      events: answerEvents(db, release.package),
+      examSessionIds: submittedExamIds(db, release.package),
+      format: release.definition.examFormat,
+      now: Date.now(),
+    }),
+  );
+  const { testAreas } = release.definition;
+  return (
+    <Screen>
+      <BackButton label={t('common.back')} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" accessibilityRole="header">
+          {t('progress.title')}
+        </AppText>
+        <ReadinessView summary={summary} testAreas={testAreas} />
+        <AreaProgressList areas={summary.areas} testAreas={testAreas} />
+      </ScrollView>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing.l,
+    paddingTop: spacing.m,
+    paddingBottom: spacing.l,
+  },
+  message: {
+    marginTop: spacing.l,
+  },
+});

@@ -4,7 +4,8 @@
     "settings": "Settings",
     "practise": "Practise",
     "noContent": "There are no questions on the device yet.",
-    "exam": "Take an exam"
+    "exam": "Take an exam",
+    "progress": "Progress"
   },
   "common": {
     "back": "Back"
@@ -101,6 +102,27 @@
     "review": "Go through the exam",
     "done": "Done",
     "notAnswered": "Not answered"
+  },
+  "progress": {
+    "title": "Progress",
+    "readiness": "Chance of passing the test",
+    "needed_one": "Answer {{count}} more question to see your chance of passing the test.",
+    "needed_other": "Answer {{count}} more questions to see your chance of passing the test.",
+    "neededRule": "The estimate needs answers to at least {{total}} questions, with at least {{perArea}} in each test area.",
+    "probability": "{{percent}}%",
+    "estimateNote": "An estimate from your answers and your exams in the last 30 days. It is not a guarantee.",
+    "expectedPerArea": "Expected result per test area",
+    "expectedShare": "{{percent}}% correct expected",
+    "perArea": "Your answers per test area",
+    "noAnswers": "No answers yet",
+    "answered_one": "{{count}} question answered",
+    "answered_other": "{{count}} questions answered",
+    "shareCorrect": "{{percent}}% correct in the latest answer",
+    "changeUp_one": "Up {{count}} percentage point in 30 days",
+    "changeUp_other": "Up {{count}} percentage points in 30 days",
+    "changeDown_one": "Down {{count}} percentage point in 30 days",
+    "changeDown_other": "Down {{count}} percentage points in 30 days",
+    "changeNone": "No change in 30 days"
   },
   "openSource": {
     "title": "Open-source software",
