@@ -230,6 +230,7 @@ Refs: SWR-APP-012, WP-012
 | Lint, formatting, type check and tests | `pnpm check` | Blocks |
 | The app bundles for Android and iOS | `pnpm check:licences` | Blocks |
 | The app's production bundles contain no test content (test plan, section 5) | `pnpm check:licences` | Blocks |
+| The app's open-source notices name every package that ships, with its licence text (SWR-APP-142) | `pnpm check:licences` | Blocks |
 | The app's interface texts are complete in all four languages, with every plural form (SWR-APP-059) | `pnpm check:texts` | Blocks |
 | Dependencies: tracking libraries, licences, security advisories and unused packages (section 12) | `pnpm check` | Blocks |
 
@@ -278,6 +279,8 @@ Everything that ships in the app, the backend or the web pages uses one of these
 
 `pnpm check:licences` enforces the list for the learner app. A package ships if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. Build tools such as Metro and Babel do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. Native libraries that Gradle and CocoaPods add are not npm packages and are outside the check.
 
+The app shows the licence text of every package that ships (SWR-APP-142). `pnpm notices` writes them to `apps/learner/src/legal/open-source.json` from the licence files in the packages. A package without a licence file needs a source for its text in `tools/deps/licence-texts.json`. `pnpm check:licences` fails when the file does not match the packages that ship, so run `pnpm notices` and commit the file after a dependency of the app changes.
+
 ### Versions and updates
 
 - **Lockfile.** `pnpm-lock.yaml` is committed, and CI installs with `--frozen-lockfile`.
@@ -308,3 +311,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.7 | 2026-12-08 | WP-001: the commands use pnpm, `pnpm install` activates the git hooks, and section 9 lists the checks that CI runs. Section 8 requires every pull request to name its issue. Section 12 describes the licence check, the audit, Dependabot and the rule for native peers. |
 | 0.8 | 2026-12-09 | WP-009: section 9 lists the check of the interface texts, and section 12 denies the agent skills that dependencies ship. |
 | 0.9 | 2026-12-10 | WP-006: section 9 lists the check that no test content reaches the app's production bundles. |
+| 0.11 | 2026-12-11 | WP-013: section 9 lists the check of the app's open-source notices, and section 12 says how to write them after a dependency changes. |

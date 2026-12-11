@@ -45,7 +45,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-`pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left.
+`pnpm demo` starts the learner app in the Expo development server. Scan the QR code with Expo Go for SDK 58 on a phone, or press `a` for an Android emulator or `i` for the iOS simulator. The app starts in the phone's language when it is Swedish, English, Arabic or Somali, and in Swedish otherwise. Its settings switch the language, and with Arabic every screen reads from right to left. Under About the app, the settings also list the open-source software in the app with the licence text of each package.
 
 The start screen leads to practice. Choose all test areas, one test area or your mistakes, then select an option and answer. The app marks your answer as right or wrong, shows the correct option, explains the option you chose and lists the legal basis. Tap a reference to read the wording of the provision, also in flight mode. A session of your mistakes ends when you have answered each of them right.
 
@@ -97,7 +97,8 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm knip` | Finds unused files, exports and dependencies |
 | `pnpm check:texts` | Fails when an interface text of the app lacks a translation or a plural form (SWR-APP-059) |
 | `pnpm check:trackers` | Fails on advertising and tracking libraries in the app (SWR-APP-140) |
-| `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list or when test content or the preview of the drafts ships |
+| `pnpm check:licences` | Bundles the app for production, and fails when a package that ships has a licence outside the allow-list, when the app's open-source notices do not match the packages that ship, or when test content or the preview of the drafts ships |
+| `pnpm notices` | Writes the open-source notices that the app shows, after a dependency of the app changes ([tools/deps/licence-texts](tools/deps/licence-texts/README.md)) |
 | `pnpm check:audit` | Fails on high or critical security advisories |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
 | `pnpm content:dev-release` | Builds the two releases that the development build of the app installs, after a change to the test package or to `content/se-b`: the release of the test package and the preview of the car B content |
