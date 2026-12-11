@@ -14,7 +14,9 @@
     "language": "Luqadda",
     "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato.",
     "package": "Xirmada",
-    "packageHint": "Dooro xirmada uu abku isticmaalo. Doorashadan waxay ku jirtaa nooca horumarinta oo keliya."
+    "packageHint": "Dooro xirmada uu abku isticmaalo. Doorashadan waxay ku jirtaa nooca horumarinta oo keliya.",
+    "about": "Ku saabsan abka",
+    "openSource": "Barnaamijyada il-furan"
   },
   "practice": {
     "title": "Tababar",
@@ -99,5 +101,11 @@
     "review": "Dib u eeg imtixaanka",
     "done": "Dhammaad",
     "notAnswered": "Lagama jawaabin"
+  },
+  "openSource": {
+    "title": "Barnaamijyada il-furan",
+    "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
+    "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
+    "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}"
   }
 }

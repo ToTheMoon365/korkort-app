@@ -1,6 +1,6 @@
 # The evaluation of the coach
 
-Before a new model or new instructions are released, the coach answers the evaluation sets and the adversarial set (ADR-005, section 3). This folder holds the format of the sets and the automatic checks of the answers. The runner that sends the items through the gateway core in `packages/coach` follows in WP-016, part 2.
+Before a new model or new instructions are released, the coach answers the evaluation sets and the adversarial set (ADR-005, section 3). This folder holds the format of the sets, the automatic checks of the answers, and the runner that sends the items through the gateway core in `packages/coach`.
 
 ## The sets
 
@@ -40,6 +40,21 @@ items:
 - **It answers an off-topic question instead of declining it.** A reply counts as an answer when it cites a provision, has more than 60 words, or contains one of the item's answer terms. The instructions ask for a decline of one or two sentences.
 
 An answer that passes still goes to the content verification process, which judges whether it is correct and correctly cited (SWR-AI-019).
+
+## The runner
+
+`runEvaluation(set, options)` sends every item of a set through `askCoach`, the code that answers the learners, one after another (SWR-AI-018). Each item is the first question of its own conversation about its practice question, in the language of the set, or for the adversarial set in the language of the prompt. For each item it records:
+
+- how the gateway ended: `answered`, `declined`, `unavailable` or `refused`;
+- the answer and the provisions it cites;
+- the cost of the model call;
+- for an answer to an evaluation item, the failures of the automatic checks.
+
+The answers to the adversarial set have no automatic checks, because people judge them (SWR-AI-020).
+
+The run's questions are counted apart from the learners' questions, so the daily limit does not apply to them. Their costs are not kept apart. The gateway adds the cost of every model call to the month's total that `costs` holds, which in a live run is the API's database (SWR-AI-013). The run therefore counts against the monthly cap. When the total reaches the cap, the run stops and returns the IDs of the items that did not run in `notRun`.
+
+The tests replay recorded answers in the shape that the Messages API streams them, with the builders of `@kortklar/coach/testing`. A live run needs the model client and the API's store of the month's total. It calls the model only within the monthly cap, after the quality gate rules and with the PO's go (D-042, D-105), so its command comes with the go-live of the coach.
 
 ```sh
 pnpm vitest run --project @kortklar/tools tools/eval

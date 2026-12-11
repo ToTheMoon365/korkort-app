@@ -1,6 +1,6 @@
 # @kortklar/coach
 
-The core of the AI gateway (WP-015, ADR-005). It turns a learner's coach question into a grounded model request, streams the model's answer to the app as events, and applies the daily limit, the cost of each call and the monthly cap. The API serves the coach with it, and the evaluation runner in `tools/eval/` will send the evaluation sets through the same code (ADR-005, section 3).
+The core of the AI gateway (WP-015, ADR-005). It turns a learner's coach question into a grounded model request, streams the model's answer to the app as events, and applies the daily limit, the cost of each call and the monthly cap. The API serves the coach with it, and the evaluation runner in `tools/eval/` sends the evaluation sets through the same code (ADR-005, section 3).
 
 The core makes no network calls and keeps no state. It reaches the model and the counts only through two interfaces, which the API implements with the Bedrock client and its database, and the tests with recorded streams and maps in memory. No test calls the live model, so the tests cost nothing (D-039).
 
@@ -53,3 +53,5 @@ pnpm vitest run --project @kortklar/coach
 ```
 
 The tests are named by the test cases that they implement: TC-AI-001 to TC-AI-006, TC-AI-008 to TC-AI-010 and TC-AI-016. They replay streams in the shape that the Messages API sends them, and use fake timers for the 10-second timeout.
+
+`@kortklar/coach/testing` gives the builders of those streams and the release of the test package to the tests of the evaluation runner, which replay recorded answers in the same way.

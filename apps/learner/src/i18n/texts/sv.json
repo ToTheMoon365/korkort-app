@@ -14,7 +14,9 @@
     "language": "Språk",
     "languageHint": "Appens texter visas på det språk du väljer.",
     "package": "Paket",
-    "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen."
+    "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen.",
+    "about": "Om appen",
+    "openSource": "Öppen källkod"
   },
   "practice": {
     "title": "Öva",
@@ -99,5 +101,11 @@
     "review": "Gå igenom provet",
     "done": "Klar",
     "notAnswered": "Inte besvarad"
+  },
+  "openSource": {
+    "title": "Öppen källkod",
+    "intro": "Kortklar innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
+    "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
+    "versionAndLicence": "Version {{version}} · Licens: {{licence}}"
   }
 }
