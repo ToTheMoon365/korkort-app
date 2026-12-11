@@ -9,7 +9,7 @@ text:
   sv: 'Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?'
   en: 'You are driving on a country road in the dark and can only see a short way ahead in your headlights. How fast are you allowed to drive?'
   ar: 'أنت تقود على طريق ريفي في الظلام، ولا ترى أمامك في ضوء المصابيح الأمامية إلا مسافة قصيرة. بأي سرعة يجوز لك أن تقود؟'
-  so: 'Waxaad mugdi ku socotaa waddo miyiga ku taal, iftiinka nalalka horena waxaad ku aragtaa qayb gaaban oo keliya oo hortaada ah. Xawaare intee le''eg ayaa laguu oggol yahay inaad ku socoto?'
+  so: "Waxaad mugdi ku socotaa waddo miyiga ku taal, iftiinka nalalka horena waxaad ku aragtaa qayb gaaban oo keliya oo hortaada ah. Xawaare intee le'eg ayaa laguu oggol yahay inaad ku socoto?"
 options:
   - id: a
     text:
@@ -32,7 +32,7 @@ options:
       sv: 'Fel. Det avgörande är inte helljuset utan att du kan stanna på den del av vägen som du kan överblicka.'
       en: 'Wrong. What matters is not the main beam but that you can stop within the part of the road that you can see.'
       ar: 'خطأ. العامل الحاسم ليس الضوء العالي، بل أن تتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك.'
-      so: 'Khalad. Waxa go''aaminaya ma aha nalka fog, ee waa inaad ku joogsan karto qaybta waddada ee aad si cad u arki karto.'
+      so: "Khalad. Waxa go'aaminaya ma aha nalka fog, ee waa inaad ku joogsan karto qaybta waddada ee aad si cad u arki karto."
   - id: c
     correct: true
     text:

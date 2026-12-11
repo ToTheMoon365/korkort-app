@@ -9,7 +9,7 @@ text:
   sv: 'Hur stort avstånd ska du hålla till fordonet framför dig?'
   en: 'What distance should you keep from the vehicle in front of you?'
   ar: 'ما مقدار المسافة التي يجب أن تحافظ عليها بينك وبين المركبة التي أمامك؟'
-  so: 'Masaafada u dhexeysa adiga iyo gaariga kaa horreeya intee le''eg ayay tahay inay ahaato?'
+  so: "Masaafada u dhexeysa adiga iyo gaariga kaa horreeya intee le'eg ayay tahay inay ahaato?"
 options:
   - id: a
     text:
@@ -21,7 +21,7 @@ options:
       sv: 'Fel. Det finns ingen allmän regel om ett visst avstånd i meter. Avståndet ska anpassas så att du inte riskerar att köra på fordonet framför om det saktar in eller stannar.'
       en: 'Wrong. There is no general rule about a set distance in metres. The distance must be adjusted so that you do not risk running into the vehicle in front if it slows down or stops.'
       ar: 'خطأ. لا توجد قاعدة عامة بشأن مسافة معينة بالأمتار. يجب تكييف المسافة بحيث لا تتعرض لخطر الاصطدام بالمركبة التي أمامك في حال إبطائها أو توقفها.'
-      so: 'Khalad. Ma jiro xeer guud oo ku saabsan masaafo go''an oo mitir ah. Masaafada waa in loo habeeyo si aadan khatar ugu jirin inaad ku dhufato gaariga kaa horreeya haddii uu xawaaraha yareeyo ama joogsado.'
+      so: "Khalad. Ma jiro xeer guud oo ku saabsan masaafo go'an oo mitir ah. Masaafada waa in loo habeeyo si aadan khatar ugu jirin inaad ku dhufato gaariga kaa horreeya haddii uu xawaaraha yareeyo ama joogsado."
   - id: b
     correct: true
     text:

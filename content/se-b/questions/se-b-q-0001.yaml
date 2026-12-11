@@ -44,7 +44,7 @@ options:
       sv: 'Fel. Vägens bredd avgör inte vem som har väjningsplikt. I en sådan korsning ska du väja för fordon från höger.'
       en: 'Wrong. The width of the road does not decide who has the duty to give way. At a junction like this, you must give way to vehicles from the right.'
       ar: 'خطأ. عرض الطريق لا يحدد مَن عليه واجب إفساح الطريق. في تقاطع كهذا، يجب أن تُفسح الطريق للمركبات القادمة من اليمين.'
-      so: 'Khalad. Ma aha ballaca waddada waxa go''aamiya cidda leh waajibka mudnaan-siinta. Isgoys noocaas ah, waa inaad mudnaanta siiso gaadiidka midigta ka imanaya.'
+      so: "Khalad. Ma aha ballaca waddada waxa go'aamiya cidda leh waajibka mudnaan-siinta. Isgoys noocaas ah, waa inaad mudnaanta siiso gaadiidka midigta ka imanaya."
 sources:
   - name: Trafikförordningen
     number: 1998:1276

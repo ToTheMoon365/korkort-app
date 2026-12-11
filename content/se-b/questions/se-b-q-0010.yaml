@@ -21,7 +21,7 @@ options:
       sv: 'Fel. Färdriktningen avgör inte. Vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera.'
       en: 'Wrong. The direction of travel does not decide this. When meeting an oncoming vehicle, the driver who has the obstacle on their side must stop, if this is needed for the oncoming vehicle to be able to pass.'
       ar: 'خطأ. اتجاه السير لا يحسم الأمر. عند التقابل مع مركبة قادمة من الاتجاه المعاكس، يجب أن يتوقف السائق الذي يقع العائق في جهته، إذا لزم ذلك لكي يتمكن القادم من الاتجاه المعاكس من العبور.'
-      so: 'Khalad. Ma aha jihada socodka waxa go''aamiya. Marka la kulmo gaari ka soo horjeeda, waa inuu joogsado darawalka caqabaddu dhinaciisa ku taal, haddii loo baahdo si kan ka soo horjeeda uu u mari karo.'
+      so: "Khalad. Ma aha jihada socodka waxa go'aamiya. Marka la kulmo gaari ka soo horjeeda, waa inuu joogsado darawalka caqabaddu dhinaciisa ku taal, haddii loo baahdo si kan ka soo horjeeda uu u mari karo."
   - id: b
     text:
       sv: 'Den av er som kör långsammast.'
@@ -32,7 +32,7 @@ options:
       sv: 'Fel. Hastigheten avgör inte. Den förare som har hindret på sin sida ska stanna om det behövs.'
       en: 'Wrong. Speed does not decide this. The driver who has the obstacle on their side must stop if needed.'
       ar: 'خطأ. السرعة لا تحسم الأمر. يجب أن يتوقف السائق الذي يقع العائق في جهته، إذا لزم الأمر.'
-      so: 'Khalad. Ma aha xawaaraha waxa go''aamiya. Darawalka caqabaddu dhinaciisa ku taal waa inuu joogsado haddii loo baahdo.'
+      so: "Khalad. Ma aha xawaaraha waxa go'aamiya. Darawalka caqabaddu dhinaciisa ku taal waa inuu joogsado haddii loo baahdo."
   - id: c
     correct: true
     text:

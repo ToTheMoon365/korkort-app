@@ -9,7 +9,7 @@ text:
   sv: 'Inom vilket avstånd före ett övergångsställe får du inte stanna eller parkera?'
   en: 'Within what distance before a pedestrian crossing are you not allowed to stop or park?'
   ar: 'ضمن أي مسافة قبل ممر مشاة لا يجوز لك أن تتوقف أو أن تركن؟'
-  so: 'Masaafo intee le''eg oo ka horreysa marinka lugeeyayaasha ayaan laguu oggolayn inaad ku joogsato ama gaariga ku dhigto?'
+  so: "Masaafo intee le'eg oo ka horreysa marinka lugeeyayaasha ayaan laguu oggolayn inaad ku joogsato ama gaariga ku dhigto?"
 options:
   - id: a
     text:

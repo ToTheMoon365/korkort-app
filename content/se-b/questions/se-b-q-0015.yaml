@@ -44,7 +44,7 @@ options:
       sv: 'Fel. Du får köra om, men till höger och bara om det kan ske utan fara.'
       en: 'Wrong. You may overtake, but on the right and only if it can be done without danger.'
       ar: 'خطأ. يجوز لك التجاوز، ولكن من اليمين، وفقط إذا أمكن أن يتم ذلك دون خطر.'
-      so: 'Khalad. Waa laguu oggol yahay inaad ka dhaafto, laakiin dhinaca midig, oo keliya haddii ay ka dhaafiddu khatar la''aan ku dhici karto.'
+      so: "Khalad. Waa laguu oggol yahay inaad ka dhaafto, laakiin dhinaca midig, oo keliya haddii ay ka dhaafiddu khatar la'aan ku dhici karto."
 sources:
   - name: Trafikförordningen
     number: 1998:1276

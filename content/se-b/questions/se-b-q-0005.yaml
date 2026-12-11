@@ -21,7 +21,7 @@ options:
       sv: 'Fel. 30 km/tim gäller där kommunen har bestämt det. Om inget annat anges är den högsta tillåtna hastigheten inom tättbebyggt område 50 km/tim.'
       en: 'Wrong. 30 km/h applies where the municipality has decided so. Unless otherwise indicated, the speed limit in a built-up area is 50 km/h.'
       ar: 'خطأ. يسري حد السرعة 30 كم/ساعة حيث قررت البلدية ذلك. وما لم يُشَر إلى خلاف ذلك، فإن الحد الأقصى للسرعة المسموح بها داخل منطقة عمرانية هو 50 كم/ساعة.'
-      so: 'Khalad. 30 km/saacaddii waxay khusaysaa meesha ay dowladda hoose sidaas go''aamisay. Haddii aan si kale loo sheegin, xawaaraha ugu badan ee la oggol yahay gudaha aag dhismo cufan leh waa 50 km/saacaddii.'
+      so: "Khalad. 30 km/saacaddii waxay khusaysaa meesha ay dowladda hoose sidaas go'aamisay. Haddii aan si kale loo sheegin, xawaaraha ugu badan ee la oggol yahay gudaha aag dhismo cufan leh waa 50 km/saacaddii."
   - id: b
     correct: true
     text:
@@ -33,7 +33,7 @@ options:
       sv: 'Rätt. Inom tättbebyggt område får fordon inte föras fortare än 50 km/tim. Kommunen kan bestämma att 30 eller 40 km/tim ska gälla i hela eller delar av området.'
       en: 'Correct. In a built-up area, vehicles must not be driven faster than 50 km/h. The municipality can decide that 30 or 40 km/h is to apply in all or parts of the area.'
       ar: 'صحيح. داخل منطقة عمرانية لا يجوز قيادة المركبات بسرعة تزيد على 50 كم/ساعة. ويمكن للبلدية أن تقرر أن يسري حد السرعة 30 أو 40 كم/ساعة في المنطقة كلها أو في أجزاء منها.'
-      so: 'Sax. Gudaha aag dhismo cufan leh, lama oggola in gaadiidka lagu wado xawaare ka badan 50 km/saacaddii. Dowladda hoose waxay go''aamin kartaa in 30 ama 40 km/saacaddii ay khusayso aagga oo dhan ama qaybo ka mid ah.'
+      so: "Sax. Gudaha aag dhismo cufan leh, lama oggola in gaadiidka lagu wado xawaare ka badan 50 km/saacaddii. Dowladda hoose waxay go'aamin kartaa in 30 ama 40 km/saacaddii ay khusayso aagga oo dhan ama qaybo ka mid ah."
   - id: c
     text:
       sv: '70 kilometer i timmen'

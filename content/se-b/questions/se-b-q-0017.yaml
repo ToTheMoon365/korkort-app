@@ -44,7 +44,7 @@ options:
       sv: 'Fel. Det är föraren som kör om som ska bedöma om det kan ske utan fara. Du ska hålla till höger och inte försvåra omkörningen.'
       en: 'Wrong. It is the overtaking driver who must judge whether it can be done without danger. You must keep to the right and not make the overtaking more difficult.'
       ar: 'خطأ. السائق الذي يتجاوز هو مَن يجب عليه أن يُقدّر ما إذا كان التجاوز يمكن أن يتم دون خطر. يجب أن تلزم اليمين وألا تُصعّب التجاوز.'
-      so: 'Khalad. Darawalka ka dhaafaya ayaa ah kan ay tahay inuu qiimeeyo haddii ay ka dhaafiddu khatar la''aan ku dhici karto. Waa inaad dhinaca midig ku socoto oo aadan adkayn ka dhaafidda.'
+      so: "Khalad. Darawalka ka dhaafaya ayaa ah kan ay tahay inuu qiimeeyo haddii ay ka dhaafiddu khatar la'aan ku dhici karto. Waa inaad dhinaca midig ku socoto oo aadan adkayn ka dhaafidda."
 sources:
   - name: Trafikförordningen
     number: 1998:1276
