@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: being-overtaken
 text:
   sv: 'Du märker att föraren bakom dig vill köra om dig till vänster. Vad ska du göra?'
+  en: 'You notice that the driver behind you wants to overtake you on the left. What should you do?'
+  ar: 'تلاحظ أن السائق الذي خلفك يريد أن يتجاوزك من اليسار. ماذا يجب أن تفعل؟'
+  so: 'Waxaad ogaatay in darawalka kaa dambeeya uu doonayo inuu dhinaca bidix kaaga dhaafo. Maxay tahay inaad samayso?'
 options:
   - id: a
     correct: true
     text:
       sv: 'Hålla så långt till höger som möjligt och inte öka hastigheten.'
+      en: 'Keep as far to the right as possible and not increase your speed.'
+      ar: 'أن تبقى أبعد ما يمكن إلى اليمين، وألا تزيد سرعتك.'
+      so: 'U dhowow dhinaca midig intii suurtagal ah, hana kordhin xawaaraha.'
     explanation:
       sv: 'Rätt. Den som märker att någon vill köra om till vänster ska hålla så långt till höger som möjligt och får inte öka hastigheten eller på något annat sätt försvåra omkörningen.'
+      en: 'Correct. Anyone who notices that someone wants to overtake on the left must keep as far to the right as possible and must not increase their speed or in any other way make the overtaking more difficult.'
+      ar: 'صحيح. يجب على مَن يلاحظ أن أحدًا يريد التجاوز من اليسار أن يبقى أبعد ما يمكن إلى اليمين، ولا يجوز له أن يزيد سرعته أو أن يُصعّب التجاوز بأي طريقة أخرى.'
+      so: 'Sax. Qofka ogaada in qof kale uu doonayo inuu bidix kaga dhaafo, waa inuu u dhowaado dhinaca midig intii suurtagal ah, lamana oggola inuu kordhiyo xawaaraha ama si kale u adkeeyo ka dhaafidda.'
   - id: b
     text:
       sv: 'Öka hastigheten, så att omkörningen inte behövs.'
+      en: 'Increase your speed, so that overtaking is not needed.'
+      ar: 'أن تزيد سرعتك، حتى لا تكون هناك حاجة إلى التجاوز.'
+      so: 'Kordhi xawaaraha, si aan loo baahnaan ka dhaafidda.'
     explanation:
       sv: 'Fel. Du får inte öka hastigheten när någon vill köra om dig. Det försvårar omkörningen.'
+      en: 'Wrong. You must not increase your speed when someone wants to overtake you. That makes the overtaking more difficult.'
+      ar: 'خطأ. لا يجوز لك أن تزيد سرعتك عندما يريد أحد أن يتجاوزك. فذلك يُصعّب التجاوز.'
+      so: 'Khalad. Laguuma oggola inaad kordhiso xawaaraha marka qof uu doonayo inuu kaa dhaafo. Taasi waxay adkaysaa ka dhaafidda.'
   - id: c
     text:
       sv: 'Blinka med helljuset för att visa att vägen framåt är fri.'
+      en: 'Flash your main beam to show that the road ahead is clear.'
+      ar: 'أن تومض بالضوء العالي لتُظهر أن الطريق إلى الأمام خالٍ.'
+      so: 'Nalka fog shid oo dami si aad u muujiso in waddada hore ay bannaan tahay.'
     explanation:
       sv: 'Fel. Det är föraren som kör om som ska bedöma om det kan ske utan fara. Du ska hålla till höger och inte försvåra omkörningen.'
+      en: 'Wrong. It is the overtaking driver who must judge whether it can be done without danger. You must keep to the right and not make the overtaking more difficult.'
+      ar: 'خطأ. السائق الذي يتجاوز هو مَن يجب عليه أن يُقدّر ما إذا كان التجاوز يمكن أن يتم دون خطر. يجب أن تلزم اليمين وألا تُصعّب التجاوز.'
+      so: 'Khalad. Darawalka ka dhaafaya ayaa ah kan ay tahay inuu qiimeeyo haddii ay ka dhaafiddu khatar la''aan ku dhici karto. Waa inaad dhinaca midig ku socoto oo aadan adkayn ka dhaafidda.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

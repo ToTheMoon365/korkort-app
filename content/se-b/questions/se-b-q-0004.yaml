@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: leaving-a-filling-station
 text:
   sv: 'Du ska köra ut på en väg från en bensinstation. Vilka fordon har du väjningsplikt mot?'
+  en: 'You are about to drive out onto a road from a filling station. Which vehicles do you have a duty to give way to?'
+  ar: 'أنت على وشك الخروج من محطة وقود إلى طريق. ما المركبات التي عليك واجب إفساح الطريق لها؟'
+  so: 'Waxaad kaalin shidaal ka soo baxaysaa si aad waddo u gasho. Gaadiidkee ayaad waajibka mudnaan-siinta u leedahay?'
 options:
   - id: a
     text:
       sv: 'Du har bara väjningsplikt mot fordon som kommer från höger.'
+      en: 'You only have a duty to give way to vehicles coming from the right.'
+      ar: 'عليك واجب إفساح الطريق فقط للمركبات القادمة من اليمين.'
+      so: 'Waxaad waajibka mudnaan-siinta u leedahay oo keliya gaadiidka midigta ka imanaya.'
     explanation:
       sv: 'Fel. Högerregeln gäller inte när du kör ut från en bensinstation. Då väjer du för varje fordon vars kurs skär din, oavsett från vilket håll det kommer.'
+      en: 'Wrong. The right-hand rule does not apply when you drive out of a filling station. In that case, you give way to every vehicle whose path crosses yours, regardless of which direction it comes from.'
+      ar: 'خطأ. قاعدة الأولوية لليمين لا تسري عندما تخرج من محطة وقود. وعندئذٍ تُفسح الطريق لكل مركبة يتقاطع خط سيرها مع خط سيرك، بغض النظر عن جهة قدومها.'
+      so: 'Khalad. Xeerka midigta ma khuseeyo marka aad ka soo baxayso kaalin shidaal. Markaas waxaad mudnaanta siinaysaa gaari kasta oo dariiqiisu gooyo dariiqaaga, dhinac kasta oo uu ka yimaaddo.'
   - id: b
     correct: true
     text:
       sv: 'Du har väjningsplikt mot varje fordon på vägen vars kurs skär din.'
+      en: 'You have a duty to give way to every vehicle on the road whose path crosses yours.'
+      ar: 'عليك واجب إفساح الطريق لكل مركبة على الطريق يتقاطع خط سيرها مع خط سيرك.'
+      so: 'Waxaad waajibka mudnaan-siinta u leedahay gaari kasta oo waddada ku jira oo dariiqiisu gooyo dariiqaaga.'
     explanation:
       sv: 'Rätt. Den som kör in på en väg från en bensinstation, en parkeringsplats, en fastighet eller liknande område har väjningsplikt mot varje fordon vars kurs skär den egna.'
+      en: 'Correct. Anyone who drives onto a road from a filling station, a car park, a property or a similar area has a duty to give way to every vehicle whose path crosses their own.'
+      ar: 'صحيح. مَن يدخل إلى طريق قادمًا من محطة وقود أو موقف سيارات أو عقار أو منطقة مماثلة، عليه واجب إفساح الطريق لكل مركبة يتقاطع خط سيرها مع خط سيره.'
+      so: 'Sax. Qofka waddo gelaya isagoo ka imanaya kaalin shidaal, meel gaadiidka la dhigo, guri ama aag kale oo la mid ah, wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo dariiqiisu gooyo dariiqa qofkaas.'
   - id: c
     text:
       sv: 'Fordonen på vägen ska väja för dig om du kommer från deras högra sida.'
+      en: 'The vehicles on the road must give way to you if you are coming from their right-hand side.'
+      ar: 'يجب على المركبات التي على الطريق أن تُفسح لك الطريق إذا كنتَ قادمًا من جهتها اليمنى.'
+      so: 'Gaadiidka waddada ku jira waa inay mudnaanta ku siiyaan haddii aad ka timaaddo dhinacooda midig.'
     explanation:
       sv: 'Fel. Den som kör ut från en bensinstation har väjningsplikt mot fordon vars kurs skär den egna, även när de kommer från vänster.'
+      en: 'Wrong. Anyone who drives out of a filling station has a duty to give way to a vehicle whose path crosses their own, even when it comes from the left.'
+      ar: 'خطأ. مَن يخرج من محطة وقود عليه واجب إفساح الطريق للمركبات التي يتقاطع خط سيرها مع خط سيره، حتى عندما تكون قادمة من اليسار.'
+      so: 'Khalad. Qofka ka soo baxaya kaalin shidaal wuxuu waajibka mudnaan-siinta u leeyahay gaadiidka dariiqoodu gooyo dariiqiisa, xitaa marka ay ka imanayaan dhinaca bidix.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

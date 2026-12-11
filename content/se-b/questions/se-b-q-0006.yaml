@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: base-speed
 text:
   sv: 'Du kör utanför tättbebyggt område. Vilken är den högsta tillåtna hastigheten, om inget annat anges?'
+  en: 'You are driving outside a built-up area. What is the speed limit, unless otherwise indicated?'
+  ar: 'أنت تقود خارج منطقة عمرانية. ما الحد الأقصى للسرعة المسموح بها، ما لم يُشَر إلى خلاف ذلك؟'
+  so: 'Waxaad ku socotaa meel ka baxsan aag dhismo cufan leh. Waa imisa xawaaraha ugu badan ee la oggol yahay, haddii aan si kale loo sheegin?'
 options:
   - id: a
     correct: true
     text:
       sv: '70 kilometer i timmen'
+      en: '70 kilometres per hour'
+      ar: '70 كيلومترًا في الساعة'
+      so: '70 kiiloomitir saacaddii'
     explanation:
       sv: 'Rätt. Utanför tättbebyggt område får fordon inte föras fortare än 70 km/tim. Det kallas bashastighet. Högre gränser gäller bara där det anges särskilt, till exempel på motorväg eller där Trafikverket har bestämt det.'
+      en: 'Correct. Outside a built-up area, vehicles must not be driven faster than 70 km/h. This is called the base speed limit. Higher limits apply only where this is specifically indicated, for example on a motorway or where Trafikverket has decided so.'
+      ar: 'صحيح. خارج منطقة عمرانية لا يجوز قيادة المركبات بسرعة تزيد على 70 كم/ساعة. ويُسمّى ذلك السرعة الأساسية. ولا تسري حدود سرعة أعلى إلا حيث يُشار إلى ذلك تحديدًا، مثلًا على الطريق السريع أو حيث صدر بذلك قرار من Trafikverket.'
+      so: 'Sax. Meel ka baxsan aag dhismo cufan leh, lama oggola in gaadiidka lagu wado xawaare ka badan 70 km/saacaddii. Taas waxaa la yiraahdaa xawaaraha aasaasiga ah. Xadad ka sarreeya waxay khuseeyaan oo keliya meelaha si gaar ah loogu sheego, tusaale ahaan waddada xawaaraha sare (motorväg) ama meesha uu Trafikverket sidaas go''aamiyay.'
   - id: b
     text:
       sv: '80 kilometer i timmen'
+      en: '80 kilometres per hour'
+      ar: '80 كيلومترًا في الساعة'
+      so: '80 kiiloomitir saacaddii'
     explanation:
       sv: 'Fel. 80 km/tim gäller bara där det anges särskilt. Om inget annat anges gäller bashastigheten 70 km/tim.'
+      en: 'Wrong. 80 km/h applies only where this is specifically indicated. Unless otherwise indicated, the base speed limit of 70 km/h applies.'
+      ar: 'خطأ. لا يسري حد السرعة 80 كم/ساعة إلا حيث يُشار إلى ذلك تحديدًا. وما لم يُشَر إلى خلاف ذلك، تسري السرعة الأساسية 70 كم/ساعة.'
+      so: 'Khalad. 80 km/saacaddii waxay khusaysaa oo keliya meesha si gaar ah loogu sheego. Haddii aan si kale loo sheegin, waxaa khuseeya xawaaraha aasaasiga ah ee 70 km/saacaddii.'
   - id: c
     text:
       sv: '90 kilometer i timmen'
+      en: '90 kilometres per hour'
+      ar: '90 كيلومترًا في الساعة'
+      so: '90 kiiloomitir saacaddii'
     explanation:
       sv: 'Fel. 90 km/tim gäller bara där det anges särskilt, till exempel där Trafikverket har bestämt det. Om inget annat anges är gränsen 70 km/tim.'
+      en: 'Wrong. 90 km/h applies only where this is specifically indicated, for example where Trafikverket has decided so. Unless otherwise indicated, the limit is 70 km/h.'
+      ar: 'خطأ. لا يسري حد السرعة 90 كم/ساعة إلا حيث يُشار إلى ذلك تحديدًا، مثلًا حيث صدر بذلك قرار من Trafikverket. وما لم يُشَر إلى خلاف ذلك، فإن حد السرعة هو 70 كم/ساعة.'
+      so: 'Khalad. 90 km/saacaddii waxay khusaysaa oo keliya meesha si gaar ah loogu sheego, tusaale ahaan meesha uu Trafikverket sidaas go''aamiyay. Haddii aan si kale loo sheegin, xadku waa 70 km/saacaddii.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

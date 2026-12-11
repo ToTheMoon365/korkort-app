@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: no-stopping-before-pedestrian-crossings
 text:
   sv: 'Inom vilket avstånd före ett övergångsställe får du inte stanna eller parkera?'
+  en: 'Within what distance before a pedestrian crossing are you not allowed to stop or park?'
+  ar: 'ضمن أي مسافة قبل ممر مشاة لا يجوز لك أن تتوقف أو أن تركن؟'
+  so: 'Masaafo intee le''eg oo ka horreysa marinka lugeeyayaasha ayaan laguu oggolayn inaad ku joogsato ama gaariga ku dhigto?'
 options:
   - id: a
     text:
       sv: 'Fem meter'
+      en: '5 metres'
+      ar: '5 أمتار'
+      so: '5 mitir'
     explanation:
       sv: 'Fel. Förbudet gäller på övergångsstället och inom tio meter före det.'
+      en: 'Wrong. The ban applies on the pedestrian crossing and within 10 metres before it.'
+      ar: 'خطأ. يسري الحظر على ممر المشاة وضمن 10 أمتار قبله.'
+      so: 'Khalad. Mamnuucidda waxay khusaysaa marinka lugeeyayaasha dushiisa iyo 10 mitirka ka horreeya.'
   - id: b
     correct: true
     text:
       sv: 'Tio meter'
+      en: '10 metres'
+      ar: '10 أمتار'
+      so: '10 mitir'
     explanation:
       sv: 'Rätt. Ett fordon får inte stannas eller parkeras på eller inom tio meter före ett övergångsställe, en cykelpassage eller en cykelöverfart.'
+      en: 'Correct. A vehicle must not be stopped or parked on or within 10 metres before a pedestrian crossing, a cycle passage (cykelpassage) or a cycle crossing (cykelöverfart).'
+      ar: 'صحيح. لا يجوز إيقاف مركبة أو ركنها على ممر مشاة أو ممر دراجات (cykelpassage) أو معبر دراجات (cykelöverfart)، أو ضمن 10 أمتار قبل أيٍّ منها.'
+      so: 'Sax. Lama oggola in gaari ku joogsado ama la dhigo dusha marinka lugeeyayaasha, jidka baaskiillada lagu gudbo (cykelpassage) ama marinka baaskiillada (cykelöverfart), ama 10 mitirka ka horreeya.'
   - id: c
     text:
       sv: 'Tjugo meter'
+      en: '20 metres'
+      ar: '20 مترًا'
+      so: '20 mitir'
     explanation:
       sv: 'Fel. Förbudet gäller på övergångsstället och inom tio meter före det.'
+      en: 'Wrong. The ban applies on the pedestrian crossing and within 10 metres before it.'
+      ar: 'خطأ. يسري الحظر على ممر المشاة وضمن 10 أمتار قبله.'
+      so: 'Khalad. Mamnuucidda waxay khusaysaa marinka lugeeyayaasha dushiisa iyo 10 mitirka ka horreeya.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

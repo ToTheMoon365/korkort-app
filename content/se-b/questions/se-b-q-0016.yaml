@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: overtaking-at-pedestrian-crossings
 text:
   sv: 'Du närmar dig ett obevakat övergångsställe bakom en långsam bil. Får du köra om bilen strax före eller på övergångsstället?'
+  en: 'You are approaching an uncontrolled pedestrian crossing behind a slow car. Are you allowed to overtake the car just before or on the pedestrian crossing?'
+  ar: 'تقترب من ممر مشاة غير منظَّم خلف سيارة بطيئة. هل يجوز لك أن تتجاوز السيارة مباشرة قبل ممر المشاة أو عليه؟'
+  so: 'Waxaad u soo dhowaanaysaa marinka lugeeyayaasha ee aan la maamulin, adigoo ka dambeeya gaari tartiib u socda. Ma laguu oggol yahay inaad gaariga ka dhaafto wax yar ka hor marinka lugeeyayaasha ama dushiisa?'
 options:
   - id: a
     text:
       sv: 'Ja, om det inte finns några gående i närheten.'
+      en: 'Yes, if there are no pedestrians nearby.'
+      ar: 'نعم، إذا لم يكن هناك مشاة في الجوار.'
+      so: 'Haa, haddii aanay jirin lugeeyayaal u dhow.'
     explanation:
       sv: 'Fel. Förbudet gäller även om du inte ser några gående. Fordon får inte köras om strax före eller på ett obevakat övergångsställe.'
+      en: 'Wrong. The ban applies even if you do not see any pedestrians. Vehicles must not be overtaken just before or on an uncontrolled pedestrian crossing.'
+      ar: 'خطأ. يسري الحظر حتى إذا كنتَ لا ترى أي مشاة. لا يجوز تجاوز المركبات مباشرة قبل ممر مشاة غير منظَّم أو عليه.'
+      so: 'Khalad. Mamnuucidda waxay khusaysaa xitaa haddii aadan arkin wax lugeeyayaal ah. Lama oggola in gaadiid laga dhaafo wax yar ka hor ama dusha marinka lugeeyayaasha ee aan la maamulin.'
   - id: b
     text:
       sv: 'Ja, om hastighetsgränsen är 30 km/tim eller lägre.'
+      en: 'Yes, if the speed limit is 30 km/h or lower.'
+      ar: 'نعم، إذا كان حد السرعة 30 كم/ساعة أو أقل.'
+      so: 'Haa, haddii xadka xawaaraha uu yahay 30 km/saacaddii ama ka hooseeyo.'
     explanation:
       sv: 'Fel. Hastighetsgränsen gör inget undantag. Fordon får inte köras om strax före eller på ett obevakat övergångsställe.'
+      en: 'Wrong. The speed limit does not create an exception. Vehicles must not be overtaken just before or on an uncontrolled pedestrian crossing.'
+      ar: 'خطأ. لا يوجد استثناء بحسب حد السرعة. لا يجوز تجاوز المركبات مباشرة قبل ممر مشاة غير منظَّم أو عليه.'
+      so: 'Khalad. Xadka xawaaraha ma keeno wax ka-reebid ah. Lama oggola in gaadiid laga dhaafo wax yar ka hor ama dusha marinka lugeeyayaasha ee aan la maamulin.'
   - id: c
     correct: true
     text:
       sv: 'Nej, du får inte köra om strax före eller på ett obevakat övergångsställe.'
+      en: 'No, you must not overtake just before or on an uncontrolled pedestrian crossing.'
+      ar: 'لا، لا يجوز لك التجاوز مباشرة قبل ممر مشاة غير منظَّم أو عليه.'
+      so: 'Maya, laguuma oggola inaad ka dhaafto wax yar ka hor ama dusha marinka lugeeyayaasha ee aan la maamulin.'
     explanation:
       sv: 'Rätt. Fordon får inte köras om strax före eller på ett obevakat övergångsställe, en obevakad cykelpassage eller en cykelöverfart.'
+      en: 'Correct. Vehicles must not be overtaken just before or on an uncontrolled pedestrian crossing, an uncontrolled cycle passage (cykelpassage) or a cycle crossing (cykelöverfart).'
+      ar: 'صحيح. لا يجوز تجاوز المركبات مباشرة قبل ممر مشاة غير منظَّم أو ممر دراجات غير منظَّم (cykelpassage) أو معبر دراجات (cykelöverfart)، أو عليها.'
+      so: 'Sax. Lama oggola in gaadiid laga dhaafo wax yar ka hor ama dusha marinka lugeeyayaasha ee aan la maamulin, jidka baaskiillada lagu gudbo (cykelpassage) ee aan la maamulin, ama marinka baaskiillada (cykelöverfart).'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

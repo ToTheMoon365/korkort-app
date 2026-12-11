@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: following-distance
 text:
   sv: 'Hur stort avstånd ska du hålla till fordonet framför dig?'
+  en: 'What distance should you keep from the vehicle in front of you?'
+  ar: 'ما مقدار المسافة التي يجب أن تحافظ عليها بينك وبين المركبة التي أمامك؟'
+  so: 'Masaafada u dhexeysa adiga iyo gaariga kaa horreeya intee le''eg ayay tahay inay ahaato?'
 options:
   - id: a
     text:
       sv: 'Minst tio meter, oavsett hastighet.'
+      en: 'At least 10 metres, regardless of speed.'
+      ar: '10 أمتار على الأقل، بغض النظر عن السرعة.'
+      so: 'Ugu yaraan 10 mitir, xawaaruhu wuxuu doono ha ahaadee.'
     explanation:
       sv: 'Fel. Det finns ingen allmän regel om ett visst avstånd i meter. Avståndet ska anpassas så att du inte riskerar att köra på fordonet framför om det saktar in eller stannar.'
+      en: 'Wrong. There is no general rule about a set distance in metres. The distance must be adjusted so that you do not risk running into the vehicle in front if it slows down or stops.'
+      ar: 'خطأ. لا توجد قاعدة عامة بشأن مسافة معينة بالأمتار. يجب تكييف المسافة بحيث لا تتعرض لخطر الاصطدام بالمركبة التي أمامك في حال إبطائها أو توقفها.'
+      so: 'Khalad. Ma jiro xeer guud oo ku saabsan masaafo go''an oo mitir ah. Masaafada waa in loo habeeyo si aadan khatar ugu jirin inaad ku dhufato gaariga kaa horreeya haddii uu xawaaraha yareeyo ama joogsado.'
   - id: b
     correct: true
     text:
       sv: 'Så stort att du inte riskerar att köra på det om det saktar in eller stannar.'
+      en: 'Large enough that you do not risk running into it if it slows down or stops.'
+      ar: 'كبيرة بحيث لا تتعرض لخطر الاصطدام بالمركبة في حال إبطائها أو توقفها.'
+      so: 'Masaafo ku filan si aadan khatar ugu jirin inaad ku dhufato haddii uu xawaaraha yareeyo ama joogsado.'
     explanation:
       sv: 'Rätt. Avståndet ska anpassas så att det inte finns risk för påkörning om fordonet framför saktar in eller stannar. Det ska också göra det lättare för andra att köra om.'
+      en: 'Correct. The distance must be adjusted so that there is no risk of a collision if the vehicle in front slows down or stops. It must also make it easier for others to overtake.'
+      ar: 'صحيح. يجب تكييف المسافة بحيث لا يكون هناك خطر اصطدام إذا أبطأت المركبة التي أمامك أو توقفت. كما يجب أن تُسهّل المسافة على الآخرين التجاوز.'
+      so: 'Sax. Masaafada waa in loo habeeyo si aanay u jirin khatar ah in lagu dhufto gaariga kaa horreeya haddii uu xawaaraha yareeyo ama joogsado. Waa inay sidoo kale kuwa kale u fududayso ka dhaafidda.'
   - id: c
     text:
       sv: 'Så litet som möjligt, så att ingen kan köra in framför dig.'
+      en: 'As small as possible, so that no one can cut in front of you.'
+      ar: 'أصغر ما يمكن، حتى لا يتمكن أحد من الدخول أمامك.'
+      so: 'Inta ugu yar ee suurtagal ah, si uusan qofna u awoodin inuu hortaada soo galo.'
     explanation:
       sv: 'Fel. Avståndet ska vara så stort att du inte riskerar påkörning, och det ska också göra det lättare för andra att köra om.'
+      en: 'Wrong. The distance must be large enough that you do not risk a collision, and it must also make it easier for others to overtake.'
+      ar: 'خطأ. يجب أن تكون المسافة كبيرة بحيث لا تتعرض لخطر الاصطدام، ويجب أيضًا أن تُسهّل هذه المسافة على الآخرين التجاوز.'
+      so: 'Khalad. Masaafadu waa inay ahaato mid ku filan si aadan khatar ugu jirin inaad ku dhufato, waana inay sidoo kale kuwa kale u fududayso ka dhaafidda.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

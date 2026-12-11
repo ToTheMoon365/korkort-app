@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: solid-line-between-lanes
 text:
   sv: 'Två körfält för trafik i samma riktning skiljs åt av en heldragen linje. Du vill byta körfält för att komma till en avfart längre fram. Får du det?'
+  en: 'Two lanes for traffic in the same direction are separated by a solid line. You want to change lanes to reach an exit further ahead. Are you allowed to?'
+  ar: 'يفصل خط متصل بين مسارين لحركة المرور في الاتجاه نفسه. تريد أن تغيّر المسار لتصل إلى مخرج أبعد على الطريق. هل يجوز لك ذلك؟'
+  so: 'Laba haad oo loogu talagalay taraafiko isku jiho u socota waxaa kala qaybiya xarriiq aan go''nayn. Waxaad rabtaa inaad haadka beddesho si aad u gaarto meel waddada laga baxo oo hore ku taal. Ma laguu oggol yahay inaad sidaas samayso?'
 options:
   - id: a
     correct: true
     text:
       sv: 'Nej, du får inte byta körfält där en heldragen linje skiljer körfälten åt.'
+      en: 'No, you must not change lanes where a solid line separates the lanes.'
+      ar: 'لا، لا يجوز لك تغيير المسار حيث يفصل خط متصل بين المسارات.'
+      so: 'Maya, laguuma oggola inaad haadka beddesho meesha ay xarriiq aan go''nayn kala qaybiso haadadka.'
     explanation:
       sv: 'Rätt. Om en heldragen linje skiljer körfälten åt får byte av körfält inte ske.'
+      en: 'Correct. If a solid line separates the lanes, changing lanes is not allowed.'
+      ar: 'صحيح. إذا كان خط متصل يفصل بين المسارات، فلا يجوز تغيير المسار.'
+      so: 'Sax. Haddii xarriiq aan go''nayn ay kala qaybiso haadadka, lama oggola in haad la beddelo.'
   - id: b
     text:
       sv: 'Ja, om du blinkar i god tid.'
+      en: 'Yes, if you indicate in good time.'
+      ar: 'نعم، إذا شغّلت إشارة الاتجاه في وقت مبكر.'
+      so: 'Haa, haddii aad goor hore shiddo nalka leexashada.'
     explanation:
       sv: 'Fel. Att blinka gör inte körfältsbytet tillåtet. Där en heldragen linje skiljer körfälten åt får du inte byta körfält.'
+      en: 'Wrong. Indicating does not make the lane change permitted. Where a solid line separates the lanes, you must not change lanes.'
+      ar: 'خطأ. تشغيل إشارة الاتجاه لا يجعل تغيير المسار مسموحًا. حيث يفصل خط متصل بين المسارات، لا يجوز لك تغيير المسار.'
+      so: 'Khalad. Shidista nalka leexashada kama dhigto haad-beddelka mid la oggol yahay. Meesha ay xarriiq aan go''nayn kala qaybiso haadadka, laguuma oggola inaad haadka beddesho.'
   - id: c
     text:
       sv: 'Ja, om det inte finns några andra fordon i närheten.'
+      en: 'Yes, if there are no other vehicles nearby.'
+      ar: 'نعم، إذا لم تكن هناك مركبات أخرى في الجوار.'
+      so: 'Haa, haddii aanay jirin gaadiid kale oo u dhow.'
     explanation:
       sv: 'Fel. Förbudet gäller även när vägen är tom. Där en heldragen linje skiljer körfälten åt får du inte byta körfält.'
+      en: 'Wrong. The ban applies even when the road is empty. Where a solid line separates the lanes, you must not change lanes.'
+      ar: 'خطأ. يسري الحظر حتى عندما يكون الطريق خاليًا. حيث يفصل خط متصل بين المسارات، لا يجوز لك تغيير المسار.'
+      so: 'Khalad. Mamnuucidda waxay khusaysaa xitaa marka waddadu madhan tahay. Meesha ay xarriiq aan go''nayn kala qaybiso haadadka, laguuma oggola inaad haadka beddesho.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276

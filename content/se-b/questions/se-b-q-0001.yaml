@@ -7,23 +7,44 @@ testArea: traffic-rules
 knowledgePoint: right-hand-rule
 text:
   sv: 'Du kör fram mot en korsning där det inte finns några vägmärken eller trafiksignaler. En bil närmar sig korsningen från höger. Vem ska släppa fram vem?'
+  en: 'You are driving towards a junction where there are no road signs or traffic signals. A car is approaching the junction from the right. Who should let whom go first?'
+  ar: 'أنت تقود باتجاه تقاطع لا توجد فيه أي لافتات مرورية أو إشارات مرور ضوئية. وهناك سيارة تقترب من التقاطع من جهة اليمين. مَن يجب أن يسمح لمَن بالمرور أولًا؟'
+  so: 'Waxaad gaariga u wadaa dhanka isgoys aan lahayn calaamado waddo ama nalal taraafiko. Gaari ayaa isgoyska u soo dhowaanaya, isagoo ka imanaya dhinaca midig. Midkiinnee ayay tahay inuu ka kale u oggolaado inuu hormaro?'
 options:
   - id: a
     text:
       sv: 'Bilen från höger ska släppa fram dig om du är först framme vid korsningen.'
+      en: 'The car from the right must let you go first if you arrive at the junction before it.'
+      ar: 'يجب على السيارة القادمة من اليمين أن تسمح لك بالمرور أولًا إذا كنتَ أول مَن يصل إلى التقاطع.'
+      so: 'Gaariga midigta ka imanaya waa inuu kuu oggolaado inaad hormarto, haddii aad adigu isgoyska gaarto marka hore.'
     explanation:
       sv: 'Fel. Väjningsplikten beror inte på vem som är först framme. När era kurser skär varandra ska du väja för fordon som kommer från höger.'
+      en: 'Wrong. The duty to give way does not depend on who arrives first. When your paths cross, you must give way to vehicles coming from the right.'
+      ar: 'خطأ. واجب إفساح الطريق لا يتوقف على مَن يصل أولًا. عندما يتقاطع خطّا سيرِكما، يجب أن تُفسح الطريق للمركبات القادمة من اليمين.'
+      so: 'Khalad. Waajibka mudnaan-siinta kuma xirna cidda marka hore gaarta. Marka dariiqyadiinnu is gooyaan, waa inaad mudnaanta siiso gaadiidka midigta ka imanaya.'
   - id: b
     correct: true
     text:
       sv: 'Du ska släppa fram bilen från höger.'
+      en: 'You must let the car from the right go first.'
+      ar: 'يجب أن تسمح للسيارة القادمة من اليمين بالمرور أولًا.'
+      so: 'Waa inaad gaariga midigta ka imanaya u oggolaato inuu hormaro.'
     explanation:
       sv: 'Rätt. När två fordons kurser skär varandra har föraren väjningsplikt mot fordon som närmar sig från höger, om inget annat gäller i korsningen.'
+      en: 'Correct. When the paths of two vehicles cross, a driver has a duty to give way to vehicles approaching from the right, unless other rules apply at the junction.'
+      ar: 'صحيح. عندما يتقاطع خطّا سير مركبتين، يكون على السائق واجب إفساح الطريق للمركبات التي تقترب من اليمين، ما لم يسرِ خلاف ذلك في التقاطع.'
+      so: 'Sax. Marka laba gaari ay dariiqyadoodu is gooyaan, darawalku wuxuu waajibka mudnaan-siinta u leeyahay gaadiidka midigta uga soo dhowaanaya, haddii aanu isgoyska ka jirin wax kale oo khuseeya.'
   - id: c
     text:
       sv: 'Den som kör på den bredaste vägen ska släppas fram.'
+      en: 'Whoever is driving on the wider road must be allowed to go first.'
+      ar: 'مَن يقود على الطريق الأعرض يجب أن يُسمح له بالمرور أولًا.'
+      so: 'Qofka ku socda waddada ugu ballaaran waa in loo oggolaado inuu hormaro.'
     explanation:
       sv: 'Fel. Vägens bredd avgör inte vem som har väjningsplikt. I en sådan korsning ska du väja för fordon från höger.'
+      en: 'Wrong. The width of the road does not decide who has the duty to give way. At a junction like this, you must give way to vehicles from the right.'
+      ar: 'خطأ. عرض الطريق لا يحدد مَن عليه واجب إفساح الطريق. في تقاطع كهذا، يجب أن تُفسح الطريق للمركبات القادمة من اليمين.'
+      so: 'Khalad. Ma aha ballaca waddada waxa go''aamiya cidda leh waajibka mudnaan-siinta. Isgoys noocaas ah, waa inaad mudnaanta siiso gaadiidka midigta ka imanaya.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
