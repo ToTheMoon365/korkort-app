@@ -127,6 +127,7 @@ function checkQuestion(question: Question, report: Report): void {
 function checkRoadSign(sign: RoadSign, report: Report): void {
   if (!mustBeComplete(sign.state)) return;
   requireAllLanguages(sign.name, 'name', 'the name', 'SWR-CMS-013', report);
+  requireAllLanguages(sign.meaning, 'meaning', 'the meaning', 'SWR-CMS-013', report);
 }
 
 function checkTheorySection(section: TheorySection, report: Report): void {
@@ -210,10 +211,10 @@ function isLater(record: VerificationRecord, than: VerificationRecord): boolean 
 /** The checks on a package definition that the schema cannot express. */
 export function checkPackage(definition: ContentPackage): ContentProblem[] {
   const problems: ContentProblem[] = [];
-  const report = (path: string, message: string): void => {
-    problems.push({ item: definition.id, path, message, requirement: 'SWR-CMS-036' });
+  const report = (path: string, message: string, requirement = 'SWR-CMS-036'): void => {
+    problems.push({ item: definition.id, path, message, requirement });
   };
-  const { contentLanguages: languages, testAreas, examFormat } = definition;
+  const { contentLanguages: languages, testAreas, roadSignCategories, examFormat } = definition;
 
   if (!languages.includes(originalLanguage)) {
     report(
@@ -245,6 +246,16 @@ export function checkPackage(definition: ContentPackage): ContentProblem[] {
       );
     }
   }
+  for (const category of duplicates(roadSignCategories.map(({ id }) => id)))
+    report('roadSignCategories', `lists ${category} twice`, 'SWR-CMS-050');
+  roadSignCategories.forEach((category, index) => {
+    for (const language of languages) {
+      if (category.name[language] === undefined) {
+        const message = `the name of road sign category ${category.id} lacks ${languageNames[language]}`;
+        report(`roadSignCategories[${String(index)}].name.${language}`, message, 'SWR-CMS-050');
+      }
+    }
+  });
   problems.push(...checkExamFormat(definition));
   return problems;
 }

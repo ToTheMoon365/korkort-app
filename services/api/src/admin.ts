@@ -1,0 +1,111 @@
+import { Hono } from 'hono';
+import { z } from 'zod';
+
+import type { Auth } from './auth.ts';
+import type { Database } from './db/database.ts';
+import { endEntitlement, entitlementsOf } from './entitlements.ts';
+import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
+import type { Mailer } from './mail.ts';
+import { isStaff } from './staff.ts';
+
+export interface AdminOptions {
+  db: Database;
+  auth: Auth;
+  mailer: Mailer;
+  /** The web page where testers download the app, which the invitation links to. */
+  appUrl: string;
+}
+
+/** The most addresses in one request, well above the pilot's testers. */
+const maxInvitations = 500;
+
+const address = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email({ error: 'must be an email address' }));
+
+const invitationRequest = z.object({
+  emails: z.array(address).min(1).max(maxInvitations),
+  accessEndsOn: z.iso.date({ error: 'must be a date such as 2027-03-31' }),
+});
+
+const entitlementQuery = z.object({ email: address });
+
+const refusals = {
+  'not found': { status: 404, error: 'There is no such entitlement.' },
+  'not given': {
+    status: 409,
+    error: 'Only access that the business owner gave can be ended. A purchase ends with a refund.',
+  },
+  'not current': { status: 409, error: 'The access has already ended.' },
+} as const;
+
+/**
+ * The admin functions of the pilot (ADR-001): invitations and the ending of
+ * given access. Every route needs the session of a staff account (SYS-149),
+ * which the admin scripts in `tools/admin` send as a bearer token.
+ */
+export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
+  const admin = new Hono();
+
+  admin.use('*', async (c, next) => {
+    const session = await auth.api.getSession({ headers: c.req.raw.headers });
+    if (session === null) return c.json({ error: 'Sign in with a staff account.' }, 401);
+    if (!(await isStaff(db, session.user.id))) {
+      return c.json({ error: 'This account is not a staff account.' }, 403);
+    }
+    await next();
+    return undefined;
+  });
+
+  // Invites testers to the pilot and sends the invitations (SWR-ADM-007).
+  admin.post('/invitations', async (c) => {
+    const now = new Date();
+    const request = invitationRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      return c.json({ error: 'Invalid invitations.', issues: z.flattenError(request.error) }, 400);
+    }
+    if (request.data.accessEndsOn < swedishDate(now)) {
+      return c.json({ error: 'The end date of the access has passed.' }, 400);
+    }
+    const emails = [...new Set(request.data.emails)];
+    const result = await sendInvitations(
+      db,
+      mailer,
+      { emails, accessEndsOn: request.data.accessEndsOn, appUrl },
+      now,
+    );
+    return c.json(result, result.sent.length > 0 ? 201 : 502);
+  });
+
+  // The invitations with their states: sent, used or expired (SWR-ADM-008).
+  admin.get('/invitations', async (c) => {
+    return c.json({ invitations: await invitationList(db, new Date()) });
+  });
+
+  // The entitlements of an account, found by its address.
+  admin.get('/entitlements', async (c) => {
+    const query = entitlementQuery.safeParse(c.req.query());
+    if (!query.success) return c.json({ error: 'Give the email address of an account.' }, 400);
+    const found = await entitlementsOf(db, query.data.email, new Date());
+    if (found === undefined) {
+      return c.json({ error: 'There is no account with that address.' }, 404);
+    }
+    return c.json({ entitlements: found });
+  });
+
+  // Ends given access before its end date (SWR-ADM-026, SWR-API-103).
+  admin.post('/entitlements/:id/end', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    if (!id.success) return c.json({ error: refusals['not found'].error }, 404);
+    const result = await endEntitlement(db, id.data, new Date());
+    if ('refused' in result) {
+      const { status, error } = refusals[result.refused];
+      return c.json({ error }, status);
+    }
+    return c.json({ entitlement: result.ended });
+  });
+
+  return admin;
+}

@@ -14,7 +14,7 @@ import { parseRelease } from './index.ts';
 const builtAt = '2026-12-10T08:00:00.000Z';
 
 const release = {
-  format: 1,
+  format: 2,
   number: 2,
   builtAt,
   package: {
@@ -24,6 +24,7 @@ const release = {
     licenceCategory: 'B',
     contentLanguages: ['sv', 'en', 'ar', 'so'],
     testAreas: [{ id: 'area-1', name: inAllLanguages('Area 1') }],
+    roadSignCategories: [{ id: 'warning', name: inAllLanguages('Warning signs') }],
     examFormat: {
       questions: 1,
       scored: 1,
@@ -57,8 +58,8 @@ describe('reading a release', () => {
   });
 
   it('refuses a release in another format, and names both formats', () => {
-    expect(() => parseRelease({ ...release, format: 2 })).toThrow(
-      'The release has format 2, but this code reads format 1.',
+    expect(() => parseRelease({ ...release, format: 1 })).toThrow(
+      'The release has format 1, but this code reads format 2.',
     );
     expect(() => parseRelease('not a release')).toThrow('The release has format undefined');
     expect(() => parseRelease(null)).toThrow('The release has format undefined');
@@ -70,5 +71,8 @@ describe('reading a release', () => {
     );
     expect(() => parseRelease(changed(release, ['number'], 0))).toThrow(/number/);
     expect(() => parseRelease({ ...release, extra: true })).toThrow(/extra/);
+    expect(() => parseRelease(removed(release, 'roadSigns', 0, 'meaning'))).toThrow(
+      /roadSigns\[0\]\.meaning/,
+    );
   });
 });

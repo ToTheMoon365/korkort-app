@@ -5,11 +5,13 @@
   "description": "The backend: accounts, entitlements, sync, content releases and the AI gateway (ADR-001, ADR-003).",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing": "./test/harness.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "staff:add": "node src/cli/add-staff.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",

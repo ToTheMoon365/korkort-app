@@ -492,6 +492,9 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
+      '@kortklar/api':
+        specifier: workspace:*
+        version: link:../services/api
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11

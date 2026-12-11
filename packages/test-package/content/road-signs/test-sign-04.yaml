@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z4
+category: sign-category-1
 name:
   sv: Testmärke Z4
   en: Test sign Z4
   ar: علامة الاختبار Z4
   so: Calaamadda tijaabada Z4
+meaning:
+  sv: Testmärke Z4 visar testregel 9.4.
+  en: Test sign Z4 shows test rule 9.4.
+  ar: علامة الاختبار Z4 تبين قاعدة الاختبار 9.4.
+  so: Calaamadda tijaabada Z4 waxay muujisaa xeerka tijaabada 9.4.
 image: media/sign-z4.svg
 sources:
   - name: Testförordningen

@@ -1,0 +1,220 @@
+// The commands of the business owner's admin scripts in the pilot (ADR-001):
+// invitations (SWR-ADM-007, SWR-ADM-008) and the ending of given access
+// (SWR-ADM-026). `cli.ts` runs them from the terminal.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
+
+export interface AdminIo {
+  fetch: Fetch;
+  /** Asks the person at the terminal, and returns the answer. */
+  ask: (question: string) => Promise<string>;
+  print: (line: string) => void;
+  /** Where the staff session stays between commands, readable only by its owner. */
+  sessionFile: string;
+  /** The API to sign in to when the command line names none, from KORTKLAR_API_URL. */
+  apiUrl?: string | undefined;
+}
+
+interface StoredSession {
+  apiUrl: string;
+  email: string;
+  token: string;
+}
+
+export const usage = `Usage: pnpm admin <command>
+
+  sign-in <email> [--api <url>]   Sign in with a staff account and a code by email
+  invite --until <date> [--file <path>] [<email>...]
+                                  Invite testers until the date, such as 2027-03-31
+  invitations                     List the invitations: sent, used or expired
+  end-access <email>              End the access that the tester was given
+  sign-out                        Sign out and forget the session
+
+The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
+
+/** Runs one admin command and returns the exit code. */
+export async function runAdmin(args: readonly string[], io: AdminIo): Promise<number> {
+  const [command, ...rest] = args;
+  try {
+    switch (command) {
+      case 'sign-in':
+        return await signIn(rest, io);
+      case 'sign-out':
+        return await signOut(io);
+      case 'invite':
+        return await invite(rest, io);
+      case 'invitations':
+        return await listInvitations(io);
+      case 'end-access':
+        return await endAccess(rest, io);
+      default:
+        io.print(usage);
+        return 2;
+    }
+  } catch (error) {
+    if (error instanceof AdminError) {
+      io.print(`Error: ${error.message}`);
+      if (error.status === 401) io.print('Sign in again: pnpm admin sign-in <email>');
+      return 1;
+    }
+    if (
+      error instanceof TypeError &&
+      'code' in error &&
+      error.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION'
+    ) {
+      io.print(`Error: ${error.message}`);
+      io.print(usage);
+      return 2;
+    }
+    throw error;
+  }
+}
+
+async function readSession(io: AdminIo): Promise<StoredSession | undefined> {
+  try {
+    return JSON.parse(await readFile(io.sessionFile, 'utf8')) as StoredSession;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The client with the stored session, or undefined after telling how to sign in. */
+async function signedInClient(io: AdminIo): Promise<AdminClient | undefined> {
+  const session = await readSession(io);
+  if (session === undefined) {
+    io.print('Sign in first: pnpm admin sign-in <email>');
+    return undefined;
+  }
+  return adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+}
+
+async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: [...args],
+    options: { api: { type: 'string' } },
+    allowPositionals: true,
+  });
+  const [email] = positionals;
+  const apiUrl = values.api ?? io.apiUrl;
+  if (email === undefined || positionals.length > 1 || apiUrl === undefined) {
+    io.print('Usage: pnpm admin sign-in <email> --api <url>, or set KORTKLAR_API_URL.');
+    return 2;
+  }
+  const client = adminClient({ apiUrl, fetch: io.fetch });
+  await client.requestCode(email);
+  const code = (await io.ask(`The sign-in code sent to ${email}: `)).trim();
+  const token = await client.signIn(email, code);
+  await mkdir(path.dirname(io.sessionFile), { recursive: true, mode: 0o700 });
+  const session: StoredSession = { apiUrl, email, token };
+  await writeFile(io.sessionFile, JSON.stringify(session), { mode: 0o600 });
+  io.print(`Signed in as ${email} at ${apiUrl}.`);
+  return 0;
+}
+
+async function signOut(io: AdminIo): Promise<number> {
+  const session = await readSession(io);
+  if (session !== undefined) {
+    // The API ends the session too, so that the token no longer works anywhere.
+    await io
+      .fetch(new URL('/api/auth/sign-out', session.apiUrl).toString(), {
+        method: 'POST',
+        headers: { authorization: `Bearer ${session.token}`, 'content-type': 'application/json' },
+        body: '{}',
+      })
+      .catch(() => undefined);
+  }
+  await rm(io.sessionFile, { force: true });
+  io.print('Signed out.');
+  return 0;
+}
+
+/** The addresses in a list such as a file: one or more on each line, with # for comments. */
+export function addressesIn(text: string): string[] {
+  return text
+    .split('\n')
+    .map((line) => line.replace(/#.*/, ''))
+    .flatMap((line) => line.split(/[\s,;]+/))
+    .filter((address) => address !== '');
+}
+
+async function invite(args: readonly string[], io: AdminIo): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: [...args],
+    options: { until: { type: 'string' }, file: { type: 'string' } },
+    allowPositionals: true,
+  });
+  const fromFile =
+    values.file === undefined ? [] : addressesIn(await readFile(values.file, 'utf8'));
+  const emails = [...positionals, ...fromFile];
+  if (values.until === undefined || emails.length === 0) {
+    io.print('Usage: pnpm admin invite --until <date> [--file <path>] [<email>...]');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { sent, failed } = await client.invite(emails, values.until);
+  for (const invitation of sent) io.print(`Sent to ${invitation.email}`);
+  for (const { email, error } of failed) io.print(`Not sent to ${email}: ${error}`);
+  io.print(
+    `${String(sent.length)} sent, ${String(failed.length)} not sent. The access ends after ${values.until}.`,
+  );
+  return failed.length === 0 ? 0 : 1;
+}
+
+/** A time as it reads in Sweden, such as 2027-02-10 10:00. */
+function swedishTime(iso: string): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'Europe/Stockholm',
+  }).format(new Date(iso));
+}
+
+async function listInvitations(io: AdminIo): Promise<number> {
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const invitations = await client.invitations();
+  if (invitations.length === 0) {
+    io.print('No invitations yet.');
+    return 0;
+  }
+  const width = Math.max(...invitations.map((invitation) => invitation.email.length));
+  io.print(`${'State'.padEnd(8)}${'Email'.padEnd(width + 2)}${'Sent'.padEnd(18)}Access until`);
+  for (const invitation of invitations) {
+    io.print(
+      `${invitation.state.padEnd(8)}${invitation.email.padEnd(width + 2)}${swedishTime(invitation.sentAt).padEnd(18)}${invitation.accessEndsOn}`,
+    );
+  }
+  const count = (state: string) =>
+    String(invitations.filter((invitation) => invitation.state === state).length);
+  io.print(
+    `${String(invitations.length)} invitations: ${count('sent')} sent, ${count('used')} used, ${count('expired')} expired.`,
+  );
+  return 0;
+}
+
+async function endAccess(args: readonly string[], io: AdminIo): Promise<number> {
+  const [email, ...rest] = args;
+  if (email === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin end-access <email>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const current = (await client.entitlements(email)).filter((entitlement) => entitlement.current);
+  if (current.length === 0) {
+    io.print(`${email} has no current access to end.`);
+    return 0;
+  }
+  for (const entitlement of current) {
+    const ended = await client.endEntitlement(entitlement.id);
+    io.print(
+      `Ended ${ended.package} from the ${ended.source}, which ran until ${ended.endsOn}, at ${swedishTime(ended.endedAt ?? '')}.`,
+    );
+  }
+  io.print(`${email} keeps the account and can sign in, but has no access.`);
+  return 0;
+}

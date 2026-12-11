@@ -77,6 +77,28 @@ export function assembleExam(
   };
 }
 
+/** A test area in which the release has fewer questions than the exam format needs. */
+export interface ExamShortfall {
+  testArea: string;
+  needed: number;
+  available: number;
+}
+
+/**
+ * The test areas in which the release has fewer questions than the exam
+ * format needs, in the order of the format. An exam can be assembled only
+ * when there are none, so the app checks this before it offers an exam.
+ */
+export function examShortfalls(
+  questions: readonly ExamQuestion[],
+  format: ExamFormat,
+): ExamShortfall[] {
+  return Object.entries(format.questionsPerTestArea).flatMap(([testArea, needed]) => {
+    const available = questions.filter((question) => question.testArea === testArea).length;
+    return available < needed ? [{ testArea, needed, available }] : [];
+  });
+}
+
 /** Passed when the correct scored answers reach the pass mark. Unscored questions never count (SWR-APP-014). */
 export function scoreExam(key: ExamKey, isCorrect: (questionId: string) => boolean): ExamResult {
   const correctScored = key.scoredIds.filter((id) => isCorrect(id)).length;

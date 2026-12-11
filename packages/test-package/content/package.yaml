@@ -24,6 +24,25 @@ testAreas:
       en: Test area 3
       ar: مجال الاختبار 3
       so: Qaybta tijaabada 3
+roadSignCategories:
+  - id: sign-category-1
+    name:
+      sv: Testkategori 1
+      en: Test category 1
+      ar: فئة الاختبار 1
+      so: Kooxda tijaabada 1
+  - id: sign-category-2
+    name:
+      sv: Testkategori 2
+      en: Test category 2
+      ar: فئة الاختبار 2
+      so: Kooxda tijaabada 2
+  - id: sign-category-3
+    name:
+      sv: Testkategori 3
+      en: Test category 3
+      ar: فئة الاختبار 3
+      so: Kooxda tijaabada 3
 examFormat:
   questions: 12
   scored: 10

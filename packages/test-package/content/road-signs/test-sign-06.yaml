@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z6
+category: sign-category-1
 name:
   sv: Testmärke Z6
   en: Test sign Z6
   ar: علامة الاختبار Z6
   so: Calaamadda tijaabada Z6
+meaning:
+  sv: Testmärke Z6 visar testregel 9.6.
+  en: Test sign Z6 shows test rule 9.6.
+  ar: علامة الاختبار Z6 تبين قاعدة الاختبار 9.6.
+  so: Calaamadda tijaabada Z6 waxay muujisaa xeerka tijaabada 9.6.
 image: media/sign-z6.svg
 sources:
   - name: Testförordningen

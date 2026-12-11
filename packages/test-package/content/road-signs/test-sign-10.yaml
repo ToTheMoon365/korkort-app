@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z10
+category: sign-category-2
 name:
   sv: Testmärke Z10
   en: Test sign Z10
   ar: علامة الاختبار Z10
   so: Calaamadda tijaabada Z10
+meaning:
+  sv: Testmärke Z10 visar testregel 9.10.
+  en: Test sign Z10 shows test rule 9.10.
+  ar: علامة الاختبار Z10 تبين قاعدة الاختبار 9.10.
+  so: Calaamadda tijaabada Z10 waxay muujisaa xeerka tijaabada 9.10.
 image: media/sign-z10.svg
 sources:
   - name: Testförordningen

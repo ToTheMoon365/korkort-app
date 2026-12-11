@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   assembleExam,
+  examShortfalls,
   scoreExam,
   seededRandom,
   type ExamFormat,
@@ -72,6 +73,23 @@ describe('exam assembly', () => {
     expect(() => assembleExam(questions, unreachable, seededRandom(1))).toThrow(
       /within its 12 questions/,
     );
+  });
+
+  it('names the test areas that lack questions for an exam, so that the app offers an exam only without them', () => {
+    expect(examShortfalls(questions, format)).toEqual([]);
+
+    const fewer = questions.filter(
+      (question) => question.testArea !== 'area-2' || question.id.endsWith('1'),
+    );
+    expect(examShortfalls(fewer, format)).toEqual([
+      { testArea: 'area-2', needed: 4, available: 3 },
+    ]);
+
+    const oneArea = questions.filter((question) => question.testArea === 'area-1');
+    expect(examShortfalls(oneArea, format)).toEqual([
+      { testArea: 'area-2', needed: 4, available: 0 },
+      { testArea: 'area-3', needed: 4, available: 0 },
+    ]);
   });
 });
 

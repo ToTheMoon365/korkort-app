@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.12
-date: 2026-12-10
+version: 1.13
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -187,7 +187,7 @@ id: TC-APP-013
 title: Remaining time
 verifies: SWR-APP-016, SYS-015
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-014 Submission at the time limit
@@ -1391,3 +1391,4 @@ status: approved
 | 1.10 | 2026-12-10 | Change request for D-110: TC-APP-104 is not run, because SWR-APP-138 and SYS-168 are deprecated. |
 | 1.11 | 2026-12-10 | TC-APP-008 passed: the automated test in `apps/learner/src/practice/Feedback.test.tsx` renders the explanation of a question with two source references and finds both with the name, the number and the section (WP-007). TC-APP-109 adds a system test of the session of mistakes, as WP-005 planned. |
 | 1.12 | 2026-12-10 | Change request for D-113: TC-APP-110 checks that the app refuses a forged update, and TC-APP-103 also verifies SYS-171. |
+| 1.13 | 2026-12-11 | TC-APP-013 passed: the automated test in `apps/learner/src/screens/exam.test.tsx` shows 9:05 on the question, the overview and the confirmation of the submission of an exam with 9 minutes and 5 seconds left, and the time counts down every second (WP-008). The same file runs the procedures of TC-APP-012 and TC-APP-014 to TC-APP-018 through the app's router and local store, and the system tests on the emulator follow (WP-038). |

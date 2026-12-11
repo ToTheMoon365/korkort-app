@@ -20,6 +20,7 @@
     "check:texts": "node tools/i18n/check-texts.ts",
     "content:release": "node tools/content/release.ts",
     "content:dev-release": "node tools/content/dev-release.ts",
+    "admin": "node tools/admin/cli.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm check:texts && pnpm check:trackers && pnpm check:licences && pnpm check:audit",
     "format": "prettier --write .",
     "lint": "eslint . && prettier --check .",

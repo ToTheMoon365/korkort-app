@@ -1,0 +1,37 @@
+# Admin scripts
+
+The business owner's admin functions in the pilot (ADR-001): invitations and the ending of given access. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+
+## Sign in
+
+The operator first makes the business owner's address a staff account (`pnpm --filter @kortklar/api staff:add`, see the [API's README](../../services/api/README.md#staff-accounts)). Then:
+
+```sh
+pnpm admin sign-in owner@example.org --api https://api.example.org
+```
+
+The API sends a code by email, and the script asks for it. `KORTKLAR_API_URL` can name the API instead of `--api`. The script keeps the session in `~/.config/kortklar/admin-session.json`, or under `XDG_CONFIG_HOME` when it is set, in a file that only you can read. The session ends 90 days after its last use. `pnpm admin sign-out` ends it at once, also at the API.
+
+## Invitations
+
+```sh
+pnpm admin invite --until 2027-03-31 anna@example.org bo@example.org
+pnpm admin invite --until 2027-03-31 --file testers.txt
+pnpm admin invitations
+```
+
+`invite` stores an invitation for each address and sends it by email (SWR-ADM-007). The email links to the page where testers download the app, and says that the invitation is valid for 30 days and that the access lasts up to and including the date after `--until`. A file lists one or more addresses on each line, separated by spaces, commas or semicolons, and `#` starts a comment. The script names every address that the email service refused, and you can invite those again.
+
+`invitations` lists every invitation, the newest first, as `sent`, `used` or `expired` (SWR-ADM-008), with the time of sending in Swedish time and the last day of the access.
+
+## Ending access
+
+```sh
+pnpm admin end-access anna@example.org
+```
+
+`end-access` ends the access that the tester got from invitations before its end date (SWR-ADM-026). The access ends at once, and the tester keeps the account and their answers and can still sign in. A new invitation gives access again.
+
+## Tests
+
+`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email.

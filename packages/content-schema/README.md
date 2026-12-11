@@ -60,6 +60,36 @@ origin:
 - `origin` is `work: original`, or `work: free-source` with `source` naming the free source. `ai` says whether AI took part in writing the item.
 - The parser reads YAML 1.2, so `1998:1276` stays text.
 
+A road sign has this shape:
+
+```yaml
+kind: road-sign
+id: se-b-sign-a1
+package: se-b
+version: 1
+state: draft
+code: A1
+category: warning
+name:
+  sv: ...
+meaning:
+  sv: ...
+image: media/sign-a1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 2 §
+origin:
+  work: free-source
+  source: Vägmärkesförordningen (2007:90), bilaga 1
+  ai: false
+```
+
+- `category` is the ID of one of the road sign categories of the package (SWR-CMS-049).
+- `name` also serves as the text alternative of the image. `meaning` says what the sign warns of, forbids, requires or tells.
+
+The package definition lists its road sign categories in `roadSignCategories`, in the order in which the app shows them (SWR-CMS-050). Each category has an `id` and a `name` in every content language of the package. Countries group their signs differently, so each package defines its own categories, as it does its test areas.
+
 ## States and checks
 
 | State | Meaning | The checks require |
@@ -123,12 +153,15 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 - The release carries the wording of every cited provision (SWR-CMS-004).
 - Every test area has at least as many knowledge points among the released questions as the exam format takes questions from it (SWR-CMS-009).
 - Every released question belongs to the package and to one of its test areas (SWR-CMS-023).
+- Every released road sign is in one of the road sign categories of the package (SWR-CMS-051).
 
 The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
 
 A release holds the package definition, the released items with their `publishedAt`, the cited provisions, and the index `published`. The index lists every item version that any release of the package has published, with its first publication time and a fingerprint of its content. Each release therefore knows the whole history, also of withdrawn items.
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
+
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 
