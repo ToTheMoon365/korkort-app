@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.12
-date: 2026-12-10
+version: 1.13
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -259,7 +259,7 @@ During an exam simulation, the app shall not show whether any answer is correct,
 id: SWR-APP-015
 title: No feedback during the exam
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-014
@@ -275,7 +275,7 @@ The app shall show the remaining time on every screen of an exam simulation, in 
 id: SWR-APP-016
 title: Remaining time
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-015
@@ -291,7 +291,7 @@ The app shall submit an exam simulation with the answers given so far when its t
 id: SWR-APP-017
 title: Submission at the time limit
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-015
@@ -307,7 +307,7 @@ The app shall store every answer of an ongoing exam simulation on the device whe
 id: SWR-APP-018
 title: Exam saved during the exam
 type: quality
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-015, SYS-016
@@ -323,7 +323,7 @@ The app shall let the learner go to any question of an exam simulation from an o
 id: SWR-APP-019
 title: Exam navigation
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-016
@@ -339,7 +339,7 @@ After an exam simulation, the app shall show pass or fail, the number of correct
 id: SWR-APP-020
 title: Exam result summary
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-017
@@ -355,7 +355,7 @@ After an exam simulation, the app shall let the learner go through every questio
 id: SWR-APP-021
 title: Exam review
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-017
@@ -371,7 +371,7 @@ Before an exam simulation in a package whose exam format lists extended time lim
 id: SWR-APP-022
 title: Extended time
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-018
@@ -2448,3 +2448,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.10 | 2026-12-10 | Change request for D-110: SWR-APP-138 (the pilot in Expo Go on iPhone) is deprecated, because the pilot runs only on Android. |
 | 1.11 | 2026-12-10 | WP-007 adds the practice screens. SWR-APP-010 is verified, because TC-APP-008 passes. SWR-APP-077 is verified: the app now shows the feedback from the stored event, and TC-APP-059 passes. SWR-APP-002, SWR-APP-005, SWR-APP-008, SWR-APP-009 and SWR-APP-011 are implemented, and their system test cases follow with the nightly emulator job (D-111). SWR-APP-001 waits for the entitlement from the sign-in (WP-011), and SWR-APP-003 for the question images (WP-007, part 2). |
 | 1.12 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-136 applies to the store apps too and refines SYS-171. SWR-APP-143 applies only signed updates, and SWR-APP-144 tells the learner when an access has ended. |
+| 1.13 | 2026-12-11 | WP-008 adds the exam simulation. SWR-APP-016 is verified, because TC-APP-013 passes. SWR-APP-015 and SWR-APP-017 to SWR-APP-022 are implemented, and their system test cases follow with the nightly emulator job (D-111, WP-038). |
