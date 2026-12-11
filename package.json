@@ -16,6 +16,7 @@
     "check:commits": "node tools/git/commitlint.mjs --range",
     "check:trackers": "node tools/deps/check-trackers.ts",
     "check:licences": "node tools/deps/check-licences.ts",
+    "notices": "node tools/deps/write-notices.ts",
     "check:audit": "pnpm audit --audit-level high",
     "check:texts": "node tools/i18n/check-texts.ts",
     "content:release": "node tools/content/release.ts",
