@@ -1,4 +1,4 @@
-import { buildRelease, type ContentRelease } from '@kortklar/content-schema';
+import { buildRelease, releaseFormat, type ContentRelease } from '@kortklar/content-schema';
 import { questionRecords } from '@kortklar/core';
 import { loadTestPackage } from '@kortklar/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -22,6 +22,9 @@ import {
 import { memoryDatabase } from './sqlite.ts';
 
 const testPackage = loadTestPackage();
+
+/** A release format that this code cannot read. */
+const otherFormat = releaseFormat + 1;
 
 /** A release of the test package, numbered as given. */
 function testRelease(number = 1): ContentRelease {
@@ -104,7 +107,7 @@ describe('content releases (SWR-APP-002)', () => {
     expect(question).not.toHaveProperty('origin');
     expect(installedRelease(db, 'test')).toMatchObject({
       package: 'test',
-      format: 1,
+      format: releaseFormat,
       number: 1,
       definition: { id: 'test', examFormat: { questions: 12 } },
     });
@@ -167,14 +170,14 @@ describe('content releases (SWR-APP-002)', () => {
     expect(
       installRelease(
         db,
-        { format: 1, number: 2, package: { id: 'test' } },
+        { format: releaseFormat, number: 2, package: { id: 'test' } },
         '2026-12-09T12:00:00.000Z',
       ),
     ).toBe(false);
     expect(
       installRelease(
         db,
-        { format: 1, number: 1, package: { id: 'test' } },
+        { format: releaseFormat, number: 1, package: { id: 'test' } },
         '2026-12-09T12:00:00.000Z',
       ),
     ).toBe(false);
@@ -182,17 +185,17 @@ describe('content releases (SWR-APP-002)', () => {
     expect(() =>
       installRelease(
         db,
-        { format: 1, number: 3, package: { id: 'test' } },
+        { format: releaseFormat, number: 3, package: { id: 'test' } },
         '2026-12-09T12:00:00.000Z',
       ),
     ).toThrow(/release schema/);
     expect(() =>
       installRelease(
         db,
-        { format: 2, number: 2, package: { id: 'test' } },
+        { format: otherFormat, number: 2, package: { id: 'test' } },
         '2026-12-09T12:00:00.000Z',
       ),
-    ).toThrow(/has format 2/);
+    ).toThrow(`has format ${String(otherFormat)}`);
     expect(installedRelease(db, 'test')?.installedAt).toBe('2026-12-09T11:00:00.000Z');
   });
 
@@ -200,8 +203,10 @@ describe('content releases (SWR-APP-002)', () => {
     const db = newStore();
     installRelease(db, testRelease(1), '2026-12-09T11:00:00.000Z');
     expect(() =>
-      installRelease(db, { ...testRelease(2), format: 2 }, '2026-12-09T12:00:00.000Z'),
-    ).toThrow('The release has format 2, but this code reads format 1.');
+      installRelease(db, { ...testRelease(2), format: otherFormat }, '2026-12-09T12:00:00.000Z'),
+    ).toThrow(
+      `The release has format ${String(otherFormat)}, but this code reads format ${String(releaseFormat)}.`,
+    );
     const broken = { ...testRelease(2), questions: [{ id: 'test-q-1-01' }] };
     expect(() => installRelease(db, broken, '2026-12-09T12:00:00.000Z')).toThrow(/release schema/);
     expect(installedRelease(db, 'test')?.number).toBe(1);
@@ -212,7 +217,7 @@ describe('content releases (SWR-APP-002)', () => {
     installRelease(db, testRelease(5), '2026-12-09T11:00:00.000Z');
     db.runSync('UPDATE releases SET format = 0', []);
     expect(installRelease(db, testRelease(4), '2026-12-09T12:00:00.000Z')).toBe(true);
-    expect(installedRelease(db, 'test')).toMatchObject({ format: 1, number: 4 });
+    expect(installedRelease(db, 'test')).toMatchObject({ format: releaseFormat, number: 4 });
     expect(publishedQuestions(db, 'test')).toHaveLength(90);
   });
 

@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z2
+category: sign-category-1
 name:
   sv: Testmärke Z2
   en: Test sign Z2
   ar: علامة الاختبار Z2
   so: Calaamadda tijaabada Z2
+meaning:
+  sv: Testmärke Z2 visar testregel 9.2.
+  en: Test sign Z2 shows test rule 9.2.
+  ar: علامة الاختبار Z2 تبين قاعدة الاختبار 9.2.
+  so: Calaamadda tijaabada Z2 waxay muujisaa xeerka tijaabada 9.2.
 image: media/sign-z2.svg
 sources:
   - name: Testförordningen

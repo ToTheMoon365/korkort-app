@@ -25,6 +25,36 @@ describe('the complete fixtures', () => {
   });
 });
 
+describe('road signs', () => {
+  it('TC-CMS-028 accepts a complete road sign, and names each field of the model that a copy lacks', () => {
+    expect(problems(approvedRoadSign())).toEqual([]);
+    const fields: [string[], string][] = [
+      [['package'], 'SWR-CMS-049'],
+      [['code'], 'SWR-CMS-049'],
+      [['category'], 'SWR-CMS-049'],
+      [['image'], 'SWR-CMS-049'],
+      [['name'], 'SWR-CMS-049'],
+      [['name', 'sv'], 'SWR-CMS-049'],
+      [['meaning'], 'SWR-CMS-049'],
+      [['meaning', 'sv'], 'SWR-CMS-049'],
+      [['sources'], 'SWR-CMS-003'],
+      [['version'], 'SWR-CMS-049'],
+      [['state'], 'SWR-CMS-025'],
+    ];
+    for (const [path, requirement] of fields) {
+      expect(problems(removed(approvedRoadSign(), ...path))).toEqual([
+        `sign-1: ${path.join('.')}: is required (${requirement})`,
+      ]);
+    }
+  });
+
+  it('TC-CMS-028 rejects a sign category that is not an ID', () => {
+    expect(problems(changed(approvedRoadSign(), ['category'], 'Warning signs'))).toEqual([
+      'sign-1: category: must be lowercase letters and digits, joined by single hyphens (SWR-CMS-049)',
+    ]);
+  });
+});
+
 describe('answer options', () => {
   const withOptions = (count: number, correct: number): unknown =>
     changed(
@@ -100,16 +130,23 @@ describe('source references', () => {
 });
 
 describe('content languages', () => {
-  it('TC-CMS-008 names each item whose road sign name or theory section lacks Somali', () => {
+  it('TC-CMS-008 names each item whose road sign name, road sign meaning or theory section lacks Somali', () => {
     const release = [
       approvedQuestion(),
-      removed(approvedRoadSign(), 'name', 'so'),
+      removed(approvedRoadSign('sign-1'), 'name', 'so'),
+      removed(approvedRoadSign('sign-2'), 'meaning', 'so'),
       removed(approvedTheorySection(), 'text', 'so'),
     ];
     expect(problems(...release)).toEqual([
       'sign-1: name.so: the name lacks Somali (SWR-CMS-013)',
+      'sign-2: meaning.so: the meaning lacks Somali (SWR-CMS-013)',
       'theory-1: text.so: the text lacks Somali (SWR-CMS-013)',
     ]);
+  });
+
+  it('lets a draft road sign lack the translations of its name and meaning', () => {
+    const draft = changed(approvedRoadSign(), ['state'], 'draft');
+    expect(problems(removed(removed(draft, 'name', 'ar'), 'meaning', 'so'))).toEqual([]);
   });
 
   it('TC-CMS-008 requires every language in the question and its options', () => {

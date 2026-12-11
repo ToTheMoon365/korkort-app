@@ -4,8 +4,8 @@ title: Software Requirements - AI Services (AI)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.1
-date: 2026-12-07
+version: 1.2
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -232,7 +232,7 @@ The evaluation runner shall add the cost of each run to the month's AI cost tota
 id: SWR-AI-013
 title: Evaluation costs counted
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-038
@@ -316,7 +316,7 @@ The evaluation runner shall send every item through the gateway's code and fail 
 id: SWR-AI-018
 title: Automatic checks of answers
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-031, SYS-032, SYS-033
@@ -466,3 +466,4 @@ rationale: AI processing stays in the EU/EEA (SYS-138, ADR-005).
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-AI-022 to SWR-AI-026 for SYS-070 to SYS-168, approved by the PO's merge. |
+| 1.2 | 2026-12-11 | WP-016 adds the evaluation runner in `tools/eval`. SWR-AI-018 is verified, because TC-AI-014 passes. SWR-AI-013 is implemented: the runner adds the cost of every model call to the month's total through the gateway's store. TC-AI-011 runs when the API keeps that total in its database. |

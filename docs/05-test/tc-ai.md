@@ -4,8 +4,8 @@ title: Test Cases - AI Services (AI)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.0
-date: 2026-12-07
+version: 1.1
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -187,7 +187,7 @@ id: TC-AI-014
 title: Automatic checks of answers
 verifies: SWR-AI-018, SYS-031, SYS-032, SYS-033
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-015 Quality and safety gates
@@ -233,3 +233,4 @@ status: approved
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
+| 1.1 | 2026-12-11 | TC-AI-014 passed. Vitest tests in `tools/eval` that carry its ID run the automatic checks on prepared answers, and send four items with recorded answers through the evaluation runner and the gateway core (WP-016). |

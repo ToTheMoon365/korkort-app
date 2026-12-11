@@ -26,6 +26,12 @@ export const shape = {
   questionsPerArea: 30,
   knowledgePointsPerArea: 15,
   roadSigns: 12,
+  /**
+   * The road signs in each road sign category, in order: signs 1 to 6, 7 to
+   * 10, and 11 and 12. The last category has too few signs for practice to
+   * take all three wrong choices from it.
+   */
+  roadSignsPerCategory: [6, 4, 2],
   theorySectionsPerArea: 2,
 } as const;
 
@@ -86,6 +92,10 @@ function provision(chapter: number, section: number): Input<'provision'> {
 
 function definition(): Input<'package'> {
   const areas = range(shape.testAreas).map((area) => ({ id: areaId(area), name: areaName(area) }));
+  const categories = range(shape.roadSignsPerCategory.length).map((category) => ({
+    id: categoryId(category),
+    name: categoryName(category),
+  }));
   return {
     kind: 'package',
     id: testPackageId,
@@ -93,6 +103,7 @@ function definition(): Input<'package'> {
     licenceCategory: 'B',
     contentLanguages: [...contentLanguages],
     testAreas: areas,
+    roadSignCategories: categories,
     examFormat: {
       questions: 12,
       scored: 10,
@@ -203,7 +214,9 @@ function roadSign(number: number): Input<'road-sign'> {
     version: 1,
     state: 'approved',
     code: `Z${String(number)}`,
+    category: categoryId(signCategory(number)),
     name: signName(number),
+    meaning: signMeaning(number),
     image: signFile(number),
     sources: [source],
     origin: { work: 'free-source', source: 'Testkällan: fria testmärken', ai: false },
@@ -280,6 +293,41 @@ function signName(number: number): Texts {
     en: `Test sign ${code}`,
     ar: `علامة الاختبار ${code}`,
     so: `Calaamadda tijaabada ${code}`,
+  };
+}
+
+function signMeaning(number: number): Texts {
+  const code = `Z${String(number)}`;
+  const rule = `9.${String(number)}`;
+  return {
+    sv: `Testmärke ${code} visar testregel ${rule}.`,
+    en: `Test sign ${code} shows test rule ${rule}.`,
+    ar: `علامة الاختبار ${code} تبين قاعدة الاختبار ${rule}.`,
+    so: `Calaamadda tijaabada ${code} waxay muujisaa xeerka tijaabada ${rule}.`,
+  };
+}
+
+/** The road sign category of sign `number`, as shape.roadSignsPerCategory gives it. */
+function signCategory(number: number): number {
+  let last = 0;
+  for (const [index, count] of shape.roadSignsPerCategory.entries()) {
+    last += count;
+    if (number <= last) return index + 1;
+  }
+  throw new Error(`Test sign ${String(number)} is in no road sign category.`);
+}
+
+function categoryId(category: number): string {
+  return `sign-category-${String(category)}`;
+}
+
+function categoryName(category: number): Texts {
+  const c = String(category);
+  return {
+    sv: `Testkategori ${c}`,
+    en: `Test category ${c}`,
+    ar: `فئة الاختبار ${c}`,
+    so: `Kooxda tijaabada ${c}`,
   };
 }
 

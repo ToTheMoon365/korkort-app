@@ -6,11 +6,17 @@ package: test
 version: 1
 state: approved
 code: Z3
+category: sign-category-1
 name:
   sv: Testmärke Z3
   en: Test sign Z3
   ar: علامة الاختبار Z3
   so: Calaamadda tijaabada Z3
+meaning:
+  sv: Testmärke Z3 visar testregel 9.3.
+  en: Test sign Z3 shows test rule 9.3.
+  ar: علامة الاختبار Z3 تبين قاعدة الاختبار 9.3.
+  so: Calaamadda tijaabada Z3 waxay muujisaa xeerka tijaabada 9.3.
 image: media/sign-z3.svg
 sources:
   - name: Testförordningen
