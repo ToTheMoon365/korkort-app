@@ -46,7 +46,7 @@ export interface EvaluationOptions {
 }
 
 /** The answer to one item of a set. */
-export interface ItemResult {
+interface ItemResult {
   id: string;
   /** The language in which the item asked. */
   language: ContentLanguage;
