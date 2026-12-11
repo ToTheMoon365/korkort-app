@@ -11,7 +11,9 @@
   "settings": {
     "title": "Dejinta",
     "language": "Luqadda",
-    "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato."
+    "languageHint": "Abka wuxuu qoraalladiisa ku muujiyaa luqadda aad doorato.",
+    "about": "Ku saabsan abka",
+    "openSource": "Barnaamijyada il-furan"
   },
   "practice": {
     "title": "Tababar",
@@ -48,5 +50,11 @@
     "en": "Ingiriis",
     "ar": "Carabi",
     "so": "Soomaali"
+  },
+  "openSource": {
+    "title": "Barnaamijyada il-furan",
+    "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
+    "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
+    "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}"
   }
 }

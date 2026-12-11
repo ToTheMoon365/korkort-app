@@ -11,7 +11,9 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
-    "languageHint": "The app shows its texts in the language you choose."
+    "languageHint": "The app shows its texts in the language you choose.",
+    "about": "About the app",
+    "openSource": "Open-source software"
   },
   "practice": {
     "title": "Practice",
@@ -48,5 +50,11 @@
     "en": "English",
     "ar": "Arabic",
     "so": "Somali"
+  },
+  "openSource": {
+    "title": "Open-source software",
+    "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
+    "originalLanguage": "The licence texts are shown in their original language.",
+    "versionAndLicence": "Version {{version}} · Licence: {{licence}}"
   }
 }

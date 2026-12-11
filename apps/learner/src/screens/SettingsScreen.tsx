@@ -10,6 +10,7 @@ import { Screen } from '../design/Screen';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
+import { AboutSection } from '../legal/AboutSection';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -41,6 +42,7 @@ export function SettingsScreen() {
           />
         ))}
       </View>
+      <AboutSection />
     </Screen>
   );
 }
