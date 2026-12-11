@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
-date: 2026-12-10
+version: 1.4
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -131,7 +131,7 @@ The admin shall let the business owner create invitations for a list of email ad
 id: SWR-ADM-007
 title: Create invitations
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-156, SYS-159
@@ -148,7 +148,7 @@ The admin shall list the invitations with their state: sent, used or expired.
 id: SWR-ADM-008
 title: Invitation list
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-156
@@ -181,7 +181,7 @@ The admin shall let the business owner end an entitlement whose source is an inv
 id: SWR-ADM-026
 title: End given access
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-174
@@ -527,3 +527,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.1 | 2026-12-07 | Added SWR-ADM-007 to SWR-ADM-024 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-ADM-025 adds the open-source notices. |
 | 1.3 | 2026-12-10 | Change request for D-114: SWR-ADM-026 ends access that the business owner gave, and SWR-ADM-027 to SWR-ADM-029 handle free access codes. |
+| 1.4 | 2026-12-11 | WP-010 adds the admin scripts in `tools/admin`. SWR-ADM-007, SWR-ADM-008 and SWR-ADM-026 are implemented. TC-ADM-002 runs on the deployed system with real email, and TC-ADM-007 with the sync (WP-026). |

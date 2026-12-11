@@ -3,8 +3,8 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.2
-date: 2026-12-10
+version: 0.3
+date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
@@ -75,8 +75,8 @@ These terms are used in the tables:
 | PD-002 | An invitation (table `invitations`): the email address, the time of sending, the end date of the access, the time of use and the account that used it. | Only invited people get an account in the pilot, and the invitation sets when their access ends. | Legitimate interest: a closed pilot with testers whom the PO chose. Contract once the invitation is used. | API database | A used invitation: with the account. An unused invitation: deleted 30 days after it expired, which is 60 days after it was sent. | SWR-API-012, SWR-API-013, SWR-ADM-007, SWR-ADM-008 |
 | PD-003 | A sign-in code (table `verifications`): a hash of the code, an identifier that contains the email address, the wrong attempts and the expiry time. The code itself goes only into the email. | Sign-in. | Contract | API database | Until it is used, or for 10 minutes. A daily job deletes expired codes (G-3). | SWR-API-009, SWR-API-010 |
 | PD-004 | A request for a code (table `sign_in_code_requests`): the email address and the time. | The limit of 5 codes per address and hour, which stops misuse of the sign-in email. | Legitimate interest | API database | 1 hour. Each new request deletes the requests that are older than an hour, and a daily job deletes the rest (G-3). | SWR-API-011 |
-| PD-005 | A device session (table `sessions`): a random token, its expiry, and the times of creation and last use. The API stores no IP address or user agent with it. The device keeps the token in expo-secure-store. | Keep a device signed in. | Contract | API database, device | Until the device signs out, until 90 days pass without a request, or until the account moves to another address. A daily job deletes ended sessions (G-3). | SWR-API-014, SWR-API-016, SWR-APP-084 |
-| PD-006 | An entitlement (table `entitlements`): the account, the package, the source, the invitation and the end date. | Access to the car B package. | Contract | API database | With the account. | SWR-API-013, SWR-API-041 |
+| PD-005 | A device session (table `sessions`): a random token, its expiry, and the times of creation and last use. The API stores no IP address or user agent with it. The device keeps the token in expo-secure-store. The admin scripts keep the token of a staff session in a file that only the staff member can read (`tools/admin`). | Keep a device signed in. | Contract | API database, device | Until the device signs out, until 90 days pass without a request, or until the account moves to another address. A daily job deletes ended sessions (G-3). | SWR-API-014, SWR-API-016, SWR-APP-084 |
+| PD-006 | An entitlement (table `entitlements`): the account, the package, the source, the invitation, the end date, and the time when the business owner ended it before the end date. | Access to the car B package. | Contract | API database | With the account. | SWR-API-013, SWR-API-041, SWR-API-103 |
 
 The tables `users` and `accounts` come from Better Auth. The columns `users.name` and `users.image` stay empty, because the pilot collects no names or pictures (G-2). The table `accounts` stays empty in the pilot, because sign-in with email codes creates no row in it. From the launch, it holds the link to the eID.
 
@@ -195,3 +195,4 @@ None yet.
 |---|---|---|
 | 0.1 | 2026-12-10 | First version (WP-017). It covers the pilot's personal data, the data planned for the launch, the external services and the gaps. |
 | 0.2 | 2026-12-10 | G-1 is closed: our own update server replaces EAS Update (ADR-010), and the pilot runs only on Android (D-110). |
+| 0.3 | 2026-12-11 | WP-010: PD-006 holds the time when the business owner ended an entitlement (SWR-API-103), and PD-005 the staff session that the admin scripts keep. |
