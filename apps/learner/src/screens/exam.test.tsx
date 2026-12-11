@@ -188,19 +188,27 @@ describe('during the exam', () => {
     expect(answerEvents(openStore(), 'test')).toEqual([]);
   });
 
-  it('TC-APP-013 shows the time left on the question and the overview, and counts down every second (SWR-APP-016)', async () => {
+  it('TC-APP-013 shows the time left on every screen of the exam, and counts down every second (SWR-APP-016)', async () => {
     await startExam();
     await wait(55_000);
 
+    // The question, the overview and the confirmation of the submission.
+    expect(screen.getByText('Fråga 1 av 12')).toBeOnTheScreen();
     expect(screen.getByText('9:05')).toBeOnTheScreen();
     expect(timeLeft()).toBe('9 minuter och 5 sekunder kvar');
-    await wait(1_000);
-    expect(screen.getByText('9:04')).toBeOnTheScreen();
-
     await fireEvent.press(screen.getByTestId('open-overview'));
     expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
-    expect(screen.getByText('9:04')).toBeOnTheScreen();
+    expect(screen.getByText('9:05')).toBeOnTheScreen();
+    await press('Lämna in provet');
+    expect(screen.getByRole('header', { name: 'Vill du lämna in provet?' })).toBeOnTheScreen();
+    expect(screen.getByText('9:05')).toBeOnTheScreen();
+
     await wait(1_000);
+    expect(screen.getByText('9:04')).toBeOnTheScreen();
+    await press('Fortsätt provet');
+    await fireEvent.press(screen.getByTestId('close-overview'));
+    await wait(1_000);
+    expect(screen.getByText('Fråga 1 av 12')).toBeOnTheScreen();
     expect(screen.getByText('9:03')).toBeOnTheScreen();
     expect(timeLeft()).toBe('9 minuter och 3 sekunder kvar');
   });
