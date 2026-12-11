@@ -1,46 +1,87 @@
 import Check from 'lucide-react-native/icons/check';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
+import { developmentPackageNames } from '../content/releases';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
+import { useStudyPackages } from '../practice/StudyPackageProvider';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
+  const { packages, packageId, choose } = useStudyPackages();
+
+  function packageName(id: string): string {
+    const name = developmentPackageNames()[id];
+    return name === undefined ? id : t(name);
+  }
 
   return (
     <Screen>
       <BackButton label={t('common.back')} />
-      <AppText variant="title" accessibilityRole="header" style={styles.title}>
-        {t('settings.title')}
-      </AppText>
-      <AppText accessibilityRole="header" style={styles.sectionTitle}>
-        {t('settings.language')}
-      </AppText>
-      <AppText variant="muted">{t('settings.languageHint')}</AppText>
-      <View
-        accessibilityRole="radiogroup"
-        accessibilityLabel={t('settings.language')}
-        style={styles.options}
-      >
-        {languages.map((option) => (
-          <LanguageOption
-            key={option}
-            language={option}
-            selected={option === language}
-            onSelect={() => {
-              setLanguage(option);
-            }}
-          />
-        ))}
-      </View>
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" accessibilityRole="header" style={styles.title}>
+          {t('settings.title')}
+        </AppText>
+        <AppText accessibilityRole="header" style={styles.sectionTitle}>
+          {t('settings.language')}
+        </AppText>
+        <AppText variant="muted">{t('settings.languageHint')}</AppText>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={t('settings.language')}
+          style={styles.options}
+        >
+          {languages.map((option) => (
+            <LanguageOption
+              key={option}
+              language={option}
+              selected={option === language}
+              onSelect={() => {
+                setLanguage(option);
+              }}
+            />
+          ))}
+        </View>
+        {/* Only the development build carries more than one package (StudyPackageProvider). */}
+        {__DEV__ && packages.length > 1 && (
+          <View style={styles.section}>
+            <AppText accessibilityRole="header" style={styles.sectionTitle}>
+              {t('settings.package')}
+            </AppText>
+            <AppText variant="muted">{t('settings.packageHint')}</AppText>
+            <View
+              accessibilityRole="radiogroup"
+              accessibilityLabel={t('settings.package')}
+              style={styles.options}
+            >
+              {packages.map((option) => (
+                <Pressable
+                  key={option}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: option === packageId }}
+                  onPress={() => {
+                    choose(option);
+                  }}
+                  style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+                >
+                  <AppText style={styles.optionNames}>{packageName(option)}</AppText>
+                  {option === packageId && (
+                    <Icon icon={Check} colour={colours.accent} testID={`selected-${option}`} />
+                  )}
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
+      </ScrollView>
     </Screen>
   );
 }
@@ -86,9 +127,15 @@ const styles = StyleSheet.create({
   pressed: {
     backgroundColor: colours.pressed,
   },
+  content: {
+    paddingBottom: spacing.l,
+  },
   title: {
     marginTop: spacing.m,
     marginBottom: spacing.l,
+  },
+  section: {
+    marginTop: spacing.xl,
   },
   sectionTitle: {
     fontWeight: '700',

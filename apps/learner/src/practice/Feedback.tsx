@@ -6,6 +6,7 @@ import {
 import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
+import CircleDashed from 'lucide-react-native/icons/circle-dashed';
 import CircleX from 'lucide-react-native/icons/circle-x';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
@@ -20,8 +21,11 @@ import type { Language } from '../i18n/languages';
 
 interface FeedbackProps {
   question: StoredQuestion;
-  /** The stored answer, from which the feedback comes. */
-  answer: StoredAnswer;
+  /**
+   * The stored answer, from which the feedback comes, or undefined for a
+   * question that the learner left without an answer in an exam.
+   */
+  answer: StoredAnswer | undefined;
   /** The content language. */
   language: Language;
   /** The wording of the provisions in the release on the device. */
@@ -34,7 +38,9 @@ interface FeedbackProps {
  * correct, the explanation of the option they chose in the content language
  * shown (SWR-APP-009), and every source reference of the question
  * (SWR-APP-010). Tapping a reference opens the wording of the provision from
- * the release on the device (SWR-APP-011).
+ * the release on the device (SWR-APP-011). The review of an exam shows the
+ * same for each question (SWR-APP-021), and for a question left without an
+ * answer the explanation of the correct option.
  */
 export function Feedback({
   question,
@@ -44,26 +50,28 @@ export function Feedback({
   onOpenProvision,
 }: FeedbackProps) {
   const { t } = useTranslation();
-  const chosen = question.options.find((option) => option.id === answer.answer);
+  const explained =
+    answer === undefined
+      ? question.options.find((option) => option.correct)
+      : question.options.find((option) => option.id === answer.answer);
   const explanation =
-    chosen?.explanation === undefined ? undefined : textIn(chosen.explanation, language);
+    explained?.explanation === undefined ? undefined : textIn(explained.explanation, language);
+  const result =
+    answer === undefined
+      ? { icon: CircleDashed, colour: colours.incorrect, text: t('exam.notAnswered') }
+      : answer.correct
+        ? { icon: CircleCheck, colour: colours.correct, text: t('practice.correct') }
+        : { icon: CircleX, colour: colours.incorrect, text: t('practice.incorrect') };
 
   return (
     <View style={styles.feedback}>
       <View
         accessibilityLiveRegion="polite"
-        style={[styles.result, answer.correct ? styles.correct : styles.incorrect]}
+        style={[styles.result, answer?.correct === true ? styles.correct : styles.incorrect]}
       >
-        <Icon
-          icon={answer.correct ? CircleCheck : CircleX}
-          colour={answer.correct ? colours.correct : colours.incorrect}
-        />
-        <AppText
-          variant="title"
-          accessibilityRole="header"
-          style={{ color: answer.correct ? colours.correct : colours.incorrect }}
-        >
-          {answer.correct ? t('practice.correct') : t('practice.incorrect')}
+        <Icon icon={result.icon} colour={result.colour} />
+        <AppText variant="title" accessibilityRole="header" style={{ color: result.colour }}>
+          {result.text}
         </AppText>
       </View>
       {explanation !== undefined && (
