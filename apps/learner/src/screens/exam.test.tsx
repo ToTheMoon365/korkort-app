@@ -404,6 +404,23 @@ describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
   });
 });
 
+describe('the exam in Arabic (SWR-APP-060)', () => {
+  it('lays out the exam from right to left, with the arrow back to the question mirrored', async () => {
+    setDeviceLanguage('ar', 'rtl');
+    await startApp();
+    await fireEvent.press(screen.getByTestId('exam'));
+    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
+
+    await fireEvent.press(screen.getByTestId('start-exam'));
+    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
+    expect(screen.getByText('10:00')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    expect(screen.getByTestId('close-overview-icon', { includeHiddenElements: true })).toHaveStyle({
+      transform: [{ scaleX: -1 }],
+    });
+  });
+});
+
 describe("the development build's choice of package", () => {
   it('studies the preview of the drafts first, and the test package once the PO chooses it in the settings', async () => {
     jest.mocked(releases.bundledReleases).mockRestore();

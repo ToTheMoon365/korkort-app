@@ -248,7 +248,7 @@ function BarButton({ icon, directional = false, label, onPress, testID }: BarBut
       testID={testID}
       style={({ pressed }) => [styles.barButton, pressed && styles.pressed]}
     >
-      <Icon icon={icon} directional={directional} />
+      <Icon icon={icon} directional={directional} testID={`${testID}-icon`} />
       <AppText>{label}</AppText>
     </Pressable>
   );
