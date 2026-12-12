@@ -1,6 +1,19 @@
 // Replaces the native modules that the app uses, before each test file.
 // Tests set the device language with `setDeviceLanguage()`.
 import { jest } from '@jest/globals';
+// Gesture Handler's own mocks of its native parts (ADR-011).
+import 'react-native-gesture-handler/jestSetup';
+
+// Gesture Handler uses Reanimated and Worklets when it finds them. Under Jest
+// it finds neither, so it calls the gestures' callbacks as plain JavaScript.
+jest.mock('react-native-gesture-handler/src/handlers/gestures/reanimatedWrapper', () => ({
+  Reanimated: undefined,
+  Worklets: undefined,
+}));
+jest.mock('react-native-gesture-handler/lib/module/handlers/gestures/reanimatedWrapper', () => ({
+  Reanimated: undefined,
+  Worklets: undefined,
+}));
 
 // The part of the SQLite built into Node.js that the expo-sqlite mock uses.
 // The app has no Node.js types, because its code runs on Hermes. Jest lets a
@@ -89,3 +102,48 @@ jest.mock('expo-crypto', () => {
     getRandomBytes: (count: number) => new Uint8Array(randomBytes(count)),
   };
 });
+
+// Reanimated and Worklets need native modules that Jest lacks. The app uses
+// few of their functions, so these stand-ins give shared values that hold
+// plain values and animations that end at once (ADR-011).
+jest.mock('react-native-worklets', () => ({
+  __esModule: true,
+  scheduleOnRN: (callback: (...args: unknown[]) => void, ...args: unknown[]) => {
+    callback(...args);
+  },
+}));
+
+/** Stands in for Reanimated in the tests. */
+function mockReanimated() {
+  const { View } = jest.requireActual<{ View: unknown }>('react-native');
+  const { useRef } = jest.requireActual<{ useRef: <T>(value: T) => { current: T } }>('react');
+  function useSharedValue<T>(initial: T) {
+    const holder = { value: initial };
+    return useRef({
+      get value() {
+        return holder.value;
+      },
+      set value(next: T) {
+        holder.value = next;
+      },
+      get: () => holder.value,
+      set: (next: T) => {
+        holder.value = next;
+      },
+    }).current;
+  }
+  const createAnimatedComponent = (component: unknown) => component;
+  return {
+    __esModule: true,
+    default: { View, createAnimatedComponent },
+    createAnimatedComponent,
+    useSharedValue,
+    useAnimatedStyle: (updater: () => object) => updater(),
+    withTiming: <T>(value: T) => value,
+  };
+}
+
+jest.mock('react-native-reanimated', () => mockReanimated());
+// expo-router's testing library mocks Reanimated with this file, whose real
+// version fails under Jest with Reanimated 4.7, so it gets the stand-in too.
+jest.mock('react-native-reanimated/mock', () => mockReanimated());

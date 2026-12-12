@@ -39,8 +39,9 @@
     "legalBasis": "Legal basis",
     "openProvision": "Shows the wording of the law",
     "image": "Image",
+    "openImage": "Opens the image in full screen, where you can zoom in.",
     "video": "Video",
-    "mediaLater": "The image or video appears in a later version of the app.",
+    "videoLater": "The video appears in a later version of the app.",
     "mistakesDone": "Well done! You have answered all your mistakes correctly.",
     "noQuestions": "There are no questions to practise here."
   },
@@ -129,5 +130,13 @@
     "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
     "originalLanguage": "The licence texts are shown in their original language.",
     "versionAndLicence": "Version {{version}} · Licence: {{licence}}"
+  },
+  "image": {
+    "close": "Close the image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomLevel": "{{percent}}%",
+    "hint": "Pinch to zoom, or use the buttons. Tap a point to move it to the centre.",
+    "missing": "The image is missing."
   }
 }

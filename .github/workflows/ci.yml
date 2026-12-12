@@ -118,6 +118,12 @@ jobs:
       # reports every problem.
       - name: Lint and formatting
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        # Type-aware linting loads the types of every package that the code
+        # imports, among them Gesture Handler and Reanimated in the learner
+        # app, which is more than Node.js gives the heap by default on the
+        # runner (WP-007).
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm lint
       - name: Type check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

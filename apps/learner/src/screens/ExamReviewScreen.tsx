@@ -68,6 +68,7 @@ export function ExamReviewScreen() {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }
 
+  const question = item?.question;
   return (
     <Screen>
       <BackButton label={t('common.back')} />
@@ -75,21 +76,27 @@ export function ExamReviewScreen() {
         <AppText variant="muted" testID="question-number">
           {t('exam.questionOf', { number: index + 1, total: items.length })}
         </AppText>
-        {item?.question === undefined ? (
+        {question === undefined ? (
           <AppText>{t('exam.missing')}</AppText>
         ) : (
           <>
             <QuestionCard
-              question={item.question}
+              question={question}
               language={language}
               selected={undefined}
-              answered={item.answer?.answer}
+              answered={item?.answer?.answer}
               revealed
+              onOpenImage={() => {
+                router.push({
+                  pathname: '/image',
+                  params: { package: question.package, question: question.id },
+                });
+              }}
               onSelect={() => undefined}
             />
             <Feedback
-              question={item.question}
-              answer={item.answer}
+              question={question}
+              answer={item?.answer}
               language={language}
               provisions={provisions}
               onOpenProvision={(provisionId) => {

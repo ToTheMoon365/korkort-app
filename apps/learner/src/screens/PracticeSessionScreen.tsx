@@ -104,6 +104,12 @@ function Session({ packageId, provisions, scope }: SessionProps) {
           language={language}
           selected={session.selected}
           answered={answer?.answer}
+          onOpenImage={() => {
+            router.push({
+              pathname: '/image',
+              params: { package: question.package, question: question.id },
+            });
+          }}
           onSelect={session.select}
         />
         {answer !== undefined && (

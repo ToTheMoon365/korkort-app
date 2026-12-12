@@ -39,8 +39,9 @@
     "legalBasis": "Saldhigga sharciga",
     "openProvision": "Wuxuu muujinayaa qoraalka sharciga",
     "image": "Sawir",
+    "openImage": "Wuxuu sawirka ku furayaa shaashadda oo dhan, halkaas oo aad ku weynayn karto.",
     "video": "Fiidiyow",
-    "mediaLater": "Sawirka ama fiidiyowga waxaa lagu muujin doonaa nooc dambe oo abka ah.",
+    "videoLater": "Fiidiyowga waxaa lagu muujin doonaa nooc dambe oo abka ah.",
     "mistakesDone": "Si fiican! Dhammaan khaladaadkaagii si sax ah ayaad uga jawaabtay.",
     "noQuestions": "Halkan ma jiraan su’aalo lagu tababaro."
   },
@@ -129,5 +130,13 @@
     "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
     "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
     "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}"
+  },
+  "image": {
+    "close": "Xir sawirka",
+    "zoomIn": "Weyneey",
+    "zoomOut": "Yaree",
+    "zoomLevel": "{{percent}}%",
+    "hint": "Laba farood ku kala bixi si aad u weyneyso, ama isticmaal badhamada. Taabo meel si aad bartamaha ugu dhigto.",
+    "missing": "Sawirku ma jiro."
   }
 }

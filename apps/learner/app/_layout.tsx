@@ -1,21 +1,32 @@
 import { LocaleProvider, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StoreProvider } from '../src/store/StoreProvider';
 
+/** Gesture Handler needs its root view around every screen that has gestures, such as the image zoom (ADR-011). */
 export default function RootLayout() {
   return (
-    <StoreProvider>
-      <StudyPackageProvider>
-        <LanguageProvider>
-          <Navigator />
-        </LanguageProvider>
-      </StudyPackageProvider>
-    </StoreProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <StoreProvider>
+        <StudyPackageProvider>
+          <LanguageProvider>
+            <Navigator />
+          </LanguageProvider>
+        </StudyPackageProvider>
+      </StoreProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});
 
 /**
  * The screens follow the reading direction of the interface language: a new

@@ -137,6 +137,12 @@ function Session({ initial }: { initial: StoredExam }) {
                 language={language}
                 selected={exam.answers[questionId]}
                 answered={undefined}
+                onOpenImage={() => {
+                  router.push({
+                    pathname: '/image',
+                    params: { package: question.package, question: question.id },
+                  });
+                }}
                 onSelect={(optionId) => {
                   session.answer(questionId, optionId);
                 }}

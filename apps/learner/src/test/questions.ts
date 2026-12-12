@@ -26,7 +26,7 @@ export const questionWithImage: StoredQuestion = {
   ),
   media: {
     type: 'image',
-    file: 'media/junction.webp',
+    file: 'media/junction.svg',
     neededToAnswer: true,
     alt: inFour(
       'En korsning utan vägmärken. En bil kommer från höger.',
@@ -117,6 +117,64 @@ export const questionWithTwoOptions: StoredQuestion = {
     },
   ],
   sources: [{ name: 'Trafikförordningen', number: '1998:1276', section: '3 kap. 14 §' }],
+};
+
+/** A question whose options are images, as in name-to-sign questions. */
+export const questionWithImageOptions: StoredQuestion = {
+  ...questionWithTwoOptions,
+  id: 'fixture-q-3',
+  text: inFour(
+    'Vilket märke betyder stopplikt?',
+    'Which sign means a duty to stop?',
+    'أي إشارة تعني واجب التوقف؟',
+    'Calaamaddee macnaheedu yahay waajibka joogsiga?',
+  ),
+  options: [
+    {
+      id: 'a',
+      correct: true,
+      image: { file: 'media/stop.svg', alt: inFour('Stopp', 'Stop', 'قف', 'Joogso') },
+      explanation: inFour('Rätt.', 'Correct.', 'صحيح.', 'Sax.'),
+    },
+    {
+      id: 'b',
+      correct: false,
+      image: {
+        file: 'media/give-way.svg',
+        alt: inFour('Väjningsplikt', 'Give way', 'أفسح الطريق', 'Mudnaanta sii'),
+      },
+      explanation: inFour('Fel.', 'Incorrect.', 'خطأ.', 'Khalad.'),
+    },
+  ],
+};
+
+/** A question with a video, which the app does not play yet (SWR-APP-052). */
+export const questionWithVideo: StoredQuestion = {
+  ...questionWithTwoOptions,
+  id: 'fixture-q-4',
+  media: {
+    type: 'video',
+    file: 'media/overtaking.mp4',
+    neededToAnswer: false,
+    alt: inFour(
+      'En bil kör om en lastbil.',
+      'A car overtakes a lorry.',
+      'سيارة تتجاوز شاحنة.',
+      'Baabuur ayaa dhaafaya gaari xamuul.',
+    ),
+  },
+};
+
+/** The SVG text of the fixture images, as the build would carry them (ADR-011). */
+export const fixtureImages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  fixture: {
+    'media/junction.svg':
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect width="200" height="100" fill="#ddd"/></svg>',
+    'media/stop.svg':
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#c8102e"/></svg>',
+    'media/give-way.svg':
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="5,10 95,10 50,90" fill="#ffd200"/></svg>',
+  },
 };
 
 /** The wording of the provisions that the fixture questions cite. */
