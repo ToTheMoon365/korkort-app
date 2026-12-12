@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.17
+version: 1.18
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1031,7 +1031,7 @@ rationale: A learner can switch a single question to Arabic without changing the
 
 ### SWR-APP-062 Language switch per question
 
-The app shall let the learner switch the current question, its answer options and its explanation to another content language with one action, keeping the answer already given.
+When the learner has chosen a secondary language, the app shall let the learner switch the current question, its answer options and its explanation between the interface language and the secondary language with one action, keeping the answer already given.
 
 ```req
 id: SWR-APP-062
@@ -1041,14 +1041,14 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-056
-sources: D-007, OPP-02
+sources: D-007, OPP-02, D-117
 verification: test
 rationale: Learners check a word or a rule in another language without losing their place.
 ```
 
 ### SWR-APP-063 Two languages side by side
 
-The app shall let the learner show the current question and its answer options in a second content language at the same time, below the first.
+The app shall let the learner show the current question and its answer options in the secondary language at the same time, below the interface language.
 
 ```req
 id: SWR-APP-063
@@ -1058,9 +1058,26 @@ status: approved
 priority: should
 phase: launch
 parents: SYS-057
-sources: OPP-02
+sources: OPP-02, D-117
 verification: test
 rationale: Learners who study in a second language compare the two versions.
+```
+
+### SWR-APP-145 Secondary language
+
+The app shall let the learner choose in the settings one secondary content language among Swedish, English, Arabic and Somali, other than the interface language, or no secondary language.
+
+```req
+id: SWR-APP-145
+title: Secondary language
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-056
+sources: D-117
+verification: test
+rationale: A learner reads in one language and checks a hard question in the one other language they know, without a choice of four on every question.
 ```
 
 ## 9. Read-aloud
@@ -2453,3 +2470,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.15 | 2026-12-12 | WP-007 draws the images of questions, answer options and road signs from their SVG text (ADR-011). SWR-APP-003 is verified, because TC-APP-002 passes with the image drawn, and SWR-APP-004 is implemented: the image opens in full screen and zooms to four times its size. Its system test case TC-APP-003 follows with the nightly emulator job (D-111, WP-038). |
 | 1.16 | 2026-12-12 | WP-014 adds the road sign library and the two kinds of road sign practice. SWR-APP-043 to SWR-APP-046 are implemented. Their system test cases TC-APP-034 and TC-APP-035 follow with the nightly emulator job (D-111, WP-038). |
 | 1.17 | 2026-12-12 | WP-037 adds saved questions: a toggle on the question and with its explanation, and a practice session of only the saved questions. SWR-APP-006 and SWR-APP-007 are implemented. Their system test case TC-APP-005 follows with the nightly emulator job (D-111, WP-038). |
+| 1.18 | 2026-12-12 | Change request for D-117: SWR-APP-145 lets the learner choose one secondary language or none. SWR-APP-062 switches a question between the interface language and the secondary language, only when one is chosen, and SWR-APP-063 shows the secondary language below the interface language. |
