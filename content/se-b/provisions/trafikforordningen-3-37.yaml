@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-37
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 37 §
+wording: |-
+  När en omkörning på väg sker till vänster skall den som kör om hålla till höger så snart det kan ske utan fara eller olägenhet. Detta gäller dock inte på sådan väg som avses i 7 § fjärde stycket.
+
+  Om körbanan har minst två körfält för färd i samma riktning, behöver den omkörande inte köra tillbaka till det högra körfältet, om han eller hon strax efter omkörningen avser att köra om ytterligare fordon eller svänga till vänster och om det inte uppstår någon påtaglig olägenhet för upphinnande trafik.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

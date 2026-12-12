@@ -1,0 +1,46 @@
+kind: question
+id: se-b-q-0046
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: acceleration-lanes
+text:
+  sv: 'Du kör i ett accelerationsfält för att köra in på en större väg. Vad ska du göra, om inget annat anges?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Anpassa hastigheten till trafiken i körfältet som du ska köra in i, och lämna accelerationsfältet så snart det kan ske utan fara eller onödigt hinder.'
+    explanation:
+      sv: 'Rätt. En förare i ett accelerationsfält ska anpassa hastigheten till trafiken i det körfält som han eller hon ska köra in i. Föraren ska lämna accelerationsfältet så snart det kan ske utan fara eller onödigt hinder.'
+  - id: b
+    text:
+      sv: 'Köra till slutet av accelerationsfältet innan du kör in, oavsett trafiken.'
+    explanation:
+      sv: 'Fel. Du ska lämna accelerationsfältet så snart det kan ske utan fara eller onödigt hinder, inte vänta till slutet.'
+  - id: c
+    text:
+      sv: 'Köra in direkt, eftersom förarna på den större vägen har väjningsplikt mot dig.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att förarna på den större vägen har väjningsplikt mot dig. Du ska anpassa hastigheten till trafiken i det körfält som du ska köra in i.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 23 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 23 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:07:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 23 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0050
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: indicating-in-good-time
+text:
+  sv: 'Du ska byta körfält. När ska du ge tecken med körriktningsvisaren?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'I god tid innan du byter körfält.'
+    explanation:
+      sv: 'Rätt. En förare som avser att byta körfält ska ge tecken med körriktningsvisaren. Tecknet ska ges i god tid innan manövern genomförs och upphöra så snart manövern är avslutad.'
+  - id: b
+    text:
+      sv: 'Samtidigt som du byter körfält.'
+    explanation:
+      sv: 'Fel. Tecken ska ges i god tid innan den avsedda manövern genomförs.'
+  - id: c
+    text:
+      sv: 'Bara om det finns andra fordon i närheten.'
+    explanation:
+      sv: 'Fel. En förare som avser att byta körfält ska ge tecken med körriktningsvisaren, även när det inte finns andra fordon i närheten.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 65 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 65 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:31:08Z

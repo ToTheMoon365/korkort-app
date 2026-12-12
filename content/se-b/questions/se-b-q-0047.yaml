@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0047
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: parking-on-main-roads
+text:
+  sv: 'Får du parkera på en huvudled, om inget annat anges?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, om du parkerar på högra sidan i färdriktningen.'
+    explanation:
+      sv: 'Fel. Sidan avgör inte. Om inget annat anges får ett fordon inte parkeras på en huvudled.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Nej, ett fordon får inte parkeras på en huvudled.'
+    explanation:
+      sv: 'Rätt. Ett fordon får inte parkeras på en huvudled.'
+  - id: c
+    text:
+      sv: 'Ja, om det är kväll och bilens parkeringslyktor är tända.'
+    explanation:
+      sv: 'Fel. Belysningen ändrar inte förbudet. Ett fordon får inte parkeras på en huvudled.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 55 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:31:08Z

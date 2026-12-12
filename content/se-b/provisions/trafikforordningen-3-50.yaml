@@ -1,0 +1,14 @@
+kind: provision
+id: trafikforordningen-3-50
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 50 §
+wording: |-
+  När ett fordon stannats eller parkerats, skall föraren vidta åtgärder för att hindra att fordonet kommer i rörelse av sig självt.
+
+  Föraren av ett motordrivet fordon skall även vidta lämpliga åtgärder för att förhindra att fordonet obehörigen brukas av någon annan.
+
+  Ett fordons dörrar eller andra anordningar får inte öppnas på sådant sätt att fara eller onödig olägenhet uppstår. Inte heller får på- eller avstigning eller på- eller avlastning ske så att fara eller onödig olägenhet uppstår.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

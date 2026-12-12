@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0055
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: returning-after-overtaking
+text:
+  sv: 'Du har kört om en bil till vänster på en landsväg med ett körfält i varje riktning. När ska du köra tillbaka till höger?'
+options:
+  - id: a
+    text:
+      sv: 'När du är minst 100 meter framför bilen som du körde om.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om ett visst avstånd i meter. Den som kör om till vänster ska hålla till höger så snart det kan ske utan fara eller olägenhet.'
+  - id: b
+    text:
+      sv: 'Först när du ser mötande trafik.'
+    explanation:
+      sv: 'Fel. Du ska inte vänta på mötande trafik. Den som kör om till vänster ska hålla till höger så snart det kan ske utan fara eller olägenhet.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Så snart det kan ske utan fara eller olägenhet.'
+    explanation:
+      sv: 'Rätt. På en väg med ett körfält i varje riktning ska den som har kört om till vänster hålla till höger så snart det kan ske utan fara eller olägenhet.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 37 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 37 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:31:08Z
