@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.15
+version: 1.16
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1394,3 +1394,4 @@ status: approved
 | 1.13 | 2026-12-11 | TC-APP-013 passed: the automated test in `apps/learner/src/screens/exam.test.tsx` shows 9:05 on the question, the overview and the confirmation of the submission of an exam with 9 minutes and 5 seconds left, and the time counts down every second (WP-008). The same file runs the procedures of TC-APP-012 and TC-APP-014 to TC-APP-018 through the app's router and local store, and the system tests on the emulator follow (WP-038). |
 | 1.14 | 2026-12-11 | TC-APP-025 and TC-APP-026 passed: the component tests in `apps/learner/src/progress/progress.test.tsx` render the readiness view from the core's estimates for made-up learners (WP-047). |
 | 1.15 | 2026-12-12 | TC-APP-002 passed: the component tests in `apps/learner/src/practice/QuestionCard.test.tsx` draw the image of a question with four options from its SVG text, show a question without an image and with two options, and keep one option selected (WP-007). `apps/learner/src/screens/image.test.tsx` runs the procedure of TC-APP-003 through the router with the zoom buttons; the pinch and the pan on a device follow with WP-038. |
+| 1.16 | 2026-12-12 | `apps/learner/src/screens/signs.test.tsx` runs the procedures of TC-APP-034 and TC-APP-035 through the app's router and local store with the test package (WP-014). The system tests on the emulator follow (WP-038). |

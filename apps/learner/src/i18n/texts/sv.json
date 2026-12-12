@@ -5,7 +5,8 @@
     "practise": "Öva",
     "noContent": "Det finns inga frågor på enheten ännu.",
     "exam": "Gör ett prov",
-    "progress": "Framsteg"
+    "progress": "Framsteg",
+    "signs": "Vägmärken"
   },
   "common": {
     "back": "Tillbaka"
@@ -138,5 +139,21 @@
     "zoomLevel": "{{percent}} %",
     "hint": "Nyp för att zooma, eller använd knapparna. Tryck på en punkt för att flytta den till mitten.",
     "missing": "Bilden finns inte."
+  },
+  "signs": {
+    "title": "Vägmärken",
+    "none": "Paketet har inga vägmärken ännu.",
+    "signToName": "Öva: märke till namn",
+    "nameToSign": "Öva: namn till märke",
+    "tooFew": "Det behövs minst 4 vägmärken för att öva.",
+    "whichName": "Vad heter märket?",
+    "whichSign": "Vilket märke är det?",
+    "theSign": "Vägmärket",
+    "choice": "Alternativ {{number}}",
+    "progress": "Märke {{number}} av {{total}}",
+    "next": "Nästa märke",
+    "correctSign": "Rätt märke",
+    "done": "Klart! Du hade {{correct}} av {{total}} rätt.",
+    "again": "Öva igen"
   }
 }
