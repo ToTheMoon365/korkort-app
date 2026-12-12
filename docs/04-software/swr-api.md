@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -112,7 +112,7 @@ The API shall store each answer event once, identified by the event ID created o
 id: SWR-API-006
 title: Idempotent event intake
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-067
@@ -129,7 +129,7 @@ The API shall return the learner's valid entitlements with their packages and en
 id: SWR-API-007
 title: Entitlements in every sync
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-068, SYS-174
@@ -1128,7 +1128,7 @@ The API shall store the content version with each answer event.
 id: SWR-API-064
 title: Content version of answers
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-108
@@ -1197,7 +1197,7 @@ In each sync response, the API shall return the answer events, settings and enti
 id: SWR-API-065
 title: Changes from other devices
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-077
@@ -1214,7 +1214,7 @@ The API shall let a signed-in device download all settings, entitlements and ans
 id: SWR-API-066
 title: Restore data
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-074
@@ -1230,7 +1230,7 @@ The API shall return the restore data of an account with 20,000 answer events wi
 id: SWR-API-067
 title: Restore time
 type: quality
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-074
@@ -1246,7 +1246,7 @@ The API shall store the learner's interface language, content language, read-alo
 id: SWR-API-068
 title: Settings stored
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-074, SYS-077
@@ -1767,3 +1767,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.3 | 2026-12-10 | Change request for D-113 and D-114: SWR-API-099 to SWR-API-101 for the update server and the publish command, SWR-API-102 for free access codes and SWR-API-103 for ending an entitlement. SWR-API-007 is needed from the pilot, and SWR-API-041 adds the source free access code. |
 | 1.4 | 2026-12-11 | SWR-API-103 is implemented: the admin routes of WP-010 end an entitlement at the time of ending and keep the account. TC-API-058 follows with the sync (WP-025). |
 | 1.5 | 2026-12-12 | WP-023 stores error reports with their states and official results. SWR-API-001, SWR-API-002 and SWR-API-004 are verified, because TC-API-001 and TC-API-003 pass. |
+| 1.6 | 2026-12-12 | WP-025 adds the sync. SWR-API-064, SWR-API-068 and SWR-API-007 are verified, because TC-API-035, TC-API-037, TC-API-006 and TC-API-058 pass. SWR-API-006, SWR-API-065, SWR-API-066 and SWR-API-067 are implemented until the app's sync (TC-APP-060, TC-APP-066, TC-APP-067) and the deployed API (TC-API-036) test them |

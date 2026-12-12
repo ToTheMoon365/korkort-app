@@ -53,6 +53,21 @@ DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.
 
 The command creates the account when the address has none. The staff member then signs in with a code by email, as a tester does.
 
+## Sync
+
+A device syncs with `POST /api/sync` and its session as a bearer token:
+
+```json
+{ "cursor": 1234, "events": [ ... ], "settings": { "values": { ... }, "changedAt": 1781000000000 } }
+```
+
+- `events` are the device's new answer events, as `@kortklar/local-store` stores them, at most 1000 at a time. The API stores each one once, by the ID that the device made, with its content version, and confirms every ID that it has, also one that came before (SWR-API-006, SWR-API-064).
+- `settings` are the learner's settings with the time of their change: the interface language, the secondary language (D-117), the read-aloud speed, the reminder times and the appearance. The newest change wins (SWR-API-068).
+- The answer has a new `cursor`, the answer events from the account's other devices since the old one, the settings when they changed, and the entitlements that hold now, with their packages and end dates (SWR-API-065, SWR-API-007).
+- A sync with `"cursor": null` is a restore: it returns all answer events, the settings and the entitlements of the account (SWR-API-066).
+
+Every change gets its place from one PostgreSQL sequence, `sync_changes`, and the syncs of one account run one at a time under a lock, so a device never skips a change. An event dated more than a day in the future is refused.
+
 ## Error reports and official results
 
 The app sends these with the learner's session as a bearer token. Without a session the routes answer 401.

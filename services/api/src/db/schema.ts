@@ -1,10 +1,14 @@
 // The API's tables. The first four are the ones that Better Auth expects,
 // with its field names and our snake_case column names. The rest are ours.
+import { sql } from 'drizzle-orm';
 import {
+  bigint,
   boolean,
   date,
   index,
   integer,
+  jsonb,
+  pgSequence,
   pgTable,
   text,
   timestamp,
@@ -218,3 +222,49 @@ export const officialResults = pgTable(
   },
   (table) => [index('official_results_by_user').on(table.userId)],
 );
+
+/**
+ * The order in which the API takes the changes of every account: answer
+ * events and settings. A device's sync asks for the changes after the last
+ * one it has (SWR-API-065).
+ */
+export const syncChanges = pgSequence('sync_changes');
+
+const nextChange = () => sql`nextval('sync_changes')`;
+
+/**
+ * An answer event that a device uploaded, stored once by the ID that the
+ * device made (SWR-API-006), with the content version of the question
+ * (SWR-API-064).
+ */
+export const answerEvents = pgTable(
+  'answer_events',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    package: text('package').notNull(),
+    questionId: text('question_id').notNull(),
+    questionVersion: integer('question_version').notNull(),
+    release: integer('release').notNull(),
+    answer: text('answer').notNull(),
+    correct: boolean('correct').notNull(),
+    sessionId: text('session_id').notNull(),
+    /** When the learner answered, in milliseconds since 1970, as the device recorded it. */
+    answeredAt: bigint('answered_at', { mode: 'number' }).notNull(),
+    change: bigint('change', { mode: 'number' }).notNull().default(nextChange()),
+  },
+  (table) => [index('answer_events_by_user_and_change').on(table.userId, table.change)],
+);
+
+/** The learner's settings (SWR-API-068). The newest change wins. */
+export const settings = pgTable('settings', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  values: jsonb('values').notNull(),
+  /** When the device changed them, in milliseconds since 1970. */
+  changedAt: bigint('changed_at', { mode: 'number' }).notNull(),
+  change: bigint('change', { mode: 'number' }).notNull().default(nextChange()),
+});

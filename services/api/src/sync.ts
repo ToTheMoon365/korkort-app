@@ -1,0 +1,159 @@
+// The sync between the learner's devices and the API (WP-025). A device
+// uploads its new answer events and changed settings, and gets back what
+// changed on the account since its previous sync, with the valid
+// entitlements (SWR-API-006, SWR-API-007, SWR-API-064 to SWR-API-066,
+// SWR-API-068). A sync without a cursor is a restore: it returns everything.
+import { and, asc, eq, gt, sql } from 'drizzle-orm';
+import { z } from 'zod';
+
+import type { Database } from './db/database.ts';
+import { answerEvents, settings } from './db/schema.ts';
+import { validEntitlements, type ValidEntitlement } from './entitlements.ts';
+
+/** The most answer events in one sync. The app sends more in several. */
+export const maxEventsPerSync = 1000;
+
+const day = 24 * 60 * 60 * 1000;
+const slug = z
+  .string()
+  .max(100)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const language = z.enum(['sv', 'en', 'ar', 'so']);
+
+/** An answer event as the device made it (StoredAnswer in @kortklar/local-store). */
+const answerEvent = z.object({
+  id: z.uuid(),
+  package: slug,
+  questionId: slug,
+  questionVersion: z.number().int().min(1),
+  release: z.number().int().min(1),
+  answer: z.string().min(1).max(20),
+  correct: z.boolean(),
+  sessionId: z.string().min(1).max(100),
+  answeredAt: z
+    .number()
+    .int()
+    .min(Date.UTC(2026, 0, 1)),
+});
+export type SyncedAnswerEvent = z.output<typeof answerEvent>;
+
+/** The learner's settings (SWR-API-068, D-117). */
+const settingValues = z.object({
+  interfaceLanguage: language,
+  /** The one secondary content language, or null for none. */
+  secondaryLanguage: language.nullable(),
+  readAloudSpeed: z.number().min(0.75).max(1.5).multipleOf(0.25).optional(),
+  /** Times of day such as 18:30. */
+  reminderTimes: z
+    .array(z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/))
+    .max(7)
+    .optional(),
+  appearance: z.enum(['system', 'light', 'dark']).optional(),
+});
+export type SettingValues = z.output<typeof settingValues>;
+
+const changedSettings = z.object({
+  values: settingValues,
+  /** When the device changed them, in milliseconds since 1970. */
+  changedAt: z.number().int().min(0),
+});
+
+export const syncRequest = z.object({
+  /** The last change that the device has from the API, or null for a restore. */
+  cursor: z.number().int().min(0).nullable(),
+  events: z.array(answerEvent).max(maxEventsPerSync).default([]),
+  settings: changedSettings.nullable().default(null),
+});
+export type SyncRequest = z.output<typeof syncRequest>;
+
+export interface SyncResponse {
+  /** The last change that the device now has, to send with its next sync. */
+  cursor: number;
+  /** The IDs of the uploaded events, which the API has now, also when it had them before. */
+  confirmed: string[];
+  /** The answer events from the account's other devices since the cursor, oldest first. */
+  events: SyncedAnswerEvent[];
+  /** The settings when they changed since the cursor, or null. */
+  settings: z.output<typeof changedSettings> | null;
+  /** The entitlements that hold now, with their packages and end dates (SWR-API-007). */
+  entitlements: ValidEntitlement[];
+}
+
+/** An answer event as the API gives it to a device, without the account and the order of changes. */
+function wireEvent(event: typeof answerEvents.$inferSelect): SyncedAnswerEvent {
+  return {
+    id: event.id,
+    package: event.package,
+    questionId: event.questionId,
+    questionVersion: event.questionVersion,
+    release: event.release,
+    answer: event.answer,
+    correct: event.correct,
+    sessionId: event.sessionId,
+    answeredAt: event.answeredAt,
+  };
+}
+
+/** Whether an event claims a time that has not come yet, with a day's margin for clocks. */
+function fromTheFuture(event: SyncedAnswerEvent, now: Date): boolean {
+  return event.answeredAt > now.getTime() + day;
+}
+
+export type SyncResult = { synced: SyncResponse } | { refused: 'future event' };
+
+/**
+ * Takes the device's changes and returns the account's changes since its
+ * cursor. The syncs of one account run one at a time, so that the changes
+ * get their order in the order in which they are stored, and a device
+ * never skips one.
+ */
+export async function sync(
+  db: Database,
+  userId: string,
+  request: SyncRequest,
+  now: Date,
+): Promise<SyncResult> {
+  if (request.events.some((event) => fromTheFuture(event, now))) return { refused: 'future event' };
+  const response = await db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${userId}))`);
+
+    if (request.events.length > 0) {
+      await tx
+        .insert(answerEvents)
+        .values(request.events.map((event) => ({ ...event, userId })))
+        .onConflictDoNothing({ target: answerEvents.id });
+    }
+
+    if (request.settings !== null) {
+      const [stored] = await tx.select().from(settings).where(eq(settings.userId, userId));
+      if (stored === undefined) {
+        await tx.insert(settings).values({ userId, ...request.settings });
+      } else if (stored.changedAt < request.settings.changedAt) {
+        await tx
+          .update(settings)
+          .set({ ...request.settings, change: sql`nextval('sync_changes')` })
+          .where(eq(settings.userId, userId));
+      }
+    }
+
+    const since = request.cursor ?? 0;
+    const changed = await tx
+      .select()
+      .from(answerEvents)
+      .where(and(eq(answerEvents.userId, userId), gt(answerEvents.change, since)))
+      .orderBy(asc(answerEvents.change));
+    const [current] = await tx.select().from(settings).where(eq(settings.userId, userId));
+    const uploaded = new Set(request.events.map((event) => event.id));
+    const cursor = Math.max(since, ...changed.map((event) => event.change), current?.change ?? 0);
+    return {
+      cursor,
+      confirmed: [...uploaded],
+      events: changed.filter((event) => !uploaded.has(event.id)).map(wireEvent),
+      settings:
+        current !== undefined && current.change > since
+          ? { values: settingValues.parse(current.values), changedAt: current.changedAt }
+          : null,
+    };
+  });
+  return { synced: { ...response, entitlements: await validEntitlements(db, userId, now) } };
+}
