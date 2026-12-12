@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-36
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 36 §
+wording: |-
+  Omkörning får ske endast om det körfält som skall användas vid omkörningen på en tillräckligt lång sträcka är fritt från mötande trafik eller annat hinder mot omkörning.
+
+  En förare får inte köra om, om det inte finns möjlighet att efter omkörningen föra fordonet tillbaka till högra delen av körbanan utan fara för övriga trafikanter. Detta gäller dock inte när omkörningen skall ske i ett körfält där mötande trafik inte får förekomma.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-64
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 64 §
+wording: |-
+  När det behövs för att förebygga eller avvärja fara, skall en förare ge ljud- eller ljussignaler eller på något annat lämpligt sätt väcka andra trafikanters uppmärksamhet.
+
+  Signaler får inte ges längre än nödvändigt.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

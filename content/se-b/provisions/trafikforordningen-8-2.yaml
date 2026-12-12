@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-8-2
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 8 kap. 2 §
+wording: |-
+  I ett körfält eller en körbana för fordon i linjetrafik m.fl. får endast fordon i linjetrafik föras samt, om körfältet eller körbanan är beläget till höger i färdriktningen, cykel och moped klass II.
+
+  Fordon som får föras i körfältet får trots 3 kap. 53 § första stycket 10 stannas där för på- eller avstigning.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

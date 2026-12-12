@@ -1,0 +1,16 @@
+kind: provision
+id: trafikforordningen-4-10
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 4 kap. 10 §
+wording: |-
+  Vid färd på väg i en personbil, en lastbil, en traktor som utgörs av en ombyggd bil, en tre- eller fyrhjulig motorcykel med karosseri eller en tre- eller fyrhjulig moped med karosseri gäller i fråga om användning av bilbälten och andra skyddsanordningar följande:
+
+  1. Alla som färdas i ett fordon som är utrustat med bilbälten ska använda en plats som är försedd med bilbälte, om en sådan plats är tillgänglig, och använda bältet. Barn som är kortare än 135 centimeter ska använda bilbarnstol, bälteskudde eller annan särskild skyddsanordning för barn i stället för eller tillsammans med bilbältet.
+
+  2. Ett barn som är tre år eller äldre och kortare än 135 centimeter får inte färdas i ett fordon där det inte finns möjlighet att använda en särskild skyddsanordning för barn, annat än vid tillfälliga transporter under korta sträckor. I sådana fall ska barnet i stället använda bilbältet när det är möjligt och får då inte färdas i framsätet i en personbil eller i en lätt lastbil.
+
+  3. Ett barn som är yngre än tre år får inte färdas i ett fordon där det inte har möjlighet att använda en särskild skyddsanordning för barn, annat än vid tillfällig färd i taxi under korta sträckor. I sådant fall får barnet dock inte färdas i framsätet.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

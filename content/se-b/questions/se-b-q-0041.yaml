@@ -1,0 +1,46 @@
+kind: question
+id: se-b-q-0041
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: horn-use
+text:
+  sv: 'När ska du väcka andra trafikanters uppmärksamhet med ljud- eller ljussignaler eller på något annat lämpligt sätt?'
+options:
+  - id: a
+    text:
+      sv: 'Varje gång du kör om ett annat fordon.'
+    explanation:
+      sv: 'Fel. Signaler ska ges när det behövs för att förebygga eller avvärja fara, inte vid varje omkörning.'
+  - id: b
+    text:
+      sv: 'När du vill visa en annan förare att den har gjort fel.'
+    explanation:
+      sv: 'Fel. Signaler ska ges när det behövs för att förebygga eller avvärja fara, inte för att visa att någon har gjort fel.'
+  - id: c
+    correct: true
+    text:
+      sv: 'När det behövs för att förebygga eller avvärja fara.'
+    explanation:
+      sv: 'Rätt. När det behövs för att förebygga eller avvärja fara ska en förare ge ljud- eller ljussignaler eller på något annat lämpligt sätt väcka andra trafikanters uppmärksamhet. Signalerna får inte ges längre än nödvändigt.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 64 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 64 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:07:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 64 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

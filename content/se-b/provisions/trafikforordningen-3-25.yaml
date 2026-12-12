@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-25
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 25 §
+wording: |-
+  Där körbanan före en vägkorsning har två eller flera körfält i samma färdriktning skall föraren i god tid placera sitt fordon i körfältet längst till höger om föraren skall svänga till höger, och i körfältet längst till vänster om han eller hon skall svänga till vänster. Vid färd rakt fram skall föraren placera fordonet i det körfält som är lämpligast med hänsyn till övrig trafik och den fortsatta färden.
+
+  Om särskild försiktighet iakttas får avvikelse dock ske om utrymmet i korsningen annars inte är tillräckligt för fordonet.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

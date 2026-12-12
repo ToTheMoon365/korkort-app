@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-62
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 62 §
+wording: |-
+  En förare som närmar sig ett övergångsställe, en cykelpassage eller en cykelöverfart ska anpassa sitt körsätt så att han eller hon inte tvingas stanna på övergångsstället, passagen eller överfarten.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

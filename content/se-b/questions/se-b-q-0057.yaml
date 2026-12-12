@@ -1,0 +1,46 @@
+kind: question
+id: se-b-q-0057
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: passenger-limits
+text:
+  sv: 'Din personbil är registrerad för fyra passagerare. Får du ta med fem vuxna passagerare?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, om en av dem sitter i en annans knä.'
+    explanation:
+      sv: 'Fel. I en bil får inte fler passagerare tas med än den är registrerad för, och passagerare ska färdas på en plats som är avsedd för passagerare.'
+  - id: b
+    text:
+      sv: 'Ja, om resan är kort.'
+    explanation:
+      sv: 'Fel. Att resan är kort ger inget allmänt undantag. I en bil får inte fler passagerare tas med än den är registrerad för.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Nej, du får inte ta med fler passagerare än bilen är registrerad för.'
+    explanation:
+      sv: 'Rätt. I en bil får inte fler passagerare tas med än den är registrerad för. Passagerare ska färdas på en plats som är avsedd för passagerare.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 6 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 6 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:07:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 6 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

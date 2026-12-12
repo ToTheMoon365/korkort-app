@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-10
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 10 §
+wording: |-
+  Om ett körfält är anvisat för ett visst eller vissa slag av fordon får andra fordon föras i körfältet endast för att korsa det.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11
