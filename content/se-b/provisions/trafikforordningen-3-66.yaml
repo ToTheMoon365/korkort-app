@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-66
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 66 §
+wording: |-
+  Även om en förare givit signal eller tecken är han eller hon skyldig att försäkra sig om att den avsedda manövern kan göras utan fara eller onödigt hinder för någon annan.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

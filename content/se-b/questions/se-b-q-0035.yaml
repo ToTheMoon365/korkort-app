@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0035
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: pedestrians-after-turning
+text:
+  sv: 'Du svänger höger i en korsning med trafiksignaler. Efter svängen ska du passera ett bevakat övergångsställe. Vad gäller?'
+options:
+  - id: a
+    text:
+      sv: 'Du har företräde, eftersom du har grönt ljus.'
+    explanation:
+      sv: 'Fel. En förare som efter att ha svängt i en korsning ska passera ett bevakat övergångsställe har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället.'
+  - id: b
+    text:
+      sv: 'Du behöver bara väja för gående som redan har kommit halvvägs över.'
+    explanation:
+      sv: 'Fel. Väjningsplikten gäller mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Du ska köra med låg hastighet och har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället.'
+    explanation:
+      sv: 'Rätt. En förare som efter att ha svängt i en korsning ska passera ett bevakat övergångsställe ska köra med låg hastighet. Föraren har väjningsplikt mot gående som på rätt sätt har gått ut på eller just ska gå ut på övergångsstället.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 60 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 60 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z

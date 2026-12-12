@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-46
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 46 §
+wording: |-
+  En förare får vända eller backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter.
+
+  Bestämmelser om förbud mot att vända och backa på motorvägar och motortrafikleder finns i 9 kap. 1 och 2 §§.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

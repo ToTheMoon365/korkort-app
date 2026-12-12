@@ -1,0 +1,58 @@
+kind: question
+id: se-b-q-0039
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: lights-in-daylight
+text:
+  sv: 'Du kör bil på en väg mitt på dagen i klart väder. Vilket ljus ska vara tänt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Halvljus, eller annat ljus som räcker för att andra trafikanter ska uppmärksamma bilen.'
+    explanation:
+      sv: 'Rätt. Vid färd på väg med motordrivna fordon ska halvljus användas. Med bil får i stället annat ljus användas som är tillräckligt för att uppmärksamma andra trafikanter på fordonet, utom under mörker, i gryning eller skymning eller när vädret eller andra omständigheter gör att halvljuset behöver vara tänt.'
+  - id: b
+    text:
+      sv: 'Inget ljus behöver vara tänt när det är ljust ute.'
+    explanation:
+      sv: 'Fel. Vid färd på väg med motordrivna fordon ska halvljus användas. Med bil får i stället annat ljus användas som är tillräckligt för att uppmärksamma andra trafikanter på fordonet, men något ljus ska vara tänt.'
+  - id: c
+    text:
+      sv: 'Helljus, så att du syns bättre.'
+    explanation:
+      sv: 'Fel. Helljus ska användas när förarens synfält med hänsyn till hastigheten annars inte är tillräckligt för att fordonet ska kunna föras säkert. Mitt på dagen i klart väder ska du använda halvljus, eller annat ljus som räcker för att uppmärksamma andra trafikanter på bilen.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 69 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 71 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 70 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 69 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 71 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 70 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z
