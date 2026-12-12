@@ -205,5 +205,28 @@
     "stop": "Stop reading",
     "noVoice": "The phone has no voice for {{language}}. Add one under text-to-speech in the phone's settings.",
     "somaliLater": "Read-aloud in Somali comes in a later version of the app."
+  },
+  "account": {
+    "title": "Account",
+    "signIn": "Sign in",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out",
+    "unavailable": "Sign-in opens when the pilot's server is running."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "Enter your email address. We send a six-digit code to it.",
+    "email": "Email address",
+    "invalidEmail": "Enter a valid email address.",
+    "sendCode": "Send code",
+    "codeSent": "If the address has an invitation, we have sent a code to {{email}}. The code is valid for 10 minutes.",
+    "code": "Code",
+    "submit": "Sign in",
+    "otherEmail": "Use another address",
+    "wrongCode": "The code is wrong or has expired. Try again or ask for a new code.",
+    "tooManyAttempts": "Too many wrong attempts. Ask for a new code.",
+    "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
+    "offline": "The server could not be reached. Check the connection and try again.",
+    "done": "You are signed in."
   }
 }

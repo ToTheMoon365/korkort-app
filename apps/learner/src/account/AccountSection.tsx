@@ -1,0 +1,54 @@
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { Button } from '../design/Button';
+import { spacing } from '../design/tokens';
+
+import { useAccount } from './AccountProvider';
+
+/** The account in the settings: sign in, or who is signed in and sign out (SWR-APP-081). */
+export function AccountSection() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { state, apiUrl, signOut } = useAccount();
+  return (
+    <View style={styles.section}>
+      <AppText accessibilityRole="header" style={styles.title}>
+        {t('account.title')}
+      </AppText>
+      {apiUrl === undefined ? (
+        <AppText variant="muted">{t('account.unavailable')}</AppText>
+      ) : state.status === 'signed in' ? (
+        <>
+          <AppText>{t('account.signedInAs', { email: state.email })}</AppText>
+          <Button
+            variant="secondary"
+            label={t('account.signOut')}
+            onPress={() => {
+              void signOut();
+            }}
+          />
+        </>
+      ) : state.status === 'signed out' ? (
+        <Button
+          label={t('account.signIn')}
+          onPress={() => {
+            router.push('/sign-in');
+          }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: {
+    gap: spacing.s,
+    marginTop: spacing.l,
+  },
+  title: {
+    fontWeight: '700',
+  },
+});

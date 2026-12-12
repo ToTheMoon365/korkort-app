@@ -205,5 +205,28 @@
     "stop": "Jooji akhrinta",
     "noVoice": "Taleefanku ma laha cod loogu talagalay {{language}}. Ku dar mid qaybta qoraal-ilaa-cod ee dejinta taleefanka.",
     "somaliLater": "Akhrinta af-Soomaaliga waxay ku iman doontaa nooc dambe oo abka ah."
+  },
+  "account": {
+    "title": "Akoonka",
+    "signIn": "Gal",
+    "signedInAs": "Waxaad ku gashay {{email}}",
+    "signOut": "Ka bax",
+    "unavailable": "Gelitaanku wuxuu furmayaa marka server-ka tijaabadu shaqeeyo."
+  },
+  "signIn": {
+    "title": "Gal",
+    "intro": "Qor cinwaanka iimaylkaaga. Waxaan u diraynaa koodh lix god ah.",
+    "email": "Cinwaanka iimaylka",
+    "invalidEmail": "Qor cinwaan iimayl oo sax ah.",
+    "sendCode": "Dir koodhka",
+    "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
+    "code": "Koodh",
+    "submit": "Gal",
+    "otherEmail": "Isticmaal cinwaan kale",
+    "wrongCode": "Koodhku waa khalad ama wuu dhacay. Isku day mar kale ama codso koodh cusub.",
+    "tooManyAttempts": "Isku dayo khaldan oo badan. Codso koodh cusub.",
+    "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
+    "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
+    "done": "Waad gashay."
   }
 }

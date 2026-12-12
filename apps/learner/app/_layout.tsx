@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AccountProvider } from '../src/account/AccountProvider';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StoreProvider } from '../src/store/StoreProvider';
@@ -14,7 +15,9 @@ export default function RootLayout() {
       <StoreProvider>
         <StudyPackageProvider>
           <LanguageProvider>
-            <Navigator />
+            <AccountProvider>
+              <Navigator />
+            </AccountProvider>
           </LanguageProvider>
         </StudyPackageProvider>
       </StoreProvider>

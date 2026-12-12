@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.21
+version: 1.22
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1380,7 +1380,7 @@ The app shall let a person sign in by entering their email address and the one-t
 id: SWR-APP-081
 title: Email sign-in
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-157, SYS-165
@@ -1429,7 +1429,7 @@ The app shall keep session tokens only in expo-secure-store, never in the local 
 id: SWR-APP-084
 title: Credentials in secure storage
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-150
@@ -2474,3 +2474,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.19 | 2026-12-12 | WP-032 adds the secondary language and the switch on a question. SWR-APP-145 is verified, because TC-APP-111 passes, and SWR-APP-062 is implemented. Its system test case TC-APP-047 follows with the nightly emulator job (D-111, WP-038). |
 | 1.20 | 2026-12-12 | WP-024 adds the error report from a question and the report of an official result, which wait on the device in an outbox. SWR-APP-053 is implemented. SWR-APP-054 and SWR-APP-056 stay approved until the sync of WP-026 sends the outbox. The system test cases TC-APP-041 and TC-APP-043 follow with WP-038. |
 | 1.21 | 2026-12-12 | WP-032 adds read-aloud with the device's voices and the choice of speed. SWR-APP-064, SWR-APP-065 and SWR-APP-067 are implemented. Their system test cases TC-APP-049 and TC-APP-050 follow with WP-038, and TC-APP-050 also needs the Somali audio (SWR-APP-066) |
+| 1.22 | 2026-12-12 | WP-011 adds the sign-in with an email code, and keeps the session in expo-secure-store. SWR-APP-081 and SWR-APP-084 are implemented. TC-APP-063 needs the pilot's server, and TC-APP-065 a review of a device backup |
