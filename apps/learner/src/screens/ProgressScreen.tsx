@@ -4,12 +4,14 @@ import {
   submittedExamIds,
   type InstalledRelease,
 } from '@kortklar/local-store';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
+import { Button } from '../design/Button';
 import { Screen } from '../design/Screen';
 import { spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -39,6 +41,7 @@ export function ProgressScreen() {
 
 function Progress({ release }: { release: InstalledRelease }) {
   const { t } = useTranslation();
+  const router = useRouter();
   const db = useStore();
   const [summary] = useState(() =>
     progressSummary({
@@ -59,6 +62,14 @@ function Progress({ release }: { release: InstalledRelease }) {
         </AppText>
         <ReadinessView summary={summary} testAreas={testAreas} />
         <AreaProgressList areas={summary.areas} testAreas={testAreas} />
+        <Button
+          variant="secondary"
+          label={t('resultReport.open')}
+          onPress={() => {
+            router.push('/result-report');
+          }}
+          testID="report-result"
+        />
       </ScrollView>
     </Screen>
   );

@@ -51,3 +51,19 @@ export function progressSummary(input: ProgressInput): ProgressSummary {
 export function percentOf(share: number): number {
   return Math.round(100 * share);
 }
+
+/**
+ * The readiness estimate in percent as it was at the end of a day, from the
+ * answers given until then, or null when the learner had not answered enough
+ * by then. The app sends it with an official result (SWR-APP-056).
+ *
+ * @param endOfDay The end of the day, in milliseconds since 1970-01-01 UTC.
+ */
+export function readinessOn(input: Omit<ProgressInput, 'now'>, endOfDay: number): number | null {
+  const { readiness } = progressSummary({
+    ...input,
+    events: input.events.filter((event) => event.answeredAt <= endOfDay),
+    now: endOfDay,
+  });
+  return readiness === undefined ? null : percentOf(readiness.probability);
+}

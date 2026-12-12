@@ -18,6 +18,7 @@ import { colours, spacing } from '../design/tokens';
 import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { ReportButton } from '../report/ReportButton';
 import { useStore } from '../store/StoreProvider';
 
 /** Every question of a submitted exam with the learner's stored answer, if any. */
@@ -104,6 +105,7 @@ export function ExamReviewScreen() {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
               }}
             />
+            <ReportButton question={question} language={shown.language} />
           </>
         )}
       </ScrollView>

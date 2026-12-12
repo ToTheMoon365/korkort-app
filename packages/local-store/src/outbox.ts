@@ -1,0 +1,106 @@
+// The reports that the learner sends to the API, kept on the device until
+// the API has them (SWR-APP-054): error reports (SWR-APP-053) and official
+// results (SWR-APP-056). The app can report without a connection, and the
+// next sync sends what waits, oldest first.
+import type { Database } from './database.ts';
+import { uuidV7 } from './ids.ts';
+
+/** An error report as the API takes it (SWR-API-001). */
+export interface ErrorReport {
+  questionId: string;
+  contentVersion: number;
+  contentLanguage: string;
+  category: string;
+  /** Up to 500 characters, and empty when the learner wrote none. */
+  comment: string;
+}
+
+/** An official result as the API takes it (SWR-API-004). */
+export interface OfficialResult {
+  /** The date of the test, such as 2027-03-31. */
+  testDate: string;
+  licenceCategory: string;
+  attempt: number;
+  passed: boolean;
+  /** The readiness estimate on the test date in percent, or null when there was none. */
+  readiness: number | null;
+}
+
+export type OutboxReport =
+  | { kind: 'error-report'; report: ErrorReport }
+  | { kind: 'official-result'; report: OfficialResult };
+
+/** A report on the device that the API does not have yet. */
+export type WaitingReport = OutboxReport & { id: string; createdAt: number };
+
+/** What happened when the app tried to hand a report to the API. */
+export type Delivery = 'sent' | 'refused' | 'retry';
+
+interface OutboxRow {
+  id: string;
+  kind: OutboxReport['kind'];
+  report: string;
+  created_at: number;
+}
+
+/** The random bytes that a UUID version 7 needs. */
+const idBytes = 10;
+
+/** Keeps a report on the device until the API has it, and returns it. */
+export function queueReport(
+  db: Database,
+  report: OutboxReport,
+  { now, random }: { now: number; random: Uint8Array },
+): WaitingReport {
+  if (random.length < idBytes) throw new Error(`An ID needs ${String(idBytes)} random bytes.`);
+  const id = uuidV7(now, random);
+  db.runSync('INSERT INTO outbox (id, kind, report, created_at) VALUES (?, ?, ?, ?)', [
+    id,
+    report.kind,
+    JSON.stringify(report.report),
+    now,
+  ]);
+  return { ...report, id, createdAt: now };
+}
+
+/** The reports that wait for the API, oldest first. */
+export function waitingReports(db: Database): WaitingReport[] {
+  const rows = db.getAllSync<OutboxRow>(
+    "SELECT id, kind, report, created_at FROM outbox WHERE state = 'waiting' ORDER BY created_at, id",
+    [],
+  );
+  return rows.map(
+    (row) =>
+      ({
+        id: row.id,
+        kind: row.kind,
+        report: JSON.parse(row.report) as unknown,
+        createdAt: row.created_at,
+      }) as WaitingReport,
+  );
+}
+
+/**
+ * Hands the waiting reports to the API, oldest first. A report that the API
+ * took or refused leaves the queue; a report that it could not take now,
+ * because there is no connection or no session, stops the round, and it and
+ * the rest wait for the next sync. Returns how many the API took.
+ */
+export async function sendWaitingReports(
+  db: Database,
+  deliver: (report: WaitingReport) => Promise<Delivery>,
+  now: () => number,
+): Promise<number> {
+  let sent = 0;
+  for (const report of waitingReports(db)) {
+    const delivery = await deliver(report);
+    if (delivery === 'retry') break;
+    db.runSync('UPDATE outbox SET state = ?, settled_at = ? WHERE id = ?', [
+      delivery,
+      now(),
+      report.id,
+    ]);
+    if (delivery === 'sent') sent += 1;
+  }
+  return sent;
+}

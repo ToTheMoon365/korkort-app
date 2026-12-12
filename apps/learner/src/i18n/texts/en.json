@@ -163,5 +163,35 @@
     "correctSign": "The correct sign",
     "done": "Done! You got {{correct}} of {{total}} right.",
     "again": "Practise again"
+  },
+  "report": {
+    "open": "Report an error",
+    "title": "Report an error",
+    "intro": "What is wrong with the question?",
+    "wrong-answer": "The correct answer is wrong",
+    "explanation": "The explanation is wrong or unclear",
+    "translation": "The translation is wrong",
+    "image": "The image is wrong or unclear",
+    "other": "Something else",
+    "comment": "Comment (optional)",
+    "characters": "{{used}} of {{max}} characters",
+    "send": "Send",
+    "sent": "Thank you! The report is sent when the app is online.",
+    "missing": "The question is missing."
+  },
+  "resultReport": {
+    "open": "Report a test result",
+    "title": "Report your test result",
+    "intro": "Tell us how the theory test at Trafikverket went.",
+    "date": "Date of the test (YYYY-MM-DD)",
+    "invalidDate": "Write a date such as 2027-03-31, today or earlier.",
+    "category": "Licence category: {{category}}",
+    "attempt": "Attempt number {{number}}",
+    "attemptDown": "Decrease the attempt number",
+    "attemptUp": "Increase the attempt number",
+    "result": "Result",
+    "passed": "Passed",
+    "failed": "Failed",
+    "sent": "Thank you! The result is sent when the app is online."
   }
 }

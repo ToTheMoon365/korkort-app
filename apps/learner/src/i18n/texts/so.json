@@ -163,5 +163,35 @@
     "correctSign": "Calaamadda saxda ah",
     "done": "Waa dhammaatay! Waxaad saxday {{correct}} ka mid ah {{total}}.",
     "again": "Mar kale ku tababar"
+  },
+  "report": {
+    "open": "Soo sheeg khalad",
+    "title": "Soo sheeg khalad",
+    "intro": "Maxaa khaldan su’aasha?",
+    "wrong-answer": "Jawaabta saxda ah waa khalad",
+    "explanation": "Sharaxaaddu waa khalad ama ma cadda",
+    "translation": "Turjumaaddu waa khalad",
+    "image": "Sawirku waa khalad ama ma cadda",
+    "other": "Wax kale",
+    "comment": "Faallo (ikhtiyaari)",
+    "characters": "{{used}} ka mid ah {{max}} xaraf",
+    "send": "Dir",
+    "sent": "Mahadsanid! Warbixinta waxaa la diri doonaa marka abku ku xiran yahay.",
+    "missing": "Su’aashu ma jirto."
+  },
+  "resultReport": {
+    "open": "Soo sheeg natiijada imtixaanka",
+    "title": "Soo sheeg natiijada imtixaankaaga",
+    "intro": "Noo sheeg sida imtixaanka aragtida ee Trafikverket u dhacay.",
+    "date": "Taariikhda imtixaanka (YYYY-MM-DD)",
+    "invalidDate": "Qor taariikh sida 2027-03-31, maanta ama ka hor.",
+    "category": "Nooca liisanka: {{category}}",
+    "attempt": "Isku dayga {{number}}",
+    "attemptDown": "Yaree lambarka isku dayga",
+    "attemptUp": "Kordhi lambarka isku dayga",
+    "result": "Natiijada",
+    "passed": "Gudbay",
+    "failed": "Ku dhacay",
+    "sent": "Mahadsanid! Natiijada waxaa la diri doonaa marka abku ku xiran yahay."
   }
 }

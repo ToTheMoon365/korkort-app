@@ -38,3 +38,13 @@ export {
 export { uuidV7 } from './ids.ts';
 export { migrate, schemaVersion } from './migrations.ts';
 export { isSaved, savedQuestionIds, toggleSaved } from './saved.ts';
+export {
+  queueReport,
+  sendWaitingReports,
+  waitingReports,
+  type Delivery,
+  type ErrorReport,
+  type OfficialResult,
+  type OutboxReport,
+  type WaitingReport,
+} from './outbox.ts';

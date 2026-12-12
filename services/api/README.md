@@ -71,7 +71,7 @@ The admin handles the reports:
 | `GET /api/admin/error-reports` | Every report, the newest first, with its state, the time when it was resolved, and whether it has been open for more than 7 days (SWR-ADM-004, SWR-ADM-006) |
 | `POST /api/admin/error-reports/<id>/state` with `{ "state" }` | Sets the report to `accepted`, `rejected` or `fixed`, and stores the change with its time (SWR-ADM-005, SWR-API-002). A rejected or fixed report is resolved. |
 
-The categories are the proposal in the UX specification, which the PO confirms before the app's report screen (WP-024).
+The PO chose these categories (D-118).
 
 ## Database
 

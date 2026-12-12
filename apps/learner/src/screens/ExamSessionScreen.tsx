@@ -18,6 +18,7 @@ import { RemainingTime } from '../exam/RemainingTime';
 import { useExamSession } from '../exam/useExamSession';
 import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { ReportButton } from '../report/ReportButton';
 import { useStore } from '../store/StoreProvider';
 
 /**
@@ -133,21 +134,24 @@ function Session({ initial }: { initial: StoredExam }) {
             {question === undefined ? (
               <AppText>{t('exam.missing')}</AppText>
             ) : (
-              <QuestionCard
-                question={question}
-                language={shown.language}
-                selected={exam.answers[questionId]}
-                answered={undefined}
-                onOpenImage={() => {
-                  router.push({
-                    pathname: '/image',
-                    params: { package: question.package, question: question.id },
-                  });
-                }}
-                onSelect={(optionId) => {
-                  session.answer(questionId, optionId);
-                }}
-              />
+              <>
+                <QuestionCard
+                  question={question}
+                  language={shown.language}
+                  selected={exam.answers[questionId]}
+                  answered={undefined}
+                  onOpenImage={() => {
+                    router.push({
+                      pathname: '/image',
+                      params: { package: question.package, question: question.id },
+                    });
+                  }}
+                  onSelect={(optionId) => {
+                    session.answer(questionId, optionId);
+                  }}
+                />
+                <ReportButton question={question} language={shown.language} />
+              </>
             )}
           </ScrollView>
           <View style={[styles.actions, styles.row]}>
