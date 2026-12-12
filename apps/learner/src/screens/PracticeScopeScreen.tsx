@@ -1,6 +1,12 @@
 import { mistakes } from '@kortklar/core';
-import { answerEvents, publishedQuestions, type Database } from '@kortklar/local-store';
+import {
+  answerEvents,
+  publishedQuestions,
+  savedQuestionIds,
+  type Database,
+} from '@kortklar/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
+import Bookmark from 'lucide-react-native/icons/bookmark';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Layers from 'lucide-react-native/icons/layers';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
@@ -41,9 +47,14 @@ export function PracticeScopeScreen() {
   const [mistakeCount, setMistakeCount] = useState(() =>
     packageId === undefined ? 0 : countMistakes(db, packageId),
   );
+  const [savedCount, setSavedCount] = useState(() =>
+    packageId === undefined ? 0 : countSaved(db, packageId),
+  );
   useFocusEffect(
     useCallback(() => {
-      if (packageId !== undefined) setMistakeCount(countMistakes(db, packageId));
+      if (packageId === undefined) return;
+      setMistakeCount(countMistakes(db, packageId));
+      setSavedCount(countSaved(db, packageId));
     }, [db, packageId]),
   );
 
@@ -113,10 +124,30 @@ export function PracticeScopeScreen() {
             }}
             testID="scope-mistakes"
           />
+          <Choice
+            icon={Bookmark}
+            title={t('practice.savedScope')}
+            count={
+              savedCount === 0
+                ? t('practice.noSaved')
+                : t('practice.questionCount', { count: savedCount })
+            }
+            disabled={savedCount === 0}
+            onPress={() => {
+              start({ kind: 'saved' });
+            }}
+            testID="scope-saved"
+          />
         </View>
       </ScrollView>
     </Screen>
   );
+}
+
+/** The saved questions of the package that its release on the device still has (SWR-APP-007). */
+function countSaved(db: Database, packageId: string): number {
+  const ids = new Set(publishedQuestions(db, packageId).map((question) => question.id));
+  return savedQuestionIds(db, packageId).filter((id) => ids.has(id)).length;
 }
 
 /** The questions of the package whose most recent answer was wrong (SWR-APP-008). */

@@ -69,3 +69,11 @@ An exam is a session whose ID is also the session ID of its answer events (WP-00
 | `submittedExamIds(db, package)` | The IDs of the package's submitted exams, which are the sessions of their answer events. The readiness estimate counts them as exam simulations (SWR-APP-031). |
 
 Until submission the answers stay in a table of their own, because the learner may still change them and answer events never change. A question left without an answer gets no event and counts as wrong, and so does a question that a new release removed from the device during the exam.
+
+## Saved questions
+
+| Function | Does |
+|---|---|
+| `toggleSaved(db, package, questionId, now)` | Saves the question, or takes it off the saved list when it is on it, with one action (SWR-APP-006). Returns whether it is saved afterwards. |
+| `isSaved(db, package, questionId)` | Whether the learner has saved the question |
+| `savedQuestionIds(db, package)` | The IDs of the package's saved questions, in the order in which they were saved, for a practice session of only these (SWR-APP-007) |

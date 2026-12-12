@@ -3,8 +3,8 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.3
-date: 2026-12-11
+version: 0.4
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
@@ -87,6 +87,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-007 | An answer event (table `answer_events` on the device): an ID created on the device, the question ID and version, the content release, the answer, whether it was correct, the study session ID and the time. The answers in an exam simulation are answer events too, and the device keeps an exam in progress. | Progress, adaptive practice, the readiness estimate, exam results, and sync between devices. | Contract | Device, and the API database after sync | Device: until the app is removed. API: with the account. | SWR-APP-018, SWR-APP-077, SWR-API-006, SWR-API-064, SWR-API-065 |
 | PD-008 | Settings: the interface language, the content language, the read-aloud settings, the reminder times and the appearance. | Apply the learner's choices on every device. | Contract | Device, API database | Device: until the app is removed. API: with the account. | SWR-API-065, SWR-API-068 |
 | PD-009 | A report of an official theory test result: the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | API database | With the account. | SWR-APP-056, SWR-API-004 |
+| PD-024 | A saved question (table `saved_questions` on the device): the package, the question ID and the time of saving. | Let the learner practise the questions they saved. | Contract | Device | Until the learner takes the question off the list or removes the app. | SWR-APP-006, SWR-APP-007 |
 
 ### 4.3 AI coach
 
@@ -196,3 +197,4 @@ None yet.
 | 0.1 | 2026-12-10 | First version (WP-017). It covers the pilot's personal data, the data planned for the launch, the external services and the gaps. |
 | 0.2 | 2026-12-10 | G-1 is closed: our own update server replaces EAS Update (ADR-010), and the pilot runs only on Android (D-110). |
 | 0.3 | 2026-12-11 | WP-010: PD-006 holds the time when the business owner ended an entitlement (SWR-API-103), PD-005 the staff session that the admin scripts keep, and PD-017 the table `staff`, which marks the staff accounts. |
+| 0.4 | 2026-12-12 | WP-037: PD-024, the questions that the learner saved, stored on the device. |

@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.16
+version: 1.17
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -110,7 +110,7 @@ The app shall let the learner add the current question to the saved list of the 
 id: SWR-APP-006
 title: Save a question
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-005
@@ -126,7 +126,7 @@ The app shall let the learner start a practice session that contains only the qu
 id: SWR-APP-007
 title: Practise saved questions
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-005
@@ -2452,3 +2452,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.14 | 2026-12-11 | WP-047 adds the progress screen. SWR-APP-032 and SWR-APP-033 are verified, because TC-APP-025 and TC-APP-026 pass, and SWR-APP-034 is verified, because the screen shows the progress that TC-APP-027 checks in the core. |
 | 1.15 | 2026-12-12 | WP-007 draws the images of questions, answer options and road signs from their SVG text (ADR-011). SWR-APP-003 is verified, because TC-APP-002 passes with the image drawn, and SWR-APP-004 is implemented: the image opens in full screen and zooms to four times its size. Its system test case TC-APP-003 follows with the nightly emulator job (D-111, WP-038). |
 | 1.16 | 2026-12-12 | WP-014 adds the road sign library and the two kinds of road sign practice. SWR-APP-043 to SWR-APP-046 are implemented. Their system test cases TC-APP-034 and TC-APP-035 follow with the nightly emulator job (D-111, WP-038). |
+| 1.17 | 2026-12-12 | WP-037 adds saved questions: a toggle on the question and with its explanation, and a practice session of only the saved questions. SWR-APP-006 and SWR-APP-007 are implemented. Their system test case TC-APP-005 follows with the nightly emulator job (D-111, WP-038). |
