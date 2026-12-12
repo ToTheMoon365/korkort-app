@@ -19,6 +19,8 @@ import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { ReportButton } from '../report/ReportButton';
+import { ReadAloudButton } from '../readAloud/ReadAloudButton';
+import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
 
 /** Every question of a submitted exam with the learner's stored answer, if any. */
@@ -106,6 +108,10 @@ export function ExamReviewScreen() {
               }}
             />
             <ReportButton question={question} language={shown.language} />
+            <ReadAloudButton
+              key={`${question.id}-${shown.language}`}
+              {...readAloudTexts(question, shown.language, item?.answer?.answer)}
+            />
           </>
         )}
       </ScrollView>

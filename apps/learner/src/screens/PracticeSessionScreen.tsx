@@ -23,6 +23,8 @@ import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { SaveToggle } from '../practice/SaveToggle';
 import { ReportButton } from '../report/ReportButton';
+import { ReadAloudButton } from '../readAloud/ReadAloudButton';
+import { readAloudTexts } from '../readAloud/texts';
 import { scopeFromParams, type PracticeScope } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -141,6 +143,10 @@ function Session({ packageId, provisions, scope }: SessionProps) {
         <View style={styles.tools}>
           <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
           <ReportButton question={question} language={shown.language} />
+          <ReadAloudButton
+            key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
+            {...readAloudTexts(question, shown.language, answer?.answer)}
+          />
         </View>
         {answer === undefined ? (
           <Button
