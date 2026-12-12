@@ -5,7 +5,8 @@
     "practise": "Ku tababaro",
     "noContent": "Weli su’aalo kuma jiraan qalabka.",
     "exam": "Gal imtixaan",
-    "progress": "Horumarka"
+    "progress": "Horumarka",
+    "signs": "Calaamadaha waddada"
   },
   "common": {
     "back": "Dib u noqo"
@@ -138,5 +139,21 @@
     "zoomLevel": "{{percent}}%",
     "hint": "Laba farood ku kala bixi si aad u weyneyso, ama isticmaal badhamada. Taabo meel si aad bartamaha ugu dhigto.",
     "missing": "Sawirku ma jiro."
+  },
+  "signs": {
+    "title": "Calaamadaha waddada",
+    "none": "Xirmadu weli ma laha calaamado waddo.",
+    "signToName": "Ku tababar: calaamad ilaa magac",
+    "nameToSign": "Ku tababar: magac ilaa calaamad",
+    "tooFew": "Tababarku wuxuu u baahan yahay ugu yaraan 4 calaamadood oo waddo.",
+    "whichName": "Calaamaddan magaceedu waa maxay?",
+    "whichSign": "Waa calaamaddee?",
+    "theSign": "Calaamadda waddada",
+    "choice": "Doorashada {{number}}",
+    "progress": "Calaamadda {{number}} ee {{total}}",
+    "next": "Calaamadda xigta",
+    "correctSign": "Calaamadda saxda ah",
+    "done": "Waa dhammaatay! Waxaad saxday {{correct}} ka mid ah {{total}}.",
+    "again": "Mar kale ku tababar"
   }
 }

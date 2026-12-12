@@ -5,7 +5,8 @@
     "practise": "Practise",
     "noContent": "There are no questions on the device yet.",
     "exam": "Take an exam",
-    "progress": "Progress"
+    "progress": "Progress",
+    "signs": "Road signs"
   },
   "common": {
     "back": "Back"
@@ -138,5 +139,21 @@
     "zoomLevel": "{{percent}}%",
     "hint": "Pinch to zoom, or use the buttons. Tap a point to move it to the centre.",
     "missing": "The image is missing."
+  },
+  "signs": {
+    "title": "Road signs",
+    "none": "The package has no road signs yet.",
+    "signToName": "Practise: sign to name",
+    "nameToSign": "Practise: name to sign",
+    "tooFew": "Practice needs at least 4 road signs.",
+    "whichName": "What is the name of the sign?",
+    "whichSign": "Which sign is it?",
+    "theSign": "The road sign",
+    "choice": "Option {{number}}",
+    "progress": "Sign {{number}} of {{total}}",
+    "next": "Next sign",
+    "correctSign": "The correct sign",
+    "done": "Done! You got {{correct}} of {{total}} right.",
+    "again": "Practise again"
   }
 }

@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.15
+version: 1.16
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -719,7 +719,7 @@ The app shall show all road signs of the package, grouped by sign category, each
 id: SWR-APP-043
 title: Road sign library
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-041
@@ -735,7 +735,7 @@ The app shall offer road sign practice in which the learner sees a sign and choo
 id: SWR-APP-044
 title: Sign to name practice
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-042
@@ -751,7 +751,7 @@ The app shall offer road sign practice in which the learner sees a sign's name a
 id: SWR-APP-045
 title: Name to sign practice
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-042
@@ -767,7 +767,7 @@ After a wrong choice in road sign practice, the app shall show the correct sign 
 id: SWR-APP-046
 title: Correct sign after a mistake
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-042
@@ -2451,3 +2451,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.13 | 2026-12-11 | WP-008 adds the exam simulation. SWR-APP-016 is verified, because TC-APP-013 passes. SWR-APP-015 and SWR-APP-017 to SWR-APP-022 are implemented, and their system test cases follow with the nightly emulator job (D-111, WP-038). |
 | 1.14 | 2026-12-11 | WP-047 adds the progress screen. SWR-APP-032 and SWR-APP-033 are verified, because TC-APP-025 and TC-APP-026 pass, and SWR-APP-034 is verified, because the screen shows the progress that TC-APP-027 checks in the core. |
 | 1.15 | 2026-12-12 | WP-007 draws the images of questions, answer options and road signs from their SVG text (ADR-011). SWR-APP-003 is verified, because TC-APP-002 passes with the image drawn, and SWR-APP-004 is implemented: the image opens in full screen and zooms to four times its size. Its system test case TC-APP-003 follows with the nightly emulator job (D-111, WP-038). |
+| 1.16 | 2026-12-12 | WP-014 adds the road sign library and the two kinds of road sign practice. SWR-APP-043 to SWR-APP-046 are implemented. Their system test cases TC-APP-034 and TC-APP-035 follow with the nightly emulator job (D-111, WP-038). |
