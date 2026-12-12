@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.13
+version: 1.14
 date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -535,7 +535,7 @@ The core shall estimate, for each test area, the expected share of correct answe
 id: SWR-APP-032
 title: Readiness per test area
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-025
@@ -551,7 +551,7 @@ The app shall show the readiness estimate only when the learner has answered at 
 id: SWR-APP-033
 title: Minimum data for readiness
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-026
@@ -567,7 +567,7 @@ For each test area, the app shall show the number of questions answered, the sha
 id: SWR-APP-034
 title: Progress per test area
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-028
@@ -2449,3 +2449,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.11 | 2026-12-10 | WP-007 adds the practice screens. SWR-APP-010 is verified, because TC-APP-008 passes. SWR-APP-077 is verified: the app now shows the feedback from the stored event, and TC-APP-059 passes. SWR-APP-002, SWR-APP-005, SWR-APP-008, SWR-APP-009 and SWR-APP-011 are implemented, and their system test cases follow with the nightly emulator job (D-111). SWR-APP-001 waits for the entitlement from the sign-in (WP-011), and SWR-APP-003 for the question images (WP-007, part 2). |
 | 1.12 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-136 applies to the store apps too and refines SYS-171. SWR-APP-143 applies only signed updates, and SWR-APP-144 tells the learner when an access has ended. |
 | 1.13 | 2026-12-11 | WP-008 adds the exam simulation. SWR-APP-016 is verified, because TC-APP-013 passes. SWR-APP-015 and SWR-APP-017 to SWR-APP-022 are implemented, and their system test cases follow with the nightly emulator job (D-111, WP-038). |
+| 1.14 | 2026-12-11 | WP-047 adds the progress screen. SWR-APP-032 and SWR-APP-033 are verified, because TC-APP-025 and TC-APP-026 pass, and SWR-APP-034 is verified, because the screen shows the progress that TC-APP-027 checks in the core. |

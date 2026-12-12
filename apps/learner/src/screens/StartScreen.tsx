@@ -71,6 +71,14 @@ export function StartScreen() {
               }}
               testID="exam"
             />
+            <Button
+              variant="secondary"
+              label={t('start.progress')}
+              onPress={() => {
+                router.push('/progress');
+              }}
+              testID="progress"
+            />
           </>
         )}
       </View>

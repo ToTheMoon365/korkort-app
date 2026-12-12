@@ -29,6 +29,7 @@ export {
   startExam,
   storedExam,
   submitExam,
+  submittedExamIds,
   type AreaOutcome,
   type ExamOutcome,
   type NewExam,

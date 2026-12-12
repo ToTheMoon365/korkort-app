@@ -66,5 +66,6 @@ An exam is a session whose ID is also the session ID of its answer events (WP-00
 | `answerExamQuestion(db, id, answer, now)` | Stores an answer at once, so that the exam survives a restart of the app (SWR-APP-018). A later answer to the same question replaces it (SWR-APP-019). Nothing tells whether it is correct (SWR-APP-015), and the store refuses an answer once the time has run out. |
 | `submitExam(db, id, { now, randomBytes })` | Turns each answer into an answer event, in the order of the exam, and marks the exam submitted, in one transaction (SWR-APP-017). An exam whose time ran out counts as submitted at its end, also when the app was closed then. |
 | `examOutcome(db, id)` | The result of a submitted exam: pass or fail from the scored questions alone, and the correct answers per test area among all its questions (SWR-APP-020). |
+| `submittedExamIds(db, package)` | The IDs of the package's submitted exams, which are the sessions of their answer events. The readiness estimate counts them as exam simulations (SWR-APP-031). |
 
 Until submission the answers stay in a table of their own, because the learner may still change them and answer events never change. A question left without an answer gets no event and counts as wrong, and so does a question that a new release removed from the device during the exam.
