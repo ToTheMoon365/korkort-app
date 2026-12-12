@@ -47,3 +47,15 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-11T23:04:57Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 43 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 66 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

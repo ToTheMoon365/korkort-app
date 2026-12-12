@@ -1,7 +1,7 @@
 {
   "format": 2,
-  "number": 2,
-  "builtAt": "2026-12-11T23:06:14.965Z",
+  "number": 3,
+  "builtAt": "2026-12-12T16:44:03.633Z",
   "package": {
     "kind": "package",
     "id": "se-b-preview",
@@ -148,7 +148,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -218,7 +218,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -305,7 +305,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -392,7 +392,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -462,7 +462,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -532,7 +532,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -602,7 +602,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -672,7 +672,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -742,7 +742,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -812,7 +812,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -882,7 +882,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -952,7 +952,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1022,7 +1022,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1092,7 +1092,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1179,7 +1179,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1249,7 +1249,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1336,7 +1336,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1406,7 +1406,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1476,7 +1476,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1546,7 +1546,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1616,7 +1616,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1703,7 +1703,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1773,7 +1773,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1804,6 +1804,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 7 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1843,7 +1855,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1874,6 +1886,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 2 kap. 8 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -1913,7 +1937,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -1983,7 +2007,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2014,6 +2038,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2053,7 +2089,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2123,7 +2159,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2193,7 +2229,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2241,6 +2277,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:06:01Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 39 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2280,7 +2340,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2328,6 +2388,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 43 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 66 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2367,7 +2451,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2398,6 +2482,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 44 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2437,7 +2533,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2468,6 +2564,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 46 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2507,7 +2615,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2577,7 +2685,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2647,7 +2755,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2717,7 +2825,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2765,6 +2873,30 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 61 a §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 61 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -2804,7 +2936,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2874,7 +3006,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -2978,7 +3110,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     },
     {
       "kind": "question",
@@ -3009,6 +3141,18 @@
             "model": "claude-opus-5-5"
           },
           "at": "2026-12-11T23:04:57Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 4 kap. 10 e §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "independent-checker",
+            "model": "claude-opus-5-5"
+          },
+          "at": "2026-12-12T16:43:08Z"
         }
       ],
       "testArea": "traffic-rules",
@@ -3048,7 +3192,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-11T23:06:14.965Z"
+      "publishedAt": "2026-12-12T16:44:03.633Z"
     }
   ],
   "roadSigns": [],
@@ -3520,241 +3664,241 @@
   "published": {
     "question/se-b-q-0001": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "03dc02bac3b15a"
       }
     },
     "question/se-b-q-0002": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1ff1e6657861d4"
       }
     },
     "question/se-b-q-0003": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "122fa1c38bed47"
       }
     },
     "question/se-b-q-0004": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0fb60022768a4a"
       }
     },
     "question/se-b-q-0005": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0d3e694e93b579"
       }
     },
     "question/se-b-q-0006": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "108ce93b6a0339"
       }
     },
     "question/se-b-q-0007": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0b87cfe13a1d6f"
       }
     },
     "question/se-b-q-0008": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0afdeb799ea76b"
       }
     },
     "question/se-b-q-0009": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "086b744e5ec1a6"
       }
     },
     "question/se-b-q-0010": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1159b920a873b7"
       }
     },
     "question/se-b-q-0011": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "179a363cdcfb72"
       }
     },
     "question/se-b-q-0012": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "129b6a3e7d6ee5"
       }
     },
     "question/se-b-q-0013": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "19069f5be57f38"
       }
     },
     "question/se-b-q-0014": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "03b0333a218fde"
       }
     },
     "question/se-b-q-0015": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "18393dae0709e9"
       }
     },
     "question/se-b-q-0016": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "01a6612d5fcb48"
       }
     },
     "question/se-b-q-0017": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1d07d6727fae3b"
       }
     },
     "question/se-b-q-0018": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "17dfcbb6420600"
       }
     },
     "question/se-b-q-0019": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "19353f579b0f74"
       }
     },
     "question/se-b-q-0020": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "18fc5819c42276"
       }
     },
     "question/se-b-q-0021": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "06efa74eeae431"
       }
     },
     "question/se-b-q-0022": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0bb308cfc6201a"
       }
     },
     "question/se-b-q-0023": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "07e13f3cca12ac"
       }
     },
     "question/se-b-q-0024": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "01ef61f03f2ecf"
       }
     },
     "question/se-b-q-0025": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "162fd33ac1f0e2"
       }
     },
     "question/se-b-q-0026": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1bb79c511e4177"
       }
     },
     "question/se-b-q-0027": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "09f6f549cead4d"
       }
     },
     "question/se-b-q-0028": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "06ed11ce0d54e7"
       }
     },
     "question/se-b-q-0029": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "10c39fb999cbcf"
       }
     },
     "question/se-b-q-0030": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1b9a49e50196c4"
       }
     },
     "question/se-b-q-0031": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0bf853ba26b59e"
       }
     },
     "question/se-b-q-0032": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "19879b0d98d227"
       }
     },
     "question/se-b-q-0033": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "03858c5f1865be"
       }
     },
     "question/se-b-q-0034": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "125cb835e36960"
       }
     },
     "question/se-b-q-0035": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0b94fe7ae6a270"
       }
     },
     "question/se-b-q-0036": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "007733ed8d979b"
       }
     },
     "question/se-b-q-0037": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1baf114b504645"
       }
     },
     "question/se-b-q-0038": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "1337008d340fbb"
       }
     },
     "question/se-b-q-0039": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "0df04525cb472e"
       }
     },
     "question/se-b-q-0040": {
       "1": {
-        "at": "2026-12-11T23:06:14.965Z",
+        "at": "2026-12-12T16:44:03.633Z",
         "fingerprint": "15cf5a15210616"
       }
     }
