@@ -1,0 +1,321 @@
+// The device's side of the sync, against the API's sync on PGlite (WP-026).
+// Two device stores stand for a learner's phone and tablet.
+import { buildRelease, type ContentRelease } from '@kortklar/content-schema';
+import { schema } from '@kortklar/api';
+import {
+  invite,
+  signedIn,
+  staffSignedIn,
+  adminRequest,
+  testApi,
+  type TestApi,
+} from '@kortklar/api/testing';
+import { loadTestPackage } from '@kortklar/test-package';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import {
+  deviceEntitlements,
+  httpConnection,
+  installRelease,
+  migrate,
+  queueReport,
+  recordAnswer,
+  answerEvents,
+  syncCursor,
+  syncWithApi,
+  unconfirmedEvents,
+  waitingReports,
+  type Database,
+  type SettingsPort,
+  type SettingsSnapshot,
+  type SyncConnection,
+} from '../src/index.ts';
+
+import { memoryDatabase } from './sqlite.ts';
+
+// Each test starts the API on a new PGlite database, which can take several
+// seconds on a busy machine.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
+
+const testPackage = loadTestPackage();
+const minute = 60_000;
+
+function testRelease(): ContentRelease {
+  const { release, problems } = buildRelease(
+    {
+      definition: testPackage.definition,
+      items: [...testPackage.questions, ...testPackage.roadSigns, ...testPackage.theorySections],
+      provisions: testPackage.provisions,
+    },
+    { builtAt: '2026-12-10T10:00:00.000Z' },
+  );
+  expect(problems).toEqual([]);
+  return release;
+}
+
+const databases: (Database & { close(): void })[] = [];
+let api: TestApi;
+let token: string;
+
+beforeEach(async () => {
+  api = await testApi();
+  await invite(api, 'tester@example.org', { accessEndsOn: '2099-06-30' });
+  token = await signedIn(api, 'tester@example.org');
+});
+
+afterEach(async () => {
+  for (const db of databases.splice(0)) db.close();
+  await api.close();
+});
+
+/** A device with the release of the test package and no answers yet. */
+function newDevice(): Database {
+  const db = memoryDatabase();
+  databases.push(db);
+  migrate(db);
+  installRelease(db, testRelease(), '2026-12-10T11:00:00.000Z');
+  return db;
+}
+
+/** The device's connection to the test API, with the learner's session. */
+function connection(session = token): SyncConnection {
+  return httpConnection({
+    apiUrl: 'http://localhost',
+    token: session,
+    fetch: (url, init) => Promise.resolve(api.app.request(url, init)),
+  });
+}
+
+/** Settings that live outside the store, as the app's settings do. */
+function settingsOf(initial: SettingsSnapshot | null) {
+  let local = initial;
+  const applied: SettingsSnapshot[] = [];
+  const port: SettingsPort = {
+    local: () => local,
+    apply: (settings) => {
+      local = settings;
+      applied.push(settings);
+    },
+  };
+  return {
+    port,
+    applied,
+    change: (settings: SettingsSnapshot) => {
+      local = settings;
+    },
+  };
+}
+
+/** Answers questions of the first test area on the device, a minute apart from `from`. */
+function answer(db: Database, count: number, from = Date.now() - count * minute) {
+  const questions = testPackage.questions;
+  for (let index = 0; index < count; index += 1) {
+    const question = questions[index % questions.length];
+    if (question === undefined) throw new Error('The test package has no questions.');
+    recordAnswer(
+      db,
+      { package: 'test', questionId: question.id, answer: 'a', sessionId: 'session-1' },
+      { now: from + index * minute, random: crypto.getRandomValues(new Uint8Array(10)) },
+    );
+  }
+}
+
+async function storedOnTheApi() {
+  return api.db.select().from(schema.answerEvents);
+}
+
+const sync = (db: Database, settings = settingsOf(null).port, via = connection()) =>
+  syncWithApi(db, via, settings, () => Date.now());
+
+describe('event upload (SWR-APP-078)', () => {
+  it('TC-APP-060 marks an event confirmed only when the API confirmed it, and never stores it twice', async () => {
+    const phone = newDevice();
+    answer(phone, 50);
+    // The test backend drops the confirmation of the first upload: the API
+    // stores the events, but the device never hears back.
+    let dropped = false;
+    const dropping: SyncConnection = {
+      async sync(request) {
+        const response = await connection().sync(request);
+        if (dropped) return response;
+        dropped = true;
+        return 'offline';
+      },
+      deliver: (report) => connection().deliver(report),
+    };
+
+    const first = await sync(phone, settingsOf(null).port, dropping);
+    expect(first.completed).toBe(false);
+    expect(unconfirmedEvents(phone)).toHaveLength(50);
+    expect(await storedOnTheApi()).toHaveLength(50);
+
+    const second = await sync(phone, settingsOf(null).port, dropping);
+    expect(second).toMatchObject({ completed: true, uploaded: 50 });
+    expect(unconfirmedEvents(phone)).toEqual([]);
+    expect(await storedOnTheApi()).toHaveLength(50);
+  });
+
+  it('uploads many answers in requests of at most 1000', async () => {
+    const phone = newDevice();
+    answer(phone, 1500, Date.now() - 2 * 24 * 60 * minute);
+    const sizes: number[] = [];
+    const counting: SyncConnection = {
+      sync(request) {
+        sizes.push(request.events.length);
+        return connection().sync(request);
+      },
+      deliver: (report) => connection().deliver(report),
+    };
+
+    expect(await sync(phone, settingsOf(null).port, counting)).toMatchObject({ uploaded: 1500 });
+    expect(sizes).toEqual([1000, 500]);
+    expect(await storedOnTheApi()).toHaveLength(1500);
+  });
+
+  it('keeps everything for the next sync when the API cannot be reached', async () => {
+    const phone = newDevice();
+    answer(phone, 3);
+    queueReport(
+      phone,
+      {
+        kind: 'error-report',
+        report: {
+          questionId: 'test-q-1-01',
+          contentVersion: 1,
+          contentLanguage: 'sv',
+          category: 'other',
+          comment: '',
+        },
+      },
+      { now: Date.now(), random: crypto.getRandomValues(new Uint8Array(10)) },
+    );
+    const unreachable = httpConnection({
+      apiUrl: 'http://localhost',
+      token,
+      fetch: () => Promise.reject(new Error('No connection.')),
+    });
+
+    expect(await sync(phone, settingsOf(null).port, unreachable)).toMatchObject({
+      completed: false,
+      uploaded: 0,
+    });
+    expect(unconfirmedEvents(phone)).toHaveLength(3);
+    expect(waitingReports(phone)).toHaveLength(1);
+    expect(syncCursor(phone)).toBeNull();
+  });
+});
+
+describe('the same data on two devices (SWR-APP-085, SWR-APP-086)', () => {
+  it("restores the phone's answers on a new tablet, and gives each device the other's later answers", async () => {
+    const phone = newDevice();
+    answer(phone, 3);
+    await sync(phone);
+
+    const tablet = newDevice();
+    const restore = await sync(
+      tablet,
+      settingsOf(null).port,
+      connection(await signedIn(api, 'tester@example.org')),
+    );
+    expect(restore.received).toBe(3);
+    expect(answerEvents(tablet, 'test')).toEqual(answerEvents(phone, 'test'));
+
+    answer(tablet, 2);
+    const tabletSync = await sync(tablet);
+    expect(tabletSync.uploaded).toBe(2);
+    const phoneSync = await sync(phone);
+    expect(phoneSync.received).toBe(2);
+    expect(answerEvents(phone, 'test')).toEqual(answerEvents(tablet, 'test'));
+    expect(answerEvents(phone, 'test')).toHaveLength(5);
+    expect((await sync(phone)).received).toBe(0);
+  });
+
+  it("times new answers by this device's clock, not by a device whose clock runs ahead", async () => {
+    const ahead = newDevice();
+    const start = Date.now();
+    answer(ahead, 1, start + 10 * minute);
+    await sync(ahead);
+    const tablet = newDevice();
+    await sync(tablet);
+
+    recordAnswer(
+      tablet,
+      { package: 'test', questionId: 'test-q-1-02', answer: 'a', sessionId: 'session-2' },
+      { now: start, random: crypto.getRandomValues(new Uint8Array(10)) },
+    );
+
+    expect(answerEvents(tablet, 'test').map((event) => event.answeredAt)).toEqual([
+      start,
+      start + 10 * minute,
+    ]);
+  });
+
+  it('brings settings from the device that changed them last', async () => {
+    const changedAt = Date.now() - minute;
+    const phoneSettings = settingsOf({
+      values: { interfaceLanguage: 'ar', secondaryLanguage: 'sv' },
+      changedAt,
+    });
+    const phone = newDevice();
+    await sync(phone, phoneSettings.port);
+
+    const tabletSettings = settingsOf(null);
+    const tablet = newDevice();
+    await sync(tablet, tabletSettings.port);
+    expect(tabletSettings.applied).toEqual([phoneSettings.port.local()]);
+
+    tabletSettings.change({
+      values: { interfaceLanguage: 'so', secondaryLanguage: null },
+      changedAt: changedAt + 1000,
+    });
+    await sync(tablet, tabletSettings.port);
+    await sync(phone, phoneSettings.port);
+    expect(phoneSettings.port.local()).toEqual(tabletSettings.port.local());
+  });
+});
+
+describe('reports and entitlements', () => {
+  it('sends the waiting reports after the answers (SWR-APP-054)', async () => {
+    const phone = newDevice();
+    queueReport(
+      phone,
+      {
+        kind: 'error-report',
+        report: {
+          questionId: 'test-q-1-01',
+          contentVersion: 1,
+          contentLanguage: 'sv',
+          category: 'wrong-answer',
+          comment: 'Fel svar.',
+        },
+      },
+      { now: Date.now(), random: crypto.getRandomValues(new Uint8Array(10)) },
+    );
+
+    expect((await sync(phone)).reportsSent).toBe(1);
+    expect(waitingReports(phone)).toEqual([]);
+    expect(await api.db.select().from(schema.errorReports)).toEqual([
+      expect.objectContaining({
+        questionId: 'test-q-1-01',
+        category: 'wrong-answer',
+        comment: 'Fel svar.',
+      }),
+    ]);
+  });
+
+  it('keeps the entitlements of each sync, and names a package whose access ended (SWR-APP-144)', async () => {
+    const phone = newDevice();
+    expect((await sync(phone)).endedPackages).toEqual([]);
+    expect(deviceEntitlements(phone)).toEqual([{ package: 'se-b', endsOn: '2099-06-30' }]);
+
+    const owner = await staffSignedIn(api, 'owner@example.org');
+    const [entitlement] = await api.db.select().from(schema.entitlements);
+    if (entitlement === undefined) throw new Error('No entitlement.');
+    expect(
+      (await adminRequest(api, owner, 'POST', `/entitlements/${entitlement.id}/end`)).status,
+    ).toBe(200);
+
+    expect((await sync(phone)).endedPackages).toEqual(['se-b']);
+    expect(deviceEntitlements(phone)).toEqual([]);
+  });
+});

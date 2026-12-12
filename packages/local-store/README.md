@@ -77,3 +77,27 @@ Until submission the answers stay in a table of their own, because the learner m
 | `toggleSaved(db, package, questionId, now)` | Saves the question, or takes it off the saved list when it is on it, with one action (SWR-APP-006). Returns whether it is saved afterwards. |
 | `isSaved(db, package, questionId)` | Whether the learner has saved the question |
 | `savedQuestionIds(db, package)` | The IDs of the package's saved questions, in the order in which they were saved, for a practice session of only these (SWR-APP-007) |
+
+## Sync with the API
+
+`syncWithApi(db, connection, settings, now)` runs one sync with the API's `POST /api/sync` (WP-025). The app starts it; the store only runs it (WP-026).
+
+1. The answer events that the API has not confirmed go up, oldest first, at most 1000 per request. An event counts as confirmed only when the API has confirmed it (SWR-APP-078), so an answer whose confirmation got lost is sent again, and the API keeps it once.
+2. Each response brings the answer events from the learner's other devices since the device's cursor, and the device stores them with their own IDs. The first sync of a device has no cursor and restores everything (SWR-APP-085).
+3. Settings that another device changed later replace the local ones through the `SettingsPort`, because the settings live outside the store.
+4. The entitlements of the response replace those of the previous sync. `endedPackages` names a package whose access ended since then, for the notice of SWR-APP-144.
+5. Then the waiting reports go to the API (SWR-APP-054).
+
+When the API cannot be reached, the sync stops and the rest waits for the next one; nothing is lost. `httpConnection({ apiUrl, token, fetch })` is the connection over HTTP with the device's session.
+
+| Function | Does |
+|---|---|
+| `syncWithApi(db, connection, settings, now)` | Runs one sync and returns what it uploaded, received and sent |
+| `unconfirmedEvents(db)` | The answers of this device that the API has not confirmed |
+| `syncCursor(db)` | The last change that the device has from the API, or null before the first sync |
+| `deviceEntitlements(db)` | The entitlements of the last sync |
+| `httpConnection({ apiUrl, token, fetch })` | The connection to the API over HTTP |
+
+Answers from other devices are marked as such, and a new answer on this device is timed after this device's own latest answer only, so a device whose clock runs ahead cannot move the times here.
+
+The tests in `test/sync.test.ts` sync two device stores with the API on PGlite through `@kortklar/api/testing`.

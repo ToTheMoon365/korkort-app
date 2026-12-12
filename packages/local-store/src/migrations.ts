@@ -122,6 +122,26 @@ const steps: readonly string[] = [
 
   CREATE INDEX outbox_waiting ON outbox (created_at) WHERE state = 'waiting';
   `,
+  // 5: the sync with the API (WP-026). The answer events that the API has,
+  // with whether they came from this device or another one, the last
+  // change that the device has from the API, and the entitlements of the
+  // last sync. The answer events themselves never change.
+  `
+  CREATE TABLE synced_events (
+    id TEXT NOT NULL PRIMARY KEY,
+    origin TEXT NOT NULL CHECK (origin IN ('this device', 'other device'))
+  ) STRICT;
+
+  CREATE TABLE sync_state (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    cursor INTEGER NOT NULL
+  ) STRICT;
+
+  CREATE TABLE entitlements (
+    package TEXT NOT NULL PRIMARY KEY,
+    ends_on TEXT NOT NULL
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */

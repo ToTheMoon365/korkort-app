@@ -405,6 +405,9 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      '@kortklar/api':
+        specifier: workspace:*
+        version: link:../../services/api
       '@kortklar/test-package':
         specifier: workspace:*
         version: link:../test-package
