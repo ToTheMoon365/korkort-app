@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-69
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 69 §
+wording: |-
+  Vid färd på väg med motordrivna fordon ska halvljus användas, om inte annat följer av 68, 70 eller 71 §.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

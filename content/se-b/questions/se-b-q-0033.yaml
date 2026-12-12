@@ -1,0 +1,46 @@
+kind: question
+id: se-b-q-0033
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: reversing
+text:
+  sv: 'Du kör på en landsväg och har kört förbi en infart. Du vill backa tillbaka till den. Vad gäller?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter.'
+    explanation:
+      sv: 'Rätt. En förare får vända eller backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter.'
+  - id: b
+    text:
+      sv: 'Du får backa om du först sätter på varningsblinkers.'
+    explanation:
+      sv: 'Fel. Varningsblinkers ändrar inte regeln. Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter.'
+  - id: c
+    text:
+      sv: 'Det är alltid förbjudet att backa på en väg.'
+    explanation:
+      sv: 'Fel. Det finns inget allmänt förbud mot att backa på väg. Du får backa endast om det kan ske utan fara eller hinder för andra vägtrafikanter. Det finns särskilda förbud mot att vända och backa på motorvägar och motortrafikleder.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 46 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 46 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:04:57Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 46 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

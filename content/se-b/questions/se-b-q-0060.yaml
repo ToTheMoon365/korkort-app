@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0060
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: deceleration-lanes
+text:
+  sv: 'Du ska lämna en väg vid en avfart, och före avfarten finns ett retardationsfält. Vad ska du göra?'
+options:
+  - id: a
+    text:
+      sv: 'Sakta ner i ditt körfält och köra in i retardationsfältet först vid avfarten.'
+    explanation:
+      sv: 'Fel. Om det finns ett retardationsfält ska föraren köra in i det snarast möjligt.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Köra in i retardationsfältet snarast möjligt.'
+    explanation:
+      sv: 'Rätt. En förare som ska lämna vägen ska i god tid placera sig i det körfält som är bäst lämpat för detta. Om det finns ett retardationsfält ska föraren snarast möjligt köra in i det.'
+  - id: c
+    text:
+      sv: 'Behålla hastigheten och köra direkt ut på avfarten, utan att använda retardationsfältet.'
+    explanation:
+      sv: 'Fel. Om det finns ett retardationsfält ska föraren snarast möjligt köra in i det.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 23 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 23 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:31:08Z

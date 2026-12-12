@@ -31,9 +31,9 @@ The flow follows D-037.
    4. the question cannot be read two ways;
    5. the Swedish is correct.
 
-   A question that fails is fixed and checked again in full.
+   A question that fails is fixed and checked again in full. When the checker wrote the wording of the fix, a different agent makes the new check, because no agent checks its own text.
 4. **Record.** When the question passes, add one verification record for its Swedish text against each cited provision. The record names the agent, its model and the time of the check (SWR-CMS-029). A change to the text after the check needs a new check before the record is added.
-5. **Translate.** The English, Arabic and Somali versions come later. Each is checked against the Swedish original of the same version (SWR-CMS-014). Only then can the question become verified (SWR-CMS-026).
+5. **Translate.** The English, Arabic and Somali versions come later. They use the terms and rules of the package's glossary, such as [se-b/glossary.md](se-b/glossary.md). A different agent checks each language version against the Swedish original of the same version (SWR-CMS-014) and against each cited provision (SWR-CMS-026), and adds a record for each check that passes. When the checker wrote the wording of a fix, a different agent makes the new check. Only then can the question become verified.
 6. **Approve.**
    - A pull request sets the verified questions to approved.
    - `pnpm content:release` lists a random review sample for the PO (SWR-CMS-031).

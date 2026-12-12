@@ -472,7 +472,7 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
 
   it('holds every item that is not withdrawn as an approved item of the preview package, with the cited provisions', () => {
     const folder = carBCopy();
-    edit(folder, 'questions/se-b-q-0002.yaml', /^state: draft$/m, 'state: withdrawn');
+    edit(folder, 'questions/se-b-q-0002.yaml', /^state: [a-z]+$/m, 'state: withdrawn');
     const { content } = readPackageFolder(folder);
     const shown = (content?.items ?? []).filter(({ state }) => state !== 'withdrawn');
     expect(shown.length).toBeGreaterThan(0);

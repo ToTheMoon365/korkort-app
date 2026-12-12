@@ -1,0 +1,61 @@
+kind: question
+id: se-b-q-0052
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: reserved-lanes
+text:
+  sv: 'Det finns ett körfält för fordon i linjetrafik m.fl., ett så kallat busskörfält. Får du köra i det med din personbil, om inget annat anges?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, om det inte kommer någon buss.'
+    explanation:
+      sv: 'Fel. En personbil får föras i ett körfält för fordon i linjetrafik m.fl. endast för att korsa det, även när det inte kommer någon buss.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Bara för att korsa körfältet.'
+    explanation:
+      sv: 'Rätt. I ett körfält för fordon i linjetrafik m.fl. får endast fordon i linjetrafik föras samt, om körfältet ligger till höger i färdriktningen, cykel och moped klass II. Andra fordon får föras i ett sådant körfält endast för att korsa det.'
+  - id: c
+    text:
+      sv: 'Ja, om du håller samma hastighet som bussarna.'
+    explanation:
+      sv: 'Fel. Hastigheten avgör inte. En personbil får föras i ett sådant körfält endast för att korsa det.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 10 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 8 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 10 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:07:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 8 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:07:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 10 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 8 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:43:08Z

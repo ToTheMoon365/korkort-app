@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0054
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: space-for-overtaking
+text:
+  sv: 'Du vill köra om en traktor på en landsväg med ett körfält i varje riktning. Vad gäller för körfältet som du ska använda vid omkörningen?'
+options:
+  - id: a
+    text:
+      sv: 'Det räcker att du inte ser någon mötande bil just nu.'
+    explanation:
+      sv: 'Fel. Det räcker inte. Körfältet som du ska använda ska på en tillräckligt lång sträcka vara fritt från mötande trafik eller annat hinder mot omkörning.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Det ska på en tillräckligt lång sträcka vara fritt från mötande trafik och andra hinder.'
+    explanation:
+      sv: 'Rätt. Omkörning får ske endast om det körfält som ska användas vid omkörningen på en tillräckligt lång sträcka är fritt från mötande trafik eller annat hinder mot omkörning. Du ska också kunna köra tillbaka till högra delen av körbanan utan fara.'
+  - id: c
+    text:
+      sv: 'Mötande trafik får finnas där, om den kan väja åt sidan.'
+    explanation:
+      sv: 'Fel. Körfältet ska på en tillräckligt lång sträcka vara fritt från mötande trafik eller annat hinder mot omkörning.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 36 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:31:08Z

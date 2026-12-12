@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-3-43
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 43 §
+wording: |-
+  En förare får starta från vägkanten, byta körfält eller på annat sätt ändra fordonets placering i sidled endast om det kan ske utan fara eller onödigt hinder för andra vägtrafikanter. Detsamma gäller när en förare stannar eller hastigt minskar farten.
+
+  En förare som uppmärksammar att någon annan förare avser att köra in i det körfält han eller hon färdas i skall anpassa hastigheten så att inkörningen underlättas.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11
