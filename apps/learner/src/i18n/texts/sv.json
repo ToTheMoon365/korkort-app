@@ -18,6 +18,12 @@
     "secondaryLanguage": "Andra språk",
     "secondaryLanguageHint": "Du kan byta en fråga till det här språket med ett tryck. Med Inget visas frågorna bara på ditt språk.",
     "noSecondaryLanguage": "Inget",
+    "readAloudSpeed": "Uppläsningshastighet",
+    "readAloudSpeedHint": "Gäller all uppläsning i appen.",
+    "speed075": "0,75×",
+    "speed100": "1×",
+    "speed125": "1,25×",
+    "speed150": "1,5×",
     "package": "Paket",
     "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen.",
     "about": "Om appen",
@@ -193,5 +199,11 @@
     "passed": "Godkänd",
     "failed": "Underkänd",
     "sent": "Tack! Resultatet skickas när appen är ansluten."
+  },
+  "readAloud": {
+    "read": "Läs upp",
+    "stop": "Sluta läsa",
+    "noVoice": "Telefonen har ingen röst för {{language}}. Lägg till en under Text till tal i telefonens inställningar.",
+    "somaliLater": "Uppläsning på somaliska kommer i en senare version av appen."
   }
 }

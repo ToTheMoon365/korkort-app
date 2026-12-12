@@ -147,3 +147,19 @@ jest.mock('react-native-reanimated', () => mockReanimated());
 // expo-router's testing library mocks Reanimated with this file, whose real
 // version fails under Jest with Reanimated 4.7, so it gets the stand-in too.
 jest.mock('react-native-reanimated/mock', () => mockReanimated());
+
+// The device's voices for read-aloud (ADR-006): Swedish and English, but no
+// Arabic, as TC-APP-049 describes the device. Speaking ends at once.
+jest.mock('expo-speech', () => ({
+  __esModule: true,
+  getAvailableVoicesAsync: jest.fn(() =>
+    Promise.resolve([
+      { identifier: 'sv-se-x-voice', name: 'Svenska', language: 'sv-SE', quality: 'Default' },
+      { identifier: 'en-gb-x-voice', name: 'English', language: 'en-GB', quality: 'Default' },
+    ]),
+  ),
+  speak: jest.fn((_text: string, options?: { onDone?: () => void }) => {
+    options?.onDone?.();
+  }),
+  stop: jest.fn(() => Promise.resolve()),
+}));

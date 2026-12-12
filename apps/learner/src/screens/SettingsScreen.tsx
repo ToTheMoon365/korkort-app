@@ -1,4 +1,5 @@
 import Check from 'lucide-react-native/icons/check';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -13,11 +14,13 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
 import { AboutSection } from '../legal/AboutSection';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
+import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { language, setLanguage, secondary, setSecondary } = useLanguage();
   const { packages, packageId, choose } = useStudyPackages();
+  const [speed, setSpeed] = useState(readSpeed);
 
   function packageName(id: string): string {
     const name = developmentPackageNames()[id];
@@ -88,6 +91,34 @@ export function SettingsScreen() {
                   testID={`secondary-${option}`}
                 />
               ))}
+          </View>
+        </View>
+        <View style={styles.section}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            {t('settings.readAloudSpeed')}
+          </AppText>
+          <AppText variant="muted">{t('settings.readAloudSpeedHint')}</AppText>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t('settings.readAloudSpeed')}
+            style={styles.options}
+          >
+            {readAloudSpeeds.map((option) => (
+              <Pressable
+                key={option}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: option === speed }}
+                onPress={() => {
+                  writeSpeed(option);
+                  setSpeed(option);
+                }}
+                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+                testID={`speed-${String(option)}`}
+              >
+                <AppText style={styles.optionNames}>{t(speedNames[option])}</AppText>
+                {option === speed && <Icon icon={Check} colour={colours.accent} />}
+              </Pressable>
+            ))}
           </View>
         </View>
         {/* Only the development build carries more than one package (StudyPackageProvider). */}
