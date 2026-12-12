@@ -2,10 +2,11 @@ import {
   answerEvents,
   publishedQuestions,
   recordAnswer,
-  storedQuestion,
-  uuidV7,
+  savedQuestionIds,
   type StoredAnswer,
   type StoredQuestion,
+  storedQuestion,
+  uuidV7,
 } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
@@ -44,7 +45,12 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   const [start] = useState(() => {
     const now = Date.now();
     const events = answerEvents(db, packageId);
-    const questions = sessionQuestions(scope, publishedQuestions(db, packageId), events);
+    const questions = sessionQuestions(
+      scope,
+      publishedQuestions(db, packageId),
+      events,
+      savedQuestionIds(db, packageId),
+    );
     const sessionId = uuidV7(now, getRandomBytes(idBytes));
     const first = nextQuestion({ scope, questions, events, sessionId, now }, Math.random);
     return { sessionId, questions, first };

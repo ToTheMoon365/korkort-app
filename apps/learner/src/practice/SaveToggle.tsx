@@ -1,0 +1,61 @@
+import { isSaved, toggleSaved } from '@kortklar/local-store';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet } from 'react-native';
+
+import { AppText } from '../design/AppText';
+import { Icon } from '../design/Icon';
+import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { useStore } from '../store/StoreProvider';
+
+interface SaveToggleProps {
+  packageId: string;
+  questionId: string;
+}
+
+/**
+ * Saves the question, or takes it off the saved list, with one tap
+ * (SWR-APP-006). It sits with the session's buttons, so it is there both on
+ * the question and with its explanation. Give it the question's ID as its
+ * key, so that it reads the state of each new question.
+ */
+export function SaveToggle({ packageId, questionId }: SaveToggleProps) {
+  const { t } = useTranslation();
+  const db = useStore();
+  const [saved, setSaved] = useState(() => isSaved(db, packageId, questionId));
+  return (
+    <Pressable
+      accessibilityRole="togglebutton"
+      accessibilityLabel={t('practice.save')}
+      accessibilityState={{ checked: saved }}
+      onPress={() => {
+        setSaved(toggleSaved(db, packageId, questionId, Date.now()));
+      }}
+      style={({ pressed }) => [styles.toggle, pressed && styles.pressed]}
+      testID="save-question"
+    >
+      <Icon
+        icon={saved ? BookmarkCheck : Bookmark}
+        colour={saved ? colours.accent : colours.mutedText}
+      />
+      <AppText>{saved ? t('practice.isSaved') : t('practice.save')}</AppText>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  toggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.s,
+    minHeight: minTouchSize,
+    paddingHorizontal: spacing.s,
+    borderRadius: radius,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+});

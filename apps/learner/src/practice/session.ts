@@ -3,9 +3,9 @@
 // screens hold no rules of their own, so the unit tests check these.
 import { mistakes, nextAdaptiveQuestion, type AnswerEvent, type Random } from '@kortklar/core';
 
-/** What a practice session practises (SWR-APP-001, SWR-APP-008). */
+/** What a practice session practises (SWR-APP-001, SWR-APP-007, SWR-APP-008). */
 export type PracticeScope =
-  { kind: 'all' } | { kind: 'area'; testArea: string } | { kind: 'mistakes' };
+  { kind: 'all' } | { kind: 'area'; testArea: string } | { kind: 'mistakes' } | { kind: 'saved' };
 
 /** The part of a question that the choice of a scope needs. */
 interface ScopedQuestion {
@@ -16,13 +16,21 @@ interface ScopedQuestion {
 /**
  * The questions of a new session, from the release on the device
  * (SWR-APP-002): all the package's questions, those of one test area
- * (SWR-APP-001), or those whose most recent answer was wrong (SWR-APP-008).
+ * (SWR-APP-001), those whose most recent answer was wrong (SWR-APP-008), or
+ * those that the learner saved (SWR-APP-007).
+ *
+ * @param saved The IDs of the package's saved questions.
  */
 export function sessionQuestions(
   scope: PracticeScope,
   questions: readonly ScopedQuestion[],
   events: readonly AnswerEvent[],
+  saved: readonly string[] = [],
 ): string[] {
+  if (scope.kind === 'saved') {
+    const kept = new Set(saved);
+    return questions.filter((question) => kept.has(question.id)).map((question) => question.id);
+  }
   if (scope.kind === 'area') {
     return questions
       .filter((question) => question.testArea === scope.testArea)
@@ -80,6 +88,7 @@ export function scopeFromParams(
   const kind = first(params.scope);
   const area = first(params.area);
   if (kind === 'mistakes') return { kind: 'mistakes' };
+  if (kind === 'saved') return { kind: 'saved' };
   if (kind === 'area' && area !== undefined && area !== '') return { kind: 'area', testArea: area };
   return { kind: 'all' };
 }

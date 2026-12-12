@@ -55,6 +55,14 @@ describe('the questions of a session', () => {
 
     expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(['q1']);
   });
+
+  it('practises only the saved questions that the release still has (SWR-APP-007)', () => {
+    expect(sessionQuestions({ kind: 'saved' }, questions, [], ['q4', 'removed', 'q2'])).toEqual([
+      'q2',
+      'q4',
+    ]);
+    expect(sessionQuestions({ kind: 'saved' }, questions, [])).toEqual([]);
+  });
 });
 
 describe('the next question', () => {
@@ -134,6 +142,7 @@ describe('the scope in the route', () => {
       { kind: 'all' },
       { kind: 'area', testArea: 'traffic-rules' },
       { kind: 'mistakes' },
+      { kind: 'saved' },
     ];
     for (const scope of scopes) expect(scopeFromParams(scopeParams(scope))).toEqual(scope);
   });

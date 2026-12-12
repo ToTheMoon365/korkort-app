@@ -21,6 +21,7 @@ import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
+import { SaveToggle } from '../practice/SaveToggle';
 import { scopeFromParams, type PracticeScope } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -135,6 +136,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
         )}
       </ScrollView>
       <View style={styles.actions}>
+        <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
         {answer === undefined ? (
           <Button
             label={t('practice.answer')}

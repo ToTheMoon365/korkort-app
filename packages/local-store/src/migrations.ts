@@ -99,6 +99,15 @@ const steps: readonly string[] = [
 
   CREATE INDEX answer_events_by_session ON answer_events (session_id);
   `,
+  // 3: the questions that the learner saved, per package (WP-037).
+  `
+  CREATE TABLE saved_questions (
+    package TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    saved_at INTEGER NOT NULL,
+    PRIMARY KEY (package, question_id)
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */
