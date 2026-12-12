@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { directionOf, startLanguage } from './languages';
+import { directionOf, secondaryLanguage, startLanguage } from './languages';
 
 describe('the interface language at start (SWR-APP-058)', () => {
   it('is the device language when it is one of the four', () => {
@@ -29,5 +29,18 @@ describe('the reading direction (SWR-APP-060)', () => {
     expect(directionOf('sv')).toBe('ltr');
     expect(directionOf('en')).toBe('ltr');
     expect(directionOf('so')).toBe('ltr');
+  });
+});
+
+describe('the secondary language (SWR-APP-145, D-117)', () => {
+  it('is the stored choice when it is one of the four and not the primary language', () => {
+    expect(secondaryLanguage('so', 'sv')).toBe('so');
+    expect(secondaryLanguage('sv', 'ar')).toBe('sv');
+  });
+
+  it('is none without a choice, with an unknown one, or when it is the primary language', () => {
+    expect(secondaryLanguage(null, 'sv')).toBeUndefined();
+    expect(secondaryLanguage('de', 'sv')).toBeUndefined();
+    expect(secondaryLanguage('sv', 'sv')).toBeUndefined();
   });
 });

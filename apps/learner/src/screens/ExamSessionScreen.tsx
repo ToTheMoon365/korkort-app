@@ -16,8 +16,8 @@ import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { ExamOverview } from '../exam/ExamOverview';
 import { RemainingTime } from '../exam/RemainingTime';
 import { useExamSession } from '../exam/useExamSession';
-import { useLanguage } from '../i18n/LanguageProvider';
 import { QuestionCard } from '../practice/QuestionCard';
+import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { useStore } from '../store/StoreProvider';
 
 /**
@@ -57,7 +57,6 @@ function firstOpen(exam: StoredExam): number {
 
 function Session({ initial }: { initial: StoredExam }) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const db = useStore();
   const router = useRouter();
   const session = useExamSession(initial);
@@ -94,6 +93,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const total = exam.questionIds.length;
   const questionId = exam.questionIds[index] ?? '';
   const question = questions.get(questionId);
+  const shown = useQuestionLanguage(question);
   const answered = exam.questionIds.filter((id) => exam.answers[id] !== undefined).length;
 
   return (
@@ -129,12 +129,13 @@ function Session({ initial }: { initial: StoredExam }) {
             <AppText variant="muted" testID="question-number">
               {t('exam.questionOf', { number: index + 1, total })}
             </AppText>
+            <QuestionLanguageSwitch question={shown} />
             {question === undefined ? (
               <AppText>{t('exam.missing')}</AppText>
             ) : (
               <QuestionCard
                 question={question}
-                language={language}
+                language={shown.language}
                 selected={exam.answers[questionId]}
                 answered={undefined}
                 onOpenImage={() => {

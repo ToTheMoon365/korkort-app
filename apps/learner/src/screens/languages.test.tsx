@@ -2,6 +2,7 @@
 // rendered with the real layout and router. The system test cases TC-APP-044
 // and TC-APP-046 check the same on a device.
 import { beforeEach, describe, expect, it } from '@jest/globals';
+import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
@@ -30,8 +31,13 @@ function icon(testID: string) {
   return screen.getByTestId(testID, { includeHiddenElements: true });
 }
 
+/** The choice of interface language. The settings also offer a secondary language (D-117). */
+function interfaceLanguages() {
+  return within(screen.getByTestId('interface-languages'));
+}
+
 async function chooseLanguage(ownName: string) {
-  await fireEvent.press(screen.getByRole('radio', { name: new RegExp(ownName) }));
+  await fireEvent.press(interfaceLanguages().getByRole('radio', { name: new RegExp(ownName) }));
 }
 
 beforeEach(() => {
@@ -77,11 +83,11 @@ describe('interface language (SWR-APP-058)', () => {
     await startApp();
     await fireEvent.press(screen.getByText('Inställningar'));
 
-    expect(screen.getByRole('radio', { name: /Svenska/ })).toBeChecked();
+    expect(interfaceLanguages().getByRole('radio', { name: /Svenska/ })).toBeChecked();
     await chooseLanguage('Soomaali');
 
-    expect(screen.getByRole('radio', { name: /Soomaali/ })).toBeChecked();
-    expect(screen.getByRole('radio', { name: /Svenska/ })).not.toBeChecked();
+    expect(interfaceLanguages().getByRole('radio', { name: /Soomaali/ })).toBeChecked();
+    expect(interfaceLanguages().getByRole('radio', { name: /Svenska/ })).not.toBeChecked();
   });
 
   it("keeps the learner's choice when the app starts again, whatever the device language", async () => {
@@ -101,9 +107,11 @@ describe('interface language (SWR-APP-058)', () => {
     await startApp();
     await fireEvent.press(screen.getByText('Inställningar'));
 
-    expect(screen.getByRole('radio', { name: 'العربية Arabiska' })).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Soomaali Somaliska' })).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Svenska' })).toBeOnTheScreen();
+    expect(interfaceLanguages().getByRole('radio', { name: 'العربية Arabiska' })).toBeOnTheScreen();
+    expect(
+      interfaceLanguages().getByRole('radio', { name: 'Soomaali Somaliska' }),
+    ).toBeOnTheScreen();
+    expect(interfaceLanguages().getByRole('radio', { name: 'Svenska' })).toBeOnTheScreen();
   });
 });
 
@@ -149,7 +157,13 @@ describe('right-to-left content (SWR-APP-061)', () => {
     await fireEvent.press(screen.getByText('Inställningar'));
 
     expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'ltr' });
-    expect(screen.getByText('العربية')).toHaveStyle({ direction: 'rtl', writingDirection: 'rtl' });
-    expect(screen.getByText('Soomaali')).toHaveStyle({ direction: 'ltr', writingDirection: 'ltr' });
+    expect(interfaceLanguages().getByText('العربية')).toHaveStyle({
+      direction: 'rtl',
+      writingDirection: 'rtl',
+    });
+    expect(interfaceLanguages().getByText('Soomaali')).toHaveStyle({
+      direction: 'ltr',
+      writingDirection: 'ltr',
+    });
   });
 });
