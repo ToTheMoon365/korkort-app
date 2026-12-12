@@ -3,8 +3,8 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.14
-date: 2026-12-10
+version: 0.15
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -75,3 +75,4 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-112 | The PO will provide a design document that shows how the apps look. Until it comes, the screens have a simple design so that the app can be tested quickly, and visual design work waits for the document. The rules on accessibility, languages and right-to-left layout apply all the time. | PO in chat | Decided | 2026-12-10 |
 | D-113 | The learner app gets over-the-air updates of its code and bundled content, in the pilot and after the launch, from the system's own update server in the EU (ADR-010). Corrections then reach the users without a new installation (STK-060). | PO in chat | Decided | 2026-12-10 |
 | D-114 | The business owner can give packages away without payment and take the access back (STK-061, STK-062). In the pilot, the business owner can end a tester's access before the end date of the invitation. From the launch, the business owner creates free access codes for a package and an access period, gives them to anyone, and can void an unused code or end the access that a code gave. A code is redeemed on the web pages, because Apple's App Review Guidelines (3.1.1) do not let an app unlock content with its own codes. The access then reaches the app as an entitlement. | PO in chat | Decided | 2026-12-10 |
+| D-115 | Content is written and checked in Swedish first. The content work packages for car B (WP-039 to WP-043) write and fact-check their questions in Swedish only, and the translations into English, Arabic and Somali move to a work package of their own, WP-048, done later. The agents' usage then goes to the Swedish content and the app's logic first. A question without its translations stays a draft and shows in Swedish whatever the interface language. SWR-CMS-013 and SWR-CMS-026 still require all four languages before a question is verified and released, so whether the first car B release (WP-044) waits for WP-048 or ships in Swedish only is decided before WP-044 starts. | PO in chat | Decided | 2026-12-12 |
