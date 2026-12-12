@@ -1,0 +1,273 @@
+// The device's side of the sync with the API (WP-026): the answer events
+// that the API has not confirmed go up, the changes from the learner's other
+// devices come down, and the waiting reports are sent (SWR-APP-078,
+// SWR-APP-085, SWR-APP-086, SWR-APP-054). The API's side is in
+// services/api/src/sync.ts. The app starts a sync; this module only runs it.
+import { answerEvents, type StoredAnswer } from './answers.ts';
+import type { Database } from './database.ts';
+import { sendWaitingReports, type Delivery, type WaitingReport } from './outbox.ts';
+
+/** The most answer events in one request, as the API takes them. */
+export const maxEventsPerRequest = 1000;
+
+/** The learner's settings with the time of their last change. The store does not read the values. */
+export interface SettingsSnapshot {
+  values: Record<string, unknown>;
+  /** In milliseconds since 1970. */
+  changedAt: number;
+}
+
+/** An entitlement as the API gives it with every sync (SWR-API-007). */
+export interface DeviceEntitlement {
+  package: string;
+  /** The last day of the access, in Swedish time, such as 2027-06-30. */
+  endsOn: string;
+}
+
+export interface SyncRequestBody {
+  /** The last change that the device has, or null before the first sync, which restores everything. */
+  cursor: number | null;
+  events: StoredAnswer[];
+  settings: SettingsSnapshot | null;
+}
+
+export interface SyncResponseBody {
+  cursor: number;
+  confirmed: string[];
+  events: StoredAnswer[];
+  settings: SettingsSnapshot | null;
+  entitlements: DeviceEntitlement[];
+}
+
+/** The way to the API. Each call answers whether the API took the request. */
+export interface SyncConnection {
+  /** Sends one sync request, or answers 'offline' when the API cannot take it now. */
+  sync(request: SyncRequestBody): Promise<SyncResponseBody | 'offline'>;
+  /** Hands one waiting report to the API. */
+  deliver(report: WaitingReport): Promise<Delivery>;
+}
+
+/** The app's settings, which live outside the store. */
+export interface SettingsPort {
+  /** The settings on the device, or null before the learner changed any. */
+  local(): SettingsSnapshot | null;
+  /** Takes settings that another device changed later. */
+  apply(settings: SettingsSnapshot): void;
+}
+
+export interface SyncOutcome {
+  /** Whether every request reached the API. Otherwise the rest waits for the next sync. */
+  completed: boolean;
+  /** The answer events from this device that the API confirmed now. */
+  uploaded: number;
+  /** The answer events that came from other devices. */
+  received: number;
+  /** The waiting reports that the API took. */
+  reportsSent: number;
+  /** The packages whose access ended since the previous sync, for the notice of SWR-APP-144. */
+  endedPackages: string[];
+}
+
+interface CursorRow {
+  cursor: number;
+}
+
+/** The last change that the device has from the API, or null before the first sync. */
+export function syncCursor(db: Database): number | null {
+  const [row] = db.getAllSync<CursorRow>('SELECT cursor FROM sync_state WHERE id = 1', []);
+  return row?.cursor ?? null;
+}
+
+/** The entitlements of the last sync, by package. */
+export function deviceEntitlements(db: Database): DeviceEntitlement[] {
+  return db
+    .getAllSync<{ package: string; ends_on: string }>(
+      'SELECT package, ends_on FROM entitlements ORDER BY package',
+      [],
+    )
+    .map((row) => ({ package: row.package, endsOn: row.ends_on }));
+}
+
+/** The answer events of this device that the API has not confirmed, oldest first. */
+export function unconfirmedEvents(db: Database): StoredAnswer[] {
+  const packages = db.getAllSync<{ package: string }>(
+    'SELECT DISTINCT package FROM answer_events ORDER BY package',
+    [],
+  );
+  const synced = new Set(
+    db.getAllSync<{ id: string }>('SELECT id FROM synced_events', []).map((row) => row.id),
+  );
+  return packages
+    .flatMap(({ package: packageId }) => answerEvents(db, packageId))
+    .filter((event) => !synced.has(event.id))
+    .sort((a, b) => a.answeredAt - b.answeredAt || (a.id < b.id ? -1 : 1));
+}
+
+/** Stores what one response brought, in one transaction. */
+function storeResponse(
+  db: Database,
+  sent: readonly StoredAnswer[],
+  response: SyncResponseBody,
+): number {
+  let received = 0;
+  db.withTransactionSync(() => {
+    const confirmed = new Set(response.confirmed);
+    for (const event of sent) {
+      if (confirmed.has(event.id)) {
+        db.runSync("INSERT OR IGNORE INTO synced_events (id, origin) VALUES (?, 'this device')", [
+          event.id,
+        ]);
+      }
+    }
+    for (const event of response.events) {
+      const stored = db.runSync(
+        `INSERT OR IGNORE INTO answer_events
+           (id, package, question_id, question_version, release, answer, correct, session_id, answered_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          event.id,
+          event.package,
+          event.questionId,
+          event.questionVersion,
+          event.release,
+          event.answer,
+          event.correct ? 1 : 0,
+          event.sessionId,
+          event.answeredAt,
+        ],
+      ) as { changes?: number } | undefined;
+      db.runSync("INSERT OR IGNORE INTO synced_events (id, origin) VALUES (?, 'other device')", [
+        event.id,
+      ]);
+      if (stored?.changes !== 0) received += 1;
+    }
+    db.runSync(
+      'INSERT INTO sync_state (id, cursor) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET cursor = excluded.cursor',
+      [response.cursor],
+    );
+    db.runSync('DELETE FROM entitlements', []);
+    for (const entitlement of response.entitlements) {
+      db.runSync('INSERT INTO entitlements (package, ends_on) VALUES (?, ?)', [
+        entitlement.package,
+        entitlement.endsOn,
+      ]);
+    }
+  });
+  return received;
+}
+
+/**
+ * Runs one sync: the unconfirmed answer events go up in requests of at most
+ * 1000, oldest first, and an event counts as confirmed only when the API has
+ * confirmed it (SWR-APP-078). Each response brings the changes from the
+ * learner's other devices since the cursor, which the first sync of a device
+ * takes as a restore (SWR-APP-085). Settings that another device changed
+ * later replace the local ones. Then the waiting reports are sent
+ * (SWR-APP-054). When the API cannot be reached, the rest waits for the next
+ * sync, and nothing is lost.
+ */
+export async function syncWithApi(
+  db: Database,
+  connection: SyncConnection,
+  settings: SettingsPort,
+  now: () => number,
+): Promise<SyncOutcome> {
+  const before = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
+  const pending = unconfirmedEvents(db);
+  const batches: StoredAnswer[][] = [];
+  for (let start = 0; start < pending.length; start += maxEventsPerRequest) {
+    batches.push(pending.slice(start, start + maxEventsPerRequest));
+  }
+  if (batches.length === 0) batches.push([]);
+
+  const local = settings.local();
+  const outcome: SyncOutcome = {
+    completed: false,
+    uploaded: 0,
+    received: 0,
+    reportsSent: 0,
+    endedPackages: [],
+  };
+  let sentSettings = false;
+  for (const events of batches) {
+    const response = await connection.sync({
+      cursor: syncCursor(db),
+      events,
+      settings: sentSettings ? null : local,
+    });
+    if (response === 'offline') return outcome;
+    sentSettings = true;
+    outcome.received += storeResponse(db, events, response);
+    outcome.uploaded += events.filter((event) => response.confirmed.includes(event.id)).length;
+    if (
+      response.settings !== null &&
+      (local === null || response.settings.changedAt > local.changedAt)
+    ) {
+      settings.apply(response.settings);
+    }
+  }
+
+  const after = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
+  outcome.endedPackages = [...before].filter((packageId) => !after.has(packageId)).sort();
+  outcome.reportsSent = await sendWaitingReports(db, (report) => connection.deliver(report), now);
+  outcome.completed = true;
+  return outcome;
+}
+
+/** The part of a `fetch` response that the connection reads. */
+export interface FetchResponse {
+  status: number;
+  json(): Promise<unknown>;
+}
+
+/**
+ * The part of `fetch` that the connection uses, so that tests can pass the
+ * API itself. The store has no DOM types, because it runs on Hermes.
+ */
+export type Fetch = (
+  url: string,
+  init: { method: 'POST'; headers: Record<string, string>; body: string },
+) => Promise<FetchResponse>;
+
+/**
+ * The connection to the API over HTTP, with the session token of the device.
+ * A request that fails or gets no success answer is 'offline' for the sync
+ * and 'retry' for a report, so it is tried again; a report that the API finds
+ * invalid (400) is 'refused' and leaves the queue.
+ */
+export function httpConnection({
+  apiUrl,
+  token,
+  fetch: send,
+}: {
+  apiUrl: string;
+  token: string;
+  fetch: Fetch;
+}): SyncConnection {
+  async function post(route: string, body: unknown): Promise<FetchResponse | undefined> {
+    try {
+      return await send(`${apiUrl.replace(/\/$/, '')}${route}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      return undefined;
+    }
+  }
+  return {
+    async sync(request) {
+      const response = await post('/api/sync', request);
+      if (response?.status !== 200) return 'offline';
+      return (await response.json()) as SyncResponseBody;
+    },
+    async deliver(report) {
+      const route = report.kind === 'error-report' ? '/api/error-reports' : '/api/official-results';
+      const response = await post(route, report.report);
+      if (response === undefined) return 'retry';
+      if (response.status === 201) return 'sent';
+      if (response.status === 400) return 'refused';
+      return 'retry';
+    },
+  };
+}

@@ -48,3 +48,20 @@ export {
   type OutboxReport,
   type WaitingReport,
 } from './outbox.ts';
+export {
+  deviceEntitlements,
+  httpConnection,
+  maxEventsPerRequest,
+  syncCursor,
+  syncWithApi,
+  unconfirmedEvents,
+  type DeviceEntitlement,
+  type Fetch,
+  type FetchResponse,
+  type SettingsPort,
+  type SettingsSnapshot,
+  type SyncConnection,
+  type SyncOutcome,
+  type SyncRequestBody,
+  type SyncResponseBody,
+} from './sync.ts';
