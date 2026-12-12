@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.12
-date: 2026-12-10
+version: 1.13
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, ADR-001 to ADR-010
@@ -79,7 +79,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Own design system on `StyleSheet` | Adopt | built in | All screens | Typed tokens for colour, spacing, type, radius and motion in `apps/learner/src/design/`, and a small set of own components. Light and dark themes that meet WCAG 2.2 AA (SYS-062, SYS-065). Shadows and filters are plain style props on the New Architecture, so no styling library is needed. |
 | Logical layout properties | Adopt | built in | Right-to-left layout | `marginStart`, `paddingEnd`, `start` and `end` instead of left and right, so Arabic mirrors without extra code (SYS-055). |
 | Scalable text | Adopt | built in | Accessibility | All text follows the system text size up to 200% (SYS-064), and layouts are tested at 200%. |
-| react-native-svg | Adopt | built in | Vector graphics and icons | Draws the Lucide icons. Declared in the app with the Expo SDK's version, because it is native code. |
+| react-native-svg | Adopt | built in | Vector graphics and icons | Draws the Lucide icons and the SVG images of the content (ADR-011). Declared in the app with the Expo SDK's version, because it is native code. |
 | Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own from `lucide-react-native/icons/<name>`, so the bundle holds only the icons in use. ISC licence. |
 | A Latin and Arabic font pair | Assess | built in | Brand typography | Chosen with the design system, under the SIL Open Font Licence. Candidates: IBM Plex Sans with IBM Plex Sans Arabic, or Noto Sans with Noto Sans Arabic. System fonts until then. |
 | Storybook for React Native | Assess | JS | Component catalogue | Useful once the design system has more than a handful of components. |
@@ -93,7 +93,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 |---|---|---|---|---|
 | react-native-reanimated 4 | Adopt | built in | All animation | Runs on the UI thread. CSS-style transitions and keyframes for state changes, springs for gestures, and layout animations for lists and panels. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
 | react-native-worklets | Adopt | built in | Code on the UI thread | Required by Reanimated 4. Declared in the app with the Expo SDK's version, because Reanimated needs it as a peer (process handbook, section 12). |
-| react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example swiping between questions in review and dragging to dismiss. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
+| react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example the pinch, pan and taps of the image zoom (ADR-011), swiping between questions in review and dragging to dismiss. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
 | @shopify/react-native-skia | Adopt | built in | Custom graphics | Readiness gauge, progress charts and celebration particles, drawn on the GPU. |
 | expo-haptics | Adopt | built in | Haptic feedback | See the motion rules below. |
 | Native stack and form sheets | Adopt | built in | Screen transitions and bottom sheets | Expo Router's native transitions, and sheets with snap points, without an extra library. |
@@ -344,3 +344,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.10 | 2026-12-10 | WP-015 adds `@anthropic-ai/sdk` for the types of the model request in the coach core. |
 | 1.11 | 2026-12-10 | ADR-010 moves EAS Update to Hold: the app loads signed updates from our own server in the API, and testers download the APK from the web pages. The limit to Expo Go libraries now keeps development and the demo in Expo Go, because iPhone waits for the launch (D-110). |
 | 1.12 | 2026-12-10 | WP-007 adds expo-crypto to the learner app for the random bytes of the IDs of answers and sessions. |
+| 1.13 | 2026-12-12 | WP-007 uses react-native-svg for the SVG images of the content, and Gesture Handler with Reanimated for the image zoom (ADR-011). No new dependency. |

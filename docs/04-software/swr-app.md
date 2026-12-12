@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.14
-date: 2026-12-11
+version: 1.15
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -62,7 +62,7 @@ The question screen shall show the question text, the question image when the qu
 id: SWR-APP-003
 title: Question screen
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-002
@@ -78,7 +78,7 @@ When the learner taps a question image, the app shall open it in full screen, wh
 id: SWR-APP-004
 title: Image zoom
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-003
@@ -2450,3 +2450,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.12 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-136 applies to the store apps too and refines SYS-171. SWR-APP-143 applies only signed updates, and SWR-APP-144 tells the learner when an access has ended. |
 | 1.13 | 2026-12-11 | WP-008 adds the exam simulation. SWR-APP-016 is verified, because TC-APP-013 passes. SWR-APP-015 and SWR-APP-017 to SWR-APP-022 are implemented, and their system test cases follow with the nightly emulator job (D-111, WP-038). |
 | 1.14 | 2026-12-11 | WP-047 adds the progress screen. SWR-APP-032 and SWR-APP-033 are verified, because TC-APP-025 and TC-APP-026 pass, and SWR-APP-034 is verified, because the screen shows the progress that TC-APP-027 checks in the core. |
+| 1.15 | 2026-12-12 | WP-007 draws the images of questions, answer options and road signs from their SVG text (ADR-011). SWR-APP-003 is verified, because TC-APP-002 passes with the image drawn, and SWR-APP-004 is implemented: the image opens in full screen and zooms to four times its size. Its system test case TC-APP-003 follows with the nightly emulator job (D-111, WP-038). |

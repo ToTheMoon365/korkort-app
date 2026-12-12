@@ -39,8 +39,9 @@
     "legalBasis": "Lagstöd",
     "openProvision": "Visar lagtexten",
     "image": "Bild",
+    "openImage": "Öppnar bilden i helskärm, där du kan zooma in.",
     "video": "Film",
-    "mediaLater": "Bilden eller filmen visas i en senare version av appen.",
+    "videoLater": "Filmen visas i en senare version av appen.",
     "mistakesDone": "Bra jobbat! Du har svarat rätt på alla dina fel.",
     "noQuestions": "Det finns inga frågor att öva på här."
   },
@@ -129,5 +130,13 @@
     "intro": "Kortklar innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
     "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
     "versionAndLicence": "Version {{version}} · Licens: {{licence}}"
+  },
+  "image": {
+    "close": "Stäng bilden",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "zoomLevel": "{{percent}} %",
+    "hint": "Nyp för att zooma, eller använd knapparna. Tryck på en punkt för att flytta den till mitten.",
+    "missing": "Bilden finns inte."
   }
 }

@@ -5,9 +5,11 @@ import CircleCheck from 'lucide-react-native/icons/circle-check';
 import CircleDot from 'lucide-react-native/icons/circle-dot';
 import CircleX from 'lucide-react-native/icons/circle-x';
 import ImageIcon from 'lucide-react-native/icons/image';
+import ZoomIn from 'lucide-react-native/icons/zoom-in';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
@@ -30,6 +32,11 @@ interface QuestionCardProps {
    */
   revealed?: boolean;
   onSelect: (optionId: string) => void;
+  /**
+   * Opens the question's image in full screen (SWR-APP-004). Without it, the
+   * image cannot be tapped.
+   */
+  onOpenImage?: () => void;
 }
 
 /**
@@ -39,7 +46,8 @@ interface QuestionCardProps {
  * option as correct or incorrect and highlights the correct option
  * (SWR-APP-005). Each mark has an icon and a text as well as a colour. In an
  * exam, the card never marks an answer, and the learner may change it until
- * the exam is submitted (SWR-APP-015, SWR-APP-019).
+ * the exam is submitted (SWR-APP-015, SWR-APP-019). Images are drawn from the
+ * build's SVG text (ADR-011).
  */
 export function QuestionCard({
   question,
@@ -48,6 +56,7 @@ export function QuestionCard({
   answered,
   revealed = answered !== undefined,
   onSelect,
+  onOpenImage,
 }: QuestionCardProps) {
   const text = textIn(question.text, language);
   return (
@@ -55,13 +64,22 @@ export function QuestionCard({
       <ContentText language={text.language} accessibilityRole="header" style={styles.question}>
         {text.text}
       </ContentText>
-      {question.media !== undefined && (
-        <MediaPlaceholder media={question.media} language={language} />
+      {question.media?.type === 'image' && (
+        <QuestionImage
+          packageId={question.package}
+          media={question.media}
+          language={language}
+          onOpen={onOpenImage}
+        />
+      )}
+      {question.media?.type === 'video' && (
+        <VideoStandIn media={question.media} language={language} />
       )}
       <View accessibilityRole="radiogroup" accessibilityLabel={text.text} style={styles.options}>
         {question.options.map((option) => (
           <Option
             key={option.id}
+            packageId={question.package}
             option={option}
             language={language}
             selected={option.id === selected}
@@ -97,6 +115,7 @@ const icons = {
 } as const;
 
 interface OptionProps {
+  packageId: string;
   option: AnswerOption;
   language: Language;
   selected: boolean;
@@ -105,7 +124,15 @@ interface OptionProps {
   onSelect: (optionId: string) => void;
 }
 
-function Option({ option, language, selected, answered, revealed, onSelect }: OptionProps) {
+function Option({
+  packageId,
+  option,
+  language,
+  selected,
+  answered,
+  revealed,
+  onSelect,
+}: OptionProps) {
   const { t } = useTranslation();
   const state = stateOf(option, selected, answered, revealed);
   const text = option.text === undefined ? undefined : textIn(option.text, language);
@@ -140,13 +167,14 @@ function Option({ option, language, selected, answered, revealed, onSelect }: Op
     >
       <Icon icon={icon} colour={colour} testID={`option-${option.id}-${state}`} />
       <View style={styles.optionContent}>
-        {image !== undefined && (
-          <View style={styles.optionImage}>
-            <Icon icon={ImageIcon} colour={colours.mutedText} />
-            <ContentText language={image.language} style={styles.optionImageText}>
-              {image.text}
-            </ContentText>
-          </View>
+        {option.image !== undefined && (
+          <ContentImage
+            packageId={packageId}
+            file={option.image.file}
+            alt={image}
+            style={styles.optionImage}
+            testID={`option-${option.id}-image`}
+          />
         )}
         {text !== undefined && (
           <ContentText language={text.language} style={styles.optionText}>
@@ -169,24 +197,70 @@ function Option({ option, language, selected, answered, revealed, onSelect }: Op
   );
 }
 
+type QuestionImageMedia = Extract<QuestionMedia, { type: 'image' }>;
+
+interface QuestionImageProps {
+  packageId: string;
+  media: QuestionImageMedia;
+  language: Language;
+  onOpen: (() => void) | undefined;
+}
+
 /**
- * Stands in for the image or video of a question until the app shows media
- * (WP-007, part 2). It shows the text alternative, which every image that is
- * needed to answer has in every content language (SWR-CMS-015).
+ * The question's image (SWR-APP-003). A tap opens it in full screen, where
+ * the learner can zoom it (SWR-APP-004); the zoom icon in its corner says so.
  */
-function MediaPlaceholder({ media, language }: { media: QuestionMedia; language: Language }) {
+function QuestionImage({ packageId, media, language, onOpen }: QuestionImageProps) {
+  const { t } = useTranslation();
+  const alt = media.alt === undefined ? undefined : textIn(media.alt, language);
+  const image = (
+    <ContentImage
+      packageId={packageId}
+      file={media.file}
+      alt={alt}
+      style={styles.image}
+      testID="question-image"
+    />
+  );
+  if (onOpen === undefined) {
+    return (
+      <View style={styles.imageFrame} testID="question-media">
+        {image}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="imagebutton"
+      accessibilityLabel={alt?.text ?? t('practice.image')}
+      accessibilityHint={t('practice.openImage')}
+      onPress={onOpen}
+      style={({ pressed }) => [styles.imageFrame, pressed && styles.pressed]}
+      testID="question-media"
+    >
+      {image}
+      <View style={styles.zoomMark}>
+        <Icon icon={ZoomIn} colour={colours.mutedText} />
+      </View>
+    </Pressable>
+  );
+}
+
+/**
+ * Stands in for the video of a question until the app plays videos
+ * (SWR-APP-052). It shows the text alternative.
+ */
+function VideoStandIn({ media, language }: { media: QuestionMedia; language: Language }) {
   const { t } = useTranslation();
   const alt = media.alt === undefined ? undefined : textIn(media.alt, language);
   return (
     <View style={styles.media} testID="question-media">
       <View style={styles.mediaTitle}>
         <Icon icon={ImageIcon} colour={colours.mutedText} />
-        <AppText style={styles.mediaLabel}>
-          {media.type === 'image' ? t('practice.image') : t('practice.video')}
-        </AppText>
+        <AppText style={styles.mediaLabel}>{t('practice.video')}</AppText>
       </View>
       {alt !== undefined && <ContentText language={alt.language}>{alt.text}</ContentText>}
-      <AppText variant="muted">{t('practice.mediaLater')}</AppText>
+      <AppText variant="muted">{t('practice.videoLater')}</AppText>
     </View>
   );
 }
@@ -224,12 +298,25 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   optionImage: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s,
+    width: '50%',
+    maxWidth: 160,
   },
-  optionImageText: {
-    flex: 1,
+  imageFrame: {
+    alignItems: 'center',
+    padding: spacing.s,
+    borderRadius: radius,
+    borderWidth: 1,
+    borderColor: colours.divider,
+    backgroundColor: colours.background,
+  },
+  image: {
+    width: '100%',
+    maxWidth: 320,
+  },
+  zoomMark: {
+    position: 'absolute',
+    bottom: spacing.s,
+    end: spacing.s,
   },
   mark: {
     fontWeight: '700',

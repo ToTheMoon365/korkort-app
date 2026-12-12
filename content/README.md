@@ -50,6 +50,8 @@ pnpm content:dev-release
 
 It writes `apps/learner/src/dev/preview-release.json`. The file holds every item that is not withdrawn, in any state, as the package `se-b-preview`, with the wording of the provisions that the items cite. The release rules apply, except that the drafts need not cover the exam format yet (SWR-CMS-009), and a draft needs no new version number when it changes. A test fails when the preview is older than the folder, so every pull request that changes the content also updates the preview.
 
+Next to it, the command writes `preview-images.json` with the SVG text of every image that the items name, because the app draws the images from that text (ADR-011). In the pilot, every image is an SVG file in `se-b/media/` with a `viewBox`, and without `style` or `script` elements or references to other files. The command refuses any other image, and a test fails when the images file is out of date.
+
 The preview never reaches a production build. The app loads it only when `__DEV__` is true, and `pnpm check:licences` fails when a production bundle contains the ID of the preview package.
 
 ## Writing rules
