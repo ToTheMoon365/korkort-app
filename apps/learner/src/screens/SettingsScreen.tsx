@@ -12,6 +12,7 @@ import { developmentPackageNames } from '../content/releases';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
+import { AccountSection } from '../account/AccountSection';
 import { AboutSection } from '../legal/AboutSection';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
@@ -152,6 +153,7 @@ export function SettingsScreen() {
             </View>
           </View>
         )}
+        <AccountSection />
         <View style={styles.section}>
           <AboutSection />
         </View>

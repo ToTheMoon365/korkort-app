@@ -3,6 +3,7 @@
 import { jest } from '@jest/globals';
 import { getLocales, type Locale } from 'expo-localization';
 import { deleteDatabaseSync } from 'expo-sqlite';
+import * as SecureStore from 'expo-secure-store';
 import Storage from 'expo-sqlite/kv-store';
 
 import { storeName } from '../store/StoreProvider';
@@ -28,9 +29,15 @@ export function setDeviceLanguage(languageCode: string, textDirection: 'ltr' | '
   jest.mocked(getLocales).mockReturnValue([locale]);
 }
 
-/** Forgets the stored choice of interface language, as on a new install. */
+/** Forgets the stored choices and the session, as on a new install. */
 export function clearStoredChoices() {
   Storage.clearSync();
+  secureItems().clear();
+}
+
+/** The items in secure storage, from the mock in setup.ts. */
+export function secureItems(): Map<string, string> {
+  return (SecureStore as unknown as { mockItems: Map<string, string> }).mockItems;
 }
 
 /** Removes the local store with its releases and answers, as on a new install. */
