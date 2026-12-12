@@ -16,7 +16,7 @@ import { useStudyPackages } from '../practice/StudyPackageProvider';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, secondary, setSecondary } = useLanguage();
   const { packages, packageId, choose } = useStudyPackages();
 
   function packageName(id: string): string {
@@ -39,6 +39,7 @@ export function SettingsScreen() {
           accessibilityRole="radiogroup"
           accessibilityLabel={t('settings.language')}
           style={styles.options}
+          testID="interface-languages"
         >
           {languages.map((option) => (
             <LanguageOption
@@ -50,6 +51,44 @@ export function SettingsScreen() {
               }}
             />
           ))}
+        </View>
+        <View style={styles.section}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            {t('settings.secondaryLanguage')}
+          </AppText>
+          <AppText variant="muted">{t('settings.secondaryLanguageHint')}</AppText>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t('settings.secondaryLanguage')}
+            style={styles.options}
+            testID="secondary-languages"
+          >
+            <Pressable
+              accessibilityRole="radio"
+              accessibilityState={{ checked: secondary === undefined }}
+              onPress={() => {
+                setSecondary(undefined);
+              }}
+              style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+              testID="secondary-none"
+            >
+              <AppText style={styles.optionNames}>{t('settings.noSecondaryLanguage')}</AppText>
+              {secondary === undefined && <Icon icon={Check} colour={colours.accent} />}
+            </Pressable>
+            {languages
+              .filter((option) => option !== language)
+              .map((option) => (
+                <LanguageOption
+                  key={option}
+                  language={option}
+                  selected={option === secondary}
+                  onSelect={() => {
+                    setSecondary(option);
+                  }}
+                  testID={`secondary-${option}`}
+                />
+              ))}
+          </View>
         </View>
         {/* Only the development build carries more than one package (StudyPackageProvider). */}
         {__DEV__ && packages.length > 1 && (
@@ -94,6 +133,7 @@ interface LanguageOptionProps {
   language: Language;
   selected: boolean;
   onSelect: () => void;
+  testID?: string;
 }
 
 /**
@@ -101,7 +141,7 @@ interface LanguageOptionProps {
  * a learner finds their language whatever the interface shows, and also in
  * the interface language when that differs.
  */
-function LanguageOption({ language, selected, onSelect }: LanguageOptionProps) {
+function LanguageOption({ language, selected, onSelect, testID }: LanguageOptionProps) {
   const { t } = useTranslation();
   const ownName = ownNames[language];
   const name = t(`languageNames.${language}`);
@@ -111,6 +151,7 @@ function LanguageOption({ language, selected, onSelect }: LanguageOptionProps) {
       accessibilityState={{ checked: selected }}
       onPress={onSelect}
       style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+      testID={testID}
     >
       <View style={styles.optionNames}>
         <ContentText language={language} style={styles.name}>

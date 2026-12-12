@@ -18,9 +18,9 @@ import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, spacing } from '../design/tokens';
-import { useLanguage } from '../i18n/LanguageProvider';
 import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
+import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { SaveToggle } from '../practice/SaveToggle';
 import { scopeFromParams, type PracticeScope } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
@@ -56,11 +56,11 @@ interface SessionProps {
 
 function Session({ packageId, provisions, scope }: SessionProps) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const router = useRouter();
   const session = usePracticeSession(packageId, scope);
   const scroll = useRef<ScrollViewInstance>(null);
   const { question, answer } = session;
+  const shown = useQuestionLanguage(question);
 
   function submit() {
     const event = session.submit();
@@ -100,9 +100,10 @@ function Session({ packageId, provisions, scope }: SessionProps) {
     <Screen>
       <SessionBar answered={session.answered} correct={session.correct} />
       <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+        <QuestionLanguageSwitch question={shown} />
         <QuestionCard
           question={question}
-          language={language}
+          language={shown.language}
           selected={session.selected}
           answered={answer?.answer}
           onOpenImage={() => {
@@ -126,7 +127,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
             <Feedback
               question={question}
               answer={answer}
-              language={language}
+              language={shown.language}
               provisions={provisions}
               onOpenProvision={(id) => {
                 router.push({ pathname: '/practice/provision', params: { id } });

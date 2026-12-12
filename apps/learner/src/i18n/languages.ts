@@ -37,3 +37,13 @@ export function startLanguage(chosen: string | null, deviceLanguage: string | nu
   if (isLanguage(deviceLanguage)) return deviceLanguage;
   return defaultLanguage;
 }
+
+/**
+ * The learner's secondary content language (SWR-APP-145, D-117): the stored
+ * choice when it is one of the four and not the primary language, which is
+ * the interface language. Otherwise the learner has none, and a question
+ * shows only in the primary language.
+ */
+export function secondaryLanguage(chosen: string | null, primary: Language): Language | undefined {
+  return isLanguage(chosen) && chosen !== primary ? chosen : undefined;
+}
