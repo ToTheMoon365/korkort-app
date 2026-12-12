@@ -98,10 +98,15 @@ export function recordAnswer(
   return event;
 }
 
-/** The time of the latest answer on the device, or -1 when there is none. */
+/**
+ * The time of the latest answer given on this device, or -1 when there is
+ * none. Answers that a sync brought from other devices do not count, so a
+ * device whose clock runs ahead never moves the times on this one.
+ */
 function latestAnswerTime(db: Database): number {
   const [row] = db.getAllSync<{ latest: number | null }>(
-    'SELECT MAX(answered_at) AS latest FROM answer_events',
+    `SELECT MAX(answered_at) AS latest FROM answer_events
+     WHERE id NOT IN (SELECT id FROM synced_events WHERE origin = 'other device')`,
     [],
   );
   return row?.latest ?? -1;
