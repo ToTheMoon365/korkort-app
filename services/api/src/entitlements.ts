@@ -57,6 +57,29 @@ export async function entitlementsOf(
   return rows.map((row) => entitlementView(row, now));
 }
 
+/** An entitlement as a sync gives it to the app (SWR-API-007). */
+export interface ValidEntitlement {
+  package: string;
+  /** The last day of the access, in Swedish time. */
+  endsOn: string;
+}
+
+/** The entitlements of the account that hold now, oldest first (SWR-API-007). */
+export async function validEntitlements(
+  db: Database,
+  userId: string,
+  now: Date,
+): Promise<ValidEntitlement[]> {
+  const rows = await db
+    .select()
+    .from(entitlements)
+    .where(eq(entitlements.userId, userId))
+    .orderBy(entitlements.createdAt, entitlements.id);
+  return rows
+    .filter((row) => holds(row, now))
+    .map((row) => ({ package: row.package, endsOn: row.endsOn }));
+}
+
 export type EndingResult =
   { ended: EntitlementView } | { refused: 'not found' | 'not given' | 'not current' };
 

@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -77,7 +77,7 @@ id: TC-API-005
 title: Idempotent event intake
 verifies: SWR-API-006
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-006 Entitlements in every sync
@@ -89,7 +89,7 @@ id: TC-API-006
 title: Entitlements in every sync
 verifies: SWR-API-007, SYS-068
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-007 Somali audio in the pilot
@@ -431,7 +431,7 @@ id: TC-API-058
 title: Ending an entitlement
 verifies: SWR-API-103, SWR-API-007
 level: integration
-status: approved
+status: passed
 ```
 
 ## 6. Pass guarantee
@@ -471,7 +471,7 @@ id: TC-API-035
 title: Content version of answers
 verifies: SWR-API-064, SYS-108
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-055 Update server
@@ -521,7 +521,7 @@ id: TC-API-037
 title: Settings stored
 verifies: SWR-API-068, SYS-074, SYS-077
 level: integration
-status: approved
+status: passed
 ```
 
 ## 9. Metrics, surveys and reports
@@ -744,3 +744,4 @@ status: approved
 | 1.1 | 2026-12-10 | TC-API-008 to TC-API-010 passed: the automated tests in `services/api/test/` call the API's sign-in routes on PostgreSQL in PGlite with a moved clock. They refuse a code after 10 minutes and after 5 wrong attempts, send no sixth code within the hour, create accounts only with a valid invitation and its car B entitlement, and end a session that rests for 91 days (WP-010). |
 | 1.2 | 2026-12-10 | Change request for D-113 and D-114: TC-API-055 to TC-API-058 for the update server, the publish command, free access codes and ending an entitlement. |
 | 1.3 | 2026-12-12 | TC-API-001 and TC-API-003 passed: `services/api/test/reports.test.ts` sends an error report and an official result to the API on PGlite and checks what is stored (WP-023). |
+| 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |

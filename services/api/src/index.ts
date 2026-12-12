@@ -7,7 +7,7 @@ export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } fro
 export { codesPerHour } from './codes.ts';
 export type { Database } from './db/database.ts';
 export * as schema from './db/schema.ts';
-export type { EntitlementView } from './entitlements.ts';
+export type { EntitlementView, ValidEntitlement } from './entitlements.ts';
 export {
   invitationValidDays,
   pilotPackage,
@@ -17,3 +17,10 @@ export {
 export type { Email, Mailer } from './mail.ts';
 export { addStaff } from './staff.ts';
 export { editorStates, maxCommentLength, resolutionDays, type ErrorReportView } from './reports.ts';
+export {
+  maxEventsPerSync,
+  type SettingValues,
+  type SyncedAnswerEvent,
+  type SyncRequest,
+  type SyncResponse,
+} from './sync.ts';
