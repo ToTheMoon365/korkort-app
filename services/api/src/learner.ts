@@ -9,6 +9,7 @@ import {
   storeErrorReport,
   storeOfficialResult,
 } from './reports.ts';
+import { sync, syncRequest } from './sync.ts';
 
 export interface LearnerOptions {
   db: Database;
@@ -16,9 +17,10 @@ export interface LearnerOptions {
 }
 
 /**
- * The learner's routes for what the app sends: error reports (SWR-API-001)
- * and official test results (SWR-API-004). Each needs the session of the
- * learner's device, sent as a bearer token.
+ * The learner's routes: the sync of answers, settings and entitlements
+ * (WP-025), error reports (SWR-API-001) and official test results
+ * (SWR-API-004). Each needs the session of the learner's device, sent as a
+ * bearer token.
  */
 export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
   const learner = new Hono();
@@ -51,6 +53,18 @@ export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
     if ('refused' in stored)
       return c.json({ error: 'The date of the test is in the future.' }, 400);
     return c.json({ id: stored.stored }, 201);
+  });
+
+  learner.post('/sync', async (c) => {
+    const userId = await accountOf(c);
+    if (userId === undefined) return c.json({ error: 'Sign in to sync.' }, 401);
+    const request = syncRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      return c.json({ error: 'Invalid sync.', issues: z.flattenError(request.error) }, 400);
+    }
+    const result = await sync(db, userId, request.data, new Date());
+    if ('refused' in result) return c.json({ error: 'An answer has a time in the future.' }, 400);
+    return c.json(result.synced);
   });
 
   return learner;

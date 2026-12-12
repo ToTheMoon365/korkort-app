@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.7
+version: 0.8
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -84,8 +84,8 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-007 | An answer event (table `answer_events` on the device): an ID created on the device, the question ID and version, the content release, the answer, whether it was correct, the study session ID and the time. The answers in an exam simulation are answer events too, and the device keeps an exam in progress. | Progress, adaptive practice, the readiness estimate, exam results, and sync between devices. | Contract | Device, and the API database after sync | Device: until the app is removed. API: with the account. | SWR-APP-018, SWR-APP-077, SWR-API-006, SWR-API-064, SWR-API-065 |
-| PD-008 | Settings: the interface language, which is also the primary content language, the secondary content language (D-117), the read-aloud settings, the reminder times and the appearance. | Apply the learner's choices on every device. | Contract | Device, API database | Device: until the app is removed. API: with the account. | SWR-API-065, SWR-API-068 |
+| PD-007 | An answer event (table `answer_events` on the device): an ID created on the device, the question ID and version, the content release, the answer, whether it was correct, the study session ID and the time. The answers in an exam simulation are answer events too, and the device keeps an exam in progress. | Progress, adaptive practice, the readiness estimate, exam results, and sync between devices. | Contract | Device, and the API database (table `answer_events`) after sync | Device: until the app is removed. API: with the account. | SWR-APP-018, SWR-APP-077, SWR-API-006, SWR-API-064, SWR-API-065 |
+| PD-008 | Settings: the interface language, which is also the primary content language, the secondary content language (D-117), the read-aloud settings, the reminder times and the appearance. | Apply the learner's choices on every device. | Contract | Device, API database (table `settings`) | Device: until the app is removed. API: with the account. | SWR-API-065, SWR-API-068 |
 | PD-009 | A report of an official theory test result (table `official_results`): the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | Device (table `outbox`) until sent, then the API database | With the account. | SWR-APP-056, SWR-API-004 |
 | PD-024 | A saved question (table `saved_questions` on the device): the package, the question ID and the time of saving. | Let the learner practise the questions they saved. | Contract | Device | Until the learner takes the question off the list or removes the app. | SWR-APP-006, SWR-APP-007 |
 
@@ -201,3 +201,4 @@ None yet.
 | 0.5 | 2026-12-12 | WP-032: PD-008 names the secondary content language that the learner may choose (D-117). It is kept on the device. |
 | 0.6 | 2026-12-12 | WP-023: PD-009, PD-012 and PD-015 name their tables, and PD-015 says how the database deletes the comment and the analytics ID with the account. |
 | 0.7 | 2026-12-12 | WP-024: an error report (PD-015) and an official result (PD-009) wait in the table `outbox` on the device until the API has them. |
+| 0.8 | 2026-12-12 | WP-025: answer events (PD-007) and settings (PD-008) reach the API in the tables `answer_events` and `settings` with the sync |
