@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0010
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: obstacle-when-meeting
 text:
   sv: 'På din sida av vägen står en parkerad lastbil, och en bil kommer emot dig. Det finns inte plats för er båda att passera samtidigt. Vem ska stanna?'
+  en: 'There is a parked lorry on your side of the road, and a car is coming towards you. There is no room for both of you to pass at the same time. Who should stop?'
+  ar: 'في جهتك من الطريق شاحنة مركونة، وهناك سيارة قادمة نحوك. ولا يوجد متسع يسمح لكليكما بالعبور في الوقت نفسه. مَن يجب أن يتوقف؟'
+  so: 'Dhinacaaga waddada waxaa taagan gaari xamuul oo la dhigay, gaari ka soo horjeedana wuu kuu soo socdaa. Meel ku filan oo aad labadiinnuba isku mar ku wada mari kartaan ma jirto. Midkiinnee ayay tahay inuu joogsado?'
 options:
   - id: a
     text:
       sv: 'Den mötande bilen, eftersom den kommer från andra hållet.'
+      en: 'The oncoming car, because it is coming from the other direction.'
+      ar: 'السيارة القادمة من الاتجاه المعاكس، لأنها تأتي من الجهة الأخرى.'
+      so: 'Gaariga ka soo horjeeda, maxaa yeelay wuxuu ka imanayaa jihada kale.'
     explanation:
       sv: 'Fel. Färdriktningen avgör inte. Vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera.'
+      en: 'Wrong. The direction of travel does not decide this. When meeting an oncoming vehicle, the driver who has the obstacle on their side must stop, if this is needed for the oncoming vehicle to be able to pass.'
+      ar: 'خطأ. اتجاه السير لا يحسم الأمر. عند التقابل مع مركبة قادمة من الاتجاه المعاكس، يجب أن يتوقف السائق الذي يقع العائق في جهته، إذا لزم ذلك لكي يتمكن القادم من الاتجاه المعاكس من العبور.'
+      so: "Khalad. Ma aha jihada socodka waxa go'aamiya. Marka la kulmo gaari ka soo horjeeda, waa inuu joogsado darawalka caqabaddu dhinaciisa ku taal, haddii loo baahdo si kan ka soo horjeeda uu u mari karo."
   - id: b
     text:
       sv: 'Den av er som kör långsammast.'
+      en: 'Whichever of you is driving more slowly.'
+      ar: 'مَن يقود منكما بسرعة أقل.'
+      so: 'Midkiinna xawaaraha ugu yar ku socda.'
     explanation:
       sv: 'Fel. Hastigheten avgör inte. Den förare som har hindret på sin sida ska stanna om det behövs.'
+      en: 'Wrong. Speed does not decide this. The driver who has the obstacle on their side must stop if needed.'
+      ar: 'خطأ. السرعة لا تحسم الأمر. يجب أن يتوقف السائق الذي يقع العائق في جهته، إذا لزم الأمر.'
+      so: "Khalad. Ma aha xawaaraha waxa go'aamiya. Darawalka caqabaddu dhinaciisa ku taal waa inuu joogsado haddii loo baahdo."
   - id: c
     correct: true
     text:
       sv: 'Du, eftersom hindret är på din sida.'
+      en: 'You, because the obstacle is on your side.'
+      ar: 'أنت، لأن العائق في جهتك.'
+      so: 'Adiga, maxaa yeelay caqabaddu waxay ku taal dhinacaaga.'
     explanation:
       sv: 'Rätt. Om det finns ett hinder vid möte ska den förare stanna som har hindret på sin sida, om det behövs för att den mötande ska kunna passera.'
+      en: 'Correct. If there is an obstacle when meeting an oncoming vehicle, the driver who has the obstacle on their side must stop, if this is needed for the oncoming vehicle to be able to pass.'
+      ar: 'صحيح. إذا وُجد عائق عند التقابل مع مركبة قادمة من الاتجاه المعاكس، فيجب أن يتوقف السائق الذي يقع العائق في جهته، إذا لزم ذلك لكي يتمكن القادم من الاتجاه المعاكس من العبور.'
+      so: 'Sax. Haddii caqabad jirto marka la kulmo gaari ka soo horjeeda, waa inuu joogsado darawalka caqabaddu dhinaciisa ku taal, haddii loo baahdo si kan ka soo horjeeda uu u mari karo.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,39 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:04:44Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 30 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 30 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 30 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

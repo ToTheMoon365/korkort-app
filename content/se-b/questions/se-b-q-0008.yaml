@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0008
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: children-near-the-road
 text:
   sv: 'Du ser barn som leker bredvid vägen framför dig. Vad gäller för din hastighet?'
+  en: 'You see children playing beside the road ahead of you. What rule applies to your speed?'
+  ar: 'ترى أطفالًا يلعبون بجانب الطريق أمامك. ما الذي ينطبق على سرعتك؟'
+  so: 'Waxaad hortaada ku aragtaa carruur ku ciyaaraya waddada dhinaceeda. Maxaa khuseeya xawaarahaaga?'
 options:
   - id: a
     correct: true
     text:
       sv: 'Du ska hålla en hastighet som är tillräckligt låg med hänsyn till omständigheterna.'
+      en: 'You must keep to a speed that is low enough for the circumstances.'
+      ar: 'يجب أن تحافظ على سرعة منخفضة بما يكفي مع مراعاة الظروف.'
+      so: 'Waa inaad ku socoto xawaare sida ku filan u hooseeya, marka la eego xaaladaha.'
     explanation:
       sv: 'Rätt. När du närmar dig barn som är på eller bredvid vägen ska du hålla en tillräckligt låg hastighet med hänsyn till omständigheterna.'
+      en: 'Correct. When you approach children who are on or beside the road, you must keep to a speed that is low enough for the circumstances.'
+      ar: 'صحيح. عندما تقترب من أطفال موجودين على الطريق أو بجانبه، يجب أن تحافظ على سرعة منخفضة بما يكفي مع مراعاة الظروف.'
+      so: 'Sax. Marka aad u soo dhowaato carruur jooga waddada dusheeda ama dhinaceeda, waa inaad ku socoto xawaare sida ku filan u hooseeya, marka la eego xaaladaha.'
   - id: b
     text:
       sv: 'Du behöver bara sänka hastigheten om barnen går ut på vägen.'
+      en: 'You only need to reduce your speed if the children go out into the road.'
+      ar: 'لا تحتاج إلى خفض السرعة إلا إذا خرج الأطفال إلى الطريق.'
+      so: 'Waxaad u baahan tahay inaad xawaaraha yareyso oo keliya haddii carruurtu waddada soo galaan.'
     explanation:
       sv: 'Fel. Du ska hålla en tillräckligt låg hastighet redan när du närmar dig barn som är på eller bredvid vägen, inte först när de går ut på den.'
+      en: 'Wrong. You must keep to a speed that is low enough as soon as you approach children who are on or beside the road, not only when they go out into it.'
+      ar: 'خطأ. يجب أن تحافظ على سرعة منخفضة بما يكفي منذ أن تقترب من أطفال موجودين على الطريق أو بجانبه، لا أن تبدأ بذلك عندما يخرجون إليه.'
+      so: 'Khalad. Waa inaad ku socoto xawaare sida ku filan u hooseeya isla marka aad u soo dhowaato carruur jooga waddada dusheeda ama dhinaceeda, ee ma aha marka ay waddada soo galaan oo keliya.'
   - id: c
     text:
       sv: 'Du får behålla hastigheten om du tutar för att varna barnen.'
+      en: 'You may keep your speed if you sound your horn to warn the children.'
+      ar: 'يجوز لك أن تُبقي سرعتك كما هي إذا استخدمت البوق لتحذير الأطفال.'
+      so: 'Waxaa laguu oggol yahay inaad sii haysato xawaarahaaga haddii aad hoon garaacdo si aad carruurta u digto.'
     explanation:
       sv: 'Fel. Att tuta ersätter inte kravet på en tillräckligt låg hastighet när barn är på eller bredvid vägen.'
+      en: 'Wrong. Sounding your horn does not replace the requirement to keep to a speed that is low enough when children are on or beside the road.'
+      ar: 'خطأ. استخدام البوق لا يحلّ محلّ اشتراط سرعة منخفضة بما يكفي عندما يكون هناك أطفال على الطريق أو بجانبه.'
+      so: 'Khalad. Hoon garaacistu beddel uma aha shuruudda ah inaad ku socoto xawaare sida ku filan u hooseeya marka carruur ay joogaan waddada dusheeda ama dhinaceeda.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,51 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z

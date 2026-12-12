@@ -11,6 +11,7 @@ import {
 import { render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
+import * as releases from '../content/releases';
 import { bundledReleases } from '../content/releases';
 import { deleteStore } from '../test/device';
 
@@ -78,6 +79,15 @@ describe('the local store', () => {
 });
 
 describe('StoreProvider', () => {
+  beforeEach(() => {
+    // Only the release of the test package, which the test counts. The
+    // preview of the car B drafts takes longer to install with every question.
+    const testRelease = bundledReleases().filter(
+      (release) => (release as { package: { id: string } }).package.id === 'test',
+    );
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue(testRelease);
+  });
+
   function QuestionCount() {
     return <Text>{publishedQuestions(useStore(), 'test').length}</Text>;
   }

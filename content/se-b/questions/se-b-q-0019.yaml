@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0019
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: stopping-on-the-right-side
 text:
   sv: 'Du vill parkera på en väg med trafik i båda riktningarna och utan spår för tåg eller spårvagn. På vilken sida av vägen får du parkera, om inget annat anges?'
+  en: 'You want to park on a road with traffic in both directions and with no tracks for trains or trams. On which side of the road are you allowed to park, unless otherwise indicated?'
+  ar: 'تريد أن تركن على طريق فيه حركة مرور في الاتجاهين، وليس فيه سكك للقطارات أو الترام. على أي جانب من الطريق يجوز لك أن تركن، ما لم يُشَر إلى خلاف ذلك؟'
+  so: 'Waxaad rabtaa inaad gaariga ku dhigto waddo ay taraafikadu labada jiho ugu socoto oo aan lahayn jid tareen ama taraam (spårvagn). Dhinacee waddada ayaa laguu oggol yahay inaad gaariga ku dhigto, haddii aan si kale loo sheegin?'
 options:
   - id: a
     text:
       sv: 'På vilken sida som helst, om det finns plats.'
+      en: 'On either side, if there is room.'
+      ar: 'على أي جانب كان، إذا كان هناك متسع.'
+      so: 'Dhinac kasta, haddii ay meel bannaan jirto.'
     explanation:
       sv: 'Fel. Om inget annat anges får du på en väg bara stanna eller parkera på högra sidan i färdriktningen. Undantagen är enkelriktade vägar och vägar med spår på högra sidan.'
+      en: 'Wrong. Unless otherwise indicated, on a road you may only stop or park on the right-hand side in the direction of travel. The exceptions are one-way roads and roads with tracks on the right-hand side.'
+      ar: 'خطأ. ما لم يُشَر إلى خلاف ذلك، لا يجوز لك على الطريق أن تتوقف أو تركن إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. والاستثناءات هي الطرق ذات الاتجاه الواحد، والطرق التي توجد على جانبها الأيمن سكك.'
+      so: 'Khalad. Haddii aan si kale loo sheegin, waddada waxaa laguu oggol yahay inaad ku joogsato ama gaariga ku dhigto dhinaca midig oo keliya, marka loo eego jihada socodka. Waxa ka reeban waa waddooyinka hal jiho loo maro iyo waddooyinka leh jid tareen ama taraam oo dhinaca midig ku yaal.'
   - id: b
     text:
       sv: 'Bara på vänstra sidan, så att du ser den mötande trafiken.'
+      en: 'Only on the left-hand side, so that you can see the oncoming traffic.'
+      ar: 'على الجانب الأيسر فقط، حتى ترى حركة المرور القادمة من الاتجاه المعاكس.'
+      so: 'Dhinaca bidix oo keliya, si aad u aragto taraafikada ka soo horjeedda.'
     explanation:
       sv: 'Fel. Huvudregeln är den motsatta: på en väg får du bara stanna eller parkera på högra sidan i färdriktningen.'
+      en: 'Wrong. The main rule is the opposite: on a road, you may only stop or park on the right-hand side in the direction of travel.'
+      ar: 'خطأ. القاعدة العامة هي العكس: على الطريق لا يجوز لك أن تتوقف أو تركن إلا على الجانب الأيمن بالنسبة إلى اتجاه السير.'
+      so: 'Khalad. Xeerka guud waa lidka taas: waddada waxaa laguu oggol yahay inaad ku joogsato ama gaariga ku dhigto dhinaca midig oo keliya, marka loo eego jihada socodka.'
   - id: c
     correct: true
     text:
       sv: 'Bara på högra sidan i färdriktningen.'
+      en: 'Only on the right-hand side in the direction of travel.'
+      ar: 'على الجانب الأيمن فقط، بالنسبة إلى اتجاه السير.'
+      so: 'Dhinaca midig oo keliya, marka loo eego jihada socodka.'
     explanation:
       sv: 'Rätt. Om inget annat anges får fordon på en väg stannas eller parkeras bara på högra sidan i färdriktningen. Vänstra sidan är tillåten på en enkelriktad väg eller där det finns spår på högra sidan.'
+      en: 'Correct. Unless otherwise indicated, vehicles on a road may be stopped or parked only on the right-hand side in the direction of travel. Stopping or parking on the left-hand side is allowed on a one-way road or where there are tracks on the right-hand side.'
+      ar: 'صحيح. ما لم يُشَر إلى خلاف ذلك، لا يجوز إيقاف المركبات أو ركنها على الطريق إلا على الجانب الأيمن بالنسبة إلى اتجاه السير. ويُسمح بالتوقف أو الركن على الجانب الأيسر على طريق ذي اتجاه واحد، أو حيث توجد سكك على الجانب الأيمن.'
+      so: 'Sax. Haddii aan si kale loo sheegin, gaariga waxaa loo oggol yahay inuu waddada ku joogsado ama lagu dhigo dhinaca midig oo keliya, marka loo eego jihada socodka. Dhinaca bidix waa la oggol yahay marka waddadu tahay mid hal jiho loo maro, ama marka uu dhinaca midig ku yaal jid tareen ama taraam.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,63 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 52 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
