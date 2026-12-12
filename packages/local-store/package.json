@@ -15,6 +15,7 @@
     "@kortklar/core": "workspace:*"
   },
   "devDependencies": {
+    "@kortklar/api": "workspace:*",
     "@kortklar/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

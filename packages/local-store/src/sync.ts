@@ -100,7 +100,10 @@ export function unconfirmedEvents(db: Database): StoredAnswer[] {
   return packages
     .flatMap(({ package: packageId }) => answerEvents(db, packageId))
     .filter((event) => !synced.has(event.id))
-    .sort((a, b) => a.answeredAt - b.answeredAt || (a.id < b.id ? -1 : 1));
+    .sort((a, b) => {
+      if (a.answeredAt !== b.answeredAt) return a.answeredAt - b.answeredAt;
+      return a.id < b.id ? -1 : 1;
+    });
 }
 
 /** Stores what one response brought, in one transaction. */
