@@ -1,6 +1,6 @@
 // The API's admin functions, as the business owner's scripts call them
 // (ADR-001). Every call sends the session of a staff account (SYS-149).
-import type { EntitlementView, InvitationView } from '@kortklar/api';
+import type { EntitlementView, ErrorReportView, InvitationView } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -94,6 +94,16 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     async endEntitlement(id: string): Promise<EntitlementView> {
       const route = `/api/admin/entitlements/${encodeURIComponent(id)}/end`;
       return (await call<{ entitlement: EntitlementView }>('POST', route)).entitlement;
+    },
+    /** The error reports, the newest first (SWR-ADM-004). */
+    async errorReports(): Promise<ErrorReportView[]> {
+      return (await call<{ reports: ErrorReportView[] }>('GET', '/api/admin/error-reports'))
+        .reports;
+    },
+    /** Sets an error report to accepted, rejected or fixed (SWR-ADM-005). */
+    async setReportState(id: string, state: string): Promise<ErrorReportView> {
+      const route = `/api/admin/error-reports/${encodeURIComponent(id)}/state`;
+      return (await call<{ report: ErrorReportView }>('POST', route, { state })).report;
     },
   };
 }

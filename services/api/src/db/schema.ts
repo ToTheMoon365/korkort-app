@@ -4,6 +4,7 @@ import {
   boolean,
   date,
   index,
+  integer,
   pgTable,
   text,
   timestamp,
@@ -21,6 +22,11 @@ export const users = pgTable('users', {
   image: text('image'),
   createdAt: time('created_at').notNull(),
   updatedAt: time('updated_at').notNull(),
+  /**
+   * The random ID with which error reports name the account, instead of its
+   * ID (PD-012, SWR-API-001). Better Auth leaves it to the database.
+   */
+  analyticsId: uuid('analytics_id').notNull().unique().defaultRandom(),
 });
 
 /** A device session (SWR-API-014). The API keeps no IP address or user agent in it. */
@@ -143,4 +149,72 @@ export const signInCodeRequests = pgTable(
     requestedAt: time('requested_at').notNull(),
   },
   (table) => [index('sign_in_code_requests_by_email').on(table.email, table.requestedAt)],
+);
+
+/** The categories of an error report, which the app offers as a fixed list (SWR-APP-053). */
+export const errorReportCategories = [
+  'wrong-answer',
+  'explanation',
+  'translation',
+  'image',
+  'other',
+] as const;
+
+/** The states of an error report (SWR-API-002). A report starts as new. */
+export const errorReportStates = ['new', 'accepted', 'rejected', 'fixed'] as const;
+
+/** An error report from a learner (SWR-API-001). It names the account only by its analytics ID. */
+export const errorReports = pgTable(
+  'error_reports',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    questionId: text('question_id').notNull(),
+    contentVersion: integer('content_version').notNull(),
+    contentLanguage: text('content_language', { enum: ['sv', 'en', 'ar', 'so'] }).notNull(),
+    category: text('category', { enum: errorReportCategories }).notNull(),
+    /** Up to 500 characters, and empty when the learner wrote none. */
+    comment: text('comment').notNull(),
+    /**
+     * The account's analytics ID. Deleting the account sets it to null, and a
+     * trigger in the migration then empties the comment too, so the rest of
+     * the report stays as part of the content's history (PD-015).
+     */
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, { onDelete: 'set null' }),
+    reportedAt: time('reported_at').notNull(),
+    state: text('state', { enum: errorReportStates }).notNull().default('new'),
+  },
+  (table) => [index('error_reports_by_time').on(table.reportedAt)],
+);
+
+/** Every change of state of an error report, with its time (SWR-API-002). */
+export const errorReportChanges = pgTable(
+  'error_report_changes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    reportId: uuid('report_id')
+      .notNull()
+      .references(() => errorReports.id, { onDelete: 'cascade' }),
+    state: text('state', { enum: errorReportStates }).notNull(),
+    changedAt: time('changed_at').notNull(),
+  },
+  (table) => [index('error_report_changes_by_report').on(table.reportId, table.changedAt)],
+);
+
+/** A learner's report of an official theory test result (SWR-API-004). */
+export const officialResults = pgTable(
+  'official_results',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    testDate: date('test_date').notNull(),
+    licenceCategory: text('licence_category').notNull(),
+    attempt: integer('attempt').notNull(),
+    passed: boolean('passed').notNull(),
+    /** The readiness estimate on the test date in percent, or null when the app had none yet. */
+    readiness: integer('readiness'),
+    reportedAt: time('reported_at').notNull(),
+  },
+  (table) => [index('official_results_by_user').on(table.userId)],
 );

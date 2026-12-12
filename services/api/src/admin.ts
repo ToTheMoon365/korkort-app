@@ -6,6 +6,7 @@ import type { Database } from './db/database.ts';
 import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
+import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
 
 export interface AdminOptions {
@@ -42,8 +43,8 @@ const refusals = {
 } as const;
 
 /**
- * The admin functions of the pilot (ADR-001): invitations and the ending of
- * given access. Every route needs the session of a staff account (SYS-149),
+ * The admin functions of the pilot (ADR-001): invitations, the ending of
+ * given access, and the handling of error reports. Every route needs the session of a staff account (SYS-149),
  * which the admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
@@ -105,6 +106,31 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
       return c.json({ error }, status);
     }
     return c.json({ entitlement: result.ended });
+  });
+
+  // The error reports, the newest first, with the time of resolution and
+  // the reports open for more than 7 days (SWR-ADM-004, SWR-ADM-006).
+  admin.get('/error-reports', async (c) => {
+    return c.json({ reports: await errorReportList(db, new Date()) });
+  });
+
+  // Sets an error report to accepted, rejected or fixed (SWR-ADM-005).
+  admin.post('/error-reports/:id/state', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    if (!id.success) return c.json({ error: 'There is no such error report.' }, 404);
+    const body = z
+      .object({ state: z.enum(editorStates) })
+      .safeParse(await c.req.json().catch(() => null));
+    if (!body.success) {
+      return c.json({ error: 'The state must be accepted, rejected or fixed.' }, 400);
+    }
+    const result = await changeReportState(db, id.data, body.data.state, new Date());
+    if ('refused' in result) {
+      return result.refused === 'not found'
+        ? c.json({ error: 'There is no such error report.' }, 404)
+        : c.json({ error: 'The error report already has that state.' }, 409);
+    }
+    return c.json({ report: result.changed });
   });
 
   return admin;

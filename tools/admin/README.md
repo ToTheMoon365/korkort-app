@@ -32,6 +32,22 @@ pnpm admin end-access anna@example.org
 
 `end-access` ends the access that the tester got from invitations before its end date (SWR-ADM-026). The access ends at once, and the tester keeps the account and their answers and can still sign in. A new invitation gives access again.
 
+## Error reports
+
+```sh
+pnpm admin reports
+pnpm admin report <id> fixed
+```
+
+`reports` lists the error reports from the learners, the newest first (SWR-ADM-004). Each shows:
+
+- its state and the time of the report;
+- the question, the content version and language, and the category;
+- the comment and the report's ID;
+- how long it took to resolve, or how long it has been open, with `OVER 7 DAYS` when it has been open for more than 7 days, because D-040 asks that every content error is resolved within 7 days (SWR-ADM-006).
+
+`report` sets a report to `accepted`, `rejected` or `fixed` (SWR-ADM-005). A rejected or fixed report counts as resolved.
+
 ## Tests
 
 `admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email.

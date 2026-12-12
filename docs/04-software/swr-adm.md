@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.4
-date: 2026-12-11
+version: 1.5
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -80,7 +80,7 @@ The admin shall list the error reports with their question, category, comment, c
 id: SWR-ADM-004
 title: Error report list
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-049
@@ -96,7 +96,7 @@ The admin shall let the content editor change the state of an error report to ac
 id: SWR-ADM-005
 title: Change of report state
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-049
@@ -112,7 +112,7 @@ The admin shall show the time from report to resolution for each resolved error 
 id: SWR-ADM-006
 title: Resolution time
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-049
@@ -528,3 +528,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.2 | 2026-12-08 | Change request for D-107: SWR-ADM-025 adds the open-source notices. |
 | 1.3 | 2026-12-10 | Change request for D-114: SWR-ADM-026 ends access that the business owner gave, and SWR-ADM-027 to SWR-ADM-029 handle free access codes. |
 | 1.4 | 2026-12-11 | WP-010 adds the admin scripts in `tools/admin`. SWR-ADM-007, SWR-ADM-008 and SWR-ADM-026 are implemented. TC-ADM-002 runs on the deployed system with real email, and TC-ADM-007 with the sync (WP-026). |
+| 1.5 | 2026-12-12 | WP-023 adds the handling of error reports to the admin scripts. SWR-ADM-004 to SWR-ADM-006 are implemented. Their system test case TC-ADM-001 runs against the production API, which comes last (D-116). |

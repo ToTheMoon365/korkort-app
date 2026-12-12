@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.5
+version: 0.6
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -86,7 +86,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 |---|---|---|---|---|---|---|
 | PD-007 | An answer event (table `answer_events` on the device): an ID created on the device, the question ID and version, the content release, the answer, whether it was correct, the study session ID and the time. The answers in an exam simulation are answer events too, and the device keeps an exam in progress. | Progress, adaptive practice, the readiness estimate, exam results, and sync between devices. | Contract | Device, and the API database after sync | Device: until the app is removed. API: with the account. | SWR-APP-018, SWR-APP-077, SWR-API-006, SWR-API-064, SWR-API-065 |
 | PD-008 | Settings: the interface language, which is also the primary content language, the secondary content language (D-117), the read-aloud settings, the reminder times and the appearance. | Apply the learner's choices on every device. | Contract | Device, API database | Device: until the app is removed. API: with the account. | SWR-API-065, SWR-API-068 |
-| PD-009 | A report of an official theory test result: the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | API database | With the account. | SWR-APP-056, SWR-API-004 |
+| PD-009 | A report of an official theory test result (table `official_results`): the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | API database | With the account. | SWR-APP-056, SWR-API-004 |
 | PD-024 | A saved question (table `saved_questions` on the device): the package, the question ID and the time of saving. | Let the learner practise the questions they saved. | Contract | Device | Until the learner takes the question off the list or removes the app. | SWR-APP-006, SWR-APP-007 |
 
 ### 4.3 AI coach
@@ -100,10 +100,10 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-012 | The analytics ID: a random ID for each account, different from the account ID, and kept with the account. Error reports use it as the account's pseudonymous ID. | Link the pseudonymous data in PD-013 to PD-016 to an account without the account ID. | Legitimate interest | API database, device | With the account. Once it is deleted, the data stored under it is anonymous. | SWR-API-001, SWR-API-070, SWR-APP-131 |
+| PD-012 | The analytics ID (`users.analytics_id`): a random ID for each account, different from the account ID, and kept with the account. Error reports use it as the account's pseudonymous ID. | Link the pseudonymous data in PD-013 to PD-016 to an account without the account ID. | Legitimate interest | API database, device | With the account. Once it is deleted, the data stored under it is anonymous. | SWR-API-001, SWR-API-070, SWR-APP-131 |
 | PD-013 | Analytics events: the start of each app session with the analytics ID, the app version, the platform and the time. They also include other product events under the analytics ID. They contain no name, identity number, email address or text that the learner wrote. | The pilot exit measures (D-040) and the product metrics. | Legitimate interest | Device until sent, then the API database | Anonymous once the analytics ID is deleted with the account. | SWR-API-069, SWR-API-070, SWR-API-071, SWR-APP-131 |
 | PD-014 | A crash report: the app version, the operating system version, the stack trace, the time and the app session. It contains no email address, sign-in code, session token, coach text or free text (SWR-APP-133). | Find and fix crashes, and measure the share of sessions without a crash (SYS-132). | Legitimate interest | Device until sent, then the API database | 90 days. | SWR-APP-132, SWR-APP-133, SWR-API-075 |
-| PD-015 | An error report: the question ID, the content version, the content language, the category, the comment, the analytics ID and the time. It also holds each change of state with its time. | Correct content errors within 7 days (D-040), and measure how long it takes. | Legitimate interest. Reporting is voluntary. | Device until sent, then the API database | The comment and the analytics ID are deleted with the account. The rest stays as part of the content's history. | SWR-APP-054, SWR-API-001, SWR-API-002 |
+| PD-015 | An error report (tables `error_reports` and `error_report_changes`): the question ID, the content version, the content language, the category, the comment, the analytics ID and the time. It also holds each change of state with its time. | Correct content errors within 7 days (D-040), and measure how long it takes. | Legitimate interest. Reporting is voluntary. | Device until sent, then the API database | The comment and the analytics ID are deleted with the account: the database sets the analytics ID to null and a trigger empties the comment. The rest stays as part of the content's history. | SWR-APP-054, SWR-API-001, SWR-API-002 |
 | PD-016 | Survey answers and reasons for stopping: the chosen options, the ratings and the free texts, stored with the analytics ID and apart from the account data. For each account, the API also records whether it answered or dismissed a survey. | The pilot exit measures on willingness to pay and rating (D-040), and the reasons why testers stop. | Legitimate interest. Answering is voluntary. | API database | The free texts and the analytics ID are deleted with the account. The rest is then anonymous. | SWR-ADM-013, SWR-ADM-014, SWR-API-072, SWR-API-073, SWR-API-074, SWR-APP-120 |
 
 ### 4.5 Staff and operations
@@ -199,3 +199,4 @@ None yet.
 | 0.3 | 2026-12-11 | WP-010: PD-006 holds the time when the business owner ended an entitlement (SWR-API-103), PD-005 the staff session that the admin scripts keep, and PD-017 the table `staff`, which marks the staff accounts. |
 | 0.4 | 2026-12-12 | WP-037: PD-024, the questions that the learner saved, stored on the device. |
 | 0.5 | 2026-12-12 | WP-032: PD-008 names the secondary content language that the learner may choose (D-117). It is kept on the device. |
+| 0.6 | 2026-12-12 | WP-023: PD-009, PD-012 and PD-015 name their tables, and PD-015 says how the database deletes the comment and the analytics ID with the account. |

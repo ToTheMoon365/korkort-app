@@ -192,6 +192,57 @@ describe('ending given access with the admin scripts (SWR-ADM-026)', () => {
 });
 
 describe('lists of addresses', () => {
+  it('TC-ADM-001 lists the error reports and lets the content editor resolve them', async () => {
+    const hour = 60 * 60 * 1000;
+    const stored = async (comment: string, age: number) => {
+      const [report] = await api.db
+        .insert(schema.errorReports)
+        .values({
+          questionId: 'se-b-q-0007',
+          contentVersion: 2,
+          contentLanguage: 'sv',
+          category: 'explanation',
+          comment,
+          analyticsId: null,
+          reportedAt: new Date(now.getTime() - age),
+        })
+        .returning();
+      if (report === undefined) throw new Error('The report was not stored.');
+      return report.id;
+    };
+    const old = await stored('Old', 8 * day);
+    const recent = await stored('Two days', 2 * day);
+    const newest = await stored('', hour);
+    await admin('sign-in', 'owner@example.org');
+
+    expect(await admin('report', old, 'accepted')).toEqual({
+      code: 0,
+      output: 'The report on se-b-q-0007 is now accepted.',
+    });
+    expect((await admin('report', recent, 'rejected')).output).toBe(
+      'The report on se-b-q-0007 is now rejected, resolved after 2 d 0 h.',
+    );
+    expect((await admin('report', newest, 'fixed')).output).toBe(
+      'The report on se-b-q-0007 is now fixed, resolved after 1 h.',
+    );
+
+    const { code, output } = await admin('reports');
+    expect(code).toBe(0);
+    expect(output.split('\n')).toEqual([
+      'fixed    2027-02-10 09:00  se-b-q-0007 version 2 (sv)  explanation  resolved after 1 h',
+      `         id ${newest}`,
+      'rejected 2027-02-08 10:00  se-b-q-0007 version 2 (sv)  explanation  resolved after 2 d 0 h',
+      '         "Two days"',
+      `         id ${recent}`,
+      'accepted 2027-02-02 10:00  se-b-q-0007 version 2 (sv)  explanation  open for 8 d 0 h, OVER 7 DAYS',
+      '         "Old"',
+      `         id ${old}`,
+      '3 error reports: 1 open, 1 of them for more than 7 days.',
+    ]);
+    expect((await admin('report', old, 'new')).code).toBe(1);
+    expect((await admin('report', old)).code).toBe(2);
+  });
+
   it('reads one or more addresses on each line, separated by spaces, commas or semicolons, without comments', () => {
     expect(
       addressesIn(

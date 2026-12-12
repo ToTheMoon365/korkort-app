@@ -1,6 +1,7 @@
 // The commands of the business owner's admin scripts in the pilot (ADR-001):
-// invitations (SWR-ADM-007, SWR-ADM-008) and the ending of given access
-// (SWR-ADM-026). `cli.ts` runs them from the terminal.
+// invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
+// (SWR-ADM-026), and the handling of error reports (SWR-ADM-004 to
+// SWR-ADM-006). `cli.ts` runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -31,6 +32,8 @@ export const usage = `Usage: pnpm admin <command>
                                   Invite testers until the date, such as 2027-03-31
   invitations                     List the invitations: sent, used or expired
   end-access <email>              End the access that the tester was given
+  reports                         List the error reports, the newest first
+  report <id> <state>             Set an error report to accepted, rejected or fixed
   sign-out                        Sign out and forget the session
 
 The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
@@ -50,6 +53,10 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await listInvitations(io);
       case 'end-access':
         return await endAccess(rest, io);
+      case 'reports':
+        return await listReports(io);
+      case 'report':
+        return await setReportState(rest, io);
       default:
         io.print(usage);
         return 2;
@@ -192,6 +199,66 @@ async function listInvitations(io: AdminIo): Promise<number> {
     String(invitations.filter((invitation) => invitation.state === state).length);
   io.print(
     `${String(invitations.length)} invitations: ${count('sent')} sent, ${count('used')} used, ${count('expired')} expired.`,
+  );
+  return 0;
+}
+
+/** How long a report took to resolve, or has been open, such as "2 d 5 h". */
+function duration(from: string, to: string): string {
+  const hours = Math.floor((Date.parse(to) - Date.parse(from)) / (60 * 60 * 1000));
+  if (hours < 1) return 'less than an hour';
+  const days = Math.floor(hours / 24);
+  return days === 0 ? `${String(hours)} h` : `${String(days)} d ${String(hours % 24)} h`;
+}
+
+/**
+ * The error reports, the newest first, with their question, category,
+ * comment, content version and language, and state (SWR-ADM-004). A resolved
+ * report shows how long it took, and an open report older than 7 days is
+ * marked (SWR-ADM-006, D-040).
+ */
+async function listReports(io: AdminIo): Promise<number> {
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const reports = await client.errorReports();
+  if (reports.length === 0) {
+    io.print('No error reports.');
+    return 0;
+  }
+  const now = new Date().toISOString();
+  for (const report of reports) {
+    const status =
+      report.resolvedAt === null
+        ? `open for ${duration(report.reportedAt, now)}${report.overdue ? ', OVER 7 DAYS' : ''}`
+        : `resolved after ${duration(report.reportedAt, report.resolvedAt)}`;
+    io.print(
+      `${report.state.padEnd(9)}${swedishTime(report.reportedAt)}  ${report.questionId} version ${String(report.contentVersion)} (${report.contentLanguage})  ${report.category}  ${status}`,
+    );
+    if (report.comment !== '') io.print(`         "${report.comment}"`);
+    io.print(`         id ${report.id}`);
+  }
+  const open = reports.filter((report) => report.resolvedAt === null);
+  const overdue = open.filter((report) => report.overdue);
+  io.print(
+    `${String(reports.length)} error reports: ${String(open.length)} open, ${String(overdue.length)} of them for more than 7 days.`,
+  );
+  return 0;
+}
+
+/** Sets an error report to accepted, rejected or fixed (SWR-ADM-005). */
+async function setReportState(args: readonly string[], io: AdminIo): Promise<number> {
+  const [id, state, ...rest] = args;
+  if (id === undefined || state === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin report <id> <accepted|rejected|fixed>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const report = await client.setReportState(id, state);
+  io.print(
+    report.resolvedAt === null
+      ? `The report on ${report.questionId} is now ${report.state}.`
+      : `The report on ${report.questionId} is now ${report.state}, resolved after ${duration(report.reportedAt, report.resolvedAt)}.`,
   );
   return 0;
 }

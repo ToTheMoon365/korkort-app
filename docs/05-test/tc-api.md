@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
-date: 2026-12-10
+version: 1.3
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -27,7 +27,7 @@ id: TC-API-001
 title: Error report storage and states
 verifies: SWR-API-001, SYS-048, SWR-API-002, SYS-049
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-002 Resolution in the next sync
@@ -51,7 +51,7 @@ id: TC-API-003
 title: Official result storage
 verifies: SWR-API-004, SYS-051
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-004 Readiness calibration
@@ -743,3 +743,4 @@ status: approved
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-10 | TC-API-008 to TC-API-010 passed: the automated tests in `services/api/test/` call the API's sign-in routes on PostgreSQL in PGlite with a moved clock. They refuse a code after 10 minutes and after 5 wrong attempts, send no sixth code within the hour, create accounts only with a valid invitation and its car B entitlement, and end a session that rests for 91 days (WP-010). |
 | 1.2 | 2026-12-10 | Change request for D-113 and D-114: TC-API-055 to TC-API-058 for the update server, the publish command, free access codes and ending an entitlement. |
+| 1.3 | 2026-12-12 | TC-API-001 and TC-API-003 passed: `services/api/test/reports.test.ts` sends an error report and an official result to the API on PGlite and checks what is stored (WP-023). |
