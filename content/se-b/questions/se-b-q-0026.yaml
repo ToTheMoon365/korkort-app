@@ -1,0 +1,40 @@
+kind: question
+id: se-b-q-0026
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: passing-traffic-islands
+text:
+  sv: 'Du kör på en körbana med trafik i båda riktningarna. Mitt på körbanan finns en refug. Hur ska du passera den, om inget annat anges?'
+options:
+  - id: a
+    text:
+      sv: 'Till vänster om refugen, om det inte kommer någon mötande trafik.'
+    explanation:
+      sv: 'Fel. En refug mitt på en körbana med trafik i båda riktningarna ska passeras till höger, även när det inte kommer någon mötande trafik.'
+  - id: b
+    text:
+      sv: 'På den sida av refugen som ger kortast väg dit du ska.'
+    explanation:
+      sv: 'Fel. Vägen dit du ska avgör inte sidan. En refug mitt på en körbana med trafik i båda riktningarna ska passeras till höger.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Till höger om refugen.'
+    explanation:
+      sv: 'Rätt. Ett fordon ska passera till höger om en refug eller någon annan anordning placerad i mitten av en körbana med trafik i båda riktningarna.'
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 13 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 13 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T13:43:38Z

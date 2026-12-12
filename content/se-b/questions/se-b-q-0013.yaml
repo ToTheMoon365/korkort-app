@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0013
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: left-turn-placement
 text:
   sv: 'Du kör på en körbana med trafik i båda riktningarna och ska svänga vänster i en korsning. Var ska du placera bilen inför svängen?'
+  en: 'You are driving on a carriageway with traffic in both directions and are going to turn left at a junction. Where should you position the car before the turn?'
+  ar: 'أنت تقود على نهر طريق تسير فيه حركة المرور في الاتجاهين، وتوشك أن تنعطف يسارًا عند تقاطع. أين يجب أن تضع سيارتك استعدادًا للانعطاف؟'
+  so: 'Waxaad ku socotaa jid gaadiid oo taraafikadu labada jiho ugu socoto, waxaadna isgoys bidix uga leexanaysaa. Ka hor leexashada, meeshee ayay tahay inaad gaariga ku haysato?'
 options:
   - id: a
     text:
       sv: 'Så nära körbanans högra kant som möjligt.'
+      en: 'As close to the right-hand edge of the carriageway as possible.'
+      ar: 'أقرب ما يمكن إلى الحافة اليمنى لنهر الطريق.'
+      so: 'Meel u dhow cidhifka midig ee jidka gaadiidka intii suurtagal ah.'
     explanation:
       sv: 'Fel. Vid högersväng ska bilen föras så nära körbanans högra kant som lämpligen kan ske. Vid vänstersväng ska den vara så nära körbanans mitt som möjligt.'
+      en: 'Wrong. When turning right, the car must be driven as close to the right-hand edge of the carriageway as can suitably be done. When turning left, it must be as close to the centre of the carriageway as possible.'
+      ar: 'خطأ. عند الانعطاف يمينًا يجب أن تُقاد السيارة قريبًا من الحافة اليمنى لنهر الطريق بقدر ما يكون ذلك مناسبًا. وعند الانعطاف يسارًا يجب أن تكون السيارة أقرب ما يمكن إلى منتصف نهر الطريق.'
+      so: 'Khalad. Marka aad midig u leexanayso, gaarigu waa inuu u dhowaado cidhifka midig ee jidka gaadiidka intii ay habboon tahay. Marka aad bidix u leexanayso, waa inuu u dhowaado bartamaha jidka gaadiidka intii suurtagal ah.'
   - id: b
     text:
       sv: 'Mitt i ditt körfält, så att trafik kan passera på båda sidor.'
+      en: 'In the middle of your lane, so that traffic can pass on both sides.'
+      ar: 'في منتصف مسارك، حتى تتمكن حركة المرور من العبور من كلا الجانبين.'
+      so: 'Bartamaha haadkaaga, si taraafikadu labada dhinacba kaaga mari karto.'
     explanation:
       sv: 'Fel. Vid vänstersväng ska bilen placeras så nära körbanans mitt som möjligt.'
+      en: 'Wrong. When turning left, the car must be positioned as close to the centre of the carriageway as possible.'
+      ar: 'خطأ. عند الانعطاف يسارًا يجب أن توضع السيارة أقرب ما يمكن إلى منتصف نهر الطريق.'
+      so: 'Khalad. Marka aad bidix u leexanayso, gaarigu waa inuu u dhowaado bartamaha jidka gaadiidka intii suurtagal ah.'
   - id: c
     correct: true
     text:
       sv: 'Så nära körbanans mitt som möjligt.'
+      en: 'As close to the centre of the carriageway as possible.'
+      ar: 'أقرب ما يمكن إلى منتصف نهر الطريق.'
+      so: 'Meel u dhow bartamaha jidka gaadiidka intii suurtagal ah.'
     explanation:
       sv: 'Rätt. Vid vänstersväng ska fordonet föras så nära körbanans mitt som möjligt. På en körbana med enkelriktad trafik ska det i stället föras så nära vänstra kanten som möjligt.'
+      en: 'Correct. When turning left, the vehicle must be driven as close to the centre of the carriageway as possible. On a carriageway with one-way traffic, it must instead be driven as close to the left-hand edge as possible.'
+      ar: 'صحيح. عند الانعطاف يسارًا يجب أن تُقاد المركبة أقرب ما يمكن إلى منتصف نهر الطريق. أما على نهر طريق تسير فيه حركة المرور في اتجاه واحد، فيجب بدلًا من ذلك أن تُقاد أقرب ما يمكن إلى الحافة اليسرى.'
+      so: 'Sax. Marka aad bidix u leexanayso, gaarigu waa inuu u dhowaado bartamaha jidka gaadiidka intii suurtagal ah. Jidka gaadiidka ee taraafikadu hal jiho ugu socoto, waa inuu taa beddelkeeda u dhowaado cidhifka bidix intii suurtagal ah.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,63 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z

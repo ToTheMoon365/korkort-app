@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0007
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: stopping-within-sight
 text:
   sv: 'Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?'
+  en: 'You are driving on a country road in the dark and can only see a short way ahead in your headlights. How fast are you allowed to drive?'
+  ar: 'أنت تقود على طريق ريفي في الظلام، ولا ترى أمامك في ضوء المصابيح الأمامية إلا مسافة قصيرة. بأي سرعة يجوز لك أن تقود؟'
+  so: "Waxaad mugdi ku socotaa waddo miyiga ku taal, iftiinka nalalka horena waxaad ku aragtaa qayb gaaban oo keliya oo hortaada ah. Xawaare intee le'eg ayaa laguu oggol yahay inaad ku socoto?"
 options:
   - id: a
     text:
       sv: 'Så fort som hastighetsgränsen tillåter, eftersom den gäller oavsett sikt.'
+      en: 'As fast as the speed limit allows, because it applies regardless of visibility.'
+      ar: 'بأقصى سرعة يسمح بها حد السرعة، لأن هذا الحد يسري بغض النظر عن مدى الرؤية.'
+      so: 'Ilaa inta xadka xawaaraha uu oggol yahay, maxaa yeelay wuxuu khuseeyaa haddii ay wax si fiican u muuqdaan iyo haddii kaleba.'
     explanation:
       sv: 'Fel. Hastighetsgränsen är den högsta tillåtna hastigheten. Du måste också anpassa hastigheten så att du kan stanna på den sträcka som du ser framför dig.'
+      en: 'Wrong. The speed limit is the highest permitted speed. You must also adjust your speed so that you can stop within the distance that you can see ahead of you.'
+      ar: 'خطأ. حد السرعة هو الحد الأقصى للسرعة المسموح بها. ويجب عليك أيضًا أن تُكيّف سرعتك بحيث تتمكن من التوقف ضمن المسافة التي تراها أمامك.'
+      so: 'Khalad. Xadka xawaaraha waa xawaaraha ugu badan ee la oggol yahay. Waa inaad sidoo kale xawaaraha u habayso si aad ugu joogsan karto masaafada aad hortaada ku aragto.'
   - id: b
     text:
       sv: 'Något under hastighetsgränsen, så länge du har helljuset på.'
+      en: 'Slightly below the speed limit, as long as you have your main beam on.'
+      ar: 'أقل من حد السرعة بقليل، ما دمتَ تستخدم الضوء العالي.'
+      so: 'Wax yar ka hooseeya xadka xawaaraha, inta aad nalka fog shidan haysato.'
     explanation:
       sv: 'Fel. Det avgörande är inte helljuset utan att du kan stanna på den del av vägen som du kan överblicka.'
+      en: 'Wrong. What matters is not the main beam but that you can stop within the part of the road that you can see.'
+      ar: 'خطأ. العامل الحاسم ليس الضوء العالي، بل أن تتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك.'
+      so: "Khalad. Waxa go'aaminaya ma aha nalka fog, ee waa inaad ku joogsan karto qaybta waddada ee aad si cad u arki karto."
   - id: c
     correct: true
     text:
       sv: 'Inte fortare än att du kan stanna på den del av vägen som du ser framför dig.'
+      en: 'No faster than a speed at which you can stop within the part of the road that you can see ahead of you.'
+      ar: 'بسرعة لا تزيد على ما يُمكّنك من التوقف ضمن الجزء من الطريق الذي تراه أمامك.'
+      so: 'Xawaare aan ka badnayn inta aad ku joogsan karto qaybta waddada ee aad hortaada ku aragto.'
     explanation:
       sv: 'Rätt. Hastigheten får aldrig vara högre än att du behåller kontrollen och kan stanna på den del av vägen som du kan överblicka, och framför varje hinder som går att förutse.'
+      en: 'Correct. Your speed must never be higher than one at which you keep control and can stop within the part of the road that you can see, and in front of any obstacle that can be foreseen.'
+      ar: 'صحيح. لا يجوز أبدًا أن تكون السرعة أعلى مما يسمح لك بأن تظل مسيطرًا على المركبة وتتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك، وأمام كل عائق يمكن توقّعه.'
+      so: 'Sax. Xawaaruhu waa inuusan weligiis ka badnaan inta aad xakamaynta sii haysan karto oo aad ku joogsan karto qaybta waddada ee aad si cad u arki karto, iyo ka hor caqabad kasta oo la saadaalin karo.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,63 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:29Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T23:06:23Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-12T16:36:34Z

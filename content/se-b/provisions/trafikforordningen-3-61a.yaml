@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-3-61a
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 61 a §
+wording: |-
+  Vid en cykelöverfart har en förare väjningsplikt mot cyklande och förare av moped klass II som är ute på eller just ska färdas ut på cykelöverfarten.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11

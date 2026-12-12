@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0003
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: roundabout-entry
 text:
   sv: 'Du ska köra in i en cirkulationsplats. En bil som redan kör i cirkulationen närmar sig från vänster. Vem har väjningsplikt?'
+  en: 'You are about to enter a roundabout. A car that is already driving on the roundabout is approaching from the left. Who has the duty to give way?'
+  ar: 'أنت على وشك الدخول إلى دوّار. وهناك سيارة تسير داخل الدوّار بالفعل وتقترب من جهة اليسار. مَن عليه واجب إفساح الطريق؟'
+  so: 'Waxaad gelaysaa wareeg. Gaari horay wareegga ugu socda ayaa kuu soo dhowaanaya, isagoo ka imanaya dhinaca bidix. Yaa leh waajibka mudnaan-siinta?'
 options:
   - id: a
     text:
       sv: 'Bilen i cirkulationen, eftersom du kommer från höger.'
+      en: 'The car on the roundabout, because you are coming from the right.'
+      ar: 'السيارة التي داخل الدوّار، لأنك قادم من اليمين.'
+      so: 'Gaariga wareegga ku jira, maxaa yeelay adigu waxaad ka imanaysaa dhinaca midig.'
     explanation:
       sv: 'Fel. Högerregeln gäller inte här. Den som kör in i en cirkulationsplats har väjningsplikt mot fordon som redan är i cirkulationen.'
+      en: 'Wrong. The right-hand rule does not apply here. Anyone who enters a roundabout has a duty to give way to vehicles that are already on the roundabout.'
+      ar: 'خطأ. قاعدة الأولوية لليمين لا تسري هنا. مَن يدخل إلى دوّار عليه واجب إفساح الطريق للمركبات الموجودة داخل الدوّار بالفعل.'
+      so: 'Khalad. Xeerka midigta halkan ma khuseeyo. Qofka wareeg gelaya wuxuu waajibka mudnaan-siinta u leeyahay gaadiidka horay wareegga ugu jira.'
   - id: b
     text:
       sv: 'Ingen av er, ni ska bara anpassa er efter varandra.'
+      en: 'Neither of you. You just have to adjust to each other.'
+      ar: 'لا أحد منكما، وكل ما عليكما هو أن يتكيّف كلٌّ منكما مع الآخر.'
+      so: 'Midkiinna midna ma laha; waa inaad is-waafajisaan oo keliya.'
     explanation:
       sv: 'Fel. Här gäller en tydlig regel: du som kör in har väjningsplikt mot varje fordon som befinner sig i cirkulationen.'
+      en: 'Wrong. A clear rule applies here: you, as the driver entering, have a duty to give way to every vehicle that is on the roundabout.'
+      ar: 'خطأ. هنا تسري قاعدة واضحة: عليك أنت، بصفتك الداخل إلى الدوّار، واجب إفساح الطريق لكل مركبة موجودة داخل الدوّار.'
+      so: 'Khalad. Halkan waxaa khuseeya xeer cad: adiga oo ah kan gelaya, waxaad waajibka mudnaan-siinta u leedahay gaari kasta oo wareegga ku jira.'
   - id: c
     correct: true
     text:
       sv: 'Du, eftersom du kör in i cirkulationsplatsen.'
+      en: 'You, because you are entering the roundabout.'
+      ar: 'أنت، لأنك تدخل إلى الدوّار.'
+      so: 'Adiga, maxaa yeelay adigu waxaad gelaysaa wareegga.'
     explanation:
       sv: 'Rätt. En förare som kör in i en cirkulationsplats har väjningsplikt mot varje fordon som befinner sig i cirkulationen.'
+      en: 'Correct. A driver who enters a roundabout has a duty to give way to every vehicle that is on the roundabout.'
+      ar: 'صحيح. السائق الذي يدخل إلى دوّار عليه واجب إفساح الطريق لكل مركبة موجودة داخل الدوّار.'
+      so: 'Sax. Darawalka wareeg gelaya wuxuu waajibka mudnaan-siinta u leeyahay gaari kasta oo wareegga ku jira.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -47,3 +68,57 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:10:43Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 22 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 22 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 22 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

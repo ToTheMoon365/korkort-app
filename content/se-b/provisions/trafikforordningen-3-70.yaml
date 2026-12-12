@@ -1,0 +1,20 @@
+kind: provision
+id: trafikforordningen-3-70
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 3 kap. 70 §
+wording: |-
+  Vid färd på väg med bil, traktor b, motorredskap klass I, tung terrängvagn, motorcykel eller moped klass I ska helljus användas, när förarens synfält med hänsyn till fordonets hastighet annars inte är tillräckligt för att fordonet ska kunna föras säkert.
+
+  Helljus får inte användas
+
+  1. på sträcka där vägen är tillfredsställande belyst,
+
+  2. på sådant avstånd från ett mötande fordon att dess förare kan bländas,
+
+  3. vid möte med ett spårbundet trafikmedel eller ett fartyg som förs längs vägen, om risk för bländning kan uppstå, eller
+
+  4. på ringa avstånd bakom ett annat fordon.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-11
