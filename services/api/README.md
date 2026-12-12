@@ -53,6 +53,26 @@ DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.
 
 The command creates the account when the address has none. The staff member then signs in with a code by email, as a tester does.
 
+## Error reports and official results
+
+The app sends these with the learner's session as a bearer token. Without a session the routes answer 401.
+
+| Route | Does |
+|---|---|
+| `POST /api/error-reports` with `{ "questionId", "contentVersion", "contentLanguage", "category", "comment" }` | Stores an error report as `new` (SWR-API-001, SWR-API-002). The category is one of `wrong-answer`, `explanation`, `translation`, `image` and `other`, and the comment is optional, up to 500 characters. |
+| `POST /api/official-results` with `{ "testDate", "licenceCategory", "attempt", "passed", "readiness" }` | Stores the result of an official theory test with the account (SWR-API-004). `readiness` is the readiness estimate on the test date in percent, or `null`. The date cannot be in the future. |
+
+An error report names the account only by its analytics ID, a random ID in `users.analytics_id` (PD-012). When an account is deleted, its reports lose the analytics ID and the comment, and the rest stays as part of the content's history (PD-015). A trigger in the migration empties the comment.
+
+The admin handles the reports:
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/error-reports` | Every report, the newest first, with its state, the time when it was resolved, and whether it has been open for more than 7 days (SWR-ADM-004, SWR-ADM-006) |
+| `POST /api/admin/error-reports/<id>/state` with `{ "state" }` | Sets the report to `accepted`, `rejected` or `fixed`, and stores the change with its time (SWR-ADM-005, SWR-API-002). A rejected or fixed report is resolved. |
+
+The categories are the proposal in the UX specification, which the PO confirms before the app's report screen (WP-024).
+
 ## Database
 
 `src/db/schema.ts` defines the tables. After a change to it, `pnpm --filter @kortklar/api db:generate` writes a new migration to `drizzle/`. A released migration never changes. The tests run every migration on a new database.

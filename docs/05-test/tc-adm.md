@@ -4,8 +4,8 @@ title: Test Cases - Admin (ADM)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
-date: 2026-12-10
+version: 1.3
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -131,3 +131,4 @@ status: approved
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: TC-ADM-006 verifies the open-source notices. |
 | 1.2 | 2026-12-10 | Change request for D-114: TC-ADM-007 ends a tester's access, and TC-ADM-008 checks the free access codes. |
+| 1.3 | 2026-12-12 | `tools/admin/admin.test.ts` runs the procedure of TC-ADM-001 with the admin scripts against the API on PGlite (WP-023). The system test against the production API follows (D-116). |
