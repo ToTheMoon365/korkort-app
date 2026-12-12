@@ -69,7 +69,7 @@ rationale: Arabic is written from right to left (D-007).
 
 ### SYS-056 Language switch per question
 
-The system shall let the learner switch the current question, its answer options and its explanation to another content language with one action, without losing the answer already given.
+The system shall let the learner switch the current question, its answer options and its explanation between the learner's primary language and the one secondary language that the learner has chosen, with one action, without losing the answer already given.
 
 ```req
 id: SYS-056
@@ -79,14 +79,14 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-017
-sources: D-007, OPP-02
+sources: D-007, OPP-02, D-117
 verification: test
 rationale: This is a key differentiator. The competitor switches the language of the whole material in its settings.
 ```
 
 ### SYS-057 Two languages side by side
 
-The system shall let the learner show the current question and its answer options in two content languages at the same time.
+The system shall let the learner show the current question and its answer options in the primary and the secondary language at the same time.
 
 ```req
 id: SYS-057
@@ -96,7 +96,7 @@ status: approved
 priority: should
 phase: launch
 parents: STK-017
-sources: OPP-02
+sources: OPP-02, D-117
 verification: test
 rationale: Learners who take the official test in Swedish can learn the Swedish terms next to their own language.
 ```

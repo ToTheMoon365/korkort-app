@@ -3,8 +3,8 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.11
-date: 2026-12-11
+version: 1.12
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
@@ -29,7 +29,7 @@ Each file holds the test cases of one subsystem and has its own change log.
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 8 |
 
-The 230 test cases verify all 374 software requirements and all 173 system requirements in force. TC-APP-104 verifies only deprecated requirements and is not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 231 test cases verify all 375 software requirements and all 173 system requirements in force. TC-APP-104 verifies only deprecated requirements and is not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -125,3 +125,4 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.9 | 2026-12-10 | The development build of the learner app also installs a preview of the car B content, which the licence check keeps out of production bundles too (WP-045). |
 | 1.10 | 2026-12-10 | 230 test cases with TC-APP-110, TC-API-055 to TC-API-058, TC-ADM-007, TC-ADM-008 and TC-WEB-008 for D-113 and D-114. |
 | 1.11 | 2026-12-11 | The road signs of the test package are in 3 road sign categories, and each has a meaning (WP-014). |
+| 1.12 | 2026-12-12 | 231 test cases with TC-APP-111 for the secondary language (D-117). |

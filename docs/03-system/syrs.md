@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.7
-date: 2026-12-10
+version: 1.8
+date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.4, D-001 to D-043, D-102 to D-104, D-107, ADR-004, ADR-007, ADR-009
@@ -115,3 +115,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.5 | 2026-12-08 | Change request for D-107: SYS-169 (open-source notices in the learner apps, the web pages and the admin) for STK-059. |
 | 1.6 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 (the size of the pilot's question bank) added, and SYS-168 (the pilot on iPhone) deprecated. The scope of the pilot says that it runs only on Android. |
 | 1.7 | 2026-12-10 | Change request for D-113 and D-114: SYS-171 to SYS-174 for STK-060 to STK-062, which add updates over the air and the access that the business owner gives and ends. |
+| 1.8 | 2026-12-12 | Change request for D-117: SYS-056 switches a question between the primary and the one secondary language that the learner chose, and SYS-057 shows those two languages at the same time. |
