@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0020
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: bus-leaving-a-stop
 text:
   sv: 'Du kör på en gata där den högsta tillåtna hastigheten är 50 km/tim. En buss vid en busshållplats framför dig ger tecken för att köra ut. Vad ska du göra?'
+  en: 'You are driving on a street where the speed limit is 50 km/h. A bus at a bus stop ahead of you signals to pull out. What should you do?'
+  ar: 'أنت تقود في شارع يبلغ فيه الحد الأقصى للسرعة المسموح بها 50 كم/ساعة. أمامك حافلة عند موقف حافلات، وهي تعطي إشارة للخروج. ماذا يجب أن تفعل؟'
+  so: 'Waxaad ku socotaa waddo magaalo oo xawaaraha ugu badan ee la oggol yahay uu yahay 50 km/saacaddii. Bas jooga boosteejo bas oo hortaada ah ayaa calaamad bixinaya inuu soo baxayo. Maxay tahay inaad samayso?'
 options:
   - id: a
     correct: true
     text:
       sv: 'Sakta ner och ge bussen möjlighet att lämna hållplatsen, och stanna om det behövs.'
+      en: 'Slow down and give the bus the opportunity to leave the stop, and stop if needed.'
+      ar: 'أن تُبطئ وتمنح الحافلة فرصة لمغادرة الموقف، وأن تتوقف إذا لزم الأمر.'
+      so: 'Xawaaraha yaree oo baska fursad u sii inuu ka baxo boosteejada, haddii loo baahdana joogso.'
     explanation:
       sv: 'Rätt. Där den högsta tillåtna hastigheten är 50 km/tim eller lägre ska du sakta ner och ge bussen möjlighet att lämna hållplatsen när bussföraren ger tecken för att starta. Om det behövs ska du stanna.'
+      en: 'Correct. Where the speed limit is 50 km/h or lower, you must slow down and give the bus the opportunity to leave the stop when the bus driver signals to move off. If needed, you must stop.'
+      ar: 'صحيح. حيث يكون الحد الأقصى للسرعة المسموح بها 50 كم/ساعة أو أقل، يجب أن تُبطئ وتمنح الحافلة فرصة لمغادرة الموقف عندما يعطي سائق الحافلة إشارة للانطلاق. وإذا لزم الأمر، يجب أن تتوقف.'
+      so: 'Sax. Meesha xawaaraha ugu badan ee la oggol yahay uu yahay 50 km/saacaddii ama ka hooseeyo, waa inaad xawaaraha yareyso oo baska fursad u siiso inuu ka baxo boosteejada marka darawalka baska uu calaamad bixiyo inuu dhaqaaqayo. Haddii loo baahdo, waa inaad joogsato.'
   - id: b
     text:
       sv: 'Fortsätta i samma fart, eftersom bussen ska väja för dig.'
+      en: 'Carry on at the same speed, because the bus must give way to you.'
+      ar: 'أن تواصل السير بالسرعة نفسها، لأن على الحافلة أن تُفسح لك الطريق.'
+      so: 'Ku sii soco isla xawaarahaagii, maxaa yeelay baska waa inuu mudnaanta ku siiyo.'
     explanation:
       sv: 'Fel. Där den högsta tillåtna hastigheten är 50 km/tim eller lägre ska du ge bussen möjlighet att lämna hållplatsen. Bussföraren ska ändå vara särskilt försiktig.'
+      en: 'Wrong. Where the speed limit is 50 km/h or lower, you must give the bus the opportunity to leave the stop. The bus driver must still be particularly careful.'
+      ar: 'خطأ. حيث يكون الحد الأقصى للسرعة المسموح بها 50 كم/ساعة أو أقل، يجب أن تمنح الحافلة فرصة لمغادرة الموقف. ومع ذلك، يجب على سائق الحافلة أن يكون حذرًا بشكل خاص.'
+      so: 'Khalad. Meesha xawaaraha ugu badan ee la oggol yahay uu yahay 50 km/saacaddii ama ka hooseeyo, waa inaad baska fursad u siiso inuu ka baxo boosteejada. Hase yeeshee, darawalka baska waa inuu si gaar ah u taxaddaro.'
   - id: c
     text:
       sv: 'Köra förbi bussen innan den hinner köra ut.'
+      en: 'Pass the bus before it has time to pull out.'
+      ar: 'أن تمرّ بجانب الحافلة قبل أن يتسنى لها الخروج.'
+      so: 'Ag mar baska ka hor intaanu waqti u helin inuu soo baxo.'
     explanation:
       sv: 'Fel. Du ska sakta ner och ge bussen möjlighet att köra ut, inte skynda förbi den.'
+      en: 'Wrong. You must slow down and give the bus the opportunity to pull out, not hurry past it.'
+      ar: 'خطأ. يجب أن تُبطئ وتمنح الحافلة فرصة للخروج، لا أن تُسرع لتمرّ بجانبها.'
+      so: 'Khalad. Waa inaad xawaaraha yareyso oo baska fursad u siiso inuu soo baxo, oo aadan ku degdegin inaad ag marto.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,39 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 45 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 45 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 45 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

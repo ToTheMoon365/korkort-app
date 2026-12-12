@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0002
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: showing-give-way
 text:
   sv: 'Du har väjningsplikt mot trafiken på vägen som du ska köra in på. Hur ska du visa att du tänker väja?'
+  en: 'You have a duty to give way to the traffic on the road that you are about to enter. How should you show that you intend to give way?'
+  ar: 'عليك واجب إفساح الطريق لحركة المرور على الطريق الذي ستدخل إليه. كيف يجب أن تُظهر أنك تنوي إفساح الطريق؟'
+  so: 'Waxaad waajibka mudnaan-siinta u leedahay taraafikada ku jirta waddada aad gelayso. Sidee ayay tahay inaad u muujiso inaad mudnaanta siin doonto?'
 options:
   - id: a
     correct: true
     text:
       sv: 'Genom att i god tid sänka hastigheten eller stanna.'
+      en: 'By reducing your speed or stopping in good time.'
+      ar: 'بخفض السرعة أو التوقف في وقت مبكر.'
+      so: 'Adigoo goor hore xawaaraha yareeya ama joogsada.'
     explanation:
       sv: 'Rätt. Den som har väjningsplikt ska tydligt visa sin avsikt att väja genom att i god tid sänka hastigheten eller stanna.'
+      en: 'Correct. Anyone who has a duty to give way must clearly show their intention to give way by reducing their speed or stopping in good time.'
+      ar: 'صحيح. يجب على مَن عليه واجب إفساح الطريق أن يُظهر بوضوح نيته في إفساح الطريق، وذلك بخفض السرعة أو التوقف في وقت مبكر.'
+      so: 'Sax. Qofka leh waajibka mudnaan-siinta waa inuu si cad u muujiyo ujeeddadiisa ah inuu mudnaanta siiyo, isagoo goor hore xawaaraha yareeya ama joogsada.'
   - id: b
     text:
       sv: 'Genom att blinka med helljuset mot de andra förarna.'
+      en: 'By flashing your main beam at the other drivers.'
+      ar: 'بالإيماض بالضوء العالي نحو السائقين الآخرين.'
+      so: 'Adigoo darawallada kale nalka fog u shidaya oo u damiya.'
     explanation:
       sv: 'Fel. Ljussignaler visar inte att du väjer. Du ska visa det genom att i god tid sänka hastigheten eller stanna.'
+      en: 'Wrong. Light signals do not show that you are giving way. You must show it by reducing your speed or stopping in good time.'
+      ar: 'خطأ. الإشارات بالأضواء لا تُظهر أنك تُفسح الطريق. يجب أن تُظهر ذلك بخفض السرعة أو التوقف في وقت مبكر.'
+      so: 'Khalad. Calaamadaha nalalka ahi ma muujiyaan inaad mudnaanta siinayso. Waa inaad taas ku muujiso adigoo goor hore xawaaraha yareeya ama joogsada.'
   - id: c
     text:
       sv: 'Genom att köra fram till mitten av korsningen och stanna där.'
+      en: 'By driving up to the middle of the junction and stopping there.'
+      ar: 'بالتقدم حتى منتصف التقاطع والتوقف هناك.'
+      so: 'Adigoo gaariga u wada ilaa bartamaha isgoyska, oo halkaas ku joogsada.'
     explanation:
       sv: 'Fel. Då står du i vägen för trafiken som du ska väja för. Du ska visa att du väjer redan innan, genom att i god tid sänka hastigheten eller stanna.'
+      en: 'Wrong. You would then be in the way of the traffic that you must give way to. You must show that you are giving way beforehand, by reducing your speed or stopping in good time.'
+      ar: 'خطأ. عندئذٍ تعترض سبيل حركة المرور التي يجب أن تُفسح لها الطريق. يجب أن تُظهر مسبقًا أنك تُفسح الطريق، بخفض السرعة أو التوقف في وقت مبكر.'
+      so: 'Khalad. Markaas waxaad hor istaagaysaa taraafikada ay tahay inaad mudnaanta siiso. Waa inaad intaas ka hor muujiso inaad mudnaanta siinayso, adigoo goor hore xawaaraha yareeya ama joogsada.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,39 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:04:44Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

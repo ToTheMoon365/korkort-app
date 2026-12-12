@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0012
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: lane-choice-at-low-speed-limits
 text:
   sv: 'Du kör på en väg med två körfält i din riktning, utmärkta med vägmarkering. Den högsta tillåtna hastigheten är 50 km/tim. Vilket körfält får du använda?'
+  en: 'You are driving on a road with two lanes in your direction, marked out by road markings. The speed limit is 50 km/h. Which lane are you allowed to use?'
+  ar: 'أنت تقود على طريق فيه مساران في اتجاهك، محدَّدان بعلامات أرضية. والحد الأقصى للسرعة المسموح بها هو 50 كم/ساعة. أي مسار يجوز لك أن تستخدمه؟'
+  so: 'Waxaad ku socotaa waddo leh laba haad oo jihadaada u socda, oo xarriiqda waddada lagu calaamadeeyay. Xawaaraha ugu badan ee la oggol yahay waa 50 km/saacaddii. Haadkee ayaa laguu oggol yahay inaad isticmaasho?'
 options:
   - id: a
     text:
       sv: 'Bara det högra körfältet, utom när du kör om.'
+      en: 'Only the right-hand lane, except when you are overtaking.'
+      ar: 'المسار الأيمن فقط، إلا عندما تتجاوز.'
+      so: 'Haadka midigta oo keliya, marka laga reebo ka dhaafidda.'
     explanation:
       sv: 'Fel. Huvudregeln är att köra i körfältet längst till höger. Men där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden.'
+      en: 'Wrong. The main rule is to drive in the lane furthest to the right. But where the speed limit is 70 km/h or lower and the carriageway has at least two lanes in the same direction, marked out by road markings, you may use the lane that is most suitable for your onward journey.'
+      ar: 'خطأ. القاعدة العامة هي القيادة في المسار الواقع في أقصى اليمين. لكن حيث يكون الحد الأقصى للسرعة المسموح بها 70 كم/ساعة أو أقل، ويضم نهر الطريق مسارين على الأقل في الاتجاه نفسه محدَّدَين بعلامات أرضية، يجوز لك أن تستخدم المسار الأنسب لمواصلة السير.'
+      so: 'Khalad. Xeerka guud waa inaad ku socoto haadka ugu fog dhinaca midig. Laakiin meesha xawaaraha ugu badan ee la oggol yahay uu yahay 70 km/saacaddii ama ka hooseeyo, oo jidka gaadiidka uu leeyahay ugu yaraan laba haad oo isku jiho ah oo xarriiqda waddada lagu calaamadeeyay, waxaa laguu oggol yahay inaad isticmaasho haadka ugu habboon, marka la eego halka aad u sii socoto.'
   - id: b
     correct: true
     text:
       sv: 'Det körfält som är lämpligast med hänsyn till den fortsatta färden.'
+      en: 'The lane that is most suitable for your onward journey.'
+      ar: 'المسار الأنسب مع مراعاة مواصلة السير.'
+      so: 'Haadka ugu habboon, marka la eego halka aad u sii socoto.'
     explanation:
       sv: 'Rätt. Där den högsta tillåtna hastigheten är 70 km/tim eller lägre och körbanan har minst två körfält i samma riktning, utmärkta med vägmarkering, får du använda det körfält som är lämpligast för den fortsatta färden.'
+      en: 'Correct. Where the speed limit is 70 km/h or lower and the carriageway has at least two lanes in the same direction, marked out by road markings, you may use the lane that is most suitable for your onward journey.'
+      ar: 'صحيح. حيث يكون الحد الأقصى للسرعة المسموح بها 70 كم/ساعة أو أقل، ويضم نهر الطريق مسارين على الأقل في الاتجاه نفسه محدَّدَين بعلامات أرضية، يجوز لك أن تستخدم المسار الأنسب لمواصلة السير.'
+      so: 'Sax. Meesha xawaaraha ugu badan ee la oggol yahay uu yahay 70 km/saacaddii ama ka hooseeyo, oo jidka gaadiidka uu leeyahay ugu yaraan laba haad oo isku jiho ah oo xarriiqda waddada lagu calaamadeeyay, waxaa laguu oggol yahay inaad isticmaasho haadka ugu habboon, marka la eego halka aad u sii socoto.'
   - id: c
     text:
       sv: 'Bara det vänstra körfältet, eftersom det högra är till för långsamma fordon.'
+      en: 'Only the left-hand lane, because the right-hand lane is for slow vehicles.'
+      ar: 'المسار الأيسر فقط، لأن المسار الأيمن مخصص للمركبات البطيئة.'
+      so: 'Haadka bidixda oo keliya, maxaa yeelay haadka midigta waxaa loogu talagalay gaadiidka tartiibta u socda.'
     explanation:
       sv: 'Fel. Det högra körfältet är inte reserverat för långsamma fordon. På den här vägen får du använda det körfält som är lämpligast för den fortsatta färden.'
+      en: 'Wrong. The right-hand lane is not reserved for slow vehicles. On this road, you may use the lane that is most suitable for your onward journey.'
+      ar: 'خطأ. المسار الأيمن ليس مقصورًا على المركبات البطيئة. على هذا الطريق يجوز لك أن تستخدم المسار الأنسب لمواصلة السير.'
+      so: 'Khalad. Haadka midigta looma qoondayn gaadiidka tartiibta u socda. Waddadan, waxaa laguu oggol yahay inaad isticmaasho haadka ugu habboon, marka la eego halka aad u sii socoto.'
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -38,3 +59,39 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z

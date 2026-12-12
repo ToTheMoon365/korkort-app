@@ -2,28 +2,49 @@ kind: question
 id: se-b-q-0015
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: overtaking-on-the-right
 text:
   sv: 'Bilen framför dig ska svänga vänster och har tydligt förberett svängen. På vilken sida ska du köra om den?'
+  en: 'The car in front of you is going to turn left and has clearly prepared for the turn. On which side should you overtake it?'
+  ar: 'السيارة التي أمامك ستنعطف يسارًا، وقد استعدّت للانعطاف بوضوح. من أي جانب يجب أن تتجاوزها؟'
+  so: 'Gaariga kaa horreeya wuxuu bidix u leexanayaa, wuxuuna si cad isugu diyaariyay leexashada. Dhinacee ayay tahay inaad kaga dhaafto?'
 options:
   - id: a
     text:
       sv: 'Till vänster, som vid all omkörning.'
+      en: 'On the left, as with all overtaking.'
+      ar: 'من اليسار، كما هو الحال في كل تجاوز.'
+      so: 'Dhinaca bidix, sida ka dhaafid kasta.'
     explanation:
       sv: 'Fel. Huvudregeln är omkörning till vänster, men när föraren framför svänger till vänster eller tydligt förbereder det ska omkörningen ske till höger.'
+      en: 'Wrong. The main rule is overtaking on the left, but when the driver in front is turning left or is clearly preparing to do so, overtaking must take place on the right.'
+      ar: 'خطأ. القاعدة العامة هي التجاوز من اليسار، ولكن عندما ينعطف السائق الذي أمامك يسارًا أو يستعد لذلك بوضوح، يجب أن يتم التجاوز من اليمين.'
+      so: 'Khalad. Xeerka guud waa ka dhaafid dhinaca bidix ah, laakiin marka darawalka kaa horreeya uu bidix u leexanayo ama uu si cad isugu diyaarinayo, ka dhaafiddu waa inay ka dhacdo dhinaca midig.'
   - id: b
     correct: true
     text:
       sv: 'Till höger.'
+      en: 'On the right.'
+      ar: 'من اليمين.'
+      so: 'Dhinaca midig.'
     explanation:
       sv: 'Rätt. Omkörning ska ske till höger när föraren av fordonet framför svänger till vänster eller tydligt förbereder en sådan sväng.'
+      en: 'Correct. Overtaking must take place on the right when the driver of the vehicle in front is turning left or is clearly preparing to make such a turn.'
+      ar: 'صحيح. يجب أن يتم التجاوز من اليمين عندما ينعطف سائق المركبة التي أمامك يسارًا أو يستعد بوضوح لمثل هذا الانعطاف.'
+      so: 'Sax. Ka dhaafiddu waa inay ka dhacdo dhinaca midig marka darawalka gaariga kaa horreeya uu bidix u leexanayo ama uu si cad isugu diyaarinayo leexasho noocaas ah.'
   - id: c
     text:
       sv: 'Du får inte köra om ett fordon som ska svänga.'
+      en: 'You must not overtake a vehicle that is going to turn.'
+      ar: 'لا يجوز لك أن تتجاوز مركبة ستنعطف.'
+      so: 'Laguuma oggola inaad ka dhaafto gaari leexan doona.'
     explanation:
       sv: 'Fel. Du får köra om, men till höger och bara om det kan ske utan fara.'
+      en: 'Wrong. You may overtake, but on the right and only if it can be done without danger.'
+      ar: 'خطأ. يجوز لك التجاوز، ولكن من اليمين، وفقط إذا أمكن أن يتم ذلك دون خطر.'
+      so: "Khalad. Waa laguu oggol yahay inaad ka dhaafto, laakiin dhinaca midig, oo keliya haddii ay ka dhaafiddu khatar la'aan ku dhici karto."
 sources:
   - name: Trafikförordningen
     number: 1998:1276
@@ -47,3 +68,57 @@ verifications:
     result: passed
     verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
     at: 2026-12-10T19:09:11Z
+  - version: 1
+    language: en
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 31 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: en
+    against: Trafikförordningen (1998:1276) 3 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:29:55Z
+  - version: 1
+    language: ar
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 31 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: ar
+    against: Trafikförordningen (1998:1276) 3 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:32:37Z
+  - version: 1
+    language: so
+    against: original
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 31 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
+  - version: 1
+    language: so
+    against: Trafikförordningen (1998:1276) 3 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: translation-checker, model: claude-opus-5-5 }
+    at: 2026-12-11T18:34:37Z
