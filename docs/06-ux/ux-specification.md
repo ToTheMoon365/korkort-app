@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.2
+version: 0.3
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -419,7 +419,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** let a learner report a suspected error in a question. The PO fixes the content, and the reports improve its quality.
 - **Reached from:** every question screen and every explanation.
 - **Shows:** one category from a fixed list, and a comment of up to 500 characters, which is optional.
-- **Proposal:** these categories, which the PO confirms (section 15):
+- **Categories** (D-118):
   - the right answer is wrong;
   - the explanation is wrong or unclear;
   - the translation is wrong;
@@ -660,7 +660,6 @@ Practical notes:
 | Decision | Options | Needed before |
 |---|---|---|
 | Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
-| The categories of error reports | The proposal in S20, or another list | WP-024 (#85) |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
 | The brand | Whether the designer also makes a logo and a visual identity for the working name Kortklar (D-001) | The visual design |
 
@@ -670,3 +669,4 @@ Practical notes:
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft for the PO's review (WP-046). |
 | 0.2 | 2026-12-12 | D-117: the learner chooses a primary language and at most one secondary language, and a question switches between the two (SWR-APP-062, SWR-APP-145). |
+| 0.3 | 2026-12-12 | D-118: the PO chose the five proposed categories of error reports (S20). |

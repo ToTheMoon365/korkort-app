@@ -163,5 +163,35 @@
     "correctSign": "Rätt märke",
     "done": "Klart! Du hade {{correct}} av {{total}} rätt.",
     "again": "Öva igen"
+  },
+  "report": {
+    "open": "Rapportera fel",
+    "title": "Rapportera ett fel",
+    "intro": "Vad är fel i frågan?",
+    "wrong-answer": "Rätt svar är fel",
+    "explanation": "Förklaringen är fel eller oklar",
+    "translation": "Översättningen är fel",
+    "image": "Bilden är fel eller oklar",
+    "other": "Något annat",
+    "comment": "Kommentar (valfri)",
+    "characters": "{{used}} av {{max}} tecken",
+    "send": "Skicka",
+    "sent": "Tack! Rapporten skickas när appen är ansluten.",
+    "missing": "Frågan finns inte."
+  },
+  "resultReport": {
+    "open": "Rapportera provresultat",
+    "title": "Rapportera ditt provresultat",
+    "intro": "Berätta hur det gick på kunskapsprovet hos Trafikverket.",
+    "date": "Datum för provet (ÅÅÅÅ-MM-DD)",
+    "invalidDate": "Skriv ett datum som 2027-03-31, idag eller tidigare.",
+    "category": "Behörighet: {{category}}",
+    "attempt": "Försök nummer {{number}}",
+    "attemptDown": "Minska försöksnumret",
+    "attemptUp": "Öka försöksnumret",
+    "result": "Resultat",
+    "passed": "Godkänd",
+    "failed": "Underkänd",
+    "sent": "Tack! Resultatet skickas när appen är ansluten."
   }
 }

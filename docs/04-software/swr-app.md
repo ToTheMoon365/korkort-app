@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.19
+version: 1.20
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -884,7 +884,7 @@ The app shall let the learner report a suspected error from every question scree
 id: SWR-APP-053
 title: Error report from a question
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-048
@@ -2472,3 +2472,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.17 | 2026-12-12 | WP-037 adds saved questions: a toggle on the question and with its explanation, and a practice session of only the saved questions. SWR-APP-006 and SWR-APP-007 are implemented. Their system test case TC-APP-005 follows with the nightly emulator job (D-111, WP-038). |
 | 1.18 | 2026-12-12 | Change request for D-117: SWR-APP-145 lets the learner choose one secondary language or none. SWR-APP-062 switches a question between the interface language and the secondary language, only when one is chosen, and SWR-APP-063 shows the secondary language below the interface language. |
 | 1.19 | 2026-12-12 | WP-032 adds the secondary language and the switch on a question. SWR-APP-145 is verified, because TC-APP-111 passes, and SWR-APP-062 is implemented. Its system test case TC-APP-047 follows with the nightly emulator job (D-111, WP-038). |
+| 1.20 | 2026-12-12 | WP-024 adds the error report from a question and the report of an official result, which wait on the device in an outbox. SWR-APP-053 is implemented. SWR-APP-054 and SWR-APP-056 stay approved until the sync of WP-026 sends the outbox. The system test cases TC-APP-041 and TC-APP-043 follow with WP-038. |

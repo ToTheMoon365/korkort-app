@@ -108,6 +108,20 @@ const steps: readonly string[] = [
     PRIMARY KEY (package, question_id)
   ) STRICT;
   `,
+  // 4: the reports that wait on the device until the API has them: error
+  // reports and official results (WP-024).
+  `
+  CREATE TABLE outbox (
+    id TEXT NOT NULL PRIMARY KEY,
+    kind TEXT NOT NULL,
+    report TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    state TEXT NOT NULL DEFAULT 'waiting',
+    settled_at INTEGER
+  ) STRICT;
+
+  CREATE INDEX outbox_waiting ON outbox (created_at) WHERE state = 'waiting';
+  `,
 ];
 
 /** The schema version that this code expects. */

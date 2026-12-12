@@ -7,12 +7,7 @@
     "id": "test",
     "country": "SE",
     "licenceCategory": "B",
-    "contentLanguages": [
-      "sv",
-      "en",
-      "ar",
-      "so"
-    ],
+    "contentLanguages": ["sv", "en", "ar", "so"],
     "testAreas": [
       {
         "id": "area-1",
@@ -76,10 +71,7 @@
       "scored": 10,
       "passMark": 8,
       "timeLimitMinutes": 10,
-      "extendedTimeLimitsMinutes": [
-        15,
-        18
-      ],
+      "extendedTimeLimitsMinutes": [15, 18],
       "questionsPerTestArea": {
         "area-1": 4,
         "area-2": 4,

@@ -1,0 +1,112 @@
+// The reports that wait on the device until the API has them (SWR-APP-054).
+import { describe, expect, it } from 'vitest';
+
+import {
+  migrate,
+  queueReport,
+  sendWaitingReports,
+  waitingReports,
+  type Delivery,
+  type WaitingReport,
+} from '../src/index.ts';
+
+import { memoryDatabase } from './sqlite.ts';
+
+function newStore() {
+  const db = memoryDatabase();
+  migrate(db);
+  return db;
+}
+
+const start = Date.UTC(2026, 11, 12, 9);
+const random = new Uint8Array(10).fill(7);
+
+const errorReport = {
+  kind: 'error-report',
+  report: {
+    questionId: 'se-b-q-0007',
+    contentVersion: 2,
+    contentLanguage: 'so',
+    category: 'translation',
+    comment: 'The Somali stem says left.',
+  },
+} as const;
+
+const officialResult = {
+  kind: 'official-result',
+  report: {
+    testDate: '2026-12-11',
+    licenceCategory: 'B',
+    attempt: 1,
+    passed: false,
+    readiness: 72,
+  },
+} as const;
+
+describe('the outbox', () => {
+  it('keeps the reports on the device, oldest first, with what they report', () => {
+    const db = newStore();
+    const first = queueReport(db, errorReport, { now: start, random });
+    const second = queueReport(db, officialResult, { now: start + 1000, random });
+
+    expect(waitingReports(db)).toEqual([first, second]);
+    expect(first).toMatchObject({
+      kind: 'error-report',
+      report: errorReport.report,
+      createdAt: start,
+    });
+  });
+
+  it('sends the waiting reports in order and keeps none that the API took or refused', async () => {
+    const db = newStore();
+    queueReport(db, errorReport, { now: start, random });
+    queueReport(
+      db,
+      { ...errorReport, report: { ...errorReport.report, comment: '' } },
+      {
+        now: start + 1000,
+        random,
+      },
+    );
+    queueReport(db, officialResult, { now: start + 2000, random });
+    const outcomes: Delivery[] = ['sent', 'refused', 'sent'];
+    const delivered: WaitingReport[] = [];
+
+    const sent = await sendWaitingReports(
+      db,
+      (report) => {
+        delivered.push(report);
+        return Promise.resolve(outcomes[delivered.length - 1] ?? 'retry');
+      },
+      () => start + 5000,
+    );
+
+    expect(sent).toBe(2);
+    expect(delivered.map((report) => report.kind)).toEqual([
+      'error-report',
+      'error-report',
+      'official-result',
+    ]);
+    expect(waitingReports(db)).toEqual([]);
+  });
+
+  it('stops at a report that the API cannot take now, and keeps it and the rest for the next sync', async () => {
+    const db = newStore();
+    const first = queueReport(db, errorReport, { now: start, random });
+    const second = queueReport(db, officialResult, { now: start + 1000, random });
+    let calls = 0;
+
+    const sent = await sendWaitingReports(
+      db,
+      () => {
+        calls += 1;
+        return Promise.resolve('retry');
+      },
+      () => start + 5000,
+    );
+
+    expect(sent).toBe(0);
+    expect(calls).toBe(1);
+    expect(waitingReports(db)).toEqual([first, second]);
+  });
+});

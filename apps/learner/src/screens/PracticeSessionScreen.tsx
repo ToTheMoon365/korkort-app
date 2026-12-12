@@ -22,6 +22,7 @@ import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { SaveToggle } from '../practice/SaveToggle';
+import { ReportButton } from '../report/ReportButton';
 import { scopeFromParams, type PracticeScope } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -137,7 +138,10 @@ function Session({ packageId, provisions, scope }: SessionProps) {
         )}
       </ScrollView>
       <View style={styles.actions}>
-        <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
+        <View style={styles.tools}>
+          <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
+          <ReportButton question={question} language={shown.language} />
+        </View>
         {answer === undefined ? (
           <Button
             label={t('practice.answer')}
@@ -200,6 +204,11 @@ const styles = StyleSheet.create({
     gap: spacing.l,
     paddingTop: spacing.m,
     paddingBottom: spacing.l,
+  },
+  tools: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.s,
   },
   actions: {
     paddingVertical: spacing.m,
