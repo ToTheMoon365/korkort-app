@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.18
+version: 1.19
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1037,7 +1037,7 @@ When the learner has chosen a secondary language, the app shall let the learner 
 id: SWR-APP-062
 title: Language switch per question
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-056
@@ -1071,7 +1071,7 @@ The app shall let the learner choose in the settings one secondary content langu
 id: SWR-APP-145
 title: Secondary language
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-056
@@ -2471,3 +2471,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.16 | 2026-12-12 | WP-014 adds the road sign library and the two kinds of road sign practice. SWR-APP-043 to SWR-APP-046 are implemented. Their system test cases TC-APP-034 and TC-APP-035 follow with the nightly emulator job (D-111, WP-038). |
 | 1.17 | 2026-12-12 | WP-037 adds saved questions: a toggle on the question and with its explanation, and a practice session of only the saved questions. SWR-APP-006 and SWR-APP-007 are implemented. Their system test case TC-APP-005 follows with the nightly emulator job (D-111, WP-038). |
 | 1.18 | 2026-12-12 | Change request for D-117: SWR-APP-145 lets the learner choose one secondary language or none. SWR-APP-062 switches a question between the interface language and the secondary language, only when one is chosen, and SWR-APP-063 shows the secondary language below the interface language. |
+| 1.19 | 2026-12-12 | WP-032 adds the secondary language and the switch on a question. SWR-APP-145 is verified, because TC-APP-111 passes, and SWR-APP-062 is implemented. Its system test case TC-APP-047 follows with the nightly emulator job (D-111, WP-038). |

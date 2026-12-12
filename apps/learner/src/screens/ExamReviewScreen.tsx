@@ -15,9 +15,9 @@ import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { Screen } from '../design/Screen';
 import { colours, spacing } from '../design/tokens';
-import { useLanguage } from '../i18n/LanguageProvider';
 import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
+import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { useStore } from '../store/StoreProvider';
 
 /** Every question of a submitted exam with the learner's stored answer, if any. */
@@ -43,13 +43,13 @@ function reviewOf(db: Database, examId: string | string[] | undefined) {
  */
 export function ExamReviewScreen() {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const db = useStore();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [review] = useState(() => reviewOf(db, id));
   const [index, setIndex] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
+  const shown = useQuestionLanguage(review?.items[index]?.question);
 
   if (review === undefined) {
     return (
@@ -76,13 +76,14 @@ export function ExamReviewScreen() {
         <AppText variant="muted" testID="question-number">
           {t('exam.questionOf', { number: index + 1, total: items.length })}
         </AppText>
+        <QuestionLanguageSwitch question={shown} />
         {question === undefined ? (
           <AppText>{t('exam.missing')}</AppText>
         ) : (
           <>
             <QuestionCard
               question={question}
-              language={language}
+              language={shown.language}
               selected={undefined}
               answered={item?.answer?.answer}
               revealed
@@ -97,7 +98,7 @@ export function ExamReviewScreen() {
             <Feedback
               question={question}
               answer={item?.answer}
-              language={language}
+              language={shown.language}
               provisions={provisions}
               onOpenProvision={(provisionId) => {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
