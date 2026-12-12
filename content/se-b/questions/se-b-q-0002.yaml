@@ -2,7 +2,7 @@ kind: question
 id: se-b-q-0002
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: showing-give-way
 text:

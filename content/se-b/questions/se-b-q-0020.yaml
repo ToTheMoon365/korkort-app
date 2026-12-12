@@ -2,7 +2,7 @@ kind: question
 id: se-b-q-0020
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: bus-leaving-a-stop
 text:

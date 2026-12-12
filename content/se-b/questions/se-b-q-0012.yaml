@@ -2,7 +2,7 @@ kind: question
 id: se-b-q-0012
 package: se-b
 version: 1
-state: draft
+state: verified
 testArea: traffic-rules
 knowledgePoint: lane-choice-at-low-speed-limits
 text:
