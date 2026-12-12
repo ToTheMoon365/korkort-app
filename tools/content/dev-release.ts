@@ -8,12 +8,15 @@
 // has, so a changed item needs a new version number (SWR-CMS-033). The
 // preview shows the drafts as they are, so they need no new version number.
 // Each file is written only when its content changed, with the next number,
-// so that a device that holds the older one installs the new one. It exits
-// with 1 when the test package or the car B folder has problems.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// so that a device that holds the older one installs the new one. Next to
+// each release, it writes the SVG text of the release's images (ADR-011)
+// when that changed. It exits with 1 when the test package or the car B
+// folder has problems.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { formatProblem } from '@kortklar/content-schema';
+import { testPackageFolder } from '@kortklar/test-package';
 
 import {
   developmentReleaseFile,
@@ -21,25 +24,34 @@ import {
   readDevelopmentRelease,
   type NextDevelopmentRelease,
 } from './development.ts';
-import { nextPreviewRelease, previewReleaseFile } from './preview.ts';
+import { bundledImages, imagesFileOf, imagesFileText } from './images.ts';
+import { nextPreviewRelease, previewPackageFolder, previewReleaseFile } from './preview.ts';
 
 const builtAt = new Date().toISOString();
-const builds: { name: string; source: string; file: string; next: NextDevelopmentRelease }[] = [
+const builds: {
+  name: string;
+  source: string;
+  folder: string;
+  file: string;
+  next: NextDevelopmentRelease;
+}[] = [
   {
     name: 'the test package',
     source: 'the test package',
+    folder: testPackageFolder,
     file: developmentReleaseFile,
     next: nextDevelopmentRelease({ previous: readDevelopmentRelease(), builtAt }),
   },
   {
     name: 'the preview of content/se-b',
     source: 'content/se-b',
+    folder: previewPackageFolder,
     file: previewReleaseFile,
     next: nextPreviewRelease({ previous: readDevelopmentRelease(previewReleaseFile), builtAt }),
   },
 ];
 
-for (const { name, source, file, next } of builds) {
+for (const { name, source, folder, file, next } of builds) {
   const { release } = next;
   const shown = path.relative(process.cwd(), file);
   if (release === undefined) {
@@ -56,4 +68,32 @@ for (const { name, source, file, next } of builds) {
         'Nothing was written.',
     );
   }
+  if (release !== undefined) writeImages(name, release, folder, file);
+}
+
+/** Writes the images of a release next to it, when they changed (ADR-011). */
+function writeImages(
+  name: string,
+  release: NonNullable<NextDevelopmentRelease['release']>,
+  folder: string,
+  releaseFile: string,
+): void {
+  const { images, problems } = bundledImages(release, folder);
+  if (problems.length > 0) {
+    console.error(`The images of ${name} have ${String(problems.length)} problem(s):`);
+    for (const problem of problems) console.error(`- ${problem}`);
+    process.exitCode = 1;
+    return;
+  }
+  const file = imagesFileOf(releaseFile);
+  const text = imagesFileText(images);
+  const shown = path.relative(process.cwd(), file);
+  if (existsSync(file) && readFileSync(file, 'utf8') === text) {
+    console.log(`${shown} holds the images of ${name}. Nothing was written.`);
+    return;
+  }
+  writeFileSync(file, text);
+  console.log(
+    `Wrote the ${String(Object.keys(images.images).length)} images of ${name} to ${shown}.`,
+  );
 }
