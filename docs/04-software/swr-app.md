@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.20
+version: 1.21
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1090,7 +1090,7 @@ The app shall offer a read-aloud control on the question screen and with the exp
 id: SWR-APP-064
 title: Read-aloud control
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-059
@@ -1107,7 +1107,7 @@ The app shall read Swedish, English and Arabic content with a device voice for t
 id: SWR-APP-065
 title: Device voices
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-059
@@ -1141,7 +1141,7 @@ The app shall let the learner set the read-aloud speed in steps of 0.25 from 0.7
 id: SWR-APP-067
 title: Read-aloud speed
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-060
@@ -2473,3 +2473,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.18 | 2026-12-12 | Change request for D-117: SWR-APP-145 lets the learner choose one secondary language or none. SWR-APP-062 switches a question between the interface language and the secondary language, only when one is chosen, and SWR-APP-063 shows the secondary language below the interface language. |
 | 1.19 | 2026-12-12 | WP-032 adds the secondary language and the switch on a question. SWR-APP-145 is verified, because TC-APP-111 passes, and SWR-APP-062 is implemented. Its system test case TC-APP-047 follows with the nightly emulator job (D-111, WP-038). |
 | 1.20 | 2026-12-12 | WP-024 adds the error report from a question and the report of an official result, which wait on the device in an outbox. SWR-APP-053 is implemented. SWR-APP-054 and SWR-APP-056 stay approved until the sync of WP-026 sends the outbox. The system test cases TC-APP-041 and TC-APP-043 follow with WP-038. |
+| 1.21 | 2026-12-12 | WP-032 adds read-aloud with the device's voices and the choice of speed. SWR-APP-064, SWR-APP-065 and SWR-APP-067 are implemented. Their system test cases TC-APP-049 and TC-APP-050 follow with WP-038, and TC-APP-050 also needs the Somali audio (SWR-APP-066) |

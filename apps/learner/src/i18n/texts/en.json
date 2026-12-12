@@ -18,6 +18,12 @@
     "secondaryLanguage": "Second language",
     "secondaryLanguageHint": "You can switch a question to this language with one tap. With None, the questions show only in your language.",
     "noSecondaryLanguage": "None",
+    "readAloudSpeed": "Read-aloud speed",
+    "readAloudSpeedHint": "Applies to all reading aloud in the app.",
+    "speed075": "0.75×",
+    "speed100": "1×",
+    "speed125": "1.25×",
+    "speed150": "1.5×",
     "package": "Package",
     "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
     "about": "About the app",
@@ -193,5 +199,11 @@
     "passed": "Passed",
     "failed": "Failed",
     "sent": "Thank you! The result is sent when the app is online."
+  },
+  "readAloud": {
+    "read": "Read aloud",
+    "stop": "Stop reading",
+    "noVoice": "The phone has no voice for {{language}}. Add one under text-to-speech in the phone's settings.",
+    "somaliLater": "Read-aloud in Somali comes in a later version of the app."
   }
 }

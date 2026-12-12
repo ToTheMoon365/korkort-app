@@ -18,6 +18,12 @@
     "secondaryLanguage": "Luqadda labaad",
     "secondaryLanguageHint": "Waxaad su’aal u beddeli kartaa luqaddan hal taabasho. Haddii aad doorato Midna, su’aaluhu waxay ku muuqanayaan luqaddaada oo keliya.",
     "noSecondaryLanguage": "Midna",
+    "readAloudSpeed": "Xawaaraha akhrinta",
+    "readAloudSpeedHint": "Waxay khusaysaa dhammaan akhrinta abka.",
+    "speed075": "0.75×",
+    "speed100": "1×",
+    "speed125": "1.25×",
+    "speed150": "1.5×",
     "package": "Xirmada",
     "packageHint": "Dooro xirmada uu abku isticmaalo. Doorashadan waxay ku jirtaa nooca horumarinta oo keliya.",
     "about": "Ku saabsan abka",
@@ -193,5 +199,11 @@
     "passed": "Gudbay",
     "failed": "Ku dhacay",
     "sent": "Mahadsanid! Natiijada waxaa la diri doonaa marka abku ku xiran yahay."
+  },
+  "readAloud": {
+    "read": "Kor u akhri",
+    "stop": "Jooji akhrinta",
+    "noVoice": "Taleefanku ma laha cod loogu talagalay {{language}}. Ku dar mid qaybta qoraal-ilaa-cod ee dejinta taleefanka.",
+    "somaliLater": "Akhrinta af-Soomaaliga waxay ku iman doontaa nooc dambe oo abka ah."
   }
 }

@@ -19,6 +19,8 @@ import { useExamSession } from '../exam/useExamSession';
 import { QuestionCard } from '../practice/QuestionCard';
 import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { ReportButton } from '../report/ReportButton';
+import { ReadAloudButton } from '../readAloud/ReadAloudButton';
+import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
 
 /**
@@ -151,6 +153,10 @@ function Session({ initial }: { initial: StoredExam }) {
                   }}
                 />
                 <ReportButton question={question} language={shown.language} />
+                <ReadAloudButton
+                  key={`${question.id}-${shown.language}`}
+                  {...readAloudTexts(question, shown.language)}
+                />
               </>
             )}
           </ScrollView>
