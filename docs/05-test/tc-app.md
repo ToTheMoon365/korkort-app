@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.18
+version: 1.19
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -629,7 +629,7 @@ id: TC-APP-111
 title: Secondary language
 verifies: SWR-APP-145, SWR-APP-062
 level: integration
-status: approved
+status: passed
 ```
 
 ## 9. Read-aloud
@@ -1409,3 +1409,4 @@ status: approved
 | 1.16 | 2026-12-12 | `apps/learner/src/screens/signs.test.tsx` runs the procedures of TC-APP-034 and TC-APP-035 through the app's router and local store with the test package (WP-014). The system tests on the emulator follow (WP-038). |
 | 1.17 | 2026-12-12 | `apps/learner/src/screens/saved.test.tsx` runs the procedure of TC-APP-005 through the app's router and local store with the test package (WP-037). The system test on the emulator follows (WP-038). |
 | 1.18 | 2026-12-12 | Change request for D-117: TC-APP-111 checks the choice of one secondary language, and TC-APP-047 and TC-APP-048 use the secondary language. |
+| 1.19 | 2026-12-12 | TC-APP-111 passed: `apps/learner/src/screens/secondary.test.tsx` chooses no secondary language, then English and Arabic, through the router, and checks the switch on a question (WP-032). The same file runs the procedure of TC-APP-047; the system test on the emulator follows (WP-038). |
