@@ -13,6 +13,7 @@ export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } fro
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
 export type { Catalogue } from './catalogue.ts';
 export {
+  coachCostTotal,
   conversationRetentionDays,
   deleteOldConversations,
   deleteOldQuestionCounts,

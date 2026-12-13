@@ -14,7 +14,9 @@ import {
   textDelta,
   textStart,
 } from '@kortklar/coach/testing';
-import { describe, expect, it } from 'vitest';
+import { coachCostTotal, type CoachCostView, type Email } from '@kortklar/api';
+import { adminRequest, staffSignedIn, testApi } from '@kortklar/api/testing';
+import { describe, expect, it, vi } from 'vitest';
 
 import { runEvaluation, type CostTotal, type EvaluationOptions } from './runner.ts';
 import type { AdversarialSet, EvaluationItem, EvaluationSet } from './sets.ts';
@@ -300,5 +302,49 @@ describe('the cost of a run (SWR-AI-013)', () => {
     expect(requests).toHaveLength(2);
     expect(run.cost).toBeCloseTo(2 * answerCost, 10);
     expect(totals.get(month)).toBeCloseTo(1.001, 10);
+  });
+});
+
+describe('the cost of a run in the API’s database (SWR-AI-013)', () => {
+  it('TC-AI-011 adds the cost of a run with recorded answers to the month’s total that the admin shows', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: at });
+    const api = await testApi();
+    try {
+      const owner = await staffSignedIn(api, 'owner@example.org');
+      const limits = await adminRequest(api, owner, 'POST', '/coach/limits', { monthlyCap: 1 });
+      expect(limits.status).toBe(200);
+      const sent: Email[] = [];
+      const costs = coachCostTotal({
+        db: api.db,
+        mailer: {
+          send(email) {
+            sent.push(email);
+            return Promise.resolve();
+          },
+        },
+        log: () => undefined,
+        ownerEmail: 'owner@example.org',
+      });
+      // Earlier in the month, the learners' questions cost 79.8 cents of the 1-dollar cap.
+      await costs.addCost(month, 0.798);
+      const { model } = replay(recorded(swedish, { cites: 3 }), recorded(swedish, { cites: 3 }));
+
+      const run = await runEvaluation(
+        evaluationSet([onTopic('first'), onTopic('second')]),
+        options(model, { costs, monthlyCap: 1 }),
+      );
+
+      expect(run.cost).toBeCloseTo(2 * answerCost, 10);
+      const view = (await (
+        await adminRequest(api, owner, 'GET', '/coach')
+      ).json()) as CoachCostView;
+      expect(view.month).toBe(month);
+      expect(view.cost).toBeCloseTo(0.798 + 2 * answerCost, 10);
+      // The run took the month past 80% of the cap, so the business owner got the one warning.
+      expect(sent.map((email) => email.to)).toEqual(['owner@example.org']);
+    } finally {
+      vi.useRealTimers();
+      await api.close();
+    }
   });
 });
