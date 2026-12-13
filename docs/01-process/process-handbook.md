@@ -3,7 +3,7 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.12
+version: 0.13
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -202,6 +202,7 @@ Refs: SWR-APP-012, WP-012
 - The description follows `.github/pull_request_template.md`, including requirement IDs and demo steps.
 - The description names the issue of the work, so that every change on `main` traces to a card on the board: `Closes #n` when the merge finishes the work package, or `Part of #n` when more pull requests follow. Work that has no issue gets one first.
 - CI must pass before merge.
+- While the PO is at the computer, only one pull request is open at a time. The next one opens after the PO has merged the last, so that open pull requests never conflict on change logs, migrations or shared files (D-122).
 - The PO approves a pull request by merging it (D-101). Pull requests are opened from the PO's GitHub account, and GitHub does not let an author approve their own pull request. Branch protection therefore requires the passing CI check but no review approval. Claude never merges.
 
 ### Releases
@@ -315,3 +316,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.10 | 2026-12-11 | Section 7: the Definition of Done includes the update of the data inventory (WP-017). |
 | 0.11 | 2026-12-11 | WP-013: section 9 lists the check of the app's open-source notices, and section 12 says how to write them after a dependency changes. |
 | 0.12 | 2026-12-13 | WP-010: section 12 extends `pnpm check:licences` to the production dependencies of the API, which ship in its container. |
+| 0.13 | 2026-12-13 | Section 8: only one pull request is open at a time while the PO is at the computer (D-122). |
