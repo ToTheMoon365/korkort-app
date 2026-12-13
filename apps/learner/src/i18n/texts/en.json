@@ -13,6 +13,18 @@
     "none": "Your account has no access to the practice right now.",
     "otherAccount": "The study on this device belongs to another account. Sign out in the settings and sign in with that account."
   },
+  "purchase": {
+    "title": "Access and purchase",
+    "until": "You have access to {{package}} up to and including {{date}}.",
+    "none": "You have no access to {{package}} right now.",
+    "signIn": "Sign in to see your access and to buy.",
+    "testMode": "During the pilot, the purchase is a test. No money is charged.",
+    "buy": "Buy access",
+    "opened": "The purchase opened in the browser. When you have paid and come back here, the app gets your access.",
+    "closed": "Purchases are not open yet.",
+    "signedOut": "Your sign-in has expired. Sign in again to buy.",
+    "offline": "The server could not be reached. Check the connection and try again."
+  },
   "common": {
     "back": "Back"
   },

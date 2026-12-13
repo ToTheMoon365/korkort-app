@@ -13,6 +13,18 @@
     "none": "Ditt konto har ingen åtkomst till övningarna just nu.",
     "otherAccount": "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna och logga in med det kontot."
   },
+  "purchase": {
+    "title": "Åtkomst och köp",
+    "until": "Du har tillgång till {{package}} till och med {{date}}.",
+    "none": "Du har ingen tillgång till {{package}} just nu.",
+    "signIn": "Logga in för att se din tillgång och köpa.",
+    "testMode": "Under piloten är köpet ett test. Inga pengar dras.",
+    "buy": "Köp tillgång",
+    "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit hämtar appen din tillgång.",
+    "closed": "Köp är inte öppet ännu.",
+    "signedOut": "Din inloggning har gått ut. Logga in igen för att köpa.",
+    "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen."
+  },
   "common": {
     "back": "Tillbaka"
   },

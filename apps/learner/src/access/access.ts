@@ -55,6 +55,18 @@ export function accessTo(facts: AccessFacts): Access {
   return holdsOn(facts.entitlements, facts.packageId, facts.today) ? 'granted' : 'none';
 }
 
+/** The last day of the account's access to the package, or undefined without an entitlement to it. */
+export function lastDayOf(
+  entitlements: readonly DeviceEntitlement[],
+  packageId: string,
+): string | undefined {
+  return entitlements
+    .filter((entitlement) => entitlement.package === packageId)
+    .map((entitlement) => entitlement.endsOn)
+    .sort()
+    .at(-1);
+}
+
 /** Whether the learner may study the package's questions, exams and road signs. */
 export function mayStudy(access: Access): boolean {
   return access === 'open' || access === 'granted';
