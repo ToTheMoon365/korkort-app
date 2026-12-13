@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -328,7 +328,7 @@ status: approved
 
 ### TC-API-026 One entitlement model
 
-Inspect the entitlement table and its source values. Expected: every entitlement has an account, a package, a start, an end and one of the six sources.
+Inspect the entitlement table and its source values. Expected: every entitlement has an account, a package, a start, an end and one of the seven sources in SWR-API-041.
 
 ```test
 id: TC-API-026
@@ -747,3 +747,4 @@ status: approved
 | 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |
 | 1.5 | 2026-12-13 | `services/api/test/logs.test.ts` runs TC-API-048 for sign-in codes, session tokens and coach texts (WP-020). The test case stays approved until identity numbers (EP-015) and payment data (WP-028) join it. |
 | 1.6 | 2026-12-13 | TC-API-011 passed: `services/api/test/accounts.test.ts` moves an account with 3 device sessions and 500 answers on the API on PGlite (WP-027). The same file runs the API's part of TC-APP-068: the code to the new address, a wrong code, the right code and the notice to the old address. |
+| 1.7 | 2026-12-13 | Change request: TC-API-026 expects one of the seven sources in SWR-API-041. D-114 added the free access code as the seventh source, but the test case still said six. |
