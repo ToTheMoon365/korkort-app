@@ -274,5 +274,32 @@
   "sync": {
     "accessEnded": "Din åtkomst till {{package}} har upphört.",
     "ok": "OK"
+  },
+  "survey": {
+    "title": "En kort enkät",
+    "intro": "Dina svar hjälper oss att göra appen bättre. Du kan lämna frågor tomma.",
+    "ratingHint": "1 är sämst och 5 är bäst.",
+    "rating": "{{value}} av 5",
+    "characters": "{{used}} av {{max}} tecken",
+    "send": "Skicka svaren",
+    "dismiss": "Hoppa över enkäten",
+    "thanks": "Tack för dina svar! De skickas när appen är ansluten.",
+    "close": "Stäng"
+  },
+  "breakReason": {
+    "title": "Välkommen tillbaka!",
+    "question": "Du har inte använt appen på två veckor eller mer. Varför tog du ett uppehåll?",
+    "hint": "Välj ett eller flera svar.",
+    "passed-the-test": "Jag har klarat provet",
+    "took-a-break": "Jag tog en paus",
+    "did-not-help": "Appen hjälpte mig inte",
+    "other-app-or-book": "Jag använder en annan app eller bok",
+    "something-else": "Något annat",
+    "text": "Berätta gärna mer (valfritt)",
+    "characters": "{{used}} av {{max}} tecken",
+    "send": "Skicka",
+    "skip": "Hoppa över",
+    "thanks": "Tack för ditt svar! Det skickas när appen är ansluten.",
+    "close": "Stäng"
   }
 }

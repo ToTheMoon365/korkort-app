@@ -142,6 +142,27 @@ const steps: readonly string[] = [
     ends_on TEXT NOT NULL
   ) STRICT;
   `,
+  // 6: the surveys that the syncs gave and what became of each, and when the
+  // app was last in use, for the question after a break (WP-035). A report
+  // leaves the outbox once the API took or refused it, so the reports that
+  // earlier versions kept after sending them go.
+  `
+  DELETE FROM outbox WHERE state <> 'waiting';
+
+  CREATE TABLE surveys (
+    id TEXT NOT NULL PRIMARY KEY,
+    ends_on TEXT NOT NULL,
+    questions TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'waiting'
+      CHECK (state IN ('waiting', 'shown', 'answered', 'dismissed')),
+    received_at INTEGER NOT NULL
+  ) STRICT;
+
+  CREATE TABLE app_use (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    last_used_at INTEGER NOT NULL
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   migrate,
   queueReport,
+  schemaVersion,
   sendWaitingReports,
   waitingReports,
   type Delivery,
@@ -72,14 +73,10 @@ describe('the outbox', () => {
     const outcomes: Delivery[] = ['sent', 'refused', 'sent'];
     const delivered: WaitingReport[] = [];
 
-    const sent = await sendWaitingReports(
-      db,
-      (report) => {
-        delivered.push(report);
-        return Promise.resolve(outcomes[delivered.length - 1] ?? 'retry');
-      },
-      () => start + 5000,
-    );
+    const sent = await sendWaitingReports(db, (report) => {
+      delivered.push(report);
+      return Promise.resolve(outcomes[delivered.length - 1] ?? 'retry');
+    });
 
     expect(sent).toBe(2);
     expect(delivered.map((report) => report.kind)).toEqual([
@@ -88,6 +85,7 @@ describe('the outbox', () => {
       'official-result',
     ]);
     expect(waitingReports(db)).toEqual([]);
+    expect(db.getAllSync('SELECT id FROM outbox', [])).toEqual([]);
   });
 
   it('stops at a report that the API cannot take now, and keeps it and the rest for the next sync', async () => {
@@ -96,17 +94,34 @@ describe('the outbox', () => {
     const second = queueReport(db, officialResult, { now: start + 1000, random });
     let calls = 0;
 
-    const sent = await sendWaitingReports(
-      db,
-      () => {
-        calls += 1;
-        return Promise.resolve('retry');
-      },
-      () => start + 5000,
-    );
+    const sent = await sendWaitingReports(db, () => {
+      calls += 1;
+      return Promise.resolve('retry');
+    });
 
     expect(sent).toBe(0);
     expect(calls).toBe(1);
     expect(waitingReports(db)).toEqual([first, second]);
+  });
+
+  it('removes on the upgrade to version 6 the reports that earlier versions kept after sending them', () => {
+    const db = newStore();
+    const waiting = queueReport(db, errorReport, { now: start, random });
+    queueReport(db, officialResult, { now: start + 1000, random });
+    // Takes the store back to version 5, where a sent report stayed with its state.
+    db.runSync("UPDATE outbox SET state = 'sent', settled_at = ? WHERE kind = 'official-result'", [
+      start + 2000,
+    ]);
+    db.execSync(`
+      DROP TABLE app_use;
+      DROP TABLE surveys;
+      PRAGMA user_version = 5;
+    `);
+
+    migrate(db);
+
+    expect(schemaVersion).toBe(6);
+    expect(waitingReports(db)).toEqual([waiting]);
+    expect(db.getAllSync('SELECT id FROM outbox', [])).toEqual([{ id: waiting.id }]);
   });
 });

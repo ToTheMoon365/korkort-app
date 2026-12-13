@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.29
+version: 1.30
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2051,7 +2051,7 @@ When the sync response contains a survey for the learner, the app shall show the
 id: SWR-APP-120
 title: In-app survey
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
@@ -2068,7 +2068,7 @@ When the learner opens the app after 14 days or more without use, the app shall 
 id: SWR-APP-121
 title: Reason after a break
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-121
@@ -2482,3 +2482,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.27 | 2026-12-13 | WP-034 adds the app's own measures. The app starts an app session when it starts and when it comes back to the foreground after 30 minutes or more in the background, reports the errors that reach React Native's global handler and, in a release build, the promise rejections that nothing handles, and removes email addresses, sign-in codes, tokens and quoted text from the reports. The reports wait in the outbox until the next sync. SWR-APP-131, SWR-APP-132 and SWR-APP-133 are verified, because TC-APP-100 passes. A crash in native code that never reaches JavaScript is not reported, because the pilot has no native crash reporter (ADR-003). |
 | 1.28 | 2026-12-13 | WP-011 lets the learner study a package only with access to it. Practice, the exam simulation and the road signs open only when an entitlement from the last sync holds today and the signed-in account owns the store on the device. Otherwise the app says why and offers the sign-in. A build without the API's address stays open until the pilot's server runs (D-116). SWR-APP-100 is verified, because TC-APP-077 passes. SWR-APP-001 is implemented until its system test case TC-APP-001 runs on an emulator (WP-038). |
 | 1.29 | 2026-12-13 | WP-036: the app takes the API's address only with https, and a development build also with http for an API in the local network (SWR-APP-139). SWR-APP-139 is implemented. TC-APP-105 runs its http part automatically, and its review of the release build's configuration follows with the pilot's build (WP-012). |
+| 1.30 | 2026-12-13 | WP-035: the app shows a survey that a sync brought once, at the next start, and the learner answers it or dismisses it (SWR-APP-120). When the learner opens the app after 14 days or more without use, it asks for the reason, with the five reasons of S23 in the UX specification and a free text, and the learner may skip the question (SWR-APP-121). It asks only while an account is signed in whose study the store holds, because only then can a reply reach the API, and at most one of the two questions shows at a start. The replies wait on the device until the next sync sends them. SWR-APP-120 and SWR-APP-121 are implemented. |
