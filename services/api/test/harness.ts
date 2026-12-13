@@ -12,11 +12,15 @@ import {
   createApp,
   createAuth,
   schema,
+  type Catalogue,
   type CoachOptions,
   type Email,
   type Logger,
   type Mailer,
+  type PaymentOptions,
 } from '../src/index.ts';
+
+export { fakeMollie, type FakeMollie } from './fake-mollie.ts';
 
 export type TestApi = Awaited<ReturnType<typeof testApi>>;
 
@@ -28,11 +32,18 @@ export const testAppUrl = 'https://kortklar.example/app';
 /**
  * A test API on a new database. `undeliverable` lists addresses to which the
  * email service refuses to send, as it does when an address does not exist.
- * The coach is off unless `coach` is given, and the API logs to `log`, or
- * by default to the console.
+ * The coach and the payments are off unless `coach` and `payments` are
+ * given, the API sells the packages of `catalogue`, by default the pilot's,
+ * and it logs to `log`, or by default to the console.
  */
 export async function testApi(
-  options: { undeliverable?: readonly string[]; coach?: CoachOptions; log?: Logger } = {},
+  options: {
+    undeliverable?: readonly string[];
+    coach?: CoachOptions;
+    payments?: PaymentOptions;
+    catalogue?: Catalogue;
+    log?: Logger;
+  } = {},
 ) {
   const client = new PGlite();
   const db = drizzle({ client, schema });
@@ -60,6 +71,8 @@ export async function testApi(
     mailer,
     appUrl: testAppUrl,
     coach: options.coach,
+    payments: options.payments,
+    ...(options.catalogue === undefined ? {} : { catalogue: options.catalogue }),
     ...(options.log === undefined ? {} : { log: options.log }),
   });
   return { db, auth, app, mailbox, close: () => client.close() };
@@ -159,4 +172,23 @@ export function adminRequest(
     headers,
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+}
+
+/**
+ * The manifest part of an answer of the update server (SWR-API-099): its
+ * text and its expo-signature header, or null for an answer without one.
+ */
+export async function manifestIn(
+  response: Response,
+): Promise<{ manifest: string; signature: string } | null> {
+  const boundary = /boundary=([^;]+)/.exec(response.headers.get('content-type') ?? '')?.[1];
+  if (boundary === undefined) return null;
+  const body = await response.text();
+  for (const part of body.split(`--${boundary}`)) {
+    const [head, ...rest] = part.replace(/^\r\n/, '').split('\r\n\r\n');
+    if (head?.includes('name="manifest"') !== true) continue;
+    const signature = /^expo-signature: (.*)$/m.exec(head)?.[1]?.trim() ?? '';
+    return { manifest: rest.join('\r\n\r\n').replace(/\r\n$/, ''), signature };
+  }
+  return null;
 }

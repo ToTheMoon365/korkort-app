@@ -197,6 +197,54 @@ describe('exam format', () => {
   });
 });
 
+describe('the check of the exam format against the authority (SWR-CMS-007)', () => {
+  // The test package's made-up record is dated 2026-12-01.
+  const prepare = (folder: string, archive: string, builtAt: string) =>
+    prepareRelease({ packageFolder: folder, archiveFolder: archive, builtAt, seed: 1 });
+  const messages = (prepared: PreparedRelease) => prepared.problems.map(formatProblem);
+
+  it('TC-CMS-006 needs a check made since the previous release, and not after the build, for every change of the format', () => {
+    const folder = packageCopy();
+    const archive = temporaryFolder();
+    const first = built(prepare(folder, archive, firstBuild));
+    // The record stays in the content folder, so the release format stays the same.
+    expect(first.package).not.toHaveProperty('examFormatCheck');
+    writeRelease(first, folder, archive);
+
+    // A release that keeps the format needs no new check.
+    expect(prepare(folder, archive, secondBuild).problems).toEqual([]);
+
+    edit(folder, 'package.yaml', /^ {2}timeLimitMinutes: 10$/m, '  timeLimitMinutes: 12');
+    expect(messages(prepare(folder, archive, secondBuild))).toEqual([
+      'test: examFormatCheck: is dated 2026-12-01, before release 1 was built on 2026-12-10, so it does not cover the change of the exam format since release 1 (SWR-CMS-007)',
+    ]);
+    edit(folder, 'package.yaml', 'checkedOn: 2026-12-01', 'checkedOn: 2026-12-18');
+    expect(messages(prepare(folder, archive, secondBuild))).toEqual([
+      'test: examFormatCheck: is dated 2026-12-18, after the build on 2026-12-17 (SWR-CMS-007)',
+    ]);
+    edit(folder, 'package.yaml', 'checkedOn: 2026-12-18', 'checkedOn: 2026-12-16');
+    const second = built(prepare(folder, archive, secondBuild));
+    expect(second.package.examFormat.timeLimitMinutes).toBe(12);
+  });
+
+  it('needs a record with the first release of a package, with a date and https sources', () => {
+    const without = packageCopy();
+    edit(without, 'package.yaml', /^examFormatCheck:\n(?: .*\n)+/m, '');
+    expect(messages(prepare(without, temporaryFolder(), firstBuild))).toEqual([
+      "test: examFormatCheck: is missing, but the first release of the package needs the record of the check against the authority's current format (SWR-CMS-007)",
+    ]);
+
+    const invalid = packageCopy();
+    edit(invalid, 'package.yaml', 'checkedOn: 2026-12-01', 'checkedOn: 1 December');
+    edit(invalid, 'package.yaml', 'https://example.com/', 'http://example.com/');
+    expect(readPackageFolder(invalid).problems.map(formatProblem)).toEqual([
+      'test: examFormatCheck.checkedOn: must be a date such as 2026-12-13 (SWR-CMS-036)',
+      'test: examFormatCheck.sources[0]: must be the https address of the source (SWR-CMS-036)',
+      'the package folder has no package.yaml with a valid package definition (SWR-CMS-036)',
+    ]);
+  });
+});
+
 describe('releases and the archive', () => {
   it('TC-CMS-018 releases only approved item versions, publishes them from their first release, and keeps every version in the archive', () => {
     const folder = packageCopy();

@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.6
-date: 2026-12-11
+version: 1.7
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -112,7 +112,7 @@ The car B package for Sweden shall define the exam format as 70 questions, of wh
 id: SWR-CMS-006
 title: Car B exam format
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-013
@@ -129,7 +129,7 @@ A content release that changes an exam format shall be approved only together wi
 id: SWR-CMS-007
 title: Format checked against the authority
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-013, SYS-113
@@ -146,7 +146,7 @@ The exam format of the car B package shall list the extended time limits of 75 a
 id: SWR-CMS-008
 title: Extended time limits for car B
 type: constraint
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-018
@@ -917,3 +917,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.4 | 2026-12-10 | WP-014: SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 add the road sign category and meaning that the road sign library needs (SWR-APP-043). SWR-CMS-013 adds the road sign meaning to the texts that need every content language, and returns to approved until TC-CMS-008 passes again. Approved by the PO's merge. |
 | 1.5 | 2026-12-10 | Change request for D-109: SWR-CMS-052 sets the size of the car B release that the pilot starts with. |
 | 1.6 | 2026-12-11 | SWR-CMS-013, SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 are verified: WP-014 adds the sign category and meaning to the road sign, the road sign categories to the package and the release check of the categories, and TC-CMS-008 and TC-CMS-028 pass. |
+| 1.7 | 2026-12-13 | SWR-CMS-006, SWR-CMS-007 and SWR-CMS-008 are verified, because TC-CMS-006 passed. The content build now requires the record of the check of the exam format against the authority's pages with the first release of a package and with every release that changes the format. The record stays in the package folder, so the release format stays the same. |

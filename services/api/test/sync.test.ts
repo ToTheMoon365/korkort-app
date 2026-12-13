@@ -181,6 +181,7 @@ describe('entitlements in every sync (SWR-API-007)', () => {
       userId: account.id,
       package: 'se-am',
       source: 'invitation',
+      startsAt: new Date(now.getTime() - 30 * day),
       endsOn: '2027-02-09',
       createdAt: new Date(now.getTime() - 30 * day),
     });

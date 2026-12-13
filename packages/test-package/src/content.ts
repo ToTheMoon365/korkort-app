@@ -112,6 +112,11 @@ function definition(): Input<'package'> {
       extendedTimeLimitsMinutes: [15, 18],
       questionsPerTestArea: Object.fromEntries(areas.map(({ id }) => [id, 4])),
     },
+    // A made-up record, as for the provisions: the test format follows no authority.
+    examFormatCheck: {
+      checkedOn: '2026-12-01',
+      sources: ['https://example.com/test-exam-format'],
+    },
   };
 }
 

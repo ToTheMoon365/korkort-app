@@ -58,6 +58,7 @@ export async function claimInvitations(db: Database, userId: string, now: Date):
         package: pilotPackage,
         source: 'invitation' as const,
         invitationId: invitation.id,
+        startsAt: now,
         endsOn: invitation.accessEndsOn,
         createdAt: now,
       })),
