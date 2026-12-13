@@ -4,7 +4,7 @@ title: Test Cases - AI Services (AI)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -149,7 +149,7 @@ id: TC-AI-011
 title: Evaluation costs counted
 verifies: SWR-AI-013
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-AI-012 Cap warning
@@ -235,3 +235,4 @@ status: passed
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-11 | TC-AI-014 passed. Vitest tests in `tools/eval` that carry its ID run the automatic checks on prepared answers, and send four items with recorded answers through the evaluation runner and the gateway core (WP-016). |
 | 1.2 | 2026-12-13 | TC-AI-001 to TC-AI-006, TC-AI-008, TC-AI-009, TC-AI-010, TC-AI-012, TC-AI-016 and TC-AI-017 passed. The core's tests in `packages/coach/test` run with recorded answers, and `services/api/test/coach.test.ts` sets the limits through the admin routes, asks through the coach route on PGlite and runs the retention job (WP-020). The cap of TC-AI-010 is set in US dollars before VAT: 78 cents is SEK 10 with VAT at SEK 10.30 a dollar. |
+| 1.3 | 2026-12-13 | TC-AI-011 passed: `tools/eval/runner.test.ts` runs the evaluation runner with recorded answers against the month's total in the API's database on PGlite, and the admin shows the month's cost with the run's cost added. |

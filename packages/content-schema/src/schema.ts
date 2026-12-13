@@ -193,6 +193,22 @@ const examFormatSchema = z.strictObject({
   questionsPerTestArea: z.record(slug, count.min(0)),
 });
 
+/**
+ * The record of a check of the exam format against the authority's current
+ * format (SWR-CMS-007). The content build asks for one with the first release
+ * of a package and with every release that changes its format. It stays in
+ * the content folder and never goes into a release, so the release format
+ * stays the same.
+ */
+const examFormatCheckSchema = z.strictObject({
+  /** The day of the check, for example 2026-12-13. */
+  checkedOn: z.iso.date({ error: 'must be a date such as 2026-12-13' }),
+  /** The authority's pages that the format was compared with. */
+  sources: z
+    .array(z.url({ protocol: /^https$/, error: 'must be the https address of the source' }))
+    .min(1, { error: 'needs at least one source' }),
+});
+
 /** A package as SWR-CMS-036 defines it. */
 export const packageSchema = z.strictObject({
   kind: z.literal('package'),
@@ -218,6 +234,7 @@ export const packageSchema = z.strictObject({
    */
   roadSignCategories: z.array(z.strictObject({ id: slug, name: localizedTextSchema })).default([]),
   examFormat: examFormatSchema,
+  examFormatCheck: examFormatCheckSchema.optional(),
 });
 
 // Content files.

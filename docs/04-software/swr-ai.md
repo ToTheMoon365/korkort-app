@@ -4,7 +4,7 @@ title: Software Requirements - AI Services (AI)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -232,7 +232,7 @@ The evaluation runner shall add the cost of each run to the month's AI cost tota
 id: SWR-AI-013
 title: Evaluation costs counted
 type: functional
-status: implemented
+status: verified
 priority: must
 phase: pilot
 parents: SYS-038
@@ -468,3 +468,4 @@ rationale: AI processing stays in the EU/EEA (SYS-138, ADR-005).
 | 1.1 | 2026-12-07 | Added SWR-AI-022 to SWR-AI-026 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-11 | WP-016 adds the evaluation runner in `tools/eval`. SWR-AI-018 is verified, because TC-AI-014 passes. SWR-AI-013 is implemented: the runner adds the cost of every model call to the month's total through the gateway's store. TC-AI-011 runs when the API keeps that total in its database. |
 | 1.3 | 2026-12-13 | WP-020 serves the coach from the API with the core of WP-015. SWR-AI-001 to SWR-AI-006, SWR-AI-008 to SWR-AI-012, SWR-AI-014 and SWR-AI-022 to SWR-AI-024 are verified, because their test cases pass. SWR-AI-025 is implemented until TC-API-048 also covers identity numbers and payment data. SWR-AI-026 is implemented: the Bedrock adapter calls the EU profile from eu-west-3, and TC-API-042 inspects the configuration before go-live. |
+| 1.4 | 2026-12-13 | SWR-AI-013 is verified, because TC-AI-011 passes: the API's `coachCostTotal` gives the evaluation runner the month's total in its database, with the same cap and warning as the learners' questions. |
