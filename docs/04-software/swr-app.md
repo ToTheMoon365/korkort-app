@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.23
-date: 2026-12-12
+version: 1.24
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -2235,7 +2235,7 @@ The app shall report the start of every app session to the API with the pseudony
 id: SWR-APP-131
 title: App session events
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-132, SYS-118
@@ -2251,7 +2251,7 @@ The app shall send a report of every crash and unhandled error to the API with t
 id: SWR-APP-132
 title: Crash reports
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-132
@@ -2268,7 +2268,7 @@ The app's crash and error reports shall contain no email address, sign-in code, 
 id: SWR-APP-133
 title: No personal data in crash reports
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-153
@@ -2476,3 +2476,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.21 | 2026-12-12 | WP-032 adds read-aloud with the device's voices and the choice of speed. SWR-APP-064, SWR-APP-065 and SWR-APP-067 are implemented. Their system test cases TC-APP-049 and TC-APP-050 follow with WP-038, and TC-APP-050 also needs the Somali audio (SWR-APP-066) |
 | 1.22 | 2026-12-12 | WP-011 adds the sign-in with an email code, and keeps the session in expo-secure-store. SWR-APP-081 and SWR-APP-084 are implemented. TC-APP-063 needs the pilot's server, and TC-APP-065 a review of a device backup |
 | 1.23 | 2026-12-13 | WP-026 starts the sync in the app: after sign-in and at start, which restores a new device, 2 seconds after a change, every 25 seconds in the foreground and at once on return to it. SWR-APP-078 and SWR-APP-113 are verified, because TC-APP-060 and TC-APP-085 pass. SWR-APP-085, SWR-APP-086, SWR-APP-087, SWR-APP-127, SWR-APP-130 and SWR-APP-144 are implemented until their system test cases run on emulators (WP-038) and against the pilot's server (TC-ADM-007). |
+| 1.24 | 2026-12-13 | WP-034 adds the app's own measures. The app starts an app session when it starts and when it comes back to the foreground after 30 minutes or more in the background, reports the errors that reach React Native's global handler and, in a release build, the promise rejections that nothing handles, and removes email addresses, sign-in codes, tokens and quoted text from the reports. The reports wait in the outbox until the next sync. SWR-APP-131, SWR-APP-132 and SWR-APP-133 are verified, because TC-APP-100 passes. A crash in native code that never reaches JavaScript is not reported, because the pilot has no native crash reporter (ADR-003). |

@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.8
-date: 2026-12-12
+version: 1.9
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1363,7 +1363,7 @@ The API shall store crash reports and compute each week the share of app session
 id: SWR-API-075
 title: Crash-free sessions
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-132
@@ -1770,3 +1770,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.6 | 2026-12-12 | WP-025 adds the sync. SWR-API-064, SWR-API-068 and SWR-API-007 are verified, because TC-API-035, TC-API-037, TC-API-006 and TC-API-058 pass. SWR-API-006, SWR-API-065, SWR-API-066 and SWR-API-067 are implemented until the app's sync (TC-APP-060, TC-APP-066, TC-APP-067) and the deployed API (TC-API-036) test them |
 | 1.7 | 2026-12-13 | WP-020 adds the coach route and the API's log, which holds counts, costs and error codes as JSON lines. SWR-API-091 is implemented: `services/api/test/logs.test.ts` finds no sign-in code, session token or coach text in the log. TC-API-048 passes when the test also covers identity numbers (EP-015) and payment data (WP-028). |
 | 1.8 | 2026-12-13 | SWR-API-006 is verified, because TC-APP-060 passes with the app's sync (WP-026). |
+| 1.9 | 2026-12-13 | WP-034 adds the routes of the app sessions and the crash reports, the weekly crash-free share for the admin and the job that deletes crash reports after 90 days. SWR-API-075 is verified, because TC-APP-100 passes. |
