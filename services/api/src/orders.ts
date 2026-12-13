@@ -39,6 +39,8 @@ export interface PaymentOptions {
   webhookUrl: string;
   /** The web checkout's result page, to which Mollie sends the buyer back with ?order=<id> (SWR-WEB-006). */
   resultUrl: string;
+  /** The web checkout's first page (W01), which the app opens with a checkout token (SWR-APP-099). */
+  checkoutUrl: string;
 }
 
 function hashOf(token: string): string {
@@ -60,6 +62,19 @@ async function createCheckoutToken(
     .insert(checkoutTokens)
     .values({ tokenHash: hashOf(token), userId, createdAt: now, expiresAt });
   return { token, expiresAt: expiresAt.toISOString() };
+}
+
+/**
+ * The address at which the app opens the web checkout: its first page, with
+ * the token in the fragment, as #token=<token>. A browser never sends the
+ * fragment to a server, so the token reaches no server log and no Referer
+ * header. The checkout reads it in the browser and sends it with the order
+ * (D-126).
+ */
+function checkoutAddress(checkoutUrl: string, token: string): string {
+  const address = new URL(checkoutUrl);
+  address.hash = new URLSearchParams({ token }).toString();
+  return address.href;
 }
 
 /** The account of a checkout token that still holds. */
@@ -290,11 +305,15 @@ export function orderRoutes({ db, auth, catalogue, payments, log }: OrderOptions
     });
   });
 
-  // A checkout token for the signed-in account, with which the app opens the web checkout (SWR-APP-099).
+  // A checkout token for the signed-in account, with the address at which the app opens the
+  // web checkout (SWR-APP-099). While payments are off, there is nothing to buy, and the app
+  // says so.
   routes.post('/checkout-tokens', async (c) => {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });
     if (session === null) return c.json({ error: 'Sign in first.' }, 401);
-    return c.json(await createCheckoutToken(db, session.user.id, new Date()), 201);
+    if (payments === undefined) return c.json({ error: 'Payments are off.' }, 503);
+    const { token, expiresAt } = await createCheckoutToken(db, session.user.id, new Date());
+    return c.json({ token, expiresAt, url: checkoutAddress(payments.checkoutUrl, token) }, 201);
   });
 
   // The web checkout creates an order with a checkout token, and sends the buyer to Mollie (SWR-WEB-002).

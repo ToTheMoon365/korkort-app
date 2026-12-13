@@ -46,6 +46,7 @@ beforeEach(async () => {
       provider: mollie({ apiKey: stand.apiKey, fetch: stand.fetch }),
       webhookUrl: `${apiUrl}/api/payments/webhook`,
       resultUrl: 'https://kortklar.example/kop/resultat',
+      checkoutUrl: 'https://kortklar.example/kop',
     },
   });
   await addStaff(api.db, 'owner@example.org', now);
