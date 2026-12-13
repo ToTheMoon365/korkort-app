@@ -1,5 +1,6 @@
 // The API's admin functions, as the business owner's scripts call them
-// (ADR-001). Every call sends the session of a staff account (SYS-149).
+// (ADR-001). Every call sends the session of a staff account (SYS-149), which
+// a code from the staff member's authenticator app confirms (SWR-API-088).
 import type {
   CoachCostView,
   CrashFreeWeek,
@@ -30,6 +31,17 @@ function explanationIn(data: unknown): string | undefined {
   return undefined;
 }
 
+/** Whether the API asks for a code from the authenticator app (SWR-API-088). */
+function asksForCode(status: number, data: unknown): boolean {
+  return (
+    status === 403 &&
+    typeof data === 'object' &&
+    data !== null &&
+    'twoFactor' in data &&
+    data.twoFactor === 'required'
+  );
+}
+
 export interface InvitationResult {
   sent: InvitationView[];
   failed: { email: string; error: string }[];
@@ -41,15 +53,20 @@ export interface AdminClientOptions {
   /** The session token of the staff account. */
   token?: string;
   fetch?: Fetch;
+  /**
+   * Asks for the code from the staff member's authenticator app, when the
+   * confirmation of the session has expired (SWR-API-088, ADR-012).
+   */
+  askCode?: () => Promise<string>;
 }
 
-export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientOptions) {
-  async function call<T>(
-    method: 'GET' | 'POST',
-    route: string,
-    body?: object,
-    accepted: readonly number[] = [200],
-  ): Promise<T> {
+interface Answer {
+  status: number;
+  data: unknown;
+}
+
+export function adminClient({ apiUrl, token, fetch: send = fetch, askCode }: AdminClientOptions) {
+  async function request(method: 'GET' | 'POST', route: string, body?: object): Promise<Answer> {
     const headers: Record<string, string> = { 'content-type': 'application/json' };
     if (token !== undefined) headers.authorization = `Bearer ${token}`;
     const response = await send(new URL(route, apiUrl).toString(), {
@@ -57,14 +74,36 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
       headers,
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
-    const data: unknown = await response.json().catch(() => null);
-    if (!accepted.includes(response.status)) {
-      throw new AdminError(
-        explanationIn(data) ?? `The API answered with status ${String(response.status)}.`,
-        response.status,
-      );
+    return { status: response.status, data: await response.json().catch(() => null) };
+  }
+
+  function refusal({ status, data }: Answer): AdminError {
+    return new AdminError(
+      explanationIn(data) ?? `The API answered with status ${String(status)}.`,
+      status,
+    );
+  }
+
+  /** Confirms the session with a code from the authenticator app (SWR-API-088). */
+  async function confirmTwoFactor(code: string): Promise<void> {
+    const answer = await request('POST', '/api/admin/two-factor', { code: code.trim() });
+    if (answer.status !== 200) throw refusal(answer);
+  }
+
+  async function call<T>(
+    method: 'GET' | 'POST',
+    route: string,
+    body?: object,
+    accepted: readonly number[] = [200],
+  ): Promise<T> {
+    let answer = await request(method, route, body);
+    if (askCode !== undefined && asksForCode(answer.status, answer.data)) {
+      // The confirmation has expired: one code from the app, then the same call again.
+      await confirmTwoFactor(await askCode());
+      answer = await request(method, route, body);
     }
-    return data as T;
+    if (!accepted.includes(answer.status)) throw refusal(answer);
+    return answer.data as T;
   }
 
   return {
@@ -81,6 +120,7 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
       );
       return session;
     },
+    confirmTwoFactor,
     /** Invites the addresses and sends the invitations (SWR-ADM-007). */
     invite(emails: readonly string[], accessEndsOn: string): Promise<InvitationResult> {
       // 502 means that the email service refused every address.

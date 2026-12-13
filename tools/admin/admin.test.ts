@@ -3,8 +3,17 @@ import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { addStaff, schema } from '@kortklar/api';
-import { lastCode, sessionOf, signedIn, testApi, type TestApi } from '@kortklar/api/testing';
+import { schema } from '@kortklar/api';
+import {
+  authenticatorCode,
+  lastCode,
+  makeStaff,
+  sessionOf,
+  signedIn,
+  testApi,
+  wrongAuthenticatorCode,
+  type TestApi,
+} from '@kortklar/api/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { addressesIn, runAdmin, usage, type AdminIo } from './admin.ts';
@@ -15,23 +24,35 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
-const day = 24 * 60 * 60 * 1000;
+const hour = 60 * 60 * 1000;
+const day = 24 * hour;
+const codePrompt = 'The code from your authenticator app: ';
 const apiUrl = 'https://api.kortklar.example';
 let api: TestApi;
 let folder: string;
 let printed: string[];
 let io: AdminIo;
 
+/**
+ * Answers as the staff member does: with the code in the newest email, and
+ * with the code from the authenticator app, or a wrong one.
+ */
+function answers(email: string, app: 'right' | 'wrong' = 'right'): AdminIo['ask'] {
+  return (question) => {
+    if (question !== codePrompt) return Promise.resolve(lastCode(api, email));
+    return app === 'right' ? authenticatorCode(api, email) : wrongAuthenticatorCode(api, email);
+  };
+}
+
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now });
   api = await testApi();
-  await addStaff(api.db, 'owner@example.org', now);
+  await makeStaff(api, 'owner@example.org');
   folder = await mkdtemp(path.join(tmpdir(), 'kortklar-admin-'));
   printed = [];
   io = {
     fetch: (url, init) => Promise.resolve(api.app.request(url, init)),
-    // The business owner reads the code in the newest email and types it.
-    ask: () => Promise.resolve(lastCode(api, 'owner@example.org')),
+    ask: answers('owner@example.org'),
     print: (line) => {
       printed.push(line);
     },
@@ -106,7 +127,7 @@ describe('the admin scripts (SWR-ADM-007, SWR-ADM-008)', () => {
     await admin('sign-in', 'owner@example.org');
     await api.close();
     api = await testApi({ undeliverable: ['nobody@example.org'] });
-    await addStaff(api.db, 'owner@example.org', now);
+    await makeStaff(api, 'owner@example.org');
     await admin('sign-in', 'owner@example.org');
 
     const { code, output } = await admin(
@@ -137,23 +158,76 @@ describe('the admin scripts (SWR-ADM-007, SWR-ADM-008)', () => {
 });
 
 describe('signing in to the admin scripts', () => {
-  it('refuses a wrong code and an account that is not a staff account', async () => {
+  it('refuses a wrong code by email', async () => {
     io.ask = () => Promise.resolve('000000');
     const wrong = await admin('sign-in', 'owner@example.org');
     expect(wrong.code).toBe(1);
     expect(wrong.output).toMatch(/^Error: \S/);
+    await expect(stat(io.sessionFile)).rejects.toThrow();
+  });
 
+  it('asks for the code from the authenticator app, and keeps no session without it', async () => {
+    const questions: string[] = [];
+    io.ask = (question) => {
+      questions.push(question);
+      return answers('owner@example.org', 'wrong')(question);
+    };
+    expect(await admin('sign-in', 'owner@example.org')).toEqual({
+      code: 1,
+      output: [
+        'Error: The code is wrong or was used already. After 5 wrong codes the session ends.',
+        'Sign in again: pnpm admin sign-in <email>',
+      ].join('\n'),
+    });
+    expect(questions).toEqual(['The sign-in code sent to owner@example.org: ', codePrompt]);
+    await expect(stat(io.sessionFile)).rejects.toThrow();
+    expect(await api.db.select().from(schema.sessions)).toEqual([]);
+
+    io.ask = answers('owner@example.org');
+    expect(await admin('sign-in', 'owner@example.org')).toEqual({
+      code: 0,
+      output: `Signed in as owner@example.org at ${apiUrl}.`,
+    });
+  });
+
+  it('refuses an account that is not a staff account, and keeps no session of it', async () => {
     await api.db.insert(schema.invitations).values({
       email: 'tester@example.org',
       sentAt: now,
       accessEndsOn: '2027-06-30',
     });
-    io.ask = () => Promise.resolve(lastCode(api, 'tester@example.org'));
-    expect((await admin('sign-in', 'tester@example.org')).code).toBe(0);
-    expect(await admin('invitations')).toEqual({
+    io.ask = (question) =>
+      Promise.resolve(question === codePrompt ? '123456' : lastCode(api, 'tester@example.org'));
+    expect(await admin('sign-in', 'tester@example.org')).toEqual({
       code: 1,
       output: 'Error: This account is not a staff account.',
     });
+    expect(await api.db.select().from(schema.sessions)).toEqual([]);
+    expect(await admin('invitations')).toEqual({
+      code: 2,
+      output: 'Sign in first: pnpm admin sign-in <email>',
+    });
+  });
+
+  it('asks for a new code from the authenticator app after 12 hours', async () => {
+    await admin('sign-in', 'owner@example.org');
+    const questions: string[] = [];
+    io.ask = (question) => {
+      questions.push(question);
+      return answers('owner@example.org')(question);
+    };
+
+    vi.setSystemTime(now.getTime() + 11 * hour);
+    expect(await admin('invitations')).toEqual({ code: 0, output: 'No invitations yet.' });
+    expect(questions).toEqual([]);
+
+    vi.setSystemTime(now.getTime() + 13 * hour);
+    expect(await admin('invitations')).toEqual({ code: 0, output: 'No invitations yet.' });
+    expect(questions).toEqual([codePrompt]);
+
+    vi.setSystemTime(now.getTime() + 26 * hour);
+    io.ask = answers('owner@example.org', 'wrong');
+    expect((await admin('invitations')).output).toContain('Error: The code is wrong');
   });
 
   it('needs the address of the API', async () => {
@@ -282,7 +356,6 @@ async function storeCrash(sessionId: string, fatal: boolean) {
 describe('the crash-free share in the admin scripts (SWR-API-075)', () => {
   it('shows the app sessions of the week, those with a crash and the share against the target', async () => {
     await admin('sign-in', 'owner@example.org');
-    const hour = 60 * 60 * 1000;
     const monday = new Date('2027-02-08T00:00:00Z').getTime();
     const thisWeek = await storeSessions(
       Array.from({ length: 10 }, (_, i) => new Date(monday + i * hour)),
@@ -327,7 +400,6 @@ describe('the crash-free share in the admin scripts (SWR-API-075)', () => {
 
 describe('lists of addresses', () => {
   it('TC-ADM-001 lists the error reports and lets the content editor resolve them', async () => {
-    const hour = 60 * 60 * 1000;
     const stored = async (comment: string, age: number) => {
       const [report] = await api.db
         .insert(schema.errorReports)

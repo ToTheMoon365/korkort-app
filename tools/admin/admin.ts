@@ -31,7 +31,8 @@ interface StoredSession {
 
 export const usage = `Usage: pnpm admin <command>
 
-  sign-in <email> [--api <url>]   Sign in with a staff account and a code by email
+  sign-in <email> [--api <url>]   Sign in with a staff account, with a code by email
+                                  and a code from your authenticator app
   invite --until <date> [--file <path>] [<email>...]
                                   Invite testers until the date, such as 2027-03-31
   invitations                     List the invitations: sent, used or expired
@@ -47,7 +48,10 @@ export const usage = `Usage: pnpm admin <command>
                                   in the week of the date, by default this week
   sign-out                        Sign out and forget the session
 
-The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
+The API is the one given with --api or in KORTKLAR_API_URL at sign-in. After
+12 hours, a command asks for a new code from your authenticator app.`;
+
+const codePrompt = 'The code from your authenticator app: ';
 
 /** Runs one admin command and returns the exit code. */
 export async function runAdmin(args: readonly string[], io: AdminIo): Promise<number> {
@@ -116,7 +120,23 @@ async function signedInClient(io: AdminIo): Promise<AdminClient | undefined> {
     io.print('Sign in first: pnpm admin sign-in <email>');
     return undefined;
   }
-  return adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+  return adminClient({
+    apiUrl: session.apiUrl,
+    token: session.token,
+    fetch: io.fetch,
+    askCode: () => io.ask(codePrompt),
+  });
+}
+
+/** Ends the session at the API too, so that the token no longer works anywhere. */
+async function endSession(apiUrl: string, token: string, io: AdminIo): Promise<void> {
+  await io
+    .fetch(new URL('/api/auth/sign-out', apiUrl).toString(), {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: '{}',
+    })
+    .catch(() => undefined);
 }
 
 async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
@@ -135,6 +155,15 @@ async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
   await client.requestCode(email);
   const code = (await io.ask(`The sign-in code sent to ${email}: `)).trim();
   const token = await client.signIn(email, code);
+  // The second factor (SWR-API-088). A session without it is not kept.
+  try {
+    await adminClient({ apiUrl, token, fetch: io.fetch }).confirmTwoFactor(
+      await io.ask(codePrompt),
+    );
+  } catch (error) {
+    await endSession(apiUrl, token, io);
+    throw error;
+  }
   await mkdir(path.dirname(io.sessionFile), { recursive: true, mode: 0o700 });
   const session: StoredSession = { apiUrl, email, token };
   await writeFile(io.sessionFile, JSON.stringify(session), { mode: 0o600 });
@@ -144,16 +173,7 @@ async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
 
 async function signOut(io: AdminIo): Promise<number> {
   const session = await readSession(io);
-  if (session !== undefined) {
-    // The API ends the session too, so that the token no longer works anywhere.
-    await io
-      .fetch(new URL('/api/auth/sign-out', session.apiUrl).toString(), {
-        method: 'POST',
-        headers: { authorization: `Bearer ${session.token}`, 'content-type': 'application/json' },
-        body: '{}',
-      })
-      .catch(() => undefined);
-  }
+  if (session !== undefined) await endSession(session.apiUrl, session.token, io);
   await rm(io.sessionFile, { force: true });
   io.print('Signed out.');
   return 0;

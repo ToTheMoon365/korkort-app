@@ -1,6 +1,6 @@
 # Admin scripts
 
-The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, and the share of app sessions without a crash. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, and the share of app sessions without a crash. The scripts call the API's admin routes with the session of a staff account and a code from its authenticator app (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
 
 ## Sign in
 
@@ -10,7 +10,11 @@ The operator first makes the business owner's address a staff account (`pnpm --f
 pnpm admin sign-in owner@example.org --api https://api.example.org
 ```
 
-The API sends a code by email, and the script asks for it. `KORTKLAR_API_URL` can name the API instead of `--api`. The script keeps the session in `~/.config/kortklar/admin-session.json`, or under `XDG_CONFIG_HOME` when it is set, in a file that only you can read. The session ends 90 days after its last use. `pnpm admin sign-out` ends it at once, also at the API.
+The API sends a code by email, and the script asks for it. Then it asks for the code from your authenticator app, which the operator set up with `staff:add` (SWR-API-088, ADR-012). Without the right code, the script ends the session and keeps nothing. `KORTKLAR_API_URL` can name the API instead of `--api`.
+
+The script keeps the session in `~/.config/kortklar/admin-session.json`, or under `XDG_CONFIG_HOME` when it is set, in a file that only you can read. The session ends 90 days after its last use. A code from the app confirms it for 12 hours, and after that the next command asks for a new code. After 5 wrong codes in a row the session ends, and after 20 in a row the account is locked until the operator gives it a new key. `pnpm admin sign-out` ends the session at once, also at the API.
+
+The API logs every command that you run, with your account, the time, the action and the account that it concerns (SWR-API-089).
 
 ## Invitations
 
