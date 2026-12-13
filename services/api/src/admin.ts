@@ -180,7 +180,11 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   admin.post('/surveys', async (c) => {
     const request = surveyRequest.safeParse(await c.req.json().catch(() => null));
     if (!request.success) {
-      return c.json({ error: 'Invalid survey.', issues: z.flattenError(request.error) }, 400);
+      const problems = z.prettifyError(request.error);
+      return c.json(
+        { error: `Invalid survey.\n${problems}`, issues: z.flattenError(request.error) },
+        400,
+      );
     }
     const survey = await createSurvey(db, request.data, new Date());
     if (survey === 'ended') return c.json({ error: 'The last day of the survey has passed.' }, 400);

@@ -346,7 +346,7 @@ describe('the reasons for stopping (SWR-API-074, SWR-ADM-015)', () => {
 });
 
 describe('the pseudonymous survey data (SWR-API-070, SWR-API-073, PD-016)', () => {
-  it('TC-API-039 keeps no account ID, name or email address with the answers', async () => {
+  it('TC-API-039 keeps no account ID, name, email address or other text of the learner with the answers', async () => {
     const id = await createSurvey();
     const learners = ['ada@example.org', 'bo@example.org', 'cy@example.org'];
     for (const [index, email] of learners.entries()) {
@@ -363,14 +363,37 @@ describe('the pseudonymous survey data (SWR-API-070, SWR-API-073, PD-016)', () =
         text: `Paus ${String(index)}`,
         givenAt: Date.now(),
       });
+      const session = randomUUID();
       await send(token, '/app-sessions', {
-        id: randomUUID(),
+        id: session,
         startedAt: Date.now(),
         appVersion: '0.1.0',
         platform: 'android',
         osVersion: '35',
       });
+      await send(token, '/crash-reports', {
+        id: randomUUID(),
+        sessionId: session,
+        occurredAt: Date.now(),
+        fatal: true,
+        appVersion: '0.1.0',
+        platform: 'android',
+        osVersion: '35',
+        errorName: 'TypeError',
+        message: 'x is undefined',
+        stack: 'at f (index.js:1:1)',
+      });
+      // Text that the learner writes elsewhere in the app.
+      await send(token, '/error-reports', {
+        questionId: 'se-b-q-0001',
+        contentVersion: 1,
+        contentLanguage: 'sv',
+        category: 'explanation',
+        comment: `Min egen kommentar ${String(index)}`,
+      });
     }
+    expect(await api.db.select().from(schema.errorReports)).toHaveLength(3);
+    expect(await api.db.select().from(schema.crashReports)).toHaveLength(3);
     const accounts = await api.db.select().from(schema.users);
     const tables = JSON.stringify([
       await api.db.select().from(schema.surveyReplies),
@@ -383,7 +406,7 @@ describe('the pseudonymous survey data (SWR-API-070, SWR-API-073, PD-016)', () =
       expect(tables).not.toContain(account.email);
       expect(tables).not.toContain(account.name === '' ? account.email : account.name);
     }
-    expect(tables).not.toMatch(/@example\.org/);
+    expect(tables).not.toMatch(/@example\.org|Min egen kommentar/);
     for (const email of learners) {
       const account = accounts.find((each) => each.email === email);
       expect(tables).toContain(account?.analyticsId);
