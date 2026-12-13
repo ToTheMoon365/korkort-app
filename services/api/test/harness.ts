@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 
 import { PGlite } from '@electric-sql/pglite';
+import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
@@ -17,6 +18,7 @@ import {
   type Logger,
   type Mailer,
 } from '../src/index.ts';
+import { codeOf, stepOf, unseal } from '../src/totp.ts';
 
 export type TestApi = Awaited<ReturnType<typeof testApi>>;
 
@@ -47,10 +49,12 @@ export async function testApi(
       return Promise.resolve();
     },
   };
+  // The service's secret, which also seals the keys of the staff's authenticator apps.
+  const secret = randomBytes(32).toString('hex');
   const auth = createAuth({
     db,
     mailer,
-    secret: randomBytes(32).toString('hex'),
+    secret,
     baseURL: 'http://localhost',
     ...(options.log === undefined ? {} : { log: options.log }),
   });
@@ -62,7 +66,7 @@ export async function testApi(
     coach: options.coach,
     ...(options.log === undefined ? {} : { log: options.log }),
   });
-  return { db, auth, app, mailbox, close: () => client.close() };
+  return { db, auth, app, mailbox, secret, close: () => client.close() };
 }
 
 /** Adds an invitation as the admin will send it (SWR-ADM-007). */
@@ -138,25 +142,119 @@ export async function sessionOf(
   return (await response.json()) as { user: { email: string } } | null;
 }
 
-/** Makes the address a staff account, signs it in and returns the session token. */
-export async function staffSignedIn(api: TestApi, email: string): Promise<string> {
-  await addStaff(api.db, email, new Date());
-  return signedIn(api, email);
+/** Makes the address a staff account with an authenticator app, as the operator does. */
+export async function makeStaff(api: TestApi, email: string): Promise<void> {
+  await addStaff(api.db, email, new Date(), { serviceSecret: api.secret });
 }
 
-/** Calls an admin route with a session token, as the admin scripts do. */
-export function adminRequest(
+/** The secret of the staff member's authenticator app, and the step of the last code used. */
+async function authenticatorOf(
+  api: TestApi,
+  email: string,
+): Promise<{ secret: Buffer; lastCodeStep: number | null }> {
+  const [member] = await api.db
+    .select({ authenticator: schema.staff.authenticator, lastCodeStep: schema.staff.lastCodeStep })
+    .from(schema.staff)
+    .innerJoin(schema.users, eq(schema.users.id, schema.staff.userId))
+    .where(eq(schema.users.email, email));
+  const secret =
+    member?.authenticator === null || member?.authenticator === undefined
+      ? undefined
+      : unseal(member.authenticator, api.secret);
+  if (member === undefined || secret === undefined) {
+    throw new Error(`${email} has no authenticator app.`);
+  }
+  return { secret, lastCodeStep: member.lastCodeStep };
+}
+
+/**
+ * The code that the staff member's authenticator app shows now, or the
+ * next one when this one was used already, as a person waits for it.
+ */
+export async function authenticatorCode(api: TestApi, email: string): Promise<string> {
+  const { secret, lastCodeStep } = await authenticatorOf(api, email);
+  return codeOf(secret, Math.max(stepOf(new Date()), (lastCodeStep ?? -1) + 1));
+}
+
+/** A code that the authenticator app shows neither now nor 30 seconds before or after. */
+export async function wrongAuthenticatorCode(api: TestApi, email: string): Promise<string> {
+  const { secret } = await authenticatorOf(api, email);
+  const step = stepOf(new Date());
+  const valid = new Set([step - 1, step, step + 1].map((near) => codeOf(secret, near)));
+  let code = 0;
+  while (valid.has(String(code).padStart(6, '0'))) code += 1;
+  return String(code).padStart(6, '0');
+}
+
+/** Confirms a staff session with the code from the authenticator app (SWR-API-088). */
+export function confirmStaff(api: TestApi, token: string, code: string) {
+  return api.app.request('/api/admin/two-factor', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ code }),
+  });
+}
+
+/**
+ * Makes the address a staff account, signs it in with a code by email and a
+ * code from its authenticator app, and returns the session token.
+ */
+export async function staffSignedIn(api: TestApi, email: string): Promise<string> {
+  await makeStaff(api, email);
+  const token = await signedIn(api, email);
+  const confirmed = await confirmStaff(api, token, await authenticatorCode(api, email));
+  if (confirmed.status !== 200) {
+    throw new Error(`${email} could not confirm the session: ${String(confirmed.status)}`);
+  }
+  return token;
+}
+
+/** The address of the account whose session the token holds. */
+async function addressOfToken(api: TestApi, token: string): Promise<string | undefined> {
+  const [account] = await api.db
+    .select({ email: schema.users.email })
+    .from(schema.sessions)
+    .innerJoin(schema.users, eq(schema.users.id, schema.sessions.userId))
+    .where(eq(schema.sessions.token, token));
+  return account?.email;
+}
+
+/**
+ * Calls an admin route with a session token, as the admin scripts do. When
+ * the confirmation of a staff session has expired, it confirms the session
+ * with the code from the authenticator app and calls again, as the scripts
+ * ask the staff member for the code (ADR-012).
+ */
+export async function adminRequest(
   api: TestApi,
   token: string | undefined,
   method: 'GET' | 'POST',
   route: string,
   body?: object,
-) {
+): Promise<Response> {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   if (token !== undefined) headers.authorization = `Bearer ${token}`;
-  return api.app.request(`/api/admin${route}`, {
-    method,
-    headers,
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const send = () =>
+    api.app.request(`/api/admin${route}`, {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+  const response = await send();
+  if (response.status !== 403 || token === undefined) return response;
+  const refusal: unknown = await response
+    .clone()
+    .json()
+    .catch(() => null);
+  const email = await addressOfToken(api, token);
+  if (
+    typeof refusal !== 'object' ||
+    refusal === null ||
+    Reflect.get(refusal, 'twoFactor') !== 'required' ||
+    email === undefined
+  ) {
+    return response;
+  }
+  await confirmStaff(api, token, await authenticatorCode(api, email));
+  return send();
 }

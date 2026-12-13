@@ -9,7 +9,15 @@ import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
-import { isStaff } from './staff.ts';
+import {
+  accountWithAddress,
+  confirmSession,
+  holderOfEntitlement,
+  logStaffAccess,
+  maxWrongCodes,
+  maxWrongCodesOfAccount,
+  staffState,
+} from './staff.ts';
 import { crashFreeWeek } from './telemetry.ts';
 
 export interface AdminOptions {
@@ -59,21 +67,117 @@ const refusals = {
   'not current': { status: 409, error: 'The access has already ended.' },
 } as const;
 
+/** What the admin's middleware knows about the request. */
+interface AdminEnv {
+  Variables: {
+    /** The staff account and its device session. */
+    staff: { userId: string; sessionId: string };
+    /** Whether a code from the authenticator app confirmed the session (SWR-API-088). */
+    confirmed: boolean;
+    /** The account that the request concerns, for the access log (SWR-API-089). */
+    affected: string | null;
+  };
+}
+
+const twoFactorRequest = z.object({ code: z.string().max(20) });
+
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
  * error reports, the share of app sessions without a crash, and the coach's
- * limits and costs. Every route needs the session of a staff account (SYS-149), which
- * the admin scripts in `tools/admin` send as a bearer token.
+ * limits and costs. Every route needs the session of a staff account
+ * (SYS-149), which the admin scripts in `tools/admin` send as a bearer
+ * token, confirmed with a code from the staff member's authenticator app in
+ * the last 12 hours (SWR-API-088, ADR-012). Every request is logged with
+ * the staff account, the time, the action and the account that it concerns
+ * (SWR-API-089).
  */
-export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
-  const admin = new Hono();
+export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono<AdminEnv> {
+  const admin = new Hono<AdminEnv>();
 
+  // Every request needs the session of a staff account with an authenticator
+  // app, and every request that a staff account makes is logged.
   admin.use('*', async (c, next) => {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });
     if (session === null) return c.json({ error: 'Sign in with a staff account.' }, 401);
-    if (!(await isStaff(db, session.user.id))) {
+    const staff = { userId: session.user.id, sessionId: session.session.id };
+    const state = await staffState(db, staff.userId, staff.sessionId, new Date());
+    if (state === 'not staff') {
       return c.json({ error: 'This account is not a staff account.' }, 403);
+    }
+    if (state === 'no authenticator') {
+      return c.json(
+        {
+          error:
+            'This staff account has no authenticator app yet. The operator sets it up with pnpm --filter @kortklar/api staff:add.',
+        },
+        403,
+      );
+    }
+    c.set('staff', staff);
+    c.set('confirmed', state === 'confirmed');
+    c.set('affected', null);
+    await next();
+    await logStaffAccess(db, {
+      staffUserId: staff.userId,
+      at: new Date(),
+      action: `${c.req.method} ${c.req.path}`,
+      status: c.res.status,
+      affectedUserId: c.get('affected'),
+    });
+    return undefined;
+  });
+
+  // Confirms the session with a code from the authenticator app (SWR-API-088).
+  // It is the only route before the check below, so it works before that.
+  admin.post('/two-factor', async (c) => {
+    const request = twoFactorRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) return c.json({ error: 'Give the code from the app.' }, 400);
+    const confirmation = await confirmSession(
+      db,
+      c.get('staff'),
+      request.data.code,
+      new Date(),
+      auth.options.secret,
+    );
+    switch (confirmation) {
+      case 'confirmed':
+        return c.json({ confirmed: true });
+      case 'wrong code':
+        return c.json(
+          {
+            error: `The code is wrong or was used already. After ${String(maxWrongCodes)} wrong codes the session ends.`,
+          },
+          401,
+        );
+      case 'session ended':
+        return c.json(
+          { error: 'Too many wrong codes. The session has ended: sign in again.' },
+          401,
+        );
+      case 'locked':
+        return c.json(
+          {
+            error: `${String(maxWrongCodesOfAccount)} wrong codes in a row have locked the account. The operator gives it a new key with pnpm --filter @kortklar/api staff:add --new-authenticator.`,
+          },
+          403,
+        );
+      case 'no authenticator':
+        return c.json({ error: 'This staff account has no authenticator app yet.' }, 403);
+    }
+  });
+
+  // Every other route needs a session that a code confirmed in the last 12
+  // hours. The admin scripts then ask for the code and call again.
+  admin.use('*', async (c, next) => {
+    if (!c.get('confirmed')) {
+      return c.json(
+        {
+          error: 'Confirm the session with the code from your authenticator app.',
+          twoFactor: 'required',
+        },
+        403,
+      );
     }
     await next();
     return undefined;
@@ -109,6 +213,7 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     const query = entitlementQuery.safeParse(c.req.query());
     if (!query.success) return c.json({ error: 'Give the email address of an account.' }, 400);
     const found = await entitlementsOf(db, query.data.email, new Date());
+    c.set('affected', await accountWithAddress(db, query.data.email));
     if (found === undefined) {
       return c.json({ error: 'There is no account with that address.' }, 404);
     }
@@ -119,6 +224,7 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   admin.post('/entitlements/:id/end', async (c) => {
     const id = z.uuid().safeParse(c.req.param('id'));
     if (!id.success) return c.json({ error: refusals['not found'].error }, 404);
+    c.set('affected', await holderOfEntitlement(db, id.data));
     const result = await endEntitlement(db, id.data, new Date());
     if ('refused' in result) {
       const { status, error } = refusals[result.refused];
@@ -134,6 +240,7 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     if (!request.success) {
       return c.json({ error: 'Invalid move.', issues: z.flattenError(request.error) }, 400);
     }
+    c.set('affected', await accountWithAddress(db, request.data.from));
     const result = await moveAccount(db, request.data, new Date());
     if ('refused' in result) {
       const { status, error } = moveRefusals[result.refused];

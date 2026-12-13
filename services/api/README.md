@@ -33,7 +33,19 @@ At every sign-in, the API uses the valid invitations of the address. For each on
 
 ## Admin functions
 
-The admin routes under `/api/admin` need the session of a staff account (SYS-149), sent as a bearer token. Without a session they answer 401, and to an account that is not a staff account 403. Two-factor authentication and the log of staff access follow with SWR-API-088 and SWR-API-089 (WP-036).
+The admin routes under `/api/admin` need the session of a staff account (SYS-149), sent as a bearer token, and a code from the staff member's authenticator app (SWR-API-088, ADR-012). Without a session they answer 401, and to an account that is not a staff account 403. Until a code confirms the session, and again 12 hours after that, they answer 403 with `"twoFactor": "required"`:
+
+| Route | Does |
+|---|---|
+| `POST /api/admin/two-factor` with `{ "code" }` | Confirms the session with the code from the app for 12 hours. A code works once. A wrong code answers 401, and the fifth wrong code in a row ends the session. The twentieth in a row in any sessions locks the account, which answers 403 until the operator gives it a new key. |
+
+Every request of a staff account to an admin route is logged in the table `staff_access_log` with the staff account, the time, the method and path, the status of the answer and the account that the request concerns (SWR-API-089). A daily job deletes the entries that are more than 12 months old:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:retention
+```
+
+The admin functions:
 
 | Route | Does |
 |---|---|
@@ -49,13 +61,15 @@ Ending access sets the entitlement's `ended_at` to the time of ending (SWR-API-1
 
 ### Staff accounts
 
-The table `staff` lists the accounts that may use the admin functions. Only someone who can reach the service's database adds one, so the first staff account comes from the operator:
+The table `staff` lists the accounts that may use the admin functions. Only someone who can reach the service's database adds one, so the first staff account comes from the operator, with the service's secret:
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.org
+DATABASE_URL=postgres://... AUTH_SECRET=... pnpm --filter @kortklar/api staff:add owner@example.org
 ```
 
-The command creates the account when the address has none. The staff member then signs in with a code by email, as a tester does.
+The command creates the account when the address has none, and gives it the key of an authenticator app. It prints the key once, in groups of four characters and as an `otpauth://` address, which a QR code can show. The staff member adds it to an authenticator app that follows RFC 6238, and then signs in with a code by email, as a tester does, and a code from the app.
+
+The database keeps the key sealed with a key from `AUTH_SECRET` (ADR-012). The command refuses to replace a key that the given `AUTH_SECRET` cannot open. For a lost phone, or an account that 20 wrong codes in a row locked, `--new-authenticator` gives the account a new key and ends the confirmations of the old one. A new `AUTH_SECRET` needs a new key for each staff account.
 
 ## Sync
 

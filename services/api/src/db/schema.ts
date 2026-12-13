@@ -137,15 +137,57 @@ export const entitlements = pgTable(
 
 /**
  * The accounts of the business owner and the staff, who may use the admin
- * functions (SYS-149). Their two-factor authentication follows with
- * SWR-API-088.
+ * functions (SYS-149) with a second factor from an authenticator app
+ * (SWR-API-088).
  */
 export const staff = pgTable('staff', {
   userId: uuid('user_id')
     .primaryKey()
     .references(() => users.id, { onDelete: 'cascade' }),
   addedAt: time('added_at').notNull(),
+  /**
+   * The secret of the staff member's authenticator app, sealed with a key
+   * from the service's secret (ADR-012). Null until the operator sets it up.
+   */
+  authenticator: text('authenticator'),
+  /** The newest step of 30 seconds whose code was used, so that no code works twice. */
+  lastCodeStep: bigint('last_code_step', { mode: 'number' }),
+  /** The wrong codes in a row in any session, which lock the account at 20 (ADR-012). */
+  wrongCodes: integer('wrong_codes').notNull().default(0),
 });
+
+/**
+ * The device sessions of staff accounts and their second factor
+ * (SWR-API-088): when a code from the authenticator app last confirmed the
+ * session, and the wrong codes since then.
+ */
+export const staffSessions = pgTable('staff_sessions', {
+  sessionId: uuid('session_id')
+    .primaryKey()
+    .references(() => sessions.id, { onDelete: 'cascade' }),
+  confirmedAt: time('confirmed_at'),
+  wrongCodes: integer('wrong_codes').notNull().default(0),
+});
+
+/**
+ * Every request of a staff account to the admin functions (SWR-API-089):
+ * the staff account, the time, the action, its answer and the account that
+ * it concerned, kept for 12 months. The IDs have no foreign keys, so that
+ * an entry outlives the accounts that it names.
+ */
+export const staffAccessLog = pgTable(
+  'staff_access_log',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    staffUserId: uuid('staff_user_id').notNull(),
+    at: time('at').notNull(),
+    /** The method and path of the request, such as GET /api/admin/entitlements. */
+    action: text('action').notNull(),
+    status: integer('status').notNull(),
+    affectedUserId: uuid('affected_user_id'),
+  },
+  (table) => [index('staff_access_log_by_time').on(table.at)],
+);
 
 /** The sign-in code requests of the last hour, for the limit per address (SWR-API-011). */
 export const signInCodeRequests = pgTable(
