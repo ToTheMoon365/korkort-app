@@ -267,8 +267,10 @@ function BarButton({ icon, directional = false, label, onPress, testID }: BarBut
 }
 
 const styles = StyleSheet.create({
+  /** At a large text size, the parts of the bar wrap to a second line. */
   bar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.m,
