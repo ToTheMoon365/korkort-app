@@ -7,5 +7,5 @@
   "compilerOptions": {
     "lib": ["dom", "es2022"]
   },
-  "include": ["app", "src"]
+  "include": ["app", "src", "app.config.ts"]
 }

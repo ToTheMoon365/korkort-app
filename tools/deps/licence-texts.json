@@ -4,7 +4,9 @@
     "@react-native/js-polyfills": "react-native",
     "@react-native/normalize-colors": "react-native",
     "@react-native/virtualized-lists": "react-native",
-    "expo-router": "expo"
+    "expo-router": "expo",
+    "expo-structured-headers": "expo",
+    "expo-updates": "expo"
   },
   "fromFile": {
     "standard-navigation": "licence-texts/standard-navigation.txt"
