@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.11
-date: 2026-12-11
+version: 0.12
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
@@ -278,7 +278,7 @@ Development tools answer questions 1, 4 and 6.
 
 Everything that ships in the app, the backend or the web pages uses one of these licences: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, or SIL OFL 1.1 for fonts. Any other licence needs a PO decision in the decision log. Tools that only run in development or CI may use any open-source licence.
 
-`pnpm check:licences` enforces the list for the learner app. A package ships if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. Build tools such as Metro and Babel do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. Native libraries that Gradle and CocoaPods add are not npm packages and are outside the check.
+`pnpm check:licences` enforces the list for the learner app and for the API's container. A package ships in the app if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. A package ships in the API's container if it is a production dependency of the API, or of a workspace package that the API uses, or a dependency of one of these, because the container installs them (ADR-003). Build and development tools such as Metro, Babel and Vitest do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. Native libraries that Gradle and CocoaPods add are not npm packages and are outside the check.
 
 The app shows the licence text of every package that ships (SWR-APP-142). `pnpm notices` writes them to `apps/learner/src/legal/open-source.json` from the licence files in the packages. A package without a licence file needs a source for its text in `tools/deps/licence-texts.json`. `pnpm check:licences` fails when the file does not match the packages that ship, so run `pnpm notices` and commit the file after a dependency of the app changes.
 
@@ -314,3 +314,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.9 | 2026-12-10 | WP-006: section 9 lists the check that no test content reaches the app's production bundles. |
 | 0.10 | 2026-12-11 | Section 7: the Definition of Done includes the update of the data inventory (WP-017). |
 | 0.11 | 2026-12-11 | WP-013: section 9 lists the check of the app's open-source notices, and section 12 says how to write them after a dependency changes. |
+| 0.12 | 2026-12-13 | WP-010: section 12 extends `pnpm check:licences` to the production dependencies of the API, which ship in its container. |
