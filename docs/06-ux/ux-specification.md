@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.8
+version: 0.9
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -185,11 +185,11 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S21 | Report an official result | No | WP-024 (#85) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
-| S24 | Settings | Yes, with the languages, the read-aloud speed, the updates, the account, the legal texts and the open-source notices | Several |
+| S24 | Settings | Yes, with the languages, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices | Several |
 | S25 | Change the email address | Yes | WP-027 (#88) |
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
-| S28 | Access and purchase | No | WP-030 (#91) |
+| S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
 
 ## 7. The screens of the pilot
 
@@ -208,7 +208,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - first start with no answers;
   - normal;
   - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
-  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today; or the study on the device belongs to another account. Progress and the settings stay;
+  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
 - **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148.
@@ -467,7 +467,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the appearance: system, light or dark (SWR-APP-074);
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
-  - the account: the email address and the change of it (S25), and signing out;
+  - the account: the email address and the change of it (S25), access and purchase (S28), and signing out;
   - the privacy notice and the terms (S26, SWR-APP-083);
   - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
   - **Proposal:** reporting the result of an official test (S21).
@@ -493,12 +493,16 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S28 Access and purchase
 
 - **Purpose:** in the pilot, a learner can try the purchase in test mode. No money is charged.
-- **Shows:** the learner's access to the package and its end date, and a button that opens the web checkout (W01) in the browser.
+- **Shows:** the learner's access to the package and its last day, or that there is none; that the purchase in the pilot is a test in which no money is charged; and a button that opens the web checkout (W01) in the browser.
+- **Opened from:** the account in the settings (S24), and the start screen when the account has no access (S01).
 - **States:**
-  - access through an invitation;
+  - access through an invitation or a purchase, with its last day;
   - no access;
   - the access has ended (SWR-APP-144);
-  - returning from the checkout: the access arrives at the next sync.
+  - nobody is signed in, with the button to sign in (S02);
+  - the study on the device belongs to another account;
+  - the checkout opened in the browser: the access arrives at the next sync, when the learner returns to the app;
+  - purchases are not open yet, the session has ended, or no connection.
 - **Notes:** the app decides access only from what the API returns (SWR-APP-100).
 - **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144.
 
@@ -678,3 +682,4 @@ Practical notes:
 | 0.6 | 2026-12-13 | WP-011 builds the states without access of S01, S06, S11 and S18. |
 | 0.7 | 2026-12-13 | WP-011 builds S26 and the acceptance of the terms (S04) on the email step of the sign-in (S02), before the code, because the API creates the account at the first code. The table now also shows that S02, S03, S22 and S23 are built. |
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
+| 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
