@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.7
+version: 0.8
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -185,7 +185,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S21 | Report an official result | No | WP-024 (#85) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
-| S24 | Settings | Yes, with the languages, the read-aloud speed, the account, the legal texts and the open-source notices | Several |
+| S24 | Settings | Yes, with the languages, the read-aloud speed, the updates, the account, the legal texts and the open-source notices | Several |
 | S25 | Change the email address | Yes | WP-027 (#88) |
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
@@ -202,15 +202,16 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the package that the learner studies, such as car B;
   - an entry to practice, to the exam simulation and to the road signs;
   - **Proposal:** a summary of progress, such as the readiness estimate or the number of answers still needed for it (S16);
-  - notices when there are any (C25): the access has ended (SWR-APP-144), or an exam is in progress.
+  - notices when there are any (C25): the access has ended (SWR-APP-144), an exam is in progress, or a new version of the app is available, with Update now and Not now (SWR-APP-147, SWR-APP-148).
 - **Actions:** start or continue practice, start an exam, open the road signs, progress and settings.
 - **States:**
   - first start with no answers;
   - normal;
   - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
   - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today; or the study on the device belongs to another account. Progress and the settings stay;
-  - no content on the device, which only a broken installation shows.
-- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017.
+  - no content on the device, which only a broken installation shows;
+  - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
+- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148.
 
 ### S02 Sign-in: email address
 
@@ -465,6 +466,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the interface language (SWR-APP-058);
   - the appearance: system, light or dark (SWR-APP-074);
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
+  - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
   - the account: the email address and the change of it (S25), and signing out;
   - the privacy notice and the terms (S26, SWR-APP-083);
   - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
@@ -675,3 +677,4 @@ Practical notes:
 | 0.5 | 2026-12-13 | WP-027 builds S25. |
 | 0.6 | 2026-12-13 | WP-011 builds the states without access of S01, S06, S11 and S18. |
 | 0.7 | 2026-12-13 | WP-011 builds S26 and the acceptance of the terms (S04) on the email step of the sign-in (S02), before the code, because the API creates the account at the first code. The table now also shows that S02, S03, S22 and S23 are built. |
+| 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |

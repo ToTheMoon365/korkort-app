@@ -2314,7 +2314,7 @@ rationale: Testers install it without a store (ADR-002).
 
 ### SWR-APP-136 Updates over the air
 
-The app shall download the updates for its runtime version from the system's own update server and apply them at the next start.
+The app shall check for and download the updates for its runtime version only from the system's own update server.
 
 ```req
 id: SWR-APP-136
@@ -2326,7 +2326,7 @@ phase: pilot
 parents: SYS-171
 sources: ADR-002, ADR-010, D-113
 verification: test
-rationale: Corrections reach the users without a new installation, in the pilot and in the store apps (D-113). The server runs in the EU, because EAS Update would send the users' data to the United States (SYS-138, ADR-010).
+rationale: Corrections reach the users without a new installation, in the pilot and in the store apps (D-113). The server runs in the EU, because EAS Update would send the users' data to the United States (SYS-138, ADR-010). When the app downloads and applies an update follows the learner's choice (SWR-APP-146 to SWR-APP-149).
 ```
 
 ### SWR-APP-143 Signed updates only
@@ -2344,6 +2344,74 @@ parents: SYS-172
 sources: ADR-010
 verification: test
 rationale: Only the holder of the private key can then publish an update (SWR-API-100). expo-updates checks the signature of each update against the certificate in the app.
+```
+
+### SWR-APP-146 Update choice
+
+The app shall let the learner choose in the settings between asking before each update and updating automatically, with asking before each update as the default.
+
+```req
+id: SWR-APP-146
+title: Update choice
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-171
+sources: D-125
+verification: test
+rationale: The app changes only with the learner's consent (D-125). A learner who trusts the updates gives it once, for all of them. The choice belongs to the device and is not synced.
+```
+
+### SWR-APP-147 Update offer
+
+When the update server has another version for the app and the learner has not chosen automatic updates, the app shall offer that version to the learner at each launch until the learner accepts it.
+
+```req
+id: SWR-APP-147
+title: Update offer
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-171
+sources: D-125
+verification: test
+rationale: Corrections reach the learners who ask before each update (D-125). Another version is a new update, or a return to the APK's own code after a bad update (ADR-010). A launch is a start of the app, not a return from the background.
+```
+
+### SWR-APP-148 Update on acceptance
+
+When the learner has not chosen automatic updates, the app shall download an offered version only after the learner accepts it, and then restart with it.
+
+```req
+id: SWR-APP-148
+title: Update on acceptance
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-171
+sources: D-125
+verification: test
+rationale: The app changes only with the learner's consent (D-125). The restart applies the version at once, while the learner waits for it.
+```
+
+### SWR-APP-149 Automatic updates
+
+When the learner has chosen automatic updates, the app shall download an offered version without asking and run it from the next launch.
+
+```req
+id: SWR-APP-149
+title: Automatic updates
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-171
+sources: D-125
+verification: test
+rationale: The learner has given their consent once, for all updates (SWR-APP-146), and a new version never interrupts their study.
 ```
 
 ### SWR-APP-137 Installation instructions
@@ -2487,4 +2555,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.32 | 2026-12-13 | WP-034: SWR-APP-129 is met by the images in the app's bundle (ADR-011). The app holds the SVG text of every image of its releases from its start, so the images of the next questions are loaded before they are shown, and a question draws them in its first render, without a stand-in. `apps/learner/src/content/images.test.tsx` checks both, and TC-APP-098 measures the time to the next question on the reference device. A preloader is needed once the app shows images that it downloads, which ADR-011 reviews at the launch. SWR-APP-129 is implemented. |
 | 1.33 | 2026-12-13 | WP-011: the API creates an account when it first takes a sign-in code, so the app asks for a code only after the person has accepted the terms of use, with the privacy notice and the terms one tap away on the sign-in screen (SWR-APP-082). The settings show the current privacy notice and terms of use with their version and date (SWR-APP-083). During the pilot, both are in Swedish, and the build takes the controller's name and address from its environment (G-6, D-123). SWR-APP-082 and SWR-APP-083 are implemented. |
 | 1.34 | 2026-12-13 | WP-012: the installation guide for testers, in Swedish, is `docs/07-pilot/installation.md`. It takes the tester from the link in the invitation through the download of the APK, the permission to install it and Play Protect, to the sign-in with the acceptance of the terms and the code, with what to do when a step fails. SWR-APP-137 is implemented, and TC-APP-103 follows the guide with the pilot's build. |
-| 1.35 | 2026-12-13 | WP-012: a build of the app with the https address of the API in `KORTKLAR_API_URL` loads its updates from the API's update server at each start and applies them at the next start (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The runtime version is the fingerprint of the app's native parts. A build with EAS refuses to start without an https address. `apps/learner/src/updates/appConfig.test.ts` checks the configuration, and `tools/admin/updates.test.ts` the certificate. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented. TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). |
+| 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `KORTKLAR_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
