@@ -19,6 +19,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -59,12 +60,7 @@ export function PracticeScopeScreen() {
   );
 
   if (release === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.empty}>{t('start.noContent')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('start.noContent')} />;
   }
 
   const questions = publishedQuestions(db, release.package);
@@ -199,9 +195,6 @@ const styles = StyleSheet.create({
     gap: spacing.s,
     paddingTop: spacing.m,
     paddingBottom: spacing.xl,
-  },
-  empty: {
-    marginTop: spacing.l,
   },
   choices: {
     gap: spacing.s,

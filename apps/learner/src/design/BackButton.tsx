@@ -23,6 +23,7 @@ export function BackButton({ label }: { label: string }) {
     <Pressable
       accessibilityRole="button"
       onPress={goBack}
+      testID="back-button"
       style={({ pressed }) => [styles.back, pressed && styles.pressed]}
     >
       <Icon icon={ArrowLeft} directional testID="back-arrow" />
@@ -38,6 +39,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: spacing.s,
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     marginTop: spacing.s,
     paddingEnd: spacing.m,
   },

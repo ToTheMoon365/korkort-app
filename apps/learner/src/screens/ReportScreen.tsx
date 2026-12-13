@@ -9,6 +9,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -48,22 +49,10 @@ export function ReportScreen() {
   const [sent, setSent] = useState(false);
 
   if (question === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('report.missing')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('report.missing')} />;
   }
   if (sent) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.message}>
-          {t('report.sent')}
-        </AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('report.sent')} outcome />;
   }
 
   const text = textIn(question.text, language);
@@ -140,9 +129,6 @@ export function ReportScreen() {
 }
 
 const styles = StyleSheet.create({
-  message: {
-    marginTop: spacing.m,
-  },
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,

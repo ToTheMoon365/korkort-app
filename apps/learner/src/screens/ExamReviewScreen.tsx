@@ -13,6 +13,7 @@ import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-nat
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, spacing } from '../design/tokens';
 import { Feedback } from '../practice/Feedback';
@@ -55,12 +56,7 @@ export function ExamReviewScreen() {
   const shown = useQuestionLanguage(review?.items[index]?.question);
 
   if (review === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('exam.notFound')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('exam.notFound')} />;
   }
 
   const { items, provisions } = review;
@@ -115,7 +111,7 @@ export function ExamReviewScreen() {
           </>
         )}
       </ScrollView>
-      <View style={styles.actions}>
+      <View style={styles.actions} testID="action-bar">
         <View style={styles.half}>
           <Button
             variant="secondary"
@@ -157,8 +153,5 @@ const styles = StyleSheet.create({
   },
   half: {
     flex: 1,
-  },
-  message: {
-    marginTop: spacing.l,
   },
 });

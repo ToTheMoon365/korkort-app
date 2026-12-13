@@ -1,17 +1,16 @@
 import { ongoingExam, submitExam } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
-import { Link, useRouter } from 'expo-router';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import { useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
-import { Icon } from '../design/Icon';
+import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
-import { colours, minTouchSize, spacing } from '../design/tokens';
+import { spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 
@@ -43,65 +42,66 @@ export function StartScreen() {
 
   return (
     <Screen>
-      <View style={styles.hero}>
-        <AppText variant="display" accessibilityRole="header" style={styles.centred}>
-          {productName}
-        </AppText>
-        <AppText style={styles.centred}>{t('start.tagline')}</AppText>
-      </View>
-      <View style={styles.actions}>
-        {release === undefined ? (
-          <AppText variant="muted" style={styles.centred}>
-            {t('start.noContent')}
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.hero}>
+          <AppText variant="display" accessibilityRole="header" style={styles.centred}>
+            {productName}
           </AppText>
-        ) : (
-          <>
-            <Button
-              label={t('start.practise')}
-              onPress={() => {
-                router.push('/practice');
-              }}
-              testID="practise"
-            />
-            <Button
-              variant="secondary"
-              label={t('start.exam')}
-              onPress={() => {
-                router.push('/exam');
-              }}
-              testID="exam"
-            />
-            <Button
-              variant="secondary"
-              label={t('start.progress')}
-              onPress={() => {
-                router.push('/progress');
-              }}
-              testID="progress"
-            />
-            <Button
-              variant="secondary"
-              label={t('start.signs')}
-              onPress={() => {
-                router.push('/signs');
-              }}
-              testID="signs"
-            />
-          </>
-        )}
-      </View>
-      <Link href="/settings" asChild>
-        <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-          <Icon icon={Settings} />
-          <AppText style={styles.rowLabel}>{t('start.settings')}</AppText>
-          <Icon icon={ChevronRight} directional testID="settings-chevron" />
-        </Pressable>
-      </Link>
+          <AppText style={styles.centred}>{t('start.tagline')}</AppText>
+        </View>
+        <View style={styles.actions}>
+          {release === undefined ? (
+            <AppText variant="muted" style={styles.centred}>
+              {t('start.noContent')}
+            </AppText>
+          ) : (
+            <>
+              <Button
+                label={t('start.practise')}
+                onPress={() => {
+                  router.push('/practice');
+                }}
+                testID="practise"
+              />
+              <Button
+                variant="secondary"
+                label={t('start.exam')}
+                onPress={() => {
+                  router.push('/exam');
+                }}
+                testID="exam"
+              />
+              <Button
+                variant="secondary"
+                label={t('start.progress')}
+                onPress={() => {
+                  router.push('/progress');
+                }}
+                testID="progress"
+              />
+              <Button
+                variant="secondary"
+                label={t('start.signs')}
+                onPress={() => {
+                  router.push('/signs');
+                }}
+                testID="signs"
+              />
+            </>
+          )}
+        </View>
+        <LinkRow href="/settings" icon={Settings} label={t('start.settings')} testID="settings" />
+      </ScrollView>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  /** Fills the screen, so that the title stays in the middle, and scrolls when large text needs more room. */
+  content: {
+    flexGrow: 1,
+    paddingBottom: spacing.l,
+  },
   hero: {
     flex: 1,
     justifyContent: 'center',
@@ -113,19 +113,5 @@ const styles = StyleSheet.create({
   actions: {
     gap: spacing.m,
     marginBottom: spacing.l,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.m,
-    minHeight: minTouchSize,
-    marginBottom: spacing.l,
-    paddingHorizontal: spacing.s,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
-  rowLabel: {
-    flex: 1,
   },
 });

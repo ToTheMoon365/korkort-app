@@ -7,6 +7,7 @@ import { requestCode, signInWithCode } from '../account/client';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 
@@ -32,22 +33,10 @@ export function SignInScreen() {
   const { apiUrl, fetch } = account;
 
   if (apiUrl === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('account.unavailable')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('account.unavailable')} />;
   }
   if (step === 'done') {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.message}>
-          {t('signIn.done')}
-        </AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('signIn.done')} outcome />;
   }
 
   const address = email.trim().toLowerCase();
@@ -164,9 +153,6 @@ export function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
-  message: {
-    marginTop: spacing.m,
-  },
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,
