@@ -1,0 +1,433 @@
+// The coach through the app's real layout, router and local store, with the
+// release of the test package (WP-022). A stand-in for the API's coach route
+// answers with the events that the gateway streams (services/api/src/coach.ts).
+// The system test cases check the same against the gateway with recorded
+// model responses (WP-038).
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import type { CoachEvent } from '@kortklar/coach/protocol';
+import { parseRelease } from '@kortklar/content-schema';
+import { fetch as streamingFetch } from 'expo/fetch';
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+
+import RootLayout from '../../app/_layout';
+import * as config from '../account/config';
+import * as releases from '../content/releases';
+import { languageStore } from '../i18n/languageStore';
+import { eventLines, streamedResponse, type CoachCall, type StreamPart } from '../test/coach';
+import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+
+import { CoachScreen } from './CoachScreen';
+import { ExamResultScreen } from './ExamResultScreen';
+import { ExamReviewScreen } from './ExamReviewScreen';
+import { ExamSessionScreen } from './ExamSessionScreen';
+import { ExamStartScreen } from './ExamStartScreen';
+import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeSessionScreen } from './PracticeSessionScreen';
+import { ProgressScreen } from './ProgressScreen';
+import { ProvisionScreen } from './ProvisionScreen';
+import { SignInScreen } from './SignInScreen';
+import { StartScreen } from './StartScreen';
+
+jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
+
+const routes = {
+  _layout: RootLayout,
+  index: StartScreen,
+  coach: CoachScreen,
+  progress: ProgressScreen,
+  'sign-in': SignInScreen,
+  'practice/index': PracticeScopeScreen,
+  'practice/session': PracticeSessionScreen,
+  'practice/provision': ProvisionScreen,
+  'exam/index': ExamStartScreen,
+  'exam/session': ExamSessionScreen,
+  'exam/result': ExamResultScreen,
+  'exam/review': ExamReviewScreen,
+};
+
+const [testRelease] = releases
+  .bundledReleases()
+  .map(parseRelease)
+  .filter((release) => release.package.id === 'test');
+if (testRelease === undefined) throw new Error('The development build has no test package.');
+
+const unavailable =
+  'Coachen är inte tillgänglig just nu. Försök igen senare. Allt annat i appen fungerar som vanligt.';
+const limitReached = 'Du har ställt dagens alla frågor till coachen. Du kan fråga igen i morgon.';
+
+let calls: CoachCall[];
+let signals: AbortSignal[];
+/** The answers of the stand-in, one per question, in turn: a response, or no network. */
+let answers: ({ status: number; parts: StreamPart[] } | 'offline')[];
+
+function respond(status: number, parts: StreamPart[] = []) {
+  answers.push({ status, parts });
+}
+
+function answerWith(events: CoachEvent[]) {
+  respond(200, [{ data: eventLines(events) }]);
+}
+
+beforeEach(() => {
+  jest.spyOn(releases, 'bundledReleases').mockReturnValue([testRelease]);
+  clearStoredChoices();
+  deleteStore();
+  setDeviceLanguage('sv');
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  secureItems().set('session.token', 'session-token');
+  secureItems().set('session.email', 'learner@example.org');
+  calls = [];
+  signals = [];
+  answers = [];
+  jest.mocked(streamingFetch).mockImplementation((url, init) => {
+    const headers = (init?.headers ?? {}) as Record<string, string>;
+    calls.push({
+      url: typeof url === 'string' ? url : 'not a string',
+      authorization: headers.authorization,
+      body: typeof init?.body === 'string' ? (JSON.parse(init.body) as unknown) : init?.body,
+    });
+    if (init?.signal) signals.push(init.signal);
+    const next = answers.shift() ?? 'offline';
+    if (next === 'offline') return Promise.reject(new TypeError('Network request failed'));
+    return Promise.resolve(
+      streamedResponse(next.status, next.parts) as unknown as Awaited<
+        ReturnType<typeof streamingFetch>
+      >,
+    );
+  });
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
+
+async function press(name: string | RegExp, role: 'button' | 'link' = 'button') {
+  await fireEvent.press(screen.getByRole(role, { name }));
+}
+
+/** Lets the given time pass on the device's clock and its timers. */
+async function wait(ms: number) {
+  await act(async () => {
+    await jest.advanceTimersByTimeAsync(ms);
+  });
+}
+
+/** Answers the first question of test area 2 in practice, which shows its explanation. */
+async function practiseOneQuestion(initialUrl = '/practice') {
+  await renderRouter(routes, { initialUrl });
+  if (initialUrl === '/') await press('Öva');
+  await press('Testområde 2, 30 frågor');
+  await fireEvent.press(screen.getByTestId('option-b'));
+  await press('Svara');
+}
+
+/** Opens the coach from the explanation and acknowledges the AI notice. */
+async function openCoach() {
+  await press('Fråga coachen');
+  await press('Jag förstår');
+}
+
+async function ask(text: string) {
+  await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), text);
+  await press('Skicka');
+}
+
+/** The question on the screen. */
+function shownQuestion(): string {
+  const card = screen.getByTestId(/^question-test-q-/);
+  return String(card.props.testID).replace(/^question-/, '');
+}
+
+describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
+  it('TC-APP-028 asks about a practice question in the content language shown, with at most 500 characters', async () => {
+    languageStore.writeSecondary('ar');
+    answerWith([
+      { type: 'text', text: 'لأن القاعدة تنطبق هنا.' },
+      { type: 'end', questionsLeft: 19 },
+    ]);
+    await practiseOneQuestion();
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    await openCoach();
+
+    // The question that the coach is about, in Arabic.
+    expect(
+      screen.getByText('سؤال الاختبار 1 في مجال الاختبار 2: ما الإجابة الصحيحة؟'),
+    ).toBeOnTheScreen();
+    const field = screen.getByLabelText('Din fråga till coachen');
+    expect(field).toHaveProp('maxLength', 500);
+    await fireEvent.changeText(field, 'x'.repeat(500));
+    expect(screen.getByTestId('coach-characters')).toHaveTextContent('500 av 500 tecken');
+    await ask('  لماذا لا تنطبق قاعدة اليمين هنا؟  ');
+
+    expect(await screen.findByText('لأن القاعدة تنطبق هنا.')).toBeOnTheScreen();
+    expect(calls).toEqual([
+      {
+        url: 'https://api.kortklar.test/api/coach',
+        authorization: 'Bearer session-token',
+        body: {
+          packageId: 'test',
+          release: testRelease.number,
+          questionId: 'test-q-2-01',
+          language: 'ar',
+          text: 'لماذا لا تنطبق قاعدة اليمين هنا؟',
+        },
+      },
+    ]);
+  });
+
+  it('TC-APP-028 asks about a question in the review of an exam in the content language shown', async () => {
+    languageStore.writeSecondary('ar');
+    answerWith([
+      { type: 'text', text: 'لأن القاعدة تنطبق هنا.' },
+      { type: 'end', questionsLeft: 19 },
+    ]);
+    await renderRouter(routes, { initialUrl: '/' });
+    await press('Gör ett prov');
+    await press('Starta provet');
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    await press('Lämna in provet');
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    await press('Gå igenom provet');
+    const questionId = shownQuestion();
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    await openCoach();
+    await ask('لماذا؟');
+
+    expect(await screen.findByText('لأن القاعدة تنطبق هنا.')).toBeOnTheScreen();
+    expect(calls.map((call) => call.body)).toEqual([
+      expect.objectContaining({ questionId, language: 'ar', text: 'لماذا؟' }),
+    ]);
+  });
+
+  it('asks a signed-out learner to sign in first', async () => {
+    secureItems().clear();
+    await practiseOneQuestion();
+    await press('Fråga coachen');
+
+    expect(screen.getByText('Logga in för att fråga coachen.')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+    await press('Logga in');
+    expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
+  });
+
+  it("says that the coach opens with the pilot's server while the app has none (D-116)", async () => {
+    jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
+    await practiseOneQuestion();
+    await press('Fråga coachen');
+
+    expect(screen.getByText('Coachen öppnar när pilotens server är i drift.')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+  });
+});
+
+describe('the answer (SWR-APP-037, SWR-APP-038)', () => {
+  it('TC-APP-029 shows the first part of the answer when it arrives and adds each further part', async () => {
+    jest.useFakeTimers();
+    const parts = ['Högerregeln', ' gäller', ' i korsningar', ' utan', ' vägmärken.'];
+    respond(200, [
+      ...parts.map((text) => ({ data: eventLines([{ type: 'text', text }]), pauseMs: 500 })),
+      { data: eventLines([{ type: 'end', questionsLeft: 19 }]) },
+    ]);
+    await practiseOneQuestion();
+    await openCoach();
+    await ask('Varför gäller högerregeln här?');
+
+    await wait(499);
+    expect(screen.queryByTestId('coach-text')).toBeNull();
+    expect(screen.getByText('Coachen svarar …')).toBeOnTheScreen();
+    for (let count = 1; count <= parts.length; count += 1) {
+      await wait(count === 1 ? 1 : 500);
+      expect(screen.getByTestId('coach-text')).toHaveTextContent(parts.slice(0, count).join(''));
+    }
+    await wait(0);
+    expect(screen.queryByText('Coachen svarar …')).toBeNull();
+  });
+
+  it('TC-APP-030 shows the provisions that the answer cites, and opens the wording of each', async () => {
+    answerWith([
+      { type: 'text', text: 'Läs de här bestämmelserna.' },
+      { type: 'source', provisionId: 'testforordningen-1-1' },
+      { type: 'source', provisionId: 'testforordningen-1-2' },
+      { type: 'end', questionsLeft: 19 },
+    ]);
+    await practiseOneQuestion();
+    await openCoach();
+    await ask('Vilken regel gäller?');
+    await screen.findByText('Läs de här bestämmelserna.');
+
+    for (const section of ['1 kap. 1 §', '1 kap. 2 §']) {
+      await press(`Testförordningen (2026:1) ${section}`, 'link');
+      expect(
+        screen.getByText(
+          `Detta är den påhittade lydelsen av ${section} i Testförordningen (2026:1). Den finns bara för att testa appen.`,
+        ),
+      ).toBeOnTheScreen();
+      await press('Tillbaka');
+    }
+  });
+
+  it('drops an answer that the coach declines, and keeps the question', async () => {
+    answerWith([
+      { type: 'text', text: 'Det här' },
+      { type: 'error', error: 'declined', questionsLeft: 19 },
+    ]);
+    await practiseOneQuestion();
+    await openCoach();
+    await ask('En fråga som coachen avböjer');
+
+    expect(
+      await screen.findByText(
+        'Coachen kan inte svara på den frågan. Försök att fråga på ett annat sätt.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Det här')).toBeNull();
+    expect(screen.getByLabelText('Din fråga till coachen')).toHaveProp(
+      'value',
+      'En fråga som coachen avböjer',
+    );
+  });
+});
+
+describe('the AI notice and label (SWR-APP-039, SWR-APP-040)', () => {
+  it('TC-APP-031 asks a new learner to acknowledge the AI notice once, and labels every answer', async () => {
+    answerWith([
+      { type: 'text', text: 'Svar ett.' },
+      { type: 'end', questionsLeft: 19 },
+    ]);
+    answerWith([
+      { type: 'text', text: 'Svar två.' },
+      { type: 'end', questionsLeft: 18 },
+    ]);
+    await practiseOneQuestion();
+    await press('Fråga coachen');
+
+    expect(screen.getByRole('header', { name: 'Svaren skapas av AI' })).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+    await press('Jag förstår');
+    await ask('Första frågan?');
+    await screen.findByText('Svar ett.');
+    await ask('Andra frågan?');
+    await screen.findByText('Svar två.');
+
+    expect(screen.getAllByText('Svar skapat av AI')).toHaveLength(2);
+    await press('Tillbaka');
+    await press('Fråga coachen');
+    expect(screen.queryByText('Svaren skapas av AI')).toBeNull();
+    expect(screen.getByLabelText('Din fråga till coachen')).toBeOnTheScreen();
+  });
+});
+
+describe('coach questions left (SWR-APP-041)', () => {
+  it('TC-APP-032 counts down the questions left and says when the daily limit is reached', async () => {
+    for (const left of [2, 1, 0]) {
+      answerWith([
+        { type: 'text', text: `Svar med ${String(left)} kvar.` },
+        { type: 'end', questionsLeft: left },
+      ]);
+    }
+    answerWith([{ type: 'error', error: 'daily-limit', questionsLeft: 0 }]);
+    await practiseOneQuestion();
+    await openCoach();
+
+    for (const [left, count] of [
+      [2, '2 frågor kvar i dag'],
+      [1, '1 fråga kvar i dag'],
+      [0, '0 frågor kvar i dag'],
+    ] as const) {
+      expect(screen.queryByText(limitReached)).toBeNull();
+      await ask('Varför?');
+      await screen.findByText(`Svar med ${String(left)} kvar.`);
+      expect(screen.getByTestId('questions-left')).toHaveTextContent(count);
+    }
+    expect(screen.getByText(limitReached)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Skicka' })).toBeDisabled();
+
+    // A new visit the same day learns of the limit from the gateway.
+    await press('Tillbaka');
+    await press('Fråga coachen');
+    await ask('En fjärde fråga?');
+    expect(await screen.findByText(limitReached)).toBeOnTheScreen();
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('0 frågor kvar i dag');
+  });
+});
+
+describe('the coach unavailable (SWR-APP-042)', () => {
+  it('TC-APP-033 says that the coach is unavailable without a network, on a gateway error, at the cap and on an AI timeout, and the rest of the app keeps working', async () => {
+    // Flight mode: the request does not get through.
+    answers.push('offline');
+    // A gateway error.
+    respond(502);
+    // The monthly cap is reached: the gateway answers before the model.
+    answerWith([{ type: 'error', error: 'unavailable', questionsLeft: 20 }]);
+    // The model times out during the answer.
+    answerWith([
+      { type: 'text', text: 'Därför att' },
+      { type: 'error', error: 'unavailable', questionsLeft: 19 },
+    ]);
+    await practiseOneQuestion('/');
+    await openCoach();
+
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      await ask('Varför?');
+      expect(await screen.findByText(unavailable)).toBeOnTheScreen();
+      expect(screen.queryByText('Därför att')).toBeNull();
+      expect(screen.getByLabelText('Din fråga till coachen')).toHaveProp('value', 'Varför?');
+    }
+    expect(calls).toHaveLength(4);
+
+    // Practice goes on.
+    await press('Tillbaka');
+    await press('Nästa fråga');
+    await fireEvent.press(screen.getByTestId('option-a'));
+    await press('Svara');
+    expect(screen.getByTestId('session-counts')).toHaveTextContent(/^Besvarade: 2 · /);
+    // Progress and the exam open.
+    await fireEvent.press(screen.getByTestId('end-session'));
+    await press('Tillbaka');
+    await press('Framsteg');
+    expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
+    await press('Tillbaka');
+    await press('Gör ett prov');
+    await press('Starta provet');
+    expect(screen.getByTestId(/^question-test-q-/)).toBeOnTheScreen();
+  });
+
+  it('says when the session has ended, and when the account has no access to the package', async () => {
+    respond(401);
+    respond(403);
+    await practiseOneQuestion();
+    await openCoach();
+
+    await ask('Varför?');
+    expect(
+      await screen.findByText(
+        'Din inloggning gäller inte längre. Logga in igen för att fråga coachen.',
+      ),
+    ).toBeOnTheScreen();
+    await ask('Varför?');
+    expect(
+      await screen.findByText('Ditt konto har inte tillgång till coachen för det här paketet.'),
+    ).toBeOnTheScreen();
+  });
+
+  it('ends an answer that is still arriving when the learner leaves the coach', async () => {
+    jest.useFakeTimers();
+    respond(200, [
+      { data: eventLines([{ type: 'text', text: 'Först' }]), pauseMs: 500 },
+      { data: eventLines([{ type: 'text', text: ' sedan' }]), pauseMs: 5000 },
+      { data: eventLines([{ type: 'end', questionsLeft: 19 }]) },
+    ]);
+    await practiseOneQuestion();
+    await openCoach();
+    await ask('Varför?');
+    await wait(500);
+    expect(screen.getByTestId('coach-text')).toHaveTextContent('Först');
+
+    await press('Tillbaka');
+    expect(signals.map((signal) => signal.aborted)).toEqual([true]);
+    await wait(5000);
+    expect(screen.getByRole('button', { name: 'Nästa fråga' })).toBeOnTheScreen();
+  });
+});

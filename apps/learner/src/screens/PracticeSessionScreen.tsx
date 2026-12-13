@@ -13,6 +13,7 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 
+import { CoachButton } from '../coach/CoachButton';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
@@ -119,6 +120,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
         />
         {answer !== undefined && (
           <View
+            style={styles.feedback}
             onLayout={(event) => {
               // Brings the feedback into view once, when it appears.
               scroll.current?.scrollTo({
@@ -136,6 +138,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
                 router.push({ pathname: '/practice/provision', params: { id } });
               }}
             />
+            <CoachButton question={question} language={shown.language} />
           </View>
         )}
       </ScrollView>
@@ -210,6 +213,9 @@ const styles = StyleSheet.create({
     gap: spacing.l,
     paddingTop: spacing.m,
     paddingBottom: spacing.l,
+  },
+  feedback: {
+    gap: spacing.m,
   },
   tools: {
     flexDirection: 'row',

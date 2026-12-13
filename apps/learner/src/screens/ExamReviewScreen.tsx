@@ -10,6 +10,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
+import { CoachButton } from '../coach/CoachButton';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -107,6 +108,7 @@ export function ExamReviewScreen() {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
               }}
             />
+            <CoachButton question={question} language={shown.language} />
             <ReportButton question={question} language={shown.language} />
             <ReadAloudButton
               key={`${question.id}-${shown.language}`}
