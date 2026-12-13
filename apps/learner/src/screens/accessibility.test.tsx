@@ -7,12 +7,16 @@
 import { afterEach, beforeEach, describe, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import { signPractice } from '@kortklar/core';
+import { fetch as streamingFetch } from 'expo/fetch';
 import { fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { expectAccessible } from '../test/accessibility';
+import { eventLines, streamedResponse } from '../test/coach';
 import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+
+jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';
@@ -195,6 +199,48 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     await renderRouter(appDirectory, { initialUrl: '/settings' });
+    expectAccessible();
+  });
+
+  it('the coach: the AI notice, the question, the answer and the daily limit', async () => {
+    fakeApi();
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    jest
+      .mocked(streamingFetch)
+      .mockResolvedValueOnce(
+        streamedResponse(200, [
+          {
+            data: eventLines([
+              { type: 'text', text: 'Regeln gäller här, eftersom vägen saknar skyltar.' },
+              { type: 'end', questionsLeft: 19 },
+            ]),
+          },
+        ]) as unknown as Awaited<ReturnType<typeof streamingFetch>>,
+      )
+      .mockResolvedValueOnce(
+        streamedResponse(200, [
+          { data: eventLines([{ type: 'error', error: 'daily-limit', questionsLeft: 0 }]) },
+        ]) as unknown as Awaited<ReturnType<typeof streamingFetch>>,
+      );
+    await renderRouter(appDirectory, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    const { wrong } = optionsOfShown();
+    await fireEvent.press(screen.getByTestId(`option-${wrong}`));
+    await press('Svara');
+    await press('Fråga coachen');
+    expectAccessible();
+
+    await press('Jag förstår');
+    expectAccessible();
+    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Varför?');
+    await press('Skicka');
+    await screen.findByText('Regeln gäller här, eftersom vägen saknar skyltar.');
+    expectAccessible();
+
+    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Och nu?');
+    await press('Skicka');
+    await screen.findByText(/dagens alla frågor/);
     expectAccessible();
   });
 });
