@@ -122,7 +122,7 @@ describe('a new version without automatic updates (SWR-APP-147, SWR-APP-148)', (
     expect(mockServer.restarts).toBe(1);
   });
 
-  it('keeps the version it has when the download fails, and lets the learner try again', async () => {
+  it('TC-APP-113 keeps the version it has when the download fails, and lets the learner try again', async () => {
     mockServer.offers = 'update';
     mockServer.downloadFails = true;
     await start();
