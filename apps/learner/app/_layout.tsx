@@ -8,21 +8,24 @@ import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StoreProvider } from '../src/store/StoreProvider';
 import { SyncProvider } from '../src/sync/SyncProvider';
+import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
 
 /** Gesture Handler needs its root view around every screen that has gestures, such as the image zoom (ADR-011). */
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <StoreProvider>
-        <StudyPackageProvider>
-          <LanguageProvider>
-            <AccountProvider>
-              <SyncProvider>
-                <Navigator />
-              </SyncProvider>
-            </AccountProvider>
-          </LanguageProvider>
-        </StudyPackageProvider>
+        <TelemetryProvider>
+          <StudyPackageProvider>
+            <LanguageProvider>
+              <AccountProvider>
+                <SyncProvider>
+                  <Navigator />
+                </SyncProvider>
+              </AccountProvider>
+            </LanguageProvider>
+          </StudyPackageProvider>
+        </TelemetryProvider>
       </StoreProvider>
     </GestureHandlerRootView>
   );
