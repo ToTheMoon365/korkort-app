@@ -3,7 +3,8 @@
 // that invite testers and end their access. WP-023 adds the error reports
 // and official results that learners send, and their handling in the admin.
 // WP-020 adds the coach: its route, storage, Bedrock adapter, cap warning,
-// retention and admin functions.
+// retention and admin functions. WP-034 adds the app's session starts and
+// crash reports, and the share of sessions without a crash.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
@@ -39,3 +40,10 @@ export {
   type SyncRequest,
   type SyncResponse,
 } from './sync.ts';
+export {
+  crashFreeWeek,
+  crashReportDays,
+  deleteOldCrashReports,
+  mondayOf,
+  type CrashFreeWeek,
+} from './telemetry.ts';

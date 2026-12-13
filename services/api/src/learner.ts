@@ -10,6 +10,12 @@ import {
   storeOfficialResult,
 } from './reports.ts';
 import { sync, syncRequest } from './sync.ts';
+import {
+  appSessionRequest,
+  crashReportRequest,
+  storeAppSession,
+  storeCrashReport,
+} from './telemetry.ts';
 
 export interface LearnerOptions {
   db: Database;
@@ -18,9 +24,9 @@ export interface LearnerOptions {
 
 /**
  * The learner's routes: the sync of answers, settings and entitlements
- * (WP-025), error reports (SWR-API-001) and official test results
- * (SWR-API-004). Each needs the session of the learner's device, sent as a
- * bearer token.
+ * (WP-025), error reports (SWR-API-001), official test results
+ * (SWR-API-004), and the app's session starts and crash reports (WP-034).
+ * Each needs the session of the learner's device, sent as a bearer token.
  */
 export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
   const learner = new Hono();
@@ -53,6 +59,30 @@ export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
     if ('refused' in stored)
       return c.json({ error: 'The date of the test is in the future.' }, 400);
     return c.json({ id: stored.stored }, 201);
+  });
+
+  learner.post('/app-sessions', async (c) => {
+    const userId = await accountOf(c);
+    if (userId === undefined) return c.json({ error: 'Sign in to report a session.' }, 401);
+    const session = appSessionRequest.safeParse(await c.req.json().catch(() => null));
+    if (!session.success) {
+      return c.json({ error: 'Invalid app session.', issues: z.flattenError(session.error) }, 400);
+    }
+    const stored = await storeAppSession(db, userId, session.data, new Date());
+    if (stored === 'future') return c.json({ error: 'The session starts in the future.' }, 400);
+    return c.json({ id: session.data.id }, 201);
+  });
+
+  learner.post('/crash-reports', async (c) => {
+    const userId = await accountOf(c);
+    if (userId === undefined) return c.json({ error: 'Sign in to report a crash.' }, 401);
+    const report = crashReportRequest.safeParse(await c.req.json().catch(() => null));
+    if (!report.success) {
+      return c.json({ error: 'Invalid crash report.', issues: z.flattenError(report.error) }, 400);
+    }
+    const stored = await storeCrashReport(db, report.data, new Date());
+    if (stored === 'future') return c.json({ error: 'The crash is in the future.' }, 400);
+    return c.json({ id: report.data.id }, 201);
   });
 
   learner.post('/sync', async (c) => {

@@ -356,3 +356,52 @@ export const coachTurns = pgTable(
   },
   (table) => [index('coach_turns_by_conversation').on(table.conversationId, table.askedAt)],
 );
+
+/** The platforms that the app reports. */
+export const appPlatforms = ['android', 'ios'] as const;
+
+/**
+ * The start of an app session (SWR-APP-131): the app was started, or it came
+ * back to the foreground after 30 minutes or more. It names the account only
+ * by its analytics ID, which deleting the account sets to null (PD-013).
+ */
+export const appSessions = pgTable(
+  'app_sessions',
+  {
+    /** The ID that the device gave the session, a UUID version 7. */
+    id: uuid('id').primaryKey(),
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, { onDelete: 'set null' }),
+    startedAt: time('started_at').notNull(),
+    appVersion: text('app_version').notNull(),
+    platform: text('platform', { enum: appPlatforms }).notNull(),
+    osVersion: text('os_version').notNull(),
+  },
+  (table) => [index('app_sessions_by_start').on(table.startedAt)],
+);
+
+/**
+ * A crash or an unhandled error in the app (SWR-APP-132), with no personal
+ * data (SWR-APP-133). It names only its app session, and it is deleted after
+ * 90 days (PD-014).
+ */
+export const crashReports = pgTable(
+  'crash_reports',
+  {
+    /** The ID that the device gave the report, a UUID version 7. */
+    id: uuid('id').primaryKey(),
+    sessionId: uuid('session_id').notNull(),
+    occurredAt: time('occurred_at').notNull(),
+    /** Whether the error ended the app, which makes its session one with a crash (SWR-API-075). */
+    fatal: boolean('fatal').notNull(),
+    appVersion: text('app_version').notNull(),
+    platform: text('platform', { enum: appPlatforms }).notNull(),
+    osVersion: text('os_version').notNull(),
+    errorName: text('error_name').notNull(),
+    message: text('message').notNull(),
+    stack: text('stack').notNull(),
+  },
+  (table) => [
+    index('crash_reports_by_time').on(table.occurredAt),
+    index('crash_reports_by_session').on(table.sessionId),
+  ],
+);
