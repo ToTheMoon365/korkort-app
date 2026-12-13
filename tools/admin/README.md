@@ -66,6 +66,29 @@ pnpm admin coach-cap 36
 
 `coach` shows the AI cost of the month, the monthly cap and the share of it used, in US dollars before VAT, and the daily limit (SWR-ADM-003). `coach-limit` sets the number of coach questions per learner and day, from 0 to 1000 (SWR-ADM-001). `coach-cap` sets the monthly cap, at most 36 dollars, which is about SEK 500 with VAT (D-042, SWR-ADM-002). At 80% of the cap, you get one email for the month, and at the cap the coach stops answering until the next month or until you raise it.
 
+## Surveys and reasons for stopping
+
+```sh
+pnpm admin survey-create tools/admin/example-survey.json
+pnpm admin surveys
+pnpm admin survey <id>
+pnpm admin survey-close <id>
+pnpm admin stop-reasons
+```
+
+`survey-create` creates a survey from a JSON file (SWR-ADM-013). [example-survey.json](example-survey.json) is the survey of the pilot's exit criteria: whether the tester would pay for the app and the tester's rating of it (D-040). Copy it, and change the texts and the last day:
+
+| Field | Holds |
+|---|---|
+| `name` | The name in the admin. Learners never see it. |
+| `endsOn` | The last day when the app shows the survey, in Swedish time. |
+| `accountsOpenedFrom`, `accountsOpenedTo` | The group: the accounts opened from and to these days. Leave both out for every account. |
+| `questions` | 1 to 5 questions. A `single-choice` has 2 to 8 `options`, a `rating` goes from 1 to 5, and a `free-text` takes up to 500 characters. |
+| `wouldPay` | On a single choice, the numbers of the options that mean that the learner would pay, counting from 0. |
+| `appRating` | `true` on the rating of the app. |
+
+The app shows the survey once, at the next start after its sync gets it, and the learner answers or dismisses it. `survey` shows the count and share of each option, the share that would pay against the 60% of D-040, the count of each rating with the mean, and the free texts (SWR-ADM-014). `survey-close` stops the app from showing a survey before its last day. `stop-reasons` shows how often learners chose each reason for stopping and their own words, the newest first (SWR-ADM-015). The API removes email addresses and phone numbers from the free texts.
+
 ## Crash-free sessions
 
 ```sh

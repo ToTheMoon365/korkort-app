@@ -325,6 +325,147 @@ describe('the crash-free share in the admin scripts (SWR-API-075)', () => {
   });
 });
 
+describe('surveys and reasons for stopping in the admin scripts (SWR-ADM-013 to SWR-ADM-015)', () => {
+  /** Sends what the app sends, with a learner's session. */
+  function send(token: string, route: string, body: object) {
+    return api.app.request(`/api${route}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+  }
+
+  it('TC-ADM-004 shows the count per option, the mean rating and the free texts', async () => {
+    await admin('sign-in', 'owner@example.org');
+    const example = path.join(import.meta.dirname, 'example-survey.json');
+    const created = await admin('survey-create', example);
+    expect(created.code).toBe(0);
+    const [first, idLine] = created.output.split('\n');
+    expect(first).toBe(
+      'Created the survey "Pilot exit survey" for every account, shown until 2027-03-31.',
+    );
+    const id = idLine?.replace('id ', '') ?? '';
+
+    // Ten testers answer, one a minute; five of them also give reasons for stopping.
+    const answers = [
+      [0, 5, 'Fler bilder i frågorna.'],
+      [0, 4, null],
+      [0, 4, null],
+      [0, 5, 'Bra förklaringar.'],
+      [0, 3, null],
+      [0, 4, null],
+      [1, 4, null],
+      [1, 3, 'Svårt att hitta provet.'],
+      [2, 2, null],
+      [0, 5, null],
+    ];
+    const reasons = [
+      { reasons: ['took-a-break'], text: '' },
+      { reasons: ['took-a-break', 'something-else'], text: 'Jobbet tog all tid.' },
+      { reasons: ['passed-the-test'], text: '' },
+      { reasons: ['other-app-or-book'], text: '' },
+      { reasons: [], text: 'Mobilen gick sönder.' },
+    ];
+    const emails = answers.map((_, index) => `tester${String(index)}@example.org`);
+    await admin('invite', '--until', '2027-06-30', ...emails);
+    for (const [index, email] of emails.entries()) {
+      vi.setSystemTime(now.getTime() + index * 60_000);
+      const token = await signedIn(api, email);
+      const reply = { surveyId: id, answers: answers[index], repliedAt: Date.now() };
+      expect((await send(token, '/survey-replies', reply)).status).toBe(201);
+      const reason = reasons[index];
+      if (reason !== undefined) {
+        const answer = { id: randomUUID(), occasion: 'break', ...reason, givenAt: Date.now() };
+        expect((await send(token, '/stop-reasons', answer)).status).toBe(201);
+      }
+    }
+
+    expect(await admin('survey', id)).toEqual({
+      code: 0,
+      output: [
+        '"Pilot exit survey" for every account, shown until 2027-03-31: 10 answered, 0 dismissed.',
+        '',
+        '1. Skulle du betala för appen när den kommer ut? (10 answers)',
+        '   Ja         7   70%',
+        '   Kanske     2   20%',
+        '   Nej        1   10%',
+        '   Would pay: 7 of 10, 70% (D-040 asks for at least 60%).',
+        '',
+        '2. Vilket betyg ger du appen, från 1 till 5? (10 answers, mean 3.90)',
+        '   1     0',
+        '   2     1',
+        '   3     2',
+        '   4     4',
+        '   5     3',
+        '',
+        '3. Vad ska vi göra bättre? (3 answers)',
+        '   2027-02-10 10:07  "Svårt att hitta provet."',
+        '   2027-02-10 10:03  "Bra förklaringar."',
+        '   2027-02-10 10:00  "Fler bilder i frågorna."',
+      ].join('\n'),
+    });
+    expect(await admin('stop-reasons')).toEqual({
+      code: 0,
+      output: [
+        'Reasons for stopping in 5 answers:',
+        '   Passed the test                1',
+        '   Took a break                   2',
+        '   The app did not help           0',
+        '   Uses another app or a book     1',
+        '   Something else                 1',
+        '',
+        "The learners' own words, the newest first:",
+        '   2027-02-10 10:04  after a break  "Mobilen gick sönder."',
+        '   2027-02-10 10:01  after a break  "Jobbet tog all tid."',
+      ].join('\n'),
+    });
+
+    expect(await admin('survey-close', id)).toEqual({
+      code: 0,
+      output: 'Closed the survey "Pilot exit survey". The app no longer shows it.',
+    });
+    expect(await admin('surveys')).toEqual({
+      code: 0,
+      output: [
+        '"Pilot exit survey" for every account, closed at 2027-02-10 10:09: 10 answered, 0 dismissed.',
+        `  id ${id}`,
+      ].join('\n'),
+    });
+    expect(await admin('survey-close', id)).toEqual({
+      code: 1,
+      output: 'Error: The survey is already closed.',
+    });
+  });
+
+  it('explains what is wrong with a survey file, and lists no surveys at first', async () => {
+    await admin('sign-in', 'owner@example.org');
+    expect(await admin('surveys')).toEqual({ code: 0, output: 'No surveys.' });
+    expect(await admin('stop-reasons')).toEqual({
+      code: 0,
+      output: 'No reasons for stopping yet.',
+    });
+
+    const file = path.join(folder, 'survey.json');
+    await writeFile(
+      file,
+      JSON.stringify({ name: 'Too late', endsOn: '2027-02-09', questions: [] }),
+    );
+    const refused = await admin('survey-create', file);
+    expect(refused.code).toBe(1);
+    expect(refused.output).toContain('Error: Invalid survey.');
+    expect(refused.output).toContain('→ at questions');
+
+    await writeFile(file, '{ "name": ');
+    expect((await admin('survey-create', file)).output).toMatch(
+      /^Error: cannot read the survey in .*survey\.json: /,
+    );
+    expect((await admin('survey-create', path.join(folder, 'missing.json'))).code).toBe(2);
+    expect((await admin('survey-create')).code).toBe(2);
+    expect((await admin('survey', randomUUID())).output).toBe('Error: There is no such survey.');
+    expect((await admin('surveys', 'all')).code).toBe(2);
+  });
+});
+
 describe('lists of addresses', () => {
   it('TC-ADM-001 lists the error reports and lets the content editor resolve them', async () => {
     const hour = 60 * 60 * 1000;
