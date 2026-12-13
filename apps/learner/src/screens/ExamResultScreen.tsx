@@ -14,10 +14,10 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -48,12 +48,7 @@ export function ExamResultScreen() {
   const [result] = useState(() => resultOf(db, id));
 
   if (result === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('exam.notFound')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('exam.notFound')} />;
   }
   const { exam, outcome, testAreas } = result;
   const colour = outcome.passed ? colours.correct : colours.incorrect;
@@ -91,7 +86,7 @@ export function ExamResultScreen() {
           />
         ))}
       </ScrollView>
-      <View style={styles.actions}>
+      <View style={styles.actions} testID="action-bar">
         <Button
           label={t('exam.review')}
           onPress={() => {
@@ -202,8 +197,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.m,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colours.divider,
-  },
-  message: {
-    marginTop: spacing.l,
   },
 });

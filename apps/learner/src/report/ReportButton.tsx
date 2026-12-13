@@ -44,6 +44,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: spacing.s,
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     paddingHorizontal: spacing.s,
     borderRadius: radius,
   },

@@ -47,6 +47,7 @@ export function Button({ label, variant = 'primary', disabled = false, ...props 
 const styles = StyleSheet.create({
   button: {
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius,

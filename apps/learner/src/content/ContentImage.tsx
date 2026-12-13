@@ -42,12 +42,16 @@ export function ContentImage({ packageId, file, alt, style, testID }: ContentIma
       </View>
     );
   }
+  // An image without a text alternative is decoration, which screen readers
+  // skip (WCAG 1.1.1). The content checks require one for every image that
+  // is needed to answer (SWR-APP-072).
   return (
     <View
-      accessible
-      accessibilityRole="image"
+      accessible={alt !== undefined}
+      accessibilityRole={alt === undefined ? undefined : 'image'}
       accessibilityLabel={alt?.text}
       accessibilityLanguage={alt?.language}
+      importantForAccessibility={alt === undefined ? 'no-hide-descendants' : 'yes'}
       style={[{ aspectRatio: aspectRatioOf(xml) }, style]}
       testID={testID}
     >

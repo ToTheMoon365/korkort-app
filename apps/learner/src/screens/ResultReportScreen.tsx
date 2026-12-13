@@ -16,6 +16,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -47,12 +48,7 @@ export function ResultReportScreen() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   if (release === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('start.noContent')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('start.noContent')} />;
   }
   return <ResultForm release={release} />;
 }
@@ -69,14 +65,7 @@ function ResultForm({ release }: { release: InstalledRelease }) {
   const { licenceCategory } = release.definition;
 
   if (sent) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.message}>
-          {t('resultReport.sent')}
-        </AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('resultReport.sent')} outcome />;
   }
 
   function send() {
@@ -199,9 +188,6 @@ function StepButton({ label, icon, disabled, onPress }: StepButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  message: {
-    marginTop: spacing.m,
-  },
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,
@@ -223,12 +209,14 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: spacing.m,
   },
   choice: {
     justifyContent: 'center',
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,

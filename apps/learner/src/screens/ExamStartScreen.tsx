@@ -17,6 +17,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -34,12 +35,7 @@ export function ExamStartScreen() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   if (release === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('start.noContent')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('start.noContent')} />;
   }
   return <ExamStart release={release} />;
 }
@@ -124,7 +120,7 @@ function ExamStart({ release }: { release: InstalledRelease }) {
         )}
       </ScrollView>
       {ready && (
-        <View style={styles.actions}>
+        <View style={styles.actions} testID="action-bar">
           <Button label={t('exam.start')} onPress={start} testID="start-exam" />
         </View>
       )}
@@ -202,8 +198,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.m,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colours.divider,
-  },
-  message: {
-    marginTop: spacing.l,
   },
 });
