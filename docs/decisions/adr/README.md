@@ -21,6 +21,7 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 | [ADR-009](ADR-009-in-app-purchases-and-notifications.md) | In-app purchases and notifications | accepted |
 | [ADR-010](ADR-010-updates-from-the-eu.md) | Over-the-air updates and the pilot APK from the EU | accepted; the PO decided section 3 with D-110 |
 | [ADR-011](ADR-011-images-in-the-pilot.md) | Images in the pilot app | accepted |
+| [ADR-012](ADR-012-staff-second-factor.md) | The second factor and the access log of staff accounts | accepted |
 
 A decision that changes the architecture gets a new ADR (process handbook, section 12).
 

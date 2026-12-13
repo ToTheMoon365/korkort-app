@@ -3,11 +3,11 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.13
+version: 0.14
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
+sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010, ADR-012
 ---
 
 # Data Inventory
@@ -110,8 +110,8 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-017 | A staff account: the email address, the two-factor secret and the role. The table `staff` marks an account (PD-001) as a staff account and holds the time when it became one. The two-factor secret follows with SWR-API-088. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. | SWR-API-088, SWR-AI-014 |
-| PD-018 | The staff access log: the staff account, the time, the action and the affected account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. | SWR-API-089 |
+| PD-017 | A staff account: the email address, the two-factor secret and the role. The table `staff` marks an account (PD-001) as a staff account and holds the time when it became one, the secret of the authenticator app sealed with a key from the service's secret, the step of the last code used and the count of wrong codes in a row (ADR-012). The table `staff_sessions` holds when a code last confirmed each staff session and its wrong codes. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. A confirmation goes with its session (PD-005), and a new secret replaces the old one. | SWR-API-088, SWR-AI-014 |
+| PD-018 | The staff access log (table `staff_access_log`): the staff account, the time, the action as the method and path of the request, the status of the answer and the affected account. It holds the IDs of the accounts, and no IP address and no content of the request. An entry stays when an account is erased, and then names no account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. A daily job deletes older entries (`staff:retention`). | SWR-API-089 |
 | PD-019 | Application logs: the request, its status and timing, error codes, and the token counts and costs of coach calls. They include the account's random ID where a request needs it. They contain no IP address, identity number, payment data, sign-in code, session token or coach text. | Run the service and find faults. | Legitimate interest | Scaleway Cockpit, Paris (SVC-001) | 7 days, Cockpit's free default for logs. | SWR-API-091, SWR-AI-025 |
 | PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091 |
 | PD-021 | The emails that the API sends: sign-in codes, codes that confirm a new address, invitations, notices of a changed address and the cost cap warning to the business owner. For each email, Scaleway keeps the recipient address, the subject, the time and the delivery status. It deletes the content once the recipient's mail server accepts it. Subjects carry no code and no other personal data (G-5). | Deliver the email. | Contract. Legitimate interest for invitations. | Scaleway Transactional Email, Paris (SVC-001) | Content: until it is delivered. Sending records: as long as the sending domain is active. The sending records of an erased account are deleted on request to Scaleway's support (G-5). | SWR-API-009, SWR-API-015, SWR-ADM-007 |
@@ -207,3 +207,4 @@ None yet.
 | 0.11 | 2026-12-13 | WP-026: the device keeps the address of the account whose answers its store holds in secure storage (PD-001). Settings (PD-008) carry the time of their last change to the API. |
 | 0.12 | 2026-12-13 | WP-027: the code that confirms a new address is kept like a sign-in code (PD-003), and its requests count towards the same limit (PD-004, PD-021). When the address changes, the device's secure storage follows the new address (PD-001). |
 | 0.13 | 2026-12-13 | WP-034: PD-013 names the table `app_sessions` and when a session starts, and PD-014 names the table `crash_reports`, what a report holds and the daily job that deletes reports after 90 days. |
+| 0.14 | 2026-12-13 | WP-036: PD-017 holds the sealed secret of the staff member's authenticator app and the confirmations of the staff sessions, and PD-018 names the table `staff_access_log`, what an entry holds and the daily job that deletes entries after 12 months (ADR-012). |
