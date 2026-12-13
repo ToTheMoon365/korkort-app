@@ -64,6 +64,7 @@ The start screen also leads to an exam simulation. The preview has too few quest
 | [docs/04-software/](docs/04-software/) | Software requirements per subsystem (SWR) |
 | [docs/05-test/](docs/05-test/) | Test plan and test cases (TC) |
 | [docs/06-ux/](docs/06-ux/) | The UX specification: the screens, flows and components of the app and the web pages, for a designer |
+| [docs/07-pilot/](docs/07-pilot/) | The pilot's guides for testers, in Swedish: the [installation guide](docs/07-pilot/installation.md) |
 | [docs/decisions/](docs/decisions/) | Decision log, architecture decision records (ADR), the [tools landscape](docs/decisions/tools-landscape.md), the [risk register](docs/decisions/risk-register.md) and the [data inventory](docs/decisions/data-inventory.md) |
 | [apps/learner/](apps/learner/) | The learner app: Expo, React Native and Expo Router |
 | [packages/core/](packages/core/) | The shared domain core: exam assembly, scoring, mastery and adaptive practice |

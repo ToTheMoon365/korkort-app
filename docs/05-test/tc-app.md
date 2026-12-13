@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.30
+version: 1.31
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1302,7 +1302,7 @@ status: approved
 
 ### TC-APP-103 Pilot installation
 
-Follow the Swedish instructions on a clean Android 9 phone: download the APK from the web pages, install it and sign in. Then publish an update and restart the app twice. Expected: a tester can install and sign in without help, the update is applied at the next start, and the build's update address is the system's own update server.
+Follow the Swedish installation guide, `docs/07-pilot/installation.md`, on a clean Android 9 phone: download the APK from the web pages, install it and sign in. Then publish an update and restart the app twice. Expected: a tester can install and sign in without help, the update is applied at the next start, and the build's update address is the system's own update server.
 
 ```test
 id: TC-APP-103
@@ -1421,3 +1421,4 @@ status: approved
 | 1.28 | 2026-12-13 | `apps/learner/src/screens/prompts.test.tsx` runs the procedures of TC-APP-091 and TC-APP-092 through the router with a fake API and a simulated clock, and `packages/local-store/test/surveys.test.ts` sends a survey reply and a reason after a break through the sync to the API on PGlite, which stores them under the analytics ID. The system test cases stay approved until they run on emulators against the pilot's server. |
 | 1.29 | 2026-12-13 | `apps/learner/src/screens/sync.test.tsx` runs the procedures of TC-APP-041 and TC-APP-043 through the router with a fake API and a simulated clock: a report and a result made offline reach the API at the first sync after the connection returns, and a report whose response was lost goes again with the same ID. `packages/local-store/test/sync.test.ts` sends both through the sync to the API on PGlite, which stores each once, and `apps/learner/src/progress/progress.test.tsx` checks that the readiness estimate counts only the answers until the end of the test date. The system test cases stay approved until they run on emulators against the pilot's server. |
 | 1.30 | 2026-12-13 | `apps/learner/src/screens/legal.test.tsx` runs the procedure of TC-APP-064 through the router with a fake API: the app asks for no code, and the API creates no account, until the terms are accepted, and the privacy notice and the terms open from the sign-in screen and from the settings with their version and date. The system test case stays approved until it runs on emulators against the pilot's server. |
+| 1.31 | 2026-12-13 | TC-APP-103 names the installation guide that it follows, `docs/07-pilot/installation.md` (SWR-APP-137). |
