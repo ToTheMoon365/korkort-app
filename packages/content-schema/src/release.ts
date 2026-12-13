@@ -45,7 +45,8 @@ export const releaseSchema = z.strictObject({
   number: z.int().min(1),
   /** When the release was built, in ISO 8601. */
   builtAt: time,
-  package: packageSchema,
+  /** The package definition without the record of the format check, which stays in the content folder. */
+  package: packageSchema.omit({ examFormatCheck: true }),
   questions: z.array(questionSchema.extend(publishedAt)),
   roadSigns: z.array(roadSignSchema.extend(publishedAt)),
   theorySections: z.array(theorySectionSchema.extend(publishedAt)),
@@ -169,7 +170,7 @@ export function buildRelease(
     format: releaseFormat,
     number: (previous?.number ?? 0) + 1,
     builtAt,
-    package: definition,
+    package: releasedDefinition(definition),
     questions,
     roadSigns,
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
@@ -177,6 +178,13 @@ export function buildRelease(
     published,
   };
   return { release, problems, newOrChanged };
+}
+
+/** The package definition as a release holds it: without the record of the format check (SWR-CMS-007). */
+function releasedDefinition(definition: ContentPackage): ContentRelease['package'] {
+  const released: ContentPackage = { ...definition };
+  delete released.examFormatCheck;
+  return released;
 }
 
 /** The key of an item in the archive index, for example `question/se-b-q-0001`. */

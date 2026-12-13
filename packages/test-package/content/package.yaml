@@ -53,3 +53,6 @@ examFormat:
     area-1: 4
     area-2: 4
     area-3: 4
+examFormatCheck:
+  checkedOn: 2026-12-01
+  sources: [ https://example.com/test-exam-format ]

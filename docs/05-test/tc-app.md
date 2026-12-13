@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.26
+version: 1.27
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -987,7 +987,7 @@ id: TC-APP-077
 title: Access from entitlements only
 verifies: SWR-APP-100, SYS-090, SYS-159
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-078 In-app purchase
@@ -1417,3 +1417,4 @@ status: approved
 | 1.24 | 2026-12-13 | `apps/learner/src/screens/changeEmail.test.tsx` runs the procedure of TC-APP-068 through the router with a fake API, and `services/api/test/accounts.test.ts` runs it against the API on PGlite (WP-027). The system test, in which the old address receives the notice by real email, follows (WP-038, D-116). |
 | 1.25 | 2026-12-13 | TC-APP-053 passed: `apps/learner/src/screens/accessibility.test.tsx` runs the checks of `apps/learner/src/test/accessibility.ts` over every route of the app as it opens, and over the states of the practice, exam, road sign, report, sign-in, change of address and coach flows (WP-033). The same checks run the part of TC-APP-055 that needs no layout: every text follows the system text size up to 200 %, and lies in a scroll view or a short fixed bar. TC-APP-055 measures the real layout on the emulator (WP-038), and TC-APP-052 and TC-APP-054 need TalkBack. |
 | 1.26 | 2026-12-13 | TC-APP-100 passed: `packages/local-store/test/telemetry.test.ts` starts 10 app sessions through the local store and the sync against the API on PGlite, with a crash in 2 of them and one of those queued offline. The API gets both reports with the app version, the system version and the stack trace and without the email address, sign-in code, token and quoted text that the error held, and the week's crash-free share is 80%. `apps/learner/src/telemetry/telemetry.test.tsx` covers the app's part: the session at start and after 30 minutes in the background, and the reports from the global error handler and from unhandled promise rejections (WP-034). TC-APP-101 reads the share with `pnpm admin crash-free`. |
+| 1.27 | 2026-12-13 | TC-APP-077 passed: `apps/learner/src/access/access.test.ts` gives the access check the entitlements of an invitation, a web purchase and a store purchase, and one that expired, as the sync returns them, without their source. Access follows only their validity, until the end of the last day. `apps/learner/src/screens/access.test.tsx` runs the access through the app's router: signed out, after a sign-in, without an entitlement, offline after the last day and with the store of another account. |

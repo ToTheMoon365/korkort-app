@@ -8,6 +8,11 @@
     "progress": "Framsteg",
     "signs": "Vägmärken"
   },
+  "access": {
+    "signedOut": "Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.",
+    "none": "Ditt konto har ingen åtkomst till övningarna just nu.",
+    "otherAccount": "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna och logga in med det kontot."
+  },
   "common": {
     "back": "Tillbaka"
   },

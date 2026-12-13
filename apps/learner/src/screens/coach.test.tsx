@@ -14,7 +14,13 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { eventLines, streamedResponse, type CoachCall, type StreamPart } from '../test/coach';
-import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+import {
+  clearStoredChoices,
+  deleteStore,
+  grantAccess,
+  secureItems,
+  setDeviceLanguage,
+} from '../test/device';
 
 import { CoachScreen } from './CoachScreen';
 import { ExamResultScreen } from './ExamResultScreen';
@@ -77,6 +83,7 @@ beforeEach(() => {
   jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
   secureItems().set('session.token', 'session-token');
   secureItems().set('session.email', 'learner@example.org');
+  grantAccess();
   calls = [];
   signals = [];
   answers = [];
@@ -205,9 +212,12 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
   });
 
   it('asks a signed-out learner to sign in first', async () => {
+    // Practice needs a signed-in account (SWR-APP-001), so the coach is
+    // opened for a question directly, as after a sign-out on the way.
     secureItems().clear();
-    await practiseOneQuestion();
-    await press('Fråga coachen');
+    await renderRouter(routes, {
+      initialUrl: '/coach?package=test&question=test-q-2-01&language=sv',
+    });
 
     expect(screen.getByText('Logga in för att fråga coachen.')).toBeOnTheScreen();
     expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();

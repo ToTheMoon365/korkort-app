@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.27
+version: 1.28
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -28,7 +28,7 @@ The app shall let the learner start a practice session in a package with a valid
 id: SWR-APP-001
 title: Practice session scope
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-001
@@ -1697,7 +1697,7 @@ The app shall decide access to a package only from the entitlements that the API
 id: SWR-APP-100
 title: Access from entitlements only
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-090, SYS-159
@@ -2480,3 +2480,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.25 | 2026-12-13 | WP-027 adds the change of email address to the settings. SWR-APP-088 is implemented until its system test case TC-APP-068 runs against the pilot's server (WP-038, D-116). |
 | 1.26 | 2026-12-13 | WP-033 adds automated accessibility checks of every screen and fixes what they found: rows below the touch size, controls narrower than it, and screens that did not scroll at a text size of 200 %. SWR-APP-070 and SWR-APP-071 are verified, because TC-APP-053 passes. SWR-APP-069, SWR-APP-072 and SWR-APP-073 are implemented until the accessibility audit before the pilot (TC-APP-052) and the system tests with TalkBack (TC-APP-054) and a text size of 200 % (TC-APP-055) pass. |
 | 1.27 | 2026-12-13 | WP-034 adds the app's own measures. The app starts an app session when it starts and when it comes back to the foreground after 30 minutes or more in the background, reports the errors that reach React Native's global handler and, in a release build, the promise rejections that nothing handles, and removes email addresses, sign-in codes, tokens and quoted text from the reports. The reports wait in the outbox until the next sync. SWR-APP-131, SWR-APP-132 and SWR-APP-133 are verified, because TC-APP-100 passes. A crash in native code that never reaches JavaScript is not reported, because the pilot has no native crash reporter (ADR-003). |
+| 1.28 | 2026-12-13 | WP-011 lets the learner study a package only with access to it. Practice, the exam simulation and the road signs open only when an entitlement from the last sync holds today and the signed-in account owns the store on the device. Otherwise the app says why and offers the sign-in. A build without the API's address stays open until the pilot's server runs (D-116). SWR-APP-100 is verified, because TC-APP-077 passes. SWR-APP-001 is implemented until its system test case TC-APP-001 runs on an emulator (WP-038). |
