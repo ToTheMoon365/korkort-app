@@ -1,6 +1,6 @@
 # Admin scripts
 
-The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, and the share of app sessions without a crash. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, the share of app sessions without a crash, and the app's updates. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
 
 ## Sign in
 
@@ -122,6 +122,22 @@ Under the table, the script adds up the cohorts and the converted accounts of th
 
 The API counts each day after it has ended, with the job `metrics:daily` (SWR-API-069). A day that the job has not counted yet is not in the table. In the pilot, every account comes from an invitation, so Bought, Paying and Cohort stay 0 until the purchases of WP-028.
 
+## Updates of the app
+
+```sh
+pnpm admin update-publish --key ~/kortklar/code-signing-key.pem
+pnpm admin updates
+pnpm admin update-rollback <id> --key ~/kortklar/code-signing-key.pem
+```
+
+`update-publish` exports the learner app with `expo export`, builds the manifest, signs it with the code signing key and sends it with its files to the API's update server (ADR-010, SWR-API-100). It takes the runtime version from `expo.runtimeVersion` in `apps/learner/app.json`, or from `--runtime-version`, and publishes for Android unless `--platform ios` is given. `--from <folder>` publishes an earlier export instead of exporting again. The key is the private key in PEM whose certificate the app holds. Give it with `--key` or in `KORTKLAR_UPDATE_KEY`. It stays on your computer, outside the repository, and only the signature goes to the API.
+
+Each update records the schema version of the local store (`packages/local-store`) that its code needs. The API refuses an update whose schema version is lower than the latest update's, because apps that already migrated their store could not open it (SWR-API-101).
+
+`updates` lists the updates, the newest first, with the schema version and the number of requests that got each. `update-rollback` publishes an earlier update again under a new ID and the current time, signed anew, so that the apps load it instead of a bad update. The API refuses a rollback, like any update, that would lower the schema version. Then fix forward with a new update.
+
+The app does not ask for updates yet. Part 2 of WP-012 sets the update server, the runtime version and the certificate in `app.json`, and builds the APK with expo-updates.
+
 ## Tests
 
-`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email.
+`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email. `updates.test.ts` runs TC-API-056: it publishes an export with a key that the test makes, and checks the signature with the key's public key.

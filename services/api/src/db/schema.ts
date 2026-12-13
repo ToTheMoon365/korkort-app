@@ -5,6 +5,7 @@ import {
   bigint,
   boolean,
   check,
+  customType,
   date,
   doublePrecision,
   index,
@@ -20,6 +21,11 @@ import {
 } from 'drizzle-orm/pg-core';
 
 const time = (name: string) => timestamp(name, { withTimezone: true });
+
+/** The bytes of a file. */
+const bytes = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType: () => 'bytea',
+});
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -548,3 +554,43 @@ export const stopReasons = pgTable(
   },
   (table) => [index('stop_reasons_by_time').on(table.givenAt)],
 );
+
+/** The platforms that get app updates (ADR-010). */
+export const updatePlatforms = ['android', 'ios'] as const;
+
+/**
+ * An update of the app over the air (SWR-API-099, ADR-010): its manifest
+ * exactly as the publish command signed it, the signature, and the schema
+ * version of the local store that its code needs (SWR-API-101).
+ */
+export const appUpdates = pgTable(
+  'app_updates',
+  {
+    /** The ID in the manifest, a UUID. */
+    id: uuid('id').primaryKey(),
+    runtimeVersion: text('runtime_version').notNull(),
+    platform: text('platform', { enum: updatePlatforms }).notNull(),
+    /** The manifest as JSON text, byte for byte as it was signed. */
+    manifest: text('manifest').notNull(),
+    /** The value of the manifest's expo-signature header (SWR-API-100). */
+    signature: text('signature').notNull(),
+    storeSchema: integer('store_schema').notNull(),
+    /** The update whose files this one serves again, when it rolls back to it. */
+    rollbackOf: uuid('rollback_of'),
+    /** The creation time in the manifest, which orders the updates. */
+    createdAt: time('created_at').notNull(),
+    /** How many requests got the update, counted without any ID of the device (PD-023). */
+    requests: integer('requests').notNull().default(0),
+  },
+  (table) => [
+    index('app_updates_latest').on(table.runtimeVersion, table.platform, table.createdAt),
+  ],
+);
+
+/** A file of the app's updates, stored once by the SHA-256 of its bytes (ADR-010). */
+export const appUpdateAssets = pgTable('app_update_assets', {
+  /** The SHA-256 of the bytes in hexadecimal, which is also the asset's key in the manifests. */
+  key: text('key').primaryKey(),
+  contentType: text('content_type').notNull(),
+  content: bytes('content').notNull(),
+});

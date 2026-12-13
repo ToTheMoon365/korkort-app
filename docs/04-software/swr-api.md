@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.12
+version: 1.13
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1144,7 +1144,7 @@ The API shall serve the app's updates with version 1 of the Expo Updates protoco
 id: SWR-API-099
 title: Update server
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-171
@@ -1161,7 +1161,7 @@ The publish command shall sign each update of the app with the business owner's 
 id: SWR-API-100
 title: Signed updates
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-172
@@ -1178,7 +1178,7 @@ The publish command shall refuse an update or a rollback that would lower the sc
 id: SWR-API-101
 title: No lower store schema
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-171
@@ -1774,3 +1774,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.10 | 2026-12-13 | WP-034 adds the routes of the app sessions and the crash reports, the weekly crash-free share for the admin and the job that deletes crash reports after 90 days. SWR-API-075 is verified, because TC-APP-100 passes. |
 | 1.11 | 2026-12-13 | WP-034 adds the daily job of the product metrics, which counts each day in Swedish time and stores only the counts, and the admin route that reads them. The share of app sessions without a crash now counts weeks in Swedish time. SWR-API-069 is verified, because TC-API-038 passes. SWR-API-070 is implemented: `services/api/test/metrics.test.ts` finds no account ID, name or email address in the analytics tables, and TC-API-039 passes when the survey tables of WP-035 join it. |
 | 1.12 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |
+| 1.13 | 2026-12-13 | WP-012 adds the update server and the publish command. SWR-API-099, SWR-API-100 and SWR-API-101 are verified, because TC-API-055 and TC-API-056 pass. |

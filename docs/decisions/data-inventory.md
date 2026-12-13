@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.14
+version: 0.15
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -121,11 +121,12 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-023 | Requests for an update or for the APK. Each reveals the IP address. With expo-updates, each update request also sends a random installation ID, the platform, the runtime and update versions, the channel and the text of the last launch error. | Deliver new versions of the pilot app. | Contract | Not used yet, because updates are off in the app. With EAS Update, the data would go to Expo in the United States (SVC-003, G-1). | Depends on the server that G-1 chooses. | SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-138 |
+| PD-023 | Requests for an update or for the APK. Each reveals the IP address. With expo-updates, each update request also sends a random installation ID, the platform, the runtime and update versions, the channel and the text of the last launch error. The API's update server reads only the protocol version, the platform and the runtime version, and counts the requests that got each update in the table `app_updates`, without any ID of the device. | Deliver new versions of the pilot app. | Contract | Scaleway's network (SVC-001) and the API's update server (ADR-010). The app asks for updates once part 2 of WP-012 turns them on. | Not stored by the system. The API neither logs nor stores the IP address, the installation ID or the launch error (G-4). | SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-138, SWR-API-099 |
 
 ### 4.7 Data that is not personal
 
 - Content releases, provisions and the Somali audio files.
+- The app's updates: their manifests, signatures and files (tables `app_updates` and `app_update_assets`).
 - The month's AI cost total, the daily product metrics and other totals over many learners.
 - Container images.
 
@@ -208,3 +209,4 @@ None yet.
 | 0.12 | 2026-12-13 | WP-027: the code that confirms a new address is kept like a sign-in code (PD-003), and its requests count towards the same limit (PD-004, PD-021). When the address changes, the device's secure storage follows the new address (PD-001). |
 | 0.13 | 2026-12-13 | WP-034: PD-013 names the table `app_sessions` and when a session starts, and PD-014 names the table `crash_reports`, what a report holds and the daily job that deletes reports after 90 days. |
 | 0.14 | 2026-12-13 | WP-035: PD-016 names the tables `survey_replies` and `stop_reasons`, the removal of contact details from the free texts and the triggers that empty the free texts when the account is deleted. |
+| 0.15 | 2026-12-13 | WP-012: PD-023 names the API's update server, what it reads from a request and the count of requests per update. The updates themselves are not personal data (section 4.7). |

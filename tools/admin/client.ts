@@ -10,6 +10,7 @@ import type {
   StopReasonSummary,
   SurveyResults,
   SurveySummary,
+  UpdateSummary,
 } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
@@ -146,6 +147,26 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     /** The reasons for stopping with the count of each and the free texts (SWR-ADM-015). */
     async stopReasons(): Promise<StopReasonSummary> {
       return call<StopReasonSummary>('GET', '/api/admin/stop-reasons');
+    },
+    /** Publishes a signed update of the app with its new files (SWR-API-100, SWR-API-101). */
+    async publishUpdate(update: {
+      platform: string;
+      storeSchema: number;
+      manifest: string;
+      signature: string;
+      rollbackOf?: string;
+      files: { key: string; content: string }[];
+    }): Promise<UpdateSummary> {
+      return (await call<{ update: UpdateSummary }>('POST', '/api/admin/updates', update, [201]))
+        .update;
+    },
+    /** The app's updates, the newest first. */
+    async updates(): Promise<UpdateSummary[]> {
+      return (await call<{ updates: UpdateSummary[] }>('GET', '/api/admin/updates')).updates;
+    },
+    /** An update with the text of its manifest. */
+    async updateWithManifest(id: string): Promise<{ update: UpdateSummary; manifest: string }> {
+      return call('GET', `/api/admin/updates/${encodeURIComponent(id)}`);
     },
     /** The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003). */
     async coachCosts(): Promise<CoachCostView> {
