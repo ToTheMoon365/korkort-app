@@ -3,8 +3,8 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.18
-date: 2026-12-12
+version: 0.19
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -79,3 +79,4 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-116 | Work that Claude can develop and finish without an action by the PO comes first: the app, the API, the tools and their tests. The production server, with the Scaleway account and the domain, comes last, together with the live AI coach on Amazon Bedrock. Until then, the API is developed and tested locally, and the coach without live calls (D-042, ADR-005). | PO in chat | Decided | 2026-12-12 |
 | D-117 | The learner chooses a primary language, in which the app and the content show: the interface language. The learner may also choose one secondary content language, or none. A question, its answer options and its explanation then switch between the primary and the secondary language with one action. Without a secondary language, only the primary language shows, and a question has no language switch. This narrows the language switch per question of D-007 to the one secondary language. | PO in chat | Decided | 2026-12-12 |
 | D-118 | An error report has one of five categories: the right answer is wrong, the explanation is wrong or unclear, the translation is wrong, the image is wrong or unclear, or something else. This is the proposal in the UX specification (S20). | PO in chat | Decided | 2026-12-12 |
+| D-119 | Claude works only on the logic of the app, the API and the tools until it is done, and writes no more questions until then. The questions are entered afterwards, through the content flow of D-037. The content work packages (WP-040 to WP-044 and WP-048) wait in the backlog, and WP-049 (#149) keeps what was prepared for them and starts them again when the PO says so. This changes the order of D-115, where the Swedish content came first. The pilot cannot start without the question bank (RISK-001). | PO in chat | Decided | 2026-12-13 |
