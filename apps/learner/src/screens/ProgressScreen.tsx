@@ -19,6 +19,7 @@ import { AreaProgressList } from '../progress/AreaProgressList';
 import { ReadinessView } from '../progress/ReadinessView';
 import { progressSummary } from '../progress/summary';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 
 /**
  * How ready the learner is for the official test (SWR-APP-031 to
@@ -28,6 +29,8 @@ import { useStore } from '../store/StoreProvider';
 export function ProgressScreen() {
   const { t } = useTranslation();
   const release = useStudyPackage();
+  // A sync that brings answers from another device shows them at once (WP-026).
+  const revision = useSyncRevision();
   if (release === undefined) {
     return (
       <Screen>
@@ -36,7 +39,7 @@ export function ProgressScreen() {
       </Screen>
     );
   }
-  return <Progress release={release} />;
+  return <Progress key={revision} release={release} />;
 }
 
 function Progress({ release }: { release: InstalledRelease }) {

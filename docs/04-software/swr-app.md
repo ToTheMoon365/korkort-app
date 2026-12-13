@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.23
+version: 1.24
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1329,7 +1329,7 @@ When a connection is available, the app shall upload the answer events that the 
 id: SWR-APP-078
 title: Event upload
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-067
@@ -1446,7 +1446,7 @@ After sign-in on a device without the learner's data, the app shall show the lea
 id: SWR-APP-085
 title: Restore after sign-in
 type: quality
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-074
@@ -1463,7 +1463,7 @@ While the app is in the foreground with a connection, it shall sync with the API
 id: SWR-APP-086
 title: Sync while in the foreground
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-077
@@ -1480,7 +1480,7 @@ When the app returns to the foreground with a connection, it shall start a sync 
 id: SWR-APP-087
 title: Sync on return to the foreground
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-077
@@ -1863,7 +1863,7 @@ When an entitlement ends before its end date, the app shall tell the learner at 
 id: SWR-APP-144
 title: Ended access notice
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-174
@@ -1933,7 +1933,7 @@ When a new content release no longer contains a question, the app shall leave th
 id: SWR-APP-113
 title: Withdrawn questions
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-110
@@ -2169,7 +2169,7 @@ The app shall render the home screen from the local store without waiting for an
 id: SWR-APP-127
 title: Home screen without the network
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-130, SYS-137
@@ -2218,7 +2218,7 @@ The app shall keep practice, exam simulations, explanations and progress working
 id: SWR-APP-130
 title: Study without the backend
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-137
@@ -2475,4 +2475,5 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.20 | 2026-12-12 | WP-024 adds the error report from a question and the report of an official result, which wait on the device in an outbox. SWR-APP-053 is implemented. SWR-APP-054 and SWR-APP-056 stay approved until the sync of WP-026 sends the outbox. The system test cases TC-APP-041 and TC-APP-043 follow with WP-038. |
 | 1.21 | 2026-12-12 | WP-032 adds read-aloud with the device's voices and the choice of speed. SWR-APP-064, SWR-APP-065 and SWR-APP-067 are implemented. Their system test cases TC-APP-049 and TC-APP-050 follow with WP-038, and TC-APP-050 also needs the Somali audio (SWR-APP-066) |
 | 1.22 | 2026-12-12 | WP-011 adds the sign-in with an email code, and keeps the session in expo-secure-store. SWR-APP-081 and SWR-APP-084 are implemented. TC-APP-063 needs the pilot's server, and TC-APP-065 a review of a device backup |
-| 1.23 | 2026-12-13 | WP-022 adds the coach screen, reached from the explanation in practice and from the exam review. SWR-APP-037 is verified, because TC-APP-029 passes. SWR-APP-035, SWR-APP-036 and SWR-APP-038 to SWR-APP-042 are implemented. Their system test cases TC-APP-028 and TC-APP-030 to TC-APP-033 need the gateway with recorded model responses (WP-038). |
+| 1.23 | 2026-12-13 | WP-026 starts the sync in the app: after sign-in and at start, which restores a new device, 2 seconds after a change, every 25 seconds in the foreground and at once on return to it. SWR-APP-078 and SWR-APP-113 are verified, because TC-APP-060 and TC-APP-085 pass. SWR-APP-085, SWR-APP-086, SWR-APP-087, SWR-APP-127, SWR-APP-130 and SWR-APP-144 are implemented until their system test cases run on emulators (WP-038) and against the pilot's server (TC-ADM-007). |
+| 1.24 | 2026-12-13 | WP-022 adds the coach screen, reached from the explanation in practice and from the exam review. SWR-APP-037 is verified, because TC-APP-029 passes. SWR-APP-035, SWR-APP-036 and SWR-APP-038 to SWR-APP-042 are implemented. Their system test cases TC-APP-028 and TC-APP-030 to TC-APP-033 need the gateway with recorded model responses (WP-038). |

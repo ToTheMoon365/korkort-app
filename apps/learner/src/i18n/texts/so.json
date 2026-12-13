@@ -98,7 +98,8 @@
   },
   "packageNames": {
     "preview": "Horudhac qabyada B",
-    "test": "Xirmada tijaabada"
+    "test": "Xirmada tijaabada",
+    "carB": "liisanka darawalnimada B"
   },
   "exam": {
     "title": "Imtixaan",
@@ -253,5 +254,9 @@
     "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
     "done": "Waad gashay."
+  },
+  "sync": {
+    "accessEnded": "Helitaankaaga {{package}} wuu dhammaaday.",
+    "ok": "Hagaag"
   }
 }

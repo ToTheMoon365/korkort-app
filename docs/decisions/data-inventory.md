@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.10
+version: 0.11
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -71,7 +71,7 @@ These terms are used in the tables:
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-001 | The account (table `users`): a random account ID, the email address, whether the address is verified, and the times of creation and change. | Sign-in with one-time codes, and messages about the account. | Contract | API database; the email address also in the device's secure storage with the session (PD-005) | With the account. When the address changes, the old address gets one notice and is not kept. | SWR-API-009, SWR-API-012, SWR-API-015, SWR-API-016, SWR-APP-081 |
+| PD-001 | The account (table `users`): a random account ID, the email address, whether the address is verified, and the times of creation and change. | Sign-in with one-time codes, and messages about the account. | Contract | API database; the email address also in the device's secure storage with the session (PD-005), and as the account whose answers the device's store holds, so that they never go to another account | With the account. When the address changes, the old address gets one notice and is not kept. | SWR-API-009, SWR-API-012, SWR-API-015, SWR-API-016, SWR-APP-081 |
 | PD-002 | An invitation (table `invitations`): the email address, the time of sending, the end date of the access, the time of use and the account that used it. | Only invited people get an account in the pilot, and the invitation sets when their access ends. | Legitimate interest: a closed pilot with testers whom the PO chose. Contract once the invitation is used. | API database | A used invitation: with the account. An unused invitation: deleted 30 days after it expired, which is 60 days after it was sent. | SWR-API-012, SWR-API-013, SWR-ADM-007, SWR-ADM-008 |
 | PD-003 | A sign-in code (table `verifications`): a hash of the code, an identifier that contains the email address, the wrong attempts and the expiry time. The code itself goes only into the email. | Sign-in. | Contract | API database | Until it is used, or for 10 minutes. A daily job deletes expired codes (G-3). | SWR-API-009, SWR-API-010 |
 | PD-004 | A request for a code (table `sign_in_code_requests`): the email address and the time. | The limit of 5 codes per address and hour, which stops misuse of the sign-in email. | Legitimate interest | API database | 1 hour. Each new request deletes the requests that are older than an hour, and a daily job deletes the rest (G-3). | SWR-API-011 |
@@ -204,3 +204,4 @@ None yet.
 | 0.8 | 2026-12-12 | WP-025: answer events (PD-007) and settings (PD-008) reach the API in the tables `answer_events` and `settings` with the sync |
 | 0.9 | 2026-12-12 | WP-011: the app keeps the session token and the email address only in the device's secure storage (PD-001, PD-005) |
 | 0.10 | 2026-12-13 | WP-020: PD-010 names the coach's tables and keeps the count of questions only for the current day, and PD-021 adds the cost cap warning. |
+| 0.11 | 2026-12-13 | WP-026: the device keeps the address of the account whose answers its store holds in secure storage (PD-001). Settings (PD-008) carry the time of their last change to the API. |

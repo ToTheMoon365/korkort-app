@@ -3,6 +3,7 @@ import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 
 import { useStore } from '../store/StoreProvider';
+import { noteChange } from '../sync/changes';
 
 import { useCountdown } from './useCountdown';
 
@@ -31,6 +32,7 @@ export function useExamSession(initial: StoredExam): ExamSession {
   function submit() {
     if (exam.submittedAt !== undefined) return;
     setExam(submitExam(db, exam.id, { now: Date.now(), randomBytes: getRandomBytes }));
+    noteChange();
   }
 
   const now = useCountdown(exam.endsAt, submit);

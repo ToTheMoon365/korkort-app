@@ -98,7 +98,8 @@
   },
   "packageNames": {
     "preview": "Preview of the car B drafts",
-    "test": "Test package"
+    "test": "Test package",
+    "carB": "car B"
   },
   "exam": {
     "title": "Exam",
@@ -253,5 +254,9 @@
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
     "offline": "The server could not be reached. Check the connection and try again.",
     "done": "You are signed in."
+  },
+  "sync": {
+    "accessEnded": "Your access to {{package}} has ended.",
+    "ok": "OK"
   }
 }

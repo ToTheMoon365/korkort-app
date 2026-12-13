@@ -16,6 +16,7 @@ import { AccountSection } from '../account/AccountSection';
 import { AboutSection } from '../legal/AboutSection';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
+import { markSettingsChanged } from '../sync/settings';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -112,6 +113,7 @@ export function SettingsScreen() {
                 onPress={() => {
                   writeSpeed(option);
                   setSpeed(option);
+                  markSettingsChanged();
                 }}
                 style={({ pressed }) => [styles.option, pressed && styles.pressed]}
                 testID={`speed-${String(option)}`}

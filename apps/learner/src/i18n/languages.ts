@@ -18,7 +18,7 @@ export const ownNames: Readonly<Record<Language, string>> = {
   so: 'Soomaali',
 };
 
-function isLanguage(value: unknown): value is Language {
+export function isLanguage(value: unknown): value is Language {
   return languages.some((language) => language === value);
 }
 
