@@ -113,6 +113,25 @@ A daily job deletes the crash reports that are more than 90 days old (PD-014):
 DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
 ```
 
+## Updates of the app
+
+The API is the app's update server (ADR-010, WP-012). It serves updates over the air with version 1 of the Expo Updates protocol from the EU, so no tester data goes to Expo. The routes need no session, because the app asks for updates before anyone signs in.
+
+| Route | Does |
+|---|---|
+| `GET /api/updates/manifest` | Answers with the latest update for the platform and the runtime version in the headers `expo-platform` and `expo-runtime-version` (SWR-API-099). The answer is `multipart/mixed` with one part, `manifest`, which holds the manifest byte for byte as it was signed, with the signature in the header `expo-signature`. It answers 204 when there is no update, 400 without a platform or a runtime version, and 406 to another protocol version or to a client that does not accept `multipart/mixed`. |
+| `GET /api/updates/assets/<key>` | A file of an update by its SHA-256 in hexadecimal. A file never changes, so clients may keep it for a year. |
+
+The latest update is the one with the newest creation time. The server also serves it to an app that already runs it, and expo-updates sees from the ID that it has it. The server never signs anything: the publish command signs each manifest with the business owner's key, and the API stores the signature with the manifest (SWR-API-100). So the server needs no private key, and it sends no directives such as `rollBackToEmbedded`, which would need one. A rollback publishes an earlier update again instead. For each update, the API counts the requests that got it, without the IP address or any ID of the device (PD-023).
+
+| Route | Does |
+|---|---|
+| `POST /api/admin/updates` with `{ "platform", "storeSchema", "manifest", "signature", "rollbackOf", "files" }` | Stores an update with the files that the API does not have yet, in base64. It answers 201, 400 to a manifest that does not parse or a file whose hash differs from the manifest's, and 409 with `refused` and the reason to an update that exists, that lacks a file, that is not newer than the latest update for its runtime version and platform, or whose local store has a lower schema version than the latest update's (SWR-API-101). |
+| `GET /api/admin/updates` | Every update, the newest first, with the schema version of its local store and the number of requests that got it |
+| `GET /api/admin/updates/<id>` | An update with its manifest, which a rollback publishes again |
+
+The table `app_updates` holds each manifest as text with its signature, and `app_update_assets` holds each file once, by its hash. An update that changes only the code therefore adds only its bundle.
+
 ## The coach
 
 The AI gateway is a module of the API (ADR-005). It runs the core of `@kortklar/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.

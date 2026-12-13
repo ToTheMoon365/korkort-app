@@ -43,6 +43,13 @@
       "when": 1797133692429,
       "tag": "0005_telemetry",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797162951560,
+      "tag": "0006_updates",
+      "breakpoints": true
     }
   ]
 }

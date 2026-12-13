@@ -11,6 +11,7 @@ import type { Mailer } from './mail.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
 import { crashFreeWeek } from './telemetry.ts';
+import { storeUpdate, updateList, updateRequest, updateWithManifest } from './updates.ts';
 
 export interface AdminOptions {
   db: Database;
@@ -62,9 +63,10 @@ const refusals = {
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
- * error reports, the share of app sessions without a crash, and the coach's
- * limits and costs. Every route needs the session of a staff account (SYS-149), which
- * the admin scripts in `tools/admin` send as a bearer token.
+ * error reports, the share of app sessions without a crash, the coach's
+ * limits and costs, and the publishing of the app's updates. Every route
+ * needs the session of a staff account (SYS-149), which the admin scripts
+ * in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   const admin = new Hono();
@@ -176,6 +178,33 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     const day =
       query.data.week === undefined ? new Date() : new Date(`${query.data.week}T00:00:00Z`);
     return c.json(await crashFreeWeek(db, day));
+  });
+
+  // Publishes an update of the app that the publish command signed (SWR-API-100, SWR-API-101).
+  admin.post('/updates', async (c) => {
+    const request = updateRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      return c.json({ error: 'Invalid update.', issues: z.flattenError(request.error) }, 400);
+    }
+    const result = await storeUpdate(db, request.data);
+    if ('refused' in result) {
+      const malformed = result.refused === 'invalid manifest' || result.refused === 'wrong file';
+      return c.json({ error: result.reason, refused: result.refused }, malformed ? 400 : 409);
+    }
+    return c.json({ update: result.stored }, 201);
+  });
+
+  // The app's updates, the newest first, with the requests that got each (PD-023).
+  admin.get('/updates', async (c) => {
+    return c.json({ updates: await updateList(db) });
+  });
+
+  // An update with its manifest, which a rollback serves again.
+  admin.get('/updates/:id', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const found = id.success ? await updateWithManifest(db, id.data) : undefined;
+    if (found === undefined) return c.json({ error: 'There is no such update.' }, 404);
+    return c.json(found);
   });
 
   // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
