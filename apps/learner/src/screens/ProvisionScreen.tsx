@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { fontSizes, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -24,12 +25,7 @@ export function ProvisionScreen() {
   const provision = release?.provisions.find((candidate) => candidate.id === id);
 
   if (provision === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.text}>{t('provision.missing')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('provision.missing')} />;
   }
 
   return (

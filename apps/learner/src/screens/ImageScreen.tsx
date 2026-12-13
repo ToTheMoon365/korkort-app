@@ -21,6 +21,7 @@ import { aspectRatioOf, imageXml } from '../content/images';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn, type ShownText } from '../i18n/contentText';
@@ -55,12 +56,7 @@ export function ImageScreen() {
   const media = question?.media?.type === 'image' ? question.media : undefined;
 
   if (question === undefined || media === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('image.close')} />
-        <AppText style={styles.missing}>{t('image.missing')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('image.missing')} back={t('image.close')} />;
   }
   return (
     <Screen>
@@ -220,29 +216,31 @@ function ZoomableImage({ packageId, file, alt }: ZoomableImageProps) {
           </Animated.View>
         </View>
       </GestureDetector>
-      <AppText variant="muted" style={styles.hint}>
-        {t('image.hint')}
-      </AppText>
-      <View style={styles.controls}>
-        <ZoomButton
-          label={t('image.zoomOut')}
-          icon={ZoomOut}
-          disabled={percent <= zoomPercent(minZoom)}
-          onPress={() => {
-            zoomBy(-zoomStep);
-          }}
-        />
-        <AppText accessibilityLiveRegion="polite" style={styles.level} testID="zoom-level">
-          {t('image.zoomLevel', { percent })}
+      <View testID="action-bar">
+        <AppText variant="muted" style={styles.hint}>
+          {t('image.hint')}
         </AppText>
-        <ZoomButton
-          label={t('image.zoomIn')}
-          icon={ZoomIn}
-          disabled={percent >= zoomPercent(maxZoom)}
-          onPress={() => {
-            zoomBy(zoomStep);
-          }}
-        />
+        <View style={styles.controls}>
+          <ZoomButton
+            label={t('image.zoomOut')}
+            icon={ZoomOut}
+            disabled={percent <= zoomPercent(minZoom)}
+            onPress={() => {
+              zoomBy(-zoomStep);
+            }}
+          />
+          <AppText accessibilityLiveRegion="polite" style={styles.level} testID="zoom-level">
+            {t('image.zoomLevel', { percent })}
+          </AppText>
+          <ZoomButton
+            label={t('image.zoomIn')}
+            icon={ZoomIn}
+            disabled={percent >= zoomPercent(maxZoom)}
+            onPress={() => {
+              zoomBy(zoomStep);
+            }}
+          />
+        </View>
       </View>
     </View>
   );
@@ -275,9 +273,6 @@ function ZoomButton({ label, icon, disabled, onPress }: ZoomButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  missing: {
-    marginTop: spacing.m,
-  },
   area: {
     flex: 1,
     gap: spacing.s,

@@ -8,6 +8,7 @@ import { isEmail } from '../account/email';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 
@@ -40,24 +41,14 @@ export function ChangeEmailScreen() {
 
   if (apiUrl === undefined || state.status !== 'signed in') {
     return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>
-          {apiUrl === undefined ? t('account.unavailable') : t('changeEmail.signedOut')}
-        </AppText>
-      </Screen>
+      <MessageScreen
+        message={apiUrl === undefined ? t('account.unavailable') : t('changeEmail.signedOut')}
+      />
     );
   }
   const address = email.trim().toLowerCase();
   if (step === 'done') {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.message}>
-          {t('changeEmail.done', { email: address })}
-        </AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('changeEmail.done', { email: address })} outcome />;
   }
 
   async function sendCode(url: string, token: string, current: string) {
@@ -175,9 +166,6 @@ export function ChangeEmailScreen() {
 }
 
 const styles = StyleSheet.create({
-  message: {
-    marginTop: spacing.m,
-  },
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,

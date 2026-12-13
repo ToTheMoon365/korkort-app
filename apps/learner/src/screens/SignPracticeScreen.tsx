@@ -10,6 +10,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -36,12 +37,7 @@ export function SignPracticeScreen() {
   const signs = release === undefined ? [] : publishedRoadSigns(db, release.package);
 
   if (signs.length < signChoiceCount) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('signs.tooFew')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('signs.tooFew')} />;
   }
   return <Session mode={mode} signs={signs} />;
 }
@@ -61,7 +57,7 @@ function Session({ mode, signs }: { mode: Mode; signs: StoredRoadSign[] }) {
     return (
       <Screen>
         <BackButton label={t('common.back')} />
-        <View style={styles.content}>
+        <ScrollView contentContainerStyle={styles.content}>
           <AppText variant="title" accessibilityRole="header">
             {t('signs.done', { correct, total: items.length })}
           </AppText>
@@ -73,7 +69,7 @@ function Session({ mode, signs }: { mode: Mode; signs: StoredRoadSign[] }) {
               setCorrect(0);
             }}
           />
-        </View>
+        </ScrollView>
       </Screen>
     );
   }
@@ -253,9 +249,6 @@ function CorrectSign({ sign, language }: { sign: StoredRoadSign; language: Langu
 }
 
 const styles = StyleSheet.create({
-  message: {
-    marginTop: spacing.m,
-  },
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,

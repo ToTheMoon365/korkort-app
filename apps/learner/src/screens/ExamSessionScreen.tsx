@@ -8,9 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { ExamOverview } from '../exam/ExamOverview';
@@ -37,12 +37,7 @@ export function ExamSessionScreen() {
   const [exam] = useState(() => (typeof id === 'string' ? storedExam(db, id) : undefined));
 
   if (exam === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('exam.notFound')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('exam.notFound')} />;
   }
   if (exam.submittedAt !== undefined) {
     return <Redirect href={{ pathname: '/exam/result', params: { id: exam.id } }} />;
@@ -101,7 +96,7 @@ function Session({ initial }: { initial: StoredExam }) {
 
   return (
     <Screen>
-      <View style={styles.bar}>
+      <View style={styles.bar} testID="exam-bar">
         {view === 'question' ? (
           <BarButton
             icon={LayoutGrid}
@@ -160,7 +155,7 @@ function Session({ initial }: { initial: StoredExam }) {
               </>
             )}
           </ScrollView>
-          <View style={[styles.actions, styles.row]}>
+          <View style={[styles.actions, styles.row]} testID="action-bar">
             <View style={styles.half}>
               <Button
                 variant="secondary"
@@ -209,7 +204,7 @@ function Session({ initial }: { initial: StoredExam }) {
               onOpen={go}
             />
           </ScrollView>
-          <View style={styles.actions}>
+          <View style={styles.actions} testID="action-bar">
             {confirming ? (
               <View style={styles.confirm} accessibilityLiveRegion="polite">
                 <AppText accessibilityRole="header" style={styles.heading}>
@@ -272,8 +267,10 @@ function BarButton({ icon, directional = false, label, onPress, testID }: BarBut
 }
 
 const styles = StyleSheet.create({
+  /** At a large text size, the parts of the bar wrap to a second line. */
   bar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.m,
@@ -284,6 +281,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.s,
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     paddingEnd: spacing.m,
     borderRadius: radius,
   },
@@ -312,8 +310,5 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontWeight: '700',
-  },
-  message: {
-    marginTop: spacing.l,
   },
 });
