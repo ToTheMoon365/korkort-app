@@ -11,9 +11,15 @@ export async function mayUse(email: string): Promise<boolean> {
   return owner === null || owner === email;
 }
 
-/** Makes the account at the address the owner of the store, once a sync has completed. */
+/**
+ * Makes the account at the address the owner of a store that has none yet,
+ * once a sync has completed. An owner that is already recorded stays, also
+ * when its address changed while that sync ran (followAddress).
+ */
 export async function markOwner(email: string): Promise<void> {
-  await SecureStore.setItemAsync(ownerKey, email);
+  if ((await SecureStore.getItemAsync(ownerKey)) === null) {
+    await SecureStore.setItemAsync(ownerKey, email);
+  }
 }
 
 /** Lets the owner keep the store after the account's change of address (SWR-APP-088). */
