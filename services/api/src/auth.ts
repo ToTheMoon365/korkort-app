@@ -48,6 +48,21 @@ export function createAuth({ db, mailer, secret, baseURL, log = jsonLogger }: Au
       schema: { user: users, session: sessions, account: accounts, verification: verifications },
     }),
     advanced: { database: { generateId: 'uuid' } },
+    // Better Auth's warnings and errors go to the API's log as JSON lines,
+    // with the name of an error but not its message, which may quote a
+    // query with a session token (SWR-API-091).
+    logger: {
+      log(level, message, ...args: unknown[]) {
+        log(level === 'error' || level === 'warn' ? level : 'info', {
+          event: 'auth.message',
+          message,
+          error: args.find((arg) => arg instanceof Error)?.name ?? null,
+        });
+      },
+    },
+    // An unexpected error goes on to the app, which logs it in the same way
+    // and answers 500, instead of to the console with its message.
+    onAPIError: { throw: true },
     session: {
       expiresIn: sessionDays * day,
       // Every request moves the end of the session, so that it ends exactly

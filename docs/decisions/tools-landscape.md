@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.16
-date: 2026-12-12
+version: 1.17
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, ADR-001 to ADR-010
@@ -168,6 +168,7 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 |---|---|---|---|
 | Node.js 26 | Adopt | Runtime | – |
 | Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. Version 4.13: Hono 5.0 came out on 8 December 2026 and is checked when Dependabot proposes it. |
+| Hono's Node.js adapter (`@hono/node-server`) | Adopt | HTTP server of the API's container | Serves the Hono app with the HTTP server of Node.js (WP-010). Version 2.1. MIT, without dependencies, from the Hono project. |
 | PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
 | Drizzle ORM | Adopt | Data access and migrations | The app's local store uses plain SQL instead (section 4.4). |
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
@@ -348,3 +349,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.14 | 2026-12-12 | WP-032 installs expo-speech, which ADR-006 chose, for read-aloud with the device's voices |
 | 1.15 | 2026-12-12 | WP-011 installs expo-secure-store 58.0.3 for the session token. The seven-day rule holds back 58.0.4 until 15 December, and Dependabot then proposes it |
 | 1.16 | 2026-12-13 | WP-020 adds `@anthropic-ai/bedrock-sdk` 1.2.1 to the API for the Bedrock adapter. Version 1.3.0 is younger than the seven days of the dependency rules. |
+| 1.17 | 2026-12-13 | WP-010 adds `@hono/node-server` 2.1.11 to the API for the HTTP server of its container. |

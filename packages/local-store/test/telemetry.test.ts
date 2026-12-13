@@ -210,7 +210,7 @@ describe('TC-APP-100 crash reports and the crash-free share', () => {
       expect(crash.stack).toContain('at ');
       for (const secret of secrets) expect(JSON.stringify(crash)).not.toContain(secret);
     }
-    expect(await crashFreeWeek(api.db, new Date(monday))).toEqual({
+    expect(await crashFreeWeek(api.db, '2026-12-07')).toEqual({
       week: '2026-12-07',
       sessions: 10,
       crashed: 2,
