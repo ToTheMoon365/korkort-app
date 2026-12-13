@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.33
+version: 1.34
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2354,7 +2354,7 @@ The repository shall contain installation instructions for testers in Swedish, w
 id: SWR-APP-137
 title: Installation instructions
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-161
@@ -2486,3 +2486,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.31 | 2026-12-13 | WP-024: the sync sends the error reports and the official results that wait on the device, also those made offline, and each goes with the ID that the device gave it, so that the API stores a report that the device sends again after a lost response once (SWR-APP-054). The official result carries the readiness estimate from the answers given until the end of the test date (SWR-APP-056). SWR-APP-054 and SWR-APP-056 are implemented. |
 | 1.32 | 2026-12-13 | WP-034: SWR-APP-129 is met by the images in the app's bundle (ADR-011). The app holds the SVG text of every image of its releases from its start, so the images of the next questions are loaded before they are shown, and a question draws them in its first render, without a stand-in. `apps/learner/src/content/images.test.tsx` checks both, and TC-APP-098 measures the time to the next question on the reference device. A preloader is needed once the app shows images that it downloads, which ADR-011 reviews at the launch. SWR-APP-129 is implemented. |
 | 1.33 | 2026-12-13 | WP-011: the API creates an account when it first takes a sign-in code, so the app asks for a code only after the person has accepted the terms of use, with the privacy notice and the terms one tap away on the sign-in screen (SWR-APP-082). The settings show the current privacy notice and terms of use with their version and date (SWR-APP-083). During the pilot, both are in Swedish, and the build takes the controller's name and address from its environment (G-6, D-123). SWR-APP-082 and SWR-APP-083 are implemented. |
+| 1.34 | 2026-12-13 | WP-012: the installation guide for testers, in Swedish, is `docs/07-pilot/installation.md`. It takes the tester from the link in the invitation through the download of the APK, the permission to install it and Play Protect, to the sign-in with the acceptance of the terms and the code, with what to do when a step fails. SWR-APP-137 is implemented, and TC-APP-103 follows the guide with the pilot's build. |
