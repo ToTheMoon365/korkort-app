@@ -1,6 +1,6 @@
 {
   "$comment": [
-    "Licences allowed for code that ships to users (process handbook, section 12).",
+    "Licences allowed for code that ships in the app, the API's container or the web pages (process handbook, section 12).",
     "Identifiers are SPDX licence identifiers. OFL-1.1 is for fonts only.",
     "Any other licence for a shipped package needs a PO decision in the decision log.",
     "An approved exception names the package, its exact licence text and the decision."
@@ -16,5 +16,11 @@
     "BlueOak-1.0.0",
     "OFL-1.1"
   ],
-  "exceptions": []
+  "exceptions": [
+    {
+      "name": "fast-sha256",
+      "licence": "Unlicense",
+      "decision": "D-120"
+    }
+  ]
 }

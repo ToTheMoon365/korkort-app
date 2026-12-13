@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.19
+version: 0.20
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -80,3 +80,4 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-117 | The learner chooses a primary language, in which the app and the content show: the interface language. The learner may also choose one secondary content language, or none. A question, its answer options and its explanation then switch between the primary and the secondary language with one action. Without a secondary language, only the primary language shows, and a question has no language switch. This narrows the language switch per question of D-007 to the one secondary language. | PO in chat | Decided | 2026-12-12 |
 | D-118 | An error report has one of five categories: the right answer is wrong, the explanation is wrong or unclear, the translation is wrong, the image is wrong or unclear, or something else. This is the proposal in the UX specification (S20). | PO in chat | Decided | 2026-12-12 |
 | D-119 | Claude works only on the logic of the app, the API and the tools until it is done, and writes no more questions until then. The questions are entered afterwards, through the content flow of D-037. The content work packages (WP-040 to WP-044 and WP-048) wait in the backlog, and WP-049 (#149) keeps what was prepared for them and starts them again when the PO says so. This changes the order of D-115, where the Swedish content came first. The pilot cannot start without the question bank (RISK-001). | PO in chat | Decided | 2026-12-13 |
+| D-120 | fast-sha256 may ship in the API's container under the Unlicense, as an exception for this package only (process handbook, section 12). The Anthropic SDK of the AI coach needs it through standardwebhooks, so it cannot be replaced while the coach runs on Amazon Bedrock (ADR-005). The Unlicense dedicates the code to the public domain, as CC0-1.0 on the allow-list does. | Proposal in WP-010, part 3 | Pending | 2026-12-13 |

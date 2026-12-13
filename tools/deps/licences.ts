@@ -17,8 +17,8 @@ export interface LicencePolicy {
   readonly exceptions: readonly LicenceException[];
 }
 
-/** How a package reaches the user's device. */
-export type Delivery = 'JavaScript bundle' | 'native code';
+/** How a package ships: to the user's device in the app, or in the API's container (ADR-003). */
+export type Delivery = 'JavaScript bundle' | 'native code' | 'server';
 
 export interface ShippedPackage {
   readonly name: string;
