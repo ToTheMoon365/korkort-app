@@ -21,7 +21,7 @@ export const sessionGapMs = 30 * 60_000;
 const idBytes = 10;
 
 /** The app's version and the device's platform and system version. */
-export function deviceInfo(): DeviceInfo {
+function deviceInfo(): DeviceInfo {
   const system: unknown = Platform.Version;
   return {
     appVersion: Constants.expoConfig?.version ?? 'unknown',
@@ -51,7 +51,7 @@ export function beginSession(db: Database, now = Date.now()): void {
  * (SWR-APP-132). It never throws, so that a report cannot cause a crash of
  * its own.
  */
-export function noteCrash(error: unknown, fatal: boolean): void {
+function noteCrash(error: unknown, fatal: boolean): void {
   if (current === undefined) return;
   try {
     reportCrash(
