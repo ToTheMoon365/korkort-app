@@ -7,6 +7,9 @@ import type {
   ErrorReportView,
   InvitationView,
   MetricsPeriod,
+  StopReasonSummary,
+  SurveyResults,
+  SurveySummary,
 } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
@@ -121,6 +124,28 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     async setReportState(id: string, state: string): Promise<ErrorReportView> {
       const route = `/api/admin/error-reports/${encodeURIComponent(id)}/state`;
       return (await call<{ report: ErrorReportView }>('POST', route, { state })).report;
+    },
+    /** Creates a survey from its name, questions, last day and group (SWR-ADM-013). */
+    async createSurvey(survey: object): Promise<SurveySummary> {
+      const route = '/api/admin/surveys';
+      return (await call<{ survey: SurveySummary }>('POST', route, survey, [201])).survey;
+    },
+    /** The surveys, the newest first, with their replies. */
+    async surveys(): Promise<SurveySummary[]> {
+      return (await call<{ surveys: SurveySummary[] }>('GET', '/api/admin/surveys')).surveys;
+    },
+    /** The answers to each question of a survey (SWR-ADM-014). */
+    async surveyResults(id: string): Promise<SurveyResults> {
+      return call<SurveyResults>('GET', `/api/admin/surveys/${encodeURIComponent(id)}`);
+    },
+    /** Closes a survey, so that the app no longer shows it. */
+    async closeSurvey(id: string): Promise<SurveySummary> {
+      const route = `/api/admin/surveys/${encodeURIComponent(id)}/close`;
+      return (await call<{ survey: SurveySummary }>('POST', route)).survey;
+    },
+    /** The reasons for stopping with the count of each and the free texts (SWR-ADM-015). */
+    async stopReasons(): Promise<StopReasonSummary> {
+      return call<StopReasonSummary>('GET', '/api/admin/stop-reasons');
     },
     /** The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003). */
     async coachCosts(): Promise<CoachCostView> {

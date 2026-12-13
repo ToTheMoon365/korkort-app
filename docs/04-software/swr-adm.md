@@ -4,7 +4,7 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.8
+version: 1.9
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -250,7 +250,7 @@ The admin shall let the business owner create a survey of up to 5 questions, eac
 id: SWR-ADM-013
 title: Create a survey
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
@@ -267,7 +267,7 @@ The admin shall show the answers to each survey with the count per option and th
 id: SWR-ADM-014
 title: Survey results
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
@@ -283,7 +283,7 @@ The admin shall show the reasons for stopping with the count per option and the 
 id: SWR-ADM-015
 title: Reasons for stopping
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-121
@@ -532,3 +532,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.6 | 2026-12-13 | WP-020 adds the coach to the admin: `pnpm admin coach` shows the AI cost of the month, the cap and the share used, and `coach-limit` and `coach-cap` set the daily limit and the monthly cap, at most 36 dollars before VAT (D-042). SWR-ADM-001 to SWR-ADM-003 are verified, because TC-AI-009, TC-AI-010 and TC-AI-012 pass. |
 | 1.7 | 2026-12-13 | WP-027 adds `pnpm admin move-account`, which moves a tester's account to a new address. SWR-ADM-009 is verified, because TC-API-011 passes. |
 | 1.8 | 2026-12-13 | WP-034 adds `pnpm admin metrics`, which shows the daily product metrics of a period with the conversion against the target of D-041, and exports them as CSV. SWR-ADM-010 is verified, because TC-API-038 passes. |
+| 1.9 | 2026-12-13 | WP-035 adds `pnpm admin survey-create`, `surveys`, `survey`, `survey-close` and `stop-reasons`. SWR-ADM-013 to SWR-ADM-015 are implemented. `tools/admin/admin.test.ts` runs the procedure of TC-ADM-004 against the API in the test process; the system test case runs against the pilot's server (D-116), and TC-APP-091 with the app's survey screen. |

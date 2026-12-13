@@ -12,6 +12,14 @@ import type { Mailer } from './mail.ts';
 import { dailyMetricsBetween, previousSwedishDay, type MetricsPeriod } from './metrics.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
+import {
+  closeSurvey,
+  createSurvey,
+  stopReasonSummary,
+  surveyList,
+  surveyRequest,
+  surveyResults,
+} from './surveys.ts';
 import { crashFreeWeek } from './telemetry.ts';
 
 export interface AdminOptions {
@@ -74,9 +82,9 @@ const refusals = {
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
  * error reports, the share of app sessions without a crash, the daily
- * product metrics, and the coach's limits and costs. Every route needs the
- * session of a staff account (SYS-149), which the admin scripts in
- * `tools/admin` send as a bearer token.
+ * product metrics, the surveys and the reasons for stopping, and the
+ * coach's limits and costs. Every route needs the session of a staff account
+ * (SYS-149), which the admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   const admin = new Hono();
@@ -177,6 +185,48 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
         : c.json({ error: 'The error report already has that state.' }, 409);
     }
     return c.json({ report: result.changed });
+  });
+
+  // Creates a survey for a group of accounts (SWR-ADM-013).
+  admin.post('/surveys', async (c) => {
+    const request = surveyRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      const problems = z.prettifyError(request.error);
+      return c.json(
+        { error: `Invalid survey.\n${problems}`, issues: z.flattenError(request.error) },
+        400,
+      );
+    }
+    const survey = await createSurvey(db, request.data, new Date());
+    if (survey === 'ended') return c.json({ error: 'The last day of the survey has passed.' }, 400);
+    return c.json({ survey }, 201);
+  });
+
+  // The surveys, the newest first, with their replies.
+  admin.get('/surveys', async (c) => {
+    return c.json({ surveys: await surveyList(db, new Date()) });
+  });
+
+  // The answers to each question of a survey (SWR-ADM-014).
+  admin.get('/surveys/:id', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const results = id.success ? await surveyResults(db, id.data, new Date()) : undefined;
+    if (results === undefined) return c.json({ error: 'There is no such survey.' }, 404);
+    return c.json(results);
+  });
+
+  // Closes a survey before its last day, so that the app no longer shows it.
+  admin.post('/surveys/:id/close', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const closed = id.success ? await closeSurvey(db, id.data, new Date()) : 'not found';
+    if (closed === 'not found') return c.json({ error: 'There is no such survey.' }, 404);
+    if (closed === 'closed') return c.json({ error: 'The survey is already closed.' }, 409);
+    return c.json({ survey: closed });
+  });
+
+  // The reasons for stopping with the count of each and the free texts (SWR-ADM-015).
+  admin.get('/stop-reasons', async (c) => {
+    return c.json(await stopReasonSummary(db));
   });
 
   // The share of the app sessions of a week that ended without a crash (SWR-API-075).

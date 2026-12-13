@@ -3,13 +3,14 @@
 // (SWR-ADM-026), the move of an account to a new address (SWR-ADM-009), the
 // handling of error reports (SWR-ADM-004 to SWR-ADM-006), the coach's limits and
 // costs (SWR-ADM-001 to SWR-ADM-003), the share of the app sessions of a
-// week without a crash (SWR-API-075), and the daily product metrics with
-// their export as CSV (SWR-ADM-010). `cli.ts` runs them from the terminal.
+// week without a crash (SWR-API-075), the daily product metrics with their
+// export as CSV (SWR-ADM-010), and the surveys and reasons for stopping
+// (SWR-ADM-013 to SWR-ADM-015). `cli.ts` runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import type { CoachCostView, DailyMetricsView } from '@kortklar/api';
+import type { CoachCostView, DailyMetricsView, QuestionResult, SurveySummary } from '@kortklar/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
 
@@ -47,6 +48,11 @@ export const usage = `Usage: pnpm admin <command>
   coach                           Show the AI cost of the month, the cap and the daily limit
   coach-limit <number>            Set the daily number of coach questions per learner
   coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36
+  survey-create <file>            Create a survey from a JSON file (see the README)
+  surveys                         List the surveys with their answers and dismissals
+  survey <id>                     Show the answers to each question of a survey
+  survey-close <id>               Close a survey, so that the app no longer shows it
+  stop-reasons                    Show the reasons for stopping and the learners' words
   crash-free [<date>]             Show the share of the app sessions without a crash
                                   in the week of the date, by default this week
   metrics [--from <date>] [--to <date>] [--csv <file>]
@@ -83,6 +89,16 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await setCoachLimit(rest, io);
       case 'coach-cap':
         return await setCoachCap(rest, io);
+      case 'survey-create':
+        return await createSurvey(rest, io);
+      case 'surveys':
+        return await listSurveys(rest, io);
+      case 'survey':
+        return await showSurvey(rest, io);
+      case 'survey-close':
+        return await closeSurvey(rest, io);
+      case 'stop-reasons':
+        return await showStopReasons(rest, io);
       case 'crash-free':
         return await showCrashFree(rest, io);
       case 'metrics':
@@ -330,6 +346,188 @@ async function moveAccount(args: readonly string[], io: AdminIo): Promise<number
   io.print(
     `${String(moved.endedSessions)} device sessions ended, so the tester signs in again with ${moved.email}.`,
   );
+  return 0;
+}
+
+/** The group of a survey in words. */
+function surveyGroup(survey: SurveySummary): string {
+  const { accountsOpenedFrom: from, accountsOpenedTo: to } = survey;
+  if (from === null && to === null) return 'every account';
+  if (from === null) return `the accounts opened until ${to ?? ''}`;
+  if (to === null) return `the accounts opened from ${from}`;
+  return `the accounts opened from ${from} to ${to}`;
+}
+
+/** Whether the app shows a survey, in words. */
+function surveyState(survey: SurveySummary): string {
+  if (survey.closedAt !== null) return `closed at ${swedishTime(survey.closedAt)}`;
+  return survey.active ? `shown until ${survey.endsOn}` : `ended on ${survey.endsOn}`;
+}
+
+/** Creates a survey from a JSON file with its name, questions, last day and group (SWR-ADM-013). */
+async function createSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [file, ...rest] = args;
+  if (file === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey-create <file>, such as tools/admin/example-survey.json');
+    return 2;
+  }
+  let survey: unknown;
+  try {
+    survey = JSON.parse(await readFile(file, 'utf8'));
+  } catch (error) {
+    io.print(`Error: cannot read the survey in ${file}: ${(error as Error).message}`);
+    return 2;
+  }
+  if (typeof survey !== 'object' || survey === null) {
+    io.print(`Error: ${file} holds no survey.`);
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const created = await client.createSurvey(survey);
+  io.print(
+    `Created the survey "${created.name}" for ${surveyGroup(created)}, ${surveyState(created)}.`,
+  );
+  io.print(`id ${created.id}`);
+  return 0;
+}
+
+/** Lists the surveys, the newest first, with their answers and dismissals. */
+async function listSurveys(args: readonly string[], io: AdminIo): Promise<number> {
+  if (args.length > 0) {
+    io.print('Usage: pnpm admin surveys');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const surveys = await client.surveys();
+  if (surveys.length === 0) {
+    io.print('No surveys.');
+    return 0;
+  }
+  for (const survey of surveys) {
+    io.print(
+      `"${survey.name}" for ${surveyGroup(survey)}, ${surveyState(survey)}: ${String(survey.answered)} answered, ${String(survey.dismissed)} dismissed.`,
+    );
+    io.print(`  id ${survey.id}`);
+  }
+  return 0;
+}
+
+/** The share of a count in whole percent. */
+function percent(count: number, total: number): string {
+  return `${String(total === 0 ? 0 : Math.round((100 * count) / total))}%`;
+}
+
+/** Prints the answers to one question of a survey. */
+function printQuestion(result: QuestionResult, number: number, wouldPay: number[], io: AdminIo) {
+  const heading = `${String(number)}. ${result.text}`;
+  switch (result.kind) {
+    case 'single-choice': {
+      io.print(`${heading} (${String(result.answers)} answers)`);
+      const width = Math.max(...result.options.map(({ option }) => option.length));
+      for (const { option, count } of result.options) {
+        io.print(
+          `   ${option.padEnd(width)}  ${String(count).padStart(4)}  ${percent(count, result.answers).padStart(4)}`,
+        );
+      }
+      if (wouldPay.length > 0) {
+        const yes = wouldPay.reduce((sum, option) => sum + (result.options[option]?.count ?? 0), 0);
+        io.print(
+          `   Would pay: ${String(yes)} of ${String(result.answers)}, ${percent(yes, result.answers)} (D-040 asks for at least 60%).`,
+        );
+      }
+      return;
+    }
+    case 'rating': {
+      const mean = result.mean === null ? 'no mean' : `mean ${result.mean.toFixed(2)}`;
+      io.print(`${heading} (${String(result.answers)} answers, ${mean})`);
+      for (const [index, count] of result.counts.entries()) {
+        io.print(`   ${String(index + 1)}  ${String(count).padStart(4)}`);
+      }
+      return;
+    }
+    case 'free-text':
+      io.print(`${heading} (${String(result.texts.length)} answers)`);
+      for (const { text, repliedAt } of result.texts) {
+        io.print(`   ${swedishTime(repliedAt)}  "${text}"`);
+      }
+      return;
+  }
+}
+
+/** Shows the answers to each question of a survey (SWR-ADM-014). */
+async function showSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [id, ...rest] = args;
+  if (id === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey <id>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { survey, questions } = await client.surveyResults(id);
+  io.print(
+    `"${survey.name}" for ${surveyGroup(survey)}, ${surveyState(survey)}: ${String(survey.answered)} answered, ${String(survey.dismissed)} dismissed.`,
+  );
+  for (const [index, result] of questions.entries()) {
+    const question = survey.questions[index];
+    const wouldPay = question?.kind === 'single-choice' ? (question.wouldPay ?? []) : [];
+    io.print('');
+    printQuestion(result, index + 1, wouldPay, io);
+  }
+  return 0;
+}
+
+/** Closes a survey before its last day. */
+async function closeSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [id, ...rest] = args;
+  if (id === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey-close <id>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const survey = await client.closeSurvey(id);
+  io.print(`Closed the survey "${survey.name}". The app no longer shows it.`);
+  return 0;
+}
+
+/** The reasons for stopping as the app offers them, in words. */
+const stopReasonTexts: Record<string, string> = {
+  'passed-the-test': 'Passed the test',
+  'took-a-break': 'Took a break',
+  'did-not-help': 'The app did not help',
+  'other-app-or-book': 'Uses another app or a book',
+  'something-else': 'Something else',
+};
+
+/** Shows the reasons for stopping with the count of each and the learners' words (SWR-ADM-015). */
+async function showStopReasons(args: readonly string[], io: AdminIo): Promise<number> {
+  if (args.length > 0) {
+    io.print('Usage: pnpm admin stop-reasons');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { answers, reasons, texts } = await client.stopReasons();
+  if (answers === 0) {
+    io.print('No reasons for stopping yet.');
+    return 0;
+  }
+  io.print(`Reasons for stopping in ${String(answers)} answers:`);
+  const labels = reasons.map(({ reason }) => stopReasonTexts[reason] ?? reason);
+  const width = Math.max(...labels.map((label) => label.length));
+  for (const [index, { count }] of reasons.entries()) {
+    io.print(`   ${(labels[index] ?? '').padEnd(width)}  ${String(count).padStart(4)}`);
+  }
+  if (texts.length > 0) {
+    io.print('');
+    io.print("The learners' own words, the newest first:");
+    for (const { text, occasion, givenAt } of texts) {
+      const when = occasion === 'break' ? 'after a break' : 'at deletion';
+      io.print(`   ${swedishTime(givenAt)}  ${when}  "${text}"`);
+    }
+  }
   return 0;
 }
 
