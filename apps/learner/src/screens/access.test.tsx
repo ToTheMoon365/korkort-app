@@ -109,6 +109,9 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
 
     await press('Logga in');
     await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
+    await fireEvent.press(
+      screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
+    );
     await press('Skicka kod');
     await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
     await press('Logga in');

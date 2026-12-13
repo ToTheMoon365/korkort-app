@@ -171,6 +171,12 @@
     "changeDown_other": "Hoos u dhac {{count}} dhibcood boqolley 30 maalmood gudahood",
     "changeNone": "Isbeddel ma jiro 30 maalmood gudahood"
   },
+  "legal": {
+    "privacyNotice": "Ogeysiiska xogta gaarka ah",
+    "termsOfUse": "Shuruudaha isticmaalka",
+    "version": "Nooca {{version}}, wuxuu dhaqan galay {{date}}",
+    "onlySwedish": "Inta tijaabadu socoto, qoraalkan wuxuu ku qoran yahay af-Iswiidhish oo keliya."
+  },
   "openSource": {
     "title": "Barnaamijyada il-furan",
     "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
@@ -250,6 +256,8 @@
     "intro": "Qor cinwaanka iimaylkaaga. Waxaan u diraynaa koodh lix god ah.",
     "email": "Cinwaanka iimaylka",
     "invalidEmail": "Qor cinwaan iimayl oo sax ah.",
+    "terms": "Ka hor intaadan codsan koodh, akhri sida aan u maareyno xogtaada gaarka ah iyo shuruudaha khuseeya.",
+    "acceptTerms": "Waan aqbalay shuruudaha isticmaalka. Haddii aan ka yarahay 18 sano, waalidkay ama masuulkaygu sidoo kale wuu aqbalay.",
     "sendCode": "Dir koodhka",
     "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
     "code": "Koodh",
