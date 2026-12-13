@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.30
+version: 1.31
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -900,7 +900,7 @@ The app shall store an error report on the device when there is no connection an
 id: SWR-APP-054
 title: Error report sent later when offline
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-048
@@ -934,7 +934,7 @@ The app shall let the learner report the date, the licence category, the attempt
 id: SWR-APP-056
 title: Official result report
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-051
@@ -2483,3 +2483,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.28 | 2026-12-13 | WP-011 lets the learner study a package only with access to it. Practice, the exam simulation and the road signs open only when an entitlement from the last sync holds today and the signed-in account owns the store on the device. Otherwise the app says why and offers the sign-in. A build without the API's address stays open until the pilot's server runs (D-116). SWR-APP-100 is verified, because TC-APP-077 passes. SWR-APP-001 is implemented until its system test case TC-APP-001 runs on an emulator (WP-038). |
 | 1.29 | 2026-12-13 | WP-036: the app takes the API's address only with https, and a development build also with http for an API in the local network (SWR-APP-139). SWR-APP-139 is implemented. TC-APP-105 runs its http part automatically, and its review of the release build's configuration follows with the pilot's build (WP-012). |
 | 1.30 | 2026-12-13 | WP-035: the app shows a survey that a sync brought once, at the next start, and the learner answers it or dismisses it (SWR-APP-120). When the learner opens the app after 14 days or more without use, it asks for the reason, with the five reasons of S23 in the UX specification and a free text, and the learner may skip the question (SWR-APP-121). It asks only while an account is signed in whose study the store holds, because only then can a reply reach the API, and at most one of the two questions shows at a start. The replies wait on the device until the next sync sends them. SWR-APP-120 and SWR-APP-121 are implemented. |
+| 1.31 | 2026-12-13 | WP-024: the sync sends the error reports and the official results that wait on the device, also those made offline, and each goes with the ID that the device gave it, so that the API stores a report that the device sends again after a lost response once (SWR-APP-054). The official result carries the readiness estimate from the answers given until the end of the test date (SWR-APP-056). SWR-APP-054 and SWR-APP-056 are implemented. |
