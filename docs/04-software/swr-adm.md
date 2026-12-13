@@ -4,7 +4,7 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.7
+version: 1.8
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -301,7 +301,7 @@ The admin shall let the business owner set the price of each package and of the 
 id: SWR-ADM-016
 title: Price setting
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -531,3 +531,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.5 | 2026-12-12 | WP-023 adds the handling of error reports to the admin scripts. SWR-ADM-004 to SWR-ADM-006 are implemented. Their system test case TC-ADM-001 runs against the production API, which comes last (D-116). |
 | 1.6 | 2026-12-13 | WP-020 adds the coach to the admin: `pnpm admin coach` shows the AI cost of the month, the cap and the share used, and `coach-limit` and `coach-cap` set the daily limit and the monthly cap, at most 36 dollars before VAT (D-042). SWR-ADM-001 to SWR-ADM-003 are verified, because TC-AI-009, TC-AI-010 and TC-AI-012 pass. |
 | 1.7 | 2026-12-13 | WP-027 adds `pnpm admin move-account`, which moves a tester's account to a new address. SWR-ADM-009 is verified, because TC-API-011 passes. |
+| 1.8 | 2026-12-13 | WP-028 adds `pnpm admin prices` and `pnpm admin price`, which show and set the price of each package and of the country bundle for 3, 6 and 12 months. SWR-ADM-016 is verified, because TC-API-021 passes. |
