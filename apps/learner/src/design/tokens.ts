@@ -20,6 +20,8 @@ export const colours = {
   correctBackground: '#f0fdf4',
   incorrect: '#b91c1c',
   incorrectBackground: '#fef2f2',
+  /** Dims the screen behind a notice. */
+  overlay: 'rgba(17, 24, 39, 0.5)',
 } as const;
 
 export const spacing = {

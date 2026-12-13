@@ -7,6 +7,7 @@ import { AccountProvider } from '../src/account/AccountProvider';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StoreProvider } from '../src/store/StoreProvider';
+import { SyncProvider } from '../src/sync/SyncProvider';
 
 /** Gesture Handler needs its root view around every screen that has gestures, such as the image zoom (ADR-011). */
 export default function RootLayout() {
@@ -16,7 +17,9 @@ export default function RootLayout() {
         <StudyPackageProvider>
           <LanguageProvider>
             <AccountProvider>
-              <Navigator />
+              <SyncProvider>
+                <Navigator />
+              </SyncProvider>
             </AccountProvider>
           </LanguageProvider>
         </StudyPackageProvider>

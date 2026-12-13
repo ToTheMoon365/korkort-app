@@ -9,6 +9,8 @@ import { getLocales } from 'expo-localization';
 import { createContext, use, useState, type ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
+import { markSettingsChanged } from '../sync/settings';
+
 import { createI18n } from './i18n';
 import {
   directionOf,
@@ -27,6 +29,15 @@ interface LanguageState {
   /** The one secondary content language that the learner chose, if any (SWR-APP-145). */
   secondary: Language | undefined;
   setSecondary: (language: Language | undefined) => void;
+  /**
+   * Takes the languages that the learner chose on another device, which the
+   * sync brings (WP-026). Undefined keeps the current choice, and a null
+   * secondary language removes it.
+   */
+  adopt: (languages: {
+    language: Language | undefined;
+    secondary: Language | null | undefined;
+  }) => void;
 }
 
 const LanguageContext = createContext<LanguageState | null>(null);
@@ -42,11 +53,29 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     languageStore.write(next);
     void i18n.changeLanguage(next);
     setState({ language: next, chosenSecondary, i18n });
+    markSettingsChanged();
   }
 
   function setSecondary(next: Language | undefined) {
     languageStore.writeSecondary(next);
     setState({ language, chosenSecondary: next ?? null, i18n });
+    markSettingsChanged();
+  }
+
+  function adopt(synced: {
+    language: Language | undefined;
+    secondary: Language | null | undefined;
+  }) {
+    if (synced.language !== undefined) {
+      languageStore.write(synced.language);
+      void i18n.changeLanguage(synced.language);
+    }
+    if (synced.secondary !== undefined) languageStore.writeSecondary(synced.secondary ?? undefined);
+    setState((current) => ({
+      language: synced.language ?? current.language,
+      chosenSecondary: synced.secondary === undefined ? current.chosenSecondary : synced.secondary,
+      i18n: current.i18n,
+    }));
   }
 
   return (
@@ -58,6 +87,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         // A secondary language equal to the new primary language counts as none.
         secondary: secondaryLanguage(chosenSecondary, language),
         setSecondary,
+        adopt,
       }}
     >
       <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
