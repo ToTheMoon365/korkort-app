@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.5
+version: 0.6
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -208,9 +208,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - first start with no answers;
   - normal;
   - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
-  - no access to the package;
+  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today; or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows.
-- **Requirements:** SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017.
+- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017.
 
 ### S02 Sign-in: email address
 
@@ -257,7 +257,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - normal;
   - no mistakes yet, or no saved questions yet (C27);
   - a test area without questions;
-  - no access to the package.
+  - no access to the package: the reason, as on S01, also when the screen is opened from elsewhere.
 - **Notes:** the app chooses the questions adaptively within the chosen scope (SWR-APP-025 to SWR-APP-028). The learner does not choose single questions.
 - **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-025.
 
@@ -323,8 +323,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the rules: no feedback until the exam is submitted, and the time runs on when the learner leaves the app;
   - the choice of time limit: normal 50 minutes, or extended 75 or 90 minutes for learners who have extended time at Trafikverket.
 - **Actions:** choose the time limit, start the exam, go back.
-- **States:** normal; too few questions for an exam, while the content grows.
-- **Requirements:** SWR-APP-012, SWR-APP-013, SWR-APP-022.
+- **States:** normal; too few questions for an exam, while the content grows; no access to the package, as on S06.
+- **Requirements:** SWR-APP-012, SWR-APP-013, SWR-APP-022, SWR-APP-100.
 
 ### S12 Exam question
 
@@ -402,7 +402,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** look up road signs.
 - **Shows:** all signs of the package in their categories, such as warning signs and prohibitory signs. Each sign has its image, name and meaning, in the content language shown (C30).
 - **Actions:** browse the categories, open a sign, start sign practice. **Proposal:** search by name.
-- **Requirements:** SWR-APP-043.
+- **States:** normal; no access to the package, as on S06.
+- **Requirements:** SWR-APP-043, SWR-APP-100.
 
 ### S19 Road sign practice
 
@@ -672,3 +673,4 @@ Practical notes:
 | 0.3 | 2026-12-12 | D-118: the PO chose the five proposed categories of error reports (S20). |
 | 0.4 | 2026-12-13 | WP-022 builds the coach (S17) and its entry from the explanation (S08) and the exam review (S15). |
 | 0.5 | 2026-12-13 | WP-027 builds S25. |
+| 0.6 | 2026-12-13 | WP-011 builds the states without access of S01, S06, S11 and S18. |
