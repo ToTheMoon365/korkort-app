@@ -25,6 +25,13 @@ describe('the car B package', () => {
     });
   });
 
+  it("records the check of the exam format against Trafikverket's pages (SWR-CMS-007)", () => {
+    expect(content?.definition.examFormatCheck?.sources).toEqual([
+      'https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/',
+      'https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/',
+    ]);
+  });
+
   it('has the wording of every provision that an item cites', () => {
     const provisions = new Set(content?.provisions.map(formatSourceReference));
     const missing = (content?.items ?? []).flatMap((item) =>
