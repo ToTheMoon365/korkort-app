@@ -1,11 +1,12 @@
 // The app's own measures (WP-034): the start of each app session
 // (SWR-APP-131) under the account's analytics ID and never its ID
 // (SWR-API-070), the crash reports (SWR-APP-132), and the share of app
-// sessions without a crash in each week (SWR-API-075). The device's side is
-// in packages/local-store/src/telemetry.ts.
+// sessions without a crash in each week in Swedish time (SWR-API-075). The
+// device's side is in packages/local-store/src/telemetry.ts.
 import { and, countDistinct, eq, gte, lt } from 'drizzle-orm';
 import { z } from 'zod';
 
+import { addDays, mondayOf, startOfSwedishDay } from './days.ts';
 import type { Database } from './db/database.ts';
 import { appPlatforms, appSessions, crashReports, users } from './db/schema.ts';
 
@@ -107,17 +108,14 @@ export interface CrashFreeWeek {
   crashFree: number | null;
 }
 
-/** The Monday of the week that holds the date, in UTC. */
-export function mondayOf(date: Date): Date {
-  const monday = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-  return monday;
-}
-
-/** Counts the app sessions that started in the week of the date, and those with a crash. */
-export async function crashFreeWeek(db: Database, date: Date): Promise<CrashFreeWeek> {
-  const start = mondayOf(date);
-  const end = new Date(start.getTime() + 7 * day);
+/**
+ * Counts the app sessions that started in the week from Monday to Sunday in
+ * Sweden that holds the date, such as 2026-12-09, and those with a crash.
+ */
+export async function crashFreeWeek(db: Database, date: string): Promise<CrashFreeWeek> {
+  const monday = mondayOf(date);
+  const start = startOfSwedishDay(monday);
+  const end = startOfSwedishDay(addDays(monday, 7));
   const inWeek = and(gte(appSessions.startedAt, start), lt(appSessions.startedAt, end));
   const [all] = await db
     .select({ sessions: countDistinct(appSessions.id) })
@@ -134,7 +132,7 @@ export async function crashFreeWeek(db: Database, date: Date): Promise<CrashFree
   const sessions = all?.sessions ?? 0;
   const crashed = withCrash?.crashed ?? 0;
   return {
-    week: start.toISOString().slice(0, 10),
+    week: monday,
     sessions,
     crashed,
     crashFree: sessions === 0 ? null : Math.round((1000 * (sessions - crashed)) / sessions) / 10,
