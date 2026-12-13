@@ -25,9 +25,16 @@ export interface EntitlementView {
  */
 const givenSources: ReadonlySet<Entitlement['source']> = new Set(['invitation']);
 
-/** Whether the access holds at the time: not ended, and its last day not passed in Sweden. */
+/**
+ * Whether the access holds at the time: started, not ended, and its last
+ * day not passed in Sweden.
+ */
 function holds(entitlement: Entitlement, now: Date): boolean {
-  return entitlement.endedAt === null && entitlement.endsOn >= swedishDate(now);
+  return (
+    entitlement.endedAt === null &&
+    entitlement.startsAt <= now &&
+    entitlement.endsOn >= swedishDate(now)
+  );
 }
 
 function entitlementView(entitlement: Entitlement, now: Date): EntitlementView {

@@ -88,6 +88,7 @@ export async function learner(
     userId: user.id,
     package: 'test',
     source: 'invitation',
+    startsAt: new Date(),
     endsOn: '2099-12-31',
     createdAt: new Date(),
   });

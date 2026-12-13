@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.5
-date: 2026-12-10
+version: 1.6
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, ADR-001 to ADR-009, D-107
@@ -26,10 +26,10 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-144 | 144 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-145 | 145 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-103 | 103 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-051 | 51 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-052 | 52 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
 | [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-021 | 21 |
 
@@ -136,7 +136,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-375 software requirements, of which SWR-APP-138 is deprecated. Of the 374 in force, 234 are for the pilot, 119 for the public launch and 21 for later. 296 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-174 has at least one software requirement.
+376 software requirements, of which SWR-APP-138 is deprecated. Of the 375 in force, 235 are for the pilot, 119 for the public launch and 21 for later. 297 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-174 has at least one software requirement.
 
 ## Change log
 
@@ -148,3 +148,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.3 | 2026-12-10 | WP-014: SWR-CMS-049 to SWR-CMS-051 for the road sign model and the sign categories. |
 | 1.4 | 2026-12-10 | Change request for D-109 and D-110: SWR-CMS-052 for SYS-170, which came after ADR-001, and SWR-APP-138 deprecated with SYS-168. |
 | 1.5 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-143, SWR-APP-144, SWR-API-099 to SWR-API-103, SWR-ADM-026 to SWR-ADM-029 and SWR-WEB-021 for SYS-171 to SYS-174, which came after ADR-001. The conventions name the publish command. |
+| 1.6 | 2026-12-13 | The document map and the summary count SWR-APP-145, which D-117 added, and the map counts SWR-CMS-052, which version 1.4 added. |

@@ -11,6 +11,7 @@
     "@kortklar/coach": "workspace:*",
     "@kortklar/content-schema": "workspace:*",
     "@kortklar/core": "workspace:*",
+    "@kortklar/local-store": "workspace:*",
     "@kortklar/test-package": "workspace:*",
     "yaml": "catalog:",
     "zod": "catalog:"
