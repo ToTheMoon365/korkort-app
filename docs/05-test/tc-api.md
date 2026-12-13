@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -635,7 +635,7 @@ id: TC-API-046
 title: Staff access
 verifies: SWR-API-088, SYS-149, SWR-API-089
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-047 Two-factor authentication at providers
@@ -747,3 +747,4 @@ status: approved
 | 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |
 | 1.5 | 2026-12-13 | `services/api/test/logs.test.ts` runs TC-API-048 for sign-in codes, session tokens and coach texts (WP-020). The test case stays approved until identity numbers (EP-015) and payment data (WP-028) join it. |
 | 1.6 | 2026-12-13 | TC-API-011 passed: `services/api/test/accounts.test.ts` moves an account with 3 device sessions and 500 answers on the API on PGlite (WP-027). The same file runs the API's part of TC-APP-068: the code to the new address, a wrong code, the right code and the notice to the old address. |
+| 1.7 | 2026-12-13 | TC-API-046 passed: `services/api/test/staff.test.ts` refuses the admin to a staff session without a code from the authenticator app, logs the read of a learner's entitlements with the staff account, time, action and learner, and deletes log entries after 12 months (WP-036). |

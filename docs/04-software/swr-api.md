@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1583,7 +1583,7 @@ The API shall require an individual staff account with two-factor authentication
 id: SWR-API-088
 title: Staff two-factor authentication
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-149
@@ -1599,7 +1599,7 @@ The API shall log every staff access to personal data with the staff account, th
 id: SWR-API-089
 title: Staff access log
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-149
@@ -1772,3 +1772,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.8 | 2026-12-13 | SWR-API-006 is verified, because TC-APP-060 passes with the app's sync (WP-026). |
 | 1.9 | 2026-12-13 | WP-027 adds the change of email address and the move of an account. SWR-API-016 is verified, because TC-API-011 passes. SWR-API-015 is implemented until its system test case TC-APP-068 runs against the pilot's server with real email (WP-038, D-116). |
 | 1.10 | 2026-12-13 | WP-034 adds the routes of the app sessions and the crash reports, the weekly crash-free share for the admin and the job that deletes crash reports after 90 days. SWR-API-075 is verified, because TC-APP-100 passes. |
+| 1.11 | 2026-12-13 | WP-036 adds the second factor of staff accounts, a code from an authenticator app, and the log of their access to the admin (ADR-012). SWR-API-089 is verified, because TC-API-046 passes. SWR-API-088 is implemented until the content tool signs staff in through the same confirmation (ADR-008). |
