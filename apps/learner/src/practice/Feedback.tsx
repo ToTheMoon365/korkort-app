@@ -4,13 +4,12 @@ import {
   type SourceReference,
 } from '@kortklar/content-schema';
 import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
 import CircleDashed from 'lucide-react-native/icons/circle-dashed';
 import CircleX from 'lucide-react-native/icons/circle-x';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
@@ -18,6 +17,8 @@ import { Icon } from '../design/Icon';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
+
+import { ProvisionLink } from './ProvisionLink';
 
 interface FeedbackProps {
   question: StoredQuestion;
@@ -127,34 +128,14 @@ interface SourceLinkProps {
  * questions cite (SWR-CMS-004), so every reference opens.
  */
 function SourceLink({ source, provision, onOpen }: SourceLinkProps) {
-  const { t } = useTranslation();
-  const reference = formatSourceReference(source);
-  if (provision === undefined) {
-    return (
-      <View style={styles.source}>
-        <Icon icon={Scale} colour={colours.mutedText} />
-        <ContentText language="sv" style={styles.sourceText}>
-          {reference}
-        </ContentText>
-      </View>
-    );
-  }
+  if (provision !== undefined) return <ProvisionLink provision={provision} onOpen={onOpen} />;
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={reference}
-      accessibilityHint={t('practice.openProvision')}
-      onPress={() => {
-        onOpen(provision.id);
-      }}
-      style={({ pressed }) => [styles.source, pressed && styles.pressed]}
-    >
-      <Icon icon={Scale} colour={colours.accent} />
-      <ContentText language="sv" style={[styles.sourceText, styles.link]}>
-        {reference}
+    <View style={styles.source}>
+      <Icon icon={Scale} colour={colours.mutedText} />
+      <ContentText language="sv" style={styles.sourceText}>
+        {formatSourceReference(source)}
       </ContentText>
-      <Icon icon={ChevronRight} directional colour={colours.accent} />
-    </Pressable>
+    </View>
   );
 }
 
@@ -191,14 +172,7 @@ const styles = StyleSheet.create({
     gap: spacing.s,
     minHeight: minTouchSize,
   },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
   sourceText: {
     flex: 1,
-  },
-  link: {
-    color: colours.accent,
-    textDecorationLine: 'underline',
   },
 });
