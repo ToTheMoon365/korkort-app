@@ -141,7 +141,6 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     return c.json({ report: result.changed });
   });
 
-  // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
   // The share of the app sessions of a week that ended without a crash (SWR-API-075).
   admin.get('/crash-free', async (c) => {
     const query = weekQuery.safeParse(c.req.query());
@@ -153,6 +152,7 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     return c.json(await crashFreeWeek(db, day));
   });
 
+  // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
   admin.get('/coach', async (c) => {
     return c.json(await coachCostView(db, new Date()));
   });

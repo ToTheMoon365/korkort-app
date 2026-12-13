@@ -2,6 +2,7 @@
 // (ADR-001). Every call sends the session of a staff account (SYS-149).
 import type {
   CoachCostView,
+  CrashFreeWeek,
   EntitlementView,
   ErrorReportView,
   InvitationView,
@@ -120,6 +121,11 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
       monthlyCap?: number;
     }): Promise<CoachCostView> {
       return call<CoachCostView>('POST', '/api/admin/coach/limits', limits);
+    },
+    /** The app sessions of the week that holds the date, and the share without a crash (SWR-API-075). */
+    async crashFree(date?: string): Promise<CrashFreeWeek> {
+      const query = date === undefined ? '' : `?week=${encodeURIComponent(date)}`;
+      return call<CrashFreeWeek>('GET', `/api/admin/crash-free${query}`);
     },
   };
 }

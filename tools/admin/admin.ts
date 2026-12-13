@@ -1,8 +1,9 @@
 // The commands of the business owner's admin scripts in the pilot (ADR-001):
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
 // (SWR-ADM-026), the handling of error reports (SWR-ADM-004 to SWR-ADM-006),
-// and the coach's limits and costs (SWR-ADM-001 to SWR-ADM-003). `cli.ts`
-// runs them from the terminal.
+// the coach's limits and costs (SWR-ADM-001 to SWR-ADM-003), and the share of
+// the app sessions of a week without a crash (SWR-API-075). `cli.ts` runs them
+// from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -40,6 +41,8 @@ export const usage = `Usage: pnpm admin <command>
   coach                           Show the AI cost of the month, the cap and the daily limit
   coach-limit <number>            Set the daily number of coach questions per learner
   coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36
+  crash-free [<date>]             Show the share of the app sessions without a crash
+                                  in the week of the date, by default this week
   sign-out                        Sign out and forget the session
 
 The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
@@ -69,6 +72,8 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await setCoachLimit(rest, io);
       case 'coach-cap':
         return await setCoachCap(rest, io);
+      case 'crash-free':
+        return await showCrashFree(rest, io);
       default:
         io.print(usage);
         return 2;
@@ -347,5 +352,31 @@ async function setCoachCap(args: readonly string[], io: AdminIo): Promise<number
   const client = await signedInClient(io);
   if (client === undefined) return 2;
   printCoach(await client.setCoachLimits({ monthlyCap: Number(cap) }), io);
+  return 0;
+}
+
+/**
+ * Shows the app sessions of a week, those with a crash and the share
+ * without one (SWR-API-075), against the target of at least 99.5% (SYS-132).
+ */
+async function showCrashFree(args: readonly string[], io: AdminIo): Promise<number> {
+  const [date, ...rest] = args;
+  if ((date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || rest.length > 0) {
+    io.print('Usage: pnpm admin crash-free [<date>], such as 2027-02-08');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { week, sessions, crashed, crashFree } = await client.crashFree(date);
+  if (crashFree === null) {
+    io.print(`Week of ${week}: no app sessions.`);
+    return 0;
+  }
+  // In whole numbers, so that a share that rounds to 99.5 but is lower does not pass.
+  const meets = 1000 * (sessions - crashed) >= 995 * sessions;
+  io.print(`Week of ${week}: ${String(sessions)} app sessions, ${String(crashed)} with a crash.`);
+  io.print(
+    `Crash-free: ${crashFree.toFixed(1)}%, ${meets ? 'which meets' : 'BELOW'} the target of at least 99.5% (SYS-132).`,
+  );
   return 0;
 }
