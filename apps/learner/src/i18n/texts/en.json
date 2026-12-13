@@ -8,6 +8,11 @@
     "progress": "Progress",
     "signs": "Road signs"
   },
+  "access": {
+    "signedOut": "Sign in with your email address to practise. The pilot is open to invited testers.",
+    "none": "Your account has no access to the practice right now.",
+    "otherAccount": "The study on this device belongs to another account. Sign out in the settings and sign in with that account."
+  },
   "common": {
     "back": "Back"
   },

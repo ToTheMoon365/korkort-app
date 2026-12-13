@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.5
-date: 2026-12-11
+version: 1.6
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -89,7 +89,7 @@ id: TC-CMS-006
 title: Car B exam format
 verifies: SWR-CMS-006, SYS-013, SWR-CMS-007, SYS-113, SWR-CMS-008, SYS-018
 level: review
-status: approved
+status: passed
 ```
 
 ## 3. Study content
@@ -390,3 +390,4 @@ status: approved
 | 1.3 | 2026-12-10 | WP-014: TC-CMS-028 for the road sign model and the sign categories. TC-CMS-008 also removes the Somali meaning of a road sign, and returns to approved until it passes again. |
 | 1.4 | 2026-12-10 | Change request for D-109: TC-CMS-029 counts the questions of the car B release that the pilot starts with (SWR-CMS-052, SYS-170). |
 | 1.5 | 2026-12-11 | TC-CMS-008 and TC-CMS-028 passed: Vitest tests in packages/content-schema and tools/content that carry their IDs check the road sign model, the road sign categories and the languages of the sign meaning (WP-014). |
+| 1.6 | 2026-12-13 | TC-CMS-006 passed. The review on 2026-12-13 compared the car B format with Trafikverket's pages on the knowledge test for B (last updated 25 November 2026) and on adapted tests (last updated 15 May 2026). The test has 70 questions ("Provet innehåller 70 frågor med svarsalternativ"), 5 of them are test questions that do not count, so 65 are scored, 52 points pass ("Får du 52 poäng eller mer är provet godkänt"), and the time is 50 minutes ("Provtiden är 50 minuter"). The extended time for B is 75 minutes for the written test, and the oral tests take 90 minutes. Both pages are in the record of the check in `content/se-b/package.yaml`. `pnpm content:release` requires that record with the first release and with every change of the format, and `tools/content/content.test.ts` tests it (SWR-CMS-007). The format does not list the tests with an interpreter, which take 100 minutes for the written test of B and 120 minutes for the oral tests. |

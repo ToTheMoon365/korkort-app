@@ -1,7 +1,7 @@
 # The car B package for Sweden (WP-019). The exam format follows SWR-CMS-006
-# and SWR-CMS-008, from Trafikverket's pages on the knowledge test for B
-# (https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/)
-# and on adapted tests (https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/).
+# and SWR-CMS-008, from Trafikverket's pages on the knowledge test for B and
+# on adapted tests, which examFormatCheck records (SWR-CMS-007). The extended
+# time is 75 minutes for the written test and 90 minutes for the oral tests.
 # Trafikverket names the five test areas but not how many questions each
 # gives. The PO decided an even split of 14 per area (D-108, RISK-002).
 
@@ -53,3 +53,8 @@ examFormat:
     traffic-safety: 14
     traffic-rules: 14
     personal-conditions: 14
+examFormatCheck:
+  checkedOn: 2026-12-13
+  sources:
+    - https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/
+    - https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/
