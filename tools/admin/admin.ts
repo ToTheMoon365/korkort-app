@@ -1,10 +1,13 @@
 // The commands of the business owner's admin scripts in the pilot (ADR-001):
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
-// (SWR-ADM-026), and the handling of error reports (SWR-ADM-004 to
-// SWR-ADM-006). `cli.ts` runs them from the terminal.
+// (SWR-ADM-026), the handling of error reports (SWR-ADM-004 to SWR-ADM-006),
+// and the coach's limits and costs (SWR-ADM-001 to SWR-ADM-003). `cli.ts`
+// runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+
+import type { CoachCostView } from '@kortklar/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
 
@@ -34,6 +37,9 @@ export const usage = `Usage: pnpm admin <command>
   end-access <email>              End the access that the tester was given
   reports                         List the error reports, the newest first
   report <id> <state>             Set an error report to accepted, rejected or fixed
+  coach                           Show the AI cost of the month, the cap and the daily limit
+  coach-limit <number>            Set the daily number of coach questions per learner
+  coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36
   sign-out                        Sign out and forget the session
 
 The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
@@ -57,6 +63,12 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await listReports(io);
       case 'report':
         return await setReportState(rest, io);
+      case 'coach':
+        return await showCoach(rest, io);
+      case 'coach-limit':
+        return await setCoachLimit(rest, io);
+      case 'coach-cap':
+        return await setCoachCap(rest, io);
       default:
         io.print(usage);
         return 2;
@@ -283,5 +295,57 @@ async function endAccess(args: readonly string[], io: AdminIo): Promise<number> 
     );
   }
   io.print(`${email} keeps the account and can sign in, but has no access.`);
+  return 0;
+}
+
+/** A sum in US dollars, such as $28.80. */
+function dollars(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
+/** The coach's cost and limits as the business owner reads them (SWR-ADM-003). */
+function printCoach(view: CoachCostView, io: AdminIo): void {
+  io.print(
+    `AI cost of ${view.month}: ${dollars(view.cost)} of the cap of ${dollars(view.monthlyCap)} (${String(Math.round(view.shareUsed * 100))} %), in US dollars before VAT.`,
+  );
+  io.print(`Daily limit: ${String(view.dailyLimit)} coach questions per learner.`);
+}
+
+async function showCoach(args: readonly string[], io: AdminIo): Promise<number> {
+  if (args.length > 0) {
+    io.print('Usage: pnpm admin coach');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  printCoach(await client.coachCosts(), io);
+  return 0;
+}
+
+/** Sets the daily number of coach questions per learner (SWR-ADM-001). */
+async function setCoachLimit(args: readonly string[], io: AdminIo): Promise<number> {
+  const [limit, ...rest] = args;
+  if (limit === undefined || !/^\d+$/.test(limit) || rest.length > 0) {
+    io.print('Usage: pnpm admin coach-limit <number>, such as 20');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  printCoach(await client.setCoachLimits({ dailyLimit: Number(limit) }), io);
+  return 0;
+}
+
+/** Sets the monthly cap of the AI cost (SWR-ADM-002). */
+async function setCoachCap(args: readonly string[], io: AdminIo): Promise<number> {
+  const [cap, ...rest] = args;
+  if (cap === undefined || !/^\d+(\.\d{1,2})?$/.test(cap) || rest.length > 0) {
+    io.print(
+      'Usage: pnpm admin coach-cap <dollars>, such as 36 or 12.50, in US dollars before VAT',
+    );
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  printCoach(await client.setCoachLimits({ monthlyCap: Number(cap) }), io);
   return 0;
 }

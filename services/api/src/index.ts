@@ -2,8 +2,21 @@
 // testers, their entitlements and device sessions, and the admin functions
 // that invite testers and end their access. WP-023 adds the error reports
 // and official results that learners send, and their handling in the admin.
+// WP-020 adds the coach: its route, storage, Bedrock adapter, cap warning,
+// retention and admin functions.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
+export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
+export {
+  conversationRetentionDays,
+  deleteOldConversations,
+  earlierTurnsSent,
+  maxDailyLimit,
+  maxMonthlyCap,
+  warningShare,
+  type CoachCostView,
+  type CoachOptions,
+} from './coach.ts';
 export { codesPerHour } from './codes.ts';
 export type { Database } from './db/database.ts';
 export * as schema from './db/schema.ts';
@@ -14,6 +27,7 @@ export {
   swedishDate,
   type InvitationView,
 } from './invitations.ts';
+export { jsonLogger, type LogEntry, type Logger, type LogLevel, type LogValue } from './log.ts';
 export type { Email, Mailer } from './mail.ts';
 export { addStaff } from './staff.ts';
 export { editorStates, maxCommentLength, resolutionDays, type ErrorReportView } from './reports.ts';

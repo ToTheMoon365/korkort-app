@@ -2,7 +2,7 @@
   "name": "@kortklar/api",
   "version": "0.0.0",
   "private": true,
-  "description": "The backend: accounts, entitlements, sync, content releases and the AI gateway (ADR-001, ADR-003).",
+  "description": "The backend: accounts, entitlements, sync, content releases and the AI gateway (ADR-001, ADR-003, ADR-005).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -11,7 +11,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "staff:add": "node src/cli/add-staff.ts"
+    "staff:add": "node src/cli/add-staff.ts",
+    "coach:retention": "node src/cli/coach-retention.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -22,6 +23,9 @@
     "vitest": "catalog:"
   },
   "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.2.1",
+    "@kortklar/coach": "workspace:*",
+    "@kortklar/content-schema": "workspace:*",
     "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",

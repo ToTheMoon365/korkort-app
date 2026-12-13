@@ -4,12 +4,15 @@ import { sql } from 'drizzle-orm';
 import {
   bigint,
   boolean,
+  check,
   date,
+  doublePrecision,
   index,
   integer,
   jsonb,
   pgSequence,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -268,3 +271,88 @@ export const settings = pgTable('settings', {
   changedAt: bigint('changed_at', { mode: 'number' }).notNull(),
   change: bigint('change', { mode: 'number' }).notNull().default(nextChange()),
 });
+
+/**
+ * The business owner's settings of the coach (SWR-ADM-001, SWR-ADM-002), in
+ * one row. Without it, the defaults of the coach core apply.
+ */
+export const coachSettings = pgTable(
+  'coach_settings',
+  {
+    id: integer('id').primaryKey().default(1),
+    /** Questions per learner and Swedish calendar day (SWR-AI-009). */
+    dailyLimit: integer('daily_limit').notNull(),
+    /** The monthly cap in US dollars before VAT (SWR-AI-012). */
+    monthlyCap: doublePrecision('monthly_cap').notNull(),
+    changedAt: time('changed_at').notNull(),
+  },
+  (table) => [check('coach_settings_one_row', sql`${table.id} = 1`)],
+);
+
+/** The coach questions that a learner asked on a Swedish calendar day (SWR-AI-009). */
+export const coachQuestionCounts = pgTable(
+  'coach_question_counts',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: date('day', { mode: 'string' }).notNull(),
+    count: integer('count').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.day] })],
+);
+
+/**
+ * The AI cost of a Swedish calendar month in US dollars before VAT
+ * (SWR-AI-011), and when the business owner was warned that it reached 80%
+ * of the cap (SWR-AI-014).
+ */
+export const coachMonths = pgTable('coach_months', {
+  /** Such as 2027-03. */
+  month: text('month').primaryKey(),
+  cost: doublePrecision('cost').notNull(),
+  warnedAt: time('warned_at'),
+});
+
+/**
+ * A learner's conversation with the coach about one practice question. It is
+ * deleted with its turns 90 days after its last message (SWR-AI-024).
+ */
+export const coachConversations = pgTable(
+  'coach_conversations',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    package: text('package').notNull(),
+    questionId: text('question_id').notNull(),
+    lastMessageAt: time('last_message_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('coach_conversations_by_question').on(
+      table.userId,
+      table.package,
+      table.questionId,
+    ),
+    index('coach_conversations_by_last_message').on(table.lastMessageAt),
+  ],
+);
+
+/**
+ * A question of the learner, without contact details (SWR-AI-023), and the
+ * coach's answer.
+ */
+export const coachTurns = pgTable(
+  'coach_turns',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    conversationId: uuid('conversation_id')
+      .notNull()
+      .references(() => coachConversations.id, { onDelete: 'cascade' }),
+    question: text('question').notNull(),
+    answer: text('answer').notNull(),
+    askedAt: time('asked_at').notNull(),
+  },
+  (table) => [index('coach_turns_by_conversation').on(table.conversationId, table.askedAt)],
+);

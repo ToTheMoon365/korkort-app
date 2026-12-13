@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { Auth } from './auth.ts';
+import { changeCoachLimits, coachCostView, coachLimitChanges } from './coach.ts';
 import type { Database } from './db/database.ts';
 import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
@@ -44,8 +45,9 @@ const refusals = {
 
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
- * given access, and the handling of error reports. Every route needs the session of a staff account (SYS-149),
- * which the admin scripts in `tools/admin` send as a bearer token.
+ * given access, the handling of error reports, and the coach's limits and
+ * costs. Every route needs the session of a staff account (SYS-149), which
+ * the admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   const admin = new Hono();
@@ -131,6 +133,28 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
         : c.json({ error: 'The error report already has that state.' }, 409);
     }
     return c.json({ report: result.changed });
+  });
+
+  // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
+  admin.get('/coach', async (c) => {
+    return c.json(await coachCostView(db, new Date()));
+  });
+
+  // Sets the daily limit of coach questions, the monthly cap or both (SWR-ADM-001, SWR-ADM-002).
+  admin.post('/coach/limits', async (c) => {
+    const changes = coachLimitChanges.safeParse(await c.req.json().catch(() => null));
+    if (!changes.success) {
+      return c.json(
+        {
+          error:
+            'Give dailyLimit, a whole number from 0 to 1000, or monthlyCap, in US dollars before VAT above 0 and at most 36, which is about SEK 500 with VAT (D-042).',
+        },
+        400,
+      );
+    }
+    const now = new Date();
+    await changeCoachLimits(db, changes.data, now);
+    return c.json(await coachCostView(db, now));
   });
 
   return admin;

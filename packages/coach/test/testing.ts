@@ -4,6 +4,7 @@
 export {
   blockStop,
   citation,
+  citedAnswer,
   messageDelta,
   messageStart,
   messageStop,

@@ -191,6 +191,39 @@ describe('ending given access with the admin scripts (SWR-ADM-026)', () => {
   });
 });
 
+describe("the coach's limits and costs in the admin scripts (SWR-ADM-001 to SWR-ADM-003)", () => {
+  it('shows the AI cost of the month and sets the daily limit and the monthly cap', async () => {
+    await admin('sign-in', 'owner@example.org');
+
+    expect(await admin('coach')).toEqual({
+      code: 0,
+      output: [
+        'AI cost of 2027-02: $0.00 of the cap of $36.00 (0 %), in US dollars before VAT.',
+        'Daily limit: 20 coach questions per learner.',
+      ].join('\n'),
+    });
+
+    expect((await admin('coach-limit', '3')).output).toContain(
+      'Daily limit: 3 coach questions per learner.',
+    );
+    await api.db.insert(schema.coachMonths).values({ month: '2027-02', cost: 9 });
+    expect((await admin('coach-cap', '12.50')).output).toContain(
+      'AI cost of 2027-02: $9.00 of the cap of $12.50 (72 %), in US dollars before VAT.',
+    );
+  });
+
+  it("shows the API's reason for a cap above 36 dollars, and the usage for a malformed number", async () => {
+    await admin('sign-in', 'owner@example.org');
+
+    const above = await admin('coach-cap', '40');
+    expect(above.code).toBe(1);
+    expect(above.output).toContain('at most 36, which is about SEK 500 with VAT (D-042)');
+    expect((await admin('coach-limit', 'many')).code).toBe(2);
+    expect((await admin('coach-cap', '1,5')).code).toBe(2);
+    expect((await admin('coach')).output).toContain('of the cap of $36.00');
+  });
+});
+
 describe('lists of addresses', () => {
   it('TC-ADM-001 lists the error reports and lets the content editor resolve them', async () => {
     const hour = 60 * 60 * 1000;

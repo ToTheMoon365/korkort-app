@@ -7,7 +7,16 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
-import { addStaff, createApp, createAuth, schema, type Email, type Mailer } from '../src/index.ts';
+import {
+  addStaff,
+  createApp,
+  createAuth,
+  schema,
+  type CoachOptions,
+  type Email,
+  type Logger,
+  type Mailer,
+} from '../src/index.ts';
 
 export type TestApi = Awaited<ReturnType<typeof testApi>>;
 
@@ -19,8 +28,12 @@ export const testAppUrl = 'https://kortklar.example/app';
 /**
  * A test API on a new database. `undeliverable` lists addresses to which the
  * email service refuses to send, as it does when an address does not exist.
+ * The coach is off unless `coach` is given, and the API logs to `log`, or
+ * by default to the console.
  */
-export async function testApi(options: { undeliverable?: readonly string[] } = {}) {
+export async function testApi(
+  options: { undeliverable?: readonly string[]; coach?: CoachOptions; log?: Logger } = {},
+) {
   const client = new PGlite();
   const db = drizzle({ client, schema });
   await migrate(db, { migrationsFolder: path.join(import.meta.dirname, '..', 'drizzle') });
@@ -40,7 +53,14 @@ export async function testApi(options: { undeliverable?: readonly string[] } = {
     secret: randomBytes(32).toString('hex'),
     baseURL: 'http://localhost',
   });
-  const app = createApp({ db, auth, mailer, appUrl: testAppUrl });
+  const app = createApp({
+    db,
+    auth,
+    mailer,
+    appUrl: testAppUrl,
+    coach: options.coach,
+    ...(options.log === undefined ? {} : { log: options.log }),
+  });
   return { db, auth, app, mailbox, close: () => client.close() };
 }
 
