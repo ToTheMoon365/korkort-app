@@ -211,6 +211,7 @@
     "title": "Konto",
     "signIn": "Logga in",
     "signedInAs": "Inloggad som {{email}}",
+    "changeEmail": "Byt e-postadress",
     "signOut": "Logga ut",
     "unavailable": "Inloggningen öppnar när pilotens server är i drift."
   },
@@ -229,6 +230,16 @@
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "done": "Du är inloggad."
+  },
+  "changeEmail": {
+    "title": "Byt e-postadress",
+    "intro": "Skriv din nya e-postadress. Vi skickar en kod dit, och adressen byts först när du har skrivit in koden.",
+    "newEmail": "Ny e-postadress",
+    "codeSent": "Om ingen annan använder adressen har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
+    "submit": "Byt adress",
+    "done": "Din e-postadress är nu {{email}}. Den gamla adressen får ett mejl om ändringen.",
+    "same": "Det är redan din adress.",
+    "signedOut": "Logga in för att byta e-postadress."
   },
   "sync": {
     "accessEnded": "Din åtkomst till {{package}} har upphört.",

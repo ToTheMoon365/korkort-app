@@ -1,5 +1,7 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
+import { followAddress } from '../sync/owner';
+
 import { signOutAtApi, type Fetch } from './client';
 import { apiUrl } from './config';
 import { clearSession, readSession, writeSession, type StoredSession } from './session';
@@ -16,6 +18,8 @@ interface Account {
   keep: (session: StoredSession) => Promise<void>;
   /** Ends the session at the API and forgets it on the device. */
   signOut: () => Promise<void>;
+  /** Keeps the account's new address after a change at the API (SWR-APP-088). */
+  changeEmail: (email: string) => Promise<void>;
 }
 
 const AccountContext = createContext<Account | null>(null);
@@ -50,6 +54,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setState({ status: 'signed in', ...session });
   }
 
+  async function changeEmail(email: string) {
+    if (state.status !== 'signed in') return;
+    // The store stays with the account, whose address it names.
+    await followAddress(state.email, email);
+    await writeSession({ token: state.token, email });
+    setState({ status: 'signed in', token: state.token, email });
+  }
+
   async function signOut() {
     if (state.status === 'signed in' && url !== undefined) {
       await signOutAtApi(platformFetch, url, state.token);
@@ -59,7 +71,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AccountContext value={{ state, apiUrl: url, fetch: platformFetch, keep, signOut }}>
+    <AccountContext
+      value={{ state, apiUrl: url, fetch: platformFetch, keep, signOut, changeEmail }}
+    >
       {children}
     </AccountContext>
   );

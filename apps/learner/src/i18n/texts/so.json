@@ -211,6 +211,7 @@
     "title": "Akoonka",
     "signIn": "Gal",
     "signedInAs": "Waxaad ku gashay {{email}}",
+    "changeEmail": "Beddel cinwaanka iimaylka",
     "signOut": "Ka bax",
     "unavailable": "Gelitaanku wuxuu furmayaa marka server-ka tijaabadu shaqeeyo."
   },
@@ -229,6 +230,16 @@
     "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
     "done": "Waad gashay."
+  },
+  "changeEmail": {
+    "title": "Beddel cinwaanka iimaylka",
+    "intro": "Qor cinwaanka iimaylkaaga cusub. Waxaan u diraynaa koodh, cinwaankuna wuxuu isbeddelayaa kaliya marka aad geliso koodhka.",
+    "newEmail": "Cinwaanka iimaylka cusub",
+    "codeSent": "Haddii qof kale uusan isticmaalin cinwaanka, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
+    "submit": "Beddel cinwaanka",
+    "done": "Cinwaanka iimaylkaagu hadda waa {{email}}. Cinwaanka hore wuxuu helayaa iimayl ku saabsan isbeddelka.",
+    "same": "Taasi horeba waa cinwaankaaga.",
+    "signedOut": "Gal si aad u beddesho cinwaanka iimaylka."
   },
   "sync": {
     "accessEnded": "Helitaankaaga {{package}} wuu dhammaaday.",
