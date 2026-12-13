@@ -9,6 +9,7 @@ export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
 export {
+  coachCostTotal,
   conversationRetentionDays,
   deleteOldConversations,
   deleteOldQuestionCounts,

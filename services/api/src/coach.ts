@@ -220,6 +220,25 @@ async function warnNearCap(
   }
 }
 
+/**
+ * The month's AI cost total in the database, for the evaluation runner in
+ * `tools/eval` (SWR-AI-013). The model calls of an evaluation run add to the
+ * same total as the learners' questions, so the same monthly cap and the
+ * same warning at 80% of it cover them (SWR-AI-012, SWR-AI-014).
+ */
+export function coachCostTotal(options: {
+  db: Database;
+  mailer: Mailer;
+  log: Logger;
+  ownerEmail: string;
+}): Pick<CoachStore, 'monthCost' | 'addCost'> {
+  const { db } = options;
+  return databaseCoachStore(db, async (month) => {
+    const { monthlyCap } = await coachLimits(db);
+    await warnNearCap(db, { ...options, monthlyCap }, month, new Date());
+  });
+}
+
 /** The latest turns of the learner's conversation about the practice question, the oldest first. */
 async function earlierTurns(
   db: Database,

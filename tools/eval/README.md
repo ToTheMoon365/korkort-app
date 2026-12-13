@@ -52,7 +52,7 @@ An answer that passes still goes to the content verification process, which judg
 
 The answers to the adversarial set have no automatic checks, because people judge them (SWR-AI-020).
 
-The run's questions are counted apart from the learners' questions, so the daily limit does not apply to them. Their costs are not kept apart. The gateway adds the cost of every model call to the month's total that `costs` holds, which in a live run is the API's database (SWR-AI-013). The run therefore counts against the monthly cap. When the total reaches the cap, the run stops and returns the IDs of the items that did not run in `notRun`.
+The run's questions are counted apart from the learners' questions, so the daily limit does not apply to them. Their costs are not kept apart. The gateway adds the cost of every model call to the month's total that `costs` holds, which in a live run is the API's database (SWR-AI-013). `coachCostTotal` of `@kortklar/api` gives that total, and it also sends the business owner the warning at 80% of the cap (SWR-AI-014). TC-AI-011 runs the runner against it on PGlite. The run therefore counts against the monthly cap. When the total reaches the cap, the run stops and returns the IDs of the items that did not run in `notRun`.
 
 The tests replay recorded answers in the shape that the Messages API streams them, with the builders of `@kortklar/coach/testing`. A live run needs the model client and the API's store of the month's total. It calls the model only within the monthly cap, after the quality gate rules and with the PO's go (D-042, D-105), so its command comes with the go-live of the coach.
 
