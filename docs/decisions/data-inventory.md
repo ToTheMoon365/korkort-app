@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.8
+version: 0.10
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -93,7 +93,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-010 | A coach conversation, linked to the account. It holds the learner's questions with contact details replaced, and the coach's answers with the provisions they cite. It also holds the practice question, the language and the time of each message. The number of questions per day, which the daily limit uses, comes from the conversations. | Answer follow-up questions in the same conversation, and apply the daily limit. | Contract | API database | 90 days after the last message. | SWR-AI-002, SWR-AI-009, SWR-AI-023, SWR-AI-024 |
+| PD-010 | A coach conversation (tables `coach_conversations` and `coach_turns`), linked to the account: the package and the practice question, the time of the last message, and each question of the learner with contact details replaced, with the coach's answer and the time. The number of questions that the learner asked today (table `coach_question_counts`), which the daily limit uses. | Answer follow-up questions in the same conversation, and apply the daily limit. | Contract | API database | Conversations: 90 days after the last message. Counts: until the day ends in Swedish time. A daily job deletes both (SWR-AI-024). | SWR-AI-002, SWR-AI-009, SWR-AI-023, SWR-AI-024 |
 | PD-011 | The text sent to the model: the question with contact details replaced, the earlier turns of the conversation, the practice question with its explanations, and the wording of the cited provisions. No account ID, name or contact details are sent. | Answer the coach question. | Contract | Amazon Bedrock in the EU (SVC-002) | Not stored. Bedrock's data retention is set to `none`, and invocation logging is off (ADR-005). | SWR-AI-002, SWR-AI-022, SWR-AI-023 |
 
 ### 4.4 Reports and measures
@@ -114,7 +114,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-018 | The staff access log: the staff account, the time, the action and the affected account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. | SWR-API-089 |
 | PD-019 | Application logs: the request, its status and timing, error codes, and the token counts and costs of coach calls. They include the account's random ID where a request needs it. They contain no IP address, identity number, payment data, sign-in code, session token or coach text. | Run the service and find faults. | Legitimate interest | Scaleway Cockpit, Paris (SVC-001) | 7 days, Cockpit's free default for logs. | SWR-API-091, SWR-AI-025 |
 | PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091 |
-| PD-021 | The emails that the API sends: sign-in codes, invitations and notices of a changed address. For each email, Scaleway keeps the recipient address, the subject, the time and the delivery status. It deletes the content once the recipient's mail server accepts it. Subjects carry no code and no other personal data (G-5). | Deliver the email. | Contract. Legitimate interest for invitations. | Scaleway Transactional Email, Paris (SVC-001) | Content: until it is delivered. Sending records: as long as the sending domain is active. The sending records of an erased account are deleted on request to Scaleway's support (G-5). | SWR-API-009, SWR-API-015, SWR-ADM-007 |
+| PD-021 | The emails that the API sends: sign-in codes, invitations, notices of a changed address and the cost cap warning to the business owner. For each email, Scaleway keeps the recipient address, the subject, the time and the delivery status. It deletes the content once the recipient's mail server accepts it. Subjects carry no code and no other personal data (G-5). | Deliver the email. | Contract. Legitimate interest for invitations. | Scaleway Transactional Email, Paris (SVC-001) | Content: until it is delivered. Sending records: as long as the sending domain is active. The sending records of an erased account are deleted on request to Scaleway's support (G-5). | SWR-API-009, SWR-API-015, SWR-ADM-007 |
 | PD-022 | A verification record of a content item: the result, the verifier and the time. A person is recorded by role, such as "Product Owner", and never by name, because every release carries the records to every device. An AI agent is recorded with its model. | Show who verified each item against its sources (D-037). | Legitimate interest | The repository, and every content release | As long as the release archive keeps the item version. | SWR-CMS-029, SWR-CMS-033 |
 
 ### 4.6 Updates and the APK download
@@ -202,3 +202,4 @@ None yet.
 | 0.6 | 2026-12-12 | WP-023: PD-009, PD-012 and PD-015 name their tables, and PD-015 says how the database deletes the comment and the analytics ID with the account. |
 | 0.7 | 2026-12-12 | WP-024: an error report (PD-015) and an official result (PD-009) wait in the table `outbox` on the device until the API has them. |
 | 0.8 | 2026-12-12 | WP-025: answer events (PD-007) and settings (PD-008) reach the API in the tables `answer_events` and `settings` with the sync |
+| 0.10 | 2026-12-13 | WP-020: PD-010 names the coach's tables and keeps the count of questions only for the current day, and PD-021 adds the cost cap warning. |

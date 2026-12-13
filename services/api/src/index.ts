@@ -10,6 +10,7 @@ export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
 export {
   conversationRetentionDays,
   deleteOldConversations,
+  deleteOldQuestionCounts,
   earlierTurnsSent,
   maxDailyLimit,
   maxMonthlyCap,

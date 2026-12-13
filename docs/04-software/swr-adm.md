@@ -4,7 +4,7 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -28,7 +28,7 @@ The admin shall let the business owner set the daily number of coach questions p
 id: SWR-ADM-001
 title: Daily coach limit setting
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-037
@@ -45,7 +45,7 @@ The admin shall let the business owner set the monthly cap for AI costs.
 id: SWR-ADM-002
 title: Monthly cap setting
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-038
@@ -62,7 +62,7 @@ The admin shall show the AI cost of the current month, the monthly cap and the s
 id: SWR-ADM-003
 title: AI cost view
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-039
@@ -529,3 +529,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.3 | 2026-12-10 | Change request for D-114: SWR-ADM-026 ends access that the business owner gave, and SWR-ADM-027 to SWR-ADM-029 handle free access codes. |
 | 1.4 | 2026-12-11 | WP-010 adds the admin scripts in `tools/admin`. SWR-ADM-007, SWR-ADM-008 and SWR-ADM-026 are implemented. TC-ADM-002 runs on the deployed system with real email, and TC-ADM-007 with the sync (WP-026). |
 | 1.5 | 2026-12-12 | WP-023 adds the handling of error reports to the admin scripts. SWR-ADM-004 to SWR-ADM-006 are implemented. Their system test case TC-ADM-001 runs against the production API, which comes last (D-116). |
+| 1.6 | 2026-12-13 | WP-020 adds the coach to the admin: `pnpm admin coach` shows the AI cost of the month, the cap and the share used, and `coach-limit` and `coach-cap` set the daily limit and the monthly cap, at most 36 dollars before VAT (D-042). SWR-ADM-001 to SWR-ADM-003 are verified, because TC-AI-009, TC-AI-010 and TC-AI-012 pass. |

@@ -8,6 +8,7 @@ import {
   modelTimeoutMs,
   pilotMonthlyCap,
   removeContactDetails,
+  swedishDay,
   swedishMonth,
   type Coach,
   type CoachLimits,
@@ -289,6 +290,19 @@ export async function deleteOldConversations(db: Database, now: Date): Promise<n
     .delete(coachConversations)
     .where(lt(coachConversations.lastMessageAt, before))
     .returning({ id: coachConversations.id });
+  return deleted.length;
+}
+
+/**
+ * Deletes the counts of questions of the days before today in Swedish time,
+ * which the daily limit no longer needs. The hosting runs it with the
+ * retention of conversations. Returns the number deleted.
+ */
+export async function deleteOldQuestionCounts(db: Database, now: Date): Promise<number> {
+  const deleted = await db
+    .delete(coachQuestionCounts)
+    .where(lt(coachQuestionCounts.day, swedishDay(now)))
+    .returning({ day: coachQuestionCounts.day });
   return deleted.length;
 }
 

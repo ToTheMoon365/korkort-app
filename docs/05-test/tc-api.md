@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.4
+version: 1.5
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -745,3 +745,4 @@ status: approved
 | 1.2 | 2026-12-10 | Change request for D-113 and D-114: TC-API-055 to TC-API-058 for the update server, the publish command, free access codes and ending an entitlement. |
 | 1.3 | 2026-12-12 | TC-API-001 and TC-API-003 passed: `services/api/test/reports.test.ts` sends an error report and an official result to the API on PGlite and checks what is stored (WP-023). |
 | 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |
+| 1.5 | 2026-12-13 | `services/api/test/logs.test.ts` runs TC-API-048 for sign-in codes, session tokens and coach texts (WP-020). The test case stays approved until identity numbers (EP-015) and payment data (WP-028) join it. |

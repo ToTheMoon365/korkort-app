@@ -88,6 +88,46 @@ The admin handles the reports:
 
 The PO chose these categories (D-118).
 
+## The coach
+
+The AI gateway is a module of the API (ADR-005). It runs the core of `@kortklar/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.
+
+A learner asks with `POST /api/coach` and the session as a bearer token:
+
+```json
+{ "packageId": "se-b", "release": 12, "questionId": "...", "language": "sv", "text": "Varför gäller inte högerregeln här?" }
+```
+
+- The route needs a session (401), a valid question (400) and access to the package (403). It answers 503 while the coach is off, which it is until it has passed the quality gate (ADR-005, section 3): `createApp` gets no `coach` option until then.
+- The answer streams as `application/x-ndjson`: one event of the coach protocol per line, `text` and `source` events as they arrive, and `end` or `error` with the questions left today (SWR-AI-006, SWR-AI-010).
+- An answered question is stored in the learner's conversation about the practice question, with contact details replaced (SWR-AI-023). The latest three turns go to the model with the next question about it.
+- The API keeps the questions of each learner and day, and the cost of each month in US dollars before VAT, in single statements, so parallel questions cannot pass the limit (SWR-AI-009, SWR-AI-011).
+
+### The model
+
+`bedrockModel` calls Claude Haiku 5.5 through Bedrock's EU inference profile from Paris, `eu-west-3`, with Anthropic's SDK for Bedrock (SWR-AI-026). It signs with the keys of an IAM user that may only call that model, never with a Bedrock API key from the environment. The tests replay recorded answers in Bedrock's event stream format and call no live model.
+
+### Limits, costs and the warning
+
+The admin shows the month's cost, the cap and the share used, and sets the daily limit and the cap (SWR-ADM-001 to SWR-ADM-003):
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/coach` | The month, its cost, the monthly cap, the share used and the daily limit |
+| `POST /api/admin/coach/limits` with `{ "dailyLimit", "monthlyCap" }` | Sets either or both. The daily limit is a whole number from 0 to 1000, and the cap is in US dollars before VAT, at most 36, which is about SEK 500 with VAT (D-042). |
+
+The defaults are 20 questions a day and the cap of 36 dollars. When the month's cost first reaches 80% of the cap, the business owner gets one email for the month, also if the cap is raised later (SWR-AI-014). If the email fails, the next call tries again.
+
+### Retention and logs
+
+A daily job deletes the conversations whose last message is more than 90 days old (SWR-AI-024), and the counts of questions of earlier days:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api coach:retention
+```
+
+The API logs JSON lines with token counts, costs, refusal reasons and error names, and never a sign-in code, a session token or the text of a question or an answer (SWR-API-091, SWR-AI-025). `services/api/test/logs.test.ts` searches the log of a test run for them.
+
 ## Database
 
 `src/db/schema.ts` defines the tables. After a change to it, `pnpm --filter @kortklar/api db:generate` writes a new migration to `drizzle/`. A released migration never changes. The tests run every migration on a new database.

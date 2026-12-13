@@ -4,7 +4,7 @@ title: Software Requirements - AI Services (AI)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -28,7 +28,7 @@ The gateway shall accept a coach question only for a question that is published 
 id: SWR-AI-001
 title: Coach question check
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-029
@@ -45,7 +45,7 @@ For each coach question, the gateway shall send the model only the fixed instruc
 id: SWR-AI-002
 title: Grounding
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-030
@@ -62,7 +62,7 @@ The gateway shall map each citation in the model's answer to the provision ID of
 id: SWR-AI-003
 title: Citations mapped to provisions
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-030
@@ -79,7 +79,7 @@ The gateway shall instruct the model to answer in the content language stated in
 id: SWR-AI-004
 title: Answer language
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-032
@@ -96,7 +96,7 @@ The gateway's instructions shall make the model decline a question that is not a
 id: SWR-AI-005
 title: Decline other topics
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-033
@@ -113,7 +113,7 @@ The gateway shall stream the answer to the app as the model produces it, and sha
 id: SWR-AI-006
 title: Streamed answer
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-036
@@ -147,7 +147,7 @@ When the AI service does not respond within 10 seconds, returns an error, or the
 id: SWR-AI-008
 title: Coach unavailable
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-040
@@ -165,7 +165,7 @@ The gateway shall count each learner's coach questions per calendar day in Swedi
 id: SWR-AI-009
 title: Daily limit
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-037
@@ -182,7 +182,7 @@ The gateway shall return the number of coach questions the learner has left that
 id: SWR-AI-010
 title: Questions left in every response
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-037
@@ -198,7 +198,7 @@ The gateway shall compute the cost of each model call from the token counts in t
 id: SWR-AI-011
 title: Cost of each call
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-038
@@ -215,7 +215,7 @@ The gateway shall make no model calls when the month's total has reached the mon
 id: SWR-AI-012
 title: Monthly cap
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-038
@@ -249,7 +249,7 @@ When the month's total first reaches 80% of the cap, the gateway shall send the 
 id: SWR-AI-014
 title: Cap warning
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-039
@@ -385,7 +385,7 @@ The gateway shall send the model no account ID, name, identity number, email add
 id: SWR-AI-022
 title: No personal data to the model
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-143
@@ -402,7 +402,7 @@ Before it sends a question to the model, the gateway shall replace email address
 id: SWR-AI-023
 title: Contact details removed from questions
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-143
@@ -419,7 +419,7 @@ The gateway shall delete a stored coach conversation 90 days after its last mess
 id: SWR-AI-024
 title: Conversation retention
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-143
@@ -435,7 +435,7 @@ The gateway shall log token counts, costs and error codes, but never the text of
 id: SWR-AI-025
 title: No conversation text in logs
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-153
@@ -451,7 +451,7 @@ The gateway shall call the model only through Amazon Bedrock's EU inference prof
 id: SWR-AI-026
 title: AI processing in the EU
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-138
@@ -467,3 +467,4 @@ rationale: AI processing stays in the EU/EEA (SYS-138, ADR-005).
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-07 | Added SWR-AI-022 to SWR-AI-026 for SYS-070 to SYS-168, approved by the PO's merge. |
 | 1.2 | 2026-12-11 | WP-016 adds the evaluation runner in `tools/eval`. SWR-AI-018 is verified, because TC-AI-014 passes. SWR-AI-013 is implemented: the runner adds the cost of every model call to the month's total through the gateway's store. TC-AI-011 runs when the API keeps that total in its database. |
+| 1.3 | 2026-12-13 | WP-020 serves the coach from the API with the core of WP-015. SWR-AI-001 to SWR-AI-006, SWR-AI-008 to SWR-AI-012, SWR-AI-014 and SWR-AI-022 to SWR-AI-024 are verified, because their test cases pass. SWR-AI-025 is implemented until TC-API-048 also covers identity numbers and payment data. SWR-AI-026 is implemented: the Bedrock adapter calls the EU profile from eu-west-3, and TC-API-042 inspects the configuration before go-live. |

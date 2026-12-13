@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { deleteOldConversations, schema } from '../src/index.ts';
+import { deleteOldConversations, deleteOldQuestionCounts, schema } from '../src/index.ts';
 import {
   answerCosting,
   answerText,
@@ -283,5 +283,21 @@ describe('the retention of conversations (SWR-AI-024)', () => {
     const kept = await api.db.select().from(schema.coachConversations);
     expect(kept.map((conversation) => conversation.questionId)).toEqual(['test-q-1-01']);
     expect(await api.db.select().from(schema.coachTurns)).toHaveLength(1);
+  });
+
+  it('deletes the counts of questions of the days before today in Swedish time', async () => {
+    api = await testApi({ log: () => undefined });
+    const { userId } = await learner(api);
+    await api.db.insert(schema.coachQuestionCounts).values([
+      { userId, day: '2027-03-09', count: 4 },
+      { userId, day: '2027-03-10', count: 2 },
+    ]);
+
+    // 00:30 on 10 March in Stockholm.
+    expect(await deleteOldQuestionCounts(api.db, new Date('2027-03-09T23:30:00Z'))).toBe(1);
+
+    expect(await api.db.select().from(schema.coachQuestionCounts)).toMatchObject([
+      { day: '2027-03-10', count: 2 },
+    ]);
   });
 });

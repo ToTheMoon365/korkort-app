@@ -4,7 +4,7 @@ title: Test Cases - AI Services (AI)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.1
+version: 1.2
 date: 2026-12-11
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -27,7 +27,7 @@ id: TC-AI-001
 title: Coach question check
 verifies: SWR-AI-001, SYS-029
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-002 Grounding
@@ -39,7 +39,7 @@ id: TC-AI-002
 title: Grounding
 verifies: SWR-AI-002, SYS-030
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-003 Citations mapped to provisions
@@ -51,7 +51,7 @@ id: TC-AI-003
 title: Citations mapped to provisions
 verifies: SWR-AI-003
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-004 Answer language
@@ -63,7 +63,7 @@ id: TC-AI-004
 title: Answer language
 verifies: SWR-AI-004, SYS-032
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-005 Decline other topics
@@ -75,7 +75,7 @@ id: TC-AI-005
 title: Decline other topics
 verifies: SWR-AI-005
 level: review
-status: approved
+status: passed
 ```
 
 ### TC-AI-006 Streamed answer
@@ -87,7 +87,7 @@ id: TC-AI-006
 title: Streamed answer
 verifies: SWR-AI-006, SYS-036
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-007 First answer time
@@ -111,7 +111,7 @@ id: TC-AI-008
 title: Coach unavailable
 verifies: SWR-AI-008, SYS-040
 level: unit
-status: approved
+status: passed
 ```
 
 ## 2. Limits and costs
@@ -125,7 +125,7 @@ id: TC-AI-009
 title: Daily limit
 verifies: SWR-AI-009, SYS-037, SWR-AI-010, SWR-ADM-001
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-010 Cost metering and the cap
@@ -137,7 +137,7 @@ id: TC-AI-010
 title: Cost metering and the cap
 verifies: SWR-AI-011, SYS-038, SWR-AI-012, SWR-ADM-002
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-011 Evaluation costs counted
@@ -161,7 +161,7 @@ id: TC-AI-012
 title: Cap warning
 verifies: SWR-AI-014, SYS-039, SWR-ADM-003
 level: integration
-status: approved
+status: passed
 ```
 
 ## 3. Quality and safety
@@ -213,7 +213,7 @@ id: TC-AI-016
 title: No personal data to the model
 verifies: SWR-AI-022, SYS-143, SWR-AI-023
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-AI-017 Conversation retention
@@ -225,7 +225,7 @@ id: TC-AI-017
 title: Conversation retention
 verifies: SWR-AI-024
 level: integration
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -234,3 +234,4 @@ status: approved
 |---|---|---|
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-11 | TC-AI-014 passed. Vitest tests in `tools/eval` that carry its ID run the automatic checks on prepared answers, and send four items with recorded answers through the evaluation runner and the gateway core (WP-016). |
+| 1.2 | 2026-12-13 | TC-AI-001 to TC-AI-006, TC-AI-008, TC-AI-009, TC-AI-010, TC-AI-012, TC-AI-016 and TC-AI-017 passed. The core's tests in `packages/coach/test` run with recorded answers, and `services/api/test/coach.test.ts` sets the limits through the admin routes, asks through the coach route on PGlite and runs the retention job (WP-020). The cap of TC-AI-010 is set in US dollars before VAT: 78 cents is SEK 10 with VAT at SEK 10.30 a dollar. |
