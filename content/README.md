@@ -4,16 +4,27 @@ This folder holds the study content of the packages, in the file format of [@kor
 
 | Path | Contents |
 |---|---|
-| [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas and exam format |
+| [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas, the exam format and the record of its check against Trafikverket's pages |
 | [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved |
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
 
 [tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks four things:
 
 - every file passes the content checks;
-- the exam format is right;
+- the exam format is right, and the record of its check names Trafikverket's pages;
 - every cited provision has its wording in the folder;
 - every question has a passed check of its Swedish text against each provision it cites.
+
+## The exam format
+
+The exam format in `package.yaml` follows the authority's current format (SWR-CMS-006, SWR-CMS-008). Before a release that changes it, check the format against the authority's pages on the day. Then set `examFormatCheck.checkedOn` to that day and list the pages in `examFormatCheck.sources`.
+
+`pnpm content:release` refuses a release without such a record in two cases (SWR-CMS-007):
+
+- the first release of a package;
+- a release that changes the format, unless the check was made since the previous release and not after the build.
+
+The record stays in this folder at the release's commit. The release itself does not hold it, so the release format stays the same.
 
 ## How a question is made
 
