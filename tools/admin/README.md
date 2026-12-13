@@ -1,6 +1,6 @@
 # Admin scripts
 
-The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, and the coach's limits and costs. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, and the share of app sessions without a crash. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
 
 ## Sign in
 
@@ -65,6 +65,15 @@ pnpm admin coach-cap 36
 ```
 
 `coach` shows the AI cost of the month, the monthly cap and the share of it used, in US dollars before VAT, and the daily limit (SWR-ADM-003). `coach-limit` sets the number of coach questions per learner and day, from 0 to 1000 (SWR-ADM-001). `coach-cap` sets the monthly cap, at most 36 dollars, which is about SEK 500 with VAT (D-042, SWR-ADM-002). At 80% of the cap, you get one email for the month, and at the cap the coach stops answering until the next month or until you raise it.
+
+## Crash-free sessions
+
+```sh
+pnpm admin crash-free
+pnpm admin crash-free 2027-02-08
+```
+
+`crash-free` shows the app sessions of the week from Monday to Sunday, in UTC, that holds the date, by default this week, how many of them had a crash, and the share without a crash (SWR-API-075). SYS-132 asks for at least 99.5% each week, and the script says `BELOW` when the share is lower. TC-APP-101 reads it each week of the pilot.
 
 ## Tests
 

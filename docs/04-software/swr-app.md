@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.26
+version: 1.27
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2235,7 +2235,7 @@ The app shall report the start of every app session to the API with the pseudony
 id: SWR-APP-131
 title: App session events
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-132, SYS-118
@@ -2251,7 +2251,7 @@ The app shall send a report of every crash and unhandled error to the API with t
 id: SWR-APP-132
 title: Crash reports
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-132
@@ -2268,7 +2268,7 @@ The app's crash and error reports shall contain no email address, sign-in code, 
 id: SWR-APP-133
 title: No personal data in crash reports
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-153
@@ -2479,3 +2479,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.24 | 2026-12-13 | WP-022 adds the coach screen, reached from the explanation in practice and from the exam review. SWR-APP-037 is verified, because TC-APP-029 passes. SWR-APP-035, SWR-APP-036 and SWR-APP-038 to SWR-APP-042 are implemented. Their system test cases TC-APP-028 and TC-APP-030 to TC-APP-033 need the gateway with recorded model responses (WP-038). |
 | 1.25 | 2026-12-13 | WP-027 adds the change of email address to the settings. SWR-APP-088 is implemented until its system test case TC-APP-068 runs against the pilot's server (WP-038, D-116). |
 | 1.26 | 2026-12-13 | WP-033 adds automated accessibility checks of every screen and fixes what they found: rows below the touch size, controls narrower than it, and screens that did not scroll at a text size of 200 %. SWR-APP-070 and SWR-APP-071 are verified, because TC-APP-053 passes. SWR-APP-069, SWR-APP-072 and SWR-APP-073 are implemented until the accessibility audit before the pilot (TC-APP-052) and the system tests with TalkBack (TC-APP-054) and a text size of 200 % (TC-APP-055) pass. |
+| 1.27 | 2026-12-13 | WP-034 adds the app's own measures. The app starts an app session when it starts and when it comes back to the foreground after 30 minutes or more in the background, reports the errors that reach React Native's global handler and, in a release build, the promise rejections that nothing handles, and removes email addresses, sign-in codes, tokens and quoted text from the reports. The reports wait in the outbox until the next sync. SWR-APP-131, SWR-APP-132 and SWR-APP-133 are verified, because TC-APP-100 passes. A crash in native code that never reaches JavaScript is not reported, because the pilot has no native crash reporter (ADR-003). |

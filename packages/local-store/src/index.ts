@@ -49,6 +49,16 @@ export {
   type WaitingReport,
 } from './outbox.ts';
 export {
+  maxMessageLength,
+  maxStackLength,
+  reportCrash,
+  startAppSession,
+  withoutPersonalData,
+  type AppSessionReport,
+  type CrashReport,
+  type DeviceInfo,
+} from './telemetry.ts';
+export {
   deviceEntitlements,
   httpConnection,
   maxEventsPerRequest,

@@ -1,9 +1,11 @@
-// The reports that the learner sends to the API, kept on the device until
-// the API has them (SWR-APP-054): error reports (SWR-APP-053) and official
-// results (SWR-APP-056). The app can report without a connection, and the
-// next sync sends what waits, oldest first.
+// The reports that the device sends to the API, kept on the device until
+// the API has them (SWR-APP-054): the learner's error reports (SWR-APP-053)
+// and official results (SWR-APP-056), and the app's own session starts and
+// crash reports (SWR-APP-131, SWR-APP-132). The app can report without a
+// connection, and the next sync sends what waits, oldest first.
 import type { Database } from './database.ts';
 import { uuidV7 } from './ids.ts';
+import type { AppSessionReport, CrashReport } from './telemetry.ts';
 
 /** An error report as the API takes it (SWR-API-001). */
 export interface ErrorReport {
@@ -28,7 +30,17 @@ export interface OfficialResult {
 
 export type OutboxReport =
   | { kind: 'error-report'; report: ErrorReport }
-  | { kind: 'official-result'; report: OfficialResult };
+  | { kind: 'official-result'; report: OfficialResult }
+  | { kind: 'app-session'; report: AppSessionReport }
+  | { kind: 'crash-report'; report: CrashReport };
+
+/** The API's route for each kind of report. */
+export const reportRoutes: Record<OutboxReport['kind'], string> = {
+  'error-report': '/api/error-reports',
+  'official-result': '/api/official-results',
+  'app-session': '/api/app-sessions',
+  'crash-report': '/api/crash-reports',
+};
 
 /** A report on the device that the API does not have yet. */
 export type WaitingReport = OutboxReport & { id: string; createdAt: number };

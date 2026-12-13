@@ -92,6 +92,27 @@ The admin handles the reports:
 
 The PO chose these categories (D-118).
 
+## App sessions and crash reports
+
+The app reports its own measures with the learner's session as a bearer token (WP-034). It queues them in the outbox of its local store, and the next sync sends them, so a crash that ends the app is reported at the next start. Without a session the routes answer 401.
+
+| Route | Does |
+|---|---|
+| `POST /api/app-sessions` with `{ "id", "startedAt", "appVersion", "platform", "osVersion" }` | Stores the start of an app session (SWR-APP-131) under the account's analytics ID (SWR-API-070). The app starts a session when it starts, and again when it comes back to the foreground after 30 minutes or more in the background. |
+| `POST /api/crash-reports` with `{ "id", "sessionId", "occurredAt", "fatal", "appVersion", "platform", "osVersion", "errorName", "message", "stack" }` | Stores a crash or an unhandled error in an app session (SWR-APP-132). `fatal` tells whether the error ended the app. The message is at most 500 characters and the stack at most 8000. |
+
+The IDs are UUIDs from the device, and the times are milliseconds since 1970. Both routes answer 201 with the ID, also when the API already has it, and 400 to a time more than a day in the future. A session names the account only by its analytics ID (PD-013), and a crash report names only its session (PD-014). The app removes email addresses, sign-in codes, tokens and quoted text from a report before it queues it (SWR-APP-133).
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/crash-free?week=2027-02-08` | The app sessions that started in the week from Monday to Sunday, in UTC, that holds the date, by default this week; how many of them had a crash, an error that ended the app; and the share without a crash in percent, with one decimal, or `null` for a week without sessions (SWR-API-075). SYS-132 asks for at least 99.5%. |
+
+A daily job deletes the crash reports that are more than 90 days old (PD-014):
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
+```
+
 ## The coach
 
 The AI gateway is a module of the API (ADR-005). It runs the core of `@kortklar/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.

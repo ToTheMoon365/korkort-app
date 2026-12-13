@@ -10,6 +10,7 @@ import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
+import { crashFreeWeek } from './telemetry.ts';
 
 export interface AdminOptions {
   db: Database;
@@ -44,6 +45,11 @@ const moveRefusals = {
   'in use': { status: 409, error: 'Another account has the new address.' },
 } as const;
 
+/** A day of the week to count, the current week by default. */
+const weekQuery = z.object({
+  week: z.iso.date({ error: 'must be a date such as 2026-12-07' }).optional(),
+});
+
 const refusals = {
   'not found': { status: 404, error: 'There is no such entitlement.' },
   'not given': {
@@ -56,7 +62,8 @@ const refusals = {
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
- * error reports, and the coach's limits and costs. Every route needs the session of a staff account (SYS-149), which
+ * error reports, the share of app sessions without a crash, and the coach's
+ * limits and costs. Every route needs the session of a staff account (SYS-149), which
  * the admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
@@ -158,6 +165,17 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
         : c.json({ error: 'The error report already has that state.' }, 409);
     }
     return c.json({ report: result.changed });
+  });
+
+  // The share of the app sessions of a week that ended without a crash (SWR-API-075).
+  admin.get('/crash-free', async (c) => {
+    const query = weekQuery.safeParse(c.req.query());
+    if (!query.success) {
+      return c.json({ error: 'Invalid week.', issues: z.flattenError(query.error) }, 400);
+    }
+    const day =
+      query.data.week === undefined ? new Date() : new Date(`${query.data.week}T00:00:00Z`);
+    return c.json(await crashFreeWeek(db, day));
   });
 
   // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
