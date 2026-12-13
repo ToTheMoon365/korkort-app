@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.34
+version: 1.35
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1916,7 +1916,7 @@ In the pilot, the app shall receive new content releases through the app updates
 id: SWR-APP-112
 title: Pilot content through app updates
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-110
@@ -2320,7 +2320,7 @@ The app shall download the updates for its runtime version from the system's own
 id: SWR-APP-136
 title: Updates over the air
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-171
@@ -2337,7 +2337,7 @@ The app shall apply an update only when its signature verifies against the code 
 id: SWR-APP-143
 title: Signed updates only
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-172
@@ -2487,3 +2487,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.32 | 2026-12-13 | WP-034: SWR-APP-129 is met by the images in the app's bundle (ADR-011). The app holds the SVG text of every image of its releases from its start, so the images of the next questions are loaded before they are shown, and a question draws them in its first render, without a stand-in. `apps/learner/src/content/images.test.tsx` checks both, and TC-APP-098 measures the time to the next question on the reference device. A preloader is needed once the app shows images that it downloads, which ADR-011 reviews at the launch. SWR-APP-129 is implemented. |
 | 1.33 | 2026-12-13 | WP-011: the API creates an account when it first takes a sign-in code, so the app asks for a code only after the person has accepted the terms of use, with the privacy notice and the terms one tap away on the sign-in screen (SWR-APP-082). The settings show the current privacy notice and terms of use with their version and date (SWR-APP-083). During the pilot, both are in Swedish, and the build takes the controller's name and address from its environment (G-6, D-123). SWR-APP-082 and SWR-APP-083 are implemented. |
 | 1.34 | 2026-12-13 | WP-012: the installation guide for testers, in Swedish, is `docs/07-pilot/installation.md`. It takes the tester from the link in the invitation through the download of the APK, the permission to install it and Play Protect, to the sign-in with the acceptance of the terms and the code, with what to do when a step fails. SWR-APP-137 is implemented, and TC-APP-103 follows the guide with the pilot's build. |
+| 1.35 | 2026-12-13 | WP-012: a build of the app with the https address of the API in `KORTKLAR_API_URL` loads its updates from the API's update server at each start and applies them at the next start (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The runtime version is the fingerprint of the app's native parts. A build with EAS refuses to start without an https address. `apps/learner/src/updates/appConfig.test.ts` checks the configuration, and `tools/admin/updates.test.ts` the certificate. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented. TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). |
