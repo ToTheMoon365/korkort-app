@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -721,7 +721,7 @@ id: TC-API-053
 title: Health check
 verifies: SWR-API-097
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-054 Availability
@@ -747,3 +747,4 @@ status: approved
 | 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |
 | 1.5 | 2026-12-13 | `services/api/test/logs.test.ts` runs TC-API-048 for sign-in codes, session tokens and coach texts (WP-020). The test case stays approved until identity numbers (EP-015) and payment data (WP-028) join it. |
 | 1.6 | 2026-12-13 | TC-API-011 passed: `services/api/test/accounts.test.ts` moves an account with 3 device sessions and 500 answers on the API on PGlite (WP-027). The same file runs the API's part of TC-APP-068: the code to the new address, a wrong code, the right code and the notice to the old address. |
+| 1.7 | 2026-12-13 | TC-API-053 passed: `services/api/test/server.test.ts` stops the API's database, PGlite on files, calls the health check, and starts the database again on the same files (WP-010). The test of the start script also gets 503 from a PostgreSQL address that cannot be reached. |
