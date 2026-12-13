@@ -107,6 +107,17 @@ export const invitations = pgTable(
   (table) => [index('invitations_by_email').on(table.email)],
 );
 
+/** The sources of access (SWR-API-041). */
+export const entitlementSources = [
+  'invitation',
+  'web-purchase',
+  'store-purchase',
+  'guardian-purchase',
+  'school-licence',
+  'gift-code',
+  'free-access-code',
+] as const;
+
 /** Access to a package (SWR-API-013). */
 export const entitlements = pgTable(
   'entitlements',
@@ -116,8 +127,8 @@ export const entitlements = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     package: text('package').notNull(),
-    /** Where the access comes from. In the pilot, always an invitation. */
-    source: text('source', { enum: ['invitation'] }).notNull(),
+    /** Where the access comes from (SWR-API-041). In the pilot, always an invitation. */
+    source: text('source', { enum: entitlementSources }).notNull(),
     invitationId: uuid('invitation_id').references(() => invitations.id),
     /** The last day of the access, in Swedish time. */
     endsOn: date('ends_on').notNull(),
@@ -405,6 +416,30 @@ export const crashReports = pgTable(
     index('crash_reports_by_session').on(table.sessionId),
   ],
 );
+
+/**
+ * The product metrics of a day in Swedish time (SWR-API-069), which the
+ * daily job counts after the day has ended. The table holds counts only,
+ * never an account or an analytics ID (SWR-API-070).
+ */
+export const dailyMetrics = pgTable('daily_metrics', {
+  /** The day in Swedish time. */
+  day: date('day').primaryKey(),
+  newAccounts: integer('new_accounts').notNull(),
+  dailyActive: integer('daily_active').notNull(),
+  weeklyActive: integer('weekly_active').notNull(),
+  monthlyActive: integer('monthly_active').notNull(),
+  /** The daily active accounts without access to any package at the end of the day. */
+  activeFree: integer('active_free').notNull(),
+  purchases: integer('purchases').notNull(),
+  /** The accounts with paid access at the end of the day. */
+  paying: integer('paying').notNull(),
+  /** The free-tier accounts created 30 days before the day (D-041). */
+  cohort: integer('cohort').notNull(),
+  /** The accounts of the cohort that bought within 30 days of their creation. */
+  converted: integer('converted').notNull(),
+  computedAt: time('computed_at').notNull(),
+});
 
 /** A question of a survey, as the business owner writes it (SWR-ADM-013). */
 export type SurveyQuestion =

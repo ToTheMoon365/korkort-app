@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1264,7 +1264,7 @@ Every day, the API shall compute for the previous day the new accounts, the dail
 id: SWR-API-069
 title: Product metrics
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-118
@@ -1772,4 +1772,5 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.8 | 2026-12-13 | SWR-API-006 is verified, because TC-APP-060 passes with the app's sync (WP-026). |
 | 1.9 | 2026-12-13 | WP-027 adds the change of email address and the move of an account. SWR-API-016 is verified, because TC-API-011 passes. SWR-API-015 is implemented until its system test case TC-APP-068 runs against the pilot's server with real email (WP-038, D-116). |
 | 1.10 | 2026-12-13 | WP-034 adds the routes of the app sessions and the crash reports, the weekly crash-free share for the admin and the job that deletes crash reports after 90 days. SWR-API-075 is verified, because TC-APP-100 passes. |
-| 1.11 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |
+| 1.11 | 2026-12-13 | WP-034 adds the daily job of the product metrics, which counts each day in Swedish time and stores only the counts, and the admin route that reads them. The share of app sessions without a crash now counts weeks in Swedish time. SWR-API-069 is verified, because TC-API-038 passes. SWR-API-070 is implemented: `services/api/test/metrics.test.ts` finds no account ID, name or email address in the analytics tables, and TC-API-039 passes when the survey tables of WP-035 join it. |
+| 1.12 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |

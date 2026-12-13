@@ -124,13 +124,28 @@ The IDs are UUIDs from the device, and the times are milliseconds since 1970. Bo
 
 | Route | Does |
 |---|---|
-| `GET /api/admin/crash-free?week=2027-02-08` | The app sessions that started in the week from Monday to Sunday, in UTC, that holds the date, by default this week; how many of them had a crash, an error that ended the app; and the share without a crash in percent, with one decimal, or `null` for a week without sessions (SWR-API-075). SYS-132 asks for at least 99.5%. |
+| `GET /api/admin/crash-free?week=2027-02-08` | The app sessions that started in the week from Monday to Sunday in Swedish time that holds the date, by default this week; how many of them had a crash, an error that ended the app; and the share without a crash in percent, with one decimal, or `null` for a week without sessions (SWR-API-075). SYS-132 asks for at least 99.5%. |
 
 A daily job deletes the crash reports that are more than 90 days old (PD-014):
 
 ```sh
 DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
 ```
+
+## Product metrics
+
+A daily job counts the product metrics of each day in Swedish time (SWR-API-069): the accounts opened, the daily, weekly and monthly active accounts, the active accounts without access, the purchases, the accounts with paid access, and the share of the free accounts that bought within 30 days (D-041). The hosting runs it once a day after midnight in Sweden. It counts the day before, and the days that it missed since the last day it counted, at most 31 days. With a date, it counts that day again:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily 2027-02-10
+```
+
+The job reads the accounts, the app sessions and the entitlements, and stores only the counts in `daily_metrics`, with no account or analytics ID (SWR-API-070). The active accounts are counted by the analytics ID of their app sessions. A purchase is an entitlement from a paid source (SWR-API-041): a web, store or guardian purchase, or a gift code; the entitlements that one purchase gives at the same time count once. The cohort of a day is the accounts opened 30 days before it that no invitation, school licence or free access code gave access to before the end of the day, and they converted when they bought within 720 hours of opening.
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/metrics?from=2027-02-01&to=2027-02-28` | The counted days of the period, by default the 30 days up to yesterday in Sweden, as `{ "from", "to", "days" }`. Each day has `day`, `newAccounts`, `dailyActive`, `weeklyActive`, `monthlyActive`, `activeFree`, `purchases`, `paying`, `cohort`, `converted` and `conversion`, the converted share in percent with one decimal or `null` without a cohort (SWR-ADM-010). A period has at most 366 days. |
 
 ## The coach
 

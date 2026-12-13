@@ -1,5 +1,5 @@
 {
-  "id": "81f3cd87-3985-473e-96c6-c5bfd81ec174",
+  "id": "80827052-c7ab-45bc-a164-1421374a89ad",
   "prevId": "1d18d0c8-ca5e-4041-b10a-7ed7529a0d2d",
   "version": "7",
   "dialect": "postgresql",
@@ -706,6 +706,85 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.daily_metrics": {
+      "name": "daily_metrics",
+      "schema": "",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "new_accounts": {
+          "name": "new_accounts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "daily_active": {
+          "name": "daily_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weekly_active": {
+          "name": "weekly_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monthly_active": {
+          "name": "monthly_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "active_free": {
+          "name": "active_free",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purchases": {
+          "name": "purchases",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paying": {
+          "name": "paying",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cohort": {
+          "name": "cohort",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "converted": {
+          "name": "converted",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "computed_at": {
+          "name": "computed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.entitlements": {
       "name": "entitlements",
       "schema": "",
@@ -1372,228 +1451,6 @@
           "onUpdate": "no action"
         }
       },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.stop_reasons": {
-      "name": "stop_reasons",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "analytics_id": {
-          "name": "analytics_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "occasion": {
-          "name": "occasion",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reasons": {
-          "name": "reasons",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "text": {
-          "name": "text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "given_at": {
-          "name": "given_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "stop_reasons_by_time": {
-          "name": "stop_reasons_by_time",
-          "columns": [
-            {
-              "expression": "given_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "stop_reasons_analytics_id_users_analytics_id_fk": {
-          "name": "stop_reasons_analytics_id_users_analytics_id_fk",
-          "tableFrom": "stop_reasons",
-          "tableTo": "users",
-          "columnsFrom": ["analytics_id"],
-          "columnsTo": ["analytics_id"],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.survey_replies": {
-      "name": "survey_replies",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "survey_id": {
-          "name": "survey_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "analytics_id": {
-          "name": "analytics_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "answers": {
-          "name": "answers",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "replied_at": {
-          "name": "replied_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "survey_replies_once": {
-          "name": "survey_replies_once",
-          "columns": [
-            {
-              "expression": "survey_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "analytics_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "survey_replies_survey_id_surveys_id_fk": {
-          "name": "survey_replies_survey_id_surveys_id_fk",
-          "tableFrom": "survey_replies",
-          "tableTo": "surveys",
-          "columnsFrom": ["survey_id"],
-          "columnsTo": ["id"],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "survey_replies_analytics_id_users_analytics_id_fk": {
-          "name": "survey_replies_analytics_id_users_analytics_id_fk",
-          "tableFrom": "survey_replies",
-          "tableTo": "users",
-          "columnsFrom": ["analytics_id"],
-          "columnsTo": ["analytics_id"],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.surveys": {
-      "name": "surveys",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "questions": {
-          "name": "questions",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "accounts_opened_from": {
-          "name": "accounts_opened_from",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accounts_opened_to": {
-          "name": "accounts_opened_to",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ends_on": {
-          "name": "ends_on",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "closed_at": {
-          "name": "closed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},

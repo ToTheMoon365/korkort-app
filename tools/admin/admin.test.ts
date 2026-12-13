@@ -463,6 +463,101 @@ describe('surveys and reasons for stopping in the admin scripts (SWR-ADM-013 to 
     expect((await admin('survey-create')).code).toBe(2);
     expect((await admin('survey', randomUUID())).output).toBe('Error: There is no such survey.');
     expect((await admin('surveys', 'all')).code).toBe(2);
+
+describe('the daily product metrics in the admin scripts (SWR-ADM-010)', () => {
+  /** Stores the counts of a day, as the daily job does after the day. */
+  async function storeDay(day: string, counts: number[]): Promise<void> {
+    const [
+      newAccounts = 0,
+      dailyActive = 0,
+      weeklyActive = 0,
+      monthlyActive = 0,
+      activeFree = 0,
+      purchases = 0,
+      paying = 0,
+      cohort = 0,
+      converted = 0,
+    ] = counts;
+    await api.db.insert(schema.dailyMetrics).values({
+      day,
+      newAccounts,
+      dailyActive,
+      weeklyActive,
+      monthlyActive,
+      activeFree,
+      purchases,
+      paying,
+      cohort,
+      converted,
+      computedAt: now,
+    });
+  }
+
+  it('TC-API-038 shows the metrics of the last 30 days and exports a period as CSV', async () => {
+    await admin('sign-in', 'owner@example.org');
+    await storeDay('2027-02-08', [3, 12, 30, 41, 7, 2, 5, 10, 1]);
+    await storeDay('2027-02-09', [4, 15, 31, 44, 9, 0, 5, 0, 0]);
+    // A day before the 30 days up to yesterday, 9 February.
+    await storeDay('2027-01-10', [1, 2, 2, 2, 2, 0, 0, 3, 0]);
+
+    expect(await admin('metrics')).toEqual({
+      code: 0,
+      output: [
+        'The product metrics from 2027-01-11 to 2027-02-09, in Swedish days:',
+        '       Day  New  DAU  WAU  MAU  Free  Bought  Paying  Cohort  Converted  Conv. %',
+        '2027-02-08    3   12   30   41     7       2       5      10          1     10.0',
+        '2027-02-09    4   15   31   44     9       0       5       0          0        -',
+        '',
+        'DAU, WAU, MAU: accounts with an app session on the day, in the 7 days and in the 30 days up to it.',
+        'Free: accounts of the DAU without access. Bought: purchases on the day.',
+        'Paying: accounts with paid access at the end of the day.',
+        'Cohort: accounts opened 30 days before the day without given access.',
+        'Converted: accounts of the cohort that bought within 30 days of opening.',
+        'Conversion: 1 of 10 free accounts bought within 30 days, 10.0%, which meets the target of at least 8% (D-041).',
+      ].join('\n'),
+    });
+    const january = await admin('metrics', '--from', '2027-01-01', '--to', '2027-01-31');
+    expect(january.output.split('\n').at(-1)).toBe(
+      'Conversion: 0 of 3 free accounts bought within 30 days, 0.0%, BELOW the target of at least 8% (D-041).',
+    );
+
+    const file = path.join(folder, 'metrics.csv');
+    expect(
+      await admin('metrics', '--from', '2027-01-01', '--to', '2027-02-09', '--csv', file),
+    ).toEqual({
+      code: 0,
+      output: `Wrote the metrics of 3 days from 2027-01-01 to 2027-02-09 to ${file}.`,
+    });
+    expect(await readFile(file, 'utf8')).toBe(
+      [
+        'day,new_accounts,daily_active,weekly_active,monthly_active,active_free,purchases,paying,cohort,converted,conversion_percent',
+        '2027-01-10,1,2,2,2,2,0,0,3,0,0.0',
+        '2027-02-08,3,12,30,41,7,2,5,10,1,10.0',
+        '2027-02-09,4,15,31,44,9,0,5,0,0,',
+        '',
+      ].join('\n'),
+    );
+  });
+
+  it('says when a period has no metrics, and refuses a malformed period', async () => {
+    await admin('sign-in', 'owner@example.org');
+
+    expect(await admin('metrics', '--from', '2026-12-01', '--to', '2026-12-31')).toEqual({
+      code: 0,
+      output:
+        'No metrics from 2026-12-01 to 2026-12-31. The daily job counts each day after it has ended.',
+    });
+    expect(await admin('metrics', '--from', '2027-02-09', '--to', '2027-02-01')).toEqual({
+      code: 1,
+      output: 'Error: The period ends before it starts.',
+    });
+    expect(await admin('metrics', '--from', '2026-01-01')).toEqual({
+      code: 1,
+      output: 'Error: A period has at most 366 days.',
+    });
+    expect((await admin('metrics', '--from', 'monday')).code).toBe(2);
+    expect((await admin('metrics', 'february')).code).toBe(2);
+    expect((await admin('metrics', '--csv', '')).code).toBe(2);
   });
 });
 
