@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { render, screen } from '@testing-library/react-native';
 
+import { AccountProvider } from '../account/AccountProvider';
 import { LanguageProvider } from '../i18n/LanguageProvider';
 import { StudyPackageProvider } from '../practice/StudyPackageProvider';
 import { StoreProvider } from '../store/StoreProvider';
+import { SyncProvider } from '../sync/SyncProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { StartScreen } from './StartScreen';
@@ -19,7 +21,11 @@ async function renderStart() {
     <StoreProvider>
       <StudyPackageProvider>
         <LanguageProvider>
-          <StartScreen />
+          <AccountProvider>
+            <SyncProvider>
+              <StartScreen />
+            </SyncProvider>
+          </AccountProvider>
         </LanguageProvider>
       </StudyPackageProvider>
     </StoreProvider>,

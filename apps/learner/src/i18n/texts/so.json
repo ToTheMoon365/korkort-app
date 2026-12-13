@@ -8,6 +8,11 @@
     "progress": "Horumarka",
     "signs": "Calaamadaha waddada"
   },
+  "access": {
+    "signedOut": "Ku gal cinwaanka iimaylkaaga si aad u tababaranto. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
+    "none": "Akoonkaagu hadda ma laha helitaanka tababarrada.",
+    "otherAccount": "Waxbarashada qalabkan waxaa leh akoon kale. Ka bax dejinta, kadibna ku gal akoonkaas."
+  },
   "common": {
     "back": "Dib u noqo"
   },

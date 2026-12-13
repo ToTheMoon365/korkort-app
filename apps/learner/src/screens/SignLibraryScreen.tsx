@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { AccessGate } from '../access/AccessGate';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -23,7 +24,16 @@ import { useStore } from '../store/StoreProvider';
  * name and meaning in the content language. From here the learner starts the
  * two kinds of road sign practice (SWR-APP-044, SWR-APP-045).
  */
+/** The road signs come from the package, so they need access to it (SWR-APP-100). */
 export function SignLibraryScreen() {
+  return (
+    <AccessGate>
+      <SignLibrary />
+    </AccessGate>
+  );
+}
+
+function SignLibrary() {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const router = useRouter();
