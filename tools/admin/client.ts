@@ -6,6 +6,7 @@ import type {
   EntitlementView,
   ErrorReportView,
   InvitationView,
+  MetricsPeriod,
 } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
@@ -136,6 +137,17 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     async crashFree(date?: string): Promise<CrashFreeWeek> {
       const query = date === undefined ? '' : `?week=${encodeURIComponent(date)}`;
       return call<CrashFreeWeek>('GET', `/api/admin/crash-free${query}`);
+    },
+    /**
+     * The daily product metrics from one day to another, by default the 30
+     * days up to yesterday in Sweden (SWR-ADM-010).
+     */
+    async metrics(from?: string, to?: string): Promise<MetricsPeriod> {
+      const query = new URLSearchParams();
+      if (from !== undefined) query.set('from', from);
+      if (to !== undefined) query.set('to', to);
+      const search = query.size === 0 ? '' : `?${query.toString()}`;
+      return call<MetricsPeriod>('GET', `/api/admin/metrics${search}`);
     },
   };
 }

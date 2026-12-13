@@ -2,13 +2,14 @@
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
 // (SWR-ADM-026), the move of an account to a new address (SWR-ADM-009), the
 // handling of error reports (SWR-ADM-004 to SWR-ADM-006), the coach's limits and
-// costs (SWR-ADM-001 to SWR-ADM-003), and the share of the app sessions of a
-// week without a crash (SWR-API-075). `cli.ts` runs them from the terminal.
+// costs (SWR-ADM-001 to SWR-ADM-003), the share of the app sessions of a
+// week without a crash (SWR-API-075), and the daily product metrics with
+// their export as CSV (SWR-ADM-010). `cli.ts` runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import type { CoachCostView } from '@kortklar/api';
+import type { CoachCostView, DailyMetricsView } from '@kortklar/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
 
@@ -22,6 +23,9 @@ export interface AdminIo {
   /** The API to sign in to when the command line names none, from KORTKLAR_API_URL. */
   apiUrl?: string | undefined;
 }
+
+/** A date such as 2027-02-08. */
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 interface StoredSession {
   apiUrl: string;
@@ -45,6 +49,9 @@ export const usage = `Usage: pnpm admin <command>
   coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36
   crash-free [<date>]             Show the share of the app sessions without a crash
                                   in the week of the date, by default this week
+  metrics [--from <date>] [--to <date>] [--csv <file>]
+                                  Show the daily product metrics, by default of the
+                                  30 days up to yesterday, or write them to a CSV file
   sign-out                        Sign out and forget the session
 
 The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
@@ -78,6 +85,8 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await setCoachCap(rest, io);
       case 'crash-free':
         return await showCrashFree(rest, io);
+      case 'metrics':
+        return await showMetrics(rest, io);
       default:
         io.print(usage);
         return 2;
@@ -381,7 +390,7 @@ async function setCoachCap(args: readonly string[], io: AdminIo): Promise<number
  */
 async function showCrashFree(args: readonly string[], io: AdminIo): Promise<number> {
   const [date, ...rest] = args;
-  if ((date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || rest.length > 0) {
+  if ((date !== undefined && !isoDate.test(date)) || rest.length > 0) {
     io.print('Usage: pnpm admin crash-free [<date>], such as 2027-02-08');
     return 2;
   }
@@ -397,6 +406,104 @@ async function showCrashFree(args: readonly string[], io: AdminIo): Promise<numb
   io.print(`Week of ${week}: ${String(sessions)} app sessions, ${String(crashed)} with a crash.`);
   io.print(
     `Crash-free: ${crashFree.toFixed(1)}%, ${meets ? 'which meets' : 'BELOW'} the target of at least 99.5% (SYS-132).`,
+  );
+  return 0;
+}
+
+/** The columns of the daily metrics: the name in the CSV file, the heading in the table and the field. */
+const metricColumns = [
+  ['day', 'Day', 'day'],
+  ['new_accounts', 'New', 'newAccounts'],
+  ['daily_active', 'DAU', 'dailyActive'],
+  ['weekly_active', 'WAU', 'weeklyActive'],
+  ['monthly_active', 'MAU', 'monthlyActive'],
+  ['active_free', 'Free', 'activeFree'],
+  ['purchases', 'Bought', 'purchases'],
+  ['paying', 'Paying', 'paying'],
+  ['cohort', 'Cohort', 'cohort'],
+  ['converted', 'Converted', 'converted'],
+  ['conversion_percent', 'Conv. %', 'conversion'],
+] as const satisfies readonly (readonly [string, string, keyof DailyMetricsView])[];
+
+/** A value of the metrics as text, a share with one decimal, or the text for no share. */
+function cell(day: DailyMetricsView, field: keyof DailyMetricsView, noShare: string): string {
+  const value = day[field];
+  if (value === null) return noShare;
+  return field === 'conversion' ? Number(value).toFixed(1) : String(value);
+}
+
+/** What the columns of the table mean. */
+const metricsLegend = [
+  'DAU, WAU, MAU: accounts with an app session on the day, in the 7 days and in the 30 days up to it.',
+  'Free: accounts of the DAU without access. Bought: purchases on the day.',
+  'Paying: accounts with paid access at the end of the day.',
+  'Cohort: accounts opened 30 days before the day without given access.',
+  'Converted: accounts of the cohort that bought within 30 days of opening.',
+];
+
+/** The metrics as a CSV file with a header line and one line for each day (SWR-ADM-010). */
+function metricsCsv(days: readonly DailyMetricsView[]): string {
+  const lines = [
+    metricColumns.map(([name]) => name).join(','),
+    ...days.map((day) => metricColumns.map(([, , field]) => cell(day, field, '')).join(',')),
+  ];
+  return `${lines.join('\n')}\n`;
+}
+
+/**
+ * Shows the daily product metrics of a period (SWR-API-069), and the share
+ * of the free accounts that bought within 30 days against the target of at
+ * least 8% (D-041), or writes the metrics to a CSV file (SWR-ADM-010).
+ */
+async function showMetrics(args: readonly string[], io: AdminIo): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: [...args],
+    options: { from: { type: 'string' }, to: { type: 'string' }, csv: { type: 'string' } },
+    allowPositionals: true,
+  });
+  const dates = [values.from, values.to].filter((date) => date !== undefined);
+  if (positionals.length > 0 || dates.some((date) => !isoDate.test(date)) || values.csv === '') {
+    io.print('Usage: pnpm admin metrics [--from <date>] [--to <date>] [--csv <file>]');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { from, to, days } = await client.metrics(values.from, values.to);
+  if (values.csv !== undefined) {
+    await writeFile(values.csv, metricsCsv(days));
+    io.print(
+      `Wrote the metrics of ${String(days.length)} days from ${from} to ${to} to ${values.csv}.`,
+    );
+    return 0;
+  }
+  if (days.length === 0) {
+    io.print(`No metrics from ${from} to ${to}. The daily job counts each day after it has ended.`);
+    return 0;
+  }
+  io.print(`The product metrics from ${from} to ${to}, in Swedish days:`);
+  const rows = [
+    metricColumns.map(([, heading]) => heading),
+    ...days.map((day) => metricColumns.map(([, , field]) => cell(day, field, '-'))),
+  ];
+  const widths = metricColumns.map((_, column) =>
+    Math.max(...rows.map((row) => row[column]?.length ?? 0)),
+  );
+  for (const row of rows) {
+    io.print(row.map((value, column) => value.padStart(widths[column] ?? 0)).join('  '));
+  }
+  io.print('');
+  for (const line of metricsLegend) io.print(line);
+  const cohort = days.reduce((sum, day) => sum + day.cohort, 0);
+  const converted = days.reduce((sum, day) => sum + day.converted, 0);
+  if (cohort === 0) {
+    io.print('Conversion: no cohort in the period yet.');
+    return 0;
+  }
+  // In whole numbers, so that a share that rounds to 8.0 but is lower does not pass.
+  const meets = 100 * converted >= 8 * cohort;
+  const share = ((100 * converted) / cohort).toFixed(1);
+  io.print(
+    `Conversion: ${String(converted)} of ${String(cohort)} free accounts bought within 30 days, ${share}%, ${meets ? 'which meets' : 'BELOW'} the target of at least 8% (D-041).`,
   );
   return 0;
 }
