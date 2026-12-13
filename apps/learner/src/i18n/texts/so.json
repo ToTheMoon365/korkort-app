@@ -80,6 +80,7 @@
     "yourQuestion": "Su’aashaada",
     "aiLabel": "Jawaab uu sameeyay AI",
     "answering": "Tababaruhu wuu jawaabayaa …",
+    "answered": "Tababaruhu wuu jawaabay.",
     "left_one": "{{count}} su’aal ayaa kuu hartay maanta",
     "left_other": "{{count}} su’aalood ayaa kuu haray maanta",
     "limit": "Waxaad tababaraha weydiisay dhammaan su’aalaha maanta. Berri ayaad mar kale weydiin kartaa.",

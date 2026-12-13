@@ -80,6 +80,7 @@
     "yourQuestion": "Din fråga",
     "aiLabel": "Svar skapat av AI",
     "answering": "Coachen svarar …",
+    "answered": "Coachen har svarat.",
     "left_one": "{{count}} fråga kvar i dag",
     "left_other": "{{count}} frågor kvar i dag",
     "limit": "Du har ställt dagens alla frågor till coachen. Du kan fråga igen i morgon.",

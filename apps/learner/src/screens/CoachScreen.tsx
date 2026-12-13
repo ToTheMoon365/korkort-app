@@ -6,8 +6,8 @@ import Sparkles from 'lucide-react-native/icons/sparkles';
 import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  AccessibilityInfo,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -213,8 +213,16 @@ function CoachConversation({ header, subject, language, apiUrl, token }: Convers
     for await (const update of askCoach(streamingFetch, apiUrl, token, question, signal)) {
       if (signal.aborted) return;
       dispatch(update);
-      // The learner keeps the question to send again.
-      if (update.type === 'error' || update.type === 'failure') {
+      if (update.type === 'end') AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      const failed =
+        update.type === 'error'
+          ? update.error
+          : update.type === 'failure'
+            ? update.failure
+            : undefined;
+      if (failed !== undefined) {
+        AccessibilityInfo.announceForAccessibility(t(problemTexts[failed]));
+        // The learner keeps the question to send again.
         setDraft((current) => (current === '' ? text : current));
       }
     }
@@ -225,10 +233,9 @@ function CoachConversation({ header, subject, language, apiUrl, token }: Convers
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.fill}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    // Android draws the app edge to edge, so its window no longer shrinks
+    // for the keyboard, and both platforms need the padding.
+    <KeyboardAvoidingView style={styles.fill} behavior="padding">
       <ScrollView
         ref={scroll}
         contentContainerStyle={styles.content}
