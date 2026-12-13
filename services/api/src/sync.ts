@@ -2,13 +2,15 @@
 // uploads its new answer events and changed settings, and gets back what
 // changed on the account since its previous sync, with the valid
 // entitlements (SWR-API-006, SWR-API-007, SWR-API-064 to SWR-API-066,
-// SWR-API-068). A sync without a cursor is a restore: it returns everything.
+// SWR-API-068) and a survey for the learner (SWR-API-072). A sync without a
+// cursor is a restore: it returns everything.
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import type { Database } from './db/database.ts';
 import { answerEvents, settings } from './db/schema.ts';
 import { validEntitlements, type ValidEntitlement } from './entitlements.ts';
+import { surveyFor, type SurveyForApp } from './surveys.ts';
 
 /** The most answer events in one sync. The app sends more in several. */
 export const maxEventsPerSync = 1000;
@@ -77,6 +79,8 @@ export interface SyncResponse {
   settings: z.output<typeof changedSettings> | null;
   /** The entitlements that hold now, with their packages and end dates (SWR-API-007). */
   entitlements: ValidEntitlement[];
+  /** A survey of the account's group that it has not replied to yet, or null (SWR-API-072). */
+  survey: SurveyForApp | null;
 }
 
 /** An answer event as the API gives it to a device, without the account and the order of changes. */
@@ -155,5 +159,11 @@ export async function sync(
           : null,
     };
   });
-  return { synced: { ...response, entitlements: await validEntitlements(db, userId, now) } };
+  return {
+    synced: {
+      ...response,
+      entitlements: await validEntitlements(db, userId, now),
+      survey: await surveyFor(db, userId, now),
+    },
+  };
 }
