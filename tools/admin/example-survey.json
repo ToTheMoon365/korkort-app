@@ -1,0 +1,18 @@
+{
+  "name": "Pilot exit survey",
+  "endsOn": "2027-03-31",
+  "questions": [
+    {
+      "kind": "single-choice",
+      "text": "Skulle du betala för appen när den kommer ut?",
+      "options": ["Ja", "Kanske", "Nej"],
+      "wouldPay": [0]
+    },
+    {
+      "kind": "rating",
+      "text": "Vilket betyg ger du appen, från 1 till 5?",
+      "appRating": true
+    },
+    { "kind": "free-text", "text": "Vad ska vi göra bättre?" }
+  ]
+}

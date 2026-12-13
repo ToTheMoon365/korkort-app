@@ -113,6 +113,17 @@ export const invitations = pgTable(
   (table) => [index('invitations_by_email').on(table.email)],
 );
 
+/** The sources of access (SWR-API-041). */
+export const entitlementSources = [
+  'invitation',
+  'web-purchase',
+  'store-purchase',
+  'guardian-purchase',
+  'school-licence',
+  'gift-code',
+  'free-access-code',
+] as const;
+
 /** Access to a package (SWR-API-013). */
 export const entitlements = pgTable(
   'entitlements',
@@ -122,8 +133,8 @@ export const entitlements = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     package: text('package').notNull(),
-    /** Where the access comes from. In the pilot, always an invitation. */
-    source: text('source', { enum: ['invitation'] }).notNull(),
+    /** Where the access comes from (SWR-API-041). In the pilot, always an invitation. */
+    source: text('source', { enum: entitlementSources }).notNull(),
     invitationId: uuid('invitation_id').references(() => invitations.id),
     /** The last day of the access, in Swedish time. */
     endsOn: date('ends_on').notNull(),
@@ -410,6 +421,138 @@ export const crashReports = pgTable(
     index('crash_reports_by_time').on(table.occurredAt),
     index('crash_reports_by_session').on(table.sessionId),
   ],
+);
+
+/**
+ * The product metrics of a day in Swedish time (SWR-API-069), which the
+ * daily job counts after the day has ended. The table holds counts only,
+ * never an account or an analytics ID (SWR-API-070).
+ */
+export const dailyMetrics = pgTable('daily_metrics', {
+  /** The day in Swedish time. */
+  day: date('day').primaryKey(),
+  newAccounts: integer('new_accounts').notNull(),
+  dailyActive: integer('daily_active').notNull(),
+  weeklyActive: integer('weekly_active').notNull(),
+  monthlyActive: integer('monthly_active').notNull(),
+  /** The daily active accounts without access to any package at the end of the day. */
+  activeFree: integer('active_free').notNull(),
+  purchases: integer('purchases').notNull(),
+  /** The accounts with paid access at the end of the day. */
+  paying: integer('paying').notNull(),
+  /** The free-tier accounts created 30 days before the day (D-041). */
+  cohort: integer('cohort').notNull(),
+  /** The accounts of the cohort that bought within 30 days of their creation. */
+  converted: integer('converted').notNull(),
+  computedAt: time('computed_at').notNull(),
+});
+
+/** A question of a survey, as the business owner writes it (SWR-ADM-013). */
+export type SurveyQuestion =
+  | {
+      kind: 'single-choice';
+      text: string;
+      options: string[];
+      /**
+       * The options that mean that the learner would pay for the app, when
+       * the pilot exit report counts the question (D-040).
+       */
+      wouldPay?: number[];
+    }
+  | {
+      kind: 'rating';
+      text: string;
+      /** Whether the pilot exit report averages the question as the rating of the app (D-040). */
+      appRating?: boolean;
+    }
+  | { kind: 'free-text'; text: string };
+
+/**
+ * The answer to each question of a survey, in the order of the questions:
+ * the number of the chosen option, the rating from 1 to 5, the free text,
+ * or null for a question that the learner left out.
+ */
+export type SurveyAnswers = (number | string | null)[];
+
+/**
+ * A survey that the app shows to a group of learners until it ends
+ * (SWR-ADM-013, SWR-API-072). The group is the accounts opened in a period,
+ * or every account.
+ */
+export const surveys = pgTable('surveys', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  /** The name in the admin, which learners never see. */
+  name: text('name').notNull(),
+  questions: jsonb('questions').$type<SurveyQuestion[]>().notNull(),
+  /** The first day in Swedish time when the accounts of the group were opened, or null for no limit. */
+  accountsOpenedFrom: date('accounts_opened_from'),
+  /** The last day in Swedish time when the accounts of the group were opened, or null for no limit. */
+  accountsOpenedTo: date('accounts_opened_to'),
+  /** The last day in Swedish time when the app shows the survey. */
+  endsOn: date('ends_on').notNull(),
+  createdAt: time('created_at').notNull(),
+  /** When the business owner closed the survey before its last day. */
+  closedAt: time('closed_at'),
+});
+
+/**
+ * An account's answers to a survey, or its dismissal of it, named only by
+ * the analytics ID (SWR-API-073, PD-016). When the account is deleted, a
+ * trigger in the migration empties the free texts, and the rest is
+ * anonymous.
+ */
+export const surveyReplies = pgTable(
+  'survey_replies',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    surveyId: uuid('survey_id')
+      .notNull()
+      .references(() => surveys.id, { onDelete: 'cascade' }),
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, {
+      onDelete: 'set null',
+    }),
+    /** The answers, or null when the learner dismissed the survey. */
+    answers: jsonb('answers').$type<SurveyAnswers>(),
+    repliedAt: time('replied_at').notNull(),
+  },
+  (table) => [uniqueIndex('survey_replies_once').on(table.surveyId, table.analyticsId)],
+);
+
+/** When a learner gives the reasons for stopping (SYS-121). */
+export const stopOccasions = ['break', 'deletion'] as const;
+
+/**
+ * The reasons for stopping that a learner can choose (SWR-APP-121), as
+ * proposed in screen S23 of the UX specification for the PO to confirm.
+ */
+export const stopReasonOptions = [
+  'passed-the-test',
+  'took-a-break',
+  'did-not-help',
+  'other-app-or-book',
+  'something-else',
+] as const;
+
+/**
+ * The reasons for stopping that a learner gave, named only by the
+ * analytics ID (SWR-API-074, PD-016). When the account is deleted, a
+ * trigger in the migration empties the free text.
+ */
+export const stopReasons = pgTable(
+  'stop_reasons',
+  {
+    /** The ID that the device gave the answer, a UUID version 7. */
+    id: uuid('id').primaryKey(),
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, {
+      onDelete: 'set null',
+    }),
+    occasion: text('occasion', { enum: stopOccasions }).notNull(),
+    reasons: jsonb('reasons').$type<(typeof stopReasonOptions)[number][]>().notNull(),
+    /** The learner's own words, at most 500 characters, or empty. */
+    text: text('text').notNull(),
+    givenAt: time('given_at').notNull(),
+  },
+  (table) => [index('stop_reasons_by_time').on(table.givenAt)],
 );
 
 /** The platforms that get app updates (ADR-010). */

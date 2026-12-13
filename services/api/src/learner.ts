@@ -9,6 +9,12 @@ import {
   storeErrorReport,
   storeOfficialResult,
 } from './reports.ts';
+import {
+  stopReasonRequest,
+  storeStopReason,
+  storeSurveyReply,
+  surveyReplyRequest,
+} from './surveys.ts';
 import { sync, syncRequest } from './sync.ts';
 import {
   appSessionRequest,
@@ -25,7 +31,8 @@ export interface LearnerOptions {
 /**
  * The learner's routes: the sync of answers, settings and entitlements
  * (WP-025), error reports (SWR-API-001), official test results
- * (SWR-API-004), and the app's session starts and crash reports (WP-034).
+ * (SWR-API-004), the app's session starts and crash reports (WP-034), and
+ * the answers to surveys and the reasons for stopping (WP-035).
  * Each needs the session of the learner's device, sent as a bearer token.
  */
 export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
@@ -83,6 +90,38 @@ export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
     const stored = await storeCrashReport(db, report.data, new Date());
     if (stored === 'future') return c.json({ error: 'The crash is in the future.' }, 400);
     return c.json({ id: report.data.id }, 201);
+  });
+
+  learner.post('/survey-replies', async (c) => {
+    const userId = await accountOf(c);
+    if (userId === undefined) return c.json({ error: 'Sign in to answer a survey.' }, 401);
+    const reply = surveyReplyRequest.safeParse(await c.req.json().catch(() => null));
+    if (!reply.success) {
+      return c.json({ error: 'Invalid survey reply.', issues: z.flattenError(reply.error) }, 400);
+    }
+    const stored = await storeSurveyReply(db, userId, reply.data, new Date());
+    switch (stored) {
+      case 'not found':
+        return c.json({ error: 'There is no such survey for this account.' }, 404);
+      case 'invalid':
+        return c.json({ error: 'The answers do not fit the questions of the survey.' }, 400);
+      case 'future':
+        return c.json({ error: 'The reply is in the future.' }, 400);
+      case 'stored':
+        return c.json({ surveyId: reply.data.surveyId }, 201);
+    }
+  });
+
+  learner.post('/stop-reasons', async (c) => {
+    const userId = await accountOf(c);
+    if (userId === undefined) return c.json({ error: 'Sign in to give a reason.' }, 401);
+    const answer = stopReasonRequest.safeParse(await c.req.json().catch(() => null));
+    if (!answer.success) {
+      return c.json({ error: 'Invalid reasons.', issues: z.flattenError(answer.error) }, 400);
+    }
+    const stored = await storeStopReason(db, userId, answer.data, new Date());
+    if (stored === 'future') return c.json({ error: 'The answer is in the future.' }, 400);
+    return c.json({ id: answer.data.id }, 201);
   });
 
   learner.post('/sync', async (c) => {
