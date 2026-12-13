@@ -80,6 +80,9 @@ beforeEach(() => {
   calls = [];
   signals = [];
   answers = [];
+  // The sync of the app (WP-026) finds no API, as when the device is offline,
+  // and study goes on without it.
+  globalThis.fetch = jest.fn(() => Promise.reject(new TypeError('Network request failed')));
   jest.mocked(streamingFetch).mockImplementation((url, init) => {
     const headers = (init?.headers ?? {}) as Record<string, string>;
     calls.push({
