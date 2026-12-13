@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
+import { dateOf } from '../dates';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -24,12 +25,6 @@ import { readinessOn } from '../progress/summary';
 import { useStore } from '../store/StoreProvider';
 
 const idBytes = 10;
-
-/** A date such as 2027-03-31, in the device's time zone. */
-function dateOf(time: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${String(time.getFullYear())}-${pad(time.getMonth() + 1)}-${pad(time.getDate())}`;
-}
 
 /** Whether the text is a real date such as 2027-03-31, today or earlier. */
 export function isTestDate(text: string, today: string): boolean {

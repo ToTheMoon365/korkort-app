@@ -3,9 +3,11 @@
 // is the store's syncWithApi (@kortklar/local-store). Study never waits for
 // it, so the app works the same without a connection (SWR-APP-130).
 import {
+  deviceEntitlements,
   httpConnection,
   syncWithApi,
   type Database,
+  type DeviceEntitlement,
   type SettingsPort,
 } from '@kortklar/local-store';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
@@ -32,9 +34,18 @@ const changeDelayMs = 2_000;
 interface SyncState {
   /** Grows each time a sync brings answers or settings from another device, so that screens read the store again. */
   revision: number;
+  /** The entitlements of the last sync, which decide the access to a package (SWR-APP-100). */
+  entitlements: readonly DeviceEntitlement[];
+  /** Whether the store may hold the signed-in account's study, or undefined while the app checks or nobody is signed in. */
+  owner: boolean | undefined;
 }
 
-const SyncContext = createContext<SyncState>({ revision: 0 });
+const SyncContext = createContext<SyncState>({ revision: 0, entitlements: [], owner: undefined });
+
+/** The entitlements in the order of their packages, as one text, to see whether a sync changed them. */
+function keyOf(entitlements: readonly DeviceEntitlement[]): string {
+  return JSON.stringify(entitlements);
+}
 
 /** The interface texts that name the packages whose access can end. */
 const packageNames = { 'se-b': 'packageNames.carB' } as const;
@@ -54,7 +65,8 @@ function isNamed(packageId: string): packageId is keyof typeof packageNames {
  *
  * Only one sync runs at a time, and a sync asked for meanwhile runs after
  * it. When an access ended since the last sync, the learner is told
- * (SWR-APP-144).
+ * (SWR-APP-144). The entitlements of the last sync and whether the store
+ * belongs to the signed-in account go to the access check (SWR-APP-100).
  */
 export function SyncProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -63,6 +75,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const languages = useLanguage();
   const [revision, setRevision] = useState(0);
   const [ended, setEnded] = useState<string[]>([]);
+  const [entitlements, setEntitlements] = useState(() => deviceEntitlements(db));
+  const [owner, setOwner] = useState<{ email: string; may: boolean }>();
 
   // The sync runs outside rendering, so it reads the current languages here.
   const latest = useRef(languages);
@@ -72,6 +86,18 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   const token = state.status === 'signed in' ? state.token : undefined;
   const email = state.status === 'signed in' ? state.email : undefined;
+
+  // Whether the store may hold the study of the account that is signed in.
+  useEffect(() => {
+    if (email === undefined) return;
+    let active = true;
+    void mayUse(email).then((may) => {
+      if (active) setOwner({ email, may });
+    });
+    return () => {
+      active = false;
+    };
+  }, [email]);
 
   useEffect(() => {
     if (token === undefined || email === undefined || apiUrl === undefined) return;
@@ -95,7 +121,10 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       if (outcome.completed && !flags.owner) {
         await markOwner(email);
         flags.owner = true;
+        setOwner({ email, may: true });
       }
+      const synced = deviceEntitlements(store);
+      setEntitlements((current) => (keyOf(current) === keyOf(synced) ? current : synced));
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
       if (outcome.endedPackages.length > 0) {
         setEnded((current) => [...new Set([...current, ...outcome.endedPackages])]);
@@ -154,7 +183,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <SyncContext value={{ revision }}>
+    <SyncContext
+      value={{ revision, entitlements, owner: owner?.email === email ? owner?.may : undefined }}
+    >
       {children}
       <Modal
         visible={ended.length > 0}
@@ -185,6 +216,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 /** Grows when a sync brought answers or settings from another device. Screens that read the store read it again. */
 export function useSyncRevision(): number {
   return use(SyncContext).revision;
+}
+
+/** The entitlements of the last sync, and whether the store may hold the signed-in account's study. */
+export function useSyncedAccess(): Pick<SyncState, 'entitlements' | 'owner'> {
+  const { entitlements, owner } = use(SyncContext);
+  return { entitlements, owner };
 }
 
 const styles = StyleSheet.create({

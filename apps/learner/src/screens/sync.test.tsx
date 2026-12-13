@@ -21,7 +21,13 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { readSpeed } from '../readAloud/speed';
 import { openStore } from '../store/StoreProvider';
-import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+import {
+  clearStoredChoices,
+  deleteStore,
+  grantAccess,
+  secureItems,
+  setDeviceLanguage,
+} from '../test/device';
 
 import { PracticeScopeScreen } from './PracticeScopeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
@@ -284,6 +290,8 @@ describe('the sync of a signed-in device (WP-026)', () => {
         { now: start - number * 1_000, random: new Uint8Array(10).fill(number) },
       );
     }
+    // The access came with an earlier sync.
+    grantAccess();
     api.online = false;
     signedIn();
     await renderRouter(routes, { initialUrl: '/practice' });

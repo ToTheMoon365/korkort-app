@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AccessGate } from '../access/AccessGate';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -31,7 +32,16 @@ const idBytes = 10;
  * of the package (SWR-APP-012). When the format lists extended time limits,
  * the learner chooses the normal limit or an extended one (SWR-APP-022).
  */
+/** An exam simulation starts only in a package that the learner has access to (SWR-APP-100). */
 export function ExamStartScreen() {
+  return (
+    <AccessGate>
+      <ExamStartOfPackage />
+    </AccessGate>
+  );
+}
+
+function ExamStartOfPackage() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   if (release === undefined) {

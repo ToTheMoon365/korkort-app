@@ -15,6 +15,7 @@ import { useCallback, useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AccessGate } from '../access/AccessGate';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
@@ -33,7 +34,16 @@ import { useStore } from '../store/StoreProvider';
  * of the package, one test area, or the questions whose most recent answer
  * was wrong (SWR-APP-008). Each choice shows how many questions it holds.
  */
+/** Practice starts only in a package that the learner has access to (SWR-APP-001). */
 export function PracticeScopeScreen() {
+  return (
+    <AccessGate>
+      <PracticeScope />
+    </AccessGate>
+  );
+}
+
+function PracticeScope() {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const db = useStore();

@@ -14,7 +14,13 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { expectAccessible } from '../test/accessibility';
 import { eventLines, streamedResponse } from '../test/coach';
-import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+import {
+  clearStoredChoices,
+  deleteStore,
+  grantAccess,
+  secureItems,
+  setDeviceLanguage,
+} from '../test/device';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 
@@ -215,6 +221,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     fakeApi();
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
+    grantAccess();
     jest
       .mocked(streamingFetch)
       .mockResolvedValueOnce(

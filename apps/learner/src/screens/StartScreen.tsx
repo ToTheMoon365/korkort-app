@@ -6,6 +6,9 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { mayStudy } from '../access/access';
+import { AccessNotice } from '../access/AccessGate';
+import { useAccess } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { LinkRow } from '../design/LinkRow';
@@ -22,6 +25,7 @@ export function StartScreen() {
   const router = useRouter();
   const db = useStore();
   const release = useStudyPackage();
+  const access = useAccess();
 
   // An exam in progress when the app starts continues at once, with the
   // answers given and the time left (SWR-APP-018). One whose time ran out
@@ -56,21 +60,27 @@ export function StartScreen() {
             </AppText>
           ) : (
             <>
-              <Button
-                label={t('start.practise')}
-                onPress={() => {
-                  router.push('/practice');
-                }}
-                testID="practise"
-              />
-              <Button
-                variant="secondary"
-                label={t('start.exam')}
-                onPress={() => {
-                  router.push('/exam');
-                }}
-                testID="exam"
-              />
+              {mayStudy(access) ? (
+                <>
+                  <Button
+                    label={t('start.practise')}
+                    onPress={() => {
+                      router.push('/practice');
+                    }}
+                    testID="practise"
+                  />
+                  <Button
+                    variant="secondary"
+                    label={t('start.exam')}
+                    onPress={() => {
+                      router.push('/exam');
+                    }}
+                    testID="exam"
+                  />
+                </>
+              ) : (
+                <AccessNotice access={access} />
+              )}
               <Button
                 variant="secondary"
                 label={t('start.progress')}
@@ -79,14 +89,16 @@ export function StartScreen() {
                 }}
                 testID="progress"
               />
-              <Button
-                variant="secondary"
-                label={t('start.signs')}
-                onPress={() => {
-                  router.push('/signs');
-                }}
-                testID="signs"
-              />
+              {mayStudy(access) ? (
+                <Button
+                  variant="secondary"
+                  label={t('start.signs')}
+                  onPress={() => {
+                    router.push('/signs');
+                  }}
+                  testID="signs"
+                />
+              ) : null}
             </>
           )}
         </View>
