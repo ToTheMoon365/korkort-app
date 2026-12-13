@@ -2,8 +2,9 @@
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
 // (SWR-ADM-026), the move of an account to a new address (SWR-ADM-009), the
 // handling of error reports (SWR-ADM-004 to SWR-ADM-006), the coach's limits and
-// costs (SWR-ADM-001 to SWR-ADM-003), and the share of the app sessions of a
-// week without a crash (SWR-API-075). `cli.ts` runs them from the terminal.
+// costs (SWR-ADM-001 to SWR-ADM-003), the share of the app sessions of a
+// week without a crash (SWR-API-075), and the publishing of the app's
+// updates (ADR-010, updates.ts). `cli.ts` runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -11,6 +12,7 @@ import { parseArgs } from 'node:util';
 import type { CoachCostView } from '@kortklar/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
+import { listUpdates, publishUpdate, rollBackUpdate, type Connect } from './updates.ts';
 
 export interface AdminIo {
   fetch: Fetch;
@@ -38,6 +40,12 @@ export const usage = `Usage: pnpm admin <command>
   end-access <email>              End the access that the tester was given
   move-account <email> <new email>
                                   Move a tester's account to a new address
+  update-publish [--from <folder>] [--key <file>] [--platform android|ios]
+                 [--runtime-version <version>]
+                                  Export, sign and publish an update of the app
+  update-rollback <id> [--key <file>]
+                                  Publish an earlier update again, signed anew
+  updates                         List the app's updates and their requests
   reports                         List the error reports, the newest first
   report <id> <state>             Set an error report to accepted, rejected or fixed
   coach                           Show the AI cost of the month, the cap and the daily limit
@@ -66,6 +74,12 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await endAccess(rest, io);
       case 'move-account':
         return await moveAccount(rest, io);
+      case 'update-publish':
+        return await publishUpdate(rest, io, connectFor(io));
+      case 'update-rollback':
+        return await rollBackUpdate(rest, io, connectFor(io));
+      case 'updates':
+        return await listUpdates(rest, io, connectFor(io));
       case 'reports':
         return await listReports(io);
       case 'report':
@@ -111,12 +125,20 @@ async function readSession(io: AdminIo): Promise<StoredSession | undefined> {
 
 /** The client with the stored session, or undefined after telling how to sign in. */
 async function signedInClient(io: AdminIo): Promise<AdminClient | undefined> {
-  const session = await readSession(io);
-  if (session === undefined) {
-    io.print('Sign in first: pnpm admin sign-in <email>');
-    return undefined;
-  }
-  return adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+  return (await connectFor(io)())?.client;
+}
+
+/** Connects with the stored session for the commands that also need the API's address. */
+function connectFor(io: AdminIo): Connect {
+  return async () => {
+    const session = await readSession(io);
+    if (session === undefined) {
+      io.print('Sign in first: pnpm admin sign-in <email>');
+      return undefined;
+    }
+    const client = adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+    return { client, apiUrl: session.apiUrl };
+  };
 }
 
 async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
