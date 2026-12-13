@@ -78,6 +78,19 @@ Until submission the answers stay in a table of their own, because the learner m
 | `isSaved(db, package, questionId)` | Whether the learner has saved the question |
 | `savedQuestionIds(db, package)` | The IDs of the package's saved questions, in the order in which they were saved, for a practice session of only these (SWR-APP-007) |
 
+## Surveys and the reason after a break
+
+A sync brings a survey of the learner's group (SWR-API-072), and the app shows it once at the next start (SWR-APP-120). When the learner opens the app after 14 days or more without use, the app asks why (SWR-APP-121). The replies wait in the outbox until the next sync sends them to `POST /api/survey-replies` and `POST /api/stop-reasons`, and a skipped question sends nothing.
+
+| Function | Does |
+|---|---|
+| `surveyToShow(db, { today, startedAt })` | The first waiting survey that a sync brought before the start, unless its last day has passed |
+| `markSurveyShown(db, surveyId)` | Notes that the app shows the survey, so that it never shows again |
+| `replyToSurvey(db, surveyId, answers, clock)` | Queues the answers, or the dismissal when they are null. A survey gets one reply. |
+| `dismissUnrepliedSurveys(db, clock)` | Dismisses each survey that was on the screen when the app ended. The app runs it at its start. |
+| `lastUse(db)` and `noteUse(db, now)` | When the app was last in use, which only the device keeps (PD-026) |
+| `giveStopReason(db, answer, clock)` | Queues the reasons and the text, cut to 500 characters, or returns undefined for a skip |
+
 ## Sync with the API
 
 `syncWithApi(db, connection, settings, now)` runs one sync with the API's `POST /api/sync` (WP-025). The app starts it; the store only runs it (WP-026).
@@ -86,7 +99,8 @@ Until submission the answers stay in a table of their own, because the learner m
 2. Each response brings the answer events from the learner's other devices since the device's cursor, and the device stores them with their own IDs. The first sync of a device has no cursor and restores everything (SWR-APP-085).
 3. Settings that another device changed later replace the local ones through the `SettingsPort`, because the settings live outside the store.
 4. The entitlements of the response replace those of the previous sync. `endedPackages` names a package whose access ended since then, for the notice of SWR-APP-144.
-5. Then the waiting reports go to the API (SWR-APP-054).
+5. A survey for the learner waits for the next app start (SWR-APP-120). A waiting survey that the API no longer gives, because it was closed, ended or answered on another device, is dropped.
+6. Then the waiting reports go to the API (SWR-APP-054). A report that the API took or refused leaves the device; one that it could not take now stops the round and waits with the rest.
 
 When the API cannot be reached, the sync stops and the rest waits for the next one; nothing is lost. `httpConnection({ apiUrl, token, fetch })` is the connection over HTTP with the device's session.
 

@@ -1,11 +1,13 @@
 // The device's side of the sync with the API (WP-026): the answer events
 // that the API has not confirmed go up, the changes from the learner's other
-// devices come down, and the waiting reports are sent (SWR-APP-078,
-// SWR-APP-085, SWR-APP-086, SWR-APP-054). The API's side is in
-// services/api/src/sync.ts. The app starts a sync; this module only runs it.
+// devices and a survey for the learner come down, and the waiting reports
+// are sent (SWR-APP-078, SWR-APP-085, SWR-APP-086, SWR-APP-054,
+// SWR-APP-120). The API's side is in services/api/src/sync.ts. The app
+// starts a sync; this module only runs it.
 import { answerEvents, type StoredAnswer } from './answers.ts';
 import type { Database } from './database.ts';
 import { reportRoutes, sendWaitingReports, type Delivery, type WaitingReport } from './outbox.ts';
+import { takeSurvey, type DeviceSurvey } from './surveys.ts';
 
 /** The most answer events in one request, as the API takes them. */
 export const maxEventsPerRequest = 1000;
@@ -37,6 +39,11 @@ export interface SyncResponseBody {
   events: StoredAnswer[];
   settings: SettingsSnapshot | null;
   entitlements: DeviceEntitlement[];
+  /**
+   * A survey of the learner's group that the account has not replied to, or
+   * null for none (SWR-API-072). An API without surveys leaves it out.
+   */
+  survey?: DeviceSurvey | null;
 }
 
 /** The way to the API. Each call answers whether the API took the request. */
@@ -111,6 +118,7 @@ function storeResponse(
   db: Database,
   sent: readonly StoredAnswer[],
   response: SyncResponseBody,
+  now: number,
 ): number {
   let received = 0;
   db.withTransactionSync(() => {
@@ -155,6 +163,7 @@ function storeResponse(
         entitlement.endsOn,
       ]);
     }
+    takeSurvey(db, response.survey, now);
   });
   return received;
 }
@@ -165,7 +174,8 @@ function storeResponse(
  * confirmed it (SWR-APP-078). Each response brings the changes from the
  * learner's other devices since the cursor, which the first sync of a device
  * takes as a restore (SWR-APP-085). Settings that another device changed
- * later replace the local ones. Then the waiting reports are sent
+ * later replace the local ones, and a survey for the learner waits for the
+ * next app start (SWR-APP-120). Then the waiting reports are sent
  * (SWR-APP-054). When the API cannot be reached, the rest waits for the next
  * sync, and nothing is lost.
  */
@@ -200,7 +210,7 @@ export async function syncWithApi(
     });
     if (response === 'offline') return outcome;
     sentSettings = true;
-    outcome.received += storeResponse(db, events, response);
+    outcome.received += storeResponse(db, events, response, now());
     outcome.uploaded += events.filter((event) => response.confirmed.includes(event.id)).length;
     if (
       response.settings !== null &&
@@ -212,7 +222,7 @@ export async function syncWithApi(
 
   const after = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
   outcome.endedPackages = [...before].filter((packageId) => !after.has(packageId)).sort();
-  outcome.reportsSent = await sendWaitingReports(db, (report) => connection.deliver(report), now);
+  outcome.reportsSent = await sendWaitingReports(db, (report) => connection.deliver(report));
   outcome.completed = true;
   return outcome;
 }

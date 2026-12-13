@@ -1,10 +1,12 @@
 // The reports that the device sends to the API, kept on the device until
 // the API has them (SWR-APP-054): the learner's error reports (SWR-APP-053)
-// and official results (SWR-APP-056), and the app's own session starts and
-// crash reports (SWR-APP-131, SWR-APP-132). The app can report without a
-// connection, and the next sync sends what waits, oldest first.
+// and official results (SWR-APP-056), the app's own session starts and
+// crash reports (SWR-APP-131, SWR-APP-132), and the replies to surveys and
+// the reasons for a break (SWR-APP-120, SWR-APP-121). The app can report
+// without a connection, and the next sync sends what waits, oldest first.
 import type { Database } from './database.ts';
 import { uuidV7 } from './ids.ts';
+import type { StopReason, SurveyReply } from './surveys.ts';
 import type { AppSessionReport, CrashReport } from './telemetry.ts';
 
 /** An error report as the API takes it (SWR-API-001). */
@@ -32,7 +34,9 @@ export type OutboxReport =
   | { kind: 'error-report'; report: ErrorReport }
   | { kind: 'official-result'; report: OfficialResult }
   | { kind: 'app-session'; report: AppSessionReport }
-  | { kind: 'crash-report'; report: CrashReport };
+  | { kind: 'crash-report'; report: CrashReport }
+  | { kind: 'survey-reply'; report: SurveyReply }
+  | { kind: 'stop-reason'; report: StopReason };
 
 /** The API's route for each kind of report. */
 export const reportRoutes: Record<OutboxReport['kind'], string> = {
@@ -40,6 +44,8 @@ export const reportRoutes: Record<OutboxReport['kind'], string> = {
   'official-result': '/api/official-results',
   'app-session': '/api/app-sessions',
   'crash-report': '/api/crash-reports',
+  'survey-reply': '/api/survey-replies',
+  'stop-reason': '/api/stop-reasons',
 };
 
 /** A report on the device that the API does not have yet. */
@@ -94,24 +100,21 @@ export function waitingReports(db: Database): WaitingReport[] {
 
 /**
  * Hands the waiting reports to the API, oldest first. A report that the API
- * took or refused leaves the queue; a report that it could not take now,
- * because there is no connection or no session, stops the round, and it and
- * the rest wait for the next sync. Returns how many the API took.
+ * took or refused leaves the device, which keeps no report that it no longer
+ * needs (data inventory, PD-009 and PD-013 to PD-016); a report that the API
+ * could not take now, because there is no connection or no session, stops
+ * the round, and it and the rest wait for the next sync. Returns how many
+ * the API took.
  */
 export async function sendWaitingReports(
   db: Database,
   deliver: (report: WaitingReport) => Promise<Delivery>,
-  now: () => number,
 ): Promise<number> {
   let sent = 0;
   for (const report of waitingReports(db)) {
     const delivery = await deliver(report);
     if (delivery === 'retry') break;
-    db.runSync('UPDATE outbox SET state = ?, settled_at = ? WHERE id = ?', [
-      delivery,
-      now(),
-      report.id,
-    ]);
+    db.runSync('DELETE FROM outbox WHERE id = ?', [report.id]);
     if (delivery === 'sent') sent += 1;
   }
   return sent;

@@ -49,6 +49,24 @@ export {
   type WaitingReport,
 } from './outbox.ts';
 export {
+  breakMs,
+  dismissUnrepliedSurveys,
+  giveStopReason,
+  lastUse,
+  markSurveyShown,
+  maxFreeTextLength,
+  noteUse,
+  replyToSurvey,
+  stopReasonOptions,
+  surveyToShow,
+  type DeviceSurvey,
+  type StopReason,
+  type StopReasonOption,
+  type SurveyAnswer,
+  type SurveyQuestion,
+  type SurveyReply,
+} from './surveys.ts';
+export {
   maxMessageLength,
   maxStackLength,
   reportCrash,

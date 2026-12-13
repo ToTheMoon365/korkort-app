@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AccountProvider } from '../src/account/AccountProvider';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
+import { StartPrompts } from '../src/prompts/StartPrompts';
 import { StoreProvider } from '../src/store/StoreProvider';
 import { SyncProvider } from '../src/sync/SyncProvider';
 import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
@@ -21,6 +22,7 @@ export default function RootLayout() {
               <AccountProvider>
                 <SyncProvider>
                   <Navigator />
+                  <StartPrompts />
                 </SyncProvider>
               </AccountProvider>
             </LanguageProvider>

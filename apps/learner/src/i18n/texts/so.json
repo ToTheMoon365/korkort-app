@@ -274,5 +274,32 @@
   "sync": {
     "accessEnded": "Helitaankaaga {{package}} wuu dhammaaday.",
     "ok": "Hagaag"
+  },
+  "survey": {
+    "title": "Sahan gaaban",
+    "intro": "Jawaabahaagu waxay naga caawinayaan inaan abka hagaajino. Su'aalaha qaarkood waad ka tegi kartaa iyagoo bannaan.",
+    "ratingHint": "1 waa midka ugu xun, 5-na waa midka ugu fiican.",
+    "rating": "{{value}} ka mid ah 5",
+    "characters": "{{used}} ka mid ah {{max}} xaraf",
+    "send": "Dir jawaabaha",
+    "dismiss": "Ka bood sahanka",
+    "thanks": "Mahadsanid jawaabahaaga! Waxaa la diri doonaa marka abku ku xiran yahay.",
+    "close": "Xir"
+  },
+  "breakReason": {
+    "title": "Ku soo dhowow mar kale!",
+    "question": "Ma aadan isticmaalin abka laba toddobaad ama ka badan. Maxaad u joojisay?",
+    "hint": "Dooro hal jawaab ama ka badan.",
+    "passed-the-test": "Waan ku guuleystay imtixaanka",
+    "took-a-break": "Nasasho ayaan qaatay",
+    "did-not-help": "Abku ima caawin",
+    "other-app-or-book": "Waxaan isticmaalaa ab kale ama buug",
+    "something-else": "Wax kale",
+    "text": "Noo sheeg wax badan haddii aad rabto (ikhtiyaari)",
+    "characters": "{{used}} ka mid ah {{max}} xaraf",
+    "send": "Dir",
+    "skip": "Ka bood",
+    "thanks": "Mahadsanid jawaabtaada! Waxaa la diri doonaa marka abku ku xiran yahay.",
+    "close": "Xir"
   }
 }

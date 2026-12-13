@@ -274,5 +274,32 @@
   "sync": {
     "accessEnded": "Your access to {{package}} has ended.",
     "ok": "OK"
+  },
+  "survey": {
+    "title": "A short survey",
+    "intro": "Your answers help us make the app better. You can leave questions blank.",
+    "ratingHint": "1 is the worst and 5 is the best.",
+    "rating": "{{value}} of 5",
+    "characters": "{{used}} of {{max}} characters",
+    "send": "Send the answers",
+    "dismiss": "Skip the survey",
+    "thanks": "Thank you for your answers! They are sent when the app is online.",
+    "close": "Close"
+  },
+  "breakReason": {
+    "title": "Welcome back!",
+    "question": "You have not used the app for two weeks or more. Why did you take a break?",
+    "hint": "Choose one or more answers.",
+    "passed-the-test": "I have passed the test",
+    "took-a-break": "I took a break",
+    "did-not-help": "The app did not help me",
+    "other-app-or-book": "I use another app or a book",
+    "something-else": "Something else",
+    "text": "Tell us more if you like (optional)",
+    "characters": "{{used}} of {{max}} characters",
+    "send": "Send",
+    "skip": "Skip",
+    "thanks": "Thank you for your answer! It is sent when the app is online.",
+    "close": "Close"
   }
 }
