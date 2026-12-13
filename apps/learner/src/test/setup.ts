@@ -163,3 +163,22 @@ jest.mock('expo-speech', () => ({
   }),
   stop: jest.fn(() => Promise.resolve()),
 }));
+
+// Secure storage keeps its items in memory; clearStoredChoices() empties it.
+jest.mock('expo-secure-store', () => {
+  const items = new Map<string, string>();
+  return {
+    __esModule: true,
+    getItemAsync: (key: string) => Promise.resolve(items.get(key) ?? null),
+    setItemAsync: (key: string, value: string) => {
+      items.set(key, value);
+      return Promise.resolve();
+    },
+    deleteItemAsync: (key: string) => {
+      items.delete(key);
+      return Promise.resolve();
+    },
+    /** For the tests: every item, and a way to forget them. */
+    mockItems: items,
+  };
+});

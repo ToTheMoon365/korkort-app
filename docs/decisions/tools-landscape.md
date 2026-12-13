@@ -346,4 +346,5 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.12 | 2026-12-10 | WP-007 adds expo-crypto to the learner app for the random bytes of the IDs of answers and sessions. |
 | 1.13 | 2026-12-12 | WP-007 uses react-native-svg for the SVG images of the content, and Gesture Handler with Reanimated for the image zoom (ADR-011). No new dependency. |
 | 1.14 | 2026-12-12 | WP-032 installs expo-speech, which ADR-006 chose, for read-aloud with the device's voices |
+| 1.15 | 2026-12-12 | WP-011 installs expo-secure-store 58.0.3 for the session token. The seven-day rule holds back 58.0.4 until 15 December, and Dependabot then proposes it |
 | 1.16 | 2026-12-13 | WP-020 adds `@anthropic-ai/bedrock-sdk` 1.2.1 to the API for the Bedrock adapter. Version 1.3.0 is younger than the seven days of the dependency rules. |
