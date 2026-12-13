@@ -146,24 +146,55 @@ async function privateKeyFrom(file: string | undefined, io: AdminIo): Promise<st
   }
 }
 
-/** The runtime version in the app's configuration, apps/learner/app.json. */
-async function configuredRuntimeVersion(): Promise<string | undefined> {
-  const config = JSON.parse(await readFile(path.join(appFolder, 'app.json'), 'utf8')) as {
-    expo?: { runtimeVersion?: unknown };
-  };
-  const version = config.expo?.runtimeVersion;
-  return typeof version === 'string' ? version : undefined;
+/**
+ * The environment in which Expo reads the app's configuration for an
+ * update. The update carries the configuration, so it must name the same
+ * API as the build, whose fingerprint covers the configuration too.
+ */
+function appEnvironment(apiUrl: string): NodeJS.ProcessEnv {
+  return { ...process.env, KORTKLAR_API_URL: new URL(apiUrl).origin };
+}
+
+/**
+ * The runtime version of the app for a platform. The app's configuration
+ * sets the fingerprint policy, so the runtime version is a hash of its
+ * native parts, which expo-updates works out as EAS Build does.
+ */
+function resolvedRuntimeVersion(platform: string, apiUrl: string): string | undefined {
+  const output = execFileSync(
+    'npx',
+    ['expo-updates', 'runtimeversion:resolve', '--platform', platform],
+    { cwd: appFolder, encoding: 'utf8', env: appEnvironment(apiUrl) },
+  );
+  return runtimeVersionIn(output);
+}
+
+/** The runtime version in the output of `expo-updates runtimeversion:resolve`. */
+export function runtimeVersionIn(output: string): string | undefined {
+  try {
+    const resolved: unknown = JSON.parse(output);
+    const version: unknown =
+      typeof resolved === 'object' && resolved !== null
+        ? Reflect.get(resolved, 'runtimeVersion')
+        : undefined;
+    return typeof version === 'string' && version !== '' ? version : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Exports the app for a platform into a folder, with its public configuration. */
-async function exportApp(platform: string, folder: string): Promise<void> {
+async function exportApp(platform: string, folder: string, apiUrl: string): Promise<void> {
+  const env = appEnvironment(apiUrl);
   execFileSync('npx', ['expo', 'export', '--platform', platform, '--output-dir', folder], {
     cwd: appFolder,
     stdio: 'inherit',
+    env,
   });
   const config = execFileSync('npx', ['expo', 'config', '--json', '--type', 'public'], {
     cwd: appFolder,
     encoding: 'utf8',
+    env,
   });
   await writeFile(path.join(folder, 'expoConfig.json'), config);
 }
@@ -199,19 +230,20 @@ export async function publishUpdate(
     );
     return 2;
   }
-  const runtimeVersion = values['runtime-version'] ?? (await configuredRuntimeVersion());
-  if (runtimeVersion === undefined) {
-    io.print('Set expo.runtimeVersion in apps/learner/app.json, or give --runtime-version.');
-    return 2;
-  }
   const privateKey = await privateKeyFrom(values.key, io);
   if (privateKey === undefined) return 2;
   const session = await connect();
   if (session === undefined) return 2;
+  const runtimeVersion =
+    values['runtime-version'] ?? resolvedRuntimeVersion(values.platform, session.apiUrl);
+  if (runtimeVersion === undefined) {
+    io.print('The runtime version of the app could not be worked out. Give --runtime-version.');
+    return 2;
+  }
 
   const exported = values.from ?? (await mkdtemp(path.join(tmpdir(), 'kortklar-update-')));
   try {
-    if (values.from === undefined) await exportApp(values.platform, exported);
+    if (values.from === undefined) await exportApp(values.platform, exported, session.apiUrl);
     const { manifest, files } = await buildUpdate(exported, {
       platform: values.platform,
       runtimeVersion,

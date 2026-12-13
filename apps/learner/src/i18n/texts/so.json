@@ -34,6 +34,17 @@
     "about": "Ku saabsan abka",
     "openSource": "Barnaamijyada il-furan"
   },
+  "updates": {
+    "title": "Cusboonaysiinta",
+    "hint": "Noocyada cusub ee abka waxay saxaan khaladaadka waxayna ku daraan su’aalo. Abku isma beddelo ilaa aad oggolaato.",
+    "ask": "I weydii ka hor cusboonaysiin kasta",
+    "automatic": "Si toos ah u cusboonaysii",
+    "available": "Nooc cusub oo abka ah ayaa diyaar ah.",
+    "updateNow": "Hadda cusboonaysii",
+    "later": "Hadda maya",
+    "downloading": "Nooca cusub ayaa la soo dejinayaa. Abku wuu dib u bilaabmayaa marka uu diyaar noqdo.",
+    "failed": "Nooca cusub lama soo dejin karin. Hubi xiriirka oo isku day mar kale."
+  },
   "practice": {
     "title": "Tababar",
     "choose": "Dooro waxa aad rabto inaad ku tababarato.",

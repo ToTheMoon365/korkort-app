@@ -17,12 +17,17 @@ import { AboutSection } from '../legal/AboutSection';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
 import { markSettingsChanged } from '../sync/settings';
+import { readUpdateMode, writeUpdateMode, type UpdateMode } from '../updates/mode';
+
+/** The update modes in the order the settings show them, the default first (D-125). */
+const updateModes: readonly UpdateMode[] = ['ask', 'automatic'];
 
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { language, setLanguage, secondary, setSecondary } = useLanguage();
   const { packages, packageId, choose } = useStudyPackages();
   const [speed, setSpeed] = useState(readSpeed);
+  const [updateMode, setUpdateMode] = useState(readUpdateMode);
 
   function packageName(id: string): string {
     const name = developmentPackageNames()[id];
@@ -120,6 +125,34 @@ export function SettingsScreen() {
               >
                 <AppText style={styles.optionNames}>{t(speedNames[option])}</AppText>
                 {option === speed && <Icon icon={Check} colour={colours.accent} />}
+              </Pressable>
+            ))}
+          </View>
+        </View>
+        <View style={styles.section}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            {t('updates.title')}
+          </AppText>
+          <AppText variant="muted">{t('updates.hint')}</AppText>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t('updates.title')}
+            style={styles.options}
+          >
+            {updateModes.map((option) => (
+              <Pressable
+                key={option}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: option === updateMode }}
+                onPress={() => {
+                  writeUpdateMode(option);
+                  setUpdateMode(option);
+                }}
+                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+                testID={`updates-${option}`}
+              >
+                <AppText style={styles.optionNames}>{t(`updates.${option}`)}</AppText>
+                {option === updateMode && <Icon icon={Check} colour={colours.accent} />}
               </Pressable>
             ))}
           </View>

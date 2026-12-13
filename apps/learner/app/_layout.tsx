@@ -10,25 +10,28 @@ import { StartPrompts } from '../src/prompts/StartPrompts';
 import { StoreProvider } from '../src/store/StoreProvider';
 import { SyncProvider } from '../src/sync/SyncProvider';
 import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
+import { UpdatesProvider } from '../src/updates/UpdatesProvider';
 
 /** Gesture Handler needs its root view around every screen that has gestures, such as the image zoom (ADR-011). */
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <StoreProvider>
-        <TelemetryProvider>
-          <StudyPackageProvider>
-            <LanguageProvider>
-              <AccountProvider>
-                <SyncProvider>
-                  <Navigator />
-                  <StartPrompts />
-                </SyncProvider>
-              </AccountProvider>
-            </LanguageProvider>
-          </StudyPackageProvider>
-        </TelemetryProvider>
-      </StoreProvider>
+      <UpdatesProvider>
+        <StoreProvider>
+          <TelemetryProvider>
+            <StudyPackageProvider>
+              <LanguageProvider>
+                <AccountProvider>
+                  <SyncProvider>
+                    <Navigator />
+                    <StartPrompts />
+                  </SyncProvider>
+                </AccountProvider>
+              </LanguageProvider>
+            </StudyPackageProvider>
+          </TelemetryProvider>
+        </StoreProvider>
+      </UpdatesProvider>
     </GestureHandlerRootView>
   );
 }

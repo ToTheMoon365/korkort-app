@@ -34,6 +34,17 @@
     "about": "About the app",
     "openSource": "Open-source software"
   },
+  "updates": {
+    "title": "Updates",
+    "hint": "New versions of the app fix errors and add questions. The app changes only when you have said yes.",
+    "ask": "Ask me before each update",
+    "automatic": "Update automatically",
+    "available": "A new version of the app is available.",
+    "updateNow": "Update now",
+    "later": "Not now",
+    "downloading": "Downloading the new version. The app restarts when it is ready.",
+    "failed": "The new version could not be downloaded. Check the connection and try again."
+  },
   "practice": {
     "title": "Practice",
     "choose": "Choose what you want to practise.",

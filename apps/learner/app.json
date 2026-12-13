@@ -6,8 +6,8 @@
     "scheme": "kortklar",
     "platforms": ["android", "ios"],
     "orientation": "portrait",
-    "updates": {
-      "enabled": false
+    "runtimeVersion": {
+      "policy": "fingerprint"
     },
     "plugins": [
       "expo-router",

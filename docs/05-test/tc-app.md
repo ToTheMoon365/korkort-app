@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.31
+version: 1.32
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1066,7 +1066,7 @@ status: approved
 
 ### TC-APP-084 Pilot content through app updates
 
-Publish an app update with a content release that withdraws one question and corrects another, and restart the pilot app twice. Expected: after the update is applied, the withdrawn question no longer appears and the corrected text is shown.
+Publish an app update with a content release that withdraws one question and corrects another, start the pilot app, accept the update when the app offers it, and start the app again. Expected: after the update is applied, the withdrawn question no longer appears and the corrected text is shown.
 
 ```test
 id: TC-APP-084
@@ -1302,12 +1302,12 @@ status: approved
 
 ### TC-APP-103 Pilot installation
 
-Follow the Swedish installation guide, `docs/07-pilot/installation.md`, on a clean Android 9 phone: download the APK from the web pages, install it and sign in. Then publish an update and restart the app twice. Expected: a tester can install and sign in without help, the update is applied at the next start, and the build's update address is the system's own update server.
+Follow the Swedish installation guide, `docs/07-pilot/installation.md`, on a clean Android 9 phone: download the APK from the web pages, install it and sign in. Then publish an update, start the app, accept the update when the app offers it, and start the app again. Expected: a tester can install and sign in without help, the app offers the update and runs it after the tester accepts it, and the build's update address is the system's own update server.
 
 ```test
 id: TC-APP-103
 title: Pilot installation
-verifies: SWR-APP-135, SWR-APP-136, SWR-APP-137, SYS-161, SYS-171
+verifies: SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-147, SWR-APP-148, SYS-161, SYS-171
 level: system
 status: approved
 ```
@@ -1326,7 +1326,7 @@ status: approved
 
 ### TC-APP-110 Forged update
 
-Publish an update signed with a key other than the business owner's, and restart the app twice. Expected: the app does not apply the update and keeps running the update it had.
+Publish an update signed with a key other than the business owner's, start the app, accept the update if the app offers it, and start the app again. Expected: the app does not apply the update and keeps running the update it had.
 
 ```test
 id: TC-APP-110
@@ -1334,6 +1334,42 @@ title: Forged update
 verifies: SWR-APP-143, SYS-172
 level: system
 status: approved
+```
+
+### TC-APP-112 Update choice
+
+Open the settings on a new installation, choose automatic updates, and start the app again. Expected: the settings first show asking before each update as chosen, and after the new start automatic updates stay chosen.
+
+```test
+id: TC-APP-112
+title: Update choice
+verifies: SWR-APP-146
+level: integration
+status: passed
+```
+
+### TC-APP-113 Update on acceptance
+
+With a stand-in for the update server that has a new version, start the app, choose Not now, start it again and choose Update now. Repeat with a return to the APK's own code, and with a download that fails. Expected: the start screen offers the version at each start, nothing is downloaded before Update now, and after Update now the app downloads the version and restarts. After a failed download, the app keeps its version, says that the download failed and lets the learner try again.
+
+```test
+id: TC-APP-113
+title: Update on acceptance
+verifies: SWR-APP-147, SWR-APP-148
+level: integration
+status: passed
+```
+
+### TC-APP-114 Automatic updates
+
+Choose automatic updates, and start the app with a stand-in for the update server that has a new version. Expected: the app downloads the version without offering it and does not restart.
+
+```test
+id: TC-APP-114
+title: Automatic updates
+verifies: SWR-APP-149
+level: integration
+status: passed
 ```
 
 ## 19. Security
@@ -1422,3 +1458,4 @@ status: approved
 | 1.29 | 2026-12-13 | `apps/learner/src/screens/sync.test.tsx` runs the procedures of TC-APP-041 and TC-APP-043 through the router with a fake API and a simulated clock: a report and a result made offline reach the API at the first sync after the connection returns, and a report whose response was lost goes again with the same ID. `packages/local-store/test/sync.test.ts` sends both through the sync to the API on PGlite, which stores each once, and `apps/learner/src/progress/progress.test.tsx` checks that the readiness estimate counts only the answers until the end of the test date. The system test cases stay approved until they run on emulators against the pilot's server. |
 | 1.30 | 2026-12-13 | `apps/learner/src/screens/legal.test.tsx` runs the procedure of TC-APP-064 through the router with a fake API: the app asks for no code, and the API creates no account, until the terms are accepted, and the privacy notice and the terms open from the sign-in screen and from the settings with their version and date. The system test case stays approved until it runs on emulators against the pilot's server. |
 | 1.31 | 2026-12-13 | TC-APP-103 names the installation guide that it follows, `docs/07-pilot/installation.md` (SWR-APP-137). |
+| 1.32 | 2026-12-13 | Change request for D-125: the app downloads an update only with the learner's consent, so TC-APP-084, TC-APP-103 and TC-APP-110 accept the update when the app offers it, and TC-APP-103 also verifies SWR-APP-147 and SWR-APP-148 on the APK. New TC-APP-112 to TC-APP-114 pass: `apps/learner/src/updates/updates.test.tsx` runs them through the app's layout and router, with a stand-in for expo-updates and the update server. |
