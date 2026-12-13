@@ -1,0 +1,200 @@
+// The automated accessibility checks of TC-APP-053 and TC-APP-055 over every
+// screen of the app, through its real layout, router and local store with the
+// release of the test package. Each route is checked as it first opens, and
+// the main flows are checked in each of their states. The checks are in
+// src/test/accessibility.ts. The system test cases with TalkBack and a text
+// size of 200 % run on the emulator (WP-038).
+import { afterEach, beforeEach, describe, it, jest } from '@jest/globals';
+import { parseRelease } from '@kortklar/content-schema';
+import { signPractice } from '@kortklar/core';
+import { fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
+
+import * as config from '../account/config';
+import * as releases from '../content/releases';
+import { expectAccessible } from '../test/accessibility';
+import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+
+/** The app's folder of routes. Jest runs in the app's folder. */
+const appDirectory = './app';
+
+const testPackageOnly = releases
+  .bundledReleases()
+  .map(parseRelease)
+  .filter((release) => release.package.id === 'test');
+const [testRelease] = testPackageOnly;
+if (testRelease === undefined) throw new Error('The development build has no test package.');
+
+/**
+ * The URL of each route, from its file, so that a new screen is checked too:
+ * `practice/index.tsx` is `/practice`. A route that needs parameters opens
+ * with its message for missing ones.
+ */
+const routes = getMockContext(appDirectory)
+  .keys()
+  .filter((file) => !file.includes('_layout'))
+  .map((file) => file.replace(/^\.\//, '').replace(/\.tsx$/, ''))
+  .map((file) => '/' + file.replace(/(^|\/)index$/, ''));
+
+beforeEach(() => {
+  jest.spyOn(releases, 'bundledReleases').mockReturnValue(testPackageOnly);
+  clearStoredChoices();
+  deleteStore();
+  setDeviceLanguage('sv');
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
+async function press(name: string | RegExp, role: 'button' | 'radio' | 'link' = 'button') {
+  await fireEvent.press(screen.getByRole(role, { name }));
+}
+
+/** The correct and a wrong option of the question on the screen. */
+function optionsOfShown(): { right: string; wrong: string } {
+  const card = screen.getByTestId(/^question-test-q-/);
+  const id = String(card.props.testID).replace(/^question-/, '');
+  const options = testRelease?.questions.find((question) => question.id === id)?.options ?? [];
+  const right = options.find((option) => option.correct)?.id;
+  const wrong = options.find((option) => !option.correct)?.id;
+  if (right === undefined || wrong === undefined) throw new Error(`No question ${id}.`);
+  return { right, wrong };
+}
+
+/** A fake API that answers every request with success, as the sign-in tests do. */
+function fakeApi() {
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  globalThis.fetch = jest.fn((url: string) => {
+    const body = url.endsWith('/api/auth/sign-in/email-otp') ? { token: 'token', user: {} } : {};
+    if (url.endsWith('/api/sync')) return Promise.reject(new TypeError('Network request failed'));
+    return Promise.resolve({ status: 200, json: () => Promise.resolve(body) });
+  }) as unknown as typeof fetch;
+}
+
+describe('TC-APP-053 and TC-APP-055: every screen', () => {
+  it.each(routes)('%s as it opens', async (url) => {
+    await renderRouter(appDirectory, { initialUrl: url });
+    expectAccessible();
+  });
+});
+
+describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
+  it('practice: a choice, the feedback on a wrong answer, the source and the image', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    expectAccessible();
+
+    const { wrong } = optionsOfShown();
+    await fireEvent.press(screen.getByTestId(`option-${wrong}`));
+    expectAccessible();
+    await press('Svara');
+    expectAccessible();
+
+    await press('Testförordningen (2026:1) 2 kap. 1 §', 'link');
+    expectAccessible();
+    await press('Tillbaka');
+
+    await fireEvent.press(screen.getByRole('imagebutton', { name: 'Testmärke Z1' }));
+    expectAccessible();
+    await press('Zooma in');
+    expectAccessible();
+    await press('Stäng bilden');
+
+    await press('Nästa fråga');
+    const { right } = optionsOfShown();
+    await fireEvent.press(screen.getByTestId(`option-${right}`));
+    await press('Svara');
+    expectAccessible();
+  });
+
+  it('practice: the end of the mistakes, and the progress', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().wrong}`));
+    await press('Svara');
+    await press('Avsluta');
+    expectAccessible();
+
+    await press('Mina fel, 1 fråga');
+    await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
+    await press('Svara');
+    await press('Nästa fråga');
+    expectAccessible();
+
+    await renderRouter(appDirectory, { initialUrl: '/progress' });
+    expectAccessible();
+  });
+
+  it('the exam: start, a question, the overview, the submission, the result and the review', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/exam' });
+    expectAccessible();
+    await press('Starta provet');
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
+    expectAccessible();
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    expectAccessible();
+    await press('Lämna in provet');
+    expectAccessible();
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    expectAccessible();
+
+    await press('Gå igenom provet');
+    expectAccessible();
+  });
+
+  it('road signs: the library, a choice, the feedback and the end of a round', async () => {
+    const signs = [...testRelease.roadSigns].sort((a, b) => (a.id < b.id ? -1 : 1));
+    const items = signPractice(signs, () => 0);
+    await renderRouter(appDirectory, { initialUrl: '/signs' });
+    await press('Öva: namn till märke');
+    expectAccessible();
+
+    for (const [index, item] of items.entries()) {
+      const wrong = item.choiceIds.find((id) => id !== item.signId);
+      await fireEvent.press(
+        screen.getByTestId(`choice-${String(index === 0 ? wrong : item.signId)}`),
+      );
+      if (index === 0) expectAccessible();
+      await press('Svara');
+      if (index === 0) expectAccessible();
+      await press('Nästa märke');
+    }
+    expectAccessible();
+  });
+
+  it('reports: an error in a question and the result of an official test', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await press('Rapportera fel');
+    expectAccessible();
+    await press('Rätt svar är fel', 'radio');
+    await press('Skicka');
+    expectAccessible();
+
+    await renderRouter(appDirectory, { initialUrl: '/result-report' });
+    await press('Godkänd', 'radio');
+    expectAccessible();
+  });
+
+  it('the account: sign-in with a code, and the settings while signed in', async () => {
+    fakeApi();
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
+    expectAccessible();
+    await press('Logga in');
+    expectAccessible();
+    await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
+    await press('Skicka kod');
+    expectAccessible();
+    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
+    await press('Logga in');
+    expectAccessible();
+
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
+    expectAccessible();
+  });
+});
