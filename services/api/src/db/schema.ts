@@ -107,7 +107,6 @@ export const invitations = pgTable(
   (table) => [index('invitations_by_email').on(table.email)],
 );
 
-/** Access to a package (SWR-API-013). */
 /** The sources of access (SWR-API-041). */
 export const entitlementSources = [
   'invitation',
@@ -119,6 +118,7 @@ export const entitlementSources = [
   'free-access-code',
 ] as const;
 
+/** Access to a package (SWR-API-013). */
 export const entitlements = pgTable(
   'entitlements',
   {
