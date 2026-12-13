@@ -13,6 +13,8 @@ The app signs in through Better Auth's routes under `/api/auth`:
 | `POST /api/auth/email-otp/send-verification-otp` with `{ "email", "type": "sign-in" }` | Sends a sign-in code to the address |
 | `POST /api/auth/sign-in/email-otp` with `{ "email", "otp" }` | Signs in, and returns the session token |
 | `GET /api/auth/get-session` with `Authorization: Bearer <token>` | Returns the session and the user, or `null` |
+| `POST /api/auth/email-otp/request-email-change` with `{ "newEmail" }` and the session | Sends a code to the new address (SWR-API-015) |
+| `POST /api/auth/email-otp/change-email` with `{ "newEmail", "otp" }` and the session | Changes the address with that code, and sends a notice to the old address |
 
 The rules:
 
@@ -21,6 +23,7 @@ The rules:
 - An address gets at most 5 codes an hour (SWR-API-011). The sixth request gets status 429 before Better Auth makes a new code, so the code sent last still works. A lock per address in PostgreSQL keeps requests that arrive together from passing the limit.
 - A code goes only to an address that has an account or a valid invitation. The answer is the same for every address.
 - A session ends 90 days after its last request (SWR-API-014), because every request moves its end. The API keeps no IP address or user agent of a session.
+- A change of address follows the same rules for its code, which goes only to the new address. A code to an address that another account has is never sent, and the answer is the same. The device keeps its session, now with the new address. The notice to the old address does not name the new one, and if it cannot be sent, the log says so without an address.
 
 ## Invitations and entitlements
 
@@ -38,6 +41,7 @@ The admin routes under `/api/admin` need the session of a staff account (SYS-149
 | `GET /api/admin/invitations` | Every invitation, the newest first, with its state: `sent` while it can still create an account, `used`, or `expired` 30 days after sending (SWR-ADM-008) |
 | `GET /api/admin/entitlements?email=` | The entitlements of the account with the address, and whether each holds now |
 | `POST /api/admin/entitlements/<id>/end` | Ends access that the business owner gave before its end date (SWR-ADM-026) |
+| `POST /api/admin/accounts/move` with `{ "from", "to" }` | Gives a tester's account a new address (SWR-ADM-009). The account keeps its entitlements and answers, and all its device sessions end (SWR-API-016). It answers 404 when no account has the old address, and 409 when another account has the new one. |
 
 An invitation is stored only when its email was handed to the email service, so every invitation on the list was sent. The addresses that the service refused come back with the reason, and the answer is 502 when it refused them all.
 

@@ -4,17 +4,13 @@ import { ScrollView, StyleSheet, TextInput } from 'react-native';
 
 import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
+import { isEmail } from '../account/email';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
-
-/** An address with one @, text on both sides and a dot after it. */
-function isEmail(text: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
-}
 
 type Problem = 'invalidEmail' | 'wrongCode' | 'tooManyAttempts' | 'tooManyCodes' | 'offline';
 

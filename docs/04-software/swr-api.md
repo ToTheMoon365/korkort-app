@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.8
-date: 2026-12-12
+version: 1.9
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -264,7 +264,7 @@ The API shall replace an account's email address only after the code sent to the
 id: SWR-API-015
 title: Verified email change
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-078
@@ -280,7 +280,7 @@ When the business owner moves a tester's account to a new email address, the API
 id: SWR-API-016
 title: Pilot account move
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-158
@@ -1770,3 +1770,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.6 | 2026-12-12 | WP-025 adds the sync. SWR-API-064, SWR-API-068 and SWR-API-007 are verified, because TC-API-035, TC-API-037, TC-API-006 and TC-API-058 pass. SWR-API-006, SWR-API-065, SWR-API-066 and SWR-API-067 are implemented until the app's sync (TC-APP-060, TC-APP-066, TC-APP-067) and the deployed API (TC-API-036) test them |
 | 1.7 | 2026-12-13 | WP-020 adds the coach route and the API's log, which holds counts, costs and error codes as JSON lines. SWR-API-091 is implemented: `services/api/test/logs.test.ts` finds no sign-in code, session token or coach text in the log. TC-API-048 passes when the test also covers identity numbers (EP-015) and payment data (WP-028). |
 | 1.8 | 2026-12-13 | SWR-API-006 is verified, because TC-APP-060 passes with the app's sync (WP-026). |
+| 1.9 | 2026-12-13 | WP-027 adds the change of email address and the move of an account. SWR-API-016 is verified, because TC-API-011 passes. SWR-API-015 is implemented until its system test case TC-APP-068 runs against the pilot's server with real email (WP-038, D-116). |

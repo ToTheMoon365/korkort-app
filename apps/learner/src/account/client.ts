@@ -65,6 +65,54 @@ export async function signInWithCode(
   }
 }
 
+/** Asks the API to send a code to the new address of the signed-in account (SWR-APP-088). */
+export async function requestEmailChange(
+  fetch: Fetch,
+  apiUrl: string,
+  token: string,
+  newEmail: string,
+): Promise<CodeRequest> {
+  try {
+    const response = await post(
+      fetch,
+      apiUrl,
+      '/api/auth/email-otp/request-email-change',
+      { newEmail },
+      token,
+    );
+    if (response.status === 200) return 'sent';
+    return response.status === 429 ? 'too many' : 'offline';
+  } catch {
+    return 'offline';
+  }
+}
+
+export type EmailChange = 'changed' | 'wrong code' | 'too many attempts' | 'offline';
+
+/** Changes the address of the signed-in account with the code from the email to the new address. */
+export async function changeEmail(
+  fetch: Fetch,
+  apiUrl: string,
+  token: string,
+  newEmail: string,
+  code: string,
+): Promise<EmailChange> {
+  try {
+    const response = await post(
+      fetch,
+      apiUrl,
+      '/api/auth/email-otp/change-email',
+      { newEmail, otp: code },
+      token,
+    );
+    if (response.status === 200) return 'changed';
+    if (response.status === 403) return 'too many attempts';
+    return response.status === 400 ? 'wrong code' : 'offline';
+  } catch {
+    return 'offline';
+  }
+}
+
 /** Ends the session at the API too, as far as the API can be reached. */
 export async function signOutAtApi(fetch: Fetch, apiUrl: string, token: string): Promise<void> {
   try {

@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.24
+version: 1.25
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1414,4 +1414,5 @@ status: approved
 | 1.21 | 2026-12-12 | `apps/learner/src/screens/signIn.test.tsx` runs the procedure of TC-APP-063 through the router with a fake API, and shows that the session goes only to secure storage (TC-APP-065). The system test against the pilot's server follows (WP-038, D-116) |
 | 1.22 | 2026-12-13 | TC-APP-060 passed: `apps/learner/src/screens/sync.test.tsx` answers 50 questions offline, loses the confirmation of the first upload and checks that every answer is confirmed once, and `packages/local-store/test/sync.test.ts` runs the same against the API on PGlite. TC-APP-085 passed in `apps/learner/src/progress/withdrawn.test.ts` (WP-026). The same file in `screens` runs the procedures of TC-APP-066, TC-APP-067 and TC-ADM-007 with a fake API, whose system tests follow. |
 | 1.23 | 2026-12-13 | `apps/learner/src/screens/coach.test.tsx` runs the procedures of TC-APP-028 to TC-APP-033 through the router, with a stand-in for the coach route that streams the gateway's events. TC-APP-029 passes. TC-APP-028 and TC-APP-030 to TC-APP-033 stay approved until they run against the gateway with recorded model responses (WP-038). |
-| 1.24 | 2026-12-13 | TC-APP-053 passed: `apps/learner/src/screens/accessibility.test.tsx` runs the checks of `apps/learner/src/test/accessibility.ts` over every route of the app as it opens, and over the states of the practice, exam, road sign, report, sign-in and coach flows (WP-033). The same checks run the part of TC-APP-055 that needs no layout: every text follows the system text size up to 200 %, and lies in a scroll view or a short fixed bar. TC-APP-055 measures the real layout on the emulator (WP-038), and TC-APP-052 and TC-APP-054 need TalkBack. |
+| 1.24 | 2026-12-13 | `apps/learner/src/screens/changeEmail.test.tsx` runs the procedure of TC-APP-068 through the router with a fake API, and `services/api/test/accounts.test.ts` runs it against the API on PGlite (WP-027). The system test, in which the old address receives the notice by real email, follows (WP-038, D-116). |
+| 1.25 | 2026-12-13 | TC-APP-053 passed: `apps/learner/src/screens/accessibility.test.tsx` runs the checks of `apps/learner/src/test/accessibility.ts` over every route of the app as it opens, and over the states of the practice, exam, road sign, report, sign-in, change of address and coach flows (WP-033). The same checks run the part of TC-APP-055 that needs no layout: every text follows the system text size up to 200 %, and lies in a scroll view or a short fixed bar. TC-APP-055 measures the real layout on the emulator (WP-038), and TC-APP-052 and TC-APP-054 need TalkBack. |

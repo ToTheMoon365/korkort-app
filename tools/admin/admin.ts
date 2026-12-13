@@ -1,6 +1,7 @@
 // The commands of the business owner's admin scripts in the pilot (ADR-001):
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
-// (SWR-ADM-026), the handling of error reports (SWR-ADM-004 to SWR-ADM-006),
+// (SWR-ADM-026), the move of an account to a new address (SWR-ADM-009), the
+// handling of error reports (SWR-ADM-004 to SWR-ADM-006),
 // and the coach's limits and costs (SWR-ADM-001 to SWR-ADM-003). `cli.ts`
 // runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -35,6 +36,8 @@ export const usage = `Usage: pnpm admin <command>
                                   Invite testers until the date, such as 2027-03-31
   invitations                     List the invitations: sent, used or expired
   end-access <email>              End the access that the tester was given
+  move-account <email> <new email>
+                                  Move a tester's account to a new address
   reports                         List the error reports, the newest first
   report <id> <state>             Set an error report to accepted, rejected or fixed
   coach                           Show the AI cost of the month, the cap and the daily limit
@@ -59,6 +62,8 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await listInvitations(io);
       case 'end-access':
         return await endAccess(rest, io);
+      case 'move-account':
+        return await moveAccount(rest, io);
       case 'reports':
         return await listReports(io);
       case 'report':
@@ -299,6 +304,22 @@ async function endAccess(args: readonly string[], io: AdminIo): Promise<number> 
 }
 
 /** A sum in US dollars, such as $28.80. */
+async function moveAccount(args: readonly string[], io: AdminIo): Promise<number> {
+  const [from, to, ...rest] = args;
+  if (from === undefined || to === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin move-account <email> <new email>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const moved = await client.moveAccount(from, to);
+  io.print(`Moved the account of ${from} to ${moved.email}. Its access and answers stay with it.`);
+  io.print(
+    `${String(moved.endedSessions)} device sessions ended, so the tester signs in again with ${moved.email}.`,
+  );
+  return 0;
+}
+
 function dollars(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }

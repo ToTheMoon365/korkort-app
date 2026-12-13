@@ -36,6 +36,47 @@ export function signInCodeEmail(to: string, code: string, validMinutes: number):
   };
 }
 
+/**
+ * The email with the code that confirms a new address (SWR-API-015), in
+ * Swedish and then in English. It goes to the new address, and the code is
+ * only in the text, as in the email with a sign-in code.
+ */
+export function emailChangeCodeEmail(to: string, code: string, validMinutes: number): Email {
+  return {
+    to,
+    subject: 'Bekräfta din nya e-postadress i Kortklar',
+    text: [
+      `Din kod för att byta till den här e-postadressen i Kortklar är ${code}.`,
+      `Den gäller i ${String(validMinutes)} minuter och kan användas en gång.`,
+      '',
+      `Your code to change to this email address in Kortklar is ${code}.`,
+      `It is valid for ${String(validMinutes)} minutes and can be used once.`,
+      '',
+      'Om du inte bad om koden kan du bortse från mejlet.',
+      'If you did not ask for the code, you can ignore this email.',
+    ].join('\n'),
+  };
+}
+
+/**
+ * The notice to the old address once the learner has changed it
+ * (SWR-API-015), in Swedish and then in English. It does not name the new
+ * address, so that the old mailbox does not learn where the account went.
+ */
+export function emailChangedNotice(to: string): Email {
+  return {
+    to,
+    subject: 'Din e-postadress i Kortklar är ändrad',
+    text: [
+      'E-postadressen för ditt konto i Kortklar är ändrad. Du loggar nu in med den nya adressen.',
+      'Om det inte var du som ändrade den, kontakta den som bjöd in dig till piloten.',
+      '',
+      'The email address of your Kortklar account has been changed. You now sign in with the new address.',
+      'If you did not change it, contact the person who invited you to the pilot.',
+    ].join('\n'),
+  };
+}
+
 /** A date such as 2027-03-31 as Swedish and English readers write it: "31 mars 2027" and "31 March 2027". */
 function writtenDate(isoDate: string, locale: 'sv-SE' | 'en-GB'): string {
   return new Intl.DateTimeFormat(locale, {
