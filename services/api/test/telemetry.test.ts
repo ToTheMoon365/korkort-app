@@ -4,7 +4,13 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { crashFreeWeek, deleteOldCrashReports, mondayOf, schema } from '../src/index.ts';
+import {
+  crashFreeWeek,
+  deleteOldCrashReports,
+  mondayOf,
+  schema,
+  startOfSwedishDay,
+} from '../src/index.ts';
 
 import { adminRequest, invite, signedIn, staffSignedIn, testApi, type TestApi } from './harness.ts';
 
@@ -128,9 +134,13 @@ describe('app sessions and crash reports', () => {
     expect(await api.db.select().from(schema.crashReports)).toEqual([]);
   });
 
-  it('counts the share of the sessions of a week without a crash (SWR-API-075)', async () => {
-    const monday = mondayOf(now).getTime();
-    expect(new Date(monday).toISOString()).toBe('2026-12-07T00:00:00.000Z');
+  it('counts the share of the sessions of a week in Sweden without a crash (SWR-API-075)', async () => {
+    expect(mondayOf('2026-12-10')).toBe('2026-12-07');
+    expect(mondayOf('2026-12-13')).toBe('2026-12-07');
+    expect(mondayOf('2026-12-07')).toBe('2026-12-07');
+    // The week starts at midnight in Sweden, which is still Sunday in UTC.
+    const monday = startOfSwedishDay('2026-12-07').getTime();
+    expect(new Date(monday).toISOString()).toBe('2026-12-06T23:00:00.000Z');
     const sessions = Array.from({ length: 10 }, (_, index) => session(monday + index * 3_600_000));
     for (const started of sessions) await send('/app-sessions', started);
     // Two sessions crash, one of them twice, and one has an error that did not end the app.
@@ -141,10 +151,10 @@ describe('app sessions and crash reports', () => {
     await send('/crash-reports', crash(first.id, first.startedAt + 2_000, true));
     await send('/crash-reports', crash(second.id, second.startedAt + 1_000, true));
     await send('/crash-reports', crash(third.id, third.startedAt + 1_000, false));
-    // A session of the week before does not count.
-    await send('/app-sessions', session(monday - 3_600_000));
+    // A session that starts a minute before midnight on Sunday in Sweden belongs to the week before.
+    await send('/app-sessions', session(monday - 60_000));
 
-    expect(await crashFreeWeek(api.db, now)).toEqual({
+    expect(await crashFreeWeek(api.db, '2026-12-10')).toEqual({
       week: '2026-12-07',
       sessions: 10,
       crashed: 2,
@@ -158,7 +168,13 @@ describe('app sessions and crash reports', () => {
       crashed: 2,
       crashFree: 80,
     });
-    expect(await crashFreeWeek(api.db, new Date(monday - 14 * day))).toEqual({
+    expect(await crashFreeWeek(api.db, '2026-12-06')).toEqual({
+      week: '2026-11-30',
+      sessions: 1,
+      crashed: 0,
+      crashFree: 100,
+    });
+    expect(await crashFreeWeek(api.db, '2026-11-29')).toEqual({
       week: '2026-11-23',
       sessions: 0,
       crashed: 0,

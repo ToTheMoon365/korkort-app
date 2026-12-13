@@ -6,7 +6,12 @@ import type {
   EntitlementView,
   ErrorReportView,
   InvitationView,
+  MetricsPeriod,
   PriceView,
+  StopReasonSummary,
+  SurveyResults,
+  SurveySummary,
+  UpdateSummary,
 } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
@@ -122,6 +127,48 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
       const route = `/api/admin/error-reports/${encodeURIComponent(id)}/state`;
       return (await call<{ report: ErrorReportView }>('POST', route, { state })).report;
     },
+    /** Creates a survey from its name, questions, last day and group (SWR-ADM-013). */
+    async createSurvey(survey: object): Promise<SurveySummary> {
+      const route = '/api/admin/surveys';
+      return (await call<{ survey: SurveySummary }>('POST', route, survey, [201])).survey;
+    },
+    /** The surveys, the newest first, with their replies. */
+    async surveys(): Promise<SurveySummary[]> {
+      return (await call<{ surveys: SurveySummary[] }>('GET', '/api/admin/surveys')).surveys;
+    },
+    /** The answers to each question of a survey (SWR-ADM-014). */
+    async surveyResults(id: string): Promise<SurveyResults> {
+      return call<SurveyResults>('GET', `/api/admin/surveys/${encodeURIComponent(id)}`);
+    },
+    /** Closes a survey, so that the app no longer shows it. */
+    async closeSurvey(id: string): Promise<SurveySummary> {
+      const route = `/api/admin/surveys/${encodeURIComponent(id)}/close`;
+      return (await call<{ survey: SurveySummary }>('POST', route)).survey;
+    },
+    /** The reasons for stopping with the count of each and the free texts (SWR-ADM-015). */
+    async stopReasons(): Promise<StopReasonSummary> {
+      return call<StopReasonSummary>('GET', '/api/admin/stop-reasons');
+    },
+    /** Publishes a signed update of the app with its new files (SWR-API-100, SWR-API-101). */
+    async publishUpdate(update: {
+      platform: string;
+      storeSchema: number;
+      manifest: string;
+      signature: string;
+      rollbackOf?: string;
+      files: { key: string; content: string }[];
+    }): Promise<UpdateSummary> {
+      return (await call<{ update: UpdateSummary }>('POST', '/api/admin/updates', update, [201]))
+        .update;
+    },
+    /** The app's updates, the newest first. */
+    async updates(): Promise<UpdateSummary[]> {
+      return (await call<{ updates: UpdateSummary[] }>('GET', '/api/admin/updates')).updates;
+    },
+    /** An update with the text of its manifest. */
+    async updateWithManifest(id: string): Promise<{ update: UpdateSummary; manifest: string }> {
+      return call('GET', `/api/admin/updates/${encodeURIComponent(id)}`);
+    },
     /** The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003). */
     async coachCosts(): Promise<CoachCostView> {
       return call<CoachCostView>('GET', '/api/admin/coach');
@@ -145,6 +192,17 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     async crashFree(date?: string): Promise<CrashFreeWeek> {
       const query = date === undefined ? '' : `?week=${encodeURIComponent(date)}`;
       return call<CrashFreeWeek>('GET', `/api/admin/crash-free${query}`);
+    },
+    /**
+     * The daily product metrics from one day to another, by default the 30
+     * days up to yesterday in Sweden (SWR-ADM-010).
+     */
+    async metrics(from?: string, to?: string): Promise<MetricsPeriod> {
+      const query = new URLSearchParams();
+      if (from !== undefined) query.set('from', from);
+      if (to !== undefined) query.set('to', to);
+      const search = query.size === 0 ? '' : `?${query.toString()}`;
+      return call<MetricsPeriod>('GET', `/api/admin/metrics${search}`);
     },
   };
 }

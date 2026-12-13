@@ -5,14 +5,25 @@ import { moveAccount } from './accounts.ts';
 import type { Auth } from './auth.ts';
 import { pilotCatalogue, type Catalogue } from './catalogue.ts';
 import { changeCoachLimits, coachCostView, coachLimitChanges } from './coach.ts';
+import { addDays } from './days.ts';
 import type { Database } from './db/database.ts';
 import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
+import { dailyMetricsBetween, previousSwedishDay, type MetricsPeriod } from './metrics.ts';
 import { priceList, priceRequest, setPrice } from './prices.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
+import {
+  closeSurvey,
+  createSurvey,
+  stopReasonSummary,
+  surveyList,
+  surveyRequest,
+  surveyResults,
+} from './surveys.ts';
 import { crashFreeWeek } from './telemetry.ts';
+import { storeUpdate, updateList, updateRequest, updateWithManifest } from './updates.ts';
 
 export interface AdminOptions {
   db: Database;
@@ -54,6 +65,15 @@ const weekQuery = z.object({
   week: z.iso.date({ error: 'must be a date such as 2026-12-07' }).optional(),
 });
 
+/** A period of days, the 30 days up to yesterday in Sweden by default. */
+const periodQuery = z.object({
+  from: z.iso.date({ error: 'must be a date such as 2027-02-01' }).optional(),
+  to: z.iso.date({ error: 'must be a date such as 2027-02-28' }).optional(),
+});
+
+/** The most days of metrics in one request: a year with a leap day. */
+const maxMetricDays = 366;
+
 const refusals = {
   'not found': { status: 404, error: 'There is no such entitlement.' },
   'not given': {
@@ -66,10 +86,11 @@ const refusals = {
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
- * error reports, the share of app sessions without a crash, the coach's
- * limits and costs, and the prices. Every route needs the session of a
- * staff account (SYS-149), which the admin scripts in `tools/admin` send as
- * a bearer token.
+ * error reports, the share of app sessions without a crash, the daily
+ * product metrics, the surveys and the reasons for stopping, the coach's
+ * limits and costs, the prices, and the publishing of the app's updates.
+ * Every route needs the session of a staff account (SYS-149), which the
+ * admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({
   db,
@@ -178,15 +199,98 @@ export function adminRoutes({
     return c.json({ report: result.changed });
   });
 
+  // Creates a survey for a group of accounts (SWR-ADM-013).
+  admin.post('/surveys', async (c) => {
+    const request = surveyRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      const problems = z.prettifyError(request.error);
+      return c.json(
+        { error: `Invalid survey.\n${problems}`, issues: z.flattenError(request.error) },
+        400,
+      );
+    }
+    const survey = await createSurvey(db, request.data, new Date());
+    if (survey === 'ended') return c.json({ error: 'The last day of the survey has passed.' }, 400);
+    return c.json({ survey }, 201);
+  });
+
+  // The surveys, the newest first, with their replies.
+  admin.get('/surveys', async (c) => {
+    return c.json({ surveys: await surveyList(db, new Date()) });
+  });
+
+  // The answers to each question of a survey (SWR-ADM-014).
+  admin.get('/surveys/:id', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const results = id.success ? await surveyResults(db, id.data, new Date()) : undefined;
+    if (results === undefined) return c.json({ error: 'There is no such survey.' }, 404);
+    return c.json(results);
+  });
+
+  // Closes a survey before its last day, so that the app no longer shows it.
+  admin.post('/surveys/:id/close', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const closed = id.success ? await closeSurvey(db, id.data, new Date()) : 'not found';
+    if (closed === 'not found') return c.json({ error: 'There is no such survey.' }, 404);
+    if (closed === 'closed') return c.json({ error: 'The survey is already closed.' }, 409);
+    return c.json({ survey: closed });
+  });
+
+  // The reasons for stopping with the count of each and the free texts (SWR-ADM-015).
+  admin.get('/stop-reasons', async (c) => {
+    return c.json(await stopReasonSummary(db));
+  });
+
   // The share of the app sessions of a week that ended without a crash (SWR-API-075).
   admin.get('/crash-free', async (c) => {
     const query = weekQuery.safeParse(c.req.query());
     if (!query.success) {
       return c.json({ error: 'Invalid week.', issues: z.flattenError(query.error) }, 400);
     }
-    const day =
-      query.data.week === undefined ? new Date() : new Date(`${query.data.week}T00:00:00Z`);
-    return c.json(await crashFreeWeek(db, day));
+    return c.json(await crashFreeWeek(db, query.data.week ?? swedishDate(new Date())));
+  });
+
+  // The daily product metrics of a period (SWR-API-069, SWR-ADM-010).
+  admin.get('/metrics', async (c) => {
+    const query = periodQuery.safeParse(c.req.query());
+    if (!query.success) {
+      return c.json({ error: 'Invalid period.', issues: z.flattenError(query.error) }, 400);
+    }
+    const to = query.data.to ?? previousSwedishDay(new Date());
+    const from = query.data.from ?? addDays(to, -29);
+    if (from > to) return c.json({ error: 'The period ends before it starts.' }, 400);
+    if (addDays(from, maxMetricDays) <= to) {
+      return c.json({ error: `A period has at most ${String(maxMetricDays)} days.` }, 400);
+    }
+    const period: MetricsPeriod = { from, to, days: await dailyMetricsBetween(db, from, to) };
+    return c.json(period);
+  });
+
+  // Publishes an update of the app that the publish command signed (SWR-API-100, SWR-API-101).
+  admin.post('/updates', async (c) => {
+    const request = updateRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      return c.json({ error: 'Invalid update.', issues: z.flattenError(request.error) }, 400);
+    }
+    const result = await storeUpdate(db, request.data);
+    if ('refused' in result) {
+      const malformed = result.refused === 'invalid manifest' || result.refused === 'wrong file';
+      return c.json({ error: result.reason, refused: result.refused }, malformed ? 400 : 409);
+    }
+    return c.json({ update: result.stored }, 201);
+  });
+
+  // The app's updates, the newest first, with the requests that got each (PD-023).
+  admin.get('/updates', async (c) => {
+    return c.json({ updates: await updateList(db) });
+  });
+
+  // An update with its manifest, which a rollback serves again.
+  admin.get('/updates/:id', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const found = id.success ? await updateWithManifest(db, id.data) : undefined;
+    if (found === undefined) return c.json({ error: 'There is no such update.' }, 404);
+    return c.json(found);
   });
 
   // The price of every package and country bundle for each access period (SWR-ADM-016).

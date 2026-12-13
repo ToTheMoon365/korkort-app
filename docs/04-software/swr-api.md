@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.11
+version: 1.14
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1144,7 +1144,7 @@ The API shall serve the app's updates with version 1 of the Expo Updates protoco
 id: SWR-API-099
 title: Update server
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-171
@@ -1161,7 +1161,7 @@ The publish command shall sign each update of the app with the business owner's 
 id: SWR-API-100
 title: Signed updates
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-172
@@ -1178,7 +1178,7 @@ The publish command shall refuse an update or a rollback that would lower the sc
 id: SWR-API-101
 title: No lower store schema
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-171
@@ -1264,7 +1264,7 @@ Every day, the API shall compute for the previous day the new accounts, the dail
 id: SWR-API-069
 title: Product metrics
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-118
@@ -1281,7 +1281,7 @@ The API shall store analytics events with a pseudonymous ID that differs from th
 id: SWR-API-070
 title: Pseudonymous analytics
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-122
@@ -1314,7 +1314,7 @@ The API shall include an active survey in the sync response of each account in t
 id: SWR-API-072
 title: Survey delivery
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
@@ -1330,7 +1330,7 @@ The API shall store survey answers with the pseudonymous analytics ID, separate 
 id: SWR-API-073
 title: Survey answers
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-120, SYS-122
@@ -1346,7 +1346,7 @@ The API shall store each reason for stopping with the chosen options, the free t
 id: SWR-API-074
 title: Reasons for stopping
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-121
@@ -1772,4 +1772,7 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.8 | 2026-12-13 | SWR-API-006 is verified, because TC-APP-060 passes with the app's sync (WP-026). |
 | 1.9 | 2026-12-13 | WP-027 adds the change of email address and the move of an account. SWR-API-016 is verified, because TC-API-011 passes. SWR-API-015 is implemented until its system test case TC-APP-068 runs against the pilot's server with real email (WP-038, D-116). |
 | 1.10 | 2026-12-13 | WP-034 adds the routes of the app sessions and the crash reports, the weekly crash-free share for the admin and the job that deletes crash reports after 90 days. SWR-API-075 is verified, because TC-APP-100 passes. |
-| 1.11 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |
+| 1.11 | 2026-12-13 | WP-034 adds the daily job of the product metrics, which counts each day in Swedish time and stores only the counts, and the admin route that reads them. The share of app sessions without a crash now counts weeks in Swedish time. SWR-API-069 is verified, because TC-API-038 passes. SWR-API-070 is implemented: `services/api/test/metrics.test.ts` finds no account ID, name or email address in the analytics tables, and TC-API-039 passes when the survey tables of WP-035 join it. |
+| 1.12 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |
+| 1.13 | 2026-12-13 | WP-012 adds the update server and the publish command. SWR-API-099, SWR-API-100 and SWR-API-101 are verified, because TC-API-055 and TC-API-056 pass. |
+| 1.14 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |

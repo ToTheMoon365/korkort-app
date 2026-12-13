@@ -173,3 +173,22 @@ export function adminRequest(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 }
+
+/**
+ * The manifest part of an answer of the update server (SWR-API-099): its
+ * text and its expo-signature header, or null for an answer without one.
+ */
+export async function manifestIn(
+  response: Response,
+): Promise<{ manifest: string; signature: string } | null> {
+  const boundary = /boundary=([^;]+)/.exec(response.headers.get('content-type') ?? '')?.[1];
+  if (boundary === undefined) return null;
+  const body = await response.text();
+  for (const part of body.split(`--${boundary}`)) {
+    const [head, ...rest] = part.replace(/^\r\n/, '').split('\r\n\r\n');
+    if (head?.includes('name="manifest"') !== true) continue;
+    const signature = /^expo-signature: (.*)$/m.exec(head)?.[1]?.trim() ?? '';
+    return { manifest: rest.join('\r\n\r\n').replace(/\r\n$/, ''), signature };
+  }
+  return null;
+}

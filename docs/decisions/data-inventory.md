@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.14
+version: 0.16
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -105,7 +105,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-013 | Analytics events: the start of each app session (table `app_sessions`) with the analytics ID, the app version, the platform, the operating system version and the time. A session starts when the app starts and when it comes back to the foreground after 30 minutes or more in the background. They also include other product events under the analytics ID. They contain no name, identity number, email address or text that the learner wrote. | The pilot exit measures (D-040) and the product metrics. | Legitimate interest | Device until sent, then the API database | Anonymous once the analytics ID is deleted with the account. | SWR-API-069, SWR-API-070, SWR-API-071, SWR-APP-131 |
 | PD-014 | A crash report (table `crash_reports`): the app version, the platform, the operating system version, the error's name, message and stack trace, whether it ended the app, the time and the app session. It contains no email address, sign-in code, session token, coach text or free text (SWR-APP-133): the app replaces addresses, codes, tokens and quoted text before it stores the report. | Find and fix crashes, and measure the share of sessions without a crash (SYS-132). | Legitimate interest | Device until sent, then the API database | 90 days: a daily job, `crash:retention`, deletes older reports. | SWR-APP-132, SWR-APP-133, SWR-API-075 |
 | PD-015 | An error report (tables `error_reports` and `error_report_changes`): the question ID, the content version, the content language, the category, the comment, the analytics ID and the time. It also holds each change of state with its time. | Correct content errors within 7 days (D-040), and measure how long it takes. | Legitimate interest. Reporting is voluntary. | Device (table `outbox`) until sent, then the API database | The comment and the analytics ID are deleted with the account: the database sets the analytics ID to null and a trigger empties the comment. The rest stays as part of the content's history. | SWR-APP-054, SWR-API-001, SWR-API-002 |
-| PD-016 | Survey answers and reasons for stopping: the chosen options, the ratings and the free texts, stored with the analytics ID and apart from the account data. For each account, the API also records whether it answered or dismissed a survey. | The pilot exit measures on willingness to pay and rating (D-040), and the reasons why testers stop. | Legitimate interest. Answering is voluntary. | API database | The free texts and the analytics ID are deleted with the account. The rest is then anonymous. | SWR-ADM-013, SWR-ADM-014, SWR-API-072, SWR-API-073, SWR-API-074, SWR-APP-120 |
+| PD-016 | Survey answers and reasons for stopping: the chosen options, the ratings and the free texts, stored with the analytics ID and apart from the account data (tables `survey_replies` and `stop_reasons`). A dismissed survey is a reply without answers, so the API knows for each account whether it answered or dismissed a survey. The API removes email addresses, phone numbers and identity numbers from the free texts before it stores them. | The pilot exit measures on willingness to pay and rating (D-040), and the reasons why testers stop. | Legitimate interest. Answering is voluntary. | API database | The free texts and the analytics ID are deleted with the account: the foreign keys clear the analytics ID and triggers empty the free texts. The rest is then anonymous. | SWR-ADM-013, SWR-ADM-014, SWR-API-072, SWR-API-073, SWR-API-074, SWR-APP-120 |
 
 ### 4.5 Staff and operations
 
@@ -122,11 +122,12 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 
 | ID | Data | Purpose | Legal basis | Where | Retention | Requirements |
 |---|---|---|---|---|---|---|
-| PD-023 | Requests for an update or for the APK. Each reveals the IP address. With expo-updates, each update request also sends a random installation ID, the platform, the runtime and update versions, the channel and the text of the last launch error. | Deliver new versions of the pilot app. | Contract | Not used yet, because updates are off in the app. With EAS Update, the data would go to Expo in the United States (SVC-003, G-1). | Depends on the server that G-1 chooses. | SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-138 |
+| PD-023 | Requests for an update or for the APK. Each reveals the IP address. With expo-updates, each update request also sends a random installation ID, the platform, the runtime and update versions, the channel and the text of the last launch error. The API's update server reads only the protocol version, the platform and the runtime version, and counts the requests that got each update in the table `app_updates`, without any ID of the device. | Deliver new versions of the pilot app. | Contract | Scaleway's network (SVC-001) and the API's update server (ADR-010). The app asks for updates once part 2 of WP-012 turns them on. | Not stored by the system. The API neither logs nor stores the IP address, the installation ID or the launch error (G-4). | SWR-APP-135, SWR-APP-136, SWR-APP-137, SWR-APP-138, SWR-API-099 |
 
 ### 4.7 Data that is not personal
 
 - Content releases, provisions and the Somali audio files.
+- The app's updates: their manifests, signatures and files (tables `app_updates` and `app_update_assets`).
 - The month's AI cost total, the daily product metrics and other totals over many learners.
 - Container images.
 
@@ -208,4 +209,6 @@ None yet.
 | 0.11 | 2026-12-13 | WP-026: the device keeps the address of the account whose answers its store holds in secure storage (PD-001). Settings (PD-008) carry the time of their last change to the API. |
 | 0.12 | 2026-12-13 | WP-027: the code that confirms a new address is kept like a sign-in code (PD-003), and its requests count towards the same limit (PD-004, PD-021). When the address changes, the device's secure storage follows the new address (PD-001). |
 | 0.13 | 2026-12-13 | WP-034: PD-013 names the table `app_sessions` and when a session starts, and PD-014 names the table `crash_reports`, what a report holds and the daily job that deletes reports after 90 days. |
-| 0.14 | 2026-12-13 | WP-028: PD-025 names the orders and the checkout tokens, and what Mollie receives with a payment. PD-006 names the start of an entitlement and the order that gave it. The planned purchase records of the launch keep the consent, the guarantee conditions, the receipt and the store purchase IDs. |
+| 0.14 | 2026-12-13 | WP-035: PD-016 names the tables `survey_replies` and `stop_reasons`, the removal of contact details from the free texts and the triggers that empty the free texts when the account is deleted. |
+| 0.15 | 2026-12-13 | WP-012: PD-023 names the API's update server, what it reads from a request and the count of requests per update. The updates themselves are not personal data (section 4.7). |
+| 0.16 | 2026-12-13 | WP-028: PD-025 names the orders and the checkout tokens, and what Mollie receives with a payment. PD-006 names the start of an entitlement and the order that gave it. The planned purchase records of the launch keep the consent, the guarantee conditions, the receipt and the store purchase IDs. |

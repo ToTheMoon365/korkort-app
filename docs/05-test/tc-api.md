@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.7
+version: 1.10
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -483,7 +483,7 @@ id: TC-API-055
 title: Update server
 verifies: SWR-API-099
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-056 Publishing an update
@@ -495,7 +495,7 @@ id: TC-API-056
 title: Publishing an update
 verifies: SWR-API-100, SWR-API-101
 level: integration
-status: approved
+status: passed
 ```
 
 ## 8. Sync between devices
@@ -535,7 +535,7 @@ id: TC-API-038
 title: Product metrics
 verifies: SWR-API-069, SYS-118, SWR-ADM-010
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-039 Pseudonymous analytics
@@ -547,7 +547,7 @@ id: TC-API-039
 title: Pseudonymous analytics
 verifies: SWR-API-070, SYS-122, SWR-API-073, SYS-120
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-040 Pilot exit measures
@@ -747,4 +747,7 @@ status: approved
 | 1.4 | 2026-12-12 | TC-API-005, TC-API-035, TC-API-037, TC-API-006 and TC-API-058 passed: `services/api/test/sync.test.ts` syncs two devices of one learner with the API on PGlite (WP-025) |
 | 1.5 | 2026-12-13 | `services/api/test/logs.test.ts` runs TC-API-048 for sign-in codes, session tokens and coach texts (WP-020). The test case stays approved until identity numbers (EP-015) and payment data (WP-028) join it. |
 | 1.6 | 2026-12-13 | TC-API-011 passed: `services/api/test/accounts.test.ts` moves an account with 3 device sessions and 500 answers on the API on PGlite (WP-027). The same file runs the API's part of TC-APP-068: the code to the new address, a wrong code, the right code and the notice to the old address. |
-| 1.7 | 2026-12-13 | WP-028: TC-API-021 to TC-API-025 passed with a stand-in for Mollie's API that answers with the shapes of Mollie's API reference (ADR-007, section 4). `tools/admin/prices.test.ts` runs TC-API-021, and `services/api/test/payments.test.ts` runs TC-API-022 to TC-API-024. TC-API-025 passed by review: no route has a field for card details, and an order route drops every field that it does not name; the tables `prices`, `orders`, `checkout_tokens` and `entitlements` hold no card data; the Mollie adapter reads only the status, the amount, the metadata, the mode, the time of payment and the checkout link of a payment, and drops the rest, such as a card's last four digits; and the log entries of the purchase hold the order ID, the payment ID and the outcome. The automated part of TC-API-025 sends an order with a card number and finds it in no table, log entry or request to Mollie. TC-API-026 stays approved until its text names the seven sources of SWR-API-041. |
+| 1.7 | 2026-12-13 | TC-API-038 passed: `services/api/test/metrics.test.ts` runs the daily job over 30 days of events for 50 learners on PGlite and compares each count with a plain count of the fixture and with days counted by hand, and `tools/admin/admin.test.ts` shows the metrics and exports them as CSV (WP-034). The same API test runs the analytics part of TC-API-039, which stays approved until the survey tables of WP-035 join it. |
+| 1.8 | 2026-12-13 | TC-API-039 passed: `services/api/test/surveys.test.ts` stores survey answers, reasons for stopping, app sessions, crash reports and error reports of three learners on PGlite, and finds no account ID, name, email address or comment of theirs in the analytics and survey tables, which name them only by the analytics ID (WP-035). |
+| 1.9 | 2026-12-13 | TC-API-055 and TC-API-056 passed: `services/api/test/updates.test.ts` serves the updates of two runtime versions from the API on PGlite, and `tools/admin/updates.test.ts` publishes an update with the publish command, checks its signature and has a lower store schema refused (WP-012). |
+| 1.10 | 2026-12-13 | WP-028: TC-API-021 to TC-API-025 passed with a stand-in for Mollie's API that answers with the shapes of Mollie's API reference (ADR-007, section 4). `tools/admin/prices.test.ts` runs TC-API-021, and `services/api/test/payments.test.ts` runs TC-API-022 to TC-API-024. TC-API-025 passed by review: no route has a field for card details, and an order route drops every field that it does not name; the tables `prices`, `orders`, `checkout_tokens` and `entitlements` hold no card data; the Mollie adapter reads only the status, the amount, the metadata, the mode, the time of payment and the checkout link of a payment, and drops the rest, such as a card's last four digits; and the log entries of the purchase hold the order ID, the payment ID and the outcome. The automated part of TC-API-025 sends an order with a card number and finds it in no table, log entry or request to Mollie. TC-API-026 stays approved until its text names the seven sources of SWR-API-041. |

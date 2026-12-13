@@ -92,6 +92,25 @@ The admin handles the reports:
 
 The PO chose these categories (D-118).
 
+## Surveys and reasons for stopping
+
+The business owner shows short surveys to a group of testers, and the app asks a learner who comes back after a break of 14 days or more for the reason (WP-035). The answers are stored under the analytics ID only, apart from the account data (SWR-API-073, SWR-API-074, PD-016).
+
+| Route | Does |
+|---|---|
+| `POST /api/survey-replies` with `{ "surveyId", "answers", "repliedAt" }` | Stores the learner's answers to a survey of their group, one for each question in order: the number of the chosen option from 0, the rating from 1 to 5, the free text up to 500 characters, or `null` for a question left out. `answers: null` dismisses the survey. The API keeps the first reply of each account, so a reply that the app sends again is stored once. It answers 404 to a survey that is not for the account, and 400 to answers that do not fit the questions or answer none. |
+| `POST /api/stop-reasons` with `{ "id", "occasion", "reasons", "text", "givenAt" }` | Stores the reasons for stopping once by the ID from the device. `occasion` is `break`, after 14 days or more without use (SWR-APP-121), or `deletion`. `reasons` holds some of `passed-the-test`, `took-a-break`, `did-not-help`, `other-app-or-book` and `something-else`, the proposal of the UX specification (S23) that the PO confirms, and `text` is up to 500 characters. An answer with neither is a skip, which the app does not send. |
+
+The sync answers with `survey`: the oldest active survey of the account's group that it has neither answered nor dismissed, with its ID, last day and questions, or `null` (SWR-API-072). The API removes email addresses, phone numbers and identity numbers from the free texts before it stores them, like the coach does. When an account is deleted, its replies and reasons lose the analytics ID through the foreign keys, and triggers in the migration empty the free texts; the options and ratings stay as anonymous counts.
+
+| Route | Does |
+|---|---|
+| `POST /api/admin/surveys` with `{ "name", "questions", "endsOn", "accountsOpenedFrom", "accountsOpenedTo" }` | Creates a survey of 1 to 5 questions, each `single-choice` with 2 to 8 `options`, `rating` from 1 to 5, or `free-text` (SWR-ADM-013). The group is the accounts opened from and to the days in Swedish time, each optional, or every account. `wouldPay` on a single choice names the options that mean that the learner would pay, and `appRating: true` marks the rating of the app; the pilot exit report counts them (D-040). The app shows the survey until `endsOn`. |
+| `GET /api/admin/surveys` | The surveys, the newest first, with whether they are shown and the number of answers and dismissals. |
+| `GET /api/admin/surveys/<id>` | The answers to each question: the count of each option, the count of each rating with the mean, and the free texts, the newest first (SWR-ADM-014). |
+| `POST /api/admin/surveys/<id>/close` | Closes the survey, so that the sync no longer gives it. |
+| `GET /api/admin/stop-reasons` | The number of answers, the count of each reason and the free texts, the newest first (SWR-ADM-015). |
+
 ## App sessions and crash reports
 
 The app reports its own measures with the learner's session as a bearer token (WP-034). It queues them in the outbox of its local store, and the next sync sends them, so a crash that ends the app is reported at the next start. Without a session the routes answer 401.
@@ -105,13 +124,47 @@ The IDs are UUIDs from the device, and the times are milliseconds since 1970. Bo
 
 | Route | Does |
 |---|---|
-| `GET /api/admin/crash-free?week=2027-02-08` | The app sessions that started in the week from Monday to Sunday, in UTC, that holds the date, by default this week; how many of them had a crash, an error that ended the app; and the share without a crash in percent, with one decimal, or `null` for a week without sessions (SWR-API-075). SYS-132 asks for at least 99.5%. |
+| `GET /api/admin/crash-free?week=2027-02-08` | The app sessions that started in the week from Monday to Sunday in Swedish time that holds the date, by default this week; how many of them had a crash, an error that ended the app; and the share without a crash in percent, with one decimal, or `null` for a week without sessions (SWR-API-075). SYS-132 asks for at least 99.5%. |
 
 A daily job deletes the crash reports that are more than 90 days old (PD-014):
 
 ```sh
 DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
 ```
+
+## Product metrics
+
+A daily job counts the product metrics of each day in Swedish time (SWR-API-069): the accounts opened, the daily, weekly and monthly active accounts, the active accounts without access, the purchases, the accounts with paid access, and the share of the free accounts that bought within 30 days (D-041). The hosting runs it once a day after midnight in Sweden. It counts the day before, and the days that it missed since the last day it counted, at most 31 days. With a date, it counts that day again:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily 2027-02-10
+```
+
+The job reads the accounts, the app sessions and the entitlements, and stores only the counts in `daily_metrics`, with no account or analytics ID (SWR-API-070). The active accounts are counted by the analytics ID of their app sessions. A purchase is an entitlement from a paid source (SWR-API-041): a web, store or guardian purchase, or a gift code; the entitlements that one purchase gives at the same time count once. The cohort of a day is the accounts opened 30 days before it that no invitation, school licence or free access code gave access to before the end of the day, and they converted when they bought within 720 hours of opening.
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/metrics?from=2027-02-01&to=2027-02-28` | The counted days of the period, by default the 30 days up to yesterday in Sweden, as `{ "from", "to", "days" }`. Each day has `day`, `newAccounts`, `dailyActive`, `weeklyActive`, `monthlyActive`, `activeFree`, `purchases`, `paying`, `cohort`, `converted` and `conversion`, the converted share in percent with one decimal or `null` without a cohort (SWR-ADM-010). A period has at most 366 days. |
+
+## Updates of the app
+
+The API is the app's update server (ADR-010, WP-012). It serves updates over the air with version 1 of the Expo Updates protocol from the EU, so no tester data goes to Expo. The routes need no session, because the app asks for updates before anyone signs in.
+
+| Route | Does |
+|---|---|
+| `GET /api/updates/manifest` | Answers with the latest update for the platform and the runtime version in the headers `expo-platform` and `expo-runtime-version` (SWR-API-099). The answer is `multipart/mixed` with one part, `manifest`, which holds the manifest byte for byte as it was signed, with the signature in the header `expo-signature`. It answers 204 when there is no update, 400 without a platform or a runtime version, and 406 to another protocol version or to a client that does not accept `multipart/mixed`. |
+| `GET /api/updates/assets/<key>` | A file of an update by its SHA-256 in hexadecimal. A file never changes, so clients may keep it for a year. |
+
+The latest update is the one with the newest creation time. The server also serves it to an app that already runs it, and expo-updates sees from the ID that it has it. The server never signs anything: the publish command signs each manifest with the business owner's key, and the API stores the signature with the manifest (SWR-API-100). So the server needs no private key, and it sends no directives such as `rollBackToEmbedded`, which would need one. A rollback publishes an earlier update again instead. For each update, the API counts the requests that got it, without the IP address or any ID of the device (PD-023).
+
+| Route | Does |
+|---|---|
+| `POST /api/admin/updates` with `{ "platform", "storeSchema", "manifest", "signature", "rollbackOf", "files" }` | Stores an update with the files that the API does not have yet, in base64. It answers 201, 400 to a manifest that does not parse or a file whose hash differs from the manifest's, and 409 with `refused` and the reason to an update that exists, that lacks a file, that is not newer than the latest update for its runtime version and platform, or whose local store has a lower schema version than the latest update's (SWR-API-101). |
+| `GET /api/admin/updates` | Every update, the newest first, with the schema version of its local store and the number of requests that got it |
+| `GET /api/admin/updates/<id>` | An update with its manifest, which a rollback publishes again |
+
+The table `app_updates` holds each manifest as text with its signature, and `app_update_assets` holds each file once, by its hash. An update that changes only the code therefore adds only its bundle.
 
 ## Prices, orders and payments
 
