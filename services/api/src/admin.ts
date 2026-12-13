@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 
+import { moveAccount } from './accounts.ts';
 import type { Auth } from './auth.ts';
 import { changeCoachLimits, coachCostView, coachLimitChanges } from './coach.ts';
 import type { Database } from './db/database.ts';
@@ -34,6 +35,15 @@ const invitationRequest = z.object({
 
 const entitlementQuery = z.object({ email: address });
 
+const moveRequest = z
+  .object({ from: address, to: address })
+  .refine((move) => move.from !== move.to, { error: 'The new address is the old one.' });
+
+const moveRefusals = {
+  'not found': { status: 404, error: 'There is no account with the old address.' },
+  'in use': { status: 409, error: 'Another account has the new address.' },
+} as const;
+
 const refusals = {
   'not found': { status: 404, error: 'There is no such entitlement.' },
   'not given': {
@@ -45,8 +55,8 @@ const refusals = {
 
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
- * given access, the handling of error reports, and the coach's limits and
- * costs. Every route needs the session of a staff account (SYS-149), which
+ * given access, the move of an account to a new address, the handling of
+ * error reports, and the coach's limits and costs. Every route needs the session of a staff account (SYS-149), which
  * the admin scripts in `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
@@ -108,6 +118,21 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
       return c.json({ error }, status);
     }
     return c.json({ entitlement: result.ended });
+  });
+
+  // Moves a tester's account to a new address: the account keeps its
+  // entitlements and answers, and its device sessions end (SWR-ADM-009).
+  admin.post('/accounts/move', async (c) => {
+    const request = moveRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      return c.json({ error: 'Invalid move.', issues: z.flattenError(request.error) }, 400);
+    }
+    const result = await moveAccount(db, request.data, new Date());
+    if ('refused' in result) {
+      const { status, error } = moveRefusals[result.refused];
+      return c.json({ error }, status);
+    }
+    return c.json(result);
   });
 
   // The error reports, the newest first, with the time of resolution and

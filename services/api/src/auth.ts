@@ -9,7 +9,8 @@ import { recordCodeRequest } from './codes.ts';
 import type { Database } from './db/database.ts';
 import { accounts, sessions, users, verifications } from './db/schema.ts';
 import { claimInvitations, hasValidInvitation, maySignIn } from './invitations.ts';
-import { signInCodeEmail, type Mailer } from './mail.ts';
+import { jsonLogger, type Logger } from './log.ts';
+import { emailChangeCodeEmail, emailChangedNotice, signInCodeEmail, type Mailer } from './mail.ts';
 
 /** The rules of the sign-in codes (SWR-API-009, SWR-API-010). */
 export const signInCodes = { digits: 6, validMinutes: 10, allowedAttempts: 5 } as const;
@@ -24,16 +25,21 @@ export interface AuthOptions {
   secret: string;
   /** The public address of the API. */
   baseURL: string;
+  /** Where a failed notice of a changed address is logged. By default, the console. */
+  log?: Logger;
 }
 
 const codeRequest = z.object({ email: z.string() });
+const emailChangeRequest = z.object({ newEmail: z.string() });
 
 /**
  * Sign-in with Better Auth (tools landscape, section 6): one-time codes by
  * email, and device sessions that the app sends as bearer tokens. In the
- * pilot only invited testers can get an account (SWR-API-012).
+ * pilot only invited testers can get an account (SWR-API-012). A signed-in
+ * learner changes the address with a code sent to the new address, and the
+ * old address gets a notice (SWR-API-015).
  */
-export function createAuth({ db, mailer, secret, baseURL }: AuthOptions) {
+export function createAuth({ db, mailer, secret, baseURL, log = jsonLogger }: AuthOptions) {
   return betterAuth({
     secret,
     baseURL,
@@ -54,7 +60,14 @@ export function createAuth({ db, mailer, secret, baseURL }: AuthOptions) {
         expiresIn: signInCodes.validMinutes * 60,
         allowedAttempts: signInCodes.allowedAttempts,
         storeOTP: 'hashed',
+        // The code goes to the new address only. Better Auth sends none when
+        // another account has the address, and answers the same either way.
+        changeEmail: { enabled: true },
         async sendVerificationOTP({ email, otp, type }) {
+          if (type === 'change-email') {
+            await mailer.send(emailChangeCodeEmail(email, otp, signInCodes.validMinutes));
+            return;
+          }
           // A code goes only to an address that can sign in, but the answer
           // to the request is the same either way.
           if (type === 'sign-in' && (await maySignIn(db, email, new Date()))) {
@@ -66,15 +79,35 @@ export function createAuth({ db, mailer, secret, baseURL }: AuthOptions) {
     ],
     hooks: {
       // The limit per address is checked before Better Auth makes a new code,
-      // so that a refused request does not replace the code sent last.
+      // so that a refused request does not replace the code sent last. A code
+      // for a new address counts against the same limit.
       before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== '/email-otp/send-verification-otp') return;
-        const request = codeRequest.safeParse(ctx.body);
-        if (!request.success) return;
-        if (!(await recordCodeRequest(db, request.data.email.toLowerCase(), new Date()))) {
+        const address =
+          ctx.path === '/email-otp/send-verification-otp'
+            ? codeRequest.safeParse(ctx.body).data?.email
+            : ctx.path === '/email-otp/request-email-change'
+              ? emailChangeRequest.safeParse(ctx.body).data?.newEmail
+              : undefined;
+        if (address === undefined) return;
+        if (!(await recordCodeRequest(db, address.toLowerCase(), new Date()))) {
           throw new APIError('TOO_MANY_REQUESTS', {
-            message: 'This address has had too many sign-in codes. Try again in an hour.',
+            message: 'This address has had too many codes. Try again in an hour.',
           });
+        }
+      }),
+      // After a change of address, the notice goes to the old address. The
+      // session of the request still holds the old address, and the new
+      // session the new one.
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/email-otp/change-email' || ctx.context.returned instanceof Error) return;
+        const before = ctx.context.session?.user.email;
+        const after = ctx.context.newSession?.user.email;
+        if (before === undefined || after === undefined || before === after) return;
+        try {
+          await mailer.send(emailChangedNotice(before));
+        } catch {
+          // The address has changed. The log names no address (SWR-API-091).
+          log('error', { event: 'email-change-notice-failed' });
         }
       }),
     },
