@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1631,7 +1631,7 @@ The API's logs shall contain no identity numbers, payment data, sign-in codes, s
 id: SWR-API-091
 title: Logs without sensitive data
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-153
@@ -1768,3 +1768,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.4 | 2026-12-11 | SWR-API-103 is implemented: the admin routes of WP-010 end an entitlement at the time of ending and keep the account. TC-API-058 follows with the sync (WP-025). |
 | 1.5 | 2026-12-12 | WP-023 stores error reports with their states and official results. SWR-API-001, SWR-API-002 and SWR-API-004 are verified, because TC-API-001 and TC-API-003 pass. |
 | 1.6 | 2026-12-12 | WP-025 adds the sync. SWR-API-064, SWR-API-068 and SWR-API-007 are verified, because TC-API-035, TC-API-037, TC-API-006 and TC-API-058 pass. SWR-API-006, SWR-API-065, SWR-API-066 and SWR-API-067 are implemented until the app's sync (TC-APP-060, TC-APP-066, TC-APP-067) and the deployed API (TC-API-036) test them |
+| 1.7 | 2026-12-13 | WP-020 adds the coach route and the API's log, which holds counts, costs and error codes as JSON lines. SWR-API-091 is implemented: `services/api/test/logs.test.ts` finds no sign-in code, session token or coach text in the log. TC-API-048 passes when the test also covers identity numbers (EP-015) and payment data (WP-028). |

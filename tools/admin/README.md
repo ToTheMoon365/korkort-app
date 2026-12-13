@@ -1,6 +1,6 @@
 # Admin scripts
 
-The business owner's admin functions in the pilot (ADR-001): invitations and the ending of given access. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, and the coach's limits and costs. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
 
 ## Sign in
 
@@ -47,6 +47,16 @@ pnpm admin report <id> fixed
 - how long it took to resolve, or how long it has been open, with `OVER 7 DAYS` when it has been open for more than 7 days, because D-040 asks that every content error is resolved within 7 days (SWR-ADM-006).
 
 `report` sets a report to `accepted`, `rejected` or `fixed` (SWR-ADM-005). A rejected or fixed report counts as resolved.
+
+## The coach
+
+```sh
+pnpm admin coach
+pnpm admin coach-limit 20
+pnpm admin coach-cap 36
+```
+
+`coach` shows the AI cost of the month, the monthly cap and the share of it used, in US dollars before VAT, and the daily limit (SWR-ADM-003). `coach-limit` sets the number of coach questions per learner and day, from 0 to 1000 (SWR-ADM-001). `coach-cap` sets the monthly cap, at most 36 dollars, which is about SEK 500 with VAT (D-042, SWR-ADM-002). At 80% of the cap, you get one email for the month, and at the cap the coach stops answering until the next month or until you raise it.
 
 ## Tests
 

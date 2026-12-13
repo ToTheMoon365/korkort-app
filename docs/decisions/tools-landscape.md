@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.15
+version: 1.16
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -198,7 +198,7 @@ Decided in ADR-005. AI processing happens only in EU regions (SYS-138).
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | Claude Haiku 5.5 on Amazon Bedrock, EU inference profile | Adopt | The coach | Chosen by the PO (D-105). Processed in six EU regions, and Bedrock stores no prompts or answers. |
-| `@anthropic-ai/bedrock-sdk` | Adopt | Calls from the AI gateway | Anthropic's TypeScript SDK for Bedrock, on the `bedrock-runtime` endpoint. |
+| `@anthropic-ai/bedrock-sdk` | Adopt | Calls from the AI gateway | Anthropic's TypeScript SDK for Bedrock, on the `bedrock-runtime` endpoint. The API's Bedrock adapter signs each call with the IAM user's keys (WP-020). |
 | `@anthropic-ai/sdk` | Adopt | Types of the model request in the coach core | Anthropic's TypeScript SDK, on which the Bedrock SDK builds. The core in `packages/coach` imports only its types, so that the compiler checks the request and the answer events, and lists it as a development dependency. |
 | Claude's citations feature | Adopt | Answers that cite the provision they rely on (SYS-030) | Cannot be combined with structured output. |
 | Own evaluation runner in `tools/eval/` | Adopt | Quality and safety tests (SYS-031, SYS-034) | Runs the evaluation sets through the gateway's code in CI. |
@@ -347,3 +347,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.13 | 2026-12-12 | WP-007 uses react-native-svg for the SVG images of the content, and Gesture Handler with Reanimated for the image zoom (ADR-011). No new dependency. |
 | 1.14 | 2026-12-12 | WP-032 installs expo-speech, which ADR-006 chose, for read-aloud with the device's voices |
 | 1.15 | 2026-12-12 | WP-011 installs expo-secure-store 58.0.3 for the session token. The seven-day rule holds back 58.0.4 until 15 December, and Dependabot then proposes it |
+| 1.16 | 2026-12-13 | WP-020 adds `@anthropic-ai/bedrock-sdk` 1.2.1 to the API for the Bedrock adapter. Version 1.3.0 is younger than the seven days of the dependency rules. |

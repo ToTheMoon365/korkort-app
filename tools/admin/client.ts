@@ -1,6 +1,11 @@
 // The API's admin functions, as the business owner's scripts call them
 // (ADR-001). Every call sends the session of a staff account (SYS-149).
-import type { EntitlementView, ErrorReportView, InvitationView } from '@kortklar/api';
+import type {
+  CoachCostView,
+  EntitlementView,
+  ErrorReportView,
+  InvitationView,
+} from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -104,6 +109,17 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     async setReportState(id: string, state: string): Promise<ErrorReportView> {
       const route = `/api/admin/error-reports/${encodeURIComponent(id)}/state`;
       return (await call<{ report: ErrorReportView }>('POST', route, { state })).report;
+    },
+    /** The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003). */
+    async coachCosts(): Promise<CoachCostView> {
+      return call<CoachCostView>('GET', '/api/admin/coach');
+    },
+    /** Sets the daily limit of coach questions or the monthly cap (SWR-ADM-001, SWR-ADM-002). */
+    async setCoachLimits(limits: {
+      dailyLimit?: number;
+      monthlyCap?: number;
+    }): Promise<CoachCostView> {
+      return call<CoachCostView>('POST', '/api/admin/coach/limits', limits);
     },
   };
 }

@@ -83,3 +83,34 @@ export function invitationEmail(
     ].join('\n'),
   };
 }
+
+/** A sum in US dollars, such as $28.80. */
+function dollars(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
+/**
+ * The warning to the business owner that the month's AI cost has reached
+ * 80% of the cap (SWR-AI-014), in Swedish and then in English. It holds
+ * only the sums, which the admin shows as well (SWR-ADM-003).
+ */
+export function capWarningEmail(
+  to: string,
+  warning: { month: string; cost: number; monthlyCap: number },
+): Email {
+  const { month, cost, monthlyCap } = warning;
+  const share = `${String(Math.round((cost / monthlyCap) * 100))} %`;
+  return {
+    to,
+    subject: 'Kortklar: AI-kostnaden har nått 80 % av taket',
+    text: [
+      `AI-kostnaden för ${month} är ${dollars(cost)} av taket ${dollars(monthlyCap)} (${share}), i US-dollar före moms.`,
+      'Coachen slutar svara när kostnaden når taket, till nästa månad eller tills du höjer taket:',
+      'pnpm admin coach-cap <dollar>',
+      '',
+      `The AI cost of ${month} is ${dollars(cost)} of the cap of ${dollars(monthlyCap)} (${share}), in US dollars before VAT.`,
+      'The coach stops answering when the cost reaches the cap, until the next month or until you raise the cap:',
+      'pnpm admin coach-cap <dollars>',
+    ].join('\n'),
+  };
+}
