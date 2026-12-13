@@ -242,6 +242,9 @@ importers:
 
   apps/learner:
     dependencies:
+      '@kortklar/coach':
+        specifier: workspace:*
+        version: link:../../packages/coach
       '@kortklar/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema

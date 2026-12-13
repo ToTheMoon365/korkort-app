@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.23
+version: 1.24
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -383,7 +383,7 @@ id: TC-APP-029
 title: Streaming display
 verifies: SWR-APP-037, SYS-036
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-030 Cited provisions
@@ -1413,4 +1413,5 @@ status: approved
 | 1.20 | 2026-12-12 | `apps/learner/src/screens/readAloud.test.tsx` runs the procedure of TC-APP-049 through the router, with Swedish and English voices but no Arabic one, and the speed of TC-APP-050 for a Swedish question (WP-032). The system tests on the emulator follow (WP-038) |
 | 1.21 | 2026-12-12 | `apps/learner/src/screens/signIn.test.tsx` runs the procedure of TC-APP-063 through the router with a fake API, and shows that the session goes only to secure storage (TC-APP-065). The system test against the pilot's server follows (WP-038, D-116) |
 | 1.22 | 2026-12-13 | TC-APP-060 passed: `apps/learner/src/screens/sync.test.tsx` answers 50 questions offline, loses the confirmation of the first upload and checks that every answer is confirmed once, and `packages/local-store/test/sync.test.ts` runs the same against the API on PGlite. TC-APP-085 passed in `apps/learner/src/progress/withdrawn.test.ts` (WP-026). The same file in `screens` runs the procedures of TC-APP-066, TC-APP-067 and TC-ADM-007 with a fake API, whose system tests follow. |
-| 1.23 | 2026-12-13 | TC-APP-100 passed: `packages/local-store/test/telemetry.test.ts` starts 10 app sessions through the local store and the sync against the API on PGlite, with a crash in 2 of them and one of those queued offline. The API gets both reports with the app version, the system version and the stack trace and without the email address, sign-in code, token and quoted text that the error held, and the week's crash-free share is 80%. `apps/learner/src/telemetry/telemetry.test.tsx` covers the app's part: the session at start and after 30 minutes in the background, and the reports from the global error handler and from unhandled promise rejections (WP-034). TC-APP-101 reads the share with `pnpm admin crash-free`. |
+| 1.23 | 2026-12-13 | `apps/learner/src/screens/coach.test.tsx` runs the procedures of TC-APP-028 to TC-APP-033 through the router, with a stand-in for the coach route that streams the gateway's events. TC-APP-029 passes. TC-APP-028 and TC-APP-030 to TC-APP-033 stay approved until they run against the gateway with recorded model responses (WP-038). |
+| 1.24 | 2026-12-13 | TC-APP-100 passed: `packages/local-store/test/telemetry.test.ts` starts 10 app sessions through the local store and the sync against the API on PGlite, with a crash in 2 of them and one of those queued offline. The API gets both reports with the app version, the system version and the stack trace and without the email address, sign-in code, token and quoted text that the error held, and the week's crash-free share is 80%. `apps/learner/src/telemetry/telemetry.test.tsx` covers the app's part: the session at start and after 30 minutes in the background, and the reports from the global error handler and from unhandled promise rejections (WP-034). TC-APP-101 reads the share with `pnpm admin crash-free`. |
