@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.3
-date: 2026-12-12
+version: 0.4
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -169,7 +169,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S05 | Restore after sign-in | No | WP-026 (#87) |
 | S06 | Choose what to practise | Yes, without saved questions | WP-007 (#42), WP-037 (#98) |
 | S07 | Practice question | Yes, without images, language switch, read-aloud, saving and reports | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
-| S08 | Answer and explanation | Yes, without the coach, saving and reports | WP-007, WP-022 (#83) |
+| S08 | Answer and explanation | Yes | WP-007, WP-022 (#83) |
 | S09 | Image in full screen | No | WP-007 (#42) |
 | S10 | Wording of a provision | Yes | WP-007 (#42) |
 | S11 | Exam start | Yes | WP-008 (#43) |
@@ -178,7 +178,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S14 | Exam result | Yes | WP-008 (#43) |
 | S15 | Exam review | Yes | WP-008 (#43) |
 | S16 | Progress and readiness | No | WP-047 (#122) |
-| S17 | Coach | No | WP-022 (#83) |
+| S17 | Coach | Yes | WP-022 (#83) |
 | S18 | Road sign library | No | WP-014 (#67) |
 | S19 | Road sign practice | No | WP-014 (#67) |
 | S20 | Report an error | No | WP-024 (#85) |
@@ -670,3 +670,4 @@ Practical notes:
 | 0.1 | 2026-12-11 | First draft for the PO's review (WP-046). |
 | 0.2 | 2026-12-12 | D-117: the learner chooses a primary language and at most one secondary language, and a question switches between the two (SWR-APP-062, SWR-APP-145). |
 | 0.3 | 2026-12-12 | D-118: the PO chose the five proposed categories of error reports (S20). |
+| 0.4 | 2026-12-13 | WP-022 builds the coach (S17) and its entry from the explanation (S08) and the exam review (S15). |
