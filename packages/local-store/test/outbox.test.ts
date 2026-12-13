@@ -11,6 +11,8 @@ import {
   type WaitingReport,
 } from '../src/index.ts';
 
+import { requestBody } from '../src/outbox.ts';
+
 import { memoryDatabase } from './sqlite.ts';
 
 function newStore() {
@@ -102,6 +104,32 @@ describe('the outbox', () => {
     expect(sent).toBe(0);
     expect(calls).toBe(1);
     expect(waitingReports(db)).toEqual([first, second]);
+  });
+
+  it('sends an error report and an official result with the ID that the device gave them (SWR-APP-054)', () => {
+    const db = newStore();
+    const report = queueReport(db, errorReport, { now: start, random });
+    const result = queueReport(db, officialResult, { now: start + 1000, random });
+    const session = queueReport(
+      db,
+      {
+        kind: 'app-session',
+        report: {
+          id: '0193b2c4-0000-7000-8000-000000000003',
+          startedAt: start,
+          appVersion: '0.1.0',
+          platform: 'android',
+          osVersion: '35',
+        },
+      },
+      { now: start + 2000, random },
+    );
+
+    // The API then stores a report that the device sends again once.
+    expect(requestBody(report)).toEqual({ id: report.id, ...errorReport.report });
+    expect(requestBody(result)).toEqual({ id: result.id, ...officialResult.report });
+    // An app session carries its own ID.
+    expect(requestBody(session)).toBe(session.report);
   });
 
   it('removes on the upgrade to version 6 the reports that earlier versions kept after sending them', () => {

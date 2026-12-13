@@ -51,6 +51,22 @@ export const reportRoutes: Record<OutboxReport['kind'], string> = {
 /** A report on the device that the API does not have yet. */
 export type WaitingReport = OutboxReport & { id: string; createdAt: number };
 
+/**
+ * The kinds of report that the API stores under the ID that the device gave
+ * them, so that a report that the device sends again, because the API's
+ * response was lost, is stored once. The other kinds carry an ID of their
+ * own, or the API keeps one reply per survey and account.
+ */
+const sentWithTheirId: ReadonlySet<OutboxReport['kind']> = new Set([
+  'error-report',
+  'official-result',
+]);
+
+/** The body of the request that hands a waiting report to the API's route. */
+export function requestBody(report: WaitingReport): unknown {
+  return sentWithTheirId.has(report.kind) ? { id: report.id, ...report.report } : report.report;
+}
+
 /** What happened when the app tried to hand a report to the API. */
 export type Delivery = 'sent' | 'refused' | 'retry';
 
