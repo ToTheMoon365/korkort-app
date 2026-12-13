@@ -463,6 +463,8 @@ describe('surveys and reasons for stopping in the admin scripts (SWR-ADM-013 to 
     expect((await admin('survey-create')).code).toBe(2);
     expect((await admin('survey', randomUUID())).output).toBe('Error: There is no such survey.');
     expect((await admin('surveys', 'all')).code).toBe(2);
+  });
+});
 
 describe('the daily product metrics in the admin scripts (SWR-ADM-010)', () => {
   /** Stores the counts of a day, as the daily job does after the day. */
