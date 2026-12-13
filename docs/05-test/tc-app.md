@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.22
-date: 2026-12-12
+version: 1.23
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1413,3 +1413,4 @@ status: approved
 | 1.20 | 2026-12-12 | `apps/learner/src/screens/readAloud.test.tsx` runs the procedure of TC-APP-049 through the router, with Swedish and English voices but no Arabic one, and the speed of TC-APP-050 for a Swedish question (WP-032). The system tests on the emulator follow (WP-038) |
 | 1.21 | 2026-12-12 | `apps/learner/src/screens/signIn.test.tsx` runs the procedure of TC-APP-063 through the router with a fake API, and shows that the session goes only to secure storage (TC-APP-065). The system test against the pilot's server follows (WP-038, D-116) |
 | 1.22 | 2026-12-13 | TC-APP-060 passed: `apps/learner/src/screens/sync.test.tsx` answers 50 questions offline, loses the confirmation of the first upload and checks that every answer is confirmed once, and `packages/local-store/test/sync.test.ts` runs the same against the API on PGlite. TC-APP-085 passed in `apps/learner/src/progress/withdrawn.test.ts` (WP-026). The same file in `screens` runs the procedures of TC-APP-066, TC-APP-067 and TC-ADM-007 with a fake API, whose system tests follow. |
+| 1.23 | 2026-12-13 | `apps/learner/src/screens/changeEmail.test.tsx` runs the procedure of TC-APP-068 through the router with a fake API, and `services/api/test/accounts.test.ts` runs it against the API on PGlite (WP-027). The system test, in which the old address receives the notice by real email, follows (WP-038, D-116). |
