@@ -25,6 +25,7 @@ import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, radius, spacing } from '../design/tokens';
 import { textIn, type ShownText } from '../i18n/contentText';
@@ -75,14 +76,11 @@ export function CoachScreen() {
   const requested: Language =
     languages.find((candidate) => candidate === params.language) ?? interfaceLanguage;
 
+  if (subject === undefined) return <MessageScreen message={t('coach.missing')} />;
   return (
     <Screen>
       <BackButton label={t('common.back')} />
-      {subject === undefined ? (
-        <AppText style={styles.message}>{t('coach.missing')}</AppText>
-      ) : (
-        <Coach subject={subject} shown={textIn(subject.question.text, requested)} />
-      )}
+      <Coach subject={subject} shown={textIn(subject.question.text, requested)} />
     </Screen>
   );
 }
@@ -280,7 +278,7 @@ function CoachConversation({ header, subject, language, apiUrl, token }: Convers
           </View>
         )}
       </ScrollView>
-      <View style={styles.composer}>
+      <View style={styles.composer} testID="coach-bar">
         {questionsLeft !== undefined && (
           <AppText variant="muted" testID="questions-left">
             {t('coach.left', { count: questionsLeft })}
@@ -297,8 +295,8 @@ function CoachConversation({ header, subject, language, apiUrl, token }: Convers
           style={styles.field}
           testID="coach-question"
         />
-        <View style={styles.row}>
-          <AppText variant="muted" style={styles.fill} testID="coach-characters">
+        <View style={styles.sendRow}>
+          <AppText variant="muted" style={styles.counter} testID="coach-characters">
             {t('coach.characters', { used: draft.length, max: maxQuestion })}
           </AppText>
           <Button
@@ -318,9 +316,6 @@ function CoachConversation({ header, subject, language, apiUrl, token }: Convers
 const styles = StyleSheet.create({
   fill: {
     flex: 1,
-  },
-  message: {
-    marginTop: spacing.m,
   },
   content: {
     gap: spacing.m,
@@ -342,6 +337,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.s,
+  },
+  // At a large text size, the send button moves below the count of characters.
+  sendRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: spacing.s,
+  },
+  counter: {
+    flexGrow: 1,
   },
   heading: {
     flex: 1,

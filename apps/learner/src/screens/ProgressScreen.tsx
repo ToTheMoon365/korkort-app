@@ -12,6 +12,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -32,12 +33,7 @@ export function ProgressScreen() {
   // A sync that brings answers from another device shows them at once (WP-026).
   const revision = useSyncRevision();
   if (release === undefined) {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <AppText style={styles.message}>{t('start.noContent')}</AppText>
-      </Screen>
-    );
+    return <MessageScreen message={t('start.noContent')} />;
   }
   return <Progress key={revision} release={release} />;
 }
@@ -83,8 +79,5 @@ const styles = StyleSheet.create({
     gap: spacing.l,
     paddingTop: spacing.m,
     paddingBottom: spacing.l,
-  },
-  message: {
-    marginTop: spacing.l,
   },
 });

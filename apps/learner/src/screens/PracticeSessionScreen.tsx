@@ -84,7 +84,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
     return (
       <Screen>
         <SessionBar answered={session.answered} correct={session.correct} />
-        <View style={styles.end}>
+        <ScrollView contentContainerStyle={styles.end}>
           {finished && <Icon icon={PartyPopper} colour={colours.correct} />}
           <AppText variant="title" accessibilityRole="header" style={styles.centred}>
             {finished ? t('practice.mistakesDone') : t('practice.noQuestions')}
@@ -95,7 +95,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
               router.back();
             }}
           />
-        </View>
+        </ScrollView>
       </Screen>
     );
   }
@@ -142,7 +142,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
           </View>
         )}
       </ScrollView>
-      <View style={styles.actions}>
+      <View style={styles.actions} testID="action-bar">
         <View style={styles.tools}>
           <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
           <ReportButton question={question} language={shown.language} />
@@ -171,7 +171,7 @@ function SessionBar({ answered, correct }: { answered: number; correct: number }
   const { t } = useTranslation();
   const router = useRouter();
   return (
-    <View style={styles.bar}>
+    <View style={styles.bar} testID="session-bar">
       <Pressable
         accessibilityRole="button"
         onPress={() => {
@@ -192,8 +192,10 @@ function SessionBar({ answered, correct }: { answered: number; correct: number }
 }
 
 const styles = StyleSheet.create({
+  /** At a large text size, the parts of the bar wrap to a second line. */
   bar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.m,
@@ -204,6 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.s,
     minHeight: minTouchSize,
+    minWidth: minTouchSize,
     paddingEnd: spacing.m,
   },
   pressed: {
@@ -231,7 +234,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.l,
   },
   end: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.l,

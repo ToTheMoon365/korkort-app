@@ -303,6 +303,7 @@ const styles = StyleSheet.create({
   },
   imageFrame: {
     alignItems: 'center',
+    minHeight: minTouchSize,
     padding: spacing.s,
     borderRadius: radius,
     borderWidth: 1,
