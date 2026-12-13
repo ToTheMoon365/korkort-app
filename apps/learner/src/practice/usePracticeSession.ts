@@ -12,6 +12,7 @@ import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 
 import { useStore } from '../store/StoreProvider';
+import { noteChange } from '../sync/changes';
 
 import { nextQuestion, sessionCounts, sessionQuestions, type PracticeScope } from './session';
 
@@ -76,6 +77,7 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     );
     setAnswer(event);
     setSelected(undefined);
+    noteChange();
     setCounts(sessionCounts(answerEvents(db, packageId), start.sessionId));
     return event;
   }

@@ -73,7 +73,8 @@
   },
   "packageNames": {
     "preview": "Förhandsvisning av B-utkasten",
-    "test": "Testpaketet"
+    "test": "Testpaketet",
+    "carB": "körkort B"
   },
   "exam": {
     "title": "Prov",
@@ -228,5 +229,9 @@
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "done": "Du är inloggad."
+  },
+  "sync": {
+    "accessEnded": "Din åtkomst till {{package}} har upphört.",
+    "ok": "OK"
   }
 }
