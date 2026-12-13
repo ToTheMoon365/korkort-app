@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.31
+version: 1.32
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2202,7 +2202,7 @@ During practice and exam simulations, the app shall load the images of the next 
 id: SWR-APP-129
 title: Image preloading
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-131
@@ -2484,3 +2484,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.29 | 2026-12-13 | WP-036: the app takes the API's address only with https, and a development build also with http for an API in the local network (SWR-APP-139). SWR-APP-139 is implemented. TC-APP-105 runs its http part automatically, and its review of the release build's configuration follows with the pilot's build (WP-012). |
 | 1.30 | 2026-12-13 | WP-035: the app shows a survey that a sync brought once, at the next start, and the learner answers it or dismisses it (SWR-APP-120). When the learner opens the app after 14 days or more without use, it asks for the reason, with the five reasons of S23 in the UX specification and a free text, and the learner may skip the question (SWR-APP-121). It asks only while an account is signed in whose study the store holds, because only then can a reply reach the API, and at most one of the two questions shows at a start. The replies wait on the device until the next sync sends them. SWR-APP-120 and SWR-APP-121 are implemented. |
 | 1.31 | 2026-12-13 | WP-024: the sync sends the error reports and the official results that wait on the device, also those made offline, and each goes with the ID that the device gave it, so that the API stores a report that the device sends again after a lost response once (SWR-APP-054). The official result carries the readiness estimate from the answers given until the end of the test date (SWR-APP-056). SWR-APP-054 and SWR-APP-056 are implemented. |
+| 1.32 | 2026-12-13 | WP-034: SWR-APP-129 is met by the images in the app's bundle (ADR-011). The app holds the SVG text of every image of its releases from its start, so the images of the next questions are loaded before they are shown, and a question draws them in its first render, without a stand-in. `apps/learner/src/content/images.test.tsx` checks both, and TC-APP-098 measures the time to the next question on the reference device. A preloader is needed once the app shows images that it downloads, which ADR-011 reviews at the launch. SWR-APP-129 is implemented. |
