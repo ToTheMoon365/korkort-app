@@ -30,6 +30,11 @@ const routes = {
   'result-report': ResultReportScreen,
 };
 
+/** The reports that the learner made, without the app's own session starts (WP-034). */
+function learnerReports() {
+  return waitingReports(openStore()).filter((report) => report.kind !== 'app-session');
+}
+
 async function press(name: string | RegExp) {
   await fireEvent.press(screen.getByRole('button', { name }));
 }
@@ -81,7 +86,7 @@ describe('error report (SWR-APP-053, SWR-APP-054)', () => {
 
     expect(screen.getByText('Tack! Rapporten skickas när appen är ansluten.')).toBeOnTheScreen();
     const question = testRelease.questions.find((candidate) => candidate.id === 'test-q-2-01');
-    expect(waitingReports(openStore())).toEqual([
+    expect(learnerReports()).toEqual([
       expect.objectContaining({
         kind: 'error-report',
         report: {
@@ -115,7 +120,7 @@ describe('official result (SWR-APP-056)', () => {
     await press('Skicka');
 
     expect(screen.getByText('Tack! Resultatet skickas när appen är ansluten.')).toBeOnTheScreen();
-    expect(waitingReports(openStore())).toEqual([
+    expect(learnerReports()).toEqual([
       expect.objectContaining({
         kind: 'official-result',
         report: {

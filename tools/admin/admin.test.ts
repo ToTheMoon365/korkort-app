@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -246,6 +247,81 @@ describe("the coach's limits and costs in the admin scripts (SWR-ADM-001 to SWR-
     expect((await admin('coach-limit', 'many')).code).toBe(2);
     expect((await admin('coach-cap', '1,5')).code).toBe(2);
     expect((await admin('coach')).output).toContain('of the cap of $36.00');
+  });
+});
+
+/** Stores app sessions that started at the times, and returns their IDs. */
+async function storeSessions(times: readonly Date[]): Promise<string[]> {
+  const sessions = times.map((startedAt) => ({
+    id: randomUUID(),
+    startedAt,
+    appVersion: '1.0.0',
+    platform: 'android' as const,
+    osVersion: '35',
+  }));
+  await api.db.insert(schema.appSessions).values(sessions);
+  return sessions.map((session) => session.id);
+}
+
+/** Stores a crash report in the session, one that ended the app or not. */
+async function storeCrash(sessionId: string, fatal: boolean) {
+  await api.db.insert(schema.crashReports).values({
+    id: randomUUID(),
+    sessionId,
+    occurredAt: now,
+    fatal,
+    appVersion: '1.0.0',
+    platform: 'android',
+    osVersion: '35',
+    errorName: 'TypeError',
+    message: 'undefined is not a function',
+    stack: '',
+  });
+}
+
+describe('the crash-free share in the admin scripts (SWR-API-075)', () => {
+  it('shows the app sessions of the week, those with a crash and the share against the target', async () => {
+    await admin('sign-in', 'owner@example.org');
+    const hour = 60 * 60 * 1000;
+    const monday = new Date('2027-02-08T00:00:00Z').getTime();
+    const thisWeek = await storeSessions(
+      Array.from({ length: 10 }, (_, i) => new Date(monday + i * hour)),
+    );
+    await storeCrash(thisWeek[0] ?? '', true);
+    await storeCrash(thisWeek[1] ?? '', false);
+    const lastWeek = await storeSessions(
+      Array.from({ length: 200 }, (_, i) => new Date(monday - 7 * day + (i * hour) / 2)),
+    );
+    await storeCrash(lastWeek[0] ?? '', true);
+
+    expect(await admin('crash-free')).toEqual({
+      code: 0,
+      output: [
+        'Week of 2027-02-08: 10 app sessions, 1 with a crash.',
+        'Crash-free: 90.0%, BELOW the target of at least 99.5% (SYS-132).',
+      ].join('\n'),
+    });
+    expect((await admin('crash-free', '2027-02-07')).output).toBe(
+      [
+        'Week of 2027-02-01: 200 app sessions, 1 with a crash.',
+        'Crash-free: 99.5%, which meets the target of at least 99.5% (SYS-132).',
+      ].join('\n'),
+    );
+    expect(await admin('crash-free', '2027-01-27')).toEqual({
+      code: 0,
+      output: 'Week of 2027-01-25: no app sessions.',
+    });
+  });
+
+  it("shows the API's reason for a date that does not exist, and the usage for a malformed one", async () => {
+    await admin('sign-in', 'owner@example.org');
+
+    expect(await admin('crash-free', '2027-02-30')).toEqual({
+      code: 1,
+      output: 'Error: Invalid week.',
+    });
+    expect((await admin('crash-free', '8 February')).code).toBe(2);
+    expect((await admin('crash-free', '2027-02-08', '2027-02-15')).code).toBe(2);
   });
 });
 
