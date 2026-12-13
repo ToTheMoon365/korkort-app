@@ -6,6 +6,7 @@ import type {
   EntitlementView,
   ErrorReportView,
   InvitationView,
+  PriceView,
 } from '@kortklar/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
@@ -124,6 +125,14 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
     /** The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003). */
     async coachCosts(): Promise<CoachCostView> {
       return call<CoachCostView>('GET', '/api/admin/coach');
+    },
+    /** The price of every package and country bundle for each access period (SWR-ADM-016). */
+    async prices(): Promise<PriceView[]> {
+      return (await call<{ prices: PriceView[] }>('GET', '/api/admin/prices')).prices;
+    },
+    /** Sets the price with VAT, in öre, of a package or a bundle for an access period (SWR-ADM-016). */
+    async setPrice(price: { product: string; months: number; amount: number }): Promise<PriceView> {
+      return (await call<{ price: PriceView }>('POST', '/api/admin/prices', price)).price;
     },
     /** Sets the daily limit of coach questions or the monthly cap (SWR-ADM-001, SWR-ADM-002). */
     async setCoachLimits(limits: {
