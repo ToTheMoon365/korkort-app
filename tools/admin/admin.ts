@@ -1,16 +1,22 @@
 // The commands of the business owner's admin scripts in the pilot (ADR-001):
 // invitations (SWR-ADM-007, SWR-ADM-008), the ending of given access
 // (SWR-ADM-026), the move of an account to a new address (SWR-ADM-009), the
-// handling of error reports (SWR-ADM-004 to SWR-ADM-006), the coach's limits and
-// costs (SWR-ADM-001 to SWR-ADM-003), and the share of the app sessions of a
-// week without a crash (SWR-API-075). `cli.ts` runs them from the terminal.
+// handling of error reports (SWR-ADM-004 to SWR-ADM-006), the prices
+// (SWR-ADM-016, prices.ts), the coach's limits and costs (SWR-ADM-001 to
+// SWR-ADM-003), the share of the app sessions of a week without a crash
+// (SWR-API-075), the daily product metrics with their export as CSV
+// (SWR-ADM-010), the surveys and reasons for stopping (SWR-ADM-013 to
+// SWR-ADM-015), and the publishing of the app's updates (ADR-010,
+// updates.ts). `cli.ts` runs them from the terminal.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import type { CoachCostView } from '@kortklar/api';
+import type { CoachCostView, DailyMetricsView, QuestionResult, SurveySummary } from '@kortklar/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
+import { setPrice, showPrices } from './prices.ts';
+import { listUpdates, publishUpdate, rollBackUpdate, type Connect } from './updates.ts';
 
 export interface AdminIo {
   fetch: Fetch;
@@ -22,6 +28,9 @@ export interface AdminIo {
   /** The API to sign in to when the command line names none, from KORTKLAR_API_URL. */
   apiUrl?: string | undefined;
 }
+
+/** A date such as 2027-02-08. */
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 interface StoredSession {
   apiUrl: string;
@@ -38,13 +47,30 @@ export const usage = `Usage: pnpm admin <command>
   end-access <email>              End the access that the tester was given
   move-account <email> <new email>
                                   Move a tester's account to a new address
+  update-publish [--from <folder>] [--key <file>] [--platform android|ios]
+                 [--runtime-version <version>]
+                                  Export, sign and publish an update of the app
+  update-rollback <id> [--key <file>]
+                                  Publish an earlier update again, signed anew
+  updates                         List the app's updates and their requests
   reports                         List the error reports, the newest first
   report <id> <state>             Set an error report to accepted, rejected or fixed
+  prices                          Show the prices of the packages and the bundle
+  price <product> <months> <kronor>
+                                  Set the price with VAT for 3, 6 or 12 months
   coach                           Show the AI cost of the month, the cap and the daily limit
   coach-limit <number>            Set the daily number of coach questions per learner
   coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36
+  survey-create <file>            Create a survey from a JSON file (see the README)
+  surveys                         List the surveys with their answers and dismissals
+  survey <id>                     Show the answers to each question of a survey
+  survey-close <id>               Close a survey, so that the app no longer shows it
+  stop-reasons                    Show the reasons for stopping and the learners' words
   crash-free [<date>]             Show the share of the app sessions without a crash
                                   in the week of the date, by default this week
+  metrics [--from <date>] [--to <date>] [--csv <file>]
+                                  Show the daily product metrics, by default of the
+                                  30 days up to yesterday, or write them to a CSV file
   sign-out                        Sign out and forget the session
 
 The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
@@ -66,18 +92,40 @@ export async function runAdmin(args: readonly string[], io: AdminIo): Promise<nu
         return await endAccess(rest, io);
       case 'move-account':
         return await moveAccount(rest, io);
+      case 'update-publish':
+        return await publishUpdate(rest, io, connectFor(io));
+      case 'update-rollback':
+        return await rollBackUpdate(rest, io, connectFor(io));
+      case 'updates':
+        return await listUpdates(rest, io, connectFor(io));
       case 'reports':
         return await listReports(io);
       case 'report':
         return await setReportState(rest, io);
+      case 'prices':
+        return await showPrices(rest, io, () => signedInClient(io));
+      case 'price':
+        return await setPrice(rest, io, () => signedInClient(io));
       case 'coach':
         return await showCoach(rest, io);
       case 'coach-limit':
         return await setCoachLimit(rest, io);
       case 'coach-cap':
         return await setCoachCap(rest, io);
+      case 'survey-create':
+        return await createSurvey(rest, io);
+      case 'surveys':
+        return await listSurveys(rest, io);
+      case 'survey':
+        return await showSurvey(rest, io);
+      case 'survey-close':
+        return await closeSurvey(rest, io);
+      case 'stop-reasons':
+        return await showStopReasons(rest, io);
       case 'crash-free':
         return await showCrashFree(rest, io);
+      case 'metrics':
+        return await showMetrics(rest, io);
       default:
         io.print(usage);
         return 2;
@@ -111,12 +159,20 @@ async function readSession(io: AdminIo): Promise<StoredSession | undefined> {
 
 /** The client with the stored session, or undefined after telling how to sign in. */
 async function signedInClient(io: AdminIo): Promise<AdminClient | undefined> {
-  const session = await readSession(io);
-  if (session === undefined) {
-    io.print('Sign in first: pnpm admin sign-in <email>');
-    return undefined;
-  }
-  return adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+  return (await connectFor(io)())?.client;
+}
+
+/** Connects with the stored session for the commands that also need the API's address. */
+function connectFor(io: AdminIo): Connect {
+  return async () => {
+    const session = await readSession(io);
+    if (session === undefined) {
+      io.print('Sign in first: pnpm admin sign-in <email>');
+      return undefined;
+    }
+    const client = adminClient({ apiUrl: session.apiUrl, token: session.token, fetch: io.fetch });
+    return { client, apiUrl: session.apiUrl };
+  };
 }
 
 async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
@@ -324,6 +380,188 @@ async function moveAccount(args: readonly string[], io: AdminIo): Promise<number
   return 0;
 }
 
+/** The group of a survey in words. */
+function surveyGroup(survey: SurveySummary): string {
+  const { accountsOpenedFrom: from, accountsOpenedTo: to } = survey;
+  if (from === null && to === null) return 'every account';
+  if (from === null) return `the accounts opened until ${to ?? ''}`;
+  if (to === null) return `the accounts opened from ${from}`;
+  return `the accounts opened from ${from} to ${to}`;
+}
+
+/** Whether the app shows a survey, in words. */
+function surveyState(survey: SurveySummary): string {
+  if (survey.closedAt !== null) return `closed at ${swedishTime(survey.closedAt)}`;
+  return survey.active ? `shown until ${survey.endsOn}` : `ended on ${survey.endsOn}`;
+}
+
+/** Creates a survey from a JSON file with its name, questions, last day and group (SWR-ADM-013). */
+async function createSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [file, ...rest] = args;
+  if (file === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey-create <file>, such as tools/admin/example-survey.json');
+    return 2;
+  }
+  let survey: unknown;
+  try {
+    survey = JSON.parse(await readFile(file, 'utf8'));
+  } catch (error) {
+    io.print(`Error: cannot read the survey in ${file}: ${(error as Error).message}`);
+    return 2;
+  }
+  if (typeof survey !== 'object' || survey === null) {
+    io.print(`Error: ${file} holds no survey.`);
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const created = await client.createSurvey(survey);
+  io.print(
+    `Created the survey "${created.name}" for ${surveyGroup(created)}, ${surveyState(created)}.`,
+  );
+  io.print(`id ${created.id}`);
+  return 0;
+}
+
+/** Lists the surveys, the newest first, with their answers and dismissals. */
+async function listSurveys(args: readonly string[], io: AdminIo): Promise<number> {
+  if (args.length > 0) {
+    io.print('Usage: pnpm admin surveys');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const surveys = await client.surveys();
+  if (surveys.length === 0) {
+    io.print('No surveys.');
+    return 0;
+  }
+  for (const survey of surveys) {
+    io.print(
+      `"${survey.name}" for ${surveyGroup(survey)}, ${surveyState(survey)}: ${String(survey.answered)} answered, ${String(survey.dismissed)} dismissed.`,
+    );
+    io.print(`  id ${survey.id}`);
+  }
+  return 0;
+}
+
+/** The share of a count in whole percent. */
+function percent(count: number, total: number): string {
+  return `${String(total === 0 ? 0 : Math.round((100 * count) / total))}%`;
+}
+
+/** Prints the answers to one question of a survey. */
+function printQuestion(result: QuestionResult, number: number, wouldPay: number[], io: AdminIo) {
+  const heading = `${String(number)}. ${result.text}`;
+  switch (result.kind) {
+    case 'single-choice': {
+      io.print(`${heading} (${String(result.answers)} answers)`);
+      const width = Math.max(...result.options.map(({ option }) => option.length));
+      for (const { option, count } of result.options) {
+        io.print(
+          `   ${option.padEnd(width)}  ${String(count).padStart(4)}  ${percent(count, result.answers).padStart(4)}`,
+        );
+      }
+      if (wouldPay.length > 0) {
+        const yes = wouldPay.reduce((sum, option) => sum + (result.options[option]?.count ?? 0), 0);
+        io.print(
+          `   Would pay: ${String(yes)} of ${String(result.answers)}, ${percent(yes, result.answers)} (D-040 asks for at least 60%).`,
+        );
+      }
+      return;
+    }
+    case 'rating': {
+      const mean = result.mean === null ? 'no mean' : `mean ${result.mean.toFixed(2)}`;
+      io.print(`${heading} (${String(result.answers)} answers, ${mean})`);
+      for (const [index, count] of result.counts.entries()) {
+        io.print(`   ${String(index + 1)}  ${String(count).padStart(4)}`);
+      }
+      return;
+    }
+    case 'free-text':
+      io.print(`${heading} (${String(result.texts.length)} answers)`);
+      for (const { text, repliedAt } of result.texts) {
+        io.print(`   ${swedishTime(repliedAt)}  "${text}"`);
+      }
+      return;
+  }
+}
+
+/** Shows the answers to each question of a survey (SWR-ADM-014). */
+async function showSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [id, ...rest] = args;
+  if (id === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey <id>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { survey, questions } = await client.surveyResults(id);
+  io.print(
+    `"${survey.name}" for ${surveyGroup(survey)}, ${surveyState(survey)}: ${String(survey.answered)} answered, ${String(survey.dismissed)} dismissed.`,
+  );
+  for (const [index, result] of questions.entries()) {
+    const question = survey.questions[index];
+    const wouldPay = question?.kind === 'single-choice' ? (question.wouldPay ?? []) : [];
+    io.print('');
+    printQuestion(result, index + 1, wouldPay, io);
+  }
+  return 0;
+}
+
+/** Closes a survey before its last day. */
+async function closeSurvey(args: readonly string[], io: AdminIo): Promise<number> {
+  const [id, ...rest] = args;
+  if (id === undefined || rest.length > 0) {
+    io.print('Usage: pnpm admin survey-close <id>');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const survey = await client.closeSurvey(id);
+  io.print(`Closed the survey "${survey.name}". The app no longer shows it.`);
+  return 0;
+}
+
+/** The reasons for stopping as the app offers them, in words. */
+const stopReasonTexts: Record<string, string> = {
+  'passed-the-test': 'Passed the test',
+  'took-a-break': 'Took a break',
+  'did-not-help': 'The app did not help',
+  'other-app-or-book': 'Uses another app or a book',
+  'something-else': 'Something else',
+};
+
+/** Shows the reasons for stopping with the count of each and the learners' words (SWR-ADM-015). */
+async function showStopReasons(args: readonly string[], io: AdminIo): Promise<number> {
+  if (args.length > 0) {
+    io.print('Usage: pnpm admin stop-reasons');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { answers, reasons, texts } = await client.stopReasons();
+  if (answers === 0) {
+    io.print('No reasons for stopping yet.');
+    return 0;
+  }
+  io.print(`Reasons for stopping in ${String(answers)} answers:`);
+  const labels = reasons.map(({ reason }) => stopReasonTexts[reason] ?? reason);
+  const width = Math.max(...labels.map((label) => label.length));
+  for (const [index, { count }] of reasons.entries()) {
+    io.print(`   ${(labels[index] ?? '').padEnd(width)}  ${String(count).padStart(4)}`);
+  }
+  if (texts.length > 0) {
+    io.print('');
+    io.print("The learners' own words, the newest first:");
+    for (const { text, occasion, givenAt } of texts) {
+      const when = occasion === 'break' ? 'after a break' : 'at deletion';
+      io.print(`   ${swedishTime(givenAt)}  ${when}  "${text}"`);
+    }
+  }
+  return 0;
+}
+
 function dollars(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }
@@ -381,7 +619,7 @@ async function setCoachCap(args: readonly string[], io: AdminIo): Promise<number
  */
 async function showCrashFree(args: readonly string[], io: AdminIo): Promise<number> {
   const [date, ...rest] = args;
-  if ((date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || rest.length > 0) {
+  if ((date !== undefined && !isoDate.test(date)) || rest.length > 0) {
     io.print('Usage: pnpm admin crash-free [<date>], such as 2027-02-08');
     return 2;
   }
@@ -397,6 +635,104 @@ async function showCrashFree(args: readonly string[], io: AdminIo): Promise<numb
   io.print(`Week of ${week}: ${String(sessions)} app sessions, ${String(crashed)} with a crash.`);
   io.print(
     `Crash-free: ${crashFree.toFixed(1)}%, ${meets ? 'which meets' : 'BELOW'} the target of at least 99.5% (SYS-132).`,
+  );
+  return 0;
+}
+
+/** The columns of the daily metrics: the name in the CSV file, the heading in the table and the field. */
+const metricColumns = [
+  ['day', 'Day', 'day'],
+  ['new_accounts', 'New', 'newAccounts'],
+  ['daily_active', 'DAU', 'dailyActive'],
+  ['weekly_active', 'WAU', 'weeklyActive'],
+  ['monthly_active', 'MAU', 'monthlyActive'],
+  ['active_free', 'Free', 'activeFree'],
+  ['purchases', 'Bought', 'purchases'],
+  ['paying', 'Paying', 'paying'],
+  ['cohort', 'Cohort', 'cohort'],
+  ['converted', 'Converted', 'converted'],
+  ['conversion_percent', 'Conv. %', 'conversion'],
+] as const satisfies readonly (readonly [string, string, keyof DailyMetricsView])[];
+
+/** A value of the metrics as text, a share with one decimal, or the text for no share. */
+function cell(day: DailyMetricsView, field: keyof DailyMetricsView, noShare: string): string {
+  const value = day[field];
+  if (value === null) return noShare;
+  return field === 'conversion' ? Number(value).toFixed(1) : String(value);
+}
+
+/** What the columns of the table mean. */
+const metricsLegend = [
+  'DAU, WAU, MAU: accounts with an app session on the day, in the 7 days and in the 30 days up to it.',
+  'Free: accounts of the DAU without access. Bought: purchases on the day.',
+  'Paying: accounts with paid access at the end of the day.',
+  'Cohort: accounts opened 30 days before the day without given access.',
+  'Converted: accounts of the cohort that bought within 30 days of opening.',
+];
+
+/** The metrics as a CSV file with a header line and one line for each day (SWR-ADM-010). */
+function metricsCsv(days: readonly DailyMetricsView[]): string {
+  const lines = [
+    metricColumns.map(([name]) => name).join(','),
+    ...days.map((day) => metricColumns.map(([, , field]) => cell(day, field, '')).join(',')),
+  ];
+  return `${lines.join('\n')}\n`;
+}
+
+/**
+ * Shows the daily product metrics of a period (SWR-API-069), and the share
+ * of the free accounts that bought within 30 days against the target of at
+ * least 8% (D-041), or writes the metrics to a CSV file (SWR-ADM-010).
+ */
+async function showMetrics(args: readonly string[], io: AdminIo): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: [...args],
+    options: { from: { type: 'string' }, to: { type: 'string' }, csv: { type: 'string' } },
+    allowPositionals: true,
+  });
+  const dates = [values.from, values.to].filter((date) => date !== undefined);
+  if (positionals.length > 0 || dates.some((date) => !isoDate.test(date)) || values.csv === '') {
+    io.print('Usage: pnpm admin metrics [--from <date>] [--to <date>] [--csv <file>]');
+    return 2;
+  }
+  const client = await signedInClient(io);
+  if (client === undefined) return 2;
+  const { from, to, days } = await client.metrics(values.from, values.to);
+  if (values.csv !== undefined) {
+    await writeFile(values.csv, metricsCsv(days));
+    io.print(
+      `Wrote the metrics of ${String(days.length)} days from ${from} to ${to} to ${values.csv}.`,
+    );
+    return 0;
+  }
+  if (days.length === 0) {
+    io.print(`No metrics from ${from} to ${to}. The daily job counts each day after it has ended.`);
+    return 0;
+  }
+  io.print(`The product metrics from ${from} to ${to}, in Swedish days:`);
+  const rows = [
+    metricColumns.map(([, heading]) => heading),
+    ...days.map((day) => metricColumns.map(([, , field]) => cell(day, field, '-'))),
+  ];
+  const widths = metricColumns.map((_, column) =>
+    Math.max(...rows.map((row) => row[column]?.length ?? 0)),
+  );
+  for (const row of rows) {
+    io.print(row.map((value, column) => value.padStart(widths[column] ?? 0)).join('  '));
+  }
+  io.print('');
+  for (const line of metricsLegend) io.print(line);
+  const cohort = days.reduce((sum, day) => sum + day.cohort, 0);
+  const converted = days.reduce((sum, day) => sum + day.converted, 0);
+  if (cohort === 0) {
+    io.print('Conversion: no cohort in the period yet.');
+    return 0;
+  }
+  // In whole numbers, so that a share that rounds to 8.0 but is lower does not pass.
+  const meets = 100 * converted >= 8 * cohort;
+  const share = ((100 * converted) / cohort).toFixed(1);
+  io.print(
+    `Conversion: ${String(converted)} of ${String(cohort)} free accounts bought within 30 days, ${share}%, ${meets ? 'which meets' : 'BELOW'} the target of at least 8% (D-041).`,
   );
   return 0;
 }

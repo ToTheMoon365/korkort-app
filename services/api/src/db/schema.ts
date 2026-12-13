@@ -5,6 +5,7 @@ import {
   bigint,
   boolean,
   check,
+  customType,
   date,
   doublePrecision,
   index,
@@ -20,6 +21,11 @@ import {
 } from 'drizzle-orm/pg-core';
 
 const time = (name: string) => timestamp(name, { withTimezone: true });
+
+/** The bytes of a file. */
+const bytes = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType: () => 'bytea',
+});
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -107,6 +113,17 @@ export const invitations = pgTable(
   (table) => [index('invitations_by_email').on(table.email)],
 );
 
+/** The sources of access (SWR-API-041). */
+export const entitlementSources = [
+  'invitation',
+  'web-purchase',
+  'store-purchase',
+  'guardian-purchase',
+  'school-licence',
+  'gift-code',
+  'free-access-code',
+] as const;
+
 /** Access to a package (SWR-API-013). */
 export const entitlements = pgTable(
   'entitlements',
@@ -116,9 +133,13 @@ export const entitlements = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     package: text('package').notNull(),
-    /** Where the access comes from. In the pilot, always an invitation. */
-    source: text('source', { enum: ['invitation'] }).notNull(),
+    /** Where the access comes from (SWR-API-041). */
+    source: text('source', { enum: entitlementSources }).notNull(),
     invitationId: uuid('invitation_id').references(() => invitations.id),
+    /** The order whose payment gave the access (SWR-API-036). */
+    orderId: uuid('order_id').references(() => orders.id),
+    /** When the access starts: for a purchase, the time of payment (SWR-API-037). */
+    startsAt: time('starts_at').notNull(),
     /** The last day of the access, in Swedish time. */
     endsOn: date('ends_on').notNull(),
     /**
@@ -131,8 +152,95 @@ export const entitlements = pgTable(
   },
   (table) => [
     uniqueIndex('entitlements_by_invitation').on(table.invitationId),
+    // One entitlement per package of a paid order, however often the payment is confirmed.
+    uniqueIndex('entitlements_by_order').on(table.orderId, table.package),
     index('entitlements_by_user').on(table.userId),
   ],
+);
+
+/**
+ * The price table (SWR-API-033): the price of each package and of each
+ * country's bundle for each access period, which the business owner sets
+ * (SWR-ADM-016). Orders take their amount only from it (SWR-API-034).
+ */
+export const prices = pgTable(
+  'prices',
+  {
+    /** A package ID, such as se-b, or a country's bundle, such as se-bundle. */
+    product: text('product').notNull(),
+    /** The access period: 3, 6 or 12. */
+    months: integer('months').notNull(),
+    /** The price with VAT, in the currency's minor unit, such as öre. */
+    amount: integer('amount').notNull(),
+    currency: text('currency').notNull(),
+    changedAt: time('changed_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.product, table.months] }),
+    check('prices_months', sql`${table.months} IN (3, 6, 12)`),
+    check('prices_amount', sql`${table.amount} > 0`),
+  ],
+);
+
+/** The states of a payment at Mollie, which an order follows. */
+export const paymentStatuses = [
+  'open',
+  'pending',
+  'authorized',
+  'paid',
+  'canceled',
+  'expired',
+  'failed',
+] as const;
+
+/**
+ * An order and its payment (ADR-007, section 2). The order keeps the price
+ * and the packages that the buyer saw, and the API grants the access only
+ * when Mollie confirms the payment (SWR-API-035).
+ */
+export const orders = pgTable(
+  'orders',
+  {
+    id: uuid('id').primaryKey(),
+    /** The buyer's account, until the account is deleted. */
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    product: text('product').notNull(),
+    /** The packages that the payment gives access to: one, or each package of a bundle. */
+    packages: text('packages').array().notNull(),
+    months: integer('months').notNull(),
+    /** The price with VAT from the price table, in the currency's minor unit. */
+    amount: integer('amount').notNull(),
+    /** The VAT in the price, in the currency's minor unit. */
+    vat: integer('vat').notNull(),
+    currency: text('currency').notNull(),
+    status: text('status', { enum: paymentStatuses }).notNull(),
+    /** Mollie's payment ID, such as tr_5B8cwPMGnU. */
+    paymentId: text('payment_id').unique(),
+    /** Whether the payment was made with Mollie's test key, so that no money moved. */
+    mode: text('mode', { enum: ['test', 'live'] }).notNull(),
+    createdAt: time('created_at').notNull(),
+    paidAt: time('paid_at'),
+  },
+  (table) => [index('orders_by_user').on(table.userId)],
+);
+
+/**
+ * The short-lived tokens with which the app opens the web checkout for the
+ * signed-in account in the pilot (SWR-APP-099, SWR-WEB-002). The API keeps
+ * only a hash of each token.
+ */
+export const checkoutTokens = pgTable(
+  'checkout_tokens',
+  {
+    /** The SHA-256 of the token in hexadecimal. */
+    tokenHash: text('token_hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: time('created_at').notNull(),
+    expiresAt: time('expires_at').notNull(),
+  },
+  (table) => [index('checkout_tokens_by_user').on(table.userId)],
 );
 
 /**
@@ -405,3 +513,175 @@ export const crashReports = pgTable(
     index('crash_reports_by_session').on(table.sessionId),
   ],
 );
+
+/**
+ * The product metrics of a day in Swedish time (SWR-API-069), which the
+ * daily job counts after the day has ended. The table holds counts only,
+ * never an account or an analytics ID (SWR-API-070).
+ */
+export const dailyMetrics = pgTable('daily_metrics', {
+  /** The day in Swedish time. */
+  day: date('day').primaryKey(),
+  newAccounts: integer('new_accounts').notNull(),
+  dailyActive: integer('daily_active').notNull(),
+  weeklyActive: integer('weekly_active').notNull(),
+  monthlyActive: integer('monthly_active').notNull(),
+  /** The daily active accounts without access to any package at the end of the day. */
+  activeFree: integer('active_free').notNull(),
+  purchases: integer('purchases').notNull(),
+  /** The accounts with paid access at the end of the day. */
+  paying: integer('paying').notNull(),
+  /** The free-tier accounts created 30 days before the day (D-041). */
+  cohort: integer('cohort').notNull(),
+  /** The accounts of the cohort that bought within 30 days of their creation. */
+  converted: integer('converted').notNull(),
+  computedAt: time('computed_at').notNull(),
+});
+
+/** A question of a survey, as the business owner writes it (SWR-ADM-013). */
+export type SurveyQuestion =
+  | {
+      kind: 'single-choice';
+      text: string;
+      options: string[];
+      /**
+       * The options that mean that the learner would pay for the app, when
+       * the pilot exit report counts the question (D-040).
+       */
+      wouldPay?: number[];
+    }
+  | {
+      kind: 'rating';
+      text: string;
+      /** Whether the pilot exit report averages the question as the rating of the app (D-040). */
+      appRating?: boolean;
+    }
+  | { kind: 'free-text'; text: string };
+
+/**
+ * The answer to each question of a survey, in the order of the questions:
+ * the number of the chosen option, the rating from 1 to 5, the free text,
+ * or null for a question that the learner left out.
+ */
+export type SurveyAnswers = (number | string | null)[];
+
+/**
+ * A survey that the app shows to a group of learners until it ends
+ * (SWR-ADM-013, SWR-API-072). The group is the accounts opened in a period,
+ * or every account.
+ */
+export const surveys = pgTable('surveys', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  /** The name in the admin, which learners never see. */
+  name: text('name').notNull(),
+  questions: jsonb('questions').$type<SurveyQuestion[]>().notNull(),
+  /** The first day in Swedish time when the accounts of the group were opened, or null for no limit. */
+  accountsOpenedFrom: date('accounts_opened_from'),
+  /** The last day in Swedish time when the accounts of the group were opened, or null for no limit. */
+  accountsOpenedTo: date('accounts_opened_to'),
+  /** The last day in Swedish time when the app shows the survey. */
+  endsOn: date('ends_on').notNull(),
+  createdAt: time('created_at').notNull(),
+  /** When the business owner closed the survey before its last day. */
+  closedAt: time('closed_at'),
+});
+
+/**
+ * An account's answers to a survey, or its dismissal of it, named only by
+ * the analytics ID (SWR-API-073, PD-016). When the account is deleted, a
+ * trigger in the migration empties the free texts, and the rest is
+ * anonymous.
+ */
+export const surveyReplies = pgTable(
+  'survey_replies',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    surveyId: uuid('survey_id')
+      .notNull()
+      .references(() => surveys.id, { onDelete: 'cascade' }),
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, {
+      onDelete: 'set null',
+    }),
+    /** The answers, or null when the learner dismissed the survey. */
+    answers: jsonb('answers').$type<SurveyAnswers>(),
+    repliedAt: time('replied_at').notNull(),
+  },
+  (table) => [uniqueIndex('survey_replies_once').on(table.surveyId, table.analyticsId)],
+);
+
+/** When a learner gives the reasons for stopping (SYS-121). */
+export const stopOccasions = ['break', 'deletion'] as const;
+
+/**
+ * The reasons for stopping that a learner can choose (SWR-APP-121), as
+ * proposed in screen S23 of the UX specification for the PO to confirm.
+ */
+export const stopReasonOptions = [
+  'passed-the-test',
+  'took-a-break',
+  'did-not-help',
+  'other-app-or-book',
+  'something-else',
+] as const;
+
+/**
+ * The reasons for stopping that a learner gave, named only by the
+ * analytics ID (SWR-API-074, PD-016). When the account is deleted, a
+ * trigger in the migration empties the free text.
+ */
+export const stopReasons = pgTable(
+  'stop_reasons',
+  {
+    /** The ID that the device gave the answer, a UUID version 7. */
+    id: uuid('id').primaryKey(),
+    analyticsId: uuid('analytics_id').references(() => users.analyticsId, {
+      onDelete: 'set null',
+    }),
+    occasion: text('occasion', { enum: stopOccasions }).notNull(),
+    reasons: jsonb('reasons').$type<(typeof stopReasonOptions)[number][]>().notNull(),
+    /** The learner's own words, at most 500 characters, or empty. */
+    text: text('text').notNull(),
+    givenAt: time('given_at').notNull(),
+  },
+  (table) => [index('stop_reasons_by_time').on(table.givenAt)],
+);
+
+/** The platforms that get app updates (ADR-010). */
+export const updatePlatforms = ['android', 'ios'] as const;
+
+/**
+ * An update of the app over the air (SWR-API-099, ADR-010): its manifest
+ * exactly as the publish command signed it, the signature, and the schema
+ * version of the local store that its code needs (SWR-API-101).
+ */
+export const appUpdates = pgTable(
+  'app_updates',
+  {
+    /** The ID in the manifest, a UUID. */
+    id: uuid('id').primaryKey(),
+    runtimeVersion: text('runtime_version').notNull(),
+    platform: text('platform', { enum: updatePlatforms }).notNull(),
+    /** The manifest as JSON text, byte for byte as it was signed. */
+    manifest: text('manifest').notNull(),
+    /** The value of the manifest's expo-signature header (SWR-API-100). */
+    signature: text('signature').notNull(),
+    storeSchema: integer('store_schema').notNull(),
+    /** The update whose files this one serves again, when it rolls back to it. */
+    rollbackOf: uuid('rollback_of'),
+    /** The creation time in the manifest, which orders the updates. */
+    createdAt: time('created_at').notNull(),
+    /** How many requests got the update, counted without any ID of the device (PD-023). */
+    requests: integer('requests').notNull().default(0),
+  },
+  (table) => [
+    index('app_updates_latest').on(table.runtimeVersion, table.platform, table.createdAt),
+  ],
+);
+
+/** A file of the app's updates, stored once by the SHA-256 of its bytes (ADR-010). */
+export const appUpdateAssets = pgTable('app_update_assets', {
+  /** The SHA-256 of the bytes in hexadecimal, which is also the asset's key in the manifests. */
+  key: text('key').primaryKey(),
+  contentType: text('content_type').notNull(),
+  content: bytes('content').notNull(),
+});

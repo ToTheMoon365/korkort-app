@@ -506,6 +506,9 @@ importers:
       '@kortklar/core':
         specifier: workspace:*
         version: link:../packages/core
+      '@kortklar/local-store':
+        specifier: workspace:*
+        version: link:../packages/local-store
       '@kortklar/test-package':
         specifier: workspace:*
         version: link:../packages/test-package

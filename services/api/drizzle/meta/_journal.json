@@ -43,6 +43,34 @@
       "when": 1797133692429,
       "tag": "0005_telemetry",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797160933310,
+      "tag": "0006_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797183034419,
+      "tag": "0007_surveys",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797183639794,
+      "tag": "0008_updates",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797184388138,
+      "tag": "0009_payments",
+      "breakpoints": true
     }
   ]
 }
