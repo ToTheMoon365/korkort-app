@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.22
-date: 2026-12-12
+version: 1.23
+date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -693,7 +693,7 @@ id: TC-APP-053
 title: Accessible names and touch targets
 verifies: SWR-APP-070, SYS-062, SWR-APP-071
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-054 Image text alternatives
@@ -1413,3 +1413,4 @@ status: approved
 | 1.20 | 2026-12-12 | `apps/learner/src/screens/readAloud.test.tsx` runs the procedure of TC-APP-049 through the router, with Swedish and English voices but no Arabic one, and the speed of TC-APP-050 for a Swedish question (WP-032). The system tests on the emulator follow (WP-038) |
 | 1.21 | 2026-12-12 | `apps/learner/src/screens/signIn.test.tsx` runs the procedure of TC-APP-063 through the router with a fake API, and shows that the session goes only to secure storage (TC-APP-065). The system test against the pilot's server follows (WP-038, D-116) |
 | 1.22 | 2026-12-13 | TC-APP-060 passed: `apps/learner/src/screens/sync.test.tsx` answers 50 questions offline, loses the confirmation of the first upload and checks that every answer is confirmed once, and `packages/local-store/test/sync.test.ts` runs the same against the API on PGlite. TC-APP-085 passed in `apps/learner/src/progress/withdrawn.test.ts` (WP-026). The same file in `screens` runs the procedures of TC-APP-066, TC-APP-067 and TC-ADM-007 with a fake API, whose system tests follow. |
+| 1.23 | 2026-12-13 | TC-APP-053 passed: `apps/learner/src/screens/accessibility.test.tsx` runs the checks of `apps/learner/src/test/accessibility.ts` over every route of the app as it opens, and over the states of the practice, exam, road sign, report and sign-in flows (WP-033). The same checks run the part of TC-APP-055 that needs no layout: every text follows the system text size up to 200 %, and lies in a scroll view or a short fixed bar. TC-APP-055 measures the real layout on the emulator (WP-038), and TC-APP-052 and TC-APP-054 need TalkBack. |
