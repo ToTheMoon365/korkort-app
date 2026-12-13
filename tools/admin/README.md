@@ -73,7 +73,31 @@ pnpm admin crash-free
 pnpm admin crash-free 2027-02-08
 ```
 
-`crash-free` shows the app sessions of the week from Monday to Sunday, in UTC, that holds the date, by default this week, how many of them had a crash, and the share without a crash (SWR-API-075). SYS-132 asks for at least 99.5% each week, and the script says `BELOW` when the share is lower. TC-APP-101 reads it each week of the pilot.
+`crash-free` shows the app sessions of the week from Monday to Sunday in Swedish time that holds the date, by default this week, how many of them had a crash, and the share without a crash (SWR-API-075). SYS-132 asks for at least 99.5% each week, and the script says `BELOW` when the share is lower. TC-APP-101 reads it each week of the pilot.
+
+## Product metrics
+
+```sh
+pnpm admin metrics
+pnpm admin metrics --from 2027-02-01 --to 2027-02-28
+pnpm admin metrics --from 2027-02-01 --to 2027-02-28 --csv metrics.csv
+```
+
+`metrics` shows the product metrics of each day in Swedish time, by default of the 30 days up to yesterday (SWR-ADM-010). A period has at most 366 days. The columns are:
+
+| Column | Counts |
+|---|---|
+| New | The accounts opened on the day. |
+| DAU, WAU, MAU | The accounts with an app session on the day, in the 7 days up to it and in the 30 days up to it. |
+| Free | The accounts of the DAU without access to any package at the end of the day. |
+| Bought | The purchases on the day. A bundle of packages is one purchase. |
+| Paying | The accounts with paid access at the end of the day. |
+| Cohort | The accounts opened 30 days before the day, except those that an invitation or a code gave access to. |
+| Converted | The accounts of the cohort that bought within 30 days of opening. |
+
+Under the table, the script adds up the cohorts and the converted accounts of the period, and says `BELOW` when less than 8% bought, the target of D-041. With `--csv`, it writes the days to the file instead, with a header line, and the share converted in the column `conversion_percent`, empty for a day without a cohort.
+
+The API counts each day after it has ended, with the job `metrics:daily` (SWR-API-069). A day that the job has not counted yet is not in the table. In the pilot, every account comes from an invitation, so Bought, Paying and Cohort stay 0 until the purchases of WP-028.
 
 ## Tests
 

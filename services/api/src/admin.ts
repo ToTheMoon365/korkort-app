@@ -4,10 +4,12 @@ import { z } from 'zod';
 import { moveAccount } from './accounts.ts';
 import type { Auth } from './auth.ts';
 import { changeCoachLimits, coachCostView, coachLimitChanges } from './coach.ts';
+import { addDays } from './days.ts';
 import type { Database } from './db/database.ts';
 import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
+import { dailyMetricsBetween, previousSwedishDay, type MetricsPeriod } from './metrics.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
 import { crashFreeWeek } from './telemetry.ts';
@@ -50,6 +52,15 @@ const weekQuery = z.object({
   week: z.iso.date({ error: 'must be a date such as 2026-12-07' }).optional(),
 });
 
+/** A period of days, the 30 days up to yesterday in Sweden by default. */
+const periodQuery = z.object({
+  from: z.iso.date({ error: 'must be a date such as 2027-02-01' }).optional(),
+  to: z.iso.date({ error: 'must be a date such as 2027-02-28' }).optional(),
+});
+
+/** The most days of metrics in one request: a year with a leap day. */
+const maxMetricDays = 366;
+
 const refusals = {
   'not found': { status: 404, error: 'There is no such entitlement.' },
   'not given': {
@@ -62,9 +73,10 @@ const refusals = {
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
- * error reports, the share of app sessions without a crash, and the coach's
- * limits and costs. Every route needs the session of a staff account (SYS-149), which
- * the admin scripts in `tools/admin` send as a bearer token.
+ * error reports, the share of app sessions without a crash, the daily
+ * product metrics, and the coach's limits and costs. Every route needs the
+ * session of a staff account (SYS-149), which the admin scripts in
+ * `tools/admin` send as a bearer token.
  */
 export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
   const admin = new Hono();
@@ -173,9 +185,23 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     if (!query.success) {
       return c.json({ error: 'Invalid week.', issues: z.flattenError(query.error) }, 400);
     }
-    const day =
-      query.data.week === undefined ? new Date() : new Date(`${query.data.week}T00:00:00Z`);
-    return c.json(await crashFreeWeek(db, day));
+    return c.json(await crashFreeWeek(db, query.data.week ?? swedishDate(new Date())));
+  });
+
+  // The daily product metrics of a period (SWR-API-069, SWR-ADM-010).
+  admin.get('/metrics', async (c) => {
+    const query = periodQuery.safeParse(c.req.query());
+    if (!query.success) {
+      return c.json({ error: 'Invalid period.', issues: z.flattenError(query.error) }, 400);
+    }
+    const to = query.data.to ?? previousSwedishDay(new Date());
+    const from = query.data.from ?? addDays(to, -29);
+    if (from > to) return c.json({ error: 'The period ends before it starts.' }, 400);
+    if (addDays(from, maxMetricDays) <= to) {
+      return c.json({ error: `A period has at most ${String(maxMetricDays)} days.` }, 400);
+    }
+    const period: MetricsPeriod = { from, to, days: await dailyMetricsBetween(db, from, to) };
+    return c.json(period);
   });
 
   // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).

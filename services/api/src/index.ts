@@ -4,7 +4,8 @@
 // and official results that learners send, and their handling in the admin.
 // WP-020 adds the coach: its route, storage, Bedrock adapter, cap warning,
 // retention and admin functions. WP-034 adds the app's session starts and
-// crash reports, and the share of sessions without a crash.
+// crash reports, the share of sessions without a crash, and the daily
+// product metrics.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
@@ -20,6 +21,7 @@ export {
   type CoachOptions,
 } from './coach.ts';
 export { codesPerHour } from './codes.ts';
+export { addDays, mondayOf, startOfSwedishDay } from './days.ts';
 export type { Database } from './db/database.ts';
 export * as schema from './db/schema.ts';
 export type { EntitlementView, ValidEntitlement } from './entitlements.ts';
@@ -31,6 +33,15 @@ export {
 } from './invitations.ts';
 export { jsonLogger, type LogEntry, type Logger, type LogLevel, type LogValue } from './log.ts';
 export type { Email, Mailer } from './mail.ts';
+export {
+  daysToCount,
+  dailyMetricsBetween,
+  paidSources,
+  previousSwedishDay,
+  storeDailyMetrics,
+  type DailyMetricsView,
+  type MetricsPeriod,
+} from './metrics.ts';
 export { addStaff } from './staff.ts';
 export { editorStates, maxCommentLength, resolutionDays, type ErrorReportView } from './reports.ts';
 export {
@@ -44,6 +55,5 @@ export {
   crashFreeWeek,
   crashReportDays,
   deleteOldCrashReports,
-  mondayOf,
   type CrashFreeWeek,
 } from './telemetry.ts';
