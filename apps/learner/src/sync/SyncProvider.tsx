@@ -8,7 +8,7 @@ import {
   type Database,
   type SettingsPort,
 } from '@kortklar/local-store';
-import Storage from 'expo-sqlite/kv-store';
+import * as SecureStore from 'expo-secure-store';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Modal, StyleSheet, View } from 'react-native';
@@ -29,16 +29,19 @@ const syncIntervalMs = 25_000;
 /** How long the app waits after a change, to take the answers given in a row together. Within 5 seconds (SWR-APP-086). */
 const changeDelayMs = 2_000;
 
-/** The account whose data the store holds, once a sync has completed. */
-const ownerKey = 'syncAccount';
+/**
+ * The address of the account whose data the store holds, once a sync has
+ * completed. It stays in secure storage, like the session (PD-001).
+ */
+const ownerKey = 'sync.account';
 
 /**
  * Whether the store may sync with the account: the store holds no other
  * account's data. The answers on a device go only to the account that the
  * device first synced with, and never to another learner's account.
  */
-function mayUse(email: string): boolean {
-  const owner = Storage.getItemSync(ownerKey);
+async function mayUse(email: string): Promise<boolean> {
+  const owner = await SecureStore.getItemAsync(ownerKey);
   return owner === null || owner === email;
 }
 
@@ -88,10 +91,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (token === undefined || email === undefined || apiUrl === undefined) return;
-    if (!mayUse(email)) return;
     const connection = httpConnection({ apiUrl, token, fetch });
     // Changed by the timers and the cleanup, which the compiler does not follow.
-    const flags = { stopped: false, running: false, again: false };
+    const flags = { stopped: false, running: false, again: false, owner: false };
     let changeTimer: ReturnType<typeof setTimeout> | undefined;
     let foreground = AppState.currentState !== 'background';
 
@@ -106,7 +108,10 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       };
       const outcome = await syncWithApi(store, connection, settings, Date.now);
       if (flags.stopped || email === undefined) return;
-      if (outcome.completed) Storage.setItemSync(ownerKey, email);
+      if (outcome.completed && !flags.owner) {
+        await SecureStore.setItemAsync(ownerKey, email);
+        flags.owner = true;
+      }
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
       if (outcome.endedPackages.length > 0) {
         setEnded((current) => [...new Set([...current, ...outcome.endedPackages])]);
@@ -120,6 +125,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       }
       flags.running = true;
       try {
+        if (email === undefined || !(flags.owner || (await mayUse(email)))) return;
         await syncOnce(db);
         while (askedAgain()) await syncOnce(db);
       } catch {

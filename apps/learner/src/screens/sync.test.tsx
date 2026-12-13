@@ -14,7 +14,6 @@ import {
   type SyncResponseBody,
 } from '@kortklar/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import Storage from 'expo-sqlite/kv-store';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import RootLayout from '../../app/_layout';
@@ -196,6 +195,8 @@ describe('the sync of a signed-in device (WP-026)', () => {
     expect(screen.getByRole('header', { name: 'Progress' })).toBeOnTheScreen();
     expect(screen.getByText('2 questions answered')).toBeOnTheScreen();
     expect(readSpeed()).toBe(1.25);
+    // The store now holds this account's data, which secure storage remembers.
+    expect(secureItems().get('sync.account')).toBe('tester@example.org');
   });
 
   it('sends a new answer within 5 seconds, and syncs every 25 seconds in the foreground (SWR-APP-086)', async () => {
@@ -328,7 +329,7 @@ describe('the sync of a signed-in device (WP-026)', () => {
   });
 
   it("never sends one learner's answers to another learner's account", async () => {
-    Storage.setItemSync('syncAccount', 'first@example.org');
+    secureItems().set('sync.account', 'first@example.org');
     signedIn('second@example.org');
 
     await renderRouter(routes, { initialUrl: '/' });
