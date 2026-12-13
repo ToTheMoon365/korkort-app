@@ -192,6 +192,31 @@ describe('ending given access with the admin scripts (SWR-ADM-026)', () => {
   });
 });
 
+describe('moving an account with the admin scripts (SWR-ADM-009)', () => {
+  it('moves a tester to a new address, whose devices sign in again', async () => {
+    await admin('sign-in', 'owner@example.org');
+    await admin('invite', '--until', '2027-06-30', 'tester@example.org');
+    const tester = await signedIn(api, 'tester@example.org');
+
+    const { code, output } = await admin('move-account', 'tester@example.org', 'new@example.org');
+    expect(code).toBe(0);
+    expect(output.split('\n')).toEqual([
+      'Moved the account of tester@example.org to new@example.org. Its access and answers stay with it.',
+      '1 device sessions ended, so the tester signs in again with new@example.org.',
+    ]);
+    expect(await sessionOf(api, tester)).toBeNull();
+
+    expect(await admin('move-account', 'tester@example.org', 'other@example.org')).toEqual({
+      code: 1,
+      output: 'Error: There is no account with the old address.',
+    });
+    expect(await admin('move-account', 'new@example.org')).toEqual({
+      code: 2,
+      output: 'Usage: pnpm admin move-account <email> <new email>',
+    });
+  });
+});
+
 describe("the coach's limits and costs in the admin scripts (SWR-ADM-001 to SWR-ADM-003)", () => {
   it('shows the AI cost of the month and sets the daily limit and the monthly cap', async () => {
     await admin('sign-in', 'owner@example.org');

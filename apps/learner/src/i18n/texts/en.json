@@ -236,6 +236,7 @@
     "title": "Account",
     "signIn": "Sign in",
     "signedInAs": "Signed in as {{email}}",
+    "changeEmail": "Change email address",
     "signOut": "Sign out",
     "unavailable": "Sign-in opens when the pilot's server is running."
   },
@@ -254,6 +255,16 @@
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
     "offline": "The server could not be reached. Check the connection and try again.",
     "done": "You are signed in."
+  },
+  "changeEmail": {
+    "title": "Change email address",
+    "intro": "Enter your new email address. We send a code to it, and the address changes only once you have entered the code.",
+    "newEmail": "New email address",
+    "codeSent": "If no one else uses the address, we have sent a code to {{email}}. The code is valid for 10 minutes.",
+    "submit": "Change address",
+    "done": "Your email address is now {{email}}. The old address gets an email about the change.",
+    "same": "That is already your address.",
+    "signedOut": "Sign in to change the email address."
   },
   "sync": {
     "accessEnded": "Your access to {{package}} has ended.",
