@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.14
+version: 1.15
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1732,7 +1732,7 @@ The API shall provide a health endpoint that reports whether the database can be
 id: SWR-API-097
 title: Health check
 type: functional
-status: approved
+status: verified
 priority: must
 phase: launch
 parents: SYS-136
@@ -1776,3 +1776,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.12 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |
 | 1.13 | 2026-12-13 | WP-012 adds the update server and the publish command. SWR-API-099, SWR-API-100 and SWR-API-101 are verified, because TC-API-055 and TC-API-056 pass. |
 | 1.14 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |
+| 1.15 | 2026-12-13 | WP-010 adds the start script of the API's service, its settings from the environment, email through Scaleway and the migrate script. SWR-API-097 is verified, because TC-API-053 passes: the health check asks the database. |

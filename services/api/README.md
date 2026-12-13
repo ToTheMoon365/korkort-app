@@ -231,8 +231,42 @@ The API logs JSON lines with token counts, costs, refusal reasons and error name
 
 `src/db/schema.ts` defines the tables. After a change to it, `pnpm --filter @kortklar/api db:generate` writes a new migration to `drizzle/`. A released migration never changes. The tests run every migration on a new database.
 
+The deployment brings the service's database up to date before it starts a new version of the API, so that two containers never migrate at the same time:
+
+```sh
+DATABASE_URL=postgres://... pnpm --filter @kortklar/api db:migrate
+```
+
+The database records the migrations that it has, so a second run changes nothing.
+
 ## Email
 
-The API sends email through the `Mailer` interface, and the tests keep the emails in memory. The service will send through Scaleway's Transactional Email, which needs our own sending domain (D-104). Until then, SWR-API-009 stays approved: the code is made and handed to the mailer, but no email leaves the API.
+The API sends email through the `Mailer` interface, and the tests keep the emails in memory. The service sends through Scaleway's Transactional Email in Paris (`src/scaleway.ts`, SWR-API-080). Each email has the text and the same text as HTML, with the sender name Kortklar and the address in `MAIL_FROM`. Scaleway takes the email and delivers it later, so the API sees only a refusal: an error named `EmailRefused` with the status and Scaleway's reason, never the text of the email.
+
+Scaleway needs our own sending domain with SPF, DKIM and DMARC records (ADR-003). Until the domain exists and the pilot's server runs (D-116), SWR-API-009 stays approved: the code is made and handed to the mailer, but no email has left the API.
 
 The sign-in email is in Swedish and then in English.
+
+## Running the service
+
+The container runs the API with `pnpm --filter @kortklar/api start` (ADR-003). It serves HTTP on its port, and Scaleway's platform in front of it takes the HTTPS connections. It reads its settings from the environment. The secrets come from Scaleway's secret environment variables, never from the repository.
+
+| Variable | Holds | Secret |
+|---|---|---|
+| `PORT` | The port, 8080 by default. Scaleway's containers set it. | No |
+| `DATABASE_URL` | The address of the PostgreSQL database, such as `postgres://user:password@host:5432/kortklar` | Yes |
+| `AUTH_SECRET` | At least 32 random characters that Better Auth signs with | Yes |
+| `PUBLIC_URL` | The public address of the API | No |
+| `APP_URL` | The web page where testers download the app, which the invitations link to | No |
+| `SCW_SECRET_KEY` | The secret key of a Scaleway API key that may only send email in the project | Yes |
+| `SCW_DEFAULT_PROJECT_ID` | The ID of the Scaleway project with the checked sending domain | No |
+| `MAIL_FROM` | The address that sends, on the checked domain | No |
+
+- The addresses must use https, except on `localhost` for a local run (SWR-API-086).
+- When a setting is missing or wrong, the script names the variable without its value and exits with code 2.
+- On SIGTERM the server takes no new connections, and it stops when the open requests have ended.
+- The coach stays off until it has passed the quality gate (ADR-005, section 3).
+
+`GET /health` answers `{ "ok": true }` while the database answers, and 503 with `{ "ok": false }` when it does not (SWR-API-097). The container platform and the uptime monitor call it.
+
+An unexpected error goes to the log with the error's name only, and the answer is 500. Better Auth's warnings and errors also go to the log as JSON lines, with the name of an error but not its message, which may quote a query with a session token (SWR-API-091). Nothing goes to the console in another form.

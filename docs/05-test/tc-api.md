@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -721,7 +721,7 @@ id: TC-API-053
 title: Health check
 verifies: SWR-API-097
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-054 Availability
@@ -751,3 +751,4 @@ status: approved
 | 1.8 | 2026-12-13 | TC-API-039 passed: `services/api/test/surveys.test.ts` stores survey answers, reasons for stopping, app sessions, crash reports and error reports of three learners on PGlite, and finds no account ID, name, email address or comment of theirs in the analytics and survey tables, which name them only by the analytics ID (WP-035). |
 | 1.9 | 2026-12-13 | TC-API-055 and TC-API-056 passed: `services/api/test/updates.test.ts` serves the updates of two runtime versions from the API on PGlite, and `tools/admin/updates.test.ts` publishes an update with the publish command, checks its signature and has a lower store schema refused (WP-012). |
 | 1.10 | 2026-12-13 | WP-028: TC-API-021 to TC-API-025 passed with a stand-in for Mollie's API that answers with the shapes of Mollie's API reference (ADR-007, section 4). `tools/admin/prices.test.ts` runs TC-API-021, and `services/api/test/payments.test.ts` runs TC-API-022 to TC-API-024. TC-API-025 passed by review: no route has a field for card details, and an order route drops every field that it does not name; the tables `prices`, `orders`, `checkout_tokens` and `entitlements` hold no card data; the Mollie adapter reads only the status, the amount, the metadata, the mode, the time of payment and the checkout link of a payment, and drops the rest, such as a card's last four digits; and the log entries of the purchase hold the order ID, the payment ID and the outcome. The automated part of TC-API-025 sends an order with a card number and finds it in no table, log entry or request to Mollie. TC-API-026 stays approved until its text names the seven sources of SWR-API-041. |
+| 1.11 | 2026-12-13 | TC-API-053 passed: `services/api/test/server.test.ts` stops the API's database, PGlite on files, calls the health check, and starts the database again on the same files (WP-010). The test of the start script also gets 503 from a PostgreSQL address that cannot be reached. |
