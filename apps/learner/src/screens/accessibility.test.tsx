@@ -183,7 +183,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     expectAccessible();
   });
 
-  it('the account: sign-in with a code, and the settings while signed in', async () => {
+  it('the account: sign-in with a code, the settings while signed in and the change of address', async () => {
     fakeApi();
     await renderRouter(appDirectory, { initialUrl: '/settings' });
     expectAccessible();
@@ -199,6 +199,15 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     await renderRouter(appDirectory, { initialUrl: '/settings' });
+    expectAccessible();
+    await press('Byt e-postadress');
+    expectAccessible();
+    await fireEvent.changeText(screen.getByLabelText('Ny e-postadress'), 'new@example.org');
+    await press('Skicka kod');
+    expectAccessible();
+    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
+    await press('Byt adress');
+    await screen.findByText(/Din e-postadress är nu new@example.org/);
     expectAccessible();
   });
 
