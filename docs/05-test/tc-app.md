@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.32
+version: 1.33
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -978,6 +978,18 @@ level: system
 status: approved
 ```
 
+### TC-APP-115 Checkout from the app
+
+With a stand-in for the API and the browser, sign in, open Access and purchase from the settings and choose Buy access. Repeat from the start screen of an account without access, while the API takes no payments, without a connection, after the session has ended, and with an address from the API that is not https or has no token in its fragment. Expected: the screen shows the access with its last day, or that there is none, and that the purchase is a test. The app asks the API for a checkout token with the session, and opens the address that the API returns in the browser, with the token in its fragment. Otherwise it opens nothing, and says that purchases are not open yet, that the learner must sign in again, or that the server cannot be reached.
+
+```test
+id: TC-APP-115
+title: Checkout from the app
+verifies: SWR-APP-099
+level: integration
+status: passed
+```
+
 ### TC-APP-077 Access from entitlements only
 
 Give the app's access check an invitation entitlement, a web purchase, a store purchase and an expired entitlement. Expected: access follows only validity, whatever the source.
@@ -1459,3 +1471,4 @@ status: approved
 | 1.30 | 2026-12-13 | `apps/learner/src/screens/legal.test.tsx` runs the procedure of TC-APP-064 through the router with a fake API: the app asks for no code, and the API creates no account, until the terms are accepted, and the privacy notice and the terms open from the sign-in screen and from the settings with their version and date. The system test case stays approved until it runs on emulators against the pilot's server. |
 | 1.31 | 2026-12-13 | TC-APP-103 names the installation guide that it follows, `docs/07-pilot/installation.md` (SWR-APP-137). |
 | 1.32 | 2026-12-13 | Change request for D-125: the app downloads an update only with the learner's consent, so TC-APP-084, TC-APP-103 and TC-APP-110 accept the update when the app offers it, and TC-APP-103 also verifies SWR-APP-147 and SWR-APP-148 on the APK. New TC-APP-112 to TC-APP-114 pass: `apps/learner/src/updates/updates.test.tsx` runs them through the app's layout and router, with a stand-in for expo-updates and the update server. |
+| 1.33 | 2026-12-13 | WP-030: TC-APP-115 is new and passed. `apps/learner/src/screens/purchase.test.tsx` runs it through the app's layout and router, with a fake API and a stand-in for the browser. TC-APP-076 stays the system test of the whole checkout with Mollie's test card, which runs once the web checkout exists. |
