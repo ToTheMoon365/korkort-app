@@ -2,7 +2,7 @@
 // update with the business owner's code signing key (SWR-API-100), and the
 // API refuses an update or a rollback that would lower the schema version of
 // the local store (SWR-API-101).
-import { generateKeyPairSync, verify } from 'node:crypto';
+import { X509Certificate, generateKeyPairSync, verify } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -13,7 +13,7 @@ import { schemaVersion } from '@kortklar/local-store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runAdmin, type AdminIo } from './admin.ts';
-import { buildUpdate, signManifest } from './updates.ts';
+import { buildUpdate, runtimeVersionIn, signManifest } from './updates.ts';
 
 // Each test starts the API on a new PGlite database, which can take several
 // seconds on a busy machine.
@@ -223,5 +223,49 @@ describe('the publish command (SWR-API-100, SWR-API-101)', () => {
       output: 'Error: There is no such update.',
     });
     expect(await admin('updates')).toEqual({ code: 0, output: 'No updates.' });
+  });
+});
+
+describe('the runtime version of the app', () => {
+  it('is the fingerprint that expo-updates works out, as EAS Build does', () => {
+    expect(
+      runtimeVersionIn(
+        '{"runtimeVersion":"b1b7cc96fc15597f","fingerprintSources":[],"workflow":"managed"}',
+      ),
+    ).toBe('b1b7cc96fc15597f');
+    for (const output of [
+      '',
+      'Error: no config',
+      'null',
+      '{}',
+      '{"runtimeVersion":""}',
+      '{"runtimeVersion":1}',
+    ]) {
+      expect(runtimeVersionIn(output)).toBeUndefined();
+    }
+  });
+});
+
+describe('the certificate in the app (SWR-APP-143)', () => {
+  it('is a certificate for signing code that is valid for at least another year', async () => {
+    const certificate = new X509Certificate(
+      await readFile(
+        path.join(
+          import.meta.dirname,
+          '..',
+          '..',
+          'apps',
+          'learner',
+          'certs',
+          'code-signing-certificate.pem',
+        ),
+      ),
+    );
+    // signManifest signs with RSA, and expo-updates requires the extended key usage for signing code.
+    expect(certificate.publicKey.asymmetricKeyType).toBe('rsa');
+    expect(certificate.keyUsage).toContain('1.3.6.1.5.5.7.3.3');
+    const inAYear = Date.now() + 365 * 24 * 60 * 60 * 1000;
+    expect(Date.parse(certificate.validFrom)).toBeLessThan(Date.now());
+    expect(Date.parse(certificate.validTo)).toBeGreaterThan(inAYear);
   });
 });
