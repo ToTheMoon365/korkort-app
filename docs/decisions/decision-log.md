@@ -3,7 +3,7 @@ id: DEC-LOG
 title: Decision Log
 type: register
 status: living document
-version: 0.21
+version: 0.22
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -83,3 +83,4 @@ Status values: **Decided** by the PO, **Delegated** to Claude by the PO, **Pendi
 | D-120 | fast-sha256 may ship in the API's container under the Unlicense, as an exception for this package only (process handbook, section 12). The Anthropic SDK of the AI coach needs it through standardwebhooks, so it cannot be replaced while the coach runs on Amazon Bedrock (ADR-005). The Unlicense dedicates the code to the public domain, as CC0-1.0 on the allow-list does. | Proposal in WP-010, part 3, accepted by the PO's merge of #159 | Decided | 2026-12-13 |
 | D-121 | The learner app gets all its remaining functions of the pilot before its visual design (EP-021, D-112). Claude tells the PO when every SWR-APP requirement of the pilot phase is implemented, and the design work starts then. Two requirements wait outside this rule. The light and dark appearance and its contrast (SWR-APP-074, SWR-APP-075) belong to the design and move from WP-033 to EP-021. The Somali audio (SWR-APP-066) moves from WP-032 to WP-031 (#92) in the backlog, because only the Swedish content matters for now (D-115, D-119). The requirements of the launch phase are not part of this rule. | PO in chat | Decided | 2026-12-13 |
 | D-122 | While the PO is at the computer, only one pull request is open at a time. Claude opens the next one after the PO has merged the last. On 2026-12-13, the pull requests that were open together conflicted with each other on change logs, migrations and shared files as they were merged one by one. | PO in chat | Decided | 2026-12-13 |
+| D-123 | The pilot invites testers of every age from 15 (D-021), also those under 18. A person under 18 cannot take on obligations without a guardian (föräldrabalken 9 kap. 1 §), so the PO invites a tester under 18 only after a guardian has accepted the terms of use, for example by email to the PO. The terms and the privacy notice say so, and a tester under 18 confirms it when accepting the terms in the app. The app checks no ages in the pilot. From the launch, the eID gives the date of birth (SYS-079), and a guardian buys for a learner aged 15 to 17 (D-043). | PO in chat | Decided | 2026-12-13 |

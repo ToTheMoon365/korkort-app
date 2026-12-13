@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.6
+version: 0.7
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -163,9 +163,9 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | ID | Screen | Built today | Work package |
 |---|---|---|---|
 | S01 | Home | A basic start screen | Grows with each work package |
-| S02 | Sign-in: email address | No | WP-011 (#46) |
-| S03 | Sign-in: code | No | WP-011 (#46) |
-| S04 | Accept the terms | No | WP-011 (#46) |
+| S02 | Sign-in: email address | Yes, with the terms of S04 | WP-011 (#46) |
+| S03 | Sign-in: code | Yes | WP-011 (#46) |
+| S04 | Accept the terms | Yes, as part of S02 | WP-011 (#46) |
 | S05 | Restore after sign-in | No | WP-026 (#87) |
 | S06 | Choose what to practise | Yes, without saved questions | WP-007 (#42), WP-037 (#98) |
 | S07 | Practice question | Yes, without images, language switch, read-aloud, saving and reports | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
@@ -183,11 +183,11 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S19 | Road sign practice | No | WP-014 (#67) |
 | S20 | Report an error | No | WP-024 (#85) |
 | S21 | Report an official result | No | WP-024 (#85) |
-| S22 | Survey | No | WP-035 (#96) |
-| S23 | Reason after a break | No | WP-035 (#96) |
-| S24 | Settings | Yes, with the language and the open-source notices | Several |
+| S22 | Survey | Yes | WP-035 (#96) |
+| S23 | Reason after a break | Yes | WP-035 (#96) |
+| S24 | Settings | Yes, with the languages, the read-aloud speed, the account, the legal texts and the open-source notices | Several |
 | S25 | Change the email address | Yes | WP-027 (#88) |
-| S26 | Privacy notice and terms | No | WP-011 (#46) |
+| S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
 | S28 | Access and purchase | No | WP-030 (#91) |
 
@@ -215,7 +215,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S02 Sign-in: email address
 
 - **Purpose:** the first step of signing in. In the pilot, only invited email addresses can create an account (SWR-API-012).
-- **Shows:** an email field (C24), a short explanation that a code is sent by email, and a link to the privacy notice (S26).
+- **Shows:** an email field (C24), a short explanation that a code is sent by email, links to the privacy notice and the terms (S26), and the acceptance of the terms (S04).
 - **Actions:** enter the email address and send the code.
 - **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation.
 - **Requirements:** SWR-APP-081.
@@ -231,10 +231,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S04 Accept the terms
 
-- **Purpose:** before the API creates an account, the person reads the privacy notice and the terms of use and accepts the terms.
+- **Purpose:** before the API creates an account, the person reads the privacy notice and the terms of use and accepts the terms. The API creates the account when it first takes a code, so the acceptance comes before the code is sent. In the pilot, it is part of S02.
 - **Shows:** links to the privacy notice and the terms (S26), and an unchecked choice to accept the terms.
 - **Actions:** accept and continue, or go back.
-- **States:** not accepted, with the continue button disabled; accepted; creating the account; error.
+- **States:** not accepted, with the button that sends the code disabled; accepted.
 - **Requirements:** SWR-APP-082.
 
 ### S05 Restore after sign-in
@@ -480,7 +480,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S26 Privacy notice and terms
 
-- **Shows:** the current privacy notice and the terms of use, each with its version and date. They are long legal texts with headings.
+- **Shows:** the current privacy notice and the terms of use, each with its version and date. They are long legal texts with headings. During the pilot they are in Swedish only, and another interface language says so.
 - **Requirements:** SWR-APP-082, SWR-APP-083.
 
 ### S27 Open-source notices
@@ -507,8 +507,8 @@ These flows join the screens into the learner's main tasks. The designer turns t
 1. **First start and sign-in**
    1. Install the APK (SWR-APP-137).
    2. The app starts in the device language.
-   3. Sign in with an email address (S02) and a code (S03).
-   4. Accept the terms (S04).
+   3. Enter the email address (S02) and accept the terms (S04).
+   4. Enter the code from the email (S03).
    5. The app restores the learner's data on a new device (S05).
    6. Home (S01).
 2. **A practice session**
@@ -674,3 +674,4 @@ Practical notes:
 | 0.4 | 2026-12-13 | WP-022 builds the coach (S17) and its entry from the explanation (S08) and the exam review (S15). |
 | 0.5 | 2026-12-13 | WP-027 builds S25. |
 | 0.6 | 2026-12-13 | WP-011 builds the states without access of S01, S06, S11 and S18. |
+| 0.7 | 2026-12-13 | WP-011 builds S26 and the acceptance of the terms (S04) on the email step of the sign-in (S02), before the code, because the API creates the account at the first code. The table now also shows that S02, S03, S22 and S23 are built. |
