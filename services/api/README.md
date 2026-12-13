@@ -166,6 +166,27 @@ The latest update is the one with the newest creation time. The server also serv
 
 The table `app_updates` holds each manifest as text with its signature, and `app_update_assets` holds each file once, by its hash. An update that changes only the code therefore adds only its bundle.
 
+## Prices, orders and payments
+
+The API sells the packages and each country's bundle for 3, 6 or 12 months, with Mollie's hosted checkout for Swish and cards (ADR-007, WP-028). In the pilot the catalogue holds the car B package of Sweden, and every payment is a test payment: `createApp` refuses to start in the pilot with Mollie's live key (SWR-API-039, D-039). The options `payments` and `catalogue` of `createApp` give Mollie, the addresses of the checkout and the packages. Without `payments`, the orders and the webhook answer 503.
+
+| Route | Does |
+|---|---|
+| `GET /api/prices` | The prices that the web checkout shows (SWR-WEB-001): for each priced package and bundle, the packages that it gives, the period, the price with VAT and the VAT, in öre. It needs no session. |
+| `POST /api/checkout-tokens` | A checkout token for the signed-in learner, with which the app opens the web checkout (SWR-APP-099). It holds for 60 minutes, and the API keeps only its hash. |
+| `POST /api/orders` with `{ "checkoutToken", "product", "months" }` | Creates an order with the price from the price table, never from the request (SWR-API-034), and the payment at Mollie. It answers 201 with the order and Mollie's `checkoutUrl`, 401 to a token that does not hold, 404 to an unknown product, 409 to a product without a price for the period, and 502 when Mollie cannot create the payment. |
+| `GET /api/orders/<id>` | The order and the status of its payment, for the web checkout's result page (SWR-WEB-006). The order's random ID is the key. |
+| `POST /api/payments/webhook` | Mollie's call with the payment's ID only. The API fetches the payment from Mollie and trusts nothing else (SWR-API-035). It answers 200, also to an unknown ID as Mollie recommends, and 503 when it cannot fetch the payment, so that Mollie calls again. |
+
+A paid order gives an entitlement to each of its packages with the source `web-purchase`, from the time of payment (SWR-API-037). However often Mollie calls, an order gives each package once (SWR-API-036). The access holds until the end of the Swedish day on which its period ends, so it never ends before the period has passed: a payment on 10 February gives 6 months until 10 August. A day that the end month lacks becomes the month's last day. Nothing renews it. The API gives no access for a payment of another amount than the order's, nor to an account deleted since the order.
+
+Mollie receives the amount, the currency, a description such as "Kortklar, behörighet B, 6 månader", the order ID and the two addresses, and no personal data (PD-025). The buyer enters card details only on Mollie's page (SWR-API-040). The tests never call Mollie: `fakeMollie()` in `@kortklar/api/testing` answers with the shapes of Mollie's API reference.
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/prices` | Every package and bundle for each period, with its price or `null` (SWR-ADM-016) |
+| `POST /api/admin/prices` with `{ "product", "months", "amount" }` | Sets the price with VAT in öre, from 1 to 10,000 kronor. Each price includes Swedish VAT of 25% (ADR-007, section 5). |
+
 ## The coach
 
 The AI gateway is a module of the API (ADR-005). It runs the core of `@kortklar/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.

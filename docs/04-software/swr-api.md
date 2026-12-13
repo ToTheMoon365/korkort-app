@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.13
+version: 1.14
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -567,7 +567,7 @@ The API shall keep a price table with the price of each package and of the count
 id: SWR-API-033
 title: Price table
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084, SYS-114
@@ -584,7 +584,7 @@ The API shall create each Mollie payment with the amount from its own price tabl
 id: SWR-API-034
 title: Order amount from the price table
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-088
@@ -601,7 +601,7 @@ On a Mollie webhook, the API shall fetch the payment from Mollie by its ID and g
 id: SWR-API-035
 title: Payment confirmed with Mollie
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-088
@@ -618,7 +618,7 @@ The API shall grant one entitlement per paid payment, also when the webhook for 
 id: SWR-API-036
 title: One entitlement per payment
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-085
@@ -635,7 +635,7 @@ The API shall start a purchased entitlement at the time of payment and end it wh
 id: SWR-API-037
 title: Access period
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-085
@@ -652,7 +652,7 @@ For a paid country bundle, the API shall grant an entitlement to every package o
 id: SWR-API-038
 title: Country bundle
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -669,7 +669,7 @@ In the pilot, the API shall refuse to start when its Mollie API key is a live ke
 id: SWR-API-039
 title: Test mode in the pilot
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-160
@@ -686,7 +686,7 @@ The API shall never receive, store or log card numbers.
 id: SWR-API-040
 title: No card data
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-152
@@ -703,7 +703,7 @@ The API shall store every entitlement with its account, package, start, end and 
 id: SWR-API-041
 title: One entitlement model
 type: constraint
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-123, SYS-090
@@ -1775,3 +1775,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.11 | 2026-12-13 | WP-034 adds the daily job of the product metrics, which counts each day in Swedish time and stores only the counts, and the admin route that reads them. The share of app sessions without a crash now counts weeks in Swedish time. SWR-API-069 is verified, because TC-API-038 passes. SWR-API-070 is implemented: `services/api/test/metrics.test.ts` finds no account ID, name or email address in the analytics tables, and TC-API-039 passes when the survey tables of WP-035 join it. |
 | 1.12 | 2026-12-13 | WP-035 adds the surveys, their delivery in the sync and the reasons for stopping. SWR-API-070 and SWR-API-073 are verified, because TC-API-039 passes. SWR-API-072 and SWR-API-074 are implemented until their system test cases TC-APP-091 and TC-APP-092 run with the app's screens (WP-035, part 3) on the emulator (WP-038). |
 | 1.13 | 2026-12-13 | WP-012 adds the update server and the publish command. SWR-API-099, SWR-API-100 and SWR-API-101 are verified, because TC-API-055 and TC-API-056 pass. |
+| 1.14 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |

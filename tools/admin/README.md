@@ -1,6 +1,6 @@
 # Admin scripts
 
-The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the coach's limits and costs, the share of app sessions without a crash, and the app's updates. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
+The business owner's admin functions in the pilot (ADR-001): invitations, the ending of given access, error reports, the prices, the coach's limits and costs, the share of app sessions without a crash, the product metrics, the surveys and the reasons for stopping, and the app's updates. The scripts call the API's admin routes with the session of a staff account (SYS-149), and the API does the work. From the launch, the admin web app replaces them.
 
 ## Sign in
 
@@ -55,6 +55,16 @@ pnpm admin report <id> fixed
 - how long it took to resolve, or how long it has been open, with `OVER 7 DAYS` when it has been open for more than 7 days, because D-040 asks that every content error is resolved within 7 days (SWR-ADM-006).
 
 `report` sets a report to `accepted`, `rejected` or `fixed` (SWR-ADM-005). A rejected or fixed report counts as resolved.
+
+## Prices
+
+```sh
+pnpm admin prices
+pnpm admin price se-b 6 349
+pnpm admin price se-bundle 12 699,50
+```
+
+`prices` shows the price of each package and of the country bundle for 3, 6 and 12 months, with the VAT in it, or `no price` (SWR-ADM-016). `price` sets one: the product, the months and the price in kronor with VAT. The bundle `se-bundle` gives every package of Sweden. The web checkout offers only the periods that have a price, and every order takes its amount from this table (SWR-API-034). In the pilot all payments are test payments, so no money moves.
 
 ## The coach
 
@@ -140,4 +150,4 @@ The app does not ask for updates yet. Part 2 of WP-012 sets the update server, t
 
 ## Tests
 
-`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email. `updates.test.ts` runs TC-API-056: it publishes an export with a key that the test makes, and checks the signature with the key's public key.
+`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email. `prices.test.ts` runs TC-API-021: it sets the prices and buys the 6-month bundle with a stand-in for Mollie. `updates.test.ts` runs TC-API-056: it publishes an export with a key that the test makes, and checks the signature with the key's public key.

@@ -145,7 +145,10 @@ async function loadFixture(): Promise<Fixture> {
       });
     }
   });
-  for (const access of accesses) await api.db.insert(schema.entitlements).values(access);
+  // Each access starts when it is given: the fixture has no renewals that start later.
+  for (const access of accesses) {
+    await api.db.insert(schema.entitlements).values({ ...access, startsAt: access.createdAt });
+  }
 
   const sessions: Fixture['sessions'] = [];
   learners.forEach((learner, index) => {

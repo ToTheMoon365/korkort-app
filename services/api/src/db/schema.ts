@@ -133,9 +133,13 @@ export const entitlements = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     package: text('package').notNull(),
-    /** Where the access comes from (SWR-API-041). In the pilot, always an invitation. */
+    /** Where the access comes from (SWR-API-041). */
     source: text('source', { enum: entitlementSources }).notNull(),
     invitationId: uuid('invitation_id').references(() => invitations.id),
+    /** The order whose payment gave the access (SWR-API-036). */
+    orderId: uuid('order_id').references(() => orders.id),
+    /** When the access starts: for a purchase, the time of payment (SWR-API-037). */
+    startsAt: time('starts_at').notNull(),
     /** The last day of the access, in Swedish time. */
     endsOn: date('ends_on').notNull(),
     /**
@@ -148,8 +152,95 @@ export const entitlements = pgTable(
   },
   (table) => [
     uniqueIndex('entitlements_by_invitation').on(table.invitationId),
+    // One entitlement per package of a paid order, however often the payment is confirmed.
+    uniqueIndex('entitlements_by_order').on(table.orderId, table.package),
     index('entitlements_by_user').on(table.userId),
   ],
+);
+
+/**
+ * The price table (SWR-API-033): the price of each package and of each
+ * country's bundle for each access period, which the business owner sets
+ * (SWR-ADM-016). Orders take their amount only from it (SWR-API-034).
+ */
+export const prices = pgTable(
+  'prices',
+  {
+    /** A package ID, such as se-b, or a country's bundle, such as se-bundle. */
+    product: text('product').notNull(),
+    /** The access period: 3, 6 or 12. */
+    months: integer('months').notNull(),
+    /** The price with VAT, in the currency's minor unit, such as öre. */
+    amount: integer('amount').notNull(),
+    currency: text('currency').notNull(),
+    changedAt: time('changed_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.product, table.months] }),
+    check('prices_months', sql`${table.months} IN (3, 6, 12)`),
+    check('prices_amount', sql`${table.amount} > 0`),
+  ],
+);
+
+/** The states of a payment at Mollie, which an order follows. */
+export const paymentStatuses = [
+  'open',
+  'pending',
+  'authorized',
+  'paid',
+  'canceled',
+  'expired',
+  'failed',
+] as const;
+
+/**
+ * An order and its payment (ADR-007, section 2). The order keeps the price
+ * and the packages that the buyer saw, and the API grants the access only
+ * when Mollie confirms the payment (SWR-API-035).
+ */
+export const orders = pgTable(
+  'orders',
+  {
+    id: uuid('id').primaryKey(),
+    /** The buyer's account, until the account is deleted. */
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    product: text('product').notNull(),
+    /** The packages that the payment gives access to: one, or each package of a bundle. */
+    packages: text('packages').array().notNull(),
+    months: integer('months').notNull(),
+    /** The price with VAT from the price table, in the currency's minor unit. */
+    amount: integer('amount').notNull(),
+    /** The VAT in the price, in the currency's minor unit. */
+    vat: integer('vat').notNull(),
+    currency: text('currency').notNull(),
+    status: text('status', { enum: paymentStatuses }).notNull(),
+    /** Mollie's payment ID, such as tr_5B8cwPMGnU. */
+    paymentId: text('payment_id').unique(),
+    /** Whether the payment was made with Mollie's test key, so that no money moved. */
+    mode: text('mode', { enum: ['test', 'live'] }).notNull(),
+    createdAt: time('created_at').notNull(),
+    paidAt: time('paid_at'),
+  },
+  (table) => [index('orders_by_user').on(table.userId)],
+);
+
+/**
+ * The short-lived tokens with which the app opens the web checkout for the
+ * signed-in account in the pilot (SWR-APP-099, SWR-WEB-002). The API keeps
+ * only a hash of each token.
+ */
+export const checkoutTokens = pgTable(
+  'checkout_tokens',
+  {
+    /** The SHA-256 of the token in hexadecimal. */
+    tokenHash: text('token_hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: time('created_at').notNull(),
+    expiresAt: time('expires_at').notNull(),
+  },
+  (table) => [index('checkout_tokens_by_user').on(table.userId)],
 );
 
 /**

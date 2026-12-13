@@ -4,7 +4,7 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.9
+version: 1.10
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -301,7 +301,7 @@ The admin shall let the business owner set the price of each package and of the 
 id: SWR-ADM-016
 title: Price setting
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -533,3 +533,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.7 | 2026-12-13 | WP-027 adds `pnpm admin move-account`, which moves a tester's account to a new address. SWR-ADM-009 is verified, because TC-API-011 passes. |
 | 1.8 | 2026-12-13 | WP-034 adds `pnpm admin metrics`, which shows the daily product metrics of a period with the conversion against the target of D-041, and exports them as CSV. SWR-ADM-010 is verified, because TC-API-038 passes. |
 | 1.9 | 2026-12-13 | WP-035 adds `pnpm admin survey-create`, `surveys`, `survey`, `survey-close` and `stop-reasons`. SWR-ADM-013 to SWR-ADM-015 are implemented. `tools/admin/admin.test.ts` runs the procedure of TC-ADM-004 against the API in the test process; the system test case runs against the pilot's server (D-116), and TC-APP-091 with the app's survey screen. |
+| 1.10 | 2026-12-13 | WP-028 adds `pnpm admin prices` and `pnpm admin price`, which show and set the price of each package and of the country bundle for 3, 6 and 12 months. SWR-ADM-016 is verified, because TC-API-021 passes. |

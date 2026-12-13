@@ -6,10 +6,12 @@
 // retention and admin functions. WP-034 adds the app's session starts and
 // crash reports, the share of sessions without a crash, and the daily
 // product metrics. WP-035 adds the surveys and the reasons for stopping.
-// WP-012 adds the update server of the app (ADR-010).
+// WP-012 adds the update server of the app (ADR-010). WP-028 adds the price
+// table, the orders and their payments with Mollie in test mode.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
+export type { Catalogue } from './catalogue.ts';
 export {
   conversationRetentionDays,
   deleteOldConversations,
@@ -49,6 +51,9 @@ export {
   type DailyMetricsView,
   type MetricsPeriod,
 } from './metrics.ts';
+export { mollie, mollieApiUrl, type Fetch, type PaymentStatus } from './mollie.ts';
+export type { OrderView, PaymentOptions } from './orders.ts';
+export type { PriceView } from './prices.ts';
 export { addStaff } from './staff.ts';
 export { editorStates, maxCommentLength, resolutionDays, type ErrorReportView } from './reports.ts';
 export {
