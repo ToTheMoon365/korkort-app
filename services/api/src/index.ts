@@ -4,10 +4,12 @@
 // and official results that learners send, and their handling in the admin.
 // WP-020 adds the coach: its route, storage, Bedrock adapter, cap warning,
 // retention and admin functions. WP-034 adds the app's session starts and
-// crash reports, and the share of sessions without a crash.
+// crash reports, and the share of sessions without a crash. WP-028 adds the
+// price table, the orders and their payments with Mollie in test mode.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
+export type { Catalogue } from './catalogue.ts';
 export {
   conversationRetentionDays,
   deleteOldConversations,
@@ -31,6 +33,9 @@ export {
 } from './invitations.ts';
 export { jsonLogger, type LogEntry, type Logger, type LogLevel, type LogValue } from './log.ts';
 export type { Email, Mailer } from './mail.ts';
+export { mollie, mollieApiUrl, type Fetch, type PaymentStatus } from './mollie.ts';
+export type { OrderView, PaymentOptions } from './orders.ts';
+export type { PriceView } from './prices.ts';
 export { addStaff } from './staff.ts';
 export { editorStates, maxCommentLength, resolutionDays, type ErrorReportView } from './reports.ts';
 export {

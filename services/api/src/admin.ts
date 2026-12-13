@@ -3,11 +3,13 @@ import { z } from 'zod';
 
 import { moveAccount } from './accounts.ts';
 import type { Auth } from './auth.ts';
+import { pilotCatalogue, type Catalogue } from './catalogue.ts';
 import { changeCoachLimits, coachCostView, coachLimitChanges } from './coach.ts';
 import type { Database } from './db/database.ts';
 import { endEntitlement, entitlementsOf } from './entitlements.ts';
 import { invitationList, sendInvitations, swedishDate } from './invitations.ts';
 import type { Mailer } from './mail.ts';
+import { priceList, priceRequest, setPrice } from './prices.ts';
 import { changeReportState, editorStates, errorReportList } from './reports.ts';
 import { isStaff } from './staff.ts';
 import { crashFreeWeek } from './telemetry.ts';
@@ -18,6 +20,8 @@ export interface AdminOptions {
   mailer: Mailer;
   /** The web page where testers download the app, which the invitation links to. */
   appUrl: string;
+  /** The packages that the API sells, by default the pilot's car B package. */
+  catalogue?: Catalogue;
 }
 
 /** The most addresses in one request, well above the pilot's testers. */
@@ -62,11 +66,18 @@ const refusals = {
 /**
  * The admin functions of the pilot (ADR-001): invitations, the ending of
  * given access, the move of an account to a new address, the handling of
- * error reports, the share of app sessions without a crash, and the coach's
- * limits and costs. Every route needs the session of a staff account (SYS-149), which
- * the admin scripts in `tools/admin` send as a bearer token.
+ * error reports, the share of app sessions without a crash, the coach's
+ * limits and costs, and the prices. Every route needs the session of a
+ * staff account (SYS-149), which the admin scripts in `tools/admin` send as
+ * a bearer token.
  */
-export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
+export function adminRoutes({
+  db,
+  auth,
+  mailer,
+  appUrl,
+  catalogue = pilotCatalogue,
+}: AdminOptions): Hono {
   const admin = new Hono();
 
   admin.use('*', async (c, next) => {
@@ -176,6 +187,25 @@ export function adminRoutes({ db, auth, mailer, appUrl }: AdminOptions): Hono {
     const day =
       query.data.week === undefined ? new Date() : new Date(`${query.data.week}T00:00:00Z`);
     return c.json(await crashFreeWeek(db, day));
+  });
+
+  // The price of every package and country bundle for each access period (SWR-ADM-016).
+  admin.get('/prices', async (c) => {
+    return c.json({ prices: await priceList(db, catalogue) });
+  });
+
+  // Sets the price of a package or a country's bundle for an access period (SWR-ADM-016).
+  admin.post('/prices', async (c) => {
+    const request = priceRequest.safeParse(await c.req.json().catch(() => null));
+    if (!request.success) {
+      const error = `Invalid price.\n${z.prettifyError(request.error)}`;
+      return c.json({ error, issues: z.flattenError(request.error) }, 400);
+    }
+    const price = await setPrice(db, catalogue, request.data, new Date());
+    if (price === 'unknown product') {
+      return c.json({ error: `There is no package or bundle ${request.data.product}.` }, 404);
+    }
+    return c.json({ price });
   });
 
   // The AI cost of the month, the cap, the share used and the daily limit (SWR-ADM-003).
