@@ -168,12 +168,12 @@ The table `app_updates` holds each manifest as text with its signature, and `app
 
 ## Prices, orders and payments
 
-The API sells the packages and each country's bundle for 3, 6 or 12 months, with Mollie's hosted checkout for Swish and cards (ADR-007, WP-028). In the pilot the catalogue holds the car B package of Sweden, and every payment is a test payment: `createApp` refuses to start in the pilot with Mollie's live key (SWR-API-039, D-039). The options `payments` and `catalogue` of `createApp` give Mollie, the addresses of the checkout and the packages. Without `payments`, the orders and the webhook answer 503.
+The API sells the packages and each country's bundle for 3, 6 or 12 months, with Mollie's hosted checkout for Swish and cards (ADR-007, WP-028). In the pilot the catalogue holds the car B package of Sweden, and every payment is a test payment: `createApp` refuses to start in the pilot with Mollie's live key (SWR-API-039, D-039). The options `payments` and `catalogue` of `createApp` give Mollie, the addresses of the checkout and the packages. Without `payments`, the checkout tokens, the orders and the webhook answer 503.
 
 | Route | Does |
 |---|---|
 | `GET /api/prices` | The prices that the web checkout shows (SWR-WEB-001): for each priced package and bundle, the packages that it gives, the period, the price with VAT and the VAT, in öre. It needs no session. |
-| `POST /api/checkout-tokens` | A checkout token for the signed-in learner, with which the app opens the web checkout (SWR-APP-099). It holds for 60 minutes, and the API keeps only its hash. |
+| `POST /api/checkout-tokens` | A checkout token for the signed-in learner, with which the app opens the web checkout (SWR-APP-099). It holds for 60 minutes, and the API keeps only its hash. It answers 201 with the token, its expiry and `url`, the address that the app opens: the web checkout's first page from the option `checkoutUrl`, with the token in the fragment as `#token=<token>` (D-126). It answers 401 without a session. |
 | `POST /api/orders` with `{ "checkoutToken", "product", "months" }` | Creates an order with the price from the price table, never from the request (SWR-API-034), and the payment at Mollie. It answers 201 with the order and Mollie's `checkoutUrl`, 401 to a token that does not hold, 404 to an unknown product, 409 to a product without a price for the period, and 502 when Mollie cannot create the payment. |
 | `GET /api/orders/<id>` | The order and the status of its payment, for the web checkout's result page (SWR-WEB-006). The order's random ID is the key. |
 | `POST /api/payments/webhook` | Mollie's call with the payment's ID only. The API fetches the payment from Mollie and trusts nothing else (SWR-API-035). It answers 200, also to an unknown ID as Mollie recommends, and 503 when it cannot fetch the payment, so that Mollie calls again. |
