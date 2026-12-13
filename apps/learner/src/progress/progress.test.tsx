@@ -15,7 +15,7 @@ import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
 import { AreaProgressList } from './AreaProgressList';
 import { ReadinessView } from './ReadinessView';
-import { progressSummary, type ProgressInput } from './summary';
+import { percentOf, progressSummary, readinessOn, type ProgressInput } from './summary';
 import type { TestAreas } from './TestArea';
 
 const minute = 60_000;
@@ -227,5 +227,32 @@ describe('the progress per test area (SWR-APP-034)', () => {
     expect(
       within(screen.getByTestId('progress-rules')).getByText('Oförändrat på 30 dagar'),
     ).toBeOnTheScreen();
+  });
+});
+
+describe('the readiness estimate on the date of an official test (SWR-APP-056)', () => {
+  it('TC-APP-043 counts only the answers given until the end of the test date', () => {
+    const endOfTestDay = now - day;
+    // 150 answers two days ago, of which 80% are right, and the same
+    // questions answered wrong after the test.
+    const before = answers(
+      { vehicle: 50, rules: 50, safety: 50 },
+      { vehicle: 0.8, rules: 0.8, safety: 0.8 },
+    );
+    const after = before.map((event, index) => ({
+      ...event,
+      correct: false,
+      answeredAt: endOfTestDay + (index + 1) * minute,
+    }));
+    const input = { questions, examSessionIds: new Set<string>(), format };
+
+    const sent = readinessOn({ ...input, events: [...before, ...after] }, endOfTestDay);
+
+    expect(sent).toBe(
+      percentOf(estimateReadiness({ ...input, events: before, now: endOfTestDay }).probability),
+    );
+    expect(sent).not.toBe(readinessOn({ ...input, events: [...before, ...after] }, now));
+    // With one answer less, the learner had too few answers on the test date.
+    expect(readinessOn({ ...input, events: before.slice(1) }, endOfTestDay)).toBeNull();
   });
 });

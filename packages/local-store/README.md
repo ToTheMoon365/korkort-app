@@ -100,7 +100,7 @@ A sync brings a survey of the learner's group (SWR-API-072), and the app shows i
 3. Settings that another device changed later replace the local ones through the `SettingsPort`, because the settings live outside the store.
 4. The entitlements of the response replace those of the previous sync. `endedPackages` names a package whose access ended since then, for the notice of SWR-APP-144.
 5. A survey for the learner waits for the next app start (SWR-APP-120). A waiting survey that the API no longer gives, because it was closed, ended or answered on another device, is dropped.
-6. Then the waiting reports go to the API (SWR-APP-054). A report that the API took or refused leaves the device; one that it could not take now stops the round and waits with the rest.
+6. Then the waiting reports go to the API (SWR-APP-054). A report that the API took or refused leaves the device; one that it could not take now stops the round and waits with the rest. An error report and an official result go with the ID that the device gave them, so that the API stores one that the device sends again after a lost response once.
 
 When the API cannot be reached, the sync stops and the rest waits for the next one; nothing is lost. `httpConnection({ apiUrl, token, fetch })` is the connection over HTTP with the device's session.
 

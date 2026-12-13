@@ -32,6 +32,12 @@ const resolved: readonly ReportState[] = ['rejected', 'fixed'];
 
 /** An error report as the app sends it. */
 export const errorReportRequest = z.object({
+  /**
+   * The ID that the device gave the report. A report that the device sends
+   * again, because the API's response was lost, is then stored once
+   * (SWR-APP-054). An app that sends none gets a new ID.
+   */
+  id: z.uuid().optional(),
   questionId: z
     .string()
     .max(100)
@@ -44,6 +50,8 @@ export const errorReportRequest = z.object({
 
 /** An official result as the app sends it. */
 export const officialResultRequest = z.object({
+  /** The ID that the device gave the result, so that a result sent again is stored once. */
+  id: z.uuid().optional(),
   testDate: z.iso.date({ error: 'must be a date such as 2027-03-31' }),
   licenceCategory: z
     .string()
@@ -56,7 +64,8 @@ export const officialResultRequest = z.object({
 
 /**
  * Stores an error report, named by the account's analytics ID and not by its
- * ID (SWR-API-001). It starts as new (SWR-API-002).
+ * ID (SWR-API-001). It starts as new (SWR-API-002). A report with the ID of
+ * one that the API holds is the same report sent again, which is stored once.
  */
 export async function storeErrorReport(
   db: Database,
@@ -72,9 +81,11 @@ export async function storeErrorReport(
   const [stored] = await db
     .insert(errorReports)
     .values({ ...report, analyticsId: account.analyticsId, reportedAt: now })
+    .onConflictDoNothing()
     .returning({ id: errorReports.id });
-  if (stored === undefined) throw new Error('The error report was not stored.');
-  return stored.id;
+  const id = stored?.id ?? report.id;
+  if (id === undefined) throw new Error('The error report was not stored.');
+  return id;
 }
 
 /** An error report as the admin shows it. */
@@ -157,7 +168,10 @@ export async function changeReportState(
 
 export type ResultStorage = { stored: string } | { refused: 'future date' };
 
-/** Stores an official result report with the account (SWR-API-004). */
+/**
+ * Stores an official result report with the account (SWR-API-004), once
+ * when the device sends it again with the same ID.
+ */
 export async function storeOfficialResult(
   db: Database,
   userId: string,
@@ -168,7 +182,9 @@ export async function storeOfficialResult(
   const [stored] = await db
     .insert(officialResults)
     .values({ ...result, userId, reportedAt: now })
+    .onConflictDoNothing()
     .returning({ id: officialResults.id });
-  if (stored === undefined) throw new Error('The official result was not stored.');
-  return { stored: stored.id };
+  const id = stored?.id ?? result.id;
+  if (id === undefined) throw new Error('The official result was not stored.');
+  return { stored: id };
 }

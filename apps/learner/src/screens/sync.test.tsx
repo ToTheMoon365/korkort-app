@@ -1,14 +1,17 @@
 // The sync of a signed-in device through the app's real layout, router and
-// local store (WP-026). A fake API answers as `POST /api/sync` does
-// (services/api/test/sync.test.ts), and the device's clock and timers are
-// simulated. The system test cases TC-APP-066 and TC-APP-067 check the same
-// on emulators against the pilot's server.
+// local store (WP-026), with the reports that the learner made offline
+// (WP-024). A fake API answers as `POST /api/sync` does
+// (services/api/test/sync.test.ts) and takes the reports, and the device's
+// clock and timers are simulated. The system test cases TC-APP-041,
+// TC-APP-043, TC-APP-066 and TC-APP-067 check the same on emulators against
+// the pilot's server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import {
   answerEvents,
   recordAnswer,
   unconfirmedEvents,
+  waitingReports,
   type StoredAnswer,
   type SyncRequestBody,
   type SyncResponseBody,
@@ -32,6 +35,8 @@ import {
 import { PracticeScopeScreen } from './PracticeScopeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
+import { ReportScreen } from './ReportScreen';
+import { ResultReportScreen } from './ResultReportScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
 
@@ -42,6 +47,8 @@ const routes = {
   settings: SettingsScreen,
   'practice/index': PracticeScopeScreen,
   'practice/session': PracticeSessionScreen,
+  report: ReportScreen,
+  'result-report': ResultReportScreen,
 };
 
 const apiUrl = 'https://api.kortklar.test';
@@ -62,7 +69,19 @@ interface FakeApi {
   entitlements: SyncResponseBody['entitlements'];
   change: number;
   requests: SyncRequestBody[];
+  /** The reports that the API took, with their route, such as `/api/error-reports`. */
+  reports: { route: string; body: unknown }[];
+  /** A route whose next response is lost on the way, after the API took the report. */
+  loseResponseTo: string | undefined;
 }
+
+/** The API's routes for the reports of the outbox. */
+const reportRoutes = [
+  '/api/error-reports',
+  '/api/official-results',
+  '/api/app-sessions',
+  '/api/crash-reports',
+];
 
 let api: FakeApi;
 
@@ -120,10 +139,21 @@ beforeEach(() => {
     entitlements: [{ package: 'test', endsOn: '2099-12-31' }],
     change: 0,
     requests: [],
+    reports: [],
+    loseResponseTo: undefined,
   };
   globalThis.fetch = jest.fn((url: string, init: { body: string }) => {
     if (!api.online) return Promise.reject(new TypeError('Network request failed'));
-    if (url !== `${apiUrl}/api/sync`) {
+    const route = url.slice(apiUrl.length);
+    if (reportRoutes.includes(route)) {
+      api.reports.push({ route, body: JSON.parse(init.body) as unknown });
+      if (api.loseResponseTo === route) {
+        api.loseResponseTo = undefined;
+        return Promise.reject(new TypeError('Network request failed'));
+      }
+      return Promise.resolve({ status: 201, json: () => Promise.resolve({}) });
+    }
+    if (route !== '/api/sync') {
       return Promise.resolve({ status: 404, json: () => Promise.resolve({}) });
     }
     const body = sync(JSON.parse(init.body) as SyncRequestBody);
@@ -351,5 +381,90 @@ describe('the sync of a signed-in device (WP-026)', () => {
     await wait(60_000);
 
     expect(api.requests).toHaveLength(0);
+  });
+});
+
+describe('the reports made offline (SWR-APP-054, SWR-APP-056)', () => {
+  /** The reports that the API took on a route. */
+  function received(route: string) {
+    return api.reports.filter((report) => report.route === route).map((report) => report.body);
+  }
+
+  /** The ID of the one report of a kind that waits on the device. */
+  function waitingId(kind: 'error-report' | 'official-result'): string {
+    const [report, ...others] = waitingReports(openStore()).filter(
+      (waiting) => waiting.kind === kind,
+    );
+    if (report === undefined || others.length > 0) throw new Error(`Not one ${kind} waits.`);
+    return report.id;
+  }
+
+  it('TC-APP-041 sends an error report made offline when the connection returns, and again with the same ID when the response was lost', async () => {
+    grantAccess();
+    api.online = false;
+    signedIn();
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await press('Rapportera fel');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Rätt svar är fel' }));
+    await fireEvent.changeText(
+      screen.getByLabelText('Kommentar (valfri)'),
+      'Alternativ b borde vara rätt.',
+    );
+    await press('Skicka');
+    await wait(30_000);
+    const id = waitingId('error-report');
+    expect(received('/api/error-reports')).toEqual([]);
+
+    // The connection returns, and the API's response to the report is lost.
+    api.online = true;
+    api.loseResponseTo = '/api/error-reports';
+    await wait(25_000);
+    expect(received('/api/error-reports')).toHaveLength(1);
+    expect(waitingId('error-report')).toBe(id);
+
+    await wait(25_000);
+    const report = {
+      id,
+      questionId: 'test-q-2-01',
+      contentVersion: 1,
+      contentLanguage: 'sv',
+      category: 'wrong-answer',
+      comment: 'Alternativ b borde vara rätt.',
+    };
+    // The API stores a report that it gets again with the same ID once.
+    expect(received('/api/error-reports')).toEqual([report, report]);
+    expect(waitingReports(openStore())).toEqual([]);
+  });
+
+  it('TC-APP-043 sends an official result made offline when the connection returns', async () => {
+    api.online = false;
+    signedIn();
+    await renderRouter(routes, { initialUrl: '/progress' });
+    await press('Rapportera provresultat');
+    await fireEvent.changeText(
+      screen.getByLabelText('Datum för provet (ÅÅÅÅ-MM-DD)'),
+      '2027-03-09',
+    );
+    await fireEvent.press(screen.getByRole('radio', { name: 'Underkänd' }));
+    await press('Skicka');
+    await wait(30_000);
+    const id = waitingId('official-result');
+    expect(received('/api/official-results')).toEqual([]);
+
+    api.online = true;
+    await wait(25_000);
+    expect(received('/api/official-results')).toEqual([
+      {
+        id,
+        testDate: '2027-03-09',
+        licenceCategory: 'B',
+        attempt: 1,
+        passed: false,
+        // The learner has answered too few questions for an estimate.
+        readiness: null,
+      },
+    ]);
+    expect(waitingReports(openStore())).toEqual([]);
   });
 });

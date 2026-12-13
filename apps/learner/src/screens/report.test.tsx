@@ -1,7 +1,8 @@
 // Error reports and official results through the app's real layout, router
 // and local store, with the release of the test package (WP-024). The
-// reports wait in the outbox until a sync sends them; the system test cases
-// TC-APP-041 and TC-APP-043 check the sending on a device (WP-038).
+// reports wait in the outbox until a sync sends them, which sync.test.tsx
+// checks; the system test cases TC-APP-041 and TC-APP-043 check the sending
+// on emulators against the pilot's server (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import { waitingReports } from '@kortklar/local-store';

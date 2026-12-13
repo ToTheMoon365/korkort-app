@@ -275,32 +275,70 @@ describe('the same data on two devices (SWR-APP-085, SWR-APP-086)', () => {
 });
 
 describe('reports and entitlements', () => {
-  it('sends the waiting reports after the answers (SWR-APP-054)', async () => {
-    const phone = newDevice();
-    queueReport(
-      phone,
-      {
-        kind: 'error-report',
-        report: {
-          questionId: 'test-q-1-01',
-          contentVersion: 1,
-          contentLanguage: 'sv',
-          category: 'wrong-answer',
-          comment: 'Fel svar.',
-        },
-      },
-      { now: Date.now(), random: crypto.getRandomValues(new Uint8Array(10)) },
-    );
+  const errorReport = {
+    kind: 'error-report',
+    report: {
+      questionId: 'test-q-1-01',
+      contentVersion: 1,
+      contentLanguage: 'sv',
+      category: 'wrong-answer',
+      comment: 'Fel svar.',
+    },
+  } as const;
+  const officialResult = {
+    kind: 'official-result',
+    report: {
+      testDate: '2026-12-09',
+      licenceCategory: 'B',
+      attempt: 1,
+      passed: false,
+      readiness: 64,
+    },
+  } as const;
+  const clock = () => ({ now: Date.now(), random: crypto.getRandomValues(new Uint8Array(10)) });
 
-    expect((await sync(phone)).reportsSent).toBe(1);
+  it('sends the waiting reports after the answers (SWR-APP-054, SWR-APP-056)', async () => {
+    const phone = newDevice();
+    const report = queueReport(phone, errorReport, clock());
+    const result = queueReport(phone, officialResult, clock());
+
+    expect((await sync(phone)).reportsSent).toBe(2);
     expect(waitingReports(phone)).toEqual([]);
     expect(await api.db.select().from(schema.errorReports)).toEqual([
-      expect.objectContaining({
-        questionId: 'test-q-1-01',
-        category: 'wrong-answer',
-        comment: 'Fel svar.',
-      }),
+      expect.objectContaining({ id: report.id, ...errorReport.report }),
     ]);
+    expect(await api.db.select().from(schema.officialResults)).toEqual([
+      expect.objectContaining({ id: result.id, ...officialResult.report }),
+    ]);
+  });
+
+  it('stores a report once when the response to it was lost on the way (SWR-APP-054)', async () => {
+    const phone = newDevice();
+    const report = queueReport(phone, errorReport, clock());
+    const result = queueReport(phone, officialResult, clock());
+    // The API stores each report, but the device does not hear back the
+    // first time, so it sends the report again at the next sync.
+    const lost = new Set<string>();
+    const losing: SyncConnection = {
+      sync: (request) => connection().sync(request),
+      async deliver(waiting) {
+        const delivery = await connection().deliver(waiting);
+        if (lost.has(waiting.id)) return delivery;
+        lost.add(waiting.id);
+        return 'retry';
+      },
+    };
+
+    for (let round = 1; round <= 3; round += 1) await sync(phone, undefined, losing);
+
+    expect(lost).toEqual(new Set([report.id, result.id]));
+    expect(waitingReports(phone)).toEqual([]);
+    expect(await api.db.select({ id: schema.errorReports.id }).from(schema.errorReports)).toEqual([
+      { id: report.id },
+    ]);
+    expect(
+      await api.db.select({ id: schema.officialResults.id }).from(schema.officialResults),
+    ).toEqual([{ id: result.id }]);
   });
 
   it('keeps the entitlements of each sync, and names a package whose access ended (SWR-APP-144)', async () => {

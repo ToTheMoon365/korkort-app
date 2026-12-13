@@ -118,6 +118,21 @@ describe('error reports (SWR-API-001, SWR-API-002)', () => {
     expect(await api.db.select().from(schema.errorReports)).toHaveLength(1);
   });
 
+  it('stores a report once when the app sends it again with the same ID (SWR-APP-054)', async () => {
+    // The device gave the report this ID, and the API's first response was lost.
+    const id = '0193b2c4-0000-7000-8000-000000000001';
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const response = await send('/error-reports', { ...report, id });
+      expect(response.status).toBe(201);
+      expect(await response.json()).toEqual({ id });
+    }
+
+    expect(await api.db.select({ id: schema.errorReports.id }).from(schema.errorReports)).toEqual([
+      { id },
+    ]);
+    expect((await send('/error-reports', { ...report, id: 'report-1' })).status).toBe(400);
+  });
+
   it('needs the learner to be signed in', async () => {
     expect((await send('/error-reports', report, null)).status).toBe(401);
     expect((await send('/error-reports', report, 'not-a-token')).status).toBe(401);
@@ -217,6 +232,19 @@ describe('official results (SWR-API-004)', () => {
         reportedAt: now,
       },
     ]);
+  });
+
+  it('stores a result once when the app sends it again with the same ID (SWR-APP-056)', async () => {
+    const id = '0193b2c4-0000-7000-8000-000000000002';
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const response = await send('/official-results', { ...result, id });
+      expect(response.status).toBe(201);
+      expect(await response.json()).toEqual({ id });
+    }
+
+    expect(
+      await api.db.select({ id: schema.officialResults.id }).from(schema.officialResults),
+    ).toEqual([{ id }]);
   });
 
   it('takes a result without a readiness estimate, and refuses a test date in the future', async () => {

@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.28
+version: 1.29
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1419,3 +1419,4 @@ status: approved
 | 1.26 | 2026-12-13 | TC-APP-100 passed: `packages/local-store/test/telemetry.test.ts` starts 10 app sessions through the local store and the sync against the API on PGlite, with a crash in 2 of them and one of those queued offline. The API gets both reports with the app version, the system version and the stack trace and without the email address, sign-in code, token and quoted text that the error held, and the week's crash-free share is 80%. `apps/learner/src/telemetry/telemetry.test.tsx` covers the app's part: the session at start and after 30 minutes in the background, and the reports from the global error handler and from unhandled promise rejections (WP-034). TC-APP-101 reads the share with `pnpm admin crash-free`. |
 | 1.27 | 2026-12-13 | TC-APP-077 passed: `apps/learner/src/access/access.test.ts` gives the access check the entitlements of an invitation, a web purchase and a store purchase, and one that expired, as the sync returns them, without their source. Access follows only their validity, until the end of the last day. `apps/learner/src/screens/access.test.tsx` runs the access through the app's router: signed out, after a sign-in, without an entitlement, offline after the last day and with the store of another account. |
 | 1.28 | 2026-12-13 | `apps/learner/src/screens/prompts.test.tsx` runs the procedures of TC-APP-091 and TC-APP-092 through the router with a fake API and a simulated clock, and `packages/local-store/test/surveys.test.ts` sends a survey reply and a reason after a break through the sync to the API on PGlite, which stores them under the analytics ID. The system test cases stay approved until they run on emulators against the pilot's server. |
+| 1.29 | 2026-12-13 | `apps/learner/src/screens/sync.test.tsx` runs the procedures of TC-APP-041 and TC-APP-043 through the router with a fake API and a simulated clock: a report and a result made offline reach the API at the first sync after the connection returns, and a report whose response was lost goes again with the same ID. `packages/local-store/test/sync.test.ts` sends both through the sync to the API on PGlite, which stores each once, and `apps/learner/src/progress/progress.test.tsx` checks that the readiness estimate counts only the answers until the end of the test date. The system test cases stay approved until they run on emulators against the pilot's server. |

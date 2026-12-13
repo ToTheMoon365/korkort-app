@@ -6,7 +6,13 @@
 // starts a sync; this module only runs it.
 import { answerEvents, type StoredAnswer } from './answers.ts';
 import type { Database } from './database.ts';
-import { reportRoutes, sendWaitingReports, type Delivery, type WaitingReport } from './outbox.ts';
+import {
+  reportRoutes,
+  requestBody,
+  sendWaitingReports,
+  type Delivery,
+  type WaitingReport,
+} from './outbox.ts';
 import { takeSurvey, type DeviceSurvey } from './surveys.ts';
 
 /** The most answer events in one request, as the API takes them. */
@@ -275,7 +281,7 @@ export function httpConnection({
       return (await response.json()) as SyncResponseBody;
     },
     async deliver(report) {
-      const response = await post(reportRoutes[report.kind], report.report);
+      const response = await post(reportRoutes[report.kind], requestBody(report));
       if (response === undefined) return 'retry';
       if (response.status === 201) return 'sent';
       if (response.status === 400) return 'refused';

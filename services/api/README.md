@@ -78,8 +78,8 @@ The app sends these with the learner's session as a bearer token. Without a sess
 
 | Route | Does |
 |---|---|
-| `POST /api/error-reports` with `{ "questionId", "contentVersion", "contentLanguage", "category", "comment" }` | Stores an error report as `new` (SWR-API-001, SWR-API-002). The category is one of `wrong-answer`, `explanation`, `translation`, `image` and `other`, and the comment is optional, up to 500 characters. |
-| `POST /api/official-results` with `{ "testDate", "licenceCategory", "attempt", "passed", "readiness" }` | Stores the result of an official theory test with the account (SWR-API-004). `readiness` is the readiness estimate on the test date in percent, or `null`. The date cannot be in the future. |
+| `POST /api/error-reports` with `{ "id", "questionId", "contentVersion", "contentLanguage", "category", "comment" }` | Stores an error report as `new` (SWR-API-001, SWR-API-002). The category is one of `wrong-answer`, `explanation`, `translation`, `image` and `other`, and the comment is optional, up to 500 characters. The optional `id` is the UUID that the device gave the report: a report with the ID of one that the API holds was sent again after a lost response, and the API answers 201 without storing it twice (SWR-APP-054). |
+| `POST /api/official-results` with `{ "id", "testDate", "licenceCategory", "attempt", "passed", "readiness" }` | Stores the result of an official theory test with the account (SWR-API-004). `readiness` is the readiness estimate on the test date in percent, or `null`. The date cannot be in the future. The optional `id` works as for an error report. |
 
 An error report names the account only by its analytics ID, a random ID in `users.analytics_id` (PD-012). When an account is deleted, its reports lose the analytics ID and the comment, and the rest stays as part of the content's history (PD-015). A trigger in the migration empties the comment.
 
