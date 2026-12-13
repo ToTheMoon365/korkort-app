@@ -68,10 +68,10 @@ export function appConfig(config: ExpoConfig, env: ConfigEnvironment): ExpoConfi
       ? {
           enabled: true,
           url: new URL('/api/updates/manifest', apiUrl).href,
-          // The app asks for an update at each start and applies it at the
-          // next start, without making the learner wait.
-          checkAutomatically: 'ON_LOAD',
-          fallbackToCacheTimeout: 0,
+          // expo-updates never checks on its own. The app asks at each start
+          // and downloads a new version only with the learner's consent
+          // (src/updates/UpdatesProvider.tsx, D-125).
+          checkAutomatically: 'NEVER',
           codeSigningCertificate,
           codeSigningMetadata,
         }

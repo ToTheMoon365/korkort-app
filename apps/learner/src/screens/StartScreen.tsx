@@ -16,6 +16,7 @@ import { Screen } from '../design/Screen';
 import { spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { UpdateNotice } from '../updates/UpdateNotice';
 
 // The product name is the same in every language.
 const productName = 'Kortklar';
@@ -53,6 +54,7 @@ export function StartScreen() {
           </AppText>
           <AppText style={styles.centred}>{t('start.tagline')}</AppText>
         </View>
+        <UpdateNotice />
         <View style={styles.actions}>
           {release === undefined ? (
             <AppText variant="muted" style={styles.centred}>

@@ -16,14 +16,13 @@ describe('the updates over the air (SWR-APP-136, SWR-APP-143)', () => {
     expect(config.extra).toEqual({ supportsRTL: false });
   });
 
-  it('loads the updates from the API over https and applies them at the next start', () => {
+  it('loads the updates from the API over https, and never on its own', () => {
     const config = appConfig(base, { KORTKLAR_API_URL: 'https://api.example.org/', ...controller });
     expect(config.extra).toEqual({ supportsRTL: false, apiUrl: 'https://api.example.org' });
     expect(config.updates).toEqual({
       enabled: true,
       url: 'https://api.example.org/api/updates/manifest',
-      checkAutomatically: 'ON_LOAD',
-      fallbackToCacheTimeout: 0,
+      checkAutomatically: 'NEVER',
       codeSigningCertificate: './certs/code-signing-certificate.pem',
       // The key ID and the algorithm of signManifest in tools/admin/updates.ts.
       codeSigningMetadata: { keyid: 'main', alg: 'rsa-v1_5-sha256' },

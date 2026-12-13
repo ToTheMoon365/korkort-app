@@ -34,6 +34,17 @@
     "about": "Om appen",
     "openSource": "Öppen källkod"
   },
+  "updates": {
+    "title": "Uppdateringar",
+    "hint": "Nya versioner av appen rättar fel och lägger till frågor. Appen ändras bara när du har sagt ja.",
+    "ask": "Fråga mig före varje uppdatering",
+    "automatic": "Uppdatera automatiskt",
+    "available": "Det finns en ny version av appen.",
+    "updateNow": "Uppdatera nu",
+    "later": "Inte nu",
+    "downloading": "Hämtar den nya versionen. Appen startar om när den är klar.",
+    "failed": "Det gick inte att hämta den nya versionen. Kontrollera anslutningen och försök igen."
+  },
   "practice": {
     "title": "Öva",
     "choose": "Välj vad du vill öva på.",
