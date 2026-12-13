@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.17
+version: 0.18
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -21,18 +21,19 @@ Claude keeps the register current, and the PO approves each change by merging it
 - A pull request updates this register when it stores a new personal data item, sends one to a service, or adds a service that receives one.
 - The IDs `PD-nnn` and `SVC-nnn` are never reused or renumbered. When the system stops storing an item, the item moves to section 8 with the date.
 - TC-API-043 compares the register with the database schemas, the analytics events and the services. It runs before the pilot starts and before each release.
+- A change to section 4 that a tester would notice also changes the privacy notice in the app (`apps/learner/src/legal/documents.ts`), which then gets a new version and date.
 - "Personal data" has the meaning of the GDPR: any information about a person who can be identified. Pseudonymous data, such as data under an analytics ID, is personal data while the system can link it to an account.
 
 ## 2. Roles, data subjects and scope
 
 **Controller.** The controller decides why and how personal data is processed, and the privacy notice names it.
 
-- The pilot has no company (D-038). The person who runs the pilot, the PO, is therefore the controller (G-6).
+- The pilot has no company (D-038). The person who runs the pilot, the PO, is therefore the controller (G-6). The privacy notice and the terms of use in the app name the PO with a contact address, which the app's build takes from its environment (`EXPO_PUBLIC_CONTROLLER_NAME` and `EXPO_PUBLIC_CONTROLLER_EMAIL`), so that the repository holds neither.
 - From the public launch, the company is the controller.
 
 **Data subjects:**
 
-- Testers: the invited learners of the pilot. Learners may be 15 to 17 years old (D-021). In the pilot, the PO chooses whom to invite (SYS-079, G-7).
+- Testers: the invited learners of the pilot. Learners may be 15 to 17 years old (D-021). In the pilot, the PO chooses whom to invite, from 15 years, and invites a tester under 18 only after a guardian has accepted the terms of use (D-123).
 - Invited people who have not yet created an account.
 - Staff: the business owner and anyone else with a staff account. In the pilot, this is only the PO.
 - From the launch, also buyers, guardians and supervisors (D-043).
@@ -186,8 +187,8 @@ These services decide themselves how they use the data they receive. They sign n
 | G-3 | Expired sign-in codes, old code requests, ended sessions and unused invitations stay in the database until something deletes them. | WP-010 part 2 adds a daily job that deletes them as section 4.1 says. | Claude | Open |
 | G-4 | Request loggers, such as pino-http, log the remote IP address by default. | WP-010 part 2 sets up the API's logger to leave out the IP address, with a test. | Claude | Open |
 | G-5 | Scaleway keeps the subject and the recipient of every email for as long as the sending domain is active. The sign-in email in #65 puts the code in its subject. | The subject carries no code (fixed in #65). When an account is erased, the PO asks Scaleway's support to delete its sending records. This continues until Scaleway lets customers set the retention, which it plans for 2027. | Claude; the PO | Open |
-| G-6 | The pilot has no company, so the PO is the controller as a private person, and the privacy notice must name them with contact details. | The PO decides before the privacy notice is written. | PO | Open |
-| G-7 | Testers may be 15 to 17 years old. Under föräldrabalken (9 kap. 1 §), a person under 18 cannot take on obligations without a guardian, so a guardian may need to accept the terms of use. | The PO decides whether the pilot invites testers under 18. If the pilot invites only adults, the question does not arise until the launch. | PO | Open |
+| G-6 | The pilot has no company, so the PO is the controller as a private person, and the privacy notice must name them with contact details. | Decided on 2026-12-13: the privacy notice and the terms name the PO with full name and a contact address, which the app's build takes from its environment, so that the repository holds neither. | PO | Closed |
+| G-7 | Testers may be 15 to 17 years old. Under föräldrabalken (9 kap. 1 §), a person under 18 cannot take on obligations without a guardian, so a guardian may need to accept the terms of use. | The PO decided to invite testers of every age from 15 (D-123). A guardian accepts the terms of use before a tester under 18 is invited, and the terms and the privacy notice say so. | PO | Closed |
 
 ## 8. Items no longer stored
 
@@ -214,3 +215,4 @@ None yet.
 | 0.15 | 2026-12-13 | WP-012: PD-023 names the API's update server, what it reads from a request and the count of requests per update. The updates themselves are not personal data (section 4.7). |
 | 0.16 | 2026-12-13 | WP-028: PD-025 names the orders and the checkout tokens, and what Mollie receives with a payment. PD-006 names the start of an entitlement and the order that gave it. The planned purchase records of the launch keep the consent, the guarantee conditions, the receipt and the store purchase IDs. |
 | 0.17 | 2026-12-13 | WP-035: on the device, the survey replies and the reasons after a break (PD-016) wait in the table `outbox` until the API has them, and PD-026 names the last use of the app, which only the device keeps. A report now leaves the device as soon as the API took or refused it, as PD-009 and PD-013 to PD-016 say; before, the device kept the reports that it had sent. |
+| 0.18 | 2026-12-13 | WP-011: the app shows the privacy notice, which follows section 4, and the terms of use (SWR-APP-082, SWR-APP-083). G-6 and G-7 are closed: the PO is named as the controller with a contact address from the build's environment, and the pilot invites testers from 15 with a guardian's acceptance of the terms for those under 18 (D-123). A new rule keeps the privacy notice in step with section 4. |

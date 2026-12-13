@@ -171,6 +171,12 @@
     "changeDown_other": "Ned {{count}} procentenheter på 30 dagar",
     "changeNone": "Oförändrat på 30 dagar"
   },
+  "legal": {
+    "privacyNotice": "Integritetsmeddelande",
+    "termsOfUse": "Användarvillkor",
+    "version": "Version {{version}}, gäller från {{date}}",
+    "onlySwedish": "Under piloten finns den här texten bara på svenska."
+  },
   "openSource": {
     "title": "Öppen källkod",
     "intro": "Kortklar innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
@@ -250,6 +256,8 @@
     "intro": "Skriv din e-postadress. Vi skickar en kod på sex siffror dit.",
     "email": "E-postadress",
     "invalidEmail": "Skriv en giltig e-postadress.",
+    "terms": "Läs hur vi behandlar dina personuppgifter och vilka villkor som gäller innan du ber om en kod.",
+    "acceptTerms": "Jag godkänner användarvillkoren. Är jag under 18 år har min vårdnadshavare också godkänt dem.",
     "sendCode": "Skicka kod",
     "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
     "code": "Kod",

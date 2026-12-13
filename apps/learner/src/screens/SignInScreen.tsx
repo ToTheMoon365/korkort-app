@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, TextInput } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
@@ -8,6 +8,8 @@ import { isEmail } from '../account/email';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { Choice } from '../design/Choice';
+import { LinkRow } from '../design/LinkRow';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
@@ -17,6 +19,9 @@ type Problem = 'invalidEmail' | 'wrongCode' | 'tooManyAttempts' | 'tooManyCodes'
 /**
  * Sign-in with the email address and the one-time code that the API sends
  * to it (SWR-APP-081). The session goes to secure storage (SWR-APP-084).
+ * The API creates the account when it first takes a code, so the person
+ * reads the privacy notice and the terms of use and accepts the terms
+ * before the app asks for a code (S04, SWR-APP-082).
  */
 export function SignInScreen() {
   const { t } = useTranslation();
@@ -26,6 +31,7 @@ export function SignInScreen() {
   const [step, setStep] = useState<'email' | 'code' | 'done'>('email');
   const [problem, setProblem] = useState<Problem>();
   const [busy, setBusy] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const { apiUrl, fetch } = account;
 
   if (apiUrl === undefined) {
@@ -38,6 +44,7 @@ export function SignInScreen() {
   const address = email.trim().toLowerCase();
 
   async function sendCode(url: string) {
+    if (!accepted) return;
     if (!isEmail(address)) {
       setProblem('invalidEmail');
       return;
@@ -94,6 +101,28 @@ export function SignInScreen() {
               style={styles.input}
               testID="sign-in-email"
             />
+            <AppText>{t('signIn.terms')}</AppText>
+            <View>
+              <LinkRow
+                href={{ pathname: '/legal', params: { document: 'privacy' } }}
+                label={t('legal.privacyNotice')}
+                testID="privacy-notice"
+              />
+              <LinkRow
+                href={{ pathname: '/legal', params: { document: 'terms' } }}
+                label={t('legal.termsOfUse')}
+                testID="terms-of-use"
+              />
+            </View>
+            <Choice
+              role="checkbox"
+              label={t('signIn.acceptTerms')}
+              checked={accepted}
+              onPress={() => {
+                setAccepted(!accepted);
+              }}
+              testID="accept-terms"
+            />
           </>
         ) : (
           <>
@@ -119,7 +148,7 @@ export function SignInScreen() {
         {step === 'email' ? (
           <Button
             label={t('signIn.sendCode')}
-            disabled={busy || address === ''}
+            disabled={busy || address === '' || !accepted}
             onPress={() => {
               void sendCode(apiUrl);
             }}

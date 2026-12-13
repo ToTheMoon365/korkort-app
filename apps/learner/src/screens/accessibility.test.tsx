@@ -196,6 +196,9 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Logga in');
     expectAccessible();
     await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
+    await fireEvent.press(
+      screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
+    );
     await press('Skicka kod');
     expectAccessible();
     await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');

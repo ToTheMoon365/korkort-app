@@ -63,9 +63,11 @@ async function press(name: string | RegExp) {
   await fireEvent.press(screen.getByRole('button', { name }));
 }
 
+/** Opens the sign-in from the settings and accepts the terms of use, as before a code (TC-APP-064). */
 async function openSignIn() {
   await renderRouter(routes, { initialUrl: '/settings' });
   await press('Logga in');
+  await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }));
 }
 
 async function askForCode(email = '  Tester@Example.org ') {

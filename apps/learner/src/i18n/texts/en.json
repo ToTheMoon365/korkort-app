@@ -171,6 +171,12 @@
     "changeDown_other": "Down {{count}} percentage points in 30 days",
     "changeNone": "No change in 30 days"
   },
+  "legal": {
+    "privacyNotice": "Privacy notice",
+    "termsOfUse": "Terms of use",
+    "version": "Version {{version}}, valid from {{date}}",
+    "onlySwedish": "During the pilot, this text is only available in Swedish."
+  },
   "openSource": {
     "title": "Open-source software",
     "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
@@ -250,6 +256,8 @@
     "intro": "Enter your email address. We send a six-digit code to it.",
     "email": "Email address",
     "invalidEmail": "Enter a valid email address.",
+    "terms": "Before you ask for a code, read how we handle your personal data and which terms apply.",
+    "acceptTerms": "I accept the terms of use. If I am under 18, my guardian has also accepted them.",
     "sendCode": "Send code",
     "codeSent": "If the address has an invitation, we have sent a code to {{email}}. The code is valid for 10 minutes.",
     "code": "Code",
