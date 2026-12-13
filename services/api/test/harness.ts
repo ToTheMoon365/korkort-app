@@ -52,6 +52,7 @@ export async function testApi(
     mailer,
     secret: randomBytes(32).toString('hex'),
     baseURL: 'http://localhost',
+    ...(options.log === undefined ? {} : { log: options.log }),
   });
   const app = createApp({
     db,

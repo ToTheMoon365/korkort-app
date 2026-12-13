@@ -32,6 +32,14 @@ pnpm admin end-access anna@example.org
 
 `end-access` ends the access that the tester got from invitations before its end date (SWR-ADM-026). The access ends at once, and the tester keeps the account and their answers and can still sign in. A new invitation gives access again.
 
+## Moving an account
+
+```sh
+pnpm admin move-account anna@example.org anna.svensson@example.org
+```
+
+`move-account` gives a tester's account a new address, for a tester who can no longer use the old one (SWR-ADM-009). The account keeps its access and its answers, and every device session ends, so the tester signs in again with the new address (SWR-API-016). A tester who still reads the old address changes it in the app instead, with a code sent to the new address.
+
 ## Error reports
 
 ```sh

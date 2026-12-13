@@ -8,7 +8,10 @@ import { spacing } from '../design/tokens';
 
 import { useAccount } from './AccountProvider';
 
-/** The account in the settings: sign in, or who is signed in and sign out (SWR-APP-081). */
+/**
+ * The account in the settings: sign in, or who is signed in, the change of
+ * address and sign out (SWR-APP-081, SWR-APP-088).
+ */
 export function AccountSection() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -23,6 +26,13 @@ export function AccountSection() {
       ) : state.status === 'signed in' ? (
         <>
           <AppText>{t('account.signedInAs', { email: state.email })}</AppText>
+          <Button
+            variant="secondary"
+            label={t('account.changeEmail')}
+            onPress={() => {
+              router.push('/change-email');
+            }}
+          />
           <Button
             variant="secondary"
             label={t('account.signOut')}

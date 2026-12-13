@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.24
+version: 1.25
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1496,7 +1496,7 @@ The app shall let the learner change their email address, with effect only after
 id: SWR-APP-088
 title: Change of email address
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-078
@@ -2477,3 +2477,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.22 | 2026-12-12 | WP-011 adds the sign-in with an email code, and keeps the session in expo-secure-store. SWR-APP-081 and SWR-APP-084 are implemented. TC-APP-063 needs the pilot's server, and TC-APP-065 a review of a device backup |
 | 1.23 | 2026-12-13 | WP-026 starts the sync in the app: after sign-in and at start, which restores a new device, 2 seconds after a change, every 25 seconds in the foreground and at once on return to it. SWR-APP-078 and SWR-APP-113 are verified, because TC-APP-060 and TC-APP-085 pass. SWR-APP-085, SWR-APP-086, SWR-APP-087, SWR-APP-127, SWR-APP-130 and SWR-APP-144 are implemented until their system test cases run on emulators (WP-038) and against the pilot's server (TC-ADM-007). |
 | 1.24 | 2026-12-13 | WP-022 adds the coach screen, reached from the explanation in practice and from the exam review. SWR-APP-037 is verified, because TC-APP-029 passes. SWR-APP-035, SWR-APP-036 and SWR-APP-038 to SWR-APP-042 are implemented. Their system test cases TC-APP-028 and TC-APP-030 to TC-APP-033 need the gateway with recorded model responses (WP-038). |
+| 1.25 | 2026-12-13 | WP-027 adds the change of email address to the settings. SWR-APP-088 is implemented until its system test case TC-APP-068 runs against the pilot's server (WP-038, D-116). |

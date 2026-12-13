@@ -100,6 +100,16 @@ export function adminClient({ apiUrl, token, fetch: send = fetch }: AdminClientO
       const route = `/api/admin/entitlements/${encodeURIComponent(id)}/end`;
       return (await call<{ entitlement: EntitlementView }>('POST', route)).entitlement;
     },
+    /** Moves a tester's account to a new address, and ends its device sessions (SWR-ADM-009). */
+    async moveAccount(from: string, to: string): Promise<{ email: string; endedSessions: number }> {
+      return (
+        await call<{ moved: { email: string; endedSessions: number } }>(
+          'POST',
+          '/api/admin/accounts/move',
+          { from, to },
+        )
+      ).moved;
+    },
     /** The error reports, the newest first (SWR-ADM-004). */
     async errorReports(): Promise<ErrorReportView[]> {
       return (await call<{ reports: ErrorReportView[] }>('GET', '/api/admin/error-reports'))

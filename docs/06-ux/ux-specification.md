@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.4
+version: 0.5
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -186,7 +186,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S22 | Survey | No | WP-035 (#96) |
 | S23 | Reason after a break | No | WP-035 (#96) |
 | S24 | Settings | Yes, with the language and the open-source notices | Several |
-| S25 | Change the email address | No | WP-027 (#88) |
+| S25 | Change the email address | Yes | WP-027 (#88) |
 | S26 | Privacy notice and terms | No | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
 | S28 | Access and purchase | No | WP-030 (#91) |
@@ -671,3 +671,4 @@ Practical notes:
 | 0.2 | 2026-12-12 | D-117: the learner chooses a primary language and at most one secondary language, and a question switches between the two (SWR-APP-062, SWR-APP-145). |
 | 0.3 | 2026-12-12 | D-118: the PO chose the five proposed categories of error reports (S20). |
 | 0.4 | 2026-12-13 | WP-022 builds the coach (S17) and its entry from the explanation (S08) and the exam review (S15). |
+| 0.5 | 2026-12-13 | WP-027 builds S25. |

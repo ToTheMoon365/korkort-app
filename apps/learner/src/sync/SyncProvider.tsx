@@ -8,7 +8,6 @@ import {
   type Database,
   type SettingsPort,
 } from '@kortklar/local-store';
-import * as SecureStore from 'expo-secure-store';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Modal, StyleSheet, View } from 'react-native';
@@ -21,6 +20,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 
 import { onChange } from './changes';
+import { mayUse, markOwner } from './owner';
 import { localSettings, takeSettings } from './settings';
 
 /** How often the app syncs while it is in the foreground (SWR-APP-086). */
@@ -28,22 +28,6 @@ const syncIntervalMs = 25_000;
 
 /** How long the app waits after a change, to take the answers given in a row together. Within 5 seconds (SWR-APP-086). */
 const changeDelayMs = 2_000;
-
-/**
- * The address of the account whose data the store holds, once a sync has
- * completed. It stays in secure storage, like the session (PD-001).
- */
-const ownerKey = 'sync.account';
-
-/**
- * Whether the store may sync with the account: the store holds no other
- * account's data. The answers on a device go only to the account that the
- * device first synced with, and never to another learner's account.
- */
-async function mayUse(email: string): Promise<boolean> {
-  const owner = await SecureStore.getItemAsync(ownerKey);
-  return owner === null || owner === email;
-}
 
 interface SyncState {
   /** Grows each time a sync brings answers or settings from another device, so that screens read the store again. */
@@ -109,7 +93,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       const outcome = await syncWithApi(store, connection, settings, Date.now);
       if (flags.stopped || email === undefined) return;
       if (outcome.completed && !flags.owner) {
-        await SecureStore.setItemAsync(ownerKey, email);
+        await markOwner(email);
         flags.owner = true;
       }
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
