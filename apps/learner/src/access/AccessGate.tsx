@@ -16,7 +16,8 @@ import { useAccess } from './useAccess';
  * Shows the screen only when the learner may study the package: with an
  * entitlement that holds, or in a build without the API (SWR-APP-001,
  * SWR-APP-100). Otherwise it says why, and offers the sign-in when nobody is
- * signed in. It guards practice, the exam simulation and the road signs
+ * signed in, or the way to access and purchase (S28) when the account has no
+ * access. It guards practice, the exam simulation and the road signs
  * wherever they are opened from.
  */
 export function AccessGate({ children }: { children: ReactNode }) {
@@ -54,6 +55,15 @@ export function AccessNotice({ access }: { access: Access }) {
             router.push('/sign-in');
           }}
           testID="access-sign-in"
+        />
+      ) : access === 'none' ? (
+        <Button
+          variant="secondary"
+          label={t('purchase.title')}
+          onPress={() => {
+            router.push('/purchase');
+          }}
+          testID="access-purchase"
         />
       ) : null}
     </View>

@@ -32,6 +32,7 @@ const now = new Date('2027-02-10T09:00:00Z');
 const minute = 60 * 1000;
 const webhookUrl = 'https://api.kortklar.example/api/payments/webhook';
 const resultUrl = 'https://kortklar.example/kop/resultat';
+const checkoutUrl = 'https://kortklar.example/kop';
 const catalogue = [
   { id: 'se-b', country: 'SE', licenceCategory: 'B' },
   { id: 'se-am', country: 'SE', licenceCategory: 'AM' },
@@ -52,6 +53,7 @@ beforeEach(async () => {
       provider: mollie({ apiKey: stand.apiKey, fetch: stand.fetch }),
       webhookUrl,
       resultUrl,
+      checkoutUrl,
     },
     catalogue,
     log: (level, entry) => {
@@ -291,6 +293,36 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
 });
 
 describe('the order', () => {
+  it('gives the app the web checkout with a token for the signed-in account (SWR-APP-099)', async () => {
+    const response = await checkoutToken();
+    expect(response.status).toBe(201);
+    const { token, expiresAt, url } = (await response.json()) as {
+      token: string;
+      expiresAt: string;
+      url: string;
+    };
+    expect(token).toMatch(/^[\w-]{43}$/);
+    expect(expiresAt).toBe(new Date(now.getTime() + 60 * 60_000).toISOString());
+    // The token travels in the fragment, which a browser never sends to a server (D-126).
+    expect(url).toBe(`${checkoutUrl}#token=${token}`);
+  });
+
+  it('gives no checkout token while payments are off', async () => {
+    const off = await testApi({ catalogue });
+    try {
+      await invite(off, 'tester@example.org', { accessEndsOn: '2027-03-31' });
+      const signedInLearner = await signedIn(off, 'tester@example.org');
+      const response = await off.app.request('/api/checkout-tokens', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${signedInLearner}` },
+      });
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({ error: 'Payments are off.' });
+    } finally {
+      await off.close();
+    }
+  });
+
   it('needs a checkout token that holds, a product of the catalogue and a price', async () => {
     expect((await checkoutToken(null)).status).toBe(401);
     await setPrice('se-b', 6, 34_900);
@@ -417,6 +449,7 @@ describe('test mode in the pilot (SWR-API-039)', () => {
       provider: mollie({ apiKey, fetch: stand.fetch }),
       webhookUrl,
       resultUrl,
+      checkoutUrl,
     });
     expect(() => createApp({ ...options, payments: payments('live_kortklarLiveKey0001') })).toThrow(
       "The pilot moves no real money: give Mollie's test key, which starts with test_ (SWR-API-039, D-039).",

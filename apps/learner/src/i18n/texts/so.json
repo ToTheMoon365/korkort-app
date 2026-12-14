@@ -13,6 +13,18 @@
     "none": "Akoonkaagu hadda ma laha helitaanka tababarrada.",
     "otherAccount": "Waxbarashada qalabkan waxaa leh akoon kale. Ka bax dejinta, kadibna ku gal akoonkaas."
   },
+  "purchase": {
+    "title": "Helitaan iyo iibsasho",
+    "until": "Waxaad helitaan u leedahay {{package}} ilaa {{date}}.",
+    "none": "Hadda helitaan uma lihid {{package}}.",
+    "signIn": "Gal si aad u aragto helitaankaaga oo aad u iibsato.",
+    "testMode": "Inta tijaabadu socoto, iibsashadu waa tijaabo. Lacag lagama jarayo.",
+    "buy": "Iibso helitaan",
+    "opened": "Iibsashada waxaa lagu furay biraawsarka. Markaad bixiso oo aad halkan ku soo noqoto, abku wuxuu soo qaadanayaa helitaankaaga.",
+    "closed": "Iibsashadu weli ma furna.",
+    "signedOut": "Galitaankaagu wuu dhacay. Mar kale gal si aad u iibsato.",
+    "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale."
+  },
   "common": {
     "back": "Dib u noqo"
   },
