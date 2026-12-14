@@ -10,6 +10,7 @@ import ar from '../i18n/texts/ar.json';
 import en from '../i18n/texts/en.json';
 import so from '../i18n/texts/so.json';
 import sv from '../i18n/texts/sv.json';
+import native from '../legal/native-libraries.json';
 import notices from '../legal/open-source.json';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
@@ -26,8 +27,25 @@ const routes = {
 
 const texts = { sv, en, ar, so };
 
+const nativeTexts: Record<string, string> = native.texts;
+
+/**
+ * The npm packages, and then the native libraries of the Android build with
+ * their licence texts and, after them, the notices of their NOTICE files.
+ */
+const allNotices = [
+  ...notices,
+  ...native.libraries.map((library) => ({
+    ...library,
+    text: [library.text, library.notice]
+      .map((key) => (key === undefined ? '' : (nativeTexts[key] ?? '')))
+      .filter((text) => text !== '')
+      .join('\n\n'),
+  })),
+];
+
 function noticeOf(name: string) {
-  const notice = notices.find((candidate) => candidate.name === name);
+  const notice = allNotices.find((candidate) => candidate.name === name);
   if (notice === undefined) throw new Error(`The notices do not name ${name}.`);
   return notice;
 }
@@ -60,11 +78,42 @@ describe('open-source notices (SWR-APP-142)', () => {
     await fireEvent.press(screen.getByRole('link', { name: 'Öppen källkod' }));
 
     expect(screen.getByRole('header', { name: 'Öppen källkod' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Bibliotek i Android-appen' })).toBeOnTheScreen();
     expect(notices.length).toBeGreaterThan(0);
-    for (const notice of notices) {
+    expect(native.libraries.length).toBeGreaterThan(0);
+    for (const notice of allNotices) {
       expect(screen.getByRole('button', { name: rowName(notice.name) })).toBeCollapsed();
     }
-    expect(screen.getAllByRole('button', { name: / · Licens: / })).toHaveLength(notices.length);
+    expect(screen.getAllByRole('button', { name: / · Licens: / })).toHaveLength(allNotices.length);
+  });
+
+  it("shows the licence texts of the Android build's native libraries", async () => {
+    await renderRouter(routes, { initialUrl: '/open-source' });
+    const reactAndroid = noticeOf('com.facebook.react:react-android');
+    const androidx = allNotices.find((notice) => notice.name.startsWith('androidx.'));
+    if (androidx === undefined) throw new Error('The native libraries name no AndroidX library.');
+
+    await fireEvent.press(screen.getByRole('button', { name: rowName(reactAndroid.name) }));
+    await fireEvent.press(screen.getByRole('button', { name: rowName(androidx.name) }));
+
+    expect(screen.getByText(reactAndroid.text)).toHaveTextContent(/Copyright \(c\) Meta Platforms/);
+    expect(androidx.licence).toBe('Apache-2.0');
+    expect(screen.getAllByText(androidx.text)[0]).toHaveTextContent(
+      /Apache License\s+Version 2\.0/,
+    );
+  });
+
+  it('shows the notices of the NOTICE files of a native library after its licence text', async () => {
+    await renderRouter(routes, { initialUrl: '/open-source' });
+    const withNotice = native.libraries.filter((library) => library.notice !== undefined);
+    const commonsIo = noticeOf('commons-io:commons-io');
+
+    expect(withNotice.length).toBeGreaterThan(0);
+    await fireEvent.press(screen.getByRole('button', { name: rowName(commonsIo.name) }));
+
+    expect(screen.getByText(commonsIo.text)).toHaveTextContent(
+      /Apache License\s+Version 2\.0[\s\S]+Apache Commons IO\s+Copyright/,
+    );
   });
 
   it('shows the full licence text of a package when the learner opens it, and hides it again', async () => {
@@ -109,6 +158,8 @@ describe('open-source notices (SWR-APP-142)', () => {
     expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
     expect(screen.getByText(own.intro)).toBeOnTheScreen();
     expect(screen.getByText(own.originalLanguage)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: own.nativeTitle })).toBeOnTheScreen();
+    expect(screen.getByText(own.nativeIntro)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: rowName('react', language) })).toBeOnTheScreen();
   });
 });

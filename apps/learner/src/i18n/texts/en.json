@@ -204,7 +204,9 @@
     "title": "Open-source software",
     "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
     "originalLanguage": "The licence texts are shown in their original language.",
-    "versionAndLicence": "Version {{version}} · Licence: {{licence}}"
+    "versionAndLicence": "Version {{version}} · Licence: {{licence}}",
+    "nativeTitle": "Libraries in the Android app",
+    "nativeIntro": "The Android version of the app also contains these libraries, which the packages above build on."
   },
   "image": {
     "close": "Close the image",

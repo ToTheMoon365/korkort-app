@@ -204,7 +204,9 @@
     "title": "Öppen källkod",
     "intro": "Kortklar innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
     "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
-    "versionAndLicence": "Version {{version}} · Licens: {{licence}}"
+    "versionAndLicence": "Version {{version}} · Licens: {{licence}}",
+    "nativeTitle": "Bibliotek i Android-appen",
+    "nativeIntro": "Android-versionen av appen innehåller också de här biblioteken, som paketen ovan bygger på."
   },
   "image": {
     "close": "Stäng bilden",
