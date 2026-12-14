@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -724,6 +724,22 @@ sources: D-114
 rationale: Access that was given by mistake or misused, for example to spread the questions, must stop before its end date (D-114).
 ```
 
+### STK-063 Klarna payment
+
+The learner shall be able to pay with Klarna outside the app stores.
+
+```req
+id: STK-063
+title: Klarna payment
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: BG-002
+sources: D-127
+rationale: The PO wants Klarna as a way to pay next to Swish and card (D-127). The pilot takes no money (D-039), so Klarna comes at the launch.
+```
+
 ### 5.4 Content
 
 ### STK-032 Content verified against its source
@@ -1187,3 +1203,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.4 | 2026-12-08 | Change request for D-107: STK-059 requires the product to meet the licence terms of the third-party software that it contains. |
 | 1.5 | 2026-12-10 | Change request for D-110: the rationales of STK-041 and STK-051 say that the pilot runs only on Android. No statement changes. |
 | 1.6 | 2026-12-10 | Change request for D-113 and D-114: STK-060 lets the business owner deliver corrections without a new installation. STK-061 and STK-062 let the business owner give access without payment and end it. |
+| 1.7 | 2026-12-14 | Change request for D-127: STK-063 lets the learner pay with Klarna from the launch. |

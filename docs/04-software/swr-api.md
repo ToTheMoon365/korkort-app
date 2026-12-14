@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.15
+version: 1.16
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -965,6 +965,23 @@ verification: test
 rationale: Learners in each country pay in their own currency (D-006).
 ```
 
+### SWR-API-104 Klarna payment data
+
+The API shall create a payment by Klarna with the order lines and the buyer's billing address that Mollie requires for Klarna.
+
+```req
+id: SWR-API-104
+title: Klarna payment data
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-175
+sources: D-127, ADR-007
+verification: test
+rationale: Mollie requires order lines and the buyer's given and family name, street address, postal code, city, country and email address for Klarna. Payments by Swish and card still carry no personal data (ADR-007).
+```
+
 ## 6. Pass guarantee
 
 ### SWR-API-055 Engagement log
@@ -1777,3 +1794,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.13 | 2026-12-13 | WP-012 adds the update server and the publish command. SWR-API-099, SWR-API-100 and SWR-API-101 are verified, because TC-API-055 and TC-API-056 pass. |
 | 1.14 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |
 | 1.15 | 2026-12-13 | WP-010 adds the start script of the API's service, its settings from the environment, email through Scaleway and the migrate script. SWR-API-097 is verified, because TC-API-053 passes: the health check asks the database. |
+| 1.16 | 2026-12-14 | Change request for D-127: SWR-API-104 sends the order lines and the billing address with a payment by Klarna, from the launch. |

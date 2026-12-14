@@ -3,7 +3,7 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.8
+version: 1.9
 date: 2026-12-12
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,7 +26,7 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, AI coach, study content, learner reports | SYS-001 to SYS-052 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173, SYS-174 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-175 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
@@ -101,7 +101,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-174 system requirements, of which SYS-168 is deprecated. Of the 173 in force, 105 are for the pilot, 57 for the public launch and 11 for later. 133 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-062 has at least one system requirement.
+175 system requirements, of which SYS-168 is deprecated. Of the 174 in force, 105 are for the pilot, 58 for the public launch and 11 for later. 134 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-063 has at least one system requirement.
 
 ## Change log
 
@@ -116,3 +116,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.6 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 (the size of the pilot's question bank) added, and SYS-168 (the pilot on iPhone) deprecated. The scope of the pilot says that it runs only on Android. |
 | 1.7 | 2026-12-10 | Change request for D-113 and D-114: SYS-171 to SYS-174 for STK-060 to STK-062, which add updates over the air and the access that the business owner gives and ends. |
 | 1.8 | 2026-12-12 | Change request for D-117: SYS-056 switches a question between the primary and the one secondary language that the learner chose, and SYS-057 shows those two languages at the same time. |
+| 1.9 | 2026-12-14 | Change request for D-127: SYS-175 for STK-063, which adds payment by Klarna from the launch. |

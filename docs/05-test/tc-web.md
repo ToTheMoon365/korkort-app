@@ -4,7 +4,7 @@ title: Test Cases - Web Pages (WEB)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -78,6 +78,18 @@ level: system
 status: approved
 ```
 
+### TC-WEB-009 Klarna in the checkout
+
+In Mollie's test mode, open the checkout and choose a package. Pay once with Klarna and once with Swish. Expected: the checkout offers Swish, card and Klarna. It asks for the billing address only after the buyer has chosen Klarna, and the payment by Klarna completes in test mode.
+
+```test
+id: TC-WEB-009
+title: Klarna in the checkout
+verifies: SWR-WEB-022, SWR-WEB-023, SYS-175
+level: system
+status: approved
+```
+
 ## 2. Information pages
 
 ### TC-WEB-005 Privacy notice, terms and languages
@@ -125,3 +137,4 @@ status: approved
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: TC-WEB-007 verifies the open-source notices. |
 | 1.2 | 2026-12-10 | Change request for D-114: TC-WEB-008 redeems a free access code. |
+| 1.3 | 2026-12-14 | Change request for D-127: TC-WEB-009 pays with Klarna and checks that only Klarna asks for the billing address. |

@@ -4,7 +4,7 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.2
+version: 1.3
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -254,6 +254,40 @@ verification: test
 rationale: Familiar formats avoid misunderstandings.
 ```
 
+### SWR-WEB-022 Klarna in the checkout
+
+The web checkout shall offer Klarna as a payment method besides Swish and card.
+
+```req
+id: SWR-WEB-022
+title: Klarna in the checkout
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-175
+sources: D-127, ADR-007
+verification: test
+rationale: The PO wants Klarna next to Swish and card (D-127).
+```
+
+### SWR-WEB-023 Billing address only for Klarna
+
+The web checkout shall ask for the buyer's billing address only when the buyer chooses to pay with Klarna.
+
+```req
+id: SWR-WEB-023
+title: Billing address only for Klarna
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: SYS-175
+sources: D-127, ADR-007
+verification: test
+rationale: Only Klarna needs the address, so a buyer who pays with Swish or card gives none (data minimisation, GDPR Article 5(1)(c)).
+```
+
 ## 2. Information pages
 
 ### SWR-WEB-014 Privacy notice and terms
@@ -380,3 +414,4 @@ rationale: The checkout handles identities and payments.
 | 1.0 | 2026-12-07 | First version, approved by the PO's merge. |
 | 1.1 | 2026-12-08 | Change request for D-107: SWR-WEB-020 adds the open-source notices. |
 | 1.2 | 2026-12-10 | Change request for D-114: SWR-WEB-021 lets a learner redeem a free access code. |
+| 1.3 | 2026-12-14 | Change request for D-127: SWR-WEB-022 offers Klarna from the launch, and SWR-WEB-023 asks for the billing address only for Klarna. |

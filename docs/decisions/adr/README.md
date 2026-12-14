@@ -16,7 +16,7 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 | [ADR-004](ADR-004-eid-broker.md) | eID broker for BankID, Freja eID and the Nordic eIDs | accepted |
 | [ADR-005](ADR-005-ai-provider.md) | AI provider and model for the coach | accepted |
 | [ADR-006](ADR-006-read-aloud-voices.md) | Read-aloud voices | accepted |
-| [ADR-007](ADR-007-payment-provider.md) | Payment provider for the web checkout | accepted |
+| [ADR-007](ADR-007-payment-provider.md) | Payment provider for the web checkout | accepted; amended by D-127 |
 | [ADR-008](ADR-008-web-content-tool.md) | Web content tool | accepted |
 | [ADR-009](ADR-009-in-app-purchases-and-notifications.md) | In-app purchases and notifications | accepted |
 | [ADR-010](ADR-010-updates-from-the-eu.md) | Over-the-air updates and the pilot APK from the EU | accepted; the PO decided section 3 with D-110 |
