@@ -81,10 +81,14 @@ describe('open-source notices (SWR-APP-142)', () => {
     expect(screen.getByRole('header', { name: 'Bibliotek i Android-appen' })).toBeOnTheScreen();
     expect(notices.length).toBeGreaterThan(0);
     expect(native.libraries.length).toBeGreaterThan(0);
-    for (const notice of allNotices) {
-      expect(screen.getByRole('button', { name: rowName(notice.name) })).toBeCollapsed();
-    }
-    expect(screen.getAllByRole('button', { name: / · Licens: / })).toHaveLength(allNotices.length);
+    // One query for all rows, in the order of the list, because a query by
+    // name for each of the 200 rows takes too long.
+    const rows = screen.getAllByRole('button', { name: / · Licens: / });
+    expect(rows).toHaveLength(allNotices.length);
+    allNotices.forEach((notice, index) => {
+      expect(rows[index]).toHaveAccessibleName(rowName(notice.name));
+      expect(rows[index]).toBeCollapsed();
+    });
   });
 
   it("shows the licence texts of the Android build's native libraries", async () => {
