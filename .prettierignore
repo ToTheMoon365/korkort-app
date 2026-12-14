@@ -10,9 +10,9 @@ pnpm-lock.yaml
 # files are what the generator writes.
 packages/test-package/content/
 
-# The development release of the learner app is written by
-# tools/content/dev-release.ts, and a test checks that it is current.
-apps/learner/src/dev/
+# The development releases of the learner app and their images are written
+# by tools/content/dev-release.ts, and a test checks that they are current.
+apps/learner/src/dev/*.json
 
 # The native libraries of the learner app are written by
 # tools/deps/write-native-notices.ts, and the licence check reads the file.
