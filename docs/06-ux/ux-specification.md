@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.10
+version: 0.11
 date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,6 +14,8 @@ approver: Product Owner
 This document is a brief for a UX designer. It describes the screens, flows and components of the Kortklar learner app and of the pilot's web pages. A designer can turn it into flows, wireframes, a visual design and a component library.
 
 The document says what each screen must show and do, and in which states. It does not say how anything should look: that is the designer's work.
+
+Claude is the designer (D-128). The [design language](design-language.md) (UXS-002) says how the app looks, and it grows with each group of designed screens.
 
 Each screen names the software requirements that it serves: SWR-APP for the app and SWR-WEB for the web pages, in [docs/04-software/](../04-software/). The PO has approved the requirements, and tests check them. Where this document and a requirement differ, the requirement applies and this document is corrected. Text marked **Proposal** is a suggestion that the designer may change.
 
@@ -154,35 +156,35 @@ The questions are long, and the screens must never cut a question, an option or 
 
 ## 6. Navigation and the map of screens
 
-Today the app is a stack of screens. The start screen leads to Practise, Take an exam and Settings, and every other screen has a back button.
+The app is a stack of screens. The home screen (S01) leads to practice, the exam, the road signs, progress and the settings, and every other screen has a back button.
 
-**Proposal:** a home screen that leads to every study function, with a short summary of progress. The alternative is a bottom tab bar, for example with Home, Practise, Exam, Signs and Progress. The designer proposes one, and the PO decides (section 15). The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
+**Decided (D-128):** the home screen is a hub with a short summary of progress, and the app has no bottom tab bar. The [design language](design-language.md), section 2, gives the reasons. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
 The table lists the pilot's screens. "Built" means that a working version exists in the app today. The designer may change everything about how it looks, and its flow where this document allows it.
 
 | ID | Screen | Built today | Work package |
 |---|---|---|---|
-| S01 | Home | A basic start screen | Grows with each work package |
-| S02 | Sign-in: email address | Yes, with the terms of S04 | WP-011 (#46) |
-| S03 | Sign-in: code | Yes | WP-011 (#46) |
+| S01 | Home | Yes, designed, with the welcome sign while nobody is signed in | WP-051 (#179), and it grows with each work package |
+| S02 | Sign-in: email address | Yes, designed, with the terms of S04 | WP-011 (#46), WP-051 (#179) |
+| S03 | Sign-in: code | Yes, designed | WP-011 (#46), WP-051 (#179) |
 | S04 | Accept the terms | Yes, as part of S02 | WP-011 (#46) |
-| S05 | Restore after sign-in | No | WP-026 (#87) |
-| S06 | Choose what to practise | Yes, without saved questions | WP-007 (#42), WP-037 (#98) |
-| S07 | Practice question | Yes, without images, language switch, read-aloud, saving and reports | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
+| S05 | Restore after sign-in | Yes, as a sync in the background, without a screen of its own | WP-026 (#87) |
+| S06 | Choose what to practise | Yes | WP-007 (#42), WP-037 (#98) |
+| S07 | Practice question | Yes | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
 | S08 | Answer and explanation | Yes | WP-007, WP-022 (#83) |
-| S09 | Image in full screen | No | WP-007 (#42) |
+| S09 | Image in full screen | Yes | WP-007 (#42) |
 | S10 | Wording of a provision | Yes | WP-007 (#42) |
 | S11 | Exam start | Yes | WP-008 (#43) |
 | S12 | Exam question | Yes | WP-008 (#43) |
 | S13 | Exam overview and submission | Yes | WP-008 (#43) |
 | S14 | Exam result | Yes | WP-008 (#43) |
 | S15 | Exam review | Yes | WP-008 (#43) |
-| S16 | Progress and readiness | No | WP-047 (#122) |
+| S16 | Progress and readiness | Yes | WP-047 (#122) |
 | S17 | Coach | Yes | WP-022 (#83) |
-| S18 | Road sign library | No | WP-014 (#67) |
-| S19 | Road sign practice | No | WP-014 (#67) |
-| S20 | Report an error | No | WP-024 (#85) |
-| S21 | Report an official result | No | WP-024 (#85) |
+| S18 | Road sign library | Yes | WP-014 (#67) |
+| S19 | Road sign practice | Yes | WP-014 (#67) |
+| S20 | Report an error | Yes | WP-024 (#85) |
+| S21 | Report an official result | Yes | WP-024 (#85) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
 | S24 | Settings | Yes, with the languages, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices | Several |
@@ -201,17 +203,18 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:**
   - the package that the learner studies, such as car B;
   - an entry to practice, to the exam simulation and to the road signs;
-  - **Proposal:** a summary of progress, such as the readiness estimate or the number of answers still needed for it (S16);
+  - a summary of progress (C21): the answers still needed for the readiness estimate, or the estimate itself, which opens S16;
   - notices when there are any (C25): the access has ended (SWR-APP-144), an exam is in progress, or a new version of the app is available, with Update now and Not now (SWR-APP-147, SWR-APP-148).
 - **Actions:** start or continue practice, start an exam, open the road signs, progress and settings.
 - **States:**
   - first start with no answers;
   - normal;
   - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
-  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
+  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, which shows the welcome sign with the interface languages and the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
 - **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148.
+- **Design:** the [design language](design-language.md), section 8 (WP-051).
 
 ### S02 Sign-in: email address
 
@@ -220,6 +223,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** enter the email address and send the code.
 - **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation.
 - **Requirements:** SWR-APP-081.
+- **Design:** the [design language](design-language.md), section 8 (WP-051).
 
 ### S03 Sign-in: code
 
@@ -227,8 +231,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the address that the code went to, and a field for the 6-digit code (C24), which is valid for 10 minutes and for one use (SWR-API-009).
 - **Actions:** enter the code, send a new code, change the address.
 - **States:** empty; checking; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection.
-- **Proposal:** fill in the code from the email when the platform offers it.
+- **Built:** the field takes the code that the platform offers from the email. The learner sends the code with a button, and a done step confirms the sign-in (WP-051).
 - **Requirements:** SWR-APP-081.
+- **Design:** the [design language](design-language.md), section 8 (WP-051).
 
 ### S04 Accept the terms
 
@@ -572,14 +577,14 @@ Later: video in questions (SWR-APP-052), a catalogue of packages (SWR-APP-118) a
 
 ## 10. Components
 
-These are the building blocks that the designer specifies with all their variants and states. The names in brackets are the components that exist in [apps/learner/src/design/](../../apps/learner/src/design/) today.
+These are the building blocks that the designer specifies with all their variants and states. The names in brackets are the components that exist in the app today, most of them in [apps/learner/src/design/](../../apps/learner/src/design/). The [design language](design-language.md), section 7, specifies the designed ones.
 
 | ID | Component | Used on | Variants and states | Requirements |
 |---|---|---|---|---|
 | C01 | Screen frame (Screen) | All | With and without a back button and a title; scrolling content; light and dark | SWR-APP-073, SWR-APP-074 |
 | C02 | Back button (BackButton) | All but the home screen | Mirrored in Arabic; pressed | SWR-APP-060 |
-| C03 | Button (Button) | All | Primary, secondary and text; pressed, disabled and working | SWR-APP-070, SWR-APP-071 |
-| C04 | Text styles (AppText) | All | Display, title, question, body, small and muted, each at 100 % and 200 % | SWR-APP-073 |
+| C03 | Button (Button) | All | Primary, secondary and quiet, and two variants on the welcome sign; pressed, disabled and working | SWR-APP-070, SWR-APP-071 |
+| C04 | Text styles (AppText) | All | Display, title, heading, question, body and muted, each at 100 % and 200 % | SWR-APP-073 |
 | C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
 | C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
 | C07 | Answer option | S07, S08, S12, S15, S19 | Text or image option. States: not selected, pressed, selected, chosen and right, chosen and wrong, right but not chosen, after the answer, and in the exam | SWR-APP-003, SWR-APP-005, SWR-APP-015, SWR-APP-072 |
@@ -596,11 +601,11 @@ These are the building blocks that the designer specifies with all their variant
 | C18 | Exam overview cell | S13 | Answered, not answered and current. The state is a word or an icon, not only a colour | SWR-APP-019 |
 | C19 | Result per test area | S14 | Five areas with the share of correct answers | SWR-APP-020 |
 | C20 | Progress per test area | S16 | Answered, share right, and change since 30 days earlier: up, down or no change | SWR-APP-034 |
-| C21 | Readiness | S16, and possibly S01 | Not enough data, with the answers still needed; and a probability with a short explanation | SWR-APP-031, SWR-APP-032, SWR-APP-033 |
-| C22 | List row | S06, S24 | Label, value and chevron; with a switch; with a count | SWR-APP-070 |
-| C23 | Choice group | S11, S20, S21, S24 | Radio buttons for one choice; a stepper for the read-aloud speed | SWR-APP-022, SWR-APP-067, SWR-APP-070 |
-| C24 | Text field | S02, S03, S17, S20, S25 | Email, a 6-digit code, and free text with a counter; with a hint and an error | SWR-APP-035, SWR-APP-053, SWR-APP-081 |
-| C25 | Notice | S01, S17, S20, S28 | Information, warning and error, with or without a close control | SWR-APP-042, SWR-APP-144 |
+| C21 | Readiness (ReadinessPanel, RoadMeter) | S16 and S01 | Not enough data, with the answers still needed; and a probability with a short explanation | SWR-APP-031, SWR-APP-032, SWR-APP-033 |
+| C22 | List row (MenuRow, LinkRow) | S01, S02, S06, S24 | Label, value and chevron; with a switch; with a count | SWR-APP-070 |
+| C23 | Choice group (Choice) | S01, S04, S11, S20, S21, S24 | Radio buttons for one choice, also as chips on the welcome sign; a checkbox; a stepper for the read-aloud speed | SWR-APP-022, SWR-APP-067, SWR-APP-070 |
+| C24 | Text field (TextField, CodeField) | S02, S03, S17, S20, S25 | Email, a 6-digit code, and free text with a counter; with a hint and an error | SWR-APP-035, SWR-APP-053, SWR-APP-081 |
+| C25 | Notice (AccessNotice, UpdateNoticeView) | S01, S17, S20, S28 | Information, warning and error, with or without a close control | SWR-APP-042, SWR-APP-144 |
 | C26 | Dialog | S13, S17 | A confirmation, such as submitting the exam; an acknowledgement, such as the AI notice | SWR-APP-019, SWR-APP-039 |
 | C27 | Empty state | S06, S18 | No mistakes, no saved questions, no content | |
 | C28 | Loading | S05 and wherever data loads | A short wait, and a long wait with progress | SWR-APP-085 |
@@ -638,17 +643,19 @@ These pilot requirements shape the design, but no screen shows them on its own:
 
 ## 13. What exists today
 
-- **The app runs** in the development build with `pnpm demo` (see the README). It holds the real car B questions as a preview, and a synthetic test package. The PO can show the designer the current screens on a phone.
-- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance. Its colours meet the AA contrast ratios: text 17.7:1, muted text 7.6:1, accent 6.7:1, right 6.8:1 and wrong 5.9:1. These are working values, and the designer replaces them.
-- **Icons** come from Lucide, through lucide-react-native. The designer may choose another set, if its licence is on the allow-list in [licence-allowlist.json](../../tools/deps/licence-allowlist.json).
-- **Fonts.** The app uses the system font today. A custom font must be under a licence on the allow-list, such as the SIL Open Font License, and must cover the Swedish and Somali letters and Arabic script. Examples are Noto Sans with Noto Sans Arabic, and IBM Plex Sans with IBM Plex Sans Arabic.
+- **The app runs** in the development build with `pnpm demo` (see the README). It holds the real car B questions as a preview, and a synthetic test package. Its settings open a screen gallery with every state of the designed screens ([design language](design-language.md), section 9).
+- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the tokens of the [design language](design-language.md), section 4: a light and a dark palette, spacing, type sizes, line heights, corner radii and sizes. A test checks the contrast of every pair of colours in both palettes. The app shows the light palette until WP-052.
+- **Icons** come from Lucide, through lucide-react-native. Another set needs a licence on the allow-list in [licence-allowlist.json](../../tools/deps/licence-allowlist.json).
+- **Fonts.** Readex Pro, under the SIL Open Font License, with Latin and Arabic letters of one design (ADR-012). Another font must be under a licence on the allow-list and must cover the Swedish and Somali letters and Arabic script.
 - **Technology.** The app is built with Expo and React Native. Standard platform behaviour is cheap to build. Custom gestures, animations and effects cost more, and they must not slow down the question screens (SWR-APP-128).
 
 ## 14. What the designer delivers
 
+Claude is the designer (D-128). The design goes into the [design language](design-language.md) and into the app, one group of screens per work package, and the PO reviews each group on a phone in the screen gallery. No design tool is needed. The PO chose to begin with S01, S02 and S03 (WP-051), and the list below gives the order of the rest.
+
 The designer delivers in this order, so that the screens being built can follow the design:
 
-1. **Flows and wireframes for the pilot:** the flows of section 8, and simple wireframes of S01 to S28. The PO approves the navigation (section 15) at this step.
+1. **Flows and wireframes for the pilot:** the flows of section 8, and simple wireframes of S01 to S28. The navigation is decided (section 15).
 2. **The visual design of the question screens:** S07, S08, S12 and S13, in light and dark, in Swedish and Arabic, and at 100 % and 200 % text size.
 3. **The component library:** C01 to C30 with every variant and state, in light and dark.
 4. **The design tokens** as named values in light and dark: colours, type sizes, spacing, corner radii and elevation. The names should match [tokens.ts](../../apps/learner/src/design/tokens.ts), or come with a mapping to it. Every colour pair is checked against the contrast ratios of section 5.4.
@@ -664,11 +671,13 @@ Practical notes:
 
 ## 15. Decisions for the PO
 
+D-128 gave two of these decisions to Claude as the designer, and the PO approves them with the screens that show them.
+
 | Decision | Options | Needed before |
 |---|---|---|
-| Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
+| Navigation | **Decided (D-128):** a home screen as a hub, without a bottom tab bar ([design language](design-language.md), section 2) | – |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
-| The brand | Whether the designer also makes a logo and a visual identity for the working name Kortklar (D-001) | The visual design |
+| The brand | **Decided (D-128):** a working mark and the road-sign look for the working name Kortklar (D-001), which change with the name ([design language](design-language.md), section 3) | – |
 
 ## Change log
 
@@ -684,3 +693,4 @@ Practical notes:
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
+| 0.11 | 2026-12-14 | D-128: Claude is the designer, and the design language (UXS-002) says how the app looks. The navigation (a home screen as a hub) and the brand are decided, and S01, S02 and S03 are designed (WP-051). Section 10 names the built components, section 13 describes the tokens, the typeface and the screen gallery, and the table of section 6 now shows that S05, S09, S16 and S18 to S21 are built. |

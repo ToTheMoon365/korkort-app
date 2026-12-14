@@ -32,10 +32,11 @@ Claude's local memory may be missing or out of date, for example on a new machin
 | Requirements: StRS, SyRS and SRS | [docs/02-stakeholder/](docs/02-stakeholder/), [docs/03-system/](docs/03-system/), [docs/04-software/](docs/04-software/) |
 | Test plan and test cases | [docs/05-test/](docs/05-test/) |
 | UX specification: screens, flows and components for a designer | [docs/06-ux/ux-specification.md](docs/06-ux/ux-specification.md) |
+| Design language: tokens, typeface, components and the designed screens | [docs/06-ux/design-language.md](docs/06-ux/design-language.md) |
 | Epics (EP-nnn) and work packages (WP-nnn) | GitHub issues with the labels `epic` and `work package` |
 | Board with the columns Backlog, Ready, In progress, Review and Done | https://github.com/users/ToTheMoon365/projects/1 |
 
-The skills in `.claude/skills/` apply the process: `requirements-process`, `development-process` and `git-process`.
+The skills in `.claude/skills/` apply the process: `requirements-process`, `development-process` and `git-process`. The design skills there are copies from other projects that guide the visual design (D-128); [.claude/skills/README.md](.claude/skills/README.md) lists them.
 
 ## How a work package flows
 
