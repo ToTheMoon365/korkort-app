@@ -54,6 +54,8 @@
     "speed150": "1,5×",
     "package": "Paket",
     "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen.",
+    "gallery": "Skärmgalleri",
+    "galleryHint": "Alla lägen av de nya skärmarna, med påhittade data. Galleriet finns bara i utvecklingsversionen.",
     "about": "Om appen",
     "openSource": "Öppen källkod"
   },

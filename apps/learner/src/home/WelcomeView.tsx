@@ -15,6 +15,13 @@ import { languages, ownNames, type Language } from '../i18n/languages';
 
 import { TopBar } from './TopBar';
 
+interface WelcomeViewProps {
+  /** A notice at the top, such as a new version of the app (C25). */
+  notice?: ReactNode;
+  /** Opens the sign-in; the screen gallery opens its own against a fake API. */
+  onSignIn?: () => void;
+}
+
 /**
  * The home screen while nobody is signed in (S01), which every new learner
  * sees first. It looks like a Swedish blue information sign, with a white
@@ -23,7 +30,7 @@ import { TopBar } from './TopBar';
  * the learner to sign in (S02). Progress and the settings stay in reach
  * (SWR-APP-001, SWR-APP-100).
  */
-export function WelcomeView({ notice }: { notice?: ReactNode }) {
+export function WelcomeView({ notice, onSignIn }: WelcomeViewProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const { language, setLanguage } = useLanguage();
@@ -65,7 +72,8 @@ export function WelcomeView({ notice }: { notice?: ReactNode }) {
             variant="onSign"
             label={t('account.signIn')}
             onPress={() => {
-              router.push('/sign-in');
+              if (onSignIn === undefined) router.push('/sign-in');
+              else onSignIn();
             }}
             testID="welcome-sign-in"
           />
@@ -172,7 +180,7 @@ const styles = StyleSheet.create({
     borderColor: colours.onSign,
   },
   chipPressed: {
-    backgroundColor: colours.accentPressed,
+    backgroundColor: colours.signPressed,
   },
   chipLabel: {
     color: colours.onSign,

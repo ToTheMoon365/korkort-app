@@ -54,6 +54,8 @@
     "speed150": "1.5×",
     "package": "Xirmada",
     "packageHint": "Dooro xirmada uu abku isticmaalo. Doorashadan waxay ku jirtaa nooca horumarinta oo keliya.",
+    "gallery": "Bandhigga shaashadaha",
+    "galleryHint": "Xaaladaha shaashadaha cusub oo dhan, oo leh xog aan run ahayn. Bandhiggu wuxuu ku jiraa nooca horumarinta oo keliya.",
     "about": "Ku saabsan abka",
     "openSource": "Barnaamijyada il-furan"
   },

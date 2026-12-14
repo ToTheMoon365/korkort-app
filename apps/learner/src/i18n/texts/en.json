@@ -54,6 +54,8 @@
     "speed150": "1.5×",
     "package": "Package",
     "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
+    "gallery": "Screen gallery",
+    "galleryHint": "Every state of the new screens, with made-up data. Only the development build has the gallery.",
     "about": "About the app",
     "openSource": "Open-source software"
   },

@@ -46,6 +46,8 @@ describe('test content in the bundles', () => {
       'packages/test-package/src/index.ts',
       'node_modules/.pnpm/node_modules/@kortklar/test-package/src/index.ts',
       'C:\\work\\korkort-app\\apps\\learner\\src\\dev\\media.ts',
+      // The screen gallery of the development build (WP-051).
+      'apps/learner/src/dev/Gallery.tsx',
     ];
     const appFiles = [
       'apps/learner/app/_layout.tsx',

@@ -19,7 +19,8 @@ const testContentFolders = [
   // The test package, by its folder and by its package name.
   '/packages/test-package/',
   '/@kortklar/test-package/',
-  // The development release, which tools/content/dev-release.ts writes.
+  // The development build's own folder: the releases that
+  // tools/content/dev-release.ts writes, and the screen gallery (WP-051).
   '/apps/learner/src/dev/',
 ];
 

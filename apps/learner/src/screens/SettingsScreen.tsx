@@ -7,6 +7,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
+import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
 import { developmentPackageNames } from '../content/releases';
 import { colours, minTouchSize, spacing } from '../design/tokens';
@@ -185,6 +186,18 @@ export function SettingsScreen() {
                   )}
                 </Pressable>
               ))}
+            </View>
+          </View>
+        )}
+        {/* The screen gallery shows every state of the designed screens (WP-051). */}
+        {__DEV__ && (
+          <View style={styles.section}>
+            <AppText accessibilityRole="header" style={styles.sectionTitle}>
+              {t('settings.gallery')}
+            </AppText>
+            <AppText variant="muted">{t('settings.galleryHint')}</AppText>
+            <View style={styles.options}>
+              <LinkRow href="/dev/gallery" label={t('settings.gallery')} testID="gallery" />
             </View>
           </View>
         )}
