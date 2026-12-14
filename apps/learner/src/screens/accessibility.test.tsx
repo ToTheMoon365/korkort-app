@@ -220,6 +220,28 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     expectAccessible();
   });
 
+  it('the home: the welcome sign in Swedish and Arabic, a wrong address, and the home without access', async () => {
+    fakeApi();
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    expectAccessible();
+    await press('العربية', 'radio');
+    expectAccessible();
+    await press('Svenska', 'radio');
+    await press('Logga in');
+    await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'not an address');
+    await fireEvent.press(
+      screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
+    );
+    await press('Skicka kod');
+    expectAccessible();
+
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await screen.findByTestId('access-notice');
+    expectAccessible();
+  });
+
   it('access and purchase: the access of the account and the outcome of a purchase', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');

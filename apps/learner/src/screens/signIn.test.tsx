@@ -175,3 +175,59 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     expect(screen.queryByRole('button', { name: 'Logga in' })).not.toBeOnTheScreen();
   });
 });
+
+describe('the steps of the sign-in (S02, S03)', () => {
+  it('shows the step, and says why the code cannot be sent yet', async () => {
+    await renderRouter(routes, { initialUrl: '/settings' });
+    await press('Logga in');
+
+    expect(screen.getByText('Steg 1 av 2')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Skicka kod' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Skicka kod' })).toHaveProp(
+      'accessibilityHint',
+      'Skriv din e-postadress och godkänn användarvillkoren först.',
+    );
+
+    await fireEvent.press(
+      screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
+    );
+    await askForCode();
+
+    expect(screen.getByText('Steg 2 av 2')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-063 takes the code with or without spaces, and sends a new code when asked', async () => {
+    await openSignIn();
+    await askForCode();
+    await fireEvent.changeText(screen.getByLabelText('Kod'), '123 456');
+
+    expect(screen.getByLabelText('Kod')).toHaveProp('value', '123456');
+    expect(screen.getByRole('button', { name: 'Logga in' })).toBeEnabled();
+
+    await press('Skicka en ny kod');
+
+    expect(calls.map((call) => call.url)).toEqual([
+      '/api/auth/email-otp/send-verification-otp',
+      '/api/auth/email-otp/send-verification-otp',
+    ]);
+    expect(
+      screen.getByText(
+        'Om adressen har en inbjudan har vi skickat en ny kod. Den gäller i 10 minuter.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByLabelText('Kod')).toHaveProp('value', '');
+  });
+
+  it('goes back to where the learner came from when the sign-in is done', async () => {
+    answer('/api/auth/sign-in/email-otp', 200, { token: 'session-token', user: {} });
+    await openSignIn();
+    await askForCode();
+    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
+    await press('Logga in');
+    await screen.findByText('Du är inloggad.');
+
+    await press('Klar');
+
+    expect(screen.getByText('Inloggad som tester@example.org')).toBeOnTheScreen();
+  });
+});
