@@ -3,7 +3,7 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.13
+version: 0.14
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -279,9 +279,9 @@ Development tools answer questions 1, 4 and 6.
 
 Everything that ships in the app, the backend or the web pages uses one of these licences: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, or SIL OFL 1.1 for fonts. Any other licence needs a PO decision in the decision log. Tools that only run in development or CI may use any open-source licence.
 
-`pnpm check:licences` enforces the list for the learner app and for the API's container. A package ships in the app if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. A package ships in the API's container if it is a production dependency of the API, or of a workspace package that the API uses, or a dependency of one of these, because the container installs them (ADR-003). Build and development tools such as Metro, Babel and Vitest do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. Native libraries that Gradle and CocoaPods add are not npm packages and are outside the check.
+`pnpm check:licences` enforces the list for the learner app and for the API's container. A package ships in the app if it has code in the Android or iOS JavaScript bundle or if autolinking links its native code into the app. A package ships in the API's container if it is a production dependency of the API, or of a workspace package that the API uses, or a dependency of one of these, because the container installs them (ADR-003). Build and development tools such as Metro, Babel and Vitest do not ship. The allow-list and the exceptions that the PO has approved are in `tools/deps/licence-allowlist.json`. The native libraries that Gradle adds to the Android build are checked as well, from the list that `pnpm notices:native` makes. The libraries that CocoaPods adds to an iOS build are outside the check until the app ships on iOS (D-110).
 
-The app shows the licence text of every package that ships (SWR-APP-142). `pnpm notices` writes them to `apps/learner/src/legal/open-source.json` from the licence files in the packages. A package without a licence file needs a source for its text in `tools/deps/licence-texts.json`. `pnpm check:licences` fails when the file does not match the packages that ship, so run `pnpm notices` and commit the file after a dependency of the app changes.
+The app shows the licence text of every package that ships (SWR-APP-142). `pnpm notices` writes them to `apps/learner/src/legal/open-source.json` from the licence files in the packages. A package without a licence file needs a source for its text in `tools/deps/licence-texts.json`. `pnpm check:licences` fails when the file does not match the packages that ship, so run `pnpm notices` and commit the file after a dependency of the app changes. `pnpm notices:native` writes the native libraries of the Android build, with their licence texts and the notices of their NOTICE files, to `apps/learner/src/legal/native-libraries.json`. A library under MIT or BSD without a licence file in its artifact needs a source for its text in `tools/deps/native-licence-texts.json`. It needs Java 17 and the Android SDK, so it runs on a developer computer and not in CI. The file records the npm packages with native code that it was made from, and `pnpm check:licences` fails when those differ from the packages that ship, so run `pnpm notices:native` and commit the file then.
 
 ### Versions and updates
 
@@ -317,3 +317,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.11 | 2026-12-11 | WP-013: section 9 lists the check of the app's open-source notices, and section 12 says how to write them after a dependency changes. |
 | 0.12 | 2026-12-13 | WP-010: section 12 extends `pnpm check:licences` to the production dependencies of the API, which ship in its container. |
 | 0.13 | 2026-12-13 | Section 8: only one pull request is open at a time while the PO is at the computer (D-122). |
+| 0.14 | 2026-12-14 | WP-013: section 12 adds the native libraries of the Android build to the licence check and the open-source notices, with `pnpm notices:native`. |

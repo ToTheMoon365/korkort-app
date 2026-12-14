@@ -55,14 +55,50 @@ export function findShippedApp(): ShippedApp {
     }
   }
 
-  // Packages whose native code autolinking links into the app: Expo modules,
-  // and React Native libraries together with React Native itself.
+  for (const folder of nativeFolders()) addFolder(folder, 'native code');
+  const packages = packagesIn(folders);
+
+  // A format change in Expo's tools must not make the list empty without a
+  // word, and React Native ships both ways in every app.
+  const reactNative = packages.find((item) => item.name === 'react-native');
+  if (reactNative?.delivery.length !== 2) {
+    throw new Error(
+      'react-native was not found both in the bundles and among the native modules; ' +
+        'the output of Expo export or autolinking may have changed',
+    );
+  }
+  return { packages, bundles };
+}
+
+/**
+ * The npm packages whose native code autolinking links into the app, without
+ * bundling the app. It takes a few seconds.
+ */
+export function findNativePackages(): FoundPackage[] {
+  const folders = new Map<string, Set<Delivery>>();
+  for (const folder of nativeFolders()) folders.set(folder, new Set<Delivery>(['native code']));
+  const packages = packagesIn(folders);
+  if (!packages.some((item) => item.name === 'react-native')) {
+    throw new Error(
+      'react-native was not found among the native modules; the output of autolinking may have changed',
+    );
+  }
+  return packages;
+}
+
+/**
+ * The folders of the packages whose native code autolinking links into the
+ * app: Expo modules, and React Native libraries together with React Native
+ * itself.
+ */
+function nativeFolders(): string[] {
+  const folders: string[] = [];
   for (const platform of ['android', 'apple']) {
     for (const module of Object.values(autolinking(['search', '--platform', platform]))) {
       if (!isRecord(module) || !isText(module.path)) {
         throw new Error(`an Expo module for ${platform} has no "path"`);
       }
-      addFolder(module.path, 'native code');
+      folders.push(module.path);
     }
   }
   for (const platform of ['android', 'ios']) {
@@ -72,18 +108,21 @@ export function findShippedApp(): ShippedApp {
         `the React Native config for ${platform} has no "reactNativePath" or "dependencies"`,
       );
     }
-    addFolder(config.reactNativePath, 'native code');
+    folders.push(config.reactNativePath);
     for (const dependency of Object.values(config.dependencies)) {
       if (!isRecord(dependency) || !isText(dependency.root) || !isRecord(dependency.platforms)) {
         throw new Error(`a React Native library for ${platform} has no "root" or "platforms"`);
       }
       if (dependency.platforms[platform] != null) {
-        addFolder(dependency.root, 'native code');
+        folders.push(dependency.root);
       }
     }
   }
+  return folders;
+}
 
-  // One entry per package version, with its licence from its package.json.
+/** One entry per package version in the folders, with its licence from its package.json. */
+function packagesIn(folders: ReadonlyMap<string, ReadonlySet<Delivery>>): FoundPackage[] {
   const byVersion = new Map<string, FoundPackage>();
   for (const [folder, deliveries] of folders) {
     const manifest: unknown = JSON.parse(readFileSync(path.join(folder, 'package.json'), 'utf8'));
@@ -102,22 +141,11 @@ export function findShippedApp(): ShippedApp {
       ...(repository === undefined ? {} : { repository }),
     });
   }
-  const packages = [...byVersion.values()].sort((a, b) =>
+  return [...byVersion.values()].sort((a, b) =>
     a.name === b.name
       ? a.version.localeCompare(b.version, 'en')
       : a.name.localeCompare(b.name, 'en'),
   );
-
-  // A format change in Expo's tools must not make the list empty without a
-  // word, and React Native ships both ways in every app.
-  const reactNative = packages.find((item) => item.name === 'react-native');
-  if (reactNative?.delivery.length !== 2) {
-    throw new Error(
-      'react-native was not found both in the bundles and among the native modules; ' +
-        'the output of Expo export or autolinking may have changed',
-    );
-  }
-  return { packages, bundles };
 }
 
 /** The app's production bundles for Android and iOS, with their source maps. */

@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.17
+version: 1.18
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -262,6 +262,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | GitHub Actions | Adopt | CI | Every action is pinned to a full commit SHA with its version in a comment. The workflow has no permissions by default, and each job may only read the repository. |
 | pnpm/action-setup | Adopt | pnpm in CI | Installs the pnpm version in `packageManager` and caches the package store. |
 | EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). It receives the repository and no tester data, and testers download each APK from the web pages (ADR-010). |
+| `expo prebuild` and Gradle with Java 17 and the Android SDK, on a developer computer | Adopt | The native libraries of the Android build for the open-source notices (`pnpm notices:native`, SWR-APP-142) | CI does not run them, so that no build pays the minutes of an Android build. The licence check compares the npm packages with native code that the list was made from instead. |
 | EAS Update | Hold | Over-the-air updates | It would send the IP addresses and installation IDs of testers to Expo in the United States, which SYS-138 and SYS-139 do not allow. Our own update server in the API replaces it (ADR-010, WP-012). |
 | Expo Atlas | Adopt | Bundle analysis | Each release stays within a size budget that is set at the first release. |
 | Dependabot | Adopt | Security alerts, security updates and weekly grouped version updates | Built into GitHub, with a seven-day cooldown. Packages that the Expo SDK manages are upgraded with the SDK instead. |
@@ -280,7 +281,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | Lockfile with frozen installs | Adopt | Reproducible installs | CI installs with `--frozen-lockfile`. |
 | gitleaks | Adopt | Secret scanning | "Process checks" scans the whole git history on every run. CI downloads a pinned version and verifies its SHA-256 checksum. |
 | Dependabot alerts and `pnpm audit` | Adopt | Known vulnerabilities | `pnpm check:audit` fails CI on high or critical advisories in any dependency, because development tools run in CI next to the code. |
-| Own licence check (`pnpm check:licences`) | Adopt | Licence check | CI fails when a package that ships has a licence outside the allow-list in the process handbook. A package ships if it has code in the Android or iOS JavaScript bundle or native code that autolinking links into the app. |
+| Own licence check (`pnpm check:licences`) | Adopt | Licence check | CI fails when a package that ships has a licence outside the allow-list in the process handbook. A package ships if it has code in the Android or iOS JavaScript bundle or native code that autolinking links into the app. It also checks the licences of the native libraries of the Android build, which `pnpm notices:native` lists. |
 | Own tracker deny list (`pnpm check:trackers`) | Adopt | No advertising or tracking libraries in the app (SWR-APP-140) | CI fails when the app's dependency tree contains a listed package, and names the path to it. |
 | `pnpm licenses list` | Hold | Licence check | It lists the whole dependency tree, build tools included, so it cannot tell what ships. |
 | Signed content releases | Adopt | Content integrity | Ed25519, see sections 4.4 and 5 (ADR-001, principle 2). |
@@ -350,3 +351,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.15 | 2026-12-12 | WP-011 installs expo-secure-store 58.0.3 for the session token. The seven-day rule holds back 58.0.4 until 15 December, and Dependabot then proposes it |
 | 1.16 | 2026-12-13 | WP-020 adds `@anthropic-ai/bedrock-sdk` 1.2.1 to the API for the Bedrock adapter. Version 1.3.0 is younger than the seven days of the dependency rules. |
 | 1.17 | 2026-12-13 | WP-010 adds `@hono/node-server` 2.1.11 to the API for the HTTP server of its container. |
+| 1.18 | 2026-12-14 | WP-013: `expo prebuild` and Gradle on a developer computer list the native libraries of the Android build for the open-source notices, and the licence check covers their licences. |

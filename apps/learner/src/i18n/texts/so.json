@@ -204,7 +204,9 @@
     "title": "Barnaamijyada il-furan",
     "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
     "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
-    "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}"
+    "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}",
+    "nativeTitle": "Maktabadaha ku jira abka Android",
+    "nativeIntro": "Nooca Android ee abka waxa kale oo uu ka kooban yahay maktabadahan, oo ay xirmooyinka kore ku dhisan yihiin."
   },
   "image": {
     "close": "Xir sawirka",
