@@ -4,8 +4,8 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.4
-date: 2026-12-10
+version: 1.5
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -35,7 +35,7 @@ rationale: These versions cover the large majority of phones in use, including o
 
 ### SYS-130 Cold start time
 
-The learner apps shall show the home screen within 2.5 seconds of a cold start at p95 on the reference devices.
+The learner apps shall render the home screen within 2.5 seconds of a cold start at p95 on the reference devices, even when the launch screen still covers it.
 
 ```req
 id: SYS-130
@@ -45,8 +45,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-056
+sources: D-132
 verification: test
-rationale: Learners open the app for short sessions, and a slow start makes them give up.
+rationale: Learners open the app for short sessions, and a slow start makes them give up. A tap on the launch screen shows the rendered home screen at once (D-132).
 ```
 
 ### SYS-131 Screen transitions
@@ -507,3 +508,4 @@ rationale: A forged update would run with the app's rights on every device that 
 | 1.2 | 2026-12-07 | Clarification: SYS-139 applies to services that process personal data on behalf of the system. Independent controllers are named in the privacy notice instead (ADR-004, ADR-007, ADR-009). |
 | 1.3 | 2026-12-08 | Change request for D-107: SYS-169 adds the open-source notices in the learner apps, the web pages and the admin. |
 | 1.4 | 2026-12-10 | Change request for D-113: SYS-171 adds updates over the air, and SYS-172 lets the learner app apply only authentic updates. |
+| 1.5 | 2026-12-14 | Change request for D-132: SYS-130 counts a cold start until the home screen has rendered, even when the launch screen still covers it, because the launch screen plays for about 3.3 seconds. |

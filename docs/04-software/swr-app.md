@@ -2147,7 +2147,7 @@ rationale: The GDPR gives the right to erasure, and a deletion must not happen b
 
 ### SWR-APP-126 Cold start
 
-The app shall show the home screen within 2.5 seconds of a cold start at p95 on the reference Android device, measured over 20 starts of a release build.
+The app shall render the home screen within 2.5 seconds of a cold start at p95 on the reference Android device, even when the launch screen still covers it, measured over 20 starts of a release build.
 
 ```req
 id: SWR-APP-126
@@ -2157,8 +2157,9 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-130
+sources: D-132
 verification: test
-rationale: A slow start makes the app feel broken (SYS-130).
+rationale: A slow start makes the app feel broken (SYS-130). A tap on the launch screen shows the rendered home screen at once (D-132).
 ```
 
 ### SWR-APP-127 Home screen without the network
@@ -2180,7 +2181,7 @@ rationale: The network is the least predictable part of a start.
 
 ### SWR-APP-150 Launch screen
 
-From the first frame of a cold start, the app shall show the launch screen, with the brand mark on the brand colour, until it hands over to the first screen at most 0.7 seconds after its first render, with no blank frame in between.
+From the first frame of a cold start, the app shall show the launch screen, on which the brand mark appears, until it hands over to the first screen at most 3.5 seconds after the app's first render, or at once when the learner taps it, with no blank frame in between.
 
 ```req
 id: SWR-APP-150
@@ -2190,9 +2191,9 @@ status: implemented
 priority: should
 phase: pilot
 parents: SYS-130
-sources: D-128, D-129, D-130
+sources: D-128, D-129, D-130, D-131, D-132
 verification: test
-rationale: A blank or jumping start looks broken, and a long one keeps the learner from studying (SYS-130).
+rationale: A blank or jumping start looks broken, and the PO wants the learner to enjoy the brand at each start (D-132). A tap skips it, so a learner in a hurry starts at once (SYS-130).
 ```
 
 ### SWR-APP-128 Next question time
@@ -2575,4 +2576,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `KORTKLAR_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
 | 1.36 | 2026-12-13 | WP-030: SWR-APP-099 is verified, because TC-APP-115 passes. The screen Access and purchase (S28) shows the access to the package, and opens the web checkout in the browser at the address that the API returns, with the checkout token in its fragment (D-126). The statement is unchanged. TC-APP-076 runs the whole checkout with Mollie's test card once the web checkout exists. |
 | 1.37 | 2026-12-14 | WP-013: SWR-APP-142 is implemented. The open-source notices now also list the 144 native libraries that Gradle adds to the Android build, such as React Native, Hermes, Fresco, AndroidX and Kotlin, with the licence text of each and the notices of its NOTICE files, which Apache-2.0 asks every copy to show. `pnpm notices:native` lists them from the build on a computer with the Android SDK, and `pnpm check:licences` fails when the npm packages with native code change without a new list. The statement is unchanged. TC-APP-108 runs on the first APK, which is built after the visual design (D-124). |
-| 1.38 | 2026-12-14 | WP-053: SWR-APP-150 is new and implemented. From the first frame of a cold start, the app shows the launch screen (S29) with the brand mark of D-130 on the brand colour, and hands over to the first screen at most 0.7 seconds after its first render. TC-APP-116 checks the frames of a start on the first APK (D-124). The count of requirements in the introduction now includes SWR-APP-143 to SWR-APP-150. |
+| 1.38 | 2026-12-14 | WP-053: SWR-APP-150 is new and implemented. From the first frame of a cold start, the app shows the launch screen (S29), where the brand mark of D-130 builds itself up below the coral wave of D-131, and hands over to the first screen at most 3.5 seconds after its first render, or at once at a tap (D-132). TC-APP-116 checks the frames of a start on the first APK (D-124). Change request for D-132: SWR-APP-126 counts a cold start until the home screen has rendered, even when the launch screen still covers it. The count of requirements in the introduction now includes SWR-APP-143 to SWR-APP-150. |
