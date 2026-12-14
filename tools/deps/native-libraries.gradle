@@ -1,0 +1,114 @@
+// A Gradle init script that lists the native libraries of the learner app's
+// Android build: every external module on the release runtime classpath of
+// the app that adds files to it (SWR-APP-142). For each, it gives the
+// licences that its Maven POM, or the nearest parent POM, states, and the
+// licence and NOTICE files that its artifact holds, because the APK leaves
+// out the ones in META-INF and the app has to show them instead. The modules
+// of the project itself, which autolinking adds for the npm packages with
+// native code, are left out, because the npm notices already cover them, and
+// so are BOMs, which add no files.
+//
+// write-native-notices.ts runs it after `expo prebuild`, as
+//   ./gradlew --init-script native-libraries.gradle :app:kortklarNativeLibraries
+// with the output file in KORTKLAR_NATIVE_LIBRARIES.
+import groovy.json.JsonOutput
+import groovy.xml.XmlSlurper
+import java.nio.charset.StandardCharsets
+import java.util.zip.ZipInputStream
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedArtifactResult
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+allprojects { project ->
+  project.afterEvaluate {
+    if (project.path != ':app') return
+    project.tasks.register('kortklarNativeLibraries') {
+      doLast {
+        def output = System.getenv('KORTKLAR_NATIVE_LIBRARIES')
+        if (!output) throw new GradleException('KORTKLAR_NATIVE_LIBRARIES names no output file')
+
+        // The POM of a module, or null when the repositories have none.
+        def pomOf = { String group, String name, String version ->
+          def query = project.dependencies.createArtifactResolutionQuery()
+            .forModule(group, name, version)
+            .withArtifacts(MavenModule, MavenPomArtifact)
+            .execute()
+          def files = query.resolvedComponents.collectMany { component ->
+            component.getArtifacts(MavenPomArtifact)
+              .findAll { it instanceof ResolvedArtifactResult }
+              .collect { it.file }
+          }
+          files.isEmpty() ? null : files.first()
+        }
+
+        // The licences of a POM, or of its nearest parent that states any.
+        def licencesOf
+        licencesOf = { File pom, int depth ->
+          def xml = new XmlSlurper().parse(pom)
+          def licences = xml.licenses.license.collect { licence ->
+            [name: licence.name.text().trim(), url: licence.url.text().trim()]
+          }.findAll { it.name || it.url }
+          if (!licences.isEmpty() || depth > 5 || xml.parent.isEmpty()) return licences
+          def parent = pomOf(
+            xml.parent.groupId.text().trim(),
+            xml.parent.artifactId.text().trim(),
+            xml.parent.version.text().trim(),
+          )
+          parent == null ? [] : licencesOf(parent, depth + 1)
+        }
+
+        // The licence and NOTICE files in a JAR or an AAR, by their path, with
+        // the JARs inside an AAR, such as classes.jar, as "classes.jar!/path".
+        def legalFile = ~/(?i)(?:licen[cs]e|notice|copying)(?:[-_.][\w.-]*)?/
+        def legalFilesIn
+        legalFilesIn = { InputStream input, String prefix, Map<String, String> found ->
+          def zip = new ZipInputStream(input)
+          def entry
+          while ((entry = zip.nextEntry) != null) {
+            if (entry.directory) continue
+            def name = entry.name
+            def base = name.tokenize('/').last()
+            if (base.toLowerCase().endsWith('.jar')) {
+              def bytes = zip.readAllBytes()
+              legalFilesIn(new ByteArrayInputStream(bytes), "${prefix}${name}!/", found)
+            } else if (legalFile.matcher(base).matches() && !base.toLowerCase().endsWith('.class')) {
+              found["${prefix}${name}".toString()] = new String(zip.readAllBytes(), StandardCharsets.UTF_8)
+            }
+          }
+          found
+        }
+
+        def classpath = project.configurations.getByName('releaseRuntimeClasspath')
+        def artifacts = classpath.incoming.artifactView {
+          componentFilter { it instanceof ModuleComponentIdentifier }
+        }.artifacts.artifacts
+
+        // The files of each module, by group:name, in a stable order.
+        def filesByModule = new TreeMap<String, Map<String, String>>()
+        def versions = [:]
+        artifacts.each { artifact ->
+          def id = artifact.id.componentIdentifier
+          def key = "${id.group}:${id.module}".toString()
+          versions[key] = id
+          def found = filesByModule.computeIfAbsent(key) { new TreeMap<String, String>() }
+          artifact.file.withInputStream { legalFilesIn(it, '', found) }
+        }
+
+        def libraries = filesByModule.collect { key, files ->
+          def id = versions[key]
+          def pom = pomOf(id.group, id.module, id.version)
+          [
+            group: id.group,
+            name: id.module,
+            version: id.version,
+            licences: pom == null ? [] : licencesOf(pom, 0),
+            files: files,
+          ]
+        }
+        new File(output).text = JsonOutput.prettyPrint(JsonOutput.toJson(libraries)) + '\n'
+        println "Listed ${libraries.size()} native libraries in ${output}"
+      }
+    }
+  }
+}

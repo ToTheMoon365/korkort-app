@@ -13,3 +13,7 @@ packages/test-package/content/
 # The development release of the learner app is written by
 # tools/content/dev-release.ts, and a test checks that it is current.
 apps/learner/src/dev/
+
+# The native libraries of the learner app are written by
+# tools/deps/write-native-notices.ts, and the licence check reads the file.
+apps/learner/src/legal/native-libraries.json

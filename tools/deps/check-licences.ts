@@ -1,8 +1,11 @@
 // CI check: fails when a package that ships in the learner app or in the
-// API's container has a licence outside the allow-list in section 12 of the
-// process handbook, when the app's open-source notices do not match the
-// packages that ship (SWR-APP-142), or when test content or the preview of
-// the drafts reaches the app's production bundles (test plan, section 5).
+// API's container, or a native library of the app's Android build, has a
+// licence outside the allow-list in section 12 of the process handbook, when
+// the app's open-source notices do not match the packages that ship
+// (SWR-APP-142), when the list of native libraries was made from other npm
+// packages with native code than those that ship, or when test content or
+// the preview of the drafts reaches the app's production bundles (test plan,
+// section 5).
 //
 // Usage: node tools/deps/check-licences.ts
 //
@@ -23,6 +26,12 @@ import {
   parseLicencePolicy,
   type Delivery,
 } from './licences.ts';
+import {
+  nativeNoticesFile,
+  nativePackagesOf,
+  parseNativeNotices,
+  type NativeNotices,
+} from './native.ts';
 import { formatNotices, noticesFile, noticesOf } from './notices.ts';
 import { apiPackage, findShippedServer } from './server.ts';
 import { appPackage, findShippedApp } from './shipped.ts';
@@ -41,7 +50,17 @@ const summary =
   `${String(shipped.length)} packages ship in ${appPackage}: ${count('JavaScript bundle')} ` +
   `with code in the JavaScript bundles and ${count('native code')} with native code.`;
 
-for (const exception of findUnusedExceptions([...shipped, ...server], policy)) {
+const native: NativeNotices | undefined = existsSync(nativeNoticesFile)
+  ? parseNativeNotices(JSON.parse(readFileSync(nativeNoticesFile, 'utf8')))
+  : undefined;
+const nativeLibraries = (native?.libraries ?? []).map((library) => ({
+  name: library.name,
+  version: library.version,
+  licence: library.licence,
+  delivery: ['native code' as const],
+}));
+
+for (const exception of findUnusedExceptions([...shipped, ...server, ...nativeLibraries], policy)) {
   console.warn(
     `The licence exception for ${exception.name} (${exception.decision}) is no longer needed; ` +
       'remove it from tools/deps/licence-allowlist.json.',
@@ -107,6 +126,55 @@ if (builtNotices.problems.length > 0) {
   console.log(
     `The open-source notices name all ${String(builtNotices.notices.length)} packages with their licence texts.`,
   );
+}
+
+// The native libraries of the Android build (SWR-APP-142). Listing them
+// needs the Android SDK, so the check only compares the npm packages with
+// native code that the list was made from with those that ship now.
+if (native === undefined) {
+  console.error(
+    'The native libraries of the Android build are not listed. Run `pnpm notices:native` on a computer with the Android SDK.',
+  );
+  process.exitCode = 1;
+} else {
+  const current = nativePackagesOf(shipped);
+  const added = current.filter((item) => !native.builtWith.includes(item));
+  const removed = native.builtWith.filter((item) => !current.includes(item));
+  const nativeViolations = findLicenceViolations(nativeLibraries, policy);
+  const withoutText = native.libraries.filter(
+    (library) =>
+      native.texts[library.text] === undefined ||
+      (library.notice !== undefined && native.texts[library.notice] === undefined),
+  );
+  if (added.length > 0 || removed.length > 0) {
+    console.error(
+      'The npm packages with native code have changed since the native libraries were listed. ' +
+        'Run `pnpm notices:native` on a computer with the Android SDK.',
+    );
+    for (const item of added) console.error(`  new: ${item}`);
+    for (const item of removed) console.error(`  gone: ${item}`);
+    process.exitCode = 1;
+  }
+  if (nativeViolations.length > 0) {
+    console.error(
+      'These native libraries of the Android build have a licence outside the allow-list (process handbook, section 12):',
+    );
+    for (const item of nativeViolations)
+      console.error(`  ${item.name}:${item.version}: ${item.licence}`);
+    process.exitCode = 1;
+  }
+  if (withoutText.length > 0) {
+    console.error(
+      'These native libraries have no licence text, or no text of their notice, in native-libraries.json:',
+    );
+    for (const item of withoutText) console.error(`  ${item.name}:${item.version}`);
+    process.exitCode = 1;
+  }
+  if (added.length + removed.length + nativeViolations.length + withoutText.length === 0) {
+    console.log(
+      `The open-source notices name all ${String(native.libraries.length)} native libraries of the Android build with their licence texts.`,
+    );
+  }
 }
 
 // The bundles are production bundles, so the test package and the two

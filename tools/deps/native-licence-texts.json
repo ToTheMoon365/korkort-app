@@ -1,0 +1,20 @@
+{
+  "byLicence": {
+    "Apache-2.0": "licence-texts/apache-2.0.txt"
+  },
+  "byGroup": {
+    "com.facebook.fresco": { "fromFile": "licence-texts/fresco.txt" },
+    "com.facebook.hermes": { "fromFile": "licence-texts/hermes.txt" },
+    "com.facebook.infer.annotation": { "fromFile": "licence-texts/infer.txt" },
+    "com.facebook.react": { "fromPackage": "react-native" },
+    "com.facebook.yoga": { "fromFile": "licence-texts/yoga.txt" },
+    "com.parse.bolts": { "fromFile": "licence-texts/bolts-android.txt", "licence": "BSD-3-Clause" },
+    "expo.modules.asset": { "fromPackage": "expo-asset" },
+    "expo.modules.router": { "fromPackage": "expo" },
+    "host.exp.exponent": { "fromPackage": "expo" },
+    "io.github.expo": { "fromFile": "licence-texts/expo-modules-v2-android.txt" },
+    "io.github.expo.kolibri": { "fromFile": "licence-texts/kolibri.txt" },
+    "io.github.expo.pika": { "fromFile": "licence-texts/pika.txt" },
+    "org.brotli": { "fromFile": "licence-texts/brotli.txt" }
+  }
+}
