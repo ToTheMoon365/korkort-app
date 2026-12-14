@@ -2,7 +2,8 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import { directionOf, type Language } from '../i18n/languages';
 
-import { colours, fontSizes } from './tokens';
+import { withLineHeight } from './AppText';
+import { colours, fontFamily, fontSizes } from './tokens';
 
 interface ContentTextProps extends TextProps {
   /** The language that the text is written in. */
@@ -21,7 +22,7 @@ export function ContentText({ language, style, ...props }: ContentTextProps) {
   return (
     <Text
       accessibilityLanguage={language}
-      style={[styles.text, { direction, writingDirection: direction }, style]}
+      style={[withLineHeight([styles.text, style]), { direction, writingDirection: direction }]}
       {...props}
     />
   );
@@ -30,6 +31,7 @@ export function ContentText({ language, style, ...props }: ContentTextProps) {
 const styles = StyleSheet.create({
   text: {
     color: colours.text,
+    fontFamily,
     fontSize: fontSizes.body,
   },
 });

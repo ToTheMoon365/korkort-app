@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import Lock from 'lucide-react-native/icons/lock';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -6,8 +7,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
+import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
-import { spacing } from '../design/tokens';
+import { colours, radii, spacing } from '../design/tokens';
 
 import { mayStudy, type Access } from './access';
 import { useAccess } from './useAccess';
@@ -47,7 +49,10 @@ export function AccessNotice({ access }: { access: Access }) {
         : t('access.none');
   return (
     <View style={styles.notice} testID="access-notice">
-      <AppText>{message}</AppText>
+      <View style={styles.message}>
+        <Icon icon={Lock} colour={colours.mutedText} />
+        <AppText style={styles.text}>{message}</AppText>
+      </View>
       {access === 'signed out' ? (
         <Button
           label={t('account.signIn')}
@@ -77,5 +82,17 @@ const styles = StyleSheet.create({
   },
   notice: {
     gap: spacing.m,
+    padding: spacing.m,
+    borderRadius: radii.panel,
+    borderCurve: 'continuous',
+    backgroundColor: colours.surface,
+  },
+  message: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
+  },
+  text: {
+    flex: 1,
   },
 });

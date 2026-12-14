@@ -4,12 +4,13 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';
-import { colours, minTouchSize, spacing } from './tokens';
+import { colours, minTouchSize, radii, spacing } from './tokens';
 
 /**
  * Goes back to the previous screen, or to the start screen when the app
- * opened on this screen. The arrow points to the start edge, so it is
- * mirrored in Arabic (SWR-APP-060).
+ * opened on this screen (C02). It has a label as well as the arrow, because
+ * many learners read slowly in the interface language. The arrow points to
+ * the start edge, so it is mirrored in Arabic (SWR-APP-060).
  */
 export function BackButton({ label }: { label: string }) {
   const router = useRouter();
@@ -26,8 +27,8 @@ export function BackButton({ label }: { label: string }) {
       testID="back-button"
       style={({ pressed }) => [styles.back, pressed && styles.pressed]}
     >
-      <Icon icon={ArrowLeft} directional testID="back-arrow" />
-      <AppText>{label}</AppText>
+      <Icon icon={ArrowLeft} colour={colours.accent} directional testID="back-arrow" />
+      <AppText style={styles.label}>{label}</AppText>
     </Pressable>
   );
 }
@@ -41,9 +42,17 @@ const styles = StyleSheet.create({
     minHeight: minTouchSize,
     minWidth: minTouchSize,
     marginTop: spacing.s,
+    marginStart: -spacing.s,
+    paddingStart: spacing.s,
     paddingEnd: spacing.m,
+    borderRadius: radii.control,
+    borderCurve: 'continuous',
   },
   pressed: {
     backgroundColor: colours.pressed,
+  },
+  label: {
+    color: colours.accent,
+    fontWeight: '600',
   },
 });
