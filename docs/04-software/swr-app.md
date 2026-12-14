@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.36
-date: 2026-12-13
+version: 1.37
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -2507,7 +2507,7 @@ The app shall show, from its settings, the open-source software that it contains
 id: SWR-APP-142
 title: Open-source notices in the settings
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-169
@@ -2557,3 +2557,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.34 | 2026-12-13 | WP-012: the installation guide for testers, in Swedish, is `docs/07-pilot/installation.md`. It takes the tester from the link in the invitation through the download of the APK, the permission to install it and Play Protect, to the sign-in with the acceptance of the terms and the code, with what to do when a step fails. SWR-APP-137 is implemented, and TC-APP-103 follows the guide with the pilot's build. |
 | 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `KORTKLAR_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
 | 1.36 | 2026-12-13 | WP-030: SWR-APP-099 is verified, because TC-APP-115 passes. The screen Access and purchase (S28) shows the access to the package, and opens the web checkout in the browser at the address that the API returns, with the checkout token in its fragment (D-126). The statement is unchanged. TC-APP-076 runs the whole checkout with Mollie's test card once the web checkout exists. |
+| 1.37 | 2026-12-14 | WP-013: SWR-APP-142 is implemented. The open-source notices now also list the 144 native libraries that Gradle adds to the Android build, such as React Native, Hermes, Fresco, AndroidX and Kotlin, with the licence text of each and the notices of its NOTICE files, which Apache-2.0 asks every copy to show. `pnpm notices:native` lists them from the build on a computer with the Android SDK, and `pnpm check:licences` fails when the npm packages with native code change without a new list. The statement is unchanged. TC-APP-108 runs on the first APK, which is built after the visual design (D-124). |
