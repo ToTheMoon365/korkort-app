@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.33
-date: 2026-12-13
+version: 1.34
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1472,3 +1472,4 @@ status: approved
 | 1.31 | 2026-12-13 | TC-APP-103 names the installation guide that it follows, `docs/07-pilot/installation.md` (SWR-APP-137). |
 | 1.32 | 2026-12-13 | Change request for D-125: the app downloads an update only with the learner's consent, so TC-APP-084, TC-APP-103 and TC-APP-110 accept the update when the app offers it, and TC-APP-103 also verifies SWR-APP-147 and SWR-APP-148 on the APK. New TC-APP-112 to TC-APP-114 pass: `apps/learner/src/updates/updates.test.tsx` runs them through the app's layout and router, with a stand-in for expo-updates and the update server. |
 | 1.33 | 2026-12-13 | WP-030: TC-APP-115 is new and passed. `apps/learner/src/screens/purchase.test.tsx` runs it through the app's layout and router, with a fake API and a stand-in for the browser. TC-APP-076 stays the system test of the whole checkout with Mollie's test card, which runs once the web checkout exists. |
+| 1.34 | 2026-12-14 | WP-013: `apps/learner/src/screens/open-source.test.tsx` runs the list part of TC-APP-108 through the app's layout and router: every npm package and every native library of the Android build has a row with its version and licence, and a native library shows its licence text with the notices of its NOTICE files. `tools/deps/native.test.ts` checks how the licences and texts are found. TC-APP-108 stays approved until it compares the list with the first APK (D-124). |
