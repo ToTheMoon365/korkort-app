@@ -1,12 +1,23 @@
 {
   "start": {
-    "tagline": "Förbered dig inför kunskapsprovet för körkort",
     "settings": "Inställningar",
     "practise": "Öva",
     "noContent": "Det finns inga frågor på enheten ännu.",
     "exam": "Gör ett prov",
     "progress": "Framsteg",
     "signs": "Vägmärken"
+  },
+  "welcome": {
+    "title": "Bli redo för kunskapsprovet",
+    "intro": "Öva på frågor med förklaringar och lagen bakom svaret. Gör prov med samma tid och lika många frågor som det riktiga."
+  },
+  "home": {
+    "package": "Kunskapsprovet för {{package}}",
+    "road": "Din väg till provet",
+    "chance": "Chans att klara provet i dag: {{percent}} %",
+    "practiseHint": "Appen väljer de frågor du behöver öva mest.",
+    "examHint": "Samma tid och lika många frågor som det riktiga provet.",
+    "signsHint": "Lär dig vad märkena betyder."
   },
   "access": {
     "signedOut": "Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.",
@@ -125,7 +136,7 @@
     "so": "Somaliska"
   },
   "packageNames": {
-    "preview": "Förhandsvisning av B-utkasten",
+    "preview": "körkort B (förhandsvisning)",
     "test": "Testpaketet",
     "carB": "körkort B"
   },
@@ -278,21 +289,26 @@
   },
   "signIn": {
     "title": "Logga in",
+    "step": "Steg {{step}} av {{steps}}",
     "intro": "Skriv din e-postadress. Vi skickar en kod på sex siffror dit.",
     "email": "E-postadress",
     "invalidEmail": "Skriv en giltig e-postadress.",
     "terms": "Läs hur vi behandlar dina personuppgifter och vilka villkor som gäller innan du ber om en kod.",
     "acceptTerms": "Jag godkänner användarvillkoren. Är jag under 18 år har min vårdnadshavare också godkänt dem.",
     "sendCode": "Skicka kod",
+    "sendCodeHint": "Skriv din e-postadress och godkänn användarvillkoren först.",
     "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
     "code": "Kod",
     "submit": "Logga in",
     "otherEmail": "Använd en annan adress",
+    "resendCode": "Skicka en ny kod",
+    "codeResent": "Om adressen har en inbjudan har vi skickat en ny kod. Den gäller i 10 minuter.",
     "wrongCode": "Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod.",
     "tooManyAttempts": "För många fel försök. Be om en ny kod.",
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
-    "done": "Du är inloggad."
+    "done": "Du är inloggad.",
+    "finish": "Klar"
   },
   "changeEmail": {
     "title": "Byt e-postadress",

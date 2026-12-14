@@ -80,7 +80,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await press('Avsluta');
     await press('Tillbaka');
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Inställningar' }));
     await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /English/ }));
     expect(isChecked(/English/)).toBe(true);
     await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /العربية/ }));

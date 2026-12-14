@@ -1,12 +1,23 @@
 {
   "start": {
-    "tagline": "Isu diyaari imtixaanka aragtida ee shatiga darawalnimada",
     "settings": "Dejinta",
     "practise": "Ku tababaro",
     "noContent": "Weli su’aalo kuma jiraan qalabka.",
     "exam": "Gal imtixaan",
     "progress": "Horumarka",
     "signs": "Calaamadaha waddada"
+  },
+  "welcome": {
+    "title": "Isu diyaari imtixaanka aragtida",
+    "intro": "Ku tababaro su’aalo sharxaya jawaabta iyo sharciga ka dambeeya. Gal imtixaanno leh isla waqtiga iyo isla tirada su’aalaha ee imtixaanka dhabta ah."
+  },
+  "home": {
+    "package": "Imtixaanka aragtida ee {{package}}",
+    "road": "Jidkaaga imtixaanka",
+    "chance": "Fursadda aad ku gudbayso imtixaanka maanta: {{percent}}%",
+    "practiseHint": "Abku wuxuu doortaa su’aalaha aad ugu baahan tahay inaad ku tababaranto.",
+    "examHint": "Isla waqtiga iyo isla tirada su’aalaha ee imtixaanka dhabta ah.",
+    "signsHint": "Baro macnaha calaamadaha."
   },
   "access": {
     "signedOut": "Ku gal cinwaanka iimaylkaaga si aad u tababaranto. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
@@ -125,7 +136,7 @@
     "so": "Soomaali"
   },
   "packageNames": {
-    "preview": "Horudhac qabyada B",
+    "preview": "liisanka darawalnimada B (horudhac)",
     "test": "Xirmada tijaabada",
     "carB": "liisanka darawalnimada B"
   },
@@ -278,21 +289,26 @@
   },
   "signIn": {
     "title": "Gal",
+    "step": "Tallaabo {{step}} ee {{steps}}",
     "intro": "Qor cinwaanka iimaylkaaga. Waxaan u diraynaa koodh lix god ah.",
     "email": "Cinwaanka iimaylka",
     "invalidEmail": "Qor cinwaan iimayl oo sax ah.",
     "terms": "Ka hor intaadan codsan koodh, akhri sida aan u maareyno xogtaada gaarka ah iyo shuruudaha khuseeya.",
     "acceptTerms": "Waan aqbalay shuruudaha isticmaalka. Haddii aan ka yarahay 18 sano, waalidkay ama masuulkaygu sidoo kale wuu aqbalay.",
     "sendCode": "Dir koodhka",
+    "sendCodeHint": "Marka hore qor cinwaanka iimaylkaaga oo aqbal shuruudaha isticmaalka.",
     "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
     "code": "Koodh",
     "submit": "Gal",
     "otherEmail": "Isticmaal cinwaan kale",
+    "resendCode": "Dir koodh cusub",
+    "codeResent": "Haddii cinwaanku leeyahay casuumad, waxaan kuu dirnay koodh cusub. Wuxuu shaqaynayaa 10 daqiiqo.",
     "wrongCode": "Koodhku waa khalad ama wuu dhacay. Isku day mar kale ama codso koodh cusub.",
     "tooManyAttempts": "Isku dayo khaldan oo badan. Codso koodh cusub.",
     "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
-    "done": "Waad gashay."
+    "done": "Waad gashay.",
+    "finish": "Dhammaad"
   },
   "changeEmail": {
     "title": "Beddel cinwaanka iimaylka",

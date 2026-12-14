@@ -1,32 +1,39 @@
-import { ongoingExam, submitExam } from '@kortklar/local-store';
+import {
+  answerEvents,
+  ongoingExam,
+  publishedQuestions,
+  submittedExamIds,
+  submitExam,
+  type Database,
+  type InstalledRelease,
+} from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
-import { useRouter } from 'expo-router';
-import Settings from 'lucide-react-native/icons/settings';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { mayStudy } from '../access/access';
-import { AccessNotice } from '../access/AccessGate';
+import type { Access } from '../access/access';
 import { useAccess } from '../access/useAccess';
-import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
-import { LinkRow } from '../design/LinkRow';
-import { Screen } from '../design/Screen';
-import { spacing } from '../design/tokens';
+import { usePackageName } from '../content/packageNames';
+import { HomeView } from '../home/HomeView';
+import type { ReadinessFacts } from '../home/ReadinessPanel';
+import { WelcomeView } from '../home/WelcomeView';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { progressSummary } from '../progress/summary';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
 
-// The product name is the same in every language.
-const productName = 'Kortklar';
-
+/**
+ * The home screen (S01): the welcome sign while nobody is signed in, and
+ * otherwise the home of the study.
+ */
 export function StartScreen() {
-  const { t } = useTranslation();
   const router = useRouter();
   const db = useStore();
   const release = useStudyPackage();
   const access = useAccess();
+  // A sync that brings answers from another device shows them at once (WP-026).
+  const revision = useSyncRevision();
 
   // An exam in progress when the app starts continues at once, with the
   // answers given and the time left (SWR-APP-018). One whose time ran out
@@ -45,87 +52,42 @@ export function StartScreen() {
     router.push({ pathname: '/exam/result', params: { id } });
   }, [db, examAtStart, router]);
 
+  if (access === 'signed out') return <WelcomeView notice={<UpdateNotice />} />;
+  return <Home key={revision} release={release} access={access} />;
+}
+
+function Home({ release, access }: { release: InstalledRelease | undefined; access: Access }) {
+  const db = useStore();
+  const packageName = usePackageName();
+  const [readiness, setReadiness] = useState(() => readinessOf(db, release));
+  // The learner answers on other screens, so the readiness is read again
+  // each time the home screen comes back into view.
+  const seen = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (seen.current) setReadiness(readinessOf(db, release));
+      seen.current = true;
+    }, [db, release]),
+  );
   return (
-    <Screen>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.hero}>
-          <AppText variant="display" accessibilityRole="header" style={styles.centred}>
-            {productName}
-          </AppText>
-          <AppText style={styles.centred}>{t('start.tagline')}</AppText>
-        </View>
-        <UpdateNotice />
-        <View style={styles.actions}>
-          {release === undefined ? (
-            <AppText variant="muted" style={styles.centred}>
-              {t('start.noContent')}
-            </AppText>
-          ) : (
-            <>
-              {mayStudy(access) ? (
-                <>
-                  <Button
-                    label={t('start.practise')}
-                    onPress={() => {
-                      router.push('/practice');
-                    }}
-                    testID="practise"
-                  />
-                  <Button
-                    variant="secondary"
-                    label={t('start.exam')}
-                    onPress={() => {
-                      router.push('/exam');
-                    }}
-                    testID="exam"
-                  />
-                </>
-              ) : (
-                <AccessNotice access={access} />
-              )}
-              <Button
-                variant="secondary"
-                label={t('start.progress')}
-                onPress={() => {
-                  router.push('/progress');
-                }}
-                testID="progress"
-              />
-              {mayStudy(access) ? (
-                <Button
-                  variant="secondary"
-                  label={t('start.signs')}
-                  onPress={() => {
-                    router.push('/signs');
-                  }}
-                  testID="signs"
-                />
-              ) : null}
-            </>
-          )}
-        </View>
-        <LinkRow href="/settings" icon={Settings} label={t('start.settings')} testID="settings" />
-      </ScrollView>
-    </Screen>
+    <HomeView
+      packageName={release === undefined ? undefined : packageName(release.package)}
+      readiness={readiness}
+      access={access}
+      notice={<UpdateNotice />}
+    />
   );
 }
 
-const styles = StyleSheet.create({
-  /** Fills the screen, so that the title stays in the middle, and scrolls when large text needs more room. */
-  content: {
-    flexGrow: 1,
-    paddingBottom: spacing.l,
-  },
-  hero: {
-    flex: 1,
-    justifyContent: 'center',
-    gap: spacing.s,
-  },
-  centred: {
-    textAlign: 'center',
-  },
-  actions: {
-    gap: spacing.m,
-    marginBottom: spacing.l,
-  },
-});
+/** The learner's readiness in the package, from the data on the device (SWR-APP-031, SWR-APP-033). */
+function readinessOf(db: Database, release: InstalledRelease | undefined): ReadinessFacts {
+  if (release === undefined) return { answered: 0, needed: 0, probability: undefined };
+  const { data, readiness } = progressSummary({
+    questions: publishedQuestions(db, release.package),
+    events: answerEvents(db, release.package),
+    examSessionIds: submittedExamIds(db, release.package),
+    format: release.definition.examFormat,
+    now: Date.now(),
+  });
+  return { answered: data.answered, needed: data.needed, probability: readiness?.probability };
+}

@@ -1,12 +1,23 @@
 {
   "start": {
-    "tagline": "Get ready for the driving licence theory test",
     "settings": "Settings",
     "practise": "Practise",
     "noContent": "There are no questions on the device yet.",
     "exam": "Take an exam",
     "progress": "Progress",
     "signs": "Road signs"
+  },
+  "welcome": {
+    "title": "Get ready for the theory test",
+    "intro": "Practise with questions that explain the answer and the law behind it. Take exams with the same time and number of questions as the real test."
+  },
+  "home": {
+    "package": "The theory test for {{package}}",
+    "road": "Your road to the test",
+    "chance": "Chance of passing the test today: {{percent}}%",
+    "practiseHint": "The app picks the questions that you most need to practise.",
+    "examHint": "The same time and number of questions as the real test.",
+    "signsHint": "Learn what the signs mean."
   },
   "access": {
     "signedOut": "Sign in with your email address to practise. The pilot is open to invited testers.",
@@ -125,7 +136,7 @@
     "so": "Somali"
   },
   "packageNames": {
-    "preview": "Preview of the car B drafts",
+    "preview": "car B (preview)",
     "test": "Test package",
     "carB": "car B"
   },
@@ -278,21 +289,26 @@
   },
   "signIn": {
     "title": "Sign in",
+    "step": "Step {{step}} of {{steps}}",
     "intro": "Enter your email address. We send a six-digit code to it.",
     "email": "Email address",
     "invalidEmail": "Enter a valid email address.",
     "terms": "Before you ask for a code, read how we handle your personal data and which terms apply.",
     "acceptTerms": "I accept the terms of use. If I am under 18, my guardian has also accepted them.",
     "sendCode": "Send code",
+    "sendCodeHint": "Enter your email address and accept the terms of use first.",
     "codeSent": "If the address has an invitation, we have sent a code to {{email}}. The code is valid for 10 minutes.",
     "code": "Code",
     "submit": "Sign in",
     "otherEmail": "Use another address",
+    "resendCode": "Send a new code",
+    "codeResent": "If the address has an invitation, we have sent a new code. It is valid for 10 minutes.",
     "wrongCode": "The code is wrong or has expired. Try again or ask for a new code.",
     "tooManyAttempts": "Too many wrong attempts. Ask for a new code.",
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
     "offline": "The server could not be reached. Check the connection and try again.",
-    "done": "You are signed in."
+    "done": "You are signed in.",
+    "finish": "Done"
   },
   "changeEmail": {
     "title": "Change email address",

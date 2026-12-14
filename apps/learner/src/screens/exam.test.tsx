@@ -425,10 +425,10 @@ describe("the development build's choice of package", () => {
   it('studies the preview of the drafts first, and the test package once the PO chooses it in the settings', async () => {
     jest.mocked(releases.bundledReleases).mockRestore();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Inställningar' }));
 
     expect(screen.getByRole('header', { name: 'Paket' })).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Förhandsvisning av B-utkasten' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'körkort B (förhandsvisning)' })).toBeChecked();
     await press('Testpaketet', 'radio');
     expect(screen.getByRole('radio', { name: 'Testpaketet' })).toBeChecked();
 
@@ -446,14 +446,14 @@ describe("the development build's choice of package", () => {
   it('offers no choice in a production build, which ignores a choice made before', async () => {
     jest.mocked(releases.bundledReleases).mockRestore();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Inställningar' }));
     await press('Testpaketet', 'radio');
 
     // The same device starts a production build, which keeps the store.
     await screen.unmount();
     setDevelopmentBuild(false);
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Inställningar' }));
     expect(screen.queryByRole('header', { name: 'Paket' })).toBeNull();
     await press('Tillbaka');
     await press('Gör ett prov');
