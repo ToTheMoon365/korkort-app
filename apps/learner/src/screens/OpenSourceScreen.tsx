@@ -1,6 +1,6 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronUp from 'lucide-react-native/icons/chevron-up';
-import { useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -44,13 +44,15 @@ export function OpenSourceScreen() {
   const { t } = useTranslation();
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 
-  function toggle(name: string) {
+  // One function for every row, so that only the row that opens or closes
+  // renders again, which matters with more than 200 rows.
+  const toggle = useCallback((name: string) => {
     setOpen((current) => {
       const next = new Set(current);
       if (!next.delete(name)) next.add(name);
       return next;
     });
-  }
+  }, []);
 
   return (
     <Screen>
@@ -68,9 +70,7 @@ export function OpenSourceScreen() {
             key={notice.name}
             notice={notice}
             expanded={open.has(notice.name)}
-            onToggle={() => {
-              toggle(notice.name);
-            }}
+            onToggle={toggle}
           />
         ))}
         <AppText accessibilityRole="header" style={styles.nativeTitle}>
@@ -82,9 +82,7 @@ export function OpenSourceScreen() {
             key={notice.name}
             notice={notice}
             expanded={open.has(notice.name)}
-            onToggle={() => {
-              toggle(notice.name);
-            }}
+            onToggle={toggle}
           />
         ))}
       </ScrollView>
@@ -95,22 +93,26 @@ export function OpenSourceScreen() {
 interface NoticeRowProps {
   notice: Notice;
   expanded: boolean;
-  onToggle: () => void;
+  /** Opens or closes the row of the package or library with this name. */
+  onToggle: (name: string) => void;
 }
 
 /**
- * One package. The names, versions and licence texts are in English, so they
- * are written from left to right also in Arabic, starting at the start edge of
- * the interface (SWR-APP-061).
+ * One package or library. The names, versions and licence texts are in
+ * English, so they are written from left to right also in Arabic, starting at
+ * the start edge of the interface (SWR-APP-061). It renders again only when
+ * its own props change.
  */
-function NoticeRow({ notice, expanded, onToggle }: NoticeRowProps) {
+const NoticeRow = memo(function NoticeRow({ notice, expanded, onToggle }: NoticeRowProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.notice}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        onPress={onToggle}
+        onPress={() => {
+          onToggle(notice.name);
+        }}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <View style={styles.names}>
@@ -133,7 +135,7 @@ function NoticeRow({ notice, expanded, onToggle }: NoticeRowProps) {
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   content: {

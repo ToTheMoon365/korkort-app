@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.9
-date: 2026-12-13
+version: 0.10
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -487,7 +487,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S27 Open-source notices
 
-- **Shows:** each open-source package that the app contains, with its name, version and licence. The full licence text opens under each package, in its original language, which is usually English.
+- **Shows:** each open-source package that the app contains, with its name, version and licence. Then, under the heading "Libraries in the Android app" and a short introduction, each native library of the Android build with its Maven name, version and licence. The full licence text opens under each package or library, in its original language, which is usually English, and a library's text ends with the notices of its NOTICE files.
 - **Requirements:** SWR-APP-142.
 
 ### S28 Access and purchase
@@ -683,3 +683,4 @@ Practical notes:
 | 0.7 | 2026-12-13 | WP-011 builds S26 and the acceptance of the terms (S04) on the email step of the sign-in (S02), before the code, because the API creates the account at the first code. The table now also shows that S02, S03, S22 and S23 are built. |
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
+| 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |

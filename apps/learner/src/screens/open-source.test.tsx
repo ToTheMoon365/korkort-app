@@ -1,7 +1,7 @@
 // The open-source notices, opened from the settings through the app's real
 // layout and router. The system test case TC-APP-108 compares the list with
 // the packages and native libraries of a build on a device.
-import { beforeEach, describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
@@ -63,6 +63,11 @@ function rowName(name: string, language: Language = 'sv') {
   const notice = noticeOf(name);
   return `${notice.name} ${versionLines[language](notice.version, notice.licence)}`;
 }
+
+// The screen renders more than 200 rows, which takes a few hundred
+// milliseconds alone and several seconds when every test file runs at once
+// on a CI runner, beyond Jest's usual 5 seconds.
+jest.setTimeout(20_000);
 
 beforeEach(() => {
   clearStoredChoices();
