@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Modal, StyleSheet, View } from 'react-native';
 
 import { useAccount } from '../account/AccountProvider';
+import { usePackageName } from '../content/packageNames';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { colours, radius, spacing } from '../design/tokens';
@@ -47,13 +48,6 @@ function keyOf(entitlements: readonly DeviceEntitlement[]): string {
   return JSON.stringify(entitlements);
 }
 
-/** The interface texts that name the packages whose access can end. */
-const packageNames = { 'se-b': 'packageNames.carB' } as const;
-
-function isNamed(packageId: string): packageId is keyof typeof packageNames {
-  return packageId in packageNames;
-}
-
 /**
  * Syncs while the learner is signed in and the API's address is known:
  *
@@ -70,6 +64,7 @@ function isNamed(packageId: string): packageId is keyof typeof packageNames {
  */
 export function SyncProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  const packageName = usePackageName();
   const db = useStore();
   const { state, apiUrl, fetch } = useAccount();
   const languages = useLanguage();
@@ -178,9 +173,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     };
   }, [db, token, email, apiUrl, fetch]);
 
-  const names = ended.map((packageId) =>
-    isNamed(packageId) ? t(packageNames[packageId]) : packageId,
-  );
+  const names = ended.map(packageName);
 
   return (
     <SyncContext

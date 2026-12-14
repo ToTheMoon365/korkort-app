@@ -220,6 +220,19 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     expectAccessible();
   });
 
+  it('access and purchase: the access of the account and the outcome of a purchase', async () => {
+    fakeApi();
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    grantAccess();
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await screen.findByTestId('purchase-access');
+    expectAccessible();
+    await press('Köp tillgång');
+    await screen.findByTestId('purchase-outcome');
+    expectAccessible();
+  });
+
   it('the coach: the AI notice, the question, the answer and the daily limit', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');
