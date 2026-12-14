@@ -27,27 +27,35 @@ export const colours = {
 /**
  * The brand mark (D-130): a white driving licence card with a green check.
  * The white check has 3.3:1 on the green. The mark is a logo, so WCAG sets
- * no contrast for it, but the check stays clear.
+ * no contrast for it, but the check stays clear. A thin edge sets the card
+ * off a white background, and the launch screen adds a hologram shimmer in
+ * three soft colours, as on a real licence card.
  */
 export const brandColours = {
   card: '#ffffff',
   cardShade: '#eaf1fb',
+  cardEdge: '#e3e9f2',
   photo: '#d6e5f8',
   person: '#7faeeb',
   line: '#d9e3f0',
   badge: '#16a34a',
+  badgeRing: '#ffffff',
   check: '#ffffff',
+  shadow: '#1e2430',
+  hologram: { cyan: '#67e8f9', pink: '#e9a8fb', gold: '#fde68a' },
 } as const;
 
 /**
- * The launch screen (S29): the brand mark on brand blue, and on a darker
- * blue when the device is dark. White has 6.1:1 on the blue and 10.4:1 on
- * the dark blue. app.json gives the native splash screen the same colours,
- * which LaunchCover.test.tsx checks.
+ * The launch screen (S29): the app's background with the coral brand wave
+ * at the top (D-131), softer in the dark appearance. The name has 15.6:1 on
+ * the light background and 16.5:1 on the dark one. app.json gives the
+ * native splash screen the same backgrounds, which LaunchCover.test.tsx
+ * checks.
  */
 export const launchColours = {
-  light: { background: '#1760ba' },
-  dark: { background: '#0b3f7e' },
+  light: { background: '#ffffff', wave: '#f28f87', contour: '#f8b3ac', name: '#1e2430' },
+  dark: { background: '#12161d', wave: '#d0766f', contour: '#dc8b84', name: '#f3f4f6' },
+  ripple: '#4ade80',
 } as const;
 
 export const spacing = {

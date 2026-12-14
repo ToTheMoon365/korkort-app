@@ -59,7 +59,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Expo SDK 58 (React Native 0.88, React 19.3) | Adopt | built in | App platform | The newest SDK that Expo Go supports (ADR-002). New Architecture only. The SDK sets the versions of React, React Native and the Expo packages, and react-dom is declared with the SDK's version because Expo Router needs it as a peer. |
 | Expo Router | Adopt | built in | Navigation and deep links | Typed routes and native stack transitions. Needs react-native-screens, expo-linking and expo-constants. |
 | expo-status-bar | Adopt | built in | Status bar style | – |
-| expo-splash-screen | Adopt | built in | Launch screen | The native splash screen shows the licence card of the brand mark on brand blue from the first frame, and the app hides it when its own launch screen has taken over (SWR-APP-150). |
+| expo-splash-screen | Adopt | built in | Launch screen | The native splash screen shows the app's white or dark background from the first frame, and the app hides it when its own launch screen has taken over on the same background (SWR-APP-150). |
 | React Compiler | Adopt | JS | Automatic memoisation | Fewer re-renders without hand-written `useMemo` and `useCallback`. |
 | @shopify/flash-list 2 | Adopt | built in | Long lists | Recycles rows, so lists of hundreds of questions scroll smoothly. |
 | expo-image | Adopt | built in | Images | Disk cache, placeholders and cross-fades. Content images in WebP or AVIF. |
@@ -110,7 +110,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 2. **Feedback starts at once.** Touch feedback starts on touch-down. Answer feedback shows within 300 ms (SYS-004), and so does the next question (SYS-131).
 3. **Full frame rate.** The study flow keeps the display's frame rate on the reference devices, 60 Hz or 120 Hz where the screen supports it, without dropped frames. Flashlight measures this on Android.
 4. **Motion has a job.** It confirms an answer, shows progress or guides the eye. The exam simulation stays calm like the real test, with no celebrations or effects until the result.
-5. **Tokens set the timing.** Touch and selection take 100 to 150 ms and transitions 200 to 300 ms. Gestures use springs. Celebrations last at most about 1.2 s, and a tap skips them.
+5. **Tokens set the timing.** Touch and selection take 100 to 150 ms and transitions 200 to 300 ms. Gestures use springs. Celebrations last at most about 1.2 s, and a tap skips them. The launch screen plays for about 3.3 s, which the PO chose, and a tap skips it too (D-132).
 6. **Nothing blocks.** Every animation can be interrupted, and input is never locked while one runs.
 7. **Haptics with restraint.** A light tick on selection, and a success or error pattern on answer feedback. Haptics follow the system setting and can be turned off in the app.
 8. **Reduce motion is respected.** When the system setting is on, movement becomes a fade.
@@ -353,4 +353,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.16 | 2026-12-13 | WP-020 adds `@anthropic-ai/bedrock-sdk` 1.2.1 to the API for the Bedrock adapter. Version 1.3.0 is younger than the seven days of the dependency rules. |
 | 1.17 | 2026-12-13 | WP-010 adds `@hono/node-server` 2.1.11 to the API for the HTTP server of its container. |
 | 1.18 | 2026-12-14 | WP-013: `expo prebuild` and Gradle on a developer computer list the native libraries of the Android build for the open-source notices, and the licence check covers their licences. |
-| 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150). |
+| 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150), and motion rule 5 gives the launch screen its longer time of D-132. |

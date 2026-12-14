@@ -148,7 +148,15 @@ function mockReanimated() {
       return value;
     },
     withDelay: <T>(_delay: number, animation: T) => animation,
-    Easing: { back: () => curve, cubic: curve, out: (easing: typeof curve) => easing },
+    withSequence: <T>(...animations: T[]) => animations[animations.length - 1],
+    Easing: {
+      back: () => curve,
+      cubic: curve,
+      quad: curve,
+      in: (easing: typeof curve) => easing,
+      out: (easing: typeof curve) => easing,
+      inOut: (easing: typeof curve) => easing,
+    },
   };
 }
 

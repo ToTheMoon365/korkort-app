@@ -509,10 +509,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S29 Launch screen
 
-- **Purpose:** covers the cold start until the first screen is ready, so the learner never sees a blank or jumping frame.
-- **Shows:** the brand mark (D-130), a driving licence card, in the middle of brand blue, or of dark blue in the dark appearance. It has no text and no buttons.
-- **Motion:** while the app loads, the system shows the card. The app takes over with the same card at the same size and place, a green badge pops up on the card, a check draws itself on the badge, and the screen fades into the first screen: 0.67 seconds in all. A tap skips it. With reduced motion, the check shows at once and the screen only fades.
-- **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and its time counts towards the 2.5 seconds of SWR-APP-126.
+- **Purpose:** covers the cold start until the first screen is ready, and gives the brand a short moment, so the learner never sees a blank or jumping frame.
+- **Shows:** the coral brand wave with its contour lines at the top (D-131), and below it, on the app's white or dark background, the brand mark (D-130) with the name Kortklar under it. It has no buttons.
+- **Motion:** while the app loads, the system shows the plain background. Then the wave drops in from the top, the card pops up small, grows and turns into place, a hologram shines over it, the green badge pops up with a ripple, the check draws itself, the name rises in, and the screen fades into the first screen: about 3.3 seconds in all (D-132). A tap skips it. With reduced motion, the finished screen shows still for 1.2 seconds and then fades.
+- **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and the 2.5 seconds of SWR-APP-126 count until it has rendered. On a short or a wide screen, the wave takes at most 40 % of the height, and the card and the name stay below it. The status bar has dark icons on the wave.
 - **Requirements:** SWR-APP-150, SWR-APP-126.
 
 ## 8. Flows of the pilot
@@ -677,7 +677,7 @@ Practical notes:
 |---|---|---|
 | Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
-| The brand | Decided: the brand mark of D-130, a driving licence card with a green check, which Claude designed (D-128) | Done |
+| The brand | Decided: the brand mark of D-130, a driving licence card with a green check, and the coral colour and wave of D-131, which Claude designed (D-128) | Done |
 
 ## Change log
 
@@ -693,4 +693,4 @@ Practical notes:
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
-| 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130, which also settles the brand in section 15. |
+| 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the coral wave of D-131, which also settles the brand in section 15. |

@@ -1,6 +1,7 @@
 // The launch screen (S29, SWR-APP-150). The stand-in for Reanimated ends
 // each animation at once (src/test/setup.ts). A test that needs the cover to
-// stay holds the animations, as on a device while they run.
+// stay holds the animations, as on a device while they run, and a test of
+// the timeline records when each animation starts and ends.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as SplashScreen from 'expo-splash-screen';
@@ -8,10 +9,9 @@ import { Text } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 
 import appJson from '../../app.json';
-import { markBadge } from '../design/BrandMark';
 import { launchColours } from '../design/tokens';
 
-import { LaunchCover, markSize, useLaunched } from './LaunchCover';
+import { LaunchCover, launchLayout, nameSize, useLaunched } from './LaunchCover';
 
 /** The screen below the cover, which says whether the launch screen has handed over. */
 function FirstScreen() {
@@ -45,9 +45,49 @@ function holdAnimations(): End[] {
   return ends;
 }
 
-/** The duration that an animation was given. */
-function durationOf(config: unknown): number {
-  return (config as { duration: number }).duration;
+/** One animation of the timeline: when it starts and ends after the cover appears, in ms. */
+interface Step {
+  start: number;
+  end: number;
+  /** Whether the animation hands over to the first screen when it ends. */
+  handsOver: boolean;
+  /** Whether the animation is part of another one. */
+  inner: boolean;
+}
+
+/** Records the timeline, and gives the animations that the cover starts. */
+function recordTimeline(): () => Step[] {
+  const steps: Step[] = [];
+  const add = (start: number, end: number, handsOver: boolean): Step => {
+    const step = { start, end, handsOver, inner: false };
+    steps.push(step);
+    return step;
+  };
+  jest
+    .spyOn(Reanimated, 'withTiming')
+    .mockImplementation(((_value: unknown, config?: { duration?: number }, callback?: End) =>
+      add(
+        0,
+        config?.duration ?? 300,
+        callback !== undefined,
+      )) as unknown as typeof Reanimated.withTiming);
+  jest.spyOn(Reanimated, 'withDelay').mockImplementation(((delay: number, animation: Step) => {
+    animation.inner = true;
+    return add(delay + animation.start, delay + animation.end, animation.handsOver);
+  }) as unknown as typeof Reanimated.withDelay);
+  jest.spyOn(Reanimated, 'withSequence').mockImplementation(((...animations: Step[]) => {
+    let end = 0;
+    for (const animation of animations) {
+      animation.inner = true;
+      end += animation.end;
+    }
+    return add(
+      animations[0]?.start ?? 0,
+      end,
+      animations.some((animation) => animation.handsOver),
+    );
+  }) as unknown as typeof Reanimated.withSequence);
+  return () => steps.filter((step) => !step.inner);
 }
 
 beforeEach(() => {
@@ -64,6 +104,7 @@ describe('the launch screen (SWR-APP-150)', () => {
     await launch();
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('launch-mark', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('Kortklar', hidden)).toBeOnTheScreen();
     expect(screen.getByText('Covered')).toBeOnTheScreen();
 
     await act(() => {
@@ -73,32 +114,30 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(screen.getByText('Handed over')).toBeOnTheScreen();
   });
 
-  it('TC-APP-116 pops the check onto the card and fades into the first screen within 0.7 s', async () => {
-    const timing = jest.spyOn(Reanimated, 'withTiming');
-    const delay = jest.spyOn(Reanimated, 'withDelay');
+  it('TC-APP-116 builds the whole mark, then fades into the first screen within 3.5 s', async () => {
+    const timeline = recordTimeline();
     await launch();
-    // The badge grows to its size, the check draws to its end, and the cover fades out.
-    expect(timing.mock.calls.map(([value]) => value)).toEqual([markBadge.r, 0, 0]);
-    expect(delay).toHaveBeenCalledTimes(2);
-    const [badgeMs = 0, checkMs = 0, fadeMs = 0] = timing.mock.calls.map(([, config]) =>
-      durationOf(config),
-    );
-    const [checkDelay = 0, fadeDelay = 0] = delay.mock.calls.map(([ms]) => ms);
-    // The mark is whole before the cover starts to fade.
-    expect(badgeMs).toBeLessThanOrEqual(fadeDelay);
-    expect(checkDelay + checkMs).toBeLessThanOrEqual(fadeDelay);
-    expect(fadeDelay + fadeMs).toBeLessThanOrEqual(700);
-    expect(screen.getByText('Handed over')).toBeOnTheScreen();
+    const steps = timeline();
+    const [fade, ...others] = steps.filter((step) => step.handsOver);
+    expect(others).toHaveLength(0);
+    if (fade === undefined) throw new Error('No animation hands over to the first screen');
+    // What starts before the fade ends before it, so the mark is whole when the cover fades.
+    for (const step of steps) {
+      if (step.start < fade.start) expect(step.end).toBeLessThanOrEqual(fade.start);
+    }
+    expect(Math.max(...steps.map((step) => step.end))).toBe(fade.end);
+    expect(fade.end).toBeLessThanOrEqual(3500);
   });
 
-  it('TC-APP-116 only fades when the device asks for reduced motion', async () => {
+  it('TC-APP-116 shows everything at once and only fades when the device asks for reduced motion', async () => {
     jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
-    const timing = jest.spyOn(Reanimated, 'withTiming');
-    const delay = jest.spyOn(Reanimated, 'withDelay');
+    const timeline = recordTimeline();
     await launch();
-    expect(timing.mock.calls.map(([value]) => value)).toEqual([0]);
-    expect(delay.mock.calls[0]?.[0]).toBe(0);
-    expect(screen.getByText('Handed over')).toBeOnTheScreen();
+    const steps = timeline();
+    expect(steps).toHaveLength(1);
+    expect(steps[0]?.handsOver).toBe(true);
+    // The whole mark stays a moment before the fade.
+    expect(steps[0]?.start).toBeGreaterThan(0);
   });
 
   it('TC-APP-116 hands over at a tap, and screen readers skip it', async () => {
@@ -113,7 +152,26 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(screen.getByText('Handed over')).toBeOnTheScreen();
   });
 
-  it('TC-APP-116 gives the native splash screen the colours and the size of the launch screen', () => {
+  it('TC-APP-116 keeps the mark and the name on the background below the wave on every screen', () => {
+    const screens = [
+      [320, 568], // a small phone
+      [360, 640], // a small Android phone
+      [393, 852], // a common phone
+      [430, 932], // a large phone
+      [673, 841], // the inner screen of a foldable
+      [800, 1280], // a tablet
+      [1280, 800], // a tablet on its side
+    ] as const;
+    for (const [width, height] of screens) {
+      const { wave, mark, nameTop } = launchLayout(width, height);
+      expect(wave.height).toBeLessThanOrEqual(height * 0.6);
+      expect(mark.top).toBeGreaterThan(wave.bottom);
+      expect(mark.size).toBeGreaterThanOrEqual(Math.min(200, width * 0.6));
+      expect(nameTop + nameSize * 1.5).toBeLessThanOrEqual(height);
+    }
+  });
+
+  it('TC-APP-116 gives the native splash screen the backgrounds of the launch screen', () => {
     const plugins = appJson.expo.plugins as unknown[];
     const entry = plugins.find(
       (plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
@@ -121,7 +179,6 @@ describe('the launch screen (SWR-APP-150)', () => {
     const config = entry?.[1];
     expect(config?.backgroundColor).toBe(launchColours.light.background);
     expect(config?.dark.backgroundColor).toBe(launchColours.dark.background);
-    expect(config?.imageWidth).toBe(markSize);
     expect(config?.dark.image).toBe(config?.image);
   });
 });
@@ -129,6 +186,5 @@ describe('the launch screen (SWR-APP-150)', () => {
 interface SplashConfig {
   backgroundColor: string;
   image: string;
-  imageWidth: number;
   dark: { backgroundColor: string; image: string };
 }

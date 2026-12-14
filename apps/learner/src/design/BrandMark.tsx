@@ -1,11 +1,13 @@
 // The brand mark of Kortklar (D-130): a driving licence card with a green
 // check, which says that the card is ready. It shows no vehicle, because the
 // app is for every licence (D-129). The shapes lie in a box of 1024 by 1024.
-// assets/launch-mark.png is the card without the check, drawn from the same
-// shapes for the native splash screen.
-import { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import type { ReactNode } from 'react';
+import { Circle, ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { brandColours } from './tokens';
+
+/** The working name (D-001), which the launch screen shows under the mark. */
+export const brandName = 'Kortklar';
 
 /** The view box of the mark, a box of 1024 by 1024. */
 export const markViewBox = '0 0 1024 1024';
@@ -15,6 +17,8 @@ export const markBadge = {
   cx: 729,
   cy: 663,
   r: 156,
+  /** The white ring around the badge, which sets it off the background. */
+  ringR: 170,
   check: 'M657 665 L709 717 L807 613',
   checkWidth: 46,
   /** The length of the check's two strokes, rounded up. */
@@ -24,9 +28,11 @@ export const markBadge = {
 /**
  * The licence card, turned by 10 degrees, with a photo and three lines of
  * text. The rectangles are placed with translate, because the types of
- * react-native-svg mark the x and y of Rect as deprecated.
+ * react-native-svg mark the x and y of Rect as deprecated. A gloss, such as
+ * the hologram shimmer of the launch screen, is drawn in the card's own
+ * coordinates and clipped to the card.
  */
-export function MarkCard() {
+export function MarkCard({ gloss }: { gloss?: ReactNode }) {
   return (
     <>
       <Defs>
@@ -34,6 +40,9 @@ export function MarkCard() {
           <Stop offset="0" stopColor={brandColours.card} />
           <Stop offset="1" stopColor={brandColours.cardShade} />
         </LinearGradient>
+        <ClipPath id="mark-card-clip">
+          <Rect transform="translate(169 259)" width={664} height={418} rx={52} />
+        </ClipPath>
       </Defs>
       <G transform="rotate(-10 501 459)">
         <Rect
@@ -42,6 +51,8 @@ export function MarkCard() {
           height={418}
           rx={52}
           fill="url(#mark-card)"
+          stroke={brandColours.cardEdge}
+          strokeWidth={4}
         />
         <Rect
           transform="translate(221 317)"
@@ -58,6 +69,7 @@ export function MarkCard() {
           strokeWidth={36}
           strokeLinecap="round"
         />
+        {gloss !== undefined && <G clipPath="url(#mark-card-clip)">{gloss}</G>}
       </G>
     </>
   );
