@@ -24,6 +24,32 @@ export const colours = {
   overlay: 'rgba(17, 24, 39, 0.5)',
 } as const;
 
+/**
+ * The brand mark (D-130): a white driving licence card with a green check.
+ * The white check has 3.3:1 on the green. The mark is a logo, so WCAG sets
+ * no contrast for it, but the check stays clear.
+ */
+export const brandColours = {
+  card: '#ffffff',
+  cardShade: '#eaf1fb',
+  photo: '#d6e5f8',
+  person: '#7faeeb',
+  line: '#d9e3f0',
+  badge: '#16a34a',
+  check: '#ffffff',
+} as const;
+
+/**
+ * The launch screen (S29): the brand mark on brand blue, and on a darker
+ * blue when the device is dark. White has 6.1:1 on the blue and 10.4:1 on
+ * the dark blue. app.json gives the native splash screen the same colours,
+ * which LaunchCover.test.tsx checks.
+ */
+export const launchColours = {
+  light: { background: '#1760ba' },
+  dark: { background: '#0b3f7e' },
+} as const;
+
 export const spacing = {
   xs: 4,
   s: 8,

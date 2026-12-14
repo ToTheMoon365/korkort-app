@@ -17,7 +17,19 @@
           "supportsRTL": false
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1760ba",
+          "image": "./assets/launch-mark.png",
+          "imageWidth": 200,
+          "dark": {
+            "backgroundColor": "#0b3f7e",
+            "image": "./assets/launch-mark.png"
+          }
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true

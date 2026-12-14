@@ -1,10 +1,12 @@
 import { LocaleProvider, Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '../src/account/AccountProvider';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
+import { LaunchCover } from '../src/launch/LaunchCover';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StartPrompts } from '../src/prompts/StartPrompts';
 import { StoreProvider } from '../src/store/StoreProvider';
@@ -12,26 +14,38 @@ import { SyncProvider } from '../src/sync/SyncProvider';
 import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
 import { UpdatesProvider } from '../src/updates/UpdatesProvider';
 
-/** Gesture Handler needs its root view around every screen that has gestures, such as the image zoom (ADR-011). */
+// The native splash screen stays until the launch screen has rendered and
+// hides it (S29). A short fade hides the change, should the two differ by a
+// pixel.
+void SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 200, fade: true });
+
+/**
+ * Gesture Handler needs its root view around every screen that has gestures,
+ * such as the image zoom (ADR-011). The launch screen covers the app until
+ * its first screen shows (SWR-APP-150).
+ */
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <UpdatesProvider>
-        <StoreProvider>
-          <TelemetryProvider>
-            <StudyPackageProvider>
-              <LanguageProvider>
-                <AccountProvider>
-                  <SyncProvider>
-                    <Navigator />
-                    <StartPrompts />
-                  </SyncProvider>
-                </AccountProvider>
-              </LanguageProvider>
-            </StudyPackageProvider>
-          </TelemetryProvider>
-        </StoreProvider>
-      </UpdatesProvider>
+      <LaunchCover>
+        <UpdatesProvider>
+          <StoreProvider>
+            <TelemetryProvider>
+              <StudyPackageProvider>
+                <LanguageProvider>
+                  <AccountProvider>
+                    <SyncProvider>
+                      <Navigator />
+                      <StartPrompts />
+                    </SyncProvider>
+                  </AccountProvider>
+                </LanguageProvider>
+              </StudyPackageProvider>
+            </TelemetryProvider>
+          </StoreProvider>
+        </UpdatesProvider>
+      </LaunchCover>
     </GestureHandlerRootView>
   );
 }

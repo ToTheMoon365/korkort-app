@@ -10,6 +10,7 @@ import { parseRelease } from '@kortklar/content-schema';
 import type { DeviceSurvey, SyncRequestBody, SyncResponseBody } from '@kortklar/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';
+import * as Reanimated from 'react-native-reanimated';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
@@ -330,5 +331,33 @@ describe('the reason after a break (SWR-APP-121)', () => {
     later(20 * day);
     await startApp();
     expect(screen.queryByText(breakTitle)).toBeNull();
+  });
+});
+
+describe('the prompts and the launch screen (SWR-APP-150)', () => {
+  it('TC-APP-116 opens a prompt at the start only after the launch screen', async () => {
+    api.survey = survey;
+    signedIn();
+    await startApp();
+    await endApp();
+
+    // The launch screen's animations run, as on a device, until they end.
+    const ends: ((finished?: boolean) => void)[] = [];
+    jest.spyOn(Reanimated, 'withTiming').mockImplementation(((
+      value: unknown,
+      _config?: unknown,
+      callback?: (finished?: boolean) => void,
+    ) => {
+      if (callback !== undefined) ends.push(callback);
+      return value;
+    }) as typeof Reanimated.withTiming);
+    await startApp();
+    expect(screen.queryByText(surveyTitle)).toBeNull();
+
+    await act(() => {
+      for (const end of ends) end(true);
+    });
+    await wait(0);
+    expect(screen.getByText(surveyTitle)).toBeOnTheScreen();
   });
 });
