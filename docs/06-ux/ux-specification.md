@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.10
+version: 0.11
 date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -190,6 +190,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
+| S29 | Launch screen | Yes | WP-053 (#182) |
 
 ## 7. The screens of the pilot
 
@@ -506,13 +507,21 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Notes:** the app decides access only from what the API returns (SWR-APP-100).
 - **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144.
 
+### S29 Launch screen
+
+- **Purpose:** covers the cold start until the first screen is ready, so the learner never sees a blank or jumping frame.
+- **Shows:** the brand mark (D-130), a driving licence card, in the middle of brand blue, or of dark blue in the dark appearance. It has no text and no buttons.
+- **Motion:** while the app loads, the system shows the card. The app takes over with the same card at the same size and place, a green badge pops up on the card, a check draws itself on the badge, and the screen fades into the first screen: 0.67 seconds in all. A tap skips it. With reduced motion, the check shows at once and the screen only fades.
+- **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and its time counts towards the 2.5 seconds of SWR-APP-126.
+- **Requirements:** SWR-APP-150, SWR-APP-126.
+
 ## 8. Flows of the pilot
 
 These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
 
 1. **First start and sign-in**
    1. Install the APK (SWR-APP-137).
-   2. The app starts in the device language.
+   2. The app starts in the device language, behind the launch screen (S29).
    3. Enter the email address (S02) and accept the terms (S04).
    4. Enter the code from the email (S03).
    5. The app restores the learner's data on a new device (S05).
@@ -668,7 +677,7 @@ Practical notes:
 |---|---|---|
 | Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
-| The brand | Whether the designer also makes a logo and a visual identity for the working name Kortklar (D-001) | The visual design |
+| The brand | Decided: the brand mark of D-130, a driving licence card with a green check, which Claude designed (D-128) | Done |
 
 ## Change log
 
@@ -684,3 +693,4 @@ Practical notes:
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
+| 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130, which also settles the brand in section 15. |

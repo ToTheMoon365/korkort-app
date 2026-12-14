@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.37
+version: 1.38
 date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 142 software requirements: 94 for the pilot, 44 for the launch and 4 for later.
+This file has 150 software requirements: 102 for the pilot, 44 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -2178,6 +2178,23 @@ verification: test
 rationale: The network is the least predictable part of a start.
 ```
 
+### SWR-APP-150 Launch screen
+
+From the first frame of a cold start, the app shall show the launch screen, with the brand mark on the brand colour, until it hands over to the first screen at most 0.7 seconds after its first render, with no blank frame in between.
+
+```req
+id: SWR-APP-150
+title: Launch screen
+type: functional
+status: implemented
+priority: should
+phase: pilot
+parents: SYS-130
+sources: D-128, D-129, D-130
+verification: test
+rationale: A blank or jumping start looks broken, and a long one keeps the learner from studying (SYS-130).
+```
+
 ### SWR-APP-128 Next question time
 
 The app shall show the next question within 300 ms at p95 on the reference Android device, measured over 100 questions in a Maestro flow.
@@ -2558,3 +2575,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `KORTKLAR_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
 | 1.36 | 2026-12-13 | WP-030: SWR-APP-099 is verified, because TC-APP-115 passes. The screen Access and purchase (S28) shows the access to the package, and opens the web checkout in the browser at the address that the API returns, with the checkout token in its fragment (D-126). The statement is unchanged. TC-APP-076 runs the whole checkout with Mollie's test card once the web checkout exists. |
 | 1.37 | 2026-12-14 | WP-013: SWR-APP-142 is implemented. The open-source notices now also list the 144 native libraries that Gradle adds to the Android build, such as React Native, Hermes, Fresco, AndroidX and Kotlin, with the licence text of each and the notices of its NOTICE files, which Apache-2.0 asks every copy to show. `pnpm notices:native` lists them from the build on a computer with the Android SDK, and `pnpm check:licences` fails when the npm packages with native code change without a new list. The statement is unchanged. TC-APP-108 runs on the first APK, which is built after the visual design (D-124). |
+| 1.38 | 2026-12-14 | WP-053: SWR-APP-150 is new and implemented. From the first frame of a cold start, the app shows the launch screen (S29) with the brand mark of D-130 on the brand colour, and hands over to the first screen at most 0.7 seconds after its first render. TC-APP-116 checks the frames of a start on the first APK (D-124). The count of requirements in the introduction now includes SWR-APP-143 to SWR-APP-150. |
