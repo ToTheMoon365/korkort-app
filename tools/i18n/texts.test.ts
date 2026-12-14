@@ -101,14 +101,14 @@ describe('interface texts (SWR-APP-059)', () => {
 
   it('reports a missing language file, an empty text and a text in only one language', async () => {
     const texts = await appTextsWithPlural();
-    group(texts, 'en', 'start').tagline = ' ';
+    group(texts, 'en', 'start').practise = ' ';
     group(texts, 'sv', 'start').extra = 'Bara på svenska';
     const withoutSomali: Partial<Texts> = { ...texts };
     delete withoutSomali.so;
 
     expect(checkTexts(withoutSomali).map(formatTextProblem)).toEqual([
       'so: so.json is missing',
-      'en: start.tagline is missing',
+      'en: start.practise is missing',
       'en: start.extra is missing',
       'ar: start.extra is missing',
     ]);
