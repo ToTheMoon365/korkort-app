@@ -132,12 +132,12 @@ const looks: Record<Variant, { button: ViewStyle; pressed: ViewStyle; label: str
   },
   onSign: {
     button: { backgroundColor: colours.onSign },
-    pressed: { backgroundColor: colours.selected },
+    pressed: { backgroundColor: colours.onSignPressed },
     label: colours.sign,
   },
   quietOnSign: {
     button: { paddingHorizontal: spacing.m },
-    pressed: { backgroundColor: colours.accentPressed },
+    pressed: { backgroundColor: colours.signPressed },
     label: colours.onSign,
   },
 };

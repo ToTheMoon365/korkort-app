@@ -47,6 +47,7 @@ const palette = {
   navy900: '#0A1D38',
   navy700: '#1B3050',
   sign900: '#0B3F7E',
+  sign950: '#08305F',
   yellow300: '#FFD35C',
   green300: '#74D08F',
   green900: '#11301D',
@@ -95,9 +96,13 @@ export interface Colours {
   onSign: string;
   /** Secondary text on the sign. */
   onSignMuted: string;
+  /** The background of a quiet control on the sign while it is pressed. */
+  signPressed: string;
+  /** The white button on the sign while it is pressed. */
+  onSignPressed: string;
 }
 
-export const lightColours: Colours = {
+const lightColours: Colours = {
   background: palette.white,
   surface: palette.ink100,
   text: palette.ink900,
@@ -120,9 +125,11 @@ export const lightColours: Colours = {
   sign: palette.blue600,
   onSign: palette.white,
   onSignMuted: '#DBE6F3',
+  signPressed: palette.blue700,
+  onSignPressed: palette.blue100,
 };
 
-export const darkColours: Colours = {
+const darkColours: Colours = {
   background: palette.night900,
   surface: palette.night800,
   text: palette.night100,
@@ -145,9 +152,24 @@ export const darkColours: Colours = {
   sign: palette.sign900,
   onSign: palette.white,
   onSignMuted: '#CED9E5',
+  signPressed: palette.sign950,
+  onSignPressed: palette.sky100,
 };
 
-/** The colours of the appearance that the app shows. */
+/**
+ * The palettes of the light and the dark appearance. Every pair of text and
+ * background, and every control border, meets the WCAG 2.2 AA contrast
+ * ratios in both (SWR-APP-075), which tokens.test.ts checks.
+ */
+export const palettes: Readonly<Record<'light' | 'dark', Colours>> = {
+  light: lightColours,
+  dark: darkColours,
+};
+
+/**
+ * The colours of the appearance that the app shows. The app stays light
+ * until WP-052 converts every screen to the dark appearance at once.
+ */
 export const colours: Colours = lightColours;
 
 /**

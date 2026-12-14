@@ -23,7 +23,7 @@ export function TopBar({ onSign = false }: { onSign?: boolean }) {
         icon={Settings}
         label={t('start.settings')}
         colour={onSign ? colours.onSign : colours.text}
-        pressedColour={onSign ? colours.accentPressed : colours.pressed}
+        pressedColour={onSign ? colours.signPressed : colours.pressed}
         onPress={() => {
           router.push('/settings');
         }}
