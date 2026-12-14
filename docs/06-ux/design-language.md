@@ -20,13 +20,13 @@ Where this document and a requirement differ, the requirement applies and this d
 - **What it is.** Kortklar prepares learners for the theory test of the Swedish driving licence, car B first. The learner practises questions with explanations and the law behind them, takes exams like the real test, and sees how ready they are.
 - **Who uses it.** Learners in Sweden from 15 years. Many read Swedish as a second language and use the app in Arabic, which reads from right to left, in Somali or in English. Most use a mid-range Android phone, one-handed, in short sessions.
 - **How it feels.** Calm and trustworthy, like the road signs it borrows from: plain words, clear shapes and one strong colour. It encourages with facts, such as the answers still needed for the readiness estimate, and never with streaks, badges or pressure (UXS-001, principle 7).
-- **Platform posture.** One brand on both platforms, with each platform's conventions where the learner expects them: the back gesture and the hardware back button, the keyboard, the text size and the screen reader. The pilot runs on Android (D-110), and the app is designed for iOS from the launch as well.
+- **Platform posture.** One brand on both platforms, with each platform's conventions where the learner expects them: the back gesture and the hardware back button, the keyboard, the text size and the screen reader. The pilot runs on Android (D-110), and the design serves iOS too, which comes at the launch.
 - **Dials.** The `mobile-taste` skill sets three dials from 1 to 10:
 
 | Dial | Value | Meaning here |
 |---|---|---|
 | Expression | 5 | One bold idea per screen, the road sign, and everything around it quiet. |
-| Motion | 3 | Motion only answers the learner: a screen slides in from the reading direction, a press shows at once. No decorative animation. |
+| Motion | 3 | Motion only answers the learner: a new screen slides in along the reading direction, and a press shows at once. No decorative animation. |
 | Density | 4 | Room to read: one main action per screen, lists with clear rows, text that wraps rather than shrinks. |
 
 ## 2. The navigation read
