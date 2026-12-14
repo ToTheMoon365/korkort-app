@@ -19,6 +19,7 @@
     "expo-router@58.0.33",
     "expo-secure-store@58.0.3",
     "expo-speech@58.0.4",
+    "expo-splash-screen@58.0.15",
     "expo-sqlite@58.0.18",
     "expo-status-bar@58.0.5",
     "expo-structured-headers@58.0.1",
@@ -145,6 +146,12 @@
     {
       "name": "androidx.core:core-ktx",
       "version": "1.18.0",
+      "licence": "Apache-2.0",
+      "text": "Apache-2.0"
+    },
+    {
+      "name": "androidx.core:core-splashscreen",
+      "version": "1.2.0",
       "licence": "Apache-2.0",
       "text": "Apache-2.0"
     },
@@ -796,6 +803,12 @@
     {
       "name": "host.exp.exponent:expo.modules.speech",
       "version": "58.0.4",
+      "licence": "MIT",
+      "text": "expo-asset"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.splashscreen",
+      "version": "58.0.15",
       "licence": "MIT",
       "text": "expo-asset"
     },
