@@ -9,9 +9,9 @@ import { Text } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 
 import appJson from '../../app.json';
-import { launchColours } from '../design/tokens';
+import { colours } from '../design/tokens';
 
-import { LaunchCover, launchLayout, nameSize, useLaunched } from './LaunchCover';
+import { LaunchCover, launchLayout, useLaunched } from './LaunchCover';
 
 /** The screen below the cover, which says whether the launch screen has handed over. */
 function FirstScreen() {
@@ -104,7 +104,7 @@ describe('the launch screen (SWR-APP-150)', () => {
     await launch();
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('launch-mark', hidden)).toBeOnTheScreen();
-    expect(screen.getByText('Kortklar', hidden)).toBeOnTheScreen();
+    expect(screen.getByTestId('brand-wordmark', hidden)).toBeOnTheScreen();
     expect(screen.getByText('Covered')).toBeOnTheScreen();
 
     await act(() => {
@@ -152,7 +152,7 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(screen.getByText('Handed over')).toBeOnTheScreen();
   });
 
-  it('TC-APP-116 keeps the mark and the name on the background below the wave on every screen', () => {
+  it('TC-APP-116 keeps the mark and the wordmark on the background below the wave on every screen', () => {
     const screens = [
       [320, 568], // a small phone
       [360, 640], // a small Android phone
@@ -163,28 +163,29 @@ describe('the launch screen (SWR-APP-150)', () => {
       [1280, 800], // a tablet on its side
     ] as const;
     for (const [width, height] of screens) {
-      const { wave, mark, nameTop } = launchLayout(width, height);
+      const { wave, mark, wordmark } = launchLayout(width, height);
       expect(wave.height).toBeLessThanOrEqual(height * 0.6);
       expect(mark.top).toBeGreaterThan(wave.bottom);
       expect(mark.size).toBeGreaterThanOrEqual(Math.min(200, width * 0.6));
-      expect(nameTop + nameSize * 1.5).toBeLessThanOrEqual(height);
+      expect(wordmark.top).toBeGreaterThan(mark.top + mark.size / 2);
+      expect(wordmark.top + wordmark.height).toBeLessThanOrEqual(height - 24);
     }
   });
 
-  it('TC-APP-116 gives the native splash screen the backgrounds of the launch screen', () => {
+  it('TC-APP-116 gives the native splash screen the background of the launch screen and the app', () => {
     const plugins = appJson.expo.plugins as unknown[];
     const entry = plugins.find(
       (plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
     ) as [string, SplashConfig] | undefined;
     const config = entry?.[1];
-    expect(config?.backgroundColor).toBe(launchColours.light.background);
-    expect(config?.dark.backgroundColor).toBe(launchColours.dark.background);
-    expect(config?.dark.image).toBe(config?.image);
+    expect(config?.backgroundColor).toBe(colours.background);
+    // The app has only its light appearance until WP-052, so the dark mode of the phone changes nothing.
+    expect(config?.dark).toBeUndefined();
   });
 });
 
 interface SplashConfig {
   backgroundColor: string;
   image: string;
-  dark: { backgroundColor: string; image: string };
+  dark?: { backgroundColor: string; image: string };
 }

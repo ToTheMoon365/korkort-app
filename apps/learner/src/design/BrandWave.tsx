@@ -1,8 +1,8 @@
-// The brand wave (D-131): the coral shape with contour lines that the app's
-// screens share at their top. It is decoration only, so the logo and the
-// texts stand on the background below it, never on it. It fills the width of
-// the screen. On a short or a wide screen it takes at most 40 % of the
-// height, and loses its top rather than its curve.
+// The brand wave (D-131): the soft blue shape with contour lines that the
+// app's screens share at their top. It is decoration only, so the logo and
+// the texts stand on the background below it, never on it. It fills the
+// width of the screen. On a short or a wide screen it takes at most 40 % of
+// the height, and loses its top rather than its curve.
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
 
 import { contours } from './contours';

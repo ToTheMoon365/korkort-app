@@ -6,9 +6,6 @@ import { Circle, ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from 'rea
 
 import { brandColours } from './tokens';
 
-/** The working name (D-001), which the launch screen shows under the mark. */
-export const brandName = 'Kortklar';
-
 /** The view box of the mark, a box of 1024 by 1024. */
 export const markViewBox = '0 0 1024 1024';
 

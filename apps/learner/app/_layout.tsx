@@ -15,8 +15,9 @@ import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
 import { UpdatesProvider } from '../src/updates/UpdatesProvider';
 
 // The native splash screen stays until the launch screen has rendered and
-// hides it (S29). A short fade hides the change, should the two differ by a
-// pixel.
+// hides it (S29). It fades out in 0.2 s, so the brand wave of the launch
+// screen shows softly on the same background. Android always fades it, and
+// iOS fades it with this option.
 void SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 200, fade: true });
 

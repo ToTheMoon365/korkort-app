@@ -1,18 +1,21 @@
 // The launch screen (S29, SWR-APP-150). From the first frame of a cold
-// start, the native splash screen of expo-splash-screen shows the app's
+// start, the native splash screen of expo-splash-screen shows the app's milk
 // background (app.json). When the app has rendered, this cover takes its
-// place on the same background, and the brand moment plays (D-131, D-132):
-// the coral brand wave drops in from the top, the licence card pops up small,
-// grows and spins into place, a hologram shimmer sweeps over it, the green
-// badge is stamped on with a ripple, the check draws itself, the name fades
-// in, and the cover fades into the first screen, which has rendered below it
-// from the start. The logo and the name stand on the background, never on
-// the wave. A tap skips it, and with reduced motion everything shows at once
-// and the cover only fades (motion rules 6 and 8 in the tools landscape).
+// place on the same background with the blue brand wave, which stands
+// still, as the native splash screen fades out. Then the brand moment plays
+// (D-131, D-132): the licence card pops up small, grows and spins into
+// place, a hologram shimmer sweeps over it, the green badge is stamped on
+// with a ripple, the check draws itself, the wordmark rises in, and the
+// cover fades into the first screen, which has rendered below it from the
+// start on the same background. The mark and the wordmark stand on the
+// background, never on the wave. A tap skips it, and with reduced motion
+// everything shows at once and the cover only fades (motion rules 6 and 8
+// in the tools landscape). The app has only its light appearance until
+// WP-052, so the cover has only that too, and the background never changes.
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -36,13 +39,13 @@ import Svg, {
 } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { MarkCard, brandName, markBadge, markViewBox } from '../design/BrandMark';
+import { MarkCard, markBadge, markViewBox } from '../design/BrandMark';
 import { BrandWave, waveLayout } from '../design/BrandWave';
-import { brandColours, launchColours } from '../design/tokens';
+import { BrandWordmark, wordmarkHeight } from '../design/BrandWordmark';
+import { brandColours, colours } from '../design/tokens';
 
 /** The timeline of the brand moment in ms, 3.3 s in all, which the PO asked for (D-132). */
 const motion = {
-  wave: { ms: 650 },
   pop: { delayMs: 200, ms: 400 },
   grow: { delayMs: 600, ms: 750 },
   spin: { delayMs: 200, ms: 1300, degrees: -150 },
@@ -51,7 +54,7 @@ const motion = {
   badge: { delayMs: 1800, ms: 400 },
   ripple: { delayMs: 1830, ms: 720 },
   check: { delayMs: 1950, ms: 400 },
-  name: { delayMs: 2100, ms: 500 },
+  wordmark: { delayMs: 2100, ms: 500 },
   exit: { delayMs: 2900, ms: 400 },
   /** With reduced motion, the whole mark shows this long before the cover fades. */
   stillMs: 1200,
@@ -64,22 +67,25 @@ const checkHidden = markBadge.checkLength + markBadge.checkWidth;
 /** The hologram band crosses the card from its start to its end, in the card's coordinates. */
 const shineFrom = -330;
 const shineTravel = 1320;
-/** The wave overshoots a little as it lands, so its colour reaches this far above it. */
-const overshootPad = 40;
-/** The size of the name below the mark. */
-export const nameSize = 34;
+/** The wordmark's width, as a share of the mark's size. */
+const wordmarkShare = 0.56;
 
-/** Where the launch screen places the wave, the mark and the name on a screen, in dp. */
+/** Where the launch screen places the wave, the mark and the wordmark on a screen, in dp. */
 export function launchLayout(width: number, height: number) {
   const wave = waveLayout(width, height);
-  // The mark stands in the middle of the background below the wave, and the name below it.
+  // The mark stands in the middle of the background below the wave, and the wordmark below it.
   const below = height - wave.bottom;
   const markSize = Math.min(330, width * 0.85, below * 0.6);
   const markCentre = wave.bottom + below * 0.42;
+  const wordmarkWidth = markSize * wordmarkShare;
   return {
     wave,
     mark: { top: markCentre - markSize / 2, left: (width - markSize) / 2, size: markSize },
-    nameTop: markCentre + markSize * 0.42,
+    wordmark: {
+      top: markCentre + markSize * 0.42,
+      width: wordmarkWidth,
+      height: wordmarkHeight(wordmarkWidth),
+    },
   };
 }
 
@@ -107,14 +113,11 @@ export function LaunchCover({ children }: { children: ReactNode }) {
 }
 
 function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
-  const colours = launchColours[useColorScheme() === 'dark' ? 'dark' : 'light'];
   const { width, height } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const layout = launchLayout(width, height);
-  const waveHeight = layout.wave.height;
   const markSize = layout.mark.size;
 
-  const wave = useSharedValue(reduceMotion ? 1 : 0);
   const pop = useSharedValue(reduceMotion ? 1 : 0);
   const grow = useSharedValue(reduceMotion ? 1 : 0);
   const spin = useSharedValue(reduceMotion ? 1 : 0);
@@ -123,20 +126,16 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
   const badge = useSharedValue(reduceMotion ? markBadge.r : 0);
   const ripple = useSharedValue(0);
   const check = useSharedValue(reduceMotion ? 0 : checkHidden);
-  const name = useSharedValue(reduceMotion ? 1 : 0);
+  const rise = useSharedValue(reduceMotion ? 1 : 0);
   const exit = useSharedValue(0);
   const opacity = useSharedValue(1);
 
   useEffect(() => {
-    // The cover shows the background of the native splash screen, so that can go now.
+    // The cover shows the background of the native splash screen, which now fades out over it.
     SplashScreen.hide();
     if (!reduceMotion) {
       const after = (delayMs: number, to: number, ms: number, easing = Easing.out(Easing.cubic)) =>
         withDelay(delayMs, withTiming(to, { duration: ms, easing }));
-      wave.value = withTiming(1, {
-        duration: motion.wave.ms,
-        easing: Easing.out(Easing.back(1.15)),
-      });
       pop.value = after(motion.pop.delayMs, 1, motion.pop.ms, Easing.out(Easing.back(2.2)));
       grow.value = after(motion.grow.delayMs, 1, motion.grow.ms, Easing.out(Easing.back(1.25)));
       spin.value = after(motion.spin.delayMs, 1, motion.spin.ms, Easing.out(Easing.back(1.1)));
@@ -159,7 +158,7 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
       );
       ripple.value = after(motion.ripple.delayMs, 1, motion.ripple.ms);
       check.value = after(motion.check.delayMs, 0, motion.check.ms);
-      name.value = after(motion.name.delayMs, 1, motion.name.ms);
+      rise.value = after(motion.wordmark.delayMs, 1, motion.wordmark.ms);
       exit.value = after(motion.exit.delayMs, 1, motion.exit.ms, Easing.in(Easing.cubic));
     }
     opacity.value = withDelay(
@@ -174,21 +173,17 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
     exit,
     grow,
     launch,
-    name,
     opacity,
     pop,
     reduceMotion,
     ripple,
+    rise,
     shine,
     spin,
     tilt,
-    wave,
   ]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
-  const waveStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: -(waveHeight + 30) * (1 - wave.value) }],
-  }));
   const markStyle = useAnimatedStyle(() => ({
     opacity: Math.min(1, pop.value * 3),
     transform: [
@@ -198,9 +193,9 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
       { scale: (popScale * pop.value + (1 - popScale) * grow.value) * (1 + 0.06 * exit.value) },
     ],
   }));
-  const nameStyle = useAnimatedStyle(() => ({
-    opacity: name.value,
-    transform: [{ translateY: 12 * (1 - name.value) }],
+  const wordmarkStyle = useAnimatedStyle(() => ({
+    opacity: rise.value,
+    transform: [{ translateY: 12 * (1 - rise.value) }],
   }));
   const shadowProps = useAnimatedProps(() => ({ opacity: grow.value }));
   const shineProps = useAnimatedProps(() => ({ x: shineFrom + shineTravel * shine.value }));
@@ -216,19 +211,21 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
   return (
     <Animated.View
       testID="launch-screen"
-      style={[StyleSheet.absoluteFill, { backgroundColor: colours.background }, coverStyle]}
+      style={[styles.cover, coverStyle]}
       onTouchStart={() => {
         launch(true);
       }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {/* The status bar lies on the coral wave, where dark icons read best. */}
+      {/* The status bar lies on the blue wave, where dark icons read best. */}
       <StatusBar style="dark" />
-      <Animated.View style={[styles.wave, waveStyle]}>
-        <View style={[styles.waveTop, { backgroundColor: colours.wave }]} />
-        <BrandWave width={width} height={waveHeight} colour={colours.wave} line={colours.contour} />
-      </Animated.View>
+      <BrandWave
+        width={width}
+        height={layout.wave.height}
+        colour={brandColours.wave}
+        line={brandColours.contour}
+      />
       <Animated.View
         style={[
           styles.mark,
@@ -275,7 +272,7 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
             cx={markBadge.cx}
             cy={markBadge.cy}
             fill="none"
-            stroke={launchColours.ripple}
+            stroke={brandColours.ripple}
             animatedProps={rippleProps}
           />
           <AnimatedCircle
@@ -302,19 +299,15 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
           />
         </Svg>
       </Animated.View>
-      <Animated.View style={[styles.nameBox, { top: layout.nameTop }, nameStyle]}>
-        <Text style={[styles.name, { color: colours.name }]} allowFontScaling={false}>
-          {brandName}
-        </Text>
+      <Animated.View style={[styles.wordmark, { top: layout.wordmark.top }, wordmarkStyle]}>
+        <BrandWordmark width={layout.wordmark.width} colour={brandColours.wordmark} />
       </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  wave: { position: 'absolute', top: 0, left: 0, right: 0 },
-  waveTop: { position: 'absolute', top: -overshootPad, left: 0, right: 0, height: overshootPad },
+  cover: { ...StyleSheet.absoluteFill, backgroundColor: colours.background },
   mark: { position: 'absolute' },
-  nameBox: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-  name: { fontSize: nameSize, fontWeight: '800', letterSpacing: -0.6 },
+  wordmark: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
 });
