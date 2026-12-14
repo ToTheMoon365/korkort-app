@@ -59,7 +59,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Expo SDK 58 (React Native 0.88, React 19.3) | Adopt | built in | App platform | The newest SDK that Expo Go supports (ADR-002). New Architecture only. The SDK sets the versions of React, React Native and the Expo packages, and react-dom is declared with the SDK's version because Expo Router needs it as a peer. |
 | Expo Router | Adopt | built in | Navigation and deep links | Typed routes and native stack transitions. Needs react-native-screens, expo-linking and expo-constants. |
 | expo-status-bar | Adopt | built in | Status bar style | – |
-| expo-splash-screen | Adopt | built in | Launch screen | The native splash screen shows the app's white or dark background from the first frame, and the app hides it when its own launch screen has taken over on the same background (SWR-APP-150). |
+| expo-splash-screen | Adopt | built in | Launch screen | The native splash screen shows the app's milk white background from the first frame, and the app hides it when its own launch screen has taken over on the same background (SWR-APP-150). |
 | React Compiler | Adopt | JS | Automatic memoisation | Fewer re-renders without hand-written `useMemo` and `useCallback`. |
 | @shopify/flash-list 2 | Adopt | built in | Long lists | Recycles rows, so lists of hundreds of questions scroll smoothly. |
 | expo-image | Adopt | built in | Images | Disk cache, placeholders and cross-fades. Content images in WebP or AVIF. |
