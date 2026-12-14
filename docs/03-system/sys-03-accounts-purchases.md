@@ -4,7 +4,7 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-10
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -524,6 +524,23 @@ verification: test
 rationale: The business owner can take back access that was given by mistake or misused (D-114). Purchased access ends only through a refund (SYS-094).
 ```
 
+### SYS-175 Klarna payment
+
+The system shall offer payment by Klarna in the checkout outside the app stores.
+
+```req
+id: SYS-175
+title: Klarna payment
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-063
+sources: D-127
+verification: test
+rationale: The PO wants Klarna next to Swish and card (D-127). It comes at the launch, because the pilot takes no money (D-039) and Klarna needs the buyer's billing data (ADR-007).
+```
+
 ## 4. Pass guarantee
 
 ### SYS-098 Engagement log
@@ -690,3 +707,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.1 | 2026-12-05 | Change request for D-043: SYS-163 to SYS-167 added for learners without BankID. SYS-070 now cites D-043, and SYS-076 applies to accounts verified with the learner's own eID. |
 | 1.2 | 2026-12-07 | Clarification: SYS-093 applies to purchases outside the app stores, and the business owner refunds purchases outside the App Store (SYS-094). The stores send their own receipts, and only Apple can refund App Store purchases (ADR-009). |
 | 1.3 | 2026-12-10 | Change request for D-114: SYS-173 adds free access codes, and SYS-174 lets the business owner end access that an invitation or a code gave. |
+| 1.4 | 2026-12-14 | Change request for D-127: SYS-175 offers payment by Klarna from the launch. SYS-088 keeps Swish and card for the pilot. |

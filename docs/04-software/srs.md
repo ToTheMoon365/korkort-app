@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,12 +26,12 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-145 | 145 |
-| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-103 | 103 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-149 | 149 |
+| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-104 | 104 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-052 | 52 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
-| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-021 | 21 |
+| [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-023 | 23 |
 
 New requirements get the next free number in their file. An ID is never reused or renumbered, also when a requirement is deleted.
 
@@ -129,6 +129,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-172 | – | APP, API | SYS-172 came after ADR-001 (D-113). The publish command signs each update, and the app checks the signature. |
 | SYS-173 | – | ADM, API, WEB | SYS-173 came after ADR-001 (D-114). The admin creates the codes, the web pages redeem them and the API grants the access. |
 | SYS-174 | – | ADM, API, APP | SYS-174 came after ADR-001 (D-114). The admin ends the access, the API ends the entitlement and the app tells the learner. |
+| SYS-175 | – | API, WEB | SYS-175 came after ADR-001 (D-127). The web checkout offers Klarna and asks for the billing address, and the API sends it to Mollie. |
 
 ## 6. Verification methods
 
@@ -136,7 +137,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-376 software requirements, of which SWR-APP-138 is deprecated. Of the 375 in force, 235 are for the pilot, 119 for the public launch and 21 for later. 297 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-174 has at least one software requirement.
+383 software requirements, of which SWR-APP-138 is deprecated. Of the 382 in force, 239 are for the pilot, 122 for the public launch and 21 for later. 304 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-175 has at least one software requirement.
 
 ## Change log
 
@@ -149,3 +150,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.4 | 2026-12-10 | Change request for D-109 and D-110: SWR-CMS-052 for SYS-170, which came after ADR-001, and SWR-APP-138 deprecated with SYS-168. |
 | 1.5 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-143, SWR-APP-144, SWR-API-099 to SWR-API-103, SWR-ADM-026 to SWR-ADM-029 and SWR-WEB-021 for SYS-171 to SYS-174, which came after ADR-001. The conventions name the publish command. |
 | 1.6 | 2026-12-13 | The document map and the summary count SWR-APP-145, which D-117 added, and the map counts SWR-CMS-052, which version 1.4 added. |
+| 1.7 | 2026-12-14 | Change request for D-127: SWR-WEB-022, SWR-WEB-023 and SWR-API-104 for SYS-175, which came after ADR-001. The document map and the summary also count SWR-APP-146 to SWR-APP-149, which WP-012 added. |

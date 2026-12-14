@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.18
+version: 0.19
 date: 2026-12-13
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -151,6 +151,7 @@ Each item gets a full row in section 4 when its work package starts. Retention i
 | Study session events, and answers marked as guesses | The study time per day for the engagement log, and marking guesses. | Contract | SWR-APP-029, SWR-APP-110 |
 | The reason given when deleting the account | Learn why learners leave. | Legitimate interest. Answering is voluntary. | SWR-APP-122 |
 | The data export file | The right of access (SYS-145). | Legal obligation (GDPR, Article 15) | SWR-API-084 |
+| The buyer's billing data for a payment by Klarna: the given and family name, the street address, the postal code, the city, the country and the email address, with the order lines | Pay with Klarna (D-127). The API sends them to Mollie only with a payment by Klarna, and Mollie passes them on to Klarna (SVC-007). | Contract | SWR-API-104, SWR-WEB-023 |
 
 ## 6. External services
 
@@ -169,8 +170,9 @@ These services decide themselves how they use the data they receive. They sign n
 | ID | Service | Personal data it receives | Agreement | Processing locations | Transfer basis | Status |
 |---|---|---|---|---|---|---|
 | SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | From the launch. |
-| SVC-005 | Mollie, a hosted checkout with Swish and cards (ADR-007) | None from the system. The buyer enters their payment details at Mollie. | None. Mollie is the controller of the payment data. | The EU. Mollie's privacy statement allows third parties outside the EEA. | Mollie's own: standard contractual clauses for its third parties. | Test mode in the pilot, where only the team makes test payments. Live from the launch. |
+| SVC-005 | Mollie, a hosted checkout with Swish and cards (ADR-007) | None from the system in the pilot. The buyer enters their payment details at Mollie. From the launch, the billing data of a payment by Klarna (section 5). | None. Mollie is the controller of the payment data. | The EU. Mollie's privacy statement allows third parties outside the EEA. | Mollie's own: standard contractual clauses for its third parties. | Test mode in the pilot, where only the team makes test payments. Live from the launch. |
 | SVC-006 | Apple App Store and Google Play (ADR-009) | The account's random purchase ID with each purchase. | None. The stores are the controllers of the purchases. | Their own, worldwide. | Their own, as controllers. Checked again before the launch. | From the launch. |
+| SVC-007 | Klarna, through Mollie (D-127) | The billing data of a payment by Klarna (section 5), and what Klarna itself asks the buyer for. | None. Klarna is the controller of its credit check and of the payment. | Checked before the launch. | Checked before the launch. | From the launch. The privacy notice names it before then. |
 
 ### 6.3 Services that receive no personal data
 
@@ -216,3 +218,4 @@ None yet.
 | 0.16 | 2026-12-13 | WP-028: PD-025 names the orders and the checkout tokens, and what Mollie receives with a payment. PD-006 names the start of an entitlement and the order that gave it. The planned purchase records of the launch keep the consent, the guarantee conditions, the receipt and the store purchase IDs. |
 | 0.17 | 2026-12-13 | WP-035: on the device, the survey replies and the reasons after a break (PD-016) wait in the table `outbox` until the API has them, and PD-026 names the last use of the app, which only the device keeps. A report now leaves the device as soon as the API took or refused it, as PD-009 and PD-013 to PD-016 say; before, the device kept the reports that it had sent. |
 | 0.18 | 2026-12-13 | WP-011: the app shows the privacy notice, which follows section 4, and the terms of use (SWR-APP-082, SWR-APP-083). G-6 and G-7 are closed: the PO is named as the controller with a contact address from the build's environment, and the pilot invites testers from 15 with a guardian's acceptance of the terms for those under 18 (D-123). A new rule keeps the privacy notice in step with section 4. |
+| 0.19 | 2026-12-14 | D-127: from the launch, a payment by Klarna sends the buyer's billing data to Mollie, which passes it on to Klarna. Section 5 plans the data, SVC-005 names it, and SVC-007 adds Klarna as an independent controller. |

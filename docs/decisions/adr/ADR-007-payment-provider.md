@@ -1,11 +1,11 @@
 ---
 id: ADR-007
 title: Payment provider for the web checkout
-status: accepted
+status: accepted; amended by D-127
 date: 2026-12-07
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-016, D-018, D-038, D-039, D-043, ADR-001, ADR-003, ADR-004
-traces to: SYS-070, SYS-084, SYS-085, SYS-087, SYS-088, SYS-090 to SYS-094, SYS-116, SYS-138, SYS-139, SYS-149, SYS-152, SYS-153, SYS-160, SYS-164
+traces to: SYS-070, SYS-084, SYS-085, SYS-087, SYS-088, SYS-090 to SYS-094, SYS-116, SYS-138, SYS-139, SYS-149, SYS-152, SYS-153, SYS-160, SYS-164, SYS-175
 ---
 
 # ADR-007 Payment provider for the web checkout
@@ -44,7 +44,7 @@ The web checkout uses Mollie's Payments API with Mollie's hosted checkout page, 
 
 ### 3. What Mollie receives
 
-Mollie receives the amount, the currency, a description such as "Car B, 6 months", our order ID and the two addresses. It does not receive the buyer's name, email address, identity number or account ID from us. Whatever the buyer enters on Mollie's page, such as card details, stays with Mollie.
+Mollie receives the amount, the currency, a description such as "Car B, 6 months", our order ID and the two addresses. It does not receive the buyer's name, email address, identity number or account ID from us. Whatever the buyer enters on Mollie's page, such as card details, stays with Mollie. From the launch, a payment by Klarna also carries the billing data of section 9.
 
 ### 4. Test mode in the pilot
 
@@ -68,9 +68,19 @@ Mollie receives the amount, the currency, a description such as "Car B, 6 months
 
 There is no fixed cost. For a package price of SEK 499, a Swish payment costs about SEK 7.50, and a payment with a Swedish consumer card about SEK 8.80. The pilot has no costs, because test mode is free. Live payments start only after the company is formed and the PO approves the go-live (D-038, D-039).
 
+From the launch, Klarna through Mollie costs 2.99 % plus €0.40 per payment in the Nordic countries, about SEK 19 for a package of SEK 499. Mollie also charges SEK 250 for each Klarna dispute that is lost. The PO approves these costs with the go-live.
+
 ### 8. Portability
 
 The API calls the payment provider through a small interface: create a payment, fetch its status and refund it. Another provider, such as Stripe, needs a new adapter and new keys, but no change to the checkout pages or the app.
+
+### 9. Klarna from the launch (D-127)
+
+From the launch, the checkout also takes Klarna, through the same Mollie account and Payments API (SYS-175). The pilot keeps Swish and card.
+
+- **Billing data.** Mollie requires order lines and the buyer's billing address for Klarna: the given and family name, the street address, the postal code, the city, the country and the email address. The API sends them only with a payment by Klarna (SWR-API-104), and the web checkout asks for the address only when the buyer chooses Klarna (SWR-WEB-023). The name can come from the eID sign-in.
+- **Klarna decides.** Mollie passes the data to Klarna, which checks each payment and may refuse it. Klarna's invoice needs a buyer of at least 18 and a credit check. In Sweden, Klarna takes payments in SEK up to SEK 150,000, and it has no recurring payments.
+- **A new recipient.** Klarna decides itself how it uses the data, so the data inventory lists it as an independent controller (SVC-007), and the privacy notice names it before the launch.
 
 ## Consequences
 
@@ -79,6 +89,7 @@ The API calls the payment provider through a small interface: create a payment, 
 - **Harder:** Mollie has no built-in tax calculation, so the API handles VAT itself.
 - **Risk: Swish in test mode.** Mollie's documentation does not confirm Swish payments in test mode. The exit check in section 4 settles it in the first checkout work package.
 - **Risk: an independent controller.** Mollie is the controller of the payment data and offers no data processing agreement for it. Card networks also process card payments as independent controllers. A separate pull request clarifies SYS-139 for such services. Mollie is an EU company, and we send it no personal data of our own.
+- **Harder (D-127):** Klarna adds personal data to the payment, a second recipient in the privacy notice and the highest fee of the three ways to pay.
 - **PO actions:** create a Mollie account for test mode before the checkout work. Before the launch, complete Mollie's onboarding with the company's details and bank account.
 
 ## Alternatives considered
@@ -100,3 +111,7 @@ The API calls the payment provider through a small interface: create a payment, 
 - [Stripe: privacy policy](https://stripe.com/privacy)
 - [Adyen: Swish](https://www.adyen.com/payment-methods/swish)
 - [Nexi Checkout documentation: Swish](https://developer.nexigroup.com/nexi-checkout/en-EU/docs/swish/)
+- [Mollie documentation: Klarna](https://docs.mollie.com/docs/klarna)
+- [Mollie: pricing](https://www.mollie.com/pricing)
+- [Mollie: fees for disputes](https://help.mollie.com/hc/en-us/articles/35795203499154-What-fees-do-I-pay-for-disputes)
+- [Klarna: vem kan använda Klarna?](https://www.klarna.com/se/kundservice/vem-kan-anvanda-klarna/)
