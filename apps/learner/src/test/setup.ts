@@ -105,7 +105,8 @@ jest.mock('expo-crypto', () => {
 
 // Reanimated and Worklets need native modules that Jest lacks. The app uses
 // few of their functions, so these stand-ins give shared values that hold
-// plain values and animations that end at once (ADR-011).
+// plain values, and animations that end at once and tell their callbacks so.
+// The stand-in device does not ask for reduced motion (ADR-011).
 jest.mock('react-native-worklets', () => ({
   __esModule: true,
   scheduleOnRN: (callback: (...args: unknown[]) => void, ...args: unknown[]) => {
@@ -133,13 +134,29 @@ function mockReanimated() {
     }).current;
   }
   const createAnimatedComponent = (component: unknown) => component;
+  const curve = (t: number) => t;
   return {
     __esModule: true,
     default: { View, createAnimatedComponent },
     createAnimatedComponent,
     useSharedValue,
     useAnimatedStyle: (updater: () => object) => updater(),
-    withTiming: <T>(value: T) => value,
+    useAnimatedProps: (updater: () => object) => updater(),
+    useReducedMotion: () => false,
+    withTiming: <T>(value: T, _config?: unknown, callback?: (finished?: boolean) => void) => {
+      callback?.(true);
+      return value;
+    },
+    withDelay: <T>(_delay: number, animation: T) => animation,
+    withSequence: <T>(...animations: T[]) => animations[animations.length - 1],
+    Easing: {
+      back: () => curve,
+      cubic: curve,
+      quad: curve,
+      in: (easing: typeof curve) => easing,
+      out: (easing: typeof curve) => easing,
+      inOut: (easing: typeof curve) => easing,
+    },
   };
 }
 
@@ -147,6 +164,14 @@ jest.mock('react-native-reanimated', () => mockReanimated());
 // expo-router's testing library mocks Reanimated with this file, whose real
 // version fails under Jest with Reanimated 4.7, so it gets the stand-in too.
 jest.mock('react-native-reanimated/mock', () => mockReanimated());
+
+// The native splash screen, which the launch screen hides (SWR-APP-150).
+jest.mock('expo-splash-screen', () => ({
+  __esModule: true,
+  preventAutoHideAsync: jest.fn(() => Promise.resolve(true)),
+  setOptions: jest.fn(),
+  hide: jest.fn(),
+}));
 
 // The device's voices for read-aloud (ADR-006): Swedish and English, but no
 // Arabic, as TC-APP-049 describes the device. Speaking ends at once.

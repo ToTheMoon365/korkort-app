@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.10
+version: 0.11
 date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -190,6 +190,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
+| S29 | Launch screen | Yes | WP-053 (#182) |
 
 ## 7. The screens of the pilot
 
@@ -506,13 +507,21 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Notes:** the app decides access only from what the API returns (SWR-APP-100).
 - **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144.
 
+### S29 Launch screen
+
+- **Purpose:** covers the cold start until the first screen is ready, and gives the brand a short moment, so the learner never sees a blank or jumping frame.
+- **Shows:** the blue brand wave with its contour lines at the top (D-131), and close below it, on the app's milk white background, the brand mark (D-130) with the wordmark "kortklar" under it. At the bottom, a short line in the interface language says what the app is for: "Appen som hjälper dig att klara kunskapsprovet". It has no buttons.
+- **Motion:** while the app loads, the system shows the plain background. The launch screen takes over with the wave in place as the system's screen fades out, and the background never moves or changes colour. Then the card pops up small, grows and turns into place, swings like a licence held to the light while a hologram shines over it, and gives a little as the green badge pops up with a ripple and the check draws itself. Meanwhile the wordmark comes in letter by letter, and its last letter lands as the check is drawn, with the line at the bottom. The finished screen stands still for 2 seconds and then fades into the first screen: about 5 seconds in all (D-132). A tap skips it. With reduced motion, the finished screen shows still for 2 seconds and then fades.
+- **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and the 2.5 seconds of SWR-APP-126 count until it has rendered. The card stands close below the lowest point of the wave, so that the mark and the wave read as one, and the line at the bottom has room for twice the text size. On a short or a wide screen, the wave takes at most 40 % of the height, and the card and the wordmark stay below it. The status bar has dark icons on the wave. The app has only its light appearance until WP-052, and so has the launch screen, also when the phone is in dark mode.
+- **Requirements:** SWR-APP-150, SWR-APP-126.
+
 ## 8. Flows of the pilot
 
 These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
 
 1. **First start and sign-in**
    1. Install the APK (SWR-APP-137).
-   2. The app starts in the device language.
+   2. The app starts in the device language, behind the launch screen (S29).
    3. Enter the email address (S02) and accept the terms (S04).
    4. Enter the code from the email (S03).
    5. The app restores the learner's data on a new device (S05).
@@ -639,7 +648,7 @@ These pilot requirements shape the design, but no screen shows them on its own:
 ## 13. What exists today
 
 - **The app runs** in the development build with `pnpm demo` (see the README). It holds the real car B questions as a preview, and a synthetic test package. The PO can show the designer the current screens on a phone.
-- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance. Its colours meet the AA contrast ratios: text 17.7:1, muted text 7.6:1, accent 6.7:1, right 6.8:1 and wrong 5.9:1. These are working values, and the designer replaces them.
+- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance, on milk white (D-131). Its colours meet the AA contrast ratios: text 16.6:1, muted text 7.1:1, accent 6.3:1, right 6.8:1 and wrong 5.9:1. These are working values, and the designer replaces them.
 - **Icons** come from Lucide, through lucide-react-native. The designer may choose another set, if its licence is on the allow-list in [licence-allowlist.json](../../tools/deps/licence-allowlist.json).
 - **Fonts.** The app uses the system font today. A custom font must be under a licence on the allow-list, such as the SIL Open Font License, and must cover the Swedish and Somali letters and Arabic script. Examples are Noto Sans with Noto Sans Arabic, and IBM Plex Sans with IBM Plex Sans Arabic.
 - **Technology.** The app is built with Expo and React Native. Standard platform behaviour is cheap to build. Custom gestures, animations and effects cost more, and they must not slow down the question screens (SWR-APP-128).
@@ -668,7 +677,7 @@ Practical notes:
 |---|---|---|
 | Navigation | A home screen as a hub, or a bottom tab bar (section 6) | The wireframes |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
-| The brand | Whether the designer also makes a logo and a visual identity for the working name Kortklar (D-001) | The visual design |
+| The brand | Decided: the brand mark of D-130, a driving licence card with a green check, and the blue wave, the milk white background and the wordmark of D-131, which Claude designed (D-128) | Done |
 
 ## Change log
 
@@ -684,3 +693,4 @@ Practical notes:
 | 0.8 | 2026-12-13 | D-125: S01 offers a new version of the app at each launch, with Update now and Not now, and S24 lets the learner choose between asking before each update and automatic updates. |
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
+| 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the brand of D-131, which also settles the brand in section 15. The app's background is now milk white. |

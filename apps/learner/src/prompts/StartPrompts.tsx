@@ -9,6 +9,7 @@ import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { Screen } from '../design/Screen';
 import { spacing } from '../design/tokens';
+import { useLaunched } from '../launch/LaunchCover';
 import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
 import { useSyncedAccess } from '../sync/SyncProvider';
@@ -36,7 +37,8 @@ const clock = () => ({ now: Date.now(), random: getRandomBytes(idBytes) });
  * Asks the learner, over the screen where the app starts, for the reason
  * after a break (S23, SWR-APP-121) or to answer a survey (S22,
  * SWR-APP-120), as prompts.ts decides. A reply waits on the device and goes
- * to the API with the next sync, which it asks for at once.
+ * to the API with the next sync, which it asks for at once. A prompt opens
+ * only after the launch screen, so that it never slides over it (S29).
  */
 export function StartPrompts() {
   const { t } = useTranslation();
@@ -44,6 +46,7 @@ export function StartPrompts() {
   const { state, apiUrl } = useAccount();
   const { owner } = useSyncedAccess();
   const prompt = useSyncExternalStore(subscribe, () => promptOf(db));
+  const launched = useLaunched();
   const [thanks, setThanks] = useState<'survey' | 'break'>();
 
   const reach: Reach =
@@ -94,7 +97,7 @@ export function StartPrompts() {
   }
 
   return (
-    <Modal visible={prompt !== undefined} animationType="slide" onRequestClose={back}>
+    <Modal visible={launched && prompt !== undefined} animationType="slide" onRequestClose={back}>
       <Screen>
         {thanks !== undefined ? (
           <View style={styles.thanks}>

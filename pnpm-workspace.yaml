@@ -36,8 +36,9 @@ allowBuilds:
   esbuild: false
 
 # Packages may also bring agent skills, which pnpm would install as
-# instructions for AI agents in this repository. Only the repository's own
-# skills in .claude/skills apply, so every skill from a package is denied.
+# instructions for AI agents in this repository. Only the skills in
+# .claude/skills apply (process handbook, section 12), so every skill from a
+# package is denied.
 permissions:
   expo-sqlite:
     skills: false

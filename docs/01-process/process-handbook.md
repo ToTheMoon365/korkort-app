@@ -3,11 +3,11 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.14
-date: 2026-12-13
+version: 0.15
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, ADR-002
+sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, ADR-002
 ---
 
 # Process Handbook
@@ -270,7 +270,7 @@ A pull request that adds a dependency also adds it to the tools landscape as Ado
 3. **Licence:** If it ships, is its licence on the allow-list below?
 4. **Health:** Was it released in the last 12 months, or is it small and stable with no open security issues? Is it maintained by more than one person or by a company?
 5. **Size:** What does it add to the app bundle, measured with Expo Atlas?
-6. **Security:** Does it have known advisories? Does it run an install script? Install scripts are allowed only for packages added to `allowBuilds` with a reason. Does it ship agent skills? They are denied in `permissions`, because only the repository's own skills guide AI agents.
+6. **Security:** Does it have known advisories? Does it run an install script? Install scripts are allowed only for packages added to `allowBuilds` with a reason. Does it ship agent skills? They are denied in `permissions`, because only the skills in the repository's `.claude/skills/` guide AI agents. These are the repository's own skills and, by exception, the design skills that the PO gave (D-128), as copies at a fixed commit that were read through and licence-checked. `.claude/skills/README.md` lists each copy with its source, commit and licence.
 7. **Privacy:** Does it send anything to third parties (SYS-154)? A service that processes personal data must meet SYS-139.
 
 Development tools answer questions 1, 4 and 6.
@@ -318,3 +318,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.12 | 2026-12-13 | WP-010: section 12 extends `pnpm check:licences` to the production dependencies of the API, which ship in its container. |
 | 0.13 | 2026-12-13 | Section 8: only one pull request is open at a time while the PO is at the computer (D-122). |
 | 0.14 | 2026-12-14 | WP-013: section 12 adds the native libraries of the Android build to the licence check and the open-source notices, with `pnpm notices:native`. |
+| 0.15 | 2026-12-14 | Section 12: the design skills that the PO gave come into `.claude/skills/` as reviewed copies at a fixed commit, as an exception to the rule that only the repository's own skills guide AI agents (D-128). |

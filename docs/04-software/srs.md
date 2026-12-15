@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.7
-date: 2026-12-13
+version: 1.8
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, ADR-001 to ADR-009, D-107
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-149 | 149 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-150 | 150 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-104 | 104 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-052 | 52 |
@@ -137,7 +137,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-383 software requirements, of which SWR-APP-138 is deprecated. Of the 382 in force, 239 are for the pilot, 122 for the public launch and 21 for later. 304 are must, 71 should and 7 could. Every system requirement from SYS-001 to SYS-175 has at least one software requirement.
+384 software requirements, of which SWR-APP-138 is deprecated. Of the 383 in force, 240 are for the pilot, 122 for the public launch and 21 for later. 304 are must, 72 should and 7 could. Every system requirement from SYS-001 to SYS-175 has at least one software requirement.
 
 ## Change log
 
@@ -151,3 +151,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.5 | 2026-12-10 | Change request for D-113 and D-114: SWR-APP-143, SWR-APP-144, SWR-API-099 to SWR-API-103, SWR-ADM-026 to SWR-ADM-029 and SWR-WEB-021 for SYS-171 to SYS-174, which came after ADR-001. The conventions name the publish command. |
 | 1.6 | 2026-12-13 | The document map and the summary count SWR-APP-145, which D-117 added, and the map counts SWR-CMS-052, which version 1.4 added. |
 | 1.7 | 2026-12-14 | Change request for D-127: SWR-WEB-022, SWR-WEB-023 and SWR-API-104 for SYS-175, which came after ADR-001. The document map and the summary also count SWR-APP-146 to SWR-APP-149, which WP-012 added. |
+| 1.8 | 2026-12-14 | WP-053: SWR-APP-150 for the launch screen, under SYS-130. |

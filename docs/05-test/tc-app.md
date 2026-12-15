@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.34
+version: 1.35
 date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 108 test cases: 19 unit, 9 component, 2 integration, 69 system, 6 review, 3 analysis.
+This file has 116 test cases: 19 unit, 9 component, 7 integration, 72 system, 6 review, 3 analysis.
 
 ## 1. Practice
 
@@ -1240,12 +1240,24 @@ status: approved
 
 ### TC-APP-097 Cold start
 
-On the reference Android device, cold-start a release build 20 times in flight mode and 20 times online. Expected: the home screen appears within 2.5 seconds at p95, with no wait for the network.
+On the reference Android device, cold-start a release build 20 times in flight mode and 20 times online, and each time tap the top of the launch screen 2.5 seconds after the start, for example with `adb shell input tap`. Expected: in at least 19 of each 20 starts, the home screen shows with its content as soon as the launch screen is tapped, with no wait for the network.
 
 ```test
 id: TC-APP-097
 title: Cold start
 verifies: SWR-APP-126, SYS-130, SWR-APP-127
+level: system
+status: approved
+```
+
+### TC-APP-116 Launch screen
+
+On the reference Android device and an iPhone, record the screen during cold starts of a release build: in the light and the dark appearance, with reduced motion on, and with a tap on the launch screen. Step through the frames from the tap on the app icon to the first screen. Expected: from the first frame, the screen has the app's milk white background, also in the dark appearance of the phone. The launch screen takes over with the blue wave at the top as the system's screen fades out, and the wave and the background never move or change colour. The licence card pops up small close below the wave, grows and turns into place, swings while a hologram shines over it, and gives a little as the green badge pops up and the check draws itself. Meanwhile the wordmark "kortklar" comes in below the card letter by letter, and its last letter lands as the check is drawn, together with a short line at the bottom that says what the app is for in the interface language. Then the finished screen stands still for 2 seconds. The card and the wordmark never lie on the wave. The launch screen has faded into the first screen, on the same background, at most 5.5 seconds after the wave shows. With reduced motion, the finished launch screen shows at once, stands still for 2 seconds and fades. A tap hands over at once. No frame is blank or jumps, screen readers skip the launch screen, and a prompt at the start opens only after it.
+
+```test
+id: TC-APP-116
+title: Launch screen
+verifies: SWR-APP-150
 level: system
 status: approved
 ```
@@ -1473,3 +1485,4 @@ status: approved
 | 1.32 | 2026-12-13 | Change request for D-125: the app downloads an update only with the learner's consent, so TC-APP-084, TC-APP-103 and TC-APP-110 accept the update when the app offers it, and TC-APP-103 also verifies SWR-APP-147 and SWR-APP-148 on the APK. New TC-APP-112 to TC-APP-114 pass: `apps/learner/src/updates/updates.test.tsx` runs them through the app's layout and router, with a stand-in for expo-updates and the update server. |
 | 1.33 | 2026-12-13 | WP-030: TC-APP-115 is new and passed. `apps/learner/src/screens/purchase.test.tsx` runs it through the app's layout and router, with a fake API and a stand-in for the browser. TC-APP-076 stays the system test of the whole checkout with Mollie's test card, which runs once the web checkout exists. |
 | 1.34 | 2026-12-14 | WP-013: `apps/learner/src/screens/open-source.test.tsx` runs the list part of TC-APP-108 through the app's layout and router: every npm package and every native library of the Android build has a row with its version and licence, and a native library shows its licence text with the notices of its NOTICE files. `tools/deps/native.test.ts` checks how the licences and texts are found. TC-APP-108 stays approved until it compares the list with the first APK (D-124). |
+| 1.35 | 2026-12-14 | WP-053: TC-APP-116 is new. `apps/learner/src/launch/LaunchCover.test.tsx` runs its parts without a device: the mark and the wordmark, the timing of the motion with the letters of the wordmark one by one and the 2 seconds in which the finished screen stands still, reduced motion, the line at the bottom in the interface language, the tap, the hiding from screen readers, the place of the card close below the wave with room for the line at the bottom on small, large and wide screens, and the background that app.json gives the native splash screen. `apps/learner/src/screens/prompts.test.tsx` checks that a prompt at the start opens only after the launch screen. TC-APP-116 stays approved until the frames of a start are checked on the first APK (D-124). Change request for D-132: TC-APP-097 taps the launch screen 2.5 seconds after the start, to check that the home screen has rendered below it. The count of test cases in the introduction now includes TC-APP-109 to TC-APP-116. |

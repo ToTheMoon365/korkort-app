@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.9
-date: 2026-12-12
+version: 1.10
+date: 2026-12-14
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.4, D-001 to D-043, D-102 to D-104, D-107, ADR-004, ADR-007, ADR-009
@@ -117,3 +117,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.7 | 2026-12-10 | Change request for D-113 and D-114: SYS-171 to SYS-174 for STK-060 to STK-062, which add updates over the air and the access that the business owner gives and ends. |
 | 1.8 | 2026-12-12 | Change request for D-117: SYS-056 switches a question between the primary and the one secondary language that the learner chose, and SYS-057 shows those two languages at the same time. |
 | 1.9 | 2026-12-14 | Change request for D-127: SYS-175 for STK-063, which adds payment by Klarna from the launch. |
+| 1.10 | 2026-12-14 | Change request for D-132: SYS-130 counts a cold start until the home screen has rendered, even when the launch screen still covers it. |
