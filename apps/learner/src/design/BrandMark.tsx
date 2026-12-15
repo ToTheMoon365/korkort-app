@@ -9,6 +9,13 @@ import { brandColours } from './tokens';
 /** The view box of the mark, a box of 1024 by 1024. */
 export const markViewBox = '0 0 1024 1024';
 
+/**
+ * The highest point of the turned card, its upper right corner with the
+ * edge, as a share of the mark's size from the top of the box. Above it, the
+ * box is empty, so a screen can place the card itself close to a shape.
+ */
+export const markCardTop = 211 / 1024;
+
 /** The green badge at the lower corner of the card, and the check on it. */
 export const markBadge = {
   cx: 729,

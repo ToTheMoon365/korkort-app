@@ -24,29 +24,31 @@ SplashScreen.setOptions({ duration: 200, fade: true });
 /**
  * Gesture Handler needs its root view around every screen that has gestures,
  * such as the image zoom (ADR-011). The launch screen covers the app until
- * its first screen shows (SWR-APP-150).
+ * its first screen shows (SWR-APP-150). The language comes before it, so
+ * that its line about the app is in the interface language from the first
+ * frame.
  */
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <LaunchCover>
-        <UpdatesProvider>
-          <StoreProvider>
-            <TelemetryProvider>
-              <StudyPackageProvider>
-                <LanguageProvider>
+      <LanguageProvider>
+        <LaunchCover>
+          <UpdatesProvider>
+            <StoreProvider>
+              <TelemetryProvider>
+                <StudyPackageProvider>
                   <AccountProvider>
                     <SyncProvider>
                       <Navigator />
                       <StartPrompts />
                     </SyncProvider>
                   </AccountProvider>
-                </LanguageProvider>
-              </StudyPackageProvider>
-            </TelemetryProvider>
-          </StoreProvider>
-        </UpdatesProvider>
-      </LaunchCover>
+                </StudyPackageProvider>
+              </TelemetryProvider>
+            </StoreProvider>
+          </UpdatesProvider>
+        </LaunchCover>
+      </LanguageProvider>
     </GestureHandlerRootView>
   );
 }

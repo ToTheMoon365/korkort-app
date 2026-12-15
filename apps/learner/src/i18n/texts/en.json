@@ -8,6 +8,9 @@
     "progress": "Progress",
     "signs": "Road signs"
   },
+  "launch": {
+    "tagline": "The app that helps you pass the theory test"
+  },
   "access": {
     "signedOut": "Sign in with your email address to practise. The pilot is open to invited testers.",
     "none": "Your account has no access to the practice right now.",

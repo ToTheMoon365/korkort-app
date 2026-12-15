@@ -8,6 +8,9 @@
     "progress": "Framsteg",
     "signs": "Vägmärken"
   },
+  "launch": {
+    "tagline": "Appen som hjälper dig att klara kunskapsprovet"
+  },
   "access": {
     "signedOut": "Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.",
     "none": "Ditt konto har ingen åtkomst till övningarna just nu.",

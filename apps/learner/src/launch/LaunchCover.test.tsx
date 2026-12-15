@@ -11,6 +11,8 @@ import * as Reanimated from 'react-native-reanimated';
 import appJson from '../../app.json';
 import { wordmarkLetters } from '../design/BrandWordmark';
 import { colours } from '../design/tokens';
+import { LanguageProvider } from '../i18n/LanguageProvider';
+import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
 import { LaunchCover, launchLayout, letterTime, useLaunched } from './LaunchCover';
 
@@ -21,9 +23,11 @@ function FirstScreen() {
 
 async function launch() {
   await render(
-    <LaunchCover>
-      <FirstScreen />
-    </LaunchCover>,
+    <LanguageProvider>
+      <LaunchCover>
+        <FirstScreen />
+      </LaunchCover>
+    </LanguageProvider>,
   );
 }
 
@@ -101,6 +105,8 @@ function beforeFade(steps: Step[]): { fade: Step; moving: Step[] } {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  clearStoredChoices();
+  setDeviceLanguage('sv');
 });
 
 afterEach(() => {
@@ -114,6 +120,9 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('launch-mark', hidden)).toBeOnTheScreen();
     expect(screen.getByTestId('brand-wordmark', hidden)).toBeOnTheScreen();
+    expect(
+      screen.getByText('Appen som hjälper dig att klara kunskapsprovet', hidden),
+    ).toBeOnTheScreen();
     expect(screen.getByText('Covered')).toBeOnTheScreen();
 
     await act(() => {
@@ -162,6 +171,15 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(steps[0]?.start).toBeGreaterThanOrEqual(2000);
   });
 
+  it('TC-APP-116 says what the app is for in the interface language', async () => {
+    holdAnimations();
+    setDeviceLanguage('ar');
+    await launch();
+    expect(
+      screen.getByText('التطبيق الذي يساعدك على النجاح في اختبار النظرية', hidden),
+    ).toBeOnTheScreen();
+  });
+
   it('TC-APP-116 hands over at a tap, and screen readers skip it', async () => {
     holdAnimations();
     await launch();
@@ -174,7 +192,7 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(screen.getByText('Handed over')).toBeOnTheScreen();
   });
 
-  it('TC-APP-116 keeps the mark and the wordmark on the background below the wave on every screen', () => {
+  it('TC-APP-116 keeps the card close below the wave, with room for the line at the bottom, on every screen', () => {
     const screens = [
       [320, 568], // a small phone
       [360, 640], // a small Android phone
@@ -185,12 +203,15 @@ describe('the launch screen (SWR-APP-150)', () => {
       [1280, 800], // a tablet on its side
     ] as const;
     for (const [width, height] of screens) {
-      const { wave, mark, wordmark } = launchLayout(width, height);
+      const { wave, card, mark, wordmark } = launchLayout(width, height);
       expect(wave.height).toBeLessThanOrEqual(height * 0.6);
-      expect(mark.top).toBeGreaterThan(wave.bottom);
+      // The card stands below the lowest point of the wave, never on it, and not far from it.
+      expect(card.top).toBeGreaterThan(wave.bottom);
+      expect(card.top - wave.bottom).toBeLessThanOrEqual(32);
       expect(mark.size).toBeGreaterThanOrEqual(Math.min(200, width * 0.6));
       expect(wordmark.top).toBeGreaterThan(mark.top + mark.size / 2);
-      expect(wordmark.top + wordmark.height).toBeLessThanOrEqual(height - 24);
+      // Below the wordmark, the line about the app has room for two lines at twice the text size.
+      expect(wordmark.top + wordmark.height).toBeLessThanOrEqual(height - 140);
     }
   });
 
