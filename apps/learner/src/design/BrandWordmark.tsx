@@ -2,54 +2,136 @@
 // typeface of the Lexend family for easy reading, which also has Arabic. It
 // is drawn as outlines with the font's own kerning and a tracking of
 // -0.02 em, so it needs no font file and looks the same on Android and
-// iOS. Readex Pro is under the SIL Open Font License 1.1, which allows a
-// logo from its letters.
+// iOS. Each letter is a shape of its own, so that the launch screen can
+// bring the letters in one by one. Readex Pro is under the SIL Open Font
+// License 1.1, which allows a logo from its letters.
 import Svg, { Path } from 'react-native-svg';
 
-/** The box of the outlines, in the font's units of 1000 to the em. */
+/** The box of the wordmark, in the font's units of 1000 to the em. */
 const box = { width: 3719, height: 750 } as const;
 
-const outlines =
-  'M134 581 95 463 343 211H530ZM0 740V0H142V740ZM358 740 168 503 269 422 529 740Z' +
-  'M810 750Q729 750 666 714.5Q603 679 566.5 617Q530 555 530 476Q530 396 566.5 333.5' +
-  'Q603 271 666 235.5Q729 200 810 200Q891 200 954 235.5Q1017 271 1053.5 333.5' +
-  'Q1090 396 1090 476Q1090 555 1053.5 617Q1017 679 954 714.5Q891 750 810 750ZM810 627' +
-  'Q849 627 880 607Q911 587 928.5 553Q946 519 945 476Q946 431 928.5 396.5' +
-  'Q911 362 880 342.5Q849 323 810 323Q771 323 739.5 343Q708 363 690.5 397' +
-  'Q673 431 674 476Q673 519 690.5 553Q708 587 739.5 607Q771 627 810 627ZM1177 740V211' +
-  'H1314L1319 381L1295 345Q1308 305 1334.5 272Q1361 239 1397.5 219.5Q1434 200 1474 200' +
-  'Q1492 200 1507.5 202.5Q1523 205 1534 210L1496 365Q1485 360 1467.5 355.5' +
-  'Q1450 351 1432 351Q1409 351 1388.5 359.5Q1368 368 1352.5 383.5Q1337 399 1328.5 420' +
-  'Q1320 441 1320 467V740ZM1666 740V77H1808V740ZM1567 338V211H1917V338Z' +
-  'M2123 581 2084 463 2332 211H2519ZM1989 740V0H2131V740Z' +
-  'M2347 740 2157 503 2258 422 2518 740ZM2572 740V0H2714V740ZM3120 740V409' +
-  'Q3120 367 3094.5 344.5Q3069 322 3026 322Q2985 322 2953 338Q2921 354 2893 388' +
-  'L2806 304Q2854 254 2913.5 227Q2973 200 3043 200Q3107 200 3154.5 220' +
-  'Q3202 240 3228 280Q3254 320 3254 381V740ZM2975 750Q2925 750 2884.5 730' +
-  'Q2844 710 2820.5 674.5Q2797 639 2797 591Q2797 550 2812 518.5Q2827 487 2856.5 466.5' +
-  'Q2886 446 2930.5 435Q2975 424 3034 424H3190L3181 519H3032Q3008 519 2989.5 523' +
-  'Q2971 527 2958.5 536Q2946 545 2939.5 557Q2933 569 2933 585Q2933 602 2942 615' +
-  'Q2951 628 2966.5 635Q2982 642 3002 642Q3031 642 3057.5 632Q3084 622 3105 604' +
-  'Q3126 586 3138 563L3165 634Q3144 668 3114 694Q3084 720 3049 735Q3014 750 2975 750Z' +
-  'M3362 740V211H3499L3504 381L3480 345Q3493 305 3519.5 272Q3546 239 3582.5 219.5' +
-  'Q3619 200 3659 200Q3677 200 3692.5 202.5Q3708 205 3719 210L3681 365' +
-  'Q3670 360 3652.5 355.5Q3635 351 3617 351Q3594 351 3573.5 359.5Q3553 368 3537.5 383.5' +
-  'Q3522 399 3513.5 420Q3505 441 3505 467V740Z';
+/** A letter of the wordmark: where it starts in the box, its width and its outline. */
+export interface WordmarkLetterShape {
+  letter: string;
+  x: number;
+  width: number;
+  viewBox: string;
+  outline: string;
+}
+
+export const wordmarkLetters: readonly WordmarkLetterShape[] = [
+  {
+    letter: 'k',
+    x: 0,
+    width: 530,
+    viewBox: '0 0 530 750',
+    outline: 'M134 581 95 463 343 211H530ZM0 740V0H142V740ZM358 740 168 503 269 422 529 740Z',
+  },
+  {
+    letter: 'o',
+    x: 530,
+    width: 560,
+    viewBox: '0 0 560 750',
+    outline:
+      'M280 750Q199 750 136 714.5Q73 679 36.5 617Q0 555 0 476Q0 396 36.5 333.5' +
+      'Q73 271 136 235.5Q199 200 280 200Q361 200 424 235.5Q487 271 523.5 333.5' +
+      'Q560 396 560 476Q560 555 523.5 617Q487 679 424 714.5Q361 750 280 750Z' +
+      'M280 627Q319 627 350 607Q381 587 398.5 553Q416 519 415 476' +
+      'Q416 431 398.5 396.5Q381 362 350 342.5Q319 323 280 323Q241 323 209.5 343' +
+      'Q178 363 160.5 397Q143 431 144 476Q143 519 160.5 553Q178 587 209.5 607' +
+      'Q241 627 280 627Z',
+  },
+  {
+    letter: 'r',
+    x: 1177,
+    width: 357,
+    viewBox: '0 0 357 750',
+    outline:
+      'M0 740V211H137L142 381L118 345Q131 305 157.5 272Q184 239 220.5 219.5' +
+      'Q257 200 297 200Q315 200 330.5 202.5Q346 205 357 210L319 365' +
+      'Q308 360 290.5 355.5Q273 351 255 351Q232 351 211.5 359.5Q191 368 175.5 383.5' +
+      'Q160 399 151.5 420Q143 441 143 467V740Z',
+  },
+  {
+    letter: 't',
+    x: 1567,
+    width: 350,
+    viewBox: '0 0 350 750',
+    outline: 'M99 740V77H241V740ZM0 338V211H350V338Z',
+  },
+  {
+    letter: 'k',
+    x: 1989,
+    width: 530,
+    viewBox: '0 0 530 750',
+    outline: 'M134 581 95 463 343 211H530ZM0 740V0H142V740ZM358 740 168 503 269 422 529 740Z',
+  },
+  {
+    letter: 'l',
+    x: 2572,
+    width: 142,
+    viewBox: '0 0 142 750',
+    outline: 'M0 740V0H142V740Z',
+  },
+  {
+    letter: 'a',
+    x: 2797,
+    width: 457,
+    viewBox: '0 0 457 750',
+    outline:
+      'M323 740V409Q323 367 297.5 344.5Q272 322 229 322Q188 322 156 338' +
+      'Q124 354 96 388L9 304Q57 254 116.5 227Q176 200 246 200Q310 200 357.5 220' +
+      'Q405 240 431 280Q457 320 457 381V740ZM178 750Q128 750 87.5 730' +
+      'Q47 710 23.5 674.5Q0 639 0 591Q0 550 15 518.5Q30 487 59.5 466.5' +
+      'Q89 446 133.5 435Q178 424 237 424H393L384 519H235Q211 519 192.5 523' +
+      'Q174 527 161.5 536Q149 545 142.5 557Q136 569 136 585Q136 602 145 615' +
+      'Q154 628 169.5 635Q185 642 205 642Q234 642 260.5 632Q287 622 308 604' +
+      'Q329 586 341 563L368 634Q347 668 317 694Q287 720 252 735Q217 750 178 750Z',
+  },
+  {
+    letter: 'r',
+    x: 3362,
+    width: 357,
+    viewBox: '0 0 357 750',
+    outline:
+      'M0 740V211H137L142 381L118 345Q131 305 157.5 272Q184 239 220.5 219.5' +
+      'Q257 200 297 200Q315 200 330.5 202.5Q346 205 357 210L319 365' +
+      'Q308 360 290.5 355.5Q273 351 255 351Q232 351 211.5 359.5Q191 368 175.5 383.5' +
+      'Q160 399 151.5 420Q143 441 143 467V740Z',
+  },
+];
 
 /** The height of the wordmark at a given width. */
 export function wordmarkHeight(width: number): number {
   return (width * box.height) / box.width;
 }
 
-export function BrandWordmark({ width, colour }: { width: number; colour: string }) {
+/** Where a letter starts and how wide it is, in a wordmark of the given width. */
+export function letterPlace(
+  shape: WordmarkLetterShape,
+  width: number,
+): { left: number; width: number } {
+  const scale = width / box.width;
+  return { left: shape.x * scale, width: shape.width * scale };
+}
+
+/** One letter of the wordmark, at its size in a wordmark of the given width. */
+export function WordmarkLetter({
+  shape,
+  width,
+  colour,
+}: {
+  shape: WordmarkLetterShape;
+  width: number;
+  colour: string;
+}) {
   return (
     <Svg
-      width={width}
+      width={letterPlace(shape, width).width}
       height={wordmarkHeight(width)}
-      viewBox="0 0 3719 750"
-      testID="brand-wordmark"
+      viewBox={shape.viewBox}
     >
-      <Path d={outlines} fill={colour} />
+      <Path d={shape.outline} fill={colour} />
     </Svg>
   );
 }

@@ -4,18 +4,21 @@
 // place on the same background with the blue brand wave, which stands
 // still, as the native splash screen fades out. Then the brand moment plays
 // (D-131, D-132): the licence card pops up small, grows and spins into
-// place, a hologram shimmer sweeps over it, the green badge is stamped on
-// with a ripple, the check draws itself, the wordmark rises in, and the
-// cover fades into the first screen, which has rendered below it from the
-// start on the same background. The mark and the wordmark stand on the
-// background, never on the wave. A tap skips it, and with reduced motion
-// everything shows at once and the cover only fades (motion rules 6 and 8
-// in the tools landscape). The app has only its light appearance until
-// WP-052, so the cover has only that too, and the background never changes.
+// place, swings like a licence held to the light while a hologram shimmer
+// sweeps over it, and gives a little as the green badge is stamped on with
+// a ripple and the check draws itself. Meanwhile the wordmark comes in
+// letter by letter, and its last letter lands as the check is drawn. The
+// finished screen stands still for 2 s, and then the cover fades into the
+// first screen, which has rendered below it from the start on the same
+// background. The mark and the wordmark stand on the background, never on
+// the wave. A tap skips it, and with reduced motion everything shows at once
+// and the cover only fades (motion rules 6 and 8 in the tools landscape).
+// The app has only its light appearance until WP-052, so the cover has only
+// that too, and the background never changes.
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -41,24 +44,51 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { MarkCard, markBadge, markViewBox } from '../design/BrandMark';
 import { BrandWave, waveLayout } from '../design/BrandWave';
-import { BrandWordmark, wordmarkHeight } from '../design/BrandWordmark';
+import {
+  letterPlace,
+  WordmarkLetter,
+  wordmarkHeight,
+  wordmarkLetters,
+  type WordmarkLetterShape,
+} from '../design/BrandWordmark';
 import { brandColours, colours } from '../design/tokens';
 
-/** The timeline of the brand moment in ms, 3.3 s in all, which the PO asked for (D-132). */
+/**
+ * The timeline of the brand moment in ms, which the PO asked for (D-132): the mark moves for
+ * 2.6 s while the wordmark comes in, the finished screen stands still for 2 s, and the cover
+ * fades, 5 s in all.
+ */
 const motion = {
   pop: { delayMs: 200, ms: 400 },
   grow: { delayMs: 600, ms: 750 },
   spin: { delayMs: 200, ms: 1300, degrees: -150 },
-  tilt: { delayMs: 600, degrees: 14, upMs: 350, downMs: 450 },
-  shine: { delayMs: 1200, ms: 750 },
-  badge: { delayMs: 1800, ms: 400 },
-  ripple: { delayMs: 1830, ms: 720 },
-  check: { delayMs: 1950, ms: 400 },
-  wordmark: { delayMs: 2100, ms: 500 },
-  exit: { delayMs: 2900, ms: 400 },
-  /** With reduced motion, the whole mark shows this long before the cover fades. */
-  stillMs: 1200,
+  /** The card swings about its upright axis like a licence held to the light, less each time. */
+  swing: {
+    delayMs: 700,
+    steps: [
+      { degrees: 22, ms: 350 },
+      { degrees: -14, ms: 450 },
+      { degrees: 7, ms: 350 },
+      { degrees: 0, ms: 300 },
+    ],
+  },
+  shine: { delayMs: 1100, ms: 800 },
+  badge: { delayMs: 1950, ms: 400 },
+  /** The card gives a little under the badge as it is stamped on. */
+  stamp: { delayMs: 1950, downMs: 110, upMs: 320, depth: 0.04 },
+  ripple: { delayMs: 1980, ms: 620 },
+  check: { delayMs: 2200, ms: 400 },
+  /** Each letter of the wordmark rises in this long, this much after the letter before it. */
+  letter: { ms: 320, staggerMs: 110 },
+  /** The finished screen stands still this long before the cover fades, with reduced motion too. */
+  stillMs: 2000,
+  fadeMs: 400,
 } as const;
+
+/** The mark is whole when the check is drawn. */
+const motionEnd = motion.check.delayMs + motion.check.ms;
+/** The cover fades when the finished screen has stood still. */
+const fadeStart = motionEnd + motion.stillMs;
 
 /** The card pops up at this share of its full size, then grows. */
 const popScale = 0.4;
@@ -69,6 +99,17 @@ const shineFrom = -330;
 const shineTravel = 1320;
 /** The wordmark's width, as a share of the mark's size. */
 const wordmarkShare = 0.56;
+/** A letter rises in from this share of the wordmark's height below its place. */
+const letterRise = 0.4;
+
+/**
+ * When a letter of the wordmark rises in, in ms after the cover appears. The letters come one
+ * after the other, and the last lands as the check is drawn, so nothing waits for the wordmark.
+ */
+export function letterTime(index: number, count: number): { start: number; end: number } {
+  const end = motionEnd - (count - 1 - index) * motion.letter.staggerMs;
+  return { start: end - motion.letter.ms, end };
+}
 
 /** Where the launch screen places the wave, the mark and the wordmark on a screen, in dp. */
 export function launchLayout(width: number, height: number) {
@@ -83,6 +124,7 @@ export function launchLayout(width: number, height: number) {
     mark: { top: markCentre - markSize / 2, left: (width - markSize) / 2, size: markSize },
     wordmark: {
       top: markCentre + markSize * 0.42,
+      left: (width - wordmarkWidth) / 2,
       width: wordmarkWidth,
       height: wordmarkHeight(wordmarkWidth),
     },
@@ -121,12 +163,12 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
   const pop = useSharedValue(reduceMotion ? 1 : 0);
   const grow = useSharedValue(reduceMotion ? 1 : 0);
   const spin = useSharedValue(reduceMotion ? 1 : 0);
-  const tilt = useSharedValue(0);
+  const swing = useSharedValue(0);
   const shine = useSharedValue(0);
   const badge = useSharedValue(reduceMotion ? markBadge.r : 0);
+  const stamp = useSharedValue(0);
   const ripple = useSharedValue(0);
   const check = useSharedValue(reduceMotion ? 0 : checkHidden);
-  const rise = useSharedValue(reduceMotion ? 1 : 0);
   const exit = useSharedValue(0);
   const opacity = useSharedValue(1);
 
@@ -139,14 +181,12 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
       pop.value = after(motion.pop.delayMs, 1, motion.pop.ms, Easing.out(Easing.back(2.2)));
       grow.value = after(motion.grow.delayMs, 1, motion.grow.ms, Easing.out(Easing.back(1.25)));
       spin.value = after(motion.spin.delayMs, 1, motion.spin.ms, Easing.out(Easing.back(1.1)));
-      tilt.value = withDelay(
-        motion.tilt.delayMs,
+      swing.value = withDelay(
+        motion.swing.delayMs,
         withSequence(
-          withTiming(motion.tilt.degrees, {
-            duration: motion.tilt.upMs,
-            easing: Easing.out(Easing.quad),
-          }),
-          withTiming(0, { duration: motion.tilt.downMs, easing: Easing.inOut(Easing.cubic) }),
+          ...motion.swing.steps.map((step) =>
+            withTiming(step.degrees, { duration: step.ms, easing: Easing.inOut(Easing.quad) }),
+          ),
         ),
       );
       shine.value = after(motion.shine.delayMs, 1, motion.shine.ms, Easing.inOut(Easing.cubic));
@@ -156,14 +196,21 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
         motion.badge.ms,
         Easing.out(Easing.back(1.7)),
       );
+      stamp.value = withDelay(
+        motion.stamp.delayMs,
+        withSequence(
+          withTiming(1, { duration: motion.stamp.downMs, easing: Easing.out(Easing.quad) }),
+          withTiming(0, { duration: motion.stamp.upMs, easing: Easing.out(Easing.cubic) }),
+        ),
+      );
       ripple.value = after(motion.ripple.delayMs, 1, motion.ripple.ms);
       check.value = after(motion.check.delayMs, 0, motion.check.ms);
-      rise.value = after(motion.wordmark.delayMs, 1, motion.wordmark.ms);
-      exit.value = after(motion.exit.delayMs, 1, motion.exit.ms, Easing.in(Easing.cubic));
+      exit.value = after(fadeStart, 1, motion.fadeMs, Easing.in(Easing.cubic));
     }
+    // With reduced motion, everything shows at once, so the screen stands still from the start.
     opacity.value = withDelay(
-      reduceMotion ? motion.stillMs : motion.exit.delayMs,
-      withTiming(0, { duration: motion.exit.ms, easing: Easing.inOut(Easing.quad) }, (finished) => {
+      reduceMotion ? motion.stillMs : fadeStart,
+      withTiming(0, { duration: motion.fadeMs, easing: Easing.inOut(Easing.quad) }, (finished) => {
         if (finished === true) scheduleOnRN(launch, true);
       }),
     );
@@ -177,10 +224,10 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
     pop,
     reduceMotion,
     ripple,
-    rise,
     shine,
     spin,
-    tilt,
+    stamp,
+    swing,
   ]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
@@ -188,14 +235,15 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
     opacity: Math.min(1, pop.value * 3),
     transform: [
       { perspective: 900 },
-      { rotateY: `${tilt.value.toFixed(2)}deg` },
+      { rotateY: `${swing.value.toFixed(2)}deg` },
       { rotate: `${(motion.spin.degrees * (1 - spin.value)).toFixed(2)}deg` },
-      { scale: (popScale * pop.value + (1 - popScale) * grow.value) * (1 + 0.06 * exit.value) },
+      {
+        scale:
+          (popScale * pop.value + (1 - popScale) * grow.value) *
+          (1 - motion.stamp.depth * stamp.value) *
+          (1 + 0.06 * exit.value),
+      },
     ],
-  }));
-  const wordmarkStyle = useAnimatedStyle(() => ({
-    opacity: rise.value,
-    transform: [{ translateY: 12 * (1 - rise.value) }],
   }));
   const shadowProps = useAnimatedProps(() => ({ opacity: grow.value }));
   const shineProps = useAnimatedProps(() => ({ x: shineFrom + shineTravel * shine.value }));
@@ -299,9 +347,66 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
           />
         </Svg>
       </Animated.View>
-      <Animated.View style={[styles.wordmark, { top: layout.wordmark.top }, wordmarkStyle]}>
-        <BrandWordmark width={layout.wordmark.width} colour={brandColours.wordmark} />
-      </Animated.View>
+      <View
+        testID="brand-wordmark"
+        style={[
+          styles.wordmark,
+          {
+            top: layout.wordmark.top,
+            left: layout.wordmark.left,
+            width: layout.wordmark.width,
+            height: layout.wordmark.height,
+          },
+        ]}
+      >
+        {wordmarkLetters.map((shape, index) => (
+          <RisingLetter
+            key={shape.x}
+            shape={shape}
+            wordmarkWidth={layout.wordmark.width}
+            time={letterTime(index, wordmarkLetters.length)}
+            reduceMotion={reduceMotion}
+          />
+        ))}
+      </View>
+    </Animated.View>
+  );
+}
+
+/** A letter of the wordmark, which rises into its place at its time. */
+function RisingLetter({
+  shape,
+  wordmarkWidth,
+  time,
+  reduceMotion,
+}: {
+  shape: WordmarkLetterShape;
+  wordmarkWidth: number;
+  time: { start: number; end: number };
+  reduceMotion: boolean;
+}) {
+  const rise = useSharedValue(reduceMotion ? 1 : 0);
+  const { start, end } = time;
+  useEffect(() => {
+    if (!reduceMotion) {
+      rise.value = withDelay(
+        start,
+        withTiming(1, { duration: end - start, easing: Easing.out(Easing.back(1.6)) }),
+      );
+    }
+  }, [end, reduceMotion, rise, start]);
+  // The letter rises from below its place, grows a little past its size and settles.
+  const riseBy = wordmarkHeight(wordmarkWidth) * letterRise;
+  const style = useAnimatedStyle(() => ({
+    opacity: Math.min(1, rise.value * 2),
+    transform: [{ translateY: riseBy * (1 - rise.value) }, { scale: 0.6 + 0.4 * rise.value }],
+  }));
+  return (
+    <Animated.View
+      testID="wordmark-letter"
+      style={[styles.letter, { left: letterPlace(shape, wordmarkWidth).left }, style]}
+    >
+      <WordmarkLetter shape={shape} width={wordmarkWidth} colour={brandColours.wordmark} />
     </Animated.View>
   );
 }
@@ -309,5 +414,7 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
 const styles = StyleSheet.create({
   cover: { ...StyleSheet.absoluteFill, backgroundColor: colours.background },
   mark: { position: 'absolute' },
-  wordmark: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  // A logo reads from left to right in every language.
+  wordmark: { position: 'absolute', direction: 'ltr' },
+  letter: { position: 'absolute', top: 0 },
 });

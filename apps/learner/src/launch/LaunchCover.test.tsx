@@ -9,9 +9,10 @@ import { Text } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 
 import appJson from '../../app.json';
+import { wordmarkLetters } from '../design/BrandWordmark';
 import { colours } from '../design/tokens';
 
-import { LaunchCover, launchLayout, useLaunched } from './LaunchCover';
+import { LaunchCover, launchLayout, letterTime, useLaunched } from './LaunchCover';
 
 /** The screen below the cover, which says whether the launch screen has handed over. */
 function FirstScreen() {
@@ -90,6 +91,14 @@ function recordTimeline(): () => Step[] {
   return () => steps.filter((step) => !step.inner);
 }
 
+/** The one animation that hands over to the first screen, and the ones that run before it. */
+function beforeFade(steps: Step[]): { fade: Step; moving: Step[] } {
+  const [fade, ...others] = steps.filter((step) => step.handsOver);
+  expect(others).toHaveLength(0);
+  if (fade === undefined) throw new Error('No animation hands over to the first screen');
+  return { fade, moving: steps.filter((step) => step.start < fade.start) };
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -114,30 +123,43 @@ describe('the launch screen (SWR-APP-150)', () => {
     expect(screen.getByText('Handed over')).toBeOnTheScreen();
   });
 
-  it('TC-APP-116 builds the whole mark, then fades into the first screen within 3.5 s', async () => {
+  it('TC-APP-116 builds the whole mark, holds it still for 2 s, then fades within 5 s', async () => {
     const timeline = recordTimeline();
     await launch();
     const steps = timeline();
-    const [fade, ...others] = steps.filter((step) => step.handsOver);
-    expect(others).toHaveLength(0);
-    if (fade === undefined) throw new Error('No animation hands over to the first screen');
-    // What starts before the fade ends before it, so the mark is whole when the cover fades.
-    for (const step of steps) {
-      if (step.start < fade.start) expect(step.end).toBeLessThanOrEqual(fade.start);
-    }
+    const { fade, moving } = beforeFade(steps);
+    // What moves before the fade has ended 2 s before it, so the finished screen stands still.
+    expect(fade.start - Math.max(...moving.map((step) => step.end))).toBeGreaterThanOrEqual(2000);
     expect(Math.max(...steps.map((step) => step.end))).toBe(fade.end);
-    expect(fade.end).toBeLessThanOrEqual(3500);
+    expect(fade.end).toBeLessThanOrEqual(5000);
   });
 
-  it('TC-APP-116 shows everything at once and only fades when the device asks for reduced motion', async () => {
+  it('TC-APP-116 brings the wordmark in letter by letter, the last letter as the mark is whole', async () => {
+    const timeline = recordTimeline();
+    await launch();
+    expect(wordmarkLetters.map((shape) => shape.letter).join('')).toBe('kortklar');
+    expect(screen.getAllByTestId('wordmark-letter', hidden)).toHaveLength(wordmarkLetters.length);
+    const { moving } = beforeFade(timeline());
+    const times = wordmarkLetters.map((_, index) => letterTime(index, wordmarkLetters.length));
+    for (const time of times) expect(moving).toContainEqual(expect.objectContaining(time));
+    // Each letter starts after the one before it.
+    const starts = times.map((time) => time.start);
+    expect(starts).toEqual([...new Set(starts)].sort((a, b) => a - b));
+    // The last letter lands as the rest of the mark ends, so nothing waits for the wordmark.
+    const end = Math.max(...moving.map((step) => step.end));
+    expect(times.at(-1)?.end).toBe(end);
+    expect(moving.filter((step) => step.end === end).length).toBeGreaterThan(1);
+  });
+
+  it('TC-APP-116 shows everything at once, holds it 2 s and fades when the device asks for reduced motion', async () => {
     jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
     const timeline = recordTimeline();
     await launch();
     const steps = timeline();
     expect(steps).toHaveLength(1);
     expect(steps[0]?.handsOver).toBe(true);
-    // The whole mark stays a moment before the fade.
-    expect(steps[0]?.start).toBeGreaterThan(0);
+    // The whole mark stands still for 2 s before the fade.
+    expect(steps[0]?.start).toBeGreaterThanOrEqual(2000);
   });
 
   it('TC-APP-116 hands over at a tap, and screen readers skip it', async () => {
