@@ -133,7 +133,7 @@ export function launchLayout(width: number, height: number) {
     card: { top: markTop + markSize * markCardTop },
     mark: { top: markTop, left: (width - markSize) / 2, size: markSize },
     wordmark: {
-      top: markCentre + markSize * 0.42,
+      top: markCentre + markSize * 0.36,
       left: (width - wordmarkWidth) / 2,
       width: wordmarkWidth,
       height: wordmarkHeight(wordmarkWidth),
@@ -267,8 +267,9 @@ function LaunchScreen({ launch }: { launch: (launched: true) => void }) {
   const shadowProps = useAnimatedProps(() => ({ opacity: grow.value }));
   const shineProps = useAnimatedProps(() => ({ x: shineFrom + shineTravel * shine.value }));
   const rippleProps = useAnimatedProps(() => ({
-    r: markBadge.r + 140 * ripple.value,
-    strokeWidth: 2 + 12 * (1 - ripple.value),
+    // The ripple grows to almost twice the badge and thins out as it fades.
+    r: markBadge.r * (1 + 0.9 * ripple.value),
+    strokeWidth: 2 + markBadge.r * 0.08 * (1 - ripple.value),
     opacity: ripple.value > 0 ? 0.7 * (1 - ripple.value) : 0,
   }));
   const ringProps = useAnimatedProps(() => ({ r: (badge.value * markBadge.ringR) / markBadge.r }));

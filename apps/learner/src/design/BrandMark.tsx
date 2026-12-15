@@ -16,17 +16,20 @@ export const markViewBox = '0 0 1024 1024';
  */
 export const markCardTop = 211 / 1024;
 
-/** The green badge at the lower corner of the card, and the check on it. */
+/**
+ * The green badge on the lower right corner of the card, and the check on it.
+ * It is small enough that the card leads and large enough to read at once.
+ */
 export const markBadge = {
-  cx: 729,
-  cy: 663,
-  r: 156,
+  cx: 772,
+  cy: 648,
+  r: 112,
   /** The white ring around the badge, which sets it off the background. */
-  ringR: 170,
-  check: 'M657 665 L709 717 L807 613',
-  checkWidth: 46,
+  ringR: 122,
+  check: 'M720 649 L758 687 L828 612',
+  checkWidth: 33,
   /** The length of the check's two strokes, rounded up. */
-  checkLength: 217,
+  checkLength: 157,
 } as const;
 
 /**
