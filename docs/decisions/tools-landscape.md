@@ -110,7 +110,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 2. **Feedback starts at once.** Touch feedback starts on touch-down. Answer feedback shows within 300 ms (SYS-004), and so does the next question (SYS-131).
 3. **Full frame rate.** The study flow keeps the display's frame rate on the reference devices, 60 Hz or 120 Hz where the screen supports it, without dropped frames. Flashlight measures this on Android.
 4. **Motion has a job.** It confirms an answer, shows progress or guides the eye. The exam simulation stays calm like the real test, with no celebrations or effects until the result.
-5. **Tokens set the timing.** Touch and selection take 100 to 150 ms and transitions 200 to 300 ms. Gestures use springs. Celebrations last at most about 1.2 s, and a tap skips them. The launch screen plays for about 3.3 s, which the PO chose, and a tap skips it too (D-132).
+5. **Tokens set the timing.** Touch and selection take 100 to 150 ms and transitions 200 to 300 ms. Gestures use springs. Celebrations last at most about 1.2 s, and a tap skips them. The launch screen plays for about 5 s, which the PO chose, and a tap skips it too (D-132).
 6. **Nothing blocks.** Every animation can be interrupted, and input is never locked while one runs.
 7. **Haptics with restraint.** A light tick on selection, and a success or error pattern on answer feedback. Haptics follow the system setting and can be turned off in the app.
 8. **Reduce motion is respected.** When the system setting is on, movement becomes a fade.
