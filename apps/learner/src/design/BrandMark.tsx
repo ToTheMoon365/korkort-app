@@ -21,15 +21,15 @@ export const markCardTop = 211 / 1024;
  * It is small enough that the card leads and large enough to read at once.
  */
 export const markBadge = {
-  cx: 772,
-  cy: 648,
-  r: 112,
+  cx: 780,
+  cy: 646,
+  r: 100,
   /** The white ring around the badge, which sets it off the background. */
-  ringR: 122,
-  check: 'M720 649 L758 687 L828 612',
-  checkWidth: 33,
+  ringR: 109,
+  check: 'M734 647 L767 681 L830 614',
+  checkWidth: 29,
   /** The length of the check's two strokes, rounded up. */
-  checkLength: 157,
+  checkLength: 140,
 } as const;
 
 /**
