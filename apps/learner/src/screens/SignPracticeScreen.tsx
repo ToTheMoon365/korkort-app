@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   },
   shownName: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   choices: {
     gap: spacing.s,
@@ -278,10 +278,10 @@ const styles = StyleSheet.create({
     width: 96,
   },
   mark: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   result: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   correctSign: {
     gap: spacing.s,
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
 });
 
 const choiceStyles = StyleSheet.create({
-  open: { borderColor: colours.divider },
+  open: { borderColor: colours.border },
   selected: { borderColor: colours.accent, backgroundColor: colours.selected },
   correct: { borderColor: colours.correct, backgroundColor: colours.correctBackground },
   incorrect: { borderColor: colours.incorrect, backgroundColor: colours.incorrectBackground },

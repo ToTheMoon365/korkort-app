@@ -3,11 +3,11 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.19
-date: 2026-12-14
+version: 1.20
+date: 2026-12-15
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, ADR-001 to ADR-010
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
 ---
 
 # Tools Landscape
@@ -77,12 +77,13 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 
 | Tool | Ring | Expo Go | Use | Notes |
 |---|---|---|---|---|
-| Own design system on `StyleSheet` | Adopt | built in | All screens | Typed tokens for colour, spacing, type, radius and motion in `apps/learner/src/design/`, and a small set of own components. Light and dark themes that meet WCAG 2.2 AA (SYS-062, SYS-065). Shadows and filters are plain style props on the New Architecture, so no styling library is needed. |
+| Own design system on `StyleSheet` | Adopt | built in | All screens | Typed tokens for colour, spacing, type, radius and motion in `apps/learner/src/design/`, named by their role, and a small set of own components (ADR-012). A test measures the WCAG 2.2 AA contrast of every pair of colours that the components use (SYS-062, SYS-065); the dark palette follows with WP-052. Shadows and filters are plain style props on the New Architecture, so no styling library is needed. |
 | Logical layout properties | Adopt | built in | Right-to-left layout | `marginStart`, `paddingEnd`, `start` and `end` instead of left and right, so Arabic mirrors without extra code (SYS-055). |
 | Scalable text | Adopt | built in | Accessibility | All text follows the system text size up to 200% (SYS-064), and layouts are tested at 200%. |
 | react-native-svg | Adopt | built in | Vector graphics and icons | Draws the Lucide icons and the SVG images of the content (ADR-011). Declared in the app with the Expo SDK's version, because it is native code. |
 | Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own from `lucide-react-native/icons/<name>`, so the bundle holds only the icons in use. ISC licence. |
-| A Latin and Arabic font pair | Assess | built in | Brand typography | Chosen with the design system, under the SIL Open Font Licence. Candidates: IBM Plex Sans with IBM Plex Sans Arabic, or Noto Sans with Noto Sans Arabic. System fonts until then. |
+| Readex Pro (@expo-google-fonts/readex-pro) | Adopt | JS | Brand typography | One design of Latin and Arabic letters, the expansion of Lexend to Arabic script, from which the wordmark is drawn (ADR-012, D-130). The weights 400 and 600 are imported one by one, 196 KB in all. The package is MIT and the fonts SIL Open Font License 1.1. |
+| expo-font | Adopt | built in | Loads the fonts | Loads the two weights of Readex Pro as one family before the launch screen. Its config plugin can embed them at build time when the first APK is built (D-124). |
 | Storybook for React Native | Assess | JS | Component catalogue | Useful once the design system has more than a handful of components. |
 | NativeWind | Assess | JS | Tailwind classes in React Native | Fast to write, but adds a build step and a runtime layer that must follow every SDK upgrade. |
 | Unistyles 3 | Assess | no | Styling with a native core | Very fast, but needs our own build. An option for the launch. |
@@ -317,6 +318,7 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 ## Sources
 
 - [Expo SDK reference, v58.0.0](https://docs.expo.dev/versions/latest/)
+- [Expo: expo-font](https://docs.expo.dev/versions/latest/sdk/font/)
 - [Expo: react-native-reanimated](https://docs.expo.dev/versions/latest/sdk/reanimated/)
 - [Expo: @shopify/react-native-skia](https://docs.expo.dev/versions/latest/sdk/skia/)
 - [Expo: @shopify/flash-list](https://docs.expo.dev/versions/latest/sdk/flash-list/)
@@ -354,3 +356,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.17 | 2026-12-13 | WP-010 adds `@hono/node-server` 2.1.11 to the API for the HTTP server of its container. |
 | 1.18 | 2026-12-14 | WP-013: `expo prebuild` and Gradle on a developer computer list the native libraries of the Android build for the open-source notices, and the licence check covers their licences. |
 | 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150), and motion rule 5 gives the launch screen its longer time of D-132. |
+| 1.20 | 2026-12-15 | WP-054 adds Readex Pro through `@expo-google-fonts/readex-pro` 0.4.1 and expo-font 58.0.12 to the learner app (ADR-012). The font pair in Assess is decided. |

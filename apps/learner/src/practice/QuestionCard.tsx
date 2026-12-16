@@ -272,7 +272,6 @@ const styles = StyleSheet.create({
   question: {
     fontSize: fontSizes.question,
     fontWeight: '600',
-    lineHeight: 26,
     alignSelf: 'stretch',
   },
   options: {
@@ -320,7 +319,7 @@ const styles = StyleSheet.create({
     end: spacing.s,
   },
   mark: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   media: {
     gap: spacing.s,
@@ -337,13 +336,13 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   mediaLabel: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });
 
 const optionStyles = StyleSheet.create({
   open: {
-    borderColor: colours.divider,
+    borderColor: colours.border,
     backgroundColor: colours.background,
   },
   selected: {

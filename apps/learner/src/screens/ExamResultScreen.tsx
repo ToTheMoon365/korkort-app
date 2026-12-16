@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   heading: {
-    fontWeight: '700',
+    fontWeight: '600',
     marginTop: spacing.s,
   },
   area: {

@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     borderTopColor: colours.divider,
   },
   categoryName: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   sign: {
     flexDirection: 'row',

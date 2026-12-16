@@ -8,9 +8,11 @@ import { parseRelease } from '@kortklar/content-schema';
 import { answerEvents, ongoingExam, storedExam } from '@kortklar/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Dimensions } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
+import { fontSizes, widestDigit } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import {
   clearStoredChoices,
@@ -138,11 +140,11 @@ describe('starting an exam (SWR-APP-012, SWR-APP-022)', () => {
     await press('15 minuter, förlängd provtid', 'radio');
     await press('Starta provet');
 
-    expect(screen.getByText('15:00')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('15:00');
     expect(ongoingExam(openStore())?.timeLimitMinutes).toBe(15);
 
     await wait(15 * minute - 1_000);
-    expect(screen.getByText('0:01')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('0:01');
     await wait(1_000);
 
     expect(screen.getByRole('header', { name: 'Underkänt' })).toBeOnTheScreen();
@@ -194,22 +196,28 @@ describe('during the exam', () => {
 
     // The question, the overview and the confirmation of the submission.
     expect(screen.getByText('Fråga 1 av 12')).toBeOnTheScreen();
-    expect(screen.getByText('9:05')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('9:05');
     expect(timeLeft()).toBe('9 minuter och 5 sekunder kvar');
+    // Each digit sits in a box as wide as the widest digit at the text size of
+    // the phone, so that the clock stands still while it counts down (ADR-012).
+    const { fontScale } = Dimensions.get('window');
+    for (const digit of screen.getAllByTestId('clock-digit')) {
+      expect(digit).toHaveStyle({ width: Math.ceil(widestDigit * fontSizes.body * fontScale) });
+    }
     await fireEvent.press(screen.getByTestId('open-overview'));
     expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
-    expect(screen.getByText('9:05')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('9:05');
     await press('Lämna in provet');
     expect(screen.getByRole('header', { name: 'Vill du lämna in provet?' })).toBeOnTheScreen();
-    expect(screen.getByText('9:05')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('9:05');
 
     await wait(1_000);
-    expect(screen.getByText('9:04')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('9:04');
     await press('Fortsätt provet');
     await fireEvent.press(screen.getByTestId('close-overview'));
     await wait(1_000);
     expect(screen.getByText('Fråga 1 av 12')).toBeOnTheScreen();
-    expect(screen.getByText('9:03')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('9:03');
     expect(timeLeft()).toBe('9 minuter och 3 sekunder kvar');
   });
 
@@ -302,7 +310,7 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
     await startApp();
 
     expect(screen.getByText('Fråga 6 av 12')).toBeOnTheScreen();
-    expect(screen.getByText('7:00')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('7:00');
     await fireEvent.press(screen.getByTestId('open-overview'));
     expect(screen.getByText('Besvarade: 5 av 12')).toBeOnTheScreen();
     expect(Object.keys(ongoingExam(openStore())?.answers ?? {}).sort()).toEqual(
@@ -413,7 +421,9 @@ describe('the exam in Arabic (SWR-APP-060)', () => {
 
     await fireEvent.press(screen.getByTestId('start-exam'));
     expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
-    expect(screen.getByText('10:00')).toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toHaveTextContent('10:00');
+    // The clock reads from left to right in Arabic too.
+    expect(screen.getByTestId('clock')).toHaveStyle({ direction: 'ltr' });
     await fireEvent.press(screen.getByTestId('open-overview'));
     expect(screen.getByTestId('close-overview-icon', { includeHiddenElements: true })).toHaveStyle({
       transform: [{ scaleX: -1 }],

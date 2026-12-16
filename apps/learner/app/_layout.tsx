@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '../src/account/AccountProvider';
+import { useTypeface } from '../src/design/fonts';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { LaunchCover } from '../src/launch/LaunchCover';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
@@ -26,9 +27,13 @@ SplashScreen.setOptions({ duration: 200, fade: true });
  * such as the image zoom (ADR-011). The launch screen covers the app until
  * its first screen shows (SWR-APP-150). The language comes before it, so
  * that its line about the app is in the interface language from the first
- * frame.
+ * frame. The typeface comes first of all: until it has loaded from the app
+ * itself, the native splash screen stays, so that no text changes its font
+ * (ADR-012).
  */
 export default function RootLayout() {
+  const typefaceReady = useTypeface();
+  if (!typefaceReady) return null;
   return (
     <GestureHandlerRootView style={styles.root}>
       <LanguageProvider>

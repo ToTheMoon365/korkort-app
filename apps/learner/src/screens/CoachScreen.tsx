@@ -27,7 +27,7 @@ import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, fontSizes, radius, spacing } from '../design/tokens';
+import { colours, fontFamily, fontSizes, radius, spacing } from '../design/tokens';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -325,7 +325,6 @@ const styles = StyleSheet.create({
   subject: {
     alignSelf: 'stretch',
     fontSize: fontSizes.question,
-    lineHeight: 26,
   },
   notice: {
     gap: spacing.m,
@@ -351,7 +350,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     flex: 1,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   problem: {
     gap: spacing.s,
@@ -370,9 +369,10 @@ const styles = StyleSheet.create({
     maxHeight: 160,
     padding: spacing.s,
     borderWidth: 1,
-    borderColor: colours.mutedText,
+    borderColor: colours.border,
     borderRadius: radius,
     color: colours.text,
+    fontFamily,
     fontSize: fontSizes.body,
     textAlignVertical: 'top',
   },

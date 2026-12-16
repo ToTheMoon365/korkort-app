@@ -1,7 +1,7 @@
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from './AppText';
-import { colours, fontSizes, radius, spacing } from './tokens';
+import { colours, fontFamily, fontSizes, radius, spacing } from './tokens';
 
 interface FreeTextProps {
   label: string;
@@ -49,14 +49,15 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   input: {
     minHeight: 96,
     padding: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
+    fontFamily,
     fontSize: fontSizes.body,
     color: colours.text,
     textAlignVertical: 'top',

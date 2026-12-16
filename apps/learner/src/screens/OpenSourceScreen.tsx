@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.m,
   },
   nativeTitle: {
-    fontWeight: '700',
+    fontWeight: '600',
     marginTop: spacing.xl,
   },
   notice: {

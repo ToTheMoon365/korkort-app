@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: fontSizes.body,
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

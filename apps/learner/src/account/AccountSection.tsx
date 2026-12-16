@@ -67,6 +67,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.l,
   },
   title: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

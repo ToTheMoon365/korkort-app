@@ -309,6 +309,6 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   heading: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

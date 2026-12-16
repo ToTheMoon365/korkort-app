@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
+import { Pressable, StyleSheet, type PressableProps } from 'react-native';
 
-import { useLanguage } from '../i18n/LanguageProvider';
-
-import { colours, fontSizes, minTouchSize, radius, spacing } from './tokens';
+import { AppText } from './AppText';
+import { colours, minTouchSize, radius, spacing } from './tokens';
 
 interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
@@ -15,7 +14,6 @@ interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
  * 48 dp high, and it tells screen readers when it is disabled.
  */
 export function Button({ label, variant = 'primary', disabled = false, ...props }: ButtonProps) {
-  const { direction } = useLanguage();
   const primary = variant === 'primary';
   return (
     <Pressable
@@ -30,16 +28,16 @@ export function Button({ label, variant = 'primary', disabled = false, ...props 
       ]}
       {...props}
     >
-      <Text
+      <AppText
+        variant="label"
         style={[
           styles.label,
-          { writingDirection: direction },
           primary ? styles.primaryLabel : styles.secondaryLabel,
           disabled && styles.disabledLabel,
         ]}
       >
         {label}
-      </Text>
+      </AppText>
     </Pressable>
   );
 }
@@ -58,7 +56,7 @@ const styles = StyleSheet.create({
     backgroundColor: colours.accent,
   },
   primaryPressed: {
-    opacity: 0.85,
+    backgroundColor: colours.accentPressed,
   },
   secondary: {
     backgroundColor: colours.background,
@@ -73,8 +71,6 @@ const styles = StyleSheet.create({
     borderColor: colours.divider,
   },
   label: {
-    fontSize: fontSizes.body,
-    fontWeight: '600',
     textAlign: 'center',
   },
   primaryLabel: {

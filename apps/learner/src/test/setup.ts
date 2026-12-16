@@ -173,6 +173,15 @@ jest.mock('expo-splash-screen', () => ({
   hide: jest.fn(),
 }));
 
+// The typeface loads from the app's assets through a native module (ADR-012).
+// Here it is ready at once, so that every test sees the first frame of the
+// app at once. A test can hold it with mockReturnValue([false, null]).
+jest.mock('expo-font', () => ({
+  ...jest.requireActual<object>('expo-font'),
+  __esModule: true,
+  useFonts: jest.fn(() => [true, null]),
+}));
+
 // The device's voices for read-aloud (ADR-006): Swedish and English, but no
 // Arabic, as TC-APP-049 describes the device. Speaking ends at once.
 jest.mock('expo-speech', () => ({

@@ -10,7 +10,7 @@ import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 
 /** Why a step did not succeed, with its text. */
 const problems = {
@@ -171,14 +171,15 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   input: {
     minHeight: minTouchSize,
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
+    fontFamily,
     fontSize: fontSizes.body,
     color: colours.text,
   },

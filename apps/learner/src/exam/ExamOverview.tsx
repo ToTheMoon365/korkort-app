@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   open: {
-    borderColor: colours.divider,
+    borderColor: colours.border,
     backgroundColor: colours.background,
   },
   answered: {
@@ -89,8 +89,7 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   number: {
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: '600',
   },
   answeredNumber: {
     color: colours.onAccent,

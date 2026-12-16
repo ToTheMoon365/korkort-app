@@ -11,7 +11,7 @@ import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   choices: {
     gap: spacing.s,
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   chosen: {
     borderColor: colours.accent,
@@ -159,7 +159,8 @@ const styles = StyleSheet.create({
     padding: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
+    fontFamily,
     fontSize: fontSizes.body,
     color: colours.text,
     textAlignVertical: 'top',

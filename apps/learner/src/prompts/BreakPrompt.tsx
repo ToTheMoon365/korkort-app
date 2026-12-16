@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.l,
   },
   question: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   choices: {
     gap: spacing.s,
