@@ -1,0 +1,14 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><style>
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/500Medium/ReadexPro_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/600SemiBold/ReadexPro_600SemiBold.ttf); font-weight: 600; }
+body { margin: 0; background: #faf7f2; font-family: Readex, sans-serif; color: #1e2a3b; }
+.grid { display: grid; grid-template-columns: repeat(3, 340px); gap: 28px 24px; padding: 28px; }
+.cell { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.small { display: flex; gap: 14px; align-items: flex-end; }
+b { font: 600 15px Readex; }
+</style></head><body><div class="grid" id="g"></div>
+<script src="packages.js"></script>
+<script>
+document.getElementById('g').innerHTML = PACKAGES.map((p, i) => `<div class="cell">${pkSvg(p, 'L' + i, 320, 120)}
+  <div class="small">${pkSvg(p, 'S' + i, 128, 46)}<b>${p.name}</b></div></div>`).join('');
+</script></body></html>

@@ -52,12 +52,15 @@ describe('licence texts in a package folder', () => {
   it('reads every licence file of the folder in name order, with Unix line ends', () => {
     const folder = packageFolder({
       'LICENSE-MIT': 'MIT text\r\nline 2\r\n',
+      LICENSE_FONT: 'Font licence',
       'LICENCE.md': '  British spelling  ',
       'COPYING.txt': 'GNU-style name',
       'index.js': 'not a licence',
       'licenses/third-party.txt': 'in a subfolder',
     });
-    expect(licenceText(folder)).toBe('GNU-style name\n\nBritish spelling\n\nMIT text\nline 2');
+    expect(licenceText(folder)).toBe(
+      'GNU-style name\n\nBritish spelling\n\nMIT text\nline 2\n\nFont licence',
+    );
   });
 
   it('finds none in a folder without a licence file, or with an empty one', () => {

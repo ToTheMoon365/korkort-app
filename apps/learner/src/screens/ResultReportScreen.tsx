@@ -19,7 +19,7 @@ import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { readinessOn } from '../progress/summary';
 import { useStore } from '../store/StoreProvider';
@@ -188,14 +188,15 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   input: {
     minHeight: minTouchSize,
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
+    fontFamily,
     fontSize: fontSizes.body,
     color: colours.text,
   },
@@ -215,7 +216,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   chosen: {
     borderColor: colours.accent,
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
     minHeight: minTouchSize,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   disabled: {
     opacity: 0.5,

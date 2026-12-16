@@ -53,6 +53,6 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colours.accent,
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

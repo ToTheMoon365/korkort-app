@@ -47,8 +47,11 @@ export interface BuiltNotices {
   unused: string[];
 }
 
-/** Licence files such as LICENSE, LICENCE.md, license.txt, LICENSE-MIT or COPYING. */
-const licenceFileName = /^(?:licen[cs]e|copying)(?:[.-][\w.-]+)?$/i;
+/**
+ * Licence files such as LICENSE, LICENCE.md, license.txt, LICENSE-MIT,
+ * LICENSE_FONT or COPYING.
+ */
+const licenceFileName = /^(?:licen[cs]e|copying)(?:[._-][\w.-]+)?$/i;
 
 /**
  * The licence text in a package folder: every licence file in the folder

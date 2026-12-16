@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xl,
   },
   sectionTitle: {
-    fontWeight: '700',
+    fontWeight: '600',
     marginBottom: spacing.xs,
   },
   options: {

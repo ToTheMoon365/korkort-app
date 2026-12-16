@@ -12,7 +12,7 @@ import { Choice } from '../design/Choice';
 import { LinkRow } from '../design/LinkRow';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 
 type Problem = 'invalidEmail' | 'wrongCode' | 'tooManyAttempts' | 'tooManyCodes' | 'offline';
 
@@ -183,14 +183,15 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   input: {
     minHeight: minTouchSize,
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
+    fontFamily,
     fontSize: fontSizes.body,
     color: colours.text,
   },

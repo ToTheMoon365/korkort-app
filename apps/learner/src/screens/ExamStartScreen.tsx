@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   heading: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   option: {
     flexDirection: 'row',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   open: {
-    borderColor: colours.divider,
+    borderColor: colours.border,
     backgroundColor: colours.background,
   },
   selected: {

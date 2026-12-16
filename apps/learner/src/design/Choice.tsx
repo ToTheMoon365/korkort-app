@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.s,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   chosen: {
     borderColor: colours.accent,

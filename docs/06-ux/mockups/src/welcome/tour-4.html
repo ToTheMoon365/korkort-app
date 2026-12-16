@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/400Regular/ReadexPro_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/500Medium/ReadexPro_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/600SemiBold/ReadexPro_600SemiBold.ttf); font-weight: 600; }
+:root { --background: #faf7f2; --surface: #fff; --divider: #e6dfd3; --text: #1e2a3b; --muted: #4a5568; --border: #7d8799;
+  --accent: #29588e; --correct: #166534; --correctBg: #eaf6ee; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e5de; font-family: Readex, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+.stage { display: flex; gap: 56px; padding: 56px 64px 64px; align-items: flex-start; }
+.phone { position: relative; flex: none; width: 360px; height: 780px; border-radius: 44px; overflow: hidden; background: var(--background);
+  box-shadow: 0 0 0 8px #15181d, 0 0 0 9px #3b414b, 0 28px 60px rgba(30, 42, 59, .22); }
+.abs { position: absolute; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 28px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px 0 24px; font: 500 13px/1 Roboto, Arial, sans-serif; color: var(--text); z-index: 5; }
+.gb { position: absolute; bottom: 9px; left: 50%; width: 108px; height: 4px; border-radius: 2px; background: var(--text); opacity: .8; transform: translateX(-50%); }
+.display { font: 600 32px/40px Readex; letter-spacing: -0.3px; }
+.body { font: 400 16px/24px Readex; color: var(--muted); }
+.foot { position: absolute; left: 12px; right: 12px; bottom: 40px; height: 48px; display: flex; align-items: center; justify-content: space-between; }
+.quiet { height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 4px; font: 500 16px/24px Readex; color: var(--muted); }
+.quiet.next { color: var(--accent); font-weight: 600; }
+.dots { display: flex; gap: 8px; align-items: center; }
+.dots i { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--border); }
+.dots i.on { width: 24px; background: var(--accent); }
+.note { width: 300px; padding-top: 8px; }
+.note h1 { margin: 0; font: 600 24px/32px Readex; }
+.note p { margin: 10px 0 0; font: 400 15px/22px Readex; color: var(--muted); }
+/* The packages: every licence with a theory test (D-129); the pilot has car B only (D-036). The pictures are drawn for this page only. */
+.pk { left: 20px; right: 20px; top: 156px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.card { padding: 10px 12px 9px; border-radius: 16px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px var(--divider); }
+.card.now { background: var(--surface); box-shadow: 0 1px 0 rgba(30,42,59,.04), 0 10px 26px rgba(30,42,59,.10); }
+.pic { height: 46px; display: flex; justify-content: center; align-items: flex-end; }
+.row { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.name { font: 600 15px/20px Readex; color: var(--text); }
+.tag { flex: none; height: 20px; padding: 0 8px; border-radius: 10px; display: inline-flex; align-items: center; gap: 3px; font: 500 12px/16px Readex;
+  background: #efe9df; color: var(--muted); }
+.card.now .tag { padding-left: 6px; background: var(--correctBg); color: var(--correct); }
+.lic { margin-top: 1px; font: 400 13px/18px Readex; color: var(--muted); white-space: nowrap; }
+.btn { position: absolute; left: 20px; right: 20px; bottom: 40px; height: 52px; border-radius: 12px; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; font: 600 16px/24px Readex; }
+.lastdots { position: absolute; left: 0; right: 0; top: 664px; display: flex; justify-content: center; }
+</style></head>
+<body>
+<div class="stage" id="stage"></div>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script src="../ux/brand.js"></script>
+<script src="../ux/icons.js"></script>
+<script src="tour-common.js"></script>
+<script src="packages.js"></script>
+<script>
+const cards = PACKAGES.map((p, i) => `<div class="card${p.now ? ' now' : ''}"><div class="pic">${pkSvg(p, 'p' + i, 131, 46)}</div>
+  <div class="row"><span class="name">${p.name}</span><span class="tag">${p.now ? icon('check', 12, 'var(--correct)', 3) + 'Finns nu' : 'Kommer'}</span></div>
+  <div class="lic">${p.licence}</div></div>`).join('');
+const page4 = phone(`${waveRaised}<div class="abs pk">${cards}</div>
+  ${texts('Ett paket för<br>varje körkort.', 'Bil finns nu, fler kommer. Är du redo?', 536, 24)}
+  <div class="lastdots"><div class="dots" aria-label="Sida 4 av 4"><i></i><i></i><i></i><i class="on"></i></div></div>
+  <div class="btn">Kom igång</div>`);
+document.getElementById('stage').innerHTML = page4 + note(4, [
+  'Nya bilder bara för den här sidan: sex fordon ritade från sidan i SVG, skarpa i alla storlekar. Sida 1 är orörd.',
+  'Varje paket visar namn, vilket körkort det gäller och om det finns nu eller kommer (D-129). Bilen finns i piloten (D-036) och står på ett vitt kort.',
+  'Sista sidan har ingen Hoppa över och inget Nästa. Kom igång leder till inloggningen.',
+  'Rörelse: korten tonar in ett i taget, bilen sist. Med minskad rörelse står allt still.',
+]);
+</script>
+</body></html>

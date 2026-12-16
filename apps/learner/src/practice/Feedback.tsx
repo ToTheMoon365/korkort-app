@@ -160,11 +160,10 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   heading: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   explanation: {
     alignSelf: 'stretch',
-    lineHeight: 24,
   },
   source: {
     flexDirection: 'row',

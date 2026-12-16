@@ -17,3 +17,6 @@ apps/learner/src/dev/
 # The native libraries of the learner app are written by
 # tools/deps/write-native-notices.ts, and the licence check reads the file.
 apps/learner/src/legal/native-libraries.json
+
+# The drawings of the UX design are not code of the product.
+docs/06-ux/mockups/

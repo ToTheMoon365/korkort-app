@@ -1,27 +1,44 @@
-// The design tokens of the learner app (tools landscape, section 4.2). The
-// background is milk white (D-131). The colours meet WCAG 2.2 AA on it: text
-// 16.6:1, muted text 7.1:1 and the accent 6.3:1. The feedback colours meet it on their own
-// backgrounds: correct 6.8:1 and incorrect 5.9:1. White on the accent has
-// 6.7:1, and a disabled button's muted text on the divider colour 6.1:1.
-// Colour is never the only sign of a state: an icon and a text go with it
-// (WCAG 1.4.1). A dark theme follows with the accessibility work.
+// The design tokens of the learner app (design language, ADR-012). The
+// background is milk white (D-131), the text has the navy ink of the wordmark,
+// and one deep blue accent marks the main action, links and the selection.
+// Every pair of text or control border and its background that the
+// components use meets WCAG 2.2 AA, and tokens.test.ts measures each pair
+// (TC-APP-057). Colour is never the only sign of a state: an icon and a text
+// go with it (WCAG 1.4.1). The dark palette follows in WP-052.
+
+import type { Direction } from '../i18n/languages';
 
 export const colours = {
+  /** Milk white, on every screen (D-131). */
   background: '#faf7f2',
-  text: '#111827',
-  mutedText: '#4b5563',
-  accent: '#1d4ed8',
+  /** Fields, options and panels on the background. */
+  surface: '#ffffff',
+  /** Lines that only separate, and the track of a progress bar. */
+  divider: '#e6dfd3',
+  /** A row or an option while the learner presses it. */
+  pressed: '#efe9df',
+  /** Text and icons, in the ink of the wordmark. */
+  text: '#1e2a3b',
+  /** Hints and details. */
+  mutedText: '#4a5568',
+  /** The edge of fields and options. */
+  border: '#7d8799',
+  /** The main button, links and the selection. */
+  accent: '#29588e',
+  /** The main button while the learner presses it. */
+  accentPressed: '#214a78',
   onAccent: '#ffffff',
-  divider: '#e5e7eb',
-  pressed: '#f3f4f6',
-  /** The background and the border of a selected option. */
-  selected: '#eff6ff',
+  /** The background of a selected option. */
+  selected: '#e8f0f9',
   correct: '#166534',
-  correctBackground: '#f0fdf4',
-  incorrect: '#b91c1c',
-  incorrectBackground: '#fef2f2',
-  /** Dims the screen behind a notice. */
-  overlay: 'rgba(17, 24, 39, 0.5)',
+  correctBackground: '#eaf6ee',
+  incorrect: '#b42318',
+  incorrectBackground: '#fcefed',
+  /** A warning, such as little time left. */
+  warning: '#8a4b0f',
+  warningBackground: '#fbf1e2',
+  /** Dims the screen behind a notice, in the ink of the text. */
+  overlay: 'rgba(30, 42, 59, 0.5)',
 } as const;
 
 /**
@@ -59,13 +76,52 @@ export const spacing = {
   xl: 32,
 } as const;
 
+/**
+ * The typeface of every text (ADR-012): Readex Pro, one design of Latin and
+ * Arabic letters, so that the four interface languages look alike. It builds
+ * on Lexend, which was made for easy reading, and the wordmark is drawn from
+ * it (D-130). fonts.ts loads its two weights under this name: 400 to read,
+ * and 600 for titles, labels and buttons.
+ */
+export const fontFamily = 'ReadexPro';
+
+/** The font sizes of the type scale in dp, which grow with the system text size. */
 export const fontSizes = {
   small: 14,
   body: 16,
-  question: 18,
+  question: 20,
   title: 24,
   display: 32,
 } as const;
+
+/** The line height of each font size of the type scale. */
+const lineHeights: Readonly<Record<number, number>> = {
+  [fontSizes.small]: 20,
+  [fontSizes.body]: 24,
+  [fontSizes.question]: 28,
+  [fontSizes.title]: 32,
+  [fontSizes.display]: 40,
+};
+
+/**
+ * The line height of a font size. Arabic, the only language that reads from
+ * right to left, gets lines 4 dp taller, and the display size 8, so that the
+ * dots and marks above and below its letters are never clipped. A size
+ * outside the type scale gets 1.4 times its size.
+ */
+export function lineHeightFor(fontSize: number, direction: Direction = 'ltr'): number {
+  const lineHeight = lineHeights[fontSize] ?? Math.ceil(fontSize * 1.4);
+  if (direction === 'ltr') return lineHeight;
+  return lineHeight + (fontSize >= fontSizes.display ? 8 : 4);
+}
+
+/**
+ * The width of the widest digit, 0, of Readex Pro SemiBold, in em. The digits
+ * of Readex Pro differ in width, and the font has no tabular figures, so a
+ * number that changes in place, such as the exam clock, gives each digit a
+ * box this wide and stands still (ADR-012).
+ */
+export const widestDigit = 0.65;
 
 /** The corner radius of cards, options and buttons. */
 export const radius = 12;

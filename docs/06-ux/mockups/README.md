@@ -1,0 +1,38 @@
+# UX mockups
+
+These images show the design that the PO has reviewed. They are the reference for the work packages that build the screens in EP-021. The app is the source of truth for every finished screen.
+
+| File | What it shows | Reviewed by the PO |
+|---|---|---|
+| `design-language-board.png` | The design language: the colour roles, the type scale in Readex Pro, spacing, radii and the shared components (UXS-002, WP-054). Only this page of the board was approved. The page with the journeys was rejected. | 2026-12-15 |
+| `tour-all-pages.png` | The welcome tour after the launch screen, with all four pages side by side (WP-055). | 2026-12-15 |
+| `tour-1-crossroads.png` | Page 1: a crossroads where every kind of vehicle meets. | 2026-12-15 |
+| `tour-2-question.png` | Page 2: a question, its right answer and the law behind it (se-b-q-0007, Trafikförordningen 3 kap. 14 §). | 2026-12-15 |
+| `tour-3-coach.png` | Page 3: the learner asks the coach about the question, shown as one thread. The answer carries the AI label (SYS-035). | 2026-12-15 |
+| `tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence. Car B is available and the others are coming (D-036). | 2026-12-15 |
+| `tour-packages-large.png` | The six package drawings at a large size. | 2026-12-15 |
+
+Every picture is drawn for Kortklar, and none is taken from a third party.
+
+## Sources
+
+The folder `src` holds the HTML and JavaScript that draw the images:
+
+- `src/welcome` holds the tour pages `tour-1.html` to `tour-4.html` and their shared parts in `tour-common.js`. That file has the wave, the texts, the footer and the coach's avatar.
+- `src/welcome/scene.js` and `src/welcome/vehicles.js` draw the crossroads in isometric projection.
+- `src/welcome/packages.js` draws the six package vehicles from the side, and `src/welcome/paket-showroom.html` shows them at a large size.
+- `src/welcome/avatar.html` shows the coach's avatar on its own.
+- `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
+
+To render a page, open it in Chrome. A headless Chrome can also save it as an image:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --force-device-scale-factor=2 \
+  --window-size=820,900 --screenshot=tour-1.png "file://$PWD/src/welcome/tour-1.html"
+```
+
+The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/readex-pro`, so run `pnpm install` first. The font is under the SIL Open Font License 1.1.
+
+The icons in `src/ux/icons.js` are Lucide icons, taken from `lucide-react-native` as in the app, under the ISC licence and, for the icons that come from Feather, the MIT licence. The file starts with both. To write it again from the installed package, run `node icons.cjs` in `src/ux`.
+
+ESLint and Prettier skip the folder, because these are drawings and not code of the product.

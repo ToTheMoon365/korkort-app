@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   questionText: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
   choices: {
     gap: spacing.s,

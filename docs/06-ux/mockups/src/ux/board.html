@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kortklar UX-bild</title>
+<style>
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/400Regular/ReadexPro_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/600SemiBold/ReadexPro_600SemiBold.ttf); font-weight: 600; }
+:root {
+  /* The proposed light palette: the roles of tokens.ts. */
+  --background: #faf7f2; --surface: #ffffff; --divider: #e6dfd3; --pressed: #efe9df;
+  --text: #1e2a3b; --mutedText: #4a5568; --border: #7d8799;
+  --accent: #29588e; --accentPressed: #214a78; --onAccent: #ffffff; --selected: #e8f0f9;
+  --correct: #166534; --correctBackground: #eaf6ee; --incorrect: #b42318; --incorrectBackground: #fcefed;
+  --warning: #8a4b0f; --warningBackground: #fbf1e2;
+  --wave: #8db3de; --contour: #a9c7e8; --badge: #16a34a;
+  /* The board around the screens. */
+  --board: #1c2128; --boardPanel: #242a33; --boardText: #eeebe6; --boardMuted: #a9b0bb; --boardLine: #3a424e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--board); color: var(--boardText); font-family: Readex, sans-serif; -webkit-font-smoothing: antialiased; }
+.page { display: none; width: 3000px; padding: 64px 72px 72px; }
+.page.on { display: block; }
+h1 { font: 600 44px/52px Readex; margin: 0; letter-spacing: -0.2px; }
+.sub { font: 400 20px/30px Readex; color: var(--boardMuted); margin: 10px 0 0; max-width: 1500px; }
+h2 { font: 600 26px/34px Readex; margin: 0 0 6px; }
+.h2sub { font: 400 17px/26px Readex; color: var(--boardMuted); margin: 0 0 22px; max-width: 1200px; }
+
+/* Journeys */
+.journeys { margin-top: 44px; display: grid; gap: 14px; }
+.lane { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; background: var(--boardPanel); border-radius: 18px; padding: 18px 24px; }
+.lane .who { font: 600 21px/28px Readex; }
+.lane .who small { display: block; font: 400 15px/22px Readex; color: var(--boardMuted); margin-top: 4px; }
+.steps { display: flex; align-items: stretch; gap: 0; flex-wrap: nowrap; }
+.step { background: #2e3540; border-radius: 12px; padding: 10px 14px; flex: 1 1 0; min-width: 0; }
+.step b { display: block; font: 600 16px/22px Readex; }
+.step span { display: block; font: 400 13.5px/19px Readex; color: var(--boardMuted); margin-top: 2px; }
+.step.peak { box-shadow: inset 0 0 0 2px #8db3de; }
+.step.prop { box-shadow: inset 0 0 0 2px dashed; background: #2b3039; outline: 2px dashed #6b7686; outline-offset: -2px; }
+.arrow { align-self: center; color: #6b7686; padding: 0 8px; font: 400 22px Readex; }
+.legend { display: flex; gap: 26px; margin: 14px 0 0 284px; font: 400 15px/22px Readex; color: var(--boardMuted); }
+.legend i { display: inline-block; width: 18px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 8px; }
+
+/* Phones */
+.row { display: flex; gap: 56px; margin-top: 56px; align-items: flex-start; }
+.col { width: 360px; flex: none; }
+.cap { font: 600 19px/26px Readex; margin-bottom: 4px; }
+.cap small { display: block; font: 400 14px/20px Readex; color: var(--boardMuted); }
+.note { font: 400 15px/22px Readex; color: var(--boardMuted); margin-top: 26px; }
+.note p { margin: 0 0 8px; }
+.phone { position: relative; width: 360px; height: 780px; border-radius: 44px; overflow: hidden; background: var(--background); color: var(--text); margin-top: 16px;
+  box-shadow: 0 0 0 8px #0b0e12, 0 0 0 9px #3a414c, 0 30px 70px rgba(0,0,0,.5); }
+.abs { position: absolute; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 24px; font: 500 13px/1 Roboto, Arial, sans-serif; color: var(--text); z-index: 5; }
+.gb { position: absolute; bottom: 9px; left: 50%; width: 108px; height: 4px; border-radius: 2px; background: var(--text); opacity: .8; transform: translateX(-50%); z-index: 5; }
+.pad { position: absolute; left: 20px; right: 20px; }
+
+/* Text styles: the type scale. */
+.display { font: 600 32px/40px Readex; }
+.title { font: 600 24px/32px Readex; }
+.question { font: 400 20px/28px Readex; }
+.body { font: 400 16px/24px Readex; }
+.label { font: 600 16px/24px Readex; }
+.small { font: 400 14px/20px Readex; }
+.muted { color: var(--mutedText); }
+.accent { color: var(--accent); }
+[dir=rtl].display { line-height: 48px; } [dir=rtl].title { line-height: 36px; } [dir=rtl].question { line-height: 32px; }
+[dir=rtl].body, [dir=rtl].label { line-height: 28px; } [dir=rtl].small { line-height: 24px; }
+
+/* Components */
+.btn { height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 16px/24px Readex; padding: 0 20px; }
+.btn.primary { background: var(--accent); color: var(--onAccent); }
+.btn.primary.pressed { background: var(--accentPressed); transform: scale(.98); }
+.btn.secondary { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.btn.quiet { height: 48px; color: var(--accent); padding: 0 8px; }
+.btn.disabled { background: var(--divider); color: var(--mutedText); }
+.field { height: 52px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); padding: 0 16px; display: flex; align-items: center; font: 400 16px/24px Readex; color: var(--text); }
+.field.focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.field.error { box-shadow: inset 0 0 0 2px var(--incorrect); }
+.caret { display: inline-block; width: 2px; height: 22px; background: var(--accent); margin-left: 1px; vertical-align: -5px; }
+.chip { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 16px/24px Readex; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); }
+.chip.on { background: var(--selected); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
+.option { border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; font: 400 16px/24px Readex; color: var(--text); }
+.option .r { flex: none; width: 22px; height: 22px; border-radius: 11px; box-shadow: inset 0 0 0 2px var(--border); margin-top: 1px; position: relative; }
+.option.sel { background: var(--selected); box-shadow: inset 0 0 0 2px var(--accent); }
+.option.sel .r { box-shadow: inset 0 0 0 2px var(--accent); }
+.option.sel .r::after { content: ""; position: absolute; inset: 5px; border-radius: 6px; background: var(--accent); }
+.option.right { background: var(--correctBackground); box-shadow: inset 0 0 0 2px var(--correct); }
+.option.wrong { background: var(--incorrectBackground); box-shadow: inset 0 0 0 2px var(--incorrect); }
+.verdict { display: flex; gap: 6px; align-items: center; font: 600 14px/20px Readex; margin-bottom: 4px; }
+.list { border-top: 1px solid var(--divider); }
+.lrow { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--divider); }
+.lrow .t { flex: 1; }
+.cells { display: flex; gap: 8px; direction: ltr; }
+.cell { width: 45px; height: 58px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; justify-content: center; font: 600 24px/32px Readex; }
+.cell.focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.notice { border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--divider); padding: 14px 16px; }
+.meter { height: 8px; border-radius: 4px; background: var(--divider); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+
+/* Keyboards */
+.kbd { position: absolute; left: 0; right: 0; bottom: 0; background: #e3e6ea; padding: 6px 4px 30px; z-index: 4; }
+.kbd .sug { height: 38px; display: flex; align-items: center; justify-content: space-around; font: 400 15px Roboto, Arial; color: #3c4043; }
+.krow { display: flex; gap: 5px; margin: 0 0 9px; justify-content: center; }
+.key { height: 44px; flex: 1; border-radius: 7px; background: #fff; box-shadow: 0 1px 0 #b9bdc3; display: flex; align-items: center; justify-content: center; font: 400 19px Roboto, Arial; color: #202124; }
+.key.fn { background: #c9ced6; font-size: 14px; }
+.key.go { background: #29588e; color: #fff; }
+
+/* Board two */
+.grid2 { display: grid; grid-template-columns: 1.06fr 1fr; gap: 40px; margin-top: 44px; }
+.panel { background: var(--boardPanel); border-radius: 22px; padding: 30px 32px; }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.swatch { border-radius: 14px; overflow: hidden; background: #2e3540; }
+.swatch .c { height: 92px; display: flex; align-items: flex-end; padding: 10px 12px; font: 600 16px/20px Readex; }
+.swatch .m { padding: 9px 12px 11px; font: 400 13px/18px Readex; color: var(--boardMuted); }
+.swatch .m b { display: block; color: var(--boardText); font: 600 14px/19px Readex; }
+.pass { color: #7fd89b; } .fail { color: #ff9b8f; }
+.rule { font: 400 16px/24px Readex; color: var(--boardText); margin: 0 0 10px; padding-left: 18px; position: relative; }
+.rule::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 4px; background: #8db3de; }
+.paper { background: var(--background); color: var(--text); border-radius: 18px; padding: 26px 28px; }
+.trow { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 26px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--divider); }
+.trow:last-child { border-bottom: 0; }
+.tname { font: 600 15px/21px Readex; color: var(--text); }
+.tname small { display: block; font: 400 13px/19px Readex; color: var(--mutedText); }
+.comp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 26px; }
+.comp h4 { margin: 0 0 10px; font: 600 14px/20px Readex; color: var(--mutedText); }
+.flow { display: flex; align-items: stretch; gap: 0; }
+.fbox { flex: 1; background: #2e3540; border-radius: 14px; padding: 16px 18px; }
+.fbox b { display: block; font: 600 17px/24px Readex; }
+.fbox span { display: block; font: 400 14px/20px Readex; color: var(--boardMuted); margin-top: 4px; }
+.decision { display: grid; grid-template-columns: 34px 1fr; gap: 6px 10px; margin-bottom: 16px; }
+.decision .n { width: 28px; height: 28px; border-radius: 14px; background: #8db3de; color: #1c2128; font: 600 15px/28px Readex; text-align: center; }
+.decision b { font: 600 17px/26px Readex; }
+.decision p { grid-column: 2; margin: 0; font: 400 15px/22px Readex; color: var(--boardMuted); }
+.tag { display: inline-block; font: 600 12.5px/18px Readex; padding: 1px 9px; border-radius: 10px; margin-left: 8px; vertical-align: 2px; }
+.tag.mine { background: #2f4a6b; color: #cfe0f6; } .tag.po { background: #5a4a26; color: #f7dfa8; }
+</style>
+</head>
+<body>
+<div id="p1" class="page"></div>
+<div id="p2" class="page"></div>
+<script src="brand.js"></script>
+<script src="icons.js"></script>
+<script>
+const W = 360, H = 780;
+
+function icon(name, size = 24, color = 'currentColor', sw = 2) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block">${ICONS[name]}</svg>`;
+}
+
+// The brand wave at a given height: the bottom of the shape stays, the top is cut.
+function wave(height, id) {
+  return `<div class="abs" style="left:0;top:0;width:${W}px;height:${height}px">
+    <svg viewBox="0 0 390 330" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+      <clipPath id="wv${id}"><path d="${WAVE}"/></clipPath>
+      <path d="${WAVE}" fill="#8DB3DE"/>
+      <g clip-path="url(#wv${id})"><path d="${TOPO}" fill="none" stroke="#A9C7E8" stroke-width="1.3"/></g>
+    </svg></div>`;
+}
+
+// The brand mark of D-130 in its finished state, with the badge of fe60a36.
+function mark(id) {
+  return `<svg viewBox="0 0 1024 1024" width="100%" height="100%" style="overflow:visible;display:block">
+  <defs><linearGradient id="c${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eaf1fb"/></linearGradient>
+  <radialGradient id="s${id}"><stop offset="0" stop-color="#1e2430" stop-opacity=".22"/><stop offset="1" stop-color="#1e2430" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="512" cy="735" rx="380" ry="90" fill="url(#s${id})"/>
+  <g transform="rotate(-10 501 459)">
+    <rect transform="translate(169 259)" width="664" height="418" rx="52" fill="url(#c${id})" stroke="#e3e9f2" stroke-width="4"/>
+    <rect transform="translate(221 317)" width="196" height="246" rx="28" fill="#d6e5f8"/>
+    <circle cx="319" cy="409" r="50" fill="#7faeeb"/><path d="M241 563 C251 489 387 489 397 563 Z" fill="#7faeeb"/>
+    <path d="M483 357 H747 M483 423 H667 M483 489 H707" stroke="#d9e3f0" stroke-width="36" stroke-linecap="round"/>
+  </g>
+  <circle cx="780" cy="646" r="109" fill="#fff"/><circle cx="780" cy="646" r="100" fill="#16a34a"/>
+  <path d="M734 647 L767 681 L830 614" fill="none" stroke="#fff" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function wordmark(width, colour = '#1E2A3B') {
+  const h = width * 750 / 3719;
+  return `<svg viewBox="0 0 3719 750" width="${width}" height="${h}" style="display:block;overflow:visible">${LETTERS.map(l => `<path transform="translate(${l.x} 0)" d="${l.d}" fill="${colour}"/>`).join('')}</svg>`;
+}
+
+function statusBar() {
+  return `<div class="sb"><span>14:32</span><span style="display:flex;gap:7px;align-items:center">
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 11h2V8H1zM5 11h2V6H5zM9 11h2V3H9zM13 11h2V0h-2z" fill="currentColor"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 0.5 3.6a10.6 10.6 0 0 1 15 0z" fill="currentColor"/></svg>
+    <svg width="22" height="12" viewBox="0 0 22 12"><rect x=".5" y=".5" width="18" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="8" rx="1.2" fill="currentColor"/><rect x="19.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor"/></svg>
+  </span></div>`;
+}
+
+function phone(inner) { return `<div class="phone">${statusBar()}${inner}<div class="gb"></div></div>`; }
+
+function keyboardEmail() {
+  const r = s => s.split(' ').map(k => `<div class="key">${k}</div>`).join('');
+  return `<div class="kbd"><div class="sug"><span>amina@exempel.se</span><span style="color:#9aa0a6">|</span><span>@gmail.com</span></div>
+    <div class="krow">${r('q w e r t y u i o p å')}</div>
+    <div class="krow">${r('a s d f g h j k l ö ä')}</div>
+    <div class="krow"><div class="key fn" style="flex:1.4">⇧</div>${r('z x c v b n m')}<div class="key fn" style="flex:1.4">⌫</div></div>
+    <div class="krow"><div class="key fn" style="flex:1.5">?123</div><div class="key">@</div><div class="key" style="flex:4.6"></div><div class="key">.</div><div class="key go" style="flex:1.5">→</div></div></div>`;
+}
+
+function keyboardNumbers() {
+  const r = s => s.split(' ').map(k => `<div class="key" style="height:48px;font-size:22px">${k}</div>`).join('');
+  return `<div class="kbd" style="padding-top:10px">
+    <div class="krow">${r('1 2 3')}</div><div class="krow">${r('4 5 6')}</div><div class="krow">${r('7 8 9')}</div>
+    <div class="krow"><div class="key fn" style="height:48px">,</div><div class="key" style="height:48px;font-size:22px">0</div><div class="key fn" style="height:48px">⌫</div></div></div>`;
+}
+
+// Layout of the launch screen on a 360 x 780 dp phone, as LaunchCover computes it.
+const sc = W / 390, waveH = Math.max(Math.min(330 * sc, H * 0.4), 140 * sc), waveBottom = waveH - 32 * sc;
+const markSize = Math.min(330, W * 0.85, (H - waveBottom) * 0.6);
+const markTop = waveBottom + markSize * (0.08 - 211 / 1024), markCentre = markTop + markSize / 2;
+const wmW = markSize * 0.56;
+
+const S29 = phone(`${wave(waveH, 'a')}
+  <div class="abs" style="left:${(W - markSize) / 2}px;top:${markTop}px;width:${markSize}px;height:${markSize}px">${mark('a')}</div>
+  <div class="abs" style="left:${(W - wmW) / 2}px;top:${markCentre + markSize * 0.36}px">${wordmark(wmW)}</div>
+  <div class="abs small muted" style="left:32px;right:32px;bottom:60px;text-align:center">Appen som hjälper dig att klara kunskapsprovet</div>`);
+
+const welcomeWave = 196;
+const WELCOME = phone(`${wave(welcomeWave, 'b')}
+  <div class="pad" style="top:${welcomeWave + 22}px">${wordmark(112)}</div>
+  <div class="pad display" style="top:${welcomeWave + 72}px">Öva inför kunskapsprovet</div>
+  <div class="pad body muted" style="top:${welcomeWave + 160}px">Frågor som på provet, med förklaringar och lagen bakom varje svar.</div>
+  <div class="pad" style="top:${welcomeWave + 236}px">
+    <div class="small muted" style="display:flex;gap:6px;align-items:center;margin-bottom:10px">${icon('globe', 18, 'var(--mutedText)')}Språk</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="chip on">${icon('check', 18, 'var(--accent)', 2.5)}Svenska</div><div class="chip">English</div>
+      <div class="chip" dir="rtl" style="font-weight:600">العربية</div><div class="chip">Soomaali</div></div></div>
+  <div class="pad small muted" style="bottom:112px;text-align:center">Piloten är öppen för inbjudna testare.</div>
+  <div class="pad" style="bottom:44px"><div class="btn primary">Fortsätt med e-post</div></div>`);
+
+function header(title, step) {
+  return `<div class="abs" style="top:28px;left:6px;right:6px;height:56px;display:flex;align-items:center">
+      <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center">${icon('arrow-left', 24, 'var(--text)')}</div></div>
+    <div class="pad small muted" style="top:92px">${step}</div>
+    <div class="pad title" style="top:114px">${title}</div>`;
+}
+
+const S02 = phone(`${header('Logga in', 'Steg 1 av 2')}
+  <div class="pad body" style="top:156px">Skriv din e-postadress. Vi skickar en kod på sex siffror dit.</div>
+  <div class="pad" style="top:218px"><div class="label" style="margin-bottom:6px">E-postadress</div>
+    <div class="field focus">amina@exempel.se<span class="caret"></span></div></div>
+  <div class="pad" style="top:316px;display:flex;gap:12px">
+    <div style="flex:none;width:24px;height:24px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-top:1px">${icon('check', 18, '#fff', 3)}</div>
+    <div class="small">Jag godkänner användarvillkoren. Är jag under 18 år har min vårdnadshavare också godkänt dem.</div></div>
+  <div class="pad small accent" style="top:384px;left:56px;font-weight:600">Läs villkoren och hur vi behandlar dina uppgifter</div>
+  <div class="pad" style="top:434px"><div class="btn primary">Skicka kod</div></div>
+  ${keyboardEmail()}`);
+
+const S03 = phone(`${header('Logga in', 'Steg 2 av 2')}
+  <div class="pad body" style="top:156px">Om adressen har en inbjudan har vi skickat en kod till <b style="font-weight:600">amina@exempel.se</b>. Koden gäller i 10 minuter.</div>
+  <div class="pad" style="top:240px"><div class="label" style="margin-bottom:8px">Kod</div>
+    <div class="cells"><div class="cell">4</div><div class="cell">8</div><div class="cell">2</div><div class="cell">9</div><div class="cell focus"><span class="caret" style="height:28px"></span></div><div class="cell"></div></div></div>
+  <div class="pad" style="top:338px;display:grid;justify-items:start">
+    <div class="btn quiet" style="padding:0">Skicka en ny kod</div><div class="btn quiet" style="padding:0">Använd en annan adress</div></div>
+  <div class="pad" style="top:444px"><div class="btn disabled">Logga in</div></div>
+  ${keyboardNumbers()}`);
+
+const homeWave = 168;
+function homeTop(id) {
+  return `${wave(homeWave, id)}
+  <div class="pad" style="top:${homeWave + 14}px;display:flex;align-items:center;justify-content:space-between">
+    <div><div class="label">Bil B</div><div class="small muted">Kunskapsprovet för personbil</div></div>
+    <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin-right:-12px">${icon('settings', 24, 'var(--text)')}</div></div>`;
+}
+function row(ic, title, desc) {
+  return `<div class="lrow">${icon(ic, 24, 'var(--text)')}<div class="t"><div class="label">${title}</div><div class="small muted">${desc}</div></div>${icon('chevron-right', 20, 'var(--mutedText)')}</div>`;
+}
+
+const HOME1 = phone(`${homeTop('c')}
+  <div class="pad title" style="top:${homeWave + 92}px">Börja med att öva</div>
+  <div class="pad body muted" style="top:${homeWave + 132}px">Frågorna är som på provet. Efter varje svar ser du varför det är rätt eller fel.</div>
+  <div class="pad list" style="top:${homeWave + 218}px">
+    ${row('clipboard-check', 'Gör ett prov', '70 frågor på 50 minuter, som på riktigt')}
+    ${row('signpost', 'Vägmärken', 'Alla märken med namn och betydelse')}
+    ${row('chart-column', 'Framsteg', 'Efter 150 svar ser du hur redo du är')}</div>
+  <div class="pad" style="bottom:44px"><div class="btn primary">Börja öva</div></div>`);
+
+const HOME2 = phone(`${homeTop('d')}
+  <div class="pad" style="top:${homeWave + 88}px">
+    <div class="small muted">Chans att klara provet i dag</div>
+    <div class="display">78 %</div>
+    <div class="meter" style="margin:8px 0 10px"><i style="width:78%"></i></div>
+    <div class="small muted">En uppskattning från dina 212 svar, inget löfte.</div>
+    <div class="small accent" style="display:flex;align-items:center;gap:2px;font-weight:600;margin-top:10px">Se framsteg per område${icon('chevron-right', 18, 'var(--accent)')}</div></div>
+  <div class="pad list" style="top:${homeWave + 268}px">
+    ${row('clipboard-check', 'Gör ett prov', 'Senast 54 av 65 rätt, godkänt')}
+    ${row('rotate-ccw', 'Mina fel', '8 frågor att öva på igen')}
+    ${row('signpost', 'Vägmärken', 'Alla märken med betydelse')}</div>
+  <div class="pad" style="bottom:44px"><div class="btn primary">Fortsätt öva</div></div>`);
+
+const S07 = phone(`<div class="abs" style="top:28px;left:6px;right:6px;height:56px;display:flex;align-items:center">
+    <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center">${icon('x', 24, 'var(--text)')}</div>
+    <div class="label" style="flex:1;margin-left:4px">Fråga 4</div>
+    <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center">${icon('bookmark', 22, 'var(--text)')}</div>
+    <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center">${icon('flag', 22, 'var(--text)')}</div></div>
+  <div class="pad small muted" style="top:92px">Trafikregler</div>
+  <div class="pad question" style="top:116px">Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?</div>
+  <div class="pad" style="top:250px;display:flex;gap:22px">
+    <div class="small accent" style="display:flex;gap:6px;align-items:center;font-weight:600">${icon('volume-2', 20, 'var(--accent)')}Läs upp</div>
+    <div class="small accent" style="display:flex;gap:6px;align-items:center;font-weight:600">${icon('languages', 20, 'var(--accent)')}<span dir="rtl">العربية</span></div></div>
+  <div class="pad" style="top:296px;display:grid;gap:10px">
+    <div class="option"><div class="r"></div><div>Så fort som hastighetsgränsen tillåter, eftersom den gäller oavsett sikt.</div></div>
+    <div class="option"><div class="r"></div><div>Något under hastighetsgränsen, så länge du har helljuset på.</div></div>
+    <div class="option sel"><div class="r"></div><div>Inte fortare än att du kan stanna på den del av vägen som du ser framför dig.</div></div></div>
+  <div class="pad" style="bottom:44px"><div class="btn primary">Svara</div></div>`);
+
+function step(title, ids, cls = '') { return `<div class="step ${cls}"><b>${title}</b><span>${ids}</span></div>`; }
+const A = '<div class="arrow">›</div>';
+function lane(who, sub, steps) { return `<div class="lane"><div class="who">${who}<small>${sub}</small></div><div class="steps">${steps.join(A)}</div></div>`; }
+
+document.getElementById('p1').innerHTML = `
+  <h1>Så möter Kortklar eleven</h1>
+  <p class="sub">UX-bild 15 december 2026. Tre resor genom appen och de första skärmarna i flödesordning, med riktiga texter, Readex Pro och de föreslagna färgerna. Ett förslag att granska innan WP-054 och välkomstskärmen byggs.</p>
+  <div class="journeys">
+    ${lane('Första gången', 'Språket först, en enda väg framåt, inget konto att välja mellan.', [
+      step('Startskärm', 'S29, klar'), step('Välkommen', 'S01 utloggad, väljer språk'), step('E-post och villkor', 'S02 och S04'),
+      step('Kod', 'S03'), step('Återställning', 'S05, bara på en ny enhet'), step('Hem, första gången', 'S01, ett första steg'),
+      step('Första övningen', 'S06 till S08, första förklaringen', 'peak')])}
+    ${lane('Efter inloggning', 'Ett tydligt första steg, förklaringen efter varje svar, ett lugnt slut.', [
+      step('Hem', 'S01'), step('Välj övning', 'S06'), step('Fråga', 'S07, välj och sedan Svara'),
+      step('Svar och förklaring', 'S08, varför och med lagen', 'peak'), step('Nästa fråga', 'S07 igen'),
+      step('Slut på passet', 'förslag: en lugn sammanfattning', 'prop'), step('Hem med framsteg', 'S01')])}
+    ${lane('Nästa gång', 'Rakt in, fortsätt där du slutade, framsteg som fakta och aldrig press.', [
+      step('Startskärm', 'S29'), step('Bara när det finns', 'ny version (D-125), enkät S22 eller paus i 14 dagar S23'),
+      step('Hem, återkommande', 'S01, fortsätt och prognos'), step('Fortsätt öva', 'S06 och S07'),
+      step('Prov och resultat', 'S11 till S15, stunden eleven minns', 'peak')])}
+  </div>
+  <div class="legend"><span><i style="box-shadow:inset 0 0 0 2px #8db3de"></i>Toppen: stunden vi formger med extra omsorg</span><span><i style="outline:2px dashed #6b7686;outline-offset:-2px"></i>Förslag som saknas i kraven i dag</span></div>
+  <div class="row">
+    <div class="col"><div class="cap">1. Startskärm<small>S29, WP-053, mergad</small></div>${S29}
+      <div class="note"><p>Vågen står still. Kortet och ordbilden byggs upp, och raden längst ner säger vad appen är till för.</p></div></div>
+    <div class="col"><div class="cap">2. Välkommen<small>S01 utloggad, WP-055</small></div>${WELCOME}
+      <div class="note"><p>Vågen ligger kvar från startskärmen och sjunker mjukt till sin plats. Språket väljs först, med varje språks eget namn.</p><p>En huvudknapp nära tummen. Vid lanseringen får BankID och Prova utan konto plats här.</p></div></div>
+    <div class="col"><div class="cap">3. E-post och villkor<small>S02 och S04, WP-057</small></div>${S02}
+      <div class="note"><p>Uppgiftsskärmar har ingen våg: uppgiften står i fokus. Knappen ligger alltid ovanför tangentbordet.</p><p>Villkoren gäller också en vårdnadshavare (D-123).</p></div></div>
+    <div class="col"><div class="cap">4. Kod<small>S03, WP-058</small></div>${S03}
+      <div class="note"><p>Sex rutor över ett riktigt fält: skriv, klistra in eller fyll i från mejlet. Siffrorna läses från vänster på alla språk.</p></div></div>
+    <div class="col"><div class="cap">5. Hem, första gången<small>S01, WP-060</small></div>${HOME1}
+      <div class="note"><p>Ett första steg, inget mer. Provet, vägmärkena och framstegen väntar i en lugn lista, med fakta i stället för löften.</p></div></div>
+    <div class="col"><div class="cap">6. Hem, återkommande<small>S01, WP-060</small></div>${HOME2}
+      <div class="note"><p>En siffra i fokus: chansen att klara provet i dag, och vad den bygger på. Fortsätt öva är huvudknappen.</p><p>Erbjudandet om en ny version visas här när det finns.</p></div></div>
+    <div class="col"><div class="cap">7. Fråga<small>S07, WP-062</small></div>${S07}
+      <div class="note"><p>Frågan först, i större text. Alternativen som stora rader. Välj och tryck sedan Svara, så räknas inget felslag.</p></div></div>
+  </div>`;
+
+// ----- Board two: the design language -----
+function lum(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function ratio(a, b) { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+function cr(fg, bg, min) { const r = ratio(fg, bg); return `<span class="${r >= min ? 'pass' : 'fail'}">${r.toFixed(2)}:1</span>`; }
+
+function swatch(hex, name, role, fg, bg, min) {
+  const ink = lum(hex) > 0.4 ? '#1e2a3b' : '#ffffff';
+  const measure = fg ? `<br>${cr(fg, bg, min)} ${fg === hex ? 'mot bakgrunden' : 'text på den'}` : '';
+  return `<div class="swatch"><div class="c" style="background:${hex};color:${ink}">${hex}</div><div class="m"><b>${name}</b>${role}${measure}</div></div>`;
+}
+
+const L = { bg: '#faf7f2', surface: '#ffffff', divider: '#e6dfd3', text: '#1e2a3b', muted: '#4a5568', border: '#7d8799', accent: '#29588e', accentPressed: '#214a78', selected: '#e8f0f9', correct: '#166534', correctBg: '#eaf6ee', incorrect: '#b42318', incorrectBg: '#fcefed', warning: '#8a4b0f', warningBg: '#fbf1e2' };
+const D = { bg: '#111a26', surface: '#1a2533', divider: '#2c3a4d', text: '#f3efe8', muted: '#b4bdcb', border: '#7f8ba0', accent: '#8db3de', onAccent: '#111a26', selected: '#1d3250', correct: '#6ee7a0', incorrect: '#ff9b8f', warning: '#f5c47a' };
+
+const lightSwatches = [
+  swatch(L.bg, 'background', 'Mjölkvit, på varje skärm (D-131)'),
+  swatch(L.surface, 'surface', 'Fält, alternativ och paneler'),
+  swatch(L.divider, 'divider', 'Linjer som bara skiljer'),
+  swatch(L.text, 'text', 'Text och ikoner, som ordbilden', L.text, L.bg, 4.5),
+  swatch(L.muted, 'mutedText', 'Tips och detaljer', L.muted, L.bg, 4.5),
+  swatch(L.border, 'border', 'Kanten på fält och val', L.border, L.bg, 3),
+  swatch(L.accent, 'accent', 'Huvudknapp, länkar och val', '#ffffff', L.accent, 4.5),
+  swatch(L.accentPressed, 'accentPressed', 'Huvudknappen nedtryckt', '#ffffff', L.accentPressed, 4.5),
+  swatch(L.selected, 'selected', 'Bakgrund för det valda', L.accent, L.selected, 4.5),
+  swatch(L.correct, 'correct', 'Rätt, alltid med ikon och ord', L.correct, L.correctBg, 4.5),
+  swatch(L.incorrect, 'incorrect', 'Fel, alltid med ikon och ord', L.incorrect, L.incorrectBg, 4.5),
+  swatch(L.warning, 'warning', 'Varning, som lite tid kvar', L.warning, L.warningBg, 4.5),
+  swatch('#8db3de', 'wave', 'Vågen, bara dekor (D-131)'),
+  swatch('#a9c7e8', 'contour', 'Vågens konturlinjer'),
+  swatch('#16a34a', 'badge', 'Bara den gröna bocken i märket'),
+];
+const darkSwatches = [
+  swatch(D.bg, 'background', 'Mörk bakgrund'),
+  swatch(D.surface, 'surface', 'Fält och paneler'),
+  swatch(D.text, 'text', 'Text och ikoner', D.text, D.bg, 4.5),
+  swatch(D.muted, 'mutedText', 'Tips och detaljer', D.muted, D.bg, 4.5),
+  swatch(D.accent, 'accent', 'Vågens blå blir accent', D.onAccent, D.accent, 4.5),
+  swatch(D.border, 'border', 'Kanten på fält och val', D.border, D.bg, 3),
+  swatch(D.selected, 'selected', 'Bakgrund för det valda', D.accent, D.selected, 4.5),
+  swatch(D.correct, 'correct', 'Rätt', D.correct, D.bg, 4.5),
+  swatch(D.incorrect, 'incorrect', 'Fel', D.incorrect, D.bg, 4.5),
+  swatch(D.warning, 'warning', 'Varning', D.warning, D.bg, 4.5),
+];
+
+const q = { sv: 'Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?',
+  ar: 'أنت تقود على طريق ريفي في الظلام، ولا ترى أمامك في ضوء المصابيح الأمامية إلا مسافة قصيرة. بأي سرعة يجوز لك أن تقود؟' };
+function tr(name, spec, cls, sv, ar) {
+  return `<div class="trow"><div class="tname">${name}<small>${spec}</small></div><div class="${cls}">${sv}</div><div class="${cls}" dir="rtl">${ar}</div></div>`;
+}
+
+document.getElementById('p2').innerHTML = `
+  <h1>Designspråket</h1>
+  <p class="sub">Bläck på papper: varm mjölkvit yta, kall marinblå text och en djupblå accent i vågens kulör. Ytor tar sina gråtoner från papperet och text från bläcket, aldrig tvärtom. Varje par mäts mot WCAG 2.2 AA: 4,5:1 för text och 3:1 för kanter.</p>
+  <div class="grid2">
+    <div>
+      <div class="panel"><h2>Färg, ljust läge</h2><p class="h2sub">En accent, använd likadant på varje skärm. Grönt och rött visar aldrig ensamma om något är rätt eller fel.</p>
+        <div class="sw">${lightSwatches.join('')}</div></div>
+      <div class="panel" style="margin-top:28px"><h2>Färg, mörkt läge <span class="tag mine">utkast för WP-052</span></h2><p class="h2sub">Vågens mjuka blå blir accenten i mörkt, med mörk text på knapparna. Mörkt läge granskas på de designade skärmarna.</p>
+        <div class="sw">${darkSwatches.join('')}</div></div>
+      <div class="panel" style="margin-top:28px"><h2>Från design till kod</h2><p class="h2sub">Designen finns på ett ställe, och varje skärm bara använder den. Inga färger, storlekar eller typsnitt får finnas i en skärmfil.</p>
+        <div class="flow">
+          <div class="fbox"><b>Designspråket</b><span>UXS-002 i docs/06-ux, granskat av dig i en PR</span></div><div class="arrow">›</div>
+          <div class="fbox"><b>tokens.ts</b><span>färger i ljust och mörkt, typskala, avstånd, radier</span></div><div class="arrow">›</div>
+          <div class="fbox"><b>Komponenter</b><span>AppText, Button, TextField, CodeField, Option, Notice, Screen</span></div><div class="arrow">›</div>
+          <div class="fbox"><b>En skärm per PR</b><span>i flödesordning, WP-055 till WP-083</span></div><div class="arrow">›</div>
+          <div class="fbox"><b>Kontroller</b><span>kontrasttest, tillgänglighetstest, fyra språk och höger till vänster, 200 % text, du på telefonen</span></div></div></div>
+    </div>
+    <div>
+      <div class="panel"><h2>Typografi: Readex Pro</h2>
+        <p class="h2sub">Ett typsnitt för alla fyra språk, med latin och arabiska i samma form. Det bygger på Lexend, som är gjort för lätt läsning, och ordbilden kortklar är ritad ur det. Två vikter: 400 för att läsa och 600 för rubriker, etiketter och knappar. Licensen är SIL OFL 1.1.</p>
+        <div class="paper">
+          ${tr('display', '32 / 40, vikt 600', 'display', 'Gör ett prov', 'خُض اختبارًا')}
+          ${tr('title', '24 / 32, vikt 600', 'title', 'Appen som hjälper dig att klara kunskapsprovet', 'التطبيق الذي يساعدك على النجاح في اختبار النظرية')}
+          ${tr('question', '20 / 28, vikt 400', 'question', q.sv, q.ar)}
+          ${tr('body', '16 / 24, vikt 400', 'body', 'Rätt. Hastigheten får aldrig vara högre än att du behåller kontrollen och kan stanna på den del av vägen som du kan överblicka.', 'صحيح. لا يجوز أبدًا أن تكون السرعة أعلى مما يسمح لك بأن تظل مسيطرًا على المركبة وتتمكن من التوقف ضمن الجزء من الطريق الذي يقع في مجال رؤيتك.')}
+          ${tr('label', '16 / 24, vikt 600', 'label', 'Skicka kod', 'أرسل الرمز')}
+          ${tr('small', '14 / 20, vikt 400', 'small muted', 'Koden gäller i 10 minuter.', 'الرمز صالح لمدة 10 دقائق.')}
+        </div>
+        <p class="rule" style="margin-top:22px">Arabiska får 4 dp högre rader, och display 8, så att prickar och tecken ovanför aldrig klipps.</p>
+        <p class="rule">All text växer med telefonens textstorlek till 200 %, radbryts och skrollar. Inget kortas av.</p>
+        <p class="rule">Siffrorna i Readex Pro har olika bredd, så provklockan ställer varje siffra i en fast ruta och står still.</p>
+        <p class="rule">Inga versaler som etiketter och ingen extra spärrning: båda gör texten svårare att läsa, och arabiska har inga versaler.</p></div>
+      <div class="panel" style="margin-top:28px"><h2>Komponenter</h2>
+        <div class="paper"><div class="comp">
+          <div><h4>Knappar, 52 dp</h4><div style="display:grid;gap:10px"><div class="btn primary">Skicka kod</div><div class="btn primary pressed">Nedtryckt</div><div class="btn secondary">Inte nu</div><div class="btn disabled">Logga in</div></div></div>
+          <div><h4>Textfält</h4><div style="display:grid;gap:8px"><div class="label">E-postadress</div><div class="field">amina@exempel.se</div><div class="field focus">amina@exempel<span class="caret"></span></div>
+            <div class="field error">amina@exempel</div><div class="small" style="color:var(--incorrect);display:flex;gap:6px;align-items:center">${icon('circle-x', 18, 'var(--incorrect)')}Skriv en giltig e-postadress.</div></div></div>
+          <div><h4>Svarsalternativ</h4><div style="display:grid;gap:8px">
+            <div class="option sel"><div class="r"></div><div>Valt</div></div>
+            <div class="option right">${icon('circle-check', 22, 'var(--correct)')}<div><div class="verdict" style="color:var(--correct)">Rätt</div>Ditt svar</div></div>
+            <div class="option wrong">${icon('circle-x', 22, 'var(--incorrect)')}<div><div class="verdict" style="color:var(--incorrect)">Fel</div>Ditt svar</div></div></div></div>
+          <div style="grid-column:span 2"><h4>Notis</h4><div class="notice" style="display:flex;gap:12px">${icon('download', 22, 'var(--accent)')}<div style="flex:1"><div class="body">Det finns en ny version av appen.</div>
+            <div style="display:flex;gap:18px;margin-top:4px"><div class="btn quiet" style="padding:0;height:40px">Uppdatera nu</div><div class="btn quiet" style="padding:0;height:40px;color:var(--mutedText)">Inte nu</div></div></div></div></div>
+          <div><h4>Språkval</h4><div style="display:grid;gap:8px"><div class="chip on">${icon('check', 18, 'var(--accent)', 2.5)}Svenska</div><div class="chip" dir="rtl">العربية</div></div></div>
+        </div></div>
+        <p class="rule" style="margin-top:22px">Avstånd 4, 8, 12, 16, 24, 32 och 48 dp. Sidmarginal 20 dp. Radie 12 på kontroller och 16 på paneler.</p>
+        <p class="rule">Inga skuggor på innehåll: ytor skiljs med ton och tunna linjer. Bara ark och dialoger lyfts.</p>
+        <p class="rule">Lucide-ikoner i 24 dp och linje 2. Pilar speglas i arabiska, föremål inte.</p>
+        <p class="rule">Rörelse: plattformens egna övergångar och ett tydligt svar på varje tryck. Varumärkets rörelse bara på startskärmen. Reducerad rörelse följs.</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:28px"><h2>Beslut i bilden</h2><p class="h2sub">Mina designbeslut enligt D-128 och det som är ditt att avgöra.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 40px">
+      <div class="decision"><div class="n">1</div><b>Hemmet är navet, ingen flikrad<span class="tag mine">mitt beslut</span></b><p>Allt nås från hem, och tillbaka leder alltid dit. En flikrad med fem ord på fyra språk håller inte vid 200 % text och tävlar med frågan.</p></div>
+      <div class="decision"><div class="n">2</div><b>Vågen bara på start, välkommen och hem<span class="tag mine">mitt beslut</span></b><p>Varumärket syns där eleven kommer in. På uppgiftsskärmarna bär färgerna varumärket, så att frågan får hela skärmen.</p></div>
+      <div class="decision"><div class="n">3</div><b>En väg in: Fortsätt med e-post<span class="tag mine">mitt beslut</span></b><p>Kontot skapas vid första inloggningen, så eleven behöver inte välja mellan att logga in och skapa konto. BankID får plats här vid lanseringen.</p></div>
+      <div class="decision"><div class="n">4</div><b>Inga streaks, pokaler eller press<span class="tag po">ditt beslut</span></b><p>Appen uppmuntrar med fakta, som svar kvar till prognosen. Förslag i UX-specen sedan tidigare, och jag följer det om du inte vill annat.</p></div>
+      <div class="decision"><div class="n">5</div><b>Ett lugnt slut på varje övningspass<span class="tag po">ditt beslut</span></b><p>Kraven har inget slut på ett pass i dag. Förslag: en kort sammanfattning med svar, rätt och frågor att öva igen. Det blir ett nytt krav.</p></div>
+      <div class="decision"><div class="n">6</div><b>Readex Pro för all text<span class="tag mine">mitt beslut</span></b><p>Ett typsnitt för alla fyra språk och samma form som ordbilden. Det läses in innan startskärmen lämnar över, så ingen text byter typsnitt.</p></div>
+    </div></div>`;
+
+const page = (location.hash.slice(1) || '1');
+document.getElementById('p' + page).classList.add('on');
+</script>
+</body>
+</html>

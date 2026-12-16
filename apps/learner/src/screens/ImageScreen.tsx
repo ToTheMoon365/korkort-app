@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     minHeight: minTouchSize,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   pressed: {
     backgroundColor: colours.pressed,

@@ -101,12 +101,11 @@ const styles = StyleSheet.create({
   },
   text: {
     alignSelf: 'stretch',
-    lineHeight: 24,
   },
   sources: {
     gap: spacing.xs,
   },
   heading: {
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

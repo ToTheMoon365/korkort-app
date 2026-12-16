@@ -64,11 +64,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSizes.title,
-    fontWeight: '700',
+    fontWeight: '600',
     alignSelf: 'stretch',
   },
   text: {
     alignSelf: 'stretch',
-    lineHeight: 24,
   },
 });

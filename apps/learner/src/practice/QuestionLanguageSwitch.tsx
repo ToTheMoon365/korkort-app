@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.m,
     borderRadius: radius,
     borderWidth: 1,
-    borderColor: colours.divider,
+    borderColor: colours.border,
   },
   chosen: {
     borderColor: colours.accent,
