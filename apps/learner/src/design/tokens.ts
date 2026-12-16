@@ -123,6 +123,15 @@ export function lineHeightFor(fontSize: number, direction: Direction = 'ltr'): n
  */
 export const widestDigit = 0.65;
 
+/**
+ * The shadow of a card that stands out from the background, such as the
+ * coach's answer in the welcome tour: soft and low, in the text colour.
+ */
+export const raisedShadow = '0 10px 26px rgba(30, 42, 59, 0.1)';
+
+/** The margin between the content and the sides of a screen, in dp. */
+export const pageMargin = 20;
+
 /** The corner radius of cards, options and buttons. */
 export const radius = 12;
 

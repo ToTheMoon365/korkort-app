@@ -1,1 +1,1 @@
-export { StartScreen as default } from '../src/screens/StartScreen';
+export { HomeScreen as default } from '../src/screens/HomeScreen';

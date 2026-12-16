@@ -35,4 +35,6 @@ The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/
 
 The icons in `src/ux/icons.js` are Lucide icons, taken from `lucide-react-native` as in the app, under the ISC licence and, for the icons that come from Feather, the MIT licence. The file starts with both. To write it again from the installed package, run `node icons.cjs` in `src/ux`.
 
-ESLint and Prettier skip the folder, because these are drawings and not code of the product.
+The app shows the tour from the same drawings (WP-055, D-133). `node export-art.cjs` in `src/welcome` writes them for the app: the six vehicles and the coach's avatar as SVG text in `apps/learner/src/welcome/art.ts`, and the crossroads as `apps/learner/assets/welcome/crossroads.webp`, at three times its width of 410 dp. The crossroads goes as a picture because its vehicles take about 1 MB of SVG text, too much for a phone to parse. The script needs Google Chrome and `cwebp`, which Homebrew installs with `brew install webp`. Run it again after a drawing of the tour changes.
+
+ESLint, Prettier and knip skip the folder, because these are drawings and not code of the product.

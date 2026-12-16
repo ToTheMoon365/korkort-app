@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.38
-date: 2026-12-14
+version: 1.39
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 150 software requirements: 102 for the pilot, 44 for the launch and 4 for later.
+This file has 151 software requirements: 103 for the pilot, 44 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1670,6 +1670,23 @@ verification: test
 rationale: The learner decides whether a school sees their progress.
 ```
 
+### SWR-APP-151 Welcome tour
+
+The first time the app starts with nobody signed in, the app shall show after the launch screen a welcome tour of four pages, which the learner can leave from every page and which leads to the email sign-in with the home screen below it.
+
+```req
+id: SWR-APP-151
+title: Welcome tour
+type: functional
+status: implemented
+priority: should
+phase: pilot
+parents: SYS-080, SYS-084
+sources: D-128, D-129, D-131, D-133
+verification: test
+rationale: A new learner sees what the app gives before the sign-in: the explained answers with the law, the coach and the packages (D-133). The tour can be left on every page and keeps the home screen below the sign-in, so the free tier stays open without an account (SYS-080). Its last page shows which packages exist and which come (SYS-084, D-129).
+```
+
 ## 13. Purchases and access
 
 ### SWR-APP-099 Pilot checkout
@@ -2577,3 +2594,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.36 | 2026-12-13 | WP-030: SWR-APP-099 is verified, because TC-APP-115 passes. The screen Access and purchase (S28) shows the access to the package, and opens the web checkout in the browser at the address that the API returns, with the checkout token in its fragment (D-126). The statement is unchanged. TC-APP-076 runs the whole checkout with Mollie's test card once the web checkout exists. |
 | 1.37 | 2026-12-14 | WP-013: SWR-APP-142 is implemented. The open-source notices now also list the 144 native libraries that Gradle adds to the Android build, such as React Native, Hermes, Fresco, AndroidX and Kotlin, with the licence text of each and the notices of its NOTICE files, which Apache-2.0 asks every copy to show. `pnpm notices:native` lists them from the build on a computer with the Android SDK, and `pnpm check:licences` fails when the npm packages with native code change without a new list. The statement is unchanged. TC-APP-108 runs on the first APK, which is built after the visual design (D-124). |
 | 1.38 | 2026-12-14 | WP-053: SWR-APP-150 is new and implemented. From the first frame of a cold start, the app shows the launch screen (S29), where the brand mark of D-130 builds itself up below the blue wave of D-131 on the milk white background, and hands over to the first screen at most 5.5 seconds after its first render, or at once at a tap (D-132). TC-APP-116 checks the frames of a start on the first APK (D-124). Change request for D-132: SWR-APP-126 counts a cold start until the home screen has rendered, even when the launch screen still covers it. The count of requirements in the introduction now includes SWR-APP-143 to SWR-APP-150. |
+| 1.39 | 2026-12-16 | WP-055: SWR-APP-151 is new and implemented. The first time the app starts with nobody signed in, the home route shows the welcome tour of four pages that the PO approved as drawings (D-133): the crossroads, an explained practice question, a question to the coach and the six packages. Skip and Get started open the email sign-in with the home screen below it, and the device remembers that the tour was seen. TC-APP-117 checks the tour on a phone. The count of requirements in the introduction now includes SWR-APP-151. |

@@ -80,6 +80,7 @@ jest.mock('expo-sqlite/kv-store', () => {
       setItemSync: (key: string, value: string) => {
         items.set(key, value);
       },
+      removeItemSync: (key: string) => items.delete(key),
       clearSync: () => {
         items.clear();
         return true;
@@ -133,20 +134,40 @@ function mockReanimated() {
       },
     }).current;
   }
+  const { ScrollView } = jest.requireActual<{ ScrollView: unknown }>('react-native');
   const createAnimatedComponent = (component: unknown) => component;
   const curve = (t: number) => t;
+  // A straight line through two points, clamped to the second range, as the
+  // interpolations of the app use it.
+  const share = (value: number, [from, to]: readonly number[]) =>
+    Math.min(1, Math.max(0, (value - (from ?? 0)) / ((to ?? 1) - (from ?? 0))));
+  const finish = <T>(value: T, _config?: unknown, callback?: (finished?: boolean) => void) => {
+    callback?.(true);
+    return value;
+  };
   return {
     __esModule: true,
-    default: { View, createAnimatedComponent },
+    default: { View, ScrollView, createAnimatedComponent },
     createAnimatedComponent,
     useSharedValue,
     useAnimatedStyle: (updater: () => object) => updater(),
     useAnimatedProps: (updater: () => object) => updater(),
+    useAnimatedRef: () => useRef(null),
+    useAnimatedScrollHandler:
+      (handlers: { onScroll?: (event: unknown) => void }) => (event: { nativeEvent?: unknown }) => {
+        handlers.onScroll?.(event.nativeEvent);
+      },
+    useAnimatedReaction: () => undefined,
     useReducedMotion: () => false,
-    withTiming: <T>(value: T, _config?: unknown, callback?: (finished?: boolean) => void) => {
-      callback?.(true);
-      return value;
-    },
+    scrollTo: () => undefined,
+    cancelAnimation: () => undefined,
+    interpolate: (value: number, input: readonly number[], output: readonly number[]) =>
+      (output[0] ?? 0) + ((output[1] ?? 0) - (output[0] ?? 0)) * share(value, input),
+    interpolateColor: (value: number, input: readonly number[], output: readonly string[]) =>
+      share(value, input) >= 0.5 ? output[1] : output[0],
+    Extrapolation: { CLAMP: 'clamp', EXTEND: 'extend', IDENTITY: 'identity' },
+    withTiming: finish,
+    withSpring: finish,
     withDelay: <T>(_delay: number, animation: T) => animation,
     withSequence: <T>(...animations: T[]) => animations[animations.length - 1],
     Easing: {
@@ -171,6 +192,18 @@ jest.mock('expo-splash-screen', () => ({
   preventAutoHideAsync: jest.fn(() => Promise.resolve(true)),
   setOptions: jest.fn(),
   hide: jest.fn(),
+}));
+
+// The tests start on the home screen, as for a learner who has seen the
+// welcome tour (SWR-APP-151). The tests of the tour use the store itself
+// with jest.unmock('./tourStore').
+jest.mock('../welcome/tourStore', () => ({
+  tourStore: {
+    seen: () => true,
+    markSeen: jest.fn(),
+    reset: jest.fn(),
+    subscribe: () => () => undefined,
+  },
 }));
 
 // The typeface loads from the app's assets through a native module (ADR-012).
