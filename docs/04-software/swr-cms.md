@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.7
-date: 2026-12-13
+version: 1.8
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -728,11 +728,45 @@ title: Free tier selection
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: SYS-095
-sources: D-017
+sources: D-017, D-134
 verification: test
 rationale: The business owner chooses the free tier as content (D-017).
+```
+
+### SWR-CMS-053 Free exam format
+
+The content schema shall give the free exam simulation of a package an exam format of its own.
+
+```req
+id: SWR-CMS-053
+title: Free exam format
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-095
+sources: D-134
+verification: test
+rationale: The free exam is shorter than the full one (D-134), and the app takes the format of every exam from the release (SWR-APP-117). The checks of SWR-CMS-005 cover this format too.
+```
+
+### SWR-CMS-054 Car B free tier
+
+The car B package for Sweden shall mark five practice questions and ten other questions, two from each test area, as its free tier, and shall give the free exam simulation of the ten a pass mark of eight correct answers, a time limit of seven minutes and extended time limits of 11 and 13 minutes.
+
+```req
+id: SWR-CMS-054
+title: Car B free tier
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: SYS-176
+sources: D-134
+verification: inspection
+rationale: These are the values of SYS-176. The PO approves which questions are free.
 ```
 
 ### SWR-CMS-039 New package release
@@ -918,3 +952,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.5 | 2026-12-10 | Change request for D-109: SWR-CMS-052 sets the size of the car B release that the pilot starts with. |
 | 1.6 | 2026-12-11 | SWR-CMS-013, SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 are verified: WP-014 adds the sign category and meaning to the road sign, the road sign categories to the package and the release check of the categories, and TC-CMS-008 and TC-CMS-028 pass. |
 | 1.7 | 2026-12-13 | SWR-CMS-006, SWR-CMS-007 and SWR-CMS-008 are verified, because TC-CMS-006 passed. The content build now requires the record of the check of the exam format against the authority's pages with the first release of a package and with every release that changes the format. The record stays in the package folder, so the release format stays the same. |
+| 1.8 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot, so SWR-CMS-038 moves from the launch to the pilot. SWR-CMS-053 gives the free exam simulation an exam format of its own, and SWR-CMS-054 sets the free tier of car B. |

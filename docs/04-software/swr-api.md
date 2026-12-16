@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.16
-date: 2026-12-13
+version: 1.17
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1113,10 +1113,10 @@ id: SWR-API-062
 title: Free tier without sign-in
 type: functional
 status: approved
-priority: should
-phase: launch
+priority: must
+phase: pilot
 parents: SYS-080
-sources: D-017
+sources: D-017, D-134
 verification: test
 rationale: The free tier works without an account (SYS-080).
 ```
@@ -1131,10 +1131,28 @@ title: Free answers added at sign-in
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: SYS-096
+sources: D-134
 verification: test
 rationale: Progress from the free tier is kept (SYS-096).
+```
+
+### SWR-API-105 Only free answers before sign-in
+
+Of the answer events made on a device before sign-in, the API shall add to the account only the answers to free-tier questions.
+
+```req
+id: SWR-API-105
+title: Only free answers before sign-in
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-096
+sources: D-134
+verification: test
+rationale: Before sign-in, a device can only have answered free-tier questions. Other answers would be made up, and must not change the progress of an account.
 ```
 
 ### SWR-API-064 Content version of answers
@@ -1795,3 +1813,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.14 | 2026-12-13 | WP-028 adds the price table, the checkout token, the orders, Mollie's payments and the webhook. SWR-API-033 to SWR-API-040 are verified, because TC-API-021 to TC-API-025 pass with a stand-in for Mollie's API. SWR-API-041 is implemented: entitlements carry a start and one of the seven sources, and TC-API-026 still names six. |
 | 1.15 | 2026-12-13 | WP-010 adds the start script of the API's service, its settings from the environment, email through Scaleway and the migrate script. SWR-API-097 is verified, because TC-API-053 passes: the health check asks the database. |
 | 1.16 | 2026-12-14 | Change request for D-127: SWR-API-104 sends the order lines and the billing address with a payment by Klarna, from the launch. |
+| 1.17 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot. SWR-API-062 and SWR-API-063 move from the launch to the pilot, and SWR-API-062 becomes a must. SWR-API-105 is new: of the answers made before sign-in, only those to free-tier questions join the account. |
