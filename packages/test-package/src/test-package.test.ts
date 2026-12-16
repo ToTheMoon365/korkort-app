@@ -46,6 +46,30 @@ describe('the test package', () => {
     expect(items.every((item) => item.state === 'approved')).toBe(true);
   });
 
+  it('has a free tier of 5 practice questions and an exam of 10 others, with both road sign questions', () => {
+    const { definition, questions } = loadTestPackage();
+    const { practiceQuestions = [], examQuestions = [], examFormat } = definition.freeTier ?? {};
+    expect(practiceQuestions).toHaveLength(5);
+    expect(examQuestions).toHaveLength(10);
+    expect(examFormat).toEqual({
+      questions: 10,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 7,
+      extendedTimeLimitsMinutes: [11, 13],
+      questionsPerTestArea: { 'area-1': 4, 'area-2': 3, 'area-3': 3 },
+    });
+    const exam = questions.filter(({ id }) => examQuestions.includes(id));
+    expect(new Set(exam.map(({ knowledgePoint }) => knowledgePoint)).size).toBe(10);
+    const signs = questions.filter(
+      ({ media, options }) =>
+        media?.type === 'image' || options.some((option) => option.image !== undefined),
+    );
+    expect(signs.map(({ id }) => id)).toEqual(['test-q-2-01', 'test-q-2-02']);
+    expect(examQuestions).toContain('test-q-2-01');
+    expect(practiceQuestions).toContain('test-q-2-02');
+  });
+
   it('covers 2 to 5 options, a needed image, image options and a video', () => {
     const { questions } = loadTestPackage();
     expect(new Set(questions.map((question) => question.options.length))).toEqual(

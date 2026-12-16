@@ -209,6 +209,21 @@ const examFormatCheckSchema = z.strictObject({
     .min(1, { error: 'needs at least one source' }),
 });
 
+/**
+ * The free tier of a package (SWR-CMS-038): the questions that a learner may
+ * practise without an account, and a fixed exam simulation of other questions
+ * with an exam format of its own (SWR-CMS-053). The content checks require the
+ * exam to match its format and every question to be in the release.
+ */
+const freeTierSchema = z.strictObject({
+  /** The IDs of the free practice questions. */
+  practiceQuestions: z.array(slug).min(1, { error: 'needs at least one question' }),
+  /** The IDs of the questions of the free exam simulation, which are always these. */
+  examQuestions: z.array(slug).min(1, { error: 'needs at least one question' }),
+  /** The format of the free exam simulation, which the checks of SWR-CMS-005 cover too. */
+  examFormat: examFormatSchema,
+});
+
 /** A package as SWR-CMS-036 defines it. */
 export const packageSchema = z.strictObject({
   kind: z.literal('package'),
@@ -235,6 +250,11 @@ export const packageSchema = z.strictObject({
   roadSignCategories: z.array(z.strictObject({ id: slug, name: localizedTextSchema })).default([]),
   examFormat: examFormatSchema,
   examFormatCheck: examFormatCheckSchema.optional(),
+  /**
+   * A package folder may lack its free tier while its questions are written,
+   * but the release build requires one (SWR-CMS-038).
+   */
+  freeTier: freeTierSchema.optional(),
 });
 
 // Content files.
@@ -265,6 +285,7 @@ export type Question = z.output<typeof questionSchema>;
 export type RoadSign = z.output<typeof roadSignSchema>;
 export type TheorySection = z.output<typeof theorySectionSchema>;
 export type ExamFormat = z.output<typeof examFormatSchema>;
+export type FreeTier = z.output<typeof freeTierSchema>;
 export type ContentPackage = z.output<typeof packageSchema>;
 export type Provision = z.output<typeof provisionSchema>;
 export type ContentItem = z.output<typeof contentItemSchema>;

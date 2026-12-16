@@ -4,7 +4,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 
 | Path | Contents |
 |---|---|
-| [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas, the exam format and the record of its check against Trafikverket's pages |
+| [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas, the exam format and the record of its check against Trafikverket's pages, and later the free tier |
 | [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved |
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
 
@@ -51,6 +51,12 @@ The flow follows D-037.
    - The PO approves by merging.
    - Releases are built only from the main branch (SWR-CMS-030).
 
+## The free tier
+
+A learner can try each package without an account (D-134). `package.yaml` marks the free tier in `freeTier`, as the [content schema](../packages/content-schema/README.md) describes. For car B it is five practice questions and a fixed exam simulation of ten other questions, two from each test area, with a pass mark of 8, a time limit of 7 minutes and extended limits of 11 and 13 minutes (SWR-CMS-054).
+
+The free questions are chosen among approved questions, so car B gets its free tier when its questions are approved, and before its first release, which the content build refuses without one (WP-089). The PO chose on 2026-12-16 that the questions are drawn at random, with road sign questions in the mix.
+
 ## The preview in the app
 
 The development build of the learner app shows the car B items before they are released (WP-045), so that the PO can try the app with the real questions and review them on a phone. After a change to `se-b/`, update the preview:
@@ -59,7 +65,7 @@ The development build of the learner app shows the car B items before they are r
 pnpm content:dev-release
 ```
 
-It writes `apps/learner/src/dev/preview-release.json`. The file holds every item that is not withdrawn, in any state, as the package `se-b-preview`, with the wording of the provisions that the items cite. The release rules apply, except that the drafts need not cover the exam format yet (SWR-CMS-009), and a draft needs no new version number when it changes. A test fails when the preview is older than the folder, so every pull request that changes the content also updates the preview.
+It writes `apps/learner/src/dev/preview-release.json`. The file holds every item that is not withdrawn, in any state, as the package `se-b-preview`, with the wording of the provisions that the items cite. The release rules apply, except that the drafts need not cover the exam format yet (SWR-CMS-009) or have a free tier (SWR-CMS-038), and a draft needs no new version number when it changes. A test fails when the preview is older than the folder, so every pull request that changes the content also updates the preview.
 
 Next to it, the command writes `preview-images.json` with the SVG text of every image that the items name, because the app draws the images from that text (ADR-011). In the pilot, every image is an SVG file in `se-b/media/` with a `viewBox`, and without `style` or `script` elements or references to other files. The command refuses any other image, and a test fails when the images file is out of date.
 

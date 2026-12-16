@@ -18,9 +18,10 @@ import { formatSourceReference } from './sources.ts';
 /**
  * Grows when the shape of a release changes, so that a reader can tell the
  * shapes apart. Format 2 added the category and meaning of each road sign and
- * the road sign categories of the package (WP-014).
+ * the road sign categories of the package (WP-014), and format 3 the free tier
+ * of the package (WP-085).
  */
-export const releaseFormat = 2;
+export const releaseFormat = 3;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -120,6 +121,9 @@ export interface ReleaseResult {
  *   areas (SWR-CMS-023).
  * - Every released road sign is in one of the package's road sign categories
  *   (SWR-CMS-051).
+ * - The package has a free tier whose questions are released questions
+ *   (SWR-CMS-038), and the free exam takes from each test area the number of
+ *   questions that its format gives (SWR-CMS-053).
  *
  * The caller writes the release only when there are no problems.
  */
@@ -164,6 +168,7 @@ export function buildRelease(
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
   problems.push(...checkSignCategories(definition, roadSigns));
+  problems.push(...checkFreeTier(definition, questions));
   const provisions = citedProvisions(released, content.provisions, problems);
 
   const release: ContentRelease = {
@@ -233,6 +238,58 @@ function checkQuestionsBelong(definition: ContentPackage, questions: Question[])
     }
     return problems;
   });
+}
+
+/**
+ * Every released package has a free tier (SYS-095), and a learner without an
+ * account can open each of its questions (SWR-CMS-038). The free exam takes
+ * from each test area exactly the number of questions that its format gives
+ * (SWR-CMS-053), as the full exam does.
+ */
+function checkFreeTier(definition: ContentPackage, questions: Question[]): ContentProblem[] {
+  const { freeTier } = definition;
+  const report = (path: string, message: string, requirement = 'SWR-CMS-038'): ContentProblem => ({
+    item: definition.id,
+    path,
+    message,
+    requirement,
+  });
+  if (freeTier === undefined) {
+    return [report('freeTier', 'is missing, but a release needs the free tier of the package')];
+  }
+  const released = new Map(questions.map((question) => [question.id, question]));
+  const problems: ContentProblem[] = [];
+  const lists = [
+    ['practiceQuestions', freeTier.practiceQuestions],
+    ['examQuestions', freeTier.examQuestions],
+  ] as const;
+  for (const [list, ids] of lists) {
+    ids.forEach((id, index) => {
+      if (!released.has(id)) {
+        const message = `names question ${id}, which the release does not contain`;
+        problems.push(report(`freeTier.${list}[${String(index)}]`, message));
+      }
+    });
+  }
+
+  // A missing question is reported above, and would only skew the counts.
+  if (!freeTier.examQuestions.every((id) => released.has(id))) return problems;
+  const perArea = new Map<string, number>();
+  for (const id of new Set(freeTier.examQuestions)) {
+    const area = released.get(id)?.testArea;
+    if (area !== undefined) perArea.set(area, (perArea.get(area) ?? 0) + 1);
+  }
+  const { questionsPerTestArea } = freeTier.examFormat;
+  const areas = new Set([...Object.keys(questionsPerTestArea), ...perArea.keys()]);
+  for (const area of areas) {
+    const has = perArea.get(area) ?? 0;
+    const takes = questionsPerTestArea[area] ?? 0;
+    if (has !== takes) {
+      const message = `has ${String(has)} questions from test area ${area}, but its format takes ${String(takes)}`;
+      problems.push(report('freeTier.examQuestions', message, 'SWR-CMS-053'));
+    }
+  }
+  return problems;
 }
 
 /** A sign in a category that the package does not define would be missing from the library (SWR-CMS-051). */

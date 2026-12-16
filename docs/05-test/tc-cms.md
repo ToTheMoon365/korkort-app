@@ -4,7 +4,7 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.7
+version: 1.8
 date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -339,7 +339,7 @@ id: TC-CMS-024
 title: Free tier selection
 verifies: SWR-CMS-038
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-030 Free exam format
@@ -351,7 +351,7 @@ id: TC-CMS-030
 title: Free exam format
 verifies: SWR-CMS-053, SYS-095
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-031 Car B free tier
@@ -416,3 +416,4 @@ status: approved
 | 1.5 | 2026-12-11 | TC-CMS-008 and TC-CMS-028 passed: Vitest tests in packages/content-schema and tools/content that carry their IDs check the road sign model, the road sign categories and the languages of the sign meaning (WP-014). |
 | 1.6 | 2026-12-13 | TC-CMS-006 passed. The review on 2026-12-13 compared the car B format with Trafikverket's pages on the knowledge test for B (last updated 25 November 2026) and on adapted tests (last updated 15 May 2026). The test has 70 questions ("Provet innehåller 70 frågor med svarsalternativ"), 5 of them are test questions that do not count, so 65 are scored, 52 points pass ("Får du 52 poäng eller mer är provet godkänt"), and the time is 50 minutes ("Provtiden är 50 minuter"). The extended time for B is 75 minutes for the written test, and the oral tests take 90 minutes. Both pages are in the record of the check in `content/se-b/package.yaml`. `pnpm content:release` requires that record with the first release and with every change of the format, and `tools/content/content.test.ts` tests it (SWR-CMS-007). The format does not list the tests with an interpreter, which take 100 minutes for the written test of B and 120 minutes for the oral tests. |
 | 1.7 | 2026-12-16 | Change request for D-134: TC-CMS-030 checks the free exam's own format, and TC-CMS-031 reviews the free tier of car B. |
+| 1.8 | 2026-12-16 | TC-CMS-024 and TC-CMS-030 passed: Vitest tests in tools/content that carry their IDs build releases of the test package with its free tier, with 50 free practice questions, and with faulty free exam formats and exams (WP-085). |

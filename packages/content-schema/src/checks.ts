@@ -10,6 +10,8 @@ import {
   type ContentItem,
   type ContentPackage,
   type ContentState,
+  type ExamFormat,
+  type FreeTier,
   type LocalizedText,
   type Question,
   type RoadSign,
@@ -234,18 +236,8 @@ export function checkPackage(definition: ContentPackage): ContentProblem[] {
         report(`testAreas[${String(index)}].name.${language}`, message);
       }
     }
-    if (!Object.hasOwn(examFormat.questionsPerTestArea, area.id)) {
-      report('examFormat.questionsPerTestArea', `has no number for test area ${area.id}`);
-    }
   });
-  for (const area of Object.keys(examFormat.questionsPerTestArea)) {
-    if (!testAreas.some(({ id }) => id === area)) {
-      report(
-        `examFormat.questionsPerTestArea.${area}`,
-        `names test area ${area}, which the package does not have`,
-      );
-    }
-  }
+  problems.push(...checkFormatAreas(definition, examFormat, 'examFormat', 'SWR-CMS-036'));
   for (const category of duplicates(roadSignCategories.map(({ id }) => id)))
     report('roadSignCategories', `lists ${category} twice`, 'SWR-CMS-050');
   roadSignCategories.forEach((category, index) => {
@@ -256,26 +248,87 @@ export function checkPackage(definition: ContentPackage): ContentProblem[] {
       }
     }
   });
-  problems.push(...checkExamFormat(definition));
+  problems.push(...checkExamFormat(definition.id, examFormat, 'examFormat'));
+  if (definition.freeTier !== undefined) {
+    problems.push(...checkFreeTier(definition, definition.freeTier));
+  }
   return problems;
 }
 
 /**
- * The numbers of the exam format must fit together (SWR-CMS-005): the test
+ * The free tier on its own (SWR-CMS-038, SWR-CMS-053): its exam format names
+ * every test area of the package and fits together as the full one does, the
+ * exam has as many questions as its format, and no question is listed twice,
+ * also not as a practice question and an exam question (D-134). The release
+ * build checks that the questions are in the release and match the test areas
+ * of the format.
+ */
+function checkFreeTier(definition: ContentPackage, freeTier: FreeTier): ContentProblem[] {
+  const { practiceQuestions, examQuestions, examFormat } = freeTier;
+  const problems: ContentProblem[] = [];
+  const report = (path: string, message: string, requirement: string): void => {
+    problems.push({ item: definition.id, path: `freeTier.${path}`, message, requirement });
+  };
+  const at = 'freeTier.examFormat';
+  problems.push(...checkFormatAreas(definition, examFormat, at, 'SWR-CMS-053'));
+  problems.push(...checkExamFormat(definition.id, examFormat, at));
+  if (examQuestions.length !== examFormat.questions) {
+    const message = `lists ${String(examQuestions.length)} questions, but its format has ${String(examFormat.questions)}`;
+    report('examQuestions', message, 'SWR-CMS-053');
+  }
+  for (const id of duplicates(practiceQuestions))
+    report('practiceQuestions', `lists ${id} twice`, 'SWR-CMS-038');
+  for (const id of duplicates(examQuestions))
+    report('examQuestions', `lists ${id} twice`, 'SWR-CMS-038');
+  for (const id of new Set(examQuestions)) {
+    if (practiceQuestions.includes(id)) {
+      report('examQuestions', `names ${id}, which is a free practice question too`, 'SWR-CMS-038');
+    }
+  }
+  return problems;
+}
+
+/** An exam format gives a number, maybe 0, for each test area of the package, and names no other. */
+function checkFormatAreas(
+  definition: ContentPackage,
+  format: ExamFormat,
+  at: string,
+  requirement: string,
+): ContentProblem[] {
+  const named = Object.keys(format.questionsPerTestArea);
+  const areas = definition.testAreas.map(({ id }) => id);
+  const report = (path: string, message: string): ContentProblem => ({
+    item: definition.id,
+    path,
+    message,
+    requirement,
+  });
+  return [
+    ...areas
+      .filter((area) => !named.includes(area))
+      .map((area) => report(`${at}.questionsPerTestArea`, `has no number for test area ${area}`)),
+    ...named
+      .filter((area) => !areas.includes(area))
+      .map((area) =>
+        report(
+          `${at}.questionsPerTestArea.${area}`,
+          `names test area ${area}, which the package does not have`,
+        ),
+      ),
+  ];
+}
+
+/**
+ * The numbers of an exam format must fit together (SWR-CMS-005): the test
  * areas add up to the number of questions, and neither the scored questions
  * nor the pass mark exceed it. A pass mark above the scored questions could
  * never be reached, so it is rejected too.
  */
-function checkExamFormat(definition: ContentPackage): ContentProblem[] {
-  const { questions, scored, passMark, questionsPerTestArea } = definition.examFormat;
+function checkExamFormat(item: string, format: ExamFormat, at: string): ContentProblem[] {
+  const { questions, scored, passMark, questionsPerTestArea } = format;
   const problems: ContentProblem[] = [];
   const report = (field: string, message: string): void => {
-    problems.push({
-      item: definition.id,
-      path: `examFormat.${field}`,
-      message,
-      requirement: 'SWR-CMS-005',
-    });
+    problems.push({ item, path: `${at}.${field}`, message, requirement: 'SWR-CMS-005' });
   };
   const total = Object.values(questionsPerTestArea).reduce((sum, count) => sum + count, 0);
   if (total !== questions) {

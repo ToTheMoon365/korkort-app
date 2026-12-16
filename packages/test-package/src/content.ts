@@ -90,6 +90,39 @@ function provision(chapter: number, section: number): Input<'provision'> {
   };
 }
 
+/**
+ * The free tier (SWR-CMS-038), drawn at random with the two road sign
+ * questions in it: question 2 of test area 2, with sign options, is a
+ * practice question, and question 1, whose sign is needed to answer, is in
+ * the exam. The exam takes each knowledge point once and has the numbers of
+ * the car B free exam (SYS-176), with 4, 3 and 3 questions from the three
+ * test areas. The tests that change questions 1 to 10 of test area 1 leave
+ * the free tier alone.
+ */
+const freeTier = {
+  practiceQuestions: ['test-q-1-18', 'test-q-2-02', 'test-q-2-13', 'test-q-2-15', 'test-q-3-15'],
+  examQuestions: [
+    'test-q-1-12',
+    'test-q-1-22',
+    'test-q-1-23',
+    'test-q-1-25',
+    'test-q-2-01',
+    'test-q-2-06',
+    'test-q-2-22',
+    'test-q-3-04',
+    'test-q-3-05',
+    'test-q-3-16',
+  ],
+  examFormat: {
+    questions: 10,
+    scored: 10,
+    passMark: 8,
+    timeLimitMinutes: 7,
+    extendedTimeLimitsMinutes: [11, 13],
+    questionsPerTestArea: { 'area-1': 4, 'area-2': 3, 'area-3': 3 },
+  },
+} satisfies NonNullable<Input<'package'>['freeTier']>;
+
 function definition(): Input<'package'> {
   const areas = range(shape.testAreas).map((area) => ({ id: areaId(area), name: areaName(area) }));
   const categories = range(shape.roadSignsPerCategory.length).map((category) => ({
@@ -117,6 +150,7 @@ function definition(): Input<'package'> {
       checkedOn: '2026-12-01',
       sources: ['https://example.com/test-exam-format'],
     },
+    freeTier,
   };
 }
 

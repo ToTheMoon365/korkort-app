@@ -25,6 +25,7 @@ export {
   type ContentPackage,
   type ContentState,
   type ExamFormat,
+  type FreeTier,
   type LocalizedText,
   type Origin,
   type Provision,

@@ -43,6 +43,28 @@ describe('package definitions', () => {
     ]);
   });
 
+  it('check the shape of the free tier, and name its requirements (SWR-CMS-038, SWR-CMS-053)', () => {
+    const freeTier = {
+      practiceQuestions: ['q-1'],
+      examQuestions: ['q-2', 'q-3'],
+      examFormat: {
+        questions: 2,
+        scored: 2,
+        passMark: 2,
+        timeLimitMinutes: 2,
+        questionsPerTestArea: { 'area-1': 1, 'area-2': 1 },
+      },
+    };
+    const withFreeTier = { ...definition, freeTier };
+    expect(problems(withFreeTier)).toEqual([]);
+    expect(problems(changed(withFreeTier, ['freeTier', 'practiceQuestions'], []))).toEqual([
+      'se-b: freeTier.practiceQuestions: needs at least one question (SWR-CMS-038)',
+    ]);
+    expect(problems(removed(withFreeTier, 'freeTier', 'examFormat', 'passMark'))).toEqual([
+      'se-b: freeTier.examFormat.passMark: is required (SWR-CMS-053)',
+    ]);
+  });
+
   it('require the name of each test area in every content language', () => {
     expect(problems(removed(definition, 'testAreas', 1, 'name', 'so'))).toEqual([
       'se-b: testAreas[1].name.so: the name of test area area-2 lacks Somali (SWR-CMS-036)',

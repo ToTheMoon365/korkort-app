@@ -56,3 +56,16 @@ examFormat:
 examFormatCheck:
   checkedOn: 2026-12-01
   sources: [ https://example.com/test-exam-format ]
+freeTier:
+  practiceQuestions: [ test-q-1-18, test-q-2-02, test-q-2-13, test-q-2-15, test-q-3-15 ]
+  examQuestions: [ test-q-1-12, test-q-1-22, test-q-1-23, test-q-1-25, test-q-2-01, test-q-2-06, test-q-2-22, test-q-3-04, test-q-3-05, test-q-3-16 ]
+  examFormat:
+    questions: 10
+    scored: 10
+    passMark: 8
+    timeLimitMinutes: 7
+    extendedTimeLimitsMinutes: [ 11, 13 ]
+    questionsPerTestArea:
+      area-1: 4
+      area-2: 3
+      area-3: 3

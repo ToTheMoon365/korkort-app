@@ -4,7 +4,7 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.8
+version: 1.9
 date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -726,7 +726,7 @@ The content schema shall mark the questions and the fixed exam simulation of a p
 id: SWR-CMS-038
 title: Free tier selection
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -743,7 +743,7 @@ The content schema shall give the free exam simulation of a package an exam form
 id: SWR-CMS-053
 title: Free exam format
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -953,3 +953,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.6 | 2026-12-11 | SWR-CMS-013, SWR-CMS-049, SWR-CMS-050 and SWR-CMS-051 are verified: WP-014 adds the sign category and meaning to the road sign, the road sign categories to the package and the release check of the categories, and TC-CMS-008 and TC-CMS-028 pass. |
 | 1.7 | 2026-12-13 | SWR-CMS-006, SWR-CMS-007 and SWR-CMS-008 are verified, because TC-CMS-006 passed. The content build now requires the record of the check of the exam format against the authority's pages with the first release of a package and with every release that changes the format. The record stays in the package folder, so the release format stays the same. |
 | 1.8 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot, so SWR-CMS-038 moves from the launch to the pilot. SWR-CMS-053 gives the free exam simulation an exam format of its own, and SWR-CMS-054 sets the free tier of car B. |
+| 1.9 | 2026-12-16 | SWR-CMS-038 and SWR-CMS-053 are verified: WP-085 adds the free tier with its own exam format to the package definition, the checks of the free tier and the free exam format, and the release check that each release has a free tier whose questions it holds. Releases move to format 3. TC-CMS-024 and TC-CMS-030 pass. SWR-CMS-054 waits for the approved car B questions (WP-089). |
