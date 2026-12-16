@@ -4,11 +4,13 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 
 import { PGlite } from '@electric-sql/pglite';
+import type { ContentRelease } from '@kortklar/content-schema';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
 import {
   addStaff,
+  contentReleases,
   createApp,
   createAuth,
   schema,
@@ -34,7 +36,8 @@ export const testAppUrl = 'https://kortklar.example/app';
  * email service refuses to send, as it does when an address does not exist.
  * The coach and the payments are off unless `coach` and `payments` are
  * given, the API sells the packages of `catalogue`, by default the pilot's,
- * and it logs to `log`, or by default to the console.
+ * holds the content `releases`, by default none, and it logs to `log`, or by
+ * default to the console.
  */
 export async function testApi(
   options: {
@@ -43,6 +46,7 @@ export async function testApi(
     payments?: PaymentOptions;
     catalogue?: Catalogue;
     log?: Logger;
+    releases?: readonly ContentRelease[];
   } = {},
 ) {
   const client = new PGlite();
@@ -74,6 +78,7 @@ export async function testApi(
     payments: options.payments,
     ...(options.catalogue === undefined ? {} : { catalogue: options.catalogue }),
     ...(options.log === undefined ? {} : { log: options.log }),
+    releases: contentReleases(options.releases ?? []),
   });
   return { db, auth, app, mailbox, close: () => client.close() };
 }

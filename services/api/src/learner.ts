@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 
 import type { Auth } from './auth.ts';
+import type { ContentReleases } from './content.ts';
 import type { Database } from './db/database.ts';
 import {
   errorReportRequest,
@@ -26,6 +27,8 @@ import {
 export interface LearnerOptions {
   db: Database;
   auth: Auth;
+  /** The content releases, whose free tiers decide which answers made without an account join it. */
+  releases: ContentReleases;
 }
 
 /**
@@ -35,7 +38,7 @@ export interface LearnerOptions {
  * the answers to surveys and the reasons for stopping (WP-035).
  * Each needs the session of the learner's device, sent as a bearer token.
  */
-export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
+export function learnerRoutes({ db, auth, releases }: LearnerOptions): Hono {
   const learner = new Hono();
 
   /** The signed-in account, or undefined. */
@@ -131,7 +134,7 @@ export function learnerRoutes({ db, auth }: LearnerOptions): Hono {
     if (!request.success) {
       return c.json({ error: 'Invalid sync.', issues: z.flattenError(request.error) }, 400);
     }
-    const result = await sync(db, userId, request.data, new Date());
+    const result = await sync(db, userId, request.data, new Date(), releases);
     if ('refused' in result) return c.json({ error: 'An answer has a time in the future.' }, 400);
     return c.json(result.synced);
   });

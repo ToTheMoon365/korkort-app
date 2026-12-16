@@ -7,7 +7,9 @@
 // crash reports, the share of sessions without a crash, and the daily
 // product metrics. WP-035 adds the surveys and the reasons for stopping.
 // WP-012 adds the update server of the app (ADR-010). WP-028 adds the price
-// table, the orders and their payments with Mollie in test mode.
+// table, the orders and their payments with Mollie in test mode. WP-086 adds
+// the content releases, the free tier without sign-in and the answers made
+// without an account.
 export { createApp, type AppOptions } from './app.ts';
 export { createAuth, sessionDays, signInCodes, type Auth, type AuthOptions } from './auth.ts';
 export { bedrockModel, bedrockRegion, type BedrockOptions } from './bedrock.ts';
@@ -25,6 +27,12 @@ export {
   type CoachOptions,
 } from './coach.ts';
 export { codesPerHour } from './codes.ts';
+export {
+  contentReleases,
+  readReleases,
+  type ContentReleases,
+  type FreeTierContent,
+} from './content.ts';
 export { addDays, mondayOf, startOfSwedishDay } from './days.ts';
 export type { Database } from './db/database.ts';
 export * as schema from './db/schema.ts';

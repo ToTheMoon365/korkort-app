@@ -4,6 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import { adminRoutes, type AdminOptions } from './admin.ts';
 import { pilotCatalogue } from './catalogue.ts';
 import { coachRoutes, type CoachOptions } from './coach.ts';
+import { contentReleases, contentRoutes, type ContentReleases } from './content.ts';
 import { databaseAnswers } from './health.ts';
 import { learnerRoutes } from './learner.ts';
 import { jsonLogger, type Logger } from './log.ts';
@@ -22,14 +23,20 @@ export interface AppOptions extends AdminOptions {
   phase?: 'pilot' | 'launch';
   /** Where the API logs. The default writes JSON lines. */
   log?: Logger;
+  /**
+   * The content releases that the API holds, by default none. They give the
+   * free tier that the API serves without sign-in (SWR-API-062), and decide
+   * which answers made without an account join it (SWR-API-105).
+   */
+  releases?: ContentReleases | undefined;
 }
 
 /**
  * The API's routes. The health check is at /health, Better Auth serves
  * sign-in and sessions under /api/auth, the admin functions are under
  * /api/admin, the coach is at /api/coach, the app's updates are under
- * /api/updates (ADR-010), and the prices, orders, Mollie's webhook and the
- * learner's sync and reports are under /api.
+ * /api/updates (ADR-010), and the prices, orders, Mollie's webhook, the free
+ * tier of each package and the learner's sync and reports are under /api.
  */
 export function createApp(options: AppOptions): Hono {
   if ((options.phase ?? 'pilot') === 'pilot' && options.payments?.provider.mode === 'live') {
@@ -39,6 +46,7 @@ export function createApp(options: AppOptions): Hono {
   }
   const log = options.log ?? jsonLogger;
   const catalogue = options.catalogue ?? pilotCatalogue;
+  const releases = options.releases ?? contentReleases([]);
   const app = new Hono();
   // An unexpected error is logged with its name only, because its message
   // may quote a query with a session token (SWR-API-091).
@@ -55,6 +63,7 @@ export function createApp(options: AppOptions): Hono {
   app.route('/api/coach', coachRoutes({ ...options, log, coach: options.coach }));
   app.route('/api/updates', updateRoutes(options));
   app.route('/api', orderRoutes({ ...options, catalogue, payments: options.payments, log }));
-  app.route('/api', learnerRoutes(options));
+  app.route('/api', contentRoutes({ releases }));
+  app.route('/api', learnerRoutes({ ...options, releases }));
   return app;
 }

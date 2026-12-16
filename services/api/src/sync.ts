@@ -3,10 +3,14 @@
 // changed on the account since its previous sync, with the valid
 // entitlements (SWR-API-006, SWR-API-007, SWR-API-064 to SWR-API-066,
 // SWR-API-068) and a survey for the learner (SWR-API-072). A sync without a
-// cursor is a restore: it returns everything.
+// cursor is a restore: it returns everything. The first sync after sign-in
+// also brings the answers that the device made without an account, of which
+// only those to free-tier questions join the account (SWR-API-063,
+// SWR-API-105).
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
+import { isFreeQuestion, type ContentReleases } from './content.ts';
 import type { Database } from './db/database.ts';
 import { answerEvents, settings } from './db/schema.ts';
 import { validEntitlements, type ValidEntitlement } from './entitlements.ts';
@@ -39,6 +43,17 @@ const answerEvent = z.object({
 });
 export type SyncedAnswerEvent = z.output<typeof answerEvent>;
 
+/** An answer event as a device uploads it. */
+const uploadedEvent = answerEvent.extend({
+  /**
+   * Whether the device made the answer without an account, before it signed
+   * in (SWR-APP-097). Only an answer to a question of the free tier of its
+   * release joins the account (SWR-API-105).
+   */
+  withoutAccount: z.boolean().default(false),
+});
+type UploadedEvent = z.output<typeof uploadedEvent>;
+
 /** The learner's settings (SWR-API-068, D-117). */
 const settingValues = z.object({
   interfaceLanguage: language,
@@ -63,7 +78,7 @@ const changedSettings = z.object({
 export const syncRequest = z.object({
   /** The last change that the device has from the API, or null for a restore. */
   cursor: z.number().int().min(0).nullable(),
-  events: z.array(answerEvent).max(maxEventsPerSync).default([]),
+  events: z.array(uploadedEvent).max(maxEventsPerSync).default([]),
   settings: changedSettings.nullable().default(null),
 });
 export type SyncRequest = z.output<typeof syncRequest>;
@@ -73,6 +88,14 @@ export interface SyncResponse {
   cursor: number;
   /** The IDs of the uploaded events, which the API has now, also when it had them before. */
   confirmed: string[];
+  /**
+   * The IDs of the uploaded answers that the device made without an account
+   * to questions outside the free tier of their release. They never join the
+   * account (SWR-API-105), so the device need not send them again. An answer
+   * made without an account from a release that the API does not hold is
+   * neither confirmed nor refused, so the device sends it again later.
+   */
+  refused: string[];
   /** The answer events from the account's other devices since the cursor, oldest first. */
   events: SyncedAnswerEvent[];
   /** The settings when they changed since the cursor, or null. */
@@ -106,25 +129,53 @@ function fromTheFuture(event: SyncedAnswerEvent, now: Date): boolean {
 export type SyncResult = { synced: SyncResponse } | { refused: 'future event' };
 
 /**
+ * The uploaded events that join the account, and the IDs of those that never
+ * will: an answer made without an account joins only when its question is
+ * in the free tier of its release (SWR-API-105). One from a release that the
+ * API does not hold is in neither list, so the device sends it again.
+ */
+function sortUploads(
+  events: readonly UploadedEvent[],
+  releases: ContentReleases,
+): { taken: SyncedAnswerEvent[]; refused: string[] } {
+  const taken: SyncedAnswerEvent[] = [];
+  const refused: string[] = [];
+  for (const { withoutAccount, ...event } of events) {
+    if (!withoutAccount) {
+      taken.push(event);
+      continue;
+    }
+    const release = releases.release(event.package, event.release);
+    if (release === undefined) continue;
+    if (isFreeQuestion(release, event.questionId)) taken.push(event);
+    else refused.push(event.id);
+  }
+  return { taken, refused };
+}
+
+/**
  * Takes the device's changes and returns the account's changes since its
  * cursor. The syncs of one account run one at a time, so that the changes
  * get their order in the order in which they are stored, and a device
- * never skips one.
+ * never skips one. `releases` tells which answers made without an account
+ * may join the account.
  */
 export async function sync(
   db: Database,
   userId: string,
   request: SyncRequest,
   now: Date,
+  releases: ContentReleases,
 ): Promise<SyncResult> {
   if (request.events.some((event) => fromTheFuture(event, now))) return { refused: 'future event' };
+  const { taken, refused } = sortUploads(request.events, releases);
   const response = await db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${userId}))`);
 
-    if (request.events.length > 0) {
+    if (taken.length > 0) {
       await tx
         .insert(answerEvents)
-        .values(request.events.map((event) => ({ ...event, userId })))
+        .values(taken.map((event) => ({ ...event, userId })))
         .onConflictDoNothing({ target: answerEvents.id });
     }
 
@@ -147,11 +198,12 @@ export async function sync(
       .where(and(eq(answerEvents.userId, userId), gt(answerEvents.change, since)))
       .orderBy(asc(answerEvents.change));
     const [current] = await tx.select().from(settings).where(eq(settings.userId, userId));
-    const uploaded = new Set(request.events.map((event) => event.id));
+    const uploaded = new Set(taken.map((event) => event.id));
     const cursor = Math.max(since, ...changed.map((event) => event.change), current?.change ?? 0);
     return {
       cursor,
       confirmed: [...uploaded],
+      refused,
       events: changed.filter((event) => !uploaded.has(event.id)).map(wireEvent),
       settings:
         current !== undefined && current.change > since
