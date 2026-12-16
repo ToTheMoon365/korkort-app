@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.6
-date: 2026-12-13
+version: 1.7
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -342,6 +342,30 @@ level: unit
 status: approved
 ```
 
+### TC-CMS-030 Free exam format
+
+Give the free exam of the test package a format of its own, then try a format whose area counts do not add up, and a free exam whose questions do not match its format. Expected: the release carries the format of the free exam beside the full one, and the checks reject the two faulty ones.
+
+```test
+id: TC-CMS-030
+title: Free exam format
+verifies: SWR-CMS-053, SYS-095
+level: unit
+status: approved
+```
+
+### TC-CMS-031 Car B free tier
+
+Read the free tier of the car B release. Expected: five practice questions and ten other questions, two from each test area, all approved; a free exam format of ten questions, a pass mark of eight, seven minutes and extended limits of 11 and 13 minutes; and the PO's approval of the chosen questions.
+
+```test
+id: TC-CMS-031
+title: Car B free tier
+verifies: SWR-CMS-054, SYS-176
+level: review
+status: approved
+```
+
 ## 8. Content tool and releases from the launch
 
 ### TC-CMS-025 Content tool roles and import
@@ -391,3 +415,4 @@ status: approved
 | 1.4 | 2026-12-10 | Change request for D-109: TC-CMS-029 counts the questions of the car B release that the pilot starts with (SWR-CMS-052, SYS-170). |
 | 1.5 | 2026-12-11 | TC-CMS-008 and TC-CMS-028 passed: Vitest tests in packages/content-schema and tools/content that carry their IDs check the road sign model, the road sign categories and the languages of the sign meaning (WP-014). |
 | 1.6 | 2026-12-13 | TC-CMS-006 passed. The review on 2026-12-13 compared the car B format with Trafikverket's pages on the knowledge test for B (last updated 25 November 2026) and on adapted tests (last updated 15 May 2026). The test has 70 questions ("Provet innehåller 70 frågor med svarsalternativ"), 5 of them are test questions that do not count, so 65 are scored, 52 points pass ("Får du 52 poäng eller mer är provet godkänt"), and the time is 50 minutes ("Provtiden är 50 minuter"). The extended time for B is 75 minutes for the written test, and the oral tests take 90 minutes. Both pages are in the record of the check in `content/se-b/package.yaml`. `pnpm content:release` requires that record with the first release and with every change of the format, and `tools/content/content.test.ts` tests it (SWR-CMS-007). The format does not list the tests with an interpreter, which take 100 minutes for the written test of B and 120 minutes for the oral tests. |
+| 1.7 | 2026-12-16 | Change request for D-134: TC-CMS-030 checks the free exam's own format, and TC-CMS-031 reviews the free tier of car B. |

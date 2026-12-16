@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.13
-date: 2026-12-13
+version: 1.14
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -510,6 +510,30 @@ level: integration
 status: passed
 ```
 
+### TC-API-060 Free tier without sign-in
+
+Without a session, ask for the free tier of the test package, for its full release and for one of its other questions. Expected: the free tier comes with its practice questions, its free exam and the free exam's format, and the other two requests are refused.
+
+```test
+id: TC-API-060
+title: Free tier without sign-in
+verifies: SWR-API-062, SYS-080
+level: integration
+status: approved
+```
+
+### TC-API-061 Free answers at sign-in
+
+Sign in a device that sends the answers it made before sign-in, to free-tier questions and to other questions, and send them again. Expected: only the answers to free-tier questions join the account, once, and a second device of the account gets them.
+
+```test
+id: TC-API-061
+title: Free answers at sign-in
+verifies: SWR-API-063, SWR-API-105, SYS-096
+level: integration
+status: approved
+```
+
 ## 8. Sync between devices
 
 ### TC-API-036 Restore time
@@ -766,3 +790,4 @@ status: approved
 | 1.11 | 2026-12-13 | TC-API-053 passed: `services/api/test/server.test.ts` stops the API's database, PGlite on files, calls the health check, and starts the database again on the same files (WP-010). The test of the start script also gets 503 from a PostgreSQL address that cannot be reached. |
 | 1.12 | 2026-12-13 | Change request: TC-API-026 expects one of the seven sources in SWR-API-041. D-114 added the free access code as the seventh source, but the test case still said six. |
 | 1.13 | 2026-12-14 | Change request for D-127: TC-API-059 checks the order lines and the billing address of a payment by Klarna. |
+| 1.14 | 2026-12-16 | Change request for D-134: TC-API-060 checks that the API serves the free tier, and only it, without sign-in. TC-API-061 checks that only the answers to free-tier questions made before sign-in join the account. |

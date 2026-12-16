@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.0
-date: 2026-12-05
+version: 1.1
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -297,7 +297,7 @@ rationale: The result tells the learner where to practise next.
 
 ### SYS-018 Extended time
 
-The system shall let the learner choose an extended time limit of 75 or 90 minutes in the car B exam simulation.
+The system shall let the learner choose an extended time limit of 75 or 90 minutes in the full car B exam simulation.
 
 ```req
 id: SYS-018
@@ -877,3 +877,4 @@ rationale: Asking at the right time increases the number of reported results.
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-052, approved by the PO's merge. |
+| 1.1 | 2026-12-16 | Change request for D-134: SYS-018 applies to the full car B exam simulation. The free exam simulation has its own extended limits (SYS-176). |

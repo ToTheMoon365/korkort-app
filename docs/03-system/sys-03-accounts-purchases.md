@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.4
-date: 2026-12-10
+version: 1.5
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -196,10 +196,10 @@ id: SYS-080
 title: Free tier without an account
 type: functional
 status: approved
-priority: should
-phase: launch
+priority: must
+phase: pilot
 parents: STK-025
-sources: D-017
+sources: D-017, D-134
 verification: test
 rationale: Asking for an eID before trying would stop many from trying (BG-005). Free progress stays on the device and carries over (SYS-096).
 ```
@@ -450,9 +450,9 @@ title: Free tier contents
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: STK-025
-sources: D-017
+sources: D-017, D-134
 verification: test
 rationale: The size of the free tier is a business setting that the PO can tune.
 ```
@@ -467,10 +467,28 @@ title: Free progress carries over
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: STK-025
+sources: D-134
 verification: test
 rationale: Losing progress at purchase would punish the learners we want to convert.
+```
+
+### SYS-176 Car B free tier
+
+The car B package for Sweden shall give its free tier five practice questions and an exam simulation of ten other questions, two from each test area, with a pass mark of eight correct answers, a time limit of seven minutes and extended time limits of 11 and 13 minutes.
+
+```req
+id: SYS-176
+title: Car B free tier
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: STK-025
+sources: D-134
+verification: inspection
+rationale: The PO set the free taste (D-134). Seven minutes for ten questions keeps the pace of the full test, 50 minutes for 70 questions, and a pass at eight is its share of 80 %. The extended limits keep the ratio of SYS-018, 1.5 and 1.8 times the time limit. The values are content data and can change with the package.
 ```
 
 ### SYS-097 Gift codes
@@ -708,3 +726,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.2 | 2026-12-07 | Clarification: SYS-093 applies to purchases outside the app stores, and the business owner refunds purchases outside the App Store (SYS-094). The stores send their own receipts, and only Apple can refund App Store purchases (ADR-009). |
 | 1.3 | 2026-12-10 | Change request for D-114: SYS-173 adds free access codes, and SYS-174 lets the business owner end access that an invitation or a code gave. |
 | 1.4 | 2026-12-14 | Change request for D-127: SYS-175 offers payment by Klarna from the launch. SYS-088 keeps Swish and card for the pilot. |
+| 1.5 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SYS-080, SYS-095 and SYS-096 move from the launch to the pilot, and SYS-080 becomes a must. SYS-176 is new: the free tier of car B gives five practice questions and an exam simulation of ten other questions in seven minutes, with a pass mark of eight. |
