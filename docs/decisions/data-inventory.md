@@ -3,8 +3,8 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.19
-date: 2026-12-13
+version: 0.20
+date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
@@ -116,7 +116,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-017 | A staff account: the email address, the two-factor secret and the role. The table `staff` marks an account (PD-001) as a staff account and holds the time when it became one. The two-factor secret follows with SWR-API-088. The business owner's address also gets the cost cap warning. | Secure staff access to the admin and the content tool. | Legitimate interest | API database | Until the staff account is closed. | SWR-API-088, SWR-AI-014 |
 | PD-018 | The staff access log: the staff account, the time, the action and the affected account. | Show who accessed personal data, for security and accountability. | Legitimate interest | API database | 12 months. | SWR-API-089 |
 | PD-019 | Application logs: the request, its status and timing, error codes, and the token counts and costs of coach calls. They include the account's random ID where a request needs it. They contain no IP address, identity number, payment data, sign-in code, session token or coach text. | Run the service and find faults. | Legitimate interest | Scaleway Cockpit, Paris (SVC-001) | 7 days, Cockpit's free default for logs. | SWR-API-091, SWR-AI-025 |
-| PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091 |
+| PD-020 | The IP address of each request to the API and the web pages. | Deliver the response. | Contract for testers. Legitimate interest for learners who try the app without an account (D-134), such as when the app asks for the free tier, and for other visitors of the web pages. | Scaleway's network (SVC-001). The API neither logs nor stores it (G-4). | Not stored by the system. | SWR-API-091, SWR-API-062 |
 | PD-021 | The emails that the API sends: sign-in codes, codes that confirm a new address, invitations, notices of a changed address and the cost cap warning to the business owner. For each email, Scaleway keeps the recipient address, the subject, the time and the delivery status. It deletes the content once the recipient's mail server accepts it. Subjects carry no code and no other personal data (G-5). | Deliver the email. | Contract. Legitimate interest for invitations. | Scaleway Transactional Email, Paris (SVC-001) | Content: until it is delivered. Sending records: as long as the sending domain is active. The sending records of an erased account are deleted on request to Scaleway's support (G-5). | SWR-API-009, SWR-API-015, SWR-ADM-007 |
 | PD-022 | A verification record of a content item: the result, the verifier and the time. A person is recorded by role, such as "Product Owner", and never by name, because every release carries the records to every device. An AI agent is recorded with its model. | Show who verified each item against its sources (D-037). | Legitimate interest | The repository, and every content release | As long as the release archive keeps the item version. | SWR-CMS-029, SWR-CMS-033 |
 
@@ -219,3 +219,4 @@ None yet.
 | 0.17 | 2026-12-13 | WP-035: on the device, the survey replies and the reasons after a break (PD-016) wait in the table `outbox` until the API has them, and PD-026 names the last use of the app, which only the device keeps. A report now leaves the device as soon as the API took or refused it, as PD-009 and PD-013 to PD-016 say; before, the device kept the reports that it had sent. |
 | 0.18 | 2026-12-13 | WP-011: the app shows the privacy notice, which follows section 4, and the terms of use (SWR-APP-082, SWR-APP-083). G-6 and G-7 are closed: the PO is named as the controller with a contact address from the build's environment, and the pilot invites testers from 15 with a guardian's acceptance of the terms for those under 18 (D-123). A new rule keeps the privacy notice in step with section 4. |
 | 0.19 | 2026-12-14 | D-127: from the launch, a payment by Klarna sends the buyer's billing data to Mollie, which passes it on to Klarna. Section 5 plans the data, SVC-005 names it, and SVC-007 adds Klarna as an independent controller. |
+| 0.20 | 2026-12-16 | WP-086 (D-134): a learner who tries the app without an account has no contract with us yet, so legitimate interest is the basis for the IP address of their requests to the API, such as for the free tier (PD-020, SWR-API-062). |

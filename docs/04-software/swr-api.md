@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.17
+version: 1.18
 date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1112,7 +1112,7 @@ The API shall serve the free-tier content of each package without sign-in.
 id: SWR-API-062
 title: Free tier without sign-in
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-080
@@ -1129,7 +1129,7 @@ The API shall add the answer events made on a device before sign-in to the accou
 id: SWR-API-063
 title: Free answers added at sign-in
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-096
@@ -1146,7 +1146,7 @@ Of the answer events made on a device before sign-in, the API shall add to the a
 id: SWR-API-105
 title: Only free answers before sign-in
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-096
@@ -1814,3 +1814,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.15 | 2026-12-13 | WP-010 adds the start script of the API's service, its settings from the environment, email through Scaleway and the migrate script. SWR-API-097 is verified, because TC-API-053 passes: the health check asks the database. |
 | 1.16 | 2026-12-14 | Change request for D-127: SWR-API-104 sends the order lines and the billing address with a payment by Klarna, from the launch. |
 | 1.17 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot. SWR-API-062 and SWR-API-063 move from the launch to the pilot, and SWR-API-062 becomes a must. SWR-API-105 is new: of the answers made before sign-in, only those to free-tier questions join the account. |
+| 1.18 | 2026-12-16 | SWR-API-062, SWR-API-063 and SWR-API-105 are verified: WP-086 lets the API hold the content releases and serve the free tier of each package without sign-in, and the sync adds an answer made without an account only when its question is in the free tier of its release. TC-API-060 and TC-API-061 pass. |

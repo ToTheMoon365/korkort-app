@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.14
+version: 1.15
 date: 2026-12-16
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -512,14 +512,14 @@ status: passed
 
 ### TC-API-060 Free tier without sign-in
 
-Without a session, ask for the free tier of the test package, for its full release and for one of its other questions. Expected: the free tier comes with its practice questions, its free exam and the free exam's format, and the other two requests are refused.
+Without a session, ask for the free tier of the test package, and ask the coach about one of its free questions. Expected: the free tier of the newest release comes with its practice questions, its free exam, the free exam's format and the wording of the provisions that they cite, and with no other question of the package, and the coach is refused. In the pilot the app carries its releases (SWR-APP-112), so the API serves no other content of a package.
 
 ```test
 id: TC-API-060
 title: Free tier without sign-in
 verifies: SWR-API-062, SYS-080
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-061 Free answers at sign-in
@@ -531,7 +531,7 @@ id: TC-API-061
 title: Free answers at sign-in
 verifies: SWR-API-063, SWR-API-105, SYS-096
 level: integration
-status: approved
+status: passed
 ```
 
 ## 8. Sync between devices
@@ -791,3 +791,4 @@ status: approved
 | 1.12 | 2026-12-13 | Change request: TC-API-026 expects one of the seven sources in SWR-API-041. D-114 added the free access code as the seventh source, but the test case still said six. |
 | 1.13 | 2026-12-14 | Change request for D-127: TC-API-059 checks the order lines and the billing address of a payment by Klarna. |
 | 1.14 | 2026-12-16 | Change request for D-134: TC-API-060 checks that the API serves the free tier, and only it, without sign-in. TC-API-061 checks that only the answers to free-tier questions made before sign-in join the account. |
+| 1.15 | 2026-12-16 | TC-API-060 and TC-API-061 passed: Vitest tests in services/api/test/free-tier.test.ts that carry their IDs (WP-086). TC-API-060 follows the pilot, in which the app carries its releases and the API serves no other content of a package: the free tier holds no other question, and the coach refuses a learner without an account. |
