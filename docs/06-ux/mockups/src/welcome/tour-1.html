@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/400Regular/ReadexPro_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/500Medium/ReadexPro_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/600SemiBold/ReadexPro_600SemiBold.ttf); font-weight: 600; }
+:root { --background: #faf7f2; --text: #1e2a3b; --muted: #4a5568; --border: #7d8799; --accent: #29588e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e5de; font-family: Readex, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+.stage { display: flex; gap: 56px; padding: 56px 64px 64px; align-items: flex-start; }
+.phone { position: relative; flex: none; width: 360px; height: 780px; border-radius: 44px; overflow: hidden; background: var(--background);
+  box-shadow: 0 0 0 8px #15181d, 0 0 0 9px #3b414b, 0 28px 60px rgba(30, 42, 59, .22); }
+.abs { position: absolute; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 28px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px 0 24px; font: 500 13px/1 Roboto, Arial, sans-serif; color: var(--text); z-index: 5; }
+.gb { position: absolute; bottom: 9px; left: 50%; width: 108px; height: 4px; border-radius: 2px; background: var(--text); opacity: .8; transform: translateX(-50%); }
+.display { font: 600 32px/40px Readex; letter-spacing: -0.3px; }
+.body { font: 400 16px/24px Readex; color: var(--muted); }
+.foot { position: absolute; left: 12px; right: 12px; bottom: 40px; height: 48px; display: flex; align-items: center; justify-content: space-between; }
+.quiet { height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 4px; font: 500 16px/24px Readex; color: var(--muted); }
+.quiet.next { color: var(--accent); font-weight: 600; }
+.dots { display: flex; gap: 8px; align-items: center; }
+.dots i { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--border); }
+.dots i.on { width: 24px; background: var(--accent); }
+.note { width: 300px; padding-top: 8px; }
+.note h1 { margin: 0; font: 600 24px/32px Readex; }
+.note p { margin: 10px 0 0; font: 400 15px/22px Readex; color: var(--muted); }
+</style></head>
+<body>
+<div class="stage" id="stage"></div>
+<script src="../ux/brand.js"></script>
+<script src="../ux/icons.js"></script>
+<script src="tour-common.js"></script>
+<script src="scene.js"></script>
+<script src="vehicles.js"></script>
+<script>
+// The crossroads, a little larger in the room that the raised wave frees. At 410 dp the arms have faded out before the edges of the screen.
+const scene = (w, top) => `<svg class="abs" style="top:${top}px;left:${(W - w) / 2}px" width="${w}" height="${pf1(w * 425 / 640)}" viewBox="-320 -235 640 425">
+  <defs>${sceneDefs}</defs>${crossroads()}</svg>`;
+function pf1(n) { return +n.toFixed(1); }
+const page1 = phone(`${scene(410, 196)}${waveRaised}${texts('Förstå trafiken.<br>Klara provet.', 'Vägmärken, regler och situationer, förklarade med lagen bakom.', 536)}${foot(1)}`);
+document.getElementById('stage').innerHTML = page1 + note(1, [
+  'En korsning där alla fordon möts: bussen mot bilen, lastbilen mot MC:n och en taxi i kö. Grönt för bussen, rött för lastbilen.',
+  'Samma höjda våg som på sida 2 till 4, och korsningen är lite större i utrymmet som vågen lämnar.',
+  'Ingen knapp. Man sveper, eller trycker Nästa. Hoppa över går direkt till inloggningen.',
+  'Rörelse: ljusen slår om och fordonen kör i tur och ordning, ritat och animerat i appen. Med minskad rörelse står allt still.',
+]);
+</script>
+</body></html>

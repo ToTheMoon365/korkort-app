@@ -20,7 +20,8 @@ The folder `src` holds the HTML and JavaScript that draw the images:
 
 - `src/welcome` holds the tour pages `tour-1.html` to `tour-4.html` and their shared parts in `tour-common.js`. That file has the wave, the texts, the footer and the coach's avatar.
 - `src/welcome/scene.js` and `src/welcome/vehicles.js` draw the crossroads in isometric projection.
-- `src/welcome/packages.js` draws the six package vehicles from the side.
+- `src/welcome/packages.js` draws the six package vehicles from the side, and `src/welcome/paket-showroom.html` shows them at a large size.
+- `src/welcome/avatar.html` shows the coach's avatar on its own.
 - `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image:
@@ -32,6 +33,6 @@ To render a page, open it in Chrome. A headless Chrome can also save it as an im
 
 The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/readex-pro`, so run `pnpm install` first. The font is under the SIL Open Font License 1.1.
 
-The icons in `src/ux/icons.js` are Lucide icons, taken from `lucide-react-native` under the ISC licence, as in the app. `src/ux/icons.cjs` writes the file from the installed package.
+The icons in `src/ux/icons.js` are Lucide icons, taken from `lucide-react-native` as in the app, under the ISC licence and, for the icons that come from Feather, the MIT licence. The file starts with both. To write it again from the installed package, run `node icons.cjs` in `src/ux`.
 
 ESLint and Prettier skip the folder, because these are drawings and not code of the product.

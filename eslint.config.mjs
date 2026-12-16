@@ -18,6 +18,8 @@ export default defineConfig(
     'coverage/',
     'apps/learner/android/',
     'apps/learner/ios/',
+    // Drawings of the UX design, which are not code of the product.
+    'docs/06-ux/mockups/',
   ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
