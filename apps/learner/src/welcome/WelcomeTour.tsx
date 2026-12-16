@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
   Pressable,
-  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -103,14 +102,17 @@ const last = pages.length - 1;
 /** The largest scale of a picture, so that a tablet does not blow it up. */
 const largestScale = 1.4;
 
-/**
- * The most of its space that a picture fills in height, so that it keeps room
- * above and below and never crowds the wave or the title.
- */
-const fill = 0.85;
-
 /** The spring of the pages after Next: settles without overshoot (expo-animation skill). */
 const pageSpring = { duration: 400, dampingRatio: 1 } as const;
+
+/**
+ * How a page leaves and arrives: it moves with the pager, beside the next
+ * page and never over it, and fades out and shrinks a little as it leaves
+ * the middle, while the next one fades in and grows. Halfway, both show a
+ * third, so that the screen is never empty.
+ */
+const fadeBy = 0.85;
+const leaving = 0.94;
 
 /** The lowest point of the brand wave, as a share of its width: BrandWave draws it 390 wide and 330 high. */
 const waveLowest = 298 / 390;
@@ -123,7 +125,7 @@ const waveReach = waveLowest - 138 / 360;
 /** The most of the screen's height that the wave takes, so that a short screen keeps room for the pages. */
 const waveMost = 0.18;
 
-/** The space between the texts of a page and the footer. */
+/** The space between the texts of a page and the row of Skip, the dots and Next, or Get started. */
 const pageBottom = spacing.l;
 /** The space between Get started and the row of Skip, the dots and Next under it. */
 const footerGap = spacing.s;
@@ -171,17 +173,19 @@ function measured(lengths: readonly (number | undefined)[]): lengths is readonly
  * which the learner pages through with Next or by swiping, and leaves with
  * Skip on any page or Get started on the last. The wave and the footer stay
  * in place, and only the pages move, each as one piece with its picture and
- * its texts. Skip, the dots and Next stand in one row at the bottom, and on
- * the way to the last page Skip and Next fade out where they stand, while
- * Get started fades in above the dots. The long dot and the fades follow the
- * finger. The pages run from right to left in Arabic. When the system
- * reduces motion, Next changes the page at once.
+ * its texts: the page on the screen fades out and shrinks a little as it
+ * leaves, and the next one fades in and grows as it comes. Skip, the dots and Next stand in one row at the bottom,
+ * and on the way to the last page Skip and Next fade out where they stand,
+ * while Get started fades in above the dots. The pages, the long dot and the
+ * fades follow the finger. The pages run from right to left in Arabic. When
+ * the system reduces motion, the pages do not shrink, and Next changes the
+ * page at once.
  *
  * Every page has the same layout, computed from the screen: the wave at the
- * top, the picture in the middle, and the title and the text above the
- * footer, at the same height on every page. The picture takes the height
- * that the rest leaves, within its least and largest size, and stands in the
- * middle of it.
+ * top, the picture in the middle, and the title and the text above the row,
+ * at the same height on the first three pages, and on the last above Get
+ * started. The picture takes the height that the rest leaves, within its
+ * least and largest size, and stands in the middle of it.
  */
 export function WelcomeTour({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
@@ -211,14 +215,23 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
   // The wave reaches down to waveY, and the pages start below it.
   const waveY = Math.min(width * waveReach, height * waveMost);
   const top = Math.max(insets.top, waveY) + spacing.m;
-  // The title and the text of every page take the room of the tallest, so
-  // that they stand at the same height on every page. The picture gets the
-  // rest of the pager's height, less a dp for rounding.
-  const texts = measured(textHeights) ? Math.max(...textHeights) : undefined;
-  const region =
-    pagerHeight === undefined || texts === undefined
+  // The pages reach down to the row of Skip, the dots and Next. The last
+  // leaves room at its bottom for Get started, which stands over the pager.
+  const bottomOf = (index: number) => pageBottom + (index === last ? zone + footerGap : 0);
+  // The title and the text of the first three pages take the room of the
+  // tallest, so that they stand at the same height on each. The last page,
+  // whose texts stand higher, above Get started, takes the room of its own.
+  const textsOf = (index: number) => {
+    if (!measured(textHeights)) return undefined;
+    return index === last ? textHeights[last] : Math.max(...textHeights.slice(0, last));
+  };
+  // The picture gets the rest of the pager's height, less a dp for rounding.
+  const regionOf = (index: number) => {
+    const texts = textsOf(index);
+    return pagerHeight === undefined || texts === undefined
       ? undefined
-      : pagerHeight - top - spacing.l - texts - pageBottom - 1;
+      : pagerHeight - top - spacing.l - texts - bottomOf(index) - 1;
+  };
 
   // The dots stand between Skip and Next. When Skip or Next is too wide for
   // them, as at a large text size, they stand under the row instead.
@@ -347,10 +360,14 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
           <TourPage
             key={tourPage.key}
             page={tourPage}
+            slot={slotOf(tourPage.index)}
+            offset={offset}
+            motion={!reduceMotion}
             width={width}
             top={top}
-            region={region}
-            texts={texts}
+            bottom={bottomOf(tourPage.index)}
+            region={regionOf(tourPage.index)}
+            texts={textsOf(tourPage.index)}
             onTexts={(length) => {
               measuredTexts(tourPage.index, length);
             }}
@@ -363,27 +380,34 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
           />
         ))}
       </Animated.ScrollView>
+      {/*
+        The footer stands over the bottom of the pager by the room of Get
+        started, which the last page leaves free, so that the pager keeps its
+        height on every page and the first three use that room. Get started
+        hides a page that scrolls under it at a large text size.
+      */}
       <View
-        style={[styles.footer, { paddingBottom: insets.bottom + spacing.s }]}
+        style={[
+          styles.footer,
+          { marginTop: -(zone + footerGap), paddingBottom: insets.bottom + spacing.s },
+        ]}
+        pointerEvents="box-none"
         testID="action-bar"
       >
-        {/* Get started has its place on every page, so that the pages keep their height. */}
-        <View style={{ height: zone }}>
-          <Animated.View
-            style={[styles.start, arrive]}
-            pointerEvents={page === last ? 'box-none' : 'none'}
-            accessibilityElementsHidden={page !== last}
-            importantForAccessibility={page === last ? 'auto' : 'no-hide-descendants'}
+        <Animated.View
+          style={[styles.start, { height: zone + footerGap }, arrive]}
+          pointerEvents={page === last ? 'box-none' : 'none'}
+          accessibilityElementsHidden={page !== last}
+          importantForAccessibility={page === last ? 'auto' : 'no-hide-descendants'}
+        >
+          <View
+            onLayout={(event: LayoutChangeEvent) => {
+              setZone(Math.max(minTouchSize, event.nativeEvent.layout.height));
+            }}
           >
-            <View
-              onLayout={(event: LayoutChangeEvent) => {
-                setZone(Math.max(minTouchSize, event.nativeEvent.layout.height));
-              }}
-            >
-              <Button label={t('welcome.start')} onPress={onDone} testID="welcome-start" />
-            </View>
-          </Animated.View>
-        </View>
+            <Button label={t('welcome.start')} onPress={onDone} testID="welcome-start" />
+          </View>
+        </Animated.View>
         <View style={styles.line}>
           {dotsInRow ? <Dots page={page} offset={offset} width={width} rtl={rtl} inRow /> : null}
           <Animated.View
@@ -434,12 +458,19 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
  * The picture fills that space as far as its page allows and stands in the
  * middle of it, so that no screen leaves a gap on one side. The page scrolls
  * only when its content is taller than the screen, as at a large text size.
- * Screen readers reach only the page on the screen.
+ * Screen readers and fingers reach only the page on the screen.
+ *
+ * The page fades out and shrinks a little as the pager moves it away from
+ * the middle, while the page beside it fades in and grows.
  */
 function TourPage({
   page,
+  slot,
+  offset,
+  motion,
   width,
   top,
+  bottom,
   region,
   texts,
   onTexts,
@@ -451,8 +482,12 @@ function TourPage({
   testID,
 }: {
   page: Page;
+  slot: number;
+  offset: SharedValue<number>;
+  motion: boolean;
   width: number;
   top: number;
+  bottom: number;
   region: number | undefined;
   texts: number | undefined;
   onTexts: (height: number) => void;
@@ -475,15 +510,24 @@ function TourPage({
   // Until then, the page measures the picture at its size in the drawings,
   // near the size that it will get, where its texts wrap as they will.
   const ready = natural !== undefined && region !== undefined;
-  const scale = ready
-    ? Math.min(largest, Math.max(least, (region * fill) / natural))
-    : Math.min(1, largest);
+  const scale = ready ? Math.min(largest, Math.max(least, region / natural)) : Math.min(1, largest);
   const overflow = content > viewport + 1;
 
+  const away = useAnimatedStyle(() => {
+    // How far the pager has moved the page from the middle, in pages.
+    const far = width > 0 ? Math.min(1, Math.abs(offset.get() / width - slot)) : 0;
+    const share = Math.min(1, far / fadeBy);
+    return {
+      opacity: 1 - share * share * (3 - 2 * share),
+      transform: motion ? [{ scale: 1 - (1 - leaving) * far }] : [],
+    };
+  });
+
   return (
-    <ScrollView
-      style={[{ width }, { direction }]}
-      contentContainerStyle={[styles.page, { paddingTop: top }]}
+    <Animated.ScrollView
+      style={[{ width }, { direction }, away]}
+      contentContainerStyle={[styles.page, { paddingTop: top, paddingBottom: bottom }]}
+      pointerEvents={current ? 'auto' : 'none'}
       scrollEnabled={overflow}
       showsVerticalScrollIndicator={overflow}
       alwaysBounceVertical={false}
@@ -532,7 +576,7 @@ function TourPage({
           </AppText>
         </View>
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 
@@ -623,7 +667,6 @@ const styles = StyleSheet.create({
   page: {
     flexGrow: 1,
     paddingHorizontal: pageMargin,
-    paddingBottom: pageBottom,
   },
   region: {
     flexGrow: 1,
@@ -653,7 +696,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: footerSide,
   },
   line: {
-    marginTop: footerGap,
     justifyContent: 'center',
   },
   row: {
@@ -662,13 +704,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   start: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
     justifyContent: 'center',
     paddingHorizontal: pageMargin - footerSide,
+    paddingBottom: footerGap,
+    backgroundColor: colours.background,
   },
   quiet: {
     minHeight: minTouchSize,

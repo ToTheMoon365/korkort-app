@@ -9,6 +9,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import * as Reanimated from 'react-native-reanimated';
 
 import RootLayout from '../../app/_layout';
 import type { Language } from '../i18n/languages';
@@ -56,6 +57,40 @@ async function swipeTo(slot: number) {
       nativeEvent: { contentOffset: { x: slot * width, y: 0 } },
     });
   });
+}
+
+/** Lays an element out at a size, as the device does; the pages off the screen too. */
+async function layout(testID: string, size: { width: number; height: number }) {
+  await act(async () => {
+    await fireEvent(screen.getByTestId(testID, { includeHiddenElements: true }), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, ...size } },
+    });
+  });
+}
+
+/**
+ * Moves the pager under the finger to a share of the way from the first page
+ * to the second, without letting it go. The stand-in for Reanimated computes
+ * the styles when the tour renders, so a measured width of Skip renders it.
+ */
+async function movePager(share: number) {
+  const { width } = Dimensions.get('window');
+  await act(async () => {
+    await fireEvent.scroll(screen.getByTestId('welcome-pager'), {
+      nativeEvent: { contentOffset: { x: share * width, y: 0 } },
+    });
+  });
+  await layout('welcome-skip', { width: 60 + share, height: 48 });
+}
+
+/** The opacity and the transforms of a page. */
+function pageMotion(page: number) {
+  const style: ViewStyle =
+    StyleSheet.flatten(
+      screen.getByTestId(`welcome-page-${String(page)}`, { includeHiddenElements: true }).props
+        .style as StyleProp<ViewStyle>,
+    ) ?? {};
+  return { opacity: style.opacity, transform: style.transform };
 }
 
 beforeEach(() => {
@@ -171,20 +206,12 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
   it('sizes each picture to the space between the wave and the texts, within its least and largest size', async () => {
     const { width } = Dimensions.get('window');
     await startApp();
-    // The pages off the screen are hidden from screen readers, but are laid out.
-    const layout = async (testID: string, size: { width: number; height: number }) => {
-      await act(async () => {
-        await fireEvent(screen.getByTestId(testID, { includeHiddenElements: true }), 'layout', {
-          nativeEvent: { layout: { x: 0, y: 0, ...size } },
-        });
-      });
-    };
     const crossroadsWidth = () =>
       (screen.getByTestId('crossroads').props.style as { width: number }).width;
     const { paddingTop: top } = StyleSheet.flatten(
       screen.getByTestId('welcome-page-1').props.contentContainerStyle as StyleProp<ViewStyle>,
     ) as { paddingTop: number };
-    // The titles and texts of the four pages: the tallest sets the room of all.
+    // The titles and texts of the four pages: the tallest of the first three sets their room.
     for (const [page, height] of [
       [1, 120],
       [2, 96],
@@ -203,13 +230,107 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     await layout('welcome-pager', { width, height: pagerFor(2000) });
     expect(crossroadsWidth()).toBeCloseTo(410 * Math.min((width * 1.25) / 410, 1.4));
 
-    // Less room: it fills 85 % of the space, and keeps room above and below.
+    // Less room: it fills the space, whose margins keep room above and below.
     await layout('welcome-pager', { width, height: pagerFor(300) });
-    expect(crossroadsWidth()).toBeCloseTo((410 * (300 * 0.85)) / 230);
+    expect(crossroadsWidth()).toBeCloseTo((410 * 300) / 230);
 
     // Too little room: it keeps 0.6 of its drawn size, and the page scrolls.
     await layout('welcome-pager', { width, height: pagerFor(100) });
     expect(crossroadsWidth()).toBeCloseTo(410 * 0.6);
+  });
+
+  it('leaves room on the last page for Get started, which stands over the pager', async () => {
+    await startApp();
+    const bottom = (page: number) =>
+      (
+        StyleSheet.flatten(
+          screen.getByTestId(`welcome-page-${String(page)}`, { includeHiddenElements: true }).props
+            .contentContainerStyle as StyleProp<ViewStyle>,
+        ) as { paddingBottom: number }
+      ).paddingBottom;
+    // The first three pages reach down to the row of Skip, the dots and Next.
+    expect([1, 2, 3].map(bottom)).toEqual([24, 24, 24]);
+    // The last leaves room for Get started, 48 dp high, and the 8 dp under it.
+    expect(bottom(4)).toBe(24 + 48 + 8);
+    expect(screen.getByTestId('action-bar')).toHaveStyle({ marginTop: -(48 + 8) });
+
+    // Its picture gets the space that its own title and text leave above Get started.
+    const { paddingTop: top } = StyleSheet.flatten(
+      screen.getByTestId('welcome-page-1').props.contentContainerStyle as StyleProp<ViewStyle>,
+    ) as { paddingTop: number };
+    for (const [page, height] of [
+      [1, 120],
+      [2, 96],
+      [3, 136],
+      [4, 112],
+    ] as const) {
+      await layout(`welcome-page-${String(page)}-texts`, { width: 320, height });
+    }
+    // The packages are 320 dp wide at the size of the drawings, and here 400 dp high.
+    await layout('welcome-page-4-art', { width: 320, height: 400 });
+    const { width } = Dimensions.get('window');
+    await layout('welcome-pager', { width, height: top + 300 + 24 + 136 + 24 + 1 });
+    const space = 300 + 136 - 112 - (48 + 8);
+    const art = StyleSheet.flatten(
+      screen.getByTestId('welcome-page-4-art', { includeHiddenElements: true }).props
+        .style as StyleProp<ViewStyle>,
+    ) as { width: number };
+    expect(art.width).toBeCloseTo((320 * space) / 400);
+  });
+
+  it('fades a page out as it leaves and the next in, beside it and never over it, and never leaves the screen empty', async () => {
+    await startApp();
+    expect(pageMotion(1)).toEqual({ opacity: 1, transform: [{ scale: 1 }] });
+    expect(pageMotion(2)).toEqual({ opacity: 0, transform: [{ scale: 0.94 }] });
+    // The share of the fade at a distance from the middle, eased in and out.
+    const faded = (distance: number) => {
+      const share = Math.min(1, distance / 0.85);
+      return share * share * (3 - 2 * share);
+    };
+
+    // A quarter of the way: the first page has begun to fade out and shrink,
+    // and the second has begun to fade in. Neither moves from its place in the pager.
+    await movePager(0.25);
+    expect(pageMotion(1).opacity).toBeCloseTo(1 - faded(0.25));
+    expect(pageMotion(1).transform).toEqual([{ scale: 1 - 0.06 * 0.25 }]);
+    expect(pageMotion(2).opacity).toBeCloseTo(1 - faded(0.75));
+
+    // Halfway, both show a third.
+    await movePager(0.5);
+    expect(pageMotion(1).opacity).toBeCloseTo(1 - faded(0.5));
+    expect(pageMotion(2).opacity).toBeCloseTo(1 - faded(0.5));
+    expect(1 - faded(0.5)).toBeGreaterThan(0.33);
+
+    // Three quarters of the way, the second page is as the first was at a quarter.
+    await movePager(0.75);
+    expect(pageMotion(2).opacity).toBeCloseTo(1 - faded(0.25));
+    expect(pageMotion(2).transform).toEqual([{ scale: 1 - 0.06 * 0.25 }]);
+  });
+
+  it('does not shrink the pages when the system reduces motion', async () => {
+    jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
+    await startApp();
+    await movePager(0.5);
+    expect(pageMotion(1).transform).toEqual([]);
+    expect(pageMotion(1).opacity).toBeGreaterThan(0);
+    expect(pageMotion(1).opacity).toBeLessThan(1);
+  });
+
+  it('lets fingers and screen readers reach only the page on the screen', async () => {
+    await startApp();
+    const page = (number: number) =>
+      screen.getByTestId(`welcome-page-${String(number)}`, { includeHiddenElements: true });
+    expect([1, 2, 3, 4].map((number) => page(number).props.pointerEvents as string)).toEqual([
+      'auto',
+      'none',
+      'none',
+      'none',
+    ]);
+    await swipeTo(1);
+    expect(page(1).props.pointerEvents).toBe('none');
+    expect(page(2).props.pointerEvents).toBe('auto');
+    expect(page(2).props.importantForAccessibility).toBe('auto');
+    expect(page(1).props.importantForAccessibility).toBe('no-hide-descendants');
   });
 
   it('keeps the dots between Skip and Next, or under them when they leave no room', async () => {
