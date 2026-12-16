@@ -46,6 +46,9 @@
     "speed150": "1.5×",
     "package": "Package",
     "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
+    "tour": "Welcome tour",
+    "tourHint": "Shows the tour again, as when the app starts for the first time with nobody signed in. Only the development build offers this button.",
+    "showTour": "Show the tour again",
     "about": "About the app",
     "openSource": "Open-source software"
   },

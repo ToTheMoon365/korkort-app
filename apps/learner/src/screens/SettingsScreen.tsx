@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
+import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
@@ -18,12 +20,14 @@ import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
 import { markSettingsChanged } from '../sync/settings';
 import { readUpdateMode, writeUpdateMode, type UpdateMode } from '../updates/mode';
+import { tourStore } from '../welcome/tourStore';
 
 /** The update modes in the order the settings show them, the default first (D-125). */
 const updateModes: readonly UpdateMode[] = ['ask', 'automatic'];
 
 export function SettingsScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { language, setLanguage, secondary, setSecondary } = useLanguage();
   const { packages, packageId, choose } = useStudyPackages();
   const [speed, setSpeed] = useState(readSpeed);
@@ -185,6 +189,26 @@ export function SettingsScreen() {
                   )}
                 </Pressable>
               ))}
+            </View>
+          </View>
+        )}
+        {/* A tester sees the first start again without reinstalling the app (SWR-APP-151). */}
+        {__DEV__ && (
+          <View style={styles.section}>
+            <AppText accessibilityRole="header" style={styles.sectionTitle}>
+              {t('settings.tour')}
+            </AppText>
+            <AppText variant="muted">{t('settings.tourHint')}</AppText>
+            <View style={styles.options}>
+              <Button
+                label={t('settings.showTour')}
+                variant="secondary"
+                onPress={() => {
+                  tourStore.reset();
+                  router.dismissTo('/');
+                }}
+                testID="show-tour"
+              />
             </View>
           </View>
         )}

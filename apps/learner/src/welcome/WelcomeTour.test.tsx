@@ -7,14 +7,30 @@ import { AccessibilityInfo, Dimensions } from 'react-native';
 import RootLayout from '../../app/_layout';
 import type { Language } from '../i18n/languages';
 import { HomeScreen } from '../screens/HomeScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
 import { SignInScreen } from '../screens/SignInScreen';
 import { expectAccessible } from '../test/accessibility';
-import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
+import {
+  clearStoredChoices,
+  secureItems,
+  setDevelopmentBuild,
+  setDeviceLanguage,
+} from '../test/device';
 import { shownTexts, textsOf } from '../test/texts';
 
 import { tourStore } from './tourStore';
 
-const routes = { _layout: RootLayout, index: HomeScreen, 'sign-in': SignInScreen };
+// The other tests start on the home screen with a mock of the store (setup.ts).
+// These use the store itself, which clearStoredChoices() empties, so that each
+// starts as a new install.
+jest.unmock('./tourStore');
+
+const routes = {
+  _layout: RootLayout,
+  index: HomeScreen,
+  'sign-in': SignInScreen,
+  settings: SettingsScreen,
+};
 
 async function startApp() {
   const app = await renderRouter(routes, { initialUrl: '/' });
@@ -39,13 +55,11 @@ async function swipeTo(slot: number) {
 beforeEach(() => {
   clearStoredChoices();
   setDeviceLanguage('sv');
-  jest.mocked(tourStore.seen).mockReturnValue(false);
-  jest.mocked(tourStore.markSeen).mockClear();
 });
 
 afterEach(() => {
-  jest.mocked(tourStore.seen).mockReturnValue(true);
   jest.restoreAllMocks();
+  setDevelopmentBuild(true);
 });
 
 describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
@@ -80,7 +94,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.queryByRole('button', { name: 'Hoppa över' })).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Kom igång' }));
-    expect(tourStore.markSeen).toHaveBeenCalledTimes(1);
+    expect(tourStore.seen()).toBe(true);
     expect(screen).toHavePathname('/sign-in');
 
     // The home screen is below the sign-in, so the app is open without an account (SYS-080).
@@ -94,7 +108,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
 
-    expect(tourStore.markSeen).toHaveBeenCalledTimes(1);
+    expect(tourStore.seen()).toBe(true);
     expect(screen).toHavePathname('/sign-in');
   });
 
@@ -109,10 +123,35 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
   });
 
   it('shows the home screen once the tour is seen', async () => {
-    jest.mocked(tourStore.seen).mockReturnValue(true);
+    tourStore.markSeen();
     await startApp();
     expect(screen.queryByTestId('welcome-tour')).toBeNull();
     expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
+  });
+
+  it('shows the tour again from the settings of a development build', async () => {
+    tourStore.markSeen();
+    await startApp();
+    await fireEvent.press(screen.getByText('Inställningar'));
+    expect(screen.getByRole('header', { name: 'Välkomsttouren' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Visa touren igen' }));
+    expect(tourStore.seen()).toBe(false);
+    expect(screen).toHavePathname('/');
+    expect(
+      screen.getByRole('header', { name: 'Förstå trafiken. Klara provet.' }),
+    ).toBeOnTheScreen();
+    expect(pageLabel()).toBe('Sida 1 av 4');
+  });
+
+  it('offers no way back to the tour in a production build', async () => {
+    setDevelopmentBuild(false);
+    tourStore.markSeen();
+    await startApp();
+    await fireEvent.press(screen.getByText('Inställningar'));
+    expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Välkomsttouren' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Visa touren igen' })).toBeNull();
   });
 
   it('shows the home screen to a learner who is signed in', async () => {

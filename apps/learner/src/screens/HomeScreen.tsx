@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import { useAccount } from '../account/AccountProvider';
 import { tourStore } from '../welcome/tourStore';
@@ -17,7 +17,7 @@ import { StartScreen } from './StartScreen';
 export function HomeScreen() {
   const router = useRouter();
   const account = useAccount();
-  const [tourSeen, setTourSeen] = useState(() => tourStore.seen());
+  const tourSeen = useSyncExternalStore(tourStore.subscribe, tourStore.seen);
   if (tourSeen || account.state.status === 'signed in') return <StartScreen />;
   // Until the session is read, nothing shows, so that neither screen flashes by.
   if (account.state.status === 'loading') return null;
@@ -25,7 +25,6 @@ export function HomeScreen() {
     <WelcomeTour
       onDone={() => {
         tourStore.markSeen();
-        setTourSeen(true);
         router.push('/sign-in');
       }}
     />

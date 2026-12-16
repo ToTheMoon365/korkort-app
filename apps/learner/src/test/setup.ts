@@ -80,6 +80,7 @@ jest.mock('expo-sqlite/kv-store', () => {
       setItemSync: (key: string, value: string) => {
         items.set(key, value);
       },
+      removeItemSync: (key: string) => items.delete(key),
       clearSync: () => {
         items.clear();
         return true;
@@ -174,10 +175,15 @@ jest.mock('expo-splash-screen', () => ({
 }));
 
 // The tests start on the home screen, as for a learner who has seen the
-// welcome tour (SWR-APP-151). The tests of the tour show it with
-// jest.mocked(tourStore.seen).mockReturnValue(false).
+// welcome tour (SWR-APP-151). The tests of the tour use the store itself
+// with jest.unmock('./tourStore').
 jest.mock('../welcome/tourStore', () => ({
-  tourStore: { seen: jest.fn(() => true), markSeen: jest.fn() },
+  tourStore: {
+    seen: () => true,
+    markSeen: jest.fn(),
+    reset: jest.fn(),
+    subscribe: () => () => undefined,
+  },
 }));
 
 // The typeface loads from the app's assets through a native module (ADR-012).
