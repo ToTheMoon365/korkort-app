@@ -7,7 +7,12 @@
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { buildRelease, type ContentRelease, type PackageContent } from '@kortklar/content-schema';
+import {
+  buildRelease,
+  type ContentProblem,
+  type ContentRelease,
+  type PackageContent,
+} from '@kortklar/content-schema';
 
 import type { NextDevelopmentRelease } from './development.ts';
 import { readPackageFolder } from './folder.ts';
@@ -39,6 +44,9 @@ export function previewPackageId(packageId: string): string {
  * release rules apply as in the content build, with two exceptions:
  *
  * - The drafts need not cover the exam format yet (SWR-CMS-009).
+ * - The package need not have its free tier yet (SWR-CMS-038), which is
+ *   chosen once the questions are approved. A free tier that is there must
+ *   be right.
  * - A draft may change without a new version number until it is published
  *   (SWR-CMS-033), so the preview is built without the earlier releases.
  *
@@ -56,7 +64,9 @@ export function nextPreviewRelease(options: {
   if (content === undefined) return { release: undefined, problems, changed: false };
 
   const built = buildRelease(previewContent(content), { builtAt });
-  const releaseProblems = built.problems.filter(({ requirement }) => requirement !== 'SWR-CMS-009');
+  const releaseProblems = built.problems.filter(
+    (problem) => problem.requirement !== 'SWR-CMS-009' && !isMissingFreeTier(problem),
+  );
   const all = [...problems, ...releaseProblems];
   if (all.length > 0) return { release: undefined, problems: all, changed: false };
   if (previous !== undefined && sameContent(built.release, previous)) {
@@ -64,6 +74,10 @@ export function nextPreviewRelease(options: {
   }
   const release = { ...built.release, number: (previous?.number ?? 0) + 1 };
   return { release, problems: [], changed: true };
+}
+
+function isMissingFreeTier({ path, requirement }: ContentProblem): boolean {
+  return requirement === 'SWR-CMS-038' && path === 'freeTier';
 }
 
 /**

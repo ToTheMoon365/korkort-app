@@ -9,12 +9,12 @@ import {
   removed,
   source,
 } from './fixtures.ts';
-import { parseRelease } from './index.ts';
+import { parseRelease, releaseFormat } from './index.ts';
 
 const builtAt = '2026-12-10T08:00:00.000Z';
 
 const release = {
-  format: 2,
+  format: releaseFormat,
   number: 2,
   builtAt,
   package: {
@@ -32,8 +32,22 @@ const release = {
       timeLimitMinutes: 10,
       questionsPerTestArea: { 'area-1': 1 },
     },
+    freeTier: {
+      practiceQuestions: ['q-1'],
+      examQuestions: ['q-2'],
+      examFormat: {
+        questions: 1,
+        scored: 1,
+        passMark: 1,
+        timeLimitMinutes: 1,
+        questionsPerTestArea: { 'area-1': 1 },
+      },
+    },
   },
-  questions: [{ ...approvedQuestion(), publishedAt: builtAt }],
+  questions: [
+    { ...approvedQuestion(), publishedAt: builtAt },
+    { ...approvedQuestion('q-2'), publishedAt: builtAt },
+  ],
   roadSigns: [{ ...approvedRoadSign(), publishedAt: builtAt }],
   theorySections: [{ ...approvedTheorySection(), publishedAt: builtAt }],
   provisions: [
@@ -47,7 +61,10 @@ const release = {
       retrieved: '2026-12-01',
     },
   ],
-  published: { 'question/q-1': { 1: { at: builtAt, fingerprint: 'f1' } } },
+  published: {
+    'question/q-1': { 1: { at: builtAt, fingerprint: 'f1' } },
+    'question/q-2': { 1: { at: builtAt, fingerprint: 'f2' } },
+  },
 };
 
 describe('reading a release', () => {
@@ -55,11 +72,17 @@ describe('reading a release', () => {
     const read = parseRelease(JSON.parse(JSON.stringify(release)));
     expect(read).toMatchObject(release);
     expect(read.package.examFormat.extendedTimeLimitsMinutes).toEqual([]);
+    expect(read.package.freeTier?.examFormat.extendedTimeLimitsMinutes).toEqual([]);
+  });
+
+  it('reads a release without a free tier, as the preview of drafts may be', () => {
+    const preview = parseRelease(removed(release, 'package', 'freeTier'));
+    expect(preview.package.freeTier).toBeUndefined();
   });
 
   it('refuses a release in another format, and names both formats', () => {
     expect(() => parseRelease({ ...release, format: 1 })).toThrow(
-      'The release has format 1, but this code reads format 2.',
+      `The release has format 1, but this code reads format ${String(releaseFormat)}.`,
     );
     expect(() => parseRelease('not a release')).toThrow('The release has format undefined');
     expect(() => parseRelease(null)).toThrow('The release has format undefined');
@@ -73,6 +96,9 @@ describe('reading a release', () => {
     expect(() => parseRelease({ ...release, extra: true })).toThrow(/extra/);
     expect(() => parseRelease(removed(release, 'roadSigns', 0, 'meaning'))).toThrow(
       /roadSigns\[0\]\.meaning/,
+    );
+    expect(() => parseRelease(removed(release, 'package', 'freeTier', 'examFormat'))).toThrow(
+      /package\.freeTier\.examFormat/,
     );
   });
 });

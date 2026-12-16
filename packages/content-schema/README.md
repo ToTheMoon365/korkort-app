@@ -90,6 +90,28 @@ origin:
 
 The package definition lists its road sign categories in `roadSignCategories`, in the order in which the app shows them (SWR-CMS-050). Each category has an `id` and a `name` in every content language of the package. Countries group their signs differently, so each package defines its own categories, as it does its test areas.
 
+The package definition marks its free tier, which a learner can use without an account (SWR-CMS-038, D-134): practice questions, and a fixed exam simulation of other questions with an exam format of its own (SWR-CMS-053).
+
+```yaml
+freeTier:
+  practiceQuestions: [ se-b-q-0003, se-b-q-0017, ... ]
+  examQuestions: [ se-b-q-0021, se-b-q-0040, ... ]
+  examFormat:
+    questions: 10
+    scored: 10
+    passMark: 8
+    timeLimitMinutes: 7
+    extendedTimeLimitsMinutes: [ 11, 13 ]
+    questionsPerTestArea:
+      traffic-rules: 2
+      ...
+```
+
+- The exam has as many questions as its format, and takes from each test area the number that the format gives. The checks of the full format cover this one too (SWR-CMS-005).
+- No question is listed twice, and no question is both a practice question and an exam question.
+- A package folder may lack its free tier while its questions are written, but a release needs it, and every question that it names must be in the release.
+- The free format follows no authority, so it needs no record of a check (SWR-CMS-007).
+
 ## States and checks
 
 | State | Meaning | The checks require |
@@ -154,6 +176,7 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 - Every test area has at least as many knowledge points among the released questions as the exam format takes questions from it (SWR-CMS-009).
 - Every released question belongs to the package and to one of its test areas (SWR-CMS-023).
 - Every released road sign is in one of the road sign categories of the package (SWR-CMS-051).
+- The package has a free tier whose questions are in the release (SWR-CMS-038), and whose exam matches its format (SWR-CMS-053).
 
 The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
 
@@ -161,7 +184,7 @@ A release holds the package definition, the released items with their `published
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
-`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, and format 3 the free tier of the package. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 

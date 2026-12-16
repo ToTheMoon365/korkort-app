@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -8,8 +8,11 @@ import {
   checkPackage,
   formatProblem,
   formatSourceReference,
+  releaseFormat,
   type ContentPackage,
   type ContentRelease,
+  type FreeTier,
+  type PackageContent,
 } from '@kortklar/content-schema';
 import { testPackageFolder } from '@kortklar/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -194,6 +197,135 @@ describe('exam format', () => {
         requirement: 'SWR-CMS-009',
       },
     ]);
+  });
+});
+
+describe('the free tier (WP-085)', () => {
+  /** The free tier of the test package. */
+  function freeTierOf(content: PackageContent): FreeTier {
+    const { freeTier } = content.definition;
+    if (freeTier === undefined) throw new Error('The test package has no free tier.');
+    return freeTier;
+  }
+
+  /** The test package with a changed free tier. */
+  function withFreeTier(change: Partial<FreeTier>): PackageContent {
+    const content = testPackage();
+    const freeTier = { ...freeTierOf(content), ...change };
+    return { ...content, definition: { ...content.definition, freeTier } };
+  }
+
+  /** The problems of the package definition and of its release, as `path requirement`. */
+  function messages(content: PackageContent): string[] {
+    const { problems } = buildRelease(content, { builtAt: firstBuild });
+    return [...checkPackage(content.definition), ...problems].map(
+      ({ path: field, requirement }) => `${field} ${requirement}`,
+    );
+  }
+
+  it('TC-CMS-024 lists exactly the marked questions and the fixed exam as the free tier of the release', () => {
+    const content = testPackage();
+    const freeTier = freeTierOf(content);
+    expect(buildRelease(content, { builtAt: firstBuild })).toMatchObject({
+      problems: [],
+      release: { package: { freeTier } },
+    });
+
+    const practiceQuestions = content.items
+      .filter((item) => item.kind === 'question' && !freeTier.examQuestions.includes(item.id))
+      .map(({ id }) => id)
+      .slice(0, 50);
+    expect(practiceQuestions).toHaveLength(50);
+    const { release, problems } = buildRelease(withFreeTier({ practiceQuestions }), {
+      builtAt: firstBuild,
+    });
+    expect(problems).toEqual([]);
+    expect(release.package.freeTier).toEqual({ ...freeTier, practiceQuestions });
+  });
+
+  it('TC-CMS-030 carries the free exam format beside the full one, and rejects a format that does not add up and an exam that does not match its format', () => {
+    const content = testPackage();
+    const { release } = buildRelease(content, { builtAt: firstBuild });
+    expect(release.package.examFormat).toMatchObject({ questions: 12, timeLimitMinutes: 10 });
+    expect(release.package.freeTier?.examFormat).toEqual({
+      questions: 10,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 7,
+      extendedTimeLimitsMinutes: [11, 13],
+      questionsPerTestArea: { 'area-1': 4, 'area-2': 3, 'area-3': 3 },
+    });
+
+    const format = freeTierOf(content).examFormat;
+    const withFormat = (change: Partial<FreeTier['examFormat']>) =>
+      withFreeTier({ examFormat: { ...format, ...change } });
+    // The checks of the full format cover the free one (SWR-CMS-005).
+    expect(messages(withFormat({ questions: 11 }))).toEqual([
+      'freeTier.examFormat.questionsPerTestArea SWR-CMS-005',
+      'freeTier.examQuestions SWR-CMS-053',
+    ]);
+    expect(messages(withFormat({ passMark: 11 }))).toEqual([
+      'freeTier.examFormat.passMark SWR-CMS-005',
+    ]);
+    expect(messages(withFormat({ questionsPerTestArea: { 'area-1': 4, 'area-2': 6 } }))).toEqual([
+      'freeTier.examFormat.questionsPerTestArea SWR-CMS-053',
+      'freeTier.examQuestions SWR-CMS-053',
+      'freeTier.examQuestions SWR-CMS-053',
+    ]);
+
+    // An exam whose questions do not match its format.
+    const exam = freeTierOf(content).examQuestions;
+    const fromArea1 = exam.map((id) => (id === 'test-q-3-16' ? 'test-q-1-30' : id));
+    const { problems } = buildRelease(withFreeTier({ examQuestions: fromArea1 }), {
+      builtAt: firstBuild,
+    });
+    expect(problems.map(formatProblem)).toEqual([
+      'test: freeTier.examQuestions: has 5 questions from test area area-1, but its format takes 4 (SWR-CMS-053)',
+      'test: freeTier.examQuestions: has 2 questions from test area area-3, but its format takes 3 (SWR-CMS-053)',
+    ]);
+    expect(messages(withFreeTier({ examQuestions: exam.slice(0, 9) }))).toEqual([
+      'freeTier.examQuestions SWR-CMS-053',
+      'freeTier.examQuestions SWR-CMS-053',
+    ]);
+  });
+
+  it('needs a free tier in every release, with released questions that it lists once', () => {
+    const content = testPackage();
+    const definition: ContentPackage = { ...content.definition };
+    delete definition.freeTier;
+    expect(buildRelease({ ...content, definition }, { builtAt: firstBuild }).problems).toEqual([
+      {
+        item: 'test',
+        path: 'freeTier',
+        message: 'is missing, but a release needs the free tier of the package',
+        requirement: 'SWR-CMS-038',
+      },
+    ]);
+
+    const withdrawn = ['test-q-2-13', 'test-q-2-01'];
+    const { problems } = buildRelease(
+      {
+        ...content,
+        items: content.items.map((item) =>
+          withdrawn.includes(item.id) ? { ...item, state: 'withdrawn' as const } : item,
+        ),
+      },
+      { builtAt: firstBuild },
+    );
+    expect(problems.map(formatProblem)).toEqual([
+      'test: freeTier.practiceQuestions[2]: names question test-q-2-13, which the release does not contain (SWR-CMS-038)',
+      'test: freeTier.examQuestions[4]: names question test-q-2-01, which the release does not contain (SWR-CMS-038)',
+    ]);
+
+    const { practiceQuestions, examQuestions } = freeTierOf(content);
+    const twice = withFreeTier({
+      practiceQuestions: [...practiceQuestions, 'test-q-1-18', 'test-q-2-01'],
+    });
+    expect(checkPackage(twice.definition).map(formatProblem)).toEqual([
+      'test: freeTier.practiceQuestions: lists test-q-1-18 twice (SWR-CMS-038)',
+      'test: freeTier.examQuestions: names test-q-2-01, which is a free practice question too (SWR-CMS-038)',
+    ]);
+    expect(examQuestions).toContain('test-q-2-01');
   });
 });
 
@@ -393,7 +525,7 @@ describe('releases and the archive', () => {
 
     writeFileSync(file, JSON.stringify({ ...release, format: 1 }));
     expect(() => latestRelease(archive)).toThrow(
-      'is not a release that this build can read. The release has format 1, but this code reads format 2.',
+      `is not a release that this build can read. The release has format 1, but this code reads format ${String(releaseFormat)}.`,
     );
     writeFileSync(file, JSON.stringify({ ...release, questions: [{ id: 'q-1' }] }));
     expect(() => latestRelease(archive)).toThrow(/does not match the release schema/);
@@ -475,10 +607,11 @@ describe('the development release of the learner app (WP-006)', () => {
     // A release in an older format is no base for the next one, and one in a
     // newer format is refused.
     const file = path.join(temporaryFolder(), 'release.json');
-    writeFileSync(file, JSON.stringify({ ...first.release, format: 1 }));
+    writeFileSync(file, JSON.stringify({ ...first.release, format: releaseFormat - 1 }));
     expect(readDevelopmentRelease(file)).toBeUndefined();
-    writeFileSync(file, JSON.stringify({ ...first.release, format: 3 }));
-    expect(() => readDevelopmentRelease(file)).toThrow('The release has format 3');
+    const newer = releaseFormat + 1;
+    writeFileSync(file, JSON.stringify({ ...first.release, format: newer }));
+    expect(() => readDevelopmentRelease(file)).toThrow(`The release has format ${String(newer)}`);
     writeFileSync(file, JSON.stringify(first.release));
     expect(readDevelopmentRelease(file)).toEqual(first.release);
 
@@ -544,13 +677,15 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(new Set(release?.provisions.map(formatSourceReference))).toEqual(cited);
   });
 
-  it('lets the drafts leave test areas empty, but keeps the other release rules', () => {
+  it('lets the drafts leave test areas empty and go without a free tier, but keeps the other release rules', () => {
     // The drafts cover one test area, so the content build would fail on SWR-CMS-009.
     const { content } = readPackageFolder(previewPackageFolder);
     const testAreas = new Set(
       content?.items.flatMap((item) => (item.kind === 'question' ? [item.testArea] : [])),
     );
     expect(testAreas.size).toBeLessThan(content?.definition.testAreas.length ?? 0);
+    // The free questions are chosen once the questions are approved (SWR-CMS-038).
+    expect(content?.definition.freeTier).toBeUndefined();
 
     const folder = carBCopy();
     rmSync(path.join(folder, 'provisions', 'trafikforordningen-3-18.yaml'));
@@ -563,6 +698,35 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(new Set(missing.problems.map(({ requirement }) => requirement))).toEqual(
       new Set(['SWR-CMS-004']),
     );
+
+    // A free tier that is there must name questions of the preview.
+    const withFreeTier = carBCopy();
+    const areas = (content?.definition.testAreas ?? []).map(({ id }) => id);
+    const perArea = areas.map((area) => `      ${area}: ${area === 'traffic-rules' ? '1' : '0'}`);
+    appendFileSync(
+      path.join(withFreeTier, 'package.yaml'),
+      [
+        'freeTier:',
+        '  practiceQuestions: [ se-b-q-0001 ]',
+        '  examQuestions: [ se-b-q-0999 ]',
+        '  examFormat:',
+        '    questions: 1',
+        '    scored: 1',
+        '    passMark: 1',
+        '    timeLimitMinutes: 1',
+        '    questionsPerTestArea:',
+        ...perArea,
+        '',
+      ].join('\n'),
+    );
+    const wrong = nextPreviewRelease({
+      previous: undefined,
+      builtAt: firstBuild,
+      packageFolder: withFreeTier,
+    });
+    expect(wrong.problems.map(formatProblem)).toEqual([
+      'se-b-preview: freeTier.examQuestions[0]: names question se-b-q-0999, which the release does not contain (SWR-CMS-038)',
+    ]);
   });
 
   it('takes the next number when the content changes, and needs no new version number for a changed draft', () => {

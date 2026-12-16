@@ -72,11 +72,18 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   const [field] = path;
   const byField = typeof field === 'string' ? fieldRequirements[field] : undefined;
   if (byField !== undefined) return byField;
-  if (kind === 'package') return field === 'roadSignCategories' ? 'SWR-CMS-050' : 'SWR-CMS-036';
+  if (kind === 'package') return packageRequirement(path);
   if (kind === 'road-sign') return 'SWR-CMS-049';
   if (kind === 'provision') return 'SWR-CMS-004';
   if (kind === 'question') return path.includes('alt') ? 'SWR-CMS-015' : 'SWR-CMS-023';
   return 'SWR-CMS-024';
+}
+
+function packageRequirement(path: readonly PropertyKey[]): string {
+  const [field, child] = path;
+  if (field === 'roadSignCategories') return 'SWR-CMS-050';
+  if (field === 'freeTier') return child === 'examFormat' ? 'SWR-CMS-053' : 'SWR-CMS-038';
+  return 'SWR-CMS-036';
 }
 
 function textField(input: unknown, key: string): string | undefined {

@@ -34,7 +34,7 @@ The store keeps what the app shows. It leaves out the state and the records of o
 | Function | Returns |
 |---|---|
 | `installedPackages(db)` | The IDs of the packages whose releases the device holds |
-| `installedRelease(db, package)` | The release on the device: its number and format, the package definition with the exam format, and the wording of the cited provisions |
+| `installedRelease(db, package)` | The release on the device: its number and format, the package definition with the exam format and the free tier, and the wording of the cited provisions |
 | `publishedQuestions(db, package, testArea?)` | The questions, optionally of one test area (SWR-APP-002) |
 | `storedQuestion(db, package, id)` | One question |
 | `publishedRoadSigns(db, package)` | The road signs |
