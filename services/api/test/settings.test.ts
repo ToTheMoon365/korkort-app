@@ -34,6 +34,10 @@ describe('the settings of the API (ADR-003)', () => {
     expect(settingsFrom({ ...complete, PORT: '3000' })).toMatchObject({
       settings: { port: 3000 },
     });
+    // The folder of the content releases is optional (WP-086).
+    expect(settingsFrom({ ...complete, CONTENT_RELEASES: '/srv/releases' })).toMatchObject({
+      settings: { releasesFolder: '/srv/releases' },
+    });
   });
 
   it('names each missing setting, also one that is set but empty', () => {

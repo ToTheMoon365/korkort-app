@@ -8,6 +8,7 @@
 // section 3), so the service gives the app no `coach` option.
 import { createApp } from '../app.ts';
 import { createAuth } from '../auth.ts';
+import { contentReleases, readReleases } from '../content.ts';
 import { connect } from '../db/connect.ts';
 import { jsonLogger } from '../log.ts';
 import { scalewayMailer } from '../scaleway.ts';
@@ -26,6 +27,14 @@ async function main(): Promise<number> {
     return 2;
   }
   const { settings } = result;
+  let releases;
+  try {
+    releases = settings.releasesFolder === undefined ? [] : readReleases(settings.releasesFolder);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`The API cannot start, because of its content releases: ${reason}`);
+    return 2;
+  }
   const { db, close } = connect(settings.databaseUrl);
   const mailer = scalewayMailer(settings.mail);
   const auth = createAuth({
@@ -35,10 +44,10 @@ async function main(): Promise<number> {
     baseURL: settings.publicUrl,
   });
   const server = await startServer(
-    createApp({ db, auth, mailer, appUrl: settings.appUrl }),
+    createApp({ db, auth, mailer, appUrl: settings.appUrl, releases: contentReleases(releases) }),
     settings.port,
   );
-  jsonLogger('info', { event: 'server.started', port: server.port });
+  jsonLogger('info', { event: 'server.started', port: server.port, releases: releases.length });
   // The platform stops a container with SIGTERM, and a person in a terminal
   // with Ctrl+C. The open requests end before the database connections close.
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {

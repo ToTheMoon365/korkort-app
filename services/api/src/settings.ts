@@ -20,6 +20,11 @@ export interface Settings {
   appUrl: string;
   /** Scaleway's Transactional Email. */
   mail: Omit<ScalewayMailOptions, 'fetch'>;
+  /**
+   * The folder with the archives of the content releases, or undefined when
+   * the API holds none (WP-086).
+   */
+  releasesFolder: string | undefined;
 }
 
 /** The port when the environment names none. Scaleway's containers set PORT. */
@@ -76,6 +81,7 @@ const environment = z.object({
   MAIL_FROM: setting('must be an address').pipe(
     z.email({ error: 'must be the email address that sends, on the checked domain' }),
   ),
+  CONTENT_RELEASES: z.string().optional(),
 });
 
 /**
@@ -106,6 +112,7 @@ export function settingsFrom(
         projectId: values.SCW_DEFAULT_PROJECT_ID,
         from: values.MAIL_FROM,
       },
+      releasesFolder: values.CONTENT_RELEASES === '' ? undefined : values.CONTENT_RELEASES,
     },
   };
 }
