@@ -162,6 +162,51 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
   });
 
+  it('sizes each picture to the space above its text, within its least and largest size', async () => {
+    const { width } = Dimensions.get('window');
+    await startApp();
+    const layout = async (testID: string, size: { width: number; height: number }) => {
+      await act(async () => {
+        await fireEvent(screen.getByTestId(testID), 'layout', {
+          nativeEvent: { layout: { x: 0, y: 0, ...size } },
+        });
+      });
+    };
+    const crossroadsWidth = () =>
+      (screen.getByTestId('crossroads').props.style as { width: number }).width;
+    // The crossroads is 230 dp high at the size of the drawings, 410 dp wide.
+    await layout('welcome-page-1-art', { width: 410, height: 230 });
+
+    // Room to spare: it grows only to its largest size, here the cap for wide screens.
+    await layout('welcome-page-1-region', { width: 320, height: 2000 });
+    expect(crossroadsWidth()).toBeCloseTo(410 * Math.min((width * 1.25) / 410, 1.4));
+
+    // Less room: it fills the space.
+    await layout('welcome-page-1-region', { width: 320, height: 300 });
+    expect(crossroadsWidth()).toBeCloseTo(410 * Math.min(300 / 230, 1.4));
+
+    // Too little room: it keeps 0.6 of its drawn size, and the page scrolls.
+    await layout('welcome-page-1-region', { width: 320, height: 100 });
+    expect(crossroadsWidth()).toBeCloseTo(410 * Math.min((width / 360) * 0.6, 1.4));
+  });
+
+  it('scrolls a page only when its content is taller than the screen', async () => {
+    await startApp();
+    const page = () => screen.getByTestId('welcome-page-1');
+    await act(async () => {
+      await fireEvent(page(), 'layout', {
+        nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 600 } },
+      });
+      await fireEvent(page(), 'contentSizeChange', 360, 600);
+    });
+    expect(page().props.scrollEnabled).toBe(false);
+    await act(async () => {
+      await fireEvent(page(), 'contentSizeChange', 360, 720);
+    });
+    expect(page().props.scrollEnabled).toBe(true);
+    expect(page().props.showsVerticalScrollIndicator).toBe(true);
+  });
+
   it('reads from right to left in Arabic, with the first page on the right', async () => {
     setDeviceLanguage('ar', 'rtl');
     const { width } = Dimensions.get('window');

@@ -4,6 +4,11 @@
 // show the app, so their texts are real texts in the interface language,
 // which grow with the system text size. Each picture is one element for
 // screen readers, with a short description from the tour.
+//
+// A picture is drawn at a scale: 1 is its size in the drawings, whose screen
+// is 360 dp wide. The tour chooses the scale from the screen (WelcomeTour), and
+// every size in a picture grows with it, the texts included, so that a picture
+// keeps its proportions and stays sharp on every screen.
 import CarFront from 'lucide-react-native/icons/car-front';
 import Check from 'lucide-react-native/icons/check';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -11,7 +16,7 @@ import Scale from 'lucide-react-native/icons/scale';
 import UserRound from 'lucide-react-native/icons/user-round';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View, type TextStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import crossroadsPicture from '../../assets/welcome/crossroads.webp';
@@ -21,57 +26,112 @@ import {
   brandColours,
   colours,
   fontSizes,
-  pageMargin,
+  lineHeightFor,
   radius,
   raisedShadow,
   spacing,
 } from '../design/tokens';
+import { useLanguage } from '../i18n/LanguageProvider';
 
 import { coachAvatar, packageArt } from './art';
 
-/** The crossroads, a little wider than the screen, whose arms fade out before its sides. */
-export function Crossroads({ width }: { width: number }) {
-  const pictureWidth = (width * 410) / 360;
+/** The width of the screen in the drawings, in dp. */
+export const drawnScreenWidth = 360;
+
+/** The width of the examples in the drawings, between the page margins, in dp. */
+export const exampleWidth = 320;
+
+/** The width of the crossroads in the drawings, a little wider than the screen, in dp. */
+export const crossroadsWidth = 410;
+
+/** The width of the crossroads picture divided by its height. */
+const crossroadsRatio = 1230 / 819;
+
+/**
+ * The shares of the crossroads picture's height that are empty above and below
+ * the crossroads. They lie outside the picture's place on the page, so that
+ * the page measures the space around what the learner sees.
+ */
+const crossroadsEmpty = { top: 0.074, bottom: 0.085 };
+
+/** The sizes of a picture at a scale: a length, and the font size and line height of a text. */
+function useScaled(scale: number) {
+  const { direction } = useLanguage();
+  return {
+    z: (length: number) => length * scale,
+    text: (size: number): TextStyle => ({
+      fontSize: size * scale,
+      lineHeight: lineHeightFor(size, direction) * scale,
+    }),
+  };
+}
+
+/** The crossroads, whose arms fade out before its sides. */
+export function Crossroads({ scale }: { scale: number }) {
+  const width = crossroadsWidth * scale;
+  const height = width / crossroadsRatio;
   return (
     <Image
       source={crossroadsPicture}
-      style={{ width: pictureWidth, height: (pictureWidth * 819) / 1230 }}
+      style={{
+        width,
+        height,
+        marginTop: -height * crossroadsEmpty.top,
+        marginBottom: -height * crossroadsEmpty.bottom,
+      }}
       testID="crossroads"
     />
   );
 }
 
 /** A practice question as the practice screen shows it, with the right answer and the law. */
-export function QuestionExample() {
+export function QuestionExample({ scale }: { scale: number }) {
   const { t } = useTranslation();
+  const { z, text } = useScaled(scale);
   return (
-    <View style={styles.example}>
-      <AppText>{t('welcome.answers.question')}</AppText>
-      <View style={styles.options}>
-        <Option text={t('welcome.answers.speedLimit')} />
-        <Option text={t('welcome.answers.fullBeam')} />
-        <Option text={t('welcome.answers.stop')} right />
+    <View>
+      <AppText style={text(fontSizes.body)}>{t('welcome.answers.question')}</AppText>
+      <View style={{ marginTop: z(spacing.m), gap: z(10) }}>
+        <Option text={t('welcome.answers.speedLimit')} scale={scale} />
+        <Option text={t('welcome.answers.fullBeam')} scale={scale} />
+        <Option text={t('welcome.answers.stop')} scale={scale} right />
       </View>
-      <View style={styles.provision}>
-        <Icon icon={Scale} size={18} colour={colours.accent} />
-        <AppText style={styles.provisionText}>{t('welcome.provision')}</AppText>
-        <Icon icon={ChevronRight} size={16} directional colour={colours.accent} />
+      <View style={[styles.provision, { marginTop: z(12), gap: z(spacing.s) }]}>
+        <Icon icon={Scale} size={z(18)} colour={colours.accent} />
+        <AppText style={[styles.provisionText, text(fontSizes.small)]}>
+          {t('welcome.provision')}
+        </AppText>
+        <Icon icon={ChevronRight} size={z(16)} directional colour={colours.accent} />
       </View>
     </View>
   );
 }
 
-function Option({ text, right = false }: { text: string; right?: boolean }) {
+function Option({ text, scale, right = false }: { text: string; scale: number; right?: boolean }) {
+  const { z, text: size } = useScaled(scale);
+  const circle = { width: z(20), height: z(20), borderRadius: z(10) };
   return (
-    <View style={[styles.option, right && styles.rightOption]}>
+    <View
+      style={[
+        styles.option,
+        right && styles.rightOption,
+        {
+          gap: z(12),
+          paddingVertical: z(12),
+          paddingHorizontal: z(14),
+          borderRadius: z(radius),
+          borderWidth: z(right ? 2 : 1.5),
+        },
+      ]}
+    >
       {right ? (
-        <View style={styles.tick}>
-          <Icon icon={Check} size={13} colour={colours.onAccent} />
+        <View style={[styles.tick, circle]}>
+          <Icon icon={Check} size={z(13)} colour={colours.onAccent} />
         </View>
       ) : (
-        <View style={styles.radio} />
+        <View style={[styles.radio, circle, { borderWidth: z(2) }]} />
       )}
-      <AppText style={styles.optionText}>{text}</AppText>
+      <AppText style={[styles.optionText, size(fontSizes.small)]}>{text}</AppText>
     </View>
   );
 }
@@ -81,44 +141,90 @@ function Option({ text, right = false }: { text: string; right?: boolean }) {
  * one thread. The answer is marked as made by AI, as every answer of the
  * coach is (SYS-035).
  */
-export function CoachExample() {
+export function CoachExample({ scale }: { scale: number }) {
   const { t } = useTranslation();
+  const { z, text } = useScaled(scale);
+  const marker = { width: z(32), height: z(32), borderRadius: z(16) };
   return (
-    <View style={styles.example}>
+    <View>
       <ThreadNode
+        scale={scale}
         marker={
-          <View style={[styles.marker, styles.questionMarker]}>
-            <Icon icon={CarFront} size={18} colour={colours.accent} />
+          <View style={[styles.marker, styles.questionMarker, marker]}>
+            <Icon icon={CarFront} size={z(18)} colour={colours.accent} />
           </View>
         }
         joined
       >
-        <AppText>{t('welcome.answers.question')}</AppText>
+        <AppText style={text(fontSizes.body)}>{t('welcome.answers.question')}</AppText>
       </ThreadNode>
       <ThreadNode
+        scale={scale}
         marker={
-          <View style={[styles.marker, styles.learnerMarker]}>
-            <Icon icon={UserRound} size={18} colour={colours.mutedText} />
+          <View style={[styles.marker, styles.learnerMarker, marker]}>
+            <Icon icon={UserRound} size={z(18)} colour={colours.mutedText} />
           </View>
         }
         joined
       >
-        <View style={styles.ask}>
-          <AppText style={styles.askText}>{t('welcome.coach.ask')}</AppText>
+        <View
+          style={[
+            styles.ask,
+            {
+              paddingTop: z(10),
+              paddingBottom: z(12),
+              paddingHorizontal: z(14),
+              borderRadius: z(18),
+              borderTopStartRadius: z(6),
+            },
+          ]}
+        >
+          <AppText style={[styles.askText, text(fontSizes.small)]}>
+            {t('welcome.coach.ask')}
+          </AppText>
         </View>
       </ThreadNode>
-      <ThreadNode marker={<SvgXml xml={coachAvatar} width={32} height={32} />}>
-        <View style={styles.reply}>
-          <View style={styles.replyHead}>
-            <AppText variant="label" style={styles.small}>
+      <ThreadNode scale={scale} marker={<SvgXml xml={coachAvatar} width={z(32)} height={z(32)} />}>
+        <View
+          style={[
+            styles.reply,
+            {
+              gap: z(6),
+              paddingTop: z(11),
+              paddingBottom: z(14),
+              paddingHorizontal: z(14),
+              borderRadius: z(18),
+              borderTopStartRadius: z(6),
+            },
+          ]}
+        >
+          <View style={[styles.replyHead, { columnGap: z(spacing.s) }]}>
+            <AppText variant="label" style={text(fontSizes.small)}>
               {t('welcome.coach.name')}
             </AppText>
-            <AppText variant="muted">{t('coach.aiLabel')}</AppText>
+            <AppText variant="muted" style={text(fontSizes.small)}>
+              {t('coach.aiLabel')}
+            </AppText>
           </View>
-          <AppText style={styles.small}>{t('welcome.coach.reply')}</AppText>
-          <View style={styles.chip}>
-            <Icon icon={Scale} size={16} colour={colours.accent} />
-            <AppText style={styles.provisionText}>{t('welcome.provision')}</AppText>
+          <AppText style={text(fontSizes.small)}>{t('welcome.coach.reply')}</AppText>
+          <View
+            style={[
+              styles.chip,
+              {
+                gap: z(6),
+                minHeight: z(30),
+                marginTop: z(6),
+                paddingVertical: z(spacing.xs),
+                paddingStart: z(10),
+                paddingEnd: z(12),
+                borderRadius: z(15),
+              },
+            ]}
+          >
+            <Icon icon={Scale} size={z(16)} colour={colours.accent} />
+            <AppText style={[styles.provisionText, text(fontSizes.small)]}>
+              {t('welcome.provision')}
+            </AppText>
           </View>
         </View>
       </ThreadNode>
@@ -128,21 +234,36 @@ export function CoachExample() {
 
 /** A step of the thread: its marker, a line down to the next step, and its content. */
 function ThreadNode({
+  scale,
   marker,
   joined = false,
   children,
 }: {
+  scale: number;
   marker: ReactNode;
   joined?: boolean;
   children: ReactNode;
 }) {
+  const { z } = useScaled(scale);
   return (
-    <View style={styles.node}>
-      <View style={styles.markerColumn}>
+    <View style={[styles.node, { gap: z(12) }]}>
+      <View style={[styles.markerColumn, { width: z(32) }]}>
         {marker}
-        {joined ? <View style={styles.thread} /> : null}
+        {joined ? (
+          <View
+            style={[
+              styles.thread,
+              {
+                width: z(2),
+                minHeight: z(spacing.s),
+                marginTop: z(spacing.xs),
+                marginBottom: z(-12),
+              },
+            ]}
+          />
+        ) : null}
       </View>
-      <View style={styles.nodeContent}>{children}</View>
+      <View style={[styles.nodeContent, { paddingBottom: z(spacing.m) }]}>{children}</View>
     </View>
   );
 }
@@ -150,109 +271,118 @@ function ThreadNode({
 const vehicles = ['car', 'moped', 'motorcycle', 'taxi', 'truck', 'bus'] as const;
 type Vehicle = (typeof vehicles)[number];
 
+/** The space between the two columns of packages in the drawings, in dp. */
+const columnGap = 10;
+
 /** The six packages of D-129: car B is here now, and the others come later. */
-export function PackageGrid({ width }: { width: number }) {
-  const cardWidth = Math.floor((width - 2 * pageMargin - columnGap) / 2);
+export function PackageGrid({ scale }: { scale: number }) {
+  const { z } = useScaled(scale);
+  // Half a dp less than half the width, so that rounding never wraps a card.
+  const cardWidth = Math.floor(z((exampleWidth - columnGap) / 2) * 2) / 2;
   return (
-    <View style={styles.grid}>
+    <View style={[styles.grid, { rowGap: z(spacing.s) }]}>
       {vehicles.map((vehicle) => (
-        <PackageCard key={vehicle} vehicle={vehicle} width={cardWidth} />
+        <PackageCard key={vehicle} vehicle={vehicle} width={cardWidth} scale={scale} />
       ))}
     </View>
   );
 }
 
-function PackageCard({ vehicle, width }: { vehicle: Vehicle; width: number }) {
+function PackageCard({
+  vehicle,
+  width,
+  scale,
+}: {
+  vehicle: Vehicle;
+  width: number;
+  scale: number;
+}) {
   const { t } = useTranslation();
+  const { z, text } = useScaled(scale);
   const now = vehicle === 'car';
   return (
-    <View style={[styles.card, { width }, now ? styles.cardNow : styles.cardSoon]}>
-      <View style={styles.vehicle}>
-        <SvgXml xml={packageArt[vehicle].xml} width="100%" height={46} />
+    <View
+      style={[
+        now ? styles.cardNow : styles.cardSoon,
+        {
+          width,
+          paddingTop: z(10),
+          paddingBottom: z(9),
+          paddingHorizontal: z(12),
+          borderRadius: z(16),
+        },
+      ]}
+    >
+      <View style={[styles.vehicle, { height: z(46) }]}>
+        <SvgXml xml={packageArt[vehicle].xml} width="100%" height={z(46)} />
       </View>
-      <View style={styles.cardRow}>
-        <AppText variant="label">{t(`welcome.packages.${vehicle}`)}</AppText>
-        <View style={[styles.tag, now ? styles.tagNow : styles.tagSoon]}>
-          {now ? <Icon icon={Check} size={12} colour={colours.correct} /> : null}
-          <AppText style={[styles.tagText, now ? styles.tagTextNow : styles.tagTextSoon]}>
+      <View style={[styles.cardRow, { marginTop: z(7), gap: z(6) }]}>
+        <AppText variant="label" style={text(fontSizes.body)}>
+          {t(`welcome.packages.${vehicle}`)}
+        </AppText>
+        <View
+          style={[
+            styles.tag,
+            now ? styles.tagNow : styles.tagSoon,
+            {
+              gap: z(3),
+              paddingHorizontal: z(spacing.s),
+              borderRadius: z(10),
+            },
+            now && { paddingStart: z(6) },
+          ]}
+        >
+          {now ? <Icon icon={Check} size={z(12)} colour={colours.correct} /> : null}
+          <AppText style={[now ? styles.tagTextNow : styles.tagTextSoon, text(fontSizes.small)]}>
             {now ? t('welcome.packages.now') : t('welcome.packages.soon')}
           </AppText>
         </View>
       </View>
-      <AppText variant="muted">{t(`welcome.packages.${vehicle}Licence`)}</AppText>
+      <AppText variant="muted" style={text(fontSizes.small)}>
+        {t(`welcome.packages.${vehicle}Licence`)}
+      </AppText>
     </View>
   );
 }
 
-const columnGap = 10;
-
 const styles = StyleSheet.create({
-  example: {
-    alignSelf: 'stretch',
-  },
-  options: {
-    marginTop: spacing.m,
-    gap: 10,
-  },
   option: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: radius,
-    borderWidth: 1.5,
     borderColor: colours.divider,
     backgroundColor: colours.surface,
   },
   rightOption: {
-    borderWidth: 2,
     borderColor: colours.correct,
     backgroundColor: colours.correctBackground,
   },
   radio: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
     borderColor: colours.border,
   },
   tick: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colours.correct,
   },
   optionText: {
     flex: 1,
-    fontSize: fontSizes.small,
   },
   provision: {
-    marginTop: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.s,
   },
   provisionText: {
     flexShrink: 1,
-    fontSize: fontSizes.small,
     fontWeight: '600',
     color: colours.accent,
   },
   node: {
     flexDirection: 'row',
-    gap: 12,
   },
   markerColumn: {
-    width: 32,
     alignItems: 'center',
   },
   marker: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -264,37 +394,20 @@ const styles = StyleSheet.create({
   },
   thread: {
     flex: 1,
-    width: 2,
-    minHeight: spacing.s,
-    marginTop: spacing.xs,
-    marginBottom: -12,
     borderRadius: 1,
     backgroundColor: brandColours.contour,
   },
   nodeContent: {
     flex: 1,
-    paddingBottom: spacing.m,
   },
   ask: {
     alignSelf: 'flex-start',
-    paddingTop: 10,
-    paddingBottom: 12,
-    paddingHorizontal: 14,
-    borderRadius: 18,
-    borderTopStartRadius: 6,
     backgroundColor: colours.accent,
   },
   askText: {
-    fontSize: fontSizes.small,
     color: colours.onAccent,
   },
   reply: {
-    gap: 6,
-    paddingTop: 11,
-    paddingBottom: 14,
-    paddingHorizontal: 14,
-    borderRadius: 18,
-    borderTopStartRadius: 6,
     backgroundColor: colours.surface,
     boxShadow: raisedShadow,
   },
@@ -302,36 +415,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'baseline',
-    columnGap: spacing.s,
-  },
-  small: {
-    fontSize: fontSizes.small,
   },
   chip: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    minHeight: 30,
-    marginTop: 6,
-    paddingVertical: spacing.xs,
-    paddingStart: 10,
-    paddingEnd: 12,
-    borderRadius: 15,
     backgroundColor: colours.selected,
   },
   grid: {
-    alignSelf: 'stretch',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    rowGap: spacing.s,
-    columnGap,
-  },
-  card: {
-    paddingTop: 10,
-    paddingBottom: 9,
-    paddingHorizontal: 12,
-    borderRadius: 16,
+    justifyContent: 'space-between',
   },
   cardNow: {
     backgroundColor: colours.surface,
@@ -342,33 +436,23 @@ const styles = StyleSheet.create({
     borderColor: colours.divider,
   },
   vehicle: {
-    height: 46,
     justifyContent: 'flex-end',
   },
   cardRow: {
-    marginTop: 7,
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 6,
   },
   tag: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
-    paddingHorizontal: spacing.s,
-    borderRadius: 10,
   },
   tagNow: {
-    paddingStart: 6,
     backgroundColor: colours.correctBackground,
   },
   tagSoon: {
     backgroundColor: colours.pressed,
-  },
-  tagText: {
-    fontSize: fontSizes.small,
   },
   tagTextNow: {
     color: colours.correct,
