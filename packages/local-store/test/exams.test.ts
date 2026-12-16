@@ -158,6 +158,7 @@ describe('an exam in progress (SWR-APP-018, SWR-APP-019)', () => {
     expect(Object.keys(shown ?? {}).sort()).toEqual([
       'answers',
       'endsAt',
+      'free',
       'id',
       'package',
       'questionIds',
@@ -407,6 +408,8 @@ describe('the schema of the exams', () => {
     );
     // Takes the store back to version 1, as an earlier app left it.
     db.execSync(`
+      DROP TABLE refused_events;
+      ALTER TABLE answer_events DROP COLUMN without_account;
       DROP TABLE app_use;
       DROP TABLE surveys;
       DROP TABLE entitlements;
@@ -423,7 +426,7 @@ describe('the schema of the exams', () => {
     migrate(db);
 
     expect(db.getAllSync('PRAGMA user_version', [])).toEqual([{ user_version: schemaVersion }]);
-    expect(schemaVersion).toBe(6);
+    expect(schemaVersion).toBe(7);
     expect(answerEvents(db, 'test')).toEqual([event]);
     expect(begin(db).submittedAt).toBeUndefined();
   });

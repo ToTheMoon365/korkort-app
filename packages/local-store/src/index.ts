@@ -92,4 +92,5 @@ export {
   type SyncOutcome,
   type SyncRequestBody,
   type SyncResponseBody,
+  type UploadedAnswer,
 } from './sync.ts';

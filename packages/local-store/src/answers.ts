@@ -24,9 +24,15 @@ export interface NewAnswer {
   /** The ID of the option that the learner chose. */
   answer: string;
   sessionId: string;
+  /**
+   * Whether the learner gave the answer without being signed in to an
+   * account, so that the sync marks it (SWR-APP-097). False when left out.
+   */
+  withoutAccount?: boolean;
 }
 
-interface AnswerRow {
+/** An answer event as its row in the store holds it. */
+export interface AnswerRow {
   id: string;
   package: string;
   question_id: string;
@@ -36,6 +42,7 @@ interface AnswerRow {
   correct: number;
   session_id: string;
   answered_at: number;
+  without_account: number;
 }
 
 /**
@@ -81,8 +88,9 @@ export function recordAnswer(
   };
   db.runSync(
     `INSERT INTO answer_events
-      (id, package, question_id, question_version, release, answer, correct, session_id, answered_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (id, package, question_id, question_version, release, answer, correct, session_id, answered_at,
+       without_account)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       event.id,
       event.package,
@@ -93,6 +101,7 @@ export function recordAnswer(
       event.correct ? 1 : 0,
       event.sessionId,
       event.answeredAt,
+      answer.withoutAccount === true ? 1 : 0,
     ],
   );
   return event;
@@ -132,7 +141,8 @@ export function sessionAnswers(db: Database, sessionId: string): StoredAnswer[] 
     .map(answerFrom);
 }
 
-function answerFrom(row: AnswerRow): StoredAnswer {
+/** The answer event that a row of the store holds. */
+export function answerFrom(row: AnswerRow): StoredAnswer {
   return {
     id: row.id,
     package: row.package,

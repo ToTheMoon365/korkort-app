@@ -163,6 +163,26 @@ const steps: readonly string[] = [
     last_used_at INTEGER NOT NULL
   ) STRICT;
   `,
+  // 7: what a learner does without an account (WP-087). An answer given
+  // before the sign-in is marked, so that the API adds it to the account only
+  // when its question is in the free tier (SWR-APP-097, SWR-API-105). An exam
+  // keeps the mark from its start for the answers that its submission
+  // stores, and whether it is the free exam of the package's free tier
+  // (SWR-APP-096). The answer events that the API refused stay on the device
+  // and are never sent again.
+  `
+  ALTER TABLE answer_events ADD COLUMN without_account INTEGER NOT NULL DEFAULT 0
+    CHECK (without_account IN (0, 1));
+
+  ALTER TABLE exams ADD COLUMN without_account INTEGER NOT NULL DEFAULT 0
+    CHECK (without_account IN (0, 1));
+
+  ALTER TABLE exams ADD COLUMN free INTEGER NOT NULL DEFAULT 0 CHECK (free IN (0, 1));
+
+  CREATE TABLE refused_events (
+    id TEXT NOT NULL PRIMARY KEY
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */

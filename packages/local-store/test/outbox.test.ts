@@ -141,6 +141,10 @@ describe('the outbox', () => {
       start + 2000,
     ]);
     db.execSync(`
+      DROP TABLE refused_events;
+      ALTER TABLE exams DROP COLUMN free;
+      ALTER TABLE exams DROP COLUMN without_account;
+      ALTER TABLE answer_events DROP COLUMN without_account;
       DROP TABLE app_use;
       DROP TABLE surveys;
       PRAGMA user_version = 5;
@@ -148,7 +152,7 @@ describe('the outbox', () => {
 
     migrate(db);
 
-    expect(schemaVersion).toBe(6);
+    expect(schemaVersion).toBe(7);
     expect(waitingReports(db)).toEqual([waiting]);
     expect(db.getAllSync('SELECT id FROM outbox', [])).toEqual([{ id: waiting.id }]);
   });

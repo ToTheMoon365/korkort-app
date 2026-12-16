@@ -30,6 +30,8 @@ export interface StoredExam {
   endsAt: number;
   /** When the exam was submitted, or undefined while it is in progress. */
   submittedAt: number | undefined;
+  /** Whether it is the free exam of the package's free tier (SWR-APP-096). */
+  free: boolean;
   /** The option that the learner chose for each answered question, by question ID. */
   answers: Readonly<Partial<Record<string, string>>>;
 }
@@ -55,6 +57,18 @@ export interface NewExam {
   assembled: AssembledExam;
   /** The normal time limit of the exam format, or one of its extended limits (SWR-APP-022). */
   timeLimitMinutes: number;
+  /**
+   * Whether it is the free exam of the package's free tier, which follows the
+   * free tier's exam format and holds only its questions (SWR-APP-096). False
+   * when left out.
+   */
+  free?: boolean;
+  /**
+   * Whether the learner takes the exam without being signed in to an
+   * account, so that the sync marks its answers (SWR-APP-097). False when
+   * left out.
+   */
+  withoutAccount?: boolean;
 }
 
 /** A question of an exam, with the test area that the result per test area needs. */
@@ -73,13 +87,16 @@ interface ExamRow {
   time_limit_minutes: number;
   started_at: number;
   submitted_at: number | null;
+  without_account: number;
+  free: number;
 }
 
 /**
  * Stores a new exam, assembled by the core, and returns it. The device holds
  * at most one exam in progress, so the learner submits an exam before the
  * next one starts. The time limit must be one that the package's exam format
- * offers.
+ * offers, or for the free exam the free tier's exam format, and the free
+ * exam holds only the free tier's exam questions.
  */
 export function startExam(
   db: Database,
@@ -90,7 +107,13 @@ export function startExam(
   if (release === undefined) {
     throw new Error(`The device holds no release of the package ${exam.package}.`);
   }
-  const { examFormat } = release.definition;
+  const free = exam.free === true;
+  const { freeTier } = release.definition;
+  if (free && freeTier === undefined) {
+    throw new Error(`The release of the package ${exam.package} has no free tier.`);
+  }
+  const examFormat =
+    freeTier !== undefined && free ? freeTier.examFormat : release.definition.examFormat;
   const limits = [examFormat.timeLimitMinutes, ...examFormat.extendedTimeLimitsMinutes];
   if (!limits.includes(exam.timeLimitMinutes)) {
     throw new Error(
@@ -100,18 +123,23 @@ export function startExam(
   if (ongoingExam(db) !== undefined) {
     throw new Error('An exam is already in progress on the device.');
   }
+  const freeQuestions = new Set(freeTier?.examQuestions);
   const questions = exam.assembled.paper.questionIds.map((id): ExamQuestionRef => {
     const question = storedQuestion(db, exam.package, id);
     if (question === undefined) {
       throw new Error(`Question ${id} is not in the package ${exam.package} on the device.`);
+    }
+    if (free && !freeQuestions.has(id)) {
+      throw new Error(`Question ${id} is not in the free exam of the package ${exam.package}.`);
     }
     return { id, testArea: question.testArea };
   });
   const id = uuidV7(at.now, at.random);
   db.runSync(
     `INSERT INTO exams
-      (id, package, release, questions, scored, pass_mark, time_limit_minutes, started_at, submitted_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+      (id, package, release, questions, scored, pass_mark, time_limit_minutes, started_at, submitted_at,
+       without_account, free)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
     [
       id,
       exam.package,
@@ -121,6 +149,8 @@ export function startExam(
       exam.assembled.key.passMark,
       exam.timeLimitMinutes,
       at.now,
+      exam.withoutAccount === true ? 1 : 0,
+      free ? 1 : 0,
     ],
   );
   return examFrom(db, rowOf(db, id));
@@ -192,6 +222,8 @@ export function answerExamQuestion(
  * device, as in practice. A question left without an answer gets no event,
  * because the learner chose no option, and it counts as wrong. So does a
  * question that a new release has removed from the device during the exam.
+ * The events of an exam started without an account carry that mark, also
+ * when the learner signed in before the submission (SWR-APP-097).
  */
 export function submitExam(
   db: Database,
@@ -207,7 +239,13 @@ export function submitExam(
       if (answer === undefined || !hasOption(db, row.package, id, answer)) continue;
       recordAnswer(
         db,
-        { package: row.package, questionId: id, answer, sessionId: examId },
+        {
+          package: row.package,
+          questionId: id,
+          answer,
+          sessionId: examId,
+          withoutAccount: row.without_account === 1,
+        },
         { now: submittedAt, random: at.randomBytes(idBytes) },
       );
     }
@@ -296,6 +334,7 @@ function examFrom(db: Database, row: ExamRow): StoredExam {
     startedAt: row.started_at,
     endsAt: endOf(row),
     submittedAt: row.submitted_at ?? undefined,
+    free: row.free === 1,
     answers:
       row.submitted_at === null ? answersInProgress(db, row.id) : submittedAnswers(db, row.id),
   };
