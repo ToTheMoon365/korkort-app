@@ -2,7 +2,13 @@
 // TC-APP-117 checks the same on a phone, with the look of the drawings.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { AccessibilityInfo, Dimensions } from 'react-native';
+import {
+  AccessibilityInfo,
+  Dimensions,
+  StyleSheet,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import type { Language } from '../i18n/languages';
@@ -162,32 +168,62 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
   });
 
-  it('sizes each picture to the space above its text, within its least and largest size', async () => {
+  it('sizes each picture to the space between the wave and the texts, within its least and largest size', async () => {
     const { width } = Dimensions.get('window');
     await startApp();
+    // The pages off the screen are hidden from screen readers, but are laid out.
     const layout = async (testID: string, size: { width: number; height: number }) => {
       await act(async () => {
-        await fireEvent(screen.getByTestId(testID), 'layout', {
+        await fireEvent(screen.getByTestId(testID, { includeHiddenElements: true }), 'layout', {
           nativeEvent: { layout: { x: 0, y: 0, ...size } },
         });
       });
     };
     const crossroadsWidth = () =>
       (screen.getByTestId('crossroads').props.style as { width: number }).width;
+    const { paddingTop: top } = StyleSheet.flatten(
+      screen.getByTestId('welcome-page-1').props.contentContainerStyle as StyleProp<ViewStyle>,
+    ) as { paddingTop: number };
+    // The titles and texts of the four pages: the tallest sets the room of all.
+    for (const [page, height] of [
+      [1, 120],
+      [2, 96],
+      [3, 136],
+      [4, 112],
+    ] as const) {
+      await layout(`welcome-page-${String(page)}-texts`, { width: 320, height });
+    }
     // The crossroads is 230 dp high at the size of the drawings, 410 dp wide.
     await layout('welcome-page-1-art', { width: 410, height: 230 });
+    // The pager's height that leaves a space for the picture: below the wave,
+    // the space, 24 dp, the tallest texts, 24 dp, and a dp for rounding.
+    const pagerFor = (space: number) => top + space + 24 + 136 + 24 + 1;
 
     // Room to spare: it grows only to its largest size, here the cap for wide screens.
-    await layout('welcome-page-1-region', { width: 320, height: 2000 });
+    await layout('welcome-pager', { width, height: pagerFor(2000) });
     expect(crossroadsWidth()).toBeCloseTo(410 * Math.min((width * 1.25) / 410, 1.4));
 
-    // Less room: it fills the space.
-    await layout('welcome-page-1-region', { width: 320, height: 300 });
-    expect(crossroadsWidth()).toBeCloseTo(410 * Math.min(300 / 230, 1.4));
+    // Less room: it fills 85 % of the space, and keeps room above and below.
+    await layout('welcome-pager', { width, height: pagerFor(300) });
+    expect(crossroadsWidth()).toBeCloseTo((410 * (300 * 0.85)) / 230);
 
     // Too little room: it keeps 0.6 of its drawn size, and the page scrolls.
-    await layout('welcome-page-1-region', { width: 320, height: 100 });
-    expect(crossroadsWidth()).toBeCloseTo(410 * Math.min((width / 360) * 0.6, 1.4));
+    await layout('welcome-pager', { width, height: pagerFor(100) });
+    expect(crossroadsWidth()).toBeCloseTo(410 * 0.6);
+  });
+
+  it('keeps the dots between Skip and Next, or under them when they leave no room', async () => {
+    await startApp();
+    const place = () => screen.getByTestId('welcome-dots-place');
+    expect(place()).toHaveStyle({ position: 'absolute' });
+    // At a large text size, Skip is too wide for the dots beside it.
+    await act(async () => {
+      await fireEvent(screen.getByTestId('welcome-skip'), 'layout', {
+        nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 48 } },
+      });
+    });
+    expect(place()).not.toHaveStyle({ position: 'absolute' });
+    expect(pageLabel()).toBe('Sida 1 av 4');
   });
 
   it('scrolls a page only when its content is taller than the screen', async () => {

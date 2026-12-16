@@ -49,10 +49,9 @@ import {
 
 /**
  * A page of the tour: the key of its texts, its picture at a scale, the
- * picture's width in the drawings, the largest share of the screen's width
- * that the picture may take, and the least share of its drawn size, scaled to
- * the screen's width, that it keeps on a short screen. Below that, the page
- * scrolls instead, so that the texts in the examples stay readable.
+ * picture's width in the drawings, the widest that the picture may be as a
+ * share of the screen's width, and the least scale of the picture. Below the
+ * least scale, the page scrolls instead, as at a large text size.
  */
 interface Page {
   key: 'crossroads' | 'answers' | 'coach' | 'packages';
@@ -81,21 +80,21 @@ const pages: readonly Page[] = [
     art: (scale) => <QuestionExample scale={scale} />,
     drawnWidth: exampleWidth,
     widest: exampleShare,
-    least: 0.75,
+    least: 0.5,
   },
   {
     key: 'coach',
     art: (scale) => <CoachExample scale={scale} />,
     drawnWidth: exampleWidth,
     widest: exampleShare,
-    least: 0.75,
+    least: 0.5,
   },
   {
     key: 'packages',
     art: (scale) => <PackageGrid scale={scale} />,
     drawnWidth: exampleWidth,
     widest: exampleShare,
-    least: 0.75,
+    least: 0.5,
   },
 ];
 
@@ -104,26 +103,41 @@ const last = pages.length - 1;
 /** The largest scale of a picture, so that a tablet does not blow it up. */
 const largestScale = 1.4;
 
-/** How much slower than its page a picture moves while the pages slide. */
-const parallax = 0.3;
+/**
+ * The most of its space that a picture fills in height, so that it keeps room
+ * above and below and never crowds the wave or the title.
+ */
+const fill = 0.85;
 
 /** The spring of the pages after Next: settles without overshoot (expo-animation skill). */
 const pageSpring = { duration: 400, dampingRatio: 1 } as const;
 
+/** The lowest point of the brand wave, as a share of its width: BrandWave draws it 390 wide and 330 high. */
+const waveLowest = 298 / 390;
 /**
- * How far the tour raises the brand wave of the launch screen, as a share of
- * the width: 138 dp on a screen 360 dp wide. The wave keeps its shape and
- * takes less of the screen (D-131, D-133).
+ * How far down the screen the tour's wave reaches, as a share of the width:
+ * the launch screen's wave, raised by 138 dp on a screen 360 dp wide, keeps
+ * its shape and takes less of the screen (D-131, D-133).
  */
-const waveRise = 138 / 360;
-/** The lowest point of the raised wave, as a share of the width. */
-const waveBottom = 298 / 390 - waveRise;
+const waveReach = waveLowest - 138 / 360;
+/** The most of the screen's height that the wave takes, so that a short screen keeps room for the pages. */
+const waveMost = 0.18;
 
-/** The dots under the pages: a dot, the longer dot of the page on the screen, and the gap between them. */
+/** The space between the texts of a page and the footer. */
+const pageBottom = spacing.l;
+/** The space between Get started and the row of Skip, the dots and Next under it. */
+const footerGap = spacing.s;
+/** The space at the sides of Skip and Next. */
+const footerSide = 12;
+
+/** The dots that show the page: a dot, the longer dot of the page on the screen, and the gap between them. */
 const dotSize = spacing.s;
 const dotLong = spacing.l;
 const dotGap = spacing.s;
 const dotsWidth = dotLong + last * (dotSize + dotGap);
+
+/** The line breaks of the titles and texts: lines of even length, without a word alone on the last. */
+const evenLines = { textBreakStrategy: 'balanced', lineBreakStrategyIOS: 'push-out' } as const;
 
 /** Where the pager is, in pages in the order of reading: 1.5 is halfway from page 2 to page 3. */
 function readingProgress(x: number, width: number, rtl: boolean): number {
@@ -143,24 +157,49 @@ function dotLength(progress: number, index: number): number {
   return dotSize + (dotLong - dotSize) * lit(progress, index);
 }
 
+/** Keeps a measured length unless it changes by more than half a dp, so that measuring cannot loop. */
+function changed(old: number | undefined, length: number): number {
+  return old !== undefined && Math.abs(old - length) <= 0.5 ? old : length;
+}
+
+function measured(lengths: readonly (number | undefined)[]): lengths is readonly number[] {
+  return lengths.every((length) => length !== undefined);
+}
+
 /**
  * The welcome tour (SWR-APP-151): four pages that show what the app does,
  * which the learner pages through with Next or by swiping, and leaves with
  * Skip on any page or Get started on the last. The wave and the footer stay
- * in place, and only the pages move. While they move, the dots, the footer
- * and the pictures follow the finger. The pages run from right to left in
- * Arabic. When the system reduces motion, Next changes the page at once and
- * the pictures do not move on their own.
+ * in place, and only the pages move, each as one piece with its picture and
+ * its texts. Skip, the dots and Next stand in one row at the bottom, and on
+ * the way to the last page Skip and Next fade out where they stand, while
+ * Get started fades in above the dots. The long dot and the fades follow the
+ * finger. The pages run from right to left in Arabic. When the system
+ * reduces motion, Next changes the page at once.
+ *
+ * Every page has the same layout, computed from the screen: the wave at the
+ * top, the picture in the middle, and the title and the text above the
+ * footer, at the same height on every page. The picture takes the height
+ * that the rest leaves, within its least and largest size, and stands in the
+ * middle of it.
  */
 export function WelcomeTour({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
   const { direction } = useLanguage();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const pager = useAnimatedRef<Animated.ScrollView>();
   const [page, setPage] = useState(0);
-  const [startHeight, setStartHeight] = useState<number>(minTouchSize);
+  // Measured: the height of Get started, the pager's height, the height of the title and the text of each page, and
+  // the widths of Skip and Next.
+  const [zone, setZone] = useState<number>(minTouchSize);
+  const [pagerHeight, setPagerHeight] = useState<number>();
+  const [textHeights, setTextHeights] = useState<readonly (number | undefined)[]>(() =>
+    pages.map(() => undefined),
+  );
+  const [skipWidth, setSkipWidth] = useState(0);
+  const [nextWidth, setNextWidth] = useState(0);
 
   // The pager lays its pages out from left to right in every language, in the
   // order of reading: in Arabic, the first page is the one on the right.
@@ -168,6 +207,23 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
   const slotOf = (index: number) => (rtl ? last - index : index);
   const shown = pages.map((tourPage, index) => ({ ...tourPage, index }));
   if (rtl) shown.reverse();
+
+  // The wave reaches down to waveY, and the pages start below it.
+  const waveY = Math.min(width * waveReach, height * waveMost);
+  const top = Math.max(insets.top, waveY) + spacing.m;
+  // The title and the text of every page take the room of the tallest, so
+  // that they stand at the same height on every page. The picture gets the
+  // rest of the pager's height, less a dp for rounding.
+  const texts = measured(textHeights) ? Math.max(...textHeights) : undefined;
+  const region =
+    pagerHeight === undefined || texts === undefined
+      ? undefined
+      : pagerHeight - top - spacing.l - texts - pageBottom - 1;
+
+  // The dots stand between Skip and Next. When Skip or Next is too wide for
+  // them, as at a large text size, they stand under the row instead.
+  const room = (width - 2 * footerSide - dotsWidth) / 2;
+  const dotsInRow = room >= Math.max(skipWidth, nextWidth) + spacing.s;
 
   // Where the pager is, which the dots, the footer and the pictures follow on
   // the UI thread. After Next, a spring moves the pager to the next page.
@@ -221,8 +277,15 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
     const slot = Math.round(event.nativeEvent.contentOffset.x / width);
     settle(slotOf(Math.min(last, Math.max(0, slot))));
   }
+  function measuredTexts(index: number, length: number) {
+    setTextHeights((old) => {
+      const kept = changed(old[index], length);
+      return kept === old[index] ? old : old.map((value, at) => (at === index ? kept : value));
+    });
+  }
 
-  // Skip and Next give way to Get started on the way to the last page.
+  // On the way to the last page, Skip and Next fade out where they stand, and
+  // then Get started fades in above the dots.
   const leave = useAnimatedStyle(() => ({
     opacity: interpolate(
       readingProgress(offset.get(), width, rtl),
@@ -234,7 +297,7 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
   const arrive = useAnimatedStyle(() => {
     const share = interpolate(
       readingProgress(offset.get(), width, rtl),
-      [last - 0.6, last],
+      [last - 0.5, last],
       [0, 1],
       Extrapolation.CLAMP,
     );
@@ -244,7 +307,6 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
     };
   });
 
-  const top = Math.max(insets.top + spacing.m, width * waveBottom + spacing.l);
   return (
     <View style={[styles.tour, { direction }]} testID="welcome-tour">
       <View
@@ -253,7 +315,7 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <View style={{ marginTop: -width * waveRise }}>
+        <View style={{ marginTop: waveY - width * waveLowest }}>
           <BrandWave
             width={width}
             height={(width * 330) / 390}
@@ -272,7 +334,9 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
         contentOffset={{ x: slotOf(0) * width, y: 0 }}
         scrollEventThrottle={16}
         onScroll={onScroll}
-        onLayout={() => {
+        onLayout={(event: LayoutChangeEvent) => {
+          const length = event.nativeEvent.layout.height;
+          setPagerHeight((old) => changed(old, length));
           pager.current?.scrollTo({ x: slotOf(page) * width, animated: false });
         }}
         onMomentumScrollEnd={onScrollEnd}
@@ -283,12 +347,14 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
           <TourPage
             key={tourPage.key}
             page={tourPage}
-            slot={slotOf(tourPage.index)}
             width={width}
             top={top}
+            region={region}
+            texts={texts}
+            onTexts={(length) => {
+              measuredTexts(tourPage.index, length);
+            }}
             direction={direction}
-            offset={offset}
-            motion={!reduceMotion}
             current={tourPage.index === page}
             title={t(`welcome.${tourPage.key}.title`)}
             body={t(`welcome.${tourPage.key}.body`)}
@@ -298,11 +364,28 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
         ))}
       </Animated.ScrollView>
       <View
-        style={[styles.footer, { paddingBottom: insets.bottom + spacing.m }]}
+        style={[styles.footer, { paddingBottom: insets.bottom + spacing.s }]}
         testID="action-bar"
       >
-        <Dots page={page} offset={offset} width={width} rtl={rtl} />
-        <View style={[styles.zone, { minHeight: startHeight }]}>
+        {/* Get started has its place on every page, so that the pages keep their height. */}
+        <View style={{ height: zone }}>
+          <Animated.View
+            style={[styles.start, arrive]}
+            pointerEvents={page === last ? 'box-none' : 'none'}
+            accessibilityElementsHidden={page !== last}
+            importantForAccessibility={page === last ? 'auto' : 'no-hide-descendants'}
+          >
+            <View
+              onLayout={(event: LayoutChangeEvent) => {
+                setZone(Math.max(minTouchSize, event.nativeEvent.layout.height));
+              }}
+            >
+              <Button label={t('welcome.start')} onPress={onDone} testID="welcome-start" />
+            </View>
+          </Animated.View>
+        </View>
+        <View style={styles.line}>
+          {dotsInRow ? <Dots page={page} offset={offset} width={width} rtl={rtl} inRow /> : null}
           <Animated.View
             style={[styles.row, leave]}
             pointerEvents={page < last ? 'auto' : 'none'}
@@ -313,6 +396,9 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
               accessibilityRole="button"
               accessibilityLabel={t('welcome.skip')}
               onPress={onDone}
+              onLayout={(event: LayoutChangeEvent) => {
+                setSkipWidth(event.nativeEvent.layout.width);
+              }}
               style={({ pressed }) => [styles.quiet, pressed && styles.pressed]}
               testID="welcome-skip"
             >
@@ -324,6 +410,9 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
               onPress={() => {
                 show(page + 1);
               }}
+              onLayout={(event: LayoutChangeEvent) => {
+                setNextWidth(event.nativeEvent.layout.width);
+              }}
               style={({ pressed }) => [styles.quiet, pressed && styles.pressed]}
               testID="welcome-next"
             >
@@ -333,46 +422,28 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
               <Icon icon={ChevronRight} size={20} directional colour={colours.accent} />
             </Pressable>
           </Animated.View>
-          <Animated.View
-            style={[styles.start, arrive]}
-            pointerEvents={page === last ? 'box-none' : 'none'}
-            accessibilityElementsHidden={page !== last}
-            importantForAccessibility={page === last ? 'auto' : 'no-hide-descendants'}
-          >
-            <View
-              onLayout={(event: LayoutChangeEvent) => {
-                setStartHeight(Math.max(minTouchSize, event.nativeEvent.layout.height));
-              }}
-            >
-              <Button label={t('welcome.start')} onPress={onDone} testID="welcome-start" />
-            </View>
-          </Animated.View>
         </View>
+        {dotsInRow ? null : <Dots page={page} offset={offset} width={width} rtl={rtl} />}
       </View>
     </View>
   );
 }
 
-/** Keeps a measured length unless it changes by more than half a dp, so that measuring cannot loop. */
-function changed(old: number | undefined, length: number): number {
-  return old !== undefined && Math.abs(old - length) <= 0.5 ? old : length;
-}
-
 /**
- * A page: its picture in the space above its title and text, which stand at
- * the bottom. The picture takes as much of that space as its page allows, and
- * stands in the middle of it, so that no screen leaves a gap below it. The
- * page scrolls only when its content is taller than the screen, as at a
- * large text size. Screen readers reach only the page on the screen.
+ * A page: its picture in the space between the wave and its title and text.
+ * The picture fills that space as far as its page allows and stands in the
+ * middle of it, so that no screen leaves a gap on one side. The page scrolls
+ * only when its content is taller than the screen, as at a large text size.
+ * Screen readers reach only the page on the screen.
  */
 function TourPage({
   page,
-  slot,
   width,
   top,
+  region,
+  texts,
+  onTexts,
   direction,
-  offset,
-  motion,
   current,
   title,
   body,
@@ -380,41 +451,34 @@ function TourPage({
   testID,
 }: {
   page: Page;
-  slot: number;
   width: number;
   top: number;
+  region: number | undefined;
+  texts: number | undefined;
+  onTexts: (height: number) => void;
   direction: Direction;
-  offset: SharedValue<number>;
-  motion: boolean;
   current: boolean;
   title: string;
   body: string;
   description: string;
   testID: string;
 }) {
-  // The space for the picture, and the picture's height at scale 1, both
-  // measured. The height at scale 1 comes from the width and the height of
-  // one layout, so that it never mixes two scales.
-  const [region, setRegion] = useState<number>();
+  // The picture's height at scale 1, measured from the width and the height
+  // of one layout, so that it never mixes two scales. It only grows: a text
+  // that would wrap at one scale and not at the next cannot make the
+  // picture change its size back and forth.
   const [natural, setNatural] = useState<number>();
   const [viewport, setViewport] = useState(0);
   const [content, setContent] = useState(0);
   const largest = Math.min((width * page.widest) / page.drawnWidth, largestScale);
-  const least = Math.min((width / drawnScreenWidth) * page.least, largest);
-  const scale =
-    region === undefined || natural === undefined || natural <= 0
-      ? largest
-      : Math.min(largest, Math.max(least, region / natural));
+  const least = Math.min(page.least, largest);
+  // Until then, the page measures the picture at its size in the drawings,
+  // near the size that it will get, where its texts wrap as they will.
+  const ready = natural !== undefined && region !== undefined;
+  const scale = ready
+    ? Math.min(largest, Math.max(least, (region * fill) / natural))
+    : Math.min(1, largest);
   const overflow = content > viewport + 1;
-
-  const artMotion = useAnimatedStyle(() => {
-    if (!motion) return { opacity: 1, transform: [{ translateX: 0 }] };
-    const distance = offset.get() / width - slot;
-    return {
-      opacity: interpolate(Math.abs(distance), [0, 1], [1, 0.4], Extrapolation.CLAMP),
-      transform: [{ translateX: distance * width * parallax }],
-    };
-  });
 
   return (
     <ScrollView
@@ -434,67 +498,80 @@ function TourPage({
       importantForAccessibility={current ? 'auto' : 'no-hide-descendants'}
       testID={testID}
     >
-      <View
-        style={[styles.region, natural !== undefined && { minHeight: natural * least }]}
-        testID={`${testID}-region`}
-        onLayout={(event: LayoutChangeEvent) => {
-          const { height } = event.nativeEvent.layout;
-          setRegion((old) => changed(old, height));
-        }}
-      >
-        <Animated.View
+      <View style={styles.region} testID={`${testID}-region`}>
+        {/* Hidden until the page knows the picture's size, so that it never shows at a passing size. */}
+        <View
           accessible
           accessibilityRole="image"
           accessibilityLabel={description}
-          style={[{ width: page.drawnWidth * scale }, artMotion]}
+          style={[{ width: page.drawnWidth * scale }, !ready && styles.hidden]}
           testID={`${testID}-art`}
           onLayout={(event: LayoutChangeEvent) => {
             const layout = event.nativeEvent.layout;
             if (layout.width <= 0) return;
-            const height = (layout.height * page.drawnWidth) / layout.width;
-            setNatural((old) => changed(old, height));
+            const atOne = (layout.height * page.drawnWidth) / layout.width;
+            setNatural((old) => (old === undefined || atOne > old + 0.5 ? atOne : old));
           }}
         >
           {page.art(scale)}
-        </Animated.View>
+        </View>
       </View>
-      <View style={styles.texts}>
-        <AppText variant="display" accessibilityRole="header" style={styles.centred}>
-          {title}
-        </AppText>
-        <AppText style={[styles.centred, styles.body]}>{body}</AppText>
+      <View style={[styles.texts, texts !== undefined && { minHeight: texts }]}>
+        <View
+          style={styles.textsContent}
+          testID={`${testID}-texts`}
+          onLayout={(event: LayoutChangeEvent) => {
+            onTexts(event.nativeEvent.layout.height);
+          }}
+        >
+          <AppText variant="display" accessibilityRole="header" style={styles.title} {...evenLines}>
+            {title}
+          </AppText>
+          <AppText style={styles.body} {...evenLines}>
+            {body}
+          </AppText>
+        </View>
       </View>
     </ScrollView>
   );
 }
 
 /**
- * The dots that show which page is on the screen, read as "Page 2 of 4".
- * The long dot slides along with the finger.
+ * The dots that show which page is on the screen, read as "Page 2 of 4": in
+ * the middle of the row of Skip and Next, or under it. They stay in place on
+ * every page, and the long dot slides along with the finger.
  */
 function Dots({
   page,
   offset,
   width,
   rtl,
+  inRow = false,
 }: {
   page: number;
   offset: SharedValue<number>;
   width: number;
   rtl: boolean;
+  inRow?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <View
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={t('welcome.page', { page: page + 1, count: pages.length })}
-      style={styles.dots}
-      testID="welcome-dots"
+      style={inRow ? styles.dotsInRow : styles.dotsUnderRow}
+      pointerEvents="none"
+      testID="welcome-dots-place"
     >
-      {pages.map(({ key }, index) => (
-        <Dot key={key} index={index} offset={offset} width={width} rtl={rtl} />
-      ))}
+      <View
+        accessible
+        accessibilityRole="text"
+        accessibilityLabel={t('welcome.page', { page: page + 1, count: pages.length })}
+        style={styles.dots}
+        testID="welcome-dots"
+      >
+        {pages.map(({ key }, index) => (
+          <Dot key={key} index={index} offset={offset} width={width} rtl={rtl} />
+        ))}
+      </View>
     </View>
   );
 }
@@ -545,29 +622,38 @@ const styles = StyleSheet.create({
   },
   page: {
     flexGrow: 1,
-    gap: spacing.l,
     paddingHorizontal: pageMargin,
-    paddingBottom: spacing.l,
+    paddingBottom: pageBottom,
   },
   region: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  hidden: {
+    opacity: 0,
+  },
   texts: {
+    marginTop: spacing.l,
+  },
+  textsContent: {
     gap: spacing.s,
   },
-  centred: {
+  // The drawings set the title 28 dp and the text 40 dp from the sides of the screen.
+  title: {
     textAlign: 'center',
+    paddingHorizontal: spacing.s,
   },
   body: {
+    textAlign: 'center',
+    paddingHorizontal: spacing.l - spacing.xs,
     color: colours.mutedText,
   },
   footer: {
-    gap: spacing.l,
-    paddingHorizontal: 12,
+    paddingHorizontal: footerSide,
   },
-  zone: {
+  line: {
+    marginTop: footerGap,
     justifyContent: 'center',
   },
   row: {
@@ -582,7 +668,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     justifyContent: 'center',
-    paddingHorizontal: pageMargin - 12,
+    paddingHorizontal: pageMargin - footerSide,
   },
   quiet: {
     minHeight: minTouchSize,
@@ -590,7 +676,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    paddingHorizontal: 12,
+    paddingHorizontal: footerSide,
     borderRadius: radius,
   },
   pressed: {
@@ -602,8 +688,20 @@ const styles = StyleSheet.create({
   next: {
     color: colours.accent,
   },
+  dotsInRow: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dotsUnderRow: {
+    alignItems: 'center',
+    paddingTop: spacing.s,
+  },
   dots: {
-    alignSelf: 'center',
     width: dotsWidth,
     height: dotSize,
   },

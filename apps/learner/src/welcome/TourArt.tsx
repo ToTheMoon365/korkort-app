@@ -1,20 +1,22 @@
 // The pictures of the welcome tour (SWR-APP-151), as drawn in
 // docs/06-ux/mockups and approved by the PO (D-133): the crossroads, an
 // explained practice question, a question to the coach and the packages. They
-// show the app, so their texts are real texts in the interface language,
-// which grow with the system text size. Each picture is one element for
-// screen readers, with a short description from the tour.
+// show the app, so their texts are real texts in the interface language. Each
+// picture is one image for screen readers, with a short description from the
+// tour.
 //
 // A picture is drawn at a scale: 1 is its size in the drawings, whose screen
 // is 360 dp wide. The tour chooses the scale from the screen (WelcomeTour), and
 // every size in a picture grows with it, the texts included, so that a picture
-// keeps its proportions and stays sharp on every screen.
+// keeps its proportions and stays sharp on every screen. Its texts also follow
+// the system text size (SWR-APP-073), and the tour measures each picture with
+// them, so that a picture with larger texts gets a smaller scale.
 import CarFront from 'lucide-react-native/icons/car-front';
 import Check from 'lucide-react-native/icons/check';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Scale from 'lucide-react-native/icons/scale';
 import UserRound from 'lucide-react-native/icons/user-round';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, View, type TextStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
@@ -22,15 +24,7 @@ import { SvgXml } from 'react-native-svg';
 import crossroadsPicture from '../../assets/welcome/crossroads.webp';
 import { AppText } from '../design/AppText';
 import { Icon } from '../design/Icon';
-import {
-  brandColours,
-  colours,
-  fontSizes,
-  lineHeightFor,
-  radius,
-  raisedShadow,
-  spacing,
-} from '../design/tokens';
+import { brandColours, colours, radius, raisedShadow, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
 import { coachAvatar, packageArt } from './art';
@@ -54,16 +48,44 @@ const crossroadsRatio = 1230 / 819;
  */
 const crossroadsEmpty = { top: 0.074, bottom: 0.085 };
 
+/**
+ * The texts of the pictures, as the drawings set them: the font size and the
+ * line height in dp at scale 1. The pictures show the app smaller than the
+ * app itself, so their sizes lie between the steps of the type scale.
+ */
+const type = {
+  question: [17, 25],
+  threadQuestion: [16, 24],
+  option: [14, 20],
+  law: [14, 20],
+  ask: [15, 22],
+  name: [14, 18],
+  aiLabel: [13, 18],
+  reply: [15, 22],
+  chip: [13, 18],
+  packageName: [15, 20],
+  tag: [12, 16],
+  licence: [13, 18],
+} as const satisfies Record<string, readonly [number, number]>;
+
 /** The sizes of a picture at a scale: a length, and the font size and line height of a text. */
 function useScaled(scale: number) {
   const { direction } = useLanguage();
+  // Arabic gets lines 4 dp taller, as in the type scale, for the marks above
+  // and below its letters.
+  const taller = direction === 'rtl' ? 4 : 0;
   return {
     z: (length: number) => length * scale,
-    text: (size: number): TextStyle => ({
+    text: ([size, line]: readonly [number, number]): TextStyle => ({
       fontSize: size * scale,
-      lineHeight: lineHeightFor(size, direction) * scale,
+      lineHeight: (line + taller) * scale,
     }),
   };
+}
+
+/** A text of a picture, in lines of even length without a word alone on the last. */
+function PictureText(props: ComponentProps<typeof AppText>) {
+  return <AppText textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" {...props} />;
 }
 
 /** The crossroads, whose arms fade out before its sides. */
@@ -90,7 +112,7 @@ export function QuestionExample({ scale }: { scale: number }) {
   const { z, text } = useScaled(scale);
   return (
     <View>
-      <AppText style={text(fontSizes.body)}>{t('welcome.answers.question')}</AppText>
+      <PictureText style={text(type.question)}>{t('welcome.answers.question')}</PictureText>
       <View style={{ marginTop: z(spacing.m), gap: z(10) }}>
         <Option text={t('welcome.answers.speedLimit')} scale={scale} />
         <Option text={t('welcome.answers.fullBeam')} scale={scale} />
@@ -98,9 +120,9 @@ export function QuestionExample({ scale }: { scale: number }) {
       </View>
       <View style={[styles.provision, { marginTop: z(12), gap: z(spacing.s) }]}>
         <Icon icon={Scale} size={z(18)} colour={colours.accent} />
-        <AppText style={[styles.provisionText, text(fontSizes.small)]}>
+        <PictureText style={[styles.provisionText, text(type.law)]}>
           {t('welcome.provision')}
-        </AppText>
+        </PictureText>
         <Icon icon={ChevronRight} size={z(16)} directional colour={colours.accent} />
       </View>
     </View>
@@ -131,7 +153,7 @@ function Option({ text, scale, right = false }: { text: string; scale: number; r
       ) : (
         <View style={[styles.radio, circle, { borderWidth: z(2) }]} />
       )}
-      <AppText style={[styles.optionText, size(fontSizes.small)]}>{text}</AppText>
+      <PictureText style={[styles.optionText, size(type.option)]}>{text}</PictureText>
     </View>
   );
 }
@@ -156,7 +178,9 @@ export function CoachExample({ scale }: { scale: number }) {
         }
         joined
       >
-        <AppText style={text(fontSizes.body)}>{t('welcome.answers.question')}</AppText>
+        <PictureText style={[text(type.threadQuestion), { paddingTop: z(spacing.xs) }]}>
+          {t('welcome.answers.question')}
+        </PictureText>
       </ThreadNode>
       <ThreadNode
         scale={scale}
@@ -179,9 +203,9 @@ export function CoachExample({ scale }: { scale: number }) {
             },
           ]}
         >
-          <AppText style={[styles.askText, text(fontSizes.small)]}>
+          <PictureText style={[styles.askText, text(type.ask)]}>
             {t('welcome.coach.ask')}
-          </AppText>
+          </PictureText>
         </View>
       </ThreadNode>
       <ThreadNode scale={scale} marker={<SvgXml xml={coachAvatar} width={z(32)} height={z(32)} />}>
@@ -199,14 +223,14 @@ export function CoachExample({ scale }: { scale: number }) {
           ]}
         >
           <View style={[styles.replyHead, { columnGap: z(spacing.s) }]}>
-            <AppText variant="label" style={text(fontSizes.small)}>
+            <PictureText variant="label" style={text(type.name)}>
               {t('welcome.coach.name')}
-            </AppText>
-            <AppText variant="muted" style={text(fontSizes.small)}>
+            </PictureText>
+            <PictureText variant="muted" style={text(type.aiLabel)}>
               {t('coach.aiLabel')}
-            </AppText>
+            </PictureText>
           </View>
-          <AppText style={text(fontSizes.small)}>{t('welcome.coach.reply')}</AppText>
+          <PictureText style={text(type.reply)}>{t('welcome.coach.reply')}</PictureText>
           <View
             style={[
               styles.chip,
@@ -222,9 +246,9 @@ export function CoachExample({ scale }: { scale: number }) {
             ]}
           >
             <Icon icon={Scale} size={z(16)} colour={colours.accent} />
-            <AppText style={[styles.provisionText, text(fontSizes.small)]}>
+            <PictureText style={[styles.provisionText, text(type.chip)]}>
               {t('welcome.provision')}
-            </AppText>
+            </PictureText>
           </View>
         </View>
       </ThreadNode>
@@ -271,16 +295,19 @@ function ThreadNode({
 const vehicles = ['car', 'moped', 'motorcycle', 'taxi', 'truck', 'bus'] as const;
 type Vehicle = (typeof vehicles)[number];
 
-/** The space between the two columns of packages in the drawings, in dp. */
-const columnGap = 10;
+/**
+ * The space between the packages, in dp at scale 1: a little more than in the
+ * drawings, so that the cards stand apart (PO, 2026-12-16).
+ */
+const cardGap = 12;
 
 /** The six packages of D-129: car B is here now, and the others come later. */
 export function PackageGrid({ scale }: { scale: number }) {
   const { z } = useScaled(scale);
   // Half a dp less than half the width, so that rounding never wraps a card.
-  const cardWidth = Math.floor(z((exampleWidth - columnGap) / 2) * 2) / 2;
+  const cardWidth = Math.floor(z((exampleWidth - cardGap) / 2) * 2) / 2;
   return (
-    <View style={[styles.grid, { rowGap: z(spacing.s) }]}>
+    <View style={[styles.grid, { rowGap: z(cardGap) }]}>
       {vehicles.map((vehicle) => (
         <PackageCard key={vehicle} vehicle={vehicle} width={cardWidth} scale={scale} />
       ))}
@@ -317,15 +344,16 @@ function PackageCard({
         <SvgXml xml={packageArt[vehicle].xml} width="100%" height={z(46)} />
       </View>
       <View style={[styles.cardRow, { marginTop: z(7), gap: z(6) }]}>
-        <AppText variant="label" style={text(fontSizes.body)}>
+        <PictureText variant="label" style={text(type.packageName)}>
           {t(`welcome.packages.${vehicle}`)}
-        </AppText>
+        </PictureText>
         <View
           style={[
             styles.tag,
             now ? styles.tagNow : styles.tagSoon,
             {
               gap: z(3),
+              paddingVertical: z(2),
               paddingHorizontal: z(spacing.s),
               borderRadius: z(10),
             },
@@ -333,14 +361,21 @@ function PackageCard({
           ]}
         >
           {now ? <Icon icon={Check} size={z(12)} colour={colours.correct} /> : null}
-          <AppText style={[now ? styles.tagTextNow : styles.tagTextSoon, text(fontSizes.small)]}>
+          <PictureText style={[now ? styles.tagTextNow : styles.tagTextSoon, text(type.tag)]}>
             {now ? t('welcome.packages.now') : t('welcome.packages.soon')}
-          </AppText>
+          </PictureText>
         </View>
       </View>
-      <AppText variant="muted" style={text(fontSizes.small)}>
+      {/* The licence keeps to one line, as in the drawings, and shrinks a little where it is long. */}
+      <PictureText
+        variant="muted"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        style={[text(type.licence), { marginTop: z(1) }]}
+      >
         {t(`welcome.packages.${vehicle}Licence`)}
-      </AppText>
+      </PictureText>
     </View>
   );
 }
