@@ -173,6 +173,13 @@ jest.mock('expo-splash-screen', () => ({
   hide: jest.fn(),
 }));
 
+// The tests start on the home screen, as for a learner who has seen the
+// welcome tour (SWR-APP-151). The tests of the tour show it with
+// jest.mocked(tourStore.seen).mockReturnValue(false).
+jest.mock('../welcome/tourStore', () => ({
+  tourStore: { seen: jest.fn(() => true), markSeen: jest.fn() },
+}));
+
 // The typeface loads from the app's assets through a native module (ADR-012).
 // Here it is ready at once, so that every test sees the first frame of the
 // app at once. A test can hold it with mockReturnValue([false, null]).

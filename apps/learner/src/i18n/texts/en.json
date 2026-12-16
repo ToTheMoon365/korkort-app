@@ -337,5 +337,53 @@
     "skip": "Skip",
     "thanks": "Thank you for your answer! It is sent when the app is online.",
     "close": "Close"
+  },
+  "welcome": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "page": "Page {{page}} of {{count}}",
+    "provision": "Trafikförordningen 3 kap. 14 §",
+    "crossroads": {
+      "title": "Understand traffic.\nPass the test.",
+      "body": "Road signs, rules and situations, explained with the law behind them.",
+      "image": "A crossroads with traffic lights, where a bus, a truck, a taxi, a motorcycle and a car meet."
+    },
+    "answers": {
+      "title": "Every answer explained.",
+      "body": "You see why the answer is right and which law applies.",
+      "image": "An example of a practice question, with the right answer marked in green and the law behind it.",
+      "question": "You are driving on a country road in the dark and can see only a short way ahead in your headlights. How fast may you drive?",
+      "speedLimit": "As fast as the speed limit allows, because it applies whatever you can see.",
+      "fullBeam": "A little below the speed limit, as long as your full beam is on.",
+      "stop": "No faster than lets you stop on the part of the road that you can see ahead of you."
+    },
+    "coach": {
+      "title": "Stuck?\nAsk the coach.",
+      "body": "The coach is an AI that explains and shows the law behind the answer.",
+      "image": "An example: the learner asks the coach about the question, and the coach answers with the law behind it.",
+      "ask": "Isn't the speed limit enough?",
+      "name": "The coach",
+      "reply": "No. The limit is the highest speed allowed. You must also be able to stop within the distance that you can see."
+    },
+    "packages": {
+      "title": "A package for every licence.",
+      "body": "Car is here now, more are coming. Are you ready?",
+      "image": "Six packages: car is here now, and moped, motorcycle, taxi, truck and bus are coming.",
+      "now": "Here now",
+      "soon": "Coming",
+      "car": "Car",
+      "carLicence": "Licence B",
+      "moped": "Moped",
+      "mopedLicence": "Licence AM",
+      "motorcycle": "Motorcycle",
+      "motorcycleLicence": "Licence A",
+      "taxi": "Taxi",
+      "taxiLicence": "Taxi driver licence",
+      "truck": "Truck",
+      "truckLicence": "Licence C",
+      "bus": "Bus",
+      "busLicence": "Licence D"
+    }
   }
 }

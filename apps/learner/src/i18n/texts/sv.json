@@ -337,5 +337,53 @@
     "skip": "Hoppa över",
     "thanks": "Tack för ditt svar! Det skickas när appen är ansluten.",
     "close": "Stäng"
+  },
+  "welcome": {
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "start": "Kom igång",
+    "page": "Sida {{page}} av {{count}}",
+    "provision": "Trafikförordningen 3 kap. 14 §",
+    "crossroads": {
+      "title": "Förstå trafiken.\nKlara provet.",
+      "body": "Vägmärken, regler och situationer, förklarade med lagen bakom.",
+      "image": "En korsning med trafikljus, där en buss, en lastbil, en taxi, en motorcykel och en bil möts."
+    },
+    "answers": {
+      "title": "Varje svar förklarat.",
+      "body": "Du ser varför svaret är rätt och vilken lag som gäller.",
+      "image": "Exempel på en övningsfråga, med det rätta svaret markerat i grönt och lagen bakom.",
+      "question": "Du kör på en landsväg i mörker och ser bara en kort bit framåt i strålkastarljuset. Hur fort får du köra?",
+      "speedLimit": "Så fort som hastighetsgränsen tillåter, eftersom den gäller oavsett sikt.",
+      "fullBeam": "Något under hastighetsgränsen, så länge du har helljuset på.",
+      "stop": "Inte fortare än att du kan stanna på den del av vägen som du ser framför dig."
+    },
+    "coach": {
+      "title": "Fastnat?\nFråga coachen.",
+      "body": "Coachen är en AI som förklarar och visar lagen bakom svaret.",
+      "image": "Exempel: eleven frågar coachen om frågan, och coachen svarar med lagen bakom.",
+      "ask": "Räcker inte hastighetsgränsen?",
+      "name": "Coachen",
+      "reply": "Nej. Gränsen är den högsta tillåtna farten. Du måste också kunna stanna på den sträcka som du ser."
+    },
+    "packages": {
+      "title": "Ett paket för varje körkort.",
+      "body": "Bil finns nu, fler kommer. Är du redo?",
+      "image": "Sex paket: bil finns nu, och moped, MC, taxi, lastbil och buss kommer.",
+      "now": "Finns nu",
+      "soon": "Kommer",
+      "car": "Bil",
+      "carLicence": "Körkort B",
+      "moped": "Moped",
+      "mopedLicence": "Körkort AM",
+      "motorcycle": "MC",
+      "motorcycleLicence": "Körkort A",
+      "taxi": "Taxi",
+      "taxiLicence": "Taxiförarlegitimation",
+      "truck": "Lastbil",
+      "truckLicence": "Körkort C",
+      "bus": "Buss",
+      "busLicence": "Körkort D"
+    }
   }
 }

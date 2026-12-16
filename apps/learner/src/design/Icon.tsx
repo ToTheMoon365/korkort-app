@@ -14,6 +14,8 @@ interface IconProps {
    */
   directional?: boolean;
   colour?: string;
+  /** The size in dp, 24 unless a small picture, such as an example in the welcome tour, needs less. */
+  size?: number;
   testID?: string;
 }
 
@@ -22,6 +24,7 @@ export function Icon({
   icon: Glyph,
   directional = false,
   colour = colours.text,
+  size = iconSize,
   testID,
 }: IconProps) {
   const { direction } = useLanguage();
@@ -33,7 +36,7 @@ export function Icon({
       importantForAccessibility="no-hide-descendants"
       style={{ transform: [{ scaleX: mirrored ? -1 : 1 }] }}
     >
-      <Glyph color={colour} size={iconSize} />
+      <Glyph color={colour} size={size} />
     </View>
   );
 }

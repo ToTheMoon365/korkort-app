@@ -337,5 +337,53 @@
     "skip": "Ka bood",
     "thanks": "Mahadsanid jawaabtaada! Waxaa la diri doonaa marka abku ku xiran yahay.",
     "close": "Xir"
+  },
+  "welcome": {
+    "skip": "Ka bood",
+    "next": "Xiga",
+    "start": "Bilow",
+    "page": "Bogga {{page}} ee {{count}}",
+    "provision": "Trafikförordningen 3 kap. 14 §",
+    "crossroads": {
+      "title": "Faham taraafikada.\nGudub imtixaanka.",
+      "body": "Calaamadaha waddooyinka, xeerarka iyo xaaladaha, oo lagu sharxay sharciga ka dambeeya.",
+      "image": "Isgoys leh nalal taraafik, oo ay ku kulmaan bas, baabuur xamuul, taksi, mooto iyo baabuur."
+    },
+    "answers": {
+      "title": "Jawaab kasta waa la sharxay.",
+      "body": "Waxaad arkaysaa sababta jawaabtu u saxan tahay iyo sharciga khuseeya.",
+      "image": "Tusaale su'aal layli ah, oo jawaabta saxda ah lagu calaamadeeyay cagaar, iyo sharciga ka dambeeya.",
+      "question": "Waxaad baabuur ku waddaa waddo miyi ah oo mugdi ah, waxaadna nalalka hore ku aragtaa masaafo gaaban oo keliya. Xawaare intee le'eg ayaad ku wadi kartaa?",
+      "speedLimit": "Inta xadka xawaaruhu oggol yahay, maxaa yeelay wuu khuseeyaa si kasta oo aad u aragto.",
+      "fullBeam": "Wax yar ka hooseeya xadka xawaaraha, haddii nalka dheer uu shidan yahay.",
+      "stop": "Kama dheereyn intii aad ku joojin karto qaybta waddada ee aad hortaada ka aragto."
+    },
+    "coach": {
+      "title": "Ma xayirantahay?\nWeydii tababaraha.",
+      "body": "Tababaruhu waa AI sharxa oo muujiya sharciga ka dambeeya jawaabta.",
+      "image": "Tusaale: ardaygu wuxuu tababaraha wax ka weydiiyaa su'aasha, tababaruhuna wuxuu ku jawaabaa sharciga ka dambeeya.",
+      "ask": "Xadka xawaaruhu miyaanu ku filnayn?",
+      "name": "Tababaraha",
+      "reply": "Maya. Xadku waa xawaaraha ugu sarreeya ee la oggol yahay. Waa inaad sidoo kale ku joojin kartaa masaafada aad aragto."
+    },
+    "packages": {
+      "title": "Xirmo liisan kasta.",
+      "body": "Baabuurku hadda waa diyaar, kuwo kale ayaa imanaya. Diyaar ma tahay?",
+      "image": "Lix xirmo: baabuurku hadda waa diyaar, mooto yar, mooto, taksi, baabuur xamuul iyo bas waa imanayaan.",
+      "now": "Hadda diyaar",
+      "soon": "Waa imanayaa",
+      "car": "Baabuur",
+      "carLicence": "Liisanka B",
+      "moped": "Mooto yar",
+      "mopedLicence": "Liisanka AM",
+      "motorcycle": "Mooto",
+      "motorcycleLicence": "Liisanka A",
+      "taxi": "Taksi",
+      "taxiLicence": "Liisanka taksiga",
+      "truck": "Baabuur xamuul",
+      "truckLicence": "Liisanka C",
+      "bus": "Bas",
+      "busLicence": "Liisanka D"
+    }
   }
 }
