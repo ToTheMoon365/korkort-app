@@ -1,6 +1,7 @@
 // The welcome tour (SWR-APP-151), rendered with the app's layout and router.
 // TC-APP-117 checks the same on a phone, with the look of the drawings.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { parseRelease } from '@kortklar/content-schema';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import {
   AccessibilityInfo,
@@ -12,6 +13,8 @@ import {
 import * as Reanimated from 'react-native-reanimated';
 
 import RootLayout from '../../app/_layout';
+import * as config from '../account/config';
+import * as releases from '../content/releases';
 import type { Language } from '../i18n/languages';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -19,6 +22,7 @@ import { SignInScreen } from '../screens/SignInScreen';
 import { expectAccessible } from '../test/accessibility';
 import {
   clearStoredChoices,
+  deleteStore,
   secureItems,
   setDevelopmentBuild,
   setDeviceLanguage,
@@ -394,4 +398,28 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
       }
     },
   );
+});
+
+describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', () => {
+  it('offers the free tier below the sign-in that the tour leads to, as a button that leads to it', async () => {
+    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+    // Only the test package, whose release has a free tier, in a new store.
+    const test = releases
+      .bundledReleases()
+      .filter((release) => parseRelease(release).package.id === 'test');
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue(test);
+    deleteStore();
+    await startApp();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+    expect(screen).toHavePathname('/sign-in');
+
+    expect(
+      screen.getByText('Utan konto kan du prova några övningsfrågor och ett kortare prov.'),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Prova gratis utan konto' }));
+
+    expect(screen).toHavePathname('/');
+    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+  });
 });

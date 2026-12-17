@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { LockedButton } from '../access/LockedButton';
 import { freeExamQuestions } from '../access/offer';
 import { useOffer, useWithoutAccount } from '../access/useAccess';
 import { AppText } from '../design/AppText';
@@ -52,7 +53,9 @@ function ExamStartOfPackage() {
   if (release === undefined) {
     return <MessageScreen message={t('start.noContent')} />;
   }
-  return <ExamStart release={release} free={offer === 'free tier'} />;
+  // A sign-in from the lock below leads back here, and the whole exam then starts afresh (SWR-APP-152).
+  const free = offer === 'free tier';
+  return <ExamStart key={free ? 'free' : 'whole'} release={release} free={free} />;
 }
 
 function ExamStart({ release, free }: { release: InstalledRelease; free: boolean }) {
@@ -141,6 +144,14 @@ function ExamStart({ release, free }: { release: InstalledRelease; free: boolean
         ) : (
           <AppText>{t('exam.tooFewQuestions')}</AppText>
         )}
+        {freeTier !== undefined ? (
+          // The whole exam shows locked (SWR-APP-096).
+          <LockedButton
+            label={t('exam.wholeExam')}
+            target={{ pathname: '/exam' }}
+            testID="exam-locked"
+          />
+        ) : null}
       </ScrollView>
       {ready && (
         <View style={styles.actions} testID="action-bar">

@@ -1,20 +1,31 @@
+import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, type PressableProps } from 'react-native';
 
 import { AppText } from './AppText';
+import { Icon } from './Icon';
 import { colours, minTouchSize, radius, spacing } from './tokens';
 
 interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
   /** The main action of a screen is filled, other actions are outlined. */
   variant?: 'primary' | 'secondary';
+  /** An icon before the label, such as the lock of a locked function. */
+  icon?: LucideIcon;
 }
 
 /**
  * A button with a text label in the interface language. It is at least
  * 48 dp high, and it tells screen readers when it is disabled.
  */
-export function Button({ label, variant = 'primary', disabled = false, ...props }: ButtonProps) {
+export function Button({
+  label,
+  variant = 'primary',
+  icon,
+  disabled = false,
+  ...props
+}: ButtonProps) {
   const primary = variant === 'primary';
+  const colour = disabled ? colours.mutedText : primary ? colours.onAccent : colours.accent;
   return (
     <Pressable
       accessibilityRole="button"
@@ -28,6 +39,7 @@ export function Button({ label, variant = 'primary', disabled = false, ...props 
       ]}
       {...props}
     >
+      {icon !== undefined && <Icon icon={icon} colour={colour} />}
       <AppText
         variant="label"
         style={[
@@ -46,6 +58,8 @@ const styles = StyleSheet.create({
   button: {
     minHeight: minTouchSize,
     minWidth: minTouchSize,
+    flexDirection: 'row',
+    gap: spacing.s,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius,
@@ -71,6 +85,7 @@ const styles = StyleSheet.create({
     borderColor: colours.divider,
   },
   label: {
+    flexShrink: 1,
     textAlign: 'center',
   },
   primaryLabel: {

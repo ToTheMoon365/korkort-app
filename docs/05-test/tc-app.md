@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.38
+version: 1.39
 date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -937,7 +937,7 @@ id: TC-APP-073
 title: Free tier without an account
 verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-APP-152
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-074 Free progress kept
@@ -961,7 +961,7 @@ id: TC-APP-118
 title: Try without an account
 verifies: SWR-APP-153, SYS-080
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-075 School link
@@ -1513,3 +1513,4 @@ status: approved
 | 1.36 | 2026-12-16 | WP-055: TC-APP-117 is new. `apps/learner/src/welcome/WelcomeTour.test.tsx` runs its parts through the app's layout and router: the pages with Next and a swipe, Skip and Get started to the sign-in with the home screen below it, the home screen after the tour and for a learner who is signed in, Show the tour again in the settings of a development build and its absence from a production build, the size of the pictures in the space that the tallest texts leave, between their least and largest size, the room that page 4 leaves for Get started, the fading and shrinking of the pages as they move, without shrinking when the system reduces motion, that only the page on the screen takes touches, the dots between Skip and Next or under them, the scrolling of a page only when its content is taller than the screen, the order from right to left in Arabic, the texts of the four languages and the accessibility of every page. TC-APP-117 stays approved until the PO has checked the tour on a phone. The count of test cases in the introduction now includes TC-APP-117. |
 | 1.37 | 2026-12-16 | Change request for D-134: TC-APP-073 checks the free tier of five practice questions and a free exam of ten questions in seven minutes, the locked coach, and that a locked function opens the sign-in (SWR-APP-152). TC-APP-074 uses the free tier's own questions. TC-APP-118 is new: the sign-in offers to try without an account (SWR-APP-153). |
 | 1.38 | 2026-12-17 | TC-APP-074 passed: a Vitest test in packages/local-store/test/free-tier.test.ts that carries its ID runs a phone and a tablet against the API's sync (WP-087). TC-APP-073 no longer verifies SWR-API-062: in the pilot the app takes the free tier from the release that it carries (SWR-APP-112) and does not ask the API for it, and TC-API-060 verifies that requirement. |
+| 1.39 | 2026-12-17 | TC-APP-073 and TC-APP-118 passed (WP-088). Tests that carry their IDs run them through the app's layout, router and local store: in `apps/learner/src/screens/access.test.tsx` the free practice and the free exam without an account, the answers kept on the device, the progress, the road signs, the whole practice, the whole exam and the coach locked, and the sign-in from each lock with the chosen function after it, and the sign-in from a lock with the button to try for free, which leads back to the free tier; in `apps/learner/src/welcome/WelcomeTour.test.tsx` the same button on the sign-in after the tour. |

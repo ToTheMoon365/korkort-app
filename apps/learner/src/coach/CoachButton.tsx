@@ -4,6 +4,9 @@ import MessageCircleQuestion from 'lucide-react-native/icons/message-circle-ques
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
+import { LockedButton } from '../access/LockedButton';
+import { studyLock } from '../access/locks';
+import { useAccess } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { Icon } from '../design/Icon';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
@@ -15,18 +18,32 @@ interface CoachButtonProps {
   language: Language;
 }
 
-/** Opens the coach about the question, from its explanation or the exam review (SWR-APP-035). */
+/**
+ * Opens the coach about the question, from its explanation or the exam
+ * review (SWR-APP-035). The coach needs an account with access to the
+ * package (D-134), so without one it shows locked, and the sign-in then
+ * opens the coach about the question (SWR-APP-152).
+ */
 export function CoachButton({ question, language }: CoachButtonProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const lock = studyLock(useAccess());
+  const params = { package: question.package, question: question.id, language };
+  if (lock === 'hidden') return null;
+  if (lock === 'locked') {
+    return (
+      <LockedButton
+        label={t('coach.open')}
+        target={{ pathname: '/coach', params }}
+        testID="ask-coach-locked"
+      />
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => {
-        router.push({
-          pathname: '/coach',
-          params: { package: question.package, question: question.id, language },
-        });
+        router.push({ pathname: '/coach', params });
       }}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       testID="ask-coach"

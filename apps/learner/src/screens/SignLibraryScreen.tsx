@@ -27,7 +27,7 @@ import { useStore } from '../store/StoreProvider';
 /** The road signs come from the package, so they need access to it (SWR-APP-100). */
 export function SignLibraryScreen() {
   return (
-    <AccessGate>
+    <AccessGate target={{ pathname: '/signs' }}>
       <SignLibrary />
     </AccessGate>
   );

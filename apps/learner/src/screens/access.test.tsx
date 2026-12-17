@@ -1,12 +1,15 @@
 // Access to the package through the app's real layout, routes and local
-// store (SWR-APP-001, SWR-APP-100), and the free tier without access
-// (SWR-APP-095, SWR-APP-096, SWR-APP-097). A fake API signs in with a code
-// and answers the sync with the account's entitlements, as `POST /api/sync`
-// does (services/api/test/sync.test.ts).
+// store (SWR-APP-001, SWR-APP-100), the free tier without access
+// (SWR-APP-095, SWR-APP-096, SWR-APP-097), and the locked functions, which
+// lead to the sign-in, or from it to the free tier (SWR-APP-152,
+// SWR-APP-153). A fake API signs in with a code and answers the sync with
+// the account's entitlements, as `POST /api/sync` does
+// (services/api/test/sync.test.ts).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease, type ContentRelease, type FreeTier } from '@kortklar/content-schema';
 import {
   ongoingExam,
+  publishedQuestions,
   unconfirmedEvents,
   type SyncRequestBody,
   type SyncResponseBody,
@@ -62,6 +65,16 @@ const freeNotice =
   'Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in med din e-postadress för att öva på allt. Piloten är öppen för inbjudna testare.';
 const freeWithoutAccess =
   'Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet.';
+
+/** The name that screen readers give a function that needs an account (SWR-APP-096). */
+function locked(name: string): string {
+  return `${name}. Låst, logga in för att låsa upp.`;
+}
+
+/** The name that screen readers give a function that needs access to the package. */
+function lockedForAccount(name: string): string {
+  return `${name}. Låst, kräver åtkomst till paketet.`;
+}
 
 /**
  * What the fake API answers: whether it can be reached, and the entitlements
@@ -124,14 +137,19 @@ async function wait(ms: number) {
   });
 }
 
-/** Signs in with a code from the start screen's notice, and goes back to the start screen. */
-async function signInThroughTheApp() {
-  await press('Logga in');
+/** Signs in with a code on the sign-in screen. */
+async function signInWithCode() {
   await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
   await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }));
   await press('Skicka kod');
   await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
   await press('Logga in');
+}
+
+/** Signs in with a code from the start screen's notice, and goes back to the start screen. */
+async function signInThroughTheApp() {
+  await press('Logga in');
+  await signInWithCode();
   expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
   await press('Tillbaka');
   await wait(0);
@@ -160,12 +178,13 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     await renderRouter(appDirectory, { initialUrl: '/' });
     expect(offersStudy()).toBe(false);
     expect(screen.getByText(signInNotice)).toBeOnTheScreen();
-    // The learner's own progress stays in reach.
-    expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
+    // The progress belongs to an account (D-134).
+    expect(screen.getByRole('button', { name: locked('Framsteg') })).toBeOnTheScreen();
 
     await signInThroughTheApp();
 
     expect(offersStudy()).toBe(true);
+    expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
     await press('Öva');
     expect(screen.getByRole('button', { name: /^Alla provområden/ })).toBeOnTheScreen();
   });
@@ -225,7 +244,7 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
   });
 });
 
-describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)', () => {
+describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-APP-095, SWR-APP-096, SWR-APP-097, SWR-APP-152)', () => {
   beforeEach(() => {
     jest.spyOn(releases, 'bundledReleases').mockReturnValue([testRelease]);
   });
@@ -235,8 +254,10 @@ describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)',
 
     expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Vägmärken' })).toBeNull();
     expect(screen.getByText(freeNotice)).toBeOnTheScreen();
+    // The rest shows locked.
+    expect(screen.getByRole('button', { name: locked('Framsteg') })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: locked('Vägmärken') })).toBeOnTheScreen();
 
     await press('Öva');
     expect(screen.getByText('Du övar på gratisfrågorna.')).toBeOnTheScreen();
@@ -244,6 +265,10 @@ describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)',
       screen.getByRole('button', {
         name: `Alla provområden, ${String(freeTier.practiceQuestions.length)} frågor`,
       }),
+    ).toBeOnTheScreen();
+    const all = publishedQuestions(openStore(), 'test').length;
+    expect(
+      screen.getByRole('button', { name: locked(`Hela paketet, ${String(all)} frågor`) }),
     ).toBeOnTheScreen();
   });
 
@@ -253,12 +278,13 @@ describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)',
     expect(screen.getByText(signInNotice)).toBeOnTheScreen();
   });
 
-  it('practises only the free questions, without the coach, and sends the answers marked at the sign-in', async () => {
+  it('practises only the free questions, with the coach locked, and sends the answers marked at the sign-in', async () => {
     await renderRouter(appDirectory, { initialUrl: '/practice/session' });
     for (let answered = 0; answered < 2; answered += 1) {
       await fireEvent.press(screen.getByTestId('option-a'));
       await press('Svara');
       expect(screen.queryByTestId('ask-coach')).toBeNull();
+      expect(screen.getByRole('button', { name: locked('Fråga coachen') })).toBeOnTheScreen();
       await press('Nästa fråga');
     }
     const free = new Set(freeTier.practiceQuestions);
@@ -283,6 +309,7 @@ describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)',
     ).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: '7 minuter, ordinarie provtid' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: '13 minuter, förlängd provtid' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: locked('Hela provet') })).toBeOnTheScreen();
     await press('Starta provet');
 
     const db = openStore();
@@ -304,5 +331,120 @@ describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)',
     expect(screen.getByText(freeWithoutAccess)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Logga in' })).toBeNull();
+    // The progress is the account's own, and a lock leads to access and purchase.
+    expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
+    await press(lockedForAccount('Vägmärken'));
+    expect(await screen.findByRole('header', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
+  });
+
+  it('opens the sign-in from a lock, and the road signs after the sign-in', async () => {
+    api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
+    await renderRouter(appDirectory, { initialUrl: '/' });
+
+    await press(locked('Vägmärken'));
+    expect(screen).toHavePathname('/sign-in');
+    await signInWithCode();
+
+    expect(await screen.findByRole('header', { name: 'Vägmärken' })).toBeOnTheScreen();
+    expect(screen).toHavePathname('/signs');
+    // The sign-in is gone, so back leads to the start screen, which offers everything.
+    await press('Tillbaka');
+    expect(offersStudy()).toBe(true);
+  });
+
+  it('opens the progress after the sign-in, also when a link opened it', async () => {
+    api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
+    await renderRouter(appDirectory, { initialUrl: '/progress' });
+    expect(
+      screen.getByText('Logga in med din e-postadress för att se dina framsteg.'),
+    ).toBeOnTheScreen();
+
+    await press('Logga in');
+    await signInWithCode();
+
+    expect(await screen.findByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
+    expect(screen).toHavePathname('/progress');
+  });
+
+  it('goes back to the practice after the sign-in from its lock, which then offers the whole package', async () => {
+    api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
+    await renderRouter(appDirectory, { initialUrl: '/practice' });
+    const all = publishedQuestions(openStore(), 'test').length;
+
+    await press(locked(`Hela paketet, ${String(all)} frågor`));
+    await signInWithCode();
+
+    expect(
+      await screen.findByRole('button', { name: `Alla provområden, ${String(all)} frågor` }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Du övar på gratisfrågorna.')).toBeNull();
+    expect(screen.queryByTestId('scope-locked')).toBeNull();
+  });
+
+  it('goes back to the exam after the sign-in from its lock, which then is the whole exam', async () => {
+    api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
+    await renderRouter(appDirectory, { initialUrl: '/exam' });
+
+    await press(locked('Hela provet'));
+    await signInWithCode();
+
+    const { examFormat } = testRelease.package;
+    expect(await screen.findByText(`Frågor: ${String(examFormat.questions)}`)).toBeOnTheScreen();
+    expect(screen.queryByText('Gratisprovet är kortare än det riktiga provet.')).toBeNull();
+    expect(
+      screen.getByRole('radio', {
+        name: `${String(examFormat.timeLimitMinutes)} minuter, ordinarie provtid`,
+      }),
+    ).toBeOnTheScreen();
+    await press('Starta provet');
+    expect(ongoingExam(openStore())).toMatchObject({
+      free: false,
+      timeLimitMinutes: examFormat.timeLimitMinutes,
+    });
+  });
+
+  it('opens the coach about the question after the sign-in from its lock', async () => {
+    api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
+    await renderRouter(appDirectory, { initialUrl: '/practice/session' });
+    const question = screen.getByText(/^Testfråga \d+ i testområde \d+/);
+    const text = question.props.children as string;
+    await fireEvent.press(screen.getByTestId('option-a'));
+    await press('Svara');
+
+    await press(locked('Fråga coachen'));
+    await signInWithCode();
+
+    expect(await screen.findByRole('header', { name: 'Fråga coachen' })).toBeOnTheScreen();
+    expect(screen).toHavePathname('/coach');
+    expect(screen.getByText(text)).toBeOnTheScreen();
+  });
+});
+
+describe('TC-APP-118 trying without an account (SWR-APP-153)', () => {
+  beforeEach(() => {
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue([testRelease]);
+  });
+
+  it('offers the free tier below the sign-in from a lock, and leads back to it', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await press(locked('Framsteg'));
+
+    expect(
+      screen.getByText('Utan konto kan du prova några övningsfrågor och ett kortare prov.'),
+    ).toBeOnTheScreen();
+    await press('Prova gratis utan konto');
+
+    expect(screen).toHavePathname('/');
+    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByText(freeNotice)).toBeOnTheScreen();
+  });
+
+  it('offers nothing to try in a package without a free tier', async () => {
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue([withoutFreeTier(testRelease)]);
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await press('Logga in');
+
+    expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Prova gratis utan konto' })).toBeNull();
   });
 });

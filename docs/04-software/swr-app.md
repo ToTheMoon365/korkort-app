@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.41
+version: 1.42
 date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1611,7 +1611,7 @@ The app shall let a learner use the free tier without signing in, with the progr
 id: SWR-APP-095
 title: Free tier without an account
 type: functional
-status: implemented
+status: verified
 priority: must
 phase: pilot
 parents: SYS-080
@@ -1628,7 +1628,7 @@ Without a valid entitlement to a package, the app shall offer only the package's
 id: SWR-APP-096
 title: Free tier contents
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -1662,7 +1662,7 @@ When a learner who is not signed in chooses a locked function, the app shall ope
 id: SWR-APP-152
 title: Locked function opens the sign-in
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -1679,7 +1679,7 @@ The sign-in screen shall offer a person who is not signed in to use the free tie
 id: SWR-APP-153
 title: Try without an account
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-080
@@ -2632,3 +2632,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.39 | 2026-12-16 | WP-055: SWR-APP-151 is new and implemented. The first time the app starts with nobody signed in, the home route shows the welcome tour of four pages that the PO approved as drawings (D-133): the crossroads, an explained practice question, a question to the coach and the six packages. Skip and Get started open the email sign-in with the home screen below it, and the device remembers that the tour was seen. TC-APP-117 checks the tour on a phone. The count of requirements in the introduction now includes SWR-APP-151. |
 | 1.40 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SWR-APP-095 to SWR-APP-097 move from the launch to the pilot, and SWR-APP-095 becomes a must. SWR-APP-152 is new: a locked function opens the sign-in and shows the function after it. SWR-APP-153 is new: the sign-in screen offers to try the free tier without an account. |
 | 1.41 | 2026-12-17 | WP-087: SWR-APP-097 is verified: the answers given without an account go to the account at the sign-in, and TC-APP-074 passes against the API's sync. SWR-APP-095 is implemented: the app offers the free tier from the release on the device without an account, with the progress on the device only. TC-APP-073 verifies it once WP-088 shows the rest of the package as locked, which SWR-APP-096 also needs, so SWR-APP-096 stays approved. |
+| 1.42 | 2026-12-17 | WP-088: the app shows what needs an account or access as locked: the progress without an account, and the road signs, the whole practice, the whole exam and the coach without access. A lock opens the sign-in, which then shows the chosen function, or access and purchase for an account without access. The sign-in offers to try the free tier without an account. SWR-APP-095, SWR-APP-096 and SWR-APP-152 are verified, because TC-APP-073 passes, and SWR-APP-153 is verified, because TC-APP-118 passes. |
