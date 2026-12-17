@@ -6,9 +6,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { mayStudy } from '../access/access';
 import { AccessNotice } from '../access/AccessGate';
-import { useAccess } from '../access/useAccess';
+import { useAccess, useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { LinkRow } from '../design/LinkRow';
@@ -27,6 +26,8 @@ export function StartScreen() {
   const db = useStore();
   const release = useStudyPackage();
   const access = useAccess();
+  // The whole package with access, its free tier without access (SWR-APP-096), or nothing.
+  const offer = useOffer();
 
   // An exam in progress when the app starts continues at once, with the
   // answers given and the time left (SWR-APP-018). One whose time ran out
@@ -62,7 +63,9 @@ export function StartScreen() {
             </AppText>
           ) : (
             <>
-              {mayStudy(access) ? (
+              {offer === 'nothing' ? (
+                <AccessNotice access={access} />
+              ) : (
                 <>
                   <Button
                     label={t('start.practise')}
@@ -80,9 +83,8 @@ export function StartScreen() {
                     testID="exam"
                   />
                 </>
-              ) : (
-                <AccessNotice access={access} />
               )}
+              {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
               <Button
                 variant="secondary"
                 label={t('start.progress')}
@@ -91,7 +93,7 @@ export function StartScreen() {
                 }}
                 testID="progress"
               />
-              {mayStudy(access) ? (
+              {offer === 'everything' ? (
                 <Button
                   variant="secondary"
                   label={t('start.signs')}

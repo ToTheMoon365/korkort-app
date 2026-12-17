@@ -1,14 +1,21 @@
 // Access to the package through the app's real layout, routes and local
-// store (SWR-APP-001, SWR-APP-100). A fake API signs in with a code and
-// answers the sync with the account's entitlements, as `POST /api/sync`
+// store (SWR-APP-001, SWR-APP-100), and the free tier without access
+// (SWR-APP-095, SWR-APP-096, SWR-APP-097). A fake API signs in with a code
+// and answers the sync with the account's entitlements, as `POST /api/sync`
 // does (services/api/test/sync.test.ts).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { SyncResponseBody } from '@kortklar/local-store';
+import { parseRelease, type ContentRelease, type FreeTier } from '@kortklar/content-schema';
+import {
+  ongoingExam,
+  unconfirmedEvents,
+  type SyncRequestBody,
+  type SyncResponseBody,
+} from '@kortklar/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
+import { openStore } from '../store/StoreProvider';
 import {
   clearStoredChoices,
   deleteStore,
@@ -21,29 +28,65 @@ import {
 const appDirectory = './app';
 const apiUrl = 'https://api.kortklar.test';
 
-const testPackageOnly = releases
-  .bundledReleases()
-  .map(parseRelease)
-  .filter((release) => release.package.id === 'test');
+function testPackageRelease(): ContentRelease {
+  const release = releases
+    .bundledReleases()
+    .map(parseRelease)
+    .find((candidate) => candidate.package.id === 'test');
+  if (release === undefined) throw new Error('The development build has no test package.');
+  return release;
+}
+
+const testRelease = testPackageRelease();
+
+function freeTierOfTestPackage(): FreeTier {
+  const { freeTier } = testRelease.package;
+  if (freeTier === undefined) throw new Error('The test package has no free tier.');
+  return freeTier;
+}
+
+/** 5 practice questions and an exam of 10 questions in 7 minutes, or 11 or 13. */
+const freeTier = freeTierOfTestPackage();
+
+/** The test package's release without its free tier, so that nothing in it is open without access. */
+function withoutFreeTier(release: ContentRelease): ContentRelease {
+  const definition = { ...release.package };
+  delete definition.freeTier;
+  return { ...release, package: definition };
+}
 
 const signInNotice =
   'Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.';
 const noAccess = 'Ditt konto har ingen åtkomst till övningarna just nu.';
+const freeNotice =
+  'Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in med din e-postadress för att öva på allt. Piloten är öppen för inbjudna testare.';
+const freeWithoutAccess =
+  'Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet.';
 
-/** What the fake API answers: whether it can be reached, and the entitlements of the account. */
-let api: { online: boolean; entitlements: SyncResponseBody['entitlements'] };
+/**
+ * What the fake API answers: whether it can be reached, and the entitlements
+ * of the account. It keeps the sync requests that it took.
+ */
+let api: {
+  online: boolean;
+  entitlements: SyncResponseBody['entitlements'];
+  syncs: SyncRequestBody[];
+};
 
 beforeEach(() => {
   jest.useFakeTimers({ now: new Date('2027-03-10T12:00:00Z') });
-  jest.spyOn(releases, 'bundledReleases').mockReturnValue(testPackageOnly);
+  jest.spyOn(releases, 'bundledReleases').mockReturnValue([withoutFreeTier(testRelease)]);
   clearStoredChoices();
   deleteStore();
   setDeviceLanguage('sv');
   jest.spyOn(config, 'apiUrl').mockReturnValue(apiUrl);
-  api = { online: true, entitlements: [] };
-  globalThis.fetch = jest.fn((url: string) => {
+  api = { online: true, entitlements: [], syncs: [] };
+  globalThis.fetch = jest.fn((url: string, init?: { body?: string }) => {
     if (!api.online) return Promise.reject(new TypeError('Network request failed'));
     const route = url.replace(apiUrl, '');
+    if (route === '/api/sync' && init?.body !== undefined) {
+      api.syncs.push(JSON.parse(init.body) as SyncRequestBody);
+    }
     const body: unknown =
       route === '/api/auth/sign-in/email-otp'
         ? { token: 'session-token', user: {} }
@@ -81,6 +124,19 @@ async function wait(ms: number) {
   });
 }
 
+/** Signs in with a code from the start screen's notice, and goes back to the start screen. */
+async function signInThroughTheApp() {
+  await press('Logga in');
+  await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
+  await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }));
+  await press('Skicka kod');
+  await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
+  await press('Logga in');
+  expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
+  await press('Tillbaka');
+  await wait(0);
+}
+
 /** Whether the start screen offers the study of the package. */
 function offersStudy(): boolean {
   const study = ['Öva', 'Gör ett prov', 'Vägmärken'].map((name) =>
@@ -107,17 +163,7 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     // The learner's own progress stays in reach.
     expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
 
-    await press('Logga in');
-    await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
-    await fireEvent.press(
-      screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
-    );
-    await press('Skicka kod');
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
-    await press('Logga in');
-    expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
-    await press('Tillbaka');
-    await wait(0);
+    await signInThroughTheApp();
 
     expect(offersStudy()).toBe(true);
     await press('Öva');
@@ -176,5 +222,87 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
         'Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna och logga in med det kontot.',
       ),
     ).toBeOnTheScreen();
+  });
+});
+
+describe('the free tier without access (SWR-APP-095, SWR-APP-096, SWR-APP-097)', () => {
+  beforeEach(() => {
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue([testRelease]);
+  });
+
+  it('offers the free practice and the free exam without an account, and keeps the rest for an account', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/' });
+
+    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Vägmärken' })).toBeNull();
+    expect(screen.getByText(freeNotice)).toBeOnTheScreen();
+
+    await press('Öva');
+    expect(screen.getByText('Du övar på gratisfrågorna.')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', {
+        name: `Alla provområden, ${String(freeTier.practiceQuestions.length)} frågor`,
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  it('keeps the road signs for an account, also when a link opens them', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/signs' });
+
+    expect(screen.getByText(signInNotice)).toBeOnTheScreen();
+  });
+
+  it('practises only the free questions, without the coach, and sends the answers marked at the sign-in', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/practice/session' });
+    for (let answered = 0; answered < 2; answered += 1) {
+      await fireEvent.press(screen.getByTestId('option-a'));
+      await press('Svara');
+      expect(screen.queryByTestId('ask-coach')).toBeNull();
+      await press('Nästa fråga');
+    }
+    const free = new Set(freeTier.practiceQuestions);
+    const events = unconfirmedEvents(openStore());
+    expect(events).toHaveLength(2);
+    expect(events.every((event) => free.has(event.questionId) && event.withoutAccount)).toBe(true);
+    await screen.unmount();
+
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await signInThroughTheApp();
+
+    expect(api.syncs.at(-1)?.events).toEqual(events);
+  });
+
+  it('starts the free exam with the format and the questions of the free tier', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/exam' });
+
+    expect(screen.getByText('Gratisprovet är kortare än det riktiga provet.')).toBeOnTheScreen();
+    expect(screen.getByText(`Frågor: ${String(freeTier.examFormat.questions)}`)).toBeOnTheScreen();
+    expect(
+      screen.getByText(`Rätt svar som krävs för godkänt: ${String(freeTier.examFormat.passMark)}`),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: '7 minuter, ordinarie provtid' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: '13 minuter, förlängd provtid' })).toBeOnTheScreen();
+    await press('Starta provet');
+
+    const db = openStore();
+    const exam = ongoingExam(db);
+    expect(exam).toMatchObject({ free: true, timeLimitMinutes: 7 });
+    expect([...(exam?.questionIds ?? [])].sort()).toEqual([...freeTier.examQuestions].sort());
+    expect(db.getAllSync('SELECT without_account FROM exams', [])).toEqual([
+      { without_account: 1 },
+    ]);
+  });
+
+  it('gives an account without access the free tier, with the way to access', async () => {
+    signedIn();
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await wait(0);
+
+    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByText(freeWithoutAccess)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Logga in' })).toBeNull();
   });
 });

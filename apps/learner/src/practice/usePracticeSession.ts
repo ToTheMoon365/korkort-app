@@ -1,6 +1,5 @@
 import {
   answerEvents,
-  publishedQuestions,
   recordAnswer,
   savedQuestionIds,
   type StoredAnswer,
@@ -11,9 +10,11 @@ import {
 import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 
+import { useOffer, useWithoutAccount } from '../access/useAccess';
 import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
 
+import { practiceQuestionsOf } from './offeredQuestions';
 import { nextQuestion, sessionCounts, sessionQuestions, type PracticeScope } from './session';
 
 /** The random bytes that a UUID version 7 needs. */
@@ -38,17 +39,21 @@ export interface PracticeSession {
 
 /**
  * A practice session in a package (WP-007). It chooses its questions when it
- * starts and stores each answer as an event before the feedback appears
- * (SWR-APP-077), so the feedback shows what the store holds.
+ * starts, from the questions that the learner may practise (SWR-APP-096),
+ * and stores each answer as an event before the feedback appears
+ * (SWR-APP-077), so the feedback shows what the store holds. An answer given
+ * without an account is marked for the sync at the sign-in (SWR-APP-097).
  */
 export function usePracticeSession(packageId: string, scope: PracticeScope): PracticeSession {
   const db = useStore();
+  const offer = useOffer();
+  const withoutAccount = useWithoutAccount();
   const [start] = useState(() => {
     const now = Date.now();
     const events = answerEvents(db, packageId);
     const questions = sessionQuestions(
       scope,
-      publishedQuestions(db, packageId),
+      practiceQuestionsOf(db, packageId, offer),
       events,
       savedQuestionIds(db, packageId),
     );
@@ -72,7 +77,13 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
       return undefined;
     const event = recordAnswer(
       db,
-      { package: packageId, questionId, answer: selected, sessionId: start.sessionId },
+      {
+        package: packageId,
+        questionId,
+        answer: selected,
+        sessionId: start.sessionId,
+        withoutAccount,
+      },
       { now: Date.now(), random: getRandomBytes(idBytes) },
     );
     setAnswer(event);

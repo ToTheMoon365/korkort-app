@@ -62,7 +62,7 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
 
     await fireEvent.press(screen.getByTestId('privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.0, gäller från 2026-12-13')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.1, gäller från 2026-12-17')).toBeOnTheScreen();
     expect(
       screen.getByText(
         /Test Testsson driver piloten som privatperson och är personuppgiftsansvarig/,
@@ -94,7 +94,7 @@ describe('the privacy notice in the settings (SWR-APP-083)', () => {
 
     await fireEvent.press(screen.getByTestId('settings-privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.0, gäller från 2026-12-13')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.1, gäller från 2026-12-17')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Dina rättigheter' })).toBeOnTheScreen();
     expect(
       screen.getByText(/^Skriv till pilot@example\.org för att använda dina rättigheter\./),
