@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AccessGate } from '../access/AccessGate';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -26,12 +27,21 @@ type Mode = 'sign-to-name' | 'name-to-sign';
  * once, in random order, each with four choices. In `sign-to-name`, the
  * learner sees the sign and chooses its name; in `name-to-sign`, the learner
  * sees the name and chooses the sign. After a wrong choice, the screen shows
- * the correct sign with its name and meaning (SWR-APP-046).
+ * the correct sign with its name and meaning (SWR-APP-046). The road signs
+ * need access to the package, also when a link opens the practice (D-134).
  */
 export function SignPracticeScreen() {
-  const { t } = useTranslation();
   const params = useLocalSearchParams<{ mode?: string }>();
   const mode: Mode = params.mode === 'name-to-sign' ? 'name-to-sign' : 'sign-to-name';
+  return (
+    <AccessGate target={{ pathname: '/signs/practice', params: { mode } }}>
+      <SignPractice mode={mode} />
+    </AccessGate>
+  );
+}
+
+function SignPractice({ mode }: { mode: Mode }) {
+  const { t } = useTranslation();
   const db = useStore();
   const release = useStudyPackage();
   const signs = release === undefined ? [] : publishedRoadSigns(db, release.package);

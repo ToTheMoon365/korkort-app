@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessNotice } from '../access/AccessGate';
+import { LockedButton } from '../access/LockedButton';
+import { progressLock, studyLock } from '../access/locks';
 import { useAccess, useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
@@ -85,21 +87,36 @@ export function StartScreen() {
                 </>
               )}
               {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
-              <Button
-                variant="secondary"
-                label={t('start.progress')}
-                onPress={() => {
-                  router.push('/progress');
-                }}
-                testID="progress"
-              />
-              {offer === 'everything' ? (
+              {/* What needs an account or access shows locked, and leads to it (SWR-APP-096, SWR-APP-152). */}
+              {progressLock(access) === 'open' ? (
+                <Button
+                  variant="secondary"
+                  label={t('start.progress')}
+                  onPress={() => {
+                    router.push('/progress');
+                  }}
+                  testID="progress"
+                />
+              ) : (
+                <LockedButton
+                  label={t('start.progress')}
+                  target={{ pathname: '/progress' }}
+                  testID="progress"
+                />
+              )}
+              {studyLock(access) === 'open' ? (
                 <Button
                   variant="secondary"
                   label={t('start.signs')}
                   onPress={() => {
                     router.push('/signs');
                   }}
+                  testID="signs"
+                />
+              ) : studyLock(access) === 'locked' ? (
+                <LockedButton
+                  label={t('start.signs')}
+                  target={{ pathname: '/signs' }}
                   testID="signs"
                 />
               ) : null}

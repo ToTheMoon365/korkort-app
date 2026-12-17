@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
+import { hrefOf, lockedFunctionOf } from '../access/locks';
 import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
 import { isEmail } from '../account/email';
@@ -13,6 +15,8 @@ import { LinkRow } from '../design/LinkRow';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
 import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { useStudyPackage } from '../practice/useStudyPackage';
+import { useAccessChecked } from '../sync/SyncProvider';
 
 type Problem = 'invalidEmail' | 'wrongCode' | 'tooManyAttempts' | 'tooManyCodes' | 'offline';
 
@@ -22,10 +26,20 @@ type Problem = 'invalidEmail' | 'wrongCode' | 'tooManyAttempts' | 'tooManyCodes'
  * The API creates the account when it first takes a code, so the person
  * reads the privacy notice and the terms of use and accepts the terms
  * before the app asks for a code (S04, SWR-APP-082).
+ *
+ * Opened from a locked function, it shows that function after the sign-in,
+ * once the first sync has brought the account's access (SWR-APP-152). A
+ * person who is not ready for an account can try the free tier of the
+ * package instead (SWR-APP-153).
  */
 export function SignInScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const account = useAccount();
+  const target = lockedFunctionOf(useLocalSearchParams());
+  const checked = useAccessChecked();
+  const freeTier = useStudyPackage()?.definition.freeTier !== undefined;
+  const left = useRef(false);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code' | 'done'>('email');
@@ -33,6 +47,14 @@ export function SignInScreen() {
   const [busy, setBusy] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const { apiUrl, fetch } = account;
+
+  // After the sign-in, the locked function opens: the screen below when the
+  // lock was on it, or in place of the sign-in.
+  useEffect(() => {
+    if (step !== 'done' || target === undefined || !checked || left.current) return;
+    left.current = true;
+    router.dismissTo(hrefOf(target));
+  });
 
   if (apiUrl === undefined) {
     return <MessageScreen message={t('account.unavailable')} />;
@@ -146,13 +168,30 @@ export function SignInScreen() {
           </AppText>
         )}
         {step === 'email' ? (
-          <Button
-            label={t('signIn.sendCode')}
-            disabled={busy || address === '' || !accepted}
-            onPress={() => {
-              void sendCode(apiUrl);
-            }}
-          />
+          <>
+            <Button
+              label={t('signIn.sendCode')}
+              disabled={busy || address === '' || !accepted}
+              onPress={() => {
+                void sendCode(apiUrl);
+              }}
+            />
+            {freeTier ? (
+              <View style={styles.tryFree}>
+                <AppText>{t('signIn.tryFreeText')}</AppText>
+                <Button
+                  variant="secondary"
+                  label={t('signIn.tryFree')}
+                  onPress={() => {
+                    // Back to where the learner was, which shows the free tier.
+                    if (router.canGoBack()) router.back();
+                    else router.replace('/');
+                  }}
+                  testID="try-free"
+                />
+              </View>
+            ) : null}
+          </>
         ) : (
           <>
             <Button
@@ -197,5 +236,9 @@ const styles = StyleSheet.create({
   },
   problem: {
     color: colours.incorrect,
+  },
+  tryFree: {
+    gap: spacing.m,
+    marginTop: spacing.l,
   },
 });

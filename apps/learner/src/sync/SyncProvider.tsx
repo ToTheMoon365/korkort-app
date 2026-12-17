@@ -39,9 +39,20 @@ interface SyncState {
   entitlements: readonly DeviceEntitlement[];
   /** Whether the store may hold the signed-in account's study, or undefined while the app checks or nobody is signed in. */
   owner: boolean | undefined;
+  /**
+   * Whether the first sync of the signed-in session has ended, or could not
+   * run, so that the access of the account is known. The sign-in waits for
+   * it before it shows a locked function (SWR-APP-152).
+   */
+  checked: boolean;
 }
 
-const SyncContext = createContext<SyncState>({ revision: 0, entitlements: [], owner: undefined });
+const SyncContext = createContext<SyncState>({
+  revision: 0,
+  entitlements: [],
+  owner: undefined,
+  checked: false,
+});
 
 /** The entitlements in the order of their packages, as one text, to see whether a sync changed them. */
 function keyOf(entitlements: readonly DeviceEntitlement[]): string {
@@ -72,6 +83,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [ended, setEnded] = useState<string[]>([]);
   const [entitlements, setEntitlements] = useState(() => deviceEntitlements(db));
   const [owner, setOwner] = useState<{ email: string; may: boolean }>();
+  // The session whose first sync has ended.
+  const [checkedToken, setCheckedToken] = useState<string>();
 
   // The sync runs outside rendering, so it reads the current languages here.
   const latest = useRef(languages);
@@ -140,6 +153,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         // An answer that the store cannot read ends this sync, and the next one tries again.
       } finally {
         flags.running = false;
+        if (!flags.stopped) setCheckedToken(token);
       }
     }
 
@@ -177,7 +191,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   return (
     <SyncContext
-      value={{ revision, entitlements, owner: owner?.email === email ? owner?.may : undefined }}
+      value={{
+        revision,
+        entitlements,
+        owner: owner?.email === email ? owner?.may : undefined,
+        checked: token !== undefined && checkedToken === token,
+      }}
     >
       {children}
       <Modal
@@ -215,6 +234,11 @@ export function useSyncRevision(): number {
 export function useSyncedAccess(): Pick<SyncState, 'entitlements' | 'owner'> {
   const { entitlements, owner } = use(SyncContext);
   return { entitlements, owner };
+}
+
+/** Whether the access of the signed-in account is known: its first sync since the sign-in or the start has ended. */
+export function useAccessChecked(): boolean {
+  return use(SyncContext).checked;
 }
 
 const styles = StyleSheet.create({

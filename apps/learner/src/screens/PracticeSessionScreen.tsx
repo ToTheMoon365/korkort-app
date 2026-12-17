@@ -14,7 +14,6 @@ import {
 } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
-import { useOffer } from '../access/useAccess';
 import { CoachButton } from '../coach/CoachButton';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
@@ -74,8 +73,6 @@ function Session({ packageId, provisions, scope }: SessionProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const session = usePracticeSession(packageId, scope);
-  // The coach needs an account with access to the package (D-134).
-  const coach = useOffer() === 'everything';
   const scroll = useRef<ScrollViewInstance>(null);
   const { question, answer } = session;
   const shown = useQuestionLanguage(question);
@@ -152,7 +149,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
                 router.push({ pathname: '/practice/provision', params: { id } });
               }}
             />
-            {coach ? <CoachButton question={question} language={shown.language} /> : null}
+            <CoachButton question={question} language={shown.language} />
           </View>
         )}
       </ScrollView>

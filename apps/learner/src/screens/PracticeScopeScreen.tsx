@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { LockedButton } from '../access/LockedButton';
 import type { Offer } from '../access/offer';
 import { useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
@@ -145,6 +146,16 @@ function PracticeScope() {
             }}
             testID="scope-saved"
           />
+          {offer === 'free tier' ? (
+            // The rest of the package shows locked (SWR-APP-096), and the sign-in leads back here (SWR-APP-152).
+            <LockedButton
+              label={`${t('practice.wholePackage')}, ${t('practice.questionCount', {
+                count: practiceQuestionsOf(db, release.package, 'everything').length,
+              })}`}
+              target={{ pathname: '/practice' }}
+              testID="scope-locked"
+            />
+          ) : null}
         </View>
       </ScrollView>
     </Screen>

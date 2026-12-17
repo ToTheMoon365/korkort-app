@@ -10,7 +10,6 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
-import { useOffer } from '../access/useAccess';
 import { CoachButton } from '../coach/CoachButton';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -56,8 +55,6 @@ export function ExamReviewScreen() {
   const [index, setIndex] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
   const shown = useQuestionLanguage(review?.items[index]?.question);
-  // The coach needs an account with access to the package (D-134).
-  const coach = useOffer() === 'everything';
 
   if (review === undefined) {
     return <MessageScreen message={t('exam.notFound')} />;
@@ -107,7 +104,7 @@ export function ExamReviewScreen() {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
               }}
             />
-            {coach ? <CoachButton question={question} language={shown.language} /> : null}
+            <CoachButton question={question} language={shown.language} />
             <ReportButton question={question} language={shown.language} />
             <ReadAloudButton
               key={`${question.id}-${shown.language}`}

@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 
+import { AccountGate } from '../access/AccessGate';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -25,9 +26,19 @@ import { useSyncRevision } from '../sync/SyncProvider';
 /**
  * How ready the learner is for the official test (SWR-APP-031 to
  * SWR-APP-033), and the progress in each test area (SWR-APP-034), from the
- * data on the device.
+ * data on the device. The progress belongs to an account, so without one
+ * the screen says so, with the way to sign in (D-134, SWR-APP-152).
  */
 export function ProgressScreen() {
+  const { t } = useTranslation();
+  return (
+    <AccountGate message={t('access.progressSignedOut')} target={{ pathname: '/progress' }}>
+      <ProgressOfPackage />
+    </AccountGate>
+  );
+}
+
+function ProgressOfPackage() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   // A sync that brings answers from another device shows them at once (WP-026).

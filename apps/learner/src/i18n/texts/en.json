@@ -16,6 +16,9 @@
     "none": "Your account has no access to the practice right now.",
     "freeSignedOut": "You are trying the app for free, with a few practice questions and a shorter exam. Sign in with your email address to practise everything. The pilot is open to invited testers.",
     "freeNone": "Your account has no access to all the practice right now. You can practise the free questions and take the free exam.",
+    "lockedSignedOut": "{{name}}. Locked, sign in to unlock.",
+    "lockedNone": "{{name}}. Locked, needs access to the package.",
+    "progressSignedOut": "Sign in with your email address to see your progress.",
     "otherAccount": "The study on this device belongs to another account. Sign out in the settings and sign in with that account."
   },
   "purchase": {
@@ -69,6 +72,7 @@
     "title": "Practice",
     "choose": "Choose what you want to practise.",
     "freeTier": "You are practising the free questions.",
+    "wholePackage": "The whole package",
     "allAreas": "All test areas",
     "mistakes": "My mistakes",
     "noMistakes": "No mistakes to practise right now",
@@ -141,6 +145,7 @@
   "exam": {
     "title": "Exam",
     "freeTier": "The free exam is shorter than the real test.",
+    "wholeExam": "The whole exam",
     "questions": "Questions: {{questions}}",
     "scored": "Questions that count: {{scored}}",
     "passMark": "Correct answers needed to pass: {{passMark}}",
@@ -302,6 +307,8 @@
     "tooManyAttempts": "Too many wrong attempts. Ask for a new code.",
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
     "offline": "The server could not be reached. Check the connection and try again.",
+    "tryFreeText": "Without an account, you can try a few practice questions and a shorter exam.",
+    "tryFree": "Try for free without an account",
     "done": "You are signed in."
   },
   "changeEmail": {

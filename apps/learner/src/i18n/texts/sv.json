@@ -16,6 +16,9 @@
     "none": "Ditt konto har ingen åtkomst till övningarna just nu.",
     "freeSignedOut": "Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in med din e-postadress för att öva på allt. Piloten är öppen för inbjudna testare.",
     "freeNone": "Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet.",
+    "lockedSignedOut": "{{name}}. Låst, logga in för att låsa upp.",
+    "lockedNone": "{{name}}. Låst, kräver åtkomst till paketet.",
+    "progressSignedOut": "Logga in med din e-postadress för att se dina framsteg.",
     "otherAccount": "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna och logga in med det kontot."
   },
   "purchase": {
@@ -69,6 +72,7 @@
     "title": "Öva",
     "choose": "Välj vad du vill öva på.",
     "freeTier": "Du övar på gratisfrågorna.",
+    "wholePackage": "Hela paketet",
     "allAreas": "Alla provområden",
     "mistakes": "Mina fel",
     "noMistakes": "Inga fel att öva på just nu",
@@ -141,6 +145,7 @@
   "exam": {
     "title": "Prov",
     "freeTier": "Gratisprovet är kortare än det riktiga provet.",
+    "wholeExam": "Hela provet",
     "questions": "Frågor: {{questions}}",
     "scored": "Frågor som räknas: {{scored}}",
     "passMark": "Rätt svar som krävs för godkänt: {{passMark}}",
@@ -302,6 +307,8 @@
     "tooManyAttempts": "För många fel försök. Be om en ny kod.",
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
+    "tryFreeText": "Utan konto kan du prova några övningsfrågor och ett kortare prov.",
+    "tryFree": "Prova gratis utan konto",
     "done": "Du är inloggad."
   },
   "changeEmail": {
