@@ -3,6 +3,7 @@ import { StyleSheet, Text, type StyleProp, type TextProps, type TextStyle } from
 import { useLanguage } from '../i18n/LanguageProvider';
 import type { Direction } from '../i18n/languages';
 
+import { useFit } from './fit';
 import { colours, fontFamily, fontSizes, lineHeightFor } from './tokens';
 
 /**
@@ -18,24 +19,29 @@ interface AppTextProps extends TextProps {
 
 /**
  * A text of the interface, in the interface language. It is written in the
- * direction of that language, and it follows the system text size.
+ * direction of that language, it grows with the screen in a Fit (D-136), and
+ * it follows the system text size.
  */
 export function AppText({ variant = 'body', style, ...props }: AppTextProps) {
   const { direction } = useLanguage();
-  return <Text style={textStyle([styles[variant], style], direction)} {...props} />;
+  const fit = useFit();
+  return <Text style={textStyle([styles[variant], style], direction, fit)} {...props} />;
 }
 
 /**
  * A text style written in a direction, with the line height of its font size
- * in that script unless the style sets one. A text whose size a screen
- * changes so keeps room for its letters, also in Arabic.
+ * in that script unless the style sets one, both grown by how much the screen
+ * grows (D-136). A text whose size a screen changes so keeps room for its
+ * letters, also in Arabic.
  */
-export function textStyle(style: StyleProp<TextStyle>, direction: Direction): TextStyle {
+export function textStyle(style: StyleProp<TextStyle>, direction: Direction, fit = 1): TextStyle {
   const flat: TextStyle = StyleSheet.flatten(style) ?? {};
+  const fontSize = flat.fontSize ?? fontSizes.body;
   return {
     writingDirection: direction,
     ...flat,
-    lineHeight: flat.lineHeight ?? lineHeightFor(flat.fontSize ?? fontSizes.body, direction),
+    fontSize: fontSize * fit,
+    lineHeight: (flat.lineHeight ?? lineHeightFor(fontSize, direction)) * fit,
   };
 }
 

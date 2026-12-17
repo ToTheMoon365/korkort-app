@@ -11,6 +11,8 @@
 // keeps its proportions and stays sharp on every screen. Its texts also follow
 // the system text size (SWR-APP-073), and the tour measures each picture with
 // them, so that a picture with larger texts gets a smaller scale.
+import type { LucideIcon } from 'lucide-react-native';
+import BookOpen from 'lucide-react-native/icons/book-open';
 import CarFront from 'lucide-react-native/icons/car-front';
 import Check from 'lucide-react-native/icons/check';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -23,6 +25,7 @@ import { SvgXml } from 'react-native-svg';
 
 import crossroadsPicture from '../../assets/welcome/crossroads.webp';
 import { AppText } from '../design/AppText';
+import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { brandColours, colours, radius, raisedShadow, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -66,6 +69,7 @@ const type = {
   packageName: [15, 20],
   tag: [12, 16],
   licence: [13, 18],
+  subject: [14, 20],
 } as const satisfies Record<string, readonly [number, number]>;
 
 /** The sizes of a picture at a scale: a length, and the font size and line height of a text. */
@@ -88,21 +92,90 @@ function PictureText(props: ComponentProps<typeof AppText>) {
   return <AppText textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" {...props} />;
 }
 
-/** The crossroads, whose arms fade out before its sides. */
+/**
+ * The label of a page of the tour, in a soft blue pill like the subject of
+ * the app on page 1, which names what the page shows (PO, 2026-12-17): an
+ * icon, or the coach's own picture, and a few words. It grows with the
+ * screen, as the page's texts do.
+ */
+export function TourLabel({ icon, text }: { icon: LucideIcon | 'coach'; text: string }) {
+  const fit = useFit();
+  return (
+    <View
+      style={[
+        styles.label,
+        {
+          gap: 6 * fit,
+          paddingVertical: 5 * fit,
+          // The coach's round picture nests in the round end of the pill.
+          paddingStart: (icon === 'coach' ? 5 : 12) * fit,
+          paddingEnd: 14 * fit,
+        },
+      ]}
+    >
+      {icon === 'coach' ? (
+        <SvgXml xml={coachAvatar} width={24 * fit} height={24 * fit} />
+      ) : (
+        <Icon icon={icon} size={18} colour={colours.accent} />
+      )}
+      <AppText variant="label" style={styles.labelText}>
+        {text}
+      </AppText>
+    </View>
+  );
+}
+
+/**
+ * The subject of the app in a soft blue pill, at the size of a picture.
+ */
+function SubjectLabel({ text: label, scale }: { text: string; scale: number }) {
+  const { z, text } = useScaled(scale);
+  return (
+    <View
+      style={[
+        styles.label,
+        {
+          gap: z(6),
+          paddingVertical: z(spacing.xs),
+          paddingStart: z(10),
+          paddingEnd: z(12),
+          borderRadius: z(14),
+        },
+      ]}
+    >
+      <Icon icon={BookOpen} size={z(16)} colour={colours.accent} />
+      <PictureText variant="label" style={[styles.labelText, text(type.subject)]}>
+        {label}
+      </PictureText>
+    </View>
+  );
+}
+
+/**
+ * The crossroads, whose arms fade out before its sides, under the subject of
+ * the app, which stands at the top of the picture.
+ */
 export function Crossroads({ scale }: { scale: number }) {
+  const { t } = useTranslation();
+  const { z } = useScaled(scale);
   const width = crossroadsWidth * scale;
   const height = width / crossroadsRatio;
   return (
-    <Image
-      source={crossroadsPicture}
-      style={{
-        width,
-        height,
-        marginTop: -height * crossroadsEmpty.top,
-        marginBottom: -height * crossroadsEmpty.bottom,
-      }}
-      testID="crossroads"
-    />
+    <View style={styles.crossroads}>
+      <View style={{ marginBottom: z(spacing.s) }}>
+        <SubjectLabel text={t('welcome.crossroads.tag')} scale={scale} />
+      </View>
+      <Image
+        source={crossroadsPicture}
+        style={{
+          width,
+          height,
+          marginTop: -height * crossroadsEmpty.top,
+          marginBottom: -height * crossroadsEmpty.bottom,
+        }}
+        testID="crossroads"
+      />
+    </View>
   );
 }
 
@@ -381,6 +454,20 @@ function PackageCard({
 }
 
 const styles = StyleSheet.create({
+  label: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 999,
+    backgroundColor: colours.selected,
+  },
+  labelText: {
+    flexShrink: 1,
+    color: colours.accent,
+  },
+  crossroads: {
+    alignItems: 'center',
+  },
   option: {
     flexDirection: 'row',
     alignItems: 'flex-start',

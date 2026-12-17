@@ -429,9 +429,7 @@ describe('TC-APP-118 trying without an account (SWR-APP-153)', () => {
     await renderRouter(appDirectory, { initialUrl: '/' });
     await press(locked('Framsteg'));
 
-    expect(
-      screen.getByText('Utan konto kan du prova några övningsfrågor och ett kortare prov.'),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Prova gratis utan konto' })).toBeOnTheScreen();
     await press('Prova gratis utan konto');
 
     expect(screen).toHavePathname('/');

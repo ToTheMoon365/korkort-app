@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, type PressableProps } from 'react-native';
 
 import { AppText } from './AppText';
+import { useFit } from './fit';
 import { Icon } from './Icon';
 import { colours, minTouchSize, radius, spacing } from './tokens';
 
@@ -24,6 +25,7 @@ export function Button({
   disabled = false,
   ...props
 }: ButtonProps) {
+  const fit = useFit();
   const primary = variant === 'primary';
   const colour = disabled ? colours.mutedText : primary ? colours.onAccent : colours.accent;
   return (
@@ -33,6 +35,7 @@ export function Button({
       disabled={disabled}
       style={({ pressed }) => [
         styles.button,
+        grownButton(fit),
         primary ? styles.primary : styles.secondary,
         pressed && (primary ? styles.primaryPressed : styles.secondaryPressed),
         disabled && styles.disabled,
@@ -52,6 +55,18 @@ export function Button({
       </AppText>
     </Pressable>
   );
+}
+
+/** The button's size, grown with the screen in a Fit (D-136). The sign-in's MainButton has the same. */
+export function grownButton(fit: number) {
+  return {
+    minHeight: minTouchSize * fit,
+    minWidth: minTouchSize * fit,
+    gap: spacing.s * fit,
+    borderRadius: radius * fit,
+    paddingHorizontal: spacing.l * fit,
+    paddingVertical: spacing.s * fit,
+  };
 }
 
 const styles = StyleSheet.create({

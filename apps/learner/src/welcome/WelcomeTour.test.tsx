@@ -5,6 +5,7 @@ import { parseRelease } from '@kortklar/content-schema';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import {
   AccessibilityInfo,
+  BackHandler,
   Dimensions,
   StyleSheet,
   type StyleProp,
@@ -16,6 +17,9 @@ import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import * as releases from '../content/releases';
 import type { Language } from '../i18n/languages';
+import { fitOf } from '../design/fit';
+import { raisedWaveEdge } from '../design/RaisedWave';
+import { pageMargin } from '../design/tokens';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { SignInScreen } from '../screens/SignInScreen';
@@ -54,6 +58,12 @@ function pageLabel() {
   return screen.getByTestId('welcome-dots').props.accessibilityLabel as string;
 }
 
+/** How much the screens grow in the tests' window (D-136). */
+function windowFit() {
+  const { width, height } = Dimensions.get('window');
+  return fitOf(width, height);
+}
+
 async function swipeTo(slot: number) {
   const { width } = Dimensions.get('window');
   await act(async () => {
@@ -70,6 +80,23 @@ async function layout(testID: string, size: { width: number; height: number }) {
       nativeEvent: { layout: { x: 0, y: 0, ...size } },
     });
   });
+}
+
+/** Lays out the labels of pages 2 to 4, small enough to stand beside the wave. */
+async function measureLabels() {
+  for (const page of [2, 3, 4]) {
+    await layout(`welcome-page-${String(page)}-label`, { width: 150, height: 34 });
+  }
+}
+
+/** The style of a page's label. */
+function labelStyle(page: number): ViewStyle {
+  return (
+    StyleSheet.flatten(
+      screen.getByTestId(`welcome-page-${String(page)}-label`, { includeHiddenElements: true })
+        .props.style as StyleProp<ViewStyle>,
+    ) ?? {}
+  );
 }
 
 /**
@@ -138,23 +165,64 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.queryByRole('button', { name: 'Nästa' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Hoppa över' })).toBeNull();
 
+    // Get started becomes the button of the sign-in, which comes in over the
+    // tour in place (D-135), while screen readers no longer reach the tour.
     await fireEvent.press(screen.getByRole('button', { name: 'Kom igång' }));
     expect(tourStore.seen()).toBe(true);
-    expect(screen).toHavePathname('/sign-in');
+    expect(screen).toHavePathname('/');
+    expect(screen.getByRole('header', { name: 'Logga in' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Skicka kod' })).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Ett paket för varje körkort.' })).toBeNull();
 
-    // The home screen is below the sign-in, so the app is open without an account (SYS-080).
+    // Back returns to the page that the learner left.
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
-    expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
-    expect(screen.queryByTestId('welcome-tour')).toBeNull();
+    expect(screen.queryByTestId('sign-in-email-step')).toBeNull();
+    expect(screen.getByRole('header', { name: 'Ett paket för varje körkort.' })).toBeOnTheScreen();
+    expect(pageLabel()).toBe('Sida 4 av 4');
+    expect(screen.getByRole('button', { name: 'Kom igång' })).toBeOnTheScreen();
   });
 
-  it('leads to the sign-in from any page with Skip', async () => {
+  it('leads to the sign-in from any page with Skip, and back to that page', async () => {
     await startApp();
     await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
 
     expect(tourStore.seen()).toBe(true);
-    expect(screen).toHavePathname('/sign-in');
+    expect(screen).toHavePathname('/');
+    expect(screen.getByRole('header', { name: 'Logga in' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(screen.getByRole('header', { name: 'Varje svar förklarat.' })).toBeOnTheScreen();
+    expect(pageLabel()).toBe('Sida 2 av 4');
+  });
+
+  it("leaves the sign-in with the phone's Back for the tour", async () => {
+    // The listeners of the phone's Back, newest last, as Android calls them.
+    type Listener = Parameters<typeof BackHandler.addEventListener>[1];
+    const listeners: Listener[] = [];
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, listener) => {
+      listeners.push(listener);
+      return {
+        remove: () => {
+          listeners.splice(listeners.indexOf(listener), 1);
+        },
+      };
+    });
+    await startApp();
+    // The navigator listens too, before the sign-in comes.
+    const before = listeners.length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+    expect(screen.getByRole('header', { name: 'Logga in' })).toBeOnTheScreen();
+    expect(listeners).toHaveLength(before + 1);
+
+    await act(async () => {
+      await Promise.resolve(
+        listeners.at(-1)?.({ type: 'hardwareBackPress', timeStamp: Date.now() }),
+      );
+    });
+    expect(screen.queryByTestId('sign-in-email-step')).toBeNull();
+    expect(pageLabel()).toBe('Sida 1 av 4');
+    expect(listeners).toHaveLength(before);
   });
 
   it('follows a swipe to another page', async () => {
@@ -224,11 +292,14 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     ] as const) {
       await layout(`welcome-page-${String(page)}-texts`, { width: 320, height });
     }
+    await measureLabels();
     // The crossroads is 230 dp high at the size of the drawings, 410 dp wide.
     await layout('welcome-page-1-art', { width: 410, height: 230 });
     // The pager's height that leaves a space for the picture: below the wave,
-    // the space, 24 dp, the tallest texts, 24 dp, and a dp for rounding.
-    const pagerFor = (space: number) => top + space + 24 + 136 + 24 + 1;
+    // the space, 24 dp, the tallest texts, 24 dp, and a dp for rounding, the
+    // spaces grown with the screen.
+    const fit = windowFit();
+    const pagerFor = (space: number) => top + space + 24 * fit + 136 + 24 * fit + 1;
 
     // Room to spare: it grows only to its largest size, here the cap for wide screens.
     await layout('welcome-pager', { width, height: pagerFor(2000) });
@@ -243,6 +314,42 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(crossroadsWidth()).toBeCloseTo(410 * 0.6);
   });
 
+  it('names what pages 2 to 4 show in a label at the right, beside the wave, which fades out early in a swipe', async () => {
+    await startApp();
+    for (const label of ['Scenariofrågor', 'Skräddarsydd coach', 'Allt i en app']) {
+      expect(screen.getByText(label, { includeHiddenElements: true })).toBeTruthy();
+    }
+    // Unseen until it is measured, so that it never shows at a passing place.
+    expect(labelStyle(2).opacity).toBe(0);
+    await measureLabels();
+
+    // At the right, where the wave rises, halfway between the wave and the page.
+    const { width, height } = Dimensions.get('window');
+    const fit = windowFit();
+    const { paddingTop: top } = StyleSheet.flatten(
+      screen.getByTestId('welcome-page-2', { includeHiddenElements: true }).props
+        .contentContainerStyle as StyleProp<ViewStyle>,
+    ) as { paddingTop: number };
+    const end = width - pageMargin * fit;
+    const wave = raisedWaveEdge(width, height, end - 150, end);
+    for (const page of [2, 3, 4]) {
+      expect(labelStyle(page).right).toBeCloseTo(pageMargin * fit);
+      expect(labelStyle(page).top).toBeCloseTo((wave + top - 34) / 2);
+    }
+
+    // Gone when its page has moved 15 % of the way, before it reaches the
+    // wave, and back only when the next page has come as near.
+    await movePager(1);
+    expect(labelStyle(2).opacity).toBe(1);
+    await movePager(1.1);
+    expect(labelStyle(2).opacity).toBeCloseTo(1 - 0.1 / 0.15);
+    await movePager(1.2);
+    expect(labelStyle(2).opacity).toBe(0);
+    expect(labelStyle(3).opacity).toBe(0);
+    await movePager(1.9);
+    expect(labelStyle(3).opacity).toBeCloseTo(1 - 0.1 / 0.15);
+  });
+
   it('leaves room on the last page for Get started, which stands over the pager', async () => {
     await startApp();
     const bottom = (page: number) =>
@@ -252,11 +359,16 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
             .contentContainerStyle as StyleProp<ViewStyle>,
         ) as { paddingBottom: number }
       ).paddingBottom;
-    // The first three pages reach down to the row of Skip, the dots and Next.
-    expect([1, 2, 3].map(bottom)).toEqual([24, 24, 24]);
+    // The first three pages reach down to the row of Skip, the dots and Next,
+    // 24 dp grown with the screen.
+    const fit = windowFit();
+    for (const page of [1, 2, 3]) expect(bottom(page)).toBeCloseTo(24 * fit);
     // The last leaves room for Get started, 48 dp high, and the 8 dp under it.
-    expect(bottom(4)).toBe(24 + 48 + 8);
-    expect(screen.getByTestId('action-bar')).toHaveStyle({ marginTop: -(48 + 8) });
+    expect(bottom(4)).toBeCloseTo((24 + 48 + 8) * fit);
+    const footer = StyleSheet.flatten(
+      screen.getByTestId('action-bar').props.style as StyleProp<ViewStyle>,
+    ) as { marginTop: number };
+    expect(footer.marginTop).toBeCloseTo(-(48 + 8) * fit);
 
     // Its picture gets the space that its own title and text leave above Get started.
     const { paddingTop: top } = StyleSheet.flatten(
@@ -270,11 +382,12 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     ] as const) {
       await layout(`welcome-page-${String(page)}-texts`, { width: 320, height });
     }
+    await measureLabels();
     // The packages are 320 dp wide at the size of the drawings, and here 400 dp high.
     await layout('welcome-page-4-art', { width: 320, height: 400 });
     const { width } = Dimensions.get('window');
-    await layout('welcome-pager', { width, height: top + 300 + 24 + 136 + 24 + 1 });
-    const space = 300 + 136 - 112 - (48 + 8);
+    await layout('welcome-pager', { width, height: top + 300 + (24 + 24) * fit + 136 + 1 });
+    const space = 300 + 136 - 112 - (48 + 8) * fit;
     const art = StyleSheet.flatten(
       screen.getByTestId('welcome-page-4-art', { includeHiddenElements: true }).props
         .style as StyleProp<ViewStyle>,
@@ -411,15 +524,38 @@ describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', ()
     deleteStore();
     await startApp();
     await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
-    expect(screen).toHavePathname('/sign-in');
+    expect(screen.getByRole('header', { name: 'Logga in' })).toBeOnTheScreen();
 
-    expect(
-      screen.getByText('Utan konto kan du prova några övningsfrågor och ett kortare prov.'),
-    ).toBeOnTheScreen();
+    // The home screen no longer stands below the sign-in: this button leads to it (SYS-080).
     await fireEvent.press(screen.getByRole('button', { name: 'Prova gratis utan konto' }));
 
     expect(screen).toHavePathname('/');
+    expect(screen.queryByTestId('welcome-tour')).toBeNull();
     expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+  });
+
+  it('offers to try everything without an account in a build without the API (D-116)', async () => {
+    jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
+    await startApp();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+
+    expect(screen.getByRole('button', { name: 'Prova gratis utan konto' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Prova gratis utan konto' }));
+    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+  });
+
+  it('offers nothing to try where the package has no free tier and the API is there', async () => {
+    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+    const preview = releases
+      .bundledReleases()
+      .filter((release) => parseRelease(release).package.id === 'se-b-preview');
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue(preview);
+    deleteStore();
+    await startApp();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+
+    expect(screen.getByRole('header', { name: 'Logga in' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Prova gratis utan konto' })).toBeNull();
   });
 });
