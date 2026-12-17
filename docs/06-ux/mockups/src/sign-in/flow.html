@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The sign-in flow: S02 and S03</title>
+<link rel="stylesheet" href="signin.css">
+<style>
+.sheet { position: relative; width: 2782px; height: 1660px; }
+.title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
+.sub { position: absolute; left: 56px; top: 102px; width: 1300px; font-size: 18px; line-height: 26px; color: var(--muted); }
+.legend { position: absolute; left: 2260px; top: 58px; font-size: 15px; line-height: 20px; color: var(--ink); }
+.legend div { display: flex; align-items: center; gap: 12px; height: 30px; }
+.cap { position: absolute; font-size: 15px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.cap b { color: var(--text); font-weight: 600; }
+.mini { position: absolute; transform: scale(.6); transform-origin: 0 0; }
+.txt { position: absolute; font-size: 13px; line-height: 18px; color: var(--ink); }
+.txt.note { color: var(--muted); }
+.node { position: absolute; width: 235.8px; height: 511.2px; border: 2px dashed var(--border); border-radius: 16px; padding: 22px 18px; }
+.node h2 { font-size: 18px; line-height: 24px; font-weight: 600; }
+.node h3 { margin-top: 18px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.node p { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.node .later { position: absolute; left: 18px; bottom: 18px; font-size: 13px; line-height: 18px; color: var(--muted); }
+svg.arrows { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="signin.js"></script>
+<div class="sheet" id="sheet"></div>
+<script>
+// The sign-in in one picture: the way when all goes well on the first row, and the other ways and the
+// problems on the second, each under the screen that it comes from.
+const K = 0.6, PWS = PW * K, PHS = PH * K, GAP = 112, M = 56;
+const X = i => M + i * (PWS + GAP);
+const MID = i => X(i) + PWS / 2;
+const Y1 = 276, Y2 = 1024;
+const html = [], svg = [];
+
+const phoneAt = (state, i, y) => html.push(`<div class="mini" style="left:${X(i)}px;top:${y}px">${state}</div>`);
+const cap = (i, y, id, text) => html.push(`<div class="cap" style="left:${X(i)}px;top:${y - 30}px">${id ? `<b>${id}</b> ` : ''}${text}</div>`);
+// An ID such as (SWR-API-011) never breaks across two lines.
+const keep = text => text.replace(/\((?:SWR|SYS|WP|D)-[^)]+\)/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const note = (i, y, text) => html.push(`<div class="txt note" style="left:${X(i)}px;top:${y + PHS + 12}px;width:${PWS}px">${keep(text)}</div>`);
+const label = (text, x, y, w, align = 'center') => html.push(`<div class="txt" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align}">${text}</div>`);
+const line = (d, dashed = false) => svg.push(`<path d="${d}" fill="none" stroke="${dashed ? '#7d8799' : '#3d4757'}" stroke-width="2"${dashed ? ' stroke-dasharray="7 6"' : ''} stroke-linejoin="round" marker-end="url(#${dashed ? 'tipDashed' : 'tip'})"/>`);
+const q = text => `“${text}”`;
+
+// The first row: the way when all goes well.
+const row1 = [
+  [STATE.tour(), '', 'Tour, page 4', 'The last page of the tour (WP-055).'],
+  [STATE.s02(), 'S02', 'Sign in', 'The wave and the button stand where they stood on the tour. The button checks the form when tapped.'],
+  [STATE.s02Typing(), 'S02', 'Typing', 'The keyboard offers the address of the phone. The button rides on the keyboard.'],
+  [STATE.s02Sending(), 'S02', 'Sending the code', 'The keyboard closes, and the button waits with a spinner.'],
+  [STATE.s03(), 'S03', 'The code', 'The number pad opens with the code from the email. A new code can be sent after 60 s.'],
+  [STATE.s03Checking(), 'S03', 'Checking', 'The button waits with a spinner, and the countdown goes on.'],
+  [STATE.s03Right(), 'S03', 'The code is right', 'The cells turn green, the keyboard and the buttons leave, and the app says that the learner is in.'],
+];
+row1.forEach(([state, id, text, about], i) => { phoneAt(state, i, Y1); cap(i, Y1, id, text); note(i, Y1, about); });
+const ways = [`Taps<br>${q('Kom igång')}`, 'Taps<br>the field', `Taps<br>${q('Skicka kod')}`, 'The code<br>is sent',
+  `Types the code,<br>taps ${q('Logga in')}`, 'The code<br>is right', 'After<br>1 second'];
+ways.forEach((text, i) => {
+  const y = Y1 + PHS / 2, x0 = X(i) + PWS + 10, x1 = X(i + 1) - 10;
+  line(`M${x0} ${y}H${x1}`);
+  label(text, X(i) + PWS + 4, y - 46, GAP - 8);
+});
+html.push(`<div class="node" style="left:${X(7)}px;top:${Y1}px">
+  <h3 style="margin-top:0">S05 Restore</h3><p>On a new phone, the app first brings back the learner's progress (WP-059).</p>
+  <h3>The locked function</h3><p>If a lock led here, the app goes back to it (WP-088).</p>
+  <h3>S01 Home</h3><p>Otherwise the app opens home, signed in (WP-060).</p>
+  <div class="later">Not drawn yet.</div></div>`);
+cap(7, Y1, '', 'Then');
+
+// The second row: the other ways and the problems.
+const row2 = [
+  [1, STATE.s02Missing(), 'S02', 'Something is missing', 'Each error stands where it is fixed.'],
+  [2, STATE.s02Offline(), 'S02', 'No connection', 'The form keeps what the learner wrote, and the button tries again.'],
+  [3, STATE.s02TooMany(), 'S02', 'Too many codes', 'At most 5 codes an hour (SWR-API-011).'],
+  [4, STATE.s03Wrong(), 'S03', 'Wrong or old code', `The cells shake and turn red, and a tap on them empties them. ${q('Skicka ny kod')} works at once.`],
+  [5, STATE.s03Blocked(), 'S03', 'Too many tries', 'After 5 wrong tries the code is blocked (SWR-API-010), and the button sends a new code.'],
+  [6, STATE.s03Offline(), 'S03', 'No connection', 'The digits stay, and the button tries again.'],
+];
+row2.forEach(([i, state, id, text, about]) => { phoneAt(state, i, Y2); cap(i, Y2, id, text); note(i, Y2, about); });
+html.push(`<div class="node" style="left:${X(0)}px;top:${Y2}px"><h2>S01 Home, free tier</h2>
+  <p style="margin-top:10px">A few practice questions and a shorter exam, without an account (D-134).</p>
+  <p style="margin-top:10px">The other functions are locked, and each lock leads to S02 (WP-088).</p>
+  <div class="later">Not drawn yet.</div></div>`);
+cap(0, Y2, '', 'Trying for free');
+
+// From a screen on the first row down to its other ways, along a shared line.
+const BUS_TOP = Y1 + PHS + 76, BUS = BUS_TOP + 30, END = Y2 - 38;
+// The buses leave the parent's middle, so that its branches fan out to both sides.
+const fan = (from, to, texts) => {
+  const xs = to.map(MID), left = Math.min(...xs, MID(from)), right = Math.max(...xs, MID(from));
+  svg.push(`<path d="M${MID(from)} ${BUS_TOP}V${BUS}M${left} ${BUS}H${right}" fill="none" stroke="#7d8799" stroke-width="2" stroke-dasharray="7 6"/>`);
+  to.forEach((i, k) => { line(`M${MID(i)} ${BUS}V${END}`, true); label(texts[k], MID(i) + 10, BUS + 8, PWS / 2 + 30, 'left'); });
+};
+fan(1, [0, 1], [`Taps ${q('Prova gratis utan konto')}`, `Taps ${q('Skicka kod')} with an error`]);
+fan(3, [2, 3], ['No connection', 'A sixth code in an hour']);
+fan(5, [4, 5, 6], ['Wrong or old code', 'The fifth wrong code', 'No connection']);
+
+// Back, above the first row.
+const back1 = Y1 - 44, back2 = Y1 - 62;
+line(`M${X(1) + 40} ${Y1 - 36}V${back1 - 12}Q${X(1) + 40} ${back1} ${X(1) + 28} ${back1}H${X(0) + PWS - 28}Q${X(0) + PWS - 40} ${back1} ${X(0) + PWS - 40} ${back1 + 12}V${Y1 - 38}`, true);
+label('Back: to where the learner came from', X(0) + PWS - 60, back1 - 24, 300, 'left');
+line(`M${X(4) + 40} ${Y1 - 36}V${back2 - 12}Q${X(4) + 40} ${back2} ${X(4) + 28} ${back2}H${X(1) + PWS - 28}Q${X(1) + PWS - 40} ${back2} ${X(1) + PWS - 40} ${back2 + 12}V${Y1 - 38}`, true);
+label(`Back, or ${q('Ändra adress')}: S02 keeps the address`, X(2), back2 - 24, X(4) - X(2), 'center');
+
+document.getElementById('sheet').innerHTML = `
+  <div class="title">The sign-in</div>
+  <div class="sub">S02 and S03, from the last page of the tour to the signed-in app. The status bar, the wave and the primary button stand still from screen to screen, as on the tour. Swedish texts on an iPhone 15, 393 × 852 dp. The motion between the screens is in sign-in-motion.png.</div>
+  <div class="legend">
+    <div><svg width="54" height="12"><path d="M2 6H44" stroke="#3d4757" stroke-width="2" marker-end="url(#tip)"/></svg>The way when all goes well</div>
+    <div><svg width="54" height="12"><path d="M2 6H44" stroke="#7d8799" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#tipDashed)"/></svg>Another way, or a problem</div>
+  </div>
+  <svg class="arrows" width="2782" height="1660">
+    <defs>
+      <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#3d4757"/></marker>
+      <marker id="tipDashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#7d8799"/></marker>
+    </defs>${svg.join('')}</svg>
+  ${html.join('')}`;
+</script>
+</body>
+</html>
