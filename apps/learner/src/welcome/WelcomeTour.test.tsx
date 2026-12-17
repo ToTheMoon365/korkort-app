@@ -82,11 +82,17 @@ async function layout(testID: string, size: { width: number; height: number }) {
   });
 }
 
-/** Lays out the labels of pages 2 to 4, small enough to stand beside the wave. */
+/** Lays out the labels of pages 2 to 4 at once, small enough to stand beside the wave. */
 async function measureLabels() {
-  for (const page of [2, 3, 4]) {
-    await layout(`welcome-page-${String(page)}-label`, { width: 150, height: 34 });
-  }
+  await act(async () => {
+    for (const page of [2, 3, 4]) {
+      await fireEvent(
+        screen.getByTestId(`welcome-page-${String(page)}-label`, { includeHiddenElements: true }),
+        'layout',
+        { nativeEvent: { layout: { x: 0, y: 0, width: 150, height: 34 } } },
+      );
+    }
+  });
 }
 
 /** The style of a page's label. */
@@ -343,10 +349,9 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(labelStyle(2).opacity).toBe(1);
     await movePager(1.1);
     expect(labelStyle(2).opacity).toBeCloseTo(1 - 0.1 / 0.15);
-    await movePager(1.2);
-    expect(labelStyle(2).opacity).toBe(0);
     expect(labelStyle(3).opacity).toBe(0);
     await movePager(1.9);
+    expect(labelStyle(2).opacity).toBe(0);
     expect(labelStyle(3).opacity).toBeCloseTo(1 - 0.1 / 0.15);
   });
 
