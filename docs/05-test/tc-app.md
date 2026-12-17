@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.37
-date: 2026-12-16
+version: 1.38
+date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -935,7 +935,7 @@ Install the app and use it without signing in. Expected: the five free practice 
 ```test
 id: TC-APP-073
 title: Free tier without an account
-verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-API-062, SWR-APP-152
+verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-APP-152
 level: system
 status: approved
 ```
@@ -949,7 +949,7 @@ id: TC-APP-074
 title: Free progress kept
 verifies: SWR-APP-097, SYS-096, SWR-API-063
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-118 Try without an account
@@ -1512,3 +1512,4 @@ status: approved
 | 1.35 | 2026-12-14 | WP-053: TC-APP-116 is new. `apps/learner/src/launch/LaunchCover.test.tsx` runs its parts without a device: the mark and the wordmark, the timing of the motion with the letters of the wordmark one by one and the 2 seconds in which the finished screen stands still, reduced motion, the line at the bottom in the interface language, the tap, the hiding from screen readers, the place of the card close below the wave with room for the line at the bottom on small, large and wide screens, and the background that app.json gives the native splash screen. `apps/learner/src/screens/prompts.test.tsx` checks that a prompt at the start opens only after the launch screen. TC-APP-116 stays approved until the frames of a start are checked on the first APK (D-124). Change request for D-132: TC-APP-097 taps the launch screen 2.5 seconds after the start, to check that the home screen has rendered below it. The count of test cases in the introduction now includes TC-APP-109 to TC-APP-116. |
 | 1.36 | 2026-12-16 | WP-055: TC-APP-117 is new. `apps/learner/src/welcome/WelcomeTour.test.tsx` runs its parts through the app's layout and router: the pages with Next and a swipe, Skip and Get started to the sign-in with the home screen below it, the home screen after the tour and for a learner who is signed in, Show the tour again in the settings of a development build and its absence from a production build, the size of the pictures in the space that the tallest texts leave, between their least and largest size, the room that page 4 leaves for Get started, the fading and shrinking of the pages as they move, without shrinking when the system reduces motion, that only the page on the screen takes touches, the dots between Skip and Next or under them, the scrolling of a page only when its content is taller than the screen, the order from right to left in Arabic, the texts of the four languages and the accessibility of every page. TC-APP-117 stays approved until the PO has checked the tour on a phone. The count of test cases in the introduction now includes TC-APP-117. |
 | 1.37 | 2026-12-16 | Change request for D-134: TC-APP-073 checks the free tier of five practice questions and a free exam of ten questions in seven minutes, the locked coach, and that a locked function opens the sign-in (SWR-APP-152). TC-APP-074 uses the free tier's own questions. TC-APP-118 is new: the sign-in offers to try without an account (SWR-APP-153). |
+| 1.38 | 2026-12-17 | TC-APP-074 passed: a Vitest test in packages/local-store/test/free-tier.test.ts that carries its ID runs a phone and a tablet against the API's sync (WP-087). TC-APP-073 no longer verifies SWR-API-062: in the pilot the app takes the free tier from the release that it carries (SWR-APP-112) and does not ask the API for it, and TC-API-060 verifies that requirement. |

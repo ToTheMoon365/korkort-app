@@ -12,6 +12,11 @@ Each time the app opens the database, it runs `migrate(db)` before any other cal
 |---|---|
 | 1 | The releases with their items, and the answer events (WP-006) |
 | 2 | The exams and the answers of the exam in progress (WP-008) |
+| 3 | The saved questions (WP-037) |
+| 4 | The outbox of reports that wait for the API (WP-024) |
+| 5 | The sync: the events that the API has, the cursor and the entitlements (WP-026) |
+| 6 | The surveys and the last use of the app (WP-035) |
+| 7 | The mark on answers and exams given without an account, whether an exam is the free exam, and the answers that the API refused (WP-087) |
 
 ## In the app
 
@@ -55,13 +60,15 @@ Triggers in the schema refuse any change to an event and any deletion. The uploa
 
 The app passes `Date.now()` and random bytes, for example from expo-crypto. The tests pass fixed values.
 
+When nobody is signed in, the app passes `withoutAccount: true`, and the store marks the answer (SWR-APP-097). The mark is not part of the event that the core reads. Only the sync sends it, so that the API adds the answer to the account at the sign-in only when its question is in the free tier (SWR-API-105).
+
 ## Exam simulations
 
 An exam is a session whose ID is also the session ID of its answer events (WP-008). The core assembles its questions from the package's exam format, and the store keeps them in order with the time limit that the learner chose.
 
 | Function | Does |
 |---|---|
-| `startExam(db, exam, { now, random })` | Stores a new exam and returns it. The device holds at most one exam in progress, which a partial unique index enforces, and the time limit must be the normal or an extended limit of the exam format (SWR-APP-022). |
+| `startExam(db, exam, { now, random })` | Stores a new exam and returns it. The device holds at most one exam in progress, which a partial unique index enforces, and the time limit must be the normal or an extended limit of the exam format (SWR-APP-022). The free exam (`free: true`) follows the exam format of the package's free tier and holds only its exam questions (SWR-APP-096). An exam started with `withoutAccount: true` marks its answers when it is submitted (SWR-APP-097). |
 | `ongoingExam(db)`, `storedExam(db, id)` | The exam in progress, or any exam, with its answers. Neither tells which questions are scored (SWR-APP-013). |
 | `answerExamQuestion(db, id, answer, now)` | Stores an answer at once, so that the exam survives a restart of the app (SWR-APP-018). A later answer to the same question replaces it (SWR-APP-019). Nothing tells whether it is correct (SWR-APP-015), and the store refuses an answer once the time has run out. |
 | `submitExam(db, id, { now, randomBytes })` | Turns each answer into an answer event, in the order of the exam, and marks the exam submitted, in one transaction (SWR-APP-017). An exam whose time ran out counts as submitted at its end, also when the app was closed then. |
@@ -95,7 +102,7 @@ A sync brings a survey of the learner's group (SWR-API-072), and the app shows i
 
 `syncWithApi(db, connection, settings, now)` runs one sync with the API's `POST /api/sync` (WP-025). The app starts it; the store only runs it (WP-026).
 
-1. The answer events that the API has not confirmed go up, oldest first, at most 1000 per request. An event counts as confirmed only when the API has confirmed it (SWR-APP-078), so an answer whose confirmation got lost is sent again, and the API keeps it once.
+1. The answer events that the API has not confirmed go up, oldest first, at most 1000 per request. An event counts as confirmed only when the API has confirmed it (SWR-APP-078), so an answer whose confirmation got lost is sent again, and the API keeps it once. An answer given without an account goes up with `withoutAccount: true`. One that the API refused, because its question is not in the free tier of its release, stays on the device and is never sent again (SWR-APP-097). One from a release that the API does not hold is neither confirmed nor refused, so it goes again with a later sync.
 2. Each response brings the answer events from the learner's other devices since the device's cursor, and the device stores them with their own IDs. The first sync of a device has no cursor and restores everything (SWR-APP-085).
 3. Settings that another device changed later replace the local ones through the `SettingsPort`, because the settings live outside the store.
 4. The entitlements of the response replace those of the previous sync. `endedPackages` names a package whose access ended since then, for the notice of SWR-APP-144.
@@ -106,12 +113,12 @@ When the API cannot be reached, the sync stops and the rest waits for the next o
 
 | Function | Does |
 |---|---|
-| `syncWithApi(db, connection, settings, now)` | Runs one sync and returns what it uploaded, received and sent |
-| `unconfirmedEvents(db)` | The answers of this device that the API has not confirmed |
+| `syncWithApi(db, connection, settings, now)` | Runs one sync and returns what it uploaded, what the API refused, and what it received and sent |
+| `unconfirmedEvents(db)` | The answers of this device that the API has neither confirmed nor refused, each with its mark for an answer given without an account |
 | `syncCursor(db)` | The last change that the device has from the API, or null before the first sync |
 | `deviceEntitlements(db)` | The entitlements of the last sync |
 | `httpConnection({ apiUrl, token, fetch })` | The connection to the API over HTTP |
 
 Answers from other devices are marked as such, and a new answer on this device is timed after this device's own latest answer only, so a device whose clock runs ahead cannot move the times here.
 
-The tests in `test/sync.test.ts` sync two device stores with the API on PGlite through `@kortklar/api/testing`.
+The tests in `test/sync.test.ts` sync two device stores with the API on PGlite through `@kortklar/api/testing`. Those in `test/free-tier.test.ts` do so with answers and a free exam given without an account, for TC-APP-074.
