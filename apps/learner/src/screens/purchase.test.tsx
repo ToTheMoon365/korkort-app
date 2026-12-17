@@ -130,8 +130,11 @@ describe('the pilot checkout (SWR-APP-099)', () => {
     api.entitlements = [];
     await renderRouter(appDirectory, { initialUrl: '/' });
     await wait(0);
+    // The test package has a free tier, which the account may study meanwhile (SWR-APP-096).
     expect(
-      screen.getByText('Ditt konto har ingen åtkomst till övningarna just nu.'),
+      screen.getByText(
+        'Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet.',
+      ),
     ).toBeOnTheScreen();
 
     await press('Åtkomst och köp');

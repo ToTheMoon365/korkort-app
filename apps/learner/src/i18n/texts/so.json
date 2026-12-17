@@ -14,6 +14,8 @@
   "access": {
     "signedOut": "Ku gal cinwaanka iimaylkaaga si aad u tababaranto. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
     "none": "Akoonkaagu hadda ma laha helitaanka tababarrada.",
+    "freeSignedOut": "Waxaad appka u tijaabinaysaa bilaash, adigoo haysta dhowr su’aalood oo tababar ah iyo imtixaan ka gaaban. Ku gal cinwaanka iimaylkaaga si aad ugu tababaranto wax walba. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
+    "freeNone": "Akoonkaagu hadda ma laha helitaanka dhammaan tababarrada. Waxaad ku tababaran kartaa su’aalaha bilaashka ah, waxaadna geli kartaa imtixaanka bilaashka ah.",
     "otherAccount": "Waxbarashada qalabkan waxaa leh akoon kale. Ka bax dejinta, kadibna ku gal akoonkaas."
   },
   "purchase": {
@@ -66,6 +68,7 @@
   "practice": {
     "title": "Tababar",
     "choose": "Dooro waxa aad rabto inaad ku tababarato.",
+    "freeTier": "Waxaad ku tababaranaysaa su’aalaha bilaashka ah.",
     "allAreas": "Dhammaan qaybaha imtixaanka",
     "mistakes": "Khaladaadkayga",
     "noMistakes": "Hadda ma jiraan khaladaad aad ku tababarato",
@@ -137,6 +140,7 @@
   },
   "exam": {
     "title": "Imtixaan",
+    "freeTier": "Imtixaanka bilaashka ah wuu ka gaaban yahay imtixaanka dhabta ah.",
     "questions": "Su’aalaha: {{questions}}",
     "scored": "Su’aalaha la xisaabinayo: {{scored}}",
     "passMark": "Jawaabaha saxda ah ee loo baahan yahay si aad u gudubto: {{passMark}}",

@@ -14,6 +14,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { freeExamQuestions } from '../access/offer';
+import { useOffer, useWithoutAccount } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -31,11 +33,13 @@ const idBytes = 10;
  * Where the learner starts an exam simulation that follows the exam format
  * of the package (SWR-APP-012). When the format lists extended time limits,
  * the learner chooses the normal limit or an extended one (SWR-APP-022).
+ * The full exam starts only in a package that the learner has access to
+ * (SWR-APP-100). Without access, the learner takes the free exam of the
+ * package's free tier, which has its own format and questions (SWR-APP-096).
  */
-/** An exam simulation starts only in a package that the learner has access to (SWR-APP-100). */
 export function ExamStartScreen() {
   return (
-    <AccessGate>
+    <AccessGate freeTier>
       <ExamStartOfPackage />
     </AccessGate>
   );
@@ -44,18 +48,24 @@ export function ExamStartScreen() {
 function ExamStartOfPackage() {
   const { t } = useTranslation();
   const release = useStudyPackage();
+  const offer = useOffer();
   if (release === undefined) {
     return <MessageScreen message={t('start.noContent')} />;
   }
-  return <ExamStart release={release} />;
+  return <ExamStart release={release} free={offer === 'free tier'} />;
 }
 
-function ExamStart({ release }: { release: InstalledRelease }) {
+function ExamStart({ release, free }: { release: InstalledRelease; free: boolean }) {
   const { t } = useTranslation();
   const db = useStore();
   const router = useRouter();
-  const format = release.definition.examFormat;
-  const [questions] = useState(() => publishedQuestions(db, release.package));
+  const withoutAccount = useWithoutAccount();
+  const freeTier = free ? release.definition.freeTier : undefined;
+  const format = freeTier?.examFormat ?? release.definition.examFormat;
+  const [questions] = useState(() => {
+    const all = publishedQuestions(db, release.package);
+    return freeTier === undefined ? all : freeExamQuestions(all, freeTier);
+  });
   const [ongoing] = useState(() => ongoingExam(db));
   const [limit, setLimit] = useState(format.timeLimitMinutes);
 
@@ -74,6 +84,8 @@ function ExamStart({ release }: { release: InstalledRelease }) {
         package: release.package,
         assembled: assembleExam(questions, format, Math.random),
         timeLimitMinutes: limit,
+        free: freeTier !== undefined,
+        withoutAccount,
       },
       { now: Date.now(), random: getRandomBytes(idBytes) },
     );
@@ -87,6 +99,7 @@ function ExamStart({ release }: { release: InstalledRelease }) {
         <AppText variant="title" accessibilityRole="header">
           {t('exam.title')}
         </AppText>
+        {freeTier !== undefined ? <AppText>{t('exam.freeTier')}</AppText> : null}
         {ready ? (
           <>
             <View style={styles.facts}>

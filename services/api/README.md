@@ -65,7 +65,7 @@ In the pilot the app carries its content releases (SWR-APP-112). The API holds t
 |---|---|
 | `GET /api/packages/<id>/free-tier` | The free tier of the package from its newest release, without a session (SWR-API-062, D-134): `package`, `release`, `testAreas`, the free exam's `examFormat`, the `practiceQuestions` and `examQuestions` with all their content, and the wording of the `provisions` that they cite. It answers 404 when the API holds no release of the package, or its newest release has no free tier. |
 
-No other content of a package comes without a session. The free tier holds no other question, and the coach needs an account (D-134). The route serves no images: in the pilot the app carries them, and at the launch the files of a release come through links (SWR-API-061).
+No other content of a package comes without a session. The free tier holds no other question, and the coach needs an account (D-134). The pilot app takes the free tier from the release that it carries, so it asks this route for nothing (WP-087). The route is ready for the launch, when the app no longer carries the content. The route serves no images: in the pilot the app carries them, and at the launch the files of a release come through links (SWR-API-061).
 
 ## Sync
 

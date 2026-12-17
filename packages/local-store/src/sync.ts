@@ -2,9 +2,11 @@
 // that the API has not confirmed go up, the changes from the learner's other
 // devices and a survey for the learner come down, and the waiting reports
 // are sent (SWR-APP-078, SWR-APP-085, SWR-APP-086, SWR-APP-054,
-// SWR-APP-120). The API's side is in services/api/src/sync.ts. The app
-// starts a sync; this module only runs it.
-import { answerEvents, type StoredAnswer } from './answers.ts';
+// SWR-APP-120). The answers that the learner gave without an account go up
+// marked at the first sync after the sign-in (SWR-APP-097, WP-087). The
+// API's side is in services/api/src/sync.ts. The app starts a sync; this
+// module only runs it.
+import { answerFrom, type AnswerRow, type StoredAnswer } from './answers.ts';
 import type { Database } from './database.ts';
 import {
   reportRoutes,
@@ -32,16 +34,32 @@ export interface DeviceEntitlement {
   endsOn: string;
 }
 
+/** An answer event as the device sends it to the API. */
+export interface UploadedAnswer extends StoredAnswer {
+  /**
+   * Whether the learner gave the answer without an account, before the
+   * sign-in, so that the API adds it only when its question is in the free
+   * tier of its release (SWR-APP-097, SWR-API-105).
+   */
+  withoutAccount: boolean;
+}
+
 export interface SyncRequestBody {
   /** The last change that the device has, or null before the first sync, which restores everything. */
   cursor: number | null;
-  events: StoredAnswer[];
+  events: UploadedAnswer[];
   settings: SettingsSnapshot | null;
 }
 
 export interface SyncResponseBody {
   cursor: number;
   confirmed: string[];
+  /**
+   * The answer events given without an account that the API will never add,
+   * because their questions are not in the free tier of their release
+   * (SWR-API-105). An API without the free tier leaves it out.
+   */
+  refused?: string[];
   events: StoredAnswer[];
   settings: SettingsSnapshot | null;
   entitlements: DeviceEntitlement[];
@@ -73,6 +91,8 @@ export interface SyncOutcome {
   completed: boolean;
   /** The answer events from this device that the API confirmed now. */
   uploaded: number;
+  /** The answer events given without an account that the API refused now. They stay on the device and are not sent again. */
+  refused: number;
   /** The answer events that came from other devices. */
   received: number;
   /** The waiting reports that the API took. */
@@ -101,39 +121,43 @@ export function deviceEntitlements(db: Database): DeviceEntitlement[] {
     .map((row) => ({ package: row.package, endsOn: row.ends_on }));
 }
 
-/** The answer events of this device that the API has not confirmed, oldest first. */
-export function unconfirmedEvents(db: Database): StoredAnswer[] {
-  const packages = db.getAllSync<{ package: string }>(
-    'SELECT DISTINCT package FROM answer_events ORDER BY package',
-    [],
-  );
-  const synced = new Set(
-    db.getAllSync<{ id: string }>('SELECT id FROM synced_events', []).map((row) => row.id),
-  );
-  return packages
-    .flatMap(({ package: packageId }) => answerEvents(db, packageId))
-    .filter((event) => !synced.has(event.id))
-    .sort((a, b) => {
-      if (a.answeredAt !== b.answeredAt) return a.answeredAt - b.answeredAt;
-      return a.id < b.id ? -1 : 1;
-    });
+/**
+ * The answer events of this device that the API has neither confirmed nor
+ * refused, oldest first, each with whether the learner gave it without an
+ * account.
+ */
+export function unconfirmedEvents(db: Database): UploadedAnswer[] {
+  return db
+    .getAllSync<AnswerRow>(
+      `SELECT * FROM answer_events
+       WHERE id NOT IN (SELECT id FROM synced_events)
+         AND id NOT IN (SELECT id FROM refused_events)
+       ORDER BY answered_at, id`,
+      [],
+    )
+    .map((row) => ({ ...answerFrom(row), withoutAccount: row.without_account === 1 }));
 }
 
-/** Stores what one response brought, in one transaction. */
+/** Stores what one response brought, in one transaction, and counts the events that came and those refused. */
 function storeResponse(
   db: Database,
-  sent: readonly StoredAnswer[],
+  sent: readonly UploadedAnswer[],
   response: SyncResponseBody,
   now: number,
-): number {
+): { received: number; refused: number } {
   let received = 0;
+  let refusedNow = 0;
   db.withTransactionSync(() => {
     const confirmed = new Set(response.confirmed);
+    const refused = new Set(response.refused);
     for (const event of sent) {
       if (confirmed.has(event.id)) {
         db.runSync("INSERT OR IGNORE INTO synced_events (id, origin) VALUES (?, 'this device')", [
           event.id,
         ]);
+      } else if (refused.has(event.id) && event.withoutAccount) {
+        db.runSync('INSERT OR IGNORE INTO refused_events (id) VALUES (?)', [event.id]);
+        refusedNow += 1;
       }
     }
     for (const event of response.events) {
@@ -171,13 +195,15 @@ function storeResponse(
     }
     takeSurvey(db, response.survey, now);
   });
-  return received;
+  return { received, refused: refusedNow };
 }
 
 /**
  * Runs one sync: the unconfirmed answer events go up in requests of at most
  * 1000, oldest first, and an event counts as confirmed only when the API has
- * confirmed it (SWR-APP-078). Each response brings the changes from the
+ * confirmed it (SWR-APP-078). Those given without an account go up marked,
+ * and one that the API refused stays on the device and is not sent again
+ * (SWR-APP-097). Each response brings the changes from the
  * learner's other devices since the cursor, which the first sync of a device
  * takes as a restore (SWR-APP-085). Settings that another device changed
  * later replace the local ones, and a survey for the learner waits for the
@@ -193,7 +219,7 @@ export async function syncWithApi(
 ): Promise<SyncOutcome> {
   const before = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
   const pending = unconfirmedEvents(db);
-  const batches: StoredAnswer[][] = [];
+  const batches: UploadedAnswer[][] = [];
   for (let start = 0; start < pending.length; start += maxEventsPerRequest) {
     batches.push(pending.slice(start, start + maxEventsPerRequest));
   }
@@ -203,6 +229,7 @@ export async function syncWithApi(
   const outcome: SyncOutcome = {
     completed: false,
     uploaded: 0,
+    refused: 0,
     received: 0,
     reportsSent: 0,
     endedPackages: [],
@@ -216,7 +243,9 @@ export async function syncWithApi(
     });
     if (response === 'offline') return outcome;
     sentSettings = true;
-    outcome.received += storeResponse(db, events, response, now());
+    const stored = storeResponse(db, events, response, now());
+    outcome.received += stored.received;
+    outcome.refused += stored.refused;
     outcome.uploaded += events.filter((event) => response.confirmed.includes(event.id)).length;
     if (
       response.settings !== null &&

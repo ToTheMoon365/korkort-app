@@ -13,6 +13,8 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 
+import { AccessGate } from '../access/AccessGate';
+import { useOffer } from '../access/useAccess';
 import { CoachButton } from '../coach/CoachButton';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
@@ -34,9 +36,19 @@ import { useStudyPackage } from '../practice/useStudyPackage';
  * A practice session: one question at a time, with feedback, the
  * explanation and the legal basis after each answer (WP-007). The learner
  * selects an option and answers with the main button, so a slip of the
- * finger is not an answer, and ends the session whenever they like.
+ * finger is not an answer, and ends the session whenever they like. Without
+ * access to the package, it practises the free tier's questions, also when
+ * a link opens it (SWR-APP-096).
  */
 export function PracticeSessionScreen() {
+  return (
+    <AccessGate freeTier>
+      <PracticeSessionOfPackage />
+    </AccessGate>
+  );
+}
+
+function PracticeSessionOfPackage() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   const scope = scopeFromParams(useLocalSearchParams());
@@ -62,6 +74,8 @@ function Session({ packageId, provisions, scope }: SessionProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const session = usePracticeSession(packageId, scope);
+  // The coach needs an account with access to the package (D-134).
+  const coach = useOffer() === 'everything';
   const scroll = useRef<ScrollViewInstance>(null);
   const { question, answer } = session;
   const shown = useQuestionLanguage(question);
@@ -138,7 +152,7 @@ function Session({ packageId, provisions, scope }: SessionProps) {
                 router.push({ pathname: '/practice/provision', params: { id } });
               }}
             />
-            <CoachButton question={question} language={shown.language} />
+            {coach ? <CoachButton question={question} language={shown.language} /> : null}
           </View>
         )}
       </ScrollView>

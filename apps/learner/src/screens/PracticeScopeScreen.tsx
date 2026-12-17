@@ -1,10 +1,5 @@
 import { mistakes } from '@kortklar/core';
-import {
-  answerEvents,
-  publishedQuestions,
-  savedQuestionIds,
-  type Database,
-} from '@kortklar/local-store';
+import { answerEvents, savedQuestionIds, type Database } from '@kortklar/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -16,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import type { Offer } from '../access/offer';
+import { useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
@@ -25,6 +22,7 @@ import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { practiceQuestionsOf } from '../practice/offeredQuestions';
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
@@ -33,11 +31,12 @@ import { useStore } from '../store/StoreProvider';
  * Where the learner chooses what to practise (SWR-APP-001): every test area
  * of the package, one test area, or the questions whose most recent answer
  * was wrong (SWR-APP-008). Each choice shows how many questions it holds.
+ * Practice starts in a package that the learner has access to, and without
+ * access its choices hold only the free tier's questions (SWR-APP-096).
  */
-/** Practice starts only in a package that the learner has access to (SWR-APP-001). */
 export function PracticeScopeScreen() {
   return (
-    <AccessGate>
+    <AccessGate freeTier>
       <PracticeScope />
     </AccessGate>
   );
@@ -48,6 +47,7 @@ function PracticeScope() {
   const { language } = useLanguage();
   const db = useStore();
   const release = useStudyPackage();
+  const offer = useOffer();
   const router = useRouter();
 
   // The answers change in a session, so the mistakes are counted again each
@@ -56,24 +56,24 @@ function PracticeScope() {
   // while rendering. useFocusEffect needs a stable callback.
   const packageId = release?.package;
   const [mistakeCount, setMistakeCount] = useState(() =>
-    packageId === undefined ? 0 : countMistakes(db, packageId),
+    packageId === undefined ? 0 : countMistakes(db, packageId, offer),
   );
   const [savedCount, setSavedCount] = useState(() =>
-    packageId === undefined ? 0 : countSaved(db, packageId),
+    packageId === undefined ? 0 : countSaved(db, packageId, offer),
   );
   useFocusEffect(
     useCallback(() => {
       if (packageId === undefined) return;
-      setMistakeCount(countMistakes(db, packageId));
-      setSavedCount(countSaved(db, packageId));
-    }, [db, packageId]),
+      setMistakeCount(countMistakes(db, packageId, offer));
+      setSavedCount(countSaved(db, packageId, offer));
+    }, [db, packageId, offer]),
   );
 
   if (release === undefined) {
     return <MessageScreen message={t('start.noContent')} />;
   }
 
-  const questions = publishedQuestions(db, release.package);
+  const questions = practiceQuestionsOf(db, release.package, offer);
 
   function start(scope: PracticeScope) {
     router.push({ pathname: '/practice/session', params: scopeParams(scope) });
@@ -87,6 +87,7 @@ function PracticeScope() {
           {t('practice.title')}
         </AppText>
         <AppText variant="muted">{t('practice.choose')}</AppText>
+        {offer === 'free tier' ? <AppText>{t('practice.freeTier')}</AppText> : null}
         <View style={styles.choices}>
           <Choice
             icon={Layers}
@@ -150,15 +151,15 @@ function PracticeScope() {
   );
 }
 
-/** The saved questions of the package that its release on the device still has (SWR-APP-007). */
-function countSaved(db: Database, packageId: string): number {
-  const ids = new Set(publishedQuestions(db, packageId).map((question) => question.id));
+/** The saved questions that the release on the device still has and the learner may practise (SWR-APP-007). */
+function countSaved(db: Database, packageId: string, offer: Offer): number {
+  const ids = new Set(practiceQuestionsOf(db, packageId, offer).map((question) => question.id));
   return savedQuestionIds(db, packageId).filter((id) => ids.has(id)).length;
 }
 
-/** The questions of the package whose most recent answer was wrong (SWR-APP-008). */
-function countMistakes(db: Database, packageId: string): number {
-  const ids = publishedQuestions(db, packageId).map((question) => question.id);
+/** The questions that the learner may practise whose most recent answer was wrong (SWR-APP-008). */
+function countMistakes(db: Database, packageId: string, offer: Offer): number {
+  const ids = practiceQuestionsOf(db, packageId, offer).map((question) => question.id);
   return mistakes(answerEvents(db, packageId), ids).length;
 }
 
