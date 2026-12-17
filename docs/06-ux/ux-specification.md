@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.11
-date: 2026-12-14
+version: 0.12
+date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -219,7 +219,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** the first step of signing in. In the pilot, only invited email addresses can create an account (SWR-API-012).
 - **Shows:** an email field (C24), a short explanation that a code is sent by email, links to the privacy notice and the terms (S26), and the acceptance of the terms (S04).
 - **Actions:** enter the email address and send the code.
-- **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation.
+- **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation. The app does not reveal an invitation: S03 says that a code went out if the address has one.
+- **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) shows every state, and [sign-in-motion.png](mockups/sign-in-motion.png) the motion. The screen keeps the tour's wave, and its button stands where the tour's Get started stood.
 - **Requirements:** SWR-APP-081.
 
 ### S03 Sign-in: code
@@ -227,8 +228,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** prove that the learner owns the email address.
 - **Shows:** the address that the code went to, and a field for the 6-digit code (C24), which is valid for 10 minutes and for one use (SWR-API-009).
 - **Actions:** enter the code, send a new code, change the address.
-- **States:** empty; checking; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection.
+- **States:** empty; checking; the code is right; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection. A new code can be sent 60 seconds after the last one, and at once after a wrong or blocked code.
 - **Proposal:** fill in the code from the email when the platform offers it.
+- **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) and [sign-in-motion.png](mockups/sign-in-motion.png), as for S02.
 - **Requirements:** SWR-APP-081.
 
 ### S04 Accept the terms
@@ -236,7 +238,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** before the API creates an account, the person reads the privacy notice and the terms of use and accepts the terms. The API creates the account when it first takes a code, so the acceptance comes before the code is sent. In the pilot, it is part of S02.
 - **Shows:** links to the privacy notice and the terms (S26), and an unchecked choice to accept the terms.
 - **Actions:** accept and continue, or go back.
-- **States:** not accepted, with the button that sends the code disabled; accepted.
+- **States:** not accepted: the button that sends the code stays enabled, and a tap on it shows an error at the choice and sends nothing; accepted.
 - **Requirements:** SWR-APP-082.
 
 ### S05 Restore after sign-in
@@ -694,3 +696,4 @@ Practical notes:
 | 0.9 | 2026-12-13 | WP-030 builds S28, opened from the account in S24 and from S01 when the account has no access. The web checkout (W01) that it opens follows. |
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
 | 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the brand of D-131, which also settles the brand in section 15. The app's background is now milk white. |
+| 0.12 | 2026-12-17 | The PO's design of the sign-in (S02, S03): every state in the mockups, the state where the code is right, when a new code can be sent, and S04's button, which stays enabled and shows an error instead. |
