@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.42
+version: 1.43
 date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1707,19 +1707,19 @@ rationale: The learner decides whether a school sees their progress.
 
 ### SWR-APP-151 Welcome tour
 
-The first time the app starts with nobody signed in, the app shall show after the launch screen a welcome tour of four pages, which the learner can leave from every page and which leads to the email sign-in with the home screen below it.
+The first time the app starts with nobody signed in, the app shall show after the launch screen a welcome tour of four pages, which the learner can leave from every page for the email sign-in and return to from it.
 
 ```req
 id: SWR-APP-151
 title: Welcome tour
 type: functional
-status: implemented
+status: approved
 priority: should
 phase: pilot
 parents: SYS-080, SYS-084
-sources: D-128, D-129, D-131, D-133
+sources: D-128, D-129, D-131, D-133, D-135
 verification: test
-rationale: A new learner sees what the app gives before the sign-in: the explained answers with the law, the coach and the packages (D-133). The tour can be left on every page and keeps the home screen below the sign-in, so the free tier stays open without an account (SYS-080). Its last page shows which packages exist and which come (SYS-084, D-129).
+rationale: A new learner sees what the app gives before the sign-in: the explained answers with the law, the coach and the packages (D-133). The tour can be left on every page for the sign-in, which continues it in place, and Back on the sign-in returns to the tour (D-135). The free tier stays open without an account from the sign-in (SWR-APP-153, SYS-080). Its last page shows which packages exist and which come (SYS-084, D-129).
 ```
 
 ## 13. Purchases and access
@@ -2633,3 +2633,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.40 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SWR-APP-095 to SWR-APP-097 move from the launch to the pilot, and SWR-APP-095 becomes a must. SWR-APP-152 is new: a locked function opens the sign-in and shows the function after it. SWR-APP-153 is new: the sign-in screen offers to try the free tier without an account. |
 | 1.41 | 2026-12-17 | WP-087: SWR-APP-097 is verified: the answers given without an account go to the account at the sign-in, and TC-APP-074 passes against the API's sync. SWR-APP-095 is implemented: the app offers the free tier from the release on the device without an account, with the progress on the device only. TC-APP-073 verifies it once WP-088 shows the rest of the package as locked, which SWR-APP-096 also needs, so SWR-APP-096 stays approved. |
 | 1.42 | 2026-12-17 | WP-088: the app shows what needs an account or access as locked: the progress without an account, and the road signs, the whole practice, the whole exam and the coach without access. A lock opens the sign-in, which then shows the chosen function, or access and purchase for an account without access. The sign-in offers to try the free tier without an account. SWR-APP-095, SWR-APP-096 and SWR-APP-152 are verified, because TC-APP-073 passes, and SWR-APP-153 is verified, because TC-APP-118 passes. |
+| 1.43 | 2026-12-17 | Change request for D-135: the sign-in continues the welcome tour in place, and Back on the sign-in returns to the tour. SWR-APP-151 no longer keeps the home screen below the sign-in; the free tier stays open from the sign-in instead (SWR-APP-153). SWR-APP-151 is approved again until WP-057 implements the change. |
