@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The sign-in in motion</title>
+<link rel="stylesheet" href="signin.css">
+<style>
+.sheet { position: relative; width: 1567px; padding: 44px 56px 40px; }
+.title { font-weight: 600; font-size: 40px; line-height: 48px; }
+.sub { margin-top: 10px; width: 1300px; font-size: 18px; line-height: 26px; color: var(--muted); }
+.row { display: flex; gap: 32px; margin-top: 44px; }
+.spec { flex: none; width: 360px; }
+.spec h2 { font-size: 22px; line-height: 28px; font-weight: 600; }
+.spec p { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.frames { display: flex; gap: 20px; }
+.frame { width: 196.5px; }
+.frame .clip { width: 196.5px; height: 426px; overflow: hidden; }
+.frame .phone { transform: scale(.5); transform-origin: 0 0; }
+.frame .at { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.frame .at b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="signin.js"></script>
+<div class="sheet" id="sheet"></div>
+<script>
+// Frames of each move of the sign-in, held at the times given, drawn by the same code as the player.
+const q = text => `“${text}”`;
+// Each frame names its time after what set it off: a tap's release, or the API's answer.
+const frame = (draw, t, from, label) => `<div class="frame"><div class="clip">${draw(t, { fingers: true })}</div>
+  <div class="at">${from === null ? `<b>${label}</b>` : `<b>${Math.round(t - from)} ms</b> ${label}`}</div></div>`;
+const right = (t, from, label = '') => frame(rightFrame, t, from, label);
+const wrong = (t, from, label = '') => frame(wrongFrame, t, from, label);
+
+const rows = [
+  [`${q('Kom igång')} to S02`, [
+    `The tour's page leaves to the left as S02 arrives from the right, with the tour's page motion. The status bar, the wave and the button stand still.`,
+    `The button's label and the row under it swap in two halves: the old fades out by the middle, the new fades in after it, and the row rises 8 dp as it comes. The back button fades in during the second half.`,
+  ], [right(T.go + 60, null, 'The tap'), right(T.goUp + 47, T.goUp, 'after the tap'), right(T.goUp + 82, T.goUp, 'halfway'), right(T.goUp + 132, T.goUp), right(T.goUp + 600, T.goUp, 'still')]],
+  ['Typing the address', [
+    'The keyboard rises with the system. S02 scrolls up with it by 86 dp, so that the field and the box show, and the button rides on the keyboard. The quiet row fades out by the keyboard\'s middle.',
+    'The keyboard offers the address of the phone. The box fills in 180 ms as its tick draws.',
+  ], [right(T.fieldUp, T.fieldUp, 'the field takes the focus'), right(T.fieldUp + 90, T.fieldUp), right(T.fieldUp + 280, T.fieldUp, 'the keyboard is up'), right(T.boxUp + 90, T.boxUp, 'after the tap on the box'), right(T.boxUp + 200, T.boxUp)]],
+  [`${q('Skicka kod')} to S03`, [
+    'The keyboard closes, and the label swaps to a spinner. When the code is on its way, S03 arrives with the same page motion, and the back button stays.',
+    'Then the first cell takes the focus, and the number pad rises, with the button and the row under it on top of it. The countdown to a new code starts at 1:00.',
+  ], [right(T.sendUp + 60, T.sendUp, `after ${q('Skicka kod')}`), right(T.sent - 120, null, 'Waiting for the API'), right(T.sent + 82, T.sent, 'after the answer, halfway'), right(T.focus, T.sent, 'the first cell takes the focus'), right(T.focus + 300, T.sent, 'the number pad is up')]],
+  ['The code is right', [
+    'The code from the email lands digit by digit, 40 ms apart. When the API accepts it, the cells turn green one by one, 30 ms apart, each in 180 ms with a swell of 4 %.',
+    `The number pad closes, the buttons fade out in 150 ms, and ${q('Du är inloggad.')} fades in. All of it ends together, 330 ms after the answer. A success haptic marks the moment, and after 1 s the app goes on.`,
+  ], [right(T.chipUp + 80, T.chipUp, 'after the tap on the code'), right(T.loginUp + 300, null, 'Checking'), right(T.ok + 60, T.ok, 'after the answer'), right(T.ok + 150, T.ok), right(T.ok + 330, T.ok, 'all in place')]],
+  ['The code is wrong', [
+    'The cells turn red in 120 ms and shake 8 dp to the sides, three times in 360 ms, less each time. The error fades in under them, and the number pad closes.',
+    `${q('Skicka ny kod')} can be tapped at once. An error haptic marks the moment. With reduced motion the cells do not shake.`,
+  ], [wrong(W.bad - 200, null, 'Checking'), wrong(W.bad + 30, W.bad, 'after the answer'), wrong(W.bad + 90, W.bad), wrong(W.bad + 180, W.bad), wrong(W.bad + 400, W.bad, 'still')]],
+];
+
+document.getElementById('sheet').innerHTML = `
+  <div class="title">The sign-in in motion</div>
+  <div class="sub">Each move of S02 and S03, held at the times shown. The status bar and the wave never move. A page moves with the tour's page motion: the spring after Next, 400 ms with a damping ratio of 1, while the page that leaves fades out and shrinks to 0.94, so that two pages never overlap and the screen is never empty. With reduced motion, the fades and the colours stay, and the movement, the shrinking, the swell and the shake go. The circle shows where a finger taps.</div>
+  ${rows.map(([title, paragraphs, frames]) => `<div class="row"><div class="spec"><h2>${title}</h2>${paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
+    <div class="frames">${frames.join('')}</div></div>`).join('')}`;
+</script>
+</body>
+</html>

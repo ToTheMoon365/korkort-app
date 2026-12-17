@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>The sign-in in motion</title>
+<link rel="stylesheet" href="signin.css">
+<style>
+body { display: flex; justify-content: center; padding: 24px; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="signin.js"></script>
+<div id="phone"></div>
+<script>
+// Plays the sign-in's motion in real time, in a loop: the way through when all goes well, or with
+// ?clip=wrong a wrong code. With ?t=1234 it holds the frame at that many ms.
+const params = new URLSearchParams(location.search);
+const wrong = params.get('clip') === 'wrong';
+const frame = wrong ? wrongFrame : rightFrame;
+const end = wrong ? W.end : T.end;
+const render = t => { document.getElementById('phone').innerHTML = frame(t); };
+if (params.has('t')) render(+params.get('t'));
+else {
+  const start = performance.now();
+  const tick = now => { render(Math.min((now - start) % (end + 800), end)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

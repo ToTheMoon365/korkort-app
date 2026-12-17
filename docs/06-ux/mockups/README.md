@@ -12,8 +12,10 @@ These images show the design that the PO has reviewed. They are the reference fo
 | `tour-3-coach.png` | Page 3: the learner asks the coach about the question, shown as one thread. The answer carries the AI label (SYS-035). | 2026-12-16 |
 | `tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence. Car B is available and the others are coming (D-036). Get started leads to the sign-in. | 2026-12-16 |
 | `tour-packages-large.png` | The six package drawings at a large size. | 2026-12-15 |
+| `sign-in-flow.png` | The sign-in, S02 and S03, in all their states. The first row is the way from the tour's last page when all goes well, and the second row has the other ways and the problems, each under the screen that it comes from. The status bar, the wave and the primary button stand where they stood on the tour. | 2026-12-17 |
+| `sign-in-motion.png` | The motion of the sign-in, held at the times shown: the tour's page motion between the screens, the keyboard, a right code and a wrong code. | 2026-12-17 |
 
-The images of the launch screen and the tour are screenshots of the app in Swedish. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16. Its screenshots replace the drawings of the tour that the PO had approved on 2026-12-15 (D-133). Git keeps those drawings in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png`.
+The images of the launch screen and the tour are screenshots of the app in Swedish. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16. Its screenshots replace the drawings of the tour that the PO had approved on 2026-12-15 (D-133). Git keeps those drawings in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png`. The images of the sign-in are drawings in Swedish of the same screen, apart from the tour's last page, which is its screenshot.
 
 Every picture is drawn for Kortklar, and none is taken from a third party.
 
@@ -25,6 +27,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/welcome/scene.js` and `src/welcome/vehicles.js` draw the crossroads in isometric projection.
 - `src/welcome/packages.js` draws the six package vehicles from the side, and `src/welcome/paket-showroom.html` shows them at a large size.
 - `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
+- `src/sign-in/signin.js` draws the sign-in in every state and every frame of its motion, with the wave as the app's `BrandWave` draws it. `flow.html` and `motion.html` lay out the two sheets. `play.html` plays the motion in a browser in a loop: `?clip=wrong` plays a wrong code, and `?t=8400` holds the frame at 8400 ms.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:
 

@@ -1,0 +1,99 @@
+/* The sign-in screens S02 and S03, in dp on an iPhone 15 (393 × 852), with the app's tokens. */
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/400Regular/ReadexPro_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Readex; src: url(../../../../../apps/learner/node_modules/@expo-google-fonts/readex-pro/600SemiBold/ReadexPro_600SemiBold.ttf); font-weight: 600; }
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --divider: #e6dfd3; --text: #1e2a3b; --muted: #4a5568;
+  --border: #7d8799; --accent: #29588e; --accent-pressed: #214a78;
+  --correct: #166534; --correct-bg: #eaf6ee; --incorrect: #b42318; --incorrect-bg: #fcefed;
+  --sheet: #e9e4dc; --ink: #3d4757;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--sheet); font-family: Readex, sans-serif; color: var(--text); }
+
+.phone { position: relative; width: 393px; height: 852px; background: var(--bg); overflow: hidden; }
+.layer { position: absolute; left: 0; top: 0; width: 393px; height: 852px; transform-origin: 196.5px 425px; }
+.wave { position: absolute; left: 0; }
+
+/* The status bar in demo mode and the home indicator, as in the screenshots of the tour. */
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 24px; color: #2c3945; }
+.sb .time { position: absolute; left: 17px; top: 3.4px; font: 400 13.2px/16px Arial, Helvetica, sans-serif; letter-spacing: .2px; }
+.sb svg { position: absolute; top: 5.5px; }
+.gb { position: absolute; top: 838px; left: 142.5px; width: 108px; height: 4px; border-radius: 2px; background: #646361; }
+
+/* The tour's last page, cut from its screenshot: the page between the wave and the button, and the dots. */
+.tourpage { position: absolute; left: 0; top: 145px; width: 393px; height: 560px; background: url(../../tour-4-packages.png) 0 -145px / 393px 852px no-repeat; }
+.tourdots { position: absolute; left: 0; top: 786px; width: 393px; height: 20px; background: url(../../tour-4-packages.png) 0 -786px / 393px 852px no-repeat; }
+
+.round { position: absolute; top: 34px; left: 16px; width: 40px; height: 40px; border-radius: 20px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; }
+.content { position: absolute; top: 180px; left: 20px; right: 20px; }
+.display { font-weight: 600; font-size: 32px; line-height: 40px; }
+.body { font-size: 16px; line-height: 24px; }
+.intro { margin-top: 8px; color: var(--muted); }
+.label { font-weight: 600; font-size: 16px; line-height: 24px; margin-top: 28px; }
+.field { margin-top: 8px; height: 52px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  display: flex; align-items: center; padding: 0 16px; font-size: 16px; }
+.field .ph { color: var(--muted); }
+.field.focus { border: 2px solid var(--accent); padding: 0 15px; }
+.field.bad { border: 2px solid var(--incorrect); padding: 0 15px; }
+.caret { display: inline-block; width: 2px; height: 22px; background: var(--accent); margin-left: 1px; vertical-align: -5px; }
+.accept { display: flex; gap: 12px; margin-top: 28px; align-items: flex-start; }
+.box { position: relative; flex: none; width: 24px; height: 24px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); }
+.box .fill { position: absolute; inset: -2px; border-radius: 6px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.box.bad { border-color: var(--incorrect); }
+.err { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; color: var(--incorrect); font-size: 14px; line-height: 20px; }
+.err svg { margin-top: 2px; }
+.links { display: flex; gap: 24px; margin-top: 4px; }
+.link { height: 48px; display: flex; align-items: center; color: var(--accent); font-weight: 600; font-size: 16px; }
+
+/* The footer: the primary button where the tour's Get started stands, and a quiet row where its dots stand. */
+.foot { position: absolute; left: 20px; right: 20px; }
+.btn { position: relative; height: 48px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; }
+.btn.pressed { background: var(--accent-pressed); }
+.btn > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.quiet { position: relative; margin-top: 8px; height: 48px; }
+.quiet > div { position: absolute; inset: 0; display: flex; align-items: center; font-size: 16px; font-weight: 600; }
+.quiet .centre { justify-content: center; color: var(--accent); }
+.quiet .pair { justify-content: space-between; }
+.pair .left { color: var(--muted); }
+.pair .right { color: var(--accent); }
+.pair .wait { color: var(--muted); font-weight: 400; }
+.note { position: absolute; left: 20px; right: 20px; bottom: 152px; }
+.note .err { margin-top: 0; }
+
+/* S03: six cells in two groups of three. One hidden field behind them takes the code, paste and autofill. */
+.codes { display: flex; gap: 8px; margin-top: 24px; }
+.codes .split { flex: none; width: 12px; }
+.cell { flex: 1; height: 56px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 24px; }
+.cell.active { border: 2px solid var(--accent); }
+.cell.bad { border: 2px solid var(--incorrect); background: var(--incorrect-bg); }
+.cell.ok { border: 2px solid var(--correct); background: var(--correct-bg); }
+.cell .caret { height: 26px; }
+.tip { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.addr { color: var(--text); font-weight: 600; }
+.slot { position: relative; margin-top: 12px; }
+.slot > * { margin-top: 0; }
+.done { display: flex; gap: 10px; align-items: center; color: var(--correct); font-weight: 600; font-size: 16px; line-height: 24px; }
+
+/* The keyboards are plain drawings of Gboard, only to show what stays visible above them. */
+.kb { position: absolute; left: 0; right: 0; bottom: 0; height: 322px; background: #eef0f3; font-family: Roboto, Arial, sans-serif; }
+.kb .strip { height: 44px; display: flex; align-items: center; justify-content: space-around; color: #444; font-size: 15px; border-bottom: 1px solid #dde1e6; }
+.kb .row { display: flex; justify-content: center; gap: 5px; margin-top: 9px; padding: 0 4px; }
+.kb .k { width: 31px; height: 44px; border-radius: 6px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #222; box-shadow: 0 1px 0 #c8ccd2; }
+.kb .k.wide { width: 50px; background: #dfe3e8; font-size: 14px; }
+.kb .k.space { width: 150px; }
+.kb .k.go { width: 50px; background: #2b5aa0; color: #fff; }
+.kbn { position: absolute; left: 0; right: 0; bottom: 0; height: 302px; background: #eef0f3; font-family: Roboto, Arial, sans-serif; }
+.kbn .strip { height: 44px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #dde1e6; }
+.chip { height: 32px; padding: 0 14px; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 8px; font-size: 16px; color: #222; letter-spacing: 1px; box-shadow: 0 1px 0 #c8ccd2; }
+.kbn .rows { padding: 8px 5px 0; display: flex; flex-direction: column; gap: 8px; }
+.kbn .r { display: flex; gap: 6px; }
+.kbn .n { width: 96px; height: 48px; border-radius: 6px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #222; box-shadow: 0 1px 0 #c8ccd2; }
+.kbn .s { width: 76px; background: #dfe3e8; font-size: 18px; }
+.kbn .go { background: #2b5aa0; color: #fff; }
+.kb .gb, .kbn .gb { top: auto; bottom: 10px; }
+
+/* A finger: where the learner taps, in the motion sheets. */
+.finger { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px;
+  background: rgba(30, 42, 59, .16); border: 2px solid rgba(30, 42, 59, .32); }
