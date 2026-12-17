@@ -28,6 +28,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/welcome/packages.js` draws the six package vehicles from the side, and `src/welcome/paket-showroom.html` shows them at a large size.
 - `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
 - `src/sign-in/signin.js` draws the sign-in in every state and every frame of its motion, with the wave as the app's `BrandWave` draws it. `flow.html` and `motion.html` lay out the two sheets. `play.html` plays the motion in a browser in a loop: `?clip=wrong` plays a wrong code, and `?t=8400` holds the frame at 8400 ms.
+- `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:
 

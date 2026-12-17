@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 16 240 170" width="480" height="340">
+  <!--
+    A picture of the sign-in with a code: a padlock with a code field, a shield
+    and an envelope. Drawn for Kortklar on 2026-12-17 for the empty room under
+    the form of S02. The PO parked it the same day for a later screen, such as
+    S03, where the code is typed. This is its last frame.
+
+    Its colours are the app's tokens: the ink colours.text #1e2a3b, the accent
+    colours.accent #29588e, and brandColours wave #8db3de, contour #a9c7e8,
+    cardShade #eaf1fb, line #d9e3f0, person #7faeeb, card and check #ffffff.
+    The shield is a softer green than the brand's badge, #3f9e68.
+
+    Its motion, told once after the page has come in (250 ms) over 2400 ms, as
+    shares of that time: the envelope fades in from 0 to 0.14 and its dashed
+    trail from 0.08 to 0.22; the six dots fill one by one, each in 0.09 from
+    0.2 + 0.075 per dot, growing from a radius of 3.3 to 5.5 as they fade in;
+    the check draws itself from 0.72 to 0.92. Every part slows as it ends
+    (1 - (1 - share)^3). With reduced motion, the picture shows this frame.
+  -->
+  <defs>
+    <clipPath id="hill">
+      <path d="M40 98C36 58 82 22 132 24C186 26 222 60 218 106C214 152 176 182 124 180C70 178 44 140 40 98Z"/>
+    </clipPath>
+  </defs>
+  <path d="M40 98C36 58 82 22 132 24C186 26 222 60 218 106C214 152 176 182 124 180C70 178 44 140 40 98Z" fill="#eaf1fb"/>
+  <g clip-path="url(#hill)" fill="none" stroke="#d9e3f0" stroke-width="1.5">
+    <path d="M20 150C60 128 92 150 128 140C168 128 190 150 240 132"/>
+    <path d="M20 166C62 146 96 168 132 158C170 148 196 166 240 150"/>
+    <path d="M20 182C64 164 100 186 136 176C172 166 200 182 240 168"/>
+    <path d="M150 20C176 36 182 58 214 62"/>
+    <path d="M128 20C160 44 170 72 226 78"/>
+  </g>
+  <circle cx="34" cy="52" r="5" fill="none" stroke="#a9c7e8" stroke-width="2"/>
+  <circle cx="28" cy="146" r="4" fill="none" stroke="#a9c7e8" stroke-width="2"/>
+  <circle cx="224" cy="150" r="3" fill="#7faeeb"/>
+  <path d="M112 84V62C112 45 125 33 141 33C157 33 170 45 170 62V84" fill="none" stroke="#1e2a3b" stroke-width="15" stroke-linecap="round"/>
+  <path d="M112 84V62C112 45 125 33 141 33C157 33 170 45 170 62V84" fill="none" stroke="#8db3de" stroke-width="9.5" stroke-linecap="round"/>
+  <rect x="96" y="76" width="90" height="70" rx="14" fill="#8db3de" stroke="#1e2a3b" stroke-width="2.5"/>
+  <path d="M107 87H152" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="141" cy="104" r="7" fill="#1e2a3b"/>
+  <path d="M137.5 106L135.5 120H146.5L144.5 106Z" fill="#1e2a3b"/>
+  <rect x="80" y="128" width="142" height="38" rx="19" fill="#ffffff" stroke="#1e2a3b" stroke-width="2.5"/>
+  <g fill="#29588e">
+    <circle cx="118" cy="147" r="5.5"/>
+    <circle cx="136" cy="147" r="5.5"/>
+    <circle cx="154" cy="147" r="5.5"/>
+    <circle cx="172" cy="147" r="5.5"/>
+    <circle cx="190" cy="147" r="5.5"/>
+    <circle cx="208" cy="147" r="5.5"/>
+  </g>
+  <path d="M70 90C80 98 92 101 104 101V130C104 152 90 166 70 176C50 166 36 152 36 130V101C48 101 60 98 70 90Z" fill="#3f9e68" stroke="#1e2a3b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M44 108V130C44 146 53 157 64 164" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M55 133L66 144L86 120" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 66C222 84 226 104 214 126" fill="none" stroke="#29588e" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
+  <rect x="184" y="34" width="42" height="29" rx="5" fill="#ffffff" stroke="#1e2a3b" stroke-width="2.5"/>
+  <path d="M186 37L205 51L224 37" fill="none" stroke="#1e2a3b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
