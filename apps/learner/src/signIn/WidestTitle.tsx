@@ -10,12 +10,21 @@ import { evenLines } from './stepLayout';
  * Invisible copies of the titles of S02 and S03, which measure the wider of
  * the two in the language of the app. Both steps size the picture beside the
  * title by it, so that the envelope has the same size and place in both, and
- * the flow from one step to the other keeps it where it was.
+ * the flow from one step to the other keeps it where it was. The questions of
+ * S31 measure their titles in the same way, so that the ring with the
+ * learner's card stands still from question to question.
  */
-export function WidestTitle({ onWidth }: { onWidth: (width: number) => void }) {
+export function WidestTitle({
+  onWidth,
+  titles: others,
+}: {
+  onWidth: (width: number) => void;
+  /** Other titles to measure instead of those of S02 and S03, such as the questions of S31. */
+  titles?: readonly string[];
+}) {
   const { t } = useTranslation();
-  const widths = useRef([0, 0]);
-  const titles = [t('signIn.title'), t('signIn.codeTitle')];
+  const titles = others ?? [t('signIn.title'), t('signIn.codeTitle')];
+  const widths = useRef(titles.map(() => 0));
   return (
     <View
       style={styles.copies}

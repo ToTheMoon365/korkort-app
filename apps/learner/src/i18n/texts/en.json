@@ -415,5 +415,22 @@
       "bus": "Bus",
       "busLicence": "Licence D"
     }
+  },
+  "newLearner": {
+    "welcomeTitle": "Great to have you here.",
+    "welcomeText": "Your account is ready. Answer five short questions, and we will make the app yours.",
+    "start": "Start",
+    "later": "Answer later",
+    "skip": "Skip",
+    "next": "Continue",
+    "question": "Question {{question}} of {{count}}",
+    "nameTitle": "Your name",
+    "pictureTitle": "Your picture",
+    "licenceTitle": "Your licence",
+    "levelTitle": "Your level",
+    "testTitle": "Your test",
+    "nameText": "What would you like us to call you? Only you see the name.",
+    "nameLabel": "First name or nickname",
+    "nameHint": "For example Sam"
   }
 }

@@ -415,5 +415,22 @@
       "bus": "Buss",
       "busLicence": "Körkort D"
     }
+  },
+  "newLearner": {
+    "welcomeTitle": "Kul att ha dig här.",
+    "welcomeText": "Ditt konto är klart. Svara på fem korta frågor, så gör vi appen till din.",
+    "start": "Börja",
+    "later": "Svara senare",
+    "skip": "Hoppa över",
+    "next": "Fortsätt",
+    "question": "Fråga {{question}} av {{count}}",
+    "nameTitle": "Ditt namn",
+    "pictureTitle": "Din bild",
+    "licenceTitle": "Ditt körkort",
+    "levelTitle": "Din nivå",
+    "testTitle": "Ditt prov",
+    "nameText": "Vad vill du att vi kallar dig? Bara du ser namnet.",
+    "nameLabel": "Förnamn eller smeknamn",
+    "nameHint": "Till exempel Sam"
   }
 }

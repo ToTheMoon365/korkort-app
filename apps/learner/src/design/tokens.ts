@@ -66,6 +66,13 @@ export const brandColours = {
   wave: '#8db3de',
   contour: '#a9c7e8',
   wordmark: '#1e2a3b',
+  /**
+   * The few pieces of confetti round the learner's card when the app welcomes
+   * a new learner (S31): the blues of the wave and the mark's person, and
+   * the hologram's soft pink, gold and cyan, deeper so that they read on milk
+   * white. They are decoration, so WCAG sets no contrast for them.
+   */
+  confetti: { blue: '#a9c7e8', sky: '#7faeeb', pink: '#e9a8fb', gold: '#f2c46b', cyan: '#7fd3e0' },
 } as const;
 
 export const spacing = {

@@ -447,5 +447,22 @@
       "bus": "حافلة",
       "busLicence": "رخصة الفئة D"
     }
+  },
+  "newLearner": {
+    "welcomeTitle": "سعداء بوجودك هنا.",
+    "welcomeText": "حسابك جاهز. أجب عن خمسة أسئلة قصيرة، وسنجعل التطبيق لك.",
+    "start": "ابدأ",
+    "later": "أجب لاحقًا",
+    "skip": "تخطي",
+    "next": "متابعة",
+    "question": "السؤال {{question}} من {{count}}",
+    "nameTitle": "اسمك",
+    "pictureTitle": "صورتك",
+    "licenceTitle": "رخصتك",
+    "levelTitle": "مستواك",
+    "testTitle": "اختبارك",
+    "nameText": "بماذا تحب أن نناديك؟ أنت وحدك ترى الاسم.",
+    "nameLabel": "الاسم الأول أو اللقب",
+    "nameHint": "مثلًا سام"
   }
 }
