@@ -415,5 +415,22 @@
       "bus": "Bas",
       "busLicence": "Liisanka D"
     }
+  },
+  "newLearner": {
+    "welcomeTitle": "Waan ku faraxsanahay inaad halkan joogto.",
+    "welcomeText": "Akoonkaagu waa diyaar. Ka jawaab shan su'aalood oo gaagaaban, annaguna app-ka waxaan ka dhigaynaa mid adiga kuu gaar ah.",
+    "start": "Bilow",
+    "later": "Hadhow ka jawaab",
+    "skip": "Ka bood",
+    "next": "Sii wad",
+    "question": "Su'aasha {{question}} ee {{count}}",
+    "nameTitle": "Magacaaga",
+    "pictureTitle": "Sawirkaaga",
+    "licenceTitle": "Shatigaaga",
+    "levelTitle": "Heerkaaga",
+    "testTitle": "Imtixaankaaga",
+    "nameText": "Maxaad jeceshahay inaan kugu magacowno? Adiga keliya ayaa arka magaca.",
+    "nameLabel": "Magaca hore ama naanays",
+    "nameHint": "Tusaale ahaan Sam"
   }
 }

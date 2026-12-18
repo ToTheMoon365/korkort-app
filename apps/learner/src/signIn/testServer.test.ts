@@ -47,6 +47,7 @@ describe('the test server of the sign-in (D-137)', () => {
     const email = 'amina@exempel.se';
     expect(await signInWithCode(fetch, testServerUrl, email, testCodes.right)).toEqual({
       token: 'test-session',
+      newAccount: true,
     });
     expect(await signInWithCode(fetch, testServerUrl, email, '654321')).toEqual({
       refused: 'wrong code',
@@ -56,6 +57,26 @@ describe('the test server of the sign-in (D-137)', () => {
     });
     expect(await signInWithCode(fetch, testServerUrl, email, testCodes.offline)).toEqual({
       refused: 'offline',
+    });
+  });
+
+  it('creates the account at the first sign-in of an address, and finds it later (SWR-API-107)', async () => {
+    const { fetch } = server();
+    expect(await signInWithCode(fetch, testServerUrl, 'amina@exempel.se', testCodes.right)).toEqual(
+      {
+        token: 'test-session',
+        newAccount: true,
+      },
+    );
+    expect(await signInWithCode(fetch, testServerUrl, 'amina@exempel.se', testCodes.right)).toEqual(
+      {
+        token: 'test-session',
+        newAccount: false,
+      },
+    );
+    expect(await signInWithCode(fetch, testServerUrl, 'sam@exempel.se', testCodes.right)).toEqual({
+      token: 'test-session',
+      newAccount: true,
     });
   });
 

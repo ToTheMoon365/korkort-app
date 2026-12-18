@@ -7,6 +7,9 @@ import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
 import { isEmail } from '../account/email';
 import { toPage } from '../design/pageMotion';
+import { learnerAnswers } from '../newLearner/answers';
+import { introduction } from '../newLearner/introduction';
+import { NewLearner } from '../newLearner/NewLearner';
 import { useStudyPackage } from '../practice/useStudyPackage';
 
 import { codeLength, CodeStep, type CodeProblem } from './CodeStep';
@@ -29,7 +32,9 @@ const goOnAfter = 1000;
  * does, and its back button, Change address and the phone's Back take it
  * out again to S02, which keeps the address and the acceptance. When the
  * code is right, S03 says so for a second before the session is kept and
- * the app goes on.
+ * the app goes on. When the code created the account, S31 comes in over S03
+ * as the next page, to get to know the new learner (D-140, SWR-APP-154), and
+ * the app goes on when S31 ends.
  *
  * A build without the API's address shows the first step too, so that the
  * welcome tour leads to the same screen in every build, and the button then
@@ -51,7 +56,7 @@ export function SignIn({
    * without one: the free tier, or everything in a build without the API.
    */
   onTryFree: () => void;
-  /** Called once the session is kept. */
+  /** Called once the session is kept, and for a new account once S31 has ended. */
   onSignedIn?: () => void;
   /** How far the sign-in has come in over the welcome tour, from 0 to 1. */
   handOver?: SharedValue<number>;
@@ -70,15 +75,17 @@ export function SignIn({
   const [needsNewCode, setNeedsNewCode] = useState(false);
   const [freeResend, setFreeResend] = useState(false);
   // The step that the learner is on, and the steps that show: both while one hands over to the other.
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [step, setStep] = useState<'email' | 'code' | 'learner'>('email');
   const [emailShown, setEmailShown] = useState(true);
   const [codeShown, setCodeShown] = useState(false);
+  const [learnerShown, setLearnerShown] = useState(false);
   const [busy, setBusy] = useState<'sending' | 'checking'>();
   const [right, setRight] = useState(false);
   const [sentAt, setSentAt] = useState(0);
   const [focusKey, setFocusKey] = useState(0);
-  // How far S03 has come in over S02, from 0 to 1.
+  // How far S03 has come in over S02, and S31 over S03, from 0 to 1.
   const toCode = useSharedValue(0);
+  const toLearner = useSharedValue(0);
   // One request at a time: a second tap while the first waits sends nothing.
   const waiting = useRef(false);
   const signedIn = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -153,9 +160,19 @@ export function SignIn({
     if ('token' in result) {
       setRight(true);
       const session = { token: result.token, email: address };
+      const { newAccount } = result;
       signedIn.current = setTimeout(() => {
         signedIn.current = undefined;
-        void account.keep(session).then(() => onSignedIn?.());
+        // S31 starts before the session is kept, so that the home screen waits
+        // for it, and with no answers, so that no other account's answers show.
+        if (newAccount) {
+          learnerAnswers.begin(address);
+          introduction.start();
+        }
+        void account.keep(session).then(() => {
+          if (newAccount) meetLearner();
+          else onSignedIn?.();
+        });
       }, goOnAfter);
       return;
     }
@@ -168,6 +185,18 @@ export function SignIn({
     setFreeResend(true);
     if (result.refused === 'too many attempts') setNeedsNewCode(true);
     setCodeProblem(result.refused === 'wrong code' ? 'wrongCode' : 'tooManyAttempts');
+  }
+
+  // S31 comes in over S03 as S03 came in over S02, and the steps below it close when it has.
+  function meetLearner() {
+    setLearnerShown(true);
+    setStep('learner');
+    toLearner.set(
+      toPage(1, reduceMotion, () => {
+        setCodeShown(false);
+        setEmailShown(false);
+      }),
+    );
   }
 
   async function resend() {
@@ -282,6 +311,18 @@ export function SignIn({
             onExpire={expire}
             onBack={toEmail}
             arrive={toCode}
+            leave={toLearner}
+          />
+        </View>
+      ) : null}
+      {learnerShown ? (
+        <View style={styles.step}>
+          <NewLearner
+            arrive={toLearner}
+            onDone={() => {
+              introduction.end();
+              onSignedIn?.();
+            }}
           />
         </View>
       ) : null}

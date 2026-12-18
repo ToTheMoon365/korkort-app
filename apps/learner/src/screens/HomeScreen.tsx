@@ -13,6 +13,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useAccount } from '../account/AccountProvider';
 import { Fit } from '../design/fit';
 import { pageSpring } from '../design/pageMotion';
+import { introduction } from '../newLearner/introduction';
 import { SignIn } from '../signIn/SignIn';
 import { tourStore } from '../welcome/tourStore';
 import { WelcomeTour } from '../welcome/WelcomeTour';
@@ -25,13 +26,16 @@ import { StartScreen } from './StartScreen';
  * the email sign-in in place (D-135). After the tour, and when a learner is
  * signed in, it is the home screen. A learner who started the sign-in from the
  * tour stays with the tour and the sign-in until they sign in or try the app
- * without an account (SYS-080). The next start shows the home screen.
+ * without an account (SYS-080). A new account that signs in from the tour
+ * stays there while the app gets to know the learner (S31, D-140). The next
+ * start shows the home screen.
  */
 export function HomeScreen() {
   const account = useAccount();
   const tourSeen = useSyncExternalStore(tourStore.subscribe, tourStore.seen);
+  const introducing = useSyncExternalStore(introduction.subscribe, introduction.active);
   const [welcome, setWelcome] = useState(false);
-  if (account.state.status === 'signed in') return <StartScreen />;
+  if (account.state.status === 'signed in' && !introducing) return <StartScreen />;
   if (tourSeen && !welcome) return <StartScreen />;
   // Until the session is read, nothing shows, so that neither screen flashes by.
   if (account.state.status === 'loading') return null;

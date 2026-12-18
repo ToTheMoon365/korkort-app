@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.21
+version: 0.22
 date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -81,7 +81,7 @@ These terms are used in the tables:
 | PD-006 | An entitlement (table `entitlements`): the account, the package, the source, the invitation or the order that gave it, the start, the end date, and the time when the business owner ended it before the end date. | Access to the packages that the account was given or bought. | Contract | API database | With the account. | SWR-API-013, SWR-API-036, SWR-API-037, SWR-API-041, SWR-API-103 |
 | PD-025 | An order (table `orders`): the account, the package or bundle, its packages, the access period, the price with VAT, the VAT, the currency, the status of the payment, Mollie's payment ID, whether Mollie's test key made it, and the times of the order and the payment. A checkout token (table `checkout_tokens`): a hash of a random token, the account and the expiry time. The token itself goes only to the app and the web checkout. Mollie receives the amount, the currency, a description such as "Kortklar, behörighet B, 6 månader", the order ID and the two addresses, and no name, email address or account ID (SVC-005). Mollie's answers can hold a card's last four digits, which the API drops. | Sell access, and grant it when Mollie confirms the payment (SYS-085, SYS-088). | Contract | API database | Orders stay when the account is deleted, without the account. In the pilot they are test payments that move no money. Before the launch, the period for which the Bookkeeping Act requires live orders to be kept is set with an accountant. A checkout token holds for 60 minutes and is deleted with the account, or when the account gets a new token after it expired. | SWR-API-033, SWR-API-034, SWR-API-035, SWR-API-036, SWR-APP-099, SWR-WEB-002 |
 
-The tables `users` and `accounts` come from Better Auth. The columns `users.name` and `users.image` stay empty, because the pilot collects no names or pictures (G-2). The table `accounts` stays empty in the pilot, because sign-in with email codes creates no row in it. From the launch, it holds the link to the eID.
+The tables `users` and `accounts` come from Better Auth. The columns `users.name` and `users.image` stay empty, because the API stores no names or pictures (G-2). The name that a learner chooses after the first sign-in stays on the device (PD-027) until WP-095 adds it to the account (SWR-API-106). The table `accounts` stays empty in the pilot, because sign-in with email codes creates no row in it. From the launch, it holds the link to the eID.
 
 ### 4.2 Study
 
@@ -92,6 +92,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-009 | A report of an official theory test result (table `official_results`): the date, the licence category, the attempt number, pass or fail, the readiness estimate on the test date, and the time of the report. | Measure how many learners pass (BG-003) and calibrate the readiness estimate. From the launch, also the pass guarantee. | Legitimate interest. Reporting is voluntary. From the launch, contract for the guarantee. | Device (table `outbox`) until sent, then the API database | With the account. | SWR-APP-056, SWR-API-004 |
 | PD-024 | A saved question (table `saved_questions` on the device): the package, the question ID and the time of saving. | Let the learner practise the questions they saved. | Contract | Device | Until the learner takes the question off the list or removes the app. | SWR-APP-006, SWR-APP-007 |
 | PD-026 | The last use of the app (table `app_use` on the device): the time when the app was last in the foreground. | Ask for the reason after a break of 14 days or more (SWR-APP-121). | Legitimate interest. It never leaves the device. | Device | Until the app is removed. | SWR-APP-121 |
+| PD-027 | The answers of getting to know a new learner (S31, D-140): the name that the learner wants the app to use, such as a first name or a nickname, of at most 40 characters, with the email address of the account that gave it. Each answer is optional. A new account starts with no answers and replaces those of an account that signed in on the device before, so that one learner's answers never show for another. The picture, the licence, the level and the test day follow with WP-097 to WP-099, and the app takes no photo. | Greet the learner by name and make the app their own (SWR-APP-154, SWR-APP-156). | Contract | Device (the key `learnerAnswers` in expo-sqlite's key-value store). WP-095 adds the answers to the account (SWR-API-106), and this row then names the API database. | Until the learner changes the answer, another new account signs in on the device, or the app is removed. | SWR-APP-154, SWR-APP-155 |
 
 ### 4.3 AI coach
 
@@ -222,3 +223,4 @@ None yet.
 | 0.19 | 2026-12-14 | D-127: from the launch, a payment by Klarna sends the buyer's billing data to Mollie, which passes it on to Klarna. Section 5 plans the data, SVC-005 names it, and SVC-007 adds Klarna as an independent controller. |
 | 0.20 | 2026-12-16 | WP-086 (D-134): a learner who tries the app without an account has no contract with us yet, so legitimate interest is the basis for the IP address of their requests to the API, such as for the free tier (PD-020, SWR-API-062). |
 | 0.21 | 2026-12-17 | WP-087 (D-134): learners who use the free tier without an account are data subjects whose study stays on the device until they sign in (section 2). PD-007 marks the answers and exams given without an account, which stay only on the device until the sign-in, when the API adds those to free questions (SWR-APP-097, SWR-API-105). In the pilot the app takes the free tier from its own release and asks the API for nothing before the sign-in, so PD-020 names legitimate interest for requests without an account in general. |
+| 0.22 | 2026-12-18 | WP-096 (D-140): PD-027, the name that a new learner chooses after the first sign-in, stored only on the device for now, with the account that gave it. The privacy notice 1.2 says so. |

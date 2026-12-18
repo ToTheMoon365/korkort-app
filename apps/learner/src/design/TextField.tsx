@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ComponentRef, type Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -13,6 +13,8 @@ interface TextFieldProps extends Omit<TextInputProps, 'style' | 'accessibilityLa
   label: string;
   /** What is wrong with the value, in words under the field. */
   problem?: string;
+  /** The field itself, so that a screen can give it the focus. */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
 /** The height of a field: a line of text with room around it, above the least height of a touch target. */

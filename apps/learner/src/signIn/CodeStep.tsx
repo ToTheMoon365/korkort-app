@@ -175,7 +175,8 @@ function useSecondsLeft(sentAt: number, total: number): number {
  *
  * It comes in over S02 as the tour's pages do (D-135): its content, with its
  * button, moves in from the end edge while the wave and the back button stand
- * still, and the row at the bottom changes in two halves.
+ * still, and the row at the bottom changes in two halves. After the right
+ * code of a new account, it leaves for S31 in the same way (D-140).
  */
 export function CodeStep({
   email,
@@ -193,6 +194,7 @@ export function CodeStep({
   onExpire,
   onBack,
   arrive,
+  leave,
 }: {
   email: string;
   code: string;
@@ -221,6 +223,8 @@ export function CodeStep({
   onBack: () => void;
   /** How far the step has come in over S02, from 0 to 1. */
   arrive: SharedValue<number>;
+  /** How far the step has left for S31, from 0 to 1, after the right code of a new account. */
+  leave?: SharedValue<number>;
 }) {
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
@@ -347,12 +351,13 @@ export function CodeStep({
   const rising = useAnimatedStyle(() => ({ transform: [{ translateY: -closer.get() }] }));
   const arriving = useAnimatedStyle(() => {
     const far = 1 - arrive.get();
+    const gone = leave?.get() ?? 0;
     return {
-      opacity: pageOpacity(far),
+      opacity: pageOpacity(far) * pageOpacity(gone),
       transform: [
         { translateY: -shift.get() },
-        { translateX: motion ? end * far * width : 0 },
-        { scale: motion ? pageScale(far) : 1 },
+        { translateX: motion ? end * (far - gone) * width : 0 },
+        { scale: motion ? pageScale(far) * pageScale(gone) : 1 },
       ],
     };
   });

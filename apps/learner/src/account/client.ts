@@ -40,7 +40,16 @@ export async function requestCode(
 }
 
 export type SignInResult =
-  { token: string } | { refused: 'wrong code' | 'too many attempts' | 'offline' };
+  | {
+      token: string;
+      /**
+       * Whether this code created the account (SWR-API-107), so that the app
+       * gets to know the new learner (SWR-APP-154). An API that does not say
+       * so yet counts as an account that exists.
+       */
+      newAccount: boolean;
+    }
+  | { refused: 'wrong code' | 'too many attempts' | 'offline' };
 
 /** Signs in with the code from the email, and returns the session token. */
 export async function signInWithCode(
@@ -53,9 +62,11 @@ export async function signInWithCode(
     const response = await post(fetch, apiUrl, '/api/auth/sign-in/email-otp', { email, otp: code });
     if (response.status === 200) {
       const data: unknown = await response.json();
-      const token: unknown =
-        typeof data === 'object' && data !== null ? Reflect.get(data, 'token') : undefined;
-      if (typeof token === 'string' && token !== '') return { token };
+      const body = typeof data === 'object' && data !== null ? data : {};
+      const token: unknown = Reflect.get(body, 'token');
+      const newAccount: unknown = Reflect.get(body, 'newAccount');
+      if (typeof token === 'string' && token !== '')
+        return { token, newAccount: newAccount === true };
       return { refused: 'offline' };
     }
     if (response.status === 403) return { refused: 'too many attempts' };

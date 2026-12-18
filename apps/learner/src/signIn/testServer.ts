@@ -9,6 +9,9 @@
 // - The code 123456 signs in, 000000 has been blocked after too many wrong
 //   tries, and 111111 gets no answer. Every other code is wrong or has
 //   expired, which the API answers in the same way.
+// - The first sign-in of an address creates its account, which the answer
+//   says (SWR-API-107), and later sign-ins of the address find the account,
+//   until the app starts again.
 //
 // The session that it gives reaches no server. The app then works signed in
 // without one, as it works without an account (D-116).
@@ -53,7 +56,8 @@ function field(body: string, name: string): string {
 
 /**
  * A fetch that answers as the API's sign-in. Each server keeps the times of
- * the codes that it has sent, so that a sixth code in an hour is refused.
+ * the codes that it has sent, so that a sixth code in an hour is refused, and
+ * the addresses that have signed in, whose accounts then exist.
  */
 export function createTestServer({
   now = Date.now,
@@ -63,6 +67,7 @@ export function createTestServer({
     }),
 }: { now?: () => number; wait?: (ms: number) => Promise<void> } = {}): Fetch {
   const sent = new Map<string, number[]>();
+  const accounts = new Set<string>();
   return async (url, init) => {
     await wait(answerTime);
     const route = url.slice(testServerUrl.length);
@@ -79,7 +84,10 @@ export function createTestServer({
       if (code === testCodes.offline) throw new Error('The test server does not answer.');
       if (code === testCodes.blocked) return answer(403);
       if (code !== testCodes.right) return answer(400);
-      return answer(200, { token: 'test-session', user: { email: field(init.body, 'email') } });
+      const email = field(init.body, 'email');
+      const newAccount = !accounts.has(email);
+      accounts.add(email);
+      return answer(200, { token: 'test-session', newAccount, user: { email } });
     }
     if (route === '/api/auth/sign-out') return answer(200, { success: true });
     return answer(404);
