@@ -171,10 +171,40 @@ function learnerCard({ width, photo = null, name = '', licence = false, exam = '
     </g>${badge}</svg>`;
 }
 
+// How the questions show how far the learner has come. The first version has dots in the row under the
+// button (new-learner-flow-v1.png). The second, drawn with ?progress=ring, has a thin ring round the card
+// beside the title that fills a fifth for each question and is full on the last, and the row under the
+// button says which question it is.
+const RING = new URLSearchParams(location.search).get('progress') === 'ring';
+
+// The card's drawing without its own svg element, to place it in another drawing.
+const cardShapes = card => learnerCard({ width: 1, ...card }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+
 // The card beside the title, as large as the sign-in's pictures on this screen (stepLayout.ts), with its
-// foot level with the title's foot.
+// foot level with the title's foot. `at` is the question, from 1 to 5.
 const PIC_W = 104, PIC_H = PIC_W / CARD_RATIO;
-const pictureBeside = card => `<div class="pic" style="top:${n(40 - PIC_H)}px">${learnerCard({ width: PIC_W, ...card })}</div>`;
+const pictureBeside = (card, at) => (RING ? ringBeside(card, at)
+  : `<div class="pic" style="top:${n(40 - PIC_H)}px">${learnerCard({ width: PIC_W, ...card })}</div>`);
+
+// The ring: as wide as the card was, a soft disc inside it, and the card turned inside the disc. The
+// track is the colour of the lines that only separate, and the share done is the accent, which stands
+// out from the page by more than 3 to 1. The ring starts at the top and runs clockwise.
+const RING_SIZE = 104, RING_LINE = 4;
+// A box round the middle of the turned card, and how far its corners reach from that middle, in the
+// units of the brand mark.
+const CARD_MIDDLE = [112, 147, 780, 640], CARD_REACH = 392;
+function ringBeside(card, at) {
+  const c = RING_SIZE / 2, r = c - RING_LINE / 2 - 1, disc = r - RING_LINE / 2 - 3, length = 2 * Math.PI * r;
+  const scale = (disc - 1) / CARD_REACH, w = CARD_MIDDLE[2] * scale, h = CARD_MIDDLE[3] * scale;
+  const done = at / QUESTIONS;
+  return `<div class="pic" style="top:${n(40 - RING_SIZE)}px"><svg width="${RING_SIZE}" height="${RING_SIZE}" viewBox="0 0 ${RING_SIZE} ${RING_SIZE}" style="display:block" aria-hidden="true">
+    <circle cx="${c}" cy="${c}" r="${n(disc)}" fill="#eaf1fb"/>
+    <circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#e6dfd3" stroke-width="${RING_LINE}"/>
+    <circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#29588e" stroke-width="${RING_LINE}" stroke-linecap="round"
+      stroke-dasharray="${n(length)}" stroke-dashoffset="${n(length * (1 - done))}" transform="rotate(-90 ${c} ${c})"/>
+    <svg x="${n(c - w / 2)}" y="${n(c - h / 2)}" width="${n(w)}" height="${n(h)}" viewBox="${CARD_MIDDLE.join(' ')}">${cardShapes(card)}</svg>
+  </svg></div>`;
+}
 
 // The large card of the welcome and the end: on a soft hill with contour lines as on the wave, and with
 // a few pieces of confetti in the colours of the brand.
@@ -210,8 +240,9 @@ function hero({ top, card, confetti = CONFETTI }) {
 
 const QUESTIONS = 5;
 const stepDots = at => `<span class="steps" aria-label="Fråga ${at} av ${QUESTIONS}">${Array.from({ length: QUESTIONS }, (_, i) => `<i${i + 1 === at ? ' class="on"' : ''}></i>`).join('')}</span>`;
-// Under the button: Hoppa över, which goes home as the tour's Hoppa över does, and the step counter.
-const skipRow = at => ['pair', 1, 0, 'Hoppa över', stepDots(at)];
+// Under the button: Hoppa över, which goes home as the tour's Hoppa över does, and the step counter: the
+// dots, or with the ring the question's number, where S03 shows the wait for a new code.
+const skipRow = at => ['pair', 1, 0, 'Hoppa över', RING ? `<span class="wait">Fråga ${at} av ${QUESTIONS}</span>` : stepDots(at)];
 const step = (at, button = 'Fortsätt') => ({ labels: [[button, 1]], quiet: [skipRow(at)] });
 
 const nameKeyboard = () => `<div class="kb"><div class="strip"><span class="word">Amin</span><span class="word mid">Amina</span><span class="word">Amira</span></div>
@@ -229,7 +260,7 @@ const welcome = () => `<div class="content">
   </div>`;
 
 const nameStep = ({ typed = LEARNER.name, focus = true } = {}) => `<div class="content">
-    <div class="display">Ditt namn</div>${pictureBeside({ name: typed, photo: { letter: typed ? typed[0] : '' } })}
+    <div class="display">Ditt namn</div>${pictureBeside({ name: typed, photo: { letter: typed ? typed[0] : '' } }, 1)}
     <p class="body intro">Vad vill du att vi kallar dig? Bara du ser namnet.</p>
     <div class="label">Förnamn eller smeknamn</div>
     <div class="field${focus ? ' focus' : ''}">${typed ? `<span>${typed}</span>${focus ? caret : ''}` : `${focus ? caret : ''}<span class="ph">Till exempel Sam</span>`}</div>
@@ -241,7 +272,7 @@ const pictureStep = ({ chosen = CHOSEN } = {}) => {
     return `<div class="face">${a.letter ? initial(a.letter, 80) : avatar(a, 80)}${on ? `<div class="ring"></div><div class="chk">${icon('check', 16, '#ffffff', 3)}</div>` : ''}</div>`;
   }).join('');
   return `<div class="content">
-    <div class="display">Din bild</div>${pictureBeside({ name: LEARNER.name, photo: chosen })}
+    <div class="display">Din bild</div>${pictureBeside({ name: LEARNER.name, photo: chosen }, 2)}
     <p class="body intro">Välj en bild som står för dig. Du kan byta den när du vill.</p>
     <div class="faces">${cells}</div>
   </div>`;
@@ -255,7 +286,7 @@ const licenceStep = () => {
       ${p.now ? `<div class="chk" style="position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center">${icon('check', 14, '#ffffff', 3)}</div>` : ''}
     </div>`).join('');
   return `<div class="content">
-    <div class="display">Ditt körkort</div>${pictureBeside({ ...ME, licence: true })}
+    <div class="display">Ditt körkort</div>${pictureBeside({ ...ME, licence: true }, 3)}
     <p class="body intro">Vilket körkort pluggar du för? Bil finns nu, och fler kommer efter hand.</p>
     <div class="cards">${cards}</div>
   </div>`;
@@ -267,14 +298,14 @@ const LEVELS = [
   ['Jag gör provet snart', 'Vi börjar med hela prov.'],
 ];
 const levelStep = ({ chosen = 1 } = {}) => `<div class="content">
-    <div class="display">Din nivå</div>${pictureBeside({ ...ME, licence: true })}
+    <div class="display">Din nivå</div>${pictureBeside({ ...ME, licence: true }, 4)}
     <p class="body intro">Hur långt har du kommit med teorin? Då vet vi var vi ska börja.</p>
     <div class="choices">${LEVELS.map(([what, then], i) => `<div class="choice${i === chosen ? ' on' : ''}">
       <div class="what"><b>${what}</b><span>${then}</span></div>${i === chosen ? icon('check', 24, 'var(--accent)') : ''}</div>`).join('')}</div>
   </div>`;
 
 const examStep = ({ booked = true } = {}) => `<div class="content">
-    <div class="display">Ditt prov</div>${pictureBeside({ ...ME, licence: true, exam: booked ? LEARNER.examOnCard : '' })}
+    <div class="display">Ditt prov</div>${pictureBeside({ ...ME, licence: true, exam: booked ? LEARNER.examOnCard : '' }, 5)}
     <p class="body intro">Har du bokat provet hos Trafikverket? Välj dagen, så räknar vi ner till den.</p>
     <div class="label">Provdag</div>
     <div class="field${booked ? '' : ' off'}">${booked ? `<span>${LEARNER.exam}</span>` : '<span>Välj en dag</span>'}<span class="end">${icon('calendar', 22, booked ? 'var(--accent)' : 'var(--muted)')}</span></div>
