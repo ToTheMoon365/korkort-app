@@ -1,8 +1,10 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop, SvgXml } from 'react-native-svg';
 
 import { markBadge } from '../design/BrandMark';
 import { brandColours, colours, fontFamily } from '../design/tokens';
+
+import { avatars, type AvatarId } from './avatars';
 
 /**
  * The part of the brand mark's box that the card fills, turned as it is: x,
@@ -22,7 +24,17 @@ export const cardMiddle = { x: 501, y: 459, reach: 392 } as const;
 const turn = -10;
 /** The lines of the card, as the brand mark draws them when they are empty. */
 const lines = { start: 483, name: 381, nameSize: 66, nameEnd: 790 } as const;
-const photo = { x: 221, y: 317, width: 196, height: 246, letterSize: 130, letterBaseline: 486 };
+const photo = {
+  x: 221,
+  y: 317,
+  width: 196,
+  height: 246,
+  radius: 28,
+  letterSize: 130,
+  letterBaseline: 486,
+};
+/** A chosen picture fills the photo's height, from 25 units before its start, as the drawings place it. */
+const picturePlace = { x: 196, size: 246 };
 /**
  * Readex Pro's line is 1.25 of its size, with the baseline one size below
  * its top, so a text whose line height is 1.25 of its size has its baseline
@@ -32,8 +44,9 @@ const lineShare = 1.25;
 
 /**
  * The learner's licence card (S31, D-140): the card of the brand mark, which
- * fills in as the learner answers. The photo shows the initial of the name,
- * or the mark's plain person without a name, and the first line the name.
+ * fills in as the learner answers. The photo shows the picture that the
+ * learner chose, or else the initial of the name, or the mark's plain person
+ * without a name, and the first line shows the name.
  * The lines that are not answered yet stay the mark's empty bars. With
  * `check` the green badge of the brand mark comes on, from 0 to 1.
  *
@@ -45,11 +58,13 @@ export function LearnerCard({
   width,
   name = '',
   letter = '',
+  picture = '',
   check = 0,
 }: {
   width: number;
   name?: string;
   letter?: string;
+  picture?: AvatarId | '';
   check?: number;
 }) {
   const { fontScale } = useWindowDimensions();
@@ -101,10 +116,10 @@ export function LearnerCard({
             transform={`translate(${String(photo.x)} ${String(photo.y)})`}
             width={photo.width}
             height={photo.height}
-            rx={28}
+            rx={photo.radius}
             fill={brandColours.photo}
           />
-          {letter === '' ? (
+          {letter === '' && picture === '' ? (
             <>
               <Circle cx={319} cy={409} r={50} fill={brandColours.person} />
               <Path d="M241 563 C251 489 387 489 397 563 Z" fill={brandColours.person} />
@@ -140,7 +155,28 @@ export function LearnerCard({
         ) : null}
       </Svg>
       <View style={[styles.plane, plane, { transform: [{ rotate: `${String(turn)}deg` }] }]}>
-        {letter === '' ? null : (
+        {picture === '' ? null : (
+          <View
+            style={[
+              styles.photo,
+              at(photo.x, photo.y),
+              {
+                width: photo.width * scale,
+                height: photo.height * scale,
+                borderRadius: photo.radius * scale,
+              },
+            ]}
+            testID="learner-card-picture"
+          >
+            <SvgXml
+              xml={avatars.find(({ id }) => id === picture)?.xml ?? null}
+              width={picturePlace.size * scale}
+              height={picturePlace.size * scale}
+              style={{ marginLeft: (picturePlace.x - photo.x) * scale }}
+            />
+          </View>
+        )}
+        {letter === '' || picture !== '' ? null : (
           <Text
             style={[
               styles.letter,
@@ -186,6 +222,10 @@ const styles = StyleSheet.create({
   plane: {
     position: 'absolute',
     direction: 'ltr',
+  },
+  photo: {
+    position: 'absolute',
+    overflow: 'hidden',
   },
   letter: {
     position: 'absolute',
