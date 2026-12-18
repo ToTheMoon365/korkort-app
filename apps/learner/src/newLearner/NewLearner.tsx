@@ -706,6 +706,7 @@ function QuestionRow({
   const { t } = useTranslation();
   const fit = useFit();
   const target = useLinkTarget();
+  const { width } = useWindowDimensions();
   const style = useAnimatedStyle(() => ({ opacity: secondHalf(Math.min(1, at.get())) }));
   return (
     <Animated.View style={[styles.quietRow, style]} {...shownTo(page > 0)}>
@@ -737,6 +738,7 @@ function QuestionRow({
               at={at}
               last={offset + 1 === questions}
               shown={page === offset + 1}
+              room={width}
             />
           ))}
         </View>
@@ -745,18 +747,24 @@ function QuestionRow({
   );
 }
 
-/** "Fråga 2 av 5": the first stands in the row, and the others over it. */
+/**
+ * "Fråga 2 av 5": the first stands in the row, and the others over it, at its
+ * end, in a box as wide as the screen, so that a wider count never wraps.
+ */
 function QuestionCount({
   question,
   at,
   last,
   shown,
+  room,
 }: {
   question: number;
   at: SharedValue<number>;
   /** Whether no question follows yet, so that the count stays as the pages go on. */
   last: boolean;
   shown: boolean;
+  /** The width that a count over the first may take. */
+  room: number;
 }) {
   const { t } = useTranslation();
   const style = useAnimatedStyle(() => {
@@ -766,7 +774,7 @@ function QuestionCount({
   });
   return (
     <Animated.View
-      style={[question === 1 ? undefined : styles.countOver, style]}
+      style={[question === 1 ? undefined : [styles.countOver, { width: room }], style]}
       {...shownTo(shown)}
     >
       <AppText style={styles.muted} testID={shown ? 'new-learner-count' : undefined}>
@@ -863,6 +871,7 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     end: 0,
+    alignItems: 'flex-end',
     justifyContent: 'center',
   },
   quietLink: {
