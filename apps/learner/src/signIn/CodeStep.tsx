@@ -618,11 +618,13 @@ export function CodeStep({
             </AppText>
           </Pressable>
           {needsNewCode ? null : (
-            <NewCode
-              sentAt={sentAt}
-              now={freeResend}
-              onResend={busy === undefined ? onResend : undefined}
-            />
+            <View style={styles.quietEnd}>
+              <NewCode
+                sentAt={sentAt}
+                now={freeResend}
+                onResend={busy === undefined ? onResend : undefined}
+              />
+            </View>
           )}
         </Animated.View>
       </Animated.View>
@@ -914,8 +916,13 @@ const styles = StyleSheet.create({
   },
   quiet: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  // At a large text size the row wraps, and the new code keeps to the end edge.
+  quietEnd: {
+    marginStart: 'auto',
   },
   quietLink: {
     justifyContent: 'center',
