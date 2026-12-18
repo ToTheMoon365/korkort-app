@@ -28,8 +28,12 @@ import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
 
 /** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
 const rise = { duration: 320, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
-/** …and goes down faster, as a leaving part does. */
-const fall = { duration: 220, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
+/**
+ * …and goes down from rest, speeding up and then slowing, as the system's
+ * sheets do when the dimmed screen is tapped. On the rising curve it fell a
+ * fifth of the way in its first frame, which looked like a jump (D-141).
+ */
+const fall = { duration: 280, easing: Easing.bezier(0.42, 0, 0.58, 1) } as const;
 /** How long the sheet takes to go out, after which the screen below can take the focus again. */
 export const sheetLeaving = fall.duration;
 /** The round top corners of the sheet. */
