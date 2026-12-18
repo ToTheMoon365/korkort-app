@@ -356,9 +356,9 @@ export function CodeStep({
       ],
     };
   });
+  // The back button stays under the status bar when the rest moves up, as on every screen.
   const back = useAnimatedStyle(() => ({
     opacity: secondHalf(arrive.get()) * (1 - away.get()),
-    transform: [{ translateY: -shift.get() }],
   }));
   const pictureStyle = useAnimatedStyle(() => ({
     opacity: 1 - Math.min(1, Math.max(0, shift.get() - pictureStill * fit) / (pictureFade * fit)),

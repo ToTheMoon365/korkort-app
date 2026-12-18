@@ -41,6 +41,7 @@ import { MainButton } from './MainButton';
 import { RoundBack } from './RoundBack';
 import { mailPictureRatio, SentMail } from './SentMail';
 import {
+  backBottom,
   belowWave,
   edgeToEdge,
   evenLines,
@@ -191,7 +192,9 @@ export function EmailStep({
     if (lifted <= 0) return 0;
     const above = footerTop.get() + buttonTop.get() - lifted - spacing.m * fit;
     const wanted = contentTop.get() + formEnd.get() - scrolled.get() - above;
-    const most = contentTop.get() + fieldTop.get() - scrolled.get() - insets.top - spacing.s * fit;
+    // The field stops under the status bar, and under the back button, which stands still.
+    const field = contentTop.get() + fieldTop.get() - spacing.s * fit;
+    const most = Math.min(field - scrolled.get() - insets.top, field - backBottom(insets.top, fit));
     return Math.max(0, Math.min(wanted, most));
   });
 
@@ -211,9 +214,9 @@ export function EmailStep({
       ],
     };
   });
+  // The back button stays under the status bar when the rest moves up, as on every screen.
   const back = useAnimatedStyle(() => ({
     opacity: overTour ? secondHalf(progress.get()) : 1,
-    transform: [{ translateY: -shift.get() }],
   }));
   // Why no code was sent belongs to the page, so it comes and goes with it,
   // while the button below it stands still.
@@ -242,6 +245,18 @@ export function EmailStep({
   const mailFade = useAnimatedStyle(() => ({
     opacity: 1 - Math.min(1, keyboard.height.get() / quietFade),
   }));
+  // On a small screen the title and the text under it fade as they rise toward
+  // the back button, so that nothing passes behind it or under the status bar.
+  const headFade = useAnimatedStyle(() => {
+    const room = contentTop.get() + title.y - shift.get() - backBottom(insets.top, fit);
+    return { opacity: Math.min(1, Math.max(0, room / (spacing.l * fit))) };
+  });
+  // And the links fade where the content cannot rise far enough to keep them clear of the button.
+  const linksFade = useAnimatedStyle(() => {
+    const linksEnd = contentTop.get() + formEnd.get() - scrolled.get() - shift.get();
+    const room = footerTop.get() + buttonTop.get() - lift.get() - linksEnd;
+    return { opacity: Math.min(1, Math.max(0, room / (spacing.m * fit))) };
+  });
 
   return (
     <View
@@ -287,40 +302,42 @@ export function EmailStep({
           }}
           testID="sign-in-content"
         >
-          <AppText
-            variant="display"
-            accessibilityRole="header"
-            style={styles.title}
-            onLayout={(event: LayoutChangeEvent) => {
-              const { y, height: titleHeight } = event.nativeEvent.layout;
-              setTitle({ y, height: titleHeight });
-            }}
-            {...evenLines}
-          >
-            {t('signIn.title')}
-          </AppText>
-          <WidestTitle onWidth={setTitleWidth} />
-          {mail.show ? (
-            <Animated.View
-              style={[
-                styles.mail,
-                {
-                  top: mail.top,
-                  // In Arabic the picture stands on the left, and the envelope flies to the left.
-                  transform: [{ scaleX: direction === 'rtl' ? -1 : 1 }],
-                },
-                mailFade,
-              ]}
-              pointerEvents="none"
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
+          <Animated.View style={headFade}>
+            <AppText
+              variant="display"
+              accessibilityRole="header"
+              style={styles.title}
+              onLayout={(event: LayoutChangeEvent) => {
+                const { y, height: titleHeight } = event.nativeEvent.layout;
+                setTitle({ y, height: titleHeight });
+              }}
+              {...evenLines}
             >
-              <SentMail width={mail.width} />
-            </Animated.View>
-          ) : null}
-          <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
-            {t('signIn.intro')}
-          </AppText>
+              {t('signIn.title')}
+            </AppText>
+            <WidestTitle onWidth={setTitleWidth} />
+            {mail.show ? (
+              <Animated.View
+                style={[
+                  styles.mail,
+                  {
+                    top: mail.top,
+                    // In Arabic the picture stands on the left, and the envelope flies to the left.
+                    transform: [{ scaleX: direction === 'rtl' ? -1 : 1 }],
+                  },
+                  mailFade,
+                ]}
+                pointerEvents="none"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                <SentMail width={mail.width} />
+              </Animated.View>
+            ) : null}
+            <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+              {t('signIn.intro')}
+            </AppText>
+          </Animated.View>
           <View
             style={{ marginTop: groupGap }}
             onLayout={(event: LayoutChangeEvent) => {
@@ -353,8 +370,8 @@ export function EmailStep({
               testID="accept-terms"
             />
           </View>
-          <View
-            style={[styles.links, { marginTop: groupGap }]}
+          <Animated.View
+            style={[styles.links, { marginTop: groupGap }, linksFade]}
             onLayout={(event: LayoutChangeEvent) => {
               const { y, height: linksHeight } = event.nativeEvent.layout;
               formEnd.set(y + linksHeight);
@@ -370,7 +387,7 @@ export function EmailStep({
               label={t('legal.privacyNotice')}
               testID="privacy-notice"
             />
-          </View>
+          </Animated.View>
         </Animated.View>
       </Animated.ScrollView>
       <Animated.View

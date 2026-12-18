@@ -4,7 +4,7 @@
 // bottom (sign-in-flow.png). Sizes are dp on a screen as large as the
 // drawings', 393 × 852, and grow with the screen (D-136).
 import { raisedWaveEdge } from '../design/RaisedWave';
-import { pageMargin, spacing } from '../design/tokens';
+import { minTouchSize, pageMargin, spacing } from '../design/tokens';
 
 /** The space between the lowest point of the wave and the title. */
 export const belowWave = spacing.xl + spacing.xs;
@@ -50,6 +50,16 @@ export function groupGapFor(height: number): number {
 /** The round back button on the wave: 40 dp, in a target of 48, 10 dp below the status bar. */
 export const roundSize = 40;
 export const roundTop = 6;
+
+/**
+ * Where the target of the back button ends, from the top of the step. The
+ * back button stands still when the keyboard moves the content up, so the
+ * content stops under it, and what rises toward it fades.
+ */
+export function backBottom(insetsTop: number, fit: number): number {
+  'worklet';
+  return insetsTop + (roundTop + minTouchSize) * fit;
+}
 /** The keyboard height over which what the keyboard covers fades out. */
 export const quietFade = 120;
 /** How far the row under the button rises as it comes. */
