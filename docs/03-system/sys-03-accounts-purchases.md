@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.5
-date: 2026-12-16
+version: 1.6
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -202,6 +202,40 @@ parents: STK-025
 sources: D-017, D-134
 verification: test
 rationale: Asking for an eID before trying would stop many from trying (BG-005). Free progress stays on the device and carries over (SYS-096).
+```
+
+### SYS-177 Getting to know a new learner
+
+After the first sign-in of a new account, the system shall ask the learner once, with every answer optional, for a name to call them by, a picture, a licence package, a level and the date of the planned theory test.
+
+```req
+id: SYS-177
+title: Getting to know a new learner
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-064
+sources: D-140
+verification: test
+rationale: The PO wants the app to know the learner after the first sign-in (D-140). The pictures are drawn and chosen, never uploaded, so that no photo of the learner is collected (STK-045).
+```
+
+### SYS-178 Answers kept with the account
+
+The system shall keep the learner's answers to the questions of SYS-177 with the account, so that a device where the learner signs in shows them.
+
+```req
+id: SYS-178
+title: Answers kept with the account
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-022, STK-064
+sources: D-140
+verification: test
+rationale: A new phone greets the learner by name and starts where the old one did (SYS-074). The answers are personal data, deleted with the account.
 ```
 
 ## 2. Guardians and supervisors
@@ -727,3 +761,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.3 | 2026-12-10 | Change request for D-114: SYS-173 adds free access codes, and SYS-174 lets the business owner end access that an invitation or a code gave. |
 | 1.4 | 2026-12-14 | Change request for D-127: SYS-175 offers payment by Klarna from the launch. SYS-088 keeps Swish and card for the pilot. |
 | 1.5 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SYS-080, SYS-095 and SYS-096 move from the launch to the pilot, and SYS-080 becomes a must. SYS-176 is new: the free tier of car B gives five practice questions and an exam simulation of ten other questions in seven minutes, with a pass mark of eight. |
+| 1.6 | 2026-12-18 | Change request for D-140: SYS-177 gets to know a new learner once after the first sign-in, and SYS-178 keeps the answers with the account. |

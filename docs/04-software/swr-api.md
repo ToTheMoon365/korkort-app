@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.18
-date: 2026-12-16
+version: 1.19
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -504,6 +504,40 @@ parents: SYS-071
 sources: D-006, D-019
 verification: test
 rationale: Learners in each country use their own eID (D-006).
+```
+
+### SWR-API-107 New account in the answer to a code
+
+In its answer to a right sign-in code, the API shall say whether that code created the account.
+
+```req
+id: SWR-API-107
+title: New account in the answer to a code
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-177
+sources: D-140
+verification: test
+rationale: Only a new account gets to know the learner (SWR-APP-154). An account that exists, also one that has never answered the questions, goes on as before.
+```
+
+### SWR-API-108 Chosen name in the answer to a code
+
+In its answer to a right sign-in code, the API shall give the name that the learner chose for the account, if there is one.
+
+```req
+id: SWR-API-108
+title: Chosen name in the answer to a code
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-178
+sources: D-140
+verification: test
+rationale: The sign-in greets an existing learner by name at once, also on a new phone before the restore (SWR-APP-156).
 ```
 
 ## 4. Guardians and supervisors
@@ -1289,6 +1323,23 @@ verification: test
 rationale: Settings follow the learner to a new device.
 ```
 
+### SWR-API-106 Answers stored with the account
+
+The API shall store the learner's chosen name, picture, licence package, level and planned test date with the account.
+
+```req
+id: SWR-API-106
+title: Answers stored with the account
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-178
+sources: D-140
+verification: test
+rationale: A device where the learner signs in gets the answers of the first questions (SYS-178, SWR-APP-154). The picture is the name of a drawn picture, never an image. The answers are personal data, listed in the data inventory and deleted with the account.
+```
+
 ## 9. Metrics, surveys and reports
 
 ### SWR-API-069 Product metrics
@@ -1815,3 +1866,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.16 | 2026-12-14 | Change request for D-127: SWR-API-104 sends the order lines and the billing address with a payment by Klarna, from the launch. |
 | 1.17 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot. SWR-API-062 and SWR-API-063 move from the launch to the pilot, and SWR-API-062 becomes a must. SWR-API-105 is new: of the answers made before sign-in, only those to free-tier questions join the account. |
 | 1.18 | 2026-12-16 | SWR-API-062, SWR-API-063 and SWR-API-105 are verified: WP-086 lets the API hold the content releases and serve the free tier of each package without sign-in, and the sync adds an answer made without an account only when its question is in the free tier of its release. TC-API-060 and TC-API-061 pass. |
+| 1.19 | 2026-12-18 | Change request for D-140: SWR-API-106 stores the answers to a new learner's first questions with the account, and the answer to a right sign-in code says whether the code created the account (SWR-API-107) and gives the learner's chosen name (SWR-API-108). |

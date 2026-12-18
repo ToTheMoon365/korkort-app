@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.14
+version: 0.15
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -198,6 +198,8 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S27 | Open-source notices | Yes | WP-013 (#54) |
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
 | S29 | Launch screen | Yes | WP-053 (#182) |
+| S30 | Welcome tour | Yes | WP-055 (#185) |
+| S31 | Getting to know a new learner | No | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
 
 ## 7. The screens of the pilot
 
@@ -208,6 +210,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** the place to start studying and to see how far the learner has come.
 - **Shows:**
   - the package that the learner studies, such as car B;
+  - the name and the picture that the learner chose, and the days left to the test (D-140);
+  - the first step that the learner's level gives: the package's first test area, questions from all test areas, or an exam simulation (SWR-APP-158);
   - an entry to practice, to the exam simulation and to the road signs;
   - **Proposal:** a summary of progress, such as the readiness estimate or the number of answers still needed for it (S16);
   - notices when there are any (C25): the access has ended (SWR-APP-144), an exam is in progress, or a new version of the app is available, with Update now and Not now (SWR-APP-147, SWR-APP-148).
@@ -219,7 +223,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
-- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148.
+- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158.
 
 ### S02 Sign-in: email address
 
@@ -244,8 +248,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - **Under the cells:** a small timer, a ring that empties and "Koden går ut om 9:41", shows how long the code still signs in. When it runs out, S03 says that the code has expired, and the button sends a new code, as for a blocked code.
   - **The button and the advice:** the button stands under the timer with room above it, and the advice to look in the spam folder stands under the button with an icon of an envelope and a magnifier. Change address and the wait for a new code stand at the bottom, where the tour's dots stood.
   - **Typing:** the sixth digit signs in, also from autofill or a pasted code. With the number keyboard open, the title stays where S02's stands, and only the cells and what is under them rise, as far as the button needs to stay clear of the keyboard. On a small screen the rest moves up too, while the back button stays where it stands.
+- **The right code:** after one second, a new account goes on to S31 (D-140). An account that exists is greeted by the name that its learner chose, "Välkommen tillbaka, Amina.", instead of "Du är inloggad." (SWR-APP-156), and goes on to S05 on a new device, or to Home.
 - **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong.
-- **Requirements:** SWR-APP-081.
+- **Requirements:** SWR-APP-081, SWR-APP-156.
 
 ### S04 Accept the terms
 
@@ -485,6 +490,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
   - the account: the email address and the change of it (S25), access and purchase (S28), and signing out;
+  - the answers of S31, the name, the picture, the licence, the level and the day of the test, each of which the learner can change, and the day of the test also remove (SWR-APP-157, SWR-APP-049);
   - the privacy notice and the terms (S26, SWR-APP-083);
   - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
   - **Proposal:** reporting the result of an official test (S21).
@@ -541,6 +547,30 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
 - **Requirements:** SWR-APP-151.
 
+### S31 Getting to know a new learner
+
+- **Purpose:** once, right after the first sign-in of a new account, the app asks the learner five optional questions, so that it greets them by the name they chose and starts their practice where they stand (D-140).
+- **Shows:** under the brand wave, a welcome, five questions, one to a page, and an end.
+  - **The welcome:** "Kul att ha dig här." with the learner's licence card, still blank, large on a soft hill with confetti, Börja, and Svara senare in the middle of the quiet row. It has no back button.
+  - **The questions:** each keeps the wave, the round back button, the title line and the picture box of the sign-in (D-138). In the picture box, the learner's card stands in a ring of 104 dp: a track of 4 dp and an arc in the accent from the top, clockwise, which fills a fifth with each question and is full on question 5. The quiet row shows Hoppa över at the left and "Fråga 2 av 5" at the right, in the muted text colour.
+    1. "Ditt namn": the field "Förnamn eller smeknamn". The letter keyboard opens when the page has come in, and the button stays above the keyboard.
+    2. "Din bild": the initial and eight drawn pictures in the style of the coach, three by three. There are no photos.
+    3. "Ditt körkort": the six package cards of the welcome tour. Car B is chosen, and the others are marked "Kommer" and cannot be chosen.
+    4. "Din nivå": three choices, none chosen until the learner taps: "Jag har precis börjat" with "Vi börjar med grunderna.", "Jag har pluggat en del" with "Vi blandar frågor från alla områden.", and "Jag gör provet snart" with "Vi börjar med hela prov.".
+    5. "Ditt prov": the field Provdag opens the phone's own date picker, and the choice "Jag har inte bokat provet än" rests the field.
+  - **The card:** the licence card of the brand mark fills in with the answers: the picture, the name on its first line, "B Bil" on its second and "Prov 14 mars" on its third.
+  - **The end:** "Nu kör vi, Amina." with "Körkort B, och provet är om 86 dagar. Du kan ändra dina svar i Inställningar.", or "Körkort B. Boka provet när du känner dig redo." without a day for the test. The card is large again and its green check comes on. The button is Till hemskärmen.
+- **Actions:** answer, Fortsätt, back, Hoppa över or Svara senare, and Till hemskärmen.
+- **Rules:**
+  - Every answer is optional. Fortsätt without an answer goes on, and the answer keeps its default: the initial, or a plain picture without a name, car B, from the basics, and no day for the test (SWR-APP-155). Svara senare and Hoppa över open Home at once.
+  - Back goes to the question before, which keeps its answer.
+  - S31 shows once for each account. If the app closes during it, the next start opens Home with the answers given so far. An account that exists never gets it (SWR-API-107).
+  - A learner who signed in from a locked function gets that function at the end instead of Home (SWR-APP-152).
+  - The answers are kept with the account (SWR-API-106) and can be changed in S24.
+- **Motion:** between the questions, the tour's page motion. The wave, the ring, the button and the quiet row stand still, and only the card's content changes. As a question comes in, the ring grows by a fifth in 400 ms, eased out, and back takes the fifth away. From the welcome, the large card shrinks into the ring. From question 5, it grows out of the full ring, and its check comes on with the success haptic. With reduced motion, only the fades remain.
+- **Design:** [new-learner-flow-v2.png](mockups/new-learner-flow-v2.png), which the PO chose on 2026-12-18 over [new-learner-flow-v1.png](mockups/new-learner-flow-v1.png), where dots showed the way instead of the ring. The content stands where S03's built content stands.
+- **Requirements:** SWR-APP-154, SWR-APP-155, SWR-APP-049.
+
 ## 8. Flows of the pilot
 
 These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
@@ -550,8 +580,9 @@ These flows join the screens into the learner's main tasks. The designer turns t
    2. The app starts in the device language, behind the launch screen (S29).
    3. Enter the email address (S02) and accept the terms (S04).
    4. Enter the code from the email (S03).
-   5. The app restores the learner's data on a new device (S05).
-   6. Home (S01).
+   5. A new account answers the first questions, or leaves them for later (S31).
+   6. The app restores the learner's data on a new device (S05).
+   7. Home (S01).
 2. **A practice session**
    1. Home.
    2. Choose what to practise (S06).
@@ -723,3 +754,4 @@ Practical notes:
 | 0.12 | 2026-12-17 | The PO's design of the sign-in (S02, S03): every state in the mockups, the state where the code is right, when a new code can be sent, and S04's button, which stays enabled and shows an error instead. |
 | 0.13 | 2026-12-18 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose there. New screenshots of the tour in the mockups show them. |
 | 0.14 | 2026-12-18 | WP-058 builds S03 with the changes that the PO settled on the phone by the rule of flow and symmetry (D-138): the envelope in S02's picture box, the timer of the code, the button under the texts, the advice under the button and the sixth digit signing in. S03 can be tried on a phone with the test server of D-137. On a small phone with the keyboard open, the back button of S02 and S03 stays where it stands, and S02's title and links fade instead of passing behind it. |
+| 0.15 | 2026-12-18 | D-140: S31 gets to know a new learner after the first sign-in, as the PO approved in `new-learner-flow-v2.png`. S03 greets an existing learner by the chosen name, S01 shows the answers and starts from the level, S24 lets the learner change them, and the first flow includes S31. The table of screens now lists S30 and S31. |
