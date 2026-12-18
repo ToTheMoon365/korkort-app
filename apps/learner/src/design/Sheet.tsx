@@ -57,11 +57,12 @@ function sheetMotion(open: boolean, closed: () => void): number {
  * S31 asks: it comes up from the bottom over a dimmed screen, on the milk
  * white of the screens, with a title, its content, and at the bottom its
  * main button and a quiet link where the screen below has its own, so that
- * the button takes the place of the screen's button. When the sheet has no
- * link, the link's room stays. A tap on the dimmed screen, the phone's Back
- * and the screen reader's escape gesture close it, as the main button does. Its content scrolls when it is
- * taller than the screen, as at a large text size. With reduced motion, it
- * only fades.
+ * the button takes the place of the screen's button and the link the place
+ * and look of the screen's link. When the sheet has no link, the link's room
+ * stays. A tap on the dimmed screen, the phone's Back
+ * and the screen reader's escape gesture close it, as the main button does.
+ * Its content scrolls when it is taller than the screen, as at a large text
+ * size. With reduced motion, it only fades.
  */
 export function Sheet({
   open,
@@ -78,8 +79,11 @@ export function Sheet({
   title: string;
   /** The sheet's main button. */
   action: { label: string; onPress: () => void; testID?: string };
-  /** A quiet link under the button. */
-  quiet?: { label: string; onPress: () => void; testID?: string };
+  /**
+   * A quiet link under the button, where the screen below has its own: in the
+   * middle in the accent, or at the start in the muted text as a skip.
+   */
+  quiet?: { label: string; onPress: () => void; testID?: string; at?: 'middle' | 'start' };
   children: ReactNode;
   testID?: string;
 }) {
@@ -88,6 +92,7 @@ export function Sheet({
   const fit = useFit();
   const { direction } = useLanguage();
   const reduceMotion = useReducedMotion();
+  const atStart = quiet?.at === 'start';
   // The sheet stays until it has gone out, after it was told to close.
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
@@ -167,7 +172,11 @@ export function Sheet({
           >
             <Button label={action.label} onPress={action.onPress} testID={action.testID} />
             <View
-              style={[styles.quiet, { minHeight: minTouchSize * fit, marginTop: spacing.s * fit }]}
+              style={[
+                styles.quiet,
+                atStart && styles.start,
+                { minHeight: minTouchSize * fit, marginTop: spacing.s * fit },
+              ]}
             >
               {quiet === undefined ? null : (
                 <Pressable
@@ -180,13 +189,13 @@ export function Sheet({
                       minHeight: minTouchSize * fit,
                       minWidth: minTouchSize * fit,
                       borderRadius: radius * fit,
-                      paddingHorizontal: (spacing.m - spacing.xs) * fit,
+                      paddingHorizontal: (atStart ? spacing.xs : spacing.m - spacing.xs) * fit,
                     },
                     pressed && styles.pressed,
                   ]}
                   testID={quiet.testID}
                 >
-                  <AppText variant="label" style={styles.accent}>
+                  <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
                     {quiet.label}
                   </AppText>
                 </Pressable>
@@ -222,6 +231,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  start: {
+    alignItems: 'flex-start',
+  },
   link: {
     justifyContent: 'center',
   },
@@ -231,5 +243,8 @@ const styles = StyleSheet.create({
   accent: {
     color: colours.accent,
     textAlign: 'center',
+  },
+  muted: {
+    color: colours.mutedText,
   },
 });

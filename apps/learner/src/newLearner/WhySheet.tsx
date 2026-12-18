@@ -22,7 +22,8 @@ const reasons: readonly { icon: LucideIcon; text: 'whyName' | 'whyLevel' | 'whyT
  * Why S31 asks (D-141): the sheet that the first Svara senare or Hoppa över
  * opens, which says what the answers give the learner, that they take a
  * minute and can be changed. Svara nu stays with the questions, and the link
- * under it, named as the link that opened the sheet, leaves them.
+ * under it, named as the link that opened the sheet and standing where it
+ * stands, leaves them.
  */
 export function WhySheet({
   open,
@@ -50,6 +51,7 @@ export function WhySheet({
         label: leaving === 'skip' ? t('newLearner.skip') : t('newLearner.later'),
         onPress: onLeave,
         testID: 'why-leave',
+        at: leaving === 'skip' ? 'start' : 'middle',
       }}
       testID="why-sheet"
     >
