@@ -238,7 +238,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** enter the code, send a new code, change the address.
 - **States:** empty; checking; the code is right; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection. A new code can be sent 60 seconds after the last one, and at once after a wrong or blocked code.
 - **Proposal:** fill in the code from the email when the platform offers it.
-- **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) and [sign-in-motion.png](mockups/sign-in-motion.png), as for S02.
+- **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) and [sign-in-motion.png](mockups/sign-in-motion.png), as for S02. [sign-in-code-states.png](mockups/sign-in-code-states.png) shows S03 as built, with the changes below.
 - **Changed on the phone:** the PO settled S03 on 2026-12-18 by the rule of flow and symmetry (D-138), which changes the drawings.
   - **What stays from S02:** S03 keeps S02's wave, round back button, title line and picture box. Beside the title, an open envelope with the letter half out and the code as a row of six stars stands where S02's sent letter stands, at the same size, which both steps take from the wider of their two titles. The letter keyboard closes when the code goes out, so that S03 comes in where S02 stands: its content, with its button, moves in with the tour's page motion while S02's button fades out, and the number keyboard opens when S03 has come in.
   - **Under the cells:** a small timer, a ring that empties and "Koden går ut om 9:41", shows how long the code still signs in. When it runs out, S03 says that the code has expired, and the button sends a new code, as for a blocked code.
