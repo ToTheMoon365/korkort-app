@@ -195,6 +195,7 @@ export function CodeStep({
   onBack,
   arrive,
   leave,
+  greeting,
 }: {
   email: string;
   code: string;
@@ -225,6 +226,11 @@ export function CodeStep({
   arrive: SharedValue<number>;
   /** How far the step has left for S31, from 0 to 1, after the right code of a new account. */
   leave?: SharedValue<number>;
+  /**
+   * The name that the learner chose, which greets an account that has one
+   * after the right code instead of saying that it is signed in (SWR-APP-156).
+   */
+  greeting?: string;
 }) {
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
@@ -536,7 +542,9 @@ export function CodeStep({
                         accessibilityLiveRegion="polite"
                         style={styles.doneText}
                       >
-                        {t('signIn.done')}
+                        {greeting === undefined
+                          ? t('signIn.done')
+                          : t('signIn.welcomeBack', { name: greeting })}
                       </AppText>
                     </View>
                   ) : (

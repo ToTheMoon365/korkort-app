@@ -4,8 +4,7 @@
 // and one that the learner does not give keeps its default (SWR-APP-155).
 // The answers belong to the account that gave them: a new account starts
 // with none, so that one learner's answers never show for another on the
-// same phone (PD-027). The test day comes in WP-099, and the sync takes the
-// answers to the account in WP-095.
+// same phone (PD-027). The sync takes the answers to the account in WP-095.
 import Storage from 'expo-sqlite/kv-store';
 
 import { avatars, type AvatarId } from './avatars';
@@ -34,10 +33,22 @@ export interface LearnerAnswers {
   licence: Licence | '';
   /** How far the learner has come, or an empty string for "just begun". */
   level: Level | '';
+  /** The day of the theory test, such as 2027-03-14, or an empty string when it is not booked. */
+  test: string;
 }
 
 /** The answers before the learner has given any. */
-const noAnswers: LearnerAnswers = { account: '', name: '', picture: '', licence: '', level: '' };
+const noAnswers: LearnerAnswers = {
+  account: '',
+  name: '',
+  picture: '',
+  licence: '',
+  level: '',
+  test: '',
+};
+
+/** A day such as 2027-03-14. */
+const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The longest name that the app keeps, which the API takes too (WP-095). */
 export const nameMaxLength = 40;
@@ -56,12 +67,14 @@ function read(): LearnerAnswers {
       typeof data === 'object' && data !== null ? Reflect.get(data, name) : undefined;
     const account = field('account');
     const name = field('name');
+    const test = field('test');
     return {
       account: typeof account === 'string' ? account : '',
       name: typeof name === 'string' ? name.slice(0, nameMaxLength) : '',
       picture: avatars.find(({ id }) => id === field('picture'))?.id ?? '',
       licence: licences.find((licence) => licence === field('licence')) ?? '',
       level: levels.find((level) => level === field('level')) ?? '',
+      test: typeof test === 'string' && dayPattern.test(test) ? test : '',
     };
   } catch {
     return noAnswers;

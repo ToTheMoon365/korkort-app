@@ -1,8 +1,17 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop, SvgXml } from 'react-native-svg';
 
 import { markBadge } from '../design/BrandMark';
 import { brandColours, colours, fontFamily } from '../design/tokens';
+import { packageArt } from '../welcome/art';
 
 import { avatars, type AvatarId } from './avatars';
 
@@ -36,6 +45,14 @@ const licenceLine = {
   nameSize: 48,
   nameBaseline: 440,
 } as const;
+/** The third line, the day of the test, such as Prov 14 mars, in the muted ink. */
+const testLine = { size: 46, baseline: 506 } as const;
+/**
+ * The vehicle of the licence, as the welcome tour draws it, under the lines,
+ * where the card has room below the photo and the check of the end stays
+ * clear of it (D-141).
+ */
+const vehicleArt = { x: 483, y: 568, width: 150 } as const;
 const photo = {
   x: 221,
   y: 317,
@@ -58,7 +75,8 @@ const lineShare = 1.25;
  * The learner's licence card (S31, D-140): the card of the brand mark, which
  * fills in as the learner answers. The photo shows the picture that the
  * learner chose, or else the initial of the name, or the mark's plain person
- * without a name, the first line shows the name, and the second the licence.
+ * without a name, the first line shows the name, the second the licence,
+ * and the third the day of the test, with the licence's vehicle under them.
  * The lines that are not answered yet stay the mark's empty bars. With
  * `check` the green badge of the brand mark comes on, from 0 to 1.
  *
@@ -72,14 +90,17 @@ export function LearnerCard({
   letter = '',
   picture = '',
   licence,
+  test = '',
   check = 0,
 }: {
   width: number;
   name?: string;
   letter?: string;
   picture?: AvatarId | '';
-  /** The licence's letter, such as B, and the package's name, such as Bil. */
-  licence?: { mark: string; name: string };
+  /** The licence's letter, such as B, the package's name, such as Bil, and its vehicle. */
+  licence?: { mark: string; name: string; vehicle: keyof typeof packageArt };
+  /** The day of the test, such as Prov 14 mars. */
+  test?: string;
   check?: number;
 }) {
   const { fontScale } = useWindowDimensions();
@@ -141,7 +162,7 @@ export function LearnerCard({
             </>
           ) : null}
           <Path
-            d={`${name === '' ? 'M483 357 H747 ' : ''}${licence ? '' : 'M483 423 H667 '}M483 489 H707`}
+            d={`${name === '' ? 'M483 357 H747 ' : ''}${licence ? '' : 'M483 423 H667 '}${test === '' ? 'M483 489 H707' : ''}`}
             stroke={brandColours.line}
             strokeWidth={36}
             strokeLinecap="round"
@@ -271,6 +292,37 @@ export function LearnerCard({
             </Text>
           </>
         ) : null}
+        {licence ? (
+          <SvgXml
+            xml={packageArt[licence.vehicle].xml}
+            width={vehicleArt.width * scale}
+            height={
+              (vehicleArt.width * scale * packageArt[licence.vehicle].height) /
+              packageArt[licence.vehicle].width
+            }
+            style={[styles.vehicle, at(vehicleArt.x, vehicleArt.y)]}
+            testID="learner-card-vehicle"
+          />
+        ) : null}
+        {test === '' ? null : (
+          <Text
+            style={[
+              styles.test,
+              at(lines.start, testLine.baseline - testLine.size),
+              {
+                width: (lines.nameEnd - lines.start) * scale,
+                fontSize: size(testLine.size),
+                lineHeight: size(testLine.size * lineShare),
+              },
+            ]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.4}
+            testID="learner-card-test"
+          >
+            {test}
+          </Text>
+        )}
       </View>
     </View>
   );
@@ -302,6 +354,16 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   },
+  vehicle: {
+    position: 'absolute',
+  },
+  test: {
+    position: 'absolute',
+    color: colours.mutedText,
+    fontFamily,
+    textAlign: 'left',
+    includeFontPadding: false,
+  },
   name: {
     position: 'absolute',
     color: brandColours.wordmark,
@@ -311,3 +373,58 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
   },
 });
+
+/**
+ * The green check of the brand mark, alone, in the place where it stands on
+ * a card of this width, so that the end of S31 can draw it on with the
+ * success haptic over a card that is already there.
+ */
+export function LearnerCardCheck({
+  width,
+  style,
+}: {
+  width: number;
+  /** How it comes on, which scales it round its own middle. */
+  style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>;
+}) {
+  const scale = width / cardView.width;
+  const size = 2 * markBadge.ringR * scale;
+  return (
+    <Animated.View
+      style={[
+        {
+          position: 'absolute',
+          left: (markBadge.cx - markBadge.ringR - cardView.x) * scale,
+          top: (markBadge.cy - markBadge.ringR - cardView.y) * scale,
+        },
+        style,
+      ]}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      testID="learner-card-check"
+    >
+      <Svg
+        width={size}
+        height={size}
+        viewBox={`${String(markBadge.cx - markBadge.ringR)} ${String(markBadge.cy - markBadge.ringR)} ${String(2 * markBadge.ringR)} ${String(2 * markBadge.ringR)}`}
+      >
+        <Circle
+          cx={markBadge.cx}
+          cy={markBadge.cy}
+          r={markBadge.ringR}
+          fill={brandColours.badgeRing}
+        />
+        <Circle cx={markBadge.cx} cy={markBadge.cy} r={markBadge.r} fill={brandColours.badge} />
+        <Path
+          d={markBadge.check}
+          fill="none"
+          stroke={brandColours.check}
+          strokeWidth={markBadge.checkWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </Svg>
+    </Animated.View>
+  );
+}

@@ -312,6 +312,7 @@
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
     "tryFree": "Bilaash ku tijaabi adigoo aan akoon lahayn",
     "done": "Waad gashay.",
+    "welcomeBack": "Ku soo dhowow mar kale, {{name}}.",
     "codeTitle": "Eeg iimaylkaaga",
     "codeExpiresIn": "Koodhku wuxuu dhacayaa {{time}} kadib",
     "codeSpam": "Ma helin? Ka eeg galka spam-ka.",
@@ -454,6 +455,30 @@
       "someDetail": "Waxaan isku daraynaa su'aalo ka yimid qaybaha oo dhan.",
       "soon": "Imtixaanka ayaan dhowaan galayaa",
       "soonDetail": "Waxaan ku bilaabaynaa imtixaanno dhammaystiran."
-    }
+    },
+    "testText": "Ma ballansatay imtixaanka Trafikverket? Dooro maalinta, waxaanan kuu tirin doonnaa maalmaha ka hadhay.",
+    "testLabel": "Maalinta imtixaanka",
+    "testHint": "Dooro maalin",
+    "notBooked": "Weli ma ballansan imtixaanka",
+    "testDone": "Hagaag",
+    "testOnCard": "Imtixaan {{day}}",
+    "endTitle": "Aan bilowno, {{name}}.",
+    "endTitlePlain": "Aan bilowno.",
+    "endBooked_one": "{{licence}}, imtixaankuna waa {{count}} maalin kadib.",
+    "endBooked_other": "{{licence}}, imtixaankuna waa {{count}} maalmood kadib.",
+    "endToday": "{{licence}}, imtixaankuna waa maanta.",
+    "endNotBooked": "{{licence}}. Ballanso imtixaanka markaad diyaar u tahay.",
+    "endChange": "Jawaabahaaga waxaad ka beddeli kartaa Dejinta.",
+    "toHome": "Shaashadda hore",
+    "whyTitle": "Sababta aan u weydiinno",
+    "whyName": "Magacaaga ayaan kuugu yeeraynaa.",
+    "whyLevel": "Tababarku wuxuu ka bilaabmayaa heerkaaga.",
+    "whyTest": "Waxaan tirinaynaa maalmaha ilaa imtixaankaaga.",
+    "whyNote": "Waxay qaadanaysaa hal daqiiqo, jawaabahaagana waxaad ka beddeli kartaa Dejinta.",
+    "answerNow": "Hadda ka jawaab"
+  },
+  "calendar": {
+    "previous": "Bishii hore",
+    "next": "Bisha xigta"
   }
 }

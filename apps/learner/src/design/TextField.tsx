@@ -18,7 +18,7 @@ interface TextFieldProps extends Omit<TextInputProps, 'style' | 'accessibilityLa
 }
 
 /** The height of a field: a line of text with room around it, above the least height of a touch target. */
-const fieldHeight = 52;
+export const fieldHeight = 52;
 
 /**
  * A text field (C24 of the UX specification): its label above it, never only

@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.18
+version: 0.20
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -199,7 +199,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
 | S29 | Launch screen | Yes | WP-053 (#182) |
 | S30 | Welcome tour | Yes | WP-055 (#185) |
-| S31 | Getting to know a new learner | Yes, the welcome, the name, the picture, the licence and the level. Until the test day comes, Fortsätt on the level opens Home. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
+| S31 | Getting to know a new learner | Yes, every page: the welcome, the name, the picture, the licence, the level, the test day and the end. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
 
 ## 7. The screens of the pilot
 
@@ -552,22 +552,22 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** once, right after the first sign-in of a new account, the app asks the learner five optional questions, so that it greets them by the name they chose and starts their practice where they stand (D-140).
 - **Shows:** under the brand wave, a welcome, five questions, one to a page, and an end.
   - **The welcome:** "Kul att ha dig här." with the learner's licence card, still blank, large on a soft hill with confetti, Börja, and Svara senare in the middle of the quiet row. It has no back button.
-  - **The questions:** each keeps the wave, the round back button, the title line and the picture box of the sign-in (D-138). In the picture box, the learner's card stands in a ring of 104 dp: a track of 4 dp and an arc in the accent from the top, clockwise, which fills a fifth with each question and is full on question 5. The quiet row shows Hoppa över at the left and "Fråga 2 av 5" at the right, in the muted text colour.
+  - **The questions:** each keeps the wave, the title line and the picture box of the sign-in (D-138), and from question 2 on the round back button. In the picture box, the learner's card stands in a ring of 104 dp: a track of 4 dp and an arc in the accent from the top, clockwise, which fills a fifth with each question and is full on question 5. The quiet row shows Hoppa över at the left and "Fråga 2 av 5" at the right, in the muted text colour.
     1. "Ditt namn": the field "Förnamn eller smeknamn". The letter keyboard opens when the page has come in, and the button stays above the keyboard.
     2. "Din bild": the initial and eight drawn pictures in the style of the coach, three by three. There are no photos.
     3. "Ditt körkort": the six package cards of the welcome tour. Car B is chosen, and the others are marked "Kommer" and cannot be chosen.
     4. "Din nivå": three choices, none chosen until the learner taps: "Jag har precis börjat" with "Vi börjar med grunderna.", "Jag har pluggat en del" with "Vi blandar frågor från alla områden.", and "Jag gör provet snart" with "Vi börjar med hela prov.".
-    5. "Ditt prov": the field Provdag opens the phone's own date picker, and the choice "Jag har inte bokat provet än" rests the field.
-  - **The card:** the licence card of the brand mark fills in with the answers: the picture, the name on its first line, "B Bil" on its second and "Prov 14 mars" on its third.
+    5. "Ditt prov": the field Provdag opens the app's own calendar (C32) in a sheet (C31) titled Provdag, the same on Android and iOS (D-141). It shows one month, Monday first, with today ringed and the days before today faded, and the arrows go to the months ahead, up to a year. A tap chooses the day, which the field and the card show at once, and Klar, where Fortsätt stands, closes the sheet. The choice "Jag har inte bokat provet än" rests the field.
+  - **The card:** the licence card of the brand mark fills in with the answers: the picture, the name on its first line, "B Bil" on its second and "Prov 14 mars" on its third. Under the lines, inside the card's frame, stands the vehicle of the licence, the car for B, drawn as on its package card (D-141).
   - **The end:** "Nu kör vi, Amina." with "Körkort B, och provet är om 86 dagar. Du kan ändra dina svar i Inställningar.", or "Körkort B. Boka provet när du känner dig redo." without a day for the test. The card is large again and its green check comes on. The button is Till hemskärmen.
 - **Actions:** answer, Fortsätt, back, Hoppa över or Svara senare, and Till hemskärmen.
 - **Rules:**
-  - Every answer is optional. Fortsätt without an answer goes on, and the answer keeps its default: the initial, or a plain picture without a name, car B, from the basics, and no day for the test (SWR-APP-155). Svara senare and Hoppa över open Home at once.
-  - Back goes to the question before, which keeps its answer.
+  - Every answer is optional. Fortsätt without an answer goes on, and the answer keeps its default: the initial, or a plain picture without a name, car B, from the basics, and no day for the test (SWR-APP-155). The first Svara senare or Hoppa över opens a sheet (C31) that says why S31 asks: "Därför frågar vi", three reasons with icons, "Vi kallar dig vid namn.", "Övningen börjar på din nivå." and "Vi räknar ner till ditt prov.", and the note "Det tar en minut, och du kan ändra svaren i Inställningar.". Its button, Svara nu, stands where Börja and Fortsätt stand, and the skip is its link, where and as the page shows it: Svara senare in the middle in the accent, and Hoppa över at the start in the muted text. Svara nu on the welcome goes to the first question, and on a question stays there. The sheet shows once in an introduction, and a later Hoppa över opens Home at once (D-141).
+  - Back goes to the question before, which keeps its answer, and stops at the first question, which has no back button. There the phone's Back does what Hoppa över does, and on the welcome what Svara senare does (D-141).
   - S31 shows once for each account. If the app closes during it, the next start opens Home with the answers given so far. An account that exists never gets it (SWR-API-107).
   - A learner who signed in from a locked function gets that function at the end instead of Home (SWR-APP-152).
   - The answers are kept with the account (SWR-API-106) and can be changed in S24.
-- **Motion:** between the questions, the tour's page motion. The wave, the ring, the button and the quiet row stand still, and only the card's content changes. As a question comes in, the ring grows by a fifth in 400 ms, eased out, and back takes the fifth away. From the welcome, the large card shrinks into the ring. From question 5, it grows out of the full ring, and its check comes on with the success haptic. With reduced motion, only the fades remain.
+- **Motion:** between the questions, the tour's page motion. The wave, the ring, the button and the quiet row stand still, and only the card's content changes. As a question comes in, the ring grows by a fifth in 400 ms, eased out, and back takes the fifth away. From the welcome, the large card shrinks into the ring. From question 5, it grows out of the full ring, and its check comes on with the success haptic. While S03 says that the code was right, S31 is drawn, hidden, under it, and it moves in once it is laid out, so that it comes in whole. A sheet rises in 320 ms on the curve of the system's sheets over a screen that dims. Whatever closes it, it goes down in 280 ms from rest, speeding up and then slowing, while the dimming lifts with it. With reduced motion, only the fades remain.
 - **Design:** [new-learner-flow-v2.png](mockups/new-learner-flow-v2.png), which the PO chose on 2026-12-18 over [new-learner-flow-v1.png](mockups/new-learner-flow-v1.png), where dots showed the way instead of the ring. The content stands where S03's built content stands.
 - **Requirements:** SWR-APP-154, SWR-APP-155, SWR-APP-049.
 
@@ -672,6 +672,8 @@ These are the building blocks that the designer specifies with all their variant
 | C28 | Loading | S05 and wherever data loads | A short wait, and a long wait with progress | SWR-APP-085 |
 | C29 | Coach answer | S17 | The learner's question, the answer arriving and complete, the AI label, and the cited provisions | SWR-APP-037, SWR-APP-038, SWR-APP-040 |
 | C30 | Road sign | S18, S19 | In the library with its name and meaning, and as an answer option among four | SWR-APP-043 to SWR-APP-046 |
+| C31 | Sheet (Sheet) | S31 | Rises from the bottom over the dimmed screen with a title, content that scrolls, a button where the screen's main button stands, and in the quiet row under it a link where and as the screen shows its own, or nothing. Its button, a tap on the dimmed screen, the phone's Back and the screen reader's escape gesture close it | SWR-APP-049, SWR-APP-154 |
+| C32 | Calendar (Calendar) | S31 | One month, Monday first, in six weeks. Today is ringed, the chosen day filled, and days that cannot be chosen faded. The arrows to the month before and after are mirrored in Arabic, and are disabled at the limits | SWR-APP-049 |
 
 ## 11. The web pages of the pilot
 
@@ -758,3 +760,5 @@ Practical notes:
 | 0.16 | 2026-12-18 | WP-096: S31's welcome and name are built. On S03, the test server creates an account at the first right code for an address, so that S31 can be tried on a phone. |
 | 0.17 | 2026-12-18 | WP-097: S31's picture is built. |
 | 0.18 | 2026-12-18 | WP-098: S31's licence and level are built. The options of a choice group (C23) stand white on the background, and may have a line under the label that says what the option means. |
+| 0.19 | 2026-12-18 | WP-099: S31's test day and end are built. The test day opens the phone's own date picker, and the end pops the card's check with a success haptic when the page has come in. S03 greets an existing learner by the chosen name on the same phone; on a new phone this waits for WP-095. |
+| 0.20 | 2026-12-18 | D-141, from the PO's first test of S31 on a phone: the test day is picked in the app's own calendar (C32) in a sheet (C31), the first Svara senare or Hoppa över opens a sheet that says why S31 asks, back stops at the first question, the card shows the vehicle of the licence, and S31 is drawn hidden under S03 so that it comes in whole. |
