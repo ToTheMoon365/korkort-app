@@ -18,7 +18,6 @@
     "@kortklar/content-schema": "workspace:*",
     "@kortklar/core": "workspace:*",
     "@kortklar/local-store": "workspace:*",
-    "@react-native-community/datetimepicker": "9.2.1",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",

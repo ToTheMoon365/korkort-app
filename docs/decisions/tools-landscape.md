@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.22
+version: 1.21
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -66,7 +66,6 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | react-native-safe-area-context | Adopt | built in | Edge-to-edge layout | – |
 | expo-secure-store | Adopt | built in | Sign-in tokens | SYS-150. |
 | expo-web-browser | Adopt | built in | Web checkout, privacy notice and terms | Opens pages in the system browser. |
-| @react-native-community/datetimepicker | Adopt | built in | The phone's own date picker | The day of the theory test in S31 (WP-099, SWR-APP-049): the date dialog on Android and the calendar on iOS. MIT licence, maintained by the React Native community and Expo. Declared in the app with the Expo SDK's version, because it is native code. |
 | expo-network | Adopt | built in | Online state for sync | – |
 | expo-updates with our own update server | Adopt | built in | Over-the-air updates | The app loads updates from the API with version 1 of the Expo Updates protocol and installs only updates that we signed (ADR-010). Runtime version policy `fingerprint`, so an update only reaches builds with matching native code. A bad update is rolled back to the APK's own code, never below the schema version of the local store. |
 | expo-notifications | Trial | built in | Local notifications: study reminders (SYS-046) and the notice before an access ends (SYS-086) | Local notifications only (ADR-009). Exit: reminders fire reliably on the reference Android device. |
@@ -359,4 +358,3 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150), and motion rule 5 gives the launch screen its longer time of D-132. |
 | 1.20 | 2026-12-15 | WP-054 adds Readex Pro through `@expo-google-fonts/readex-pro` 0.4.1 and expo-font 58.0.12 to the learner app (ADR-012). The font pair in Assess is decided. |
 | 1.21 | 2026-12-18 | WP-058 adds expo-haptics 58.0.8 to the learner app for the one haptic of a right and of a wrong code in the sign-in (S03). It is built into Expo Go. |
-| 1.22 | 2026-12-18 | WP-099 adds @react-native-community/datetimepicker 9.2.1 to the learner app for the day of the theory test in S31. It is built into Expo Go. |
