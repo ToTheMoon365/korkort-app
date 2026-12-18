@@ -59,7 +59,6 @@ const questionCount = 5;
  * follow in WP-097 to WP-099. Until then, the name's Fortsätt ends S31.
  */
 const pages = ['welcome', 'name'] as const;
-type Page = (typeof pages)[number];
 
 /** How far above the keyboard the button rides, as on S02. */
 const ride = spacing.m - spacing.xs;
@@ -128,10 +127,11 @@ export function NewLearner({
   const groupGap = groupGapFor(height) * fit;
   const top = raisedWaveBottom(width, height) + belowWave * fit + drop;
 
-  // The page that the learner is on, the page before it while the button's
-  // label and the row under it change, and where the pages are on the way.
+  // The page that the learner is on, and where the pages are on the way.
+  // What stands still, such as the button's label and the row under it,
+  // changes with where the pages are, so that it never jumps when a move
+  // starts.
   const [page, setPage] = useState(0);
-  const [from, setFrom] = useState(0);
   const at = useSharedValue(0);
   const [name, setName] = useState(() => learnerAnswers.get().name);
 
@@ -197,16 +197,14 @@ export function NewLearner({
   // focus when its page has come in, so that the keyboard opens then.
   const go = useCallback(
     (to: number) => {
-      setFrom(page);
       setPage(to);
       at.set(
         toPage(to, reduceMotion, () => {
-          setFrom(to);
           if (pages[to] === 'name') nameField.current?.focus();
         }),
       );
     },
-    [at, page, reduceMotion],
+    [at, reduceMotion],
   );
 
   const finish = useCallback(() => {
@@ -255,10 +253,6 @@ export function NewLearner({
     const most = Math.min(field - scrolled.get() - insets.top, field - backBottom(insets.top, fit));
     return Math.max(0, Math.min(wanted, most));
   });
-  // How far the button's label and the row under it have changed, from the page before to this one.
-  const swap = useDerivedValue(() =>
-    page === from ? 1 : Math.min(1, Math.max(0, 1 - Math.abs(at.get() - page))),
-  );
   // From the welcome to the first question, from 0 to 1.
   const toQuestions = useDerivedValue(() => Math.min(1, Math.max(0, at.get())));
 
@@ -319,6 +313,7 @@ export function NewLearner({
 
   const labelOf = (index: number) =>
     pages[index] === 'welcome' ? t('newLearner.start') : t('newLearner.next');
+  const questions = pages.slice(1);
   const onPageLayout = (index: number) => (event: LayoutChangeEvent) => {
     const pageHeight = event.nativeEvent.layout.height;
     setPageHeights((heights) =>
@@ -328,8 +323,6 @@ export function NewLearner({
     );
   };
   const trimmed = name.trim();
-  // The row under the button changes when it changes kind, from the welcome's to a question's.
-  const changing = quietKind(pages[from] ?? 'welcome') !== quietKind(pages[page] ?? 'welcome');
 
   return (
     <View
@@ -520,13 +513,15 @@ export function NewLearner({
             buttonHeight.set(event.nativeEvent.layout.height);
           }}
         >
+          {/* Börja on the welcome changes to Fortsätt on the way to the first question. */}
           <MainButton
-            label={labelOf(page)}
+            label={t('newLearner.next')}
+            spokenLabel={labelOf(page)}
             busyLabel={labelOf(page)}
             busy={false}
             onPress={next}
-            handOver={swap}
-            leavingLabel={labelOf(from) === labelOf(page) ? undefined : labelOf(from)}
+            handOver={toQuestions}
+            leavingLabel={t('newLearner.start')}
             testID="new-learner-next"
           />
         </Animated.View>
@@ -538,28 +533,12 @@ export function NewLearner({
           ]}
           testID="new-learner-quiet"
         >
-          {pages.map((key, index) =>
-            index === page || (index === from && changing) ? (
-              <QuietRow
-                key={key}
-                page={key}
-                index={index}
-                current={index === page}
-                swap={swap}
-                changing={changing}
-                onLater={finish}
-              />
-            ) : null,
-          )}
+          <QuestionRow at={at} page={page} questions={questions.length} onSkip={finish} />
+          <WelcomeRow at={at} shown={page === 0} onLater={finish} />
         </Animated.View>
       </Animated.View>
     </View>
   );
-}
-
-/** Which row a page has under its button: the welcome's, or a question's. */
-function quietKind(page: Page): 'welcome' | 'question' {
-  return page === 'welcome' ? 'welcome' : 'question';
 }
 
 /**
@@ -612,91 +591,156 @@ function PageView({
   );
 }
 
-/**
- * The row under the button. On the welcome, Svara senare stands in its
- * middle. On a question, Hoppa över stands at the start, where S03 has Ändra
- * adress, and which question it is at the end, where S03 has the wait for a
- * new code. When the row changes from one page to the next, the old fades
- * out in the first half and the new fades in in the second.
- */
-function QuietRow({
-  page,
-  index,
-  current,
-  swap,
-  changing,
-  onLater,
-}: {
-  page: Page;
-  index: number;
-  current: boolean;
-  swap: SharedValue<number>;
-  /** Whether the row changes from another kind, so that the old fades out and the new in. */
-  changing: boolean;
-  onLater: () => void;
-}) {
-  const { t } = useTranslation();
+/** Hides a part from touches and screen readers while another part shows in its place. */
+function shownTo(shown: boolean) {
+  return {
+    pointerEvents: shown ? ('box-none' as const) : ('none' as const),
+    accessibilityElementsHidden: !shown,
+    importantForAccessibility: shown ? ('auto' as const) : ('no-hide-descendants' as const),
+  };
+}
+
+/** The size of a link in the row under the button, at least a touch target. */
+function useLinkTarget() {
   const fit = useFit();
-  const style = useAnimatedStyle(() => ({
-    opacity: !changing ? 1 : current ? secondHalf(swap.get()) : firstHalf(swap.get()),
-  }));
-  const target = {
+  return {
     minHeight: minTouchSize * fit,
     minWidth: minTouchSize * fit,
     borderRadius: radius * fit,
   };
+}
+
+/**
+ * The welcome's row under the button: Svara senare in its middle. It stands
+ * over the questions' row, and fades out in the first half of the way to the
+ * first question and in in the second half of the way back.
+ */
+function WelcomeRow({
+  at,
+  shown,
+  onLater,
+}: {
+  at: SharedValue<number>;
+  shown: boolean;
+  onLater: () => void;
+}) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  const target = useLinkTarget();
+  const style = useAnimatedStyle(() => ({ opacity: firstHalf(Math.max(0, at.get())) }));
+  return (
+    <Animated.View style={[styles.quietOver, style]} {...shownTo(shown)}>
+      <View style={styles.middle}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('newLearner.later')}
+          onPress={onLater}
+          style={({ pressed }) => [
+            styles.quietLink,
+            target,
+            { paddingHorizontal: (spacing.m - spacing.xs) * fit },
+            pressed && styles.pressed,
+          ]}
+          testID="new-learner-later"
+        >
+          <AppText variant="label" style={styles.accent}>
+            {t('newLearner.later')}
+          </AppText>
+        </Pressable>
+      </View>
+    </Animated.View>
+  );
+}
+
+/**
+ * The questions' row under the button: Hoppa över at the start, where S03
+ * has Ändra adress, and which question it is at the end, where S03 has the
+ * wait for a new code. It fades in in the second half of the way from the
+ * welcome. Between two questions, Hoppa över stands still, and the old count
+ * fades out in the first half while the new one fades in in the second.
+ */
+function QuestionRow({
+  at,
+  page,
+  questions,
+  onSkip,
+}: {
+  at: SharedValue<number>;
+  /** The page that the learner is on: 0 is the welcome, and the questions follow. */
+  page: number;
+  /** How many questions the app has so far. */
+  questions: number;
+  onSkip: () => void;
+}) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  const target = useLinkTarget();
+  const style = useAnimatedStyle(() => ({ opacity: secondHalf(Math.min(1, at.get())) }));
+  return (
+    <Animated.View style={[styles.quietRow, style]} {...shownTo(page > 0)}>
+      <View style={styles.between}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('newLearner.skip')}
+          onPress={() => {
+            Keyboard.dismiss();
+            onSkip();
+          }}
+          style={({ pressed }) => [
+            styles.quietLink,
+            target,
+            { paddingHorizontal: spacing.xs * fit },
+            pressed && styles.pressed,
+          ]}
+          testID="new-learner-skip"
+        >
+          <AppText variant="label" style={styles.muted}>
+            {t('newLearner.skip')}
+          </AppText>
+        </Pressable>
+        <View style={styles.count}>
+          {Array.from({ length: questions }, (_, offset) => (
+            <QuestionCount
+              key={offset}
+              question={offset + 1}
+              at={at}
+              last={offset + 1 === questions}
+              shown={page === offset + 1}
+            />
+          ))}
+        </View>
+      </View>
+    </Animated.View>
+  );
+}
+
+/** "Fråga 2 av 5": the first stands in the row, and the others over it. */
+function QuestionCount({
+  question,
+  at,
+  last,
+  shown,
+}: {
+  question: number;
+  at: SharedValue<number>;
+  /** Whether no question follows yet, so that the count stays as the pages go on. */
+  last: boolean;
+  shown: boolean;
+}) {
+  const { t } = useTranslation();
+  const style = useAnimatedStyle(() => {
+    const far = at.get() - question;
+    const stays = (question === 1 && far < 0) || (last && far > 0);
+    return { opacity: stays ? 1 : Math.max(0, 1 - 2 * Math.abs(far)) };
+  });
   return (
     <Animated.View
-      style={[current ? styles.quietRow : styles.quietOver, style]}
-      pointerEvents={current ? 'box-none' : 'none'}
-      accessibilityElementsHidden={!current}
-      importantForAccessibility={current ? 'auto' : 'no-hide-descendants'}
+      style={[question === 1 ? undefined : styles.countOver, style]}
+      {...shownTo(shown)}
     >
-      {page === 'welcome' ? (
-        <View style={styles.middle}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('newLearner.later')}
-            onPress={onLater}
-            style={({ pressed }) => [
-              styles.quietLink,
-              target,
-              { paddingHorizontal: (spacing.m - spacing.xs) * fit },
-              pressed && styles.pressed,
-            ]}
-            testID="new-learner-later"
-          >
-            <AppText variant="label" style={styles.accent}>
-              {t('newLearner.later')}
-            </AppText>
-          </Pressable>
-        </View>
-      ) : (
-        <View style={styles.between}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('newLearner.skip')}
-            onPress={() => {
-              Keyboard.dismiss();
-              onLater();
-            }}
-            style={({ pressed }) => [
-              styles.quietLink,
-              target,
-              { paddingHorizontal: spacing.xs * fit },
-              pressed && styles.pressed,
-            ]}
-            testID="new-learner-skip"
-          >
-            <AppText variant="label" style={styles.muted}>
-              {t('newLearner.skip')}
-            </AppText>
-          </Pressable>
-          <AppText style={[styles.muted, styles.count]} testID="new-learner-count">
-            {t('newLearner.question', { question: index, count: questionCount })}
-          </AppText>
-        </View>
-      )}
+      <AppText style={styles.muted} testID={shown ? 'new-learner-count' : undefined}>
+        {t('newLearner.question', { question, count: questionCount })}
+      </AppText>
     </Animated.View>
   );
 }
@@ -782,6 +826,13 @@ const styles = StyleSheet.create({
   },
   count: {
     marginStart: 'auto',
+  },
+  countOver: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    end: 0,
+    justifyContent: 'center',
   },
   quietLink: {
     justifyContent: 'center',

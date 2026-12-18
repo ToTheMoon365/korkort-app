@@ -30,6 +30,7 @@ export function MainButton({
   onPress,
   handOver,
   leavingLabel,
+  spokenLabel,
   testID,
 }: {
   label: string;
@@ -38,8 +39,13 @@ export function MainButton({
   onPress: () => void;
   /** How far the sign-in has come in over the tour, from 0 to 1, when the button stands where Get started stood. */
   handOver?: SharedValue<number>;
-  /** The label of the button in whose place this one stands at the start of the way in. */
+  /**
+   * The label of the button in whose place this one stands at the start of
+   * the way in: it shows while handOver is 0 and fades out in the first half.
+   */
   leavingLabel?: string;
+  /** What screen readers say when it differs from the label, such as while the leaving label shows (S31). */
+  spokenLabel?: string;
   testID?: string;
 }) {
   const fit = useFit();
@@ -61,7 +67,7 @@ export function MainButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={busy ? busyLabel : label}
+      accessibilityLabel={busy ? busyLabel : (spokenLabel ?? label)}
       accessibilityState={{ busy }}
       onPress={busy ? undefined : onPress}
       style={({ pressed }) => [styles.button, grownButton(fit), pressed && !busy && styles.pressed]}
