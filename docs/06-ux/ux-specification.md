@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.13
+version: 0.14
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -239,6 +239,12 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **States:** empty; checking; the code is right; wrong code; expired code; the code is blocked after 5 wrong attempts (SWR-API-010); no connection. A new code can be sent 60 seconds after the last one, and at once after a wrong or blocked code.
 - **Proposal:** fill in the code from the email when the platform offers it.
 - **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) and [sign-in-motion.png](mockups/sign-in-motion.png), as for S02.
+- **Changed on the phone:** the PO settled S03 on 2026-12-18 by the rule of flow and symmetry (D-138), which changes the drawings.
+  - **What stays from S02:** S03 keeps S02's wave, round back button, title line and picture box. Beside the title, an open envelope with the letter half out and the code as a row of six stars stands where S02's sent letter stands, at the same size, which both steps take from the wider of their two titles. The letter keyboard closes when the code goes out, so that S03 comes in where S02 stands: its content, with its button, moves in with the tour's page motion while S02's button fades out, and the number keyboard opens when S03 has come in.
+  - **Under the cells:** a small timer, a ring that empties and "Koden går ut om 9:41", shows how long the code still signs in. When it runs out, S03 says that the code has expired, and the button sends a new code, as for a blocked code.
+  - **The button and the advice:** the button stands under the timer with room above it, and the advice to look in the spam folder stands under the button with an icon of an envelope and a magnifier. Change address and the wait for a new code stand at the bottom, where the tour's dots stood.
+  - **Typing:** the sixth digit signs in, also from autofill or a pasted code. With the number keyboard open, the title stays where S02's stands, and only the cells and what is under them rise, as far as the button needs to stay clear of the keyboard. On a small screen the rest moves up too.
+- **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong.
 - **Requirements:** SWR-APP-081.
 
 ### S04 Accept the terms
@@ -716,3 +722,4 @@ Practical notes:
 | 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the brand of D-131, which also settles the brand in section 15. The app's background is now milk white. |
 | 0.12 | 2026-12-17 | The PO's design of the sign-in (S02, S03): every state in the mockups, the state where the code is right, when a new code can be sent, and S04's button, which stays enabled and shows an error instead. |
 | 0.13 | 2026-12-18 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose there. New screenshots of the tour in the mockups show them. |
+| 0.14 | 2026-12-18 | WP-058 builds S03 with the changes that the PO settled on the phone by the rule of flow and symmetry (D-138): the envelope in S02's picture box, the timer of the code, the button under the texts, the advice under the button and the sixth digit signing in. S03 can be tried on a phone with the test server of D-137. |
