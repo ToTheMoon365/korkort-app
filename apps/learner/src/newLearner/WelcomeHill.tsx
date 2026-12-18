@@ -23,15 +23,25 @@ const confetti = [
   ['dot', 112, 20, 3, gold],
   ['ring', 268, 18, 3.5, cyan],
 ] as const;
+/** More confetti for the end of S31, when the card is ready. */
+const moreConfetti = [
+  ['strip', 150, 8, -40, sky],
+  ['dot', 236, 30, 3.5, pink],
+  ['ring', 336, 92, 4, gold],
+  ['strip', 18, 86, 70, cyan],
+  ['dot', 70, 64, 2.5, blue],
+  ['strip', 340, 214, -15, blue],
+] as const;
 
 /**
  * The soft hill on which the learner's large card stands when the app
  * welcomes a new learner (S31, D-140), with contour lines as on the brand
  * wave, the card's shadow and a few pieces of confetti in the brand's
- * colours. The card itself flies from here into the ring beside the title of
- * the questions, so the screen draws it over the hill (NewLearner.tsx).
+ * colours, and more of them at the end. The card itself flies from here into
+ * the ring beside the title of the questions, and back to the end's hill, so
+ * the screen draws it over the hill (NewLearner.tsx).
  */
-export function WelcomeHill({ width }: { width: number }) {
+export function WelcomeHill({ width, more = false }: { width: number; more?: boolean }) {
   return (
     <Svg
       width={width}
@@ -51,7 +61,7 @@ export function WelcomeHill({ width }: { width: number }) {
         <Path d="M0 280 C70 256 126 290 196 270 C246 258 296 282 353 266" />
       </G>
       <Ellipse cx={176} cy={262} rx={118} ry={7} fill={brandColours.shadow} opacity={0.07} />
-      {confetti.map(([kind, x, y, size, colour]) =>
+      {(more ? [...confetti, ...moreConfetti] : confetti).map(([kind, x, y, size, colour]) =>
         kind === 'ring' ? (
           <Circle
             key={`${String(x)}-${String(y)}`}

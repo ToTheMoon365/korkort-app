@@ -81,6 +81,8 @@ export function SignIn({
   const [learnerShown, setLearnerShown] = useState(false);
   const [busy, setBusy] = useState<'sending' | 'checking'>();
   const [right, setRight] = useState(false);
+  // The name that greets an account that exists, when it chose one on this phone.
+  const [greeting, setGreeting] = useState<string>();
   const [sentAt, setSentAt] = useState(0);
   const [focusKey, setFocusKey] = useState(0);
   // How far S03 has come in over S02, and S31 over S03, from 0 to 1.
@@ -158,9 +160,18 @@ export function SignIn({
     waiting.current = false;
     setBusy(undefined);
     if ('token' in result) {
-      setRight(true);
       const session = { token: result.token, email: address };
       const { newAccount } = result;
+      // An account that exists is greeted by the name that it chose on this
+      // phone. WP-095 brings the name from the account to a new phone.
+      const known = learnerAnswers.get();
+      const name = known.name.trim();
+      setGreeting(
+        !newAccount && name !== '' && known.account.toLowerCase() === address.toLowerCase()
+          ? name
+          : undefined,
+      );
+      setRight(true);
       signedIn.current = setTimeout(() => {
         signedIn.current = undefined;
         // S31 starts before the session is kept, so that the home screen waits
@@ -311,6 +322,7 @@ export function SignIn({
             onExpire={expire}
             onBack={toEmail}
             arrive={toCode}
+            greeting={greeting}
             leave={toLearner}
           />
         </View>

@@ -312,6 +312,7 @@
     "offline": "The server could not be reached. Check the connection and try again.",
     "tryFree": "Try for free without an account",
     "done": "You are signed in.",
+    "welcomeBack": "Welcome back, {{name}}.",
     "codeTitle": "Check your email",
     "codeExpiresIn": "The code expires in {{time}}",
     "codeSpam": "Can’t find it? Look in your spam folder.",
@@ -454,6 +455,21 @@
       "someDetail": "We mix questions from every area.",
       "soon": "I take the test soon",
       "soonDetail": "We start with whole exams."
-    }
+    },
+    "testText": "Have you booked the test with Trafikverket? Choose the day, and we count down to it.",
+    "testLabel": "Test day",
+    "testHint": "Choose a day",
+    "notBooked": "I have not booked the test yet",
+    "testDone": "Done",
+    "testClose": "Close",
+    "testOnCard": "Test {{day}}",
+    "endTitle": "Let's go, {{name}}.",
+    "endTitlePlain": "Let's go.",
+    "endBooked_one": "{{licence}}, and the test is in {{count}} day.",
+    "endBooked_other": "{{licence}}, and the test is in {{count}} days.",
+    "endToday": "{{licence}}, and the test is today.",
+    "endNotBooked": "{{licence}}. Book the test when you feel ready.",
+    "endChange": "You can change your answers in Settings.",
+    "toHome": "To the home screen"
   }
 }

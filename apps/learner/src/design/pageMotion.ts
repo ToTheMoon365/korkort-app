@@ -4,7 +4,7 @@
 // the next one fades in and grows. Halfway, both show a third, so that the
 // screen is never empty. What stands still, such as the button at the bottom,
 // changes in two halves: the old fades out, then the new fades in.
-import { ReduceMotion, withSpring, withTiming } from 'react-native-reanimated';
+import { ReduceMotion, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 /** The spring of a page after a tap: it settles without overshoot (expo-animation skill). */
@@ -57,4 +57,28 @@ export function toPage(to: number, reduceMotion: boolean, done?: () => void): nu
   return reduceMotion
     ? withTiming(to, { duration: pageFade, reduceMotion: ReduceMotion.Never }, finish)
     : withSpring(to, { ...pageSpring, reduceMotion: ReduceMotion.Never }, finish);
+}
+
+/**
+ * Starts an animation of something on a page when the page looks arrived,
+ * after the time of the page's spring or fade, and runs `atStart` on the JS
+ * thread in the same moment, such as the haptic of a check that comes on.
+ * The spring itself reports its end later, when it has come fully to rest.
+ */
+export function whenArrived(reduceMotion: boolean, animation: number, atStart: () => void): number {
+  const start = (finished?: boolean) => {
+    'worklet';
+    if (finished === true) scheduleOnRN(atStart);
+  };
+  return withSequence(
+    withTiming(
+      0,
+      {
+        duration: reduceMotion ? pageFade : pageSpring.duration,
+        reduceMotion: ReduceMotion.Never,
+      },
+      start,
+    ),
+    animation,
+  );
 }

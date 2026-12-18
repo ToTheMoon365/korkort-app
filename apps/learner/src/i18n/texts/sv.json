@@ -312,6 +312,7 @@
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "tryFree": "Prova gratis utan konto",
     "done": "Du är inloggad.",
+    "welcomeBack": "Välkommen tillbaka, {{name}}.",
     "codeTitle": "Kolla din e-post",
     "codeExpiresIn": "Koden går ut om {{time}}",
     "codeSpam": "Hittar du den inte? Titta i skräpposten.",
@@ -454,6 +455,21 @@
       "someDetail": "Vi blandar frågor från alla områden.",
       "soon": "Jag gör provet snart",
       "soonDetail": "Vi börjar med hela prov."
-    }
+    },
+    "testText": "Har du bokat provet hos Trafikverket? Välj dagen, så räknar vi ner till den.",
+    "testLabel": "Provdag",
+    "testHint": "Välj en dag",
+    "notBooked": "Jag har inte bokat provet än",
+    "testDone": "Klar",
+    "testClose": "Stäng",
+    "testOnCard": "Prov {{day}}",
+    "endTitle": "Nu kör vi, {{name}}.",
+    "endTitlePlain": "Nu kör vi.",
+    "endBooked_one": "{{licence}}, och provet är om {{count}} dag.",
+    "endBooked_other": "{{licence}}, och provet är om {{count}} dagar.",
+    "endToday": "{{licence}}, och provet är i dag.",
+    "endNotBooked": "{{licence}}. Boka provet när du känner dig redo.",
+    "endChange": "Du kan ändra dina svar i Inställningar.",
+    "toHome": "Till hemskärmen"
   }
 }

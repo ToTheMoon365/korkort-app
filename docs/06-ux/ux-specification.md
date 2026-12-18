@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.18
+version: 0.19
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -199,7 +199,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
 | S29 | Launch screen | Yes | WP-053 (#182) |
 | S30 | Welcome tour | Yes | WP-055 (#185) |
-| S31 | Getting to know a new learner | Yes, the welcome, the name, the picture, the licence and the level. Until the test day comes, Fortsätt on the level opens Home. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
+| S31 | Getting to know a new learner | Yes, every page: the welcome, the name, the picture, the licence, the level, the test day and the end. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
 
 ## 7. The screens of the pilot
 
@@ -758,3 +758,4 @@ Practical notes:
 | 0.16 | 2026-12-18 | WP-096: S31's welcome and name are built. On S03, the test server creates an account at the first right code for an address, so that S31 can be tried on a phone. |
 | 0.17 | 2026-12-18 | WP-097: S31's picture is built. |
 | 0.18 | 2026-12-18 | WP-098: S31's licence and level are built. The options of a choice group (C23) stand white on the background, and may have a line under the label that says what the option means. |
+| 0.19 | 2026-12-18 | WP-099: S31's test day and end are built. The test day opens the phone's own date picker, and the end pops the card's check with a success haptic when the page has come in. S03 greets an existing learner by the chosen name on the same phone; on a new phone this waits for WP-095. |

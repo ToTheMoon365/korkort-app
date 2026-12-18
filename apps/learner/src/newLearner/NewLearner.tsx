@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,7 @@ import {
   type LayoutChangeEvent,
 } from 'react-native';
 import Animated, {
+  Easing,
   // The keyboard's height on the UI thread, as in EmailStep.tsx.
   useAnimatedKeyboard,
   useAnimatedScrollHandler,
@@ -19,13 +21,22 @@ import Animated, {
   useDerivedValue,
   useReducedMotion,
   useSharedValue,
+  withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { dayAndMonth, daysUntil } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { firstHalf, pageOpacity, pageScale, secondHalf, toPage } from '../design/pageMotion';
+import {
+  firstHalf,
+  pageOpacity,
+  pageScale,
+  secondHalf,
+  toPage,
+  whenArrived,
+} from '../design/pageMotion';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
 import { TextField } from '../design/TextField';
 import { colours, minTouchSize, pageMargin, radius, spacing } from '../design/tokens';
@@ -48,22 +59,29 @@ import { WidestTitle } from '../signIn/WidestTitle';
 
 import { initialOf, learnerAnswers, nameMaxLength } from './answers';
 import { CardRing, cardInRing } from './CardRing';
-import { cardRatio, LearnerCard } from './LearnerCard';
+import { cardRatio, LearnerCard, LearnerCardCheck } from './LearnerCard';
 import { LevelChoices } from './LevelChoices';
 import { LicenceChoices } from './LicenceChoices';
 import { PictureChoices } from './PictureChoices';
+import { TestDay } from './TestDay';
 import { hillBox, hillCard, WelcomeHill } from './WelcomeHill';
 
 /** The number of questions, which the ring and the row under the button count (D-140). */
 const questionCount = 5;
-/**
- * The pages of S31 that the app has so far: the welcome, the name (WP-096),
- * the picture (WP-097), the licence and the level (WP-098). The test and the
- * end follow in WP-099. Until then, the level's Fortsätt ends S31.
- */
-const pages = ['welcome', 'name', 'picture', 'licence', 'level'] as const;
+/** The pages of S31: the welcome, the five questions and the end. */
+const pages = ['welcome', 'name', 'picture', 'licence', 'level', 'test', 'end'] as const;
 /** The first page on which the card shows the licence, which is car B until the learner chooses. */
 const licencePage = pages.indexOf('licence');
+/** The test's page, from which the main button can change to Till hemskärmen. */
+const testPage = pages.indexOf('test');
+/** The end, which has no back button and no row under the button. */
+const endPage = pages.indexOf('end');
+/** The haptic of the card's check at the end (motion rules: one haptic for a success). */
+function succeed() {
+  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+}
+/** The card's check comes on at the end as the brand mark's check pops on the launch screen. */
+const checkPop = { duration: 400, easing: Easing.out(Easing.back(2.2)) } as const;
 
 /** How far above the keyboard the button rides, as on S02. */
 const ride = spacing.m - spacing.xs;
@@ -77,6 +95,18 @@ interface Place {
   x: number;
   y: number;
   width: number;
+}
+
+/** The middle of the card at a place. A worklet at the top, so that the React Compiler leaves it. */
+function middleOf(place: Place): { x: number; y: number } {
+  'worklet';
+  return { x: place.x + place.width / 2, y: place.y + place.width / cardRatio / 2 };
+}
+
+/** The share of the way from a to b. */
+function between(a: number, b: number, share: number): number {
+  'worklet';
+  return a + (b - a) * share;
 }
 
 /**
@@ -121,7 +151,7 @@ export function NewLearner({
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { direction } = useLanguage();
+  const { direction, language } = useLanguage();
   const fit = useFit();
   const reduceMotion = useReducedMotion();
   const motion = !reduceMotion;
@@ -143,6 +173,12 @@ export function NewLearner({
   const [name, setName] = useState(() => learnerAnswers.get().name);
   const [avatar, setAvatar] = useState(() => learnerAnswers.get().picture);
   const [level, setLevel] = useState(() => learnerAnswers.get().level);
+  const [test, setTest] = useState(() => learnerAnswers.get().test);
+  // The checkbox for a test that is not booked, which only this screen keeps:
+  // its answer is a test without a day.
+  const [notBooked, setNotBooked] = useState(false);
+  // The card's check at the end, from 0 to 1.
+  const check = useSharedValue(0);
 
   // Measured on the device.
   const stepHeight = useSharedValue(0);
@@ -159,28 +195,33 @@ export function NewLearner({
   const [pageWidth, setPageWidth] = useState(0);
   const [pageHeights, setPageHeights] = useState<readonly number[]>(() => pages.map(() => 0));
   const [welcomeTexts, setWelcomeTexts] = useState(0);
+  const [endTexts, setEndTexts] = useState(0);
   const [title, setTitle] = useState({ y: 0, height: 0 });
   const [titleWidth, setTitleWidth] = useState(0);
   const overflow = content > viewport + 1;
 
-  // The hill takes the room between the welcome's text and the button, as
-  // wide as the page at most, and the page scrolls below its least size.
-  const hillRoom = viewport - top - welcomeTexts - hillGap * fit - footerHeight - spacing.m * fit;
-  const hillWidth = Math.max(
-    pageWidth * leastHill,
-    Math.min(pageWidth, (hillRoom * hillBox.width) / hillBox.height),
-  );
-  const hillScale = hillWidth / hillBox.width;
-  const hill: Place = {
-    x: (pageWidth - hillWidth) / 2,
-    y: welcomeTexts + hillGap * fit,
-    width: hillWidth,
+  // The hill takes the room between the text of the welcome or the end and
+  // the button, as wide as the page at most, and the page scrolls below its
+  // least size. The card stands on it.
+  const hillUnder = (texts: number): { hill: Place; card: Place } => {
+    const room = viewport - top - texts - hillGap * fit - footerHeight - spacing.m * fit;
+    const hillWidth = Math.max(
+      pageWidth * leastHill,
+      Math.min(pageWidth, (room * hillBox.width) / hillBox.height),
+    );
+    const scale = hillWidth / hillBox.width;
+    const place = { x: (pageWidth - hillWidth) / 2, y: texts + hillGap * fit, width: hillWidth };
+    return {
+      hill: place,
+      card: {
+        x: place.x + hillCard.x * scale,
+        y: place.y + hillCard.y * scale,
+        width: hillCard.width * scale,
+      },
+    };
   };
-  const largeCard: Place = {
-    x: hill.x + hillCard.x * hillScale,
-    y: hill.y + hillCard.y * hillScale,
-    width: hillCard.width * hillScale,
-  };
+  const { hill, card: largeCard } = hillUnder(welcomeTexts);
+  const { hill: endHill, card: endCard } = hillUnder(endTexts);
   // The ring stands in the picture box beside the questions' title, as large
   // as the sign-in's pictures, with its foot level with the title's foot.
   const picture = pictureBesideTitle({
@@ -203,17 +244,24 @@ export function NewLearner({
   });
 
   // Moves to a page with the tour's page motion. The name's field takes the
-  // focus when its page has come in, so that the keyboard opens then.
+  // focus when its page has come in, so that the keyboard opens then. The
+  // card's check comes on when the end has come in, with the success haptic
+  // in the same moment, and goes off on the way back.
   const go = useCallback(
     (to: number) => {
       setPage(to);
+      check.set(
+        pages[to] === 'end'
+          ? whenArrived(reduceMotion, withTiming(1, checkPop), succeed)
+          : withTiming(0, { duration: checkPop.duration / 2 }),
+      );
       at.set(
         toPage(to, reduceMotion, () => {
           if (pages[to] === 'name') nameField.current?.focus();
         }),
       );
     },
-    [at, reduceMotion],
+    [at, check, reduceMotion],
   );
 
   const finish = useCallback(() => {
@@ -229,14 +277,15 @@ export function NewLearner({
 
   const back = useCallback(() => {
     Keyboard.dismiss();
-    if (page > 0) go(page - 1);
+    if (page > 0 && page < endPage) go(page - 1);
   }, [go, page]);
 
-  // The phone's Back goes to the page before, and on the welcome answers later.
+  // The phone's Back goes to the page before, and on the welcome and the end
+  // to Home, as Svara senare and Till hemskärmen do.
   useFocusEffect(
     useCallback(() => {
       const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        if (page > 0) back();
+        if (page > 0 && page < endPage) back();
         else finish();
         return true;
       });
@@ -264,6 +313,8 @@ export function NewLearner({
   });
   // From the welcome to the first question, from 0 to 1.
   const toQuestions = useDerivedValue(() => Math.min(1, Math.max(0, at.get())));
+  // From the last question to the end, from 0 to 1.
+  const toEnd = useDerivedValue(() => Math.min(1, Math.max(0, at.get() - (endPage - 1))));
 
   const solid = useAnimatedStyle(() => ({ opacity: arrive.get() >= solidFrom ? 1 : 0 }));
   const moved = useAnimatedStyle(() => ({ transform: [{ translateY: -shift.get() }] }));
@@ -278,37 +329,61 @@ export function NewLearner({
       ],
     };
   });
-  const backStyle = useAnimatedStyle(() => ({ opacity: secondHalf(toQuestions.get()) }));
-  // The card flies between the hill and the ring; with reduced motion it
-  // fades out, changes place and fades in.
+  const backStyle = useAnimatedStyle(() => ({
+    opacity: secondHalf(toQuestions.get()) * firstHalf(toEnd.get()),
+  }));
+  // The card flies between the welcome's hill and the ring, and from the
+  // ring to the end's hill; with reduced motion it fades out, changes place
+  // and fades in. It is drawn at its size on the welcome and scaled.
   const cardStyle = useAnimatedStyle(() => {
     const p = toQuestions.get();
-    const near = motion ? p : p < 0.5 ? 0 : 1;
-    const scale = 1 + (smallCard.width / largeCard.width - 1) * near;
-    const fromMiddle = {
-      x: largeCard.x + largeCard.width / 2,
-      y: largeCard.y + largeCard.width / cardRatio / 2,
-    };
-    const toMiddle = {
-      x: smallCard.x + smallCard.width / 2,
-      y: smallCard.y + smallCard.width / cardRatio / 2,
-    };
-    const fade = motion ? 1 : Math.abs(1 - 2 * p);
+    const e = toEnd.get();
+    const toRing = motion ? p : p < 0.5 ? 0 : 1;
+    const toHill = motion ? e : e < 0.5 ? 0 : 1;
+    const welcome = middleOf(largeCard);
+    const ring = middleOf(smallCard);
+    const ending = middleOf(endCard);
+    const onWayToEnd = e > 0;
+    const from = onWayToEnd ? ring : welcome;
+    const to = onWayToEnd ? ending : ring;
+    const share = onWayToEnd ? toHill : toRing;
+    const cardWidth = onWayToEnd
+      ? between(smallCard.width, endCard.width, toHill)
+      : between(largeCard.width, smallCard.width, toRing);
+    const fade = motion ? 1 : Math.abs(1 - 2 * (onWayToEnd ? e : p));
+    const shown = ringShown ? 1 : onWayToEnd ? toHill : 1 - toRing;
     return {
-      opacity: (ringShown ? 1 : 1 - near) * fade,
+      opacity: shown * fade,
       transform: [
-        { translateX: (toMiddle.x - fromMiddle.x) * near },
-        { translateY: (toMiddle.y - fromMiddle.y) * near },
-        { scale },
+        { translateX: between(from.x, to.x, share) - welcome.x },
+        { translateY: between(from.y, to.y, share) - welcome.y },
+        { scale: largeCard.width > 0 ? cardWidth / largeCard.width : 1 },
       ],
     };
   });
   const ringStyle = useAnimatedStyle(() => {
     const p = toQuestions.get();
-    return { opacity: motion ? Math.min(1, Math.max(0, (p - 0.3) / 0.7)) : p < 0.5 ? 0 : 1 };
+    const e = toEnd.get();
+    return {
+      opacity: motion
+        ? Math.min(1, Math.max(0, (p - 0.3) / 0.7)) * Math.min(1, Math.max(0, 1 - e / 0.7))
+        : p < 0.5 || e >= 0.5
+          ? 0
+          : 1,
+    };
+  });
+  // The check pops on as on the launch screen; with reduced motion it fades in.
+  const checkStyle = useAnimatedStyle(() => {
+    const on = check.get();
+    return {
+      opacity: Math.min(1, on * 3),
+      transform: [{ scale: motion ? on : 1 }],
+    };
   });
   // A fifth for each question, which grows as a question comes in.
-  const filled = useDerivedValue(() => (motion ? at.get() : Math.round(at.get())) / questionCount);
+  const filled = useDerivedValue(
+    () => Math.min(questionCount, motion ? at.get() : Math.round(at.get())) / questionCount,
+  );
   const footerStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -lift.get() }] }));
   const buttonStyle = useAnimatedStyle(() => ({ opacity: secondHalf(arrive.get()) }));
   const quietStyle = useAnimatedStyle(() => {
@@ -321,8 +396,22 @@ export function NewLearner({
   });
 
   const labelOf = (index: number) =>
-    pages[index] === 'welcome' ? t('newLearner.start') : t('newLearner.next');
-  const questions = pages.slice(1);
+    pages[index] === 'welcome'
+      ? t('newLearner.start')
+      : pages[index] === 'end'
+        ? t('newLearner.toHome')
+        : t('newLearner.next');
+  const questions = pages.slice(1, endPage);
+  // The card's third line, and the days left at the end, when a day is chosen.
+  const testDay = notBooked ? '' : test;
+  const days = testDay === '' ? 0 : daysUntil(testDay);
+  const licenceName = t('welcome.packages.carLicence');
+  const endFirst =
+    testDay === ''
+      ? t('newLearner.endNotBooked', { licence: licenceName })
+      : days === 0
+        ? t('newLearner.endToday', { licence: licenceName })
+        : t('newLearner.endBooked', { licence: licenceName, count: days });
   const onPageLayout = (index: number) => (event: LayoutChangeEvent) => {
     const pageHeight = event.nativeEvent.layout.height;
     setPageHeights((heights) =>
@@ -365,13 +454,8 @@ export function NewLearner({
         <Animated.View style={[styles.wave, solid, moved]} pointerEvents="none">
           <RaisedWave width={width} height={height} />
         </Animated.View>
-        {/* The welcome has no back button: S03 is done, and the session is kept. */}
-        <View
-          style={styles.backPlace}
-          pointerEvents={page > 0 ? 'box-none' : 'none'}
-          accessibilityElementsHidden={page === 0}
-          importantForAccessibility={page > 0 ? 'auto' : 'no-hide-descendants'}
-        >
+        {/* The welcome and the end have no back button: S03 is done, and the session is kept. */}
+        <View style={styles.backPlace} {...shownTo(page > 0 && page < endPage)}>
           <RoundBack onPress={back} style={backStyle} />
         </View>
         <Animated.View
@@ -394,7 +478,72 @@ export function NewLearner({
               onLayout={onPageLayout(index)}
               testID={`new-learner-${key}`}
             >
-              {key === 'licence' ? (
+              {key === 'end' ? (
+                <>
+                  <View
+                    onLayout={(event: LayoutChangeEvent) => {
+                      setEndTexts(event.nativeEvent.layout.height);
+                    }}
+                  >
+                    <AppText
+                      variant="display"
+                      accessibilityRole="header"
+                      style={styles.title}
+                      {...evenLines}
+                    >
+                      {trimmed === ''
+                        ? t('newLearner.endTitlePlain')
+                        : t('newLearner.endTitle', { name: trimmed })}
+                    </AppText>
+                    <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+                      {`${endFirst} ${t('newLearner.endChange')}`}
+                    </AppText>
+                  </View>
+                  <View
+                    style={[styles.hill, { top: endHill.y, left: endHill.x }]}
+                    pointerEvents="none"
+                    testID="end-hill"
+                  >
+                    <WelcomeHill width={endHill.width} more />
+                  </View>
+                  <View
+                    style={{
+                      height: (endHill.width * hillBox.height) / hillBox.width + hillGap * fit,
+                    }}
+                  />
+                </>
+              ) : key === 'test' ? (
+                <>
+                  <AppText
+                    variant="display"
+                    accessibilityRole="header"
+                    style={styles.title}
+                    {...evenLines}
+                  >
+                    {t('newLearner.testTitle')}
+                  </AppText>
+                  <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+                    {t('newLearner.testText')}
+                  </AppText>
+                  <View style={{ marginTop: groupGap }}>
+                    <TestDay
+                      day={test}
+                      notBooked={notBooked}
+                      onDay={(day) => {
+                        setTest(day);
+                        learnerAnswers.set({ test: day });
+                      }}
+                      onNotBooked={(not) => {
+                        setNotBooked(not);
+                        if (not) {
+                          setTest('');
+                          learnerAnswers.set({ test: '' });
+                        }
+                      }}
+                    />
+                  </View>
+                </>
+              ) : key === 'licence' ? (
                 <>
                   <AppText
                     variant="display"
@@ -569,7 +718,13 @@ export function NewLearner({
                 licence={
                   page >= licencePage ? { mark: 'B', name: t('welcome.packages.car') } : undefined
                 }
+                test={
+                  page >= testPage && testDay !== ''
+                    ? t('newLearner.testOnCard', { day: dayAndMonth(testDay, language) })
+                    : ''
+                }
               />
+              <LearnerCardCheck width={largeCard.width} style={checkStyle} />
             </Animated.View>
           ) : null}
         </Animated.View>
@@ -594,15 +749,16 @@ export function NewLearner({
             buttonHeight.set(event.nativeEvent.layout.height);
           }}
         >
-          {/* Börja on the welcome changes to Fortsätt on the way to the first question. */}
+          {/* Börja on the welcome changes to Fortsätt on the way to the first
+              question, and Fortsätt to Till hemskärmen on the way to the end. */}
           <MainButton
-            label={t('newLearner.next')}
+            label={page >= testPage ? t('newLearner.toHome') : t('newLearner.next')}
             spokenLabel={labelOf(page)}
             busyLabel={labelOf(page)}
             busy={false}
             onPress={next}
-            handOver={toQuestions}
-            leavingLabel={t('newLearner.start')}
+            handOver={page >= testPage ? toEnd : toQuestions}
+            leavingLabel={page >= testPage ? t('newLearner.next') : t('newLearner.start')}
             testID="new-learner-next"
           />
         </Animated.View>
@@ -614,7 +770,13 @@ export function NewLearner({
           ]}
           testID="new-learner-quiet"
         >
-          <QuestionRow at={at} page={page} questions={questions.length} onSkip={finish} />
+          <QuestionRow
+            at={at}
+            toEnd={toEnd}
+            page={page}
+            questions={questions.length}
+            onSkip={finish}
+          />
           <WelcomeRow at={at} shown={page === 0} onLater={finish} />
         </Animated.View>
       </Animated.View>
@@ -742,11 +904,14 @@ function WelcomeRow({
  */
 function QuestionRow({
   at,
+  toEnd,
   page,
   questions,
   onSkip,
 }: {
   at: SharedValue<number>;
+  /** From the last question to the end, from 0 to 1, as the row fades out. */
+  toEnd: SharedValue<number>;
   /** The page that the learner is on: 0 is the welcome, and the questions follow. */
   page: number;
   /** How many questions the app has so far. */
@@ -757,9 +922,11 @@ function QuestionRow({
   const fit = useFit();
   const target = useLinkTarget();
   const { width } = useWindowDimensions();
-  const style = useAnimatedStyle(() => ({ opacity: secondHalf(Math.min(1, at.get())) }));
+  const style = useAnimatedStyle(() => ({
+    opacity: secondHalf(Math.min(1, at.get())) * firstHalf(toEnd.get()),
+  }));
   return (
-    <Animated.View style={[styles.quietRow, style]} {...shownTo(page > 0)}>
+    <Animated.View style={[styles.quietRow, style]} {...shownTo(page > 0 && page < endPage)}>
       <View style={styles.between}>
         <Pressable
           accessibilityRole="button"

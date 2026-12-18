@@ -1,6 +1,7 @@
 // S31, getting to know a new learner (D-140), through the app's real layout
-// and router: the welcome and the name (WP-096), the picture (WP-097), and
-// the licence and the level (WP-098). A fake fetch
+// and router: the welcome and the name (WP-096), the picture (WP-097), the
+// licence and the level (WP-098), and the test day and the end (WP-099),
+// and S03's greeting of an account that exists. A fake fetch
 // answers as the API's sign-in does, and says whether the code created the
 // account (SWR-API-107). TC-APP-121 checks the same on a phone, with the look
 // of new-learner-flow-v2.png.
@@ -18,6 +19,25 @@ import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/devi
 
 import { learnerAnswers } from './answers';
 import { introduction } from './introduction';
+
+/** The props of the phone's calendar, which the tests run as iOS shows it. */
+const mockCalendar: {
+  props?: { minimumDate?: Date; onValueChange: (event: { type: string }, date: Date) => void };
+} = {};
+jest.mock('@react-native-community/datetimepicker', () => ({
+  __esModule: true,
+  default: (props: {
+    testID?: string;
+    minimumDate?: Date;
+    onValueChange: (event: { type: string }, date: Date) => void;
+  }) => {
+    mockCalendar.props = props;
+    const { createElement } = jest.requireActual<typeof import('react')>('react');
+    const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+    return createElement(View, { testID: props.testID });
+  },
+  DateTimePickerAndroid: { open: jest.fn() },
+}));
 
 jest.mock('expo-haptics', () => ({
   __esModule: true,
@@ -59,21 +79,21 @@ async function press(name: string | RegExp) {
 }
 
 /** Signs in from the sign-in screen with the right code, which shows S03's answer. */
-async function signIn(initialUrl = '/sign-in') {
+async function signIn(initialUrl = '/sign-in', answer = 'Du är inloggad.') {
   await renderRouter(
     { _layout: RootLayout, index: StartScreen, 'sign-in': SignInScreen },
     { initialUrl },
   );
-  await enterCode();
+  await enterCode(answer);
 }
 
-async function enterCode() {
+async function enterCode(answer = 'Du är inloggad.') {
   await fireEvent.changeText(screen.getByTestId('sign-in-email'), 'amina@exempel.se');
   await fireEvent.press(screen.getByTestId('accept-terms'));
   await fireEvent.press(screen.getByTestId('send-code'));
   await screen.findByTestId('sign-in-code-step');
   await fireEvent.changeText(screen.getByTestId('sign-in-code'), '123456');
-  expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
+  expect(await screen.findByText(answer)).toBeOnTheScreen();
 }
 
 /**
@@ -176,6 +196,7 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
       picture: '',
       licence: '',
       level: '',
+      test: '',
     });
   });
 
@@ -379,6 +400,176 @@ describe('TC-APP-121 S31 follows its design: the licence and the level (SWR-APP-
   });
 });
 
+describe('TC-APP-121 S31 follows its design: the test day and the end (SWR-APP-154, SWR-APP-155, SWR-APP-049)', () => {
+  /** A day the given number of days from today, as the phone's calendar gives it. */
+  function inDays(days: number) {
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() + days);
+    return day;
+  }
+  const written = (day: Date) =>
+    new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      day,
+    );
+  const onCard = (day: Date) =>
+    `Prov ${new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long' }).format(day)}`;
+  const ymd = (day: Date) =>
+    [day.getFullYear(), day.getMonth() + 1, day.getDate()]
+      .map((part) => String(part).padStart(2, '0'))
+      .join('-');
+
+  /** Signs in as a new account and goes on to the test day, with or without a name. */
+  async function toTest(name = 'Amina') {
+    await signIn();
+    await welcome();
+    await press('Börja');
+    await fireEvent.changeText(screen.getByLabelText('Förnamn eller smeknamn'), name);
+    await press('Fortsätt');
+    await press('Fortsätt');
+    await press('Fortsätt');
+    await press('Fortsätt');
+  }
+
+  /** Opens the calendar from the field, picks the day and closes it with Klar. */
+  async function pick(day: Date) {
+    await press(/^Provdag, /);
+    expect(screen.getByTestId('test-day-calendar')).toBeOnTheScreen();
+    await act(async () => {
+      mockCalendar.props?.onValueChange({ type: 'set' }, day);
+      await Promise.resolve();
+    });
+    await press('Klar');
+  }
+
+  it("asks for the test day on question 5 of 5 with the phone's calendar, from today on, and shows it on the card", async () => {
+    await toTest();
+
+    expect(screen.getByRole('header', { name: 'Ditt prov' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Har du bokat provet hos Trafikverket? Välj dagen, så räknar vi ner till den.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Fråga 5 av 5')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Provdag, Välj en dag' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('checkbox', { name: 'Jag har inte bokat provet än', checked: false }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('learner-card-test', hidden)).toBeNull();
+    expectAccessible();
+
+    const day = inDays(86);
+    await pick(day);
+    expect(mockCalendar.props?.minimumDate).toEqual(inDays(0));
+    expect(screen.getByRole('button', { name: `Provdag, ${written(day)}` })).toBeOnTheScreen();
+    expect(learnerAnswers.get().test).toBe(ymd(day));
+    expect(screen.getByTestId('learner-card-test', hidden)).toHaveTextContent(onCard(day));
+  });
+
+  it('empties the day and turns the field off when the test is not booked', async () => {
+    await toTest();
+    await pick(inDays(30));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Jag har inte bokat provet än' }));
+
+    expect(
+      screen.getByRole('checkbox', { name: 'Jag har inte bokat provet än', checked: true }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Provdag, Välj en dag', disabled: true }),
+    ).toBeOnTheScreen();
+    expect(learnerAnswers.get().test).toBe('');
+    expect(screen.queryByTestId('learner-card-test', hidden)).toBeNull();
+  });
+
+  it('ends with the name, the licence and the days left, turns on the check with the success haptic, and opens Home', async () => {
+    const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics');
+    await toTest();
+    await pick(inDays(86));
+    // Only the end's haptic, after the one of S03's right code.
+    haptics.notificationAsync.mockClear();
+    await press('Fortsätt');
+
+    expect(screen.getByRole('header', { name: 'Nu kör vi, Amina.' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Körkort B, och provet är om 86 dagar. Du kan ändra dina svar i Inställningar.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Tillbaka' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Hoppa över' })).toBeNull();
+    expect(screen.getByTestId('learner-card-check', hidden)).toBeOnTheScreen();
+    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
+    expect(haptics.notificationAsync).toHaveBeenCalledWith('success');
+    expectAccessible();
+
+    await press('Till hemskärmen');
+    expect(await screen.findByTestId('settings')).toBeOnTheScreen();
+    expect(introduction.active()).toBe(false);
+  });
+
+  it('says to book the test when it is not booked, and leaves out the name when there is none', async () => {
+    await toTest('');
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Jag har inte bokat provet än' }));
+    await press('Fortsätt');
+
+    expect(screen.getByRole('header', { name: 'Nu kör vi.' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Körkort B. Boka provet när du känner dig redo. Du kan ändra dina svar i Inställningar.',
+      ),
+    ).toBeOnTheScreen();
+  });
+
+  it('counts one day as a day, and the day itself as today', async () => {
+    await toTest();
+    await pick(inDays(1));
+    await press('Fortsätt');
+    expect(screen.getByText(/^Körkort B, och provet är om 1 dag\./)).toBeOnTheScreen();
+
+    await press('Till hemskärmen');
+    await screen.findByTestId('settings');
+  });
+
+  it("takes the phone's Back on the end to Home", async () => {
+    type Listener = Parameters<typeof BackHandler.addEventListener>[1];
+    const listeners: Listener[] = [];
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_, listener) => {
+      listeners.push(listener);
+      return {
+        remove: () => {
+          listeners.splice(listeners.indexOf(listener), 1);
+        },
+      };
+    });
+    await toTest();
+    await press('Fortsätt');
+    expect(screen.getByRole('header', { name: 'Nu kör vi, Amina.' })).toBeOnTheScreen();
+
+    expect(listeners.at(-1)?.({ type: 'hardwareBackPress', timeStamp: Date.now() })).toBe(true);
+    expect(await screen.findByTestId('settings')).toBeOnTheScreen();
+  });
+});
+
+describe('TC-APP-122 S03 greets an account that exists by its chosen name (SWR-APP-156)', () => {
+  it('greets the account by the name that it chose on this phone, without S31', async () => {
+    newAccount = false;
+    learnerAnswers.begin('amina@exempel.se');
+    learnerAnswers.set({ name: ' Amina ' });
+    await signIn('/sign-in', 'Välkommen tillbaka, Amina.');
+    expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Kul att ha dig här.' })).toBeNull();
+  });
+
+  it("says Du är inloggad. to an account without a name, and never greets with another account's name", async () => {
+    newAccount = false;
+    learnerAnswers.begin('haidar@exempel.se');
+    learnerAnswers.set({ name: 'Haidar' });
+    await signIn();
+    expect(screen.queryByText(/Välkommen tillbaka/)).toBeNull();
+  });
+});
+
 describe('the answers belong to the account that gave them (PD-027)', () => {
   it("starts a new account with no answers, also after another account's name on the phone", async () => {
     learnerAnswers.begin('haidar@exempel.se');
@@ -393,6 +584,7 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
       picture: '',
       licence: '',
       level: '',
+      test: '',
     });
     await press('Börja');
     expect(screen.getByLabelText('Förnamn eller smeknamn')).toHaveProp('value', '');
@@ -402,7 +594,7 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
     newAccount = false;
     learnerAnswers.begin('amina@exempel.se');
     learnerAnswers.set({ name: 'Amina' });
-    await signIn();
+    await signIn('/sign-in', 'Välkommen tillbaka, Amina.');
     expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
     expect(learnerAnswers.get()).toEqual({
       account: 'amina@exempel.se',
@@ -410,6 +602,7 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
       picture: '',
       licence: '',
       level: '',
+      test: '',
     });
   });
 });
