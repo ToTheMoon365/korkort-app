@@ -4,6 +4,8 @@
 // the next one fades in and grows. Halfway, both show a third, so that the
 // screen is never empty. What stands still, such as the button at the bottom,
 // changes in two halves: the old fades out, then the new fades in.
+import { ReduceMotion, withSpring, withTiming } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 /** The spring of a page after a tap: it settles without overshoot (expo-animation skill). */
 export const pageSpring = { duration: 400, dampingRatio: 1 } as const;
@@ -36,4 +38,23 @@ export function firstHalf(progress: number): number {
 export function secondHalf(progress: number): number {
   'worklet';
   return Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
+}
+
+/** How long a page fades in or out when the system reduces motion. */
+const pageFade = 300;
+
+/**
+ * Moves a page's value to `to` as the tour's Next does: with the page's
+ * spring, or with a fade of 300 ms when the system reduces motion, since the
+ * fade stays and only the movement goes. `done` runs on the JS thread when
+ * the value arrives.
+ */
+export function toPage(to: number, reduceMotion: boolean, done?: () => void): number {
+  const finish = (finished?: boolean) => {
+    'worklet';
+    if (finished === true && done !== undefined) scheduleOnRN(done);
+  };
+  return reduceMotion
+    ? withTiming(to, { duration: pageFade, reduceMotion: ReduceMotion.Never }, finish)
+    : withSpring(to, { ...pageSpring, reduceMotion: ReduceMotion.Never }, finish);
 }

@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.41
-date: 2026-12-17
+version: 1.42
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -844,6 +844,18 @@ level: system
 status: approved
 ```
 
+### TC-APP-120 S03 follows its design
+
+On the reference Android device and on an iPhone, on a small and on a large phone, ask for a code in S02, once in each of the four interface languages, with an invited tester's address or with the test server of a development build (D-137). Expected: S03 matches `docs/06-ux/mockups/sign-in-flow.png` and `sign-in-motion.png` with the changes of the UX specification, S03. The wave, the round back button, the title line and the picture box stand exactly where S02 has them, and the picture is an open envelope whose letter shows the code as a row of six stars. Under the title stand the explanation with the address, six cells in two groups of three, a small timer that counts down the 10 minutes of the code, Logga in with room above it, and under it the advice to look in the spam folder with an icon. Ändra adress and the wait for a new code stand where the tour's dots stood. The field offers the number keyboard, the phone's autofill of the code and a pasted code, and the sixth digit signs in. With the number keyboard open, the title stays where it stood and the button stays clear of the keyboard. Logga in is always enabled: without six digits it says under the cells what is missing. A wrong code turns the cells red, shakes them once, says under the cells what happened and what to do, and lets a new code go out at once, and a tap on the cells empties them. A blocked code, and a code whose 10 minutes have passed, are said in words under the cells, and the button then sends a new code. Otherwise a new code can be sent 60 seconds after the last one, and the link counts down until then. Without a connection, a line under the cells says so. The right code turns the cells green one after another and shows Du är inloggad., and after one second the app shows the locked function that the learner came from, or Home. The right code and a wrong code each give one haptic. From S02, the content comes in with the tour's page motion while the wave and the back button stand still. With the system setting to remove animations, the shake and the movement are left out, and only the fades and the colours remain. Nothing is cut and nothing scrolls at the normal text size, and at 200 % text size the screen keeps all its content and functions and scrolls. In Arabic the screen is mirrored, while the cells read from left to right. TalkBack reads the field, the button and the links with their names, roles and states, and skips the cells and the picture.
+
+```test
+id: TC-APP-120
+title: S03 follows its design
+verifies: SWR-APP-081
+level: system
+status: approved
+```
+
 ### TC-APP-065 Credentials in secure storage
 
 Inspect the code and a device backup of the pilot build. Expected: session tokens are stored only through expo-secure-store and appear in no file of the local store, no log and no crash report.
@@ -1528,3 +1540,4 @@ status: approved
 | 1.39 | 2026-12-17 | TC-APP-073 and TC-APP-118 passed (WP-088). Tests that carry their IDs run them through the app's layout, router and local store: in `apps/learner/src/screens/access.test.tsx` the free practice and the free exam without an account, the answers kept on the device, the progress, the road signs, the whole practice, the whole exam and the coach locked, and the sign-in from each lock with the chosen function after it, and the sign-in from a lock with the button to try for free, which leads back to the free tier; in `apps/learner/src/welcome/WelcomeTour.test.tsx` the same button on the sign-in after the tour. |
 | 1.40 | 2026-12-17 | Change request for D-135: TC-APP-117 checks that Skip and Get started open the sign-in in place, that Back on the sign-in returns to the tour and that Prova gratis utan konto shows the home screen, instead of the home screen below the sign-in. |
 | 1.41 | 2026-12-17 | WP-057: TC-APP-119 checks the first step of the sign-in, S02, against its design. TC-APP-118 no longer expects a line on what is free under the button that offers the free tier, because the design of the sign-in (#229) leaves that line to the home screen of the free tier. TC-APP-117 also expects the labels of the four pages, which the PO set on the phone, and its automated test checks the place of the labels of pages 2 to 4 and how they fade in a swipe. |
+| 1.42 | 2026-12-18 | WP-058: TC-APP-120 checks the second step of the sign-in, S03, against its design as the PO settled it on the phone (D-138). |

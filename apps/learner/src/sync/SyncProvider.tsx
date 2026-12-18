@@ -195,7 +195,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         revision,
         entitlements,
         owner: owner?.email === email ? owner?.may : undefined,
-        checked: token !== undefined && checkedToken === token,
+        // Without the API, as with the test server (D-137), there is nothing to sync, so the access is known.
+        checked: token !== undefined && (apiUrl === undefined || checkedToken === token),
       }}
     >
       {children}
@@ -236,7 +237,10 @@ export function useSyncedAccess(): Pick<SyncState, 'entitlements' | 'owner'> {
   return { entitlements, owner };
 }
 
-/** Whether the access of the signed-in account is known: its first sync since the sign-in or the start has ended. */
+/**
+ * Whether the access of the signed-in account is known: its first sync since
+ * the sign-in or the start has ended, or the build has no API to sync with.
+ */
 export function useAccessChecked(): boolean {
   return use(SyncContext).checked;
 }

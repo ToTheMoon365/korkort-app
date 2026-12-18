@@ -302,7 +302,7 @@
     "acceptMissing": "Accept the terms to get a code.",
     "sendCode": "Send code",
     "sending": "Sending code\u00a0…",
-    "codeSent": "If the address has an invitation, we have sent a code to {{email}}. The code is valid for 10 minutes.",
+    "codeSent": "If the address has an invitation, we have sent a code to {{email}}.",
     "code": "Code",
     "submit": "Sign in",
     "otherEmail": "Use another address",
@@ -311,7 +311,17 @@
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
     "offline": "The server could not be reached. Check the connection and try again.",
     "tryFree": "Try for free without an account",
-    "done": "You are signed in."
+    "done": "You are signed in.",
+    "codeTitle": "Check your email",
+    "codeExpiresIn": "The code expires in {{time}}",
+    "codeSpam": "Can’t find it? Look in your spam folder.",
+    "codeExpired": "The code has expired. Send a new code.",
+    "codeField": "The code from the email, six digits",
+    "codeMissing": "Enter all six digits of the code.",
+    "checking": "Signing in …",
+    "changeAddress": "Change address",
+    "newCode": "Send a new code",
+    "newCodeIn": "New code in {{time}}"
   },
   "changeEmail": {
     "title": "Change email address",

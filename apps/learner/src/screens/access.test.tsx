@@ -137,21 +137,20 @@ async function wait(ms: number) {
   });
 }
 
-/** Signs in with a code on the sign-in screen. */
+/** Signs in with a code on the sign-in screen: the sixth digit signs in, and the app goes on a second later (WP-058). */
 async function signInWithCode() {
   await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
   await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }));
   await press('Skicka kod');
-  await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
-  await press('Logga in');
+  await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
+  expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
+  await wait(1000);
 }
 
-/** Signs in with a code from the start screen's notice, and goes back to the start screen. */
+/** Signs in with a code from the start screen's notice, which leads back to the start screen. */
 async function signInThroughTheApp() {
   await press('Logga in');
   await signInWithCode();
-  expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
-  await press('Tillbaka');
   await wait(0);
 }
 

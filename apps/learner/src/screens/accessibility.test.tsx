@@ -201,9 +201,11 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     );
     await press('Skicka kod');
     expectAccessible();
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
-    await press('Logga in');
+    // The sixth digit signs in, and the app goes on a second later (WP-058).
+    await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
+    await screen.findByText('Du är inloggad.');
     expectAccessible();
+    await screen.findByTestId('settings', {}, { timeout: 3000 });
 
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');

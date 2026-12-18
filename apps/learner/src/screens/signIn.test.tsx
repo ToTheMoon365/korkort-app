@@ -8,6 +8,7 @@ import Storage from 'expo-sqlite/kv-store';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
+import * as testServer from '../signIn/testServer';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
 
 import { SettingsScreen } from './SettingsScreen';
@@ -75,6 +76,11 @@ async function askForCode(email = '  Tester@Example.org ') {
   await press('Skicka kod');
 }
 
+/** Types a code into S03's field, which the six cells show. */
+async function typeCode(code: string) {
+  await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), code);
+}
+
 describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
   it('TC-APP-063 signs in with the code, keeps the session only in secure storage, and signs out', async () => {
     answer('/api/auth/email-otp/send-verification-otp', 200, { success: true });
@@ -88,23 +94,29 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
       body: { email: 'tester@example.org', type: 'sign-in' },
       authorization: undefined,
     });
+    expect(screen.getByRole('header', { name: 'Kolla din e-post' })).toBeOnTheScreen();
     expect(
       screen.getByText(
-        'Om adressen har en inbjudan har vi skickat en kod till tester@example.org. Koden gäller i 10 minuter.',
+        'Om adressen har en inbjudan har vi skickat en kod till \u2066tester@example.org\u2069.',
       ),
     ).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Logga in' })).toBeDisabled();
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
+    // The button always works: without the whole code, it says what is missing.
     await press('Logga in');
+    expect(screen.getByText('Skriv alla sex siffror i koden.')).toBeOnTheScreen();
+    expect(calls).toHaveLength(1);
+    // The sixth digit signs in, as the button does.
+    await typeCode('123456');
 
     expect(calls[1]?.body).toEqual({ email: 'tester@example.org', otp: '123456' });
     expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
+    // A second later, the session is kept and Home opens (WP-058).
+    expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
     expect([...secureItems().values()]).toEqual(['session-token', 'tester@example.org']);
     // The token goes to no other store on the device (SWR-APP-084).
     expect(keyValueWrites.mock.calls.flat().join(' ')).not.toContain('session-token');
 
-    await press('Tillbaka');
-    expect(screen.getByText('Inloggad som tester@example.org')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('settings'));
+    expect(await screen.findByText('Inloggad som tester@example.org')).toBeOnTheScreen();
     await press('Logga ut');
     expect(calls.at(-1)).toEqual({
       url: '/api/auth/sign-out',
@@ -119,8 +131,7 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     answer('/api/auth/sign-in/email-otp', 400, { code: 'INVALID_OTP' });
     await openSignIn();
     await askForCode();
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
-    await press('Logga in');
+    await typeCode('123456');
 
     expect(
       await screen.findByText(
@@ -128,6 +139,9 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
       ),
     ).toBeOnTheScreen();
     expect(secureItems().size).toBe(0);
+    // A new code may go out at once, without the wait of a minute.
+    expect(screen.getByRole('button', { name: 'Skicka ny kod' })).toBeOnTheScreen();
+    expect(screen.queryByText(/^Ny kod om/)).not.toBeOnTheScreen();
   });
 
   it('tells the learner about too many codes, too many attempts, a wrong address and no connection', async () => {
@@ -144,17 +158,19 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
 
     await askForCode();
     answer('/api/auth/sign-in/email-otp', 403, { code: 'TOO_MANY_ATTEMPTS' });
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '654321');
-    await press('Logga in');
+    await typeCode('654321');
     expect(await screen.findByText('För många fel försök. Be om en ny kod.')).toBeOnTheScreen();
+    // A blocked code needs a new one, which the button then sends.
+    expect(screen.queryByRole('button', { name: 'Logga in' })).not.toBeOnTheScreen();
 
     globalThis.fetch = jest.fn(() => Promise.reject(new Error('No connection.')));
-    await press('Logga in');
+    await press('Skicka ny kod');
     expect(
       await screen.findByText(
         'Det gick inte att nå servern. Kontrollera anslutningen och försök igen.',
       ),
     ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Skicka ny kod' })).toBeOnTheScreen();
   });
 
   it('keeps the session when the app starts again', async () => {
@@ -167,6 +183,7 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
 
   it('says that sign-in opens later while the pilot has no server (D-116)', async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
+    jest.spyOn(testServer, 'inDevelopment').mockReturnValue(false);
     await renderRouter(routes, { initialUrl: '/settings' });
 
     expect(

@@ -86,7 +86,7 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
     await press('Skicka kod');
 
     expect(requests).toEqual(['/api/auth/email-otp/send-verification-otp']);
-    expect(await screen.findByLabelText('Kod')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Koden från mejlet, sex siffror')).toBeOnTheScreen();
   });
 });
 

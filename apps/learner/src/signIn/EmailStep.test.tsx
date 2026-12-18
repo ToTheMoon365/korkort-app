@@ -17,6 +17,8 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { SignInScreen } from '../screens/SignInScreen';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
+import * as testServer from './testServer';
+
 // The tour leads here at the first start, so these tests use the tour's store itself.
 jest.unmock('../welcome/tourStore');
 
@@ -175,6 +177,7 @@ describe('TC-APP-119 S02 follows its design (SWR-APP-081, SWR-APP-082)', () => {
 
   it('says that the sign-in opens later in a build without the API (D-116)', async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
+    jest.spyOn(testServer, 'inDevelopment').mockReturnValue(false);
     await openSignIn();
     await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'amina@exempel.se');
     await fireEvent.press(screen.getByRole('checkbox', { name: acceptance }));

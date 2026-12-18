@@ -302,7 +302,7 @@
     "acceptMissing": "Aqbal shuruudaha si aad koodh u hesho.",
     "sendCode": "Dir koodhka",
     "sending": "Koodhka waa la dirayaa\u00a0…",
-    "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
+    "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}.",
     "code": "Koodh",
     "submit": "Gal",
     "otherEmail": "Isticmaal cinwaan kale",
@@ -311,7 +311,17 @@
     "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale.",
     "tryFree": "Bilaash ku tijaabi adigoo aan akoon lahayn",
-    "done": "Waad gashay."
+    "done": "Waad gashay.",
+    "codeTitle": "Eeg iimaylkaaga",
+    "codeExpiresIn": "Koodhku wuxuu dhacayaa {{time}} kadib",
+    "codeSpam": "Ma helin? Ka eeg galka spam-ka.",
+    "codeExpired": "Koodhku wuu dhacay. Dir koodh cusub.",
+    "codeField": "Koodhka iimaylka, lix tiro",
+    "codeMissing": "Qor dhammaan lixda tiro ee koodhka.",
+    "checking": "Waa la galayaa …",
+    "changeAddress": "Beddel cinwaanka",
+    "newCode": "Dir koodh cusub",
+    "newCodeIn": "Koodh cusub {{time}} kadib"
   },
   "changeEmail": {
     "title": "Beddel cinwaanka iimaylka",
