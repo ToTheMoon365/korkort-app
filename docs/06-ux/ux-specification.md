@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.12
-date: 2026-12-17
+version: 0.13
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -152,6 +152,13 @@ The questions are long, and the screens must never cut a question, an option or 
 - Claude writes the interface texts in all four languages. A native speaker reads the Arabic and Somali before the pilot (RISK-004).
 - No text is part of an image, so that every text can be translated and read aloud.
 
+### 5.8 Screen sizes
+
+- The designs are drawn for 393 × 852 dp, the size of an iPhone 15. On a larger phone a screen grows its texts, controls, icons, corners and spaces by as much as the phone is larger in both directions, at most by a fifth, and the system text size applies on top. On a smaller phone it keeps the sizes of the design, and its texts wrap into more lines (D-136).
+- A tall phone shows no empty space. A screen uses its extra height for larger texts and more room between its groups, and a short phone closes those gaps first, so that nothing scrolls at the normal text size.
+- Texts break into lines of even length. A text under a title never ends in a short line, a line never ends with a word of one letter, such as "i", and a short phrase never breaks: a non-breaking space binds its words.
+- Every screen is checked at 360 × 720, 393 × 852, 412 × 920 and 448 × 997 dp, and at 200 % text size.
+
 ## 6. Navigation and the map of screens
 
 Today the app is a stack of screens. The start screen leads to Practise, Take an exam and Settings, and every other screen has a back button.
@@ -221,6 +228,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** enter the email address and send the code.
 - **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation. The app does not reveal an invitation: S03 says that a code went out if the address has one.
 - **Design:** [sign-in-flow.png](mockups/sign-in-flow.png) shows every state, and [sign-in-motion.png](mockups/sign-in-motion.png) the motion. The screen keeps the tour's wave, and its button stands where the tour's Get started stood.
+- **Changed on the phone:** the PO settled three changes to the drawings on 2026-12-17. A small still picture of a sent letter, tilted over a soft hill, stands beside the title under the wave: from 84 dp wide on a screen 720 dp tall to 124 dp on one 1000 dp tall, and smaller where the wave or the title leaves less room. It never moves when an error appears. The privacy notice stands under the terms, apart from the acceptance. On a tall phone the content stands up to 24 dp lower, and its groups stand from 20 dp apart on a short phone to 28 dp on a tall one (5.8).
 - **Requirements:** SWR-APP-081.
 
 ### S03 Sign-in: code
@@ -517,6 +525,16 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and the 2.5 seconds of SWR-APP-126 count until it has rendered. The card stands close below the lowest point of the wave, so that the mark and the wave read as one, and the line at the bottom has room for twice the text size. On a short or a wide screen, the wave takes at most 40 % of the height, and the card and the wordmark stay below it. The status bar has dark icons on the wave. The app has only its light appearance until WP-052, and so has the launch screen, also when the phone is in dark mode.
 - **Requirements:** SWR-APP-150, SWR-APP-126.
 
+### S30 Welcome tour
+
+- **Purpose:** shows a new learner what the app gives before the sign-in (D-133).
+- **Shows:** four pages under the raised brand wave, each with a picture, a title and a text. 1: the crossroads where every kind of vehicle meets, under the label "Körkortsteori". 2: a practice question, labelled "Scenariofrågor", with the right answer in green and the law. 3: the learner's question to the coach and the coach's answer, marked as made by AI, labelled "Skräddarsydd coach". 4: the six packages, of which car is here now, labelled "Allt i en app". At the bottom stand Skip, the dots and Next, and on the last page Get started above the dots.
+- **Texts:** the titles stand in the middle, all on one line in one size: the largest at which the longest fits, at most the display size. Where that size would be less than 1.25 times the size of the text under the titles, as on a narrow screen, in a long language or at a large text size, every title breaks into its two lines instead. The text under a title starts at the page's margin, as the sign-in's texts do, and holds two sentences in three lines of even length. It grows from 16 sp on a screen 740 dp tall to 18 sp on one 880 dp tall (5.8).
+- **Labels:** each names what its page shows, in a soft blue pill: a book on page 1, a signpost on page 2, the coach's own picture on page 3 and a grid on page 4. The label of page 1 is part of the picture and stands at its top, in the middle. The labels of pages 2 to 4 stand at the right, halfway between the wave and the page, where the wave rises and leaves more room than in the middle. Such a label fades out in the first 15 % of a swipe, before it reaches the wave, and the next page's label fades in at the end of the swipe.
+- **Design:** the screenshots `tour-*.png` in [mockups](mockups/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
+- **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
+- **Requirements:** SWR-APP-151.
+
 ## 8. Flows of the pilot
 
 These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
@@ -697,3 +715,4 @@ Practical notes:
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
 | 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the brand of D-131, which also settles the brand in section 15. The app's background is now milk white. |
 | 0.12 | 2026-12-17 | The PO's design of the sign-in (S02, S03): every state in the mockups, the state where the code is right, when a new code can be sent, and S04's button, which stays enabled and shows an error instead. |
+| 0.13 | 2026-12-18 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose there. New screenshots of the tour in the mockups show them. |

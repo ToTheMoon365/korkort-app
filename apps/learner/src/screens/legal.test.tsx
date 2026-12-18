@@ -56,8 +56,9 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
     await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
 
     expect(screen.getByRole('checkbox', { name: acceptance })).not.toBeChecked();
-    expect(screen.getByRole('button', { name: 'Skicka kod' })).toBeDisabled();
+    // The button works, and says what is missing instead of sending.
     await press('Skicka kod');
+    expect(screen.getByText('Godkänn villkoren för att få en kod.')).toBeOnTheScreen();
     expect(requests).toEqual([]);
 
     await fireEvent.press(screen.getByTestId('privacy-notice'));
@@ -81,6 +82,7 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
     expect(requests).toEqual([]);
     await fireEvent.press(screen.getByRole('checkbox', { name: acceptance }));
     expect(screen.getByRole('checkbox', { name: acceptance })).toBeChecked();
+    expect(screen.queryByText('Godkänn villkoren för att få en kod.')).not.toBeOnTheScreen();
     await press('Skicka kod');
 
     expect(requests).toEqual(['/api/auth/email-otp/send-verification-otp']);

@@ -108,12 +108,21 @@ jest.mock('expo-crypto', () => {
 // few of their functions, so these stand-ins give shared values that hold
 // plain values, and animations that end at once and tell their callbacks so.
 // The stand-in device does not ask for reduced motion (ADR-011).
-jest.mock('react-native-worklets', () => ({
-  __esModule: true,
-  scheduleOnRN: (callback: (...args: unknown[]) => void, ...args: unknown[]) => {
-    callback(...args);
-  },
-}));
+jest.mock('react-native-worklets', () => mockWorklets());
+// expo-router's testing library mocks Worklets with this file, whose
+// callbacks come a moment later, outside the test's act(), so it gets the
+// stand-in too.
+jest.mock('react-native-worklets/src/mock', () => mockWorklets());
+
+/** Stands in for Worklets in the tests: a callback for React runs at once. */
+function mockWorklets() {
+  return {
+    __esModule: true,
+    scheduleOnRN: (callback: (...args: unknown[]) => void, ...args: unknown[]) => {
+      callback(...args);
+    },
+  };
+}
 
 /** Stands in for Reanimated in the tests. */
 function mockReanimated() {
@@ -158,7 +167,16 @@ function mockReanimated() {
         handlers.onScroll?.(event.nativeEvent);
       },
     useAnimatedReaction: () => undefined,
+    useDerivedValue: <T>(updater: () => T) => ({
+      get: updater,
+      get value() {
+        return updater();
+      },
+    }),
+    // The stand-in device has no keyboard on the screen.
+    useAnimatedKeyboard: () => ({ height: useSharedValue(0), state: useSharedValue(0) }),
     useReducedMotion: () => false,
+    ReduceMotion: { System: 'system', Always: 'always', Never: 'never' },
     scrollTo: () => undefined,
     cancelAnimation: () => undefined,
     interpolate: (value: number, input: readonly number[], output: readonly number[]) =>

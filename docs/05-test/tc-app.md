@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.40
+version: 1.41
 date: 2026-12-17
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -832,6 +832,18 @@ level: system
 status: approved
 ```
 
+### TC-APP-119 S02 follows its design
+
+On the reference Android device and on an iPhone, on a small and on a large phone, open the sign-in from the tour, once in each of the four interface languages. Expected: S02 matches `docs/06-ux/mockups/sign-in-flow.png` and `sign-in-motion.png` with the changes of the UX specification, S02. The tour's wave stands still at its place with a round back button on it. Right under the wave stand the title with a small still picture of a sent letter beside it, the explanation, the email field with its label, the acceptance of the terms and the two links, a little lower on a tall phone. Skicka kod stands where Kom igång stood, and Prova gratis utan konto where the dots stood. The field offers the email keyboard and the phone's autofill of the address. Skicka kod is always enabled: with an invalid address or terms that are not accepted, a tap shows each error in words at its field, moves neither the picture nor the title, and sends nothing. While it sends, the button says Skickar kod and takes no second tap. Without a connection, or after too many codes, a line above the button says why, and the field keeps what the learner wrote. With the keyboard open, the content scrolls so that the field and the box show, and the button rides on the keyboard. From the tour, the content comes in with the tour's page motion while the wave and the button stand still and the button's label changes in two halves. With the system setting to remove animations, the content only fades. Nothing is cut and nothing scrolls at the normal text size, and at 200 % text size the screen keeps all its content and functions and scrolls. In Arabic the screen is mirrored. TalkBack reads each control with its name, role and state, and skips the picture.
+
+```test
+id: TC-APP-119
+title: S02 follows its design
+verifies: SWR-APP-081, SWR-APP-082
+level: system
+status: approved
+```
+
 ### TC-APP-065 Credentials in secure storage
 
 Inspect the code and a device backup of the pilot build. Expected: session tokens are stored only through expo-secure-store and appear in no file of the local store, no log and no crash report.
@@ -954,7 +966,7 @@ status: passed
 
 ### TC-APP-118 Try without an account
 
-Open the sign-in without an account, from the tour and from a locked function. Expected: below the sign-in, a visible button offers to try for free without an account, with a line that says what is free. Screen readers announce it as a button, and it leads to the free tier.
+Open the sign-in without an account, from the tour and from a locked function. Expected: at the foot of the sign-in, where the tour's dots stood, a visible button offers to try for free without an account. Screen readers announce it as a button, and it leads to the free tier, whose home screen says what is free.
 
 ```test
 id: TC-APP-118
@@ -978,7 +990,7 @@ status: approved
 
 ### TC-APP-117 Welcome tour
 
-On the reference Android device and on an iPhone, a small and a large screen, install the app anew and start it, once in each of the four interface languages. Expected: after the launch screen, the welcome tour shows page 1 of 4, with the crossroads below the raised blue wave, as drawn in `docs/06-ux/mockups`. Each picture fills the space between the wave and the title, larger on the larger screen and smaller on the smaller, and on a screen of the size of an iPhone 15 its texts read at least at the size of the drawings. The titles stand at the same height on pages 1 to 3, and on page 4 above Get started. Skip, the dots and Next stand in one row at the bottom of pages 1 to 3, and on page 4 the dots stand at the same place under Get started. Next and a swipe move to the next page, also from page 3 to page 4, and in Arabic the pages run from right to left. While the pages move, each page moves as one piece with its picture and its texts, beside the next page and never over it: the page that leaves fades out and shrinks a little, the page that comes fades in and grows, and halfway both show, so that the screen is never empty. The long dot follows the finger, and Skip and Next fade out where they stand while Get started fades in. With the system setting to remove animations, the pages only fade. Page 2 shows a practice question with the right answer in green and the law, page 3 the learner's question to the coach and the coach's answer, marked as made by AI, and page 4 the six packages, of which car is here now. Skip on pages 1 to 3, and Get started on page 4, open the email sign-in in place: the page leaves as it does for the next page, while the wave stands still, and on page 4 Get started stays where it stands and becomes the button that sends the code. Back on the sign-in returns to the page, and Prova gratis utan konto on it shows the home screen. No page moves up or down and no text is cut at the normal text size, and at 200 % text size every page shows all its content, and scrolls where it is taller than the screen. TalkBack reads each picture as one image with its description, the page number and each button, and announces the new page. The next start shows the home screen. A development build offers Show the tour again in the settings, which shows the tour as at the first start without a new install, and a production build does not.
+On the reference Android device and on an iPhone, a small and a large screen, install the app anew and start it, once in each of the four interface languages. Expected: after the launch screen, the welcome tour shows page 1 of 4, with the crossroads below the raised blue wave, as drawn in `docs/06-ux/mockups`. Each picture fills the space between the wave and the title, larger on the larger screen and smaller on the smaller, and on a screen of the size of an iPhone 15 its texts read at least at the size of the drawings. The titles stand at the same height on pages 1 to 3, and on page 4 above Get started. Skip, the dots and Next stand in one row at the bottom of pages 1 to 3, and on page 4 the dots stand at the same place under Get started. Next and a swipe move to the next page, also from page 3 to page 4, and in Arabic the pages run from right to left. While the pages move, each page moves as one piece with its picture and its texts, beside the next page and never over it: the page that leaves fades out and shrinks a little, the page that comes fades in and grows, and halfway both show, so that the screen is never empty. The long dot follows the finger, and Skip and Next fade out where they stand while Get started fades in. With the system setting to remove animations, the pages only fade. Page 2 shows a practice question with the right answer in green and the law, page 3 the learner's question to the coach and the coach's answer, marked as made by AI, and page 4 the six packages, of which car is here now. A soft blue label names what each page shows: Körkortsteori above the crossroads, and at the right, between the wave and the page, Scenariofrågor on page 2, Skräddarsydd coach with the coach's picture on page 3 and Allt i en app on page 4. The labels of pages 2 to 4 fade out early in a swipe and never touch the wave. Skip on pages 1 to 3, and Get started on page 4, open the email sign-in in place: the page leaves as it does for the next page, while the wave stands still, and on page 4 Get started stays where it stands and becomes the button that sends the code. Back on the sign-in returns to the page, and Prova gratis utan konto on it shows the home screen. No page moves up or down and no text is cut at the normal text size, and at 200 % text size every page shows all its content, and scrolls where it is taller than the screen. TalkBack reads each picture as one image with its description, the page number and each button, and announces the new page. The next start shows the home screen. A development build offers Show the tour again in the settings, which shows the tour as at the first start without a new install, and a production build does not.
 
 ```test
 id: TC-APP-117
@@ -1515,3 +1527,4 @@ status: approved
 | 1.38 | 2026-12-17 | TC-APP-074 passed: a Vitest test in packages/local-store/test/free-tier.test.ts that carries its ID runs a phone and a tablet against the API's sync (WP-087). TC-APP-073 no longer verifies SWR-API-062: in the pilot the app takes the free tier from the release that it carries (SWR-APP-112) and does not ask the API for it, and TC-API-060 verifies that requirement. |
 | 1.39 | 2026-12-17 | TC-APP-073 and TC-APP-118 passed (WP-088). Tests that carry their IDs run them through the app's layout, router and local store: in `apps/learner/src/screens/access.test.tsx` the free practice and the free exam without an account, the answers kept on the device, the progress, the road signs, the whole practice, the whole exam and the coach locked, and the sign-in from each lock with the chosen function after it, and the sign-in from a lock with the button to try for free, which leads back to the free tier; in `apps/learner/src/welcome/WelcomeTour.test.tsx` the same button on the sign-in after the tour. |
 | 1.40 | 2026-12-17 | Change request for D-135: TC-APP-117 checks that Skip and Get started open the sign-in in place, that Back on the sign-in returns to the tour and that Prova gratis utan konto shows the home screen, instead of the home screen below the sign-in. |
+| 1.41 | 2026-12-17 | WP-057: TC-APP-119 checks the first step of the sign-in, S02, against its design. TC-APP-118 no longer expects a line on what is free under the button that offers the free tier, because the design of the sign-in (#229) leaves that line to the home screen of the free tier. TC-APP-117 also expects the labels of the four pages, which the PO set on the phone, and its automated test checks the place of the labels of pages 2 to 4 and how they fade in a swipe. |

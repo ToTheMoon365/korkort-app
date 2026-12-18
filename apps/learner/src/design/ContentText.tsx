@@ -3,6 +3,7 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 import { directionOf, type Language } from '../i18n/languages';
 
 import { textStyle } from './AppText';
+import { useFit } from './fit';
 import { colours, fontFamily, fontSizes } from './tokens';
 
 interface ContentTextProps extends TextProps {
@@ -20,10 +21,11 @@ interface ContentTextProps extends TextProps {
  */
 export function ContentText({ language, style, ...props }: ContentTextProps) {
   const direction = directionOf(language);
+  const fit = useFit();
   return (
     <Text
       accessibilityLanguage={language}
-      style={textStyle([styles.text, { direction }, style], direction)}
+      style={textStyle([styles.text, { direction }, style], direction, fit)}
       {...props}
     />
   );

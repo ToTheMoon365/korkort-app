@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { useLanguage } from '../i18n/LanguageProvider';
 
+import { useFit } from './fit';
 import { colours, iconSize } from './tokens';
 
 interface IconProps {
@@ -14,7 +15,10 @@ interface IconProps {
    */
   directional?: boolean;
   colour?: string;
-  /** The size in dp, 24 unless a small picture, such as an example in the welcome tour, needs less. */
+  /**
+   * The size in dp, 24 unless a small picture, such as an example in the
+   * welcome tour, needs less. It grows with the screen in a Fit (D-136).
+   */
   size?: number;
   testID?: string;
 }
@@ -28,6 +32,7 @@ export function Icon({
   testID,
 }: IconProps) {
   const { direction } = useLanguage();
+  const fit = useFit();
   const mirrored = directional && direction === 'rtl';
   return (
     <View
@@ -36,7 +41,7 @@ export function Icon({
       importantForAccessibility="no-hide-descendants"
       style={{ transform: [{ scaleX: mirrored ? -1 : 1 }] }}
     >
-      <Glyph color={colour} size={size} />
+      <Glyph color={colour} size={size * fit} />
     </View>
   );
 }
