@@ -93,6 +93,15 @@ async function welcome() {
   return header;
 }
 
+/** Goes on with the main button to the end of S31, which opens Home. */
+async function goOnToHome() {
+  for (let pages = 0; introduction.active() && pages < 10; pages += 1) {
+    // One page at a time: each press moves to the next page.
+    await press(/^(Fortsätt|Till hemskärmen)$/);
+  }
+  expect(await screen.findByTestId('settings')).toBeOnTheScreen();
+}
+
 describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-154, SWR-APP-155)', () => {
   it('welcomes a new account a second after the right code, with the blank card, Börja and Svara senare, and no back button', async () => {
     await signIn();
@@ -137,7 +146,7 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
     expectAccessible();
   });
 
-  it('goes back to the welcome, which keeps the name, and on with Fortsätt to Home', async () => {
+  it('goes back to the welcome, which keeps the name, and on with Fortsätt to the end', async () => {
     await signIn();
     await welcome();
     await press('Börja');
@@ -149,21 +158,18 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
     await press('Börja');
     expect(screen.getByLabelText('Förnamn eller smeknamn')).toHaveProp('value', 'Amina');
 
-    // Until the other questions come (WP-097 to WP-099), the name's Fortsätt ends S31.
-    await press('Fortsätt');
-    expect(await screen.findByTestId('settings')).toBeOnTheScreen();
+    await goOnToHome();
     expect(introduction.active()).toBe(false);
     expect(learnerAnswers.get().name).toBe('Amina');
   });
 
-  it('goes on without an answer, and the name keeps its default', async () => {
+  it('goes on without an answer, and every answer keeps its default', async () => {
     await signIn();
     await welcome();
     await press('Börja');
-    await press('Fortsätt');
+    await goOnToHome();
 
-    expect(await screen.findByTestId('settings')).toBeOnTheScreen();
-    expect(learnerAnswers.get().name).toBe('');
+    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '', picture: '' });
   });
 
   it('opens Home at once with Svara senare on the welcome', async () => {
@@ -205,6 +211,72 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
   });
 });
 
+describe('TC-APP-121 S31 follows its design: the picture (SWR-APP-154, SWR-APP-155)', () => {
+  const drawings = [
+    'Kort mörkt hår',
+    'Långt mörkt hår',
+    'Slöja',
+    'Lockigt hår',
+    'Ljust hår i knut och glasögon',
+    'Kort hår och skägg',
+    'Rött hår i hästsvans',
+    'Kort lockigt hår',
+  ];
+
+  /** Signs in as a new account, gives the name and goes on to the picture. */
+  async function toPicture(name = 'Amina') {
+    await signIn();
+    await welcome();
+    await press('Börja');
+    await fireEvent.changeText(screen.getByLabelText('Förnamn eller smeknamn'), name);
+    await press('Fortsätt');
+  }
+
+  it('asks for the picture on question 2 of 5: the initial first and chosen, then eight drawings', async () => {
+    await toPicture();
+
+    expect(screen.getByRole('header', { name: 'Din bild' })).toBeOnTheScreen();
+    expect(
+      screen.getByText('Välj en bild som står för dig. Du kan byta den när du vill.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Fråga 2 av 5')).toBeOnTheScreen();
+    expect(screen.queryByText('Fråga 1 av 5')).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Initialen A', checked: true })).toBeOnTheScreen();
+    for (const drawing of drawings) {
+      expect(screen.getByRole('radio', { name: drawing, checked: false })).toBeOnTheScreen();
+    }
+    expect(screen.getAllByRole('radio')).toHaveLength(9);
+    expect(screen.getByTestId('learner-card-letter', hidden)).toHaveTextContent('A');
+    expectAccessible();
+  });
+
+  it('shows the chosen drawing on the card at once, keeps it, and keeps it on the way back', async () => {
+    await toPicture();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Långt mörkt hår' }));
+
+    expect(screen.getByRole('radio', { name: 'Långt mörkt hår', checked: true })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Initialen A', checked: false })).toBeOnTheScreen();
+    expect(screen.getByTestId('learner-card-picture', hidden)).toBeOnTheScreen();
+    expect(screen.queryByTestId('learner-card-letter', hidden)).toBeNull();
+    expect(learnerAnswers.get().picture).toBe('long');
+
+    await press('Tillbaka');
+    expect(screen.getByRole('header', { name: 'Ditt namn' })).toBeOnTheScreen();
+    await press('Fortsätt');
+    expect(screen.getByRole('radio', { name: 'Långt mörkt hår', checked: true })).toBeOnTheScreen();
+
+    // The initial again, which the card then shows.
+    await fireEvent.press(screen.getByRole('radio', { name: 'Initialen A' }));
+    expect(learnerAnswers.get().picture).toBe('');
+    expect(screen.getByTestId('learner-card-letter', hidden)).toHaveTextContent('A');
+  });
+
+  it('offers a plain picture in place of the initial without a name', async () => {
+    await toPicture('');
+    expect(screen.getByRole('radio', { name: 'Ingen bild', checked: true })).toBeOnTheScreen();
+  });
+});
+
 describe('the answers belong to the account that gave them (PD-027)', () => {
   it("starts a new account with no answers, also after another account's name on the phone", async () => {
     learnerAnswers.begin('haidar@exempel.se');
@@ -213,7 +285,7 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
     await welcome();
 
     expect(screen.queryByTestId('learner-card-name', hidden)).toBeNull();
-    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '' });
+    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '', picture: '' });
     await press('Börja');
     expect(screen.getByLabelText('Förnamn eller smeknamn')).toHaveProp('value', '');
   });
@@ -224,7 +296,11 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
     learnerAnswers.set({ name: 'Amina' });
     await signIn();
     expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
-    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: 'Amina' });
+    expect(learnerAnswers.get()).toEqual({
+      account: 'amina@exempel.se',
+      name: 'Amina',
+      picture: '',
+    });
   });
 });
 

@@ -4,9 +4,11 @@
 // and one that the learner does not give keeps its default (SWR-APP-155).
 // The answers belong to the account that gave them: a new account starts
 // with none, so that one learner's answers never show for another on the
-// same phone (PD-027). The questions after the name come in WP-097 to
+// same phone (PD-027). The questions after the picture come in WP-098 and
 // WP-099, and the sync takes the answers to the account in WP-095.
 import Storage from 'expo-sqlite/kv-store';
+
+import { avatars, type AvatarId } from './avatars';
 
 /** What the learner has told so far. */
 export interface LearnerAnswers {
@@ -14,10 +16,12 @@ export interface LearnerAnswers {
   account: string;
   /** The name or nickname that the app calls the learner by, or an empty string. */
   name: string;
+  /** The drawn picture that the learner chose, or an empty string for the initial. */
+  picture: AvatarId | '';
 }
 
 /** The answers before the learner has given any. */
-const noAnswers: LearnerAnswers = { account: '', name: '' };
+const noAnswers: LearnerAnswers = { account: '', name: '', picture: '' };
 
 /** The longest name that the app keeps, which the API takes too (WP-095). */
 export const nameMaxLength = 40;
@@ -36,9 +40,11 @@ function read(): LearnerAnswers {
       typeof data === 'object' && data !== null ? Reflect.get(data, name) : undefined;
     const account = field('account');
     const name = field('name');
+    const picture = avatars.find(({ id }) => id === field('picture'))?.id ?? '';
     return {
       account: typeof account === 'string' ? account : '',
       name: typeof name === 'string' ? name.slice(0, nameMaxLength) : '',
+      picture,
     };
   } catch {
     return noAnswers;

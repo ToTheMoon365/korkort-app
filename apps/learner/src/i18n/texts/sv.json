@@ -431,6 +431,19 @@
     "testTitle": "Ditt prov",
     "nameText": "Vad vill du att vi kallar dig? Bara du ser namnet.",
     "nameLabel": "Förnamn eller smeknamn",
-    "nameHint": "Till exempel Sam"
+    "nameHint": "Till exempel Sam",
+    "pictureText": "Välj en bild som står för dig. Du kan byta den när du vill.",
+    "pictures": {
+      "initial": "Initialen {{letter}}",
+      "plain": "Ingen bild",
+      "short": "Kort mörkt hår",
+      "long": "Långt mörkt hår",
+      "scarf": "Slöja",
+      "curly": "Lockigt hår",
+      "bun": "Ljust hår i knut och glasögon",
+      "beard": "Kort hår och skägg",
+      "ponytail": "Rött hår i hästsvans",
+      "fade": "Kort lockigt hår"
+    }
   }
 }

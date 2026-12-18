@@ -49,16 +49,17 @@ import { WidestTitle } from '../signIn/WidestTitle';
 import { initialOf, learnerAnswers, nameMaxLength } from './answers';
 import { CardRing, cardInRing } from './CardRing';
 import { cardRatio, LearnerCard } from './LearnerCard';
+import { PictureChoices } from './PictureChoices';
 import { hillBox, hillCard, WelcomeHill } from './WelcomeHill';
 
 /** The number of questions, which the ring and the row under the button count (D-140). */
 const questionCount = 5;
 /**
- * The pages of S31 that the app has so far: the welcome and the name
- * (WP-096). The picture, the licence, the level, the test and the end
- * follow in WP-097 to WP-099. Until then, the name's Fortsätt ends S31.
+ * The pages of S31 that the app has so far: the welcome, the name (WP-096)
+ * and the picture (WP-097). The licence, the level, the test and the end
+ * follow in WP-098 and WP-099. Until then, the picture's Fortsätt ends S31.
  */
-const pages = ['welcome', 'name'] as const;
+const pages = ['welcome', 'name', 'picture'] as const;
 
 /** How far above the keyboard the button rides, as on S02. */
 const ride = spacing.m - spacing.xs;
@@ -83,7 +84,8 @@ interface Place {
  * and the card in a ring in the picture box beside the title. The ring fills
  * a fifth with each question, and the row under the button says which
  * question it is. The card fills in as the learner answers: the name, typed
- * on the first question, shows on it at once, and its initial in the photo.
+ * on the first question, shows on it at once, and its initial in the photo,
+ * and the picture chosen on the second takes the photo.
  *
  * Every answer is optional. Svara senare on the welcome and Hoppa över on a
  * question end S31 at once, and Fortsätt without an answer goes on. Back,
@@ -134,6 +136,7 @@ export function NewLearner({
   const [page, setPage] = useState(0);
   const at = useSharedValue(0);
   const [name, setName] = useState(() => learnerAnswers.get().name);
+  const [avatar, setAvatar] = useState(() => learnerAnswers.get().picture);
 
   // Measured on the device.
   const stepHeight = useSharedValue(0);
@@ -366,7 +369,7 @@ export function NewLearner({
           <RoundBack onPress={back} style={backStyle} />
         </View>
         <Animated.View
-          style={[{ height: Math.max(...pageHeights) }, arriving]}
+          style={[{ height: pageHeights[page] ?? 0 }, arriving]}
           onLayout={(event: LayoutChangeEvent) => {
             contentTop.set(event.nativeEvent.layout.y);
             setPageWidth(event.nativeEvent.layout.width);
@@ -385,7 +388,30 @@ export function NewLearner({
               onLayout={onPageLayout(index)}
               testID={`new-learner-${key}`}
             >
-              {key === 'welcome' ? (
+              {key === 'picture' ? (
+                <>
+                  <AppText
+                    variant="display"
+                    accessibilityRole="header"
+                    style={styles.title}
+                    {...evenLines}
+                  >
+                    {t('newLearner.pictureTitle')}
+                  </AppText>
+                  <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+                    {t('newLearner.pictureText')}
+                  </AppText>
+                  <PictureChoices
+                    width={pageWidth}
+                    letter={initialOf(trimmed)}
+                    chosen={avatar}
+                    onChoose={(chosen) => {
+                      setAvatar(chosen);
+                      learnerAnswers.set({ picture: chosen });
+                    }}
+                  />
+                </>
+              ) : key === 'welcome' ? (
                 <>
                   <View
                     onLayout={(event: LayoutChangeEvent) => {
@@ -488,7 +514,12 @@ export function NewLearner({
               style={[styles.card, { top: largeCard.y, left: largeCard.x }, cardStyle]}
               pointerEvents="none"
             >
-              <LearnerCard width={largeCard.width} name={trimmed} letter={initialOf(trimmed)} />
+              <LearnerCard
+                width={largeCard.width}
+                name={trimmed}
+                letter={initialOf(trimmed)}
+                picture={avatar}
+              />
             </Animated.View>
           ) : null}
         </Animated.View>
@@ -675,6 +706,7 @@ function QuestionRow({
   const { t } = useTranslation();
   const fit = useFit();
   const target = useLinkTarget();
+  const { width } = useWindowDimensions();
   const style = useAnimatedStyle(() => ({ opacity: secondHalf(Math.min(1, at.get())) }));
   return (
     <Animated.View style={[styles.quietRow, style]} {...shownTo(page > 0)}>
@@ -706,6 +738,7 @@ function QuestionRow({
               at={at}
               last={offset + 1 === questions}
               shown={page === offset + 1}
+              room={width}
             />
           ))}
         </View>
@@ -714,18 +747,24 @@ function QuestionRow({
   );
 }
 
-/** "Fråga 2 av 5": the first stands in the row, and the others over it. */
+/**
+ * "Fråga 2 av 5": the first stands in the row, and the others over it, at its
+ * end, in a box as wide as the screen, so that a wider count never wraps.
+ */
 function QuestionCount({
   question,
   at,
   last,
   shown,
+  room,
 }: {
   question: number;
   at: SharedValue<number>;
   /** Whether no question follows yet, so that the count stays as the pages go on. */
   last: boolean;
   shown: boolean;
+  /** The width that a count over the first may take. */
+  room: number;
 }) {
   const { t } = useTranslation();
   const style = useAnimatedStyle(() => {
@@ -735,7 +774,7 @@ function QuestionCount({
   });
   return (
     <Animated.View
-      style={[question === 1 ? undefined : styles.countOver, style]}
+      style={[question === 1 ? undefined : [styles.countOver, { width: room }], style]}
       {...shownTo(shown)}
     >
       <AppText style={styles.muted} testID={shown ? 'new-learner-count' : undefined}>
@@ -832,6 +871,7 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     end: 0,
+    alignItems: 'flex-end',
     justifyContent: 'center',
   },
   quietLink: {

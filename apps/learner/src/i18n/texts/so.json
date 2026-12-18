@@ -431,6 +431,19 @@
     "testTitle": "Imtixaankaaga",
     "nameText": "Maxaad jeceshahay inaan kugu magacowno? Adiga keliya ayaa arka magaca.",
     "nameLabel": "Magaca hore ama naanays",
-    "nameHint": "Tusaale ahaan Sam"
+    "nameHint": "Tusaale ahaan Sam",
+    "pictureText": "Dooro sawir adiga ku matalaya. Waad beddeli kartaa wakhti kasta.",
+    "pictures": {
+      "initial": "Xarafka hore {{letter}}",
+      "plain": "Sawir ma leh",
+      "short": "Timo gaagaaban oo madow",
+      "long": "Timo dhaadheer oo madow",
+      "scarf": "Masar",
+      "curly": "Timo duuduuban",
+      "bun": "Timo khafiif ah oo la duubay iyo muraayad",
+      "beard": "Timo gaagaaban iyo gadh",
+      "ponytail": "Timo cas oo dabo faras ah",
+      "fade": "Timo gaagaaban oo duuduuban"
+    }
   }
 }

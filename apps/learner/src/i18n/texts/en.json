@@ -431,6 +431,19 @@
     "testTitle": "Your test",
     "nameText": "What would you like us to call you? Only you see the name.",
     "nameLabel": "First name or nickname",
-    "nameHint": "For example Sam"
+    "nameHint": "For example Sam",
+    "pictureText": "Choose a picture that stands for you. You can change it whenever you like.",
+    "pictures": {
+      "initial": "The initial {{letter}}",
+      "plain": "No picture",
+      "short": "Short dark hair",
+      "long": "Long dark hair",
+      "scarf": "Headscarf",
+      "curly": "Curly hair",
+      "bun": "Fair hair in a bun, and glasses",
+      "beard": "Short hair and a beard",
+      "ponytail": "Red hair in a ponytail",
+      "fade": "Short curly hair"
+    }
   }
 }
