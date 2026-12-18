@@ -49,17 +49,21 @@ import { WidestTitle } from '../signIn/WidestTitle';
 import { initialOf, learnerAnswers, nameMaxLength } from './answers';
 import { CardRing, cardInRing } from './CardRing';
 import { cardRatio, LearnerCard } from './LearnerCard';
+import { LevelChoices } from './LevelChoices';
+import { LicenceChoices } from './LicenceChoices';
 import { PictureChoices } from './PictureChoices';
 import { hillBox, hillCard, WelcomeHill } from './WelcomeHill';
 
 /** The number of questions, which the ring and the row under the button count (D-140). */
 const questionCount = 5;
 /**
- * The pages of S31 that the app has so far: the welcome, the name (WP-096)
- * and the picture (WP-097). The licence, the level, the test and the end
- * follow in WP-098 and WP-099. Until then, the picture's Fortsätt ends S31.
+ * The pages of S31 that the app has so far: the welcome, the name (WP-096),
+ * the picture (WP-097), the licence and the level (WP-098). The test and the
+ * end follow in WP-099. Until then, the level's Fortsätt ends S31.
  */
-const pages = ['welcome', 'name', 'picture'] as const;
+const pages = ['welcome', 'name', 'picture', 'licence', 'level'] as const;
+/** The first page on which the card shows the licence, which is car B until the learner chooses. */
+const licencePage = pages.indexOf('licence');
 
 /** How far above the keyboard the button rides, as on S02. */
 const ride = spacing.m - spacing.xs;
@@ -85,7 +89,8 @@ interface Place {
  * a fifth with each question, and the row under the button says which
  * question it is. The card fills in as the learner answers: the name, typed
  * on the first question, shows on it at once, and its initial in the photo,
- * and the picture chosen on the second takes the photo.
+ * the picture chosen on the second takes the photo, and from the third, the
+ * licence, its second line shows car B.
  *
  * Every answer is optional. Svara senare on the welcome and Hoppa över on a
  * question end S31 at once, and Fortsätt without an answer goes on. Back,
@@ -137,6 +142,7 @@ export function NewLearner({
   const at = useSharedValue(0);
   const [name, setName] = useState(() => learnerAnswers.get().name);
   const [avatar, setAvatar] = useState(() => learnerAnswers.get().picture);
+  const [level, setLevel] = useState(() => learnerAnswers.get().level);
 
   // Measured on the device.
   const stepHeight = useSharedValue(0);
@@ -388,7 +394,48 @@ export function NewLearner({
               onLayout={onPageLayout(index)}
               testID={`new-learner-${key}`}
             >
-              {key === 'picture' ? (
+              {key === 'licence' ? (
+                <>
+                  <AppText
+                    variant="display"
+                    accessibilityRole="header"
+                    style={styles.title}
+                    {...evenLines}
+                  >
+                    {t('newLearner.licenceTitle')}
+                  </AppText>
+                  <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+                    {t('newLearner.licenceText')}
+                  </AppText>
+                  <LicenceChoices
+                    width={pageWidth}
+                    onChoose={(chosen) => {
+                      learnerAnswers.set({ licence: chosen });
+                    }}
+                  />
+                </>
+              ) : key === 'level' ? (
+                <>
+                  <AppText
+                    variant="display"
+                    accessibilityRole="header"
+                    style={styles.title}
+                    {...evenLines}
+                  >
+                    {t('newLearner.levelTitle')}
+                  </AppText>
+                  <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
+                    {t('newLearner.levelText')}
+                  </AppText>
+                  <LevelChoices
+                    chosen={level}
+                    onChoose={(chosen) => {
+                      setLevel(chosen);
+                      learnerAnswers.set({ level: chosen });
+                    }}
+                  />
+                </>
+              ) : key === 'picture' ? (
                 <>
                   <AppText
                     variant="display"
@@ -519,6 +566,9 @@ export function NewLearner({
                 name={trimmed}
                 letter={initialOf(trimmed)}
                 picture={avatar}
+                licence={
+                  page >= licencePage ? { mark: 'B', name: t('welcome.packages.car') } : undefined
+                }
               />
             </Animated.View>
           ) : null}

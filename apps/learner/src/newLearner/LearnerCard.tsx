@@ -24,6 +24,18 @@ export const cardMiddle = { x: 501, y: 459, reach: 392 } as const;
 const turn = -10;
 /** The lines of the card, as the brand mark draws them when they are empty. */
 const lines = { start: 483, name: 381, nameSize: 66, nameEnd: 790 } as const;
+/**
+ * The second line, the licence, as new-learner-flow-v2.png draws it: the
+ * licence's letter, white in a blue box, and the package's name after it.
+ */
+const licenceLine = {
+  box: { x: 483, y: 397, width: 84, height: 52, radius: 14 },
+  markSize: 42,
+  markBaseline: 438,
+  name: 589,
+  nameSize: 48,
+  nameBaseline: 440,
+} as const;
 const photo = {
   x: 221,
   y: 317,
@@ -46,7 +58,7 @@ const lineShare = 1.25;
  * The learner's licence card (S31, D-140): the card of the brand mark, which
  * fills in as the learner answers. The photo shows the picture that the
  * learner chose, or else the initial of the name, or the mark's plain person
- * without a name, and the first line shows the name.
+ * without a name, the first line shows the name, and the second the licence.
  * The lines that are not answered yet stay the mark's empty bars. With
  * `check` the green badge of the brand mark comes on, from 0 to 1.
  *
@@ -59,12 +71,15 @@ export function LearnerCard({
   name = '',
   letter = '',
   picture = '',
+  licence,
   check = 0,
 }: {
   width: number;
   name?: string;
   letter?: string;
   picture?: AvatarId | '';
+  /** The licence's letter, such as B, and the package's name, such as Bil. */
+  licence?: { mark: string; name: string };
   check?: number;
 }) {
   const { fontScale } = useWindowDimensions();
@@ -126,11 +141,20 @@ export function LearnerCard({
             </>
           ) : null}
           <Path
-            d={`${name === '' ? 'M483 357 H747 ' : ''}M483 423 H667 M483 489 H707`}
+            d={`${name === '' ? 'M483 357 H747 ' : ''}${licence ? '' : 'M483 423 H667 '}M483 489 H707`}
             stroke={brandColours.line}
             strokeWidth={36}
             strokeLinecap="round"
           />
+          {licence ? (
+            <Rect
+              transform={`translate(${String(licenceLine.box.x)} ${String(licenceLine.box.y)})`}
+              width={licenceLine.box.width}
+              height={licenceLine.box.height}
+              rx={licenceLine.box.radius}
+              fill={colours.accent}
+            />
+          ) : null}
         </G>
         {check > 0 ? (
           <G
@@ -212,6 +236,41 @@ export function LearnerCard({
             {name}
           </Text>
         )}
+        {licence ? (
+          <>
+            <Text
+              style={[
+                styles.mark,
+                at(licenceLine.box.x, licenceLine.markBaseline - licenceLine.markSize),
+                {
+                  width: licenceLine.box.width * scale,
+                  fontSize: size(licenceLine.markSize),
+                  lineHeight: size(licenceLine.markSize * lineShare),
+                },
+              ]}
+              numberOfLines={1}
+              testID="learner-card-licence"
+            >
+              {licence.mark}
+            </Text>
+            <Text
+              style={[
+                styles.name,
+                at(licenceLine.name, licenceLine.nameBaseline - licenceLine.nameSize),
+                {
+                  width: (lines.nameEnd - licenceLine.name) * scale,
+                  fontSize: size(licenceLine.nameSize),
+                  lineHeight: size(licenceLine.nameSize * lineShare),
+                },
+              ]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.4}
+            >
+              {licence.name}
+            </Text>
+          </>
+        ) : null}
       </View>
     </View>
   );
@@ -230,6 +289,14 @@ const styles = StyleSheet.create({
   letter: {
     position: 'absolute',
     color: colours.accent,
+    fontFamily,
+    fontWeight: '600',
+    textAlign: 'center',
+    includeFontPadding: false,
+  },
+  mark: {
+    position: 'absolute',
+    color: colours.onAccent,
     fontFamily,
     fontWeight: '600',
     textAlign: 'center',

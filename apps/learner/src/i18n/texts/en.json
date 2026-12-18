@@ -444,6 +444,16 @@
       "beard": "Short hair and a beard",
       "ponytail": "Red hair in a ponytail",
       "fade": "Short curly hair"
+    },
+    "licenceText": "Which licence are you studying for? Car is here now, and more will follow.",
+    "levelText": "How far have you come with the theory? Then we know where to start.",
+    "levels": {
+      "begun": "I have just started",
+      "begunDetail": "We start with the basics.",
+      "some": "I have studied a fair bit",
+      "someDetail": "We mix questions from every area.",
+      "soon": "I take the test soon",
+      "soonDetail": "We start with whole exams."
     }
   }
 }
