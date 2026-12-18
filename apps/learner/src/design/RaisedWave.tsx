@@ -36,7 +36,9 @@ export function raisedWaveEdge(width: number, height: number, from: number, to: 
  * The brand wave, raised, at the top of the welcome tour and of the sign-in,
  * which continues the tour (D-135). Both draw it at the same place from the
  * same size of the window, so that it stands still from one to the other.
- * It is decoration, so screen readers skip it.
+ * It is decoration, so screen readers skip it. It is laid out from left to
+ * right in every language, so that it never mirrors, also where Android lays
+ * the whole app out from right to left, as for a phone in Arabic.
  */
 export function RaisedWave({ width, height }: { width: number; height: number }) {
   return (
@@ -64,5 +66,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
+    direction: 'ltr',
   },
 });

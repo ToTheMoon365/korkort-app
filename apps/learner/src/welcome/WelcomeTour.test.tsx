@@ -95,11 +95,11 @@ async function measureLabels() {
   });
 }
 
-/** The style of a page's label. */
+/** The style of the row that holds a page's label. */
 function labelStyle(page: number): ViewStyle {
   return (
     StyleSheet.flatten(
-      screen.getByTestId(`welcome-page-${String(page)}-label`, { includeHiddenElements: true })
+      screen.getByTestId(`welcome-page-${String(page)}-label-row`, { includeHiddenElements: true })
         .props.style as StyleProp<ViewStyle>,
     ) ?? {}
   );
@@ -339,7 +339,9 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     const end = width - pageMargin * fit;
     const wave = raisedWaveEdge(width, height, end - 150, end);
     for (const page of [2, 3, 4]) {
-      expect(labelStyle(page).right).toBeCloseTo(pageMargin * fit);
+      // At the right in every language, as the wave, which never mirrors.
+      expect(labelStyle(page)).toMatchObject({ direction: 'ltr', alignItems: 'flex-end' });
+      expect(labelStyle(page).paddingHorizontal).toBeCloseTo(pageMargin * fit);
       expect(labelStyle(page).top).toBeCloseTo((wave + top - 34) / 2);
     }
 

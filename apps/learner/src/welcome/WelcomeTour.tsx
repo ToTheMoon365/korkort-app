@@ -801,17 +801,23 @@ function TourPage({
       {label === undefined ? null : (
         <Animated.View
           style={[
-            styles.label,
-            { top: labelTop ?? 0, right: pageMargin * fit, maxWidth: width - 2 * pageMargin * fit },
+            styles.labelRow,
+            { top: labelTop ?? 0, paddingHorizontal: pageMargin * fit },
             labelTop === undefined ? styles.hidden : labelAway,
           ]}
-          onLayout={(event: LayoutChangeEvent) => {
-            const layout = event.nativeEvent.layout;
-            onLabel(layout.width, layout.height);
-          }}
-          testID={`${testID}-label`}
+          pointerEvents="box-none"
+          testID={`${testID}-label-row`}
         >
-          {label}
+          <View
+            style={{ direction }}
+            onLayout={(event: LayoutChangeEvent) => {
+              const layout = event.nativeEvent.layout;
+              onLabel(layout.width, layout.height);
+            }}
+            testID={`${testID}-label`}
+          >
+            {label}
+          </View>
         </Animated.View>
       )}
       <View style={styles.region} testID={`${testID}-region`}>
@@ -968,9 +974,17 @@ const styles = StyleSheet.create({
     width: 4000,
     opacity: 0,
   },
-  // Right in every language, as the wave above it.
-  label: {
+  // A row as wide as the page, laid out from left to right in every language,
+  // holds the label at its right, under the wave's high side, as the wave is
+  // the same in every language. Its sides are the same, so that Android, which
+  // swaps left and right where it lays the app out from right to left, cannot
+  // move it.
+  labelRow: {
     position: 'absolute',
+    left: 0,
+    right: 0,
+    direction: 'ltr',
+    alignItems: 'flex-end',
   },
   region: {
     flexGrow: 1,

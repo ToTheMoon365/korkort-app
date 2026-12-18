@@ -473,6 +473,12 @@ export function EmailStep({
         }}
         testID="action-bar"
       >
+        {/*
+          The page's background behind the button and the row under it, solid
+          when the page is, so that a page that scrolls under them, as at a
+          large text size, never shows through the row.
+        */}
+        <Animated.View style={[styles.background, solid]} pointerEvents="none" />
         {refusal === undefined ? null : (
           <Animated.View style={[{ marginBottom: spacing.m * fit }, refusalMotion]}>
             <Problem
