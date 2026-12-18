@@ -232,9 +232,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // Every mark has a fill from the start, the sheet's own colour but on the
+  // chosen and the pressed day: Android draws square a round fill that a view
+  // gets after it has been drawn.
   mark: {
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colours.background,
   },
   today: {
     borderWidth: 1.5,
@@ -253,9 +257,11 @@ const styles = StyleSheet.create({
     color: colours.mutedText,
     opacity: 0.45,
   },
+  // The arrow's fill too is there from the start, for its round press (see mark).
   arrow: {
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colours.background,
   },
   off: {
     opacity: 0.4,
