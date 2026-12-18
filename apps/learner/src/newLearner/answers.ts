@@ -4,11 +4,23 @@
 // and one that the learner does not give keeps its default (SWR-APP-155).
 // The answers belong to the account that gave them: a new account starts
 // with none, so that one learner's answers never show for another on the
-// same phone (PD-027). The questions after the picture come in WP-098 and
-// WP-099, and the sync takes the answers to the account in WP-095.
+// same phone (PD-027). The test day comes in WP-099, and the sync takes the
+// answers to the account in WP-095.
 import Storage from 'expo-sqlite/kv-store';
 
 import { avatars, type AvatarId } from './avatars';
+
+/** The licence packages that the learner can choose: car B is here now, and the others come (D-129). */
+const licences = ['B'] as const;
+export type Licence = (typeof licences)[number];
+
+/**
+ * How far the learner has come with the theory, which says where practice
+ * starts: with the basics, with questions from every area, or with whole
+ * exams. "Just begun" is the default (SWR-APP-155).
+ */
+export const levels = ['begun', 'some', 'soon'] as const;
+export type Level = (typeof levels)[number];
 
 /** What the learner has told so far. */
 export interface LearnerAnswers {
@@ -18,10 +30,14 @@ export interface LearnerAnswers {
   name: string;
   /** The drawn picture that the learner chose, or an empty string for the initial. */
   picture: AvatarId | '';
+  /** The licence package that the learner chose, or an empty string for car B. */
+  licence: Licence | '';
+  /** How far the learner has come, or an empty string for "just begun". */
+  level: Level | '';
 }
 
 /** The answers before the learner has given any. */
-const noAnswers: LearnerAnswers = { account: '', name: '', picture: '' };
+const noAnswers: LearnerAnswers = { account: '', name: '', picture: '', licence: '', level: '' };
 
 /** The longest name that the app keeps, which the API takes too (WP-095). */
 export const nameMaxLength = 40;
@@ -40,11 +56,12 @@ function read(): LearnerAnswers {
       typeof data === 'object' && data !== null ? Reflect.get(data, name) : undefined;
     const account = field('account');
     const name = field('name');
-    const picture = avatars.find(({ id }) => id === field('picture'))?.id ?? '';
     return {
       account: typeof account === 'string' ? account : '',
       name: typeof name === 'string' ? name.slice(0, nameMaxLength) : '',
-      picture,
+      picture: avatars.find(({ id }) => id === field('picture'))?.id ?? '',
+      licence: licences.find((licence) => licence === field('licence')) ?? '',
+      level: levels.find((level) => level === field('level')) ?? '',
     };
   } catch {
     return noAnswers;

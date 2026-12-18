@@ -444,6 +444,16 @@
       "beard": "Timo gaagaaban iyo gadh",
       "ponytail": "Timo cas oo dabo faras ah",
       "fade": "Timo gaagaaban oo duuduuban"
+    },
+    "licenceText": "Liisan noocee ah ayaad u akhrinaysaa? Baabuurku hadda waa diyaar, kuwo kalena way imaan doonaan.",
+    "levelText": "Intee in le'eg ayaad ka gaartay aragtida? Markaas waxaan ognahay meesha aan ka bilaabayno.",
+    "levels": {
+      "begun": "Hadda ayaan bilaabay",
+      "begunDetail": "Waxaan ku bilaabaynaa aasaaska.",
+      "some": "Wax badan ayaan bartay",
+      "someDetail": "Waxaan isku daraynaa su'aalo ka yimid qaybaha oo dhan.",
+      "soon": "Imtixaanka ayaan dhowaan galayaa",
+      "soonDetail": "Waxaan ku bilaabaynaa imtixaanno dhammaystiran."
     }
   }
 }

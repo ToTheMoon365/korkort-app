@@ -1,5 +1,6 @@
 // S31, getting to know a new learner (D-140), through the app's real layout
-// and router: the welcome and the name, which WP-096 builds. A fake fetch
+// and router: the welcome and the name (WP-096), the picture (WP-097), and
+// the licence and the level (WP-098). A fake fetch
 // answers as the API's sign-in does, and says whether the code created the
 // account (SWR-API-107). TC-APP-121 checks the same on a phone, with the look
 // of new-learner-flow-v2.png.
@@ -169,7 +170,13 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
     await press('Börja');
     await goOnToHome();
 
-    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '', picture: '' });
+    expect(learnerAnswers.get()).toEqual({
+      account: 'amina@exempel.se',
+      name: '',
+      picture: '',
+      licence: '',
+      level: '',
+    });
   });
 
   it('opens Home at once with Svara senare on the welcome', async () => {
@@ -247,6 +254,8 @@ describe('TC-APP-121 S31 follows its design: the picture (SWR-APP-154, SWR-APP-1
     }
     expect(screen.getAllByRole('radio')).toHaveLength(9);
     expect(screen.getByTestId('learner-card-letter', hidden)).toHaveTextContent('A');
+    // The licence comes on the card with its own question.
+    expect(screen.queryByTestId('learner-card-licence', hidden)).toBeNull();
     expectAccessible();
   });
 
@@ -277,6 +286,99 @@ describe('TC-APP-121 S31 follows its design: the picture (SWR-APP-154, SWR-APP-1
   });
 });
 
+describe('TC-APP-121 S31 follows its design: the licence and the level (SWR-APP-154, SWR-APP-155)', () => {
+  const coming = [
+    'Moped, Körkort AM, Kommer',
+    'MC, Körkort A, Kommer',
+    'Taxi, Taxiförarlegitimation, Kommer',
+    'Lastbil, Körkort C, Kommer',
+    'Buss, Körkort D, Kommer',
+  ];
+  const levels = [
+    'Jag har precis börjat, Vi börjar med grunderna.',
+    'Jag har pluggat en del, Vi blandar frågor från alla områden.',
+    'Jag gör provet snart, Vi börjar med hela prov.',
+  ];
+
+  /** Signs in as a new account and goes on without answers to the licence. */
+  async function toLicence() {
+    await signIn();
+    await welcome();
+    await press('Börja');
+    await fireEvent.changeText(screen.getByLabelText('Förnamn eller smeknamn'), 'Amina');
+    await press('Fortsätt');
+    await press('Fortsätt');
+  }
+
+  it('asks for the licence on question 3 of 5: car B chosen, and the five others coming', async () => {
+    await toLicence();
+
+    expect(screen.getByRole('header', { name: 'Ditt körkort' })).toBeOnTheScreen();
+    expect(
+      screen.getByText('Vilket körkort pluggar du för? Bil finns nu, och fler kommer efter hand.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Fråga 3 av 5')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('radio', { name: 'Bil, Körkort B, Finns nu', checked: true }),
+    ).toBeOnTheScreen();
+    for (const name of coming) {
+      expect(screen.getByRole('radio', { name, checked: false, disabled: true })).toBeOnTheScreen();
+    }
+    expect(screen.getAllByRole('radio')).toHaveLength(6);
+    // The card shows car B from this question on.
+    expect(screen.getByTestId('learner-card-licence', hidden)).toHaveTextContent('B');
+    expect(
+      within(screen.getByTestId('learner-card', hidden)).getByText('Bil', hidden),
+    ).toBeOnTheScreen();
+    expectAccessible();
+  });
+
+  it('keeps car B, and a package that comes cannot be chosen', async () => {
+    await toLicence();
+    await fireEvent.press(screen.getByRole('radio', { name: coming[0] }));
+    expect(learnerAnswers.get().licence).toBe('');
+    expect(screen.getByRole('radio', { name: coming[0], checked: false })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Bil, Körkort B, Finns nu' }));
+    expect(learnerAnswers.get().licence).toBe('B');
+  });
+
+  it('asks for the level on question 4 of 5, with none chosen until the learner taps one', async () => {
+    await toLicence();
+    await press('Fortsätt');
+
+    expect(screen.getByRole('header', { name: 'Din nivå' })).toBeOnTheScreen();
+    expect(
+      screen.getByText('Hur långt har du kommit med teorin? Då vet vi var vi ska börja.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Fråga 4 av 5')).toBeOnTheScreen();
+    for (const name of levels) {
+      expect(screen.getByRole('radio', { name, checked: false })).toBeOnTheScreen();
+    }
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    expect(screen.getByTestId('learner-card-licence', hidden)).toHaveTextContent('B');
+    expectAccessible();
+
+    await fireEvent.press(screen.getByRole('radio', { name: levels[1] }));
+    expect(screen.getByRole('radio', { name: levels[1], checked: true })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: levels[0], checked: false })).toBeOnTheScreen();
+    expect(learnerAnswers.get().level).toBe('some');
+
+    // The answer stays on the way back and on again.
+    await press('Tillbaka');
+    expect(screen.getByRole('header', { name: 'Ditt körkort' })).toBeOnTheScreen();
+    await press('Fortsätt');
+    expect(screen.getByRole('radio', { name: levels[1], checked: true })).toBeOnTheScreen();
+  });
+
+  it('goes on from the level without a choice, which keeps "just begun" as the default', async () => {
+    await toLicence();
+    await press('Fortsätt');
+    await goOnToHome();
+    expect(learnerAnswers.get().level).toBe('');
+  });
+});
+
 describe('the answers belong to the account that gave them (PD-027)', () => {
   it("starts a new account with no answers, also after another account's name on the phone", async () => {
     learnerAnswers.begin('haidar@exempel.se');
@@ -285,7 +387,13 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
     await welcome();
 
     expect(screen.queryByTestId('learner-card-name', hidden)).toBeNull();
-    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '', picture: '' });
+    expect(learnerAnswers.get()).toEqual({
+      account: 'amina@exempel.se',
+      name: '',
+      picture: '',
+      licence: '',
+      level: '',
+    });
     await press('Börja');
     expect(screen.getByLabelText('Förnamn eller smeknamn')).toHaveProp('value', '');
   });
@@ -300,6 +408,8 @@ describe('the answers belong to the account that gave them (PD-027)', () => {
       account: 'amina@exempel.se',
       name: 'Amina',
       picture: '',
+      licence: '',
+      level: '',
     });
   });
 });

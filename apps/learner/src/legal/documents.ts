@@ -60,7 +60,7 @@ function privacyNotice(name: string, email: string): LegalDocument {
         paragraphs: [
           'Appen sparar dina svar på frågorna, med tiden och om svaret var rätt, dina provsimuleringar, de frågor som du har sparat och dina inställningar, till exempel språk och uppläsningens hastighet. Vi använder dem för att visa hur det går för dig, välja frågor åt dig, uppskatta hur redo du är för provet och synka mellan dina enheter. Dina svar och inställningar synkas till servern när du är inloggad. De frågor som du har sparat finns bara på telefonen.',
           'Provar du appen utan konto finns dina svar bara på telefonen. När du loggar in skickas dina svar på gratisfrågorna till ditt konto, så att du behåller det du har gjort.',
-          'Efter din första inloggning kan du berätta vad du vill att appen kallar dig, till exempel ditt förnamn eller ett smeknamn, och välja en tecknad bild som står för dig. Appen tar inga foton. Svaren är frivilliga. Appen använder dem för att hälsa på dig, och bara du ser dem. De finns bara på telefonen.',
+          'Efter din första inloggning kan du berätta vad du vill att appen kallar dig, till exempel ditt förnamn eller ett smeknamn, välja en tecknad bild som står för dig, och säga vilket körkort du pluggar för och hur långt du har kommit med teorin. Appen tar inga foton. Svaren är frivilliga. Appen använder dem för att hälsa på dig och för att välja var din övning börjar, och bara du ser dem. De finns bara på telefonen.',
           'Rapporterar du resultatet från ditt riktiga kunskapsprov sparar vi datumet, behörigheten, vilket försök det var, om du klarade provet och appens uppskattning av hur redo du var den dagen. Det gör du frivilligt. Vi använder uppgifterna för att mäta hur många som klarar provet och för att göra uppskattningen bättre.',
         ],
       },
@@ -95,14 +95,14 @@ function privacyNotice(name: string, email: string): LegalDocument {
       {
         heading: 'På din telefon',
         paragraphs: [
-          'Appen sparar dina svar, dina inställningar, de frågor som du har sparat och namnet och bilden som du har valt på telefonen. Rapporter som väntar på att skickas ligger kvar tills servern har tagit emot dem. Appen sparar också när du senast använde den, för att kunna fråga varför efter ett uppehåll, och den uppgiften lämnar aldrig telefonen. Din inloggning sparas i telefonens säkra lagring.',
+          'Appen sparar dina svar, dina inställningar, de frågor som du har sparat och dina svar om dig själv på telefonen. Rapporter som väntar på att skickas ligger kvar tills servern har tagit emot dem. Appen sparar också när du senast använde den, för att kunna fråga varför efter ett uppehåll, och den uppgiften lämnar aldrig telefonen. Din inloggning sparas i telefonens säkra lagring.',
           'Uppgifterna på telefonen finns kvar tills du tar bort appen eller rensar dess data.',
         ],
       },
       {
         heading: 'Rättslig grund',
         paragraphs: [
-          'Det som behövs för att appen ska fungera enligt användarvillkoren, alltså kontot, inloggningen, dina svar, dina inställningar, namnet och bilden som du har valt och coachen, behandlar vi för att fullgöra avtalet med dig (artikel 6.1 b i dataskyddsförordningen).',
+          'Det som behövs för att appen ska fungera enligt användarvillkoren, alltså kontot, inloggningen, dina svar, dina inställningar, dina svar om dig själv och coachen, behandlar vi för att fullgöra avtalet med dig (artikel 6.1 b i dataskyddsförordningen).',
           'Inbjudningarna, gränsen för antalet koder, felrapporterna, provresultaten, enkäterna, uppgifterna om appstarter och krascher och loggarna behandlar vi med stöd av vårt berättigade intresse av att driva piloten, rätta fel och göra appen bättre (artikel 6.1 f). De är frivilliga, pseudonyma eller sparas en kort tid. Du kan invända mot dem.',
           'Vi använder inte samtycke som rättslig grund.',
         ],

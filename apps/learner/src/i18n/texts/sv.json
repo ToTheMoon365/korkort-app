@@ -409,7 +409,7 @@
       "motorcycle": "MC",
       "motorcycleLicence": "Körkort A",
       "taxi": "Taxi",
-      "taxiLicence": "Taxiförarlegitimation",
+      "taxiLicence": "Taxiförar\u00adlegitimation",
       "truck": "Lastbil",
       "truckLicence": "Körkort C",
       "bus": "Buss",
@@ -444,6 +444,16 @@
       "beard": "Kort hår och skägg",
       "ponytail": "Rött hår i hästsvans",
       "fade": "Kort lockigt hår"
+    },
+    "licenceText": "Vilket körkort pluggar du för? Bil finns nu, och fler kommer efter hand.",
+    "levelText": "Hur långt har du kommit med teorin? Då vet vi var vi ska börja.",
+    "levels": {
+      "begun": "Jag har precis börjat",
+      "begunDetail": "Vi börjar med grunderna.",
+      "some": "Jag har pluggat en del",
+      "someDetail": "Vi blandar frågor från alla områden.",
+      "soon": "Jag gör provet snart",
+      "soonDetail": "Vi börjar med hela prov."
     }
   }
 }
