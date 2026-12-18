@@ -7,6 +7,7 @@ import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
 import { isEmail } from '../account/email';
 import { toPage } from '../design/pageMotion';
+import { learnerAnswers } from '../newLearner/answers';
 import { introduction } from '../newLearner/introduction';
 import { NewLearner } from '../newLearner/NewLearner';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -162,8 +163,12 @@ export function SignIn({
       const { newAccount } = result;
       signedIn.current = setTimeout(() => {
         signedIn.current = undefined;
-        // S31 starts before the session is kept, so that the home screen waits for it.
-        if (newAccount) introduction.start();
+        // S31 starts before the session is kept, so that the home screen waits
+        // for it, and with no answers, so that no other account's answers show.
+        if (newAccount) {
+          learnerAnswers.begin(address);
+          introduction.start();
+        }
         void account.keep(session).then(() => {
           if (newAccount) meetLearner();
           else onSignedIn?.();

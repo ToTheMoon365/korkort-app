@@ -34,7 +34,7 @@ let newAccount: boolean;
 
 beforeEach(() => {
   clearStoredChoices();
-  learnerAnswers.set({ name: '' });
+  learnerAnswers.begin('');
   introduction.end();
   setDeviceLanguage('sv');
   newAccount = true;
@@ -202,6 +202,29 @@ describe('TC-APP-121 S31 follows its design: the welcome and the name (SWR-APP-1
     expect(await screen.findByRole('header', { name: 'Kul att ha dig här.' })).toBeOnTheScreen();
     expect(back()).toBe(true);
     expect(await screen.findByTestId('settings')).toBeOnTheScreen();
+  });
+});
+
+describe('the answers belong to the account that gave them (PD-027)', () => {
+  it("starts a new account with no answers, also after another account's name on the phone", async () => {
+    learnerAnswers.begin('haidar@exempel.se');
+    learnerAnswers.set({ name: 'Haidar' });
+    await signIn();
+    await welcome();
+
+    expect(screen.queryByTestId('learner-card-name', hidden)).toBeNull();
+    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: '' });
+    await press('Börja');
+    expect(screen.getByLabelText('Förnamn eller smeknamn')).toHaveProp('value', '');
+  });
+
+  it('keeps the answers when an account that exists signs in', async () => {
+    newAccount = false;
+    learnerAnswers.begin('amina@exempel.se');
+    learnerAnswers.set({ name: 'Amina' });
+    await signIn();
+    expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
+    expect(learnerAnswers.get()).toEqual({ account: 'amina@exempel.se', name: 'Amina' });
   });
 });
 

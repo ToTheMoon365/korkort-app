@@ -2,18 +2,22 @@
 // (D-140, SWR-APP-154), kept on the device in the SQLite key-value store for
 // small preferences, like the choice of language. Every answer is optional,
 // and one that the learner does not give keeps its default (SWR-APP-155).
-// The questions after the name come in WP-097 to WP-099, and the sync takes
-// the answers to the account in WP-095.
+// The answers belong to the account that gave them: a new account starts
+// with none, so that one learner's answers never show for another on the
+// same phone (PD-027). The questions after the name come in WP-097 to
+// WP-099, and the sync takes the answers to the account in WP-095.
 import Storage from 'expo-sqlite/kv-store';
 
 /** What the learner has told so far. */
 export interface LearnerAnswers {
+  /** The address of the account that gave the answers, or an empty string. */
+  account: string;
   /** The name or nickname that the app calls the learner by, or an empty string. */
   name: string;
 }
 
 /** The answers before the learner has given any. */
-const noAnswers: LearnerAnswers = { name: '' };
+const noAnswers: LearnerAnswers = { account: '', name: '' };
 
 /** The longest name that the app keeps, which the API takes too (WP-095). */
 export const nameMaxLength = 40;
@@ -28,9 +32,14 @@ function read(): LearnerAnswers {
   if (stored === null) return noAnswers;
   try {
     const data: unknown = JSON.parse(stored);
-    const name: unknown =
-      typeof data === 'object' && data !== null ? Reflect.get(data, 'name') : undefined;
-    return { name: typeof name === 'string' ? name.slice(0, nameMaxLength) : '' };
+    const field = (name: string): unknown =>
+      typeof data === 'object' && data !== null ? Reflect.get(data, name) : undefined;
+    const account = field('account');
+    const name = field('name');
+    return {
+      account: typeof account === 'string' ? account : '',
+      name: typeof name === 'string' ? name.slice(0, nameMaxLength) : '',
+    };
   } catch {
     return noAnswers;
   }
@@ -43,12 +52,15 @@ export const learnerAnswers = {
     return cached;
   },
   /** Keeps a change of one or more answers at once, so that an app that closes keeps it. */
-  set: (change: Partial<LearnerAnswers>): void => {
-    cached = { ...learnerAnswers.get(), ...change };
-    Storage.setItemSync(key, JSON.stringify(cached));
-    listeners.forEach((listener) => {
-      listener();
-    });
+  set: (change: Partial<Omit<LearnerAnswers, 'account'>>): void => {
+    keep({ ...learnerAnswers.get(), ...change });
+  },
+  /**
+   * Starts the answers of a new account, which has given none yet. They
+   * replace the answers of any account that signed in on the phone before.
+   */
+  begin: (account: string): void => {
+    keep({ ...noAnswers, account });
   },
   /** Calls the listener when the answers change. */
   subscribe: (listener: () => void): (() => void) => {
@@ -58,6 +70,14 @@ export const learnerAnswers = {
     };
   },
 };
+
+function keep(answers: LearnerAnswers) {
+  cached = answers;
+  Storage.setItemSync(key, JSON.stringify(answers));
+  listeners.forEach((listener) => {
+    listener();
+  });
+}
 
 /** The first letter of a name, as the picture shows it, or an empty string without a name. */
 export function initialOf(name: string): string {
