@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.15
+version: 0.16
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -199,7 +199,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
 | S29 | Launch screen | Yes | WP-053 (#182) |
 | S30 | Welcome tour | Yes | WP-055 (#185) |
-| S31 | Getting to know a new learner | No | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
+| S31 | Getting to know a new learner | Yes, the welcome and the name. Until the other questions come, Fortsätt on the name opens Home. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
 
 ## 7. The screens of the pilot
 
@@ -249,7 +249,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - **The button and the advice:** the button stands under the timer with room above it, and the advice to look in the spam folder stands under the button with an icon of an envelope and a magnifier. Change address and the wait for a new code stand at the bottom, where the tour's dots stood.
   - **Typing:** the sixth digit signs in, also from autofill or a pasted code. With the number keyboard open, the title stays where S02's stands, and only the cells and what is under them rise, as far as the button needs to stay clear of the keyboard. On a small screen the rest moves up too, while the back button stays where it stands.
 - **The right code:** after one second, a new account goes on to S31 (D-140). An account that exists is greeted by the name that its learner chose, "Välkommen tillbaka, Amina.", instead of "Du är inloggad." (SWR-APP-156), and goes on to S05 on a new device, or to Home.
-- **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong.
+- **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong. The first right code for an address creates its account, so S31 follows, and a later one finds the account, until the app starts again.
 - **Requirements:** SWR-APP-081, SWR-APP-156.
 
 ### S04 Accept the terms
@@ -755,3 +755,4 @@ Practical notes:
 | 0.13 | 2026-12-18 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose there. New screenshots of the tour in the mockups show them. |
 | 0.14 | 2026-12-18 | WP-058 builds S03 with the changes that the PO settled on the phone by the rule of flow and symmetry (D-138): the envelope in S02's picture box, the timer of the code, the button under the texts, the advice under the button and the sixth digit signing in. S03 can be tried on a phone with the test server of D-137. On a small phone with the keyboard open, the back button of S02 and S03 stays where it stands, and S02's title and links fade instead of passing behind it. |
 | 0.15 | 2026-12-18 | D-140: S31 gets to know a new learner after the first sign-in, as the PO approved in `new-learner-flow-v2.png`. S03 greets an existing learner by the chosen name, S01 shows the answers and starts from the level, S24 lets the learner change them, and the first flow includes S31. The table of screens now lists S30 and S31. |
+| 0.16 | 2026-12-18 | WP-096: S31's welcome and name are built. On S03, the test server creates an account at the first right code for an address, so that S31 can be tried on a phone. |
