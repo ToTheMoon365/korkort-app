@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BackHandler,
@@ -38,6 +38,7 @@ import {
   whenArrived,
 } from '../design/pageMotion';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
+import { sheetLeaving } from '../design/Sheet';
 import { TextField } from '../design/TextField';
 import { colours, minTouchSize, pageMargin, radius, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -65,11 +66,14 @@ import { LicenceChoices } from './LicenceChoices';
 import { PictureChoices } from './PictureChoices';
 import { TestDay } from './TestDay';
 import { hillBox, hillCard, WelcomeHill } from './WelcomeHill';
+import { WhySheet } from './WhySheet';
 
 /** The number of questions, which the ring and the row under the button count (D-140). */
 const questionCount = 5;
 /** The pages of S31: the welcome, the five questions and the end. */
 const pages = ['welcome', 'name', 'picture', 'licence', 'level', 'test', 'end'] as const;
+/** The first question, which has no back button: back never returns to the welcome (D-141). */
+const firstQuestion = pages.indexOf('name');
 /** The first page on which the card shows the licence, which is car B until the learner chooses. */
 const licencePage = pages.indexOf('licence');
 /** The test's page, from which the main button can change to Till hemskärmen. */
@@ -122,11 +126,15 @@ function between(a: number, b: number, share: number): number {
  * the picture chosen on the second takes the photo, and from the third, the
  * licence, its second line shows car B.
  *
- * Every answer is optional. Svara senare on the welcome and Hoppa över on a
- * question end S31 at once, and Fortsätt without an answer goes on. Back,
- * on the screen or the phone, goes to the page before, which keeps its
- * answer. The answers are kept on the device as they are given, so that an
- * app that closes keeps them, and the next start opens the home screen.
+ * Every answer is optional, and Fortsätt without an answer goes on. Svara
+ * senare on the welcome and Hoppa över on a question end S31, and the
+ * phone's Back on the welcome and the first question does as they do. The
+ * first of them opens a sheet that says why S31 asks, where Svara nu stays
+ * and the link leaves; after it, they leave at once (D-141). Back, on the
+ * screen or the phone, goes from the second question on to the question
+ * before, which keeps its answer, and never back to the welcome. The answers
+ * are kept on the device as they are given, so that an app that closes
+ * keeps them, and the next start opens the home screen.
  *
  * The pages move as the tour's pages do (D-135), while the wave, the ring,
  * the button and the row under it stand still. From the welcome to the first
@@ -137,14 +145,22 @@ function between(a: number, b: number, share: number): number {
  *
  * It comes in over S03 as S03 comes in over S02: its content moves in from
  * the end edge while the wave stands still, and its button and the row under
- * it fade in in the second half.
+ * it fade in in the second half. The sign-in draws it hidden while S03 says
+ * that the code was right, and it says when its pages are laid out, so that
+ * it moves in whole.
  */
 export function NewLearner({
   arrive,
+  active,
+  onReady,
   onDone,
 }: {
   /** How far S31 has come in over S03, from 0 to 1. */
   arrive: SharedValue<number>;
+  /** Whether S31 is on the screen, or still drawn hidden under S03, and then the phone's Back is not its own. */
+  active: boolean;
+  /** Called when the pages are laid out, so that S31 can come in whole. */
+  onReady?: () => void;
   /** Ends S31: at the end, or when the learner answers later. */
   onDone: () => void;
 }) {
@@ -179,6 +195,14 @@ export function NewLearner({
   const [notBooked, setNotBooked] = useState(false);
   // The card's check at the end, from 0 to 1.
   const check = useSharedValue(0);
+  // The sheet that says why S31 asks, and the link that opened it. It shows
+  // once: after it, Svara senare and Hoppa över leave at once (D-141).
+  const [why, setWhy] = useState<{ open: boolean; leaving: 'later' | 'skip' }>({
+    open: false,
+    leaving: 'later',
+  });
+  const [explained, setExplained] = useState(false);
+  const refocus = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Measured on the device.
   const stepHeight = useSharedValue(0);
@@ -199,6 +223,22 @@ export function NewLearner({
   const [title, setTitle] = useState({ y: 0, height: 0 });
   const [titleWidth, setTitleWidth] = useState(0);
   const overflow = content > viewport + 1;
+  // The welcome is laid out, so that it can come in whole.
+  const ready =
+    viewport > 0 &&
+    pageWidth > 0 &&
+    welcomeTexts > 0 &&
+    footerHeight > 0 &&
+    (pageHeights[0] ?? 0) > 0;
+  useEffect(() => {
+    if (ready) onReady?.();
+  }, [ready, onReady]);
+  useEffect(
+    () => () => {
+      if (refocus.current !== undefined) clearTimeout(refocus.current);
+    },
+    [],
+  );
 
   // The hill takes the room between the text of the welcome or the end and
   // the button, as wide as the page at most, and the page scrolls below its
@@ -277,22 +317,53 @@ export function NewLearner({
 
   const back = useCallback(() => {
     Keyboard.dismiss();
-    if (page > 0 && page < endPage) go(page - 1);
+    if (page > firstQuestion && page < endPage) go(page - 1);
   }, [go, page]);
 
-  // The phone's Back goes to the page before, and on the welcome and the end
-  // to Home, as Svara senare and Till hemskärmen do.
+  // Svara senare and Hoppa över: the first time, the sheet says why S31 asks.
+  const leave = useCallback(
+    (leaving: 'later' | 'skip') => {
+      Keyboard.dismiss();
+      if (explained) {
+        finish();
+        return;
+      }
+      setExplained(true);
+      setWhy({ open: true, leaving });
+    },
+    [explained, finish],
+  );
+
+  // Svara nu: from the welcome to the first question, whose field then takes
+  // the focus, and on the first question the field takes it again when the
+  // sheet has gone out.
+  const answerNow = () => {
+    setWhy({ ...why, open: false });
+    if (page === 0) go(firstQuestion);
+    else if (page === firstQuestion) {
+      refocus.current = setTimeout(() => {
+        nameField.current?.focus();
+      }, sheetLeaving);
+    }
+  };
+
+  // The phone's Back goes to the question before from the second question on.
+  // On the welcome and the first question it does as Svara senare and Hoppa
+  // över do, and on the end it goes Home, as Till hemskärmen does. While S31
+  // is still hidden under S03, Back is not its own.
   useFocusEffect(
     useCallback(() => {
+      if (!active) return undefined;
       const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        if (page > 0 && page < endPage) back();
-        else finish();
+        if (page > firstQuestion && page < endPage) back();
+        else if (page === endPage) finish();
+        else leave(page === 0 ? 'later' : 'skip');
         return true;
       });
       return () => {
         subscription.remove();
       };
-    }, [back, finish, page]),
+    }, [active, back, finish, leave, page]),
   );
 
   // How far the keyboard lifts the button, which rides 12 dp above it, as on S02.
@@ -329,8 +400,10 @@ export function NewLearner({
       ],
     };
   });
+  // The back button comes in with the second question and goes out to the end.
   const backStyle = useAnimatedStyle(() => ({
-    opacity: secondHalf(toQuestions.get()) * firstHalf(toEnd.get()),
+    opacity:
+      secondHalf(Math.min(1, Math.max(0, at.get() - firstQuestion))) * firstHalf(toEnd.get()),
   }));
   // The card flies between the welcome's hill and the ring, and from the
   // ring to the end's hill; with reduced motion it fades out, changes place
@@ -454,8 +527,9 @@ export function NewLearner({
         <Animated.View style={[styles.wave, solid, moved]} pointerEvents="none">
           <RaisedWave width={width} height={height} />
         </Animated.View>
-        {/* The welcome and the end have no back button: S03 is done, and the session is kept. */}
-        <View style={styles.backPlace} {...shownTo(page > 0 && page < endPage)}>
+        {/* The welcome, the first question and the end have no back button:
+            S03 is done, the session is kept, and the welcome shows once. */}
+        <View style={styles.backPlace} {...shownTo(page > firstQuestion && page < endPage)}>
           <RoundBack onPress={back} style={backStyle} />
         </View>
         <Animated.View
@@ -716,7 +790,9 @@ export function NewLearner({
                 letter={initialOf(trimmed)}
                 picture={avatar}
                 licence={
-                  page >= licencePage ? { mark: 'B', name: t('welcome.packages.car') } : undefined
+                  page >= licencePage
+                    ? { mark: 'B', name: t('welcome.packages.car'), vehicle: 'car' }
+                    : undefined
                 }
                 test={
                   page >= testPage && testDay !== ''
@@ -775,11 +851,31 @@ export function NewLearner({
             toEnd={toEnd}
             page={page}
             questions={questions.length}
-            onSkip={finish}
+            onSkip={() => {
+              leave('skip');
+            }}
           />
-          <WelcomeRow at={at} shown={page === 0} onLater={finish} />
+          <WelcomeRow
+            at={at}
+            shown={page === 0}
+            onLater={() => {
+              leave('later');
+            }}
+          />
         </Animated.View>
       </Animated.View>
+      <WhySheet
+        open={why.open}
+        leaving={why.leaving}
+        onAnswer={answerNow}
+        onLeave={() => {
+          setWhy({ ...why, open: false });
+          finish();
+        }}
+        onClose={() => {
+          setWhy({ ...why, open: false });
+        }}
+      />
     </View>
   );
 }

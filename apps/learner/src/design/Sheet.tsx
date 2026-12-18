@@ -1,0 +1,235 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+} from 'react-native';
+import Animated, {
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
+
+import { useLanguage } from '../i18n/LanguageProvider';
+
+import { AppText } from './AppText';
+import { Button } from './Button';
+import { useFit } from './fit';
+import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
+
+/** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
+const rise = { duration: 320, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
+/** …and goes down faster, as a leaving part does. */
+const fall = { duration: 220, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
+/** How long the sheet takes to go out, after which the screen below can take the focus again. */
+export const sheetLeaving = fall.duration;
+/** The round top corners of the sheet. */
+const corner = 2 * radius;
+
+/**
+ * Moves the sheet in or out, from 0, closed, to 1, open, and calls `closed`
+ * when it has gone out. A worklet at the top, so that the React Compiler
+ * leaves it.
+ */
+function sheetMotion(open: boolean, closed: () => void): number {
+  const finish = (finished?: boolean) => {
+    'worklet';
+    if (finished === true && !open) scheduleOnRN(closed);
+  };
+  return withTiming(
+    open ? 1 : 0,
+    { ...(open ? rise : fall), reduceMotion: ReduceMotion.Never },
+    finish,
+  );
+}
+
+/**
+ * A sheet of the app's own (C31), such as the calendar of the test day or why
+ * S31 asks: it comes up from the bottom over a dimmed screen, on the milk
+ * white of the screens, with a title, its content, and at the bottom its
+ * main button and a quiet link where the screen below has its own, so that
+ * the button takes the place of the screen's button. When the sheet has no
+ * link, the link's room stays. A tap on the dimmed screen, the phone's Back
+ * and the screen reader's escape gesture close it, as the main button does. Its content scrolls when it is
+ * taller than the screen, as at a large text size. With reduced motion, it
+ * only fades.
+ */
+export function Sheet({
+  open,
+  onClose,
+  title,
+  action,
+  quiet,
+  children,
+  testID,
+}: {
+  open: boolean;
+  /** Closes the sheet: after a tap on the dimmed screen or the phone's Back. */
+  onClose: () => void;
+  title: string;
+  /** The sheet's main button. */
+  action: { label: string; onPress: () => void; testID?: string };
+  /** A quiet link under the button. */
+  quiet?: { label: string; onPress: () => void; testID?: string };
+  children: ReactNode;
+  testID?: string;
+}) {
+  const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const fit = useFit();
+  const { direction } = useLanguage();
+  const reduceMotion = useReducedMotion();
+  // The sheet stays until it has gone out, after it was told to close.
+  const [shown, setShown] = useState(open);
+  if (open && !shown) setShown(true);
+  const on = useSharedValue(0);
+  const sheetHeight = useSharedValue(height);
+
+  useEffect(() => {
+    on.set(
+      sheetMotion(open, () => {
+        setShown(false);
+      }),
+    );
+  }, [open, on]);
+
+  const scrimStyle = useAnimatedStyle(() => ({ opacity: on.get() }));
+  const sheetStyle = useAnimatedStyle(() => ({
+    opacity: reduceMotion ? on.get() : 1,
+    transform: [{ translateY: reduceMotion ? 0 : (1 - on.get()) * sheetHeight.get() }],
+  }));
+
+  return (
+    <Modal
+      visible={shown}
+      transparent
+      animationType="none"
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onClose}
+    >
+      <View style={[styles.root, { direction }]} testID={testID}>
+        <Animated.View style={[styles.scrim, scrimStyle]}>
+          {/* Screen readers close the sheet with its button, Back or the escape gesture. */}
+          <Pressable
+            style={styles.fill}
+            accessible={false}
+            importantForAccessibility="no"
+            onPress={onClose}
+            testID={testID === undefined ? undefined : `${testID}-scrim`}
+          />
+        </Animated.View>
+        <Animated.View
+          style={[
+            styles.sheet,
+            {
+              maxHeight: height - insets.top - spacing.l * fit,
+              borderTopLeftRadius: corner * fit,
+              borderTopRightRadius: corner * fit,
+            },
+            sheetStyle,
+          ]}
+          onLayout={(event: LayoutChangeEvent) => {
+            sheetHeight.set(event.nativeEvent.layout.height);
+          }}
+          accessibilityViewIsModal
+          onAccessibilityEscape={onClose}
+        >
+          <ScrollView
+            style={styles.content}
+            contentContainerStyle={{
+              paddingTop: spacing.l * fit,
+              paddingHorizontal: pageMargin * fit,
+              paddingBottom: spacing.m * fit,
+            }}
+            alwaysBounceVertical={false}
+            overScrollMode="never"
+          >
+            <AppText variant="title" accessibilityRole="header">
+              {title}
+            </AppText>
+            {children}
+          </ScrollView>
+          <View
+            style={{
+              paddingHorizontal: pageMargin * fit,
+              paddingBottom: insets.bottom + spacing.s * fit,
+            }}
+          >
+            <Button label={action.label} onPress={action.onPress} testID={action.testID} />
+            <View
+              style={[styles.quiet, { minHeight: minTouchSize * fit, marginTop: spacing.s * fit }]}
+            >
+              {quiet === undefined ? null : (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={quiet.label}
+                  onPress={quiet.onPress}
+                  style={({ pressed }) => [
+                    styles.link,
+                    {
+                      minHeight: minTouchSize * fit,
+                      minWidth: minTouchSize * fit,
+                      borderRadius: radius * fit,
+                      paddingHorizontal: (spacing.m - spacing.xs) * fit,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                  testID={quiet.testID}
+                >
+                  <AppText variant="label" style={styles.accent}>
+                    {quiet.label}
+                  </AppText>
+                </Pressable>
+              )}
+            </View>
+          </View>
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  scrim: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: colours.overlay,
+  },
+  fill: {
+    flex: 1,
+  },
+  sheet: {
+    backgroundColor: colours.background,
+    overflow: 'hidden',
+  },
+  content: {
+    flexGrow: 0,
+  },
+  quiet: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  link: {
+    justifyContent: 'center',
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
+  accent: {
+    color: colours.accent,
+    textAlign: 'center',
+  },
+});

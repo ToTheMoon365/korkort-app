@@ -16,6 +16,11 @@ import { codeLength, CodeStep, type CodeProblem } from './CodeStep';
 import { EmailStep, type CodeRefusal } from './EmailStep';
 import { inDevelopment, sharedTestServer } from './testServer';
 
+/**
+ * How long S31 may take to be laid out after the second, before it comes in
+ * anyway. It is drawn during the second, so it is ready long before.
+ */
+const learnerWait = 300;
 /** How long S03 shows that the code was right before the app goes on (sign-in-flow.png). */
 const goOnAfter = 1000;
 
@@ -79,6 +84,8 @@ export function SignIn({
   const [emailShown, setEmailShown] = useState(true);
   const [codeShown, setCodeShown] = useState(false);
   const [learnerShown, setLearnerShown] = useState(false);
+  // Whether S31 has come in, from when screen readers read it.
+  const [learnerHere, setLearnerHere] = useState(false);
   const [busy, setBusy] = useState<'sending' | 'checking'>();
   const [right, setRight] = useState(false);
   // The name that greets an account that exists, when it chose one on this phone.
@@ -91,6 +98,11 @@ export function SignIn({
   // One request at a time: a second tap while the first waits sends nothing.
   const waiting = useRef(false);
   const signedIn = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // S31 is drawn, hidden, while S03 says that the code was right, so that it
+  // is laid out when it comes in. It comes in when the second has passed and
+  // it is ready, or after a short wait if it never says so (D-141).
+  const learner = useRef({ ready: false, due: false, came: false });
+  const learnerTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const { apiUrl, fetch } = account;
   // Without the API's address, a development build answers with the test server (D-137).
   const server =
@@ -106,6 +118,7 @@ export function SignIn({
   useEffect(
     () => () => {
       if (signedIn.current !== undefined) clearTimeout(signedIn.current);
+      learnerTimers.current.forEach(clearTimeout);
     },
     [],
   );
@@ -172,14 +185,20 @@ export function SignIn({
           : undefined,
       );
       setRight(true);
+      if (newAccount) {
+        // S31 starts with no answers, so that no other account's answers show,
+        // and is drawn after S03 has shown that the code was right.
+        learnerAnswers.begin(address);
+        learnerTimers.current.push(
+          setTimeout(() => {
+            setLearnerShown(true);
+          }, 0),
+        );
+      }
       signedIn.current = setTimeout(() => {
         signedIn.current = undefined;
-        // S31 starts before the session is kept, so that the home screen waits
-        // for it, and with no answers, so that no other account's answers show.
-        if (newAccount) {
-          learnerAnswers.begin(address);
-          introduction.start();
-        }
+        // S31 starts before the session is kept, so that the home screen waits for it.
+        if (newAccount) introduction.start();
         void account.keep(session).then(() => {
           if (newAccount) meetLearner();
           else onSignedIn?.();
@@ -198,15 +217,30 @@ export function SignIn({
     setCodeProblem(result.refused === 'wrong code' ? 'wrongCode' : 'tooManyAttempts');
   }
 
-  // S31 comes in over S03 as S03 came in over S02, and the steps below it close when it has.
-  function meetLearner() {
-    setLearnerShown(true);
+  // S31 comes in over S03 as S03 came in over S02, when it is laid out, and
+  // the steps below it close when it has.
+  function bringLearner() {
+    const state = learner.current;
+    if (!state.ready || !state.due || state.came) return;
+    state.came = true;
     setStep('learner');
     toLearner.set(
       toPage(1, reduceMotion, () => {
+        setLearnerHere(true);
         setCodeShown(false);
         setEmailShown(false);
       }),
+    );
+  }
+
+  function meetLearner() {
+    learner.current.due = true;
+    bringLearner();
+    learnerTimers.current.push(
+      setTimeout(() => {
+        learner.current.ready = true;
+        bringLearner();
+      }, learnerWait),
     );
   }
 
@@ -328,9 +362,19 @@ export function SignIn({
         </View>
       ) : null}
       {learnerShown ? (
-        <View style={styles.step}>
+        <View
+          style={styles.step}
+          pointerEvents={step === 'learner' ? 'auto' : 'none'}
+          accessibilityElementsHidden={!learnerHere}
+          importantForAccessibility={learnerHere ? 'auto' : 'no-hide-descendants'}
+        >
           <NewLearner
             arrive={toLearner}
+            active={step === 'learner'}
+            onReady={() => {
+              learner.current.ready = true;
+              bringLearner();
+            }}
             onDone={() => {
               introduction.end();
               onSignedIn?.();

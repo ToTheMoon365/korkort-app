@@ -461,7 +461,6 @@
     "testHint": "Dooro maalin",
     "notBooked": "Weli ma ballansan imtixaanka",
     "testDone": "Hagaag",
-    "testClose": "Xir",
     "testOnCard": "Imtixaan {{day}}",
     "endTitle": "Aan bilowno, {{name}}.",
     "endTitlePlain": "Aan bilowno.",
@@ -470,6 +469,16 @@
     "endToday": "{{licence}}, imtixaankuna waa maanta.",
     "endNotBooked": "{{licence}}. Ballanso imtixaanka markaad diyaar u tahay.",
     "endChange": "Jawaabahaaga waxaad ka beddeli kartaa Dejinta.",
-    "toHome": "Shaashadda hore"
+    "toHome": "Shaashadda hore",
+    "whyTitle": "Sababta aan u weydiinno",
+    "whyName": "Magacaaga ayaan kuugu yeeraynaa.",
+    "whyLevel": "Tababarku wuxuu ka bilaabmayaa heerkaaga.",
+    "whyTest": "Waxaan tirinaynaa maalmaha ilaa imtixaankaaga.",
+    "whyNote": "Waxay qaadanaysaa hal daqiiqo, jawaabahaagana waxaad ka beddeli kartaa Dejinta.",
+    "answerNow": "Hadda ka jawaab"
+  },
+  "calendar": {
+    "previous": "Bishii hore",
+    "next": "Bisha xigta"
   }
 }

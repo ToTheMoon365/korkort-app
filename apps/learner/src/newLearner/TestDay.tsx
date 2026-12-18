@@ -1,32 +1,26 @@
-import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import Calendar from 'lucide-react-native/icons/calendar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { dateOf, localDay, writtenDate } from '../dates';
+import { dateOf, writtenDate } from '../dates';
 import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
+import { Calendar as MonthCalendar } from '../design/Calendar';
 import { Checkbox } from '../design/Checkbox';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Sheet } from '../design/Sheet';
 import { fieldHeight } from '../design/TextField';
 import { colours, radius, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
-/** Today at midnight, the first day that a test can be on. */
-function today(): Date {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-}
-
 /**
- * The test question of S31 (D-140, SWR-APP-049): the field Provdag, which
- * opens the phone's own date picker, the date dialog on Android and the
- * calendar on iOS, from today on; and the checkbox for a learner who has not
- * booked the test yet, which empties the field and turns it off, as
- * new-learner-flow-v2.png draws it.
+ * The test question of S31 (D-140, D-141, SWR-APP-049): the field Provdag,
+ * which opens the app's own calendar in a sheet, from today on, the same on
+ * Android and iOS; and the checkbox for a learner who has not booked the test
+ * yet, which empties the field and turns it off. A tap on a day chooses it at
+ * once, so that the field and the card behind the sheet show it, and Klar
+ * closes the sheet.
  */
 export function TestDay({
   day,
@@ -43,29 +37,12 @@ export function TestDay({
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
-  const insets = useSafeAreaInsets();
-  // The calendar on iOS, in a sheet, and the day that it shows.
+  // Whether the calendar's sheet is open.
   const [picking, setPicking] = useState(false);
-  const [draft, setDraft] = useState(today);
   const label = t('newLearner.testLabel');
   const shown = notBooked || day === '' ? t('newLearner.testHint') : writtenDate(day, language);
-
-  const open = () => {
-    const first = today();
-    const value = day === '' ? first : localDay(day);
-    if (Platform.OS === 'android') {
-      DateTimePickerAndroid.open({
-        value,
-        mode: 'date',
-        minimumDate: first,
-        onValueChange: (_, date) => {
-          onDay(dateOf(date));
-        },
-      });
-      return;
-    }
-    setDraft(value);
-    setPicking(true);
+  const close = () => {
+    setPicking(false);
   };
 
   return (
@@ -77,7 +54,9 @@ export function TestDay({
           accessibilityLabel={`${label}, ${shown}`}
           accessibilityState={{ disabled: notBooked }}
           disabled={notBooked}
-          onPress={open}
+          onPress={() => {
+            setPicking(true);
+          }}
           style={({ pressed }) => [
             styles.field,
             {
@@ -107,57 +86,15 @@ export function TestDay({
           testID="test-not-booked"
         />
       </View>
-      {Platform.OS === 'ios' ? (
-        <Modal
-          visible={picking}
-          transparent
-          animationType="fade"
-          onRequestClose={() => {
-            setPicking(false);
-          }}
-        >
-          <Pressable
-            style={styles.scrim}
-            accessibilityRole="button"
-            accessibilityLabel={t('newLearner.testClose')}
-            onPress={() => {
-              setPicking(false);
-            }}
-          />
-          <View
-            style={[
-              styles.sheet,
-              {
-                gap: spacing.m * fit,
-                padding: spacing.m * fit,
-                paddingBottom: insets.bottom + spacing.m * fit,
-                borderTopLeftRadius: radius * fit,
-                borderTopRightRadius: radius * fit,
-              },
-            ]}
-          >
-            <DateTimePicker
-              value={draft}
-              mode="date"
-              display="inline"
-              minimumDate={today()}
-              locale={language}
-              accentColor={colours.accent}
-              onValueChange={(_, date) => {
-                setDraft(date);
-              }}
-              testID="test-day-calendar"
-            />
-            <Button
-              label={t('newLearner.testDone')}
-              onPress={() => {
-                onDay(dateOf(draft));
-                setPicking(false);
-              }}
-            />
-          </View>
-        </Modal>
-      ) : null}
+      <Sheet
+        open={picking}
+        onClose={close}
+        title={label}
+        action={{ label: t('newLearner.testDone'), onPress: close, testID: 'test-day-done' }}
+        testID="test-day-sheet"
+      >
+        <MonthCalendar day={day} first={dateOf(new Date())} onDay={onDay} />
+      </Sheet>
     </View>
   );
 }
@@ -182,12 +119,5 @@ const styles = StyleSheet.create({
   },
   hint: {
     color: colours.mutedText,
-  },
-  scrim: {
-    flex: 1,
-    backgroundColor: colours.overlay,
-  },
-  sheet: {
-    backgroundColor: colours.surface,
   },
 });

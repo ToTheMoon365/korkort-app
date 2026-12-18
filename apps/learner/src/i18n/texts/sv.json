@@ -461,7 +461,6 @@
     "testHint": "Välj en dag",
     "notBooked": "Jag har inte bokat provet än",
     "testDone": "Klar",
-    "testClose": "Stäng",
     "testOnCard": "Prov {{day}}",
     "endTitle": "Nu kör vi, {{name}}.",
     "endTitlePlain": "Nu kör vi.",
@@ -470,6 +469,16 @@
     "endToday": "{{licence}}, och provet är i dag.",
     "endNotBooked": "{{licence}}. Boka provet när du känner dig redo.",
     "endChange": "Du kan ändra dina svar i Inställningar.",
-    "toHome": "Till hemskärmen"
+    "toHome": "Till hemskärmen",
+    "whyTitle": "Därför frågar vi",
+    "whyName": "Vi kallar dig vid namn.",
+    "whyLevel": "Övningen börjar på din nivå.",
+    "whyTest": "Vi räknar ner till ditt prov.",
+    "whyNote": "Det tar en minut, och du kan ändra svaren i Inställningar.",
+    "answerNow": "Svara nu"
+  },
+  "calendar": {
+    "previous": "Föregående månad",
+    "next": "Nästa månad"
   }
 }

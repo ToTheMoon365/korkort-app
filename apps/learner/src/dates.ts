@@ -44,3 +44,35 @@ export function dayAndMonth(day: string, language: Language): string {
     timeZone: 'UTC',
   }).format(new Date(`${day}T00:00:00Z`));
 }
+
+/** A month, such as March 2027, in the language: December 2026 for (2026, 11). */
+export function monthName(year: number, month: number, language: Language): string {
+  const name = new Intl.DateTimeFormat(dateLocales[language], {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month, 1)));
+  // A month starts the calendar's heading, so its first letter is a capital, also in Swedish.
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/** The first letters of the days of the week in the language, from Monday, as a calendar heads its columns. */
+export function weekdayLetters(language: Language): string[] {
+  const format = new Intl.DateTimeFormat(dateLocales[language], {
+    weekday: 'narrow',
+    timeZone: 'UTC',
+  });
+  // 1 January 2024 was a Monday.
+  return Array.from({ length: 7 }, (_, offset) =>
+    format.format(new Date(Date.UTC(2024, 0, 1 + offset))),
+  );
+}
+
+/** Writes the day of the month of a day such as 2027-03-14, as 14 in the language's digits. */
+export function dayNumbers(language: Language): (day: string) => string {
+  const format = new Intl.DateTimeFormat(dateLocales[language], {
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  return (day) => format.format(new Date(`${day}T00:00:00Z`));
+}

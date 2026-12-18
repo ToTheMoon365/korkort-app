@@ -11,6 +11,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop, SvgXml } from '
 
 import { markBadge } from '../design/BrandMark';
 import { brandColours, colours, fontFamily } from '../design/tokens';
+import { packageArt } from '../welcome/art';
 
 import { avatars, type AvatarId } from './avatars';
 
@@ -46,6 +47,12 @@ const licenceLine = {
 } as const;
 /** The third line, the day of the test, such as Prov 14 mars, in the muted ink. */
 const testLine = { size: 46, baseline: 506 } as const;
+/**
+ * The vehicle of the licence, as the welcome tour draws it, under the lines,
+ * where the card has room below the photo and the check of the end stays
+ * clear of it (D-141).
+ */
+const vehicleArt = { x: 483, y: 568, width: 150 } as const;
 const photo = {
   x: 221,
   y: 317,
@@ -69,7 +76,7 @@ const lineShare = 1.25;
  * fills in as the learner answers. The photo shows the picture that the
  * learner chose, or else the initial of the name, or the mark's plain person
  * without a name, the first line shows the name, the second the licence,
- * and the third the day of the test.
+ * and the third the day of the test, with the licence's vehicle under them.
  * The lines that are not answered yet stay the mark's empty bars. With
  * `check` the green badge of the brand mark comes on, from 0 to 1.
  *
@@ -90,8 +97,8 @@ export function LearnerCard({
   name?: string;
   letter?: string;
   picture?: AvatarId | '';
-  /** The licence's letter, such as B, and the package's name, such as Bil. */
-  licence?: { mark: string; name: string };
+  /** The licence's letter, such as B, the package's name, such as Bil, and its vehicle. */
+  licence?: { mark: string; name: string; vehicle: keyof typeof packageArt };
   /** The day of the test, such as Prov 14 mars. */
   test?: string;
   check?: number;
@@ -285,6 +292,18 @@ export function LearnerCard({
             </Text>
           </>
         ) : null}
+        {licence ? (
+          <SvgXml
+            xml={packageArt[licence.vehicle].xml}
+            width={vehicleArt.width * scale}
+            height={
+              (vehicleArt.width * scale * packageArt[licence.vehicle].height) /
+              packageArt[licence.vehicle].width
+            }
+            style={[styles.vehicle, at(vehicleArt.x, vehicleArt.y)]}
+            testID="learner-card-vehicle"
+          />
+        ) : null}
         {test === '' ? null : (
           <Text
             style={[
@@ -334,6 +353,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     includeFontPadding: false,
+  },
+  vehicle: {
+    position: 'absolute',
   },
   test: {
     position: 'absolute',

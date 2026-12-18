@@ -202,6 +202,7 @@ function mockReanimated() {
     LayoutAnimationConfig: ({ children }: { children: unknown }) => children,
     Easing: {
       back: () => curve,
+      bezier: () => curve,
       cubic: curve,
       quad: curve,
       in: (easing: typeof curve) => easing,
