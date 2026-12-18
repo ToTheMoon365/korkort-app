@@ -1,0 +1,54 @@
+/* S31, getting to know a new learner: what the steps add to the sign-in's screens (../sign-in/signin.css). */
+:root { --selected: #e8f0f9; --photo: #d6e5f8; }
+
+/* The picture beside the title: the learner's card, at the end edge with its foot level with the title's foot. */
+.pic { position: absolute; right: 0; }
+/* The large card of the welcome and the end, under the explanation. */
+.hero { position: absolute; left: 0; right: 0; }
+
+/* The step counter in the quiet row: a dot for each question and a pill for this one, as the tour's dots. */
+.steps { display: flex; gap: 6px; align-items: center; }
+.steps i { width: 8px; height: 8px; border-radius: 4px; background: var(--border); }
+.steps i.on { width: 24px; background: var(--accent); }
+
+/* Options, as the app's Choice: a line of text, a detail under it, and a check at the end when chosen. */
+.choices { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); }
+.choice.on { border-color: var(--accent); background: var(--selected); }
+.choice .what { flex: 1; }
+.choice b { display: block; font-weight: 600; font-size: 16px; line-height: 24px; }
+.choice span { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* The pictures: three in a row, each in a round target, with a ring and a check on the chosen one. */
+.faces { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 12px; margin-top: 24px; }
+.face { position: relative; height: 96px; display: flex; align-items: center; justify-content: center; }
+.face .ring { position: absolute; width: 92px; height: 92px; border-radius: 46px; border: 3px solid var(--accent); }
+.face .chk { position: absolute; left: calc(50% + 22px); top: 66px; width: 26px; height: 26px; border-radius: 13px;
+  background: var(--accent); border: 2px solid var(--bg); display: flex; align-items: center; justify-content: center; }
+.letter { width: 80px; height: 80px; border-radius: 40px; background: var(--photo); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 34px; }
+
+/* The licences, as on the tour's last page: two in a row, each with its drawing, name, state and licence. */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.card { position: relative; height: 112px; border: 1px solid var(--divider); border-radius: 16px; padding: 8px 12px; }
+.card.on { border: 2px solid var(--accent); background: var(--selected); padding: 7px 11px; }
+.card .art { height: 46px; display: flex; justify-content: center; }
+.card .row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.card b { font-weight: 600; font-size: 16px; line-height: 22px; }
+.card .tag { font-size: 12px; line-height: 18px; padding: 0 8px; border-radius: 9px; background: #efe9df; color: var(--muted); }
+.card .tag.now { background: #eaf6ee; color: var(--correct); display: flex; align-items: center; gap: 3px; }
+.card .lic { font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.card.later b, .card.later .art { opacity: .55; }
+
+/* The exam: a field that opens the phone's date picker, and a choice for a learner who has not booked yet. */
+.field .end { margin-left: auto; display: flex; }
+.field.off { background: #f3efe8; color: var(--muted); border-color: var(--divider); }
+
+/* The keyboard's suggestions for a name. */
+.kb .strip span.word { flex: 1; text-align: center; }
+.kb .strip span.word.mid { border-left: 1px solid #dde1e6; border-right: 1px solid #dde1e6; font-weight: 600; }
+
+/* The content stands where S03 stands in the built app (sign-in-code-states.png), 8.5 dp lower than in the
+   sign-in's drawings, so that the title and the explanation keep S03's places. */
+.content { top: 188.5px; }

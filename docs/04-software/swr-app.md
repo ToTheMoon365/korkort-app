@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.44
-date: 2026-12-17
+version: 1.45
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -818,10 +818,11 @@ title: Planned test date
 type: functional
 status: approved
 priority: should
-phase: launch
-parents: SYS-045, SYS-052
+phase: pilot
+parents: SYS-045, SYS-052, SYS-177
+sources: D-140
 verification: test
-rationale: The study plan and the result prompt depend on the date.
+rationale: The study plan and the result prompt depend on the date. A new learner gives it among the first questions (SWR-APP-154), and the settings change or remove it (D-140).
 ```
 
 ### SWR-APP-050 Study plan
@@ -1720,6 +1721,91 @@ parents: SYS-080, SYS-084
 sources: D-128, D-129, D-131, D-133, D-135
 verification: test
 rationale: A new learner sees what the app gives before the sign-in: the explained answers with the law, the coach and the packages (D-133). The tour can be left on every page for the sign-in, which continues it in place, and Back on the sign-in returns to the tour (D-135). The free tier stays open without an account from the sign-in (SWR-APP-153, SYS-080). Its last page shows which packages exist and which come (SYS-084, D-129).
+```
+
+### SWR-APP-154 Getting to know a new learner
+
+After the first sign-in of a new account, the app shall show once a welcome page and five optional questions, for a name, a picture, a licence package, a level and the planned test date, which the learner can leave for the home screen from every page.
+
+```req
+id: SWR-APP-154
+title: Getting to know a new learner
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-177
+sources: D-140
+verification: test
+rationale: The design is S31 in the UX specification and `docs/06-ux/mockups/new-learner-flow-v2.png` (D-140). A learner who signed in from a locked function gets the function after the questions (SWR-APP-152). If the app closes during the questions, the next start opens the home screen with the answers given so far.
+```
+
+### SWR-APP-155 Defaults for unanswered questions
+
+For a question of SWR-APP-154 that the learner does not answer, the app shall use its default: the initial of the name as the picture, or a plain picture without a name, car B as the licence package, "just begun" as the level, and no planned test date.
+
+```req
+id: SWR-APP-155
+title: Defaults for unanswered questions
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-177
+sources: D-140
+verification: test
+rationale: Every answer is optional (D-140), and the app works the same with or without them.
+```
+
+### SWR-APP-156 Greeting by the chosen name
+
+When the right code signs in an account whose learner has chosen a name, the sign-in shall greet the learner by that name instead of saying that they are signed in.
+
+```req
+id: SWR-APP-156
+title: Greeting by the chosen name
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-178
+sources: D-140
+verification: test
+rationale: An existing learner meets "Välkommen tillbaka, Amina." on every phone, the new one too (D-140).
+```
+
+### SWR-APP-157 Change the answers
+
+The app shall let the learner change the name, the picture, the licence package and the level that SWR-APP-154 asks for in the settings.
+
+```req
+id: SWR-APP-157
+title: Change the answers
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-177, SYS-178
+sources: D-140
+verification: test
+rationale: The end of the questions tells the learner that the answers can be changed in the settings (D-140). The planned test date is changed and removed there too (SWR-APP-049).
+```
+
+### SWR-APP-158 Start from the level
+
+The home screen shall offer as the learner's first step the practice that the learner's level gives: the package's first test area for "just begun", questions from all test areas for "studied some", and an exam simulation for "test soon".
+
+```req
+id: SWR-APP-158
+title: Start from the level
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-179
+sources: D-140
+verification: test
+rationale: The level's answer promises where practice starts: "Vi börjar med grunderna.", "Vi blandar frågor från alla områden." and "Vi börjar med hela prov." (D-140). Home is designed in WP-060.
 ```
 
 ## 13. Purchases and access
@@ -2635,3 +2721,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.42 | 2026-12-17 | WP-088: the app shows what needs an account or access as locked: the progress without an account, and the road signs, the whole practice, the whole exam and the coach without access. A lock opens the sign-in, which then shows the chosen function, or access and purchase for an account without access. The sign-in offers to try the free tier without an account. SWR-APP-095, SWR-APP-096 and SWR-APP-152 are verified, because TC-APP-073 passes, and SWR-APP-153 is verified, because TC-APP-118 passes. |
 | 1.43 | 2026-12-17 | Change request for D-135: the sign-in continues the welcome tour in place, and Back on the sign-in returns to the tour. SWR-APP-151 no longer keeps the home screen below the sign-in; the free tier stays open from the sign-in instead (SWR-APP-153). SWR-APP-151 is approved again until WP-057 implements the change. |
 | 1.44 | 2026-12-17 | WP-057: SWR-APP-151 is implemented again: Skip and Get started hand the tour over to the sign-in in place, and Back on the sign-in returns to the page of the tour (D-135). |
+| 1.45 | 2026-12-18 | Change request for D-140: the app gets to know a new learner once after the first sign-in. SWR-APP-154 asks five optional questions, SWR-APP-155 gives the defaults, SWR-APP-156 greets an existing learner by the chosen name, SWR-APP-157 lets the settings change the answers, and SWR-APP-158 starts practice from the level. SWR-APP-049 moves from the launch to the pilot, because a new learner gives the planned test date among the questions. |

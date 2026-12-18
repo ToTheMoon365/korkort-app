@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.1
-date: 2026-12-16
+version: 1.2
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -475,6 +475,23 @@ verification: test
 rationale: Learners see where they improve and where they need more practice.
 ```
 
+### SYS-179 Start from the learner's level
+
+The system shall suggest where a learner starts practising from the level that the learner gave: the package's first test area for a learner who has just begun, questions from all test areas for one who has studied some, and an exam simulation for one whose test is soon.
+
+```req
+id: SYS-179
+title: Start from the learner's level
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-006, STK-064
+sources: D-140
+verification: test
+rationale: A learner who knows much should not start with the basics, and a beginner should not start with whole exams (D-140). Without an answer, the learner starts from the basics. Adaptive selection takes over as the learner answers (SYS-021).
+```
+
 ## 5. AI coach
 
 ### SYS-029 Follow-up question
@@ -878,3 +895,4 @@ rationale: Asking at the right time increases the number of reported results.
 |---|---|---|
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-052, approved by the PO's merge. |
 | 1.1 | 2026-12-16 | Change request for D-134: SYS-018 applies to the full car B exam simulation. The free exam simulation has its own extended limits (SYS-176). |
+| 1.2 | 2026-12-18 | Change request for D-140: SYS-179 suggests where a learner starts practising from the level that the learner gave. |

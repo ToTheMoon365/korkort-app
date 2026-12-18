@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.7
-date: 2026-12-10
+version: 1.8
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, D-110, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, D-140, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -399,6 +399,22 @@ phase: pilot
 parents: BG-003, BG-001
 sources: D-002, D-015
 rationale: The pass rate of our users is a year-one goal (D-002), and the pass guarantee needs the result (D-015).
+```
+
+### STK-064 A start that knows the learner
+
+When their account is new, the learner shall be able to tell the product what to call them, which picture shows them, which licence they study for, how far they have come and when their test is.
+
+```req
+id: STK-064
+title: A start that knows the learner
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: BG-003, BG-004
+sources: D-140
+rationale: The PO wants the app to know the learner after the first sign-in, so that it greets them by name and starts their practice where they stand (D-140). Every answer is optional, so that the product collects only what the learner wants to tell (STK-045).
 ```
 
 ### 5.2 Language and accessibility
@@ -1204,3 +1220,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.5 | 2026-12-10 | Change request for D-110: the rationales of STK-041 and STK-051 say that the pilot runs only on Android. No statement changes. |
 | 1.6 | 2026-12-10 | Change request for D-113 and D-114: STK-060 lets the business owner deliver corrections without a new installation. STK-061 and STK-062 let the business owner give access without payment and end it. |
 | 1.7 | 2026-12-14 | Change request for D-127: STK-063 lets the learner pay with Klarna from the launch. |
+| 1.8 | 2026-12-18 | Change request for D-140: STK-064 lets a learner whose account is new tell the product what to call them, their picture, their licence, how far they have come and when their test is. |

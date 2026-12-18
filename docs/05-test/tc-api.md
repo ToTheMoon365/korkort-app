@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.15
-date: 2026-12-16
+version: 1.16
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -246,6 +246,18 @@ Verify test identities with Norwegian BankID, MitID and the Finnish Trust Networ
 id: TC-API-019
 title: Nordic eIDs
 verifies: SWR-API-029, SYS-071
+level: integration
+status: approved
+```
+
+### TC-API-063 The answer to a right code
+
+Sign in with a right code for an invited address that has no account. Sign in to the same account again with a new code, once before and once after a name has been stored for it. Expected: the first answer says that the code created the account and gives no name. The later answers say that the code did not create it, and the last one gives the stored name.
+
+```test
+id: TC-API-063
+title: The answer to a right code
+verifies: SWR-API-107, SWR-API-108
 level: integration
 status: approved
 ```
@@ -560,6 +572,18 @@ level: integration
 status: passed
 ```
 
+### TC-API-062 Answers kept with the account
+
+From one device, store a name, a picture, a licence package, a level and a planned test date for an account, then change one of them from a second device. Send a picture, a licence package and a level outside the allowed values, and a name longer than allowed. Then delete the account. Expected: the second device gets the answers at its restore, and both devices end with the newest change. The values outside the allowed ones are refused. After the deletion, none of the answers remains in the database.
+
+```test
+id: TC-API-062
+title: Answers kept with the account
+verifies: SWR-API-106, SYS-178
+level: integration
+status: approved
+```
+
 ## 9. Metrics, surveys and reports
 
 ### TC-API-038 Product metrics
@@ -792,3 +816,4 @@ status: approved
 | 1.13 | 2026-12-14 | Change request for D-127: TC-API-059 checks the order lines and the billing address of a payment by Klarna. |
 | 1.14 | 2026-12-16 | Change request for D-134: TC-API-060 checks that the API serves the free tier, and only it, without sign-in. TC-API-061 checks that only the answers to free-tier questions made before sign-in join the account. |
 | 1.15 | 2026-12-16 | TC-API-060 and TC-API-061 passed: Vitest tests in services/api/test/free-tier.test.ts that carry their IDs (WP-086). TC-API-060 follows the pilot, in which the app carries its releases and the API serves no other content of a package: the free tier holds no other question, and the coach refuses a learner without an account. |
+| 1.16 | 2026-12-18 | Change request for D-140: TC-API-062 checks that the answers to a new learner's first questions are kept with the account and deleted with it, and TC-API-063 that the answer to a right code says whether it created the account and gives the chosen name. |

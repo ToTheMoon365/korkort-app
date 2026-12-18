@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.42
+version: 1.43
 date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -856,6 +856,54 @@ level: system
 status: approved
 ```
 
+### TC-APP-121 S31 follows its design
+
+On the reference Android device and on an iPhone, on a small and on a large phone, sign in in Swedish with an address that has no account (D-139). Expected: one second after Du är inloggad., S31 matches `docs/06-ux/mockups/new-learner-flow-v2.png` with the changes of the UX specification, S31. The welcome shows Kul att ha dig här. with the blank licence card on its hill, Börja, and Svara senare where the tour's dots stood, and has no back button. The five questions keep the wave, the round back button, the title line and the picture box of the sign-in, and in the picture box the learner's card stands in a ring that fills by a fifth with each question, while the row at the bottom shows Hoppa över and Fråga 1 av 5 to Fråga 5 av 5. The name field opens the letter keyboard when its page has come in, and the button stays above the keyboard. The picture offers the initial and eight drawn pictures. The licence offers the six packages, with car B chosen and the others marked as coming and not selectable. The level offers three choices, none chosen. The test offers the phone's own date picker and the choice that the test is not booked yet. Each answer appears on the card at once. The end greets the learner by the chosen name, names the licence and the days left to the test, or says to book the test when it is not booked, turns on the card's green check with one haptic, and Till hemskärmen opens Home, or the locked function that the learner signed in from. Back returns to the question before with its answer kept, and Fortsätt without an answer goes on. Svara senare and Hoppa över open Home at once, and the questions not answered keep their defaults: the initial, or a plain picture without a name, car B, from the basics and no test date. Closing the app during the questions and starting it again opens Home with the answers given so far, and S31 never shows again for the account. With the system setting to remove animations, the ring and the card change without movement, and only the fades remain. Nothing is cut and nothing scrolls at the normal text size, and at 200 % text size every page keeps its content and functions and scrolls. TalkBack reads every field, choice and button with its name, role and state, and reads the progress as Fråga 2 av 5.
+
+```test
+id: TC-APP-121
+title: S31 follows its design
+verifies: SWR-APP-154, SWR-APP-155, SYS-177
+level: system
+status: approved
+```
+
+### TC-APP-122 Greeting by the chosen name
+
+On a device without the learner's data, sign in with an account whose learner chose the name Amina, and then with an account that has no chosen name. Expected: the right code makes S03 say Välkommen tillbaka, Amina. for the first account and Du är inloggad. for the second, and neither gets S31.
+
+```test
+id: TC-APP-122
+title: Greeting by the chosen name
+verifies: SWR-APP-156
+level: system
+status: approved
+```
+
+### TC-APP-123 Change the answers in the settings
+
+In the settings of a development build with a second content package, change the name, the picture, the licence package and the level, and set, change and remove the planned test date. Expected: each change shows at once wherever the app shows that answer, the planned test date can be removed, and a second device of the account shows the changes after its next sync.
+
+```test
+id: TC-APP-123
+title: Change the answers in the settings
+verifies: SWR-APP-157, SWR-APP-049
+level: system
+status: approved
+```
+
+### TC-APP-124 Start from the level
+
+With three new accounts, answer the level with Jag har precis börjat, Jag har pluggat en del and Jag gör provet snart, and with a fourth, skip the questions. Expected: Home offers as the first step practice in the package's first test area, practice with questions from all test areas, and an exam simulation, and for the fourth account practice in the first test area.
+
+```test
+id: TC-APP-124
+title: Start from the level
+verifies: SWR-APP-158, SYS-179
+level: system
+status: approved
+```
+
 ### TC-APP-065 Credentials in secure storage
 
 Inspect the code and a device backup of the pilot build. Expected: session tokens are stored only through expo-secure-store and appear in no file of the local store, no log and no crash report.
@@ -1541,3 +1589,4 @@ status: approved
 | 1.40 | 2026-12-17 | Change request for D-135: TC-APP-117 checks that Skip and Get started open the sign-in in place, that Back on the sign-in returns to the tour and that Prova gratis utan konto shows the home screen, instead of the home screen below the sign-in. |
 | 1.41 | 2026-12-17 | WP-057: TC-APP-119 checks the first step of the sign-in, S02, against its design. TC-APP-118 no longer expects a line on what is free under the button that offers the free tier, because the design of the sign-in (#229) leaves that line to the home screen of the free tier. TC-APP-117 also expects the labels of the four pages, which the PO set on the phone, and its automated test checks the place of the labels of pages 2 to 4 and how they fade in a swipe. |
 | 1.42 | 2026-12-18 | WP-058: TC-APP-120 checks the second step of the sign-in, S03, against its design as the PO settled it on the phone (D-138). |
+| 1.43 | 2026-12-18 | Change request for D-140: TC-APP-121 checks the new learner's first questions, S31, against their design, TC-APP-122 the greeting by the chosen name, TC-APP-123 the change of the answers in the settings, and TC-APP-124 where practice starts from the level. |

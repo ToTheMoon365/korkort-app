@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting to know a new learner: S31</title>
+<link rel="stylesheet" href="../sign-in/signin.css">
+<link rel="stylesheet" href="learner.css">
+<style>
+.sheet { position: relative; width: 3132px; height: 1680px; }
+.title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
+.sub { position: absolute; left: 56px; top: 102px; width: 1500px; font-size: 18px; line-height: 26px; color: var(--muted); }
+.legend { position: absolute; left: 2610px; top: 58px; font-size: 15px; line-height: 20px; color: var(--ink); }
+.legend div { display: flex; align-items: center; gap: 12px; height: 30px; }
+.cap { position: absolute; font-size: 15px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.cap b { color: var(--text); font-weight: 600; }
+.mini { position: absolute; transform: scale(.6); transform-origin: 0 0; }
+.txt { position: absolute; font-size: 13px; line-height: 18px; color: var(--ink); }
+.txt.note { color: var(--muted); }
+.node { position: absolute; width: 235.8px; height: 511.2px; border: 2px dashed var(--border); border-radius: 16px; padding: 22px 18px; }
+.node h2 { font-size: 18px; line-height: 24px; font-weight: 600; }
+.node h3 { margin-top: 18px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.node p { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.node .later { position: absolute; left: 18px; bottom: 18px; font-size: 13px; line-height: 18px; color: var(--muted); }
+svg.arrows { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="../sign-in/signin.js"></script>
+<script src="../welcome/packages.js"></script>
+<script src="learner.js"></script>
+<div class="sheet" id="sheet"></div>
+<script>
+// Getting to know a new learner in one picture: the way when all goes well on the first row, from
+// the right code of S03 to Home, and the other ways on the second, each under the screen it comes from.
+const K = 0.6, PWS = PW * K, PHS = PH * K, GAP = 112, M = 56, SHEET_W = 3132, SHEET_H = 1680;
+const X = i => M + i * (PWS + GAP);
+const MID = i => X(i) + PWS / 2;
+const Y1 = 276, Y2 = 1024;
+const html = [], svg = [];
+
+const phoneAt = (state, i, y) => html.push(`<div class="mini" style="left:${X(i)}px;top:${y}px">${state}</div>`);
+const cap = (i, y, id, text) => html.push(`<div class="cap" style="left:${X(i)}px;top:${y - 30}px">${id ? `<b>${id}</b> ` : ''}${text}</div>`);
+// An ID such as (SWR-APP-085) never breaks across two lines.
+const keep = text => text.replace(/\((?:SWR|SYS|WP|D|S)[^)]*\)/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const note = (i, y, text) => html.push(`<div class="txt note" style="left:${X(i)}px;top:${y + PHS + 12}px;width:${PWS}px">${keep(text)}</div>`);
+const label = (text, x, y, w, align = 'center') => html.push(`<div class="txt" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align}">${text}</div>`);
+const line = (d, dashed = false) => svg.push(`<path d="${d}" fill="none" stroke="${dashed ? '#7d8799' : '#3d4757'}" stroke-width="2"${dashed ? ' stroke-dasharray="7 6"' : ''} stroke-linejoin="round" marker-end="url(#${dashed ? 'tipDashed' : 'tip'})"/>`);
+const node = (i, y, inner) => html.push(`<div class="node" style="left:${X(i)}px;top:${y}px">${keep(inner)}</div>`);
+const q = text => `“${text}”`;
+
+// The first row: the way when all goes well.
+const row1 = [
+  [s03Shot(), 'S03', 'The code is right', 'A new account. S03 as built says that the learner is in.'],
+  [S31.welcome(), 'S31', 'Welcome', 'Once, for a new account only. The large card is the brand mark, and it stands for the learner. No back button: the learner is in.'],
+  [S31.name(), 'S31', 'Question 1 of 5: the name', 'The keyboard opens when the page has come in, as S03\'s does. The name and its initial appear on the card as the learner types.'],
+  [S31.picture(), 'S31', 'Question 2 of 5: the picture', 'Our own drawings, never a photo. The initial comes first and stays if the learner chooses none. The card takes the choice at once.'],
+  [S31.licence(), 'S31', 'Question 3 of 5: the licence', 'The packages of the tour\'s last page. Car B is chosen, and the others cannot be chosen until they come (D-036).'],
+  [S31.level(), 'S31', 'Question 4 of 5: the level', 'Where practice starts. Nothing is chosen until the learner taps.'],
+  [S31.exam(), 'S31', 'Question 5 of 5: the test', 'The field opens the phone\'s own date picker. The day appears on the card.'],
+  [S31.done(), 'S31', 'Done', 'The card grows back to its size on the welcome, and the green check of the brand mark comes on: the card is ready.'],
+];
+row1.forEach(([state, id, text, about], i) => { phoneAt(state, i, Y1); cap(i, Y1, id, text); note(i, Y1, about); });
+const ways = ['A new account,<br>after 1 second', `Taps<br>${q('Börja')}`, `Types a name,<br>taps ${q('Fortsätt')}`, `Picks one,<br>taps ${q('Fortsätt')}`,
+  `Keeps Bil,<br>taps ${q('Fortsätt')}`, `Picks one,<br>taps ${q('Fortsätt')}`, `Picks a day,<br>taps ${q('Fortsätt')}`, 'Taps the<br>button'];
+ways.forEach((text, i) => {
+  const y = Y1 + PHS / 2, x0 = X(i) + PWS + 10, x1 = X(i + 1) - 10;
+  line(`M${x0} ${y}H${x1}`);
+  label(text, X(i) + PWS + 4, y - 46, GAP - 8);
+});
+node(8, Y1, `<h2>S01 Home</h2>
+  <p style="margin-top:10px">Home opens with what the learner told (WP-060):</p>
+  <h3>The name and the picture</h3><p>At the top, so that the app greets the learner.</p>
+  <h3>Car B</h3><p>The package that the learner studies.</p>
+  <h3>The level</h3><p>Where practice starts: the basics, all areas mixed, or whole exams.</p>
+  <h3>The test</h3><p>The days left to the test.</p>
+  <div class="later">Not drawn yet.</div>`);
+cap(8, Y1, '', 'Then');
+
+// The second row: the other ways, and what the design settles beside them.
+phoneAt(s03Shot({ existing: true }), 0, Y2); cap(0, Y2, 'S03', 'An account that exists');
+note(0, Y2, 'The same answer to a right code, with the name that the learner gave when the account was new.');
+node(1, Y2, `<h2>An existing learner</h2>
+  <p style="margin-top:10px">The account has its answers already, so S31 does not show.</p>
+  <h3>On the same phone</h3><p>Home opens as the learner left it.</p>
+  <h3>On a new phone</h3><p>S05 brings back the learner's progress first, and then Home opens (WP-059, SWR-APP-085).</p>`);
+node(2, Y2, `<h2>Answering later</h2>
+  <p style="margin-top:10px">${q('Svara senare')} on the welcome and ${q('Hoppa över')} on a question go to Home at once, as ${q('Hoppa över')} leaves the tour.</p>
+  <h3>What is not answered</h3><p>The picture is the initial, the licence car B, practice starts from the basics, and there is no day for the test.</p>
+  <h3>Later</h3><p>Every answer can be given or changed in Settings (S24).</p>`);
+node(3, Y2, `<h2>Leaving halfway</h2>
+  <p style="margin-top:10px">If the app closes during S31, the next start opens Home with the answers given so far. S31 shows only once.</p>
+  <h2 style="margin-top:28px">From a lock</h2>
+  <p style="margin-top:10px">A new account that signed in from a locked function also gets S31, and at the end the app opens that function instead of Home (WP-088).</p>`);
+node(4, Y2, `<h2>Back</h2>
+  <p style="margin-top:10px">Back goes to the question before, which keeps its answer. The welcome and the end have no back button.</p>
+  <h2 style="margin-top:28px">${q('Fortsätt')} without an answer</h2>
+  <p style="margin-top:10px">Goes on to the next question, and the answer keeps its default. Only ${q('Hoppa över')} leaves the questions.</p>`);
+node(5, Y2, RING ? `<h2>The motion</h2>
+  <p style="margin-top:10px">Between the questions, the tour's page motion. The wave, the ring, the button and the row under it stand still; only the card's content changes.</p>
+  <h3>The ring</h3><p>As a question comes in, the ring grows by a fifth in 400 ms, eased out. Back takes the fifth away.</p>
+  <h3>Welcome to question 1</h3><p>The large card shrinks into the ring, and the ring's first fifth fills.</p>
+  <h3>Question 5 to the end</h3><p>The card grows out of the full ring, and its check comes on with the success haptic.</p>`
+  : `<h2>The motion</h2>
+  <p style="margin-top:10px">Between the questions, the tour's page motion. The wave, the card, the button and the row under it stand still; only the card's content changes.</p>
+  <h3>Welcome to question 1</h3><p>The large card shrinks into its place beside the title.</p>
+  <h3>Question 5 to the end</h3><p>The card grows back, and its check comes on with the success haptic.</p>`);
+phoneAt(S31.examNotBooked(), 6, Y2); cap(6, Y2, 'S31', 'Not booked yet');
+note(6, Y2, 'The field rests, and the card keeps its third line empty. The end says: Körkort B. Boka provet när du känner dig redo.');
+node(7, Y2, `<h2>New personal data</h2>
+  <p style="margin-top:10px">A name or nickname, the choice of picture, the licence, the level and the day of the test. Each is optional and shows only to the learner.</p>
+  <h3>Kept with the account</h3><p>So that a new phone gets them (SWR-APP-086), and deleted with the account.</p>
+  <h3>Before it ships</h3><p>The data inventory and a new version of the privacy notice.</p>`);
+
+// From a screen on the first row down to its other ways, along a shared line.
+const BUS_TOP = Y1 + PHS + 96, BUS = BUS_TOP + 30, END = Y2 - 38;
+const fan = (from, to, texts) => {
+  const xs = to.map(MID), left = Math.min(...xs, MID(from)), right = Math.max(...xs, MID(from));
+  svg.push(`<path d="M${MID(from)} ${BUS_TOP}V${BUS}M${left} ${BUS}H${right}" fill="none" stroke="#7d8799" stroke-width="2" stroke-dasharray="7 6"/>`);
+  to.forEach((i, k) => { line(`M${MID(i)} ${BUS}V${END}`, true); label(texts[k], MID(i) + 10, BUS + 8, PWS / 2 + 30, 'left'); });
+};
+fan(0, [0], ['The account already exists']);
+fan(1, [2], [`Taps ${q('Svara senare')}`]);
+fan(6, [6], ['Has not booked the test']);
+const y2mid = Y2 + PHS / 2;
+line(`M${X(0) + PWS + 10} ${y2mid}H${X(1) - 10}`, true);
+label('Then', X(0) + PWS + 4, y2mid - 26, GAP - 8);
+
+// Back, above the first row.
+const back = Y1 - 44;
+line(`M${X(3) + 40} ${Y1 - 36}V${back - 12}Q${X(3) + 40} ${back} ${X(3) + 28} ${back}H${X(2) + PWS - 28}Q${X(2) + PWS - 40} ${back} ${X(2) + PWS - 40} ${back + 12}V${Y1 - 38}`, true);
+label('Back: the question before, with its answer', X(2) + PWS - 20, back - 30, 340, 'left');
+
+document.getElementById('sheet').innerHTML = `
+  <div class="title">Getting to know a new learner${RING ? ': version 2, with a ring' : ''}</div>
+  <div class="sub">S31, a proposal. Right after the first sign-in of a new account, and only once, the app asks five short questions, and the learner may leave each of them. The learner's card, the licence card of the brand mark, fills in beside the title as the learner answers. The wave, the card, the button and the row under it stand still from question to question, as on the sign-in.${RING ? ' In this version, a thin ring round the card shows how far the learner has come: it fills a fifth for each question and is full on the last, and the row under the button says which question it is. The first version, with dots, is new-learner-flow-v1.png.' : ''} Swedish texts on an iPhone 15, 393 × 852 dp.</div>
+  <div class="legend">
+    <div><svg width="54" height="12"><path d="M2 6H44" stroke="#3d4757" stroke-width="2" marker-end="url(#tip)"/></svg>The way when all goes well</div>
+    <div><svg width="54" height="12"><path d="M2 6H44" stroke="#7d8799" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#tipDashed)"/></svg>Another way</div>
+  </div>
+  <svg class="arrows" width="${SHEET_W}" height="${SHEET_H}">
+    <defs>
+      <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#3d4757"/></marker>
+      <marker id="tipDashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#7d8799"/></marker>
+    </defs>${svg.join('')}</svg>
+  ${html.join('')}`;
+</script>
+</body>
+</html>
