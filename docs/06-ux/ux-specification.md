@@ -4,7 +4,7 @@ title: UX Specification
 type: specification
 status: draft
 version: 0.13
-date: 2026-12-17
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -531,7 +531,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** four pages under the raised brand wave, each with a picture, a title and a text. 1: the crossroads where every kind of vehicle meets, under the label "Körkortsteori". 2: a practice question, labelled "Scenariofrågor", with the right answer in green and the law. 3: the learner's question to the coach and the coach's answer, marked as made by AI, labelled "Skräddarsydd coach". 4: the six packages, of which car is here now, labelled "Allt i en app". At the bottom stand Skip, the dots and Next, and on the last page Get started above the dots.
 - **Texts:** the titles stand in the middle, all on one line in one size: the largest at which the longest fits, at most the display size. Where that size would be less than 1.25 times the size of the text under the titles, as on a narrow screen, in a long language or at a large text size, every title breaks into its two lines instead. The text under a title starts at the page's margin, as the sign-in's texts do, and holds two sentences in three lines of even length. It grows from 16 sp on a screen 740 dp tall to 18 sp on one 880 dp tall (5.8).
 - **Labels:** each names what its page shows, in a soft blue pill: a book on page 1, a signpost on page 2, the coach's own picture on page 3 and a grid on page 4. The label of page 1 is part of the picture and stands at its top, in the middle. The labels of pages 2 to 4 stand at the right, halfway between the wave and the page, where the wave rises and leaves more room than in the middle. Such a label fades out in the first 15 % of a swipe, before it reaches the wave, and the next page's label fades in at the end of the swipe.
-- **Design:** the drawings `tour-*.png` in [mockups](mockups/README.md), with the changes that the PO made on the phone on 2026-12-17: the labels, the text under the titles at the start of its lines and three lines long, and the titles on one line.
+- **Design:** the screenshots `tour-*.png` in [mockups](mockups/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
 - **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
 - **Requirements:** SWR-APP-151.
 
@@ -715,4 +715,4 @@ Practical notes:
 | 0.10 | 2026-12-14 | WP-013: S27 also lists the native libraries of the Android build under their own heading, and a library's licence text ends with the notices of its NOTICE files. |
 | 0.11 | 2026-12-14 | WP-053 builds the launch screen (S29) with the brand mark of D-130 and the brand of D-131, which also settles the brand in section 15. The app's background is now milk white. |
 | 0.12 | 2026-12-17 | The PO's design of the sign-in (S02, S03): every state in the mockups, the state where the code is right, when a new code can be sent, and S04's button, which stays enabled and shows an error instead. |
-| 0.13 | 2026-12-17 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose the same day. |
+| 0.13 | 2026-12-18 | D-136: screens fill every size of phone (5.8). WP-057 builds S02 with the changes that the PO settled on the phone, and S30 describes the welcome tour with the labels, texts and titles that the PO chose there. New screenshots of the tour in the mockups show them. |

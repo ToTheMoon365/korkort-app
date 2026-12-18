@@ -6,16 +6,16 @@ These images show the design that the PO has reviewed. They are the reference fo
 |---|---|---|
 | `design-language-board.png` | The design language: the colour roles, the type scale in Readex Pro, spacing, radii and the shared components (UXS-002, WP-054). Only this page of the board was approved. The page with the journeys was rejected. | 2026-12-15 |
 | `launch-screen.png` | The launch screen at its last still frame: the brand mark under the wave, with the tagline (WP-053, D-132). | 2026-12-15 |
-| `tour-all-pages.png` | The welcome tour after the launch screen, with all four pages side by side (WP-055, D-133). | 2026-12-16 |
-| `tour-1-crossroads.png` | Page 1: a crossroads where every kind of vehicle meets. | 2026-12-16 |
-| `tour-2-question.png` | Page 2: a question, its right answer and the law behind it (se-b-q-0007, Trafikförordningen 3 kap. 14 §). | 2026-12-16 |
-| `tour-3-coach.png` | Page 3: the learner asks the coach about the question, shown as one thread. The answer carries the AI label (SYS-035). | 2026-12-16 |
-| `tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence. Car B is available and the others are coming (D-036). Get started leads to the sign-in. | 2026-12-16 |
+| `tour-all-pages.png` | The welcome tour after the launch screen, with all four pages side by side (WP-055, D-133). Each page has a label that names what it shows (WP-057). | 2026-12-18 |
+| `tour-1-crossroads.png` | Page 1: a crossroads where every kind of vehicle meets, under the label Körkortsteori. | 2026-12-18 |
+| `tour-2-question.png` | Page 2: a question, its right answer and the law behind it (se-b-q-0007, Trafikförordningen 3 kap. 14 §), with the label Scenariofrågor. | 2026-12-18 |
+| `tour-3-coach.png` | Page 3: the learner asks the coach about the question, shown as one thread, with the label Skräddarsydd coach. The answer carries the AI label (SYS-035). | 2026-12-18 |
+| `tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence, with the label Allt i en app. Car B is available and the others are coming (D-036). Get started leads to the sign-in. | 2026-12-18 |
 | `tour-packages-large.png` | The six package drawings at a large size. | 2026-12-15 |
 | `sign-in-flow.png` | The sign-in, S02 and S03, in all their states. The first row is the way from the tour's last page when all goes well, and the second row has the other ways and the problems, each under the screen that it comes from. The status bar, the wave and the primary button stand where they stood on the tour. | 2026-12-17 |
 | `sign-in-motion.png` | The motion of the sign-in, held at the times shown: the tour's page motion between the screens, the keyboard, a right code and a wrong code. | 2026-12-17 |
 
-The images of the launch screen and the tour are screenshots of the app in Swedish. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16. Its screenshots replace the drawings of the tour that the PO had approved on 2026-12-15 (D-133). Git keeps those drawings in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png`. The images of the sign-in are drawings in Swedish of the same screen, apart from the tour's last page, which is its screenshot.
+The images of the launch screen and the tour are screenshots of the app in Swedish. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16, and its labels, texts and titles on 2026-12-18 (WP-057, D-136). The screenshots of 2026-12-16 replaced the drawings of the tour that the PO had approved on 2026-12-15 (D-133), and those of 2026-12-18 replace the screenshots of 2026-12-16. Git keeps the older images in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png` for the drawings and `git show 32b28e0:docs/06-ux/mockups/tour-all-pages.png` for the first screenshots. The images of the sign-in are drawings in Swedish of the same screen, apart from the tour's last page, which is its screenshot of 2026-12-18. The UX specification lists the changes to S02 that the PO settled on the phone after these drawings.
 
 Every picture is drawn for Kortklar, and none is taken from a third party.
 
