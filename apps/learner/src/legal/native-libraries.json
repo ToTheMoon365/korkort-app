@@ -9,6 +9,7 @@
     "expo-file-system@58.0.15",
     "expo-font@58.0.12",
     "expo-glass-effect@58.0.6",
+    "expo-haptics@58.0.8",
     "expo-json-utils@58.0.1",
     "expo-keep-awake@58.0.4",
     "expo-linking@58.0.17",
@@ -773,6 +774,12 @@
     {
       "name": "host.exp.exponent:expo.modules.font",
       "version": "58.0.12",
+      "licence": "MIT",
+      "text": "expo-asset"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.haptics",
+      "version": "58.0.8",
       "licence": "MIT",
       "text": "expo-asset"
     },

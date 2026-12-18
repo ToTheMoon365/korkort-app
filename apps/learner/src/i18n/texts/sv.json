@@ -302,7 +302,7 @@
     "acceptMissing": "Godkänn villkoren för att få en kod.",
     "sendCode": "Skicka kod",
     "sending": "Skickar kod\u00a0…",
-    "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
+    "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}.",
     "code": "Kod",
     "submit": "Logga in",
     "otherEmail": "Använd en annan adress",
@@ -311,7 +311,17 @@
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "tryFree": "Prova gratis utan konto",
-    "done": "Du är inloggad."
+    "done": "Du är inloggad.",
+    "codeTitle": "Kolla din e-post",
+    "codeExpiresIn": "Koden går ut om {{time}}",
+    "codeSpam": "Hittar du den inte? Titta i skräpposten.",
+    "codeExpired": "Koden har gått ut. Skicka en ny kod.",
+    "codeField": "Koden från mejlet, sex siffror",
+    "codeMissing": "Skriv alla sex siffror i koden.",
+    "checking": "Loggar in …",
+    "changeAddress": "Ändra adress",
+    "newCode": "Skicka ny kod",
+    "newCodeIn": "Ny kod om {{time}}"
   },
   "changeEmail": {
     "title": "Byt e-postadress",

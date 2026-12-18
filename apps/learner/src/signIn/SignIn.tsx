@@ -1,23 +1,20 @@
-import ArrowLeft from 'lucide-react-native/icons/arrow-left';
-import { useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
-import type { SharedValue } from 'react-native-reanimated';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackHandler, Keyboard, StyleSheet, View } from 'react-native';
+import { useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
 import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
 import { isEmail } from '../account/email';
-import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
-import { Icon } from '../design/Icon';
-import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
+import { toPage } from '../design/pageMotion';
 import { useStudyPackage } from '../practice/useStudyPackage';
 
+import { codeLength, CodeStep, type CodeProblem } from './CodeStep';
 import { EmailStep, type CodeRefusal } from './EmailStep';
+import { inDevelopment, sharedTestServer } from './testServer';
 
-type CodeProblem = 'wrongCode' | 'tooManyAttempts' | 'offline';
+/** How long S03 shows that the code was right before the app goes on (sign-in-flow.png). */
+const goOnAfter = 1000;
 
 /**
  * Sign-in with the email address and the one-time code that the API sends
@@ -26,13 +23,19 @@ type CodeProblem = 'wrongCode' | 'tooManyAttempts' | 'offline';
  * reads the privacy notice and the terms of use and accepts the terms
  * before the app asks for a code (S04, SWR-APP-082).
  *
- * The first step, S02, has its design (EmailStep). The second keeps its
- * plain look until WP-058 designs it; its Back returns to the first step,
- * which keeps the address.
+ * The two steps, S02 (EmailStep) and S03 (CodeStep), follow their design.
+ * The sixth digit of the code signs in, as the button does.
+ * When the code has gone out, S03 comes in over S02 as the tour's next page
+ * does, and its back button, Change address and the phone's Back take it
+ * out again to S02, which keeps the address and the acceptance. When the
+ * code is right, S03 says so for a second before the session is kept and
+ * the app goes on.
  *
  * A build without the API's address shows the first step too, so that the
  * welcome tour leads to the same screen in every build, and the button then
- * says that the sign-in opens when the pilot's server runs (D-116).
+ * says that the sign-in opens when the pilot's server runs (D-116). A
+ * development build answers instead with the test server, so that the whole
+ * sign-in can be tried on a phone (D-137).
  */
 export function SignIn({
   onBack,
@@ -55,8 +58,8 @@ export function SignIn({
   /** Whether the sign-in came from the tour's last page. */
   fromLastPage?: boolean;
 }) {
-  const { t } = useTranslation();
   const account = useAccount();
+  const reduceMotion = useReducedMotion();
   const [email, setEmail] = useState('');
   const [accepted, setAccepted] = useState(false);
   const [wrongEmail, setWrongEmail] = useState(false);
@@ -64,176 +67,233 @@ export function SignIn({
   const [refusal, setRefusal] = useState<CodeRefusal>();
   const [code, setCode] = useState('');
   const [codeProblem, setCodeProblem] = useState<CodeProblem>();
-  const [step, setStep] = useState<'email' | 'code' | 'done'>('email');
-  const [busy, setBusy] = useState(false);
+  const [needsNewCode, setNeedsNewCode] = useState(false);
+  const [freeResend, setFreeResend] = useState(false);
+  // The step that the learner is on, and the steps that show: both while one hands over to the other.
+  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [emailShown, setEmailShown] = useState(true);
+  const [codeShown, setCodeShown] = useState(false);
+  const [busy, setBusy] = useState<'sending' | 'checking'>();
+  const [right, setRight] = useState(false);
+  const [sentAt, setSentAt] = useState(0);
+  const [focusKey, setFocusKey] = useState(0);
+  // How far S03 has come in over S02, from 0 to 1.
+  const toCode = useSharedValue(0);
   // One request at a time: a second tap while the first waits sends nothing.
-  const sending = useRef(false);
+  const waiting = useRef(false);
+  const signedIn = useRef<ReturnType<typeof setTimeout>>(undefined);
   const { apiUrl, fetch } = account;
+  // Without the API's address, a development build answers with the test server (D-137).
+  const server =
+    apiUrl !== undefined
+      ? { url: apiUrl, fetch }
+      : inDevelopment()
+        ? sharedTestServer()
+        : undefined;
   const freeTier = useStudyPackage()?.definition.freeTier !== undefined;
-
-  if (step === 'done') {
-    return <MessageScreen message={t('signIn.done')} outcome />;
-  }
-
   const address = email.trim().toLowerCase();
 
+  // The session is kept a second after the right code, also if the sign-in has closed by then.
+  useEffect(
+    () => () => {
+      if (signedIn.current !== undefined) clearTimeout(signedIn.current);
+    },
+    [],
+  );
+
   // The button always works: it says what is missing, and sends nothing then.
-  async function sendCode(url: string | undefined) {
-    if (sending.current) return;
+  async function sendCode() {
+    if (waiting.current) return;
     const wrong = !isEmail(address);
     setWrongEmail(wrong);
     setMissingAcceptance(!accepted);
     if (wrong || !accepted) return;
-    if (url === undefined) {
+    if (server === undefined) {
       setRefusal('unavailable');
       return;
     }
     setRefusal(undefined);
-    sending.current = true;
-    setBusy(true);
-    const result = await requestCode(fetch, url, address);
-    sending.current = false;
-    setBusy(false);
-    if (result === 'sent') {
-      setCode('');
-      setCodeProblem(undefined);
-      setStep('code');
-    } else {
+    waiting.current = true;
+    setBusy('sending');
+    const result = await requestCode(server.fetch, server.url, address);
+    waiting.current = false;
+    setBusy(undefined);
+    if (result !== 'sent') {
       setRefusal(result === 'too many' ? 'tooManyCodes' : 'offline');
-    }
-  }
-
-  async function submit(url: string) {
-    setBusy(true);
-    const result = await signInWithCode(fetch, url, address, code.trim());
-    setBusy(false);
-    if ('token' in result) {
-      await account.keep({ token: result.token, email: address });
-      setStep('done');
-      onSignedIn?.();
       return;
     }
-    setCodeProblem(
-      result.refused === 'wrong code'
-        ? 'wrongCode'
-        : result.refused === 'too many attempts'
-          ? 'tooManyAttempts'
-          : 'offline',
-    );
-  }
-
-  function toEmail() {
+    setCode('');
     setCodeProblem(undefined);
-    setStep('email');
-  }
-
-  if (step === 'email') {
-    return (
-      <EmailStep
-        email={email}
-        onEmail={(value) => {
-          setEmail(value);
-          setWrongEmail(false);
-        }}
-        accepted={accepted}
-        onAccept={() => {
-          setAccepted(!accepted);
-          setMissingAcceptance(false);
-        }}
-        wrongEmail={wrongEmail}
-        missingAcceptance={missingAcceptance}
-        refusal={refusal}
-        busy={busy}
-        onSend={() => {
-          void sendCode(apiUrl);
-        }}
-        onBack={onBack}
-        onTryFree={freeTier || apiUrl === undefined ? onTryFree : undefined}
-        handOver={handOver}
-        fromLastPage={fromLastPage}
-      />
+    setNeedsNewCode(false);
+    setFreeResend(false);
+    setRight(false);
+    setSentAt(Date.now());
+    setCodeShown(true);
+    setStep('code');
+    toCode.set(
+      toPage(1, reduceMotion, () => {
+        setEmailShown(false);
+        setFocusKey((key) => key + 1);
+      }),
     );
   }
+
+  async function submit(typed = code) {
+    if (server === undefined || waiting.current || right) return;
+    if (typed.length !== codeLength) {
+      setCodeProblem('codeMissing');
+      return;
+    }
+    waiting.current = true;
+    setCodeProblem(undefined);
+    setBusy('checking');
+    const result = await signInWithCode(server.fetch, server.url, address, typed);
+    waiting.current = false;
+    setBusy(undefined);
+    if ('token' in result) {
+      setRight(true);
+      const session = { token: result.token, email: address };
+      signedIn.current = setTimeout(() => {
+        signedIn.current = undefined;
+        void account.keep(session).then(() => onSignedIn?.());
+      }, goOnAfter);
+      return;
+    }
+    Keyboard.dismiss();
+    if (result.refused === 'offline') {
+      setCodeProblem('offline');
+      return;
+    }
+    // After a wrong or blocked code, a new code may go out at once.
+    setFreeResend(true);
+    if (result.refused === 'too many attempts') setNeedsNewCode(true);
+    setCodeProblem(result.refused === 'wrong code' ? 'wrongCode' : 'tooManyAttempts');
+  }
+
+  async function resend() {
+    if (server === undefined || waiting.current || right) return;
+    waiting.current = true;
+    setBusy('sending');
+    const result = await requestCode(server.fetch, server.url, address);
+    waiting.current = false;
+    setBusy(undefined);
+    if (result !== 'sent') {
+      setCodeProblem(result === 'too many' ? 'tooManyCodes' : 'offline');
+      return;
+    }
+    setCode('');
+    setCodeProblem(undefined);
+    setNeedsNewCode(false);
+    setFreeResend(false);
+    setSentAt(Date.now());
+    setFocusKey((key) => key + 1);
+  }
+
+  // Ten minutes after it went out, the code signs in no more, and the button sends a new one.
+  const expire = useCallback(() => {
+    Keyboard.dismiss();
+    setNeedsNewCode(true);
+    setFreeResend(true);
+    setCodeProblem('codeExpired');
+  }, []);
+
+  const toEmail = useCallback(() => {
+    Keyboard.dismiss();
+    setEmailShown(true);
+    setStep('email');
+    setCodeProblem(undefined);
+    toCode.set(
+      toPage(0, reduceMotion, () => {
+        setCodeShown(false);
+      }),
+    );
+  }, [reduceMotion, toCode]);
+
+  // The phone's Back takes S03 back to S02, before the sign-in itself closes.
+  const onCode = step === 'code' && !right;
+  useFocusEffect(
+    useCallback(() => {
+      if (!onCode) return undefined;
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        toEmail();
+        return true;
+      });
+      return () => {
+        subscription.remove();
+      };
+    }, [onCode, toEmail]),
+  );
 
   return (
-    <Screen>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('common.back')}
-        onPress={toEmail}
-        style={({ pressed }) => [styles.back, pressed && styles.pressed]}
-        testID="back-button"
-      >
-        <Icon icon={ArrowLeft} directional />
-        <AppText>{t('common.back')}</AppText>
-      </Pressable>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <AppText variant="title" accessibilityRole="header">
-          {t('signIn.title')}
-        </AppText>
-        <AppText>{t('signIn.codeSent', { email: address })}</AppText>
-        <AppText style={styles.label}>{t('signIn.code')}</AppText>
-        <TextInput
-          accessibilityLabel={t('signIn.code')}
-          value={code}
-          onChangeText={setCode}
-          autoComplete="one-time-code"
-          inputMode="numeric"
-          maxLength={6}
-          style={styles.input}
-          testID="sign-in-code"
-        />
-        {codeProblem !== undefined && (
-          <AppText accessibilityLiveRegion="polite" style={styles.problem}>
-            {t(`signIn.${codeProblem}`)}
-          </AppText>
-        )}
-        <Button
-          label={t('signIn.submit')}
-          disabled={busy || code.trim().length !== 6}
-          onPress={() => {
-            // The code step comes only after the API sent a code.
-            if (apiUrl !== undefined) void submit(apiUrl);
-          }}
-        />
-        <Button variant="secondary" label={t('signIn.otherEmail')} onPress={toEmail} />
-      </ScrollView>
-    </Screen>
+    <View style={styles.steps}>
+      {emailShown ? (
+        <View style={styles.step} pointerEvents={step === 'email' ? 'auto' : 'none'}>
+          <EmailStep
+            email={email}
+            onEmail={(value) => {
+              setEmail(value);
+              setWrongEmail(false);
+            }}
+            accepted={accepted}
+            onAccept={() => {
+              setAccepted(!accepted);
+              setMissingAcceptance(false);
+            }}
+            wrongEmail={wrongEmail}
+            missingAcceptance={missingAcceptance}
+            refusal={refusal}
+            busy={busy === 'sending' && step === 'email'}
+            onSend={() => {
+              void sendCode();
+            }}
+            onBack={onBack}
+            onTryFree={freeTier || apiUrl === undefined ? onTryFree : undefined}
+            handOver={handOver}
+            fromLastPage={fromLastPage}
+            leave={toCode}
+          />
+        </View>
+      ) : null}
+      {codeShown ? (
+        <View style={styles.step} pointerEvents={step === 'code' ? 'auto' : 'none'}>
+          <CodeStep
+            email={address}
+            code={code}
+            onCode={(value) => {
+              setCode(value);
+              // Typing again clears what went wrong.
+              setCodeProblem(undefined);
+              // The sixth digit signs in, also from autofill or a pasted code.
+              if (value.length === codeLength && code.length < codeLength) void submit(value);
+            }}
+            problem={codeProblem}
+            needsNewCode={needsNewCode}
+            freeResend={freeResend}
+            busy={step === 'code' ? busy : undefined}
+            right={right}
+            sentAt={sentAt}
+            focusKey={focusKey}
+            onSubmit={() => {
+              void submit();
+            }}
+            onResend={() => {
+              void resend();
+            }}
+            onExpire={expire}
+            onBack={toEmail}
+            arrive={toCode}
+          />
+        </View>
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  back: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.s,
-    minHeight: minTouchSize,
-    minWidth: minTouchSize,
-    marginTop: spacing.s,
-    paddingEnd: spacing.m,
+  steps: {
+    flex: 1,
   },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
-  content: {
-    gap: spacing.m,
-    paddingBottom: spacing.xl,
-  },
-  label: {
-    fontWeight: '600',
-  },
-  input: {
-    minHeight: minTouchSize,
-    paddingHorizontal: spacing.m,
-    borderRadius: radius,
-    borderWidth: 1,
-    borderColor: colours.border,
-    fontFamily,
-    fontSize: fontSizes.body,
-    color: colours.text,
-  },
-  problem: {
-    color: colours.incorrect,
+  step: {
+    ...StyleSheet.absoluteFill,
   },
 });

@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.20
-date: 2026-12-15
+version: 1.21
+date: 2026-12-18
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
@@ -357,3 +357,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.18 | 2026-12-14 | WP-013: `expo prebuild` and Gradle on a developer computer list the native libraries of the Android build for the open-source notices, and the licence check covers their licences. |
 | 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150), and motion rule 5 gives the launch screen its longer time of D-132. |
 | 1.20 | 2026-12-15 | WP-054 adds Readex Pro through `@expo-google-fonts/readex-pro` 0.4.1 and expo-font 58.0.12 to the learner app (ADR-012). The font pair in Assess is decided. |
+| 1.21 | 2026-12-18 | WP-058 adds expo-haptics 58.0.8 to the learner app for the one haptic of a right and of a wrong code in the sign-in (S03). It is built into Expo Go. |

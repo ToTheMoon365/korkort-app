@@ -154,6 +154,14 @@ function mockReanimated() {
     callback?.(true);
     return value;
   };
+  // An entering or exiting animation of a view, whose settings chain and do nothing here.
+  const layoutAnimation = () => {
+    const builder: Record<string, () => unknown> = {};
+    for (const name of ['delay', 'duration', 'easing', 'reduceMotion', 'withCallback']) {
+      builder[name] = () => builder;
+    }
+    return builder;
+  };
   return {
     __esModule: true,
     default: { View, ScrollView, createAnimatedComponent },
@@ -188,6 +196,10 @@ function mockReanimated() {
     withSpring: finish,
     withDelay: <T>(_delay: number, animation: T) => animation,
     withSequence: <T>(...animations: T[]) => animations[animations.length - 1],
+    withRepeat: <T>(animation: T) => animation,
+    FadeIn: layoutAnimation(),
+    FadeOut: layoutAnimation(),
+    LayoutAnimationConfig: ({ children }: { children: unknown }) => children,
     Easing: {
       back: () => curve,
       cubic: curve,

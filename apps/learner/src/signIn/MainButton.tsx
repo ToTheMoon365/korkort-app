@@ -36,8 +36,8 @@ export function MainButton({
   busyLabel: string;
   busy: boolean;
   onPress: () => void;
-  /** How far the sign-in has come in over the tour, from 0 to 1. */
-  handOver: SharedValue<number>;
+  /** How far the sign-in has come in over the tour, from 0 to 1, when the button stands where Get started stood. */
+  handOver?: SharedValue<number>;
   /** The label of the button in whose place this one stands at the start of the way in. */
   leavingLabel?: string;
   testID?: string;
@@ -48,10 +48,13 @@ export function MainButton({
     waiting.set(withTiming(busy ? 1 : 0, { duration: swapTime }));
   }, [busy, waiting]);
 
-  const leaving = useAnimatedStyle(() => ({ opacity: firstHalf(handOver.get()) }));
+  const leaving = useAnimatedStyle(() => ({
+    opacity: handOver === undefined ? 0 : firstHalf(handOver.get()),
+  }));
   const idle = useAnimatedStyle(() => ({
     opacity:
-      (leavingLabel === undefined ? 1 : secondHalf(handOver.get())) * firstHalf(waiting.get()),
+      (leavingLabel === undefined || handOver === undefined ? 1 : secondHalf(handOver.get())) *
+      firstHalf(waiting.get()),
   }));
   const waitingStyle = useAnimatedStyle(() => ({ opacity: secondHalf(waiting.get()) }));
 

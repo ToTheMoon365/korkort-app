@@ -12,9 +12,10 @@ import { useAccessChecked } from '../sync/SyncProvider';
  * same sign-in in place instead (D-135).
  *
  * Opened from a locked function, it shows that function after the sign-in,
- * once the first sync has brought the account's access (SWR-APP-152). A
- * person who is not ready for an account can try the free tier of the
- * package instead (SWR-APP-153), which shows where the learner was.
+ * once the first sync has brought the account's access (SWR-APP-152), and
+ * otherwise S01 Home (WP-058). A person who is not ready for an account can
+ * try the free tier of the package instead (SWR-APP-153), which shows where
+ * the learner was.
  */
 export function SignInScreen() {
   const router = useRouter();
@@ -24,11 +25,11 @@ export function SignInScreen() {
   const [signedIn, setSignedIn] = useState(false);
 
   // After the sign-in, the locked function opens: the screen below when the
-  // lock was on it, or in place of the sign-in.
+  // lock was on it, or in place of the sign-in. Without one, Home opens.
   useEffect(() => {
-    if (!signedIn || target === undefined || !checked || left.current) return;
+    if (!signedIn || left.current || (target !== undefined && !checked)) return;
     left.current = true;
-    router.dismissTo(hrefOf(target));
+    router.dismissTo(target === undefined ? '/' : hrefOf(target));
   });
 
   function goBack() {
