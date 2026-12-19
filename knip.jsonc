@@ -1,6 +1,8 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
-  // The drawings in docs/06-ux/mockups carry their own scripts, which no
-  // package imports. Every other setting stays at knip's defaults.
-  "ignore": ["docs/06-ux/mockups/**"],
+  // The drawings in docs/06-ux/mockups and the flowchart generator in
+  // docs/03-system/flowcharts/src carry their own scripts, which run in a
+  // browser and which no package imports. Every other setting stays at
+  // knip's defaults.
+  "ignore": ["docs/06-ux/mockups/**", "docs/03-system/flowcharts/src/**"],
 }
