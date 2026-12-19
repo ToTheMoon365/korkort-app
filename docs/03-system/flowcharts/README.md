@@ -8,6 +8,7 @@ The work on a subsystem goes in this order: the PO approves its flow here, then 
 
 | Chart | What it shows | Screens | Requirements | Work packages |
 |---|---|---|---|---|
+| [The whole system](system.drawio.svg) | The six subsystems of ADR-001 and the services outside them: the parts of the app with links to their charts, the API's modules, the coach, the content, the web pages and the staff's tools, how they talk, and what is built, missing or left for the launch. | S01 to S31, W01 to W04 | Each subsystem's pilot requirements, counted | WP-016, WP-021, WP-028 to WP-031, WP-035, WP-036, WP-049, WP-050, WP-059, WP-089, WP-095 |
 | [First start](first-start.drawio.svg) | From the moment the app opens until Home: the launch screen, the welcome tour and where the sign-in leads, at the first start and at later starts. | S29, S30 | SWR-APP-126, SWR-APP-150, SWR-APP-151 | WP-053, WP-055 |
 | [Sign-in](sign-in.drawio.svg) | The email and the code, every message and problem, and where the sign-in leads: over the tour, from a lock, and from the settings, the coach or the purchase. | S02, S03, S04, S05 | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 | WP-057, WP-058, WP-059, WP-095 |
 | [Getting to know a new learner](new-learner.drawio.svg) | Once for each new account: the welcome, the five optional questions, the end, the sheet that says why S31 asks, every way out, and what the answers do not do yet. | S31 | SWR-APP-049, SWR-APP-154, SWR-APP-155, SWR-APP-157, SWR-APP-158, SWR-API-106 | WP-095 to WP-100 |
@@ -18,6 +19,70 @@ The work on a subsystem goes in this order: the PO approves its flow here, then 
 | [Progress](progress.drawio.svg) | The progress before and with the readiness estimate, the progress in each test area, and the report of an official result. | S16, S21 | SWR-APP-031 to SWR-APP-034, SWR-APP-054, SWR-APP-056 | WP-024, WP-047, WP-073, WP-081 |
 | [Coach](coach.drawio.svg) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off. | S17 | SWR-APP-035 to SWR-APP-042, SWR-AI-009, SWR-AI-014, SWR-AI-026 | WP-016, WP-021, WP-022, WP-066 |
 | [Access and purchase](access-and-purchase.drawio.svg) | Where a locked function leads, S28, and the pilot's purchase in test mode through the web checkout and Mollie, to the access that the next sync brings. | S28, W01, W02 | SWR-APP-099, SWR-APP-100, SWR-APP-152, SWR-API-033, SWR-API-036, SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 to SWR-WEB-006 | WP-028, WP-029, WP-030, WP-080, WP-084 |
+| [Settings](settings.drawio.svg) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices, and what the UX specification asks that the app does not have yet. | S24 to S27 | SWR-APP-049, SWR-APP-058, SWR-APP-060, SWR-APP-062, SWR-APP-067, SWR-APP-074, SWR-APP-082, SWR-APP-083, SWR-APP-088, SWR-APP-142, SWR-APP-145, SWR-APP-146, SWR-APP-157, SWR-API-068 | WP-033, WP-052, WP-076 to WP-079 |
+
+## What is missing
+
+This list gathers the gaps that the charts show, as of 2026-12-19. A requirement counts as built when its status is implemented or verified.
+
+### Not built yet
+
+| Where | What | IDs |
+|---|---|---|
+| Sign-in | S05, the restore after the sign-in on a phone without the learner's data. | WP-059 |
+| Sign-in, S31 | The new learner's answers with the account, so that another phone gets them and greets the learner by name. | SWR-API-106, SWR-API-108, WP-095 |
+| S31, Settings | Changing the answers of S31 in the settings. | SWR-APP-049, SWR-APP-157 |
+| Home | Home built from the answers of S31: the name, the picture, the days to the test and the first step. | SWR-APP-158 |
+| Practice | Read-aloud in Somali. | SWR-APP-066, SWR-API-008, SWR-CMS-016 to SWR-CMS-020, WP-031 |
+| Practice, First start | The time to the next question and the cold start are not measured yet. | SWR-APP-126, SWR-APP-128 |
+| Settings | The appearance: system, light or dark, with the contrast in both. | SWR-APP-074, SWR-APP-075, WP-033, WP-052 |
+| Coach | The quality and safety gate, without which the running API keeps the coach off. | SWR-AI-007, SWR-AI-015 to SWR-AI-017, SWR-AI-019 to SWR-AI-021, WP-016, WP-021 |
+| Access and purchase | Payments in the running API, which has no Mollie keys. | WP-028 |
+| Access and purchase | The web pages W01 to W04. | SWR-WEB-001 to SWR-WEB-006, SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-030, WP-084 |
+| The whole system | The car B question bank and its free tier. | SWR-CMS-052, SWR-CMS-054, WP-049, WP-089 |
+| The whole system | The pilot package, its release approval, the checks on every pull request and the withdrawal of a question. | SWR-CMS-030, SWR-CMS-034, SWR-CMS-035, SWR-CMS-037 |
+| The whole system | The pilot exit report and its measures. | SWR-ADM-012, SWR-API-071, WP-035 |
+| The whole system | The security baseline: the EU hosting and the encryption checked, the data inventory, and two-factor authentication and an access log for the staff. | SWR-API-080 to SWR-API-082, SWR-API-086 to SWR-API-090, WP-036 |
+| The whole system | The free plans of the pilot's services, and the pilot's APK. | SWR-API-092, SWR-APP-135, WP-012 |
+
+### In the code, but not in the UX specification
+
+| Where | What the app does |
+|---|---|
+| First start | The tour counts as seen as soon as the sign-in opens, so a learner who closes the app during the sign-in gets Home without an account at the next start. |
+| Home, Exam | S01 with the free tier, and the free exam of the free tier (SWR-APP-096, WP-087). The UX specification lists the free tier only for the launch. |
+| Home | An ended access shows as a dialog over any screen, where the UX specification asks for a notice (C25) on Home. An exam in progress goes on at once, with no notice. |
+| Settings | "Andra språk", the secondary language (SWR-APP-145, D-117), which the UX specification does not list on S24. |
+
+### In the UX specification, but not in the code
+
+| Where | What the UX specification asks |
+|---|---|
+| Practice | A proposal: the number of the question, such as "Fråga 4", where the app shows the counts, and the explanations of the options not chosen. |
+| Exam | Practice from the result, S14. The app offers "Gå igenom provet" and "Klar". |
+| Road signs | A page for each sign, and a search by name. The app shows every sign with its meaning in one list. |
+| Progress | A proposal: S21 also from the settings. The app opens it only from S16. |
+| Settings | The version of the app under "Om appen". |
+
+### Not decided yet
+
+| Where | What |
+|---|---|
+| Home | The navigation, a hub or tabs, and a summary of the progress on Home. |
+| Home | The five reasons of S23, which the PO has not confirmed (UX specification, section 15). |
+
+### Described, but not designed
+
+Only S02 to S04, S29, S30 and S31 have drawings that the PO has approved. The other screens of the pilot, S01 and S05 to S28, and the web pages W01 to W04 are described in the UX specification but not drawn yet. The work packages WP-059 to WP-084 design them, one screen in each pull request (D-128).
+
+### The status lags the code
+
+SWR-APP-154 to SWR-APP-156 (S31), SWR-API-009 (the email codes) and SWR-API-107 (D-140) have code and tests, but their status still says approved, and so do their test cases TC-APP-121, TC-APP-122 and TC-API-063. TC-API-008, which verifies SWR-API-009, has passed. The chart of the whole system counts them as not built. A `req/` pull request with the PO's approval moves them on.
+
+### The UX specification is out of date
+
+- Section 6, the column "Built today": S06, S07, S09, S16, S18, S19, S20 and S21 are built, S01 is more than a basic start screen, and S05 belongs to WP-059, since WP-026 closed without it.
+- Section 13: the app uses Readex Pro (ADR-012), not the system font.
 
 ## How to read a chart
 
@@ -27,6 +92,7 @@ Each chart has a legend at its bottom. The shapes are the same in every chart:
 - A grey box is what the app or a server does, a red box is a message or a problem, and a green box is a success.
 - A yellow diamond is a choice. The labels on its arrows say which way each answer goes.
 - A light blue pill is another chart. In a browser, a click on it opens that chart.
+- In the chart of the whole system, a white box with a coloured border is a subsystem with a chart of its own, which a click opens. A grey dashed box is a service outside Kortklar, and a dotted blue arrow carries data between two parts.
 - A blue line on the left marks a note, and a red line a gap between the code and the UX specification.
 - A blue label on an arrow is a button, and blue text a link, with the app's Swedish text. The app's other Swedish texts stand in quotes.
 
@@ -40,8 +106,9 @@ At the bottom of each screen, two labels give its status, and the IDs trace it:
 | Designed | The PO has approved its drawings in [docs/06-ux/mockups](../../06-ux/mockups/README.md). |
 | Described | The UX specification describes the screen, but nobody has drawn it yet. |
 | No UX | The UX specification does not describe it. |
+| Launch | It is planned for the launch, after the pilot. Its box has a dashed grey border. |
 
-The IDs are the screen's requirements (SWR-APP, SWR-API), the decisions behind it (D) and the work packages that build or design it (WP).
+The IDs are the screen's requirements (SWR-APP, SWR-API, SWR-AI, SWR-CMS, SWR-ADM and SWR-WEB), the decisions behind it (D) and the work packages that build or design it (WP).
 
 ## How to edit a chart
 
