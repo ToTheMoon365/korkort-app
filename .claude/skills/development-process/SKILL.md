@@ -21,6 +21,7 @@ Check the Definition of Ready and report each item as PASS, WARN or FAIL:
 | Acceptance criteria | Testable and written down. |
 | Test cases | Identified, at least by ID and title. |
 | Dependencies | Resolved, or recorded with an owner. |
+| Flow and UX | The flowchart of the subsystem in `docs/03-system/flowcharts` is approved, and for a screen its UX too (D-142). |
 | Size | Fits in a few days; otherwise split it. |
 
 If any item fails, do not start silently. Fix it, or record the gap and tell the PO.

@@ -31,6 +31,7 @@ Claude's local memory may be missing or out of date, for example on a new machin
 | Decisions, ADRs, the tools landscape, the risk register and the data inventory | [docs/decisions/](docs/decisions/) |
 | Requirements: StRS, SyRS and SRS | [docs/02-stakeholder/](docs/02-stakeholder/), [docs/03-system/](docs/03-system/), [docs/04-software/](docs/04-software/) |
 | Test plan and test cases | [docs/05-test/](docs/05-test/) |
+| Flowcharts of every subsystem and the whole system, from the code and the UX (D-142) | [docs/03-system/flowcharts/](docs/03-system/flowcharts/README.md) |
 | UX specification: screens, flows and components for a designer | [docs/06-ux/ux-specification.md](docs/06-ux/ux-specification.md) |
 | Epics (EP-nnn) and work packages (WP-nnn) | GitHub issues with the labels `epic` and `work package` |
 | Board with the columns Backlog, Ready, In progress, Review and Done | https://github.com/users/ToTheMoon365/projects/1 |
@@ -39,7 +40,7 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 
 ## How a work package flows
 
-1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7).
+1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7). The flowchart of the subsystem comes first, then the UX, then the code (D-142).
 2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
 3. Commit in small steps with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below, and push after every commit that builds.
 4. After the first commit, open a draft pull request with the template, and write `Closes #n` with the issue number so that the merge closes it. CI fails a pull request that names no issue. Keep its Progress section current, so that any computer can resume the work (handbook, section 7). While the PO is at the computer, keep only one pull request open, and open the next after the PO has merged it (D-122).
