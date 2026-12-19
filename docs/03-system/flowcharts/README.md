@@ -4,12 +4,14 @@ These charts show how Kortklar flows: one chart of the whole system, and one cha
 
 The work on a subsystem goes in this order: the PO approves its flow here, then its UX, and only then is it built ([process handbook](../../01-process/process-handbook.md), section 7). A pull request that changes a flow, or builds or designs a screen, updates the charts that show it.
 
+Each part of the app has a folder of its own, numbered in the order that a learner meets the parts, as the images in [docs/06-ux/mockups](../../06-ux/mockups/README.md) have. A part's folder holds its flowchart, a README with its screens, IDs and gaps, and, once its screens have their design in the app, its screen flow: the screens as the app shows them, in the order that the learner meets them. A part that has no folder yet still has its chart here as a single file.
+
 ## The charts
 
 | Chart | What it shows | Screens | Requirements | Work packages |
 |---|---|---|---|---|
 | [The whole system](system.drawio.svg) | The six subsystems of ADR-001 and the services outside them: the parts of the app with links to their charts, the API's modules, the coach, the content, the web pages and the staff's tools, how they talk, and what is built, missing or left for the launch. | S01 to S31, W01 to W04 | Each subsystem's pilot requirements, counted | WP-016, WP-021, WP-028 to WP-031, WP-035, WP-036, WP-049, WP-050, WP-059, WP-089, WP-095 |
-| [First start](first-start.drawio.svg) | From the moment the app opens until Home: the launch screen, the welcome tour and where the sign-in leads, at the first start and at later starts. | S29, S30 | SWR-APP-126, SWR-APP-150, SWR-APP-151 | WP-053, WP-055 |
+| [First start](01-first-start/README.md) | From the moment the app opens until Home: the launch screen, the welcome tour and where the sign-in leads, at the first start and at later starts. The folder has the [flowchart](01-first-start/flowchart.drawio.svg) and the [screen flow](01-first-start/screen-flow.drawio.svg). | S29, S30 | SWR-APP-126, SWR-APP-150, SWR-APP-151 | WP-053, WP-055 |
 | [Sign-in](sign-in.drawio.svg) | The email and the code, every message and problem, and where the sign-in leads: over the tour, from a lock, and from the settings, the coach or the purchase. | S02, S03, S04, S05 | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 | WP-057, WP-058, WP-059, WP-095 |
 | [Getting to know a new learner](new-learner.drawio.svg) | Once for each new account: the welcome, the five optional questions, the end, the sheet that says why S31 asks, every way out, and what the answers do not do yet. | S31 | SWR-APP-049, SWR-APP-154, SWR-APP-155, SWR-APP-157, SWR-APP-158, SWR-API-106 | WP-095 to WP-100 |
 | [Home](home.drawio.svg) | What Home shows with the whole package, the free tier or nothing to study, the exam that was in progress, the locks, the notices over Home and the questions at the start. | S01, S22, S23 | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, SWR-APP-158 | WP-035, WP-060, WP-082, WP-083, WP-087, WP-088 |
@@ -95,6 +97,7 @@ Each chart has a legend at its bottom. The shapes are the same in every chart:
 - In the chart of the whole system, a white box with a coloured border is a subsystem with a chart of its own, which a click opens. A grey dashed box is a service outside Kortklar, and a dotted blue arrow carries data between two parts.
 - A blue line on the left marks a note, and a red line a gap between the code and the UX specification.
 - A blue label on an arrow is a button, and blue text a link, with the app's Swedish text. The app's other Swedish texts stand in quotes.
+- In a screen flow, the screens are the approved screenshots of the app, a blue frame on a screen marks where the learner taps, and a grey area holds the pages of one screen with its status and IDs. In a browser, a click on a screen opens its picture.
 
 At the bottom of each screen, two labels give its status, and the IDs trace it:
 
@@ -120,4 +123,4 @@ A chart is a `.drawio.svg` file: GitHub and VS Code show it as an image, and the
 
 ## How Claude draws a chart
 
-Claude draws the charts from the scripts in [src](src): each chart has a spec in `src/specs/<name>.spec.js`, and `src/build.sh <name>` lays it out in Chrome with the app's font, Readex Pro, so that every text fits its box, exports it with the draw.io desktop app 32.8 and embeds the font. The font is embedded as a subset of its Latin letters, under the SIL Open Font License 1.1 (ADR-012). A chart that someone edits in draw.io gets its spec updated in the same pull request, so that the next build keeps the edit.
+Claude draws the charts from the scripts in [src](src): each chart has a spec at the same place under `src/specs`, such as `src/specs/01-first-start/flowchart.spec.js` for `01-first-start/flowchart.drawio.svg`, and `src/build.sh <name>` lays it out in Chrome with the app's font, Readex Pro, so that every text fits its box, exports it with the draw.io desktop app 32.8 and embeds the font. `src/build.sh 01-first-start` draws all the charts of a part. A screen flow takes its screens from the part's folder in docs/06-ux/mockups and keeps them in the chart as WebP pictures at twice their size on the page. The font is embedded as a subset of its Latin letters, under the SIL Open Font License 1.1 (ADR-012). A chart that someone edits in draw.io gets its spec updated in the same pull request, so that the next build keeps the edit.

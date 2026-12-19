@@ -185,7 +185,7 @@ const tourPage = '<div class="tourpage"></div>';
 
 const STATE = {
   // The tour's last page is the app's own screenshot.
-  tour: () => '<div class="phone"><img src="../../tour-4-packages.png" width="393" height="852" style="display:block" alt=""></div>',
+  tour: () => '<div class="phone"><img src="../../01-first-start/s30-tour-4-packages.png" width="393" height="852" style="display:block" alt=""></div>',
   s02: () => phone({ pages: [[s02(), 0]], foot: { labels: [['Skicka kod', 1]], quiet: [tryFree(1)] } }),
   s02Typing: () => phone({ scroll: SCROLL_S02, pages: [[s02({ email: EMAIL, focus: true }), 0]], foot: { top: RIDE_S02, labels: [['Skicka kod', 1]] }, keyboard: letters(1) }),
   s02Sending: () => phone({ pages: [[s02({ email: EMAIL, accepted: 1 }), 0]], foot: { labels: [['Skickar kod …', 1, 0]], quiet: [tryFree(1)] } }),

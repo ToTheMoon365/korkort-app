@@ -19,7 +19,7 @@ window.SPEC = {
   title: 'Home (S01)',
   subtitle: 'Where the learner starts to study: what Home shows for each access, the exam that was in progress, the locks, the notices over Home and the questions at the start. Drawn from the learner app (StartScreen.tsx, access/, prompts/, updates/ and SyncProvider.tsx) and from the UX specification (S01, S22, S23 and C25).',
   nodes: [
-    { id: 'in1', kind: 'connector', cx: 600, y: 0, w: 380, title: 'First start: Home, with or without an account', link: 'first-start.drawio.svg' },
+    { id: 'in1', kind: 'connector', cx: 600, y: 0, w: 380, title: 'First start: Home, with or without an account', link: '01-first-start/flowchart.drawio.svg' },
     { id: 'in2', kind: 'connector', cx: 1040, y: 0, w: 380, title: 'Sign-in or S31: Home, signed in', link: 'sign-in.drawio.svg' },
     { id: 'open', kind: 'step', cx: MC, below: ['in1', 'in2'], gap: 56, w: 460, text: ['Home opens from the data on the phone, also without a connection (SWR-APP-127).'] },
     { id: 'dExam', kind: 'decision', cx: MC, below: 'open', gap: 56, w: 300, h: 124, html: 'An exam in progress<br>when the app starts?' },

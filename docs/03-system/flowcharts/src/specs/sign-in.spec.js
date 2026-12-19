@@ -9,7 +9,7 @@ window.SPEC = {
   title: 'Sign-in with an email code',
   subtitle: 'S02 with the terms of S04, and S03, in the two places where the sign-in opens: in place over the welcome tour, and as a screen of its own from a lock, the settings, the coach or the purchase. Drawn from the learner app (SignIn.tsx, EmailStep.tsx, CodeStep.tsx, SignInScreen.tsx and locks.ts) and from the UX specification (S02 to S05).',
   nodes: [
-    { id: 'eTour', kind: 'connector', cx: MC - 330, y: 0, w: 280, title: 'The welcome tour', link: 'first-start.drawio.svg' },
+    { id: 'eTour', kind: 'connector', cx: MC - 330, y: 0, w: 280, title: 'The welcome tour', link: '01-first-start/flowchart.drawio.svg' },
     { id: 'eLock', kind: 'start', cx: MC, y: 0, w: 300, title: 'A lock on Progress, Road signs, Practice, Exam or Coach' },
     { id: 'eOther', kind: 'start', cx: MC + 330, y: 0, w: 280, title: 'Settings, the coach or the purchase' },
     { id: 's02', kind: 'screen', x: MX, below: 'eLock', gap: 72, w: MW, title: 'S02 Sign-in: email address, with S04', text: ['"Logga in" and "Vi skickar en kod till din e-post. Är du ny här skapas ditt konto samtidigt." The field "E-postadress", the acceptance "Jag godkänner användarvillkoren." with the line for guardians, the links to the terms and the privacy notice (S26), and "Skicka kod".'], code: 'built', ux: 'designed', ids: 'SWR-APP-081, SWR-APP-082, SWR-APP-153, D-135, D-138, WP-057' },

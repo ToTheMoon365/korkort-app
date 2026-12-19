@@ -21,8 +21,8 @@ body { background: var(--sheet); font-family: Readex, sans-serif; color: var(--t
 .gb { position: absolute; top: 838px; left: 142.5px; width: 108px; height: 4px; border-radius: 2px; background: #646361; }
 
 /* The tour's last page, cut from its screenshot: the page between the wave and the button, and the dots. */
-.tourpage { position: absolute; left: 0; top: 145px; width: 393px; height: 560px; background: url(../../tour-4-packages.png) 0 -145px / 393px 852px no-repeat; }
-.tourdots { position: absolute; left: 0; top: 786px; width: 393px; height: 20px; background: url(../../tour-4-packages.png) 0 -786px / 393px 852px no-repeat; }
+.tourpage { position: absolute; left: 0; top: 145px; width: 393px; height: 560px; background: url(../../01-first-start/s30-tour-4-packages.png) 0 -145px / 393px 852px no-repeat; }
+.tourdots { position: absolute; left: 0; top: 786px; width: 393px; height: 20px; background: url(../../01-first-start/s30-tour-4-packages.png) 0 -786px / 393px 852px no-repeat; }
 
 .round { position: absolute; top: 34px; left: 16px; width: 40px; height: 40px; border-radius: 20px; background: var(--surface);
   display: flex; align-items: center; justify-content: center; }

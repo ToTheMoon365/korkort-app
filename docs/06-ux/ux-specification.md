@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.20
-date: 2026-12-18
+version: 0.21
+date: 2026-12-19
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -535,6 +535,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the blue brand wave with its contour lines at the top (D-131), and close below it, on the app's milk white background, the brand mark (D-130) with the wordmark "kortklar" under it. At the bottom, a short line in the interface language says what the app is for: "Appen som hjälper dig att klara kunskapsprovet". It has no buttons.
 - **Motion:** while the app loads, the system shows the plain background. The launch screen takes over with the wave in place as the system's screen fades out, and the background never moves or changes colour. Then the card pops up small, grows and turns into place, swings like a licence held to the light while a hologram shines over it, and gives a little as the green badge pops up with a ripple and the check draws itself. Meanwhile the wordmark comes in letter by letter, and its last letter lands as the check is drawn, with the line at the bottom. The finished screen stands still for 2 seconds and then fades into the first screen: about 5 seconds in all (D-132). A tap skips it. With reduced motion, the finished screen shows still for 2 seconds and then fades.
 - **Notes:** screen readers skip it, and a prompt at the start (S22, S23) opens after it. The first screen renders below it from the start, and the 2.5 seconds of SWR-APP-126 count until it has rendered. The card stands close below the lowest point of the wave, so that the mark and the wave read as one, and the line at the bottom has room for twice the text size. On a short or a wide screen, the wave takes at most 40 % of the height, and the card and the wordmark stay below it. The status bar has dark icons on the wave. The app has only its light appearance until WP-052, and so has the launch screen, also when the phone is in dark mode.
+- **Design:** the screenshot of its last still frame in [mockups/01-first-start](mockups/01-first-start/README.md), which the PO approved on 2026-12-15.
 - **Requirements:** SWR-APP-150, SWR-APP-126.
 
 ### S30 Welcome tour
@@ -543,7 +544,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** four pages under the raised brand wave, each with a picture, a title and a text. 1: the crossroads where every kind of vehicle meets, under the label "Körkortsteori". 2: a practice question, labelled "Scenariofrågor", with the right answer in green and the law. 3: the learner's question to the coach and the coach's answer, marked as made by AI, labelled "Skräddarsydd coach". 4: the six packages, of which car is here now, labelled "Allt i en app". At the bottom stand Skip, the dots and Next, and on the last page Get started above the dots.
 - **Texts:** the titles stand in the middle, all on one line in one size: the largest at which the longest fits, at most the display size. Where that size would be less than 1.25 times the size of the text under the titles, as on a narrow screen, in a long language or at a large text size, every title breaks into its two lines instead. The text under a title starts at the page's margin, as the sign-in's texts do, and holds two sentences in three lines of even length. It grows from 16 sp on a screen 740 dp tall to 18 sp on one 880 dp tall (5.8).
 - **Labels:** each names what its page shows, in a soft blue pill: a book on page 1, a signpost on page 2, the coach's own picture on page 3 and a grid on page 4. The label of page 1 is part of the picture and stands at its top, in the middle. The labels of pages 2 to 4 stand at the right, halfway between the wave and the page, where the wave rises and leaves more room than in the middle. Such a label fades out in the first 15 % of a swipe, before it reaches the wave, and the next page's label fades in at the end of the swipe.
-- **Design:** the screenshots `tour-*.png` in [mockups](mockups/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
+- **Design:** the screenshots of the four pages in [mockups/01-first-start](mockups/01-first-start/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
 - **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
 - **Requirements:** SWR-APP-151.
 
@@ -762,3 +763,4 @@ Practical notes:
 | 0.18 | 2026-12-18 | WP-098: S31's licence and level are built. The options of a choice group (C23) stand white on the background, and may have a line under the label that says what the option means. |
 | 0.19 | 2026-12-18 | WP-099: S31's test day and end are built. The test day opens the phone's own date picker, and the end pops the card's check with a success haptic when the page has come in. S03 greets an existing learner by the chosen name on the same phone; on a new phone this waits for WP-095. |
 | 0.20 | 2026-12-18 | D-141, from the PO's first test of S31 on a phone: the test day is picked in the app's own calendar (C32) in a sheet (C31), the first Svara senare or Hoppa över opens a sheet that says why S31 asks, back stops at the first question, the card shows the vehicle of the licence, and S31 is drawn hidden under S03 so that it comes in whole. |
+| 0.21 | 2026-12-19 | WP-101: the mockups get a folder for each part of the app, as the flowcharts do. The images of S29 and S30 move to `mockups/01-first-start`, and S29 links its image. |

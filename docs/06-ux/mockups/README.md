@@ -2,23 +2,26 @@
 
 These images show the design that the PO has reviewed. They are the reference for the work packages that build the screens in EP-021. The folder holds only final or nearly final designs, and no drafts. The app is the source of truth for every finished screen.
 
+## One folder for each part of the app
+
+The images stand in one folder for each part of the app, numbered in the order that a learner meets the parts, as the flowcharts in [docs/03-system/flowcharts](../../03-system/flowcharts/README.md) do. A part gets its folder when its screens have their design in the app. Home and most other screens are still plain versions for testing the functions, so they have no images yet.
+
+| Part | Screens | Images | Flowchart and screens |
+|---|---|---|---|
+| First start | S29, S30 | [01-first-start](01-first-start/README.md) | [01-first-start](../../03-system/flowcharts/01-first-start/README.md) |
+
+## Images without a folder yet
+
 | File | What it shows | Reviewed by the PO |
 |---|---|---|
 | `design-language-board.png` | The design language: the colour roles, the type scale in Readex Pro, spacing, radii and the shared components (UXS-002, WP-054). Only this page of the board was approved. The page with the journeys was rejected. | 2026-12-15 |
-| `launch-screen.png` | The launch screen at its last still frame: the brand mark under the wave, with the tagline (WP-053, D-132). | 2026-12-15 |
-| `tour-all-pages.png` | The welcome tour after the launch screen, with all four pages side by side (WP-055, D-133). Each page has a label that names what it shows (WP-057). | 2026-12-18 |
-| `tour-1-crossroads.png` | Page 1: a crossroads where every kind of vehicle meets, under the label Körkortsteori. | 2026-12-18 |
-| `tour-2-question.png` | Page 2: a question, its right answer and the law behind it (se-b-q-0007, Trafikförordningen 3 kap. 14 §), with the label Scenariofrågor. | 2026-12-18 |
-| `tour-3-coach.png` | Page 3: the learner asks the coach about the question, shown as one thread, with the label Skräddarsydd coach. The answer carries the AI label (SYS-035). | 2026-12-18 |
-| `tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence, with the label Allt i en app. Car B is available and the others are coming (D-036). Get started leads to the sign-in. | 2026-12-18 |
-| `tour-packages-large.png` | The six package drawings at a large size. | 2026-12-15 |
 | `sign-in-flow.png` | The sign-in, S02 and S03, in all their states. The first row is the way from the tour's last page when all goes well, and the second row has the other ways and the problems, each under the screen that it comes from. The status bar, the wave and the primary button stand where they stood on the tour. | 2026-12-17 |
 | `sign-in-motion.png` | The motion of the sign-in, held at the times shown: the tour's page motion between the screens, the keyboard, a right code and a wrong code. | 2026-12-17 |
 | `sign-in-code-states.png` | S03 as built (WP-058, D-138): at rest with the wait for a new code, typing with the number keyboard, a wrong code, a blocked code with the button that sends a new code, and the right code. | 2026-12-18 |
 | `new-learner-flow-v1.png` | The first version of S31, getting to know a new learner, right after the first sign-in of a new account: a welcome, five optional questions and an end, with the learner's card filling in beside the title. The second row has the other ways: an existing account, answering later, leaving halfway, a test that is not booked, and the new personal data. | 2026-12-18 |
 | `new-learner-flow-v2.png` | The second version of S31, which the PO chose: a thin ring round the learner's card shows how far the learner has come. It fills a fifth for each question and is full on the last, and the row under the button says which question it is, where the first version has dots. The rest is as in the first version. | 2026-12-18 |
 
-The images of the launch screen and the tour are screenshots of the app in Swedish. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16, and its labels, texts and titles on 2026-12-18 (WP-057, D-136). The screenshots of 2026-12-16 replaced the drawings of the tour that the PO had approved on 2026-12-15 (D-133), and those of 2026-12-18 replace the screenshots of 2026-12-16. Git keeps the older images in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png` for the drawings and `git show 32b28e0:docs/06-ux/mockups/tour-all-pages.png` for the first screenshots. The images of the sign-in are drawings in Swedish of the same screen, apart from the tour's last page, which is its screenshot of 2026-12-18. The UX specification lists the changes to S02 and S03 that the PO settled on the phone after these drawings. `sign-in-code-states.png` shows S03 with those changes, in screenshots taken in the same way as those of the tour, with the test server of D-137. The sheet of the new learner is a drawing in Swedish of the same screen, apart from S03, which is the fifth phone of `sign-in-code-states.png`.
+The images of the sign-in are drawings in Swedish of the screen of an iPhone 15, 393 × 852 dp, apart from the tour's last page, which is its screenshot in `01-first-start`. The UX specification lists the changes to S02 and S03 that the PO settled on the phone after these drawings. `sign-in-code-states.png` shows S03 with those changes, in screenshots taken in the same way as those of First start, with the test server of D-137. The sheet of the new learner is a drawing in Swedish of the same screen, apart from S03, which is the fifth phone of `sign-in-code-states.png`.
 
 Every picture is drawn for Kortklar, and none is taken from a third party.
 
@@ -39,7 +42,7 @@ To render a page, open it in Chrome. A headless Chrome can also save it as an im
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$(mktemp -d)" \
   --hide-scrollbars --virtual-time-budget=3000 --force-device-scale-factor=2 --window-size=1100,480 \
-  --screenshot=tour-packages-large.png "file://$PWD/src/welcome/paket-showroom.html"
+  --screenshot=01-first-start/s30-tour-packages-large.png "file://$PWD/src/welcome/paket-showroom.html"
 ```
 
 The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/readex-pro`, so run `pnpm install` first. The font is under the SIL Open Font License 1.1.

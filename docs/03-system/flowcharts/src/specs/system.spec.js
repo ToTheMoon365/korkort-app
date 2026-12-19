@@ -17,7 +17,7 @@ window.SPEC = {
   nodes: [
     // APP: the way in, and the functions from Home.
     { id: 'learner', kind: 'start', x: 60, y: 102, w: 160, h: 56, title: 'A learner opens the app' },
-    { id: 'firstStart', kind: 'subsystem', x: 260, y: 60, w: 240, h: 140, title: 'First start', text: ['S29, S30: the launch screen and the welcome tour'], code: 'built', ux: 'designed', link: 'first-start.drawio.svg' },
+    { id: 'firstStart', kind: 'subsystem', x: 260, y: 60, w: 240, h: 140, title: 'First start', text: ['S29, S30: the launch screen and the welcome tour'], code: 'built', ux: 'designed', link: '01-first-start/flowchart.drawio.svg' },
     { id: 'signIn', kind: 'subsystem', x: 540, y: 60, w: 240, h: 140, title: 'Sign-in', text: ['S02 to S04. S05, the restore, is not built (WP-059)'], code: 'partly', ux: 'designed', link: 'sign-in.drawio.svg' },
     { id: 'newLearner', kind: 'subsystem', x: 920, y: 60, w: 240, h: 140, title: 'Getting to know a new learner', text: ['S31. The answers stay on the phone (WP-095)'], code: 'partly', ux: 'designed', link: 'new-learner.drawio.svg' },
     { id: 'home', kind: 'subsystem', x: 1200, y: 60, w: 380, h: 140, title: 'Home', text: ['S01, S22, S23. Not yet built from the learner\'s answers (SWR-APP-158)'], code: 'partly', ux: 'described', link: 'home.drawio.svg' },
