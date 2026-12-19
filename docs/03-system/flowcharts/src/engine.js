@@ -59,12 +59,15 @@
     return `<span style="display:inline-block;background:${bg};color:${fg};border-radius:9px;padding:0 8px;margin-right:6px;font-size:11.5px;font-weight:600;line-height:20px;">${t}</span>`;
   };
 
+  // An ID such as SWR-APP-152 or D-134 never breaks at its hyphens.
+  const keepIds = (t) => String(t).replace(/\b(?:(?:SWR|TC)-[A-Z]+-\d+|(?:BG|STK|SYS|WP|EP|D|ADR|PD)-\d+)\b/g, (m) => `<span style="white-space:nowrap;">${m}</span>`);
+
   function labelHtml(n) {
-    if (n.kind === 'decision' || n.kind === 'start' || n.kind === 'connector') return n.html ?? n.title;
+    if (n.kind === 'decision' || n.kind === 'start' || n.kind === 'connector') return keepIds(n.html ?? n.title);
     let s = '';
-    if (n.title !== undefined) s += `<div style="font-size:${n.kind === 'subsystem' ? 17 : n.kind === 'note' || n.kind === 'gap' ? 13.5 : 15.5}px;font-weight:600;color:${C.text};line-height:1.3;">${n.title}</div>`;
-    for (const p of n.text ?? []) s += `<div style="margin-top:5px;line-height:1.4;">${p}</div>`;
-    if (n.items) s += `<div style="margin-top:4px;line-height:1.4;">${n.items.map((i) => `<div style="padding-left:13px;text-indent:-13px;margin-top:2px;">•&nbsp;${i}</div>`).join('')}</div>`;
+    if (n.title !== undefined) s += `<div style="font-size:${n.kind === 'subsystem' ? 17 : n.kind === 'note' || n.kind === 'gap' ? 13.5 : 15.5}px;font-weight:600;color:${C.text};line-height:1.3;">${keepIds(n.title)}</div>`;
+    for (const p of n.text ?? []) s += `<div style="margin-top:5px;line-height:1.4;">${keepIds(p)}</div>`;
+    if (n.items) s += `<div style="margin-top:4px;line-height:1.4;">${n.items.map((i) => `<div style="padding-left:13px;text-indent:-13px;margin-top:2px;">•&nbsp;${keepIds(i)}</div>`).join('')}</div>`;
     const showCode = n.code && (n.kind !== 'step' || n.code !== 'built');
     const pills = (showCode ? pill(n.code) : '') + (n.ux ? pill(n.ux) : '');
     const ids = (n.ids ?? '').split(', ').filter(Boolean).map((i) => `<span style="white-space:nowrap;">${i}</span>`).join(', ');

@@ -10,6 +10,8 @@ The work on a subsystem goes in this order: the PO approves its flow here, then 
 |---|---|---|---|---|
 | [First start](first-start.drawio.svg) | From the moment the app opens until Home: the launch screen, the welcome tour and where the sign-in leads, at the first start and at later starts. | S29, S30 | SWR-APP-126, SWR-APP-150, SWR-APP-151 | WP-053, WP-055 |
 | [Sign-in](sign-in.drawio.svg) | The email and the code, every message and problem, and where the sign-in leads: over the tour, from a lock, and from the settings, the coach or the purchase. | S02, S03, S04, S05 | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 | WP-057, WP-058, WP-059, WP-095 |
+| [Getting to know a new learner](new-learner.drawio.svg) | Once for each new account: the welcome, the five optional questions, the end, the sheet that says why S31 asks, every way out, and what the answers do not do yet. | S31 | SWR-APP-049, SWR-APP-154, SWR-APP-155, SWR-APP-157, SWR-APP-158, SWR-API-106 | WP-095 to WP-100 |
+| [Home](home.drawio.svg) | What Home shows with the whole package, the free tier or nothing to study, the exam that was in progress, the locks, the notices over Home and the questions at the start. | S01, S22, S23 | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, SWR-APP-158 | WP-035, WP-060, WP-082, WP-083, WP-087, WP-088 |
 
 ## How to read a chart
 
