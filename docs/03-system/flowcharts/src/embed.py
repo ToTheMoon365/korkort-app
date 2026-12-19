@@ -13,7 +13,8 @@ def extract(dom_path, drawio_path):
     dom = open(dom_path, encoding='utf-8').read()
     found = re.search(r'data-xml="([^"]+)"', dom)
     if not found:
-        sys.exit(f'{dom_path}: the page wrote no chart; open page.html in Chrome to see the error')
+        error = re.search(r'data-error="([^"]+)"', dom)
+        sys.exit(f'{dom_path}: the page wrote no chart; ' + (error.group(1) if error else 'open page.html in Chrome to see the error'))
     open(drawio_path, 'w', encoding='utf-8').write(base64.b64decode(found.group(1)).decode('utf-8'))
 
 

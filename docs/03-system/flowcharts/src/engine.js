@@ -35,7 +35,11 @@
     connector: () => `${base}rounded=1;arcSize=50;fillColor=${C.accentSoft};strokeColor=${C.accent};strokeWidth=1.8;fontColor=${C.accent};fontStyle=1;spacingLeft=16;spacingRight=16;align=center;verticalAlign=middle;`,
     note: () => `${base}shape=partialRectangle;top=0;right=0;bottom=0;left=1;fillColor=none;strokeColor=${C.wave};strokeWidth=3;align=left;verticalAlign=top;spacingLeft=14;spacingTop=2;fontSize=13;`,
     gap: () => `${base}shape=partialRectangle;top=0;right=0;bottom=0;left=1;fillColor=none;strokeColor=${C.roseLine};strokeWidth=3;align=left;verticalAlign=top;spacingLeft=14;spacingTop=2;fontSize=13;`,
+    // A screen of the app as a picture. shot() draws the picture; this frame stands for it in the legend.
+    shot: () => `rounded=1;absoluteArcSize=1;arcSize=8;html=1;fillColor=#ffffff;strokeColor=${C.stepLine};strokeWidth=1.5;`,
   };
+  // Where the learner taps on the picture of a screen.
+  const HOT = `rounded=1;absoluteArcSize=1;arcSize=14;html=1;fillColor=${C.accent};fillOpacity=14;strokeColor=${C.accent};strokeWidth=2;`;
   const EDGE = `edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=1;endArrow=block;endFill=1;endSize=7;orthogonalLoop=1;fontFamily=${FONT};fontSource=${FONT_SOURCE};fontSize=12.5;fontColor=${C.muted};`;
   const ESTYLE = {
     main: `strokeColor=${C.text};strokeWidth=1.8;`,
@@ -88,7 +92,9 @@
     return measurer.offsetWidth;
   }
 
+  const IMG = {}; // the pictures of the screens, loaded before the layout
   function measure(n) {
+    if (n.kind === 'shot') return Math.round((n.w * IMG[n.src].naturalHeight) / IMG[n.src].naturalWidth);
     if (n.kind === 'start' || n.kind === 'connector') return Math.max(44, measureHtml(labelHtml(n), n.w - 34, 14, 'bold') + 22);
     if (n.kind === 'note' || n.kind === 'gap') return measureHtml(labelHtml(n), n.w - 16, 13) + 8;
     if (n.kind === 'decision') return 110;
@@ -112,6 +118,8 @@
       n.y = Math.round(y);
       n.x = Math.round(n.x);
       N[n.id] = n;
+      // A place to tap on a picture is given as parts of the picture, and edges may start or end at it.
+      for (const s of n.hot ?? []) N[s.id] = { x: Math.round(n.x + s.x * n.w), y: Math.round(n.y + s.y * n.h), w: Math.round(s.w * n.w), h: Math.round(s.h * n.h) };
     }
   }
 
@@ -201,15 +209,39 @@
     else cells.push(`<mxCell id="${cid}" value="${esc(value)}" style="${style}" vertex="1" parent="1">${geo}</mxCell>`);
   }
 
+  // A screen of the app as a picture: its corners rounded on the colour behind it, a frame, and the places to tap.
+  function shot(n) {
+    const k = 2; // the picture keeps twice its size on the page, so that the screen stays sharp
+    const r = Math.round(n.w * 0.08);
+    const canvas = document.createElement('canvas');
+    canvas.width = n.w * k;
+    canvas.height = n.h * k;
+    const g = canvas.getContext('2d');
+    g.fillStyle = bgAt({ x: n.x + 1, y: n.y + 1 });
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.beginPath();
+    g.roundRect(0, 0, canvas.width, canvas.height, r * k);
+    g.clip();
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(IMG[n.src], 0, 0, canvas.width, canvas.height);
+    // A style value ends at a semicolon, so draw.io takes a data URI without ";base64".
+    const data = canvas.toDataURL('image/webp', 0.82).replace(';base64,', ',');
+    vertex(n.id, '', `shape=image;html=1;imageAspect=0;strokeColor=none;image=${data};`, n.x, n.y, n.w, n.h, n.link);
+    vertex(id(), '', `rounded=1;absoluteArcSize=1;arcSize=${2 * r};html=1;fillColor=none;strokeColor=${C.stepLine};strokeWidth=1.5;`, n.x, n.y, n.w, n.h);
+    for (const s of n.hot ?? []) vertex(s.id, '', HOT, N[s.id].x, N[s.id].y, N[s.id].w, N[s.id].h);
+  }
+
   function legend(S, top) {
     const used = new Set(S.nodes.map((n) => n.kind));
     const L = {
       screen: 'A screen', subsystem: 'A subsystem, with its own chart', step: 'What the app or a server does',
       state: 'A message or a problem', ok: 'A success', decision: 'A choice', start: 'Where the flow starts or ends',
       connector: 'Another chart', external: 'A service outside Kortklar', note: 'A note', gap: 'A gap between the code and the UX specification',
+      shot: 'A screen as the app shows it',
     };
     const items = [];
-    for (const k of ['screen', 'subsystem', 'step', 'state', 'ok', 'decision', 'start', 'connector', 'external', 'note', 'gap']) if (used.has(k)) items.push({ k, label: L[k] });
+    for (const k of ['shot', 'screen', 'subsystem', 'step', 'state', 'ok', 'decision', 'start', 'connector', 'external', 'note', 'gap']) if (used.has(k)) items.push({ k, label: L[k] });
+    if (S.nodes.some((n) => n.hot)) items.splice(used.has('shot') ? 1 : 0, 0, { hs: true, label: 'Where the learner taps' });
     const eused = new Set(S.edges.map((e) => e.style ?? 'main'));
     const EL = { main: 'The way', twoWay: 'There and back', back: 'Back', problem: 'A problem', green: 'Without an account', missing: 'A way not built yet', data: 'Data between parts' };
     for (const k of ['main', 'twoWay', 'back', 'problem', 'green', 'missing', 'data']) if (eused.has(k)) items.push({ e: k, label: EL[k] });
@@ -218,13 +250,15 @@
     let x = M, y = top;
     for (const it of items) {
       const tw = measureWidth(it.label, 13.5) + 8;
-      const sw = it.b ? 78 : it.l ? 64 : it.k === 'note' || it.k === 'gap' ? 16 : 46;
+      const sw = it.b ? 78 : it.l ? 64 : it.hs ? 34 : it.k === 'note' || it.k === 'gap' || it.k === 'shot' ? 16 : 46;
       const w = sw + 10 + tw;
       if (x + w > PAGE - M) { x = M; y += 38; }
       if (it.k) {
         const n = { kind: it.k, code: 'built' };
-        const sh = it.k === 'decision' ? 26 : it.k === 'note' || it.k === 'gap' ? 22 : 24;
+        const sh = it.k === 'decision' || it.k === 'shot' ? 26 : it.k === 'note' || it.k === 'gap' ? 22 : 24;
         vertex(id(), '', KIND[it.k](n), x, y + (26 - sh) / 2, sw, sh);
+      } else if (it.hs) {
+        vertex(id(), '', HOT, x, y + 5, sw, 16);
       } else if (it.e) {
         cells.push(`<mxCell id="${id()}" value="" style="${EDGE}${ESTYLE[it.e]}endSize=6;startSize=6;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="${x}" y="${y + 13}" as="sourcePoint"/><mxPoint x="${x + sw}" y="${y + 13}" as="targetPoint"/></mxGeometry></mxCell>`);
       } else if (it.b) {
@@ -237,8 +271,9 @@
     }
     y += 44;
     // The status of each box: in the code and in the UX specification.
-    const codeUsed = ['built', 'partly', 'missing', 'launch'].filter((k) => S.nodes.some((n) => n.code === k && (n.kind !== 'step' || k !== 'built')));
-    const uxUsed = ['designed', 'described', 'none'].filter((k) => S.nodes.some((n) => n.ux === k));
+    const boxes = [...S.nodes, ...(S.groups ?? [])];
+    const codeUsed = ['built', 'partly', 'missing', 'launch'].filter((k) => boxes.some((n) => n.code === k && (n.kind !== 'step' || k !== 'built')));
+    const uxUsed = ['designed', 'described', 'none'].filter((k) => boxes.some((n) => n.ux === k));
     const EXPLAIN = {
       built: 'in the app today', partly: 'in the app, without all that the UX specification asks', missing: 'not in the app yet',
       launch: 'for the launch, after the pilot', designed: 'drawn and approved in docs/06-ux/mockups',
@@ -274,8 +309,14 @@
       const gt = g.top(N), gb = g.bottom(N);
       GROUPS.push({ x: gx, y: gt, w: gx2 - gx, h: gb - gt });
       if (g.id) N[g.id] = { x: gx, y: gt, w: gx2 - gx, h: gb - gt };
-      vertex(g.id ?? id(), g.label, `${base}rounded=1;absoluteArcSize=1;arcSize=36;fillColor=${C.group};strokeColor=none;align=left;verticalAlign=top;spacingLeft=20;spacingTop=12;fontStyle=1;fontSize=13.5;fontColor=${C.muted};`, gx, gt, gx2 - gx, gb - gt);
+      // A group with a title is labelled like a screen, with its status and IDs.
+      const titled = g.title !== undefined;
+      const label = titled ? labelHtml({ kind: 'screen', title: g.title, text: g.text, code: g.code, ux: g.ux, ids: g.ids }) : g.label;
+      vertex(g.id ?? id(), label, `${base}rounded=1;absoluteArcSize=1;arcSize=36;fillColor=${C.group};strokeColor=none;align=left;verticalAlign=top;spacingLeft=20;spacingRight=20;spacingTop=${titled ? 16 : 12};fontStyle=${titled ? 0 : 1};fontSize=13.5;fontColor=${C.muted};`, gx, gt, gx2 - gx, gb - gt);
     }
+    // An edge from or to a place to tap is drawn over the pictures, so that it visibly starts at the place.
+    const hot = new Set(S.nodes.flatMap((n) => (n.hot ?? []).map((s) => s.id)));
+    const over = [];
     for (const e of S.edges) {
       const pts = route(e);
       const [ex, ey] = constraint(e.fs, e.fa);
@@ -290,9 +331,14 @@
       }
       const style = `${EDGE}${ESTYLE[e.style ?? 'main']}${lstyle}exitX=${ex};exitY=${ey};exitDx=0;exitDy=0;entryX=${nx};entryY=${ny};entryDx=0;entryDy=0;`;
       const inner = pts.slice(1, -1).map((p) => `<mxPoint x="${Math.round(p.x)}" y="${Math.round(p.y)}"/>`).join('');
-      cells.push(`<mxCell id="${id()}" value="${esc(value)}" style="${style}" edge="1" parent="1" source="${e.from}" target="${e.to}"><mxGeometry x="${rel.toFixed(3)}" relative="1" as="geometry">${inner ? `<Array as="points">${inner}</Array>` : ''}<mxPoint as="offset"/></mxGeometry></mxCell>`);
+      const cell = `<mxCell id="${id()}" value="${esc(value)}" style="${style}" edge="1" parent="1" source="${e.from}" target="${e.to}"><mxGeometry x="${rel.toFixed(3)}" relative="1" as="geometry">${inner ? `<Array as="points">${inner}</Array>` : ''}<mxPoint as="offset"/></mxGeometry></mxCell>`;
+      (hot.has(e.from) || hot.has(e.to) ? over : cells).push(cell);
     }
-    for (const n of S.nodes) vertex(n.id, labelHtml(n), KIND[n.kind](n), n.x, n.y, n.w, n.h, n.link);
+    for (const n of S.nodes) {
+      if (n.kind === 'shot') shot(n);
+      else vertex(n.id, labelHtml(n), KIND[n.kind](n), n.x, n.y, n.w, n.h, n.link);
+    }
+    cells.push(...over);
     const bottom = Math.max(...S.nodes.map((n) => n.y + n.h), ...GROUPS.map((g) => g.y + g.h));
     vertex(id(), '', 'line;strokeColor=#e2dacd;strokeWidth=1;html=1;', M, bottom + 56, PAGE - 2 * M, 2);
     const end = legend(S, bottom + 84) + 30;
@@ -302,5 +348,12 @@
     document.body.dataset.done = 'yes';
   }
 
-  Promise.all([document.fonts.load(`14px '${FONT}'`), document.fonts.load(`600 14px '${FONT}'`)]).then(build);
+  // The pictures load first, as the layout needs their sizes. A missing picture stops the chart.
+  const pictures = SPEC.nodes.filter((n) => n.kind === 'shot').map((n) => new Promise((done) => {
+    const img = new Image();
+    img.onload = () => { IMG[n.src] = img; done(); };
+    img.onerror = () => { document.body.dataset.error = `No picture at ${n.src}`; };
+    img.src = n.src;
+  }));
+  Promise.all([document.fonts.load(`14px '${FONT}'`), document.fonts.load(`600 14px '${FONT}'`), ...pictures]).then(build);
 })();
