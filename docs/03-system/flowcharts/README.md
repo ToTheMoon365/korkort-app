@@ -1,0 +1,48 @@
+# Flowcharts
+
+These charts show how Kortklar flows: one chart of the whole system, and one chart for each subsystem of the learner app (D-142). A subsystem's chart shows every case, where each choice leads, and where the flow goes on in another chart. Each chart is drawn from the code and from the [UX specification](../../06-ux/ux-specification.md), so it also shows what is missing in each of them.
+
+The work on a subsystem goes in this order: the PO approves its flow here, then its UX, and only then is it built ([process handbook](../../01-process/process-handbook.md), section 7). A pull request that changes a flow, or builds or designs a screen, updates the charts that show it.
+
+## The charts
+
+| Chart | What it shows | Screens | Requirements | Work packages |
+|---|---|---|---|---|
+| [First start](first-start.drawio.svg) | From the moment the app opens until Home: the launch screen, the welcome tour and where the sign-in leads, at the first start and at later starts. | S29, S30 | SWR-APP-126, SWR-APP-150, SWR-APP-151 | WP-053, WP-055 |
+| [Sign-in](sign-in.drawio.svg) | The email and the code, every message and problem, and where the sign-in leads: over the tour, from a lock, and from the settings, the coach or the purchase. | S02, S03, S04, S05 | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 | WP-057, WP-058, WP-059, WP-095 |
+
+## How to read a chart
+
+Each chart has a legend at its bottom. The shapes are the same in every chart:
+
+- A white box is a screen. Its title starts with the screen's ID in the UX specification, such as S02.
+- A grey box is what the app or a server does, a red box is a message or a problem, and a green box is a success.
+- A yellow diamond is a choice. The labels on its arrows say which way each answer goes.
+- A light blue pill is another chart. In a browser, a click on it opens that chart.
+- A blue line on the left marks a note, and a red line a gap between the code and the UX specification.
+- A blue label on an arrow is a button, and blue text a link, with the app's Swedish text. The app's other Swedish texts stand in quotes.
+
+At the bottom of each screen, two labels give its status, and the IDs trace it:
+
+| Label | Means |
+|---|---|
+| Built | The screen is in the app today. |
+| Partly built | The screen is in the app, without all that the UX specification asks. |
+| Not built | The screen is not in the app yet. Its box has a dashed red border. |
+| Designed | The PO has approved its drawings in [docs/06-ux/mockups](../../06-ux/mockups/README.md). |
+| Described | The UX specification describes the screen, but nobody has drawn it yet. |
+| No UX | The UX specification does not describe it. |
+
+The IDs are the screen's requirements (SWR-APP, SWR-API), the decisions behind it (D) and the work packages that build or design it (WP).
+
+## How to edit a chart
+
+A chart is a `.drawio.svg` file: GitHub and VS Code show it as an image, and the free draw.io editor opens it as a diagram.
+
+1. Open [app.diagrams.net](https://app.diagrams.net) in a browser and choose the file from the computer, or open it in the draw.io desktop app or in VS Code with the extension "Draw.io Integration".
+2. Edit the chart. The shapes keep their styles when copied.
+3. Save it under the same name, as an editable SVG with the diagram included.
+
+## How Claude draws a chart
+
+Claude draws the charts from the scripts in [src](src): each chart has a spec in `src/specs/<name>.spec.js`, and `src/build.sh <name>` lays it out in Chrome with the app's font, Readex Pro, so that every text fits its box, exports it with the draw.io desktop app 32.8 and embeds the font. The font is embedded as a subset of its Latin letters, under the SIL Open Font License 1.1 (ADR-012). A chart that someone edits in draw.io gets its spec updated in the same pull request, so that the next build keeps the edit.
