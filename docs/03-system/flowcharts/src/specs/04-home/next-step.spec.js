@@ -1,0 +1,72 @@
+// Home: how the app chooses the next step. Approved for WP-060 on 2026-12-20 and saved before its code (D-153); UX S01, S21, S23.
+const LX = 60, LW = 420; // the notes
+const MC = 790; // the main way
+const RX = 1020, RW = 560; // what the checks lead to
+const SW = 350, SX = [60, 450, 840, 1230]; // the four phases of the plan
+const RAIL = 1606; // the way back into the session from the right
+window.SPEC = {
+  id: 'home-next-step',
+  name: 'Home: the next step',
+  title: 'Home: how the app chooses the next step',
+  subtitle: 'The design that the PO approved on 2026-12-20 for WP-060 (#190), saved before its code, so the app does not have it yet (D-153). Home shows the moment to practise now with its reason, over Börja, and Din plan shows the plan moment by moment (D-148). The app runs these checks in order each time Home opens and after each session, and the first that holds decides. It computes everything on the phone from the learner\'s answer events, also offline, and calls no AI service. The texts are the design\'s Swedish texts, from the sketches in docs/06-ux/mockups/04-home.',
+  nodes: [
+    { id: 'start', kind: 'start', cx: MC, y: 0, w: 330, html: 'Home opens, or a session ends' },
+    { id: 'dExam', kind: 'decision', cx: MC, below: 'start', gap: 50, w: 300, h: 120, html: 'An exam<br>in progress?' },
+    { id: 'exam', kind: 'connector', x: RX, alignMid: 'dExam', w: 440, title: 'Exam: it goes on (S12, SWR-APP-018)', link: '../06-exam/flowchart.drawio.svg' },
+    { id: 'dDay', kind: 'decision', cx: MC, below: 'dExam', gap: 56, w: 300, h: 120, html: 'Is the test<br>today?' },
+    { id: 'day', kind: 'screen', x: RX, alignMid: 'dDay', w: RW, title: 'Home on the test day: "Lycka till, Amina."', text: ['The next step is a warm-up of 10 questions that the learner knows, with what to bring to the test. No new questions and no exam.'], ux: 'approved', ids: 'SWR-APP-049' },
+    { id: 'dAfter', kind: 'decision', cx: MC, below: 'dDay', gap: 56, w: 300, h: 120, html: 'Has the test day passed<br>with no result?' },
+    { id: 'after', kind: 'connector', x: RX, alignMid: 'dAfter', w: 440, title: 'Progress: "Hur gick provet?" (S21)', link: '../08-progress/flowchart.drawio.svg' },
+    { id: 'dBreak', kind: 'decision', cx: MC, below: 'dAfter', gap: 56, w: 300, h: 120, html: '14 days or more<br>since the last session?' },
+    { id: 'break', kind: 'step', x: RX, alignMid: 'dBreak', w: RW, text: ['S23 asks why (SWR-APP-121). Then the next step is a warm-up: 10 questions that the learner knew, now due for repetition.'] },
+    { id: 'dNone', kind: 'decision', cx: MC, below: 'dBreak', gap: 56, w: 300, h: 120, html: 'Any answers<br>yet?' },
+    { id: 'first', kind: 'screen', x: RX, alignTop: 'dNone', dy: -16, w: RW, title: 'The first step comes from the level in S31', items: ['"Jag har precis börjat": the first moment of the plan, 10 questions', '"Jag har pluggat en del": "Snabbkoll", 20 questions from all five areas, with pairs of questions on one rule', '"Jag gör provet snart": a whole exam'], ux: 'approved', ids: 'SWR-APP-158, D-140' },
+    { id: 'here', kind: 'screen', x: RX, below: 'first', gap: 56, w: RW, title: '"Här står du", free for every learner', text: ['The first likely score with its range, the five areas against the pass mark, the rules to understand, and the plan to the test day.'], ux: 'approved' },
+    { id: 'sheet', kind: 'step', x: RX, below: 'here', gap: 56, w: RW, text: ['Home opens, and the plan chooses the next step. The pilot takes no payments, so no pass sheet comes between (D-145).'] },
+
+    { id: 'nScore', kind: 'note', x: LX, alignTop: 'dExam', w: LW, text: ['The likely score is the score of an exam today, from the mastery of each question and the exams of the last 30 days (SWR-APP-031), with the range that it falls in 8 times in 10. It shows from the first session, and the range narrows as the learner answers.'] },
+    { id: 'nChance', kind: 'note', x: LX, below: 'nScore', gap: 26, w: LW, text: ['The chance to pass is the share of that range at or above the pass mark, 52 of 65, said as "7 gånger av 10".'] },
+    { id: 'nRule', kind: 'note', x: LX, below: 'nChance', gap: 26, w: LW, text: ['A rule is the knowledge point of a question (SWR-APP-023). It is known when its questions are answered right, and uneven when one is right and another wrong: the learner knows an answer, not the rule. A moment, such as Väjningsplikt, groups the rules of one part of a test area, and it is ready when its rules are known.'] },
+    { id: 'nForecast', kind: 'note', x: LX, below: 'nRule', gap: 26, w: LW, text: ['The forecast comes from the learner\'s pace over the last 14 days and how fast the score has risen: the day that the chance to pass reaches 9 in 10, and the minutes a day that the test day needs (SWR-APP-050). Without a booked test, it says when it is time to book.'] },
+    { id: 'nFree', kind: 'note', x: LX, below: 'nForecast', gap: 26, w: LW, text: ['Without an account, the same checks choose within the free tier, which also holds three traffic situations (D-134, D-146). A step outside the free tier shows a lock, and its button opens the sign-in.'] },
+
+    { id: 'dPhase', kind: 'decision', cx: MC, below: 'dNone', gap: 60, minY: (N) => N.sheet.y + N.sheet.h + 40, w: 320, h: 124, html: 'Where in the plan<br>is the learner?' },
+    { id: 'base', kind: 'step', x: SX[0], below: 'dPhase', gap: 96, w: SW, title: 'New moments', text: ['The plan has moments that the learner has not practised yet.', 'The next step: the next moment of the plan, 10 questions. The order follows the learner\'s level and answers, the weakest area first.'] },
+    { id: 'gaps', kind: 'step', x: SX[1], alignTop: 'base', w: SW, title: 'The gaps', text: ['Every moment is practised, and the likely score is below the pass mark or its range is wide.', 'The next step: the moment with the biggest gain, or a rule answered unevenly, 12 questions.'] },
+    { id: 'rehearse', kind: 'step', x: SX[2], alignTop: 'base', w: SW, title: 'Whole exams', text: ['The test is 14 days away or less, or the likely score has reached the pass mark.', 'The next step: a whole exam, and the next day what it missed, by the plan of the last days.'] },
+    { id: 'ready', kind: 'ok', x: SX[3], alignTop: 'base', w: SW, title: 'Kortklar', text: ['The chance to pass is 9 in 10, with at least 150 answers and 10 in each area (SWR-APP-033).', 'The ring is full and the card gets its check. The next step keeps it warm: 10 questions due for repetition. With no test day: "Dags att boka provet".'] },
+
+    { id: 'build', kind: 'step', cx: MC, below: ['base', 'gaps', 'rehearse', 'ready'], gap: 64, w: 800, text: ['The app fills the session: first the questions due for repetition, at most 4 in 10, then the questions of the step, never the same question twice in a row (SWR-APP-026, SWR-APP-028). 10 to 15 questions, or a whole exam. A moment that the learner chooses in Din plan, or a driving lesson in Övningskörning, fills its session the same way.'] },
+    { id: 'show', kind: 'screen', cx: MC, below: 'build', gap: 50, w: 800, title: 'S01 Home, the hub, shows the plan\'s next step over Börja', items: ['Where the learner stands: the card in its ring, which fills green towards the check, and the likely score or the chance to pass in words', 'A door to each part, each with a line made for the learner: Din plan with the day the learner is likely kortklar, Prov, Simulator with the situation of the day (SYS-192, WP-105), Vägmärken and Övningskörning (D-148)', '"Nästa steg": the moment to practise now, with its length and why the app chose it', 'How far today\'s plan has come'], ux: 'approved', ids: 'SWR-APP-031, SWR-APP-032, SWR-APP-050, SWR-APP-158' },
+    { id: 'done', kind: 'step', cx: MC, below: 'show', gap: 56, w: 800, text: ['After the session the ring moves to the new score, and Home chooses again. When the session finished a moment, the car drives on along the road of Din plan. When today\'s minutes are done: "Klart för idag." The next moment stays for a learner who wants more.'] },
+  ],
+  edges: [
+    { from: 'start', fs: 'b', to: 'dExam', ts: 't' },
+    { from: 'dExam', fs: 'r', to: 'exam', ts: 'l', label: { text: 'Yes' } },
+    { from: 'dExam', fs: 'b', to: 'dDay', ts: 't', label: { text: 'No' } },
+    { from: 'dDay', fs: 'r', to: 'day', ts: 'l', label: { text: 'Yes' } },
+    { from: 'dDay', fs: 'b', to: 'dAfter', ts: 't', label: { text: 'No' } },
+    { from: 'dAfter', fs: 'r', to: 'after', ts: 'l', label: { text: 'Yes' } },
+    { from: 'dAfter', fs: 'b', to: 'dBreak', ts: 't', label: { text: 'No' } },
+    { from: 'dBreak', fs: 'r', to: 'break', ts: 'l', label: { text: 'Yes' } },
+    { from: 'dBreak', fs: 'b', to: 'dNone', ts: 't', label: { text: 'No' } },
+    { from: 'dNone', fs: 'r', to: 'first', ts: 'l', straight: true, label: { text: 'No' } },
+    { from: 'first', fs: 'b', to: 'here', ts: 't', label: { text: 'The first session ends' } },
+    { from: 'here', fs: 'b', to: 'sheet', ts: 't', label: { text: 'Följ planen', kind: 'button' } },
+    { from: 'dNone', fs: 'b', to: 'dPhase', ts: 't', label: { text: 'Yes', seg: 0, t: 0.08 } },
+    { from: 'sheet', fs: 'b', to: 'dPhase', ts: 'r' },
+    { from: 'dPhase', fs: 'b', to: 'base', ts: 't' },
+    { from: 'dPhase', fs: 'b', to: 'gaps', ts: 't' },
+    { from: 'dPhase', fs: 'b', to: 'rehearse', ts: 't' },
+    { from: 'dPhase', fs: 'b', to: 'ready', ts: 't' },
+    { from: 'base', fs: 'b', to: 'build', ts: 't', ta: 0.06 },
+    { from: 'gaps', fs: 'b', to: 'build', ts: 't', ta: 0.3 },
+    { from: 'rehearse', fs: 'b', to: 'build', ts: 't', ta: 0.7 },
+    { from: 'ready', fs: 'b', to: 'build', ts: 't', ta: 0.94 },
+    { from: 'day', fs: 'r', to: 'build', ts: 'r', fa: 0.5, ta: 0.3, via: [{ x: RAIL }] },
+    { from: 'break', fs: 'r', to: 'build', ts: 'r', fa: 0.5, ta: 0.3, via: [{ x: RAIL }] },
+    { from: 'build', fs: 'b', to: 'show', ts: 't' },
+    { from: 'show', fs: 'b', to: 'done', ts: 't', label: { text: 'Börja', kind: 'button' } },
+    { from: 'done', fs: 'l', to: 'start', ts: 'l', via: [{ x: 30 }], style: 'back', label: { text: 'Home opens again', seg: 0, t: 0.5 } },
+  ],
+};

@@ -3,7 +3,7 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.17
+version: 0.18
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -183,7 +183,7 @@ Work can be resumed from any computer and in any new session at any moment (D-10
 
 - Commit in small steps, and push the work branch after every commit that builds. Finished work never stays only on one machine.
 - Open the pull request as a draft after the first commit, and link the work package issue. While it is a draft, its description starts with a section "Progress" that lists what is done, the next step and the open questions. Update the section at every push.
-- When the Definition of Done passes, remove the Progress section, complete the template, mark the pull request ready for review and move the card to Review.
+- When the Definition of Done passes, remove the Progress section, complete the template, mark the pull request ready for review and move its card and the pull request to Review.
 - To resume, open the card in In progress, read the Progress section of its draft pull request and switch to its branch.
 
 ## 8. Git process
@@ -220,6 +220,7 @@ Refs: SWR-APP-012, WP-012
 - The title follows the commit format, because pull requests are squash-merged.
 - The description follows `.github/pull_request_template.md`, including requirement IDs and demo steps.
 - The description names the issue of the work, so that every change on `main` traces to a card on the board: `Closes #n` when the merge finishes the work package, or `Part of #n` when more pull requests follow. Work that has no issue gets one first.
+- Every pull request is on the board too, beside the issue of its work, so that the PO can follow the whole flow on the phone (D-150). Claude adds it when it opens it, with the status In progress, and moves it to Review when it is marked ready. The board moves it to Done when it is merged.
 - CI must pass before merge.
 - While the PO is at the computer, only one pull request is open at a time. The next one opens after the PO has merged the last, so that open pull requests never conflict on change logs, migrations or shared files (D-122).
 - The PO approves a pull request by merging it (D-101). Pull requests are opened from the PO's GitHub account, and GitHub does not let an author approve their own pull request. Branch protection therefore requires the passing CI check but no review approval. Claude never merges.
@@ -340,3 +341,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.15 | 2026-12-14 | Section 12: the design skills that the PO gave come into `.claude/skills/` as reviewed copies at a fixed commit, as an exception to the rule that only the repository's own skills guide AI agents (D-128). |
 | 0.16 | 2026-12-19 | Section 7: every subsystem has a flowchart, its flow is approved before its UX and its UX before its code, and the Definition of Ready asks for them (D-142, WP-101). |
 | 0.17 | 2026-12-20 | Section 7: every work package and epic carries a label for its horizon: now, later, maybe or maybe not (D-147). |
+| 0.18 | 2026-12-20 | Sections 7 and 8: every pull request is on the board too, beside the issue of its work (D-150). |

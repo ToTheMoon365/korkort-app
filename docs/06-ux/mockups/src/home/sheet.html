@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home as a hub: a proposal for WP-060</title>
+<link rel="stylesheet" href="../sign-in/signin.css">
+<link rel="stylesheet" href="../new-learner/learner.css">
+<link rel="stylesheet" href="home.css">
+<style>
+.sheet { position: relative; }
+.title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
+.sub { position: absolute; left: 56px; top: 104px; font-size: 18px; line-height: 27px; color: var(--muted); }
+.cap { position: absolute; font-size: 17px; line-height: 22px; color: var(--muted); white-space: nowrap; }
+.cap b { color: var(--text); font-weight: 600; }
+.frame { position: absolute; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 1px #d6cfc3, 0 16px 36px rgba(30, 42, 59, .10); }
+.about { position: absolute; font-size: 15px; line-height: 22px; color: var(--ink); }
+.side { position: absolute; font-size: 15px; line-height: 22px; color: var(--ink); }
+.side h2 { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text); }
+.side h2 + * { margin-top: 12px; }
+.side ol, .side ul { padding-left: 22px; }
+.side li { margin-top: 8px; padding-left: 4px; }
+.side li b { color: var(--text); font-weight: 600; }
+.side .gap { height: 28px; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="../sign-in/signin.js"></script>
+<script src="../welcome/packages.js"></script>
+<script src="../new-learner/learner.js"></script>
+<script src="home.js"></script>
+<div class="sheet" id="sheet"></div>
+<script>
+// Two sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the five parts, for
+// Elin.
+const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
+const M = 56, GAP = 96, TOP = 300;
+const q = text => `“${text}”`;
+const keep = text => text.replace(/\((?:SWR|SYS|WP|D|S|EP)[^)]*\)/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const html = [];
+const X = i => M + i * (PW + GAP);
+const framed = (state, x, y) => html.push(`<div class="frame" style="left:${x}px;top:${y}px;width:${PW}px;height:${PH}px">${state}</div>`);
+const cap = (x, y, id, text) => html.push(`<div class="cap" style="left:${x}px;top:${y - 34}px"><b>${id}</b> ${text}</div>`);
+const about = (x, y, w, text) => html.push(`<div class="about" style="left:${x}px;top:${y}px;width:${w}px">${keep(text)}</div>`);
+let SHEET_W, SHEET_H, title, sub;
+
+if (VIEW === 'learners') {
+  const SIDE = X(3), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Home as a hub: one door to each part of the app';
+  sub = `S01, the third proposal for WP-060 (#190), after the PO decided on a hub (D-148). Home fits on one screen: where the learner stands, a door to each of the five parts, and the next step over Börja. Home for three new learners, who differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const learners = [
+    [HUB.noah(), 'Noah', 'has just begun and not booked: the first start',
+      `No answers yet, so the ring is empty. His first step is the road signs, from his level (SWR-APP-158), and every door says what its part holds.`],
+    [HUB.elin(), 'Elin', 'has studied some: a week in',
+      `Likely 47 of 65, and 52 passes. Each door speaks of her: when she is kortklar, her last exam, the signs she missed and the route she drove yesterday.`],
+    [HUB.amina(), 'Amina', 'knew a lot and has 10 days: after the first exam',
+      `S31's Amina. She would pass 7 times in 10 today. Her next step is what her first exam missed, and her situation of the day is in the dark, a moment that she has left.`],
+  ];
+  learners.forEach(([state, name, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What is new</h2>
+    <ol>
+      <li><b>Home is a hub (D-148).</b> One screen and no scrolling. Home answers three questions: where do I stand, what does the app have, and what do I do now.</li>
+      <li><b>One door to each part.</b> Din plan, Prov, Simulator, Vägmärken and Övningskörning. Each door has its part's colour, a drawing of its own and a line made for the learner, so that the app shows what it has.</li>
+      <li><b>Din plan grows greener.</b> Din plan is green, the colour of progress, and so is the card of where the learner stands. The green is light at the start and deepens as the learner comes closer to kortklar: compare Noah, Elin and Amina.</li>
+      <li><b>The next step over Börja.</b> The plan's next step stands just over the button, where every screen has it, with why it comes now. Börja starts it, and a door opens its part.</li>
+      <li><b>Always know where you are.</b> Each part has a colour of its own, which no other part shares. Its door, its page and every page under it follow that colour, and the part's name stands in a tag of that colour next to the back button. Back goes one step up, and no page is more than two steps from Home.</li>
+      <li><b>No tab bar.</b> Each screen does one job.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The same as before</h2>
+    <ul>
+      <li><b>Where you stand</b> keeps the wave's contour lines and the card in its ring. A tap on it opens Progress (S16), and the gear opens Settings (S24).</li>
+      <li><b>The coach</b> stays in each question, next to the explanation (S17).</li>
+      <li><b>No pass sheet in the pilot.</b> The pilot takes no payments (D-145).</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'parts') {
+  SHEET_W = X(5) - GAP + M; SHEET_H = TOP + PH + 300;
+  title = 'Home as a hub: the page of each part';
+  sub = `The five doors of Home lead to a page each, shown for Elin. Each page follows its part's colour, which no other part shares, and names the part in a tag of that colour next to the back button. It says in one line what the part is for, and has its own button where every screen has it, in the app's blue. A row or a tile opens a page of the part, one step further. The new pages have proposed IDs from S32. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const parts = [
+    [HUB.plan(), 'S32 Din plan', 'the plan moment by moment',
+      `The plan's own pages on top: every moment (S06), progress (S16), the mistakes and the saved questions. Under them the road of the plan: green behind the car, light where the plan begins and deeper up to the car, which stands at the moment of now, and the next moments with their areas.`],
+    [HUB.exam(), 'S33 Prov', 'whole exams',
+      `Whole exams as the real test, the learner's own test day, and the exams done, each with its review (S14, S15). After the real test, the learner tells how it went (S21).`],
+    [HUB.sim(), 'S34 Simulator', 'traffic situations',
+      `The situation of the day (SYS-192) on top, and the three kinds of situation (SYS-181 to SYS-183) under it, each with its scene. Börja plays the situation of the day (S36, WP-102).`],
+    [HUB.signs(), 'S18 Vägmärken', 'road signs',
+      `The signs to practise again on top, and Öva skyltar takes them first (S19). Under it the signs in their groups, each group with a sign of its own. A group opens its signs, and a sign its page.`],
+    [HUB.drive(), 'S35 Övningskörning', 'practice driving',
+      `The recorded drives, in the pilot (D-149): the learner records the drive in the app, and afterwards the app compares the route, the speed and the braking with the map and makes questions from them. Under it the kinds of lesson, each with the moments that apply there, and the recording of the next drive.`],
+  ];
+  parts.forEach(([state, name, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+}
+
+const sheet = document.getElementById('sheet');
+sheet.innerHTML = `
+  <div class="title">${title}</div>
+  <div class="sub" style="width:${Math.min(1480, SHEET_W - 2 * M)}px">${keep(sub)}</div>
+  ${html.join('')}`;
+function fit() {
+  sheet.style.cssText = `width:${SHEET_W}px;height:${SHEET_H}px`;
+  document.body.dataset.size = `${SHEET_W}x${SHEET_H}`;
+}
+fit();
+document.fonts.ready.then(fit);
+document.title = title;
+</script>
+</body>
+</html>

@@ -43,11 +43,11 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7). The flowchart of the subsystem comes first, then the UX, then the code (D-142).
 2. Move its card to In progress and create a branch such as `feat/WP-012-exam-timer`.
 3. Commit in small steps with Conventional Commits and a `Refs` trailer (handbook, section 8). Run the checks below, and push after every commit that builds.
-4. After the first commit, open a draft pull request with the template, and write `Closes #n` with the issue number so that the merge closes it. CI fails a pull request that names no issue. Keep its Progress section current, so that any computer can resume the work (handbook, section 7). While the PO is at the computer, keep only one pull request open, and open the next after the PO has merged it (D-122).
-5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move the card to Review.
+4. After the first commit, open a draft pull request with the template, and write `Closes #n` with the issue number so that the merge closes it. CI fails a pull request that names no issue. Keep its Progress section current, so that any computer can resume the work (handbook, section 7). While the PO is at the computer, keep only one pull request open, and open the next after the PO has merged it (D-122). Add the pull request to the board too, with the status In progress, so that the PO can follow the whole flow on the phone (D-150).
+5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move its card and the pull request to Review.
 6. The PO merges, and the board moves the card to Done.
 
-New issues are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <issue-url>`. The GitHub CLI needs the `project` scope for this. Give each work package and epic one horizon label: `pilot` (now), `launch` or `later` (later), `maybe` or `maybe not` (D-147). Every idea gets an issue, also one that nobody will build yet.
+New issues and pull requests are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <url>`. The GitHub CLI needs the `project` scope for this. Give each work package and epic one horizon label: `pilot` (now), `launch` or `later` (later), `maybe` or `maybe not` (D-147). Every idea gets an issue, also one that nobody will build yet.
 
 ## Checks
 

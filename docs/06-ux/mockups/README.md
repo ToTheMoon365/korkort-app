@@ -4,13 +4,14 @@ These images show the design that the PO has reviewed. They are the reference fo
 
 ## One folder for each part of the app
 
-The images stand in one folder for each part of the app, numbered in the order that a learner meets the parts, as the flowcharts in [docs/03-system/flowcharts](../../03-system/flowcharts/README.md) do. A part gets its folder when its screens have their design in the app. Home and most other screens are still plain versions for testing the functions, so they have no images yet. The screenshots of the sign-in and of S31 replaced their drawings on 2026-12-20 (D-143), and git keeps the drawings in its history, for example `git show 2138fb1:docs/06-ux/mockups/sign-in-flow.png`.
+The images stand in one folder for each part of the app, numbered in the order that a learner meets the parts, as the flowcharts in [docs/03-system/flowcharts](../../03-system/flowcharts/README.md) do. A part gets its folder when its screens have their design in the app. Most other screens are still plain versions for testing the functions, so they have no images yet. Home has drawings of its proposed design in `04-home`, on the branch of WP-060, until screenshots of the built screen replace them. The screenshots of the sign-in and of S31 replaced their drawings on 2026-12-20 (D-143), and git keeps the drawings in its history, for example `git show 2138fb1:docs/06-ux/mockups/sign-in-flow.png`.
 
 | Part | Screens | Images | Flowchart and screens |
 |---|---|---|---|
 | Welcome tour | S29, S30 | [01-welcome-tour](01-welcome-tour/README.md) | [01-welcome-tour](../../03-system/flowcharts/01-welcome-tour/README.md) |
 | Sign-in | S02, S03, S04 | [02-sign-in](02-sign-in/README.md) | [02-sign-in](../../03-system/flowcharts/02-sign-in/README.md) |
 | Getting to know a new learner | S31 | [03-new-learner](03-new-learner/README.md) | [03-new-learner](../../03-system/flowcharts/03-new-learner/README.md) |
+| Home, proposed on the branch of WP-060 | S01 | [04-home](04-home/README.md) | [04-home](../../03-system/flowcharts/04-home/README.md) |
 
 ## An image without a folder
 
@@ -30,6 +31,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
 - `src/sign-in/signin.js` draws the sign-in in every state and every frame of its motion, with the wave as the app's `BrandWave` draws it. `flow.html` and `motion.html` lay out the two sheets `sign-in-flow.png` and `sign-in-motion.png`, which git keeps since the screenshots replaced them. `play.html` plays the motion in a browser in a loop: `?clip=wrong` plays a wrong code, and `?t=8400` holds the frame at 8400 ms.
 - `src/new-learner/learner.js` draws S31, getting to know a new learner, in each of its states with the pieces of `src/sign-in/signin.js` and the packages of `src/welcome/packages.js`. It draws the pictures that a learner can choose, in the style of the coach's avatar, and the learner's card, the licence card of the brand mark, which fills in as the learner answers. `flow.html` lays out the sheet, which starts from the fifth phone of `sign-in-code-states.png`, the right code of S03 as built. That picture is in git's history only, so restore it first, with `git show 2138fb1:docs/06-ux/mockups/sign-in-code-states.png > sign-in-code-states.png` in this folder, to draw the sheet again. Opened as it is, it draws the first version; `flow.html?progress=ring` draws the second. `node export-avatars.cjs` in `src/new-learner` writes its eight pictures for the app as SVG text in `apps/learner/src/newLearner/avatars.ts`. Run it again, and then Prettier on that file, after a picture changes.
+- `src/home/home.js` draws Home (S01) as WP-060 proposes it, with the pieces of `src/sign-in/signin.js` and the card and ring of `src/new-learner/learner.js`, whose card now also draws the licence's vehicle as the built card does (D-141). `sheet.html?view=learners`, `sheet.html?view=moments`, `sheet.html?view=drive` and `sheet.html?view=first` lay out the four sheets in `04-home`.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:

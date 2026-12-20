@@ -13,6 +13,18 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 [![The flowchart of Home](flowchart.drawio.svg)](flowchart.drawio.svg)
 
+## Home as a hub, approved and not built yet
+
+The PO decided that Home is a hub (D-148). Home fits on one screen and has a door to each part of the app, and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and it is saved here before its code, so the app does not have it yet (D-153). WP-060 (#190) builds Home, and WP-074 and WP-125 to WP-128 build the pages of the parts.
+
+[![Home as a hub, with a door to each part](hub.drawio.svg)](hub.drawio.svg)
+
+## The next step, approved and not built yet
+
+How Home plans the learner's way to the test moment by moment, how it chooses the moment to practise now, and the texts round it. The PO approved the design on 2026-12-20, and its boxes marked "Approved" are not built yet (D-153). WP-060 (#190) builds it, with the moments of WP-124. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
+
+[![How Home chooses the next step](next-step.drawio.svg)](next-step.drawio.svg)
+
 ## Where it leads
 
 - [05 Practice](../05-practice/README.md), [06 Exam](../06-exam/README.md), [07 Road signs](../07-road-signs/README.md), [08 Progress](../08-progress/README.md) and [11 Settings](../11-settings/README.md), from its entries.
