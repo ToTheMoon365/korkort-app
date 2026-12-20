@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.45
+version: 1.46
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1064,7 +1064,7 @@ status: approved
 
 ### TC-APP-076 Pilot checkout
 
-In the pilot build, buy car B for 3 months with the Mollie test card. Expected: the web checkout opens with a checkout token, shows the test mode notice, and the entitlement reaches the app after payment.
+Not run in the pilot: the pilot takes no payments (D-145), so this test runs before the launch, and SWR-WEB-003 is deprecated. In the pilot build, buy car B for 3 months with the Mollie test card. Expected: the web checkout opens with a checkout token, shows the test mode notice, and the entitlement reaches the app after payment.
 
 ```test
 id: TC-APP-076
@@ -1592,3 +1592,4 @@ status: approved
 | 1.43 | 2026-12-18 | Change request for D-140: TC-APP-121 checks the new learner's first questions, S31, against their design, TC-APP-122 the greeting by the chosen name, TC-APP-123 the change of the answers in the settings, and TC-APP-124 where practice starts from the level. |
 | 1.44 | 2026-12-18 | D-141: TC-APP-121 expects the app's own calendar instead of the phone's date picker, the sheet that says why S31 asks at the first skip, no back button on the first question, the car on the card, and S31 to come in whole after S03. |
 | 1.45 | 2026-12-20 | WP-101, D-143: TC-APP-119 and TC-APP-120 compare the sign-in with its screenshots in `docs/06-ux/mockups/02-sign-in`, and TC-APP-121 compares S31 with its screenshots in `docs/06-ux/mockups/03-new-learner`, in place of the drawings, which leave the mockups. What the test expects is unchanged. |
+| 1.46 | 2026-12-20 | Change request for D-145: TC-APP-076 is not run in the pilot, because the pilot takes no payments. It runs before the launch. |

@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.8
-date: 2026-12-14
+version: 1.9
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, ADR-001 to ADR-009, D-107
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers all system requirements, SYS-001 to SYS-174. Every system requirement has at least one software requirement.
+This version covers the system requirements SYS-001 to SYS-179, and every one of them has at least one software requirement. SYS-180 to SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,10 +26,10 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-150 | 150 |
-| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-104 | 104 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-158 | 158 |
+| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-108 | 108 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-052 | 52 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-054 | 54 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
 | [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-023 | 23 |
 
@@ -137,7 +137,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-384 software requirements, of which SWR-APP-138 is deprecated. Of the 383 in force, 240 are for the pilot, 122 for the public launch and 21 for later. 304 are must, 72 should and 7 could. Every system requirement from SYS-001 to SYS-175 has at least one software requirement.
+398 software requirements, of which SWR-APP-138 and SWR-WEB-003 are deprecated. Of the 396 in force, 250 are for the pilot, 125 for the public launch and 21 for later. 310 are must, 79 should and 7 could. Every system requirement from SYS-001 to SYS-179 has at least one software requirement.
 
 ## Change log
 
@@ -152,3 +152,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.6 | 2026-12-13 | The document map and the summary count SWR-APP-145, which D-117 added, and the map counts SWR-CMS-052, which version 1.4 added. |
 | 1.7 | 2026-12-14 | Change request for D-127: SWR-WEB-022, SWR-WEB-023 and SWR-API-104 for SYS-175, which came after ADR-001. The document map and the summary also count SWR-APP-146 to SWR-APP-149, which WP-012 added. |
 | 1.8 | 2026-12-14 | WP-053: SWR-APP-150 for the launch screen, under SYS-130. |
+| 1.9 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-ADM-016, SWR-API-034 to SWR-API-038, SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 and SWR-WEB-006 move to the launch, and SWR-WEB-003 is deprecated. The document map and the summary count every requirement up to SWR-APP-158, SWR-API-108 and SWR-CMS-054. SYS-180 to SYS-204 (D-144 to D-146) get their software requirements with their work packages. |

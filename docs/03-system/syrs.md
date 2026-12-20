@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.10
-date: 2026-12-14
+version: 1.11
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.4, D-001 to D-043, D-102 to D-104, D-107, ADR-004, ADR-007, ADR-009
+sources: STRS-001 v1.9, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-147, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -24,13 +24,13 @@ The requirements are split by area. Each file has its own change log.
 
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, AI coach, study content, learner reports | SYS-001 to SYS-052 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations | SYS-001 to SYS-052, SYS-179 to SYS-202 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-175 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
-| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168, SYS-170 |
+| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168, SYS-170, SYS-204 |
 
 ## 3. System context
 
@@ -56,7 +56,7 @@ flowchart LR
 | External system | Used for | Phase |
 |---|---|---|
 | eID broker | Identity verification with BankID, later the Nordic eIDs (D-019) | From the public launch (D-102) |
-| Payment providers | Swish and card payments outside the stores (D-018) | Test mode in the pilot |
+| Payment providers | Swish and card payments outside the stores (D-018) | From the launch. The pilot takes no payments (D-145). |
 | App Store and Google Play | Distribution and in-app purchase (D-018) | From the public launch |
 | AI model provider | The AI coach and content generation (D-014) | Pilot, within the cost cap (D-042) |
 | Email service | Sign-in codes, invitations and receipts. Reminders are local notifications on the device (ADR-009). | Pilot |
@@ -65,7 +65,7 @@ flowchart LR
 
 | Mode | Description |
 |---|---|
-| Pilot | Closed to invited testers. Car B for Sweden only. Runs only on Android; iPhone comes with the launch (D-110). Testers sign in with a one-time code sent by email, without BankID (D-102). Payments in test mode, no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
+| Pilot | Closed to invited testers. Car B for Sweden only. Runs only on Android; iPhone comes with the launch (D-110). Testers sign in with a one-time code sent by email, without BankID (D-102). No payments (D-145) and no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
 | Production | Public. Sign-in with BankID, real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
 
 Learners never have a password in either mode, so there is no "forgot password" flow. A learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
@@ -78,8 +78,10 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 |---|---|
 | Package | A product that the learner buys access to: one licence category in one country, for example car B in Sweden. |
 | Test area | A part of the syllabus that the authority's test is divided into. Each question belongs to exactly one test area. |
-| Knowledge point | The single fact or rule that a question tests. Several questions can test the same knowledge point. |
-| Content item | A question, a road sign, a theory section or a cited provision, with all its language versions. |
+| Knowledge point | The single fact or rule that a question or a traffic situation tests. Several questions and situations can test the same knowledge point. |
+| Content item | A question, a traffic situation, a road sign, a theory lesson or a cited provision, with all its language versions. |
+| Traffic situation | An animated scene of road users seen from above, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
+| Misunderstanding | A wrong belief about a rule that choosing a wrong answer option shows, such as mixing up the duty to give way and the duty to stop (D-146). |
 | Content release | A set of approved content changes that reaches learners together. |
 | Practice mode | Study where the learner gets feedback after each answer. |
 | Exam simulation | Study that follows the authority's test format, with feedback only after submission. |
@@ -101,7 +103,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-175 system requirements, of which SYS-168 is deprecated. Of the 174 in force, 105 are for the pilot, 58 for the public launch and 11 for later. 134 are must, 36 should and 4 could. Every stakeholder requirement STK-001 to STK-063 has at least one system requirement.
+204 system requirements, of which SYS-168 is deprecated. Of the 203 in force, 129 are for the pilot, 63 for the public launch and 11 for later. 149 are must, 50 should and 4 could. Every stakeholder requirement STK-001 to STK-067 has at least one system requirement.
 
 ## Change log
 
@@ -118,3 +120,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.8 | 2026-12-12 | Change request for D-117: SYS-056 switches a question between the primary and the one secondary language that the learner chose, and SYS-057 shows those two languages at the same time. |
 | 1.9 | 2026-12-14 | Change request for D-127: SYS-175 for STK-063, which adds payment by Klarna from the launch. |
 | 1.10 | 2026-12-14 | Change request for D-132: SYS-130 counts a cold start until the home screen has rendered, even when the launch screen still covers it. |
+| 1.11 | 2026-12-20 | Change request for D-144 to D-147: the traffic simulator (SYS-180 to SYS-197, SYS-203, SYS-204), the misunderstandings (SYS-198, SYS-199), the coach's simpler explanation and link to a situation (SYS-200, SYS-201), and the theory lessons read aloud (SYS-202). The pilot takes no payments, so SYS-084, SYS-085 and SYS-088 move to the launch, and the system modes and the system context say so. The definitions add the traffic situation and the misunderstanding, the document map lists the IDs of every file, and the summary counts SYS-176 to SYS-204. |
