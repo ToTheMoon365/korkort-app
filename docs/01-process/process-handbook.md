@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.16
-date: 2026-12-19
+version: 0.17
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D-142, ADR-002
@@ -140,6 +140,20 @@ Coverage gaps, meaning approved requirements that do not yet have children or te
 ## 7. Workflow
 
 Work flows continuously. Epics group system capabilities and trace to SYS requirements. Work packages are deliverable slices of an epic and trace to SWR requirements. The board has the columns Backlog, Ready, In progress, Review and Done. The PO decides which finished work packages go into the next delivery.
+
+**Horizons**
+
+Each work package and epic carries one label for its horizon, so that the board shows what is done now, later, maybe and maybe not (D-147):
+
+| Label | Horizon | Means |
+|---|---|---|
+| `pilot` | Now | Needed for the pilot. |
+| `launch` | Later | Needed for the public launch. |
+| `later` | Later | Needed after the launch. |
+| `maybe` | Maybe | An idea that the PO decides on later. |
+| `maybe not` | Maybe not | An idea that the PO has said no to for now. Its issue keeps the reason, so that the idea is not lost and does not come back without a new reason. |
+
+A new idea, from the PO or from Claude, becomes an issue with one of these labels at once, even when nobody will build it yet.
 
 **Definition of Ready for a work package**
 - It links to requirements that are approved, or in review and accepted by the PO for this package.
@@ -325,3 +339,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.14 | 2026-12-14 | WP-013: section 12 adds the native libraries of the Android build to the licence check and the open-source notices, with `pnpm notices:native`. |
 | 0.15 | 2026-12-14 | Section 12: the design skills that the PO gave come into `.claude/skills/` as reviewed copies at a fixed commit, as an exception to the rule that only the repository's own skills guide AI agents (D-128). |
 | 0.16 | 2026-12-19 | Section 7: every subsystem has a flowchart, its flow is approved before its UX and its UX before its code, and the Definition of Ready asks for them (D-142, WP-101). |
+| 0.17 | 2026-12-20 | Section 7: every work package and epic carries a label for its horizon: now, later, maybe or maybe not (D-147). |
