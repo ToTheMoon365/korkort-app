@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.47
+version: 1.48
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 158 software requirements, of which SWR-APP-138 is deprecated. Of the 157 in force, 113 are for the pilot, 40 for the launch and 4 for later.
+This file has 182 software requirements, of which SWR-APP-138 is deprecated. Of the 181 in force, 141 are for the pilot, 36 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -775,26 +775,26 @@ verification: test
 rationale: The learner learns from the mistake at once.
 ```
 
-### SWR-APP-047 Theory sections
+### SWR-APP-047 The book
 
-The app shall show the package's theory sections, grouped by test area, from the package data on the device.
+The app shall show the book: the package's test areas in their order, each with its moments in the order of the book, from the package data on the device.
 
 ```req
 id: SWR-APP-047
-title: Theory sections
+title: The book
 type: functional
 status: approved
 priority: must
-phase: launch
-parents: SYS-043
-sources: D-011
+phase: pilot
+parents: SYS-043, SYS-205
+sources: D-011, D-151, D-154
 verification: test
-rationale: Learners need theory to understand the questions.
+rationale: Learners need theory to understand the questions. The book is a part of its own with a door on Home (D-154). Its chapters are the test areas in the order Trafikverket gives them, and its moments follow the order of the law (D-151).
 ```
 
 ### SWR-APP-048 From question to theory
 
-When the current question is linked to a theory section, the app shall show a link to that section with the explanation and open the section with one tap.
+With the explanation of a question, the app shall show a link to the lesson of the moment that the question's knowledge point belongs to, and open the lesson with one tap.
 
 ```req
 id: SWR-APP-048
@@ -802,8 +802,9 @@ title: From question to theory
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: SYS-044
+sources: D-152
 verification: test
 rationale: The learner reads the theory exactly where a question shows a gap.
 ```
@@ -825,20 +826,21 @@ verification: test
 rationale: The study plan and the result prompt depend on the date. A new learner gives it among the first questions (SWR-APP-154), and the settings change or remove it (D-140).
 ```
 
-### SWR-APP-050 Study plan
+### SWR-APP-050 Daily goal
 
-The core shall compute a daily study plan with the number of questions to practise each day until the planned test date, from the questions not yet answered and the questions due for repetition, and the app shall recompute the plan at the first start of each day.
+The core shall set the learner's daily goal in minutes as the learner's average study minutes a day over the last 14 days, times the days to the forecast of kortklar, divided by the days left before the planned test date, rounded up to a multiple of 5 and kept between 10 and 120 minutes, and at 15 minutes without a forecast or without a planned test date. The app shall recompute it at the first start of each day and when the learner changes the test date.
 
 ```req
 id: SWR-APP-050
-title: Study plan
+title: Daily goal
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: SYS-045
+sources: D-153, D-155
 verification: test
-rationale: A plan towards a date keeps learners active.
+rationale: The goal is the minutes a day that the test day needs, as the approved chart of the next step says (D-153), and Home shows it as "Idag 0 av 15 min". A learner whose forecast comes before the test day may study less, and one whose forecast comes after it more. The forecast is that of SWR-APP-172.
 ```
 
 ### SWR-APP-051 Study reminders
@@ -954,8 +956,9 @@ title: Result prompt
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: SYS-052
+sources: D-153, D-155
 verification: test
 rationale: Asking at the right time increases the number of reported results.
 ```
@@ -1793,7 +1796,7 @@ rationale: The end of the questions tells the learner that the answers can be ch
 
 ### SWR-APP-158 Start from the level
 
-The home screen shall offer as the learner's first step the practice that the learner's level gives: the package's first test area for "just begun", questions from all test areas for "studied some", and an exam simulation for "test soon".
+The home screen shall offer as the learner's first step the practice that the learner's level gives: the plan's first moment for "just begun", questions from all test areas for "studied some", and an exam simulation for "test soon".
 
 ```req
 id: SWR-APP-158
@@ -1803,9 +1806,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-179
-sources: D-140
+sources: D-140, D-155
 verification: test
-rationale: The level's answer promises where practice starts: "Vi börjar med grunderna.", "Vi blandar frågor från alla områden." and "Vi börjar med hela prov." (D-140). Home is designed in WP-060.
+rationale: The level's answer promises where practice starts: "Vi börjar med grunderna.", "Vi blandar frågor från alla områden." and "Vi börjar med hela prov." (D-140). The basics are the plan's first moment (D-155). Home is designed in WP-060.
 ```
 
 ## 13. Purchases and access
@@ -2672,6 +2675,418 @@ verification: test
 rationale: The licence texts carry the copyright notices that the licences require in every copy, and a list generated from the build stays complete when dependencies change.
 ```
 
+## 20. Moments, checks and the plan
+
+The book shows the moments by test area (SWR-APP-047), and Din plan shows them in the plan's order. A moment opens its lesson, and the lesson ends with its check. Kortklar, the moment, the lesson, the check, the plan and the likely score are defined in the SyRS, section 5. The approved chart of the next step, in `docs/03-system/flowcharts/04-home`, shows how the plan chooses (D-153, D-155).
+
+### SWR-APP-159 The lesson
+
+The app shall show a moment's lesson with its text, its pictures and animated scenes, and the source references of each paragraph, from the package data on the device.
+
+```req
+id: SWR-APP-159
+title: The lesson
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-043, SYS-215
+sources: D-146, D-152
+verification: test
+rationale: The lesson explains the moment in Kortklar's own words, and each paragraph shows where its facts come from. A cited provision opens its wording, as in an explanation (SWR-APP-011).
+```
+
+### SWR-APP-160 Lesson read aloud
+
+The app shall offer a read-aloud control in a lesson, which reads the lesson's text in the content language shown, with the voices of SWR-APP-065 and SWR-APP-066.
+
+```req
+id: SWR-APP-160
+title: Lesson read aloud
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-202
+sources: D-146, ADR-006
+verification: test
+rationale: A lesson read aloud helps learners with dyslexia or limited reading skills, and it can be heard like an audiobook (D-146).
+```
+
+### SWR-APP-161 Feedback in a check
+
+The app shall show after each answer of a check whether it was right, with the explanation of the right answer.
+
+```req
+id: SWR-APP-161
+title: Feedback in a check
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208
+sources: D-152
+verification: test
+rationale: The learner learns from a mistake in the check at once, as in practice.
+```
+
+### SWR-APP-162 Check without the lesson
+
+The app shall let the learner start the check of any moment from the moment's row in the book and in Din plan, without opening its lesson.
+
+```req
+id: SWR-APP-162
+title: Check without the lesson
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-210
+sources: D-155
+verification: test
+rationale: A learner who already knows a moment shows it and goes on (D-155).
+```
+
+### SWR-APP-163 State from the check
+
+The core shall set a moment's state from the learner's latest check of it: understood when every answer was right, partly understood when at least half of the answers were right, not understood when fewer than half were right, and not done before the first check.
+
+```req
+id: SWR-APP-163
+title: State from the check
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-209
+sources: D-152, D-155
+verification: test
+rationale: With four questions, four right is understood, two or three right is partly understood, and none or one right is not understood (D-155).
+```
+
+### SWR-APP-164 State shown
+
+Wherever the app lists a moment, it shall show the moment's state in a colour, with a symbol and a word of its own: green for understood, orange for partly understood, red for not understood and grey for not done.
+
+```req
+id: SWR-APP-164
+title: State shown
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-209, SYS-062
+sources: D-152
+verification: test
+rationale: The PO chose the colours (D-152). The symbol and the word make the state clear without the colour (WCAG 2.2, 1.4.1).
+```
+
+### SWR-APP-165 Din plan's road
+
+The app shall show on Din plan the moments in the order of SWR-APP-166 with their test areas and their states, the number of moments understood, and the moment of now.
+
+```req
+id: SWR-APP-165
+title: Din plan's road
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-207
+sources: D-148, D-155
+verification: test
+rationale: The road shows how far the learner has come and what comes next, as the approved design of S32 shows it (D-153).
+```
+
+### SWR-APP-166 Order of the plan
+
+The core shall order the moments that are not done by the plan's order, and once the learner has answered 20 questions of the package, first by the expected share of correct answers of their test area (SWR-APP-032), lowest first, and then by the plan's order. It shall compute the order at the first start of each day and keep it for the day.
+
+```req
+id: SWR-APP-166
+title: Order of the plan
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-207
+sources: D-153, D-155
+verification: test
+rationale: The approved chart of the next step lets the order follow the learner's level and answers, the weakest area first (D-153). The order of the content starts with what a beginner needs first and mixes the test areas (D-009, D-155). An order that holds for the day keeps the road still while the learner studies.
+```
+
+### SWR-APP-167 Moment of now
+
+The core shall take as the moment of now the first moment that is not done in the order of SWR-APP-166, and when every moment is done, the first moment in the plan's order that is partly understood or not understood, or else the moment whose knowledge points have the lowest mean mastery estimate.
+
+```req
+id: SWR-APP-167
+title: Moment of now
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-207, SYS-211
+sources: D-153, D-155
+verification: test
+rationale: The plan goes through the new moments first and comes back to the gaps when every moment is done, as the approved chart of the next step says (D-153, D-155).
+```
+
+### SWR-APP-168 Starting the moment of now
+
+When the learner starts the moment of now, the app shall open its check if the learner gave the level "studied some" or "test soon" and the check is not done, and its lesson otherwise.
+
+```req
+id: SWR-APP-168
+title: Starting the moment of now
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-210, SYS-211, SYS-179
+sources: D-140, D-155
+verification: test
+rationale: A learner who has studied shows first what they know, and reads the lesson when the check shows a gap. A beginner reads the lesson first (D-155).
+```
+
+### SWR-APP-169 Next step
+
+When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; 10 questions, those due for repetition first, when the learner is kortklar; when the planned test day is 14 days away or less or the likely score has reached the pass mark, the practice of the wrong answers of the latest exam simulation while that practice is not done, and an exam simulation otherwise; and otherwise the moment of now.
+
+```req
+id: SWR-APP-169
+title: Next step
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-211
+sources: D-148, D-153, D-155
+verification: test
+rationale: Home shows the next step with Börja (D-148), and the cases follow the approved chart of the next step (D-153).
+```
+
+### SWR-APP-170 Reason for the next step
+
+The app shall show with the next step the reason for the case of SWR-APP-169 that chose it, and for the moment of now the reason why it is the moment of now: the first moment of the plan, the next moment of the plan, the weakest test area, a rule of the moment answered unevenly, a check that showed a gap, or the lowest mastery.
+
+```req
+id: SWR-APP-170
+title: Reason for the next step
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-212
+sources: D-155
+verification: test
+rationale: Each reason has a text of its own in the UX specification, such as "Du kan svaret, men inte regeln än." for a rule answered unevenly (D-155).
+```
+
+### SWR-APP-171 Kortklar
+
+The core shall count the learner as kortklar when the learner has the answers that SWR-APP-033 requires for the readiness estimate and the readiness estimate is at least 0.9.
+
+```req
+id: SWR-APP-171
+title: Kortklar
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-211, SYS-213
+sources: D-153, D-155
+verification: test
+rationale: Kortklar means that the learner would pass the test 9 times in 10, with the answers that the estimate needs, as the approved chart of the next step says (D-153).
+```
+
+### SWR-APP-172 Forecast of kortklar
+
+From the learner's third day of study, the core shall forecast the day on which the learner will be kortklar as the day on which the lower end of the likely score's range reaches the pass mark if it goes on rising as it rose over the last 14 days, and it shall give no forecast while that end has not risen over the last 14 days.
+
+```req
+id: SWR-APP-172
+title: Forecast of kortklar
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-213
+sources: D-153, D-155
+verification: test
+rationale: The lower end of the range reaches the pass mark when the chance to pass reaches 9 in 10. The forecast follows the learner's pace and how fast the score rises (D-153), and it does not guess for a learner whose score stands still.
+```
+
+### SWR-APP-173 Study time
+
+The core shall count as study time the time in which the app shows a lesson, a check, a practice session, an exam simulation or a traffic situation in the foreground, and shall stop counting after 3 minutes without a touch until the next touch.
+
+```req
+id: SWR-APP-173
+title: Study time
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045, SYS-213
+sources: D-155
+verification: test
+rationale: The daily goal and the minutes of today need the minutes that the learner really studies, and a phone left on the table must not count (D-155).
+```
+
+### SWR-APP-174 Likely score
+
+The core shall estimate the likely score of an exam simulation as the expected number of correct answers of the exam's scored questions, with the range in which the score falls with 80 % probability, from the same mastery estimates and exam results as the readiness estimate (SWR-APP-031).
+
+```req
+id: SWR-APP-174
+title: Likely score
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-214
+sources: D-153, D-155
+verification: test
+rationale: The likely score and the chance to pass come from one estimate, so the chance to pass is the share of the range at or above the pass mark (D-153).
+```
+
+### SWR-APP-175 Likely score shown
+
+The app shall show the likely score with its range once the learner has answered at least 20 questions of the package, and shall otherwise show how many more answers are needed.
+
+```req
+id: SWR-APP-175
+title: Likely score shown
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-214
+sources: D-155
+verification: test
+rationale: The range is wide while the score rests on few answers and narrows with more, so the score is honest from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155).
+```
+
+### SWR-APP-176 Practice of a moment
+
+After the check of a moment, the app shall offer a practice session with the questions of the moment's knowledge points.
+
+```req
+id: SWR-APP-176
+title: Practice of a moment
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-216
+sources: D-155
+verification: test
+rationale: The questions of the moment train what the lesson taught, in the form of the test (D-155).
+```
+
+### SWR-APP-177 End of a check
+
+At the end of a check, the app shall show the moment's new state and, when the state is partly understood or not understood, offer to read the lesson and to take the check again.
+
+```req
+id: SWR-APP-177
+title: End of a check
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208, SYS-209
+sources: D-152
+verification: test
+rationale: The learner sees at once what the check showed, and a gap leads back to the lesson (D-152).
+```
+
+### SWR-APP-178 Check answers as events
+
+The app shall store each answer of a check as an immutable answer event marked as a check answer, and shall upload it as it uploads the other answer events (SWR-APP-078).
+
+```req
+id: SWR-APP-178
+title: Check answers as events
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-209, SYS-067
+sources: ADR-001
+verification: test
+rationale: The states of the moments are computed from events, so they follow the learner to every device, as the answers to questions do (ADR-001, principle 3).
+```
+
+### SWR-APP-179 Check answers outside the estimates
+
+The core shall leave the answers of checks out of the mastery estimates, the readiness estimate, the likely score and the progress per test area.
+
+```req
+id: SWR-APP-179
+title: Check answers outside the estimates
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208
+sources: D-152
+verification: test
+rationale: The check questions are about a lesson and are no part of the question bank, so they must not change what the estimates say about the test (D-152).
+```
+
+### SWR-APP-180 Warm-up
+
+The core shall fill a warm-up with 10 questions whose latest answer was right, those due for repetition first.
+
+```req
+id: SWR-APP-180
+title: Warm-up
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-218
+sources: D-153, D-155
+verification: test
+rationale: On the test day, new questions only make the learner unsure, and after a break, questions that the learner knew bring them back (D-153).
+```
+
+### SWR-APP-181 What to bring on the test day
+
+On the planned test day, the app shall show with the warm-up what the learner must bring to the test.
+
+```req
+id: SWR-APP-181
+title: What to bring on the test day
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-218
+sources: D-153
+verification: test
+rationale: Nobody takes the test without what Trafikverket asks for, such as a valid ID, so the approved chart of the next step reminds of it on the day (D-153).
+```
+
+### SWR-APP-182 First result
+
+When the learner has answered 20 questions of the package for the first time, the app shall show where the learner stands: the likely score with its range against the pass mark, the expected share of correct answers of each test area, the rules answered unevenly, and the daily goal.
+
+```req
+id: SWR-APP-182
+title: First result
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-217
+sources: D-153, D-155
+verification: test
+rationale: "Här står du" is the first picture of where the learner stands, free for every learner, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2724,3 +3139,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.45 | 2026-12-18 | Change request for D-140: the app gets to know a new learner once after the first sign-in. SWR-APP-154 asks five optional questions, SWR-APP-155 gives the defaults, SWR-APP-156 greets an existing learner by the chosen name, SWR-APP-157 lets the settings change the answers, and SWR-APP-158 starts practice from the level. SWR-APP-049 moves from the launch to the pilot, because a new learner gives the planned test date among the questions. |
 | 1.46 | 2026-12-20 | WP-101, D-143: the rationale of SWR-APP-154 points to the screenshots of S31 in `docs/06-ux/mockups/03-new-learner`, in place of the drawing, which leaves the mockups. The statement is unchanged. |
 | 1.47 | 2026-12-20 | Change request for D-145: the rationale of SWR-APP-099 says that the API takes no payments in the pilot, so the app says that purchases are not open yet. The statement is unchanged. The introduction counts every requirement. |
+| 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and kortklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |

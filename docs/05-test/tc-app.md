@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.46
+version: 1.47
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 117 test cases: 19 unit, 9 component, 7 integration, 73 system, 6 review, 3 analysis.
+This file has 141 test cases: 24 unit, 13 component, 8 integration, 86 system, 6 review, 4 analysis.
 
 ## 1. Practice
 
@@ -460,14 +460,14 @@ level: system
 status: approved
 ```
 
-### TC-APP-036 Theory sections
+### TC-APP-036 The book and the way from a question
 
-Open the theory of the test package, then answer a question that links to a theory section and tap the link. Expected: the sections are grouped by test area and open from the device, and the link opens the linked section with one tap.
+Without a network, open Boken in the test package and the lesson of one of its moments. Then answer a practice question whose knowledge point belongs to another moment, and tap the link under the explanation. Expected: the book lists the test areas in their order, each with its moments in the order of the book, and opens the lesson from the device. The link opens the lesson of the question's moment with one tap.
 
 ```test
 id: TC-APP-036
-title: Theory sections
-verifies: SWR-APP-047, SYS-043, SWR-APP-048, SYS-044
+title: The book and the way from a question
+verifies: SWR-APP-047, SYS-043, SYS-205, SWR-APP-048, SYS-044
 level: system
 status: approved
 ```
@@ -484,13 +484,13 @@ level: component
 status: approved
 ```
 
-### TC-APP-038 Study plan
+### TC-APP-038 Daily goal
 
-Give the core 200 unanswered questions, 30 due questions and a test date 20 days ahead, then move the date to 10 days ahead. Expected: the plan spreads the questions over the days left, and it is recomputed at the first start of each day and after the change.
+Give the core a learner who has studied 30 minutes a day over the last 14 days, a forecast of kortklar 20 days ahead and a planned test date 40 days ahead. Then move the test date to 10 days ahead and to 2 days ahead, move the forecast to 2 days ahead with the test date 40 days ahead, remove the forecast, remove the test date, and start a new day. Expected: the daily goal is 15 minutes, then 60, then 120, then 10, then 15, then 15, and it is recomputed after each change and at the first start of the new day.
 
 ```test
 id: TC-APP-038
-title: Study plan
+title: Daily goal
 verifies: SWR-APP-050, SYS-045
 level: unit
 status: approved
@@ -894,7 +894,7 @@ status: approved
 
 ### TC-APP-124 Start from the level
 
-With three new accounts, answer the level with Jag har precis börjat, Jag har pluggat en del and Jag gör provet snart, and with a fourth, skip the questions. Expected: Home offers as the first step practice in the package's first test area, practice with questions from all test areas, and an exam simulation, and for the fourth account practice in the first test area.
+With three new accounts, answer the level with Jag har precis börjat, Jag har pluggat en del and Jag gör provet snart, and with a fourth, skip the questions. Expected: Home offers as the first step the plan's first moment, practice with questions from all test areas, and an exam simulation, and for the fourth account the plan's first moment.
 
 ```test
 id: TC-APP-124
@@ -1542,6 +1542,212 @@ level: system
 status: approved
 ```
 
+## 20. Moments, checks and the plan
+
+### TC-APP-125 A lesson
+
+On the reference Android device in Swedish, open the lesson of a moment of the test package at the normal text size and at 200 %, with TalkBack, and with the system setting to remove animations. Expected: the lesson shows its text, its pictures and its animated scenes, and with each paragraph its source references, and a cited provision opens its wording. At 200 % every paragraph and picture keeps its content and the page scrolls. TalkBack reads the text, the text alternative of each picture and each source. Without animations, each scene shows a still frame.
+
+```test
+id: TC-APP-125
+title: A lesson
+verifies: SWR-APP-159, SYS-043, SYS-215
+level: system
+status: approved
+```
+
+### TC-APP-126 A lesson read aloud
+
+In a lesson in Swedish, tap the read-aloud control at two read-aloud speeds, then show the lesson in a content language that the device has no voice for. Expected: the lesson's text is read in Swedish at the chosen speed, and for the language without a voice the app says how to install one instead of reading with a voice for another language.
+
+```test
+id: TC-APP-126
+title: A lesson read aloud
+verifies: SWR-APP-160, SYS-202
+level: system
+status: approved
+```
+
+### TC-APP-127 A check and its end
+
+Take the check of a moment with four questions and answer three right and one wrong, then take it again and answer every question right. Expected: after each answer the app shows whether it was right, with the explanation of the right answer. The first check ends with the state partly understood and offers to read the lesson and to take the check again. The second ends with the state understood. After each check the app offers practice with the questions of the moment's knowledge points.
+
+```test
+id: TC-APP-127
+title: A check and its end
+verifies: SWR-APP-161, SWR-APP-177, SWR-APP-176, SYS-208, SYS-216
+level: system
+status: approved
+```
+
+### TC-APP-128 State from the check
+
+Give the core checks of three, four and five questions with every number of right answers, a moment without a check, and a moment with two checks. Expected: with three questions, 3 right is understood, 2 partly understood, and 0 or 1 not understood. With four, 4 is understood, 2 or 3 partly understood, and 0 or 1 not understood. With five, 5 is understood, 3 or 4 partly understood, and 0 to 2 not understood. A moment without a check is not done, and only the latest of two checks counts.
+
+```test
+id: TC-APP-128
+title: State from the check
+verifies: SWR-APP-163, SYS-209
+level: unit
+status: approved
+```
+
+### TC-APP-129 State shown
+
+Render the book and Din plan with a moment in each of the four states, in colour and in greyscale, and read them with TalkBack. Expected: understood is green, partly understood orange, not understood red and not done grey, and each state has a symbol and a word of its own, so the four differ in greyscale too. TalkBack reads each moment's name with the word of its state.
+
+```test
+id: TC-APP-129
+title: State shown
+verifies: SWR-APP-164, SYS-209
+level: component
+status: approved
+```
+
+### TC-APP-130 Start of a moment and a check without the lesson
+
+With a learner who gave the level Jag har pluggat en del, tap Börja on the moment of now, answer its check with one right of four, and open the moment again from Din plan. Do the same with a learner who gave Jag har precis börjat. Then start the check of another moment from its row in Boken and from its row in Din plan. Expected: Börja opens the check first for the first learner, and the moment opens its lesson after the check that showed a gap. For the second learner, the moment opens its lesson both times. A row starts the moment's check without its lesson.
+
+```test
+id: TC-APP-130
+title: Start of a moment and a check without the lesson
+verifies: SWR-APP-162, SWR-APP-168, SYS-210
+level: system
+status: approved
+```
+
+### TC-APP-131 Din plan's road
+
+Render Din plan for a plan of 40 moments and a learner with the same expected share of correct answers in every test area, who has done moments 1 to 10, with moments 1 to 9 understood and moment 10 partly understood. Expected: Din plan says that 9 moments are understood, shows each moment with its test area and its state in the order of the plan, and shows moment 11 as the moment of now.
+
+```test
+id: TC-APP-131
+title: Din plan's road
+verifies: SWR-APP-165, SYS-207
+level: component
+status: approved
+```
+
+### TC-APP-132 Order of the plan and moment of now
+
+Give the core a plan of six moments, two in each of the test areas A, B and C, in the order A1, B1, C1, A2, B2, C2. Then give it: a learner with 10 answers; a learner with 20 answers whose expected share of correct answers is lowest in C and highest in A, with A1 done; the same learner after a new day in which B becomes the lowest; and a learner who has done every moment, with B1 partly understood and C2 not understood, and then with every moment understood and the lowest mean mastery in A2. Expected: the first learner's moment of now is A1. The second's order of the moments not done is C1, C2, B1, B2, A2, so the moment of now is C1, and the order stays the same day when the estimates change. After the new day, B1 and B2 come first. The learner who has done every moment gets B1, and then A2.
+
+```test
+id: TC-APP-132
+title: Order of the plan and moment of now
+verifies: SWR-APP-166, SWR-APP-167, SYS-207
+level: unit
+status: approved
+```
+
+### TC-APP-133 Next step
+
+Give the core a learner who has taken the first step, with a planned test date and these states in turn: the test day is today; the last session was 15 days ago; the learner is kortklar; the test is 10 days away and the latest exam simulation has six wrong answers that are not practised; the same after that practice; the test is 40 days away and the likely score is at the pass mark; the test is 40 days away, the likely score is below the pass mark and a moment is not done; and an exam simulation in progress. Also give it a readiness estimate of 0.92 with 149 answers, and of 0.92 with 150 answers and 10 in each test area. Expected: the next step is, in turn, the warm-up, the warm-up, 10 questions with those due for repetition first, the practice of the six wrong answers, an exam simulation, an exam simulation, and the moment of now, and with the exam in progress the core proposes no step. Only the second readiness estimate makes the learner kortklar.
+
+```test
+id: TC-APP-133
+title: Next step
+verifies: SWR-APP-169, SWR-APP-171, SYS-211
+level: unit
+status: approved
+```
+
+### TC-APP-134 Reason for the next step
+
+Render the next step for each case of SWR-APP-169 and for each reason of the moment of now: the first moment of the plan, the next moment of the plan, the weakest test area, a rule of the moment answered unevenly, a check that showed a gap, and the lowest mastery, and for kortklar with and without a planned test date. Expected: each shows its own reason as the UX specification gives it, a rule answered unevenly shows Du kan svaret, men inte regeln än., and kortklar without a test date says that it is time to book the test.
+
+```test
+id: TC-APP-134
+title: Reason for the next step
+verifies: SWR-APP-170, SYS-212
+level: component
+status: approved
+```
+
+### TC-APP-135 Forecast of kortklar
+
+Give the core a pass mark of 52 and these histories of the lower end of the likely score's range in turn: two days of study; 14 days in which it rose from 38 to 45; 14 days in which it stood at 45; and a learner whose lower end is 53. Expected: there is no forecast after two days of study. With the rise of 7 in 14 days, the forecast is 14 days ahead, when the end reaches 52. With no rise there is no forecast, and the learner at 53 is forecast as kortklar today.
+
+```test
+id: TC-APP-135
+title: Forecast of kortklar
+verifies: SWR-APP-172, SYS-213
+level: unit
+status: approved
+```
+
+### TC-APP-136 Study time
+
+Give the core a lesson shown for 5 minutes with a touch every minute, then a practice session left without a touch for 10 minutes, then 5 minutes with the app in the background, then a check of 2 minutes. Expected: the study time is 10 minutes: 5 for the lesson, 3 for the practice, none in the background and 2 for the check.
+
+```test
+id: TC-APP-136
+title: Study time
+verifies: SWR-APP-173, SYS-045
+level: unit
+status: approved
+```
+
+### TC-APP-137 Likely score and its range
+
+Simulate 1,000 learners with known true knowledge after 20, 60 and 150 answers. For each, estimate the likely score with its range and the readiness estimate, then let the learner take a simulated exam simulation. Expected: at each number of answers, the simulated score falls within the range for 75 % to 85 % of the learners, the mean likely score is within 2 points of the mean simulated score, the mean width of the range shrinks as the answers grow, and the readiness estimate equals the share of the estimated scores at or above the pass mark.
+
+```test
+id: TC-APP-137
+title: Likely score and its range
+verifies: SWR-APP-174, SYS-214
+level: analysis
+status: approved
+```
+
+### TC-APP-138 Likely score shown
+
+Render the likely score for a learner with 19 answers and for one with 20 answers. Expected: the first learner sees that one more answer is needed and no score, and the second sees the likely score with its range.
+
+```test
+id: TC-APP-138
+title: Likely score shown
+verifies: SWR-APP-175, SYS-214
+level: component
+status: approved
+```
+
+### TC-APP-139 Check answers as events, outside the estimates
+
+Without a connection, answer the check of a moment on one device, then connect, and sign in with the same account on a second device. Expected: each answer is stored as an immutable event marked as a check answer before its feedback shows, and it is uploaded when the connection comes. The second device shows the moment's state after its sync. The mastery estimates, the readiness estimate, the likely score and the progress per test area are the same before and after the check.
+
+```test
+id: TC-APP-139
+title: Check answers as events, outside the estimates
+verifies: SWR-APP-178, SWR-APP-179, SYS-208, SYS-209
+level: integration
+status: approved
+```
+
+### TC-APP-140 Warm-up and the test day
+
+Give a learner 200 answers of which 120 have a right latest answer and 30 of those are due for repetition. Set the planned test date to today, then to 30 days ahead and set the device's clock 15 days past the last session. Expected: on the test day, Home's next step is a warm-up of 10 questions whose latest answer was right, all of them due for repetition, with no question the learner has not answered, and with what to bring to the test. After the break, the app first asks for the reason (S23) and then proposes the same kind of warm-up, without what to bring.
+
+```test
+id: TC-APP-140
+title: Warm-up and the test day
+verifies: SWR-APP-180, SWR-APP-181, SYS-218
+level: system
+status: approved
+```
+
+### TC-APP-141 First result
+
+As a new learner who gave the level Jag har pluggat en del, answer the 20 questions of the first step, then answer 20 more. Expected: after the 20th answer, the app shows Här står du once: the likely score with its range against the pass mark, the expected share of correct answers of each test area, the rules answered unevenly and the daily goal, and its button leads to Home with the plan's next step. It does not show again after the 40th answer.
+
+```test
+id: TC-APP-141
+title: First result
+verifies: SWR-APP-182, SYS-217
+level: system
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -1593,3 +1799,4 @@ status: approved
 | 1.44 | 2026-12-18 | D-141: TC-APP-121 expects the app's own calendar instead of the phone's date picker, the sheet that says why S31 asks at the first skip, no back button on the first question, the car on the card, and S31 to come in whole after S03. |
 | 1.45 | 2026-12-20 | WP-101, D-143: TC-APP-119 and TC-APP-120 compare the sign-in with its screenshots in `docs/06-ux/mockups/02-sign-in`, and TC-APP-121 compares S31 with its screenshots in `docs/06-ux/mockups/03-new-learner`, in place of the drawings, which leave the mockups. What the test expects is unchanged. |
 | 1.46 | 2026-12-20 | Change request for D-145: TC-APP-076 is not run in the pilot, because the pilot takes no payments. It runs before the launch. |
+| 1.47 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds TC-APP-125 to TC-APP-141 for the lesson and its read-aloud, the check and the state of a moment, Din plan's road, its order and the moment of now, the next step with its reason and kortklar, the forecast, the study time, the likely score, the answers of the checks, the warm-up and the first result. TC-APP-036 opens the book and the lesson of a question's moment, TC-APP-038 checks the daily goal in minutes, and TC-APP-124 starts a beginner with the plan's first moment. The introduction counts every test case. |

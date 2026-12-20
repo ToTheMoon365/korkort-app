@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.3
+version: 1.4
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -477,7 +477,7 @@ rationale: Learners see where they improve and where they need more practice.
 
 ### SYS-179 Start from the learner's level
 
-The system shall suggest where a learner starts practising from the level that the learner gave: the package's first test area for a learner who has just begun, questions from all test areas for one who has studied some, and an exam simulation for one whose test is soon.
+The system shall suggest where a learner starts practising from the level that the learner gave: the plan's first moment for a learner who has just begun, questions from all test areas for one who has studied some, and an exam simulation for one whose test is soon.
 
 ```req
 id: SYS-179
@@ -487,9 +487,9 @@ status: approved
 priority: should
 phase: pilot
 parents: STK-006, STK-064
-sources: D-140
+sources: D-140, D-155
 verification: test
-rationale: A learner who knows much should not start with the basics, and a beginner should not start with whole exams (D-140). Without an answer, the learner starts from the basics. Adaptive selection takes over as the learner answers (SYS-021).
+rationale: A learner who knows much should not start with the basics, and a beginner should not start with whole exams (D-140). Without an answer, the learner starts from the basics, which are the plan's first moment (D-155). Adaptive selection takes over as the learner answers (SYS-021).
 ```
 
 ### SYS-198 Misunderstanding of a wrong option
@@ -794,7 +794,7 @@ rationale: The competitor's sign game does not show the correct answer after a m
 
 ### SYS-043 Theory lessons
 
-The system shall present the package's theory as lessons organised by test area, in which text and animated scenes explain each knowledge point.
+The system shall present the package's theory as a book with one lesson for each moment, organised by test area, in which text and animated scenes explain each knowledge point of the moment.
 
 ```req
 id: SYS-043
@@ -802,11 +802,11 @@ title: Theory lessons
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: STK-011
-sources: D-011, D-146
+sources: D-011, D-146, D-151, D-152, D-154
 verification: test
-rationale: Learners need theory to understand the questions. Scenes from the traffic simulator show what the text says, and they take the place of video lessons for now (D-146).
+rationale: Learners need theory to understand the questions. Scenes from the traffic simulator show what the text says, and they take the place of video lessons for now (D-146). The pilot has the book, in Kortklar's own words (D-152), with a door of its own on Home (D-154).
 ```
 
 ### SYS-044 From question to theory
@@ -819,10 +819,11 @@ title: From question to theory
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: STK-011, STK-003
+sources: D-152
 verification: test
-rationale: The learner reads the theory exactly where a question shows a gap.
+rationale: The learner reads the theory exactly where a question shows a gap. The lesson of a question is the lesson of the moment that its knowledge point belongs to.
 ```
 
 ### SYS-202 Theory read aloud
@@ -835,11 +836,11 @@ title: Theory read aloud
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: STK-018, STK-011
-sources: D-146
+sources: D-146, D-152
 verification: test
-rationale: Read-aloud helps learners with dyslexia or limited reading skills (STK-018), and a lesson read aloud can be heard like an audiobook (D-146).
+rationale: Read-aloud helps learners with dyslexia or limited reading skills (STK-018), and a lesson read aloud can be heard like an audiobook (D-146). The pilot has the lessons (D-152).
 ```
 
 ### SYS-045 Study plan
@@ -852,10 +853,11 @@ title: Study plan
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: STK-012
+sources: D-148, D-155
 verification: test
-rationale: A plan towards a date keeps learners active.
+rationale: A plan towards a date keeps learners active. Din plan on Home is this plan, moment by moment, with a goal of minutes for each day (D-148, D-155).
 ```
 
 ### SYS-046 Study reminders
@@ -968,8 +970,9 @@ title: Result prompt
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: STK-015
+sources: D-153, D-155
 verification: test
 rationale: Asking at the right time increases the number of reported results.
 ```
@@ -1284,6 +1287,248 @@ verification: test
 rationale: Finding every risk in a scene trains the scanning of the road that hazard perception needs, without time pressure (D-144).
 ```
 
+## 9. Moments, checks and the plan
+
+The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to kortklar (D-151, D-152, D-154, D-155).
+
+### SYS-205 Moments
+
+The system shall divide the theory of each package into moments, each of which belongs to one test area.
+
+```req
+id: SYS-205
+title: Moments
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-011, STK-012
+sources: D-151
+verification: test
+rationale: A moment is what a learner studies at one time: one topic of one test area, with the knowledge points that its questions test. The plan and the book are made of moments (D-151, D-154). The course plan for B calls its four parts moments, and a moment of Kortklar is one topic under one of them.
+```
+
+### SYS-206 Course plan covered
+
+Every goal of the authority's course plan for the package's licence shall be covered by at least one moment of the package.
+
+```req
+id: SYS-206
+title: Course plan covered
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: STK-069
+sources: D-151
+verification: test
+rationale: For car B, the course plan is Transportstyrelsen's TSFS 2011:20, whose chapters 2 to 5 set the goals of its four moments. A content check proves the coverage before each release (D-151).
+```
+
+### SYS-207 The plan moment by moment
+
+The system shall show the learner the plan as the package's moments in the plan's order, with the state of each moment and the moment of now.
+
+```req
+id: SYS-207
+title: The plan moment by moment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-012
+sources: D-148, D-153, D-155
+verification: test
+rationale: Din plan shows the road to kortklar and where the learner stands on it (D-148). The plan's order starts with what a beginner needs first and mixes the test areas, so that practice stays varied (D-009), and once the learner has answered, the weakest test area comes first (D-153, D-155).
+```
+
+### SYS-208 Check of a moment
+
+The system shall end the lesson of each moment with a check of three to five questions about the lesson.
+
+```req
+id: SYS-208
+title: Check of a moment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-068
+sources: D-152
+verification: test
+rationale: A few questions show that the learner has read and understood the lesson (D-152). They are no part of the question bank, so the practice and the exams stay as they are.
+```
+
+### SYS-209 State of a moment
+
+The system shall give each moment one of four states from the learner's latest check of it: understood, partly understood, not understood or not done.
+
+```req
+id: SYS-209
+title: State of a moment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-068
+sources: D-152, D-155
+verification: test
+rationale: The state shows the learner and the plan what is understood (D-152). A moment is not done until its first check. The app shows each state in a colour of its own, green, orange, red or the colour of a moment not done, and never by the colour alone (SYS-062).
+```
+
+### SYS-210 Check without the lesson
+
+The system shall let the learner take the check of a moment without first opening its lesson.
+
+```req
+id: SYS-210
+title: Check without the lesson
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-068, STK-012
+sources: D-155
+verification: test
+rationale: A learner who already knows a moment shows it in a minute and goes on, so the plan spends the learner's time on what they do not know yet (D-155).
+```
+
+### SYS-211 Next step
+
+The system shall propose one next step to the learner from the plan.
+
+```req
+id: SYS-211
+title: Next step
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-012, STK-006
+sources: D-148, D-153, D-155
+verification: test
+rationale: Home shows the next step with Börja, so the learner never has to choose (D-148). The approved chart of the next step sets the cases: a warm-up on the test day and after a break, whole exams and their mistakes near the test, and otherwise the moment of now (D-153, D-155).
+```
+
+### SYS-212 Reason for the next step
+
+The system shall show the reason for each next step that it proposes.
+
+```req
+id: SYS-212
+title: Reason for the next step
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-155
+verification: test
+rationale: A learner follows a plan that they understand, and the reason shows that the plan is made for them, such as "Du kan svaret, men inte regeln än." (D-155).
+```
+
+### SYS-213 Forecast of kortklar
+
+The system shall forecast the day on which the learner will be kortklar at the pace of the learner's last 14 days.
+
+```req
+id: SYS-213
+title: Forecast of kortklar
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012, STK-008
+sources: D-153, D-155
+verification: test
+rationale: The forecast, such as "Kortklar runt 20 januari", tells the learner whether the pace is enough for the test date. It comes from the learner's pace and how fast the score rises, as the approved chart of the next step says (D-153). Kortklar is defined in the SyRS, section 5 (D-155).
+```
+
+### SYS-214 Likely score
+
+Once the learner has answered at least 20 questions of the package, the system shall show the learner's likely score in an exam simulation with the range in which the score falls with 80 % probability.
+
+```req
+id: SYS-214
+title: Likely score
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-008
+sources: D-153, D-155
+verification: analysis
+rationale: A score such as "47 av 65" next to the pass mark says more to a learner than a probability. The range keeps the score honest while it rests on few answers, so it can show from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155). The readiness estimate keeps its own minimum (SYS-026).
+```
+
+### SYS-215 Sources in a lesson
+
+Every paragraph of a published lesson shall reference at least one source: a provision, the course plan or a publication of an authority.
+
+```req
+id: SYS-215
+title: Sources in a lesson
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: STK-011
+sources: D-037, D-152
+verification: test
+rationale: Each fact of a lesson can be checked, as the facts of the questions can (SYS-009, D-037). The lessons are written in Kortklar's own words from the law and the course plan, and never from a competitor's book (D-152).
+```
+
+### SYS-216 Practice of a moment
+
+The system shall let the learner practise the questions of one moment.
+
+```req
+id: SYS-216
+title: Practice of a moment
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-001, STK-012
+sources: D-155
+verification: test
+rationale: After the check, the questions of the moment train what the lesson taught, in the form of the test (D-155).
+```
+
+### SYS-217 First result
+
+When the learner has answered 20 questions of the package for the first time, the system shall show the learner where they stand: the likely score with its range against the pass mark, how the learner does in each test area, the rules to understand and the plan to the test day.
+
+```req
+id: SYS-217
+title: First result
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-008, STK-012
+sources: D-153, D-155
+verification: test
+rationale: "Här står du" gives every learner a first picture after the first session, free, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145).
+```
+
+### SYS-218 Warm-up
+
+The system shall propose as the next step a warm-up of questions that the learner knows, on the planned test day and after a break of 14 days or more.
+
+```req
+id: SYS-218
+title: Warm-up
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012, STK-006
+sources: D-153, D-155
+verification: test
+rationale: On the test day, new questions only make the learner unsure, and after a break, questions that the learner knew bring them back, as the approved chart of the next step says (D-153).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -1292,3 +1537,4 @@ rationale: Finding every risk in a scene trains the scanning of the road that ha
 | 1.1 | 2026-12-16 | Change request for D-134: SYS-018 applies to the full car B exam simulation. The free exam simulation has its own extended limits (SYS-176). |
 | 1.2 | 2026-12-18 | Change request for D-140: SYS-179 suggests where a learner starts practising from the level that the learner gave. |
 | 1.3 | 2026-12-20 | Change request for D-144 and D-146: section 8 adds the traffic situations, SYS-180 to SYS-197. The pilot gets the right-of-way order, the decision and the stopping distance, and the launch gets the hazard to tap and the risks to find. SYS-198 and SYS-199 name the misunderstandings that wrong answers show, from the launch. SYS-200 and SYS-201 give the coach a simpler explanation and a link to a situation. SYS-043 makes the theory lessons with animated scenes, SYS-044 links a question to its lesson, and SYS-202 reads the lessons aloud. |
+| 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of kortklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |

@@ -35,7 +35,8 @@ What the app and the system do not have yet, as of 2026-12-20. Each line names t
 | 03 Getting to know a new learner, 11 Settings | Changing the answers of S31 in the settings, and changing or removing the test day. | SWR-APP-049, SWR-APP-157 |
 | 04 Home | Home built from the answers of S31: the name, the picture, the days to the test and the first step that the level gives. | SWR-APP-158 |
 | 04 Home | Home as a hub, with a door to each part, and the pages of the parts: S32 Din plan, S33 Prov, S34 Simulator, S18 as Vägmärken's page and S35 Övningskörning. Their design is approved and saved before the code (D-148, D-153). | WP-060, WP-074, WP-125 to WP-128 |
-| 04 Home | The moments of Din plan from the course plan, and a lesson and a check for each moment in our own words, with the moment's state in four colours (D-151, D-152). | WP-124, WP-129 |
+| 04 Home | The moments of Din plan from the course plan, and a lesson and a check for each moment in our own words, with the moment's state in four colours (D-151, D-152). How the plan chooses the next step, its reason, the forecast of kortklar, the daily goal and the likely score from the 20th answer (D-155). | WP-124, WP-129, WP-125, WP-060 |
+| 04 Home | Boken, the book with a door of its own on Home: S39 Boken, S40 a lesson and S41 the check of a moment (D-154). | WP-132 |
 | 04 Home | Recorded practice drives (S37, S38) (D-149). | EP-024, WP-114, WP-119 to WP-122 |
 | 04 Home | The notices on Home (C25) for an ended access and for an exam in progress, as the UX specification describes them. Today an ended access shows as a dialog over any screen, and an exam goes on at once. | UX specification, C25 |
 | 05 Practice | Read-aloud in Somali. | SWR-APP-066, SWR-API-008, SWR-CMS-016 to SWR-CMS-020, WP-031 |

@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.9
-date: 2026-12-16
+version: 1.10
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 51 software requirements: 35 for the pilot, 14 for the launch and 2 for later.
+This file has 60 software requirements: 47 for the pilot, 11 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -172,26 +172,26 @@ rationale: Otherwise the app cannot assemble an exam with one question per knowl
 
 ## 3. Study content
 
-### SWR-CMS-010 Theory sections
+### SWR-CMS-010 Lessons
 
-The content schema shall store each theory section with its package, test area, title, text and images, in every content language.
+The content schema shall store each moment's lesson with its title, its text in paragraphs, its pictures and animated scenes, and the source references of each paragraph, in every content language.
 
 ```req
 id: SWR-CMS-010
-title: Theory sections
+title: Lessons
 type: functional
 status: approved
 priority: must
-phase: launch
-parents: SYS-043
-sources: D-011
+phase: pilot
+parents: SYS-043, SYS-215
+sources: D-011, D-146, D-152
 verification: test
-rationale: The app shows theory organised by test area.
+rationale: The book has one lesson for each moment, in Kortklar's own words, and each paragraph shows where its facts come from (D-152).
 ```
 
 ### SWR-CMS-011 Link from a question to theory
 
-The content checks shall reject a question that links to a theory section that is not part of the same content release.
+The content checks shall reject a content release in which the knowledge point of a question belongs to no moment or to more than one moment.
 
 ```req
 id: SWR-CMS-011
@@ -199,10 +199,11 @@ title: Link from a question to theory
 type: functional
 status: approved
 priority: should
-phase: launch
-parents: SYS-044
+phase: pilot
+parents: SYS-044, SYS-205
+sources: D-151
 verification: test
-rationale: A link to theory must always open.
+rationale: A question's link to the theory goes through the moment of its knowledge point, so it always opens exactly one lesson.
 ```
 
 ### SWR-CMS-012 Video in the content model
@@ -271,6 +272,108 @@ parents: SYS-041
 sources: D-010
 verification: test
 rationale: A sign in an unknown category would be missing from the library.
+```
+
+### SWR-CMS-055 Moment model
+
+The content schema shall store each moment with its package, its test area, its name in every content language, its place in the book, its place in the plan and its knowledge points.
+
+```req
+id: SWR-CMS-055
+title: Moment model
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-205, SYS-207
+sources: D-151, D-155
+verification: test
+rationale: The book and the plan order the same moments in two ways: the book by test area and the law, the plan from what a beginner needs first (D-154, D-155).
+```
+
+### SWR-CMS-056 Course plan goals
+
+The content schema shall store the goals of each package's course plan with the chapter and the section that each goal comes from, and the goals that each moment covers.
+
+```req
+id: SWR-CMS-056
+title: Course plan goals
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-206
+sources: D-151
+verification: test
+rationale: For car B, the goals are those of TSFS 2011:20, chapters 2 to 5, under "Teori och färdighet" and "Självvärdering". Each moment names the goals that it covers, so its sources can be checked (D-151).
+```
+
+### SWR-CMS-057 Course plan coverage
+
+The content checks shall reject a content release in which a goal of the package's course plan is covered by no moment.
+
+```req
+id: SWR-CMS-057
+title: Course plan coverage
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-206
+sources: D-151
+verification: test
+rationale: No goal of the course plan is left without a moment (D-151).
+```
+
+### SWR-CMS-058 Check questions
+
+The content schema shall store each moment's check questions apart from the question bank, each with its answer options, its right answer and its explanation, in every content language.
+
+```req
+id: SWR-CMS-058
+title: Check questions
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208
+sources: D-152
+verification: test
+rationale: The check questions are about a lesson, so they stay out of the practice, the exams and the statistics of the question bank (D-152).
+```
+
+### SWR-CMS-059 Size of a check
+
+The content checks shall reject a moment with fewer than three or more than five check questions.
+
+```req
+id: SWR-CMS-059
+title: Size of a check
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208
+sources: D-152
+verification: test
+rationale: Three to five questions are enough to show that the learner has understood the lesson, and few enough to take a minute or two (D-152).
+```
+
+### SWR-CMS-060 Sources in a lesson
+
+The content checks shall reject a lesson with a paragraph that references no source.
+
+```req
+id: SWR-CMS-060
+title: Sources in a lesson
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-215
+sources: D-037, D-152
+verification: test
+rationale: Every fact of a lesson can be checked (SYS-215).
 ```
 
 ## 4. Languages and translations
@@ -954,3 +1057,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.7 | 2026-12-13 | SWR-CMS-006, SWR-CMS-007 and SWR-CMS-008 are verified, because TC-CMS-006 passed. The content build now requires the record of the check of the exam format against the authority's pages with the first release of a package and with every release that changes the format. The record stays in the package folder, so the release format stays the same. |
 | 1.8 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot, so SWR-CMS-038 moves from the launch to the pilot. SWR-CMS-053 gives the free exam simulation an exam format of its own, and SWR-CMS-054 sets the free tier of car B. |
 | 1.9 | 2026-12-16 | SWR-CMS-038 and SWR-CMS-053 are verified: WP-085 adds the free tier with its own exam format to the package definition, the checks of the free tier and the free exam format, and the release check that each release has a free tier whose questions it holds. Releases move to format 3. TC-CMS-024 and TC-CMS-030 pass. SWR-CMS-054 waits for the approved car B questions (WP-089). |
+| 1.10 | 2026-12-20 | Change request for the plan (D-151, D-152, D-155): SWR-CMS-055 stores the moments, SWR-CMS-056 and SWR-CMS-057 store the goals of the course plan and reject a release that leaves one without a moment, SWR-CMS-058 and SWR-CMS-059 store three to five check questions for each moment, and SWR-CMS-060 rejects a lesson paragraph without a source. SWR-CMS-010 stores one lesson for each moment, SWR-CMS-011 links a question to the theory through the moment of its knowledge point, and both move from the launch to the pilot. The introduction counts every requirement, also SWR-CMS-052 to SWR-CMS-054. |

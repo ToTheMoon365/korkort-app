@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.20
+version: 1.21
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The backend is one TypeScript service on Scaleway in the Paris region (ADR-003).
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 108 software requirements: 50 for the pilot, 50 for the launch and 8 for later.
+This file has 109 software requirements: 51 for the pilot, 50 for the launch and 8 for later.
 
 ## 1. Reports from learners
 
@@ -1340,6 +1340,23 @@ verification: test
 rationale: A device where the learner signs in gets the answers of the first questions (SYS-178, SWR-APP-154). The picture is the name of a drawn picture, never an image. The answers are personal data, listed in the data inventory and deleted with the account.
 ```
 
+### SWR-API-109 Check answers in the sync
+
+The API shall accept an answer event marked as a check answer when its question is a check question of the content release, store it once with the account, and return it in the sync as it returns the other answer events (SWR-API-065).
+
+```req
+id: SWR-API-109
+title: Check answers in the sync
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-209, SYS-067
+sources: ADR-001, D-152
+verification: test
+rationale: The state of each moment comes from the learner's latest check (SWR-APP-163), so a new phone shows the same states (SYS-074). Check questions are no part of the question bank (D-152), so the intake checks them against the checks of the release.
+```
+
 ## 9. Metrics, surveys and reports
 
 ### SWR-API-069 Product metrics
@@ -1868,3 +1885,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.18 | 2026-12-16 | SWR-API-062, SWR-API-063 and SWR-API-105 are verified: WP-086 lets the API hold the content releases and serve the free tier of each package without sign-in, and the sync adds an answer made without an account only when its question is in the free tier of its release. TC-API-060 and TC-API-061 pass. |
 | 1.19 | 2026-12-18 | Change request for D-140: SWR-API-106 stores the answers to a new learner's first questions with the account, and the answer to a right sign-in code says whether the code created the account (SWR-API-107) and gives the learner's chosen name (SWR-API-108). |
 | 1.20 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-API-034 to SWR-API-038 move from the pilot to the launch. They stay verified, and their code stays. The introduction counts every requirement. |
+| 1.21 | 2026-12-20 | Change request for the plan (D-152, D-155): SWR-API-109 takes the answers of the checks of the moments into the sync, so that the states of the moments follow the learner to every device. |

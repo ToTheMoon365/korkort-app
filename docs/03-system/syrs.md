@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.9, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-147, ADR-004, ADR-007, ADR-009
+sources: STRS-001 v1.10, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-155, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -24,7 +24,7 @@ The requirements are split by area. Each file has its own change log.
 
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations | SYS-001 to SYS-052, SYS-179 to SYS-202 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
@@ -79,7 +79,13 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | Package | A product that the learner buys access to: one licence category in one country, for example car B in Sweden. |
 | Test area | A part of the syllabus that the authority's test is divided into. Each question belongs to exactly one test area. |
 | Knowledge point | The single fact or rule that a question or a traffic situation tests. Several questions and situations can test the same knowledge point. |
-| Content item | A question, a traffic situation, a road sign, a theory lesson or a cited provision, with all its language versions. |
+| Content item | A question, a traffic situation, a road sign, a moment with its lesson and its check, or a cited provision, with all its language versions. |
+| Moment | One topic of one test area that the learner studies at one time, with the knowledge points that its questions test, a lesson and a check. The moments of a package cover the authority's course plan for its licence, for car B TSFS 2011:20 (D-151). |
+| Lesson | The theory of one moment in Kortklar's own words, with animated scenes and pictures, in which every paragraph cites its source (D-152). The lessons of a package together are its book (D-154). |
+| Check | Three to five questions at the end of a lesson that show whether the learner has understood it. They are not part of the question bank (D-152). |
+| Plan | The package's moments in an order that starts with what a beginner needs first and, once the learner has answered, puts the weakest test area first, with the moment of now: the first moment that the learner has not done, and when every moment is done, the first gap (D-155). |
+| Kortklar | The state of a learner whose readiness estimate (SYS-025) is at least 0.9, with the answers that the estimate needs (SYS-026): the learner would pass the test 9 times in 10, and the lower end of the range of the likely score has reached the pass mark (D-155). |
+| Likely score | The number of correct answers that the learner would most likely get in an exam simulation today, out of the exam's scored questions (D-155). |
 | Traffic situation | An animated scene of road users seen from above, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
 | Misunderstanding | A wrong belief about a rule that choosing a wrong answer option shows, such as mixing up the duty to give way and the duty to stop (D-146). |
 | Content release | A set of approved content changes that reaches learners together. |
@@ -103,7 +109,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-204 system requirements, of which SYS-168 is deprecated. Of the 203 in force, 129 are for the pilot, 63 for the public launch and 11 for later. 149 are must, 50 should and 4 could. Every stakeholder requirement STK-001 to STK-067 has at least one system requirement.
+218 system requirements, of which SYS-168 is deprecated. Of the 217 in force, 148 are for the pilot, 58 for the public launch and 11 for later. 156 are must, 57 should and 4 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
 
 ## Change log
 
@@ -121,3 +127,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.9 | 2026-12-14 | Change request for D-127: SYS-175 for STK-063, which adds payment by Klarna from the launch. |
 | 1.10 | 2026-12-14 | Change request for D-132: SYS-130 counts a cold start until the home screen has rendered, even when the launch screen still covers it. |
 | 1.11 | 2026-12-20 | Change request for D-144 to D-147: the traffic simulator (SYS-180 to SYS-197, SYS-203, SYS-204), the misunderstandings (SYS-198, SYS-199), the coach's simpler explanation and link to a situation (SYS-200, SYS-201), and the theory lessons read aloud (SYS-202). The pilot takes no payments, so SYS-084, SYS-085 and SYS-088 move to the launch, and the system modes and the system context say so. The definitions add the traffic situation and the misunderstanding, the document map lists the IDs of every file, and the summary counts SYS-176 to SYS-204. |
+| 1.12 | 2026-12-20 | Change request for the plan (D-151 to D-155): SYS-205 to SYS-218 add the moments, their coverage of the course plan, the plan moment by moment, the check of a moment and its state, the next step with its reason, the forecast of kortklar, the likely score, the sources of a lesson, the practice of a moment, the first result and the warm-up, for STK-068 and STK-069 and as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move to the pilot, and SYS-179 starts a beginner with the plan's first moment. The definitions add the moment, the lesson, the check, the plan, kortklar and the likely score. |

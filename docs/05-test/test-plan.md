@@ -3,8 +3,8 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.14
-date: 2026-12-16
+version: 1.15
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
@@ -22,14 +22,14 @@ Each file holds the test cases of one subsystem and has its own change log.
 
 | File | Subsystem | Test cases |
 |---|---|---|
-| [tc-app.md](tc-app.md) | Learner app | 116 |
-| [tc-api.md](tc-api.md) | Backend | 59 |
+| [tc-app.md](tc-app.md) | Learner app | 141 |
+| [tc-api.md](tc-api.md) | Backend | 64 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
-| [tc-cms.md](tc-cms.md) | Content system | 29 |
+| [tc-cms.md](tc-cms.md) | Content system | 36 |
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 9 |
 
-The 238 test cases verify all 383 software requirements and all 174 system requirements in force. TC-APP-104 verifies only deprecated requirements and is not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 275 test cases verify all 427 software requirements in force and 193 of the 217 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104 verifies only deprecated requirements and is not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -128,3 +128,4 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.12 | 2026-12-12 | 231 test cases with TC-APP-111 for the secondary language (D-117). |
 | 1.13 | 2026-12-14 | 238 test cases with TC-APP-112 to TC-APP-115 for the updates and the checkout, TC-API-059 and TC-WEB-009 for Klarna (D-127), and TC-APP-116 for the launch screen (WP-053). |
 | 1.14 | 2026-12-16 | The test package has a free tier of 5 practice questions and a free exam of 10 other questions (WP-085). |
+| 1.15 | 2026-12-20 | 275 test cases with TC-APP-125 to TC-APP-141, TC-API-064 and TC-CMS-032 to TC-CMS-036 for the plan, the moments and the book (D-151 to D-155). The table counts every test case, also those that came since version 1.13. |
