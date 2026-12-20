@@ -17,7 +17,8 @@
   const PAD = { l: 16, r: 16, t: 12, b: 12 };
   const base = `html=1;whiteSpace=wrap;fontFamily=${FONT};fontSource=${FONT_SOURCE};fontSize=14;fontColor=${C.muted};spacing=0;`;
   const box = `${base}rounded=1;absoluteArcSize=1;arcSize=22;align=left;verticalAlign=top;spacingLeft=${PAD.l};spacingRight=${PAD.r};spacingTop=${PAD.t};spacingBottom=${PAD.b};`;
-  // The charts show the app as it is today (D-143), so every box stands for something that exists.
+  // The charts show the app as it is today (D-143), so every box stands for something that exists, except
+  // on the branch of a work package, where a box marked as proposed stands for what the package adds.
   const KIND = {
     screen: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
     subsystem: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
@@ -47,6 +48,7 @@
   const PILL = {
     designed: ['Designed', C.accentSoft, C.accent],
     plain: ['Test version', C.external, C.muted],
+    proposed: ['Proposed', C.sand, '#7a5a12'],
   };
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
@@ -262,10 +264,11 @@
     y += 44;
     // The state of each screen's design.
     const boxes = [...S.nodes, ...(S.groups ?? [])];
-    const uxUsed = ['designed', 'plain'].filter((k) => boxes.some((n) => n.ux === k));
+    const uxUsed = ['designed', 'plain', 'proposed'].filter((k) => boxes.some((n) => n.ux === k));
     const EXPLAIN = {
       designed: 'built with its design, whose pictures are in docs/06-ux/mockups',
       plain: 'a plain version for testing the functions, until its design is made',
+      proposed: 'proposed on the branch of its work package for the PO\'s approval, and not built yet (D-143)',
     };
     if (uxUsed.length > 0) {
       x = M;

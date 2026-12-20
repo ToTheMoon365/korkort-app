@@ -13,6 +13,12 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 [![The flowchart of Home](flowchart.drawio.svg)](flowchart.drawio.svg)
 
+## The next step, proposed
+
+WP-060 (#190) proposes how Home chooses the one next step that it offers, and the texts round it. The chart is drawn on the branch of WP-060 for the PO's approval (D-143), and its boxes marked "Proposed" are not built yet. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
+
+[![How Home chooses the next step](next-step.drawio.svg)](next-step.drawio.svg)
+
 ## Where it leads
 
 - [05 Practice](../05-practice/README.md), [06 Exam](../06-exam/README.md), [07 Road signs](../07-road-signs/README.md), [08 Progress](../08-progress/README.md) and [11 Settings](../11-settings/README.md), from its entries.
