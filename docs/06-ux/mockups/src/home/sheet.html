@@ -38,8 +38,8 @@ svg.arrows { position: absolute; left: 0; top: 0; }
 <script src="home.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
-// Two sheets: ?view=learners, Home for three new learners; ?view=first, the first session's result and
-// the pass that follows it.
+// Three sheets: ?view=learners, Home for three new learners; ?view=drive, the car driving to the next stop;
+// ?view=first, the first session's result and the pass that follows it.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -78,7 +78,7 @@ if (VIEW === 'learners') {
       <li><b>Rules, not answers.</b> A rule counts as known when its questions are answered right, not one of them. The app tells an answer learnt by heart from a rule understood, from the knowledge point of each question.</li>
       <li><b>A calm plan in minutes.</b> No streaks, no red badges, no guilt. The row under the button says how far today's plan has come, and a free day is part of the plan.</li>
       <li><b>One brain on the phone.</b> It chooses from the learner's own answers, also offline, and calls no AI service.</li>
-      <li><b>Made by hand.</b> Our own drawings, the card, the wave and the road with the learner's car, and plain sentences. No decorative icons and no small widgets that compete for the eye.</li>
+      <li><b>Made by hand.</b> Our own drawings, the card, the wave and the road with the learner's car, and plain sentences. Each test area has its own soft colour, and green is progress. No decorative icons and no small widgets that compete for the eye.</li>
     </ol>
     <div class="gap"></div>
     <h2>Home follows the learner</h2>
@@ -97,6 +97,21 @@ if (VIEW === 'learners') {
       <li><b>${q('Välj själv')}</b> opens every way to practise: an area, a whole exam, the road signs and the saved questions. No tab bar.</li>
     </ul>
   </div>`);
+} else if (VIEW === 'drive') {
+  const X = i => M + i * (PW + 72);
+  SHEET_W = X(4) - 72 + M; SHEET_H = TOP + PH + 190;
+  title = 'Home: the car drives when the learner finishes a stop';
+  sub = `A proposal for WP-060. When a session finishes a stop of the road, the car of the card drives to the next stop as Home shows again, while the ring fills to its new share, and both stop on the same frame. After a session that finishes no stop, the car stands still and only the ring moves. At the last stop, the grey check turns into the card's green check, as at the end of S31. Elin has just finished Grunden. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const frames = [
+    [0, `Home shows its new texts, and the car and the ring where they were when the session started: the car on Grunden, the ring at three fifths.`],
+    [900, `Grunden got its check as the car left it, and the car drives down the road, halfway now, its wheels turning. The ring fills in the same rhythm.`],
+    [1150, `The car slows as it nears Luckorna. The car and the ring take 1200 ms, eased in and out.`],
+    [1500, `The car stands on Luckorna, which turns bold, the ring stops on the same frame, and the phone gives the success haptic. With reduced motion, Home shows this frame at once.`],
+  ];
+  frames.forEach(([ms, note], i) => {
+    framed(HOME.drive(ms), X(i), TOP); cap(X(i), TOP, `${ms} ms`, i === 0 ? 'Home shows again' : i === 3 ? 'the car has arrived' : 'on the way');
+    about(X(i), TOP + PH + 20, PW, note);
+  });
 } else {
   const NODE_W = 340, X0 = M, X1 = X0 + NODE_W + GAP + 24, X2 = X1 + PW + GAP + 24, X3 = X2 + PW + GAP + 24, END_W = 380;
   SHEET_W = X3 + END_W + M; SHEET_H = TOP + PH + 190;

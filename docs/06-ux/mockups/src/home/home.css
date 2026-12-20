@@ -11,10 +11,10 @@
 /* A number that the text leans on, such as the likely score, in the text's ink. */
 .intro b { color: var(--text); font-weight: 600; }
 
-/* The road to the test: a small drawn road with the stops beside it, the learner's on it as a car. */
+/* The road to the test: a small drawn road with the stops beside it, and the learner's car on the learner's stop. */
 .road { position: relative; margin-top: 12px; }
 .road .roadart { position: absolute; left: 0; top: 0; }
-.stop { display: flex; align-items: center; height: 24px; padding-left: 42px; font-size: 16px; line-height: 24px; }
+.stop { display: flex; align-items: center; height: 24px; padding-left: 54px; font-size: 16px; line-height: 24px; }
 .stop + .stop { margin-top: 12px; }
 .stop.now .name { font-weight: 600; }
 .stop .when { margin-left: auto; font-size: 14px; color: var(--muted); }
@@ -24,18 +24,19 @@
   box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
 .nextcard .t { font-weight: 600; font-size: 18px; line-height: 24px; }
 .nextcard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--divider); font-size: 15px; line-height: 22px; color: var(--muted); }
+.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(30, 42, 59, .1); font-size: 15px; line-height: 22px; color: var(--muted); }
 
 /* The five test areas: how close each is to ready, in the green of the ring, full when the area is ready. */
 .areas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .area { display: flex; align-items: center; gap: 12px; height: 22px; }
-.area .an { flex: none; width: 178px; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.area .an { flex: none; display: flex; align-items: center; gap: 8px; width: 196px; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.area .an i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
 .area .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: #e6dfd3; }
 .area .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #16a34a; }
 .area.most .an { color: var(--text); font-weight: 600; }
 
-/* The plan, on the selected tint. */
-.plan { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: var(--selected); }
+/* The plan, on a warm sand, apart from the blue of what can be tapped. */
+.plan { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: #f6eedf; }
 .plan p { font-size: 15px; line-height: 22px; color: var(--text); }
 .plan p b { display: block; font-weight: 600; }
 
