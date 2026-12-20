@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: a proposal for WP-060</title>
+<link rel="stylesheet" href="../sign-in/signin.css">
+<link rel="stylesheet" href="../new-learner/learner.css">
+<link rel="stylesheet" href="home.css">
+<style>
+.sheet { position: relative; }
+.title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
+.sub { position: absolute; left: 56px; top: 104px; font-size: 18px; line-height: 27px; color: var(--muted); }
+.cap { position: absolute; font-size: 17px; line-height: 22px; color: var(--muted); white-space: nowrap; }
+.cap b { color: var(--text); font-weight: 600; }
+.frame { position: absolute; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 1px #d6cfc3, 0 16px 36px rgba(30, 42, 59, .10); }
+.about { position: absolute; font-size: 15px; line-height: 22px; color: var(--ink); }
+.side { position: absolute; font-size: 15px; line-height: 22px; color: var(--ink); }
+.side h2 { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text); }
+.side h2 + * { margin-top: 12px; }
+.side ol, .side ul { padding-left: 22px; }
+.side li { margin-top: 8px; padding-left: 4px; }
+.side li b { color: var(--text); font-weight: 600; }
+.side .gap { height: 28px; }
+.node { position: absolute; border: 2px dashed var(--border); border-radius: 16px; padding: 22px 20px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.node h2 { font-size: 19px; line-height: 25px; font-weight: 600; color: var(--text); }
+.node h3 { margin-top: 16px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); }
+.node p { margin-top: 4px; }
+.txt { position: absolute; font-size: 15px; line-height: 21px; color: var(--ink); text-align: center; }
+svg.arrows { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<script src="../ux/icons.js"></script>
+<script src="../ux/brand.js"></script>
+<script src="../sign-in/signin.js"></script>
+<script src="../welcome/packages.js"></script>
+<script src="../new-learner/learner.js"></script>
+<script src="home.js"></script>
+<div class="sheet" id="sheet"></div>
+<script>
+// Two sheets: ?view=learners, Home for three new learners; ?view=first, the first session's result and
+// the pass that follows it.
+const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
+const M = 56, GAP = 96, TOP = 300;
+const q = text => `“${text}”`;
+// An ID such as (SWR-APP-158) never breaks across two lines.
+const keep = text => text.replace(/\((?:SWR|SYS|WP|D|S)[^)]*\)/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const html = [], svg = [];
+const framed = (state, x, y) => html.push(`<div class="frame" style="left:${x}px;top:${y}px;width:${PW}px;height:${PH}px">${state}</div>`);
+const cap = (x, y, id, text) => html.push(`<div class="cap" style="left:${x}px;top:${y - 34}px"><b>${id}</b> ${text}</div>`);
+const about = (x, y, w, text) => html.push(`<div class="about" style="left:${x}px;top:${y}px;width:${w}px">${keep(text)}</div>`);
+const line = d => svg.push(`<path d="${d}" fill="none" stroke="#3d4757" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>`);
+const label = (text, x, y, w) => html.push(`<div class="txt" style="left:${x}px;top:${y}px;width:${w}px">${text}</div>`);
+let SHEET_W, SHEET_H, title, sub;
+
+if (VIEW === 'learners') {
+  const X = i => M + i * (PW + GAP), SIDE = X(3), SIDE_W = 500;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 210;
+  title = 'Home: three new learners, one coach';
+  sub = `S01, a proposal for WP-060 (#190) for the PO's approval. Home answers three questions at a glance: where the learner stands, in the ring round the card and the likely score against the pass mark; what to do next, in one step that the app chooses, with its reason; and whether the learner makes it, on the road to the test or in the plan of the last days. The three learners are new in the app and differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const learners = [
+    [HOME.noah(), 'Noah', 'has just begun: the first start',
+      `No answers yet, so the ring is empty. Its mark is the pass mark, 52 of 65. The first step comes from the level in S31 (SWR-APP-158). The road shows the method once: the basics, the gaps, the rehearsal, and the check on the card.`],
+    [HOME.elin(), 'Elin', 'has studied some: a week in',
+      `The ring fills to her likely score, 47, and its soft band is the range, 42 to 51, which narrows with every answer. The next step is a rule that she answers right in one question and wrong in others. The road says when she is likely ready.`],
+    [HOME.amina(), 'Amina', 'knew a lot and has 10 days: after the first exam',
+      `S31's Amina. Likely 53 of 65, past the mark, but the check comes on only at a 9 in 10 chance to pass. Her plan alternates whole exams and short sessions, keeps Christmas Eve free and makes the day before the test light.`],
+  ];
+  learners.forEach(([state, name, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What is new here</h2>
+    <ol>
+      <li><b>One next step, chosen for the learner, with its reason.</b> Not a menu of tiles to choose from. ${q('Välj själv')} keeps every way to practise one tap away.</li>
+      <li><b>The likely score against the pass mark, with an honest range.</b> Not the share of questions done, and not an emoji. The range narrows as the learner answers, so an estimate shows early without misleading.</li>
+      <li><b>A forecast.</b> The day the learner is likely ready, against the day of the test, and the minutes a day that it takes.</li>
+      <li><b>Rules, not answers.</b> A rule counts as known when its questions are answered right, not one of them. The app tells an answer learnt by heart from a rule understood, from the knowledge point of each question.</li>
+      <li><b>A calm plan in minutes.</b> No streaks, no red badges, no guilt. The row under the button says how far today's plan has come, and a free day is part of the plan.</li>
+      <li><b>One brain on the phone.</b> It chooses from the learner's own answers, also offline, and calls no AI service.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Home follows the learner</h2>
+    <ul>
+      <li><b>Kortklar.</b> The check comes on. Without a booked test: ${q('Boka provet')}.</li>
+      <li><b>The test day.</b> ${q('Lycka till, Amina.')} A short warm-up, and what to bring.</li>
+      <li><b>After the test day.</b> ${q('Hur gick provet?')} (S21), and the answer tunes the forecasts.</li>
+      <li><b>After 14 days away.</b> S23, then a warm-up from what the learner knew.</li>
+      <li><b>Today's plan done.</b> ${q('Klart för idag.')} The next step stays for a learner who wants more.</li>
+    </ul>
+  </div>`);
+} else {
+  const NODE_W = 340, X0 = M, X1 = X0 + NODE_W + GAP + 24, X2 = X1 + PW + GAP + 24, X3 = X2 + PW + GAP + 24, END_W = 380;
+  SHEET_W = X3 + END_W + M; SHEET_H = TOP + PH + 190;
+  title = 'Home: the first session shows the value, then the pass';
+  sub = `A proposal for WP-060 and for the pricing session. The first session and its result are free, with or without an account. The result shows what the learner's own answers say: the likely score, the strongest area, the biggest gain, the rules to understand, and a plan to the test day. Then the pass, which lasts until the test day and does not renew (D-016). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  html.push(`<div class="node" style="left:${X0}px;top:${TOP}px;width:${NODE_W}px;height:${PH}px">
+    <h2>Before: Home's first step</h2>
+    <p style="margin-top:10px">Elin chose ${q('Jag har pluggat en del')} in S31, so Home's first step is a check of her level (SWR-APP-158):</p>
+    <h3>${q('Snabbkoll')}</h3><p>20 questions from all five areas, about 12 minutes, with the explanation after each answer.</p>
+    <h3>Pairs on one rule</h3><p>It holds a few pairs of questions with the same knowledge point, so that the first result can tell an answer from a rule.</p>
+    <h3>The other levels</h3><p>${q('Jag har precis börjat')}: the first area, and the result says what the learner has learnt and the plan. ${q('Jag gör provet snart')}: a whole exam, and the result is the exam's, with the plan of the last days.</p>
+  </div>`);
+  framed(HOME.result(), X1, TOP); cap(X1, TOP, 'Here', 'the result of the first session');
+  about(X1, TOP + PH + 20, PW, `Free for everyone. The ring fills to the first estimate, and the wide band says how sure it is. Each line is a fact from her own answers. ${q('Följ planen')} opens the pass sheet without a pass, and Home with one.`);
+  framed(HOME.pass(), X2, TOP); cap(X2, TOP, 'Pass', 'the sheet over the result');
+  about(X2, TOP + PH + 20, PW, `The pass that lasts until the test day is chosen. The prices come from the pricing session. The guarantee holds when the learner follows the plan, which the app logs (D-015). The store's sheet confirms the purchase (SWR-APP-101).`);
+  html.push(`<div class="node" style="left:${X3}px;top:${TOP}px;width:${END_W}px;height:${PH}px">
+    <h2>Then: Home</h2>
+    <h3>With a pass</h3><p>Home with the plan, as Elin's Home on the other sheet, and the next step of the plan.</p>
+    <h3>${q('Inte nu')}</h3><p>Home in the free tier. The ring, the road and the next step stay. A step outside the free tier says ${q('Ingår i passet')}, and its button opens the pass sheet.</p>
+    <h3>Open for the pricing session</h3><p>The prices and the lengths of the passes, and what the free tier holds: one of each kind of session, so that the learner tastes everything (D-016, D-039).</p>
+    <h3>Never</h3><p>A timer, a fake discount, or a pass that renews.</p>
+  </div>`);
+  const mid = TOP + PH / 2;
+  [[X0 + NODE_W, X1, 'Finishes the<br>first session'], [X1 + PW, X2, `Taps<br>${q('Följ planen')}`], [X2 + PW, X3, `Buys, or taps<br>${q('Inte nu')}`]].forEach(([a, b, text]) => {
+    line(`M${a + 12} ${mid}H${b - 12}`);
+    label(text, a + 6, mid - 52, b - a - 12);
+  });
+}
+
+document.getElementById('sheet').style.cssText = `width:${SHEET_W}px;height:${SHEET_H}px`;
+document.getElementById('sheet').innerHTML = `
+  <div class="title">${title}</div>
+  <div class="sub" style="width:${Math.min(1480, SHEET_W - 2 * M)}px">${keep(sub)}</div>
+  <svg class="arrows" width="${SHEET_W}" height="${SHEET_H}">
+    <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#3d4757"/></marker></defs>
+    ${svg.join('')}</svg>
+  ${html.join('')}`;
+document.title = title;
+</script>
+</body>
+</html>

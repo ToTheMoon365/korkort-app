@@ -137,7 +137,13 @@ const initial = (name, size) => `<div class="letter" style="width:${size}px;heig
 const CARD_VIEW = [130, 195, 770, 570];
 const CARD_RATIO = CARD_VIEW[2] / CARD_VIEW[3];
 let cardIds = 0;
-function learnerCard({ width, photo = null, name = '', licence = false, exam = '', check = 0 }) {
+// The licence's vehicle under the lines, as the built card draws it (LearnerCard.tsx, D-141): the
+// tour's car, 150 units wide, from the place 483, 568 of the card.
+function carOnCard(id) {
+  const v = PACKAGES[0].draw(`${id}v`), [, , vw, vh] = v.vb.split(/[ ,]+/).map(Number);
+  return `<svg x="483" y="568" width="150" height="${n(150 * vh / vw)}" viewBox="${v.vb}">${v.svg}</svg>`;
+}
+function learnerCard({ width, photo = null, name = '', licence = false, exam = '', check = 0, vehicle = false }) {
   const id = `card${cardIds++}`, height = width / CARD_RATIO;
   let defs = `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf1fb"/></linearGradient>
     <clipPath id="${id}p"><rect transform="translate(221 317)" width="196" height="246" rx="28"/></clipPath>`;
@@ -167,7 +173,7 @@ function learnerCard({ width, photo = null, name = '', licence = false, exam = '
     <defs>${defs}</defs>
     <g transform="rotate(-10 501 459)">
       <rect transform="translate(169 259)" width="664" height="418" rx="52" fill="url(#${id}g)" stroke="#e3e9f2" stroke-width="4"/>
-      ${face}${line1}${line2}${line3}
+      ${face}${line1}${line2}${line3}${vehicle ? carOnCard(id) : ''}
     </g>${badge}</svg>`;
 }
 
