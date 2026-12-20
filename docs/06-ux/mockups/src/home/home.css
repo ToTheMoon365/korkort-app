@@ -1,94 +1,81 @@
-/* Home (S01), a proposal for WP-060: what Home adds to the sign-in's and S31's screens
-   (../sign-in/signin.css, ../new-learner/learner.css). */
+/* Home (S01), a proposal for WP-060: Home without the wave, one card for each job, in the colours
+   of the test areas. What it adds to the sign-in's and S31's screens (../sign-in/signin.css,
+   ../new-learner/learner.css). Sizes are dp on an iPhone 15 (393 × 852). */
 
-/* The settings, a round button where the other screens have their back button. */
-.round.gear { left: 16px; }
+/* The page starts at the top, under the status bar, and scrolls under the foot. */
+.home { position: absolute; left: 20px; right: 20px; top: 34px; }
+.round.gear { left: auto; right: 0; top: 0; }
+.hello { font-weight: 600; font-size: 32px; line-height: 40px; }
+.hello-sub { font-size: 16px; line-height: 24px; color: var(--muted); }
 
-/* Home scrolls under its foot: the page fades out above the button, so that the button stands on milk white. */
-.footfade { position: absolute; left: 0; right: 0; top: 692px; bottom: 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 20px); }
-.pick { color: var(--accent); }
-.topfade { position: absolute; left: 0; right: 0; top: 0; height: 52px; background: linear-gradient(var(--bg) 28px, rgba(250, 247, 242, 0)); }
-
-/* A blue tag that names what follows, as the tour's tags do: a short text on the selected tint. */
+/* A blue tag that names what a card shows, as the tour's tags do. */
 .tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
-  background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; }
-.sec { margin-top: 40px; }
-.sec.first { margin-top: 20px; }
-.lead { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--muted); }
+  background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
 
-/* A number that the text leans on, such as the likely score, in the text's ink. No text ends on a lone word. */
-.intro b { color: var(--text); font-weight: 600; }
-.content .intro, .sheetbox .intro { text-wrap: pretty; }
+/* Every card: 20 dp corners, 12 dp between cards, a soft shadow on milk white. */
+.hcard { position: relative; border-radius: 20px; overflow: hidden; margin-top: 12px; }
+.hcard.white { background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.pad { padding: 16px; }
 
-/* The plan: a small drawn road down the moments, the learner's car beside the moment where the learner is. */
-.plan { position: relative; margin-top: 12px; }
-.plan .roadart { position: absolute; left: 0; top: 0; overflow: visible; }
-.st { position: relative; display: flex; align-items: center; min-height: 24px; padding-left: 54px; font-size: 16px; line-height: 24px; }
-.st + .st { margin-top: 12px; }
-.st .when { margin-left: auto; padding-left: 12px; font-size: 14px; color: var(--muted); white-space: nowrap; }
-.st.more .name { font-size: 15px; color: var(--muted); }
-.st.now, .st.turn { display: block; padding-left: 40px; }
-.st.turn .line { position: absolute; left: 54px; right: 0; top: 0; height: 24px; display: flex; align-items: center; }
+/* Where the learner stands: the wave's sky blue and its contour lines, with the card in its ring. */
+.score { height: 124px; margin-top: 16px; background: #d9e8f8; }
+.score .topo { position: absolute; right: 0; top: 0; }
+.score .ringbox { position: absolute; right: 16px; top: 16px; }
+.score .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 214px; display: flex; flex-direction: column; justify-content: center; }
+.score .slabel { font-size: 14px; line-height: 20px; color: #29588e; font-weight: 600; }
+.score .big { margin-top: 2px; font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
+.score .main { margin-top: 4px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
+.score .small { font-size: 15px; line-height: 22px; color: var(--muted); }
 
-/* The moment where the learner is: a card on its area's tint, with what it is, how long it takes and why now. */
-.nextcard { border-radius: 16px; padding: 14px; box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
-/* While it folds or unfolds, the tint and the shadow sit on a layer of their own, so that they can fade
-   while the title stays. The texts that have faded out may hang below the card. */
-.nextcard.turning { position: relative; background: none; box-shadow: none; }
-.nextcard .bg { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
-.nextcard.turning .t, .nextcard.turning .rest { position: relative; }
-.nextcard .t { font-weight: 600; font-size: 18px; line-height: 24px; }
-.nextcard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(30, 42, 59, .1); font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
+/* The plan: the moment to practise now on its area's colour, with why it comes now, and the road to
+   kortklar along the foot of the card. */
+.plancard .t { margin-top: 12px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.plancard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.plancard .why { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+.plancard .road { display: block; margin-top: 16px; overflow: visible; }
+.plancard .ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.plancard .ends b { color: var(--text); font-weight: 600; }
+
+/* The situation of the day: the text on white, and a window on the scene at the end side. */
+.sittile { height: 164px; }
+.sittile .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 170px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.sittile .t { margin-top: 12px; font-weight: 600; font-size: 18px; line-height: 24px; }
+.sittile .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.sittile .scene { position: absolute; right: 0; top: 0; }
+.sittile .play { position: absolute; right: 108px; bottom: 12px; width: 36px; height: 36px; border-radius: 18px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(30, 42, 59, .16); }
+
+/* Two tiles side by side. */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.duo .hcard { margin-top: 0; height: 140px; }
+.duo .big { margin-top: 12px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.duo .meta { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: balance; }
+.duo .signart { margin-top: 10px; height: 32px; }
+
 
 /* Before a driving lesson: six kinds of lesson, three in a row. */
-.drives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.mchip { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 14px; border-radius: 12px;
-  background: var(--surface); border: 1px solid var(--divider); font-size: 15px; line-height: 20px; color: var(--text); white-space: nowrap; }
+.lesson .line2 { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+.lchips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.lchip { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 12px; background: var(--bg);
+  border: 1px solid var(--divider); font-size: 15px; line-height: 20px; white-space: nowrap; }
 
-/* Every moment, by area: a shelf on the area's tint for each, and a moment that is ready in green. */
-.book { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.shelf { border-radius: 16px; padding: 14px; }
-.shelf .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.shelf .sh b { font-weight: 600; font-size: 15px; line-height: 22px; }
-.shelf .sh span { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.shelf .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.shelf .mchip { border: 1.5px solid transparent; }
-/* Ready changes only the colours, never the size, so that no shelf moves when a moment turns green. */
-.shelf .mchip.ready { border-color: #16a34a; color: var(--correct); }
+/* Every moment, by area: a card on the area's colour, how many are ready in green, and the moments in a
+   grid of two, where a long name takes the whole row. */
+.sec { margin-top: 28px; }
+.sec + .lead { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
+.areacard .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.areacard .head b { font-weight: 600; font-size: 15px; line-height: 22px; }
+.areacard .head span { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.areacard .bar { position: relative; height: 6px; margin-top: 10px; border-radius: 3px; background: rgba(30, 42, 59, .08); }
+.areacard .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: #16a34a; }
+.mcells { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 8px; margin-top: 12px; }
+.mcell { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--surface);
+  border: 1.5px solid transparent; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; }
+.mcell.wide { grid-column: span 2; }
+/* Ready changes only the colours, never the size, so that nothing moves when a moment turns green. */
+.mcell.ready { border-color: #16a34a; color: var(--correct); }
 
-/* The five test areas of the first result: how close each is to ready, in the green of the ring. */
-.areas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.area { display: flex; align-items: center; gap: 12px; height: 22px; }
-.area .an { flex: none; display: flex; align-items: center; gap: 8px; width: 196px; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.area .an i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
-.area .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: #e6dfd3; }
-.area .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #16a34a; }
-.area.most .an { color: var(--text); font-weight: 600; }
-
-/* The plan of the first result, on a warm sand, apart from the blue of what can be tapped. */
-.planbox { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: #f6eedf; }
-.planbox p { font-size: 15px; line-height: 22px; color: var(--text); }
-.planbox p b { display: block; font-weight: 600; }
-
-/* A sheet over the page: the page dims, and the sheet rises from the foot with its own button where the
-   page's button stood. */
-.dim { position: absolute; inset: 0; background: rgba(30, 42, 59, .42); }
-.sheetbox { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 24px 24px 0 0; }
-.sheetbox .handle { position: absolute; left: 178.5px; top: 8px; width: 36px; height: 4px; border-radius: 2px; background: var(--divider); }
-.sheetbox .in { position: absolute; left: 20px; right: 20px; top: 28px; }
-.sheetbox .h { font-weight: 600; font-size: 22px; line-height: 28px; }
-.sheetbox .arealine { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.sheetbox .arealine i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
-.sheetbox .rows { margin-top: 14px; border-bottom: 1px solid var(--divider); }
-.sheetbox .mrow { display: flex; align-items: center; gap: 10px; height: 44px; border-top: 1px solid var(--divider); font-size: 16px; line-height: 24px; }
-.sheetbox .mrow i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
-.sheetbox .mrow .ma { margin-left: auto; font-size: 14px; color: var(--muted); }
-.sheetbox .facts { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.sheetbox .choices { gap: 8px; margin-top: 16px; }
-.sheetbox .choice { padding: 10px 16px; }
-.sheetbox .price { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text); white-space: nowrap; }
-.sheetbox .fits { display: inline-block; margin-left: 6px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--correct-bg);
-  color: var(--correct); font-size: 12px; line-height: 20px; font-weight: 600; vertical-align: 1px; }
-.sheetbox .gets { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-.sheetbox .gets div { display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+/* The foot: the page fades out above the button, and the status bar gets milk white over a scrolled page. */
+.footfade { position: absolute; left: 0; right: 0; top: 692px; bottom: 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 20px); }
+.topfade { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: linear-gradient(var(--bg) 26px, rgba(250, 247, 242, 0)); }
+.pick { color: var(--accent); }
