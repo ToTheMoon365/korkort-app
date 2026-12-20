@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.19
-date: 2026-12-18
+version: 1.20
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The backend is one TypeScript service on Scaleway in the Paris region (ADR-003).
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 98 software requirements: 44 for the pilot, 46 for the launch and 8 for later.
+This file has 108 software requirements: 50 for the pilot, 50 for the launch and 8 for later.
 
 ## 1. Reports from learners
 
@@ -620,11 +620,11 @@ title: Order amount from the price table
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-088
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: A buyer must not be able to set their own price.
+rationale: A buyer must not be able to set their own price. The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-API-035 Payment confirmed with Mollie
@@ -637,11 +637,11 @@ title: Payment confirmed with Mollie
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-088
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: The webhook carries only an ID, so a forged call cannot create a paid order (ADR-007).
+rationale: The webhook carries only an ID, so a forged call cannot create a paid order (ADR-007). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-API-036 One entitlement per payment
@@ -654,11 +654,11 @@ title: One entitlement per payment
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-085
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: Mollie repeats webhooks, and a repeat must not double the access.
+rationale: Mollie repeats webhooks, and a repeat must not double the access. The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-API-037 Access period
@@ -671,11 +671,11 @@ title: Access period
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-085
-sources: D-016
+sources: D-016, D-145
 verification: test
-rationale: Packages are time-limited without automatic renewal (D-016).
+rationale: Packages are time-limited without automatic renewal (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-API-038 Country bundle
@@ -688,11 +688,11 @@ title: Country bundle
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-084
-sources: D-016
+sources: D-016, D-145
 verification: test
-rationale: The bundle is one purchase of all packages (D-016).
+rationale: The bundle is one purchase of all packages (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-API-039 Test mode in the pilot
@@ -1867,3 +1867,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.17 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot. SWR-API-062 and SWR-API-063 move from the launch to the pilot, and SWR-API-062 becomes a must. SWR-API-105 is new: of the answers made before sign-in, only those to free-tier questions join the account. |
 | 1.18 | 2026-12-16 | SWR-API-062, SWR-API-063 and SWR-API-105 are verified: WP-086 lets the API hold the content releases and serve the free tier of each package without sign-in, and the sync adds an answer made without an account only when its question is in the free tier of its release. TC-API-060 and TC-API-061 pass. |
 | 1.19 | 2026-12-18 | Change request for D-140: SWR-API-106 stores the answers to a new learner's first questions with the account, and the answer to a right sign-in code says whether the code created the account (SWR-API-107) and gives the learner's chosen name (SWR-API-108). |
+| 1.20 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-API-034 to SWR-API-038 move from the pilot to the launch. They stay verified, and their code stays. The introduction counts every requirement. |

@@ -47,7 +47,7 @@ The skills in `.claude/skills/` apply the process: `requirements-process`, `deve
 5. When the Definition of Done passes, remove the Progress section, mark the pull request ready and move the card to Review.
 6. The PO merges, and the board moves the card to Done.
 
-New issues are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <issue-url>`. The GitHub CLI needs the `project` scope for this.
+New issues are not added to the board automatically. Add each one with `gh project item-add 1 --owner ToTheMoon365 --url <issue-url>`. The GitHub CLI needs the `project` scope for this. Give each work package and epic one horizon label: `pilot` (now), `launch` or `later` (later), `maybe` or `maybe not` (D-147). Every idea gets an issue, also one that nobody will build yet.
 
 ## Checks
 

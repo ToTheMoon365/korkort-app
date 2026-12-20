@@ -4,8 +4,8 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.3
-date: 2026-12-10
+version: 1.4
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The web pages are the public pages: the web checkout, the privacy notice and the
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 20 software requirements: 12 for the pilot, 5 for the launch and 3 for later.
+This file has 23 software requirements, of which SWR-WEB-003 is deprecated. Of the 22 in force, 7 are for the pilot, 12 for the launch and 3 for later.
 
 ## 1. Web checkout
 
@@ -30,11 +30,11 @@ title: Package choice
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-084
-sources: D-016
+sources: D-016, D-145
 verification: test
-rationale: The buyer chooses what to buy (D-016).
+rationale: The buyer chooses what to buy (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-WEB-002 Checkout token in the pilot
@@ -47,11 +47,11 @@ title: Checkout token in the pilot
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-088
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: The token links the purchase to the tester's account (ADR-007).
+rationale: The token links the purchase to the tester's account (ADR-007). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-WEB-003 Test mode notice
@@ -62,13 +62,13 @@ In the pilot, the web checkout shall state on every page that payments are made 
 id: SWR-WEB-003
 title: Test mode notice
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: pilot
 parents: SYS-160
-sources: D-039
+sources: D-039, D-145
 verification: test
-rationale: Testers must not believe that they pay real money (D-039).
+rationale: Testers must not believe that they pay real money (D-039). Deprecated by D-145: the pilot takes no payments, so it has no web checkout to show the notice on.
 ```
 
 ### SWR-WEB-004 Hosted payment
@@ -81,11 +81,11 @@ title: Hosted payment
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-088, SYS-152
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: Card details are entered only at the payment provider (SYS-152).
+rationale: Card details are entered only at the payment provider (SYS-152). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-WEB-005 No card fields
@@ -114,11 +114,11 @@ title: Payment result
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-088
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: The buyer knows the result at once.
+rationale: The buyer knows the result at once. The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-WEB-007 eID sign-in before payment
@@ -415,3 +415,4 @@ rationale: The checkout handles identities and payments.
 | 1.1 | 2026-12-08 | Change request for D-107: SWR-WEB-020 adds the open-source notices. |
 | 1.2 | 2026-12-10 | Change request for D-114: SWR-WEB-021 lets a learner redeem a free access code. |
 | 1.3 | 2026-12-14 | Change request for D-127: SWR-WEB-022 offers Klarna from the launch, and SWR-WEB-023 asks for the billing address only for Klarna. |
+| 1.4 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so the web checkout comes with the launch. SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 and SWR-WEB-006 move from the pilot to the launch, and SWR-WEB-003, the notice of test mode, is deprecated. The introduction counts every requirement. |
