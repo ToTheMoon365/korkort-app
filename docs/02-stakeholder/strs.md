@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.8
-date: 2026-12-18
+version: 1.9
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, D-110, D-140, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-147, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -37,6 +37,7 @@ A requirement with a later phase can still constrain the design from the start. 
 - A web version for learners in the first release (D-022).
 - A full business system for driving schools with booking, payment and communication. Selling it is a long-term goal (BG-007), but building it is a separate PO decision after the first release (D-035).
 - Booking of driving lessons and the practical driving test.
+- Training with augmented reality, a road sign scanner with the camera, points, levels, medals and leaderboards, and photorealistic 3D with a game engine. The backlog keeps them as `maybe not`, with their reasons (D-147).
 
 ## 2. Stakeholders
 
@@ -62,7 +63,9 @@ A requirement with a later phase can still constrain the design from the start. 
 
 **S-4 Content update.** Transportstyrelsen changes a rule. The content editor updates the affected questions and their sources, the change is verified and approved, and learners get the new content without updating the app.
 
-**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The team tests the purchase flow with test payments. The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
+**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The pilot takes no payments, because the PO decides how Kortklar is sold when all its functions work well (D-145). The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
+
+**S-6 Private learner in the traffic simulator.** Noah, 18, studies without a driving school. At a crossroads without signs, he taps the cars in the order in which he thinks they may drive. The app plays his order, and the scene stops just before a car from his right reaches his own. He sees why the right-hand rule gave that car priority and which provision says so, and then solves the same crossroads mirrored and with a cyclist. In the stopping-distance exercise, he sees that on a wet road at night his car does not stop within the reach of its dipped headlights at his speed, and how much slower he must drive.
 
 ## 4. Business goals
 
@@ -321,20 +324,20 @@ sources: D-011
 rationale: Road signs are a core part of the test. Swedish road signs are set in regulations and are free to use.
 ```
 
-### STK-011 Theory sections
+### STK-011 Theory lessons
 
-The learner shall be able to read the theory that the package's test covers, organised by test area.
+The learner shall be able to learn the theory that the package's test covers in lessons with text and animated scenes, organised by test area.
 
 ```req
 id: STK-011
-title: Theory sections
+title: Theory lessons
 type: functional
 status: approved
 priority: must
 phase: launch
 parents: BG-003
-sources: D-011
-rationale: Learners need theory to understand the questions, and driving schools expect a theory book. In the pilot, explanations and cited sources carry the theory.
+sources: D-011, D-146
+rationale: Learners need theory to understand the questions, and driving schools expect a theory book. Animated scenes from the traffic simulator show what the text says, cost little to make and change with a content release, so they take the place of video lessons for now (D-146). In the pilot, explanations and cited sources carry the theory.
 ```
 
 ### STK-012 Study plan
@@ -417,6 +420,54 @@ sources: D-140
 rationale: The PO wants the app to know the learner after the first sign-in, so that it greets them by name and starts their practice where they stand (D-140). Every answer is optional, so that the product collects only what the learner wants to tell (STK-045).
 ```
 
+### STK-065 Traffic situations with consequences
+
+The learner shall be able to act in animated traffic situations, see the consequence of their choice, and get an explanation of the right action with its legal source.
+
+```req
+id: STK-065
+title: Traffic situations with consequences
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-003, BG-002
+sources: D-144
+rationale: A learner understands a rule better after acting in a situation and seeing what the choice leads to than after only reading about it. No app in the market analysis lets the learner act in a traffic situation and see the consequence, so the situations are what makes Kortklar groundbreaking and worth paying for (D-144).
+```
+
+### STK-066 Hazard perception
+
+The learner shall be able to train detecting hazards in traffic situations before they become dangerous.
+
+```req
+id: STK-066
+title: Hazard perception
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: BG-003
+sources: D-144
+rationale: Directive (EU) 2025/2205 names hazard perception among the subjects of the theory test from November 2029 (D-144). Detecting hazards early is also what makes a new driver safe.
+```
+
+### STK-067 Misunderstandings named
+
+The learner shall be told which misunderstanding their wrong answers show, and be offered an exercise for it.
+
+```req
+id: STK-067
+title: Misunderstandings named
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: BG-003
+sources: D-146
+rationale: A private learner has no teacher who notices what they misunderstand. Naming the misunderstanding, such as mixing up the duty to give way and the duty to stop, targets the cause of many wrong answers at once (D-146).
+```
+
 ### 5.2 Language and accessibility
 
 ### STK-016 Launch languages
@@ -453,7 +504,7 @@ rationale: Learners often take the official test in one language but understand 
 
 ### STK-018 Read-aloud
 
-The learner shall be able to have questions, answer options and explanations read aloud in the selected language.
+The learner shall be able to have questions, answer options, explanations and theory lessons read aloud in the selected language.
 
 ```req
 id: STK-018
@@ -463,7 +514,7 @@ status: approved
 priority: must
 phase: pilot
 parents: BG-003
-sources: D-007, D-011
+sources: D-007, D-011, D-146
 rationale: Read-aloud helps learners with dyslexia or limited reading skills, and the official test offers Swedish read-aloud.
 ```
 
@@ -567,7 +618,7 @@ rationale: The mandatory introductory course for supervisors was abolished in Au
 
 ### STK-025 Free tier
 
-A prospective learner shall be able to try a limited set of questions and one exam simulation free of charge.
+A prospective learner shall be able to try a limited set of questions, one exam simulation and a limited set of traffic situations free of charge.
 
 ```req
 id: STK-025
@@ -577,8 +628,8 @@ status: approved
 priority: must
 phase: launch
 parents: BG-005
-sources: D-017
-rationale: A free sample lets learners judge the quality before buying (D-017).
+sources: D-017, D-146
+rationale: A free sample lets learners judge the quality before buying (D-017). The traffic situations are part of the sample, because they are what makes Kortklar different (D-146).
 ```
 
 ### STK-026 Time-limited packages
@@ -591,10 +642,10 @@ title: Time-limited packages
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: BG-002
-sources: D-016, D-039, OPP-10
-rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. The pilot runs payments in test mode (D-039).
+sources: D-016, D-039, D-145, OPP-10
+rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. Payments wait until all functions work well, so the pilot takes no payments, and the PO evaluates how Kortklar is sold before the launch (D-145).
 ```
 
 ### STK-027 Swish and card payment
@@ -607,10 +658,10 @@ title: Swish and card payment
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: BG-002
-sources: D-018, D-039
-rationale: Web checkout is the cheapest channel, and Swish is a common way to pay in Sweden (D-018). The pilot uses test mode (D-039).
+sources: D-018, D-039, D-145
+rationale: Web checkout is the cheapest channel, and Swish is a common way to pay in Sweden (D-018). The pilot takes no payments (D-145).
 ```
 
 ### STK-028 In-app purchase
@@ -1221,3 +1272,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.6 | 2026-12-10 | Change request for D-113 and D-114: STK-060 lets the business owner deliver corrections without a new installation. STK-061 and STK-062 let the business owner give access without payment and end it. |
 | 1.7 | 2026-12-14 | Change request for D-127: STK-063 lets the learner pay with Klarna from the launch. |
 | 1.8 | 2026-12-18 | Change request for D-140: STK-064 lets a learner whose account is new tell the product what to call them, their picture, their licence, how far they have come and when their test is. |
+| 1.9 | 2026-12-20 | Change request for D-144 to D-147: STK-065 lets the learner act in traffic situations and see the consequence, STK-066 trains hazard perception from the launch, and STK-067 names the misunderstandings that wrong answers show. STK-011 makes the theory lessons with animated scenes, STK-018 reads them aloud, and STK-025 puts traffic situations in the free tier. STK-026 and STK-027 move from the pilot to the launch, because payments wait until all functions work well (D-145). Scenario S-5 takes no payments, scenario S-6 shows the simulator, and the scope leaves out what D-147 says no to. |

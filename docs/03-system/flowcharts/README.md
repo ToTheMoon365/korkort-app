@@ -25,7 +25,7 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 
 ## Not in the app yet
 
-What the app and the system do not have yet, as of 2026-12-19. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
+What the app and the system do not have yet, as of 2026-12-20. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
 
 | Part | What is not there yet | IDs |
 |---|---|---|
@@ -40,13 +40,16 @@ What the app and the system do not have yet, as of 2026-12-19. Each line names t
 | 06 Exam | Practice from the result, as the UX specification describes S14. | UX specification, S14 |
 | 07 Road signs | A page for each sign, and a search by name, as the UX specification describes S18. | UX specification, S18 |
 | 09 Coach | The quality and safety gate, without which the running API keeps the coach off. | SWR-AI-007, SWR-AI-015 to SWR-AI-017, SWR-AI-019 to SWR-AI-021, WP-016, WP-021 |
-| 10 Access and purchase | Payments in the running API, which has no Mollie keys. | WP-028 |
-| 10 Access and purchase | The web pages W01 to W04: the checkout, the payment result, the privacy notice with the terms, and the open-source notices. | SWR-WEB-001 to SWR-WEB-006, SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-030, WP-084 |
+| 10 Access and purchase | Payments in the running API, which has no Mollie keys. They come with the launch, because the pilot takes no payments (D-145). | WP-028 |
+| 10 Access and purchase | The web pages W01 and W02, the checkout and the payment result. They come with the launch (D-145). | SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 to SWR-WEB-006, WP-030 |
+| 10 Access and purchase | The web pages W03 and W04: the privacy notice with the terms, and the open-source notices. | SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-084 |
 | 11 Settings | The appearance: system, light or dark, with the contrast in both. | SWR-APP-074, SWR-APP-075, WP-033, WP-052 |
 | 11 Settings | The version of the app under "Om appen", as the UX specification shows S24. | UX specification, S24 |
 | 04 to 11 | The design of the screens that are test versions, one screen in each pull request (D-128). | WP-060 to WP-083 |
 | The whole app | The app's own icon. Today the phone shows the default icon of Expo. | WP-056 |
 | The whole system | The car B question bank and its free tier. | SWR-CMS-052, SWR-CMS-054, WP-049, WP-089 |
+| A new part | The traffic simulator: animated situations seen from above, in which the learner gives the order of the road users, makes a decision or sets the conditions of a stopping distance, and sees what happens. They come in the practice, from an explanation, from the coach and as the situation of the day, and three of them are free. The flow of the part comes first (D-142). | SYS-180 to SYS-195, SYS-200, SYS-201, SYS-203, SYS-204, D-144, EP-023, WP-102 to WP-107 |
+| A new part, 05 Practice | For the launch: hazard perception, the misunderstandings that a wrong answer shows, and the theory lessons with scenes, read aloud. | SYS-196 to SYS-199, SYS-202, D-146, WP-108 to WP-110 |
 | The whole system | The pilot package, its release approval, the checks on every pull request and the withdrawal of a question. | SWR-CMS-030, SWR-CMS-034, SWR-CMS-035, SWR-CMS-037 |
 | The whole system | The pilot exit report and its measures. | SWR-ADM-012, SWR-API-071, WP-035 |
 | The whole system | The security baseline: the EU hosting and the encryption checked, the data inventory, and two-factor authentication and an access log for the staff. | SWR-API-080 to SWR-API-082, SWR-API-086 to SWR-API-090, WP-036 |

@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.2
-date: 2026-12-18
+version: 1.3
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -492,6 +492,40 @@ verification: test
 rationale: A learner who knows much should not start with the basics, and a beginner should not start with whole exams (D-140). Without an answer, the learner starts from the basics. Adaptive selection takes over as the learner answers (SYS-021).
 ```
 
+### SYS-198 Misunderstanding of a wrong option
+
+The system shall hold, for every wrong answer option, the misunderstanding that choosing it shows.
+
+```req
+id: SYS-198
+title: Misunderstanding of a wrong option
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-067
+sources: D-146, D-037
+verification: inspection
+rationale: Choosing a wrong option shows a belief, and the same belief returns in many questions (D-146). The AI agents that write a question name the misunderstanding of each wrong option, and the verifying agent checks it (D-037).
+```
+
+### SYS-199 Misunderstanding named
+
+When the learner has chosen wrong answer options that show the same misunderstanding at least twice within 30 days, the system shall name the misunderstanding to the learner and offer an exercise for it.
+
+```req
+id: SYS-199
+title: Misunderstanding named
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-067
+sources: D-146
+verification: test
+rationale: Two choices show a pattern, where one can be a slip. The exercise takes the questions and situations of the knowledge points that the misunderstanding touches (D-146).
+```
+
 ## 5. AI coach
 
 ### SYS-029 Follow-up question
@@ -690,6 +724,40 @@ verification: test
 rationale: An AI outage shall not stop core study (STK-047).
 ```
 
+### SYS-200 Simpler explanation
+
+The system shall let the learner ask the coach, with one action, to explain the explanation of the current question in simpler words.
+
+```req
+id: SYS-200
+title: Simpler explanation
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-007
+sources: D-146
+verification: test
+rationale: A learner who studies in a second language, or who did not follow the explanation, gets it again in simpler words without writing a question (D-146). The answer counts against the daily limit (SYS-037).
+```
+
+### SYS-201 Situation with the coach's answer
+
+The system shall show, with the coach's answer about a question, a link to a traffic situation of the question's knowledge point when the package has one.
+
+```req
+id: SYS-201
+title: Situation with the coach's answer
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-007, STK-065
+sources: D-146
+verification: test
+rationale: The coach explains the rule in words, and the situation shows it happening (D-146).
+```
+
 ## 6. Study content
 
 ### SYS-041 Road sign library
@@ -724,26 +792,26 @@ verification: test
 rationale: The competitor's sign game does not show the correct answer after a mistake, so the learner cannot learn from it.
 ```
 
-### SYS-043 Theory sections
+### SYS-043 Theory lessons
 
-The system shall show the package's theory sections organised by test area.
+The system shall present the package's theory as lessons organised by test area, in which text and animated scenes explain each knowledge point.
 
 ```req
 id: SYS-043
-title: Theory sections
+title: Theory lessons
 type: functional
 status: approved
 priority: must
 phase: launch
 parents: STK-011
-sources: D-011
+sources: D-011, D-146
 verification: test
-rationale: Learners need theory to understand the questions.
+rationale: Learners need theory to understand the questions. Scenes from the traffic simulator show what the text says, and they take the place of video lessons for now (D-146).
 ```
 
 ### SYS-044 From question to theory
 
-The system shall let the learner open the theory section linked to the current question.
+The system shall let the learner open the theory lesson linked to the current question.
 
 ```req
 id: SYS-044
@@ -755,6 +823,23 @@ phase: launch
 parents: STK-011, STK-003
 verification: test
 rationale: The learner reads the theory exactly where a question shows a gap.
+```
+
+### SYS-202 Theory read aloud
+
+The system shall read each theory lesson aloud in the selected language on request.
+
+```req
+id: SYS-202
+title: Theory read aloud
+type: functional
+status: approved
+priority: must
+phase: launch
+parents: STK-018, STK-011
+sources: D-146
+verification: test
+rationale: Read-aloud helps learners with dyslexia or limited reading skills (STK-018), and a lesson read aloud can be heard like an audiobook (D-146).
 ```
 
 ### SYS-045 Study plan
@@ -889,6 +974,316 @@ verification: test
 rationale: Asking at the right time increases the number of reported results.
 ```
 
+## 8. Traffic situations
+
+A traffic situation is defined in [syrs.md](syrs.md) section 5. The pilot has three kinds: the right-of-way order, the decision and the stopping distance. The launch adds the hazard to tap and the risks to find, which train hazard perception (D-144).
+
+### SYS-180 Traffic situation
+
+The system shall present each traffic situation as an animated scene of road users seen from above, in which the learner acts.
+
+```req
+id: SYS-180
+title: Traffic situation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: The view from above shows the way of every road user, as a teacher draws it on a board (D-144). A situation lasts 5 to 20 seconds. Its scene is content data, so a variant, a new language or a correction needs no new app, and a later version can draw a scene from real road data (D-147).
+```
+
+### SYS-181 Right-of-way order
+
+In a right-of-way situation, the system shall let the learner give the order in which the road users may drive.
+
+```req
+id: SYS-181
+title: Right-of-way order
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: Right of way is a core of the test area Trafikregler. Giving the whole order tests the rule for every road user at once, where a question with options tests one (D-144).
+```
+
+### SYS-182 Decision in a situation
+
+In a decision situation, the system shall stop the scene at its decision point and let the learner choose one of the situation's actions.
+
+```req
+id: SYS-182
+title: Decision in a situation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: The learner decides at the moment a driver must decide, with the scene in front of them (D-144).
+```
+
+### SYS-183 Stopping distance
+
+In a stopping-distance situation, the system shall let the learner set the speed, the road surface, the light and the driver's state, and show the reaction distance, the braking distance and whether the vehicle stops before the obstacle.
+
+```req
+id: SYS-183
+title: Stopping distance
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: Seeing the distance grow with the speed, a wet or icy road, darkness, tiredness or a phone teaches why speed must follow the conditions (D-144). The distances follow from the speed, the reaction time and the friction that the content gives for each case, each with its source, so they can be checked.
+```
+
+### SYS-184 Consequence of a choice
+
+After the learner acts, the system shall play the situation on as the learner's choice makes it happen.
+
+```req
+id: SYS-184
+title: Consequence of a choice
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: The consequence is what makes a situation teach: the learner sees what the choice leads to, not only that it was wrong (D-144).
+```
+
+### SYS-185 No collision shown
+
+The system shall stop the playback of a situation before two road users touch, and mark the conflict between them.
+
+```req
+id: SYS-185
+title: No collision shown
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-023
+sources: D-144
+verification: test
+rationale: Learners from age 15 use the app (STK-023), and a near miss teaches as well as a crash, without showing injury (D-144).
+```
+
+### SYS-186 Explanation of a situation
+
+After each situation, the system shall explain why the right action is right, with the provision that it is based on.
+
+```req
+id: SYS-186
+title: Explanation of a situation
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-004
+sources: D-144
+verification: test
+rationale: As for questions, every explanation cites its source (STK-004).
+```
+
+### SYS-187 Variant of a situation
+
+After a situation, the system shall offer a variant of it in which the same rule applies with other details: mirrored, with other road users or in other light.
+
+```req
+id: SYS-187
+title: Variant of a situation
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: A variant shows whether the learner understood the rule or remembered the picture (D-144).
+```
+
+### SYS-188 Right-of-way rule check
+
+The system shall give the learner only right-of-way situations and variants whose order agrees with the order that the package's right-of-way rules give for their road users, signs and signals.
+
+```req
+id: SYS-188
+title: Right-of-way rule check
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-032
+sources: D-144, D-037
+verification: test
+rationale: A wrong order would teach a wrong rule. A check against the rules covers every variant, which a review of samples cannot (D-144).
+```
+
+### SYS-189 Situations in practice
+
+The system shall include the traffic situations of a knowledge point in the practice of that knowledge point.
+
+```req
+id: SYS-189
+title: Situations in practice
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-006
+sources: D-144
+verification: test
+rationale: Situations belong to the learning and not to a separate game, so they come among the questions of their knowledge point (D-144).
+```
+
+### SYS-190 Situation results
+
+The system shall count the result of each traffic situation in the mastery estimate of the situation's knowledge point.
+
+```req
+id: SYS-190
+title: Situation results
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-006
+sources: D-144
+verification: test
+rationale: A situation shows what the learner knows, so it steers the adaptive practice as an answer does (SYS-020).
+```
+
+### SYS-191 Situation from an explanation
+
+The system shall let the learner open, from the explanation of a question, a traffic situation of the question's knowledge point when the package has one.
+
+```req
+id: SYS-191
+title: Situation from an explanation
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-144
+verification: test
+rationale: The learner sees the rule of the question happen at the moment it matters (D-144).
+```
+
+### SYS-192 Situation of the day
+
+The system shall offer the learner one traffic situation each day on the home screen, chosen first from the situations of the package that the learner has not solved.
+
+```req
+id: SYS-192
+title: Situation of the day
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-146
+verification: test
+rationale: A short daily situation brings the learner back, and shows the simulator to a learner who has not met it yet (D-146).
+```
+
+### SYS-193 Situations without the picture
+
+The system shall describe each situation of the pilot's kinds in text that a screen reader reads, and let the learner make each of its choices from a list.
+
+```req
+id: SYS-193
+title: Situations without the picture
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-019
+sources: D-024, D-144
+verification: test
+rationale: WCAG 2.2 AA (D-024): a learner who cannot see the scene, or cannot tap a moving road user, can still solve every situation of the pilot's kinds, which need no timing.
+```
+
+### SYS-194 Situations with reduced motion
+
+When the device asks for reduced motion, the system shall show each traffic situation as still frames that the learner steps through.
+
+```req
+id: SYS-194
+title: Situations with reduced motion
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-019
+sources: D-024
+verification: test
+rationale: Moving scenes can cause discomfort, and still frames keep the content, as the launch screen does without motion (D-132).
+```
+
+### SYS-195 Smooth playback
+
+The system shall play traffic situations with a frame time of at most 17 ms for 95 % of the frames on the reference Android device.
+
+```req
+id: SYS-195
+title: Smooth playback
+type: quality
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-056
+sources: D-144
+verification: test
+rationale: At 60 frames per second a scene moves smoothly, and a scene that stutters breaks the sense of driving. The reference devices are in syrs.md section 5.
+```
+
+### SYS-196 Hazard to tap
+
+In a hazard situation, the system shall play the scene without stopping and score the learner's tap by how soon after the hazard begins it comes, within the hazard's window.
+
+```req
+id: SYS-196
+title: Hazard to tap
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-066
+sources: D-144
+verification: test
+rationale: Early detection is what hazard perception measures (D-144). The timing is essential to the exercise, so WCAG 2.2 does not require an untimed form of it (criterion 2.2.1, essential exception).
+```
+
+### SYS-197 Risks in a still scene
+
+In a risk situation, the system shall let the learner mark the hazards in a still scene, and then show the hazards that the learner did not mark.
+
+```req
+id: SYS-197
+title: Risks in a still scene
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-066
+sources: D-144
+verification: test
+rationale: Finding every risk in a scene trains the scanning of the road that hazard perception needs, without time pressure (D-144).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -896,3 +1291,4 @@ rationale: Asking at the right time increases the number of reported results.
 | 1.0 | 2026-12-05 | First version with SYS-001 to SYS-052, approved by the PO's merge. |
 | 1.1 | 2026-12-16 | Change request for D-134: SYS-018 applies to the full car B exam simulation. The free exam simulation has its own extended limits (SYS-176). |
 | 1.2 | 2026-12-18 | Change request for D-140: SYS-179 suggests where a learner starts practising from the level that the learner gave. |
+| 1.3 | 2026-12-20 | Change request for D-144 and D-146: section 8 adds the traffic situations, SYS-180 to SYS-197. The pilot gets the right-of-way order, the decision and the stopping distance, and the launch gets the hazard to tap and the risks to find. SYS-198 and SYS-199 name the misunderstandings that wrong answers show, from the launch. SYS-200 and SYS-201 give the coach a simpler explanation and a link to a situation. SYS-043 makes the theory lessons with animated scenes, SYS-044 links a question to its lesson, and SYS-202 reads the lessons aloud. |

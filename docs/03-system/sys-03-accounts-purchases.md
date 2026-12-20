@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.6
-date: 2026-12-18
+version: 1.7
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -301,11 +301,11 @@ title: Package offer
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: STK-026
-sources: D-016
+sources: D-016, D-145
 verification: test
-rationale: This is the pricing model in D-016. Prices are a business setting.
+rationale: This is the pricing model in D-016. Prices are a business setting. The pilot takes no payments, and the PO evaluates how Kortklar is sold before the launch (D-145).
 ```
 
 ### SYS-085 Access period
@@ -318,11 +318,11 @@ title: Access period
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: STK-026
-sources: D-016, OPP-10
+sources: D-016, D-145, OPP-10
 verification: test
-rationale: No hidden renewal builds trust.
+rationale: No hidden renewal builds trust. The pilot takes no payments (D-145).
 ```
 
 ### SYS-086 Access end notice
@@ -367,11 +367,11 @@ title: Web checkout
 type: functional
 status: approved
 priority: must
-phase: pilot
+phase: launch
 parents: STK-027
-sources: D-018
+sources: D-018, D-145
 verification: test
-rationale: Web checkout is the cheapest channel (D-018). In the pilot, it runs in test mode (SYS-160).
+rationale: Web checkout is the cheapest channel (D-018). The pilot takes no payments, so the web checkout comes with the launch (D-145).
 ```
 
 ### SYS-089 In-app purchase
@@ -523,6 +523,23 @@ parents: STK-025
 sources: D-134
 verification: inspection
 rationale: The PO set the free taste (D-134). Seven minutes for ten questions keeps the pace of the full test, 50 minutes for 70 questions, and a pass at eight is its share of 80 %. The extended limits keep the ratio of SYS-018, 1.5 and 1.8 times the time limit. The values are content data and can change with the package.
+```
+
+### SYS-203 Free situations
+
+The free tier of each package shall hold three traffic situations: one right-of-way order, one decision and one stopping distance.
+
+```req
+id: SYS-203
+title: Free situations
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-025, STK-065
+sources: D-146
+verification: test
+rationale: The situations are what makes Kortklar different, so a learner who tries it for free meets one of each kind of the pilot (D-146). They are marked as free in the content, as the free questions are (SYS-095).
 ```
 
 ### SYS-097 Gift codes
@@ -762,3 +779,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.4 | 2026-12-14 | Change request for D-127: SYS-175 offers payment by Klarna from the launch. SYS-088 keeps Swish and card for the pilot. |
 | 1.5 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SYS-080, SYS-095 and SYS-096 move from the launch to the pilot, and SYS-080 becomes a must. SYS-176 is new: the free tier of car B gives five practice questions and an exam simulation of ten other questions in seven minutes, with a pass mark of eight. |
 | 1.6 | 2026-12-18 | Change request for D-140: SYS-177 gets to know a new learner once after the first sign-in, and SYS-178 keeps the answers with the account. |
+| 1.7 | 2026-12-20 | Change request for D-145 and D-146: SYS-084, SYS-085 and SYS-088 move from the pilot to the launch, because payments wait until all functions work well. SYS-203 puts three traffic situations in the free tier of each package. |

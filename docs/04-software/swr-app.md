@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.46
+version: 1.47
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 151 software requirements: 103 for the pilot, 44 for the launch and 4 for later.
+This file has 158 software requirements, of which SWR-APP-138 is deprecated. Of the 157 in force, 113 are for the pilot, 40 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1822,9 +1822,9 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-088, SYS-160
-sources: ADR-007
+sources: ADR-007, D-145
 verification: test
-rationale: The pilot has no eID, so the token tells the checkout which account buys (ADR-007).
+rationale: The pilot has no eID, so the token tells the checkout which account buys (ADR-007). Since D-145, the API takes no payments in the pilot and gives no token, so the app says that purchases are not open yet (D-126).
 ```
 
 ### SWR-APP-100 Access from entitlements only
@@ -2723,3 +2723,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.44 | 2026-12-17 | WP-057: SWR-APP-151 is implemented again: Skip and Get started hand the tour over to the sign-in in place, and Back on the sign-in returns to the page of the tour (D-135). |
 | 1.45 | 2026-12-18 | Change request for D-140: the app gets to know a new learner once after the first sign-in. SWR-APP-154 asks five optional questions, SWR-APP-155 gives the defaults, SWR-APP-156 greets an existing learner by the chosen name, SWR-APP-157 lets the settings change the answers, and SWR-APP-158 starts practice from the level. SWR-APP-049 moves from the launch to the pilot, because a new learner gives the planned test date among the questions. |
 | 1.46 | 2026-12-20 | WP-101, D-143: the rationale of SWR-APP-154 points to the screenshots of S31 in `docs/06-ux/mockups/03-new-learner`, in place of the drawing, which leaves the mockups. The statement is unchanged. |
+| 1.47 | 2026-12-20 | Change request for D-145: the rationale of SWR-APP-099 says that the API takes no payments in the pilot, so the app says that purchases are not open yet. The statement is unchanged. The introduction counts every requirement. |

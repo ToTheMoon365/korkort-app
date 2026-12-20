@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.10
-date: 2026-12-13
+version: 1.11
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The admin gives the business owner and staff their functions: invitations, metri
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 25 software requirements: 15 for the pilot, 6 for the launch and 4 for later.
+This file has 29 software requirements: 15 for the pilot, 10 for the launch and 4 for later.
 
 ## 1. AI coach settings
 
@@ -303,11 +303,11 @@ title: Price setting
 type: functional
 status: verified
 priority: must
-phase: pilot
+phase: launch
 parents: SYS-084
-sources: D-016
+sources: D-016, D-145
 verification: test
-rationale: Prices are a business decision (D-016).
+rationale: Prices are a business decision (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
 ### SWR-ADM-017 Refunds
@@ -534,3 +534,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.8 | 2026-12-13 | WP-034 adds `pnpm admin metrics`, which shows the daily product metrics of a period with the conversion against the target of D-041, and exports them as CSV. SWR-ADM-010 is verified, because TC-API-038 passes. |
 | 1.9 | 2026-12-13 | WP-035 adds `pnpm admin survey-create`, `surveys`, `survey`, `survey-close` and `stop-reasons`. SWR-ADM-013 to SWR-ADM-015 are implemented. `tools/admin/admin.test.ts` runs the procedure of TC-ADM-004 against the API in the test process; the system test case runs against the pilot's server (D-116), and TC-APP-091 with the app's survey screen. |
 | 1.10 | 2026-12-13 | WP-028 adds `pnpm admin prices` and `pnpm admin price`, which show and set the price of each package and of the country bundle for 3, 6 and 12 months. SWR-ADM-016 is verified, because TC-API-021 passes. |
+| 1.11 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-ADM-016 moves from the pilot to the launch. It stays verified, and its command stays. The introduction counts every requirement. |
