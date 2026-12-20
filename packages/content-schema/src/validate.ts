@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 
-import { checkItem, checkPackage } from './checks.ts';
+import { checkCoursePlan, checkItem, checkPackage } from './checks.ts';
 import { formatPath, type ContentProblem } from './problems.ts';
 import { contentFileSchema, type ContentFile } from './schema.ts';
 
@@ -47,6 +47,8 @@ function checksFor(content: ContentFile): ContentProblem[] {
   switch (content.kind) {
     case 'package':
       return checkPackage(content);
+    case 'course-plan':
+      return checkCoursePlan(content);
     case 'provision':
       return [];
     default:
@@ -75,6 +77,8 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   if (kind === 'package') return packageRequirement(path);
   if (kind === 'road-sign') return 'SWR-CMS-049';
   if (kind === 'provision') return 'SWR-CMS-004';
+  if (kind === 'course-plan') return 'SWR-CMS-056';
+  if (kind === 'moment') return field === 'goals' ? 'SWR-CMS-056' : 'SWR-CMS-055';
   if (kind === 'question') return path.includes('alt') ? 'SWR-CMS-015' : 'SWR-CMS-023';
   return 'SWR-CMS-024';
 }

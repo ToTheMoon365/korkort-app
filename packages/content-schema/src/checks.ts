@@ -10,9 +10,11 @@ import {
   type ContentItem,
   type ContentPackage,
   type ContentState,
+  type CoursePlan,
   type ExamFormat,
   type FreeTier,
   type LocalizedText,
+  type Moment,
   type Question,
   type RoadSign,
   type TheorySection,
@@ -47,6 +49,9 @@ export function checkItem(item: ContentItem): ContentProblem[] {
       break;
     case 'theory-section':
       checkTheorySection(item, report);
+      break;
+    case 'moment':
+      checkMoment(item, report);
       break;
   }
   if (mustBeComplete(item.state)) checkVerifications(item, report);
@@ -142,6 +147,33 @@ function checkTheorySection(section: TheorySection, report: Report): void {
   });
 }
 
+/**
+ * A moment names each of its knowledge points and goals once (SWR-CMS-055,
+ * SWR-CMS-056), and from the state verified on, its name is in every
+ * language. The release build checks the moments against each other, the
+ * questions and the course plan.
+ */
+function checkMoment(moment: Moment, report: Report): void {
+  for (const point of duplicates(moment.knowledgePoints)) {
+    report('knowledgePoints', `lists knowledge point ${point} twice`, 'SWR-CMS-055');
+  }
+  for (const goal of duplicates(moment.goals)) {
+    report('goals', `lists goal ${goal} twice`, 'SWR-CMS-056');
+  }
+  if (!mustBeComplete(moment.state)) return;
+  requireAllLanguages(moment.name, 'name', 'the name', 'SWR-CMS-013', report);
+}
+
+/** The goals of a course plan have IDs of their own, so that a moment names each one without doubt (SWR-CMS-056). */
+export function checkCoursePlan(coursePlan: CoursePlan): ContentProblem[] {
+  return duplicates(coursePlan.goals.map(({ id }) => id)).map((goal) => ({
+    item: coursePlan.id,
+    path: 'goals',
+    message: `has goal ${goal} twice`,
+    requirement: 'SWR-CMS-056',
+  }));
+}
+
 function requireAllLanguages(
   text: LocalizedText,
   path: string,
@@ -181,12 +213,13 @@ function checkVerifications(item: ContentItem, report: Report): void {
   }
 }
 
-/** The text whose language versions an item has: the question, the sign's name or the section's title. */
+/** The text whose language versions an item has: the question, the name of the sign or moment, or the section's title. */
 function mainText(item: ContentItem): LocalizedText {
   switch (item.kind) {
     case 'question':
       return item.text;
     case 'road-sign':
+    case 'moment':
       return item.name;
     case 'theory-section':
       return item.title;

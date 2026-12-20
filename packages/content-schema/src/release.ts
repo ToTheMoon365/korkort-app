@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { ContentProblem } from './problems.ts';
 import {
+  momentSchema,
   packageSchema,
   provisionSchema,
   questionSchema,
@@ -9,6 +10,7 @@ import {
   theorySectionSchema,
   type ContentItem,
   type ContentPackage,
+  type CoursePlan,
   type Provision,
   type Question,
   type RoadSign,
@@ -18,10 +20,10 @@ import { formatSourceReference } from './sources.ts';
 /**
  * Grows when the shape of a release changes, so that a reader can tell the
  * shapes apart. Format 2 added the category and meaning of each road sign and
- * the road sign categories of the package (WP-014), and format 3 the free tier
- * of the package (WP-085).
+ * the road sign categories of the package (WP-014), format 3 the free tier
+ * of the package (WP-085), and format 4 its moments (WP-124).
  */
-export const releaseFormat = 3;
+export const releaseFormat = 4;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -51,6 +53,8 @@ export const releaseSchema = z.strictObject({
   questions: z.array(questionSchema.extend(publishedAt)),
   roadSigns: z.array(roadSignSchema.extend(publishedAt)),
   theorySections: z.array(theorySectionSchema.extend(publishedAt)),
+  /** The moments of the book and the plan (SWR-CMS-055). */
+  moments: z.array(momentSchema.extend(publishedAt)),
   /** The wording of every provision that the released items cite (SWR-CMS-004). */
   provisions: z.array(provisionSchema),
   /**
@@ -88,11 +92,13 @@ export function parseRelease(data: unknown): ContentRelease {
   return result.data;
 }
 
-/** What a package folder holds: the definition, the items in any state and the provisions. */
+/** What a package folder holds: the definition, the items in any state, the provisions and the course plan. */
 export interface PackageContent {
   definition: ContentPackage;
   items: ContentItem[];
   provisions: Provision[];
+  /** The goals that the moments cover (SWR-CMS-056). A package may have none. */
+  coursePlan?: CoursePlan;
 }
 
 export interface ReleaseResult {
@@ -179,6 +185,7 @@ export function buildRelease(
     questions,
     roadSigns,
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
+    moments: byId(released.filter((item) => item.kind === 'moment')),
     provisions,
     published,
   };
@@ -211,7 +218,12 @@ function stillPublished(
   if (previous === undefined) return [];
   const inFolder = new Map(items.map((item) => [itemKey(item), item]));
   const releasing = new Set(released.map(itemKey));
-  const earlier = [...previous.questions, ...previous.roadSigns, ...previous.theorySections];
+  const earlier = [
+    ...previous.questions,
+    ...previous.roadSigns,
+    ...previous.theorySections,
+    ...previous.moments,
+  ];
   return earlier.filter((item) => {
     const key = itemKey(item);
     const now = inFolder.get(key);

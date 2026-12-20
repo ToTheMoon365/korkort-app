@@ -105,6 +105,42 @@ export function approvedTheorySection(id = 'theory-1'): object {
   };
 }
 
+export function approvedMoment(id = 'moment-1'): object {
+  return {
+    kind: 'moment',
+    id,
+    package: 'test',
+    version: 1,
+    state: 'approved',
+    testArea: 'area-1',
+    name: inAllLanguages('Give way'),
+    book: 1,
+    plan: 1,
+    knowledgePoints: ['kp-1'],
+    goals: ['1-2-1'],
+    sources: [source],
+    origin: { work: 'original', ai: true },
+    verifications: passedRecords(1),
+  };
+}
+
+/** A course plan with a numbered goal and a goal that is a dash. */
+export function coursePlan(): object {
+  return {
+    kind: 'course-plan',
+    id: 'test-course-plan',
+    package: 'test',
+    name: 'Testkursplanen',
+    number: 'TSFS 2026:1',
+    source: 'https://example.com/test-course-plan',
+    retrieved: '2026-12-21',
+    goals: [
+      { id: '1-2-1', section: '1 kap. 2 §', point: 1, wording: 'redogör för väjningsplikten' },
+      { id: '1-3-1', section: '1 kap. 3 §', dash: 1, wording: 'bedömer sin förmåga att väja' },
+    ],
+  };
+}
+
 type Key = string | number;
 
 /** A copy of `value` without the key at the end of `path`. */
