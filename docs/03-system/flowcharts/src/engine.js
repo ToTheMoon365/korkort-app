@@ -18,7 +18,8 @@
   const base = `html=1;whiteSpace=wrap;fontFamily=${FONT};fontSource=${FONT_SOURCE};fontSize=14;fontColor=${C.muted};spacing=0;`;
   const box = `${base}rounded=1;absoluteArcSize=1;arcSize=22;align=left;verticalAlign=top;spacingLeft=${PAD.l};spacingRight=${PAD.r};spacingTop=${PAD.t};spacingBottom=${PAD.b};`;
   // The charts show the app as it is today (D-143), so every box stands for something that exists, except
-  // on the branch of a work package, where a box marked as proposed stands for what the package adds.
+  // on the branch of a work package, where a box marked as proposed stands for what the package adds, and
+  // a box marked as approved, which stands for a design that the PO approved before its code (D-153).
   const KIND = {
     screen: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
     subsystem: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
@@ -49,6 +50,7 @@
     designed: ['Designed', C.accentSoft, C.accent],
     plain: ['Test version', C.external, C.muted],
     proposed: ['Proposed', C.sand, '#7a5a12'],
+    approved: ['Approved', C.okFill, '#1f5e34'],
   };
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
@@ -264,11 +266,12 @@
     y += 44;
     // The state of each screen's design.
     const boxes = [...S.nodes, ...(S.groups ?? [])];
-    const uxUsed = ['designed', 'plain', 'proposed'].filter((k) => boxes.some((n) => n.ux === k));
+    const uxUsed = ['designed', 'plain', 'proposed', 'approved'].filter((k) => boxes.some((n) => n.ux === k));
     const EXPLAIN = {
       designed: 'built with its design, whose pictures are in docs/06-ux/mockups',
       plain: 'a plain version for testing the functions, until its design is made',
       proposed: 'proposed on the branch of its work package for the PO\'s approval, and not built yet (D-143)',
+      approved: 'approved by the PO and saved before its code, so the app does not have it yet (D-153)',
     };
     if (uxUsed.length > 0) {
       x = M;
