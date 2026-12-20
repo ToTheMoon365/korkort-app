@@ -9,12 +9,19 @@ The sign-in with an email code: S02 with the terms of S04, and S03, in the two p
 | Requirements | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 |
 | Decisions | D-116, D-134, D-135, D-138 |
 | Work packages | WP-057, WP-058 |
+| Images | [docs/06-ux/mockups/02-sign-in](../../../06-ux/mockups/02-sign-in/README.md) |
 
 ## The flowchart
 
 Every message and problem of the two steps, and where the sign-in leads.
 
 [![The flowchart of the sign-in](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+## The screens
+
+The screens as the app shows them, in the order that the learner meets them, with the buttons that lead on: S02 with its errors and while the learner types, and S03 with a wrong and the right code.
+
+[![The screens of the sign-in](screen-flow.drawio.svg)](screen-flow.drawio.svg)
 
 ## Where it leads
 

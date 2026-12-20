@@ -24,7 +24,7 @@ window.SPEC = {
 
     { id: 'homeIn', kind: 'connector', x: X[0], y: (N) => bottom(N) + 170, w: W, h: 56, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
     { id: 'homeOut', kind: 'connector', x: X[1], alignTop: 'homeIn', w: W, h: 56, title: 'Home (S01) without an account', link: '../04-home/flowchart.drawio.svg' },
-    { id: 'signIn', kind: 'connector', x: X[4], alignTop: 'homeIn', w: W, h: 56, title: 'Sign-in (S02, S03)', link: '../02-sign-in/flowchart.drawio.svg' },
+    { id: 'signIn', kind: 'connector', x: X[4], alignTop: 'homeIn', w: W, h: 56, title: 'Sign-in (S02, S03)', link: '../02-sign-in/screen-flow.drawio.svg' },
 
     { id: 'nHome', kind: 'note', x: 60, below: 'homeIn', gap: 64, w: 560, title: 'Home has no picture yet', text: ['Home is still a plain version for testing the functions. Its flowchart shows what it does.'] },
     { id: 'nSeen', kind: 'note', x: 680, alignTop: 'nHome', w: 560, text: ['The tour counts as left as soon as the sign-in opens. A learner who closes the app on the sign-in gets Home without an account at the next start, not the tour.'] },
