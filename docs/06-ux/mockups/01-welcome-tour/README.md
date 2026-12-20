@@ -1,4 +1,4 @@
-# First start: the images
+# Welcome tour: the images
 
 The launch screen (S29) and the welcome tour (S30), as the app shows them. Both screens are built and designed (WP-053, WP-055).
 
@@ -12,6 +12,6 @@ The launch screen (S29) and the welcome tour (S30), as the app shows them. Both 
 | `s30-tour-4-packages.png` | Page 4: the six packages of D-129, each with its licence, with the label Allt i en app. Car B is available and the others are coming (D-036). Get started leads to the sign-in. | 2026-12-18 |
 | `s30-tour-packages-large.png` | The six package drawings at a large size. | 2026-12-15 |
 
-[The screen flow](../../../03-system/flowcharts/01-first-start/screen-flow.drawio.svg) shows these screens in the order that the learner meets them, with the buttons that lead on, and [the flowchart](../../../03-system/flowcharts/01-first-start/flowchart.drawio.svg) shows the rules.
+[The screen flow](../../../03-system/flowcharts/01-welcome-tour/screen-flow.drawio.svg) shows these screens in the order that the learner meets them, with the buttons that lead on, and [the flowchart](../../../03-system/flowcharts/01-welcome-tour/flowchart.drawio.svg) shows the rules.
 
 The images are screenshots of the app in Swedish, apart from the large package drawings. They show the screen of an iPhone 15, 393 × 852 dp, at twice its size, and were taken in an Android emulator with the status bar in demo mode. The PO approved the tour on a phone on 2026-12-16, and its labels, texts and titles on 2026-12-18 (WP-057, D-136). The screenshots of 2026-12-16 replaced the drawings of the tour that the PO had approved on 2026-12-15 (D-133), and those of 2026-12-18 replace the screenshots of 2026-12-16. Git keeps the older images in its history, for example `git show f5d91f0:docs/06-ux/mockups/tour-all-pages.png` for the drawings and `git show 32b28e0:docs/06-ux/mockups/tour-all-pages.png` for the first screenshots. On 2026-12-19 the images still matched the app.

@@ -8,7 +8,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 
 | Part | Screens | Images | Flowchart and screens |
 |---|---|---|---|
-| First start | S29, S30 | [01-first-start](01-first-start/README.md) | [01-first-start](../../03-system/flowcharts/01-first-start/README.md) |
+| Welcome tour | S29, S30 | [01-welcome-tour](01-welcome-tour/README.md) | [01-welcome-tour](../../03-system/flowcharts/01-welcome-tour/README.md) |
 
 ## Images without a folder yet
 
@@ -21,7 +21,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | `new-learner-flow-v1.png` | The first version of S31, getting to know a new learner, right after the first sign-in of a new account: a welcome, five optional questions and an end, with the learner's card filling in beside the title. The second row has the other ways: an existing account, answering later, leaving halfway, a test that is not booked, and the new personal data. | 2026-12-18 |
 | `new-learner-flow-v2.png` | The second version of S31, which the PO chose: a thin ring round the learner's card shows how far the learner has come. It fills a fifth for each question and is full on the last, and the row under the button says which question it is, where the first version has dots. The rest is as in the first version. | 2026-12-18 |
 
-The images of the sign-in are drawings in Swedish of the screen of an iPhone 15, 393 × 852 dp, apart from the tour's last page, which is its screenshot in `01-first-start`. The UX specification lists the changes to S02 and S03 that the PO settled on the phone after these drawings. `sign-in-code-states.png` shows S03 with those changes, in screenshots taken in the same way as those of First start, with the test server of D-137. The sheet of the new learner is a drawing in Swedish of the same screen, apart from S03, which is the fifth phone of `sign-in-code-states.png`.
+The images of the sign-in are drawings in Swedish of the screen of an iPhone 15, 393 × 852 dp, apart from the tour's last page, which is its screenshot in `01-welcome-tour`. The UX specification lists the changes to S02 and S03 that the PO settled on the phone after these drawings. `sign-in-code-states.png` shows S03 with those changes, in screenshots taken in the same way as those of First start, with the test server of D-137. The sheet of the new learner is a drawing in Swedish of the same screen, apart from S03, which is the fifth phone of `sign-in-code-states.png`.
 
 Every picture is drawn for Kortklar, and none is taken from a third party.
 
@@ -42,7 +42,7 @@ To render a page, open it in Chrome. A headless Chrome can also save it as an im
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$(mktemp -d)" \
   --hide-scrollbars --virtual-time-budget=3000 --force-device-scale-factor=2 --window-size=1100,480 \
-  --screenshot=01-first-start/s30-tour-packages-large.png "file://$PWD/src/welcome/paket-showroom.html"
+  --screenshot=01-welcome-tour/s30-tour-packages-large.png "file://$PWD/src/welcome/paket-showroom.html"
 ```
 
 The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/readex-pro`, so run `pnpm install` first. The font is under the SIL Open Font License 1.1.
