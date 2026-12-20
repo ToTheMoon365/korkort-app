@@ -67,7 +67,7 @@ if (VIEW === 'learners') {
       <li><b>Home is a hub (D-148).</b> One screen and no scrolling. Home answers three questions: where do I stand, what does the app have, and what do I do now.</li>
       <li><b>One door to each part.</b> Din plan, Prov, Simulator, Vägmärken and Övningskörning. Each door has its part's colour, a drawing of its own and a line made for the learner, so that the app shows what it has.</li>
       <li><b>The next step over Börja.</b> The plan's next step stands just over the button, where every screen has it, with why it comes now. Börja starts it, and a door opens its part.</li>
-      <li><b>Always know where you are.</b> A part's colour comes back on its page, and its name stands in the blue tag next to the back button. Back goes one step up, and no page is more than two steps from Home.</li>
+      <li><b>Always know where you are.</b> Each part has a colour of its own, which no other part shares. Its door, its page and every page under it follow that colour, and the part's name stands in a tag of that colour next to the back button. Back goes one step up, and no page is more than two steps from Home.</li>
       <li><b>No tab bar.</b> Each screen does one job.</li>
     </ol>
     <div class="gap"></div>
@@ -81,10 +81,10 @@ if (VIEW === 'learners') {
 } else if (VIEW === 'parts') {
   SHEET_W = X(5) - GAP + M; SHEET_H = TOP + PH + 300;
   title = 'Home as a hub: the page of each part';
-  sub = `The five doors of Home lead to a page each, shown for Elin. Each page names its part in the blue tag next to the back button, says in one line what the part is for, shows the part's colour, and has its own button where every screen has it. A row or a tile opens a page of the part, one step further. The new pages have proposed IDs from S32. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `The five doors of Home lead to a page each, shown for Elin. Each page follows its part's colour, which no other part shares, and names the part in a tag of that colour next to the back button. It says in one line what the part is for, and has its own button where every screen has it, in the app's blue. A row or a tile opens a page of the part, one step further. The new pages have proposed IDs from S32. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const parts = [
     [HUB.plan(), 'S32 Din plan', 'the plan moment by moment',
-      `The plan's own pages on top: every moment (S06), progress (S16), the mistakes and the saved questions. Under them the road of the plan on its blue: the moments that are ready behind, the car at the moment of now, and the next moments in the colours of their areas.`],
+      `The plan's own pages on top: every moment (S06), progress (S16), the mistakes and the saved questions. Under them the road of the plan on its blue: the moments that are ready behind, the car at the moment of now, and the next moments with their areas.`],
     [HUB.exam(), 'S33 Prov', 'whole exams',
       `Whole exams as the real test, the learner's own test day, and the exams done, each with its review (S14, S15). After the real test, the learner tells how it went (S21).`],
     [HUB.sim(), 'S34 Simulator', 'traffic situations',
@@ -92,7 +92,7 @@ if (VIEW === 'learners') {
     [HUB.signs(), 'S18 Vägmärken', 'road signs',
       `The signs to practise again on top, and Öva skyltar takes them first (S19). Under it the signs in their groups, each group with a sign of its own. A group opens its signs, and a sign its page.`],
     [HUB.drive(), 'S35 Övningskörning', 'practice driving',
-      `The recorded drives, as the PO asked: the route of yesterday's drive becomes situations to practise at home (WP-114, #265, on the horizon maybe). Under it the kinds of lesson, each with the moments that apply there, and the recording of the next drive.`],
+      `The recorded drives, in the pilot (D-149): the learner records the drive in the app, and afterwards the app compares the route, the speed and the braking with the map and makes questions from them. Under it the kinds of lesson, each with the moments that apply there, and the recording of the next drive.`],
   ];
   parts.forEach(([state, name, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);

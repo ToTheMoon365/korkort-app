@@ -8,7 +8,7 @@
 .hello { font-weight: 600; font-size: 32px; line-height: 40px; }
 .hello-sub { font-size: 16px; line-height: 24px; color: var(--muted); }
 
-/* A blue tag that names what a page shows, as the tour's tags do. */
+/* A tag that names what a page shows, as the tour's tags do. On a page of a part it takes the part's colour. */
 .tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
   background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
 
@@ -85,9 +85,9 @@
 .stop.now { min-height: 104px; }
 .stop.now .carat { position: absolute; left: 6px; top: 50%; margin-top: -20px; }
 .nowcard { flex: 1; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--accent); }
-.nowcard .area { font-size: 13px; line-height: 18px; font-weight: 600; }
+.nowcard .area { font-size: 13px; line-height: 18px; color: var(--muted); }
 
-/* S33 Prov: the learner's test day on the exam's teal, with the answer sheet. */
+/* S33 Prov: the learner's test day on Prov's colour, with the answer sheet. */
 .examhero { margin-top: 16px; }
 .examhero .art { position: absolute; right: 14px; top: 14px; }
 .examhero .big { margin-top: 2px; font-weight: 600; font-size: 28px; line-height: 34px; }
@@ -100,7 +100,7 @@
 .simhero .t { font-weight: 600; font-size: 20px; line-height: 26px; }
 .simhero .meta { font-size: 14px; line-height: 20px; color: var(--muted); }
 
-/* S18 Vägmärken: the signs to practise again on the signs' sand, then a tile for each group of signs. */
+/* S18 Vägmärken: the signs to practise again on Vägmärken's colour, then a tile for each group of signs. */
 .signhero { margin-top: 16px; }
 .signhero .missed { position: absolute; right: 16px; top: 16px; display: grid; grid-template-columns: 30px 30px; gap: 6px; }
 .signhero .big { margin-top: 2px; font-weight: 600; font-size: 24px; line-height: 30px; }
@@ -110,7 +110,7 @@
 .stile svg { display: block; width: 32px; height: 32px; }
 .stile b { font-weight: 600; font-size: 16px; line-height: 22px; }
 
-/* S35 Övningskörning: the last recorded drive on the driving's green, and the kinds of lesson. */
+/* S35 Övningskörning: the last recorded drive on Övningskörning's colour, and the kinds of lesson. */
 .lgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ltile { display: flex; flex-direction: column; justify-content: center; height: 60px; padding: 0 14px; border-radius: 16px;
   background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }

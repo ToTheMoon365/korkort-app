@@ -17,24 +17,26 @@ const LEARNERS = {
 };
 const cardOf = who => ({ name: who.name, photo: who.photo, licence: true, exam: who.exam, vehicle: true });
 
-// The five parts of the app (D-148), each with its soft colour and the ink that writes on it at 4.5 to 1
-// or more. Blue is the learner's own, teal the exam, and the simulator, the signs and the driving have the
-// colours of the test areas that they train most.
+// The five parts of the app (D-148). Each has a colour of its own, which no other part shares, and its
+// door, its page and every page under it follow that colour (the PO, 2026-12-20). `tint` is the part's
+// soft colour, `pill` the tag with its name, `line` its drawn lines and dots, and `ink` writes on the tint
+// and the tag at 4.5 to 1 or more. Blue is the plan, the learner's own, as the card of where they stand.
 const PART = {
-  plan: { name: 'Din plan', tint: '#e6f0fb', ink: '#2a5482' },
-  exam: { name: 'Prov', tint: '#e1f1ef', ink: '#1f6660' },
-  sim: { name: 'Simulator', tint: '#fcece2', ink: '#8a4a1e' },
-  signs: { name: 'Vägmärken', tint: '#f7eddb', ink: '#6f5218' },
-  drive: { name: 'Övningskörning', tint: '#e5f2e8', ink: '#2d6440' },
+  plan: { name: 'Din plan', tint: '#e2edfb', pill: '#d3e3f8', line: '#8fb3e3', ink: '#24507f' },
+  exam: { name: 'Prov', tint: '#efe8fc', pill: '#e3d9f9', line: '#ab98e3', ink: '#523f8f' },
+  sim: { name: 'Simulator', tint: '#fde5dc', pill: '#fbd5c7', line: '#ec9a80', ink: '#93402b' },
+  signs: { name: 'Vägmärken', tint: '#fbf0c6', pill: '#f5e2a0', line: '#dcb63f', ink: '#6b5212' },
+  drive: { name: 'Övningskörning', tint: '#dff2e4', pill: '#c9e8d2', line: '#68b884', ink: '#25613b' },
 };
 
-// The test areas. Within Din plan each moment has its area's colour.
+// The test areas, named on the moments of Din plan. They take no colour of their own, so that no colour
+// of another part shows within the plan.
 const AREA = {
-  vehicle: { ink: '#2a5482', dot: '#7fa9d8', name: 'Fordonskännedom' },
-  environment: { ink: '#2d6440', dot: '#86bf98', name: 'Miljö' },
-  safety: { ink: '#8a4a1e', dot: '#e9a476', name: 'Trafiksäkerhet' },
-  rules: { ink: '#6f5218', dot: '#d6b06a', name: 'Trafikregler' },
-  personal: { ink: '#54468a', dot: '#ad9ddb', name: 'Personliga förutsättningar' },
+  vehicle: { name: 'Fordonskännedom' },
+  environment: { name: 'Miljö' },
+  safety: { name: 'Trafiksäkerhet' },
+  rules: { name: 'Trafikregler' },
+  personal: { name: 'Personliga förutsättningar' },
 };
 
 // The moments of car B: the parts of the five test areas, named as a driver names them. The names are a
@@ -48,7 +50,8 @@ const MOMENTS = [
 ];
 const MOMENT_COUNT = MOMENTS.reduce((sum, [, list]) => sum + list.length, 0);
 
-const tagPill = text => `<span class="tagpill">${text}</span>`;
+// The tag with a part's name, in the part's colour.
+const partPill = part => `<span class="tagpill" style="background:${PART[part].pill};color:${PART[part].ink}">${PART[part].name}</span>`;
 const settingsButton = '<div class="round gear">' + icon('settings', 22, 'var(--text)') + '</div>';
 const chevron = colour => `<span class="chev">${icon('chevron-right', 20, colour, 2.2)}</span>`;
 
@@ -160,11 +163,11 @@ const planArt = (share, size = 48) => {
     ${car(x, y, Math.atan2(x - x2, y2 - y) * 180 / Math.PI, 0.5)}</svg>`;
 };
 
-// Prov's drawing: an answer sheet with three questions, the first of them answered.
+// Prov's drawing: an answer sheet with three questions, the first of them answered, in Prov's colour.
 const examArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="11" y="6.5" width="26" height="35" rx="4" fill="#e1f1ef" stroke="#7cc0b8" stroke-width="1.2"/>
-    ${[0, 1, 2].map(i => `<circle cx="17.6" cy="${n(15.5 + i * 8.6)}" r="2.6" fill="${i ? '#ffffff' : '#1f6660'}" stroke="#1f6660" stroke-width="1.1"/>
-      <rect x="23" y="${n(14.3 + i * 8.6)}" width="${i === 1 ? 8 : 10}" height="2.4" rx="1.2" fill="#7cc0b8"/>`).join('')}</svg>`;
+    <rect x="11" y="6.5" width="26" height="35" rx="4" fill="${PART.exam.tint}" stroke="${PART.exam.line}" stroke-width="1.2"/>
+    ${[0, 1, 2].map(i => `<circle cx="17.6" cy="${n(15.5 + i * 8.6)}" r="2.6" fill="${i ? '#ffffff' : PART.exam.ink}" stroke="${PART.exam.ink}" stroke-width="1.1"/>
+      <rect x="23" y="${n(14.3 + i * 8.6)}" width="${i === 1 ? 8 : 10}" height="2.4" rx="1.2" fill="${PART.exam.line}"/>`).join('')}</svg>`;
 
 // The signs, in the colours of Swedish signs: one for each group on the page of road signs, and
 // väjningsplikt for the door.
@@ -181,23 +184,23 @@ const SIGN = {
 const sign = (kind, size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">${SIGN[kind]()}</svg>`;
 const signArt = () => `<svg width="48" height="48" viewBox="-4 -5 48 48" aria-hidden="true"><rect x="-4" y="-5" width="48" height="48" fill="#ffffff"/>${SIGN.giveWay()}</svg>`;
 
-// Övningskörning's drawing: the steering wheel.
+// Övningskörning's drawing: the steering wheel, in Övningskörning's colour.
 const driveArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <circle cx="24" cy="24" r="14.6" fill="none" stroke="#2d6440" stroke-width="3.6"/>
-    <path d="M10 25.6H19M29 25.6H38M24 31V38.2" stroke="#2d6440" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="24" cy="25.6" r="5.2" fill="#86bf98" stroke="#2d6440" stroke-width="2"/></svg>`;
+    <circle cx="24" cy="24" r="14.6" fill="none" stroke="${PART.drive.ink}" stroke-width="3.6"/>
+    <path d="M10 25.6H19M29 25.6H38M24 31V38.2" stroke="${PART.drive.ink}" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="24" cy="25.6" r="5.2" fill="${PART.drive.line}" stroke="${PART.drive.ink}" stroke-width="2"/></svg>`;
 
-// A recorded drive on a small map: the streets in white on a soft ground, the route in the learner's blue
-// from the green start, and an orange dot at each place on it that becomes a situation.
+// A recorded drive on a small map: the streets in white on a soft ground, the route in Övningskörning's
+// green from its start, and a ringed dot at each place on it that becomes a situation.
 const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">
     <rect width="96" height="96" fill="#eceee8"/>
     <rect x="58" y="28" width="18" height="24" rx="3" fill="#dcebd8"/><rect x="0" y="64" width="14" height="16" rx="3" fill="#dcebd8"/>
     <path d="M0 22H96M0 58H96M0 86H96M18 0V96M52 0V96M82 0V96" stroke="#ffffff" stroke-width="5"/>
     <circle cx="52" cy="58" r="6.5" fill="none" stroke="#ffffff" stroke-width="5"/>
-    <path d="M18 92V58H45.5M52 51.5V22H82V6" fill="none" stroke="#29588e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M45.5 58A6.5 6.5 0 0 1 52 51.5" fill="none" stroke="#29588e" stroke-width="3" stroke-linecap="round"/>
-    ${[[18, 58], [52, 58], [52, 22], [82, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#e9a476" stroke="#ffffff" stroke-width="1.2"/>`).join('')}
-    <circle cx="18" cy="91" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/><circle cx="82" cy="7" r="4.2" fill="#29588e" stroke="#ffffff" stroke-width="1.5"/></svg>`;
+    <path d="M18 92V58H45.5M52 51.5V22H82V6" fill="none" stroke="${PART.drive.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45.5 58A6.5 6.5 0 0 1 52 51.5" fill="none" stroke="${PART.drive.ink}" stroke-width="3" stroke-linecap="round"/>
+    ${[[18, 58], [52, 58], [52, 22], [82, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#ffffff" stroke="${PART.drive.ink}" stroke-width="1.8"/>`).join('')}
+    <circle cx="18" cy="91" r="4.2" fill="${PART.drive.ink}" stroke="#ffffff" stroke-width="1.5"/><circle cx="82" cy="7" r="4.2" fill="${PART.drive.ink}" stroke="#ffffff" stroke-width="1.5"/></svg>`;
 
 // ---------------------------------------------------------------- Home
 
@@ -264,20 +267,22 @@ const homeScreen = L => `<div class="phone">
 
 // ---------------------------------------------------------------- the pages of the parts
 
-// A page of a part: the back button, the part's name in the blue tag next to it, a title of one line, the
-// page, and the page's own button where every screen has it.
+// A page of a part: the back button, the part's name in the tag of its colour next to it, a title of one
+// line, the page, and the page's own button where every screen has it. The button keeps the app's blue on
+// every page, so that what to do now always looks the same.
 const partScreen = (part, body, button) => `<div class="phone">
     <div class="layer"><div class="part">${body}</div></div>
     <div class="footfade"></div>
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${tagPill(PART[part].name)}</div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(part)}</div>
     <div class="gb"></div>${footer({ labels: [[button, 1]] })}${statusBar}</div>`;
 const heading = (title, sub) => `<div class="ptitle">${title}</div><div class="psub">${sub}</div>`;
 // A row that opens a page of the part.
 const prow = ({ art = '', name, line }) => `<div class="prow${art ? ' with-art' : ''}">${art ? `<div class="art">${art}</div>` : ''}
     <div class="txt"><div class="name">${name}</div><div class="line">${line}</div></div>${chevron('var(--muted)')}</div>`;
 
-// S32 Din plan: the plan moment by moment, as a road. The moments that are ready lie behind, the car stands
-// at the moment of now, and the next moments come in the colours of their areas.
+// S32 Din plan: the plan moment by moment, as a road on the plan's blue. The moments that are ready lie
+// behind in the green of progress, the car stands at the moment of now, and the next moments come with
+// the names of their areas.
 const PLAN_AHEAD = [['rules', 'Korsningar'], ['rules', 'Rondeller'], ['safety', 'Se risker i tid'], ['rules', 'Signaler'], ['safety', 'Mörker']];
 const planPage = () => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
     <div class="tiles">${[['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', '47 av 65 idag'], ['Mina misstag', '14 frågor'], ['Sparade frågor', '6 frågor']]
@@ -286,8 +291,8 @@ const planPage = () => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av 
       <div class="stop done"><span class="dot"></span><span class="sname"><b>${ELIN_READY} moment</b> klara</span></div>
       <div class="stop now"><svg class="carat" width="28" height="40" viewBox="0 0 28 40" aria-hidden="true">${car(14, 20, 0, 0.95)}</svg>
         <div class="nowcard"><div class="nhead"><span class="nlabel">Nu</span><span class="nmeta">12 frågor · ca 10 min</span></div>
-          <div class="nt">Väjningsplikt</div><div class="area" style="color:${AREA.rules.ink}">${AREA.rules.name}</div></div></div>
-      ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:${AREA[area].dot}"></span>
+          <div class="nt">Väjningsplikt</div><div class="area">${AREA.rules.name}</div></div></div>
+      ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:${PART.plan.line}"></span>
         <span class="sname">${name}<small>${AREA[area].name}</small></span></div>`).join('')}
     </div></div>`;
 
@@ -319,15 +324,16 @@ const signsPage = () => `${heading('Vad skylten säger', 'Vad varje skylt betyde
       <div class="meta">De du svarade fel på. Öva skyltar tar dem först.</div></div>
     <div class="sgrid">${SIGN_GROUPS.map(([name, kind]) => `<div class="stile">${sign(kind)}<b>${name}</b></div>`).join('')}</div>`;
 
-// S35 Övningskörning: the last recorded drive (WP-114), whose route becomes situations to practise at
-// home, then the kinds of lesson to prepare for the next one, and the recording of the next drive.
+// S35 Övningskörning: the last recorded drive (D-149): the learner recorded the route and the driving,
+// and the app compared them with the map and made questions from them. Then the kinds of lesson to
+// prepare for the next one, and the recording of the next drive.
 const LESSONS = [['Manövrering', 6], ['Stad', 9], ['Landsväg', 5], ['Motorväg', 4], ['Mörker', 3], ['Halkbanan', 3]];
 const drivePage = () => `${heading('Öva på det ni kör', 'Före lektionen det som gäller där, och efter den rutten ni körde.')}
     <div class="hcard drivecard" style="background:${PART.drive.tint}">${routeMap(88)}<div class="dtext">
-      <span class="hl" style="color:${PART.drive.ink}">Igår, 34 minuter</span><b>4 korsningar och en rondell</b><span>Sex situationer från rutten</span></div></div>
+      <span class="hl" style="color:${PART.drive.ink}">Igår, 34 minuter</span><b>Mest defensiv körning</b><span>Två hårda inbromsningar</span><span>Sex frågor från rutten</span></div></div>
     <div class="sec2">Inför nästa lektion</div>
     <div class="lgrid">${LESSONS.map(([name, count]) => `<div class="ltile"><b>${name}</b><span>${count} moment</span></div>`).join('')}</div>
-    ${prow({ name: 'Spela in nästa körning', line: 'Telefonen i hållaren. Ingen rör den.' })}`;
+    ${prow({ name: 'Spela in nästa körning', line: 'Starta innan du kör iväg' })}`;
 
 const HUB = {
   noah: () => homeScreen(NOAH),
