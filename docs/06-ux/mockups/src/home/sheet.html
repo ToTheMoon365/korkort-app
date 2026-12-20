@@ -55,16 +55,16 @@ let SHEET_W, SHEET_H, title, sub;
 
 if (VIEW === 'learners') {
   const X = i => M + i * (PW + GAP), SIDE = X(3), SIDE_W = 500;
-  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 210;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
   title = 'Home: three new learners, one coach';
-  sub = `S01, a proposal for WP-060 (#190) for the PO's approval. Home answers three questions at a glance: where the learner stands, in the ring round the card and the likely score against the pass mark; what to do next, in one step that the app chooses, with its reason; and whether the learner makes it, on the road to the test or in the plan of the last days. The three learners are new in the app and differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `S01, a proposal for WP-060 (#190) for the PO's approval. Home answers three questions at a glance: where the learner stands, in the ring round the card, which fills green towards the check, and in plain words; what to do next, in one step that the app chooses, with its reason; and whether the learner makes it, on the road to the test with the day the learner is likely ready. The three learners are new in the app and differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const learners = [
-    [HOME.noah(), 'Noah', 'has just begun: the first start',
-      `No answers yet, so the ring is empty. Its mark is the pass mark, 52 of 65. The first step comes from the level in S31 (SWR-APP-158). The road shows the method once: the basics, the gaps, the rehearsal, and the check on the card.`],
+    [HOME.noah(), 'Noah', 'has just begun and not booked: the first start',
+      `He answered ${q('Jag har inte bokat provet än')} in S31, so his card has no test day, and the road ends where it is time to book. No answers yet, so the ring is empty. The first step comes from his level (SWR-APP-158), and ${q('Välj själv')} offers the rest.`],
     [HOME.elin(), 'Elin', 'has studied some: a week in',
-      `The ring fills to her likely score, 47, and its soft band is the range, 42 to 51, which narrows with every answer. The next step is a rule that she answers right in one question and wrong in others. The road says when she is likely ready.`],
+      `The ring is three quarters of the way to the check, and the text says what it means: likely 47 of 65, and 52 passes. The next step is a rule that she answers right in one question and wrong in others. The road says when she is likely ready.`],
     [HOME.amina(), 'Amina', 'knew a lot and has 10 days: after the first exam',
-      `S31's Amina. Likely 53 of 65, past the mark, but the check comes on only at a 9 in 10 chance to pass. Her plan alternates whole exams and short sessions, keeps Christmas Eve free and makes the day before the test light.`],
+      `S31's Amina. Her first exam passed the first two stops. She would pass 7 times in 10 today, and the ring is full at 9 in 10. Her plan speaks when it matters, such as the day before Christmas Eve: ${q('Imorgon är julafton, och den är ledig i din plan.')}`],
   ];
   learners.forEach(([state, name, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
@@ -73,16 +73,17 @@ if (VIEW === 'learners') {
     <h2>What is new here</h2>
     <ol>
       <li><b>One next step, chosen for the learner, with its reason.</b> Not a menu of tiles to choose from. ${q('Välj själv')} keeps every way to practise one tap away.</li>
-      <li><b>The likely score against the pass mark, with an honest range.</b> Not the share of questions done, and not an emoji. The range narrows as the learner answers, so an estimate shows early without misleading.</li>
-      <li><b>A forecast.</b> The day the learner is likely ready, against the day of the test, and the minutes a day that it takes.</li>
+      <li><b>Where the learner stands, honestly.</b> Not the share of questions done, and not an emoji. The ring fills green towards the check, and the words say it plainly: ${q('troligen 47 av 65')} or ${q('7 gånger av 10')}. The app knows how sure it is, so it can say it from the first session.</li>
+      <li><b>A forecast.</b> The day the learner is likely ready, against the day of the test, and the minutes a day that it takes. Without a booked test, the app says when it is time to book.</li>
       <li><b>Rules, not answers.</b> A rule counts as known when its questions are answered right, not one of them. The app tells an answer learnt by heart from a rule understood, from the knowledge point of each question.</li>
       <li><b>A calm plan in minutes.</b> No streaks, no red badges, no guilt. The row under the button says how far today's plan has come, and a free day is part of the plan.</li>
       <li><b>One brain on the phone.</b> It chooses from the learner's own answers, also offline, and calls no AI service.</li>
+      <li><b>Made by hand.</b> Our own drawings, the card, the wave and the road with the learner's car, and plain sentences. No decorative icons and no small widgets that compete for the eye.</li>
     </ol>
     <div class="gap"></div>
     <h2>Home follows the learner</h2>
     <ul>
-      <li><b>Kortklar.</b> The check comes on. Without a booked test: ${q('Boka provet')}.</li>
+      <li><b>Kortklar.</b> The ring is full and the check comes on. Without a booked test: ${q('Dags att boka provet')}.</li>
       <li><b>The test day.</b> ${q('Lycka till, Amina.')} A short warm-up, and what to bring.</li>
       <li><b>After the test day.</b> ${q('Hur gick provet?')} (S21), and the answer tunes the forecasts.</li>
       <li><b>After 14 days away.</b> S23, then a warm-up from what the learner knew.</li>
@@ -100,7 +101,7 @@ if (VIEW === 'learners') {
   const NODE_W = 340, X0 = M, X1 = X0 + NODE_W + GAP + 24, X2 = X1 + PW + GAP + 24, X3 = X2 + PW + GAP + 24, END_W = 380;
   SHEET_W = X3 + END_W + M; SHEET_H = TOP + PH + 190;
   title = 'Home: the first session shows the value, then the pass';
-  sub = `A proposal for WP-060 and for the pricing session. The first session and its result are free, with or without an account. The result shows what the learner's own answers say: the likely score, the strongest area, the biggest gain, the rules to understand, and a plan to the test day. Then the pass, which lasts until the test day and does not renew (D-016). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `A proposal for WP-060 and for the pricing session. The first session and its result are free, with or without an account. The result shows what the learner's own answers say: the likely score, how close each area is to ready, the biggest gain, the rules to understand, and a plan to the test day. Then the pass, which lasts until the test day and does not renew (D-016). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   html.push(`<div class="node" style="left:${X0}px;top:${TOP}px;width:${NODE_W}px;height:${PH}px">
     <h2>Before: Home's first step</h2>
     <p style="margin-top:10px">Elin chose ${q('Jag har pluggat en del')} in S31, so Home's first step is a check of her level (SWR-APP-158):</p>
@@ -109,7 +110,7 @@ if (VIEW === 'learners') {
     <h3>The other levels</h3><p>${q('Jag har precis börjat')}: the first area, and the result says what the learner has learnt and the plan. ${q('Jag gör provet snart')}: a whole exam, and the result is the exam's, with the plan of the last days.</p>
   </div>`);
   framed(HOME.result(), X1, TOP); cap(X1, TOP, 'Here', 'the result of the first session');
-  about(X1, TOP + PH + 20, PW, `Free for everyone. The ring fills to the first estimate, and the wide band says how sure it is. Each line is a fact from her own answers. ${q('Följ planen')} opens the pass sheet without a pass, and Home with one.`);
+  about(X1, TOP + PH + 20, PW, `Free for everyone. The ring fills to her first estimate, and each area fills towards ready. Each line is a fact from her own answers. ${q('Följ planen')} opens the pass sheet without a pass, and Home with one.`);
   framed(HOME.pass(), X2, TOP); cap(X2, TOP, 'Pass', 'the sheet over the result');
   about(X2, TOP + PH + 20, PW, `The pass that lasts until the test day is chosen. The prices come from the pricing session. The guarantee holds when the learner follows the plan, which the app logs (D-015). The store's sheet confirms the purchase (SWR-APP-101).`);
   html.push(`<div class="node" style="left:${X3}px;top:${TOP}px;width:${END_W}px;height:${PH}px">

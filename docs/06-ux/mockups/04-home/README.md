@@ -4,7 +4,7 @@ S01, the home screen, as WP-060 (#190) proposes it. These are drawings, made on 
 
 | File | What it shows | Reviewed by the PO |
 |---|---|---|
-| `home-three-learners.png` | Home for three new learners who knew different amounts before they came: Noah at the first start, Elin a week in, and Amina, S31's learner, ten days before her test. Each Home shows the ring round the learner's card with the likely score against the pass mark, one next step with its reason, and the road to the test or the plan of the last days. | Not yet |
+| `home-three-learners.png` | Home for three new learners who knew different amounts before they came: Noah at the first start, who has not booked the test, Elin a week in, and Amina, S31's learner, ten days before her test. Each Home shows the ring round the learner's card, which fills green towards the check, one next step with its reason, and the road to the test with the learner's car on it. | Not yet |
 | `home-first-session-and-pass.png` | The way from Home's first step to the pass: the result of the first session, "Här står du", which is free for every learner, and the pass sheet over it, with the pass that lasts until the test day. No prices yet. | Not yet |
 
 [The chart of the next step](../../../03-system/flowcharts/04-home/next-step.drawio.svg) shows how Home chooses the step, in the same proposal.

@@ -5,81 +5,37 @@
 .round.gear { left: 16px; }
 
 /* A blue tag that names what follows, as the tour's tags do: an icon and a short text on the selected tint. */
-.tagpill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border-radius: 14px;
+.tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
   background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; }
 
 /* A number that the text leans on, such as the likely score, in the text's ink. */
 .intro b { color: var(--text); font-weight: 600; }
 
-/* The road to the test: four stops on a line, the stop where the learner is open with the next step on it. */
-.road { position: relative; margin-top: 20px; }
-.road .track { position: absolute; left: 12px; width: 4px; border-radius: 2px; background: #d9e3f0; }
-.road .track.passed { background: var(--accent); }
-.stop { position: relative; display: flex; gap: 14px; }
+/* The road to the test: a small drawn road with the stops beside it, the learner's on it as a car. */
+.road { position: relative; margin-top: 12px; }
+.road .roadart { position: absolute; left: 0; top: 0; }
+.stop { display: flex; align-items: center; height: 24px; padding-left: 42px; font-size: 16px; line-height: 24px; }
 .stop + .stop { margin-top: 12px; }
-.stop .dot { position: relative; flex: none; width: 28px; height: 24px; display: flex; align-items: center; justify-content: center; }
-.stop .dot i { width: 14px; height: 14px; border-radius: 7px; border: 2px solid var(--border); background: var(--bg); }
-.stop.now .dot i { width: 18px; height: 18px; border-radius: 9px; border: 4px solid var(--accent); background: var(--surface);
-  box-shadow: 0 0 0 5px var(--selected); }
-.stop.passed .dot i { width: 20px; height: 20px; border-radius: 10px; border: 0; background: var(--accent);
-  display: flex; align-items: center; justify-content: center; }
-.stop .dot .goal { width: 26px; height: 26px; border-radius: 13px; background: var(--surface); border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center; }
-.stop .what { flex: 1; min-width: 0; }
-.stop .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; line-height: 24px; }
-.stop.passed .name, .stop.later .name { font-weight: 400; }
-.stop .name .when { margin-left: auto; font-weight: 400; font-size: 14px; color: var(--muted); }
-.stop .about { font-size: 14px; line-height: 20px; color: var(--muted); }
-.stop .name .here { margin-left: auto; }
-.here { height: 22px; padding: 0 8px; border-radius: 11px; background: var(--selected); color: var(--accent); font-size: 12px;
-  line-height: 22px; font-weight: 600; }
+.stop.now .name { font-weight: 600; }
+.stop .when { margin-left: auto; font-size: 14px; color: var(--muted); }
 
 /* The next step: a card as the tour's coach answer, with what it is, how long it takes and why the app chose it. */
 .nextcard { margin-top: 8px; background: var(--surface); border-radius: 16px; padding: 14px 16px;
   box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
 .nextcard .t { font-weight: 600; font-size: 18px; line-height: 24px; }
-.nextcard .meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.nextcard .why { display: flex; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--divider);
-  font-size: 14px; line-height: 20px; color: var(--muted); }
-.nextcard .why svg { margin-top: 1px; }
+.nextcard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--divider); font-size: 15px; line-height: 22px; color: var(--muted); }
 
-/* The last days before the test: a cell for each day, with what the plan holds on it. */
-.days { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin-top: 10px; }
-.day { height: 60px; border-radius: 10px; background: var(--surface); border: 1px solid var(--divider);
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 0 6px; }
-.day .wd { font-size: 12px; line-height: 14px; color: var(--muted); }
-.day .d { font-size: 15px; line-height: 18px; font-weight: 600; }
-.day .k { height: 14px; display: flex; align-items: center; }
-.day .k i { width: 6px; height: 6px; border-radius: 3px; background: var(--accent); }
-.day.today { border: 2px solid var(--accent); padding: 4px 0 5px; }
-.day.free { background: transparent; border-style: dashed; }
-.day.test { background: var(--accent); border-color: var(--accent); color: #fff; }
-.day.test .wd { color: #d9e6f5; }
-.keys { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
-.keys span { display: flex; align-items: center; gap: 5px; }
-.keys i { width: 6px; height: 6px; border-radius: 3px; background: var(--accent); }
-
-/* The five test areas: the likely share of right answers in each, against the pass mark's share, 52 of 65. */
+/* The five test areas: how close each is to ready, in the green of the ring, full when the area is ready. */
 .areas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .area { display: flex; align-items: center; gap: 12px; height: 22px; }
 .area .an { flex: none; width: 178px; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
 .area .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: #e6dfd3; }
-.area .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); }
-.area .bar b { position: absolute; top: -5px; width: 2.5px; height: 18px; border-radius: 1.25px; background: var(--text);
-  box-shadow: 0 0 0 1.5px var(--bg); }
+.area .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #16a34a; }
 .area.most .an { color: var(--text); font-weight: 600; }
 
-/* Facts from the learner's own answers: an icon in a soft disc and a short text. */
-.facts { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-.fact { display: flex; gap: 12px; align-items: flex-start; }
-.fact .ic { flex: none; width: 36px; height: 36px; border-radius: 18px; background: var(--selected);
-  display: flex; align-items: center; justify-content: center; }
-.fact .ic.good { background: var(--correct-bg); }
-.fact p { font-size: 15px; line-height: 22px; color: var(--muted); }
-.fact p b { color: var(--text); font-weight: 600; }
-
 /* The plan, on the selected tint. */
-.plan { display: flex; gap: 12px; margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: var(--selected); }
+.plan { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: var(--selected); }
 .plan p { font-size: 15px; line-height: 22px; color: var(--text); }
 .plan p b { display: block; font-weight: 600; }
 

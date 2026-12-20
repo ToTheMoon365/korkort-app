@@ -4,12 +4,11 @@
 // ../ux/brand.js, ../sign-in/signin.js, ../welcome/packages.js and ../new-learner/learner.js first, and
 // uses their pieces: the phone, the wave, the footer, the learner's card and the ring round it.
 
-const PASS = 52, OF = 65;
 const avatarOf = id => AVATARS.find(a => a.id === id);
 // Three new learners, who differ in what they knew before they came. Amina is the learner of S31's
 // screenshots, so that her Home follows the end of S31 as it is built.
 const LEARNERS = {
-  noah: { name: 'Noah', photo: avatarOf('short'), exam: 'Prov 12 mars', days: 82 },
+  noah: { name: 'Noah', photo: avatarOf('short'), exam: '' },
   elin: { name: 'Elin', photo: avatarOf('bun'), exam: 'Prov 5 februari', days: 47 },
   amina: { name: 'Amina', photo: avatarOf('scarf'), exam: 'Prov 30 december', days: 10 },
 };
@@ -17,72 +16,60 @@ const cardOf = who => ({ name: who.name, photo: who.photo, licence: true, exam: 
 
 // ---------------------------------------------------------------- the ring
 
-// The ring round the card, where S31's ring stood, now the learner's way to the check. Its mark is the
-// pass mark, 52 of 65. The accent fills to the likely score of an exam today, and the soft band round
-// it is the range that the score falls in 8 times in 10, which narrows as the learner answers. The card
-// gets the brand mark's check when the chance to pass reaches 9 in 10.
-function homeRing(card, { score = null, low = null, high = null } = {}) {
+// The ring round the card, where S31's ring stood. As S31's ring filled with the questions until the card
+// got its check, Home's ring fills with how close the learner is to kortklar: in the green of the check,
+// and full when the chance to pass reaches 9 in 10, when the card gets the check again.
+function homeRing(card, { done = 0 } = {}) {
   const size = RING_SIZE, c = size / 2, r = c - RING_LINE / 2 - 1, disc = r - RING_LINE / 2 - 3, len = 2 * Math.PI * r;
   const scale = (disc - 1) / CARD_REACH, w = CARD_MIDDLE[2] * scale, h = CARD_MIDDLE[3] * scale;
-  const arc = (a, b, colour, width) => `<circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="${colour}" stroke-width="${width}"
-    stroke-linecap="round" stroke-dasharray="${n(len * (b - a))} ${n(len)}" stroke-dashoffset="${n(-len * a)}" transform="rotate(-90 ${c} ${c})"/>`;
-  const t = (PASS / OF) * 2 * Math.PI - Math.PI / 2, at = k => [n(c + Math.cos(t) * (r + k)), n(c + Math.sin(t) * (r + k))];
-  const [x1, y1] = at(-8), [x2, y2] = at(8);
-  return `<div class="pic" style="top:${n(40 - size)}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block;overflow:visible" aria-hidden="true">
+  return `<div class="pic" style="top:${n(40 - size)}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block" aria-hidden="true">
     <circle cx="${c}" cy="${c}" r="${n(disc)}" fill="#eaf1fb"/>
     <circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#e6dfd3" stroke-width="${RING_LINE}"/>
-    ${low !== null ? arc(low / OF, high / OF, '#bcd3ec', RING_LINE + 5) : ''}
-    ${score !== null ? arc(0, score / OF, '#29588e', RING_LINE) : ''}
-    <path d="M${x1} ${y1}L${x2} ${y2}" stroke="#faf7f2" stroke-width="6" stroke-linecap="round"/>
-    <path d="M${x1} ${y1}L${x2} ${y2}" stroke="#1e2a3b" stroke-width="2.5" stroke-linecap="round"/>
+    ${done > 0 ? `<circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#16a34a" stroke-width="${RING_LINE}" stroke-linecap="round"
+      stroke-dasharray="${n(len)}" stroke-dashoffset="${n(len * (1 - done))}" transform="rotate(-90 ${c} ${c})"/>` : ''}
     <svg x="${n(c - w / 2)}" y="${n(c - h / 2)}" width="${n(w)}" height="${n(h)}" viewBox="${CARD_MIDDLE.join(' ')}">${cardShapes(card)}</svg>
   </svg></div>`;
 }
 
 // ---------------------------------------------------------------- the pieces
 
-const tagPill = (name, text) => `<div class="tagpill">${icon(name, 16, 'var(--accent)')}<span>${text}</span></div>`;
+const tagPill = text => `<div class="tagpill">${text}</div>`;
 const settingsButton = '<div class="round gear">' + icon('settings', 22, 'var(--text)') + '</div>';
 
-// The next step: what it is, how long it takes, and why the app chose it, in the app's own words.
+// The next step: what it is, how long it takes, and why the app chose it, in a plain sentence.
 const nextCard = ({ title, meta, why }) => `<div class="nextcard">
     <div class="t">${title}</div>
-    <div class="meta">${icon('timer', 16, 'var(--muted)')}<span>${meta}</span></div>
-    <div class="why">${icon('sparkles', 18, 'var(--accent)')}<span>${why}</span></div>
+    <div class="meta">${meta}</div>
+    <div class="why">${why}</div>
   </div>`;
 
-// The road to the test: the four stops of every learner, each on one line. `at` is the stop where the
-// learner is, and `notes` the short text at the end of each line.
-const STOPS = [['Grunden', 'alla fem områden'], ['Luckorna', 'det du missar'], ['Generalrepetition', 'hela prov på tid'], ['Kortklar', 'bocken tänds']];
-const road = (at, notes = []) => {
-  const rows = STOPS.map(([name, about], i) => {
-    const state = i < at ? 'passed' : i === at ? 'now' : 'later';
-    const dot = i === STOPS.length - 1 && i !== at ? `<span class="goal">${icon('flag', 14, 'var(--muted)')}</span>`
-      : state === 'passed' ? `<i>${icon('check', 13, '#ffffff', 3)}</i>` : '<i></i>';
-    const end = i === at ? '<span class="here">Du är här</span>' : notes[i] ? `<span class="when">${notes[i]}</span>` : `<span class="when">${about}</span>`;
-    return `<div class="stop ${state}"><div class="dot">${dot}</div><div class="what"><div class="name">${name}${end}</div></div></div>`;
+// The road to the test: the four stops of every learner, drawn as a small road with a dashed middle
+// line. The learner's car stands on the stop where the learner is, driving down towards the goal, which
+// is the check of the card, still grey. `at` is that stop, and `notes` the short text at the end of each
+// line.
+const STOPS = ['Grunden', 'Luckorna', 'Generalrepetition', 'Kortklar'];
+const ROW = 24, ROW_GAP = 12, rowMid = i => i * (ROW + ROW_GAP) + ROW / 2;
+const carFromAbove = (x, y) => `<g transform="translate(${x} ${y})">
+    <rect x="-9.2" y="-8.6" width="3" height="5.4" rx="1.2" fill="#1e2a3b"/><rect x="6.2" y="-8.6" width="3" height="5.4" rx="1.2" fill="#1e2a3b"/>
+    <rect x="-9.2" y="3.6" width="3" height="5.4" rx="1.2" fill="#1e2a3b"/><rect x="6.2" y="3.6" width="3" height="5.4" rx="1.2" fill="#1e2a3b"/>
+    <rect x="-7.5" y="-12" width="15" height="24" rx="5" fill="#29588e" stroke="#faf7f2" stroke-width="1.6"/>
+    <rect x="-5" y="-8.6" width="10" height="4.2" rx="1.6" fill="#a9c7e8"/>
+    <rect x="-5.2" y="2.8" width="10.4" height="5.4" rx="1.8" fill="#d6e5f8"/></g>`;
+const tickAt = (y, colour, width) => `<path d="M9.8 ${y}l3 3 5.4-5.8" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const road = (at, notes) => {
+  const h = rowMid(STOPS.length - 1) + ROW / 2;
+  const marks = STOPS.map((_, i) => {
+    const y = rowMid(i);
+    if (i === at) return carFromAbove(14, y);
+    if (i < at) return `<circle cx="14" cy="${y}" r="9" fill="#29588e"/>${tickAt(y, '#ffffff', 2.2)}`;
+    if (i === STOPS.length - 1) return `<circle cx="14" cy="${y}" r="10" fill="#faf7f2" stroke="#7d8799" stroke-width="2"/>${tickAt(y, '#7d8799', 2)}`;
+    return `<circle cx="14" cy="${y}" r="6" fill="#faf7f2" stroke="#7d8799" stroke-width="2"/>`;
   }).join('');
-  // The line runs from the first dot to the last, in the accent as far as the learner has come.
-  const ROW = 24, GAP = 12, mid = i => i * (ROW + GAP) + ROW / 2;
-  return `<div class="road">
-    <div class="track" style="top:${mid(0)}px;height:${mid(STOPS.length - 1) - mid(0)}px"></div>
-    ${at > 0 ? `<div class="track passed" style="top:${mid(0)}px;height:${mid(at) - mid(0)}px"></div>` : ''}
-    ${rows}</div>`;
+  const rows = STOPS.map((name, i) => `<div class="stop${i === at ? ' now' : ''}"><span class="name">${name}</span><span class="when">${notes[i]}</span></div>`).join('');
+  return `<div class="road"><svg class="roadart" width="28" height="${h}" viewBox="0 0 28 ${h}" style="overflow:visible" aria-hidden="true">
+      <rect x="8" y="0" width="12" height="${h}" rx="6" fill="#e3e9f1"/>
+      <path d="M14 4V${h - 4}" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>${marks}</svg>${rows}</div>`;
 };
-
-// The last days before the test, from today to the test day. Each day holds what the plan gives it: a
-// session of about 15 minutes, a whole exam, nothing on a free day, or the test.
-const DAYS = [
-  ['S', 20, 'exam', 'today'], ['M', 21, 'dot'], ['T', 22, 'exam'], ['O', 23, 'dot'], ['T', 24, 'free'], ['F', 25, 'dot'],
-  ['L', 26, 'exam'], ['S', 27, 'dot'], ['M', 28, 'exam'], ['T', 29, 'dot'], ['O', 30, 'test'],
-];
-const days = () => `<div class="days">${DAYS.map(([wd, d, kind, today]) => {
-  const mark = kind === 'exam' ? icon('clipboard-check', 14, today ? 'var(--correct)' : 'var(--accent)')
-    : kind === 'dot' ? '<i></i>' : kind === 'test' ? icon('flag', 14, '#ffffff') : '';
-  return `<div class="day${today ? ' today' : ''}${kind === 'free' ? ' free' : ''}${kind === 'test' ? ' test' : ''}">
-    <span class="wd">${wd}</span><span class="d">${d}</span><span class="k">${mark}</span></div>`;
-}).join('')}</div>
-  <div class="keys"><span><i></i>15 min</span><span>${icon('clipboard-check', 14, 'var(--accent)')}Helt prov</span><span>${icon('flag', 14, 'var(--accent)')}Provet</span><span>Streckad: ledig</span></div>`;
 
 // Home's quiet row: Välj själv, which opens every way to practise, and how far today's plan has come,
 // where S31 shows which question it is.
@@ -90,16 +77,17 @@ const homeFoot = (button, today) => ({ labels: [[button, 1]], quiet: [['pair', 1
 
 // ---------------------------------------------------------------- the three learners
 
-// Noah has just begun: no answers yet, so the ring is empty, and the road shows the way once.
+// Noah has just begun and has not booked the test: no answers yet, so the ring is empty, and the road
+// ends where it is time to book.
 const homeNoah = () => {
   const who = LEARNERS.noah;
   return `<div class="content">
     <div class="display">Hej ${who.name}</div>${homeRing(cardOf(who))}
-    <p class="body intro">${who.days} dagar till provet, och en kvart om dagen räcker gott. Vi börjar från grunden.</p>
-    <div style="margin-top:24px">${tagPill('sparkles', 'Nästa steg')}</div>
+    <p class="body intro">Inget prov bokat än, och det är lugnt. Vi säger till när det är dags att boka.</p>
+    <div style="margin-top:24px">${tagPill('Nästa steg')}</div>
     ${nextCard({ title: 'Fordonskännedom, del 1', meta: '10 frågor · ca 8 min', why: 'Ett område i taget, med förklaringen efter varje svar. Inga klockor än, bara förståelse.' })}
-    <div style="margin-top:24px">${tagPill('route', 'Din väg till provet')}</div>
-    ${road(0, ['', 'det du missar', 'hela prov på tid', 'ringen når strecket'])}
+    <div style="margin-top:24px">${tagPill('Din väg till provet')}</div>
+    ${road(0, ['0 av 5 områden', 'det du missar', 'hela prov på tid', 'dags att boka'])}
   </div>`;
 };
 
@@ -107,27 +95,25 @@ const homeNoah = () => {
 const homeElin = () => {
   const who = LEARNERS.elin;
   return `<div class="content">
-    <div class="display">Hej ${who.name}</div>${homeRing(cardOf(who), { score: 47, low: 42, high: 51 })}
+    <div class="display">Hej ${who.name}</div>${homeRing(cardOf(who), { done: 0.72 })}
     <p class="body intro">Om provet vore idag fick du troligen <b>47&nbsp;av&nbsp;65</b>. Gränsen är&nbsp;52.</p>
-    <div style="margin-top:24px">${tagPill('sparkles', 'Nästa steg')}</div>
+    <div style="margin-top:24px">${tagPill('Nästa steg')}</div>
     ${nextCard({ title: 'Högerregeln, på djupet', meta: '12 frågor · ca 10 min', why: 'Rätt på en fråga om högerregeln, fel på två andra. Du kan svaret, inte regeln än.' })}
-    <div style="margin-top:24px">${tagPill('route', 'Din väg till provet')}</div>
-    ${road(1, ['klar', '', 'från 8 januari', 'runt 20 januari'])}
+    <div style="margin-top:24px">${tagPill('Din väg till provet')}</div>
+    ${road(1, ['klar', '3 regler kvar', 'från 8 januari', 'runt 20 januari'])}
   </div>`;
 };
 
-// Amina knew a lot already and has ten days left: after today's first exam, the plan of her last days.
+// Amina knew a lot already and has ten days left: her first exam passed the first two stops.
 const homeAmina = () => {
   const who = LEARNERS.amina;
   return `<div class="content">
-    <div class="display">Hej ${who.name}</div>${homeRing(cardOf(who), { score: 53, low: 49, high: 56 })}
-    <p class="body intro">Provet är om <b>10&nbsp;dagar</b>. Om det vore idag fick du troligen <b>53&nbsp;av&nbsp;65</b>. Gränsen är&nbsp;52.</p>
-    <div style="margin-top:24px">${tagPill('sparkles', 'Nästa steg')}</div>
+    <div class="display">Hej ${who.name}</div>${homeRing(cardOf(who), { done: 0.92 })}
+    <p class="body intro">Provet är om <b>10&nbsp;dagar</b>. Idag skulle du klara det ungefär <b>7&nbsp;gånger av&nbsp;10</b>.</p>
+    <div style="margin-top:24px">${tagPill('Nästa steg')}</div>
     ${nextCard({ title: 'Det du missade i provet', meta: '10 frågor · ca 8 min', why: 'Flest i Fordonskännedom. Vi tar dem nu, medan provet är färskt.' })}
-    <div style="margin-top:24px">${tagPill('calendar', 'Dina 10 dagar')}</div>
-    ${days()}
-    <div class="facts" style="margin-top:16px"><div class="fact"><span class="ic">${icon('flag', 18, 'var(--accent)')}</span>
-      <p><b>7 gånger av 10</b> klarar du provet just nu. Bocken på ditt kort tänds vid 9 av 10.</p></div></div>
+    <div style="margin-top:24px">${tagPill('Din väg till provet')}</div>
+    ${road(2, ['klar', 'klar', '1 av 5 prov', 'runt 27 december'])}
   </div>`;
 };
 
@@ -137,18 +123,16 @@ const homeAmina = () => {
 // what her own answers say, and her plan to the test day. It is free, with or without an account.
 const resultElin = () => {
   const who = LEARNERS.elin;
-  const AREAS = [['Miljö', 0.9], ['Trafiksäkerhet', 0.76], ['Personliga förutsättningar', 0.72], ['Fordonskännedom', 0.66], ['Trafikregler', 0.5, true]];
+  const AREAS = [['Miljö', 0.95], ['Trafiksäkerhet', 0.8], ['Personliga förutsättningar', 0.74], ['Fordonskännedom', 0.66], ['Trafikregler', 0.42, true]];
   const areas = AREAS.map(([name, share, most]) => `<div class="area${most ? ' most' : ''}"><span class="an">${name}</span>
-      <span class="bar"><i style="width:${n(share * 100)}%"></i><b style="left:calc(${n((PASS / OF) * 100)}% - 1.25px)"></b></span></div>`).join('');
+      <span class="bar"><i style="width:${n(share * 100)}%"></i></span></div>`).join('');
   return `<div class="content">
-    <div class="display">Här står du</div>${homeRing(cardOf(who), { score: 44, low: 37, high: 51 })}
+    <div class="display">Här står du</div>${homeRing(cardOf(who), { done: 0.6 })}
     <p class="body intro">20 frågor räckte för en första bild. Om provet vore idag fick du troligen <b>44&nbsp;av&nbsp;65</b>.</p>
-    <div style="margin-top:20px">${tagPill('chart-no-axes-column', 'Dina fem områden')}</div>
+    <div style="margin-top:20px">${tagPill('Dina fem områden')}</div>
     <div class="areas">${areas}</div>
-    <div class="facts" style="margin-top:18px">
-      <div class="fact"><span class="ic">${icon('sparkles', 18, 'var(--accent)')}</span><p><b>Mest att vinna i Trafikregler,</b> och två regler där du kunde svaret i en fråga men inte i en annan.</p></div>
-    </div>
-    <div class="plan">${icon('calendar', 22, 'var(--accent)')}<p><b>Din plan till 5 februari</b>15 minuter om dagen. Då är du kortklar runt 20 januari.</p></div>
+    <p class="body intro" style="margin-top:18px"><b>Mest att vinna i Trafikregler,</b> och två regler där du kunde svaret i en fråga men inte i en annan.</p>
+    <div class="plan"><p><b>Din plan till 5 februari</b>15 minuter om dagen. Då är du kortklar runt 20 januari.</p></div>
   </div>`;
 };
 
