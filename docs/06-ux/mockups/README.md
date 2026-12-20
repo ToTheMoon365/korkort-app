@@ -4,24 +4,19 @@ These images show the design that the PO has reviewed. They are the reference fo
 
 ## One folder for each part of the app
 
-The images stand in one folder for each part of the app, numbered in the order that a learner meets the parts, as the flowcharts in [docs/03-system/flowcharts](../../03-system/flowcharts/README.md) do. A part gets its folder when its screens have their design in the app. Home and most other screens are still plain versions for testing the functions, so they have no images yet.
+The images stand in one folder for each part of the app, numbered in the order that a learner meets the parts, as the flowcharts in [docs/03-system/flowcharts](../../03-system/flowcharts/README.md) do. A part gets its folder when its screens have their design in the app. Home and most other screens are still plain versions for testing the functions, so they have no images yet. The screenshots of the sign-in and of S31 replaced their drawings on 2026-12-20 (D-143), and git keeps the drawings in its history, for example `git show 2138fb1:docs/06-ux/mockups/sign-in-flow.png`.
 
 | Part | Screens | Images | Flowchart and screens |
 |---|---|---|---|
 | Welcome tour | S29, S30 | [01-welcome-tour](01-welcome-tour/README.md) | [01-welcome-tour](../../03-system/flowcharts/01-welcome-tour/README.md) |
+| Sign-in | S02, S03, S04 | [02-sign-in](02-sign-in/README.md) | [02-sign-in](../../03-system/flowcharts/02-sign-in/README.md) |
+| Getting to know a new learner | S31 | [03-new-learner](03-new-learner/README.md) | [03-new-learner](../../03-system/flowcharts/03-new-learner/README.md) |
 
-## Images without a folder yet
+## An image without a folder
 
 | File | What it shows | Reviewed by the PO |
 |---|---|---|
 | `design-language-board.png` | The design language: the colour roles, the type scale in Readex Pro, spacing, radii and the shared components (UXS-002, WP-054). Only this page of the board was approved. The page with the journeys was rejected. | 2026-12-15 |
-| `sign-in-flow.png` | The sign-in, S02 and S03, in all their states. The first row is the way from the tour's last page when all goes well, and the second row has the other ways and the problems, each under the screen that it comes from. The status bar, the wave and the primary button stand where they stood on the tour. | 2026-12-17 |
-| `sign-in-motion.png` | The motion of the sign-in, held at the times shown: the tour's page motion between the screens, the keyboard, a right code and a wrong code. | 2026-12-17 |
-| `sign-in-code-states.png` | S03 as built (WP-058, D-138): at rest with the wait for a new code, typing with the number keyboard, a wrong code, a blocked code with the button that sends a new code, and the right code. | 2026-12-18 |
-| `new-learner-flow-v1.png` | The first version of S31, getting to know a new learner, right after the first sign-in of a new account: a welcome, five optional questions and an end, with the learner's card filling in beside the title. The second row has the other ways: an existing account, answering later, leaving halfway, a test that is not booked, and the new personal data. | 2026-12-18 |
-| `new-learner-flow-v2.png` | The second version of S31, which the PO chose: a thin ring round the learner's card shows how far the learner has come. It fills a fifth for each question and is full on the last, and the row under the button says which question it is, where the first version has dots. The rest is as in the first version. | 2026-12-18 |
-
-The images of the sign-in are drawings in Swedish of the screen of an iPhone 15, 393 × 852 dp, apart from the tour's last page, which is its screenshot in `01-welcome-tour`. The UX specification lists the changes to S02 and S03 that the PO settled on the phone after these drawings. `sign-in-code-states.png` shows S03 with those changes, in screenshots taken in the same way as those of First start, with the test server of D-137. The sheet of the new learner is a drawing in Swedish of the same screen, apart from S03, which is the fifth phone of `sign-in-code-states.png`.
 
 Every picture is drawn for Kortklar, and none is taken from a third party.
 
@@ -33,8 +28,8 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/welcome/scene.js` and `src/welcome/vehicles.js` draw the crossroads in isometric projection.
 - `src/welcome/packages.js` draws the six package vehicles from the side, and `src/welcome/paket-showroom.html` shows them at a large size.
 - `src/ux` holds the brand paths in `brand.js`, the icons in `icons.js` and the board of the design language in `board.html`.
-- `src/sign-in/signin.js` draws the sign-in in every state and every frame of its motion, with the wave as the app's `BrandWave` draws it. `flow.html` and `motion.html` lay out the two sheets. `play.html` plays the motion in a browser in a loop: `?clip=wrong` plays a wrong code, and `?t=8400` holds the frame at 8400 ms.
-- `src/new-learner/learner.js` draws S31, getting to know a new learner, in each of its states with the pieces of `src/sign-in/signin.js` and the packages of `src/welcome/packages.js`. It draws the pictures that a learner can choose, in the style of the coach's avatar, and the learner's card, the licence card of the brand mark, which fills in as the learner answers. `flow.html` lays out the sheet, which starts from the fifth phone of `sign-in-code-states.png`, the right code of S03 as built. Opened as it is, it draws the first version; `flow.html?progress=ring` draws the second. `node export-avatars.cjs` in `src/new-learner` writes its eight pictures for the app as SVG text in `apps/learner/src/newLearner/avatars.ts`. Run it again, and then Prettier on that file, after a picture changes.
+- `src/sign-in/signin.js` draws the sign-in in every state and every frame of its motion, with the wave as the app's `BrandWave` draws it. `flow.html` and `motion.html` lay out the two sheets `sign-in-flow.png` and `sign-in-motion.png`, which git keeps since the screenshots replaced them. `play.html` plays the motion in a browser in a loop: `?clip=wrong` plays a wrong code, and `?t=8400` holds the frame at 8400 ms.
+- `src/new-learner/learner.js` draws S31, getting to know a new learner, in each of its states with the pieces of `src/sign-in/signin.js` and the packages of `src/welcome/packages.js`. It draws the pictures that a learner can choose, in the style of the coach's avatar, and the learner's card, the licence card of the brand mark, which fills in as the learner answers. `flow.html` lays out the sheet, which starts from the fifth phone of `sign-in-code-states.png`, the right code of S03 as built. That picture is in git's history only, so restore it first, with `git show 2138fb1:docs/06-ux/mockups/sign-in-code-states.png > sign-in-code-states.png` in this folder, to draw the sheet again. Opened as it is, it draws the first version; `flow.html?progress=ring` draws the second. `node export-avatars.cjs` in `src/new-learner` writes its eight pictures for the app as SVG text in `apps/learner/src/newLearner/avatars.ts`. Run it again, and then Prettier on that file, after a picture changes.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:
@@ -50,5 +45,7 @@ The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/
 The icons in `src/ux/icons.js` are Lucide icons, taken from `lucide-react-native` as in the app, under the ISC licence and, for the icons that come from Feather, the MIT licence. The file starts with both. To write it again from the installed package, run `node icons.cjs` in `src/ux`.
 
 The app shows the tour from the same drawings (WP-055, D-133). `node export-art.cjs` in `src/welcome` writes them for the app: the six vehicles and the coach's avatar as SVG text in `apps/learner/src/welcome/art.ts`, and the crossroads as `apps/learner/assets/welcome/crossroads.webp`, at three times its width of 410 dp. The crossroads goes as a picture because its vehicles take about 1 MB of SVG text, too much for a phone to parse. The script needs Google Chrome and `cwebp`, which Homebrew installs with `brew install webp`. Run it again after a drawing of the tour changes.
+
+Comments in the app's code that give the source of a size or a colour still name these drawings, such as `new-learner-flow-v2.png`. Git keeps them, as above.
 
 ESLint, Prettier and knip skip the folder, because these are drawings and not code of the product.
