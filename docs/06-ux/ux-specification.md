@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.21
-date: 2026-12-19
+version: 0.22
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -161,45 +161,45 @@ The questions are long, and the screens must never cut a question, an option or 
 
 ## 6. Navigation and the map of screens
 
-Today the app is a stack of screens. The start screen leads to Practise, Take an exam and Settings, and every other screen has a back button.
+Today the app is a stack of screens. Home (S01) leads to Öva, Gör ett prov, Framsteg, Vägmärken and Inställningar, and every other screen has a back button.
 
 **Proposal:** a home screen that leads to every study function, with a short summary of progress. The alternative is a bottom tab bar, for example with Home, Practise, Exam, Signs and Progress. The designer proposes one, and the PO decides (section 15). The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
-The table lists the pilot's screens. "Built" means that a working version exists in the app today. The designer may change everything about how it looks, and its flow where this document allows it.
+The table lists the pilot's screens. "Built" means that a working version exists in the app today. "With its design" means that the screen is built as its screenshots in [mockups](mockups/README.md) show it; the other screens are plain test versions of their functions until their design is made (D-143). The designer may change everything about how a test version looks, and its flow where this document allows it. The [flowcharts](../03-system/flowcharts/README.md) show what each screen does today.
 
 | ID | Screen | Built today | Work package |
 |---|---|---|---|
-| S01 | Home | A basic start screen | Grows with each work package |
-| S02 | Sign-in: email address | Yes, with the terms of S04 | WP-011 (#46) |
-| S03 | Sign-in: code | Yes | WP-011 (#46) |
-| S04 | Accept the terms | Yes, as part of S02 | WP-011 (#46) |
-| S05 | Restore after sign-in | No | WP-026 (#87) |
-| S06 | Choose what to practise | Yes, without saved questions | WP-007 (#42), WP-037 (#98) |
-| S07 | Practice question | Yes, without images, language switch, read-aloud, saving and reports | WP-007, WP-032 (#93), WP-037, WP-024 (#85) |
+| S01 | Home | A test version: Öva, Gör ett prov, Framsteg, Vägmärken and Inställningar, with the free tier and the locks | WP-060 (#190) designs it |
+| S02 | Sign-in: email address | Yes, with the terms of S04, and with its design | WP-011 (#46), WP-057 (#187) |
+| S03 | Sign-in: code | Yes, with its design | WP-011 (#46), WP-058 (#188) |
+| S04 | Accept the terms | Yes, as part of S02, with its design | WP-011 (#46), WP-057 (#187) |
+| S05 | Restore after sign-in | No: the app goes straight on, and the first sync restores the data in the background | WP-026 (#87), WP-059 (#189) |
+| S06 | Choose what to practise | Yes | WP-007 (#42), WP-037 (#98) |
+| S07 | Practice question | Yes, without read-aloud in Somali | WP-007, WP-032 (#93), WP-037, WP-024 (#85), WP-031 |
 | S08 | Answer and explanation | Yes | WP-007, WP-022 (#83) |
-| S09 | Image in full screen | No | WP-007 (#42) |
+| S09 | Image in full screen | Yes | WP-007 (#42) |
 | S10 | Wording of a provision | Yes | WP-007 (#42) |
 | S11 | Exam start | Yes | WP-008 (#43) |
 | S12 | Exam question | Yes | WP-008 (#43) |
 | S13 | Exam overview and submission | Yes | WP-008 (#43) |
 | S14 | Exam result | Yes | WP-008 (#43) |
 | S15 | Exam review | Yes | WP-008 (#43) |
-| S16 | Progress and readiness | No | WP-047 (#122) |
+| S16 | Progress and readiness | Yes | WP-047 (#122) |
 | S17 | Coach | Yes | WP-022 (#83) |
-| S18 | Road sign library | No | WP-014 (#67) |
-| S19 | Road sign practice | No | WP-014 (#67) |
-| S20 | Report an error | No | WP-024 (#85) |
-| S21 | Report an official result | No | WP-024 (#85) |
+| S18 | Road sign library | Yes, without a page for each sign and a search | WP-014 (#67) |
+| S19 | Road sign practice | Yes | WP-014 (#67) |
+| S20 | Report an error | Yes | WP-024 (#85) |
+| S21 | Report an official result | Yes, from the progress | WP-024 (#85) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
-| S24 | Settings | Yes, with the languages, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices | Several |
+| S24 | Settings | Yes, with the languages, the other language of the questions, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices; without the appearance, the answers of S31 and the version of the app | Several |
 | S25 | Change the email address | Yes | WP-027 (#88) |
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
-| S28 | Access and purchase | Yes, and the web checkout (W01) that it opens follows | WP-030 (#91) |
-| S29 | Launch screen | Yes | WP-053 (#182) |
-| S30 | Welcome tour | Yes | WP-055 (#185) |
-| S31 | Getting to know a new learner | Yes, every page: the welcome, the name, the picture, the licence, the level, the test day and the end. | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
+| S28 | Access and purchase | Yes, while the running API refuses a purchase until payments are on; the web checkout (W01) that it opens follows | WP-030 (#91), WP-028 |
+| S29 | Launch screen | Yes, with its design | WP-053 (#182) |
+| S30 | Welcome tour | Yes, with its design | WP-055 (#185) |
+| S31 | Getting to know a new learner | Yes, every page, with its design; the answers stay on the phone until WP-095 | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
 
 ## 7. The screens of the pilot
 
@@ -220,20 +220,21 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - first start with no answers;
   - normal;
   - an exam in progress: the app continues it, or submits it when its time has run out and shows the result;
-  - no access to the package: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
+  - the free tier: nobody is signed in, or the account has no entitlement that holds today, and the release has a free tier (SWR-APP-095, SWR-APP-096). Practice and the exam offer the free questions and the shorter free exam, and a line says so. The road signs, and the progress without an account, show a lock, which opens the sign-in and then the function, or access and purchase for an account without access (SWR-APP-152);
+  - no access to the package and no free tier: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
-- **Requirements:** SWR-APP-001, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158.
+- **Requirements:** SWR-APP-001, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-152, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158.
 
 ### S02 Sign-in: email address
 
 - **Purpose:** the first step of signing in. In the pilot, only invited email addresses can create an account (SWR-API-012).
 - **Shows:** an email field (C24), a short explanation that a code is sent by email, links to the privacy notice and the terms (S26), and the acceptance of the terms (S04).
-- **Actions:** enter the email address and send the code.
+- **Actions:** enter the email address and send the code, or try the app without an account with "Prova gratis utan konto", which opens Home with the free tier (SWR-APP-153).
 - **States:** empty; invalid address; sending; sent; no connection; too many codes, at most 5 per hour (SWR-API-011); the address has no invitation. The app does not reveal an invitation: S03 says that a code went out if the address has one.
 - **Design:** the screenshots in [mockups/02-sign-in](mockups/02-sign-in/README.md): at rest, with the errors of an empty form, and while the learner types. The screen keeps the tour's wave, and its button stands where the tour's Get started stood.
 - **Changed on the phone:** the PO settled three changes to the first drawings on 2026-12-17, and the screenshots show them. A small still picture of a sent letter, tilted over a soft hill, stands beside the title under the wave: from 84 dp wide on a screen 720 dp tall to 124 dp on one 1000 dp tall, and smaller where the wave or the title leaves less room. It never moves when an error appears. The privacy notice stands under the terms, apart from the acceptance. On a tall phone the content stands up to 24 dp lower, and its groups stand from 20 dp apart on a short phone to 28 dp on a tall one (5.8). With the keyboard open on a small phone, the round back button stays where it stands and the field stops under it, while the title, the picture, the explanation and the links fade where they would pass behind the back button or the button (WP-058).
-- **Requirements:** SWR-APP-081.
+- **Requirements:** SWR-APP-081, SWR-APP-153.
 
 ### S03 Sign-in: code
 
@@ -486,6 +487,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 - **Shows:**
   - the interface language (SWR-APP-058);
+  - the other language, "Andra språk": a language to which the learner can switch a question with one tap, or none, the default (SWR-APP-145);
   - the appearance: system, light or dark (SWR-APP-074);
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
@@ -494,7 +496,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the privacy notice and the terms (S26, SWR-APP-083);
   - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
   - **Proposal:** reporting the result of an official test (S21).
-- **Notes:** the development build also shows a choice of content package. Learners never see it.
+- **Notes:** the development build also shows a choice of content package and a button that shows the welcome tour again. Learners never see them.
 
 ### S25 Change the email address
 
@@ -546,6 +548,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Labels:** each names what its page shows, in a soft blue pill: a book on page 1, a signpost on page 2, the coach's own picture on page 3 and a grid on page 4. The label of page 1 is part of the picture and stands at its top, in the middle. The labels of pages 2 to 4 stand at the right, halfway between the wave and the page, where the wave rises and leaves more room than in the middle. Such a label fades out in the first 15 % of a swipe, before it reaches the wave, and the next page's label fades in at the end of the swipe.
 - **Design:** the screenshots of the four pages in [mockups/01-welcome-tour](mockups/01-welcome-tour/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
 - **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
+- **Notes:** the tour counts as seen as soon as the sign-in opens. A learner who closes the app on the sign-in gets Home without an account at the next start, not the tour.
 - **Requirements:** SWR-APP-151.
 
 ### S31 Getting to know a new learner
@@ -620,14 +623,13 @@ The launch adds these screens and functions. The pilot design does not need them
 | Function | What it needs | Requirements |
 |---|---|---|
 | Sign-in with BankID | A sign-in choice and the platform's authentication view | SWR-APP-089 |
-| Free tier without an account | Locked content, and a call to sign in or buy | SWR-APP-095, SWR-APP-096, SWR-APP-097 |
 | In-app purchase | Information on the access period, the pass guarantee and the right of withdrawal, and consent to immediate access | SWR-APP-101 to SWR-APP-105 |
 | End of access | The end date in the settings, and a notice on the home screen 7 days before | SWR-APP-107, SWR-APP-108, SWR-APP-109 |
 | Pass guarantee | A claim with the date of a failed test | SWR-APP-111 |
 | Guardians | Invite and remove a guardian, and a view with progress only | SWR-APP-092, SWR-APP-093, SWR-APP-094 |
 | Devices | A list of signed-in devices that the learner can sign out | SWR-APP-090, SWR-APP-091 |
 | Theory | Theory sections per test area, linked from the explanations | SWR-APP-047, SWR-APP-048 |
-| Study plan | A planned test date, a daily plan and reminders | SWR-APP-049, SWR-APP-050, SWR-APP-051 |
+| Study plan | A daily plan and reminders, from the test day of S31 | SWR-APP-050, SWR-APP-051 |
 | Result prompt | A question about the result after the planned test date | SWR-APP-057 |
 | Two languages at once | The question in a second language below the first | SWR-APP-063 |
 | A guess | Marking an answer as a guess | SWR-APP-029 |
@@ -708,9 +710,9 @@ These pilot requirements shape the design, but no screen shows them on its own:
 ## 13. What exists today
 
 - **The app runs** in the development build with `pnpm demo` (see the README). It holds the real car B questions as a preview, and a synthetic test package. The PO can show the designer the current screens on a phone.
-- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance, on milk white (D-131). Its colours meet the AA contrast ratios: text 16.6:1, muted text 7.1:1, accent 6.3:1, right 6.8:1 and wrong 5.9:1. These are working values, and the designer replaces them.
+- **Design tokens.** [tokens.ts](../../apps/learner/src/design/tokens.ts) holds the colours, spacing, font sizes, corner radius, touch size and icon size. Today the app has only a light appearance, on milk white (D-131). Its colours meet the AA contrast ratios: text 16.6:1, muted text 7.1:1, accent 6.3:1, right 6.8:1 and wrong 5.9:1. They follow the design language that the PO approved on 2026-12-15 in [design-language-board.png](mockups/design-language-board.png) (WP-054).
 - **Icons** come from Lucide, through lucide-react-native. The designer may choose another set, if its licence is on the allow-list in [licence-allowlist.json](../../tools/deps/licence-allowlist.json).
-- **Fonts.** The app uses the system font today. A custom font must be under a licence on the allow-list, such as the SIL Open Font License, and must cover the Swedish and Somali letters and Arabic script. Examples are Noto Sans with Noto Sans Arabic, and IBM Plex Sans with IBM Plex Sans Arabic.
+- **Fonts.** The app uses Readex Pro in the weights 400 and 600, one design of Latin and Arabic letters, from which the wordmark is drawn (ADR-012, D-130). It covers the Swedish and Somali letters and Arabic script, and it is under the SIL Open Font License 1.1, which is on the allow-list.
 - **Technology.** The app is built with Expo and React Native. Standard platform behaviour is cheap to build. Custom gestures, animations and effects cost more, and they must not slow down the question screens (SWR-APP-128).
 
 ## 14. What the designer delivers
@@ -764,3 +766,4 @@ Practical notes:
 | 0.19 | 2026-12-18 | WP-099: S31's test day and end are built. The test day opens the phone's own date picker, and the end pops the card's check with a success haptic when the page has come in. S03 greets an existing learner by the chosen name on the same phone; on a new phone this waits for WP-095. |
 | 0.20 | 2026-12-18 | D-141, from the PO's first test of S31 on a phone: the test day is picked in the app's own calendar (C32) in a sheet (C31), the first Svara senare or Hoppa över opens a sheet that says why S31 asks, back stops at the first question, the card shows the vehicle of the licence, and S31 is drawn hidden under S03 so that it comes in whole. |
 | 0.21 | 2026-12-19 | WP-101: the mockups get a folder for each part of the app, as the flowcharts do. The images of S29 and S30 move to `mockups/01-welcome-tour`, and S29 links its image. S02, S03 and S31 link their screenshots in `mockups/02-sign-in` and `mockups/03-new-learner`, which replace the drawings of the sign-in and of S31 (D-143). |
+| 0.22 | 2026-12-20 | WP-101: the facts follow the app as it is today. Section 6 says which screens are built with their design and which are test versions, and that S09, S16, S18 to S21 and the saved questions are built. S01 shows the free tier and its locks, and S02 offers to try without an account, which leave the table of the launch's functions; the test day of S31 also leaves it. S24 has the other language of the questions, S30 counts as seen when the sign-in opens, and section 13 names Readex Pro and the approved design language. |
