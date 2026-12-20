@@ -17,24 +17,18 @@
   const PAD = { l: 16, r: 16, t: 12, b: 12 };
   const base = `html=1;whiteSpace=wrap;fontFamily=${FONT};fontSource=${FONT_SOURCE};fontSize=14;fontColor=${C.muted};spacing=0;`;
   const box = `${base}rounded=1;absoluteArcSize=1;arcSize=22;align=left;verticalAlign=top;spacingLeft=${PAD.l};spacingRight=${PAD.r};spacingTop=${PAD.t};spacingBottom=${PAD.b};`;
-  const BORDER = {
-    built: `strokeColor=${C.line};strokeWidth=1.5;`,
-    partly: `strokeColor=${C.sandLine};strokeWidth=2;`,
-    missing: `strokeColor=${C.roseLine};strokeWidth=2;dashed=1;dashPattern=6 4;`,
-    launch: `strokeColor=${C.externalLine};strokeWidth=2;dashed=1;dashPattern=6 4;`,
-  };
+  // The charts show the app as it is today (D-143), so every box stands for something that exists.
   const KIND = {
-    screen: (n) => `${box}fillColor=#ffffff;${BORDER[n.code ?? 'built']}`,
-    subsystem: (n) => `${box}fillColor=#ffffff;${BORDER[n.code ?? 'built']}`,
+    screen: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
+    subsystem: () => `${box}fillColor=#ffffff;strokeColor=${C.line};strokeWidth=1.5;`,
     state: () => `${box}fillColor=${C.rose};strokeColor=${C.roseLine};strokeWidth=1.5;`,
     ok: () => `${box}fillColor=${C.okFill};strokeColor=${C.okLine};strokeWidth=1.5;`,
-    step: (n) => `${box}fillColor=${C.step};${n.code === 'missing' ? BORDER.missing : n.code === 'launch' ? BORDER.launch : `strokeColor=${C.stepLine};strokeWidth=1.5;`}`,
+    step: () => `${box}fillColor=${C.step};strokeColor=${C.stepLine};strokeWidth=1.5;`,
     external: () => `${box}fillColor=${C.external};strokeColor=${C.externalLine};strokeWidth=1.5;dashed=1;dashPattern=6 4;`,
     decision: () => `${base}rhombus;fillColor=${C.sand};strokeColor=${C.sandLine};strokeWidth=2;fontStyle=1;fontColor=${C.text};spacingLeft=30;spacingRight=30;align=center;verticalAlign=middle;`,
     start: () => `${base}rounded=1;arcSize=50;fillColor=${C.text};strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;spacingLeft=16;spacingRight=16;align=center;verticalAlign=middle;`,
     connector: () => `${base}rounded=1;arcSize=50;fillColor=${C.accentSoft};strokeColor=${C.accent};strokeWidth=1.8;fontColor=${C.accent};fontStyle=1;spacingLeft=16;spacingRight=16;align=center;verticalAlign=middle;`,
     note: () => `${base}shape=partialRectangle;top=0;right=0;bottom=0;left=1;fillColor=none;strokeColor=${C.wave};strokeWidth=3;align=left;verticalAlign=top;spacingLeft=14;spacingTop=2;fontSize=13;`,
-    gap: () => `${base}shape=partialRectangle;top=0;right=0;bottom=0;left=1;fillColor=none;strokeColor=${C.roseLine};strokeWidth=3;align=left;verticalAlign=top;spacingLeft=14;spacingTop=2;fontSize=13;`,
     // A screen of the app as a picture. shot() draws the picture; this frame stands for it in the legend.
     shot: () => `rounded=1;absoluteArcSize=1;arcSize=8;html=1;fillColor=#ffffff;strokeColor=${C.stepLine};strokeWidth=1.5;`,
   };
@@ -46,15 +40,13 @@
     back: `strokeColor=${C.back};strokeWidth=1.6;dashed=1;dashPattern=6 5;`,
     problem: `strokeColor=${C.problem};strokeWidth=1.8;`,
     green: `strokeColor=${C.green};strokeWidth=2.2;`,
-    missing: `strokeColor=${C.roseLine};strokeWidth=2;dashed=1;dashPattern=6 4;`,
     data: `strokeColor=${C.accent};strokeWidth=1.6;dashed=1;dashPattern=2 4;startArrow=block;startFill=1;startSize=6;`,
     twoWay: `strokeColor=${C.text};strokeWidth=1.8;startArrow=block;startFill=1;startSize=7;`,
   };
+  // The state of a screen's design in the app.
   const PILL = {
-    built: ['Built', C.okFill, C.green], partly: ['Partly built', C.sand, '#6f4b00'],
-    missing: ['Not built', C.rose, '#9b2c1f'], launch: ['Launch', C.external, C.muted],
-    designed: ['Designed', C.accentSoft, C.accent], described: ['Described', C.external, C.muted],
-    none: ['No UX', C.rose, '#9b2c1f'],
+    designed: ['Designed', C.accentSoft, C.accent],
+    plain: ['Test version', C.external, C.muted],
   };
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
@@ -69,11 +61,10 @@
   function labelHtml(n) {
     if (n.kind === 'decision' || n.kind === 'start' || n.kind === 'connector') return keepIds(n.html ?? n.title);
     let s = '';
-    if (n.title !== undefined) s += `<div style="font-size:${n.kind === 'subsystem' ? 17 : n.kind === 'note' || n.kind === 'gap' ? 13.5 : 15.5}px;font-weight:600;color:${C.text};line-height:1.3;">${keepIds(n.title)}</div>`;
+    if (n.title !== undefined) s += `<div style="font-size:${n.kind === 'subsystem' ? 17 : n.kind === 'note' ? 13.5 : 15.5}px;font-weight:600;color:${C.text};line-height:1.3;">${keepIds(n.title)}</div>`;
     for (const p of n.text ?? []) s += `<div style="margin-top:5px;line-height:1.4;">${keepIds(p)}</div>`;
     if (n.items) s += `<div style="margin-top:4px;line-height:1.4;">${n.items.map((i) => `<div style="padding-left:13px;text-indent:-13px;margin-top:2px;">•&nbsp;${keepIds(i)}</div>`).join('')}</div>`;
-    const showCode = n.code && (n.kind !== 'step' || n.code !== 'built');
-    const pills = (showCode ? pill(n.code) : '') + (n.ux ? pill(n.ux) : '');
+    const pills = n.ux ? pill(n.ux) : '';
     const ids = (n.ids ?? '').split(', ').filter(Boolean).map((i) => `<span style="white-space:nowrap;">${i}</span>`).join(', ');
     if (pills || ids) s += `<div style="margin-top:9px;font-size:12px;line-height:20px;color:${C.faint};">${pills}${ids}</div>`;
     return s + (n.html ?? '');
@@ -96,7 +87,7 @@
   function measure(n) {
     if (n.kind === 'shot') return Math.round((n.w * IMG[n.src].naturalHeight) / IMG[n.src].naturalWidth);
     if (n.kind === 'start' || n.kind === 'connector') return Math.max(44, measureHtml(labelHtml(n), n.w - 34, 14, 'bold') + 22);
-    if (n.kind === 'note' || n.kind === 'gap') return measureHtml(labelHtml(n), n.w - 16, 13) + 8;
+    if (n.kind === 'note') return measureHtml(labelHtml(n), n.w - 16, 13) + 8;
     if (n.kind === 'decision') return 110;
     return measureHtml(labelHtml(n), n.w - PAD.l - PAD.r - 2) + PAD.t + PAD.b + 4;
   }
@@ -236,27 +227,26 @@
     const L = {
       screen: 'A screen', subsystem: 'A subsystem, with its own chart', step: 'What the app or a server does',
       state: 'A message or a problem', ok: 'A success', decision: 'A choice', start: 'Where the flow starts or ends',
-      connector: 'Another chart', external: 'A service outside Kortklar', note: 'A note', gap: 'A gap between the code and the UX specification',
+      connector: 'Another chart', external: 'A service outside Kortklar', note: 'A note',
       shot: 'A screen as the app shows it',
     };
     const items = [];
-    for (const k of ['shot', 'screen', 'subsystem', 'step', 'state', 'ok', 'decision', 'start', 'connector', 'external', 'note', 'gap']) if (used.has(k)) items.push({ k, label: L[k] });
+    for (const k of ['shot', 'screen', 'subsystem', 'step', 'state', 'ok', 'decision', 'start', 'connector', 'external', 'note']) if (used.has(k)) items.push({ k, label: L[k] });
     if (S.nodes.some((n) => n.hot)) items.splice(used.has('shot') ? 1 : 0, 0, { hs: true, label: 'Where the learner taps' });
     const eused = new Set(S.edges.map((e) => e.style ?? 'main'));
-    const EL = { main: 'The way', twoWay: 'There and back', back: 'Back', problem: 'A problem', green: 'Without an account', missing: 'A way not built yet', data: 'Data between parts' };
-    for (const k of ['main', 'twoWay', 'back', 'problem', 'green', 'missing', 'data']) if (eused.has(k)) items.push({ e: k, label: EL[k] });
+    const EL = { main: 'The way', twoWay: 'There and back', back: 'Back', problem: 'A problem', green: 'Without an account', data: 'Data between parts' };
+    for (const k of ['main', 'twoWay', 'back', 'problem', 'green', 'data']) if (eused.has(k)) items.push({ e: k, label: EL[k] });
     if (S.edges.some((e) => e.label && e.label.kind === 'button')) items.push({ b: true, label: 'A button, with its Swedish text' });
     if (S.edges.some((e) => e.label && e.label.kind === 'link')) items.push({ l: true, label: 'A link, with its Swedish text' });
     let x = M, y = top;
     for (const it of items) {
       const tw = measureWidth(it.label, 13.5) + 8;
-      const sw = it.b ? 78 : it.l ? 64 : it.hs ? 34 : it.k === 'note' || it.k === 'gap' || it.k === 'shot' ? 16 : 46;
+      const sw = it.b ? 78 : it.l ? 64 : it.hs ? 34 : it.k === 'note' || it.k === 'shot' ? 16 : 46;
       const w = sw + 10 + tw;
       if (x + w > PAGE - M) { x = M; y += 38; }
       if (it.k) {
-        const n = { kind: it.k, code: 'built' };
-        const sh = it.k === 'decision' || it.k === 'shot' ? 26 : it.k === 'note' || it.k === 'gap' ? 22 : 24;
-        vertex(id(), '', KIND[it.k](n), x, y + (26 - sh) / 2, sw, sh);
+        const sh = it.k === 'decision' || it.k === 'shot' ? 26 : it.k === 'note' ? 22 : 24;
+        vertex(id(), '', KIND[it.k](), x, y + (26 - sh) / 2, sw, sh);
       } else if (it.hs) {
         vertex(id(), '', HOT, x, y + 5, sw, 16);
       } else if (it.e) {
@@ -270,19 +260,16 @@
       x += w + 28;
     }
     y += 44;
-    // The status of each box: in the code and in the UX specification.
+    // The state of each screen's design.
     const boxes = [...S.nodes, ...(S.groups ?? [])];
-    const codeUsed = ['built', 'partly', 'missing', 'launch'].filter((k) => boxes.some((n) => n.code === k && (n.kind !== 'step' || k !== 'built')));
-    const uxUsed = ['designed', 'described', 'none'].filter((k) => boxes.some((n) => n.ux === k));
+    const uxUsed = ['designed', 'plain'].filter((k) => boxes.some((n) => n.ux === k));
     const EXPLAIN = {
-      built: 'in the app today', partly: 'in the app, without all that the UX specification asks', missing: 'not in the app yet',
-      launch: 'for the launch, after the pilot', designed: 'drawn and approved in docs/06-ux/mockups',
-      described: 'described in the UX specification, not drawn yet', none: 'not in the UX specification',
+      designed: 'built with its design, whose pictures are in docs/06-ux/mockups',
+      plain: 'a plain version for testing the functions, until its design is made',
     };
-    for (const group of [codeUsed, uxUsed]) {
-      if (group.length === 0) continue;
+    if (uxUsed.length > 0) {
       x = M;
-      for (const k of group) {
+      for (const k of uxUsed) {
         const html = `${pill(k)}<span style="font-size:13.5px;color:${C.muted};">${EXPLAIN[k]}</span>`;
         const tw = measureWidth(html, 13.5) + 8;
         if (x + tw > PAGE - M) { x = M; y += 32; }
@@ -311,7 +298,7 @@
       if (g.id) N[g.id] = { x: gx, y: gt, w: gx2 - gx, h: gb - gt };
       // A group with a title is labelled like a screen, with its status and IDs.
       const titled = g.title !== undefined;
-      const label = titled ? labelHtml({ kind: 'screen', title: g.title, text: g.text, code: g.code, ux: g.ux, ids: g.ids }) : g.label;
+      const label = titled ? labelHtml({ kind: 'screen', title: g.title, text: g.text, ux: g.ux, ids: g.ids }) : g.label;
       vertex(g.id ?? id(), label, `${base}rounded=1;absoluteArcSize=1;arcSize=36;fillColor=${C.group};strokeColor=none;align=left;verticalAlign=top;spacingLeft=20;spacingRight=20;spacingTop=${titled ? 16 : 12};fontStyle=${titled ? 0 : 1};fontSize=13.5;fontColor=${C.muted};`, gx, gt, gx2 - gx, gb - gt);
     }
     // An edge from or to a place to tap is drawn over the pictures, so that it visibly starts at the place.

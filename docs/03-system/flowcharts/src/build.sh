@@ -2,11 +2,11 @@
 # Draws the flowcharts of docs/03-system/flowcharts from their specs (D-142).
 #
 #   src/build.sh                                   draws every chart
-#   src/build.sh system 01-first-start             draws the chart and the folder named
-#   src/build.sh 01-first-start/screen-flow        draws one chart of a folder
+#   src/build.sh system 01-welcome-tour             draws the chart and the folder named
+#   src/build.sh 01-welcome-tour/screen-flow        draws one chart of a folder
 #
 # A spec in src/specs draws the chart at the same place outside src: the spec
-# src/specs/01-first-start/flowchart.spec.js draws 01-first-start/flowchart.drawio.svg.
+# src/specs/01-welcome-tour/flowchart.spec.js draws 01-welcome-tour/flowchart.drawio.svg.
 # It lays each spec out in Chrome with the app's font Readex Pro (engine.js),
 # exports it with the draw.io desktop app as an editable .drawio.svg, embeds
 # the font, and saves a preview image in a temporary folder, or in PREVIEW.

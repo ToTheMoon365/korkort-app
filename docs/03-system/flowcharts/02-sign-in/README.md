@@ -1,0 +1,25 @@
+# Sign-in
+
+The sign-in with an email code: S02 with the terms of S04, and S03, in the two places where the sign-in opens. Over the welcome tour it leads to S31 or Home, and as a screen of its own it opens from a lock, the settings, the coach or the purchase.
+
+| | |
+|---|---|
+| Screens | S02 Sign-in: email address, with S04 Accept the terms in it; S03 Sign-in: code |
+| Design | Built with its design |
+| Requirements | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-API-009 to SWR-API-012 |
+| Decisions | D-116, D-134, D-135, D-138 |
+| Work packages | WP-057, WP-058 |
+
+## The flowchart
+
+Every message and problem of the two steps, and where the sign-in leads.
+
+[![The flowchart of the sign-in](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+## Where it leads
+
+- [03 Getting to know a new learner](../03-new-learner/README.md), after the right code of a new account.
+- [04 Home](../04-home/README.md), signed in, and after "Prova gratis utan konto".
+- [10 Access and purchase](../10-access-and-purchase/README.md), after a lock, when the account has no access.
+
+What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).
