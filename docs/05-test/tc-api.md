@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.16
-date: 2026-12-18
+version: 1.17
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the backend. Integration tests run with Vitest against PostgreSQL in CI, the local OIDC test server for eID, Mollie's test mode and the stores' test environments. Load tests run in an environment equal to production. The [test plan](test-plan.md) describes the levels, the test data and the environments. Some API requirements are verified together with the app in [tc-app.md](tc-app.md).
 
-This file has 54 test cases: 43 integration, 9 review, 2 analysis.
+This file has 64 test cases: 53 integration, 9 review, 2 analysis.
 
 ## 1. Reports from learners
 
@@ -584,6 +584,18 @@ level: integration
 status: approved
 ```
 
+### TC-API-064 Check answers in the sync
+
+Upload an answer event marked as a check answer for a check question of the release, then the same event again, then an event marked as a check answer for an ID that is no check question of the release. Then sync a second device of the account. Expected: the first event is stored once and confirmed both times, the third is rejected, and the second device gets the first event in its sync.
+
+```test
+id: TC-API-064
+title: Check answers in the sync
+verifies: SWR-API-109, SYS-209
+level: integration
+status: approved
+```
+
 ## 9. Metrics, surveys and reports
 
 ### TC-API-038 Product metrics
@@ -817,3 +829,4 @@ status: approved
 | 1.14 | 2026-12-16 | Change request for D-134: TC-API-060 checks that the API serves the free tier, and only it, without sign-in. TC-API-061 checks that only the answers to free-tier questions made before sign-in join the account. |
 | 1.15 | 2026-12-16 | TC-API-060 and TC-API-061 passed: Vitest tests in services/api/test/free-tier.test.ts that carry their IDs (WP-086). TC-API-060 follows the pilot, in which the app carries its releases and the API serves no other content of a package: the free tier holds no other question, and the coach refuses a learner without an account. |
 | 1.16 | 2026-12-18 | Change request for D-140: TC-API-062 checks that the answers to a new learner's first questions are kept with the account and deleted with it, and TC-API-063 that the answer to a right code says whether it created the account and gives the chosen name. |
+| 1.17 | 2026-12-20 | Change request for the plan (D-152, D-155): TC-API-064 checks that the answers of the checks of the moments come into the sync. The introduction counts every test case. |

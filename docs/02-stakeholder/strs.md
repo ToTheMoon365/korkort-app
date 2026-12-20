@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.9
+version: 1.10
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-147, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -66,6 +66,8 @@ A requirement with a later phase can still constrain the design from the start. 
 **S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The pilot takes no payments, because the PO decides how Kortklar is sold when all its functions work well (D-145). The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
 
 **S-6 Private learner in the traffic simulator.** Noah, 18, studies without a driving school. At a crossroads without signs, he taps the cars in the order in which he thinks they may drive. The app plays his order, and the scene stops just before a car from his right reaches his own. He sees why the right-hand rule gave that car priority and which provision says so, and then solves the same crossroads mirrored and with a cyclist. In the stopping-distance exercise, he sees that on a wet road at night his car does not stop within the reach of its dipped headlights at his speed, and how much slower he must drive.
+
+**S-7 Private learner who follows Din plan.** Elin, 17, has her test in 47 days. Home says that she will be kortklar around 20 January, and that her next step is Väjningsplikt, because she knows some of its answers but not the rule yet. She reads the lesson with its animated pictures and has a paragraph read aloud. She answers three of the four questions of the check right, so the moment turns orange, and the plan goes on and comes back to it when every moment is done. Before her next driving lesson, she opens Boken and reads about roundabouts.
 
 ## 4. Business goals
 
@@ -334,10 +336,10 @@ title: Theory lessons
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: BG-003
-sources: D-011, D-146
-rationale: Learners need theory to understand the questions, and driving schools expect a theory book. Animated scenes from the traffic simulator show what the text says, cost little to make and change with a content release, so they take the place of video lessons for now (D-146). In the pilot, explanations and cited sources carry the theory.
+sources: D-011, D-146, D-152, D-154
+rationale: Learners need theory to understand the questions, and driving schools expect a theory book. Animated scenes from the traffic simulator show what the text says, cost little to make and change with a content release, so they take the place of video lessons for now (D-146). The pilot has the lessons too, in Kortklar's own words, one for each moment of the theory, as a book with a door of its own on Home (D-152, D-154).
 ```
 
 ### STK-012 Study plan
@@ -350,10 +352,10 @@ title: Study plan
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: BG-003
-sources: OPP-03
-rationale: A plan towards a date keeps learners active. The competitor offers only a fixed study order.
+sources: OPP-03, D-148, D-155
+rationale: A plan towards a date keeps learners active. The competitor offers only a fixed study order. Din plan on Home is this plan from the pilot, moment by moment (D-148, D-155).
 ```
 
 ### STK-013 Video content
@@ -466,6 +468,38 @@ phase: launch
 parents: BG-003
 sources: D-146
 rationale: A private learner has no teacher who notices what they misunderstand. Naming the misunderstanding, such as mixing up the duty to give way and the duty to stop, targets the cause of many wrong answers at once (D-146).
+```
+
+### STK-068 Understanding of each moment
+
+The learner shall be able to find out which moments of the theory they have understood.
+
+```req
+id: STK-068
+title: Understanding of each moment
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-003
+sources: D-152
+rationale: The course plan for B makes self-evaluation part of every moment of the education (TSFS 2011:20), and a private learner has no teacher who notices what they have missed. A few questions after each lesson show the learner, and the plan, what is understood and what needs another reading (D-152).
+```
+
+### STK-069 Theory that covers the course plan
+
+The learner shall be able to study every goal of the authority's course plan for their licence.
+
+```req
+id: STK-069
+title: Theory that covers the course plan
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: BG-003, BG-007
+sources: D-151
+rationale: The PO wants the moments to come from real course literature (D-151). The official course plan for B, Transportstyrelsen's TSFS 2011:20, sets the goals that every course book follows, so a theory that covers each goal leaves no gap before the test, and a driving school can trust it (BG-007).
 ```
 
 ### 5.2 Language and accessibility
@@ -1273,3 +1307,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.7 | 2026-12-14 | Change request for D-127: STK-063 lets the learner pay with Klarna from the launch. |
 | 1.8 | 2026-12-18 | Change request for D-140: STK-064 lets a learner whose account is new tell the product what to call them, their picture, their licence, how far they have come and when their test is. |
 | 1.9 | 2026-12-20 | Change request for D-144 to D-147: STK-065 lets the learner act in traffic situations and see the consequence, STK-066 trains hazard perception from the launch, and STK-067 names the misunderstandings that wrong answers show. STK-011 makes the theory lessons with animated scenes, STK-018 reads them aloud, and STK-025 puts traffic situations in the free tier. STK-026 and STK-027 move from the pilot to the launch, because payments wait until all functions work well (D-145). Scenario S-5 takes no payments, scenario S-6 shows the simulator, and the scope leaves out what D-147 says no to. |
+| 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): STK-068 lets the learner find out which moments of the theory they have understood, and STK-069 lets them study every goal of the authority's course plan. STK-011, the theory lessons, and STK-012, the study plan, move from the launch to the pilot, because Din plan and the book are part of the pilot's Home (D-148, D-154). Scenario S-7 follows a learner through Din plan and the book. |

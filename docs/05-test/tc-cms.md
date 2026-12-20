@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.8
-date: 2026-12-16
+version: 1.9
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the content schema, the content checks and the content build. Unit tests run with Vitest on the test package and on fixtures that each contain one deliberate fault. The [test plan](test-plan.md) describes the test package and the environments.
 
-This file has 28 test cases: 17 unit, 7 integration, 1 system, 3 review.
+This file has 36 test cases: 22 unit, 7 integration, 1 system, 6 review.
 
 ## 1. Questions, explanations and sources
 
@@ -94,13 +94,13 @@ status: passed
 
 ## 3. Study content
 
-### TC-CMS-007 Theory, links and video
+### TC-CMS-007 Lessons, links and video
 
-Validate theory sections in every content language, a question that links to a theory section outside the release, and a question with a video and an explanation with a video block. Expected: the theory sections and the video media validate, and the link outside the release is rejected.
+Validate lessons in every content language with their paragraphs, pictures, scenes and the sources of each paragraph, a release in which the knowledge point of a question belongs to no moment, one in which it belongs to two moments, and a question with a video and an explanation with a video block. Expected: the lessons and the video media validate, and both releases with a wrong link are rejected.
 
 ```test
 id: TC-CMS-007
-title: Theory, links and video
+title: Lessons, links and video
 verifies: SWR-CMS-010, SYS-043, SWR-CMS-011, SYS-044, SWR-CMS-012, SYS-047
 level: unit
 status: approved
@@ -116,6 +116,66 @@ title: Road sign model and categories
 verifies: SWR-CMS-049, SYS-041, SWR-CMS-050, SWR-CMS-051
 level: unit
 status: passed
+```
+
+### TC-CMS-032 Moments and the goals of the course plan
+
+Validate the moments of the test package, each with its test area, its name in every content language, its place in the book, its place in the plan, its estimated minutes, its knowledge points and the goals that it covers, and the goals of the course plan with their chapters and sections. Then validate a moment without a test area and one without a place in the plan. Expected: the moments and the goals validate, and the two moments that lack a field are rejected.
+
+```test
+id: TC-CMS-032
+title: Moments and the goals of the course plan
+verifies: SWR-CMS-055, SWR-CMS-056, SYS-205
+level: unit
+status: approved
+```
+
+### TC-CMS-033 Coverage of the course plan
+
+Build a release in which every goal of the course plan is covered by a moment, then remove the only moment that covers one goal and build again. Expected: the first release passes, and the second is rejected with the goal that no moment covers.
+
+```test
+id: TC-CMS-033
+title: Coverage of the course plan
+verifies: SWR-CMS-057, SYS-206
+level: unit
+status: approved
+```
+
+### TC-CMS-034 Check questions
+
+Validate moments with two, three, five and six check questions, each with its answer options, its right answer and its explanation in every content language, and build a release. Expected: the moments with three and five questions validate, those with two and six are rejected, and the question bank of the release holds no check question.
+
+```test
+id: TC-CMS-034
+title: Check questions
+verifies: SWR-CMS-058, SWR-CMS-059, SYS-208
+level: unit
+status: approved
+```
+
+### TC-CMS-035 Sources in a lesson
+
+Validate a lesson in which every paragraph references a provision, the course plan or a publication of an authority, and a lesson with one paragraph without a source. Expected: the first lesson validates, and the second is rejected with the paragraph that lacks a source.
+
+```test
+id: TC-CMS-035
+title: Sources in a lesson
+verifies: SWR-CMS-060, SYS-215
+level: unit
+status: approved
+```
+
+### TC-CMS-036 Moments against course books
+
+Compare the moments of car B with the tables of contents of two current course books for car B, and keep the notes in `.research/` (D-151). Expected: every topic that a book gives a chapter or a section of its own is covered by a moment, and no name, text or order of a book is copied.
+
+```test
+id: TC-CMS-036
+title: Moments against course books
+verifies: SYS-206
+level: review
+status: approved
 ```
 
 ## 4. Languages and translations
@@ -417,3 +477,4 @@ status: approved
 | 1.6 | 2026-12-13 | TC-CMS-006 passed. The review on 2026-12-13 compared the car B format with Trafikverket's pages on the knowledge test for B (last updated 25 November 2026) and on adapted tests (last updated 15 May 2026). The test has 70 questions ("Provet innehåller 70 frågor med svarsalternativ"), 5 of them are test questions that do not count, so 65 are scored, 52 points pass ("Får du 52 poäng eller mer är provet godkänt"), and the time is 50 minutes ("Provtiden är 50 minuter"). The extended time for B is 75 minutes for the written test, and the oral tests take 90 minutes. Both pages are in the record of the check in `content/se-b/package.yaml`. `pnpm content:release` requires that record with the first release and with every change of the format, and `tools/content/content.test.ts` tests it (SWR-CMS-007). The format does not list the tests with an interpreter, which take 100 minutes for the written test of B and 120 minutes for the oral tests. |
 | 1.7 | 2026-12-16 | Change request for D-134: TC-CMS-030 checks the free exam's own format, and TC-CMS-031 reviews the free tier of car B. |
 | 1.8 | 2026-12-16 | TC-CMS-024 and TC-CMS-030 passed: Vitest tests in tools/content that carry their IDs build releases of the test package with its free tier, with 50 free practice questions, and with faulty free exam formats and exams (WP-085). |
+| 1.9 | 2026-12-20 | Change request for the plan (D-151, D-152, D-155): TC-CMS-032 to TC-CMS-035 check the moments and the goals of the course plan, the coverage of the course plan, the check questions and the sources of a lesson, and TC-CMS-036 reviews the moments against two course books. TC-CMS-007 checks the lessons and the link from a question through the moment of its knowledge point. The introduction counts every test case. |

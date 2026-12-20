@@ -4,6 +4,8 @@ S01, the home screen, with the pages of the five parts of the app, as the PO app
 
 This is the third proposal. The PO decided on 2026-12-20 that Home is a hub (D-148): one screen with a door to each part of the app, and a page for each part with its own pages, so that the app shows the functions it has and the learner always knows where they are. The first two proposals, a long Home that scrolls, stay in git's history at `bd59b22` and `76f25ba`.
 
+After the PO approved this design, the PO gave the book a door of its own on Home (D-154), so Home gets a sixth door, Boken, in a colour of its own. The door and the pages of the book are designed in WP-132 (#285), and these images get the door when the PO has approved it.
+
 | File | What it shows | The PO's review |
 |---|---|---|
 | `home-three-learners.png` | Home for three new learners who knew different amounts before they came: Noah at the first start, who has not booked the test, Elin a week in, and Amina, S31's learner, ten days before her test. Home fits on one screen: where the learner stands, with the card in its ring on the plan's green; a door to each of the five parts, each in its part's colour with a drawing of its own and a line made for the learner; and the plan's next step just over Börja. Din plan is green, the colour of progress, and its green deepens from Noah to Amina as the learner comes closer to kortklar. | Approved on 2026-12-20, with a colour of its own for each part and Din plan's green that deepens with progress. Not built yet (D-153) |
