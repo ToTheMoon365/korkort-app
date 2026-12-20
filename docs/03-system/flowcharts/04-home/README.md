@@ -15,7 +15,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 ## The next step, proposed
 
-WP-060 (#190) proposes how Home chooses the one next step that it offers, and the texts round it. The chart is drawn on the branch of WP-060 for the PO's approval (D-143), and its boxes marked "Proposed" are not built yet. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
+WP-060 (#190) proposes how Home plans the learner's way to the test moment by moment, how it chooses the moment to practise now, and the texts round it. The chart is drawn on the branch of WP-060 for the PO's approval (D-143), and its boxes marked "Proposed" are not built yet. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
 
 [![How Home chooses the next step](next-step.drawio.svg)](next-step.drawio.svg)
 

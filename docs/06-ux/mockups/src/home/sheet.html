@@ -38,33 +38,34 @@ svg.arrows { position: absolute; left: 0; top: 0; }
 <script src="home.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
-// Three sheets: ?view=learners, Home for three new learners; ?view=drive, the car driving to the next stop;
-// ?view=first, the first session's result and the pass that follows it.
+// Four sheets: ?view=learners, Home for three new learners; ?view=moments, the whole of Home and what a tap
+// on a moment or a driving lesson opens; ?view=drive, the car driving to the next moment; ?view=first, the
+// first session's result and the pass that follows it.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
 // An ID such as (SWR-APP-158) never breaks across two lines.
 const keep = text => text.replace(/\((?:SWR|SYS|WP|D|S)[^)]*\)/g, m => `<span style="white-space:nowrap">${m}</span>`);
 const html = [], svg = [];
-const framed = (state, x, y) => html.push(`<div class="frame" style="left:${x}px;top:${y}px;width:${PW}px;height:${PH}px">${state}</div>`);
+const framed = (state, x, y, h = PH) => html.push(`<div class="frame" style="left:${x}px;top:${y}px;width:${PW}px;height:${h}px">${state}</div>`);
 const cap = (x, y, id, text) => html.push(`<div class="cap" style="left:${x}px;top:${y - 34}px"><b>${id}</b> ${text}</div>`);
-const about = (x, y, w, text) => html.push(`<div class="about" style="left:${x}px;top:${y}px;width:${w}px">${keep(text)}</div>`);
-const line = d => svg.push(`<path d="${d}" fill="none" stroke="#3d4757" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>`);
+const about = (x, y, w, text, id = '') => html.push(`<div class="about"${id ? ` id="${id}"` : ''} style="left:${x}px;top:${y}px;width:${w}px">${keep(text)}</div>`);
+const arrow = d => svg.push(`<path d="${d}" fill="none" stroke="#3d4757" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>`);
 const label = (text, x, y, w) => html.push(`<div class="txt" style="left:${x}px;top:${y}px;width:${w}px">${text}</div>`);
 let SHEET_W, SHEET_H, title, sub;
 
 if (VIEW === 'learners') {
-  const X = i => M + i * (PW + GAP), SIDE = X(3), SIDE_W = 500;
-  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
-  title = 'Home: three new learners, one coach';
-  sub = `S01, a proposal for WP-060 (#190) for the PO's approval. Home answers three questions at a glance: where the learner stands, in the ring round the card, which fills green towards the check, and in plain words; what to do next, in one step that the app chooses, with its reason; and whether the learner makes it, on the road to the test with the day the learner is likely ready. The three learners are new in the app and differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const X = i => M + i * (PW + GAP), SIDE = X(3), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 330;
+  title = 'Home: one plan, made for each learner';
+  sub = `S01, a proposal for WP-060 (#190) for the PO's approval. Home opens on the learner's plan: the ring round the card, which fills green towards the check, and the likely score in plain words; the moment to practise now, which stands out as a card on the colour of its area, with its reason; and the road of moments to the test, with the day the learner is likely ready. Börja starts the moment. Under the plan, Home holds the moments for a driving lesson and every moment of the five areas. The three learners are new in the app and differ in what they knew before. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const learners = [
     [HOME.noah(), 'Noah', 'has just begun and not booked: the first start',
-      `He answered ${q('Jag har inte bokat provet än')} in S31, so his card has no test day, and the road ends where it is time to book. No answers yet, so the ring is empty. The first step comes from his level (SWR-APP-158), and ${q('Välj själv')} offers the rest.`],
+      `He answered ${q('Jag har inte bokat provet än')} in S31, so his card has no test day, and the road ends at kortklar, when it is time to book. No answers yet, so the ring is empty. His first moment comes from his level (SWR-APP-158), and one line says, the first time, what the plan is.`],
     [HOME.elin(), 'Elin', 'has studied some: a week in',
-      `The ring is three quarters of the way to the check, and the text says what it means: likely 47 of 65, and 52 passes. The next step is a rule that she answers right in one question and wrong in others. The road says when she is likely ready.`],
+      `Nine moments are ready, and the ring is three quarters of the way to the check: likely 47 of 65, and 52 passes. Her moment now is a rule that she answers right in one question and wrong in others. The road says when she is likely ready.`],
     [HOME.amina(), 'Amina', 'knew a lot and has 10 days: after the first exam',
-      `S31's Amina. Her first exam passed the first two stops. She would pass 7 times in 10 today, and the ring is full at 9 in 10. Her plan speaks when it matters, such as the day before Christmas Eve: ${q('Imorgon är julafton, och den är ledig i din plan.')}`],
+      `S31's Amina. Her first exam showed 26 moments ready, so her plan is whole exams, what they miss, and the five moments left. She would pass 7 times in 10 today, and the ring is full at 9 in 10. Her plan speaks when it matters: ${q('Imorgon är julafton, och den är ledig i din plan.')}`],
   ];
   learners.forEach(([state, name, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
@@ -72,13 +73,14 @@ if (VIEW === 'learners') {
   html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
     <h2>What is new here</h2>
     <ol>
-      <li><b>One next step, chosen for the learner, with its reason.</b> Not a menu of tiles to choose from. ${q('Välj själv')} keeps every way to practise one tap away.</li>
-      <li><b>Where the learner stands, honestly.</b> Not the share of questions done, and not an emoji. The ring fills green towards the check, and the words say it plainly: ${q('troligen 47 av 65')} or ${q('7 gånger av 10')}. The app knows how sure it is, so it can say it from the first session.</li>
+      <li><b>One plan, made for the learner, moment by moment.</b> Not a menu of tiles. The moment to practise now stands out with its reason, and Börja starts it. The road shows what follows, from the first moment to kortklar.</li>
+      <li><b>Everything in sight.</b> Under the plan: the moments for the next driving lesson, and all 31 moments of the five areas, like the contents of a book. ${q('Välj själv')} takes the learner down there, any moment is one tap away, and the plan waits.</li>
+      <li><b>Where the learner stands, honestly.</b> The ring fills green towards the check, and the words say it plainly: ${q('troligen 47 av 65')} or ${q('7 gånger av 10')}. The app knows how sure it is, so it can say it from the first session.</li>
       <li><b>A forecast.</b> The day the learner is likely ready, against the day of the test, and the minutes a day that it takes. Without a booked test, the app says when it is time to book.</li>
-      <li><b>Rules, not answers.</b> A rule counts as known when its questions are answered right, not one of them. The app tells an answer learnt by heart from a rule understood, from the knowledge point of each question.</li>
-      <li><b>A calm plan in minutes.</b> No streaks, no red badges, no guilt. The row under the button says how far today's plan has come, and a free day is part of the plan.</li>
-      <li><b>One brain on the phone.</b> It chooses from the learner's own answers, also offline, and calls no AI service.</li>
-      <li><b>Made by hand.</b> Our own drawings, the card, the wave and the road with the learner's car, and plain sentences. Each test area has its own soft colour, and green is progress. No decorative icons and no small widgets that compete for the eye.</li>
+      <li><b>Rules, not answers.</b> A rule counts as known when its questions are answered right, not one of them, from the knowledge point of each question.</li>
+      <li><b>A calm plan in minutes.</b> No streaks, no red badges, no guilt. The row under the button says how far today's plan has come.</li>
+      <li><b>One brain on the phone.</b> It plans from the learner's own answers, also offline, and calls no AI service. The coach stays in each question, for when the explanation is not enough (S17).</li>
+      <li><b>Made by hand.</b> Our own drawings, the card, the wave and the road with the learner's car, and plain sentences. Each area has its own soft colour, and green is progress.</li>
     </ol>
     <div class="gap"></div>
     <h2>Home follows the learner</h2>
@@ -87,30 +89,59 @@ if (VIEW === 'learners') {
       <li><b>The test day.</b> ${q('Lycka till, Amina.')} A short warm-up, and what to bring.</li>
       <li><b>After the test day.</b> ${q('Hur gick provet?')} (S21), and the answer tunes the forecasts.</li>
       <li><b>After 14 days away.</b> S23, then a warm-up from what the learner knew.</li>
-      <li><b>Today's plan done.</b> ${q('Klart för idag.')} The next step stays for a learner who wants more.</li>
     </ul>
     <div class="gap"></div>
     <h2>Where the rest is</h2>
     <ul>
-      <li><b>The card</b> opens Progress (S16): the five areas, the road and the history.</li>
-      <li><b>The round button</b> opens the settings (S24), where the other screens have their back button.</li>
-      <li><b>${q('Välj själv')}</b> opens every way to practise: an area, a whole exam, the road signs and the saved questions. No tab bar.</li>
+      <li><b>The card</b> opens Progress (S16). <b>The round button</b> opens the settings (S24).</li>
+      <li><b>${q('Välj själv')}</b> scrolls Home down to every moment. No tab bar.</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'moments') {
+  const X = i => M + i * (PW + GAP), W3 = 3 * PW + 2 * GAP;
+  SHEET_W = X(4) - GAP + M; SHEET_H = 0;
+  title = 'Home: the plan stands out, and every moment is there';
+  sub = `A proposal for WP-060. Home scrolls: the plan fills the first screen, and under it come the moments for a driving lesson and all 31 moments of the five areas, so that a new learner sees what the app holds, where it begins and where it ends. A tap on a lesson or a moment opens a sheet with what it holds and Börja, where Home's button stands. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  framed(HOME.noahLong(), X(0), TOP); cap(X(0), TOP, 'Noah', 'the whole of Home, top to bottom');
+  const taps = [
+    [HOME.motorway(), 'Inför körlektionen', 'Noah taps Motorväg',
+      `The moments that apply on the motorway, from two areas, in one short session. Each kind of lesson lists its moments, so the work is one list per lesson, not a mark on every question. ${q('Läs reglerna')} opens the provisions of the moments (S10).`],
+    [HOME.moment(), 'A moment', 'Noah taps Väjningsplikt',
+      `What the moment holds: its rules by plain names, and what a session takes. The app chooses the questions within the moment as it does everywhere (SWR-APP-025). Once there are answers, a rule that is known turns green.`],
+    [HOME.elinBook(), 'Elin', 'scrolled to the moments',
+      `Her nine ready moments are green, each shelf counts its own, and the rest wait on the colour of their area. Her mistakes and her saved questions, which S06 holds today, get a shelf of their own; not drawn yet.`],
+  ];
+  taps.forEach(([state, name, text, note], i) => {
+    framed(state, X(i + 1), TOP); cap(X(i + 1), TOP, name, text); about(X(i + 1), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" id="changes" style="left:${X(1)}px;top:${TOP + PH + 200}px;width:${W3}px">
+    <h2>What changes against today's specification</h2>
+    <ul>
+      <li><b>Moments, a new level of the content.</b> The package groups its knowledge points into moments, named as a driver names them: 31 for car B, each in one test area. Today a question has a test area and a knowledge point, and nothing between them.</li>
+      <li><b>The plan goes moment by moment.</b> The road's stops are moments, then whole exams, then kortklar. The brain keeps its phases, new moments, the gaps and whole exams, but they no longer show as names that only we understand.</li>
+      <li><b>Home scrolls, and S06 folds into it.</b> ${q('Choose what to practise')} becomes the list on Home: a test area is a shelf, and a moment is a tap. So Home is no longer a screen that never scrolls.</li>
+      <li><b>Before a driving lesson.</b> Six kinds of lesson, each with the moments that apply there. New, and no app we have seen ties the theory to the lesson.</li>
+      <li><b>The coach stays in each question.</b> It opens from the explanation (S08), as S17 already says, and later comes as close as the read-aloud button. Home has no coach of its own.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Waits for the PO</h2>
+    <ul>
+      <li><b>The names of the moments, the lessons and the rules</b> are drawn here as a proposal. They are content, and content waits for the PO's word (D-119).</li>
     </ul>
   </div>`);
 } else if (VIEW === 'drive') {
   const X = i => M + i * (PW + 72);
   SHEET_W = X(4) - 72 + M; SHEET_H = TOP + PH + 190;
-  title = 'Home: the car drives when the learner finishes a stop';
-  sub = `A proposal for WP-060. When a session finishes a stop of the road, the car of the card drives to the next stop as Home shows again, while the ring fills to its new share, and both stop on the same frame. After a session that finishes no stop, the car stands still and only the ring moves. At the last stop, the grey check turns into the card's green check, as at the end of S31. Elin has just finished Grunden. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  title = 'Home: the car drives when the learner finishes a moment';
+  sub = `A proposal for WP-060. When a session finishes a moment, Home shows again with its new texts. The moment's card folds into a line that turns green, the car drives down to the next moment, which unfolds into its card, and the ring fills to its new share, all on one curve, stopping on the same frame. After a session that finishes no moment, the car stands still and only the ring moves. At the last stop, the grey check turns into the card's green check, as at the end of S31. Elin has just finished Väjningsplikt. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const frames = [
-    [0, `Home shows its new texts, and the car and the ring where they were when the session started: the car on Grunden, the ring at three fifths.`],
-    [900, `Grunden got its check as the car left it, and the car drives down the road, halfway now, its wheels turning. The ring fills in the same rhythm.`],
-    [1150, `The car slows as it nears Luckorna. The car and the ring take 1200 ms, eased in and out.`],
-    [1500, `The car stands on Luckorna, which turns bold, the ring stops on the same frame, and the phone gives the success haptic. With reduced motion, Home shows this frame at once.`],
+    [0, 'Home shows again', `Home shows its new texts, such as 48 of 65, and the car, the card and the ring where they were when the session started.`],
+    [900, 'on the way', `The card's texts went first. Now the empty card folds, the car drives down, and Rondeller starts to unfold. The ring fills in the same rhythm.`],
+    [1200, 'nearly there', `Väjningsplikt is a line again, and green. Rondeller has its full height, and only now do its texts come in, so that no text is ever cut or covered.`],
+    [1500, 'the car has arrived', `The car stands beside Rondeller's card, the ring stops on the same frame, and the phone gives the success haptic. With reduced motion, Home shows this frame at once.`],
   ];
-  frames.forEach(([ms, note], i) => {
-    framed(HOME.drive(ms), X(i), TOP); cap(X(i), TOP, `${ms} ms`, i === 0 ? 'Home shows again' : i === 3 ? 'the car has arrived' : 'on the way');
-    about(X(i), TOP + PH + 20, PW, note);
+  frames.forEach(([ms, text, note], i) => {
+    framed(HOME.drive(ms), X(i), TOP); cap(X(i), TOP, `${ms} ms`, text); about(X(i), TOP + PH + 20, PW, note);
   });
 } else {
   const NODE_W = 340, X0 = M, X1 = X0 + NODE_W + GAP + 24, X2 = X1 + PW + GAP + 24, X3 = X2 + PW + GAP + 24, END_W = 380;
@@ -118,11 +149,11 @@ if (VIEW === 'learners') {
   title = 'Home: the first session shows the value, then the pass';
   sub = `A proposal for WP-060 and for the pricing session. The first session and its result are free, with or without an account. The result shows what the learner's own answers say: the likely score, how close each area is to ready, the biggest gain, the rules to understand, and a plan to the test day. Then the pass, which lasts until the test day and does not renew (D-016). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   html.push(`<div class="node" style="left:${X0}px;top:${TOP}px;width:${NODE_W}px;height:${PH}px">
-    <h2>Before: Home's first step</h2>
-    <p style="margin-top:10px">Elin chose ${q('Jag har pluggat en del')} in S31, so Home's first step is a check of her level (SWR-APP-158):</p>
+    <h2>Before: Home's first moment</h2>
+    <p style="margin-top:10px">Elin chose ${q('Jag har pluggat en del')} in S31, so the first step of her plan is a check of her level (SWR-APP-158):</p>
     <h3>${q('Snabbkoll')}</h3><p>20 questions from all five areas, about 12 minutes, with the explanation after each answer.</p>
     <h3>Pairs on one rule</h3><p>It holds a few pairs of questions with the same knowledge point, so that the first result can tell an answer from a rule.</p>
-    <h3>The other levels</h3><p>${q('Jag har precis börjat')}: the first area, and the result says what the learner has learnt and the plan. ${q('Jag gör provet snart')}: a whole exam, and the result is the exam's, with the plan of the last days.</p>
+    <h3>The other levels</h3><p>${q('Jag har precis börjat')}: the first moment, and the result says what the learner has learnt and the plan. ${q('Jag gör provet snart')}: a whole exam, and the result is the exam's, with the plan of the last days.</p>
   </div>`);
   framed(HOME.result(), X1, TOP); cap(X1, TOP, 'Here', 'the result of the first session');
   about(X1, TOP + PH + 20, PW, `Free for everyone. The ring fills to her first estimate, and each area fills towards ready. Each line is a fact from her own answers. ${q('Följ planen')} opens the pass sheet without a pass, and Home with one.`);
@@ -130,26 +161,61 @@ if (VIEW === 'learners') {
   about(X2, TOP + PH + 20, PW, `The pass that lasts until the test day is chosen. The prices come from the pricing session. The guarantee holds when the learner follows the plan, which the app logs (D-015). The store's sheet confirms the purchase (SWR-APP-101).`);
   html.push(`<div class="node" style="left:${X3}px;top:${TOP}px;width:${END_W}px;height:${PH}px">
     <h2>Then: Home</h2>
-    <h3>With a pass</h3><p>Home with the plan, as Elin's Home on the other sheet, and the next step of the plan.</p>
-    <h3>${q('Inte nu')}</h3><p>Home in the free tier. The ring, the road and the next step stay. A step outside the free tier says ${q('Ingår i passet')}, and its button opens the pass sheet.</p>
-    <h3>Open for the pricing session</h3><p>The prices and the lengths of the passes, and what the free tier holds: one of each kind of session, so that the learner tastes everything (D-016, D-039).</p>
+    <h3>With a pass</h3><p>Home with the plan, as on the other sheets, and the moment where the plan stands.</p>
+    <h3>${q('Inte nu')}</h3><p>Home in the free tier. The ring, the plan and every moment stay in sight. A moment outside the free tier says ${q('Ingår i passet')}, and its button opens the pass sheet.</p>
+    <h3>Open for the pricing session</h3><p>The prices and the lengths of the passes, and what the free tier holds: a taste of each kind of session, so that the learner tries everything (D-016, D-039).</p>
     <h3>Never</h3><p>A timer, a fake discount, or a pass that renews.</p>
   </div>`);
   const mid = TOP + PH / 2;
   [[X0 + NODE_W, X1, 'Finishes the<br>first session'], [X1 + PW, X2, `Taps<br>${q('Följ planen')}`], [X2 + PW, X3, `Buys, or taps<br>${q('Inte nu')}`]].forEach(([a, b, text]) => {
-    line(`M${a + 12} ${mid}H${b - 12}`);
+    arrow(`M${a + 12} ${mid}H${b - 12}`);
     label(text, a + 6, mid - 52, b - a - 12);
   });
 }
 
-document.getElementById('sheet').style.cssText = `width:${SHEET_W}px;height:${SHEET_H}px`;
-document.getElementById('sheet').innerHTML = `
+const sheet = document.getElementById('sheet');
+sheet.innerHTML = `
   <div class="title">${title}</div>
   <div class="sub" style="width:${Math.min(1480, SHEET_W - 2 * M)}px">${keep(sub)}</div>
-  <svg class="arrows" width="${SHEET_W}" height="${SHEET_H}">
+  <svg class="arrows" width="${SHEET_W}" height="10">
     <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#3d4757"/></marker></defs>
     ${svg.join('')}</svg>
   ${html.join('')}`;
+
+// The long picture of Home takes the height of its page, with the foot 32 dp after the last shelf, and
+// the sheet grows to hold it and the notes.
+function fitLong() {
+  let bottom = 0;
+  document.querySelectorAll('.phone.long').forEach(ph => {
+    const content = ph.querySelector('.content'), footTop = content.offsetTop + content.offsetHeight + 32, h = footTop + (PH - FOOT);
+    ph.style.height = `${h}px`;
+    ph.parentElement.style.height = `${h}px`;
+    ph.querySelector('.foot').style.top = `${footTop}px`;
+    ph.querySelector('.footfade').style.top = `${footTop - 24}px`;
+    ph.querySelector('.gb').style.top = `${h - 14}px`;
+    bottom = Math.max(bottom, ph.parentElement.offsetTop + h);
+  });
+  const changes = document.getElementById('changes');
+  if (changes) bottom = Math.max(bottom, changes.offsetTop + changes.offsetHeight);
+  return bottom;
+}
+// A scrolled Home brings the section it names to `at` dp under the top of the screen.
+function fitScroll() {
+  document.querySelectorAll('.phone[data-scroll-to]').forEach(ph => {
+    const content = ph.querySelector('.content'), section = content.querySelector(`.to-${ph.dataset.scrollTo}`);
+    ph.querySelector('.layer').style.transform = `translateY(${-(content.offsetTop + section.offsetTop - Number(ph.dataset.at))}px)`;
+  });
+}
+function fit() {
+  layoutPlans(sheet);
+  fitScroll();
+  const h = Math.max(SHEET_H, fitLong() + 80);
+  sheet.style.cssText = `width:${SHEET_W}px;height:${h}px`;
+  sheet.querySelector('svg.arrows').setAttribute('height', h);
+  document.body.dataset.size = `${SHEET_W}x${h}`;
+}
+fit();
+document.fonts.ready.then(fit);
 document.title = title;
 </script>
 </body>

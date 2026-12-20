@@ -4,29 +4,60 @@
 /* The settings, a round button where the other screens have their back button. */
 .round.gear { left: 16px; }
 
-/* A blue tag that names what follows, as the tour's tags do: an icon and a short text on the selected tint. */
+/* Home scrolls under its foot: the page fades out above the button, so that the button stands on milk white. */
+.footfade { position: absolute; left: 0; right: 0; top: 692px; bottom: 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 20px); }
+.pick { color: var(--accent); }
+.topfade { position: absolute; left: 0; right: 0; top: 0; height: 52px; background: linear-gradient(var(--bg) 28px, rgba(250, 247, 242, 0)); }
+
+/* A blue tag that names what follows, as the tour's tags do: a short text on the selected tint. */
 .tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
   background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; }
+.sec { margin-top: 40px; }
+.sec.first { margin-top: 20px; }
+.lead { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--muted); }
 
-/* A number that the text leans on, such as the likely score, in the text's ink. */
+/* A number that the text leans on, such as the likely score, in the text's ink. No text ends on a lone word. */
 .intro b { color: var(--text); font-weight: 600; }
+.content .intro, .sheetbox .intro { text-wrap: pretty; }
 
-/* The road to the test: a small drawn road with the stops beside it, and the learner's car on the learner's stop. */
-.road { position: relative; margin-top: 12px; }
-.road .roadart { position: absolute; left: 0; top: 0; }
-.stop { display: flex; align-items: center; height: 24px; padding-left: 54px; font-size: 16px; line-height: 24px; }
-.stop + .stop { margin-top: 12px; }
-.stop.now .name { font-weight: 600; }
-.stop .when { margin-left: auto; font-size: 14px; color: var(--muted); }
+/* The plan: a small drawn road down the moments, the learner's car beside the moment where the learner is. */
+.plan { position: relative; margin-top: 12px; }
+.plan .roadart { position: absolute; left: 0; top: 0; overflow: visible; }
+.st { position: relative; display: flex; align-items: center; min-height: 24px; padding-left: 54px; font-size: 16px; line-height: 24px; }
+.st + .st { margin-top: 12px; }
+.st .when { margin-left: auto; padding-left: 12px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.st.more .name { font-size: 15px; color: var(--muted); }
+.st.now, .st.turn { display: block; padding-left: 40px; }
+.st.turn .line { position: absolute; left: 54px; right: 0; top: 0; height: 24px; display: flex; align-items: center; }
 
-/* The next step: a card as the tour's coach answer, with what it is, how long it takes and why the app chose it. */
-.nextcard { margin-top: 8px; background: var(--surface); border-radius: 16px; padding: 14px 16px;
-  box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
+/* The moment where the learner is: a card on its area's tint, with what it is, how long it takes and why now. */
+.nextcard { border-radius: 16px; padding: 14px; box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
+/* While it folds or unfolds, the tint and the shadow sit on a layer of their own, so that they can fade
+   while the title stays. The texts that have faded out may hang below the card. */
+.nextcard.turning { position: relative; background: none; box-shadow: none; }
+.nextcard .bg { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 6px 18px rgba(30, 42, 59, .08), 0 1px 2px rgba(30, 42, 59, .06); }
+.nextcard.turning .t, .nextcard.turning .rest { position: relative; }
 .nextcard .t { font-weight: 600; font-size: 18px; line-height: 24px; }
 .nextcard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(30, 42, 59, .1); font-size: 15px; line-height: 22px; color: var(--muted); }
+.nextcard .why { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(30, 42, 59, .1); font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
 
-/* The five test areas: how close each is to ready, in the green of the ring, full when the area is ready. */
+/* Before a driving lesson: six kinds of lesson, three in a row. */
+.drives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.mchip { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--divider); font-size: 15px; line-height: 20px; color: var(--text); white-space: nowrap; }
+
+/* Every moment, by area: a shelf on the area's tint for each, and a moment that is ready in green. */
+.book { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.shelf { border-radius: 16px; padding: 14px; }
+.shelf .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.shelf .sh b { font-weight: 600; font-size: 15px; line-height: 22px; }
+.shelf .sh span { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.shelf .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.shelf .mchip { border: 1.5px solid transparent; }
+/* Ready changes only the colours, never the size, so that no shelf moves when a moment turns green. */
+.shelf .mchip.ready { border-color: #16a34a; color: var(--correct); }
+
+/* The five test areas of the first result: how close each is to ready, in the green of the ring. */
 .areas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .area { display: flex; align-items: center; gap: 12px; height: 22px; }
 .area .an { flex: none; display: flex; align-items: center; gap: 8px; width: 196px; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
@@ -35,18 +66,25 @@
 .area .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #16a34a; }
 .area.most .an { color: var(--text); font-weight: 600; }
 
-/* The plan, on a warm sand, apart from the blue of what can be tapped. */
-.plan { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: #f6eedf; }
-.plan p { font-size: 15px; line-height: 22px; color: var(--text); }
-.plan p b { display: block; font-weight: 600; }
+/* The plan of the first result, on a warm sand, apart from the blue of what can be tapped. */
+.planbox { margin-top: 20px; padding: 14px 16px; border-radius: 16px; background: #f6eedf; }
+.planbox p { font-size: 15px; line-height: 22px; color: var(--text); }
+.planbox p b { display: block; font-weight: 600; }
 
-/* The pass sheet over the result: the page dims, and the sheet rises from the foot with its own button where the
-   result's button stood. */
+/* A sheet over the page: the page dims, and the sheet rises from the foot with its own button where the
+   page's button stood. */
 .dim { position: absolute; inset: 0; background: rgba(30, 42, 59, .42); }
 .sheetbox { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 24px 24px 0 0; }
 .sheetbox .handle { position: absolute; left: 178.5px; top: 8px; width: 36px; height: 4px; border-radius: 2px; background: var(--divider); }
 .sheetbox .in { position: absolute; left: 20px; right: 20px; top: 28px; }
 .sheetbox .h { font-weight: 600; font-size: 22px; line-height: 28px; }
+.sheetbox .arealine { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.sheetbox .arealine i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
+.sheetbox .rows { margin-top: 14px; border-bottom: 1px solid var(--divider); }
+.sheetbox .mrow { display: flex; align-items: center; gap: 10px; height: 44px; border-top: 1px solid var(--divider); font-size: 16px; line-height: 24px; }
+.sheetbox .mrow i { flex: none; width: 10px; height: 10px; border-radius: 5px; }
+.sheetbox .mrow .ma { margin-left: auto; font-size: 14px; color: var(--muted); }
+.sheetbox .facts { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .sheetbox .choices { gap: 8px; margin-top: 16px; }
 .sheetbox .choice { padding: 10px 16px; }
 .sheetbox .price { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text); white-space: nowrap; }
