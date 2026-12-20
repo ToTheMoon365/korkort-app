@@ -1,13 +1,11 @@
-// Draws Home (S01), a proposal for WP-060, after the PO asked on 2026-12-20 for a Home that is
-// more structured and has more colour, without the wave at the top, that shows the app's functions and is
-// made for each learner. Home starts under the status bar. The wave's sky blue and its contour lines live on
-// in the card of where the learner stands. Under it, one card for each job, each named by a blue tag: the
-// plan, the situation of the day (D-146, SYS-192), whole exams, road signs, a driving lesson and every
-// moment. Each test area keeps its own soft colour wherever it shows, blue is the learner's own, and green
-// is progress. Sizes are dp on an iPhone 15 (393 × 852), and the texts are the design's Swedish texts. The
-// page loads ../ux/icons.js, ../ux/brand.js, ../sign-in/signin.js, ../welcome/packages.js and
-// ../new-learner/learner.js first, and uses their pieces: the footer, the status bar, the learner's card,
-// the contour lines and the colours of the packages.
+// Draws Home (S01) as the hub that the PO decided on 2026-12-20 (D-148), and the pages of the five parts
+// of the app, a proposal for WP-060. Home fits on one screen: where the learner stands, one door to each
+// part, and the next step over Börja. Each part has its own colour and its own drawing, which come back on
+// its page, and every page of a part shows the part's name in the blue tag next to the back button, so that
+// the learner always knows where they are. Sizes are dp on an iPhone 15 (393 × 852), and the texts are the
+// design's Swedish texts. The page loads ../ux/icons.js, ../ux/brand.js, ../sign-in/signin.js,
+// ../welcome/packages.js and ../new-learner/learner.js first, and uses their pieces: the footer, the status
+// bar, the learner's card, the contour lines and the colours of the packages.
 
 const avatarOf = id => AVATARS.find(a => a.id === id);
 // Three new learners, who differ in what they knew before they came. Amina is the learner of S31's
@@ -19,16 +17,24 @@ const LEARNERS = {
 };
 const cardOf = who => ({ name: who.name, photo: who.photo, licence: true, exam: who.exam, vehicle: true });
 
-// Each test area has its own soft colour, and keeps it wherever it shows: the plan's card when its moment
-// is in the area, and the area's card among the moments. `ink` writes the area's name on its tint at 4.5 to 1
-// or more. A whole exam, which mixes the areas, has teal.
+// The five parts of the app (D-148), each with its soft colour and the ink that writes on it at 4.5 to 1
+// or more. Blue is the learner's own, teal the exam, and the simulator, the signs and the driving have the
+// colours of the test areas that they train most.
+const PART = {
+  plan: { name: 'Din plan', tint: '#e6f0fb', ink: '#2a5482' },
+  exam: { name: 'Prov', tint: '#e1f1ef', ink: '#1f6660' },
+  sim: { name: 'Simulator', tint: '#fcece2', ink: '#8a4a1e' },
+  signs: { name: 'Vägmärken', tint: '#f7eddb', ink: '#6f5218' },
+  drive: { name: 'Övningskörning', tint: '#e5f2e8', ink: '#2d6440' },
+};
+
+// The test areas. Within Din plan each moment has its area's colour.
 const AREA = {
-  vehicle: { tint: '#e6f0fb', ink: '#2a5482', dot: '#7fa9d8', name: 'Fordonskännedom och manövrering' },
-  environment: { tint: '#e5f2e8', ink: '#2d6440', dot: '#86bf98', name: 'Miljö' },
-  safety: { tint: '#fcece2', ink: '#8a4a1e', dot: '#e9a476', name: 'Trafiksäkerhet' },
-  rules: { tint: '#f7eddb', ink: '#6f5218', dot: '#d6b06a', name: 'Trafikregler' },
-  personal: { tint: '#eeeaf8', ink: '#54468a', dot: '#ad9ddb', name: 'Personliga förutsättningar' },
-  exam: { tint: '#e1f1ef', ink: '#1f6660', dot: '#7cc0b8', name: 'Hela prov' },
+  vehicle: { ink: '#2a5482', dot: '#7fa9d8', name: 'Fordonskännedom' },
+  environment: { ink: '#2d6440', dot: '#86bf98', name: 'Miljö' },
+  safety: { ink: '#8a4a1e', dot: '#e9a476', name: 'Trafiksäkerhet' },
+  rules: { ink: '#6f5218', dot: '#d6b06a', name: 'Trafikregler' },
+  personal: { ink: '#54468a', dot: '#ad9ddb', name: 'Personliga förutsättningar' },
 };
 
 // The moments of car B: the parts of the five test areas, named as a driver names them. The names are a
@@ -41,10 +47,10 @@ const MOMENTS = [
   ['personal', ['Alkohol och droger', 'Mediciner', 'Trötthet', 'Stress och känslor', 'Mobilen och annat som stör']],
 ];
 const MOMENT_COUNT = MOMENTS.reduce((sum, [, list]) => sum + list.length, 0);
-const DRIVES = ['Manövrering', 'Stad', 'Landsväg', 'Motorväg', 'Mörker', 'Halkbanan'];
 
 const tagPill = text => `<span class="tagpill">${text}</span>`;
 const settingsButton = '<div class="round gear">' + icon('settings', 22, 'var(--text)') + '</div>';
+const chevron = colour => `<span class="chev">${icon('chevron-right', 20, colour, 2.2)}</span>`;
 
 // ---------------------------------------------------------------- the drawings
 
@@ -83,7 +89,7 @@ const car = (x, y, angle, s, c = SKY) => {
   const id = `car${carIds++}`;
   const body = 'M-6.8 -14 C-7.6 -13.6 -8 -12.6 -8 -11.4 L-8 10.6 C-8 12.8 -7 14.4 -5 14.8 C-2 15.3 2 15.3 5 14.8 C7 14.4 8 12.8 8 10.6 L8 -11.4 C8 -12.6 7.6 -13.6 6.8 -14 C4.6 -14.9 -4.6 -14.9 -6.8 -14 Z';
   const wheel = (wx, wy) => `<rect x="${wx - 1.2}" y="${wy - 2.8}" width="2.4" height="5.6" rx="1" fill="${PK.tyre}"/>`;
-  return `<g transform="translate(${n(x)} ${n(y)}) rotate(${angle}) scale(${s})">
+  return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(angle)}) scale(${s})">
     <defs>
       <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
       <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PK.glassA}"/><stop offset="1" stop-color="${PK.glassB}"/></linearGradient>
@@ -100,152 +106,236 @@ const car = (x, y, angle, s, c = SKY) => {
   </g>`;
 };
 
-// The road of the plan along the foot of its card: the stretch driven in the green of progress, the
-// learner's car where the learner is, and the rest still to drive, out to kortklar at the end.
-const ROAD_W = 321;
-const planRoad = share => {
-  const x0 = 12, x1 = ROAD_W - 12, carX = lerp(x0 + 10, x1 - 10, share);
-  return `<svg class="road" width="${ROAD_W}" height="22" viewBox="0 0 ${ROAD_W} 22" aria-hidden="true">
-    <rect x="0" y="4" width="${ROAD_W}" height="14" rx="7" fill="rgba(30,42,59,.08)"/>
-    <path d="M${n(carX + 12)} 11H${x1}" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
-    ${share > 0 ? `<path d="M${x0} 11H${n(carX)}" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>` : ''}
-    <circle cx="${x1}" cy="11" r="4" fill="#ffffff"/>
-    ${car(carX, 11, -90, 0.62)}</svg>`;
-};
-
-// The window on the situation of the day: the scene as the simulator draws it, seen from above, in the
-// colours of the packages. The cars stand where the situation asks the question.
+// The scenes of the simulator, seen from above in the colours of the packages, on a ground of 156 × 164:
+// the crossroads where two cars meet, a crossing where a walker steps out, and a stop line at a yellow
+// light. `scene(kind, w, h, box)` draws one at w × h, showing the part `box` of it.
 const SCENE_W = 156, SCENE_H = 164;
-const crossroads = () => `<svg class="scene" width="${SCENE_W}" height="${SCENE_H}" viewBox="0 0 ${SCENE_W} ${SCENE_H}" aria-hidden="true">
-    <rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
+const SCENES = {
+  crossroads: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
     <rect x="58" y="0" width="44" height="${SCENE_H}" fill="#dde4ed"/><rect x="0" y="58" width="${SCENE_W}" height="44" fill="#dde4ed"/>
     <path d="M80 0V52M80 108V${SCENE_H}M0 80H52M108 80H${SCENE_W}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-    ${car(91, 132, 180, 1.05)}${car(130, 69, 90, 1.05, SAND)}</svg>`;
-const crossing = () => `<svg class="scene" width="${SCENE_W}" height="${SCENE_H}" viewBox="0 0 ${SCENE_W} ${SCENE_H}" aria-hidden="true">
-    <rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
+    ${car(91, 132, 180, 1.05)}${car(130, 69, 90, 1.05, SAND)}`,
+  crossing: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
     <rect x="50" y="0" width="60" height="${SCENE_H}" fill="#dde4ed"/>
     <path d="M80 0V33M80 73V${SCENE_H}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
     ${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${53.5 + i * 8}" y="40" width="5" height="26" rx="1" fill="#ffffff"/>`).join('')}
     <circle cx="121" cy="48" r="4.6" fill="#e9a476"/><rect x="117" y="53.2" width="8" height="10" rx="3.8" fill="#cc7e4c"/>
-    ${car(95, 130, 180, 1.05)}</svg>`;
+    ${car(95, 130, 180, 1.05)}`,
+  light: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
+    <rect x="50" y="0" width="60" height="${SCENE_H}" fill="#dde4ed"/>
+    <path d="M80 0V${SCENE_H}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
+    <rect x="81.5" y="70" width="27" height="3.4" fill="#ffffff"/>
+    <rect x="120.4" y="68" width="2.4" height="18" fill="#3d4757"/>
+    <rect x="114.6" y="36" width="14" height="34" rx="4" fill="#3d4757"/>
+    <circle cx="121.6" cy="44" r="3.6" fill="#7d5a5a"/><circle cx="121.6" cy="53" r="3.6" fill="#f5b84a"/><circle cx="121.6" cy="62" r="3.6" fill="#5b7563"/>
+    ${car(95, 112, 180, 1.05)}`,
+};
+const scene = (kind, w, h, box = [0, 0, SCENE_W, SCENE_H]) =>
+  `<svg class="scene" width="${w}" height="${h}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[kind]()}</svg>`;
+const SCENE_CROP = { crossroads: [44, 44, 102, 102], crossing: [42, 26, 108, 108], light: [40, 26, 108, 108] };
+const sceneArt = (kind, size = 48) => scene(kind, size, size, SCENE_CROP[kind]);
 
-// Two signs for the tile of road signs, in the colours of Swedish signs: väjningsplikt and 50.
-const signs = () => `<svg width="56" height="34" viewBox="0 0 66 40" aria-hidden="true">
-    <path d="M3 5.5Q3 3 5.6 3H36.4Q39 3 37.6 5.3L22.6 34Q21 36.5 19.4 34L4.4 5.3Q3 3 3 5.5Z" fill="#d9443f"/>
-    <path d="M10.4 8H31.6L21 28.4Z" fill="#f7d04a"/>
-    <circle cx="48" cy="22" r="16" fill="#d9443f"/><circle cx="48" cy="22" r="11.6" fill="#f7d04a"/>
-    <text x="48" y="26.6" text-anchor="middle" font-family="Readex" font-weight="600" font-size="12.5" fill="#1e2a3b">50</text></svg>`;
+// The window on the situation of the day on the simulator's page: the crossroads, wide, with a few trees.
+const wideCrossroads = (w, h) => `<svg class="scene" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+    <rect width="${w}" height="${h}" fill="#dfecdb"/>
+    ${[[34, 24, 13], [58, 16, 9], [300, 112, 12], [324, 102, 8], [36, 112, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#c6dfc4"/>`).join('')}
+    <rect x="${w / 2 + 40}" y="0" width="44" height="${h}" fill="#dde4ed"/><rect x="0" y="${h / 2 - 22}" width="${w}" height="44" fill="#dde4ed"/>
+    <path d="M${w / 2 + 62} 0V${h / 2 - 28}M${w / 2 + 62} ${h / 2 + 28}V${h}M0 ${h / 2}H${w / 2 + 34}M${w / 2 + 90} ${h / 2}H${w}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
+    ${car(w / 2 + 73, h - 14, 180, 1.05)}${car(w - 52, h / 2 - 11, 90, 1.05, SAND)}</svg>`;
 
-// ---------------------------------------------------------------- the cards
+// Din plan's drawing: a road that bends up to the end side, the stretch driven in green, and the learner's
+// car where the learner is.
+const bend = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
+const PLAN_BEND = [[3, 43], [27, 43], [21, 5], [45, 5]];
+const planArt = (share, size = 48) => {
+  const at = clamp(share, 0.1, 0.9), [x, y] = bend(PLAN_BEND, at), [x2, y2] = bend(PLAN_BEND, at + 0.01);
+  const d = `M${PLAN_BEND[0]} C${PLAN_BEND[1]} ${PLAN_BEND[2]} ${PLAN_BEND[3]}`;
+  const driven = Array.from({ length: 41 }, (_, i) => i / 40).filter(t => t <= at)
+    .map((t, i) => { const [px, py] = bend(PLAN_BEND, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+    <rect width="48" height="48" fill="#ffffff"/>
+    <path d="${d}" fill="none" stroke="#dde4ed" stroke-width="12" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 3"/>
+    ${share > 0 ? `<path d="${driven}" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+    ${car(x, y, Math.atan2(x - x2, y2 - y) * 180 / Math.PI, 0.5)}</svg>`;
+};
 
-const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }) => `<div class="hcard score">${topo(230, 124)}
+// Prov's drawing: an answer sheet with three questions, the first of them answered.
+const examArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="11" y="6.5" width="26" height="35" rx="4" fill="#e1f1ef" stroke="#7cc0b8" stroke-width="1.2"/>
+    ${[0, 1, 2].map(i => `<circle cx="17.6" cy="${n(15.5 + i * 8.6)}" r="2.6" fill="${i ? '#ffffff' : '#1f6660'}" stroke="#1f6660" stroke-width="1.1"/>
+      <rect x="23" y="${n(14.3 + i * 8.6)}" width="${i === 1 ? 8 : 10}" height="2.4" rx="1.2" fill="#7cc0b8"/>`).join('')}</svg>`;
+
+// The signs, in the colours of Swedish signs: one for each group on the page of road signs, and
+// väjningsplikt for the door.
+const SIGN = {
+  warning: () => '<path d="M20 4.6Q21.4 2.4 22.8 4.6L39 32.4Q40.2 34.8 37.6 34.8H5.4Q2.8 34.8 4 32.4Z" fill="#d9443f" transform="translate(-1.4 0)"/><path d="M20 11.6L33.2 31H6.8Z" fill="#f7d04a"/><rect x="18.7" y="16.4" width="2.6" height="8.6" rx="1.2" fill="#1e2a3b"/><circle cx="20" cy="28" r="1.6" fill="#1e2a3b"/>',
+  giveWay: () => '<path d="M3 5.5Q3 3 5.6 3H34.4Q37 3 35.6 5.3L21.6 34Q20 36.5 18.4 34L4.4 5.3Q3 3 3 5.5Z" fill="#d9443f"/><path d="M10.4 8H29.6L20 28.4Z" fill="#f7d04a"/>',
+  limit: () => '<circle cx="20" cy="20" r="17" fill="#d9443f"/><circle cx="20" cy="20" r="12.4" fill="#f7d04a"/><text x="20" y="24.8" text-anchor="middle" font-family="Readex" font-weight="600" font-size="13" fill="#1e2a3b">50</text>',
+  ahead: () => '<circle cx="20" cy="20" r="17" fill="#2f6fb5"/><path d="M20 9L27 17H22.4V30H17.6V17H13Z" fill="#ffffff"/>',
+  parking: () => '<rect x="3" y="3" width="34" height="34" rx="5" fill="#2f6fb5"/><text x="20" y="28.6" text-anchor="middle" font-family="Readex" font-weight="600" font-size="22" fill="#ffffff">P</text>',
+  direction: () => '<rect x="1" y="8" width="38" height="24" rx="4" fill="#2f6fb5"/><path d="M28 13.2L35 20L28 26.8V22.4H24V17.6H28Z" fill="#ffffff"/><rect x="5.5" y="14" width="14" height="3" rx="1.5" fill="#ffffff"/><rect x="5.5" y="22.4" width="10" height="3" rx="1.5" fill="#ffffff"/>',
+  plate: () => '<rect x="2" y="11" width="36" height="18" rx="3" fill="#f7d04a" stroke="#1e2a3b" stroke-width="1.4"/><text x="20" y="24.4" text-anchor="middle" font-family="Readex" font-weight="600" font-size="11" fill="#1e2a3b">300 m</text>',
+  marking: () => '<rect x="1" y="5" width="38" height="30" rx="5" fill="#8e98a6"/><path d="M20 7V33" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M5 30L12 30M28 30L35 30" stroke="#ffffff" stroke-width="2.4"/>',
+};
+const sign = (kind, size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">${SIGN[kind]()}</svg>`;
+const signArt = () => `<svg width="48" height="48" viewBox="-4 -5 48 48" aria-hidden="true"><rect x="-4" y="-5" width="48" height="48" fill="#ffffff"/>${SIGN.giveWay()}</svg>`;
+
+// Övningskörning's drawing: the steering wheel.
+const driveArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="14.6" fill="none" stroke="#2d6440" stroke-width="3.6"/>
+    <path d="M10 25.6H19M29 25.6H38M24 31V38.2" stroke="#2d6440" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="24" cy="25.6" r="5.2" fill="#86bf98" stroke="#2d6440" stroke-width="2"/></svg>`;
+
+// A recorded drive on a small map: the streets in white on a soft ground, the route in the learner's blue
+// from the green start, and an orange dot at each place on it that becomes a situation.
+const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">
+    <rect width="96" height="96" fill="#eceee8"/>
+    <rect x="58" y="28" width="18" height="24" rx="3" fill="#dcebd8"/><rect x="0" y="64" width="14" height="16" rx="3" fill="#dcebd8"/>
+    <path d="M0 22H96M0 58H96M0 86H96M18 0V96M52 0V96M82 0V96" stroke="#ffffff" stroke-width="5"/>
+    <circle cx="52" cy="58" r="6.5" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path d="M18 92V58H45.5M52 51.5V22H82V6" fill="none" stroke="#29588e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45.5 58A6.5 6.5 0 0 1 52 51.5" fill="none" stroke="#29588e" stroke-width="3" stroke-linecap="round"/>
+    ${[[18, 58], [52, 58], [52, 22], [82, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#e9a476" stroke="#ffffff" stroke-width="1.2"/>`).join('')}
+    <circle cx="18" cy="91" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/><circle cx="82" cy="7" r="4.2" fill="#29588e" stroke="#ffffff" stroke-width="1.5"/></svg>`;
+
+// ---------------------------------------------------------------- Home
+
+// Where the learner stands: the wave's sky blue and its contour lines, with the card in its ring. A tap
+// opens Progress (S16).
+const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }) => `<div class="hcard score">${topo(230, 104)}
     <div class="say"><div class="slabel">${label}</div>${big ? `<div class="big">${big}</div>` : ''}${main ? `<div class="main">${main}</div>` : ''}${small ? `<div class="small">${small}</div>` : ''}</div>
-    <div class="ringbox">${ring(cardOf(who), 92, done)}</div></div>`;
+    <div class="ringbox">${ring(cardOf(who), 80, done)}</div></div>`;
 
-const planCard = ({ area, title, meta, why, share, done, goal }) => `<div class="hcard plancard pad" style="background:${AREA[area].tint}">
-    ${tagPill('Din plan')}
-    <div class="t">${title}</div><div class="meta">${meta}</div><div class="why">${why}</div>
-    ${planRoad(share)}
-    <div class="ends"><span>${done}</span><span>${goal}</span></div></div>`;
+// A door to a part: its drawing, its name, a line made for the learner, on the part's colour.
+const door = (part, art, line) => `<div class="door" style="background:${PART[part].tint}">
+    <div class="art">${art}</div>
+    <div class="txt"><div class="name">${PART[part].name}</div><div class="line">${line}</div></div>${chevron(PART[part].ink)}</div>`;
 
-const situationTile = ({ title, meta, scene }) => `<div class="hcard white sittile">
-    <div class="say">${tagPill('Dagens situation')}<div class="t">${title}</div><div class="meta">${meta}</div></div>
-    ${scene()}<div class="play">${icon('play', 16, 'var(--accent)', 2.4)}</div></div>`;
-
-const examTile = ({ big, meta }) => `<div class="hcard pad" style="background:${AREA.exam.tint}">${tagPill('Hela prov')}
-    <div class="big">${big}</div><div class="meta">${meta}</div></div>`;
-const signsTile = () => `<div class="hcard white pad">${tagPill('Vägmärken')}<div class="signart">${signs()}</div>
-    <div class="meta">Alla skyltar och vad de betyder</div></div>`;
-
-const lessonCard = () => `<div class="hcard white pad lesson">${tagPill('Inför körlektionen')}
-    <div class="line2">Ska du köra snart? Välj vad ni ska öva på, så tar vi det som gäller där.</div>
-    <div class="lchips">${DRIVES.map(d => `<span class="lchip">${d}</span>`).join('')}</div></div>`;
-
-// Every moment, by area. `ready` holds the moments that are ready.
-const everyMoment = (ready = []) => `<div class="sec to-book">${tagPill('Alla moment')}</div>
-    <p class="lead">${MOMENT_COUNT} moment i fem områden. Välj vilket du vill, så väntar planen där du var.</p>
-    ${MOMENTS.map(([area, list]) => {
-      const done = list.filter(m => ready.includes(m)).length;
-      return `<div class="hcard areacard pad" style="background:${AREA[area].tint}">
-        <div class="head"><b style="color:${AREA[area].ink}">${AREA[area].name}</b><span>${done} av ${list.length}</span></div>
-        <div class="bar"><i style="width:${n(done / list.length * 100)}%"></i></div>
-        <div class="mcells">${list.map(m => `<span class="mcell${ready.includes(m) ? ' ready' : ''}">${m}</span>`).join('')}</div></div>`;
-    }).join('')}`;
+// The plan's next step, just over Börja, which starts it.
+const nextCard = ({ title, meta, why }) => `<div class="hcard white nextcard">
+    <div class="nhead"><span class="nlabel">Nästa steg</span><span class="nmeta">${meta}</span></div>
+    <div class="nt">${title}</div><div class="nwhy">${why}</div></div>`;
 
 const homePage = L => `<div class="home">
     ${settingsButton}
     <div class="hello">Hej ${L.who.name}</div><div class="hello-sub">${L.sub}</div>
     ${scoreCard({ who: L.who, ...L.score })}
-    ${planCard(L.plan)}
-    ${situationTile(L.situation)}
-    <div class="duo">${examTile(L.exam)}${signsTile()}</div>
-    ${lessonCard()}
-    ${everyMoment(L.ready)}
-  </div>`;
-
-// ---------------------------------------------------------------- the three learners
+    <div class="doors">
+      ${door('plan', planArt(L.share), L.doors.plan)}
+      ${door('exam', examArt(), L.doors.exam)}
+      ${door('sim', sceneArt(L.doors.scene), L.doors.sim)}
+      ${door('signs', signArt(), L.doors.signs)}
+      ${door('drive', driveArt(), L.doors.drive)}
+    </div></div>
+  ${nextCard(L.next)}`;
 
 const NOAH = {
-  who: LEARNERS.noah, sub: 'Inget prov bokat än', ready: [],
+  who: LEARNERS.noah, sub: 'Inget prov bokat än', share: 0,
   score: { ring: 0, label: 'Här står du', main: 'Din första bild kommer efter 20&nbsp;frågor.' },
-  plan: { area: 'rules', title: 'Vägmärken', meta: 'Trafikregler · 10 frågor · ca 8 min', share: 0,
-    why: 'Vi börjar med skyltarna. De finns i hela provet och på varje gata du kör.',
-    done: `<span><b>0</b> av ${MOMENT_COUNT} moment</span>`, goal: 'Vi säger till när du ska boka' },
-  situation: { title: 'Vem kör först?', meta: 'Högerregeln · 1 min', scene: crossroads },
-  exam: { big: '70 frågor', meta: '50 minuter, när du är redo' },
+  doors: { plan: `${MOMENT_COUNT} moment, ett i taget`, exam: '70 frågor på 50 minuter', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
+    signs: 'Alla skyltar och vad de betyder', drive: 'Välj vad ni ska öva' },
+  next: { title: 'Vägmärken', meta: '10 frågor · ca 8 min', why: 'Vi börjar med skyltarna. De finns i hela provet.' },
   today: 'Idag 0 av 15 min',
 };
-const ELIN_READY = ['Bilens reglage', 'Kontroller före körning', 'Lampor och ljus', 'Sparsam körning', 'Bränsle och utsläpp', 'Hastighet', 'Avstånd', 'Vägmärken', 'Alkohol och droger'];
+const ELIN_READY = 9;
 const ELIN = {
-  who: LEARNERS.elin, sub: '47 dagar till provet', ready: ELIN_READY,
+  who: LEARNERS.elin, sub: '47 dagar till provet', share: ELIN_READY / MOMENT_COUNT,
   score: { ring: 0.72, label: 'Om provet vore idag', big: '47 av 65', small: 'Gränsen är 52' },
-  plan: { area: 'rules', title: 'Väjningsplikt', meta: 'Trafikregler · 12 frågor · ca 10 min', share: ELIN_READY.length / MOMENT_COUNT,
-    why: 'Rätt på en fråga om högerregeln, fel på två andra. Du kan svaret, inte regeln än.',
-    done: `<span><b>${ELIN_READY.length}</b> av ${MOMENT_COUNT} moment</span>`, goal: 'Kortklar runt <b>20 januari</b>' },
-  situation: { title: 'Vem kör först?', meta: 'Högerregeln · 1 min', scene: crossroads },
-  exam: { big: '70 frågor', meta: '50 minuter, från 8&nbsp;januari' },
+  doors: { plan: 'Kortklar runt 20 januari', exam: 'Senast 44 av 65 · nästa 8 jan', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
+    signs: '12 skyltar att öva igen', drive: 'Öva på gårdagens rutt' },
+  next: { title: 'Väjningsplikt', meta: '12 frågor · ca 10 min', why: 'Du kan svaret, men inte regeln än.' },
   today: 'Idag 0 av 15 min',
 };
-const AMINA_LEFT = ['Mörker', 'Halka', 'Last och släp', 'Järnväg och spårvagn', 'Mediciner'];
-const AMINA_READY = MOMENTS.flatMap(([, list]) => list).filter(m => !AMINA_LEFT.includes(m));
 const AMINA = {
-  who: LEARNERS.amina, sub: '10 dagar till provet', ready: AMINA_READY,
+  who: LEARNERS.amina, sub: '10 dagar till provet', share: 26 / MOMENT_COUNT,
   score: { ring: 0.92, label: 'Om provet vore idag', big: '7 av 10', small: 'gånger skulle du klara det' },
-  plan: { area: 'exam', title: 'Det du missade i provet', meta: 'Från dagens prov · 10 frågor · ca 8 min', share: AMINA_READY.length / MOMENT_COUNT,
-    why: 'Flest i Fordonskännedom. Vi tar dem nu, medan provet är färskt.',
-    done: `<span><b>${AMINA_READY.length}</b> av ${MOMENT_COUNT} moment</span>`, goal: 'Kortklar runt <b>27 december</b>' },
-  situation: { title: 'Hinner du stanna?', meta: 'Mörker · 1 min', scene: crossing },
-  exam: { big: '2 av 5', meta: 'Nästa prov imorgon, på 50 minuter' },
+  doors: { plan: 'Kortklar runt 27 december', exam: 'Nästa prov imorgon', sim: 'Dagens: Hinner du stanna?', scene: 'crossing',
+    signs: 'Alla skyltar och vad de betyder', drive: 'Inför lektionen: Mörker' },
+  next: { title: 'Det du missade i provet', meta: '10 frågor · ca 8 min', why: 'Mest Fordonskännedom, från dagens prov.' },
   today: 'Idag 50 av 60 min',
 };
 
-// Home's quiet row: Välj själv, which takes the learner down to every moment, and how far today's plan
-// has come.
-const homeFoot = today => ({ labels: [['Börja', 1]], quiet: [['pair', 1, 0, '<span class="pick">Välj själv</span>', `<span class="wait">${today}</span>`]] });
-
-// A phone with Home: no wave, the page under the status bar, and the foot over the page, which fades out
-// above the button. `long` draws the whole page in one picture; the sheet's fitLong() gives it its height.
-const homeScreen = (L, { long = false } = {}) => `<div class="phone${long ? ' long' : ''}">
+// Home's foot: Börja, and how far today's plan has come.
+const homeFoot = today => ({ labels: [['Börja', 1]], quiet: [['centre', 1, 0, `<span class="today">${today}</span>`]] });
+const homeScreen = L => `<div class="phone">
     <div class="layer">${homePage(L)}</div>
-    <div class="footfade"></div><div class="gb"></div>${footer(homeFoot(L.today))}${statusBar}</div>`;
+    <div class="gb"></div>${footer(homeFoot(L.today))}${statusBar}</div>`;
 
-const HOME2 = {
+// ---------------------------------------------------------------- the pages of the parts
+
+// A page of a part: the back button, the part's name in the blue tag next to it, a title of one line, the
+// page, and the page's own button where every screen has it.
+const partScreen = (part, body, button) => `<div class="phone">
+    <div class="layer"><div class="part">${body}</div></div>
+    <div class="footfade"></div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${tagPill(PART[part].name)}</div>
+    <div class="gb"></div>${footer({ labels: [[button, 1]] })}${statusBar}</div>`;
+const heading = (title, sub) => `<div class="ptitle">${title}</div><div class="psub">${sub}</div>`;
+// A row that opens a page of the part.
+const prow = ({ art = '', name, line }) => `<div class="prow${art ? ' with-art' : ''}">${art ? `<div class="art">${art}</div>` : ''}
+    <div class="txt"><div class="name">${name}</div><div class="line">${line}</div></div>${chevron('var(--muted)')}</div>`;
+
+// S32 Din plan: the plan moment by moment, as a road. The moments that are ready lie behind, the car stands
+// at the moment of now, and the next moments come in the colours of their areas.
+const PLAN_AHEAD = [['rules', 'Korsningar'], ['rules', 'Rondeller'], ['safety', 'Se risker i tid'], ['rules', 'Signaler'], ['safety', 'Mörker']];
+const planPage = () => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
+    <div class="tiles">${[['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', '47 av 65 idag'], ['Mina misstag', '14 frågor'], ['Sparade frågor', '6 frågor']]
+      .map(([name, line]) => `<div class="tile"><b>${name}</b><span>${line}</span></div>`).join('')}</div>
+    <div class="hcard planfield" style="background:${PART.plan.tint}"><div class="plroad"><div class="band"></div><div class="driven"></div>
+      <div class="stop done"><span class="dot"></span><span class="sname"><b>${ELIN_READY} moment</b> klara</span></div>
+      <div class="stop now"><svg class="carat" width="28" height="40" viewBox="0 0 28 40" aria-hidden="true">${car(14, 20, 0, 0.95)}</svg>
+        <div class="nowcard"><div class="nhead"><span class="nlabel">Nu</span><span class="nmeta">12 frågor · ca 10 min</span></div>
+          <div class="nt">Väjningsplikt</div><div class="area" style="color:${AREA.rules.ink}">${AREA.rules.name}</div></div></div>
+      ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:${AREA[area].dot}"></span>
+        <span class="sname">${name}<small>${AREA[area].name}</small></span></div>`).join('')}
+    </div></div>`;
+
+// S33 Prov: whole exams as the real test, the learner's own test day, and the exams done.
+const examPage = () => `${heading('Som det riktiga provet', '70 frågor på 50 minuter. Du klarar det med 52 rätt av 65.')}
+    <div class="hcard pad examhero" style="background:${PART.exam.tint}"><div class="art">${examArt(56)}</div>
+      <div class="hl" style="color:${PART.exam.ink}">Ditt prov</div><div class="big">5 februari</div>
+      <div class="meta">Om 47 dagar. Planen säger till när det är dags för hela prov, runt 8&nbsp;januari.</div></div>
+    <div class="sec2">Mina prov</div>
+    ${prow({ name: '15 december', line: '44 av 65 på 41 minuter' })}
+    <div class="sec2">Efter provet</div>
+    ${prow({ name: 'Mitt riktiga prov', line: 'Berätta hur det gick' })}`;
+
+// S34 Simulator: the situation of the day on top, and the three kinds of situation under it.
+const simPage = () => `${heading('Du väljer, bilarna kör', 'En situation tar en minut. Sedan ser du vad som hände och varför.')}
+    <div class="hcard simhero" style="background:${PART.sim.tint}">${wideCrossroads(353, 112)}
+      <div class="say"><div class="hl" style="color:${PART.sim.ink}">Dagens situation</div><div class="t">Vem kör först?</div><div class="meta">Högerregeln · 1 min</div></div></div>
+    ${prow({ art: sceneArt('crossroads', 40), name: 'Turordning', line: 'Korsningar och rondeller' })}
+    ${prow({ art: sceneArt('light', 40), name: 'Beslut', line: 'Köra, vänta eller stanna' })}
+    ${prow({ art: sceneArt('crossing', 40), name: 'Stoppsträcka', line: 'Hinner du stanna?' })}
+    ${prow({ name: 'Mina resultat', line: '6 situationer, 4 rätt på första försöket' })}`;
+
+// S18 Vägmärken: the signs in their groups, each group with a sign of its own.
+const SIGN_GROUPS = [['Varning', 'warning'], ['Väjningsplikt', 'giveWay'], ['Förbud', 'limit'], ['Påbud', 'ahead'],
+  ['Anvisning', 'parking'], ['Vägvisning', 'direction'], ['Tilläggstavlor', 'plate'], ['Vägmarkeringar', 'marking']];
+const signsPage = () => `${heading('Vad skylten säger', 'Vad varje skylt betyder och var den står.')}
+    <div class="hcard pad signhero" style="background:${PART.signs.tint}"><div class="missed">${['giveWay', 'limit', 'warning', 'ahead'].map(k => sign(k, 30)).join('')}</div>
+      <div class="hl" style="color:${PART.signs.ink}">Att öva igen</div><div class="big">12 skyltar</div>
+      <div class="meta">De du svarade fel på. Öva skyltar tar dem först.</div></div>
+    <div class="sgrid">${SIGN_GROUPS.map(([name, kind]) => `<div class="stile">${sign(kind)}<b>${name}</b></div>`).join('')}</div>`;
+
+// S35 Övningskörning: the last recorded drive (WP-114), whose route becomes situations to practise at
+// home, then the kinds of lesson to prepare for the next one, and the recording of the next drive.
+const LESSONS = [['Manövrering', 6], ['Stad', 9], ['Landsväg', 5], ['Motorväg', 4], ['Mörker', 3], ['Halkbanan', 3]];
+const drivePage = () => `${heading('Öva på det ni kör', 'Före lektionen det som gäller där, och efter den rutten ni körde.')}
+    <div class="hcard drivecard" style="background:${PART.drive.tint}">${routeMap(88)}<div class="dtext">
+      <span class="hl" style="color:${PART.drive.ink}">Igår, 34 minuter</span><b>4 korsningar och en rondell</b><span>Sex situationer från rutten</span></div></div>
+    <div class="sec2">Inför nästa lektion</div>
+    <div class="lgrid">${LESSONS.map(([name, count]) => `<div class="ltile"><b>${name}</b><span>${count} moment</span></div>`).join('')}</div>
+    ${prow({ name: 'Spela in nästa körning', line: 'Telefonen i hållaren. Ingen rör den.' })}`;
+
+const HUB = {
   noah: () => homeScreen(NOAH),
   elin: () => homeScreen(ELIN),
   amina: () => homeScreen(AMINA),
-  elinLong: () => homeScreen(ELIN, { long: true }),
+  plan: () => partScreen('plan', planPage(), 'Börja'),
+  exam: () => partScreen('exam', examPage(), 'Starta ett helt prov'),
+  sim: () => partScreen('sim', simPage(), 'Börja'),
+  signs: () => partScreen('signs', signsPage(), 'Öva skyltar'),
+  drive: () => partScreen('drive', drivePage(), 'Öva på rutten'),
 };
-
-// A moment's name that does not fit in half a row takes the whole row, once the page is laid out. When an
-// area is left with an odd number of half rows, the last of them goes to the end of the area, so that the
-// grid has no hole except beside the last moment, as a grid of two ends.
-function widenCells(root = document) {
-  root.querySelectorAll('.mcells').forEach(grid => {
-    const cells = [...grid.querySelectorAll('.mcell')];
-    cells.forEach(cell => cell.classList.remove('wide'));
-    const wide = cells.filter(cell => cell.scrollWidth > cell.clientWidth + 0.5);
-    wide.forEach(cell => cell.classList.add('wide'));
-    const halves = cells.filter(cell => !wide.includes(cell));
-    if (halves.length % 2 && wide.length) grid.appendChild(halves[halves.length - 1]);
-  });
-}

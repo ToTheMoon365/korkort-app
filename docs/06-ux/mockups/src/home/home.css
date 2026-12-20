@@ -1,81 +1,126 @@
-/* Home (S01), a proposal for WP-060: Home without the wave, one card for each job, in the colours
-   of the test areas. What it adds to the sign-in's and S31's screens (../sign-in/signin.css,
-   ../new-learner/learner.css). Sizes are dp on an iPhone 15 (393 × 852). */
+/* Home (S01) as the hub (D-148), and the pages of the five parts, a proposal for WP-060. What it adds to
+   the sign-in's and S31's screens (../sign-in/signin.css, ../new-learner/learner.css). Sizes are dp on an
+   iPhone 15 (393 × 852). */
 
-/* The page starts at the top, under the status bar, and scrolls under the foot. */
+/* Home starts under the status bar and fits on one screen. */
 .home { position: absolute; left: 20px; right: 20px; top: 34px; }
 .round.gear { left: auto; right: 0; top: 0; }
 .hello { font-weight: 600; font-size: 32px; line-height: 40px; }
 .hello-sub { font-size: 16px; line-height: 24px; color: var(--muted); }
 
-/* A blue tag that names what a card shows, as the tour's tags do. */
+/* A blue tag that names what a page shows, as the tour's tags do. */
 .tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
   background: var(--selected); color: var(--accent); font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
 
-/* Every card: 20 dp corners, 12 dp between cards, a soft shadow on milk white. */
-.hcard { position: relative; border-radius: 20px; overflow: hidden; margin-top: 12px; }
-.hcard.white { background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+/* Every card: soft corners and a soft shadow on milk white. */
+.hcard { position: relative; border-radius: 20px; overflow: hidden; }
+.hcard.white, .prow, .tile, .stile, .nowcard { background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
 .pad { padding: 16px; }
+.chev { flex: none; display: flex; }
 
 /* Where the learner stands: the wave's sky blue and its contour lines, with the card in its ring. */
-.score { height: 124px; margin-top: 16px; background: #d9e8f8; }
+.score { height: 104px; margin-top: 16px; background: #d9e8f8; }
 .score .topo { position: absolute; right: 0; top: 0; }
-.score .ringbox { position: absolute; right: 16px; top: 16px; }
+.score .ringbox { position: absolute; right: 14px; top: 12px; }
 .score .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 214px; display: flex; flex-direction: column; justify-content: center; }
 .score .slabel { font-size: 14px; line-height: 20px; color: #29588e; font-weight: 600; }
 .score .big { margin-top: 2px; font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
 .score .main { margin-top: 4px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
 .score .small { font-size: 15px; line-height: 22px; color: var(--muted); }
 
-/* The plan: the moment to practise now on its area's colour, with why it comes now, and the road to
-   kortklar along the foot of the card. */
-.plancard .t { margin-top: 12px; font-weight: 600; font-size: 22px; line-height: 28px; }
-.plancard .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.plancard .why { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
-.plancard .road { display: block; margin-top: 16px; overflow: visible; }
-.plancard .ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.plancard .ends b { color: var(--text); font-weight: 600; }
+/* The doors, one to each part: its drawing on white, its name, and a line made for the learner. */
+.doors { margin-top: 12px; }
+.door { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 12px 0 8px; border-radius: 18px; }
+.door + .door { margin-top: 8px; }
+.door .art { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; background: var(--surface); }
+.art svg { display: block; }
+.door .txt, .prow .txt { flex: 1; min-width: 0; }
+.door .name { font-weight: 600; font-size: 17px; line-height: 22px; }
+.door .line, .prow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* The situation of the day: the text on white, and a window on the scene at the end side. */
-.sittile { height: 164px; }
-.sittile .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 170px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.sittile .t { margin-top: 12px; font-weight: 600; font-size: 18px; line-height: 24px; }
-.sittile .meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.sittile .scene { position: absolute; right: 0; top: 0; }
-.sittile .play { position: absolute; right: 108px; bottom: 12px; width: 36px; height: 36px; border-radius: 18px; background: var(--surface);
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(30, 42, 59, .16); }
+/* The plan's next step, just over Börja. */
+.nextcard { position: absolute; left: 20px; right: 20px; bottom: 148px; padding: 14px 16px; }
+.nhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.nlabel { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
+.nmeta { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.nt { margin-top: 2px; font-weight: 600; font-size: 20px; line-height: 26px; }
+.nwhy { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.today { color: var(--muted); font-weight: 400; font-size: 15px; }
 
-/* Two tiles side by side. */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-.duo .hcard { margin-top: 0; height: 140px; }
-.duo .big { margin-top: 12px; font-weight: 600; font-size: 22px; line-height: 28px; }
-.duo .meta { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: balance; }
-.duo .signart { margin-top: 10px; height: 32px; }
+/* A page of a part: the back button with the part's name in the blue tag beside it, then a title of one
+   line and what the part is for. */
+.part { position: absolute; left: 20px; right: 20px; top: 92px; }
+.crumb { position: absolute; left: 68px; top: 40px; }
+.ptitle { font-weight: 600; font-size: 28px; line-height: 36px; white-space: nowrap; }
+.psub { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--muted); text-wrap: pretty; }
+.hl { font-weight: 600; font-size: 14px; line-height: 20px; }
+.sec2 { margin-top: 24px; font-weight: 600; font-size: 17px; line-height: 22px; }
+.sec2 + * { margin-top: 10px; }
 
+/* A row that opens a page of the part. */
+.prow { display: flex; align-items: center; gap: 12px; height: 60px; margin-top: 8px; padding: 0 12px 0 16px; border-radius: 16px; }
+.prow.with-art { padding-left: 10px; }
+.prow .art { flex: none; width: 40px; height: 40px; border-radius: 11px; overflow: hidden; }
+.prow .name { font-weight: 600; font-size: 16px; line-height: 22px; }
 
-/* Before a driving lesson: six kinds of lesson, three in a row. */
-.lesson .line2 { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
-.lchips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.lchip { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 12px; background: var(--bg);
-  border: 1px solid var(--divider); font-size: 15px; line-height: 20px; white-space: nowrap; }
+/* S32 Din plan: its pages in a grid of two, then the road moment by moment. */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.tile { display: flex; flex-direction: column; justify-content: center; height: 64px; padding: 0 14px; border-radius: 16px; }
+.tile b { font-weight: 600; font-size: 16px; line-height: 22px; }
+.tile span { font-size: 14px; line-height: 20px; color: var(--muted); }
+/* The road lies on the plan's blue, as a white road on a map. */
+.planfield { margin-top: 16px; height: 600px; padding: 10px 12px 0 8px; }
+.plroad { position: relative; }
+.plroad .band { position: absolute; left: 4px; top: 0; height: 600px; width: 32px; border-radius: 16px; background: #ffffff; }
+.plroad .band::after { content: ''; position: absolute; left: 15px; top: 8px; bottom: 0; width: 2px;
+  background: linear-gradient(#c9dbf0 55%, rgba(201, 219, 240, 0) 0) 0 0 / 2px 12px repeat-y; }
+.plroad .driven { position: absolute; left: 18.5px; top: 10px; width: 3px; height: 82px; border-radius: 2px; background: #16a34a; }
+.stop { position: relative; display: flex; align-items: center; min-height: 52px; padding-left: 52px; }
+.stop .dot { position: absolute; left: 10.5px; top: 50%; width: 19px; height: 19px; margin-top: -9.5px; border-radius: 50%; border: 2.5px solid #ffffff; box-sizing: border-box; }
+.stop.done { min-height: 44px; }
+.stop.done .dot { background: #16a34a; }
+.sname { font-size: 16px; line-height: 22px; }
+.sname b { font-weight: 600; }
+.sname small { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.stop.now { min-height: 104px; }
+.stop.now .carat { position: absolute; left: 6px; top: 50%; margin-top: -20px; }
+.nowcard { flex: 1; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--accent); }
+.nowcard .area { font-size: 13px; line-height: 18px; font-weight: 600; }
 
-/* Every moment, by area: a card on the area's colour, how many are ready in green, and the moments in a
-   grid of two, where a long name takes the whole row. */
-.sec { margin-top: 28px; }
-.sec + .lead { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
-.areacard .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.areacard .head b { font-weight: 600; font-size: 15px; line-height: 22px; }
-.areacard .head span { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.areacard .bar { position: relative; height: 6px; margin-top: 10px; border-radius: 3px; background: rgba(30, 42, 59, .08); }
-.areacard .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: #16a34a; }
-.mcells { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 8px; margin-top: 12px; }
-.mcell { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--surface);
-  border: 1.5px solid transparent; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; }
-.mcell.wide { grid-column: span 2; }
-/* Ready changes only the colours, never the size, so that nothing moves when a moment turns green. */
-.mcell.ready { border-color: #16a34a; color: var(--correct); }
+/* S33 Prov: the learner's test day on the exam's teal, with the answer sheet. */
+.examhero { margin-top: 16px; }
+.examhero .art { position: absolute; right: 14px; top: 14px; }
+.examhero .big { margin-top: 2px; font-weight: 600; font-size: 28px; line-height: 34px; }
+.examhero .meta { margin-top: 4px; width: 250px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
 
-/* The foot: the page fades out above the button, and the status bar gets milk white over a scrolled page. */
+/* S34 Simulator: the situation of the day, with a window on its scene. */
+.simhero { margin-top: 16px; }
+.simhero .scene { display: block; }
+.simhero .say { padding: 10px 16px 14px; }
+.simhero .t { font-weight: 600; font-size: 20px; line-height: 26px; }
+.simhero .meta { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* S18 Vägmärken: the signs to practise again on the signs' sand, then a tile for each group of signs. */
+.signhero { margin-top: 16px; }
+.signhero .missed { position: absolute; right: 16px; top: 16px; display: grid; grid-template-columns: 30px 30px; gap: 6px; }
+.signhero .big { margin-top: 2px; font-weight: 600; font-size: 24px; line-height: 30px; }
+.signhero .meta { margin-top: 2px; width: 240px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stile { display: flex; flex-direction: column; justify-content: space-between; height: 80px; padding: 10px 14px; border-radius: 16px; }
+.stile svg { display: block; width: 32px; height: 32px; }
+.stile b { font-weight: 600; font-size: 16px; line-height: 22px; }
+
+/* S35 Övningskörning: the last recorded drive on the driving's green, and the kinds of lesson. */
+.lgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ltile { display: flex; flex-direction: column; justify-content: center; height: 60px; padding: 0 14px; border-radius: 16px;
+  background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.ltile b { font-weight: 600; font-size: 16px; line-height: 22px; }
+.ltile span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.drivecard { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px; }
+.drivecard .map { flex: none; display: block; border-radius: 12px; }
+.dtext { display: flex; flex-direction: column; }
+.dtext b { font-weight: 600; font-size: 16px; line-height: 22px; }
+.dtext span { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* The foot of a page of a part: the page fades out above the button. */
 .footfade { position: absolute; left: 0; right: 0; top: 692px; bottom: 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 20px); }
-.topfade { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: linear-gradient(var(--bg) 26px, rgba(250, 247, 242, 0)); }
-.pick { color: var(--accent); }

@@ -1,0 +1,48 @@
+// Home as the hub: one door to each part of the app, and the pages of each part. A proposal for WP-060,
+// drawn on its branch (D-143, D-148); UX S01 and the new pages S32 to S36.
+const MC = 833; // the main way
+const HW = 288, HX = (i) => 60 + i * 312; // the five parts
+window.SPEC = {
+  id: 'home-hub',
+  name: 'Home: the hub',
+  title: 'Home: one door to each part of the app',
+  subtitle: 'A proposal for WP-060 (#190), drawn on its branch for the PO\'s approval (D-143). Home is a hub (D-148): it fits on one screen and has a door to each part of the app. Each part has a page of its own with its sub-pages, every page shows the name of its part at the top in the blue tag, and every page is at most two steps from Home. The new pages have proposed IDs from S32. The texts are the design\'s Swedish texts, from the sketches in docs/06-ux/mockups/04-home.',
+  nodes: [
+    { id: 'start', kind: 'start', cx: MC, y: 0, w: 430, html: 'The app opens, or the learner goes back to Home' },
+    { id: 'home', kind: 'screen', cx: MC, below: 'start', gap: 50, w: 700, title: 'S01 Home: one screen, no scrolling', items: ['"Hej Elin", the days to the test, and the settings button', 'Where the learner stands: the card in its ring and the likely score', 'Five doors, one to each part, each in its part\'s colour with a drawing of its own and a line made for the learner', '"Nästa steg": the plan\'s next step with its reason, just over Börja'], ux: 'proposed', ids: 'SWR-APP-158, D-148' },
+    { id: 'next', kind: 'connector', x: 60, alignMid: 'home', w: 300, title: 'The next step: a session (S07, S08)', link: '../05-practice/flowchart.drawio.svg' },
+    { id: 'settings', kind: 'connector', x: 1286, alignTop: 'home', dy: 6, w: 320, title: 'Settings (S24)', link: '../11-settings/flowchart.drawio.svg' },
+    { id: 'progress', kind: 'connector', x: 1286, below: 'settings', gap: 30, w: 320, title: 'Progress (S16)', link: '../08-progress/flowchart.drawio.svg' },
+
+    { id: 'plan', kind: 'screen', x: HX(0), below: 'home', gap: 130, w: HW, title: 'S32 Din plan', items: ['The road of moments to kortklar, with the learner\'s car, what is done and what comes next', '"Alla moment": the five areas and their moments (S06)', '"Mina misstag" and "Sparade frågor"', '"Framsteg" (S16)'], ux: 'proposed', ids: 'SWR-APP-050, SWR-APP-158' },
+    { id: 'exam', kind: 'screen', x: HX(1), alignTop: 'plan', w: HW, title: 'S33 Prov', items: ['"Ditt prov": the learner\'s test day, and when the plan wants whole exams', '"Starta ett helt prov": 70 frågor på 50 minuter', '"Mina prov": each result and its review (S14, S15)', '"Mitt riktiga prov": report the result of the authority\'s test (S21)'], ux: 'proposed' },
+    { id: 'sim', kind: 'screen', x: HX(2), alignTop: 'plan', w: HW, title: 'S34 Simulator', items: ['"Dagens situation" (SYS-192)', 'Three kinds: "Turordning", "Beslut" and "Stoppsträcka" (SYS-181 to SYS-183)', '"Mina resultat" (SYS-190)'], ux: 'proposed', ids: 'EP-023' },
+    { id: 'signs', kind: 'screen', x: HX(3), alignTop: 'plan', w: HW, title: 'S18 Vägmärken', items: ['"Att öva igen": the signs answered wrong, which the practice takes first', 'Every sign by group, with a page for each sign', '"Öva skyltar" (S19)'], ux: 'proposed' },
+    { id: 'drive', kind: 'screen', x: HX(4), alignTop: 'plan', w: HW, title: 'S35 Övningskörning', items: ['"Mina körningar": the last recorded drive, whose route becomes situations to practise at home (WP-114, on the horizon maybe)', '"Inför nästa lektion": six kinds of lesson, each with the moments that apply there', '"Spela in nästa körning"'], ux: 'proposed' },
+
+    { id: 'aPlan', kind: 'connector', x: HX(0), below: ['plan', 'exam', 'sim', 'signs', 'drive'], gap: 70, w: HW, title: 'A session (S07, S08)', link: '../05-practice/flowchart.drawio.svg' },
+    { id: 'aExam', kind: 'connector', x: HX(1), alignTop: 'aPlan', w: HW, title: 'The exam (S11 to S15)', link: '../06-exam/flowchart.drawio.svg' },
+    { id: 'aSim', kind: 'step', x: HX(2), alignTop: 'aPlan', w: HW, text: ['A situation (S36): act, see what happens, the explanation and a variant. Its flow comes with WP-102 (#253).'] },
+    { id: 'aSigns', kind: 'connector', x: HX(3), alignTop: 'aPlan', w: HW, title: 'Sign practice (S19)', link: '../07-road-signs/flowchart.drawio.svg' },
+    { id: 'aDrive', kind: 'step', x: HX(4), alignTop: 'aPlan', w: HW, text: ['The route\'s situations (S36, WP-114), or a lesson\'s moments as a session (S07, S08).'] },
+
+    { id: 'nWhere', kind: 'note', x: 60, below: ['aPlan', 'aExam', 'aSim', 'aSigns', 'aDrive'], gap: 56, w: 740, text: ['The learner always knows where they are. Each part has its own colour and name, and every one of its pages shows the name at the top in the blue tag. The back button, and Android\'s back, go one step up.'] },
+    { id: 'nScroll', kind: 'note', x: 866, alignTop: 'nWhere', w: 740, text: ['Only long lists scroll, such as every moment or every sign, and only within their own page. A session, an exam or a situation runs over the pages and goes back to the page it started from. The coach stays in each question (S17).'] },
+  ],
+  edges: [
+    { from: 'start', fs: 'b', to: 'home', ts: 't' },
+    { from: 'home', fs: 'l', to: 'next', ts: 'r', label: { text: 'Börja', kind: 'button' } },
+    { from: 'home', fs: 'r', fa: 0.2, to: 'settings', ts: 'l', straight: true },
+    { from: 'home', fs: 'r', fa: 0.55, to: 'progress', ts: 'l' },
+    { from: 'home', fs: 'b', fa: 0.1, to: 'plan', ts: 't', label: { text: 'Din plan', seg: 2, t: 0.5 } },
+    { from: 'home', fs: 'b', fa: 0.3, to: 'exam', ts: 't', label: { text: 'Prov', seg: 2, t: 0.5 } },
+    { from: 'home', fs: 'b', fa: 0.5, to: 'sim', ts: 't', label: { text: 'Simulator', seg: 2, t: 0.5 } },
+    { from: 'home', fs: 'b', fa: 0.7, to: 'signs', ts: 't', label: { text: 'Vägmärken', seg: 2, t: 0.5 } },
+    { from: 'home', fs: 'b', fa: 0.9, to: 'drive', ts: 't', label: { text: 'Övningskörning', seg: 2, t: 0.5 } },
+    { from: 'plan', fs: 'b', to: 'aPlan', ts: 't', label: { text: 'Börja', kind: 'button' } },
+    { from: 'exam', fs: 'b', to: 'aExam', ts: 't', label: { text: 'Starta provet', kind: 'button' } },
+    { from: 'sim', fs: 'b', to: 'aSim', ts: 't' },
+    { from: 'signs', fs: 'b', to: 'aSigns', ts: 't', label: { text: 'Öva skyltar', kind: 'button' } },
+    { from: 'drive', fs: 'b', to: 'aDrive', ts: 't', label: { text: 'Öva på rutten', kind: 'button' } },
+  ],
+};

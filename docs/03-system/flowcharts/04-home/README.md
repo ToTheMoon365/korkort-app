@@ -13,6 +13,12 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 [![The flowchart of Home](flowchart.drawio.svg)](flowchart.drawio.svg)
 
+## Home as a hub, proposed
+
+The PO decided that Home is a hub (D-148). Home fits on one screen and has a door to each part of the app, and each part has a page of its own with its sub-pages. WP-060 (#190) proposes the pages, with IDs from S32, on its branch for the PO's approval (D-143).
+
+[![Home as a hub, with a door to each part](hub.drawio.svg)](hub.drawio.svg)
+
 ## The next step, proposed
 
 WP-060 (#190) proposes how Home plans the learner's way to the test moment by moment, how it chooses the moment to practise now, and the texts round it. The chart is drawn on the branch of WP-060 for the PO's approval (D-143), and its boxes marked "Proposed" are not built yet. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
