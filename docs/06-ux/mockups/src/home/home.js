@@ -109,34 +109,88 @@ const car = (x, y, angle, s, c = SKY) => {
   </g>`;
 };
 
-// The scenes of the simulator, seen from above in the colours of the packages, on a ground of 156 × 164:
-// the crossroads where two cars meet, a crossing where a walker steps out, and a stop line at a yellow
-// light. `scene(kind, w, h, box)` draws one at w × h, showing the part `box` of it.
-const SCENE_W = 156, SCENE_H = 164;
-const SCENES = {
-  crossroads: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
-    <rect x="58" y="0" width="44" height="${SCENE_H}" fill="#dde4ed"/><rect x="0" y="58" width="${SCENE_W}" height="44" fill="#dde4ed"/>
-    <path d="M80 0V52M80 108V${SCENE_H}M0 80H52M108 80H${SCENE_W}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-    ${car(91, 132, 180, 1.05)}${car(130, 69, 90, 1.05, SAND)}`,
-  crossing: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
-    <rect x="50" y="0" width="60" height="${SCENE_H}" fill="#dde4ed"/>
-    <path d="M80 0V33M80 73V${SCENE_H}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${53.5 + i * 8}" y="40" width="5" height="26" rx="1" fill="#ffffff"/>`).join('')}
-    <circle cx="121" cy="48" r="4.6" fill="#e9a476"/><rect x="117" y="53.2" width="8" height="10" rx="3.8" fill="#cc7e4c"/>
-    ${car(95, 130, 180, 1.05)}`,
-  light: () => `<rect width="${SCENE_W}" height="${SCENE_H}" fill="#dfecdb"/>
-    <rect x="50" y="0" width="60" height="${SCENE_H}" fill="#dde4ed"/>
-    <path d="M80 0V${SCENE_H}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-    <rect x="81.5" y="70" width="27" height="3.4" fill="#ffffff"/>
-    <rect x="120.4" y="68" width="2.4" height="18" fill="#3d4757"/>
-    <rect x="114.6" y="36" width="14" height="34" rx="4" fill="#3d4757"/>
-    <circle cx="121.6" cy="44" r="3.6" fill="#7d5a5a"/><circle cx="121.6" cy="53" r="3.6" fill="#f5b84a"/><circle cx="121.6" cy="62" r="3.6" fill="#5b7563"/>
-    ${car(95, 112, 180, 1.05)}`,
+// ---------------------------------------------------------------- the drawings of the parts
+
+// The drawing of a part, on a tile that is white at its top and takes the part's colour at its foot. Each is
+// drawn by hand on a grid of 48 in its own part's colours, with a soft shadow under what it shows, so that
+// the five read as one family and no part borrows another's colour. On a white row the tile is the part's
+// colour all through (`solid`), so that its edge shows.
+let iconIds = 0;
+const partTile = (part, body, size = 48, solid = false) => {
+  const id = `pt${iconIds++}`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="${solid ? PART[part].tint : '#ffffff'}"/><stop offset="1" stop-color="${solid ? PART[part].pill : PART[part].tint}"/></linearGradient>
+      <radialGradient id="${id}s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".24"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient></defs>
+    <rect width="48" height="48" fill="url(#${id})"/>${body(`url(#${id}s)`)}</svg>`;
 };
-const scene = (kind, w, h, box = [0, 0, SCENE_W, SCENE_H]) =>
-  `<svg class="scene" width="${w}" height="${h}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[kind]()}</svg>`;
-const SCENE_CROP = { crossroads: [44, 44, 102, 102], crossing: [42, 26, 108, 108], light: [40, 26, 108, 108] };
-const sceneArt = (kind, size = 48) => scene(kind, size, size, SCENE_CROP[kind]);
+// A point and the way along a curve of one cubic segment, at t from 0 to 1.
+const bend = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
+const angleAlong = (p, t) => { const [x, y] = bend(p, t), [x2, y2] = bend(p, t + 0.01); return Math.atan2(x - x2, y2 - y) * 180 / Math.PI; };
+
+// Din plan: the road to kortklar, which sweeps up to the finish flag. The stretch driven is a deeper blue,
+// and the learner's car stands where the learner is.
+const PLAN_ROAD = [[0, 44], [22, 46], [13, 19], [32.4, 16]];
+const planIcon = share => partTile('plan', shadow => {
+  const at = clamp(share, 0.18, 0.78), [x, y] = bend(PLAN_ROAD, at);
+  const d = `M${PLAN_ROAD[0]} C${PLAN_ROAD[1]} ${PLAN_ROAD[2]} ${PLAN_ROAD[3]}`;
+  const driven = Array.from({ length: 41 }, (_, i) => i / 40).filter(t => t <= at)
+    .map((t, i) => { const [px, py] = bend(PLAN_ROAD, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('');
+  const flag = [0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => `<rect x="${n(35.4 + c * 2.4)}" y="${n(3.4 + r * 2.3)}" width="2.4" height="2.3" fill="${(r + c) % 2 ? '#ffffff' : PART.plan.ink}"/>`)).join('');
+  return `<path d="${d}" fill="none" stroke="${PART.plan.pill}" stroke-width="9"/>
+    <path d="${driven}" fill="none" stroke="${PART.plan.line}" stroke-width="9"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2.4 2.4"/>
+    <ellipse cx="35.4" cy="17.2" rx="3.6" ry="1.1" fill="${shadow}"/>
+    <path d="M35.4 17V3.4" stroke="${PART.plan.ink}" stroke-width="1.4" stroke-linecap="round"/>
+    ${flag}<rect x="35.4" y="3.4" width="9.6" height="6.9" fill="none" stroke="${PART.plan.ink}" stroke-width=".6"/>
+    ${car(x, y, angleAlong(PLAN_ROAD, at), 0.42, SKY)}`;
+});
+
+// Prov: an answer sheet with two questions answered, and the stopwatch of the 50 minutes.
+const examIcon = (size = 48) => partTile('exam', shadow => `
+    <ellipse cx="21" cy="42.6" rx="14" ry="2.4" fill="${shadow}"/>
+    <g transform="rotate(-5 21 24)">
+      <rect x="8.5" y="6.5" width="25" height="33" rx="3.5" fill="#ffffff" stroke="${PART.exam.pill}" stroke-width="1.2"/>
+      <rect x="12.5" y="10" width="11" height="2.2" rx="1.1" fill="${PART.exam.ink}"/>
+      ${[0, 1, 2].map(i => `<circle cx="14.2" cy="${n(18.2 + i * 6.8)}" r="2.2" fill="${i < 2 ? PART.exam.ink : '#ffffff'}" stroke="${PART.exam.ink}" stroke-width="1.1"/>
+        <rect x="18.6" y="${n(17.1 + i * 6.8)}" width="${[10, 8, 9][i]}" height="2.2" rx="1.1" fill="${PART.exam.line}"/>`).join('')}
+    </g>
+    <ellipse cx="35.4" cy="44.6" rx="7.6" ry="1.6" fill="${shadow}"/>
+    <rect x="33.8" y="24.4" width="3.2" height="3.4" rx="1" fill="${PART.exam.ink}"/>
+    <circle cx="35.4" cy="36" r="8.4" fill="#ffffff" stroke="${PART.exam.ink}" stroke-width="2.2"/>
+    <path d="M35.4 30.3A5.7 5.7 0 0 1 40.34 38.85" fill="none" stroke="${PART.exam.line}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M35.4 36V31.9" stroke="${PART.exam.ink}" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="35.4" cy="36" r="1.4" fill="${PART.exam.ink}"/>`, size);
+
+// Simulator: a situation seen from above, as the simulator shows it, in the simulator's colours. The learner's
+// car is coral, and the other road users are grey.
+const CORAL_CAR = ['#fbd5c7', '#f2ad97', '#df8466', '#93402b'];
+const GREY_CAR = ['#e3e7ec', '#bec6d0', '#939dab', '#4a5568'];
+// The roads are coral on a white tile, and white on a coral one.
+const SIM_ICON = {
+  // Turordning: two cars meet at a crossroads, and the one from the right goes first.
+  crossroads: (road, dash) => `<path d="M16 0H32V48H16ZM0 16H48V32H0Z" fill="${road}"/>
+    <path d="M24 0V13M24 35V48M0 24H13M35 24H48" stroke="${dash}" stroke-width="1.1" stroke-dasharray="2.6 2.6"/>
+    ${car(28, 41.4, 180, 0.5, CORAL_CAR)}${car(41.4, 20, 90, 0.5, GREY_CAR)}`,
+  // Beslut: the light turns yellow just before the stop line.
+  light: (road, dash) => `<path d="M14 0H30V48H14Z" fill="${road}"/>
+    <path d="M22 0V48" stroke="${dash}" stroke-width="1.1" stroke-dasharray="2.6 2.6"/>
+    <rect x="22.8" y="19" width="6.4" height="1.8" fill="${dash}"/>
+    <rect x="37.4" y="19" width="1.8" height="18" rx=".9" fill="#7d8592"/>
+    <rect x="33.8" y="4" width="9" height="17.4" rx="2.8" fill="#3d4757"/>
+    <circle cx="38.3" cy="8.4" r="2" fill="#8c6767"/><circle cx="38.3" cy="12.7" r="2.3" fill="#f5b84a"/><circle cx="38.3" cy="17" r="2" fill="#62786a"/>
+    <circle cx="38.3" cy="12.7" r="3.6" fill="#f5b84a" opacity=".22"/>
+    ${car(26, 35, 180, 0.5, CORAL_CAR)}`,
+  // Stoppsträcka: a walker steps out on the crossing in front of the car.
+  crossing: (road, dash) => `<path d="M12 0H32V48H12Z" fill="${road}"/>
+    <path d="M22 0V9M22 23V48" stroke="${dash}" stroke-width="1.1" stroke-dasharray="2.6 2.6"/>
+    ${[0, 1, 2, 3, 4].map(i => `<rect x="${n(13.4 + i * 3.8)}" y="11" width="2.2" height="10" rx=".6" fill="${dash}"/>`).join('')}
+    <circle cx="36.6" cy="11.2" r="2.1" fill="${PART.sim.ink}"/>
+    <path d="M36.6 13.6L35.4 19M36.6 13.6L38.6 18.6M35.4 19L33.8 22.4M35.4 19L36.8 22.6M36.2 15.4L33.8 16.6M36.4 15.4L38.8 15.2"
+      stroke="${PART.sim.ink}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    ${car(27, 37, 180, 0.5, CORAL_CAR)}`,
+};
+const simIcon = (kind = 'crossroads', size = 48, solid = false) =>
+  partTile('sim', () => SIM_ICON[kind](solid ? '#ffffff' : '#f6d9ce', solid ? PART.sim.line : '#ffffff'), size, solid);
 
 // The window on the situation of the day on the simulator's page: the crossroads, wide, with a few trees.
 const wideCrossroads = (w, h) => `<svg class="scene" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
@@ -145,29 +199,6 @@ const wideCrossroads = (w, h) => `<svg class="scene" width="${w}" height="${h}" 
     <rect x="${w / 2 + 40}" y="0" width="44" height="${h}" fill="#dde4ed"/><rect x="0" y="${h / 2 - 22}" width="${w}" height="44" fill="#dde4ed"/>
     <path d="M${w / 2 + 62} 0V${h / 2 - 28}M${w / 2 + 62} ${h / 2 + 28}V${h}M0 ${h / 2}H${w / 2 + 34}M${w / 2 + 90} ${h / 2}H${w}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
     ${car(w / 2 + 73, h - 14, 180, 1.05)}${car(w - 52, h / 2 - 11, 90, 1.05, SAND)}</svg>`;
-
-// Din plan's drawing: a road that bends up to the end side, the stretch driven in green, and the learner's
-// car where the learner is.
-const bend = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
-const PLAN_BEND = [[3, 43], [27, 43], [21, 5], [45, 5]];
-const planArt = (share, size = 48) => {
-  const at = clamp(share, 0.1, 0.9), [x, y] = bend(PLAN_BEND, at), [x2, y2] = bend(PLAN_BEND, at + 0.01);
-  const d = `M${PLAN_BEND[0]} C${PLAN_BEND[1]} ${PLAN_BEND[2]} ${PLAN_BEND[3]}`;
-  const driven = Array.from({ length: 41 }, (_, i) => i / 40).filter(t => t <= at)
-    .map((t, i) => { const [px, py] = bend(PLAN_BEND, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('');
-  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <rect width="48" height="48" fill="#ffffff"/>
-    <path d="${d}" fill="none" stroke="#dde4ed" stroke-width="12" stroke-linecap="round"/>
-    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 3"/>
-    ${share > 0 ? `<path d="${driven}" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>` : ''}
-    ${car(x, y, Math.atan2(x - x2, y2 - y) * 180 / Math.PI, 0.5)}</svg>`;
-};
-
-// Prov's drawing: an answer sheet with three questions, the first of them answered, in Prov's colour.
-const examArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="11" y="6.5" width="26" height="35" rx="4" fill="${PART.exam.tint}" stroke="${PART.exam.line}" stroke-width="1.2"/>
-    ${[0, 1, 2].map(i => `<circle cx="17.6" cy="${n(15.5 + i * 8.6)}" r="2.6" fill="${i ? '#ffffff' : PART.exam.ink}" stroke="${PART.exam.ink}" stroke-width="1.1"/>
-      <rect x="23" y="${n(14.3 + i * 8.6)}" width="${i === 1 ? 8 : 10}" height="2.4" rx="1.2" fill="${PART.exam.line}"/>`).join('')}</svg>`;
 
 // The signs, in the colours of Swedish signs: one for each group on the page of road signs, and
 // väjningsplikt for the door.
@@ -182,13 +213,24 @@ const SIGN = {
   marking: () => '<rect x="1" y="5" width="38" height="30" rx="5" fill="#8e98a6"/><path d="M20 7V33" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M5 30L12 30M28 30L35 30" stroke="#ffffff" stroke-width="2.4"/>',
 };
 const sign = (kind, size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">${SIGN[kind]()}</svg>`;
-const signArt = () => `<svg width="48" height="48" viewBox="-4 -5 48 48" aria-hidden="true"><rect x="-4" y="-5" width="48" height="48" fill="#ffffff"/>${SIGN.giveWay()}</svg>`;
+// Vägmärken: the sign of väjningsplikt on its post, in the colours of Swedish signs.
+const signsIcon = (size = 48) => partTile('signs', shadow => `
+    <ellipse cx="24" cy="44.4" rx="6.6" ry="1.6" fill="${shadow}"/>
+    <rect x="22.9" y="22" width="2.2" height="22.4" rx="1" fill="#a3abb6"/>
+    <g transform="translate(7.4 4.6) scale(.83)" opacity=".16"><path d="M3 5.5Q3 3 5.6 3H34.4Q37 3 35.6 5.3L21.6 34Q20 36.5 18.4 34L4.4 5.3Q3 3 3 5.5Z" fill="#1e2a3b"/></g>
+    <g transform="translate(7.4 3.4) scale(.83)">${SIGN.giveWay()}</g>`, size);
 
-// Övningskörning's drawing: the steering wheel, in Övningskörning's colour.
-const driveArt = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <circle cx="24" cy="24" r="14.6" fill="none" stroke="${PART.drive.ink}" stroke-width="3.6"/>
-    <path d="M10 25.6H19M29 25.6H38M24 31V38.2" stroke="${PART.drive.ink}" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="24" cy="25.6" r="5.2" fill="${PART.drive.line}" stroke="${PART.drive.ink}" stroke-width="2"/></svg>`;
+// Övningskörning: the steering wheel, with its rim, its three spokes and the hub, in Övningskörning's green.
+const driveIcon = (size = 48) => partTile('drive', shadow => `
+    <ellipse cx="24" cy="44" rx="12.6" ry="2" fill="${shadow}"/>
+    <circle cx="24" cy="23.4" r="15.2" fill="none" stroke="${PART.drive.ink}" stroke-width="4.4"/>
+    <path d="M12.4 15.2A15.2 15.2 0 0 1 35.6 15.2" fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="24" cy="23.4" r="12.3" fill="none" stroke="${PART.drive.pill}" stroke-width="1.1"/>
+    <rect x="9.6" y="21.6" width="9.8" height="4.2" rx="2.1" fill="${PART.drive.ink}"/>
+    <rect x="28.6" y="21.6" width="9.8" height="4.2" rx="2.1" fill="${PART.drive.ink}"/>
+    <rect x="21.9" y="28" width="4.2" height="9.6" rx="2.1" fill="${PART.drive.ink}"/>
+    <rect x="17" y="17.6" width="14" height="12.2" rx="4.6" fill="${PART.drive.line}" stroke="${PART.drive.ink}" stroke-width="2"/>
+    <rect x="21" y="21.8" width="6" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>`, size);
 
 // A recorded drive on a small map: the streets in white on a soft ground, the route in Övningskörning's
 // green from its start, and a ringed dot at each place on it that becomes a situation.
@@ -225,11 +267,11 @@ const homePage = L => `<div class="home">
     <div class="hello">Hej ${L.who.name}</div><div class="hello-sub">${L.sub}</div>
     ${scoreCard({ who: L.who, ...L.score })}
     <div class="doors">
-      ${door('plan', planArt(L.share), L.doors.plan)}
-      ${door('exam', examArt(), L.doors.exam)}
-      ${door('sim', sceneArt(L.doors.scene), L.doors.sim)}
-      ${door('signs', signArt(), L.doors.signs)}
-      ${door('drive', driveArt(), L.doors.drive)}
+      ${door('plan', planIcon(L.share), L.doors.plan)}
+      ${door('exam', examIcon(), L.doors.exam)}
+      ${door('sim', simIcon(L.doors.scene), L.doors.sim)}
+      ${door('signs', signsIcon(), L.doors.signs)}
+      ${door('drive', driveIcon(), L.doors.drive)}
     </div></div>
   ${nextCard(L.next)}`;
 
@@ -298,7 +340,7 @@ const planPage = () => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av 
 
 // S33 Prov: whole exams as the real test, the learner's own test day, and the exams done.
 const examPage = () => `${heading('Som det riktiga provet', '70 frågor på 50 minuter. Du klarar det med 52 rätt av 65.')}
-    <div class="hcard pad examhero" style="background:${PART.exam.tint}"><div class="art">${examArt(56)}</div>
+    <div class="hcard pad examhero" style="background:${PART.exam.tint}"><div class="art">${examIcon(56)}</div>
       <div class="hl" style="color:${PART.exam.ink}">Ditt prov</div><div class="big">5 februari</div>
       <div class="meta">Om 47 dagar. Planen säger till när det är dags för hela prov, runt 8&nbsp;januari.</div></div>
     <div class="sec2">Mina prov</div>
@@ -310,9 +352,9 @@ const examPage = () => `${heading('Som det riktiga provet', '70 frågor på 50 m
 const simPage = () => `${heading('Du väljer, bilarna kör', 'En situation tar en minut. Sedan ser du vad som hände och varför.')}
     <div class="hcard simhero" style="background:${PART.sim.tint}">${wideCrossroads(353, 112)}
       <div class="say"><div class="hl" style="color:${PART.sim.ink}">Dagens situation</div><div class="t">Vem kör först?</div><div class="meta">Högerregeln · 1 min</div></div></div>
-    ${prow({ art: sceneArt('crossroads', 40), name: 'Turordning', line: 'Korsningar och rondeller' })}
-    ${prow({ art: sceneArt('light', 40), name: 'Beslut', line: 'Köra, vänta eller stanna' })}
-    ${prow({ art: sceneArt('crossing', 40), name: 'Stoppsträcka', line: 'Hinner du stanna?' })}
+    ${prow({ art: simIcon('crossroads', 40, true), name: 'Turordning', line: 'Korsningar och rondeller' })}
+    ${prow({ art: simIcon('light', 40, true), name: 'Beslut', line: 'Köra, vänta eller stanna' })}
+    ${prow({ art: simIcon('crossing', 40, true), name: 'Stoppsträcka', line: 'Hinner du stanna?' })}
     ${prow({ name: 'Mina resultat', line: '6 situationer, 4 rätt på första försöket' })}`;
 
 // S18 Vägmärken: the signs in their groups, each group with a sign of its own.

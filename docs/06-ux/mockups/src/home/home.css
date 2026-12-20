@@ -89,7 +89,8 @@
 
 /* S33 Prov: the learner's test day on Prov's colour, with the answer sheet. */
 .examhero { margin-top: 16px; }
-.examhero .art { position: absolute; right: 14px; top: 14px; }
+.examhero .art { position: absolute; right: 14px; top: 14px; width: 56px; height: 56px; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 10px rgba(30, 42, 59, .08); }
 .examhero .big { margin-top: 2px; font-weight: 600; font-size: 28px; line-height: 34px; }
 .examhero .meta { margin-top: 4px; width: 250px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
 
