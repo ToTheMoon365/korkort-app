@@ -1,4 +1,4 @@
-// The screens of getting to know a new learner, from the screenshots in docs/06-ux/mockups/03-new-learner; UX S31.
+// The screens of getting to know a new learner, from the approved screenshots in docs/06-ux/mockups/03-new-learner; UX S31.
 const PICS = '../../../06-ux/mockups/03-new-learner/'; // seen from src/page.html, and from the chart in 03-new-learner
 const W = 208; // the width of a screen
 const X = [80, 398, 716, 1034, 1352]; // the five columns: the first row goes right, the second comes back
@@ -18,7 +18,7 @@ window.SPEC = {
   id: 'new-learner-screens',
   name: 'Getting to know a new learner: the screens',
   title: 'Getting to know a new learner: the screens',
-  subtitle: 'The screens of S31 as the app shows them today, in the order that the learner meets them: the first row from the left, and the second back from the right. They are the screenshots in <span style="white-space:nowrap;">docs/06-ux/mockups/03-new-learner</span>, of the app in Swedish on a phone of 448 × 997 dp, and a tap on a screen opens its picture. A blue frame marks where the learner taps. The flowchart of S31 holds the rules.',
+  subtitle: 'The screens of S31 as the app shows them today, in the order that the learner meets them: the first row from the left, and the second back from the right. They are the approved screenshots in <span style="white-space:nowrap;">docs/06-ux/mockups/03-new-learner</span>, of the app in Swedish on a phone of 448 × 997 dp, and a tap on a screen opens its picture. A blue frame marks where the learner taps. The flowchart of S31 holds the rules.',
   nodes: [
     { id: 'rules', kind: 'connector', x: 1280, y: () => 44, w: 300, title: 'The rules of S31', link: 'flowchart.drawio.svg' },
     { id: 'in', kind: 'connector', x: 1280, y: () => 108, w: 300, title: 'From the sign-in: the right code of a new account', link: '../02-sign-in/screen-flow.drawio.svg' },

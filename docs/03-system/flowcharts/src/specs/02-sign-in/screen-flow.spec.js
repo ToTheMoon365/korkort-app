@@ -1,4 +1,4 @@
-// The screens of the sign-in, from the screenshots in docs/06-ux/mockups/02-sign-in; UX S02, S03, S04.
+// The screens of the sign-in, from the approved screenshots in docs/06-ux/mockups/02-sign-in; UX S02, S03, S04.
 const PICS = '../../../06-ux/mockups/02-sign-in/'; // seen from src/page.html, and from the chart in 02-sign-in
 const W = 220; // the width of a screen
 const X = [400, 870, 1340]; // the three screens of each row
@@ -19,7 +19,7 @@ window.SPEC = {
   id: 'sign-in-screens',
   name: 'Sign-in: the screens',
   title: 'Sign-in: the screens',
-  subtitle: 'The screens of the sign-in as the app shows them today, in the order that the learner meets them. They are the screenshots in <span style="white-space:nowrap;">docs/06-ux/mockups/02-sign-in</span>, of the app in Swedish on a phone of 448 × 997 dp, and a tap on a screen opens its picture. A blue frame marks where the learner taps. The flowchart of the sign-in holds every message and problem.',
+  subtitle: 'The screens of the sign-in as the app shows them today, in the order that the learner meets them. They are the approved screenshots in <span style="white-space:nowrap;">docs/06-ux/mockups/02-sign-in</span>, of the app in Swedish on a phone of 448 × 997 dp, and a tap on a screen opens its picture. A blue frame marks where the learner taps. The flowchart of the sign-in holds every message and problem.',
   nodes: [
     { id: 'rules', kind: 'connector', x: 1280, y: () => 44, w: 300, title: 'The rules of the sign-in', link: 'flowchart.drawio.svg' },
     pic('s02', X[0], ROW, 's02-sign-in.png', [{ id: 'back02', ...BACK }, { id: 'send02', ...SEND }, { id: 'try02', ...TRY }]),
