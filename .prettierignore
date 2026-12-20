@@ -20,3 +20,6 @@ apps/learner/src/legal/native-libraries.json
 
 # The drawings of the UX design are not code of the product.
 docs/06-ux/mockups/
+
+# The flowcharts and the scripts that draw them are not code of the product (D-142).
+docs/03-system/flowcharts/

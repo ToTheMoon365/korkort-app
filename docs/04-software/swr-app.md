@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.45
-date: 2026-12-18
+version: 1.46
+date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1737,7 +1737,7 @@ phase: pilot
 parents: SYS-177
 sources: D-140
 verification: test
-rationale: The design is S31 in the UX specification and `docs/06-ux/mockups/new-learner-flow-v2.png` (D-140). A learner who signed in from a locked function gets the function after the questions (SWR-APP-152). If the app closes during the questions, the next start opens the home screen with the answers given so far.
+rationale: The design is S31 in the UX specification and its screenshots in `docs/06-ux/mockups/03-new-learner` (D-140). A learner who signed in from a locked function gets the function after the questions (SWR-APP-152). If the app closes during the questions, the next start opens the home screen with the answers given so far.
 ```
 
 ### SWR-APP-155 Defaults for unanswered questions
@@ -2722,3 +2722,4 @@ rationale: The licence texts carry the copyright notices that the licences requi
 | 1.43 | 2026-12-17 | Change request for D-135: the sign-in continues the welcome tour in place, and Back on the sign-in returns to the tour. SWR-APP-151 no longer keeps the home screen below the sign-in; the free tier stays open from the sign-in instead (SWR-APP-153). SWR-APP-151 is approved again until WP-057 implements the change. |
 | 1.44 | 2026-12-17 | WP-057: SWR-APP-151 is implemented again: Skip and Get started hand the tour over to the sign-in in place, and Back on the sign-in returns to the page of the tour (D-135). |
 | 1.45 | 2026-12-18 | Change request for D-140: the app gets to know a new learner once after the first sign-in. SWR-APP-154 asks five optional questions, SWR-APP-155 gives the defaults, SWR-APP-156 greets an existing learner by the chosen name, SWR-APP-157 lets the settings change the answers, and SWR-APP-158 starts practice from the level. SWR-APP-049 moves from the launch to the pilot, because a new learner gives the planned test date among the questions. |
+| 1.46 | 2026-12-20 | WP-101, D-143: the rationale of SWR-APP-154 points to the screenshots of S31 in `docs/06-ux/mockups/03-new-learner`, in place of the drawing, which leaves the mockups. The statement is unchanged. |

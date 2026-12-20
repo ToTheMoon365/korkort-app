@@ -20,6 +20,8 @@ export default defineConfig(
     'apps/learner/ios/',
     // Drawings of the UX design, which are not code of the product.
     'docs/06-ux/mockups/',
+    // The scripts that draw the flowcharts (D-142), which are not code of the product.
+    'docs/03-system/flowcharts/src/',
   ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,

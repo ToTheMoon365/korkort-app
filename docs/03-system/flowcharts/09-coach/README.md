@@ -1,0 +1,21 @@
+# Coach
+
+The learner asks the coach a follow-up question about a practice question, and reads the answer as it arrives. The coach is off today, until it passes its quality and safety gate.
+
+| | |
+|---|---|
+| Screens | S17 Coach |
+| Design | Test version: a plain version for testing the functions, until its design is made |
+| Requirements | SWR-APP-035 to SWR-APP-042, SWR-APP-152, SWR-AI-009, SWR-AI-014, SWR-AI-026 |
+| Decisions | D-042, D-116, D-134, ADR-005 |
+
+## The flowchart
+
+[![The flowchart of the coach](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+## Where it leads
+
+- [10 Access and purchase](../10-access-and-purchase/README.md), without access to the package.
+- [05 Practice](../05-practice/README.md) or [06 Exam](../06-exam/README.md), back to the question.
+
+What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

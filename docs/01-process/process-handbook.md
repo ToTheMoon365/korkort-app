@@ -3,11 +3,11 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.15
-date: 2026-12-14
+version: 0.16
+date: 2026-12-19
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, ADR-002
+sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D-142, ADR-002
 ---
 
 # Process Handbook
@@ -146,7 +146,12 @@ Work flows continuously. Epics group system capabilities and trace to SYS requir
 - Its acceptance criteria are testable and listed.
 - Its test cases are identified, at least by title.
 - Its dependencies and open questions are resolved or recorded.
+- The flowchart of the subsystem that it changes is approved by the PO, and for a screen, its UX too (D-142).
 - It can be finished within a few days.
+
+**Flowcharts**
+
+Every subsystem and the whole system have a flowchart in [docs/03-system/flowcharts](../03-system/flowcharts/README.md) (D-142). The work on a subsystem goes in this order: the PO approves its flow, then its UX, and only then is it built. A chart is drawn from the code and the UX specification, and marks for each screen whether it is built and whether its UX is designed. A pull request that changes a flow, or builds or designs a screen, updates the charts that show it.
 
 **Definition of Done for a work package**
 - The code is merged to main through a pull request approved by the PO.
@@ -319,3 +324,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.13 | 2026-12-13 | Section 8: only one pull request is open at a time while the PO is at the computer (D-122). |
 | 0.14 | 2026-12-14 | WP-013: section 12 adds the native libraries of the Android build to the licence check and the open-source notices, with `pnpm notices:native`. |
 | 0.15 | 2026-12-14 | Section 12: the design skills that the PO gave come into `.claude/skills/` as reviewed copies at a fixed commit, as an exception to the rule that only the repository's own skills guide AI agents (D-128). |
+| 0.16 | 2026-12-19 | Section 7: every subsystem has a flowchart, its flow is approved before its UX and its UX before its code, and the Definition of Ready asks for them (D-142, WP-101). |

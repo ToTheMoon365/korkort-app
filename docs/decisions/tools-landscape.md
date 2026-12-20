@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.21
-date: 2026-12-18
+version: 1.22
+date: 2026-12-19
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
@@ -266,6 +266,7 @@ Decided in ADR-003. In the pilot, the API container serves the static pages.
 | EAS Build | Adopt | Android APK for the pilot | Preview profile within the free plan (ADR-002). It receives the repository and no tester data, and testers download each APK from the web pages (ADR-010). |
 | `expo prebuild` and Gradle with Java 17 and the Android SDK, on a developer computer | Adopt | The native libraries of the Android build for the open-source notices (`pnpm notices:native`, SWR-APP-142) | CI does not run them, so that no build pays the minutes of an Android build. The licence check compares the npm packages with native code that the list was made from instead. |
 | EAS Update | Hold | Over-the-air updates | It would send the IP addresses and installation IDs of testers to Expo in the United States, which SYS-138 and SYS-139 do not allow. Our own update server in the API replaces it (ADR-010, WP-012). |
+| draw.io (diagrams.net), app.diagrams.net and its desktop app 32.8, on a developer computer | Adopt | The flowcharts in `docs/03-system/flowcharts` (D-142) | Free, under the Apache License 2.0. Each chart is a `.drawio.svg` file: GitHub and VS Code show it as an image, and the editor opens it again. The desktop app exports a chart from the command line; neither the repository nor CI depends on it, and it receives no project data when used offline. |
 | Expo Atlas | Adopt | Bundle analysis | Each release stays within a size budget that is set at the first release. |
 | Dependabot | Adopt | Security alerts, security updates and weekly grouped version updates | Built into GitHub, with a seven-day cooldown. Packages that the Expo SDK manages are upgraded with the SDK instead. |
 | Turborepo | Assess | Task caching | When CI takes more than about ten minutes. |
@@ -358,3 +359,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.19 | 2026-12-14 | WP-053 adds expo-splash-screen 58.0.15 to the app for the launch screen (SWR-APP-150), and motion rule 5 gives the launch screen its longer time of D-132. |
 | 1.20 | 2026-12-15 | WP-054 adds Readex Pro through `@expo-google-fonts/readex-pro` 0.4.1 and expo-font 58.0.12 to the learner app (ADR-012). The font pair in Assess is decided. |
 | 1.21 | 2026-12-18 | WP-058 adds expo-haptics 58.0.8 to the learner app for the one haptic of a right and of a wrong code in the sign-in (S03). It is built into Expo Go. |
+| 1.22 | 2026-12-19 | WP-101 adds draw.io for the flowcharts of every subsystem (D-142). It runs on a developer computer or in the browser, and no package of the repository depends on it. |
