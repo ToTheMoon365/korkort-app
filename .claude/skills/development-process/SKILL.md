@@ -52,7 +52,7 @@ Check the Definition of Done and report each item as PASS, WARN or FAIL:
 | Dependencies | New or upgraded dependencies meet section 12 of the process handbook and are in the tools landscape. |
 | Hygiene | No secrets, personal data, `.env` files or `.research/` content in the diff. |
 
-Complete `.github/pull_request_template.md`, remove the Progress section, mark the pull request ready and move the card to Review. FAIL items block the pull request.
+Complete `.github/pull_request_template.md`, remove the Progress section, mark the pull request ready and move its card and the pull request to Review. FAIL items block the pull request.
 
 ## Delivering
 
