@@ -18,12 +18,12 @@
 .pad { padding: 16px; }
 .chev { flex: none; display: flex; }
 
-/* Where the learner stands: the wave's sky blue and its contour lines, with the card in its ring. */
-.score { height: 104px; margin-top: 16px; background: #d9e8f8; }
+/* Where the learner stands: the plan's green and the wave's contour lines, with the card in its ring. */
+.score { height: 104px; margin-top: 16px; }
 .score .topo { position: absolute; right: 0; top: 0; }
 .score .ringbox { position: absolute; right: 14px; top: 12px; }
 .score .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 214px; display: flex; flex-direction: column; justify-content: center; }
-.score .slabel { font-size: 14px; line-height: 20px; color: #29588e; font-weight: 600; }
+.score .slabel { font-size: 14px; line-height: 20px; font-weight: 600; }
 .score .big { margin-top: 2px; font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
 .score .main { margin-top: 4px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
 .score .small { font-size: 15px; line-height: 22px; color: var(--muted); }
@@ -68,17 +68,20 @@
 .tile { display: flex; flex-direction: column; justify-content: center; height: 64px; padding: 0 14px; border-radius: 16px; }
 .tile b { font-weight: 600; font-size: 16px; line-height: 22px; }
 .tile span { font-size: 14px; line-height: 20px; color: var(--muted); }
-/* The road lies on the plan's blue, as a white road on a map. */
+/* The road lies on the plan's green, as a white road on a map. */
 .planfield { margin-top: 16px; height: 600px; padding: 10px 12px 0 8px; }
 .plroad { position: relative; }
 .plroad .band { position: absolute; left: 4px; top: 0; height: 600px; width: 32px; border-radius: 16px; background: #ffffff; }
 .plroad .band::after { content: ''; position: absolute; left: 15px; top: 8px; bottom: 0; width: 2px;
-  background: linear-gradient(#c9dbf0 55%, rgba(201, 219, 240, 0) 0) 0 0 / 2px 12px repeat-y; }
-.plroad .driven { position: absolute; left: 18.5px; top: 10px; width: 3px; height: 82px; border-radius: 2px; background: #16a34a; }
+  background: linear-gradient(var(--dash) 55%, transparent 0) 0 0 / 2px 12px repeat-y; }
+/* The stretch driven fills the road from where the plan begins down to the car, in its green, with the
+   white dashes of a road over it. */
+.plroad .driven { position: absolute; left: 4px; top: 0; width: 32px; height: 96px; border-radius: 16px 16px 0 0; }
+.plroad .driven::after { content: ''; position: absolute; left: 15px; top: 8px; bottom: 0; width: 2px;
+  background: linear-gradient(#ffffff 55%, transparent 0) 0 0 / 2px 12px repeat-y; }
 .stop { position: relative; display: flex; align-items: center; min-height: 52px; padding-left: 52px; }
 .stop .dot { position: absolute; left: 10.5px; top: 50%; width: 19px; height: 19px; margin-top: -9.5px; border-radius: 50%; border: 2.5px solid #ffffff; box-sizing: border-box; }
 .stop.done { min-height: 44px; }
-.stop.done .dot { background: #16a34a; }
 .sname { font-size: 16px; line-height: 22px; }
 .sname b { font-weight: 600; }
 .sname small { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }

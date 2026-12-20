@@ -20,13 +20,29 @@ const cardOf = who => ({ name: who.name, photo: who.photo, licence: true, exam: 
 // The five parts of the app (D-148). Each has a colour of its own, which no other part shares, and its
 // door, its page and every page under it follow that colour (the PO, 2026-12-20). `tint` is the part's
 // soft colour, `pill` the tag with its name, `line` its drawn lines and dots, and `ink` writes on the tint
-// and the tag at 4.5 to 1 or more. Blue is the plan, the learner's own, as the card of where they stand.
+// and the tag at 4.5 to 1 or more.
 const PART = {
-  plan: { name: 'Din plan', tint: '#e2edfb', pill: '#d3e3f8', line: '#8fb3e3', ink: '#24507f' },
   exam: { name: 'Prov', tint: '#efe8fc', pill: '#e3d9f9', line: '#ab98e3', ink: '#523f8f' },
   sim: { name: 'Simulator', tint: '#fde5dc', pill: '#fbd5c7', line: '#ec9a80', ink: '#93402b' },
   signs: { name: 'Vägmärken', tint: '#fbf0c6', pill: '#f5e2a0', line: '#dcb63f', ink: '#6b5212' },
-  drive: { name: 'Övningskörning', tint: '#dff2e4', pill: '#c9e8d2', line: '#68b884', ink: '#25613b' },
+  drive: { name: 'Övningskörning', tint: '#e2edfb', pill: '#d3e3f8', line: '#8fb3e3', ink: '#24507f' },
+};
+// Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar,
+// as the PO asked: light at the start, and with more contrast the further the learner has come. The card
+// of where the learner stands belongs to the plan, and takes the same green.
+const GREEN_START = { tint: '#eff8f1', pill: '#ddf0e3', line: '#a9d9b6', ink: '#1f5e34' };
+const GREEN_END = { tint: '#cbe9d4', pill: '#aedcbc', line: '#4caa68', ink: '#18512d' };
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a, b, t) => '#' + rgbOf(a).map((v, i) => Math.round(lerp(v, rgbOf(b)[i], t)).toString(16).padStart(2, '0')).join('');
+// The road behind the car: light green where the plan begins, and deeper the further the learner has come,
+// so that the stretch driven has more contrast with every moment that is ready. `road` is the colour at
+// the car.
+const ROAD_START = '#a6d9b5';
+const ROAD_END = '#1f8a45';
+const greenAt = share => {
+  const mix = k => mixHex(GREEN_START[k], GREEN_END[k], clamp(share));
+  return { name: 'Din plan', tint: mix('tint'), pill: mix('pill'), line: mix('line'), ink: mix('ink'),
+    road: mixHex(ROAD_START, ROAD_END, clamp(share)) };
 };
 
 // The test areas, named on the moments of Din plan. They take no colour of their own, so that no colour
@@ -50,8 +66,8 @@ const MOMENTS = [
 ];
 const MOMENT_COUNT = MOMENTS.reduce((sum, [, list]) => sum + list.length, 0);
 
-// The tag with a part's name, in the part's colour.
-const partPill = part => `<span class="tagpill" style="background:${PART[part].pill};color:${PART[part].ink}">${PART[part].name}</span>`;
+// The tag with a part's name, in the part's colours `c`.
+const partPill = c => `<span class="tagpill" style="background:${c.pill};color:${c.ink}">${c.name}</span>`;
 const settingsButton = '<div class="round gear">' + icon('settings', 22, 'var(--text)') + '</div>';
 const chevron = colour => `<span class="chev">${icon('chevron-right', 20, colour, 2.2)}</span>`;
 
@@ -59,12 +75,12 @@ const chevron = colour => `<span class="chev">${icon('chevron-right', 20, colour
 
 // The ring round the learner's card, as S31's ring, at `size`: it fills in the green of the check towards
 // kortklar, and is full when the chance to pass reaches 9 in 10.
-function ring(card, size, done = 0) {
+function ring(card, size, done = 0, track = '#c9dbf0') {
   const c = size / 2, r = c - RING_LINE / 2 - 1, disc = r - RING_LINE / 2 - 3, len = 2 * Math.PI * r;
   const scale = (disc - 1) / CARD_REACH, w = CARD_MIDDLE[2] * scale, h = CARD_MIDDLE[3] * scale;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block" aria-hidden="true">
     <circle cx="${c}" cy="${c}" r="${n(disc)}" fill="#ffffff"/>
-    <circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#c9dbf0" stroke-width="${RING_LINE}"/>
+    <circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="${track}" stroke-width="${RING_LINE}"/>
     ${done > 0 ? `<circle cx="${c}" cy="${c}" r="${n(r)}" fill="none" stroke="#16a34a" stroke-width="${RING_LINE}" stroke-linecap="round"
       stroke-dasharray="${n(len)}" stroke-dashoffset="${n(len * (1 - done))}" transform="rotate(-90 ${c} ${c})"/>` : ''}
     <svg x="${n(c - w / 2)}" y="${n(c - h / 2)}" width="${n(w)}" height="${n(h)}" viewBox="${CARD_MIDDLE.join(' ')}">${cardShapes(card)}</svg>
@@ -74,12 +90,12 @@ function ring(card, size, done = 0) {
 // The wave's contour lines, in the end side of the card of where the learner stands. They fade out
 // before the text, so that no text stands on them.
 let topoIds = 0;
-const topo = (w, h) => {
+const topo = (w, h, stroke = '#cbdcf1') => {
   const id = `tp${topoIds++}`;
   return `<svg class="topo" width="${w}" height="${h}" viewBox="150 40 ${w * 1.05} ${h * 1.05}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/></linearGradient>
       <mask id="${id}m"><rect x="150" y="40" width="${w * 1.05}" height="${h * 1.05}" fill="url(#${id})"/></mask></defs>
-    <path d="${TOPO}" fill="none" stroke="#cbdcf1" stroke-width="1.3" mask="url(#${id}m)"/></svg>`;
+    <path d="${TOPO}" fill="none" stroke="${stroke}" stroke-width="1.3" mask="url(#${id}m)"/></svg>`;
 };
 
 // A car seen from above, drawn round its middle with its front pointing down, as car B of the packages:
@@ -116,10 +132,10 @@ const car = (x, y, angle, s, c = SKY) => {
 // the five read as one family and no part borrows another's colour. On a white row the tile is the part's
 // colour all through (`solid`), so that its edge shows.
 let iconIds = 0;
-const partTile = (part, body, size = 48, solid = false) => {
+const partTile = (c, body, size = 48, solid = false) => {
   const id = `pt${iconIds++}`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="${solid ? PART[part].tint : '#ffffff'}"/><stop offset="1" stop-color="${solid ? PART[part].pill : PART[part].tint}"/></linearGradient>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="${solid ? c.tint : '#ffffff'}"/><stop offset="1" stop-color="${solid ? c.pill : c.tint}"/></linearGradient>
       <radialGradient id="${id}s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".24"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient></defs>
     <rect width="48" height="48" fill="url(#${id})"/>${body(`url(#${id}s)`)}</svg>`;
 };
@@ -127,26 +143,28 @@ const partTile = (part, body, size = 48, solid = false) => {
 const bend = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
 const angleAlong = (p, t) => { const [x, y] = bend(p, t), [x2, y2] = bend(p, t + 0.01); return Math.atan2(x - x2, y2 - y) * 180 / Math.PI; };
 
-// Din plan: the road to kortklar, which sweeps up to the finish flag. The stretch driven is a deeper blue,
-// and the learner's car stands where the learner is.
+// Din plan: the road to kortklar, which sweeps up to the finish flag. The stretch driven is green, light
+// where it begins and deeper up to the learner's car, which stands where the learner is.
 const PLAN_ROAD = [[0, 44], [22, 46], [13, 19], [32.4, 16]];
-const planIcon = share => partTile('plan', shadow => {
+const planIcon = share => { const g = greenAt(share), id = `pr${iconIds++}`; return partTile(g, shadow => {
   const at = clamp(share, 0.18, 0.78), [x, y] = bend(PLAN_ROAD, at);
   const d = `M${PLAN_ROAD[0]} C${PLAN_ROAD[1]} ${PLAN_ROAD[2]} ${PLAN_ROAD[3]}`;
   const driven = Array.from({ length: 41 }, (_, i) => i / 40).filter(t => t <= at)
     .map((t, i) => { const [px, py] = bend(PLAN_ROAD, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('');
-  const flag = [0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => `<rect x="${n(35.4 + c * 2.4)}" y="${n(3.4 + r * 2.3)}" width="2.4" height="2.3" fill="${(r + c) % 2 ? '#ffffff' : PART.plan.ink}"/>`)).join('');
-  return `<path d="${d}" fill="none" stroke="${PART.plan.pill}" stroke-width="9"/>
-    <path d="${driven}" fill="none" stroke="${PART.plan.line}" stroke-width="9"/>
+  const flag = [0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => `<rect x="${n(35.4 + c * 2.4)}" y="${n(3.4 + r * 2.3)}" width="2.4" height="2.3" fill="${(r + c) % 2 ? '#ffffff' : g.ink}"/>`)).join('');
+  return `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${PLAN_ROAD[0][0]}" y1="${PLAN_ROAD[0][1]}" x2="${n(x)}" y2="${n(y)}">
+      <stop offset="0" stop-color="${ROAD_START}"/><stop offset="1" stop-color="${g.road}"/></linearGradient></defs>
+    <path d="${d}" fill="none" stroke="#d5ebdc" stroke-width="9"/>
+    <path d="${driven}" fill="none" stroke="url(#${id})" stroke-width="9"/>
     <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2.4 2.4"/>
     <ellipse cx="35.4" cy="17.2" rx="3.6" ry="1.1" fill="${shadow}"/>
-    <path d="M35.4 17V3.4" stroke="${PART.plan.ink}" stroke-width="1.4" stroke-linecap="round"/>
-    ${flag}<rect x="35.4" y="3.4" width="9.6" height="6.9" fill="none" stroke="${PART.plan.ink}" stroke-width=".6"/>
+    <path d="M35.4 17V3.4" stroke="${g.ink}" stroke-width="1.4" stroke-linecap="round"/>
+    ${flag}<rect x="35.4" y="3.4" width="9.6" height="6.9" fill="none" stroke="${g.ink}" stroke-width=".6"/>
     ${car(x, y, angleAlong(PLAN_ROAD, at), 0.42, SKY)}`;
-});
+}); };
 
 // Prov: an answer sheet with two questions answered, and the stopwatch of the 50 minutes.
-const examIcon = (size = 48) => partTile('exam', shadow => `
+const examIcon = (size = 48) => partTile(PART.exam, shadow => `
     <ellipse cx="21" cy="42.6" rx="14" ry="2.4" fill="${shadow}"/>
     <g transform="rotate(-5 21 24)">
       <rect x="8.5" y="6.5" width="25" height="33" rx="3.5" fill="#ffffff" stroke="${PART.exam.pill}" stroke-width="1.2"/>
@@ -190,7 +208,7 @@ const SIM_ICON = {
     ${car(27, 37, 180, 0.5, CORAL_CAR)}`,
 };
 const simIcon = (kind = 'crossroads', size = 48, solid = false) =>
-  partTile('sim', () => SIM_ICON[kind](solid ? '#ffffff' : '#f6d9ce', solid ? PART.sim.line : '#ffffff'), size, solid);
+  partTile(PART.sim, () => SIM_ICON[kind](solid ? '#ffffff' : '#f6d9ce', solid ? PART.sim.line : '#ffffff'), size, solid);
 
 // The window on the situation of the day on the simulator's page: the crossroads, wide, with a few trees.
 const wideCrossroads = (w, h) => `<svg class="scene" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
@@ -214,14 +232,14 @@ const SIGN = {
 };
 const sign = (kind, size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">${SIGN[kind]()}</svg>`;
 // Vägmärken: the sign of väjningsplikt on its post, in the colours of Swedish signs.
-const signsIcon = (size = 48) => partTile('signs', shadow => `
+const signsIcon = (size = 48) => partTile(PART.signs, shadow => `
     <ellipse cx="24" cy="44.4" rx="6.6" ry="1.6" fill="${shadow}"/>
     <rect x="22.9" y="22" width="2.2" height="22.4" rx="1" fill="#a3abb6"/>
     <g transform="translate(7.4 4.6) scale(.83)" opacity=".16"><path d="M3 5.5Q3 3 5.6 3H34.4Q37 3 35.6 5.3L21.6 34Q20 36.5 18.4 34L4.4 5.3Q3 3 3 5.5Z" fill="#1e2a3b"/></g>
     <g transform="translate(7.4 3.4) scale(.83)">${SIGN.giveWay()}</g>`, size);
 
-// Övningskörning: the steering wheel, with its rim, its three spokes and the hub, in Övningskörning's green.
-const driveIcon = (size = 48) => partTile('drive', shadow => `
+// Övningskörning: the steering wheel, with its rim, its three spokes and the hub, in Övningskörning's blue.
+const driveIcon = (size = 48) => partTile(PART.drive, shadow => `
     <ellipse cx="24" cy="44" rx="12.6" ry="2" fill="${shadow}"/>
     <circle cx="24" cy="23.4" r="15.2" fill="none" stroke="${PART.drive.ink}" stroke-width="4.4"/>
     <path d="M12.4 15.2A15.2 15.2 0 0 1 35.6 15.2" fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="1.1" stroke-linecap="round"/>
@@ -233,7 +251,7 @@ const driveIcon = (size = 48) => partTile('drive', shadow => `
     <rect x="21" y="21.8" width="6" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>`, size);
 
 // A recorded drive on a small map: the streets in white on a soft ground, the route in Övningskörning's
-// green from its start, and a ringed dot at each place on it that becomes a situation.
+// blue from its start, and a ringed dot at each place on it that becomes a situation.
 const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">
     <rect width="96" height="96" fill="#eceee8"/>
     <rect x="58" y="28" width="18" height="24" rx="3" fill="#dcebd8"/><rect x="0" y="64" width="14" height="16" rx="3" fill="#dcebd8"/>
@@ -246,34 +264,34 @@ const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size
 
 // ---------------------------------------------------------------- Home
 
-// Where the learner stands: the wave's sky blue and its contour lines, with the card in its ring. A tap
-// opens Progress (S16).
-const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }) => `<div class="hcard score">${topo(230, 104)}
-    <div class="say"><div class="slabel">${label}</div>${big ? `<div class="big">${big}</div>` : ''}${main ? `<div class="main">${main}</div>` : ''}${small ? `<div class="small">${small}</div>` : ''}</div>
-    <div class="ringbox">${ring(cardOf(who), 80, done)}</div></div>`;
+// Where the learner stands: the plan's green with the wave's contour lines, and the card in its ring. A tap
+// opens Progress (S16), a page of Din plan.
+const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }, g) => `<div class="hcard score" style="background:${g.pill}">${topo(230, 104, mixHex(g.pill, g.line, 0.5))}
+    <div class="say"><div class="slabel" style="color:${g.ink}">${label}</div>${big ? `<div class="big">${big}</div>` : ''}${main ? `<div class="main">${main}</div>` : ''}${small ? `<div class="small">${small}</div>` : ''}</div>
+    <div class="ringbox">${ring(cardOf(who), 80, done, 'rgba(255, 255, 255, .8)')}</div></div>`;
 
-// A door to a part: its drawing, its name, a line made for the learner, on the part's colour.
-const door = (part, art, line) => `<div class="door" style="background:${PART[part].tint}">
+// A door to a part: its drawing, its name, a line made for the learner, on the part's colours `c`.
+const door = (c, art, line) => `<div class="door" style="background:${c.tint}">
     <div class="art">${art}</div>
-    <div class="txt"><div class="name">${PART[part].name}</div><div class="line">${line}</div></div>${chevron(PART[part].ink)}</div>`;
+    <div class="txt"><div class="name">${c.name}</div><div class="line">${line}</div></div>${chevron(c.ink)}</div>`;
 
-// The plan's next step, just over Börja, which starts it.
-const nextCard = ({ title, meta, why }) => `<div class="hcard white nextcard">
-    <div class="nhead"><span class="nlabel">Nästa steg</span><span class="nmeta">${meta}</span></div>
+// The plan's next step, just over Börja, which starts it. Its label has the plan's green.
+const nextCard = ({ title, meta, why }, g) => `<div class="hcard white nextcard">
+    <div class="nhead"><span class="nlabel" style="color:${g.ink}">Nästa steg</span><span class="nmeta">${meta}</span></div>
     <div class="nt">${title}</div><div class="nwhy">${why}</div></div>`;
 
-const homePage = L => `<div class="home">
+const homePage = (L, g = greenAt(L.share)) => `<div class="home">
     ${settingsButton}
     <div class="hello">Hej ${L.who.name}</div><div class="hello-sub">${L.sub}</div>
-    ${scoreCard({ who: L.who, ...L.score })}
+    ${scoreCard({ who: L.who, ...L.score }, g)}
     <div class="doors">
-      ${door('plan', planIcon(L.share), L.doors.plan)}
-      ${door('exam', examIcon(), L.doors.exam)}
-      ${door('sim', simIcon(L.doors.scene), L.doors.sim)}
-      ${door('signs', signsIcon(), L.doors.signs)}
-      ${door('drive', driveIcon(), L.doors.drive)}
+      ${door(g, planIcon(L.share), L.doors.plan)}
+      ${door(PART.exam, examIcon(), L.doors.exam)}
+      ${door(PART.sim, simIcon(L.doors.scene), L.doors.sim)}
+      ${door(PART.signs, signsIcon(), L.doors.signs)}
+      ${door(PART.drive, driveIcon(), L.doors.drive)}
     </div></div>
-  ${nextCard(L.next)}`;
+  ${nextCard(L.next, g)}`;
 
 const NOAH = {
   who: LEARNERS.noah, sub: 'Inget prov bokat än', share: 0,
@@ -312,29 +330,30 @@ const homeScreen = L => `<div class="phone">
 // A page of a part: the back button, the part's name in the tag of its colour next to it, a title of one
 // line, the page, and the page's own button where every screen has it. The button keeps the app's blue on
 // every page, so that what to do now always looks the same.
-const partScreen = (part, body, button) => `<div class="phone">
+const partScreen = (c, body, button) => `<div class="phone">
     <div class="layer"><div class="part">${body}</div></div>
     <div class="footfade"></div>
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(part)}</div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(c)}</div>
     <div class="gb"></div>${footer({ labels: [[button, 1]] })}${statusBar}</div>`;
 const heading = (title, sub) => `<div class="ptitle">${title}</div><div class="psub">${sub}</div>`;
 // A row that opens a page of the part.
 const prow = ({ art = '', name, line }) => `<div class="prow${art ? ' with-art' : ''}">${art ? `<div class="art">${art}</div>` : ''}
     <div class="txt"><div class="name">${name}</div><div class="line">${line}</div></div>${chevron('var(--muted)')}</div>`;
 
-// S32 Din plan: the plan moment by moment, as a road on the plan's blue. The moments that are ready lie
-// behind in the green of progress, the car stands at the moment of now, and the next moments come with
-// the names of their areas.
+// S32 Din plan: the plan moment by moment, as a road on the plan's green. The moments that are ready lie
+// behind in the strong green of progress, the car stands at the moment of now, and the next moments come
+// with the names of their areas.
 const PLAN_AHEAD = [['rules', 'Korsningar'], ['rules', 'Rondeller'], ['safety', 'Se risker i tid'], ['rules', 'Signaler'], ['safety', 'Mörker']];
-const planPage = () => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
+const planPage = (g = greenAt(ELIN.share)) => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
     <div class="tiles">${[['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', '47 av 65 idag'], ['Mina misstag', '14 frågor'], ['Sparade frågor', '6 frågor']]
       .map(([name, line]) => `<div class="tile"><b>${name}</b><span>${line}</span></div>`).join('')}</div>
-    <div class="hcard planfield" style="background:${PART.plan.tint}"><div class="plroad"><div class="band"></div><div class="driven"></div>
-      <div class="stop done"><span class="dot"></span><span class="sname"><b>${ELIN_READY} moment</b> klara</span></div>
+    <div class="hcard planfield" style="background:${g.tint}"><div class="plroad" style="--dash:${g.line}"><div class="band"></div>
+      <div class="driven" style="background:linear-gradient(${ROAD_START}, ${g.road})"></div>
+      <div class="stop done"><span class="dot" style="background:${g.road}"></span><span class="sname"><b>${ELIN_READY} moment</b> klara</span></div>
       <div class="stop now"><svg class="carat" width="28" height="40" viewBox="0 0 28 40" aria-hidden="true">${car(14, 20, 0, 0.95)}</svg>
-        <div class="nowcard"><div class="nhead"><span class="nlabel">Nu</span><span class="nmeta">12 frågor · ca 10 min</span></div>
+        <div class="nowcard" style="border-color:${g.ink}"><div class="nhead"><span class="nlabel" style="color:${g.ink}">Nu</span><span class="nmeta">12 frågor · ca 10 min</span></div>
           <div class="nt">Väjningsplikt</div><div class="area">${AREA.rules.name}</div></div></div>
-      ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:${PART.plan.line}"></span>
+      ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:#ffffff;border-color:${g.line}"></span>
         <span class="sname">${name}<small>${AREA[area].name}</small></span></div>`).join('')}
     </div></div>`;
 
@@ -381,9 +400,9 @@ const HUB = {
   noah: () => homeScreen(NOAH),
   elin: () => homeScreen(ELIN),
   amina: () => homeScreen(AMINA),
-  plan: () => partScreen('plan', planPage(), 'Börja'),
-  exam: () => partScreen('exam', examPage(), 'Starta ett helt prov'),
-  sim: () => partScreen('sim', simPage(), 'Börja'),
-  signs: () => partScreen('signs', signsPage(), 'Öva skyltar'),
-  drive: () => partScreen('drive', drivePage(), 'Öva på rutten'),
+  plan: () => partScreen(greenAt(ELIN.share), planPage(), 'Börja'),
+  exam: () => partScreen(PART.exam, examPage(), 'Starta ett helt prov'),
+  sim: () => partScreen(PART.sim, simPage(), 'Börja'),
+  signs: () => partScreen(PART.signs, signsPage(), 'Öva skyltar'),
+  drive: () => partScreen(PART.drive, drivePage(), 'Öva på rutten'),
 };
