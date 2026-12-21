@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.12
+version: 1.13
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225, and every one of them has at least one software requirement. SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
+This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-203 | 203 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-204 | 204 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
@@ -134,9 +134,9 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-205, SYS-207, SYS-208, SYS-215 | – | CMS, APP | These came after ADR-001 (D-151, D-152, D-155). The content holds the moments, their order, their checks and the sources of their lessons, and the app shows them and computes the plan. |
 | SYS-206 | – | CMS | SYS-206 came after ADR-001 (D-151). The content checks prove that the moments cover the course plan before a release. |
 | SYS-209 | – | APP, API | SYS-209 came after ADR-001 (D-152). The app computes the state of each moment from the answers of its check, and the API keeps those answers in the sync. |
-| SYS-210 to SYS-214, SYS-216 to SYS-218 | – | APP | These came after ADR-001 (D-155). The core computes the next step, its reason, the forecast and the likely score on the device (ADR-001, principle 1). |
+| SYS-210 to SYS-214, SYS-216 to SYS-218 | – | APP | These came after ADR-001 (D-155). The core computes the next step, its reason and the likely score on the device (ADR-001, principle 1). SYS-213, the forecast, is deprecated (D-167). |
 | SYS-219 | – | APP | SYS-219 came after ADR-001 (D-156). The app opens the free moments without an account. |
-| SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans today's session, follows the plan and sums the study time on the device (ADR-001, principle 1). |
+| SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans the next steps from the learner's data and today's session, and sums the study time on the device (ADR-001, principle 1). SYS-221 and SYS-225 are deprecated (D-167). |
 
 ## 6. Verification methods
 
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-451 software requirements, of which SWR-APP-138 and SWR-WEB-003 are deprecated. Of the 449 in force, 310 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 109 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+452 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 448 in force, 309 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 108 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
 
 ## Change log
 
@@ -163,3 +163,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): SWR-APP-159 to SWR-APP-182, SWR-API-109 and SWR-CMS-055 to SWR-CMS-060 for SYS-202 and SYS-205 to SYS-218, which came after ADR-001, and section 5 allocates those system requirements. The theory, the study plan, the result prompt and their software requirements move into the pilot. The document map and the summary count every requirement up to SWR-APP-182, SWR-API-109 and SWR-CMS-060. |
 | 1.11 | 2026-12-21 | Change request for the plan follower (D-165): SWR-APP-187 to SWR-APP-202 for SYS-220 to SYS-225, which section 5 allocates to the app, with SYS-219 (D-156), which had no row. SWR-APP-050, SWR-APP-051, SWR-APP-169, SWR-APP-172 and SWR-APP-173 change, and SWR-APP-051 moves to the pilot. The document map counts SWR-APP-183 to SWR-APP-202 and SWR-CMS-061, and the summary counts every requirement again. |
 | 1.12 | 2026-12-21 | Change request for the design of S32 (D-166): SWR-APP-203 shows the state of what the app flags in the colour of its meaning, under SYS-062, SYS-209 and SYS-220, and SWR-APP-187, SWR-APP-190, SWR-APP-194 and SWR-APP-201 change with the design. The document map and the summary count SWR-APP-203. |
+| 1.13 | 2026-12-21 | Change request for D-167: SWR-APP-204, the weak questions, for SYS-220, and SWR-APP-172 and SWR-APP-195 are deprecated with SYS-213, SYS-221 and SYS-225. Section 5 says so, and the document map and the summary count them. |
