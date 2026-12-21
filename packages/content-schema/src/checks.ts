@@ -13,8 +13,10 @@ import {
   type CoursePlan,
   type ExamFormat,
   type FreeTier,
+  type Lesson,
   type LocalizedText,
   type Moment,
+  type SourceReference,
   type Question,
   type RoadSign,
   type TheorySection,
@@ -52,6 +54,9 @@ export function checkItem(item: ContentItem): ContentProblem[] {
       break;
     case 'moment':
       checkMoment(item, report);
+      break;
+    case 'lesson':
+      checkLesson(item, report);
       break;
   }
   if (mustBeComplete(item.state)) checkVerifications(item, report);
@@ -164,6 +169,120 @@ function checkMoment(moment: Moment, report: Report): void {
   requireAllLanguages(moment.name, 'name', 'the name', 'SWR-CMS-013', report);
 }
 
+/**
+ * A lesson backs every paragraph with a source (SWR-CMS-060), and lists every
+ * source of its paragraphs and check questions among its own, so that its
+ * verifications cover each one (SWR-CMS-026). Its check has three to five
+ * questions (SWR-CMS-059), each with one right answer of two to five options
+ * (SWR-CMS-058). From the state verified on, every text is in every language
+ * (SWR-CMS-013).
+ */
+function checkLesson(lesson: Lesson, report: Report): void {
+  const listed = new Set(lesson.sources.map(formatSourceReference));
+  const requireListed = (sources: SourceReference[], path: string, what: string): void => {
+    for (const source of sources) {
+      const name = formatSourceReference(source);
+      if (!listed.has(name)) {
+        report(
+          path,
+          `${what} cites ${name}, which the lesson's sources do not list`,
+          'SWR-CMS-003',
+        );
+      }
+    }
+  };
+
+  let paragraph = 0;
+  lesson.blocks.forEach((block, index) => {
+    if (block.type !== 'paragraph') return;
+    paragraph += 1;
+    const path = `blocks[${String(index)}].sources`;
+    if (block.sources.length === 0) {
+      report(path, `paragraph ${String(paragraph)} references no source`, 'SWR-CMS-060');
+    }
+    requireListed(block.sources, path, `paragraph ${String(paragraph)}`);
+  });
+  if (!lesson.blocks.some(({ type }) => type === 'paragraph')) {
+    report('blocks', 'the lesson has no paragraph', 'SWR-CMS-010');
+  }
+
+  const { check } = lesson;
+  if (check.length < 3 || check.length > 5) {
+    report('check', `a check needs 3 to 5 questions, not ${String(check.length)}`, 'SWR-CMS-059');
+  }
+  for (const id of duplicates(check.map((question) => question.id))) {
+    report('check', `has question ${id} twice`, 'SWR-CMS-058');
+  }
+  check.forEach((question, index) => {
+    const at = `check[${String(index)}]`;
+    const { options } = question;
+    if (options.length < 2 || options.length > 5) {
+      const message = `question ${question.id} needs 2 to 5 answer options, not ${String(options.length)}`;
+      report(`${at}.options`, message, 'SWR-CMS-058');
+    }
+    const correct = options.filter((option) => option.correct).length;
+    if (correct !== 1) {
+      const message = `question ${question.id} needs exactly one right answer, not ${String(correct)}`;
+      report(`${at}.options`, message, 'SWR-CMS-058');
+    }
+    for (const id of duplicates(options.map((option) => option.id))) {
+      report(`${at}.options`, `question ${question.id} has option ${id} twice`, 'SWR-CMS-058');
+    }
+    requireListed(question.sources, `${at}.sources`, `question ${question.id}`);
+  });
+
+  if (!mustBeComplete(lesson.state)) return;
+  requireAllLanguages(lesson.title, 'title', 'the title', 'SWR-CMS-013', report);
+  lesson.blocks.forEach((block, index) => {
+    const at = `blocks[${String(index)}]`;
+    if (block.type === 'paragraph') {
+      requireAllLanguages(
+        block.text,
+        `${at}.text`,
+        `the text of block ${String(index + 1)}`,
+        'SWR-CMS-013',
+        report,
+      );
+    } else {
+      const what = `the text alternative of block ${String(index + 1)}`;
+      requireAllLanguages(block.alt, `${at}.alt`, what, 'SWR-CMS-013', report);
+    }
+  });
+  check.forEach((question, index) => {
+    const at = `check[${String(index)}]`;
+    const name = `question ${question.id}`;
+    requireAllLanguages(question.text, `${at}.text`, `the text of ${name}`, 'SWR-CMS-013', report);
+    requireAllLanguages(
+      question.explanation,
+      `${at}.explanation`,
+      `the explanation of ${name}`,
+      'SWR-CMS-013',
+      report,
+    );
+    question.options.forEach((option, place) => {
+      const what = `option ${option.id} of ${name}`;
+      requireAllLanguages(
+        option.text,
+        `${at}.options[${String(place)}].text`,
+        what,
+        'SWR-CMS-013',
+        report,
+      );
+    });
+    for (const media of [question.picture, question.scene]) {
+      if (media === undefined) continue;
+      const path = `${at}.${'file' in media ? 'picture' : 'scene'}.alt`;
+      requireAllLanguages(
+        media.alt,
+        path,
+        `the text alternative of the picture of ${name}`,
+        'SWR-CMS-013',
+        report,
+      );
+    }
+  });
+}
+
 /** The goals of a course plan have IDs of their own, so that a moment names each one without doubt (SWR-CMS-056). */
 export function checkCoursePlan(coursePlan: CoursePlan): ContentProblem[] {
   return duplicates(coursePlan.goals.map(({ id }) => id)).map((goal) => ({
@@ -222,6 +341,7 @@ function mainText(item: ContentItem): LocalizedText {
     case 'moment':
       return item.name;
     case 'theory-section':
+    case 'lesson':
       return item.title;
   }
 }

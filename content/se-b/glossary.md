@@ -64,7 +64,7 @@ The English is British English. The Arabic is Modern Standard Arabic. The Somali
 | förare | driver | السائق | darawal |
 | fordon | vehicle | مركبة | gaari (pl. gaadiid) |
 | trafikant | road user | مستخدم الطريق | isticmaalaha waddada |
-| kurs (ett fordons kurs) | path | خط السير | dariiq |
+| kurs (ett fordons kurs); färdväg | path | خط السير | dariiq |
 | hastighetsgräns | speed limit | حد السرعة | xadka xawaaraha |
 | huvudregel | main rule | القاعدة العامة | xeerka guud |
 | landsväg | country road | طريق ريفي | waddo miyiga ku taal |

@@ -8,6 +8,7 @@ import {
   type ContentPackage,
   type ContentProblem,
   type CoursePlan,
+  type Lesson,
   type Moment,
   type Provision,
   type Question,
@@ -25,6 +26,7 @@ export interface TestPackage {
   roadSigns: RoadSign[];
   theorySections: TheorySection[];
   moments: Moment[];
+  lessons: Lesson[];
   provisions: Provision[];
   coursePlan: CoursePlan;
 }
@@ -36,6 +38,7 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
   const roadSigns: RoadSign[] = [];
   const theorySections: TheorySection[] = [];
   const moments: Moment[] = [];
+  const lessons: Lesson[] = [];
   const provisions: Provision[] = [];
   let definition: ContentPackage | undefined;
   let coursePlan: CoursePlan | undefined;
@@ -62,6 +65,9 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
       case 'moment':
         moments.push(content);
         break;
+      case 'lesson':
+        lessons.push(content);
+        break;
       case 'provision':
         provisions.push(content);
         break;
@@ -79,7 +85,16 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
     const lines = [...missing, ...problems.map(formatProblem)];
     throw new Error(`The test package fails the content checks:\n${lines.join('\n')}`);
   }
-  return { definition, questions, roadSigns, theorySections, moments, provisions, coursePlan };
+  return {
+    definition,
+    questions,
+    roadSigns,
+    theorySections,
+    moments,
+    lessons,
+    provisions,
+    coursePlan,
+  };
 }
 
 /** Every file below `folder` as a relative path with forward slashes, in a stable order. */

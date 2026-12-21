@@ -170,6 +170,67 @@ describe('settings (SWR-API-068)', () => {
   });
 });
 
+describe('the answers of the first questions (SWR-API-106)', () => {
+  const profile = {
+    values: {
+      name: 'Amina',
+      picture: 'scarf',
+      licence: 'B',
+      level: 'some',
+      testDate: '2027-03-14',
+    },
+    changedAt: now.getTime() - 60_000,
+  } as const;
+
+  it('TC-API-062 keeps the answers with the account, takes the newest change, refuses other values and deletes them with the account', async () => {
+    const phoneFirst = await synced(phone, { cursor: null, profile });
+    expect(phoneFirst.profile).toEqual(profile);
+    // The second device gets the answers at its restore.
+    const tabletFirst = await synced(tablet, { cursor: null });
+    expect(tabletFirst.profile).toEqual(profile);
+
+    // The tablet changes one answer later; an older change from the phone loses.
+    const newer = { values: { ...profile.values, level: 'soon' }, changedAt: now.getTime() };
+    await synced(tablet, { cursor: tabletFirst.cursor, profile: newer });
+    const older = { values: { ...profile.values, name: 'Old' }, changedAt: profile.changedAt - 1 };
+    const phoneSecond = await synced(phone, { cursor: phoneFirst.cursor, profile: older });
+    expect(phoneSecond.profile).toEqual(newer);
+    expect((await synced(tablet, { cursor: null })).profile).toEqual(newer);
+
+    // An answer that the learner has not given is null, also when the device leaves it out.
+    const someAnswers = { values: { name: 'Noah' }, changedAt: now.getTime() + 1 };
+    expect((await synced(phone, { cursor: null, profile: someAnswers })).profile).toEqual({
+      values: { name: 'Noah', picture: null, licence: null, level: null, testDate: null },
+      changedAt: someAnswers.changedAt,
+    });
+
+    const outside = [
+      { picture: 'photo.jpg' },
+      { licence: 'A' },
+      { level: 'expert' },
+      { name: 'A'.repeat(41) },
+      { testDate: '14 March 2027' },
+    ];
+    for (const values of outside) {
+      const response = await syncAs(phone, {
+        cursor: null,
+        profile: { values: { ...profile.values, ...values }, changedAt: now.getTime() + 2 },
+      });
+      expect(response.status, JSON.stringify(values)).toBe(400);
+    }
+    expect((await synced(tablet, { cursor: null })).profile?.values.name).toBe('Noah');
+
+    await api.db.delete(schema.users).where(eq(schema.users.email, 'tester@example.org'));
+    expect(await api.db.select().from(schema.profiles)).toEqual([]);
+  });
+
+  it('accepts a name of 40 characters', async () => {
+    const values = { ...profile.values, name: 'A'.repeat(40) };
+    const answer = await synced(phone, { cursor: null, profile: { ...profile, values } });
+    expect(answer.profile?.values.name).toBe('A'.repeat(40));
+  });
+});
+
 describe('entitlements in every sync (SWR-API-007)', () => {
   it('TC-API-006 lists the valid entitlement with its package and end date, and not the expired one', async () => {
     const [account] = await api.db
