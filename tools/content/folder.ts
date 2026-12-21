@@ -84,6 +84,13 @@ export function mediaFiles(item: ContentItem): string[] {
       return item.images.map(({ file }) => file);
     case 'moment':
       return [];
+    case 'lesson':
+      return [
+        ...item.blocks.flatMap((block) => (block.type === 'picture' ? [block.file] : [])),
+        ...item.check.flatMap((question) =>
+          question.picture === undefined ? [] : [question.picture.file],
+        ),
+      ];
   }
 }
 

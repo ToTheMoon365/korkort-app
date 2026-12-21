@@ -9,6 +9,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
 | [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
 | [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |
+| [se-b/lessons/](se-b/lessons/) | Kortklar's own lessons, one file per moment, each with its check |
 
 [tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks that:
 
@@ -18,7 +19,8 @@ This folder holds the study content of the packages, in the file format of [@kor
 - every item has a passed check of its Swedish text against each provision it cites;
 - the course plan has its 50 goals, every goal is covered by a moment, and each moment cites the sections of its goals;
 - the knowledge point of every question belongs to exactly one moment of its test area;
-- each moment has a place of its own in the plan, and in the book of its test area.
+- each moment has a place of its own in the plan, and in the book of its test area;
+- each lesson teaches one moment, backs every paragraph with a source, and has a check of three to five questions.
 
 ## The exam format
 
@@ -65,9 +67,25 @@ Each moment has a name in every content language, its test area, its knowledge p
 - `book` is its place in the book within its test area. The book follows the course plan and the statutes: the car and its driving properties before the risks and manoeuvring, the rules in the order of trafikförordningen, and then the road signs, road markings and traffic signals (D-151, D-154).
 - `plan` is its place in the plan of the whole package. The plan starts with what a beginner needs first, such as the basic rules, the controls of the car and the first road signs, and it mixes the test areas so that practice stays varied (D-155).
 
-The knowledge point of every question belongs to exactly one moment, so a question leads to the lesson of its moment (SWR-CMS-011). A moment may also hold knowledge points that no question has yet. The lessons and their checks come with WP-129.
+The knowledge point of every question belongs to exactly one moment, so a question leads to the lesson of its moment (SWR-CMS-011). A moment may also hold knowledge points that no question has yet. Each moment gets a lesson with its check (WP-129), as the next section says.
 
 A moment is made like a question: an AI agent drafts it from the course plan and the statutes, a second agent checks it against each provision it cites, and the PO approves it (D-037). A course book is used only to check that the moments cover what it covers. Its names, texts and order are never copied (D-151, TC-CMS-036).
+
+## How a lesson is made
+
+Kortklar writes its own lessons (D-152). A lesson teaches one moment in short paragraphs, with pictures and scenes, and ends with a check of three to five questions that sets the moment's state. The flow follows D-037, like the flow of a question.
+
+1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152).
+2. **Write.** An AI agent writes the lesson in Swedish as a draft at version 1, with `origin: { work: original, ai: true }`:
+   - one fact or rule per paragraph, in plain words that a 17-year-old understands;
+   - under each paragraph the sections that back it;
+   - a scene where a situation is easier to see than to read, named by a slug that the app draws (WP-132), with a text alternative that describes what happens;
+   - a check of three to five questions on what the lesson said, each with three options, one right, and one explanation of the right answer with its sources. Spread the right option over a, b and c, so that no letter gives the answer away.
+3. **Check.** A second agent, which did not write the lesson, reads the wording of every cited provision and checks that each paragraph is right and backed by its sources, that each question has one right option and only wrong others, that each explanation is right, that no question can be read two ways, and that the Swedish is correct. A lesson that fails is fixed and checked again, by an agent that wrote none of the fix when a checker proposed its wording.
+4. **Record.** When the lesson passes, add a verification record for its Swedish text against each source it lists.
+5. **Translate and approve.** The other languages, the driving instructor's review before the pilot's release, and the PO's approval follow as for the questions.
+
+The writing rules below hold for lessons too: make no claim stronger than the source, and add the condition under which a rule holds.
 
 ## The free tier
 

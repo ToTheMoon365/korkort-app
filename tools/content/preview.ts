@@ -116,6 +116,7 @@ function sameContent(a: ContentRelease, b: ContentRelease): boolean {
         roadSigns: unpublished(release.roadSigns),
         theorySections: unpublished(release.theorySections),
         moments: unpublished(release.moments),
+        lessons: unpublished(release.lessons),
       }),
     );
   };

@@ -124,6 +124,44 @@ export function approvedMoment(id = 'moment-1'): object {
   };
 }
 
+/** A question of a check, with option b right. */
+export function checkQuestion(id = 'check-1'): object {
+  return {
+    id,
+    text: inAllLanguages(`Question ${id}`),
+    options: ['a', 'b', 'c'].map((letter) => ({
+      id: letter,
+      text: inAllLanguages(`Answer ${letter}`),
+      correct: letter === 'b',
+    })),
+    explanation: inAllLanguages(`Why b in ${id}`),
+    sources: [source],
+  };
+}
+
+/** A lesson with two paragraphs, a picture, a scene and a check of three questions. */
+export function approvedLesson(id = 'lesson-1'): object {
+  return {
+    kind: 'lesson',
+    id,
+    package: 'test',
+    version: 1,
+    state: 'approved',
+    moment: 'moment-1',
+    title: inAllLanguages('Give way'),
+    blocks: [
+      { type: 'paragraph', text: inAllLanguages('When to give way'), sources: [source] },
+      { type: 'scene', scene: 'crossroads', alt: inAllLanguages('A crossroads') },
+      { type: 'picture', file: 'media/sign-b1.svg', alt: inAllLanguages('Give way sign') },
+      { type: 'paragraph', text: inAllLanguages('How to show it'), sources: [source] },
+    ],
+    check: ['check-1', 'check-2', 'check-3'].map(checkQuestion),
+    sources: [source],
+    origin: { work: 'original', ai: true },
+    verifications: passedRecords(1),
+  };
+}
+
 /** A course plan with a numbered goal and a goal that is a dash. */
 export function coursePlan(): object {
   return {

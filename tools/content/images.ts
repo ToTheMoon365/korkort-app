@@ -29,7 +29,12 @@ export interface BundledImagesResult {
  * them (SWR-APP-052 comes later).
  */
 export function bundledImages(release: ContentRelease, packageFolder: string): BundledImagesResult {
-  const items = [...release.questions, ...release.roadSigns, ...release.theorySections];
+  const items = [
+    ...release.questions,
+    ...release.roadSigns,
+    ...release.theorySections,
+    ...release.lessons,
+  ];
   const files = [...new Set(items.flatMap(mediaFiles))]
     .filter((file) => !file.endsWith('.mp4'))
     .sort();
