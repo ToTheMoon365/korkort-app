@@ -23,9 +23,9 @@ window.SPEC = {
     { id: 'firstStart', kind: 'subsystem', x: 260, y: 60, w: 240, h: 140, title: 'Welcome tour', text: ['S29, S30: the launch screen and the welcome tour'], ux: 'designed', link: '01-welcome-tour/flowchart.drawio.svg' },
     { id: 'signIn', kind: 'subsystem', x: 540, y: 60, w: 240, h: 140, title: 'Sign-in', text: ['S02 to S04: the email address, the terms and the code'], ux: 'designed', link: '02-sign-in/flowchart.drawio.svg' },
     { id: 'newLearner', kind: 'subsystem', x: 920, y: 60, w: 240, h: 140, title: 'Getting to know a new learner', text: ['S31: a welcome, five optional questions and an end'], ux: 'designed', link: '03-new-learner/flowchart.drawio.svg' },
-    { id: 'home', kind: 'subsystem', x: 1200, y: 60, w: 380, h: 140, title: 'Home', text: ['S01, S22, S23: where the learner starts to study, and the questions at the start'], ux: 'plain', link: '04-home/flowchart.drawio.svg' },
+    { id: 'home', kind: 'subsystem', x: 1200, y: 60, w: 380, h: 140, title: 'Home', text: ['S01, where the learner starts to study, and the questions at the start, S22 and S23, still test versions'], ux: 'designed', link: '04-home/flowchart.drawio.svg' },
 
-    { id: 'fBook', kind: 'subsystem', x: FX(0), y: (N) => N.home.y + N.home.h + 110, w: FW, h: 140, title: 'Boken', text: ['S39 to S41'], ux: 'designed', link: '04-home/book.drawio.svg' },
+    { id: 'fBook', kind: 'subsystem', x: FX(0), y: (N) => N.home.y + N.home.h + 110, w: FW, h: 140, title: 'Teorikunskap', text: ['S39 to S41'], ux: 'designed', link: '04-home/book.drawio.svg' },
     { id: 'fPractice', kind: 'subsystem', x: FX(1), alignTop: 'fBook', w: FW, h: 140, title: 'Practice', text: ['S06 to S10, S20'], ux: 'plain', link: '05-practice/flowchart.drawio.svg' },
     { id: 'fExam', kind: 'subsystem', x: FX(2), alignTop: 'fBook', w: FW, h: 140, title: 'Exam', text: ['S11 to S15'], ux: 'plain', link: '06-exam/flowchart.drawio.svg' },
     { id: 'fSigns', kind: 'subsystem', x: FX(3), alignTop: 'fBook', w: FW, h: 140, title: 'Road signs', text: ['S18, S19'], ux: 'plain', link: '07-road-signs/flowchart.drawio.svg' },
