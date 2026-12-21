@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.31
+version: 0.32
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -163,9 +163,9 @@ The questions are long, and the screens must never cut a question, an option or 
 
 Today the app is a stack of screens. Home (S01) leads to Öva, Gör ett prov, Framsteg, Vägmärken and Inställningar, and every other screen has a back button.
 
-**Decided (D-148):** Home is a hub, with no tab bar. Home shows where the learner stands, the next step with Börja, and one door to each part of the app, and scrolls to its last door under the next step and Börja, which stand still (D-157). The doors lead to Din plan, Boken, Prov, Simulator, Vägmärken and Övningskörning. Boken, Kortklar's own digital book, got its door on 2026-12-20 (D-154). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. It is saved before its code, so the app does not have it yet (D-153). The PO approved the door of Boken and its pages on 2026-12-21, with Home's top as one card in the plan's green (D-157). WP-060 (#190) builds Home, and WP-074, WP-125 to WP-128 and WP-132 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
+**Decided (D-148):** Home is a hub, with no tab bar. Home shows where the learner stands, the next step with Börja, and one door to each part of the app, and scrolls to its last door under the next step and Börja, which stand still (D-157). The doors lead to Din plan, Teorikunskap, Vägmärken, Övning, Prov, Simulator and Övningskörning, in that order (D-163). Teorikunskap, Kortklar's own digital book, got its door on 2026-12-20 as Boken (D-154) and its name on 2026-12-21. Övning, where the learner practises many questions, sees their strong and weak test areas and gets ready for Prov, got its door on 2026-12-21 (D-163). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. It is saved before its code, so the app does not have it yet (D-153). The PO approved the door of Boken and its pages on 2026-12-21, with Home's top as one card in the plan's green (D-157). The same day the PO approved a new design of Home (D-162, D-163): a head in the wave's blue that ends in an arc with the learner's card in its ring on its edge (C36), Din plan as a wide card with the road of the plan, the other parts as the rows of one white card (C37), and the foot as a white sheet with the next step over Börja (C38). WP-060 (#190) builds Home, and WP-074, WP-125 to WP-128, WP-132 and WP-137 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
-**Decided (D-161):** Until a part has its page, its door opens S42, a plain page that says that the part is under development, with the part's tag and the back button. Prov opens the start of an exam simulation (S11) and Vägmärken the road signs (S18) as the app has them today, until S33 and the designed S18 are built. Din plan, Simulator and Övningskörning open S42 until WP-125, WP-127 and WP-128 build their pages, and Boken opens S39.
+**Decided (D-161):** Until a part has its page, its door opens S42, a plain page that says that the part is under development, with the part's tag and the back button. Prov opens the start of an exam simulation (S11) and Vägmärken the road signs (S18) as the app has them today, until S33 and the designed S18 are built. Din plan, Simulator and Övningskörning open S42 until WP-125, WP-127 and WP-128 build their pages, and Teorikunskap opens S39. Övning opens the choice of what to practise (S06) until WP-137 builds its page S43 (D-163).
 
 The table lists the pilot's screens. "Built" means that a working version exists in the app today. "With its design" means that the screen is built as its screenshots in [mockups](mockups/README.md) show it; the other screens are plain test versions of their functions until their design is made (D-143). The designer may change everything about how a test version looks, and its flow where this document allows it. The [flowcharts](../03-system/flowcharts/README.md) show what each screen does today.
 
@@ -209,10 +209,11 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
-| S39 | Boken: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060), and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285) |
+| S39 | Teorikunskap, named Boken until D-163: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060), and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285) |
 | S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110), and with the easier reading of D-160 | WP-132 (#285), WP-129 (#282) |
 | S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
 | S42 | A part under development | No: decided on 2026-12-21 (D-161) | WP-060 (#190) |
+| S43 | Övning: the strong and weak test areas, and practice in each before an exam | No: decided on 2026-12-21 (D-163); its flow and design come first | WP-137 (#304) |
 
 ## 7. The screens of the pilot
 
@@ -227,7 +228,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the first step that the learner's level gives: the plan's first moment, questions from all test areas, or an exam simulation (SWR-APP-158);
   - an entry to practice, to the exam simulation and to the road signs;
   - **Proposal:** a summary of progress, such as the readiness estimate or the number of answers still needed for it (S16);
-  - **Decided, not built yet (D-148, D-153, D-154, D-155):** where the learner stands, which is the likely score next to the pass mark from the 20th answer, and before it how many answers are left (SWR-APP-174, SWR-APP-175); the next step with its reason and Börja (SWR-APP-169, SWR-APP-170); the minutes studied today and the daily goal (SWR-APP-050, SWR-APP-173); and the six doors. After the 20th answer, Här står du shows the first result once (SWR-APP-182). The chart of the next step in `docs/03-system/flowcharts/04-home` shows how the plan chooses. The reasons are proposals, which the design of WP-060 settles:
+  - **Decided, not built yet (D-148, D-153, D-154, D-155, D-163):** where the learner stands, which is the likely score next to the pass mark from the 20th answer, and before it how many answers are left (SWR-APP-174, SWR-APP-175); the next step with its reason and Börja (SWR-APP-169, SWR-APP-170); the minutes studied today and the daily goal (SWR-APP-050, SWR-APP-173); and the seven doors. After the 20th answer, Här står du shows the first result once (SWR-APP-182). The chart of the next step in `docs/03-system/flowcharts/04-home` shows how the plan chooses. The reasons are proposals, which the design of WP-060 settles:
     - the warm-up on the test day: Lycka till idag. Bara frågor du kan.
     - the warm-up after a break: Välkommen tillbaka. Vi börjar med det du kunde.
     - kortklar: Du är kortklar. Håll kunskapen varm. Without a test day: Du är kortklar. Dags att boka provet.
@@ -249,7 +250,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - no access to the package and no free tier: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
-- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-20, and with Boken's door, the green card on top and the doors that scroll on 2026-12-21 (D-153, D-157). The app does not have them yet.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-20, and with Boken's door, the green card on top and the doors that scroll on 2026-12-21 (D-153, D-157). The PO approved a new design the same day, which replaces the green card on top (D-162, D-163): the head (C36), the doors (C37) and the foot (C38) in `home-doors-c.png`, with the head that fades as Home scrolls. The app does not have them yet.
 - **Requirements:** SWR-APP-001, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-152, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158.
 
 ### S02 Sign-in: email address
@@ -601,19 +602,19 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Design:** the screenshots in [mockups/03-new-learner](mockups/03-new-learner/README.md), which the PO approved on 2026-12-20: the design with the ring, which the PO chose on 2026-12-18 over dots (D-140), with the changes of D-141. The content stands where S03's built content stands.
 - **Requirements:** SWR-APP-154, SWR-APP-155, SWR-APP-049.
 
-### S39 Boken
+### S39 Teorikunskap
 
-- **Purpose:** Kortklar's own digital book, in which the learner reads any moment (D-152, D-154).
-- **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened. The chapters are closed when Boken opens, and each shows its number, its title and the count of the moments understood beside a small ring.
+- **Purpose:** Kortklar's own digital book, in which the learner reads any moment (D-152, D-154). It was named Boken until the PO named it Teorikunskap on 2026-12-21 (D-163).
+- **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened. The chapters are closed when Teorikunskap opens, and each shows its number, its title and the count of the moments understood beside a small ring.
 - **Actions:** open or close a chapter, open the lesson of a moment (S40), start its check without the lesson (S41), or tap the state's symbol to see what the state means (C34, D-159).
 - **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
-- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132. The meaning of a state replaces the symbols explained at the end of Boken, as the drawing of the four states shows it, which the PO approved on the same day (D-159). The app has it since WP-132.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132. The meaning of a state replaces the symbols explained at the end of the book, as the drawing of the four states shows it, which the PO approved on the same day (D-159). The app has it since WP-132.
 - **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184.
 
 ### S40 A lesson
 
 - **Purpose:** the theory of one moment, in Kortklar's own words, with animated pictures (D-152).
-- **Shows:** the moment's name and its test area; the text in paragraphs 22 dp apart with its pictures and animated scenes, and under each paragraph its sources (C35), where a section opens the wording of its provision (S10); the read-aloud control; at the end, the way to the check (S41). The button "Gör kontrollen" opens when the learner has scrolled to the end. Until then it is dimmed and fills in Boken's colour as the learner reads, with the hint "Läs till slutet, så öppnas kontrollen" (D-160).
+- **Shows:** the moment's name and its test area; the text in paragraphs 22 dp apart with its pictures and animated scenes, and under each paragraph its sources (C35), where a section opens the wording of its provision (S10); the read-aloud control; at the end, the way to the check (S41). The button "Gör kontrollen" opens when the learner has scrolled to the end. Until then it is dimmed and fills in the part's colour as the learner reads, with the hint "Läs till slutet, så öppnas kontrollen" over it (D-160, D-162).
 - **Actions:** read, listen, open a source, start the check.
 - **States:** read for the first time, before the end and at the end; a lesson that fits on the screen, whose check opens at once; read again after a check with a gap; opened from a question's explanation (SWR-APP-048); without animations, each scene stands still; at 200 % text size.
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The texts in them are samples until WP-129 (#282). The sources in a line, the space between the paragraphs and the check that opens at the end follow the drawing of the reading, which the PO approved on the same day (D-160), and the line under the tag that showed how far the learner had read goes. The app has them since WP-132.
@@ -635,6 +636,13 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** back to Home, with the button or the phone's Back.
 - **States:** one for each of the three parts.
 - **Requirements:** none of its own. It stands in for the pages of the parts until they are built.
+
+### S43 Övning
+
+- **Purpose:** the place where the learner practises many questions, sees their strong and weak test areas, and gets ready for Prov, the exam simulation (D-163).
+- **Shows:** decided with its flow and design in WP-137 (#304): each test area with the learner's strength in it, the weakest first, from the same mastery estimates as the likely score; the questions answered wrong; and a mixed session from every area.
+- **Until it is built:** the door of Övning on Home opens the choice of what to practise (S06), as the app has it today.
+- **Requirements:** SYS-001, SYS-006, SYS-020, SYS-021, SYS-028. Its software requirements come with its design.
 
 ## 8. Flows of the pilot
 
@@ -737,8 +745,11 @@ These are the building blocks that the designer specifies with all their variant
 | C31 | Sheet (Sheet) | S31 | Rises from the bottom over the dimmed screen with a title, content that scrolls, a button where the screen's main button stands, and in the quiet row under it a link where and as the screen shows its own, or nothing. Its button, a tap on the dimmed screen, the phone's Back and the screen reader's escape gesture close it | SWR-APP-049, SWR-APP-154 |
 | C32 | Calendar (Calendar) | S31 | One month, Monday first, in six weeks. Today is ringed, the chosen day filled, and days that cannot be chosen faded. The arrows to the month before and after are mirrored in Arabic, and are disabled at the limits | SWR-APP-049 |
 | C33 | Moment state | S32, S39, S41 | A symbol whose shape tells the state: full in green for understood, half in orange for partly understood, a quarter in red for not understood and empty in grey for not done, so that the colour is never the only sign (D-152). A row shows the symbol only, the screen reader reads the state's word, and in Boken a tap on the symbol opens what the state means (C34, D-159) | SWR-APP-164, SWR-APP-184 |
-| C34 | Meaning of a state | S39 | A dialog in the middle of the screen over a dimmed Boken, 24 dp from the edges. Its head has the light colour of the state, with the symbol and the state's word in the state's colour, and a cross. Under it come the moment's name, the result of the latest check and what the state means, and the questions answered wrong in the latest check under "Det här behöver du öva på", without their right answers. The button is "Läs lektionen", with the link "Gör om kontrollen", or "Gör kontrollen" when the moment is not done; when it is understood, the button is "Klar" and the link "Gör om kontrollen". The cross, a tap outside and back close it (D-159) | SWR-APP-184 |
-| C35 | Sources of a paragraph | S40 | A quiet line under the paragraph for each source, in a smaller type in Boken's deep colour: the scale, the source's short name or its name, and its sections, each a link with a touch target of at least 48 dp that opens the wording of its provision with the full name (D-160) | SWR-APP-186 |
+| C34 | Meaning of a state | S39 | A dialog in the middle of the screen over a dimmed Teorikunskap, 24 dp from the edges. Its head has the light colour of the state, with the symbol and the state's word in the state's colour, and a cross. Under it come the moment's name, the result of the latest check and what the state means, and the questions answered wrong in the latest check under "Det här behöver du öva på", without their right answers. The button is "Läs lektionen", with the link "Gör om kontrollen", or "Gör kontrollen" when the moment is not done; when it is understood, the button is "Klar" and the link "Gör om kontrollen". The cross, a tap outside and back close it (D-159) | SWR-APP-184 |
+| C36 | Head of Home | S01 | The blue of the wave from the top edge, ending in an arc that rises to the right, with the wave's contour lines. The greeting, the days to the test, the likely score as one big number with the points it is out of, and its range with the pass mark; before the 20th answer, when the first picture comes. The learner's card in its ring on a white collar on the edge of the arc, with the pass mark as a dot on the ring, green when the likely score passes it, and the settings button. As Home scrolls, the head goes up with the doors and its words, ring and button fade out over the first 64 dp (D-163) | SWR-APP-174, SWR-APP-175 |
+| C37 | Doors of Home | S01 | Din plan as a wide white card with the road of the plan: light black asphalt ahead of the learner's car, green with a white centre line behind it, and a flag in black and white. The other parts as the rows of one white card, each with its drawing on a tile in the part's colour, its name, its line and a chevron in the part's ink; a locked part shows the lock; pressed. At rest the card runs on under the foot, and scrolled to its end it stands 16 dp over it (D-163) | SWR-APP-152 |
+| C38 | Foot of Home | S01 | A white sheet on the bottom edge, with round corners at its top and a soft shadow upwards, that grows upwards with its text: "Nästa steg" with the time it takes, the step's title and its reason, over Börja at the bottom (D-162, D-163) | SWR-APP-169, SWR-APP-170 |
+| C35 | Sources of a paragraph | S40 | A quiet line under the paragraph for each source, in a smaller type in the deep colour of Teorikunskap: the scale, the source's short name or its name, and its sections, each a link with a touch target of at least 48 dp that opens the wording of its provision with the full name (D-160) | SWR-APP-186 |
 
 ## 11. The web pages of the pilot
 
@@ -799,7 +810,7 @@ Practical notes:
 
 | Decision | Options | Needed before |
 |---|---|---|
-| Navigation | Decided: a home screen as a hub, with a page for each part of the app and no tab bar (D-148), and a door of its own for the book (D-154) | Done |
+| Navigation | Decided: a home screen as a hub, with a page for each part of the app and no tab bar (D-148), a door of its own for the book (D-154), and a door to Övning, with the book named Teorikunskap (D-163) | Done |
 | The reasons after a break | The proposal in S23, or another list | WP-035 (#96) |
 | The brand | Decided: the brand mark of D-130, a driving licence card with a green check, and the blue wave, the milk white background and the wordmark of D-131, which Claude designed (D-128) | Done |
 
@@ -838,3 +849,4 @@ Practical notes:
 | 0.29 | 2026-12-21 | Change request for D-159 and D-160. In Boken a tap on a state's symbol opens what the state means (C34), which replaces the symbols explained at the end of Boken. A lesson names its sources in a quiet line under each paragraph (C35), with a short name for a long one, has 22 dp between its paragraphs, and opens the check when the learner has read to the end, with a button that fills as the learner reads; the line under the tag that showed how far the learner had read goes. |
 | 0.30 | 2026-12-21 | WP-132 builds C34, C35 and the check that opens at the end of a lesson (D-159, D-160). Section 6 says that S39 and S40 have them. |
 | 0.31 | 2026-12-21 | D-161: until a part has its page, its door on Home opens S42, a page that says that the part is under development, and Prov and Vägmärken open the screens that the app has today. WP-060 was split, and WP-136 (#302) builds the next step by its chart, the study time and the first result. |
+| 0.32 | 2026-12-21 | D-162 and D-163: the PO approved a new design of Home, with the head in the wave's blue (C36), Din plan as a wide card and the other parts as the rows of one card (C37), and the foot as a sheet with the next step over Börja at the bottom (C38). Home has a seventh door, to Övning (S43, WP-137), which opens S06 until its page is built. Boken is named Teorikunskap. The button of each page of the book stands at the bottom, with its quiet line or hint over it. |

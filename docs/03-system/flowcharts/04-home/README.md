@@ -4,7 +4,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 | | |
 |---|---|
-| Screens | S01 Home, S22 Survey, S23 Reason after a break, C25 Update notice, and S39 Boken, S40 A lesson and S41 The check of a moment |
+| Screens | S01 Home, S22 Survey, S23 Reason after a break, C25 Update notice, and S39 Teorikunskap (named Boken until D-163), S40 A lesson and S41 The check of a moment |
 | Design | Home is a test version, a plain version for testing the functions, until its design is built. Boken, its lessons and checks are built with their design (D-157) |
 | Requirements | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, and for Boken SWR-APP-047, SWR-APP-159, SWR-APP-161 to SWR-APP-164, SWR-APP-177 to SWR-APP-179, SWR-APP-183, SWR-APP-184 |
 | Decisions | D-002, D-040, D-116, D-125, D-134, ADR-010, and for Boken D-152, D-154, D-156 to D-158 |
@@ -15,7 +15,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 ## Home as a hub, approved and not built yet
 
-The PO decided that Home is a hub (D-148). Home has a door to each part of the app and scrolls to the last door (D-157), and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and it is saved here before its code, so the app does not have it yet (D-153). WP-060 (#190) builds Home, and WP-074 and WP-125 to WP-128 build the pages of the parts. The book got a door of its own on Home after the approval (D-154), and the PO approved it with its pages on 2026-12-21 in WP-132 (#285).
+The PO decided that Home is a hub (D-148). Home has a door to each part of the app and scrolls to the last door (D-157), and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and it is saved here before its code, so the app does not have it yet (D-153). WP-060 (#190) builds Home, and WP-074 and WP-125 to WP-128 build the pages of the parts. On 2026-12-21 the PO approved a new design of Home, a seventh door to Övning (S43, WP-137) and the name Teorikunskap for the book, whose pages keep their design (D-162, D-163). The book got a door of its own on Home after the approval (D-154), and the PO approved it with its pages on 2026-12-21 in WP-132 (#285).
 
 [![Home as a hub, with a door to each part](hub.drawio.svg)](hub.drawio.svg)
 
