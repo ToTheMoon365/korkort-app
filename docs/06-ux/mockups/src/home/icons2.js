@@ -6,10 +6,11 @@
 // Drawn by hand on a grid of 48 in the part's own colours, and shown at 52 dp. Loads after home.js.
 
 let ic2 = 0;
-const tile2 = (c, body, size = 52) => {
+// On a white card the tile takes the part's tint all through (`solid`), so that the part's colour shows.
+const tile2 = (c, body, size = 52, solid = false) => {
   const id = `t2_${ic2++}`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" style="display:block">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="#ffffff"/><stop offset="1" stop-color="${c.tint}"/></linearGradient>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="${solid ? c.tint : '#ffffff'}"/><stop offset="1" stop-color="${solid ? c.pill : c.tint}"/></linearGradient>
       <radialGradient id="${id}s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".24"/><stop offset=".6" stop-color="#1e2a3b" stop-opacity=".08"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient>
       <linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
     <rect width="48" height="48" fill="url(#${id})"/>
@@ -23,7 +24,7 @@ const darker = (hex, k) => mixHex(hex, '#000000', k);
 // the plan begins and deeper up to the learner's car; the road ahead is white with dashes in the plan's
 // green. The road has an edge and a shadow, so it lies on the ground, and the flag waves.
 const PLAN2_ROAD = [[-2, 45], [22, 47.4], [11.6, 20.4], [31.4, 16.6]];
-const planIcon2 = share => { const g = greenAt(share); return tile2(g, (shadow, id) => {
+const planIcon2 = (share, size = 52, solid = false) => { const g = greenAt(share); return tile2(g, (shadow, id) => {
   const at = clamp(share, 0.2, 0.8), [x, y] = bend(PLAN2_ROAD, at);
   const d = `M${PLAN2_ROAD[0]} C${PLAN2_ROAD[1]} ${PLAN2_ROAD[2]} ${PLAN2_ROAD[3]}`;
   const driven = Array.from({ length: 41 }, (_, i) => i / 40).filter(t => t <= at)
@@ -45,12 +46,12 @@ const planIcon2 = share => { const g = greenAt(share); return tile2(g, (shadow, 
     <path d="M36.7 3.8C39.1 2.5 41.6 4.8 45.2 3.4V10.6C41.6 12 39.1 9.7 36.7 11Z" fill="url(#${id}c)"/>
     <path d="M36.7 3.8C39.1 2.5 41.6 4.8 45.2 3.4V10.6C41.6 12 39.1 9.7 36.7 11Z" fill="url(#${id}f)" stroke="${g.ink}" stroke-width=".5" stroke-linejoin="round"/>
     ${car(x, y, angleAlong(PLAN2_ROAD, at), 0.5, SKY)}`;
-}); };
+}, size, solid); };
 
 // Boken: an open book with its ribbon. The cover shows under the pages, and each page has the edges of the
 // pages under it. The left page has lines of text, and the right page a small picture of a road, because
 // each lesson explains with pictures of its own (D-152).
-const bookIcon2 = (c = PART.book) => tile2(c, (shadow, id) => `<defs>
+const bookIcon2 = (size = 52, solid = false, c = PART.book) => tile2(c, (shadow, id) => `<defs>
     <linearGradient id="${id}l" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e4e2d4"/><stop offset=".32" stop-color="#ffffff"/></linearGradient>
     <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4e2d4"/><stop offset=".32" stop-color="#ffffff"/></linearGradient>
     <linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.ink, 0.22)}"/><stop offset="1" stop-color="${darker(c.ink, 0.08)}"/></linearGradient>
@@ -70,11 +71,11 @@ const bookIcon2 = (c = PART.book) => tile2(c, (shadow, id) => `<defs>
     <path d="M29.2 29.2C31 26.2 33.6 22.8 36.6 17.2" stroke="${c.line}" stroke-width=".7" stroke-dasharray="1.4 1.4" fill="none"/>
     <path d="M27.6 33.4C31 32.1 34.6 31.7 38.4 32" stroke="${c.line}" stroke-width="1.6" stroke-linecap="round" fill="none"/>
     <path d="M31.2 8.8V22.8L33.1 21.1L35 22.8V8.8Z" fill="url(#${id}b)"/>
-    <path d="M31.2 8.8H35" stroke="${darker(c.ink, 0.1)}" stroke-width=".8"/>`);
+    <path d="M31.2 8.8H35" stroke="${darker(c.ink, 0.1)}" stroke-width=".8"/>`, size, solid);
 
 // Prov: an answer sheet with two questions answered, and the stopwatch of the 50 minutes. The sheet lies a
 // little turned on its own shadow, and the stopwatch has a rim that catches the light at its top.
-const examIcon2 = () => { const c = PART.exam; return tile2(c, (shadow, id) => `<defs>
+const examIcon2 = (size = 52, solid = false) => { const c = PART.exam; return tile2(c, (shadow, id) => `<defs>
     <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f0fb"/></linearGradient>
     <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.ink, 0.28)}"/><stop offset="1" stop-color="${darker(c.ink, 0.06)}"/></linearGradient>
     <radialGradient id="${id}f" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece6fa"/></radialGradient></defs>
@@ -93,24 +94,24 @@ const examIcon2 = () => { const c = PART.exam; return tile2(c, (shadow, id) => `
     <path d="M29.6 31.4A8.6 8.6 0 0 1 35.5 27.4" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
     <path d="M35.5 30.2A5.8 5.8 0 0 1 40.52 38.9" fill="none" stroke="${c.line}" stroke-width="2.4" stroke-linecap="round"/>
     <path d="M35.5 36V31.9" stroke="${c.ink}" stroke-width="1.7" stroke-linecap="round"/>
-    <circle cx="35.5" cy="36" r="1.5" fill="${c.ink}"/>`); };
+    <circle cx="35.5" cy="36" r="1.5" fill="${c.ink}"/>`, size, solid); };
 
 // Simulator: two cars meet at a crossroads, seen from above as the simulator shows it. The learner's car is
 // coral and turns left, along its path as a soft ribbon, and the grey car from the right goes first. The
 // roads have a soft edge, so they lie in the ground.
-const simIcon2 = () => { const c = PART.sim; return tile2(c, (shadow, id) => `<defs>
+const simIcon2 = (size = 52, solid = false) => { const c = PART.sim; return tile2(c, (shadow, id) => `<defs>
     <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae4db"/><stop offset="1" stop-color="#f4d3c6"/></linearGradient></defs>
     <path d="M16 0H32V48H16ZM0 16H48V32H0Z" fill="url(#${id}a)"/>
     <path d="M16 0V16H0M32 0V16H48M16 48V32H0M32 48V32H48" fill="none" stroke="${lighter(c.line, 0.35)}" stroke-width=".8"/>
     <path d="M24 0V13M24 35V48M0 24H13M35 24H48" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.6 2.6"/>
     <path d="M28 46V31.6C28 24.6 24.4 20 17.4 20H2" fill="none" stroke="${c.line}" stroke-opacity=".42" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-    ${car(28, 40.6, 180, 0.52, CORAL_CAR)}${car(41.2, 20, 90, 0.52, GREY_CAR)}`); };
+    ${car(28, 40.6, 180, 0.52, CORAL_CAR)}${car(41.2, 20, 90, 0.52, GREY_CAR)}`, size, solid); };
 
 // Vägmärken: the sign of väjningsplikt on its post, in the colours of Swedish signs. The sign has a light edge
 // along its top and its shadow on the tile, and the post is round, light in its middle.
 const GIVE_WAY_OUTER = 'M3 5.5Q3 3 5.6 3H34.4Q37 3 35.6 5.3L21.6 34Q20 36.5 18.4 34L4.4 5.3Q3 3 3 5.5Z';
 const GIVE_WAY_INNER = 'M10.4 8H29.6L20 28.4Z';
-const signsIcon2 = () => tile2(PART.signs, (shadow, id) => `<defs>
+const signsIcon2 = (size = 52, solid = false) => tile2(PART.signs, (shadow, id) => `<defs>
     <linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a7afba"/><stop offset=".45" stop-color="#e9ecf0"/><stop offset="1" stop-color="#8f98a5"/></linearGradient>
     <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4544e"/><stop offset="1" stop-color="#c8392f"/></linearGradient>
     <linearGradient id="${id}y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fadb63"/><stop offset="1" stop-color="#f1c33a"/></linearGradient>
@@ -120,11 +121,11 @@ const signsIcon2 = () => tile2(PART.signs, (shadow, id) => `<defs>
     <g transform="translate(8 5.6) scale(.83)" opacity=".16"><path d="${GIVE_WAY_OUTER}" fill="#1e2a3b"/></g>
     <g transform="translate(7.4 3.4) scale(.83)">
       <path d="${GIVE_WAY_OUTER}" fill="url(#${id}r)"/><path d="${GIVE_WAY_INNER}" fill="url(#${id}y)"/>
-      <path d="${GIVE_WAY_OUTER}" fill="url(#${id}h)"/></g>`);
+      <path d="${GIVE_WAY_OUTER}" fill="url(#${id}h)"/></g>`, size, solid);
 
 // Övningskörning: the steering wheel, with its rim, its three spokes and the hub. The rim is light at its
 // top and deep at its foot, and catches the light along its upper edge.
-const driveIcon2 = () => { const c = PART.drive; return tile2(c, (shadow, id) => `<defs>
+const driveIcon2 = (size = 52, solid = false) => { const c = PART.drive; return tile2(c, (shadow, id) => `<defs>
     <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.ink, 0.3)}"/><stop offset=".55" stop-color="${c.ink}"/><stop offset="1" stop-color="${darker(c.ink, 0.12)}"/></linearGradient>
     <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.line, 0.35)}"/><stop offset="1" stop-color="${c.line}"/></linearGradient></defs>
     <ellipse cx="24" cy="44.2" rx="13.2" ry="2.1" fill="${shadow}"/>
@@ -136,4 +137,4 @@ const driveIcon2 = () => { const c = PART.drive; return tile2(c, (shadow, id) =>
     <rect x="21.9" y="28" width="4.2" height="9.6" rx="2.1" fill="url(#${id}r)"/>
     <rect x="17" y="17.6" width="14" height="12.2" rx="4.6" fill="url(#${id}h)" stroke="${c.ink}" stroke-width="1.8"/>
     <rect x="20.6" y="21.4" width="6.8" height="4.4" rx="1.2" fill="#ffffff" opacity=".85"/>
-    <rect x="21.6" y="22.4" width="2" height="2.4" rx=".5" fill="${c.line}"/>`); };
+    <rect x="21.6" y="22.4" width="2" height="2.4" rx=".5" fill="${c.line}"/>`, size, solid); };

@@ -35,6 +35,7 @@
 <script src="book.js"></script>
 <script src="icons2.js"></script>
 <script src="heads.js"></script>
+<script src="doors2.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -340,6 +341,39 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>D-157:</b> the card on top was in the plan's green and deepened with progress. Now only Din plan deepens.</li>
       <li><b>D-131:</b> the wave's blue carries text in Home's head.</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'doors') {
+  const SIDE = X(4), SIDE_W = 560;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Home: doors that flow with the head and the foot';
+  sub = `Asked for by the PO on 2026-12-21, after approving the head in the blue of the wave: the doors redrawn so that they flow with the head and the foot. Three ways, next to the doors as they are. Shown for Elin, a week in. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [DOORS2.now(), 'Now', 'six doors of one width',
+      `Six tinted cards of one width, one under the other: the middle of Home is still a column of boxes.`],
+    [DOORS2.colour(), 'A', 'a mosaic in colour',
+      `Din plan opens the mosaic as a wide card with the road of the plan, the car where Elin is and the flag at its end. Four parts stand two by two, each in its colour, and Övningskörning closes it as wide.`],
+    [DOORS2.white(), 'B', 'a mosaic on white',
+      `The same mosaic on white cards that float, as the ring's collar and the foot do. The colour of each part lies in its drawing.`],
+    [DOORS2.rows(), 'C', 'one card of rows',
+      `All six parts as rows of one white card, with a hairline between them. The calmest, and Home fits on the screen without scrolling.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>The three ways</h2>
+    <ul>
+      <li><b>A A mosaic in colour.</b> Din plan opens the mosaic as a wide card, and the road of the plan runs across it, from where the plan begins under the words to the finish flag, with the car where the learner is. Four parts stand two by two, and Övningskörning closes the mosaic as wide as Din plan opens it, so the middle of Home has a rhythm of wide, two, two, wide. Each part keeps its colour, and its drawing has room. Recommended.</li>
+      <li><b>B A mosaic on white.</b> The same mosaic on white cards that float as the ring's collar and the foot do, so Home has one material: white that floats on milk white. The colour of each part lies in its drawing, so the parts are harder to tell apart at a glance.</li>
+      <li><b>C One card of rows.</b> All six parts as rows of one white card. The calmest, and Home fits on the screen without scrolling, but the middle of Home reads as a list.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>The same in all three</h2>
+    <ul>
+      <li><b>Round corners of 24 dp</b>, close to the foot's 28 dp, so that the doors, the collar and the sheet are of one family.</li>
+      <li><b>The drawings with more depth</b>, on tiles that float, and a round handle in the part's colour.</li>
+      <li><b>At large text</b>, a mosaic turns into one column of the same cards, so that no line is cut.</li>
     </ul>
   </div>`);
 } else if (VIEW === 'one') {
