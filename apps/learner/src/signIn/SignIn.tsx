@@ -174,16 +174,14 @@ export function SignIn({
     setBusy(undefined);
     if ('token' in result) {
       const session = { token: result.token, email: address };
-      const { newAccount } = result;
-      // An account that exists is greeted by the name that it chose on this
-      // phone. WP-095 brings the name from the account to a new phone.
+      const { newAccount, chosenName } = result;
+      // An account that exists is greeted by the name that it chose, as the
+      // API gives it, also on a new phone before the restore (SWR-APP-156).
+      // Without it, such as from an older API, the name on this phone greets.
       const known = learnerAnswers.get();
-      const name = known.name.trim();
-      setGreeting(
-        !newAccount && name !== '' && known.account.toLowerCase() === address.toLowerCase()
-          ? name
-          : undefined,
-      );
+      const local = known.account.toLowerCase() === address.toLowerCase() ? known.name.trim() : '';
+      const name = chosenName?.trim() ?? local;
+      setGreeting(!newAccount && name !== '' ? name : undefined);
       setRight(true);
       if (newAccount) {
         // S31 starts with no answers, so that no other account's answers show,

@@ -24,6 +24,7 @@ import { useStore } from '../store/StoreProvider';
 
 import { onChange } from './changes';
 import { mayUse, markOwner } from './owner';
+import { localProfile, takeProfile } from './profile';
 import { localSettings, takeSettings } from './settings';
 
 /** How often the app syncs while it is in the foreground (SWR-APP-086). */
@@ -110,6 +111,14 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (token === undefined || email === undefined || apiUrl === undefined) return;
     const connection = httpConnection({ apiUrl, token, fetch });
+    const signedInAs = email;
+    // The answers of the first questions follow the account (SWR-APP-154).
+    const profile: SettingsPort = {
+      local: () => localProfile(signedInAs),
+      apply: (snapshot) => {
+        takeProfile(snapshot, signedInAs);
+      },
+    };
     // Changed by the timers and the cleanup, which the compiler does not follow.
     const flags = { stopped: false, running: false, again: false, owner: false };
     let changeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -124,7 +133,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
           taken.settings = true;
         },
       };
-      const outcome = await syncWithApi(store, connection, settings, Date.now);
+      const outcome = await syncWithApi(store, connection, settings, Date.now, profile);
       if (flags.stopped || email === undefined) return;
       if (outcome.completed && !flags.owner) {
         await markOwner(email);

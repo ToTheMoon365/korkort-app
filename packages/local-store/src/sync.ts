@@ -3,7 +3,9 @@
 // devices and a survey for the learner come down, and the waiting reports
 // are sent (SWR-APP-078, SWR-APP-085, SWR-APP-086, SWR-APP-054,
 // SWR-APP-120). The answers that the learner gave without an account go up
-// marked at the first sync after the sign-in (SWR-APP-097, WP-087). The
+// marked at the first sync after the sign-in (SWR-APP-097, WP-087), and the
+// answers of a new learner's first questions follow the account like the
+// settings (SWR-APP-154, WP-134). The
 // API's side is in services/api/src/sync.ts. The app starts a sync; this
 // module only runs it.
 import { answerFrom, type AnswerRow, type StoredAnswer } from './answers.ts';
@@ -20,7 +22,10 @@ import { takeSurvey, type DeviceSurvey } from './surveys.ts';
 /** The most answer events in one request, as the API takes them. */
 export const maxEventsPerRequest = 1000;
 
-/** The learner's settings with the time of their last change. The store does not read the values. */
+/**
+ * The learner's settings, or the answers of the first questions, with the
+ * time of their last change. The store does not read the values.
+ */
 export interface SettingsSnapshot {
   values: Record<string, unknown>;
   /** In milliseconds since 1970. */
@@ -49,6 +54,8 @@ export interface SyncRequestBody {
   cursor: number | null;
   events: UploadedAnswer[];
   settings: SettingsSnapshot | null;
+  /** The answers of the first questions (S31), or null when the device sends none. */
+  profile: SettingsSnapshot | null;
 }
 
 export interface SyncResponseBody {
@@ -62,6 +69,11 @@ export interface SyncResponseBody {
   refused?: string[];
   events: StoredAnswer[];
   settings: SettingsSnapshot | null;
+  /**
+   * The answers of the first questions when they changed since the cursor,
+   * or null (SWR-API-106). An API without them leaves it out.
+   */
+  profile?: SettingsSnapshot | null;
   entitlements: DeviceEntitlement[];
   /**
    * A survey of the learner's group that the account has not replied to, or
@@ -78,13 +90,19 @@ export interface SyncConnection {
   deliver(report: WaitingReport): Promise<Delivery>;
 }
 
-/** The app's settings, which live outside the store. */
+/**
+ * The app's settings, or the answers of the first questions, which live
+ * outside the store.
+ */
 export interface SettingsPort {
-  /** The settings on the device, or null before the learner changed any. */
+  /** The values on the device, or null before the learner changed any. */
   local(): SettingsSnapshot | null;
-  /** Takes settings that another device changed later. */
+  /** Takes values that another device changed later. */
   apply(settings: SettingsSnapshot): void;
 }
+
+/** A port for values that the device does not keep. */
+const nothing: SettingsPort = { local: () => null, apply: () => undefined };
 
 export interface SyncOutcome {
   /** Whether every request reached the API. Otherwise the rest waits for the next sync. */
@@ -205,8 +223,9 @@ function storeResponse(
  * and one that the API refused stays on the device and is not sent again
  * (SWR-APP-097). Each response brings the changes from the
  * learner's other devices since the cursor, which the first sync of a device
- * takes as a restore (SWR-APP-085). Settings that another device changed
- * later replace the local ones, and a survey for the learner waits for the
+ * takes as a restore (SWR-APP-085). Settings and answers of the first
+ * questions that another device changed later replace the local ones
+ * (SWR-APP-154), and a survey for the learner waits for the
  * next app start (SWR-APP-120). Then the waiting reports are sent
  * (SWR-APP-054). When the API cannot be reached, the rest waits for the next
  * sync, and nothing is lost.
@@ -216,6 +235,7 @@ export async function syncWithApi(
   connection: SyncConnection,
   settings: SettingsPort,
   now: () => number,
+  profile: SettingsPort = nothing,
 ): Promise<SyncOutcome> {
   const before = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
   const pending = unconfirmedEvents(db);
@@ -226,6 +246,7 @@ export async function syncWithApi(
   if (batches.length === 0) batches.push([]);
 
   const local = settings.local();
+  const localProfile = profile.local();
   const outcome: SyncOutcome = {
     completed: false,
     uploaded: 0,
@@ -240,6 +261,7 @@ export async function syncWithApi(
       cursor: syncCursor(db),
       events,
       settings: sentSettings ? null : local,
+      profile: sentSettings ? null : localProfile,
     });
     if (response === 'offline') return outcome;
     sentSettings = true;
@@ -252,6 +274,10 @@ export async function syncWithApi(
       (local === null || response.settings.changedAt > local.changedAt)
     ) {
       settings.apply(response.settings);
+    }
+    const synced = response.profile ?? null;
+    if (synced !== null && (localProfile === null || synced.changedAt > localProfile.changedAt)) {
+      profile.apply(synced);
     }
   }
 
