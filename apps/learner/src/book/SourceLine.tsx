@@ -6,7 +6,7 @@ import {
 import Scale from 'lucide-react-native/icons/scale';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
@@ -77,6 +77,8 @@ interface SourceLineProps {
 export function SourceLine({ sources, provisions, onOpen, testID }: SourceLineProps) {
   const { t } = useTranslation();
   const fit = useFit();
+  // The scale stands in the middle of the first line, which grows with the phone's text size.
+  const { fontScale } = useWindowDimensions();
   if (sources.length === 0) return null;
   const slop = {
     top: ((minTouchSize - lineHeight) / 2) * fit,
@@ -96,7 +98,7 @@ export function SourceLine({ sources, provisions, onOpen, testID }: SourceLinePr
   );
   return (
     <View style={[styles.line, { gap: 6 * fit, marginTop: 6 * fit }]} testID={testID}>
-      <View style={{ marginTop: 2 * fit }}>
+      <View style={[styles.mark, { height: lineHeight * fit * fontScale }]}>
         <Icon icon={Scale} colour={bookColours.ink} size={14} />
       </View>
       <View style={styles.flow}>
@@ -161,6 +163,9 @@ const styles = StyleSheet.create({
   line: {
     flexDirection: 'row',
     alignItems: 'flex-start',
+  },
+  mark: {
+    justifyContent: 'center',
   },
   flow: {
     flex: 1,

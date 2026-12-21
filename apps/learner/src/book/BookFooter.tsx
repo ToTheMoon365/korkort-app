@@ -1,5 +1,5 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,7 +7,14 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
+import {
+  colours,
+  lineHeightFor,
+  minTouchSize,
+  pageMargin,
+  partSizes,
+  spacing,
+} from '../design/tokens';
 
 import { bookColours } from './bookColours';
 
@@ -53,6 +60,7 @@ export function BookFooter({
 }: BookFooterProps) {
   const insets = useSafeAreaInsets();
   const fit = useFit();
+  const { fontScale } = useWindowDimensions();
   const waiting = gate !== undefined && !gate.open;
   return (
     <View
@@ -98,7 +106,14 @@ export function BookFooter({
             importantForAccessibility="no-hide-descendants"
             style={[styles.hint, { gap: 6 * fit }]}
           >
-            <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
+            <View
+              style={[
+                styles.hintMark,
+                { height: lineHeightFor(partSizes.moment) * fit * fontScale },
+              ]}
+            >
+              <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
+            </View>
             <AppText style={styles.hintText}>{gate.hint}</AppText>
           </View>
         ) : quiet === undefined ? null : (
@@ -141,7 +156,10 @@ const styles = StyleSheet.create({
   },
   hint: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
+  },
+  hintMark: {
+    justifyContent: 'center',
   },
   hintText: {
     flexShrink: 1,
