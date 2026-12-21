@@ -5,6 +5,7 @@
     "practise": "تدرّب",
     "noContent": "لا توجد أسئلة على الجهاز بعد.",
     "exam": "خُض اختبارًا",
+    "book": "الكتاب",
     "progress": "التقدّم",
     "signs": "إشارات المرور"
   },
@@ -516,5 +517,48 @@
   "calendar": {
     "previous": "الشهر السابق",
     "next": "الشهر التالي"
+  },
+  "book": {
+    "title": "الكتاب",
+    "close": "أغلق اختبار الفهم",
+    "empty": "لا يوجد كتاب على الجهاز بعد.",
+    "missing": "الدرس غير موجود على الجهاز.",
+    "heading": "النظرية وراء الإجابات",
+    "subtitle": "المواضيع: {{moments}} · الفصول: {{chapters}}. اقرأ الدرس، ثم أظهر أنك فهمته.",
+    "smallNumbers": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+    "readNext": "اقرأ التالي",
+    "startHere": "ابدأ هنا",
+    "freeToRead": "مجاني للقراءة · {{minutes}} د",
+    "readIn": "{{chapter}} · القراءة في {{minutes}} د",
+    "signInForAll": "سجّل الدخول لكل المواضيع ({{moments}})",
+    "unlockAll": "افتح كل المواضيع ({{moments}})",
+    "freeMoments": "ثلاثة مواضيع مجانية للتجربة",
+    "chapterLabel": "الفصل {{number}}، {{name}}، تم فهم {{understood}} من {{total}}",
+    "now": "الآن",
+    "opensLesson": "يفتح الدرس",
+    "checkOf": "اختبار الفهم في {{name}}",
+    "soon": "قريبًا",
+    "soonSpoken": "الدرس قادم قريبًا",
+    "states": {
+      "understood": "مفهوم",
+      "partly": "مفهوم جزئيًا",
+      "not": "غير مفهوم",
+      "none": "لم يُنجز"
+    },
+    "readLesson": "اقرأ الدرس",
+    "startReading": "ابدأ القراءة",
+    "chapterOf": "الفصل {{number}} · {{name}}",
+    "takeCheck": "اختبر فهمك",
+    "checkLength": "{{questions}} · حوالي {{minutes}} د",
+    "questionOf": "السؤال {{number}} من {{total}}",
+    "right": "صحيح",
+    "notQuite": "ليس تمامًا",
+    "seeResult": "اعرض النتيجة",
+    "endUnderstood": "كل الإجابات صحيحة ({{total}}) في {{moment}}.",
+    "endGap": "{{right}} من {{total}} صحيحة في {{moment}}. اقرأ مجددًا ما فاتك، ثم أعد اختبار الفهم.",
+    "missed": "ما فاتك",
+    "takeAgain": "أعد اختبار الفهم",
+    "done": "تم",
+    "readAgain": "اقرأ مجددًا"
   }
 }

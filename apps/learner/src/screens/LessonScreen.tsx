@@ -1,0 +1,242 @@
+import type { Provision } from '@kortklar/content-schema';
+import type { InstalledRelease, StoredLesson } from '@kortklar/local-store';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import Clapperboard from 'lucide-react-native/icons/clapperboard';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { checkMinutes, readShare } from '../book/book';
+import { BookBar, BookTag } from '../book/BookBar';
+import { bookColours } from '../book/bookColours';
+import { BookFooter } from '../book/BookFooter';
+import { MomentGate, type OpenMoment } from '../book/MomentGate';
+import { SourceTags } from '../book/SourceTags';
+import { ContentImage } from '../content/ContentImage';
+import { AppText } from '../design/AppText';
+import { ContentText } from '../design/ContentText';
+import { Fit, useFit } from '../design/fit';
+import { Icon } from '../design/Icon';
+import { MessageScreen } from '../design/MessageScreen';
+import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
+import { textIn } from '../i18n/contentText';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { useStudyPackage } from '../practice/useStudyPackage';
+
+/** The height of the pictures of a lesson, which take the width that their shape needs. */
+const pictureHeight = 156;
+
+/**
+ * S40 A lesson (SWR-APP-159): the moment's chapter and name, and the lesson
+ * from the release on the device in short paragraphs, each with the tags of
+ * its sources, which open the provision's wording (S10), and its pictures,
+ * each with its text alternative. Until the scenes move with the simulator's
+ * drawings (D-146), a scene shows its text alternative. A line under the bar
+ * shows how far the learner has read, and the button starts the check.
+ */
+export function LessonScreen() {
+  const { t } = useTranslation();
+  const { moment } = useLocalSearchParams<{ moment?: string }>();
+  const release = useStudyPackage();
+  if (release === undefined || moment === undefined) {
+    return <MessageScreen message={t('book.missing')} />;
+  }
+  return (
+    <Fit>
+      <MomentGate
+        release={release}
+        momentId={moment}
+        target={{ pathname: '/book/lesson', params: { moment } }}
+      >
+        {(open) => <Lesson release={release} open={open} />}
+      </MomentGate>
+    </Fit>
+  );
+}
+
+function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment }) {
+  const { t } = useTranslation();
+  const { language, direction } = useLanguage();
+  const router = useRouter();
+  const fit = useFit();
+  const [offset, setOffset] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
+  const [viewHeight, setViewHeight] = useState(0);
+  const read = readShare(offset, contentHeight, viewHeight);
+  const { moment, lesson, chapter } = open;
+  const title = textIn(lesson.title, language);
+  const questions = lesson.check.length;
+
+  return (
+    <View style={[styles.screen, { direction }]} testID="lesson">
+      <BookBar kind="back" scrolled={false}>
+        <BookTag />
+      </BookBar>
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.readTrack, { height: 3 * fit }]}
+        testID="lesson-read"
+      >
+        <View
+          style={[
+            styles.readLine,
+            { width: `${String(Math.round(read * 100))}%`, borderRadius: 2 * fit },
+          ]}
+        />
+      </View>
+      <ScrollView
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingTop: spacing.m * fit,
+          paddingBottom: spacing.l * fit,
+        }}
+        onScroll={(event) => {
+          setOffset(event.nativeEvent.contentOffset.y);
+        }}
+        onContentSizeChange={(_, height) => {
+          setContentHeight(height);
+        }}
+        onLayout={(event) => {
+          setViewHeight(event.nativeEvent.layout.height);
+        }}
+        scrollEventThrottle={32}
+      >
+        {chapter === undefined ? null : (
+          <AppText style={styles.chapter}>
+            {t('book.chapterOf', {
+              number: chapter.number,
+              name: textIn(chapter.name, language).text,
+            })}
+          </AppText>
+        )}
+        <ContentText
+          language={title.language}
+          accessibilityRole="header"
+          style={[styles.title, { marginTop: 2 * fit }]}
+        >
+          {title.text}
+        </ContentText>
+        <LessonBlocks
+          packageId={release.package}
+          lesson={lesson}
+          provisions={release.provisions}
+          onOpenProvision={(id) => {
+            router.push({ pathname: '/book/provision', params: { id } });
+          }}
+        />
+      </ScrollView>
+      <BookFooter
+        label={t('book.takeCheck')}
+        quiet={t('book.checkLength', {
+          questions: t('practice.questionCount', { count: questions }),
+          minutes: checkMinutes(questions),
+        })}
+        onPress={() => {
+          router.push({ pathname: '/book/check', params: { moment: moment.id, from: 'lesson' } });
+        }}
+        testID="lesson-check"
+      />
+    </View>
+  );
+}
+
+interface LessonBlocksProps {
+  packageId: string;
+  lesson: StoredLesson;
+  provisions: readonly Provision[];
+  onOpenProvision: (id: string) => void;
+}
+
+/** The blocks of a lesson: its paragraphs with their sources, its pictures and its scenes. */
+function LessonBlocks({ packageId, lesson, provisions, onOpenProvision }: LessonBlocksProps) {
+  const { language } = useLanguage();
+  const fit = useFit();
+  const gap = { marginTop: 14 * fit };
+  const card = [styles.card, gap, { borderRadius: 20 * fit, padding: spacing.m * fit }];
+  return lesson.blocks.map((block, index) => {
+    // A lesson's blocks never change order in a release, so their places are their keys.
+    const key = `${block.type}-${String(index)}`;
+    switch (block.type) {
+      case 'paragraph': {
+        const text = textIn(block.text, language);
+        return (
+          <View key={key} testID={`lesson-paragraph-${String(index)}`}>
+            <ContentText language={text.language} style={[styles.paragraph, gap]}>
+              {text.text}
+            </ContentText>
+            <SourceTags sources={block.sources} provisions={provisions} onOpen={onOpenProvision} />
+          </View>
+        );
+      }
+      case 'picture':
+        return (
+          <View key={key} style={[card, styles.picture]} testID={`lesson-picture-${String(index)}`}>
+            <ContentImage
+              packageId={packageId}
+              file={block.file}
+              alt={textIn(block.alt, language)}
+              style={[styles.image, { height: pictureHeight * fit }]}
+            />
+          </View>
+        );
+      case 'scene': {
+        const alt = textIn(block.alt, language);
+        return (
+          <View
+            key={key}
+            style={[card, styles.scene, { gap: spacing.m * fit - spacing.xs * fit }]}
+            testID={`lesson-scene-${String(index)}`}
+          >
+            <Icon icon={Clapperboard} colour={bookColours.ink} />
+            <ContentText language={alt.language} style={styles.sceneText}>
+              {alt.text}
+            </ContentText>
+          </View>
+        );
+      }
+    }
+  });
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colours.background,
+  },
+  readTrack: {
+    backgroundColor: bookColours.readTrack,
+  },
+  readLine: {
+    height: '100%',
+    backgroundColor: bookColours.line,
+  },
+  chapter: {
+    color: bookColours.ink,
+    fontSize: fontSizes.small,
+    fontWeight: '600',
+  },
+  title: {
+    fontSize: partSizes.lessonTitle,
+    fontWeight: '600',
+  },
+  paragraph: {
+    fontSize: partSizes.lesson,
+  },
+  card: {
+    backgroundColor: bookColours.tint,
+  },
+  picture: {
+    alignItems: 'center',
+  },
+  image: {
+    maxWidth: '100%',
+  },
+  scene: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  sceneText: {
+    flex: 1,
+  },
+});

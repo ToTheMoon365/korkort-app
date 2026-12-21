@@ -3,23 +3,10 @@
 // measures the screens.
 import { describe, expect, it } from '@jest/globals';
 
+import { contrast } from '../test/contrast';
+
 import { textStyle } from './AppText';
-import { colours, fontSizes, lineHeightFor } from './tokens';
-
-/** The relative luminance of an sRGB colour such as #29588e, as WCAG 2.2 defines it. */
-function luminance(colour: string): number {
-  const [red, green, blue] = [1, 3, 5].map((start) => {
-    const channel = Number.parseInt(colour.slice(start, start + 2), 16) / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * (red ?? 0) + 0.7152 * (green ?? 0) + 0.0722 * (blue ?? 0);
-}
-
-/** The contrast ratio of two colours, from 1 to 21. */
-function contrast(first: string, second: string): number {
-  const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
-  return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05);
-}
+import { colours, fontSizes, lineHeightFor, partSizes } from './tokens';
 
 /** The solid colours, which are hex values; the overlay is a dimming, not a colour of its own. */
 type Solid = Exclude<keyof typeof colours, 'overlay'>;
@@ -98,6 +85,15 @@ describe('the line heights of the type scale', () => {
   it('gives Arabic 4 dp taller lines, and the display size 8', () => {
     expect(Object.values(fontSizes).map((size) => lineHeightFor(size, 'rtl'))).toEqual([
       24, 28, 32, 36, 48,
+    ]);
+  });
+
+  it('gives the sizes of the parts the line heights of the sheets, and Arabic 4 dp more', () => {
+    expect(Object.values(partSizes).map((size) => lineHeightFor(size))).toEqual([
+      18, 21, 26, 32, 36,
+    ]);
+    expect(Object.values(partSizes).map((size) => lineHeightFor(size, 'rtl'))).toEqual([
+      22, 25, 30, 36, 40,
     ]);
   });
 

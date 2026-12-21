@@ -5,6 +5,7 @@
     "practise": "Practise",
     "noContent": "There are no questions on the device yet.",
     "exam": "Take an exam",
+    "book": "The book",
     "progress": "Progress",
     "signs": "Road signs"
   },
@@ -480,5 +481,48 @@
   "calendar": {
     "previous": "Previous month",
     "next": "Next month"
+  },
+  "book": {
+    "title": "The book",
+    "close": "Close the check",
+    "empty": "There is no book on the device yet.",
+    "missing": "The lesson is not on the device.",
+    "heading": "The theory behind the answers",
+    "subtitle": "{{moments}} moments in {{chapters}} chapters. Read the lesson, then show that you have understood it.",
+    "smallNumbers": "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve",
+    "readNext": "Read next",
+    "startHere": "Start here",
+    "freeToRead": "Free to read · {{minutes}} min",
+    "readIn": "{{chapter}} · {{minutes}} min to read",
+    "signInForAll": "Sign in for all {{moments}} moments",
+    "unlockAll": "Unlock all {{moments}} moments",
+    "freeMoments": "Three moments are free to try",
+    "chapterLabel": "Chapter {{number}}, {{name}}, {{understood}} of {{total}} understood",
+    "now": "Now",
+    "opensLesson": "Opens the lesson",
+    "checkOf": "Take the check on {{name}}",
+    "soon": "Soon",
+    "soonSpoken": "the lesson comes soon",
+    "states": {
+      "understood": "Understood",
+      "partly": "Partly understood",
+      "not": "Not understood",
+      "none": "Not done"
+    },
+    "readLesson": "Read the lesson",
+    "startReading": "Start reading",
+    "chapterOf": "Chapter {{number}} · {{name}}",
+    "takeCheck": "Take the check",
+    "checkLength": "{{questions}} · about {{minutes}} min",
+    "questionOf": "Question {{number}} of {{total}}",
+    "right": "Right",
+    "notQuite": "Not quite",
+    "seeResult": "See the result",
+    "endUnderstood": "All {{total}} right in {{moment}}.",
+    "endGap": "{{right}} of {{total}} right in {{moment}}. Read again what you missed, then take the check again.",
+    "missed": "What you missed",
+    "takeAgain": "Take the check again",
+    "done": "Done",
+    "readAgain": "Read again"
   }
 }

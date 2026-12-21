@@ -90,6 +90,31 @@ describe('TC-APP-053 and TC-APP-055: every screen', () => {
 });
 
 describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
+  it('Boken: an open chapter, a lesson, a check with its feedback, and the end', async () => {
+    const moment = testRelease.moments.find((candidate) => candidate.id === 'test-moment-1-1');
+    const lesson = testRelease.lessons.find((candidate) => candidate.moment === moment?.id);
+    if (moment === undefined || lesson === undefined) throw new Error('No moment 1-1.');
+    await renderRouter(appDirectory, { initialUrl: '/book' });
+    await press('Kapitel 1, Testområde 1, 0 av 3 förstådda');
+    expectAccessible();
+
+    await press(`${moment.name.sv}, Inte gjort`);
+    expectAccessible();
+
+    await press('Gör kontrollen');
+    expectAccessible();
+    for (const [index, question] of lesson.check.entries()) {
+      const wrong = question.options.find((option) => !option.correct);
+      if (wrong === undefined) throw new Error('A question needs a wrong option.');
+      await press(wrong.text.sv, 'radio');
+      expectAccessible();
+      await press('Svara');
+      expectAccessible();
+      await press(index + 1 === lesson.check.length ? 'Se resultatet' : 'Nästa fråga');
+    }
+    expectAccessible();
+  });
+
   it('practice: a choice, the feedback on a wrong answer, the source and the image', async () => {
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');

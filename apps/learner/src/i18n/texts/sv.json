@@ -5,6 +5,7 @@
     "practise": "Öva",
     "noContent": "Det finns inga frågor på enheten ännu.",
     "exam": "Gör ett prov",
+    "book": "Boken",
     "progress": "Framsteg",
     "signs": "Vägmärken"
   },
@@ -480,5 +481,48 @@
   "calendar": {
     "previous": "Föregående månad",
     "next": "Nästa månad"
+  },
+  "book": {
+    "title": "Boken",
+    "close": "Stäng kontrollen",
+    "empty": "Det finns ingen bok på enheten ännu.",
+    "missing": "Lektionen finns inte på enheten.",
+    "heading": "Teorin bakom svaren",
+    "subtitle": "{{moments}} moment i {{chapters}} kapitel. Läs lektionen och visa sedan att du förstått.",
+    "smallNumbers": "noll,ett,två,tre,fyra,fem,sex,sju,åtta,nio,tio,elva,tolv",
+    "readNext": "Läs härnäst",
+    "startHere": "Börja här",
+    "freeToRead": "Fri att läsa · {{minutes}} min",
+    "readIn": "{{chapter}} · läs på {{minutes}} min",
+    "signInForAll": "Logga in för alla {{moments}} moment",
+    "unlockAll": "Lås upp alla {{moments}} moment",
+    "freeMoments": "Tre moment är fria att prova",
+    "chapterLabel": "Kapitel {{number}}, {{name}}, {{understood}} av {{total}} förstådda",
+    "now": "Nu",
+    "opensLesson": "Öppnar lektionen",
+    "checkOf": "Gör kontrollen om {{name}}",
+    "soon": "Snart",
+    "soonSpoken": "lektionen kommer snart",
+    "states": {
+      "understood": "Förstått",
+      "partly": "Delvis förstått",
+      "not": "Inte förstått",
+      "none": "Inte gjort"
+    },
+    "readLesson": "Läs lektionen",
+    "startReading": "Börja läsa",
+    "chapterOf": "Kapitel {{number}} · {{name}}",
+    "takeCheck": "Gör kontrollen",
+    "checkLength": "{{questions}} · ca {{minutes}} min",
+    "questionOf": "Fråga {{number}} av {{total}}",
+    "right": "Rätt",
+    "notQuite": "Inte riktigt",
+    "seeResult": "Se resultatet",
+    "endUnderstood": "Alla {{total}} rätt i {{moment}}.",
+    "endGap": "{{right}} av {{total}} rätt i {{moment}}. Läs om det du missade, och gör sedan om kontrollen.",
+    "missed": "Det du missade",
+    "takeAgain": "Gör om kontrollen",
+    "done": "Klar",
+    "readAgain": "Läs igen"
   }
 }

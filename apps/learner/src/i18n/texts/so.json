@@ -5,6 +5,7 @@
     "practise": "Ku tababaro",
     "noContent": "Weli su’aalo kuma jiraan qalabka.",
     "exam": "Gal imtixaan",
+    "book": "Buugga",
     "progress": "Horumarka",
     "signs": "Calaamadaha waddada"
   },
@@ -480,5 +481,48 @@
   "calendar": {
     "previous": "Bishii hore",
     "next": "Bisha xigta"
+  },
+  "book": {
+    "title": "Buugga",
+    "close": "Xir hubinta",
+    "empty": "Weli buug kuma jiro qalabka.",
+    "missing": "Casharku kuma jiro qalabka.",
+    "heading": "Aragtida ka dambaysa jawaabaha",
+    "subtitle": "{{moments}} mawduuc oo ku jira {{chapters}} cutub. Akhri casharka, kadibna muuji inaad fahantay.",
+    "smallNumbers": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+    "readNext": "Akhri kan xiga",
+    "startHere": "Halkan ka bilow",
+    "freeToRead": "Bilaash in la akhriyo · {{minutes}} daqiiqo",
+    "readIn": "{{chapter}} · {{minutes}} daqiiqo oo akhris ah",
+    "signInForAll": "Gal si aad u hesho dhammaan {{moments}} mawduuc",
+    "unlockAll": "Fur dhammaan {{moments}} mawduuc",
+    "freeMoments": "Saddex mawduuc waa bilaash in la tijaabiyo",
+    "chapterLabel": "Cutubka {{number}}, {{name}}, {{understood}} ka mid ah {{total}} waa la fahmay",
+    "now": "Hadda",
+    "opensLesson": "Wuxuu furayaa casharka",
+    "checkOf": "Samee hubinta {{name}}",
+    "soon": "Dhowaan",
+    "soonSpoken": "casharku dhowaan buu imanayaa",
+    "states": {
+      "understood": "La fahmay",
+      "partly": "Qayb ahaan la fahmay",
+      "not": "Lama fahmin",
+      "none": "Lama samayn"
+    },
+    "readLesson": "Akhri casharka",
+    "startReading": "Bilow akhriska",
+    "chapterOf": "Cutubka {{number}} · {{name}}",
+    "takeCheck": "Samee hubinta",
+    "checkLength": "{{questions}} · qiyaastii {{minutes}} daqiiqo",
+    "questionOf": "Su’aasha {{number}} ee {{total}}",
+    "right": "Sax",
+    "notQuite": "Maaha sidaas",
+    "seeResult": "Arag natiijada",
+    "endUnderstood": "Dhammaan {{total}} waa sax, {{moment}}.",
+    "endGap": "{{right}} ka mid ah {{total}} waa sax, {{moment}}. Dib u akhri waxaad seegtay, kadibna mar kale samee hubinta.",
+    "missed": "Waxaad seegtay",
+    "takeAgain": "Mar kale samee hubinta",
+    "done": "Dhammaad",
+    "readAgain": "Dib u akhri"
   }
 }

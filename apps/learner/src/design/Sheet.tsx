@@ -28,6 +28,8 @@ import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
 
 /** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
 const rise = { duration: 320, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
+/** How a panel comes up from the foot as the sheet does, such as the feedback of a check (S41). */
+export const sheetRise = rise;
 /**
  * …and goes down from rest, speeding up and then slowing, as the system's
  * sheets do when the dimmed screen is tapped. On the rising curve it fell a

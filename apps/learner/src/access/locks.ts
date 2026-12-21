@@ -29,6 +29,19 @@ export function progressLock(access: Access): Lock {
   return access === 'signed out' ? 'locked' : 'open';
 }
 
+/**
+ * How Boken shows a moment (SWR-APP-183): open with access to the package or
+ * in a build without the API; without access, open when it is one of the
+ * free moments and locked otherwise; and without a way in while the app
+ * checks or when the device holds another account's study, since the check
+ * of a moment is study.
+ */
+export function momentLock(access: Access, free: boolean): Lock {
+  if (mayStudy(access)) return 'open';
+  if (access === 'signed out' || access === 'none') return free ? 'open' : 'locked';
+  return 'hidden';
+}
+
 /** The routes of the locked functions, which the sign-in may open after the sign-in. */
 const lockedPaths = [
   '/progress',
@@ -37,6 +50,9 @@ const lockedPaths = [
   '/practice',
   '/exam',
   '/coach',
+  '/book',
+  '/book/lesson',
+  '/book/check',
 ] as const;
 
 type LockedPath = (typeof lockedPaths)[number];
