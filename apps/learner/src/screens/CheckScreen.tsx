@@ -51,6 +51,7 @@ import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /** The random bytes of an event ID (UUID version 7). */
 const idBytes = 10;
@@ -109,6 +110,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
   const questions = lesson.check;
 
   const [checkId, setCheckId] = useState(newCheckId);
+  useStudyActivity({ package: release.package, activity: 'check', id: checkId });
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | undefined>(undefined);
   const [answers, setAnswers] = useState<readonly StoredCheckAnswer[]>([]);

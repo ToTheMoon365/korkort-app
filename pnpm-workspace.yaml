@@ -50,3 +50,20 @@ catalog:
   vitest: ^5.1.2
   yaml: ^2.9.1
   zod: ^4.6.7
+
+# High and critical advisories fail `pnpm check:audit` (process handbook,
+# section 12). An advisory that does not affect the project is ignored here
+# with its reason, and the entry is removed once no dependency needs it.
+auditConfig:
+  ignoreGhsas:
+    # plist below 5.0.1 can recurse without limit on a crafted property list.
+    # Only Expo's build tools reach it, through xcode and simple-plist, to
+    # edit the app's own native project files. It never runs in the app and
+    # never reads input from outside the repository.
+    - GHSA-rwwr-mcmf-whxp
+    # parse5 below 8.1.1 can be slowed down by a crafted text. It comes with
+    # jsdom 26, which jest-expo installs through jest-environment-jsdom for
+    # its web preset, and even the newest jest-environment-jsdom needs jsdom
+    # 26. No test uses jsdom: Jest runs the app's tests in the preset for the
+    # phone, and Vitest runs in Node. It never runs in the app or the API.
+    - GHSA-wp8c-jm64-5g84

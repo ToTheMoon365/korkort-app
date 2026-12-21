@@ -27,9 +27,10 @@ import { SaveToggle } from '../practice/SaveToggle';
 import { ReportButton } from '../report/ReportButton';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
-import { scopeFromParams, type PracticeScope } from '../practice/session';
+import { scopeFromParams, studyActivityOf, type PracticeScope } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /**
  * A practice session: one question at a time, with feedback, the
@@ -73,6 +74,12 @@ function Session({ packageId, provisions, scope }: SessionProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const session = usePracticeSession(packageId, scope);
+  useStudyActivity({
+    package: packageId,
+    activity: studyActivityOf(scope),
+    id: session.sessionId,
+    questions: session.answered,
+  });
   const scroll = useRef<ScrollViewInstance>(null);
   const { question, answer } = session;
   const shown = useQuestionLanguage(question);

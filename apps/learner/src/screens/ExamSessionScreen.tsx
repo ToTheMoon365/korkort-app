@@ -22,6 +22,7 @@ import { ReportButton } from '../report/ReportButton';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
+import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /**
  * An exam in progress (WP-008): one question at a time with the time left
@@ -93,6 +94,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const question = questions.get(questionId);
   const shown = useQuestionLanguage(question);
   const answered = exam.questionIds.filter((id) => exam.answers[id] !== undefined).length;
+  useStudyActivity({ package: exam.package, activity: 'exam', id: exam.id, questions: answered });
 
   return (
     <Screen>

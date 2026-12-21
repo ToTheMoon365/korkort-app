@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.56
+version: 1.57
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2823,7 +2823,7 @@ The core shall order the moments that are not done by the plan's order, and once
 id: SWR-APP-166
 title: Order of the plan
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-207
@@ -2840,7 +2840,7 @@ The core shall take as the moment of now the first moment that is not done in th
 id: SWR-APP-167
 title: Moment of now
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-207, SYS-211
@@ -2874,7 +2874,7 @@ When no exam simulation is in progress and the learner has taken the first step 
 id: SWR-APP-169
 title: Next step
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-211, SYS-220
@@ -2908,7 +2908,7 @@ The core shall count the learner as kortklar when the learner has the answers th
 id: SWR-APP-171
 title: Kortklar
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-211, SYS-222
@@ -2942,7 +2942,7 @@ The core shall count as study time the time in which the app shows a lesson, a c
 id: SWR-APP-173
 title: Study time
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-223
@@ -3061,7 +3061,7 @@ The core shall fill a warm-up with 10 questions whose latest answer was right, t
 id: SWR-APP-180
 title: Warm-up
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-218
@@ -3184,7 +3184,7 @@ The core shall plan today's session as at most 4 steps: the next step (SWR-APP-1
 id: SWR-APP-187
 title: Today's session
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-224
@@ -3201,7 +3201,7 @@ The core shall estimate the minutes of a step from 6 minutes for a lesson, 2 min
 id: SWR-APP-188
 title: Minutes of a step
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045
@@ -3218,7 +3218,7 @@ The core shall estimate the minutes left in the plan as the sum of: 35 minutes f
 id: SWR-APP-189
 title: Minutes left in the plan
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-224
@@ -3252,7 +3252,7 @@ The core shall set the learner's phase as the first of these that applies: the t
 id: SWR-APP-191
 title: Phase
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-207, SYS-211
@@ -3286,7 +3286,7 @@ The core shall set the plan's status to paused when the learner has studied on a
 id: SWR-APP-193
 title: Plan status
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-220
@@ -3354,7 +3354,7 @@ The core shall sum the study time (SWR-APP-173) of each day by the part of the a
 id: SWR-APP-197
 title: Study time by part
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-223
@@ -3456,7 +3456,7 @@ The core shall count as weak, among the questions of the package that the learne
 id: SWR-APP-204
 title: Weak questions
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-220
@@ -3526,3 +3526,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.54 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds today's session (SWR-APP-187 to SWR-APP-190), the phases (SWR-APP-191, SWR-APP-192), the plan's status (SWR-APP-193, SWR-APP-194), the suggestions to move the test and to book it (SWR-APP-195, SWR-APP-196), Din vecka (SWR-APP-197 to SWR-APP-200) and the offer and setting of the reminders (SWR-APP-201, SWR-APP-202). SWR-APP-050 sets the daily goal from the work left in the plan when there is no forecast, instead of 15 minutes. SWR-APP-169 puts the checks of the moments behind an exam's mistakes after their practice, as one step. SWR-APP-173 counts a road sign practice and the review of an exam simulation as study time. SWR-APP-051 moves from the launch to the pilot and from could to should. SWR-APP-172 traces also to SYS-225, the accuracy of its forecast. |
 | 1.55 | 2026-12-21 | Change request for the design of S32 (D-166), which the PO approved with five changes. SWR-APP-187 never cuts the first step of a day, plans a later step only when it fits, so that today's session is done when no step fits, and plans the warm-up alone on the test day. SWR-APP-190 shows what each step holds, the state that a moment's check gave, the exam simulation of the next day and the test day without the daily goal. SWR-APP-194 gives the status in its colour with at most two short sentences that leave out the forecast, which is the title. SWR-APP-201 offers the reminders the first time that today's session is done, instead of the first time that the daily goal is reached. SWR-APP-203 shows the state of what the app flags in the colour of its meaning, in the whole app. |
 | 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
+| 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |

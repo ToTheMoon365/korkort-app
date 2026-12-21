@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.27
+version: 0.28
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -93,6 +93,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-024 | A saved question (table `saved_questions` on the device): the package, the question ID and the time of saving. | Let the learner practise the questions they saved. | Contract | Device | Until the learner takes the question off the list or removes the app. | SWR-APP-006, SWR-APP-007 |
 | PD-026 | The last use of the app (table `app_use` on the device): the time when the app was last in the foreground. | Ask for the reason after a break of 14 days or more (SWR-APP-121). | Legitimate interest. It never leaves the device. | Device | Until the app is removed. | SWR-APP-121 |
 | PD-028 | The lesson opened last in Teorikunskap (the key `bookLastLesson:` and the package in the app's key-value store on the device): the ID of its moment. | Show on top of Teorikunskap the lesson that the learner is reading, until they have understood its moment (S39). | Contract. It never leaves the device. | Device | Until the learner opens another lesson or removes the app. | SWR-APP-047 |
+| PD-029 | The study time (table `study_time` on the device): for each activity, such as a lesson, a check, a practice session, a road sign practice, an exam simulation or its review, the package, the kind of activity, an ID created on the device or the ID of its session, exam or check, the day, the time when it started, the milliseconds of study and the number of questions answered. The time counts only while the activity is in the foreground, and it stops 3 minutes after the last touch of the screen. | Plan the learner's day and the minutes of the plan's steps in Din plan, show the study time of each day by part, and pause the plan after a break (SWR-APP-173, SWR-APP-197). | Contract. In the pilot it never leaves the device. | Device | Until the app is removed. | SWR-APP-173, SWR-APP-188, SWR-APP-193, SWR-APP-197 |
 | PD-027 | The answers of getting to know a new learner (S31, D-140): the name that the learner wants the app to use, such as a first name or a nickname, of at most 40 characters, the picture that the learner chose, one of eight drawings or the initial of the name, the licence package that the learner studies for, how far the learner has come with the theory, and the day of the learner's test, with the email address of the account that gave them. Each answer is optional. A new account starts with no answers and replaces those of an account that signed in on the device before, so that one learner's answers never show for another. The app takes no photo. | Greet the learner by name, make the app their own and count down to the test (SWR-APP-154, SWR-APP-156, SWR-APP-049). | Contract | Device (the key `learnerAnswers` in expo-sqlite's key-value store, with the time of the last change), and API database (table `profiles`), which the sync keeps in step on every device of the account (SWR-APP-154, SWR-API-106). | Device: until the learner changes the answer, another new account signs in on the device, or the app is removed. API: with the account, and deleted with it. | SWR-APP-154, SWR-APP-155, SWR-APP-049, SWR-API-106 |
 
 ### 4.3 AI coach
@@ -230,3 +231,4 @@ None yet.
 | 0.25 | 2026-12-21 | WP-134 (D-140): the app sends the answers of PD-027 with the sync, so the API keeps them with the account and every device of the account gets them. The privacy notice 1.3 says so. |
 | 0.26 | 2026-12-21 | WP-132: the answers of the checks in Boken are answer events in the table `check_answers` on the device (PD-007). They stay on the device until the app uploads them with the sync (SWR-APP-178). PD-028 is the lesson opened last, which Boken shows on top and which never leaves the device. The privacy notice 1.4 says both. |
 | 0.27 | 2026-12-21 | D-163: Boken is named Teorikunskap in PD-007 and PD-028, and in the privacy notice 1.5. Nothing else changes. |
+| 0.28 | 2026-12-21 | WP-140: PD-029 is the study time of each activity and day, which the plan of Din plan uses and which stays on the device in the pilot (SWR-APP-173, SWR-APP-197). The privacy notice 1.6 says it. |

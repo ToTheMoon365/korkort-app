@@ -7,6 +7,7 @@ import {
   scopeParams,
   sessionCounts,
   sessionQuestions,
+  studyActivityOf,
   type PracticeScope,
 } from './session';
 
@@ -133,6 +134,15 @@ describe('the counts of a session', () => {
     ];
 
     expect(sessionCounts(events, 'now')).toEqual({ answered: 3, correct: 2 });
+  });
+});
+
+describe('the study time of a session (SWR-APP-173, SWR-APP-197)', () => {
+  it('counts as the practice of mistakes or of saved questions, or otherwise as practice', () => {
+    expect(studyActivityOf({ kind: 'all' })).toBe('practice');
+    expect(studyActivityOf({ kind: 'area', testArea: 'rules' })).toBe('practice');
+    expect(studyActivityOf({ kind: 'mistakes' })).toBe('mistakes');
+    expect(studyActivityOf({ kind: 'saved' })).toBe('saved');
   });
 });
 

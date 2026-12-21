@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.18
-date: 2026-12-20
+version: 0.19
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D-142, ADR-002
@@ -310,7 +310,7 @@ The app shows the licence text of every package that ships (SWR-APP-142). `pnpm 
 - **The seven-day rule.** pnpm installs no version younger than seven days (`minimumReleaseAge: 10080`), and Dependabot waits seven days before it proposes a new version (`cooldown`).
 - **Security fixes are not delayed.** Dependabot security updates skip the cooldown. If the fixed version is younger than seven days, the pull request adds the package to `minimumReleaseAgeExclude` with the advisory ID, and the exception is removed once the version is seven days old.
 - **Weekly updates.** Dependabot opens grouped pull requests once a week for development tools, shipped libraries and GitHub Actions. CI must pass, and the PO merges them like any other pull request.
-- **Security advisories.** `pnpm check:audit` fails CI on a high or critical advisory in any dependency, development tools included, because they run in CI next to the code. An advisory that does not affect the project is ignored with `--ignore <GHSA ID>` in the script, and the pull request gives the reason.
+- **Security advisories.** `pnpm check:audit` fails CI on a high or critical advisory in any dependency, development tools included, because they run in CI next to the code. An advisory that does not affect the project is ignored by its GHSA ID under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, where pnpm 12 keeps the exceptions, with the reason in a comment and in the pull request.
 - **Expo SDK upgrades.** Packages that the Expo SDK manages are not updated one by one, and Dependabot ignores them. The SDK is upgraded in its own pull request with `npx expo install --fix` as soon as Expo Go supports the new SDK, because Expo Go only supports recent SDKs (ADR-002).
 - **Native peers.** When a package needs a native module as a peer dependency, such as `react-native-reanimated`, which the drawer in Expo Router needs, the app declares it with the version that the Expo SDK names. Otherwise pnpm installs the newest version, which the SDK may not support, and autolinking builds it into the app.
 - **GitHub Actions.** Third-party actions are pinned to a full commit SHA, with the version in a comment.
@@ -342,3 +342,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.16 | 2026-12-19 | Section 7: every subsystem has a flowchart, its flow is approved before its UX and its UX before its code, and the Definition of Ready asks for them (D-142, WP-101). |
 | 0.17 | 2026-12-20 | Section 7: every work package and epic carries a label for its horizon: now, later, maybe or maybe not (D-147). |
 | 0.18 | 2026-12-20 | Sections 7 and 8: every pull request is on the board too, beside the issue of its work (D-150). |
+| 0.19 | 2026-12-21 | Section 12: an advisory that does not affect the project is ignored under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, where pnpm 12 keeps the exceptions, instead of with `--ignore` in the script. |

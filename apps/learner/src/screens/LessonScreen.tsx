@@ -23,6 +23,7 @@ import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/to
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /** The height of the pictures of a lesson, which take the width that their shape needs. */
 const pictureHeight = 156;
@@ -73,6 +74,8 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
   const { moment, lesson, chapter } = open;
   const title = textIn(lesson.title, language);
   const questions = lesson.check.length;
+  const [activityId] = useState(newActivityId);
+  useStudyActivity({ package: release.package, activity: 'lesson', id: activityId });
   // Boken shows this lesson on top until the learner has understood its moment.
   useEffect(() => {
     rememberLesson(release.package, moment.id);

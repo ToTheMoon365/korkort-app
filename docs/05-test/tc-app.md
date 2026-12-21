@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.55
+version: 1.56
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -493,7 +493,7 @@ id: TC-APP-038
 title: Daily goal
 verifies: SWR-APP-050, SYS-045
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-039 Study reminders
@@ -1637,7 +1637,7 @@ id: TC-APP-132
 title: Order of the plan and moment of now
 verifies: SWR-APP-166, SWR-APP-167, SYS-207
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-133 Next step
@@ -1649,7 +1649,7 @@ id: TC-APP-133
 title: Next step
 verifies: SWR-APP-169, SWR-APP-171, SYS-211, SYS-220
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-134 Reason for the next step
@@ -1685,7 +1685,7 @@ id: TC-APP-136
 title: Study time
 verifies: SWR-APP-173, SYS-045
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-137 Likely score and its range
@@ -1807,7 +1807,7 @@ id: TC-APP-146
 title: Plan simulation
 verifies: SYS-224, SWR-APP-187, SWR-APP-189, SWR-APP-050, SWR-APP-169
 level: analysis
-status: approved
+status: passed
 ```
 
 ### TC-APP-147 Forecast accuracy
@@ -1831,7 +1831,7 @@ id: TC-APP-148
 title: Today's session for three learners
 verifies: SWR-APP-187, SWR-APP-188, SWR-APP-169, SYS-045
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-149 Minutes left and the daily goal
@@ -1843,7 +1843,7 @@ id: TC-APP-149
 title: Minutes left and the daily goal
 verifies: SWR-APP-050, SWR-APP-189, SYS-045
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-150 Phase
@@ -1855,7 +1855,7 @@ id: TC-APP-150
 title: Phase
 verifies: SWR-APP-191, SYS-207
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-151 Today's session and the phase shown
@@ -1879,7 +1879,7 @@ id: TC-APP-152
 title: Plan status
 verifies: SWR-APP-193, SYS-220
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-153 Head of Din plan
@@ -1927,7 +1927,7 @@ id: TC-APP-156
 title: Study time by part
 verifies: SWR-APP-197, SWR-APP-173, SYS-223
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-157 Din vecka
@@ -1968,14 +1968,14 @@ status: approved
 
 ### TC-APP-160 Weak questions
 
-Give the core a package of six questions and these answers: the first answered wrong three days ago, the second wrong yesterday, the third right twice and then right once more with a mastery estimate of 0.7, the fourth right once with a mastery estimate of 0.6, the fifth right with a mastery estimate of 0.9 and due for repetition, and the sixth not answered. Then let the learner answer the first question right. Expected: the weak questions are the first, the second, the fourth and the third, in that order. The fifth is not weak, because only its repetition is due, and the sixth is not, because it has no answer. After the right answer, the first question is weak only while its mastery estimate is below 0.8.
+Give the core a package of six questions and these answers: the first answered wrong three days ago, the second wrong yesterday, the third wrong twice and then right twice, which gives a mastery estimate of 0.79, the fourth wrong twice and then right, 0.58, the fifth right twice, 0.91, the last time four days ago, so that its repetition is due, and the sixth not answered. Then let the learner answer the first question right, and then right again. Expected: the weak questions are the first, the second, the fourth and the third, in that order. The fifth is not weak, because only its repetition is due, and the sixth is not, because it has no answer. After the first right answer, the first question is weak with a mastery estimate of 0.66, after the fourth and before the third, and after the second right answer it is not weak, with 0.83.
 
 ```test
 id: TC-APP-160
 title: Weak questions
 verifies: SWR-APP-204, SYS-220
 level: unit
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2038,3 +2038,4 @@ status: approved
 | 1.53 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds TC-APP-146 to TC-APP-158: the simulation of the plan and of its forecast, today's session and the daily goal for Noah, Elin and Amina, the phases, the plan's status, the suggestions, Din vecka and the reminders. TC-APP-038 expects the daily goal from the work left in the plan when the forecast is removed, and TC-APP-133 expects the checks of the moments behind an exam's mistakes after their practice. |
 | 1.54 | 2026-12-21 | Change request for the design of S32 (D-166): TC-APP-148 adds Noah after his first step, when no step fits and today's session is done, and Amina on her test day, with the warm-up alone. TC-APP-151 adds the state of a step done, Noah after his first step, the exam simulation of Amina's next day and the test day. TC-APP-153 checks each status in its colour, with at most two short sentences that leave out the forecast. TC-APP-158 offers the reminders the first time that today's session is done. TC-APP-159 verifies the colours of meaning in the whole app (SWR-APP-203). |
 | 1.55 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. TC-APP-135, TC-APP-147 and TC-APP-154 are not run, because SWR-APP-172, SYS-225 and SWR-APP-195 are deprecated, and they stay for traceability. TC-APP-038 sets the daily goal from the minutes left alone. TC-APP-133 puts the mistakes of an exam simulation first also 40 days before the test, and starts a day with a moment not understood or 10 weak questions. TC-APP-146 sets its target for the learners whose test is 21 days or more ahead. TC-APP-149 counts the gaps and the weak questions in the exam training, TC-APP-150 adds every moment checked, TC-APP-152 keeps only the pause, TC-APP-153 tests the head of Din plan without a forecast, TC-APP-155 suggests booking once the learner is kortklar, and TC-APP-159 drops the colours of the statuses that went. TC-APP-160 tests the weak questions. |
+| 1.56 | 2026-12-21 | WP-140: TC-APP-038, TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass in the automated tests of the core, the store and the app. TC-APP-146 passes in the analysis of 1,000 learners at each level, which `pnpm simulate:plan` runs: of the learners whose test is 21 days or more ahead, 95.1 % who had just begun, 98.6 % who had studied some and 97.8 % whose test was soon are kortklar on the test day. The tests run its first 100 learners at each level against the same target. TC-APP-160 gives answers that give its mastery estimates of 0.79, 0.58 and 0.91, because the answers of 1.55 could not give 0.7, 0.6 and 0.9, and the expected order stays the same. |

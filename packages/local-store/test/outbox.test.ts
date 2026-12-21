@@ -141,6 +141,7 @@ describe('the outbox', () => {
       start + 2000,
     ]);
     db.execSync(`
+      DROP TABLE study_time;
       DROP TABLE check_answers;
       DROP TABLE lessons;
       DROP TABLE moments;
@@ -155,7 +156,7 @@ describe('the outbox', () => {
 
     migrate(db);
 
-    expect(schemaVersion).toBe(8);
+    expect(schemaVersion).toBe(9);
     expect(waitingReports(db)).toEqual([waiting]);
     expect(db.getAllSync('SELECT id FROM outbox', [])).toEqual([{ id: waiting.id }]);
   });

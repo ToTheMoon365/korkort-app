@@ -115,7 +115,7 @@ describe('Home as a hub (D-148, D-161, D-163)', () => {
 
     expect(screen.getByRole('header', { name: 'Under utveckling' })).toBeOnTheScreen();
     expect(screen.getByTestId('under-development-line')).toHaveTextContent(
-      'Här kommer din plan, moment för moment, och dagen då du är kortklar.',
+      'Här kommer din plan: vad du pluggar härnäst, med det du behöver mest först.',
     );
   });
 
