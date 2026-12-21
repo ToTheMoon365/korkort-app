@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.47
-date: 2026-12-20
+version: 1.48
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1594,7 +1594,7 @@ status: approved
 
 ### TC-APP-129 State shown
 
-Render the book and Din plan with a moment in each of the four states, in colour and in greyscale, and read them with TalkBack. Expected: understood is green, partly understood orange, not understood red and not done grey, and each state has a symbol and a word of its own, so the four differ in greyscale too. TalkBack reads each moment's name with the word of its state.
+Render the book and Din plan with a moment in each of the four states, in colour and in greyscale, and read them with TalkBack. Expected: understood is a full symbol in green, partly understood a half in orange, not understood a quarter in red and not done an empty one in grey, so the four differ in greyscale too. A row shows no word of its state, and TalkBack reads each moment's name with the word of its state.
 
 ```test
 id: TC-APP-129
@@ -1748,6 +1748,30 @@ level: system
 status: approved
 ```
 
+### TC-APP-142 Free moments
+
+Without signing in, open Boken and Din plan with the car B package, open the lesson and the check of each of the first three moments of the plan, and tap a fourth moment. Then sign in with an account that has car B. Expected: the first three moments open their lessons and checks, and every other moment shows a lock. The lock opens the sign-in, and after it the fourth moment opens. Practice and the exam still offer only their free questions.
+
+```test
+id: TC-APP-142
+title: Free moments
+verifies: SWR-APP-183, SYS-219, SWR-APP-096
+level: system
+status: approved
+```
+
+### TC-APP-143 The states explained
+
+Open Boken and scroll to its end in Swedish, English and Arabic, and with TalkBack. Expected: the end shows the four symbols of the states, each with its word, in the order understood, partly understood, not understood and not done. In Arabic they stand right to left, and TalkBack reads each word.
+
+```test
+id: TC-APP-143
+title: The states explained
+verifies: SWR-APP-184
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -1800,3 +1824,4 @@ status: approved
 | 1.45 | 2026-12-20 | WP-101, D-143: TC-APP-119 and TC-APP-120 compare the sign-in with its screenshots in `docs/06-ux/mockups/02-sign-in`, and TC-APP-121 compares S31 with its screenshots in `docs/06-ux/mockups/03-new-learner`, in place of the drawings, which leave the mockups. What the test expects is unchanged. |
 | 1.46 | 2026-12-20 | Change request for D-145: TC-APP-076 is not run in the pilot, because the pilot takes no payments. It runs before the launch. |
 | 1.47 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds TC-APP-125 to TC-APP-141 for the lesson and its read-aloud, the check and the state of a moment, Din plan's road, its order and the moment of now, the next step with its reason and kortklar, the forecast, the study time, the likely score, the answers of the checks, the warm-up and the first result. TC-APP-036 opens the book and the lesson of a question's moment, TC-APP-038 checks the daily goal in minutes, and TC-APP-124 starts a beginner with the plan's first moment. The introduction counts every test case. |
+| 1.48 | 2026-12-21 | Change request for D-156 and D-157: TC-APP-129 checks that a row shows the state as a symbol only. TC-APP-142 verifies the free moments, and TC-APP-143 the symbols explained at the end of Boken. |

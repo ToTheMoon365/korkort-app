@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.25
+version: 0.26
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -605,7 +605,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** open or close a chapter, open the lesson of a moment (S40), or start its check without the lesson (S41).
 - **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app does not have them yet.
-- **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164.
+- **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184.
 
 ### S40 A lesson
 
@@ -724,7 +724,7 @@ These are the building blocks that the designer specifies with all their variant
 | C30 | Road sign | S18, S19 | In the library with its name and meaning, and as an answer option among four | SWR-APP-043 to SWR-APP-046 |
 | C31 | Sheet (Sheet) | S31 | Rises from the bottom over the dimmed screen with a title, content that scrolls, a button where the screen's main button stands, and in the quiet row under it a link where and as the screen shows its own, or nothing. Its button, a tap on the dimmed screen, the phone's Back and the screen reader's escape gesture close it | SWR-APP-049, SWR-APP-154 |
 | C32 | Calendar (Calendar) | S31 | One month, Monday first, in six weeks. Today is ringed, the chosen day filled, and days that cannot be chosen faded. The arrows to the month before and after are mirrored in Arabic, and are disabled at the limits | SWR-APP-049 |
-| C33 | Moment state | S32, S39, S41 | Understood in green, partly understood in orange, not understood in red and not done in grey, each with a symbol and a word of its own, so that the colour is never the only sign (D-152) | SWR-APP-164 |
+| C33 | Moment state | S32, S39, S41 | A symbol whose shape tells the state: full in green for understood, half in orange for partly understood, a quarter in red for not understood and empty in grey for not done, so that the colour is never the only sign (D-152). A row shows the symbol only, the screen reader reads the state's word, and the end of Boken explains the symbols once (D-157) | SWR-APP-164, SWR-APP-184 |
 
 ## 11. The web pages of the pilot
 
@@ -818,3 +818,4 @@ Practical notes:
 | 0.23 | 2026-12-20 | D-148: Home is a hub with a page for each part of the app and no tab bar. Section 6 records the decision, section 15 closes it, and the table of screens proposes S32 to S36 for the pages of the parts and a situation of the simulator. Each part has a colour of its own, which every page of the part follows, and Din plan's green deepens with the learner's progress. D-149: S37 and S38 for the recorded practice drives. D-153: the PO approved the design of the hub on 2026-12-20, and it is saved before its code. |
 | 0.24 | 2026-12-20 | D-154: the book gets a door of its own on Home, so section 6 has six doors and the table of screens proposes S39 Boken, S40 a lesson and S41 the check of a moment, which section 7 describes. D-155: S01 starts a beginner with the plan's first moment and lists what the hub's Home shows, with proposals for the reasons of the next step. C33 shows the state of a moment. The theory, the study plan and the result prompt leave the table of the launch's functions, because they are in the pilot, and the study reminders stay there. |
 | 0.25 | 2026-12-21 | D-157: the PO approved the design of Boken, its lessons and checks, S39 to S41, and of Home with its sixth door. Home scrolls to its last door, which amends section 6 and the rule of section 5.8 for Home, and S01, S39, S40 and S41 link their drawings. D-156: without an account, the first three moments of the plan are open in Boken, which S39's states describe. |
+| 0.26 | 2026-12-21 | Change request for D-156 and D-157: C33 shows the state as a symbol only in a row, with its word for the screen reader and explained at the end of Boken (SWR-APP-184), and S39 names the free moments (SWR-APP-183). |
