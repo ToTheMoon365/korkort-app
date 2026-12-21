@@ -17,17 +17,18 @@
     "firstPictureLeft_one": "Your first picture comes after {{count}} more question.",
     "firstPictureLeft_other": "Your first picture comes after {{count}}\u00a0more questions.",
     "noScore": "Your first picture comes when every area has questions.",
-    "score": "{{score}} of {{scored}}",
+    "scoreOf": "of {{scored}}",
     "scoreLine": "Likely score {{low}}–{{high}} · pass mark {{passMark}}",
     "scoreSpoken": "Likely score {{score}} of {{scored}}, probably between {{low}} and {{high}}. The pass mark is {{passMark}}.",
     "openProgress": "Shows your progress",
     "start": "Start",
     "parts": {
       "plan": "Your plan",
-      "book": "The book",
+      "book": "Theory",
+      "signs": "Road signs",
+      "practice": "Practice",
       "exam": "Exam",
       "sim": "Simulator",
-      "signs": "Road signs",
       "drive": "Practice driving"
     },
     "doors": {
@@ -41,6 +42,8 @@
       "bookAgain_other": "{{understood}} understood, {{count}} to read again",
       "bookAgainOnly_one": "{{count}} to read again",
       "bookAgainOnly_other": "{{count}} to read again",
+      "practiceWeakest": "Weakest now: {{area}}",
+      "practiceStart": "Find your strong and weak areas",
       "exam": "{{questions}} questions in {{minutes}} minutes",
       "sim": "Traffic situations to solve",
       "signs": "Every sign and what it means",
@@ -64,6 +67,7 @@
     },
     "soon": {
       "title": "Under development",
+      "plan": "Here comes your plan, moment by moment, and the day you are ready for your licence.",
       "sim": "Here come traffic situations that you solve yourself, and you see what happens.",
       "drive": "Here come your practice drives and what to practise before your next driving lesson."
     }
@@ -542,7 +546,7 @@
     "next": "Next month"
   },
   "book": {
-    "title": "The book",
+    "title": "Theory",
     "close": "Close the check",
     "empty": "There is no book on the device yet.",
     "missing": "The lesson is not on the device.",

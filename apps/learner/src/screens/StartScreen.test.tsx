@@ -14,9 +14,15 @@ import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { PartUnderDevelopmentScreen } from './PartUnderDevelopmentScreen';
+import { PracticeScopeScreen } from './PracticeScopeScreen';
 import { StartScreen } from './StartScreen';
 
-const routes = { _layout: RootLayout, index: StartScreen, soon: PartUnderDevelopmentScreen };
+const routes = {
+  _layout: RootLayout,
+  index: StartScreen,
+  soon: PartUnderDevelopmentScreen,
+  'practice/index': PracticeScopeScreen,
+};
 
 const minute = 60_000;
 const start = Date.UTC(2026, 11, 11, 9);
@@ -58,7 +64,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('Home as a hub (D-148, D-161)', () => {
+describe('Home as a hub (D-148, D-161, D-163)', () => {
   it('greets the learner by name with the days to the test, and has a door to each part in order', async () => {
     learnerAnswers.set({ name: 'Elin', test: '2027-01-17' });
     await openHome();
@@ -71,16 +77,46 @@ describe('Home as a hub (D-148, D-161)', () => {
     expect(doors).toEqual([
       'door-plan',
       'door-book',
+      'door-signs',
+      'door-practice',
       'door-exam',
       'door-sim',
-      'door-signs',
       'door-drive',
     ]);
     expect(
       screen.getByRole('button', { name: 'Din plan, 9 moment, ett i taget' }),
     ).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Boken, Teorin bakom svaren' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Teorikunskap, Teorin bakom svaren' }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Övning, Hitta dina starka och svaga sidor' }),
+    ).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Prov, 12 frågor på 10 minuter' })).toBeOnTheScreen();
+  });
+
+  it('names the test area where the learner is weakest on the door of Övning, and opens the practice', async () => {
+    answer(20);
+    await openHome();
+
+    expect(screen.getByTestId('door-practice-line')).toHaveTextContent(
+      /^Svagast just nu: Testområde \d$/u,
+    );
+
+    await fireEvent.press(screen.getByTestId('door-practice'));
+
+    expect(screen.getByTestId('scope-all')).toBeOnTheScreen();
+  });
+
+  it('opens S42 for Din plan until its page is built', async () => {
+    await openHome();
+
+    await fireEvent.press(screen.getByTestId('door-plan'));
+
+    expect(screen.getByRole('header', { name: 'Under utveckling' })).toBeOnTheScreen();
+    expect(screen.getByTestId('under-development-line')).toHaveTextContent(
+      'Här kommer din plan, moment för moment, och dagen då du är kortklar.',
+    );
   });
 
   it('says that no test is booked, and greets without a name when there is none', async () => {
@@ -118,11 +154,13 @@ describe('TC-APP-138 where the learner stands (SWR-APP-175)', () => {
     expect(screen.queryByTestId('standing-score')).toBeNull();
   });
 
-  it('shows the likely score with its range from the 20th answer', async () => {
+  it('shows the likely score with its range from the 20th answer, and the pass mark on the ring', async () => {
     answer(20);
     await openHome();
 
     expect(screen.getByTestId('standing-score')).toHaveTextContent(/^\d+ av 10$/u);
+    // The ring is a picture, which TalkBack skips: the score says the same in words.
+    expect(screen.getByTestId('card-ring-mark', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByTestId('standing-range')).toHaveTextContent(
       /^Trolig poäng \d+–\d+ · gräns 8$/u,
     );

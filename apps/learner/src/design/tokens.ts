@@ -112,8 +112,8 @@ export const partSizes = {
   lesson: 17,
   lessonTitle: 26,
   page: 28,
-  /** The likely score on the card on top of Home. */
-  score: 30,
+  /** The likely score in the head of Home (C36, D-163). */
+  score: 44,
 } as const;
 
 /** The line height of each font size of the type scale, and of the sizes of the parts as the sheets draw them. */
@@ -128,7 +128,7 @@ const lineHeights: Readonly<Record<number, number>> = {
   [partSizes.lesson]: 26,
   [partSizes.lessonTitle]: 32,
   [partSizes.page]: 36,
-  [partSizes.score]: 36,
+  [partSizes.score]: 50,
 };
 
 /**

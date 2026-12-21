@@ -16,9 +16,9 @@ import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { AccessNotice } from '../access/AccessGate';
 
@@ -37,7 +37,6 @@ import { Fit, useFit } from '../design/fit';
 import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
 import { colours, pageMargin, spacing } from '../design/tokens';
-import { Door } from '../home/Door';
 import {
   nextStepOf,
   planShare,
@@ -45,11 +44,13 @@ import {
   standingOf,
   testDayOf,
   toReadAgain,
-  type NextStep,
+  type NextStep as Step,
 } from '../home/home';
-import { NextStepCard } from '../home/NextStepCard';
+import { HomeHead, leastHeadHeight } from '../home/HomeHead';
+import { NextStep } from '../home/NextStep';
 import { doorTarget, parts, planColours, type Part } from '../home/parts';
-import { StandingCard } from '../home/StandingCard';
+import { PartRows, type PartRow } from '../home/PartRows';
+import { PlanCard } from '../home/PlanCard';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { learnerAnswers } from '../newLearner/answers';
@@ -59,10 +60,11 @@ import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
 
 /**
- * Home (S01) as a hub (D-148, D-157): the card of where the learner stands,
- * a door to each part of the app, and the plan's next step over Börja, which
- * stand still while the doors scroll. A door whose part has no page yet opens
- * S42 (D-161).
+ * Home (S01) as a hub (D-148, D-157, D-163): the head in the wave's blue with
+ * where the learner stands (C36), Din plan as a wide card and a row for each
+ * of the other parts in one white card (C37), and the plan's next step over
+ * Börja in a white sheet at the foot (C38), over which the doors pass. A door
+ * whose part has no page yet opens S42 (D-161).
  */
 export function StartScreen() {
   const { t } = useTranslation();
@@ -143,6 +145,15 @@ function Hub({ release }: { release: InstalledRelease }) {
   const offer = useOffer();
   const fit = useFit();
   const insets = useSafeAreaInsets();
+  // How far Home has scrolled, which shrinks the head into a bar (C36), and
+  // the head's height at rest, which the doors begin under.
+  const scroll = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scroll.set(event.contentOffset.y);
+  });
+  const [headHeight, setHeadHeight] = useState(insets.top + leastHeadHeight * fit);
+  // The foot's height, so that Home scrolls its last door to 16 dp over the foot (C38).
+  const [footHeight, setFootHeight] = useState(0);
   const packageId = release.package;
   const answers = useSyncExternalStore(learnerAnswers.subscribe, learnerAnswers.get);
 
@@ -181,12 +192,15 @@ function Hub({ release }: { release: InstalledRelease }) {
     else router.push(access === 'signed out' ? signInFor(lockedTarget(target)) : '/purchase');
   }
 
+  // Din plan's door opens S42 for every learner until its page is built, and
+  // Övning keeps the lock of the practice that Din plan's door opened before (D-163).
   const locks: Readonly<Record<Part, Lock>> = {
-    plan: offer === 'nothing' ? studyLock(access) : 'open',
+    plan: 'open',
     book: access === 'checking' || access === 'other account' ? 'hidden' : 'open',
+    signs: studyLock(access),
+    practice: offer === 'nothing' ? studyLock(access) : 'open',
     exam: offer === 'nothing' ? studyLock(access) : 'open',
     sim: 'open',
-    signs: studyLock(access),
     drive: 'open',
   };
 
@@ -207,6 +221,14 @@ function Hub({ release }: { release: InstalledRelease }) {
           ? t('home.doors.bookAgainOnly', { count: again })
           : t('home.doors.bookAgain', { understood, count: again });
       }
+      case 'practice': {
+        // Övning names the test area where the learner is weakest now (D-163).
+        const weakest = facts.standing.kind === 'score' ? facts.standing.weakest : undefined;
+        const area = release.definition.testAreas.find(({ id }) => id === weakest);
+        return area === undefined
+          ? t('home.doors.practiceStart')
+          : t('home.doors.practiceWeakest', { area: textIn(area.name, language).text });
+      }
       case 'exam':
         return t('home.doors.exam', {
           questions: examFormat.questions,
@@ -222,7 +244,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   }
 
   const step = stepView(next);
-  function stepView(step: NextStep): {
+  function stepView(step: Step): {
     title: string;
     meta?: string;
     why: string;
@@ -279,110 +301,107 @@ function Hub({ release }: { release: InstalledRelease }) {
   }
 
   const progress = progressLock(access);
-  const fade = 26 * fit;
+  const shown = parts.filter((part) => locks[part] !== 'hidden');
+  function labelOf(part: Part, name: string, line: string): string {
+    return locks[part] === 'locked'
+      ? t(access === 'signed out' ? 'access.lockedSignedOut' : 'access.lockedNone', { name })
+      : `${name}, ${line}`;
+  }
+  const rows = shown.flatMap((part): PartRow[] => {
+    if (part === 'plan') return [];
+    const name = t(`home.parts.${part}`);
+    const line = lineOf(part);
+    return [
+      {
+        part,
+        name,
+        line,
+        locked: locks[part] === 'locked',
+        label: labelOf(part, name, line),
+        onPress: () => {
+          open(doorTarget(part), locks[part]);
+        },
+      },
+    ];
+  });
 
   return (
     <View style={[styles.hub, { direction }]} testID="home">
-      <ScrollView
-        contentContainerStyle={{
-          paddingTop: insets.top + spacing.s * fit,
-          paddingHorizontal: pageMargin * fit,
-          paddingBottom: fade,
-          gap: 12 * fit,
-        }}
+      <Animated.ScrollView
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingTop: headHeight, paddingBottom: footHeight + 16 * fit }}
+        scrollIndicatorInsets={{ top: headHeight, bottom: footHeight }}
         testID="home-scroll"
       >
-        <StandingCard
-          name={answers.name}
-          picture={answers.picture}
-          test={answers.test}
-          testDay={testDayOf(answers.test)}
-          standing={facts.standing}
-          ring={ring}
-          green={green}
-          openHint={
-            progress === 'open'
-              ? t('home.openProgress')
-              : t('access.lockedSignedOut', { name: t('start.progress') })
-          }
-          onOpen={() => {
-            open('/progress', progress);
-          }}
-          onSettings={() => {
-            router.push('/settings');
-          }}
-        />
-        <UpdateNotice />
-        {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
-        {parts
-          .filter((part) => locks[part] !== 'hidden')
-          .map((part) => {
-            const name = t(`home.parts.${part}`);
-            const line = lineOf(part);
-            const locked = locks[part] === 'locked';
-            return (
-              <Door
-                key={part}
-                part={part}
-                name={name}
-                line={line}
-                share={(share + ring) / 2}
-                locked={locked}
-                label={
-                  locked
-                    ? t(access === 'signed out' ? 'access.lockedSignedOut' : 'access.lockedNone', {
-                        name,
-                      })
-                    : `${name}, ${line}`
-                }
-                onPress={() => {
-                  open(doorTarget(part), locks[part]);
-                }}
-              />
-            );
-          })}
-      </ScrollView>
-      {/* Home scrolls under the status bar, which keeps the page's colour, so that no text runs into it. */}
-      <View style={[styles.statusBar, { height: insets.top }]} pointerEvents="none" />
-      <View style={styles.foot}>
-        <Svg
-          width="100%"
-          height={fade}
-          style={[styles.fade, { top: -fade }]}
-          pointerEvents="none"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        >
-          <Defs>
-            <LinearGradient id="homeFade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={colours.background} stopOpacity={0} />
-              <Stop offset="1" stopColor={colours.background} stopOpacity={1} />
-            </LinearGradient>
-          </Defs>
-          <Rect width="100%" height={fade} fill="url(#homeFade)" />
-        </Svg>
+        <View style={{ paddingHorizontal: pageMargin * fit, gap: 12 * fit }}>
+          <UpdateNotice />
+          {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
+          {shown.includes('plan') ? (
+            <PlanCard
+              name={t('home.parts.plan')}
+              line={lineOf('plan')}
+              share={share}
+              green={green}
+              locked={locks.plan === 'locked'}
+              label={labelOf('plan', t('home.parts.plan'), lineOf('plan'))}
+              onPress={() => {
+                open(doorTarget('plan'), locks.plan);
+              }}
+            />
+          ) : null}
+          <PartRows rows={rows} />
+        </View>
+      </Animated.ScrollView>
+      {/* The head lies over the top of Home and shrinks into a bar as the doors pass under it. */}
+      <HomeHead
+        name={answers.name}
+        picture={answers.picture}
+        test={answers.test}
+        testDay={testDayOf(answers.test)}
+        standing={facts.standing}
+        ring={ring}
+        scroll={scroll}
+        onHeight={setHeadHeight}
+        openHint={
+          progress === 'open'
+            ? t('home.openProgress')
+            : t('access.lockedSignedOut', { name: t('start.progress') })
+        }
+        onOpen={() => {
+          open('/progress', progress);
+        }}
+        onSettings={() => {
+          router.push('/settings');
+        }}
+      />
+      {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
+      <View
+        style={[
+          styles.foot,
+          {
+            borderTopStartRadius: 28 * fit,
+            borderTopEndRadius: 28 * fit,
+            paddingTop: 18 * fit,
+            paddingHorizontal: pageMargin * fit,
+            paddingBottom: insets.bottom + spacing.m * fit,
+          },
+        ]}
+        onLayout={(event) => {
+          setFootHeight(event.nativeEvent.layout.height);
+        }}
+        testID="action-bar"
+      >
         {offer === 'nothing' ? (
-          <View
-            style={{
-              paddingHorizontal: pageMargin * fit,
-              paddingBottom: insets.bottom + spacing.m * fit,
-            }}
-          >
-            <AccessNotice access={access} />
-          </View>
+          <AccessNotice access={access} />
         ) : (
-          // The next step and Börja stand at the foot, with Börja at the bottom (the PO, 2026-12-21).
-          <View
-            style={{
-              paddingHorizontal: pageMargin * fit,
-              paddingBottom: insets.bottom + spacing.m * fit,
-              gap: 12 * fit,
-            }}
-            testID="action-bar"
-          >
-            <NextStepCard title={step.title} meta={step.meta} why={step.why} ink={green.ink} />
-            <Button label={t('home.start')} onPress={step.start} testID="start" />
-          </View>
+          // The next step and Börja stand at the foot, with Börja at the bottom (D-162).
+          <>
+            <NextStep title={step.title} meta={step.meta} why={step.why} ink={green.ink} />
+            <View style={{ marginTop: 14 * fit }}>
+              <Button label={t('home.start')} onPress={step.start} testID="start" />
+            </View>
+          </>
         )}
       </View>
     </View>
@@ -404,20 +423,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colours.background,
   },
-  statusBar: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-    end: 0,
-    backgroundColor: colours.background,
-  },
   foot: {
-    backgroundColor: colours.background,
-  },
-  fade: {
     position: 'absolute',
     start: 0,
     end: 0,
+    bottom: 0,
+    backgroundColor: colours.surface,
+    boxShadow: '0 -1px 2px rgba(30, 42, 59, 0.05), 0 -10px 30px rgba(30, 42, 59, 0.09)',
   },
   empty: {
     flex: 1,

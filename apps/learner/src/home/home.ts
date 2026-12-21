@@ -2,7 +2,7 @@
 // the days to the test, how far the plan has come and the next step over
 // Börja. WP-136 (#302) chooses the next step by its chart once Din plan
 // gives the moment of now.
-import type { LikelyScore } from '@kortklar/core';
+import type { AreaReadiness, LikelyScore } from '@kortklar/core';
 
 import type { Book, BookMoment } from '../book/book';
 import { daysUntil } from '../dates';
@@ -20,7 +20,11 @@ export type Standing =
    * the preview of the drafts, whose likely score has no exam to stand for.
    */
   | { kind: 'unknown' }
-  /** The likely score with its range, against the scored questions and the pass mark. */
+  /**
+   * The likely score with its range, against the scored questions and the
+   * pass mark, and the test area where the learner is weakest now, which the
+   * door of Övning names (D-163).
+   */
   | {
       kind: 'score';
       expected: number;
@@ -28,6 +32,7 @@ export type Standing =
       high: number;
       scored: number;
       passMark: number;
+      weakest: string | undefined;
     };
 
 /**
@@ -45,7 +50,7 @@ export function standingOf(
     return { kind: 'first', left: likelyScoreFrom - answered, answered };
   }
   if (estimate === undefined) return { kind: 'unknown' };
-  const { expected, low, high } = estimate();
+  const { expected, low, high, areas } = estimate();
   return {
     kind: 'score',
     expected: Math.round(expected),
@@ -53,7 +58,17 @@ export function standingOf(
     high,
     scored: format.scored,
     passMark: format.passMark,
+    weakest: weakestOf(areas),
   };
+}
+
+/** The test area with the lowest expected share, the first of them when two are as low. */
+function weakestOf(areas: readonly AreaReadiness[]): string | undefined {
+  let weakest: AreaReadiness | undefined;
+  for (const area of areas) {
+    if (weakest === undefined || area.expectedShare < weakest.expectedShare) weakest = area;
+  }
+  return weakest?.testArea;
 }
 
 /** How far the ring round the learner's card has filled: the share of the scored questions of the likely score. */

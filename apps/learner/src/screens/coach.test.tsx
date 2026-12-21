@@ -127,7 +127,7 @@ async function wait(ms: number) {
 /** Answers the first question of test area 2 in practice, which shows its explanation. */
 async function practiseOneQuestion(initialUrl = '/practice') {
   await renderRouter(routes, { initialUrl });
-  if (initialUrl === '/') await press(/^Din plan, /);
+  if (initialUrl === '/') await press(/^Övning, /);
   await press('Testområde 2, 30 frågor');
   await fireEvent.press(screen.getByTestId('option-b'));
   await press('Svara');

@@ -50,16 +50,25 @@ export function CardRing({
     track: colours.divider,
     arc: colours.accent,
   },
+  mark,
 }: {
   size: number;
   filled: SharedValue<number>;
-  /** The soft disc, the track and the arc, which Home draws in the plan's green (S01). */
+  /** The soft disc, the track and the arc, which Home draws in the head's colours (S01, D-163). */
   colours?: { disc: string; track: string; arc: string };
+  /**
+   * The pass mark as a small dot on the track, `at` of the way round from the
+   * top, in `colour`, so that the learner sees the arc pass it (S01, D-163).
+   */
+  mark?: { at: number; colour: string };
 }) {
   const { line, middle, radius, disc } = ringOf(size);
   const length = 2 * Math.PI * radius;
+  const markAngle = ((mark?.at ?? 0) * 2 - 0.5) * Math.PI;
+  // An empty ring draws no arc, not even the dot of its round end.
   const arc = useAnimatedProps(() => ({
     strokeDashoffset: length * (1 - Math.min(1, Math.max(0, filled.get()))),
+    strokeOpacity: filled.get() > 0 ? 1 : 0,
   }));
   return (
     <Svg
@@ -91,6 +100,17 @@ export function CardRing({
         animatedProps={arc}
         transform={`rotate(-90 ${String(middle)} ${String(middle)})`}
       />
+      {mark === undefined ? null : (
+        <Circle
+          cx={middle + radius * Math.cos(markAngle)}
+          cy={middle + radius * Math.sin(markAngle)}
+          r={(4.2 * size) / 92}
+          fill={mark.colour}
+          stroke="#ffffff"
+          strokeWidth={(1.8 * size) / 92}
+          testID="card-ring-mark"
+        />
+      )}
     </Svg>
   );
 }

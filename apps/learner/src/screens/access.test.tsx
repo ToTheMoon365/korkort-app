@@ -156,7 +156,7 @@ async function signInThroughTheApp() {
 
 /** Whether the start screen offers the study of the package. */
 function offersStudy(): boolean {
-  const study = [/^Din plan, /, /^Prov, /, /^Vägmärken, /].map((name) =>
+  const study = [/^Övning, /, /^Prov, /, /^Vägmärken, /].map((name) =>
     screen.queryByRole('button', { name }),
   );
   if (study.every((button) => button !== null)) return true;
@@ -184,7 +184,7 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
 
     expect(offersStudy()).toBe(true);
     expect(screen.getByTestId('standing-open')).toBeOnTheScreen();
-    await press(/^Din plan, /);
+    await press(/^Övning, /);
     expect(screen.getByRole('button', { name: /^Alla provområden/ })).toBeOnTheScreen();
   });
 
@@ -251,14 +251,14 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
   it('offers the free practice and the free exam without an account, and keeps the rest for an account', async () => {
     await renderRouter(appDirectory, { initialUrl: '/' });
 
-    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-practice')).toBeOnTheScreen();
     expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
     expect(screen.getByText(freeNotice)).toBeOnTheScreen();
     // The rest shows locked.
     expect(screen.getByTestId('standing-open')).toHaveProp('accessibilityHint', locked('Framsteg'));
     expect(screen.getByRole('button', { name: locked('Vägmärken') })).toBeOnTheScreen();
 
-    await press(/^Din plan, /);
+    await press(/^Övning, /);
     expect(screen.getByText('Du övar på gratisfrågorna.')).toBeOnTheScreen();
     expect(
       screen.getByRole('button', {
@@ -325,7 +325,7 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     await renderRouter(appDirectory, { initialUrl: '/' });
     await wait(0);
 
-    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-practice')).toBeOnTheScreen();
     expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
     expect(screen.getByText(freeWithoutAccess)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
@@ -432,7 +432,7 @@ describe('TC-APP-118 trying without an account (SWR-APP-153)', () => {
     await press('Prova gratis utan konto');
 
     expect(screen).toHavePathname('/');
-    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-practice')).toBeOnTheScreen();
     expect(screen.getByText(freeNotice)).toBeOnTheScreen();
   });
 

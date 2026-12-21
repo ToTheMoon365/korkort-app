@@ -5,7 +5,7 @@ import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours, fontSizes } from '../design/tokens';
 
-interface NextStepCardProps {
+interface NextStepProps {
   title: string;
   /** How much the step holds, such as 4 frågor · ca 6 min, or nothing. */
   meta?: string | undefined;
@@ -16,18 +16,15 @@ interface NextStepCardProps {
 }
 
 /**
- * The plan's next step, just over Börja, which starts it (home.js): its label
- * in the plan's green, what it holds, its name and why it comes now.
+ * The plan's next step in the foot of Home, just over Börja, which starts it
+ * (C38, D-162, D-163): its label in the plan's green, what it holds, its name
+ * and why it comes now.
  */
-export function NextStepCard({ title, meta, why, ink }: NextStepCardProps) {
+export function NextStep({ title, meta, why, ink }: NextStepProps) {
   const { t } = useTranslation();
   const fit = useFit();
   return (
     <View
-      style={[
-        styles.card,
-        { borderRadius: 20 * fit, paddingHorizontal: 16 * fit, paddingVertical: 14 * fit },
-      ]}
       accessible
       accessibilityLabel={[t('home.next.label'), title, meta, why].filter(Boolean).join('. ')}
       testID="next-step"
@@ -47,10 +44,6 @@ export function NextStepCard({ title, meta, why, ink }: NextStepCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colours.surface,
-    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.06), 0 6px 16px rgba(30, 42, 59, 0.06)',
-  },
   head: {
     flexDirection: 'row',
     flexWrap: 'wrap',

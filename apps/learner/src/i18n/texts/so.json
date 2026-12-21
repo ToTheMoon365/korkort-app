@@ -17,17 +17,18 @@
     "firstPictureLeft_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal oo kale kadib.",
     "firstPictureLeft_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood oo kale kadib.",
     "noScore": "Sawirkaaga ugu horreeya wuxuu iman doonaa marka qayb kasta ay leedahay su'aalo.",
-    "score": "{{score}} ka mid ah {{scored}}",
+    "scoreOf": "ka mid ah {{scored}}",
     "scoreLine": "Dhibcaha la filayo {{low}}–{{high}} · xadka {{passMark}}",
     "scoreSpoken": "Dhibcaha la filayo waa {{score}} ka mid ah {{scored}}, malaha inta u dhexeysa {{low}} iyo {{high}}. Xadku waa {{passMark}}.",
     "openProgress": "Wuxuu muujinayaa horumarkaaga",
     "start": "Bilow",
     "parts": {
       "plan": "Qorshahaaga",
-      "book": "Buugga",
+      "book": "Aqoonta aragtida",
+      "signs": "Calaamadaha waddada",
+      "practice": "Layli",
       "exam": "Imtixaan",
       "sim": "Simulator",
-      "signs": "Calaamadaha waddada",
       "drive": "Tababarka wadista"
     },
     "doors": {
@@ -41,6 +42,8 @@
       "bookAgain_other": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
       "bookAgainOnly_one": "{{count}} in mar kale la akhriyo",
       "bookAgainOnly_other": "{{count}} in mar kale la akhriyo",
+      "practiceWeakest": "Ugu daciifsan hadda: {{area}}",
+      "practiceStart": "Hel xooggaaga iyo daciifnimadaada",
       "exam": "{{questions}} su'aalood {{minutes}} daqiiqo gudahood",
       "sim": "Xaalado taraafik oo aad xalliso",
       "signs": "Calaamad kasta iyo macnaheeda",
@@ -64,6 +67,7 @@
     },
     "soon": {
       "title": "Waa la horumarinayaa",
+      "plan": "Halkan waxaa iman doona qorshahaaga, mawduuc mawduuc, iyo maalinta aad diyaar u noqoto shatiga.",
       "sim": "Halkan waxaa iman doona xaalado taraafik oo aad adigu xalliso, oo aad aragto waxa dhaca.",
       "drive": "Halkan waxaa iman doona tababarradaada wadista iyo waxa aad ku tababaran karto ka hor casharka wadista ee xiga."
     }
@@ -542,7 +546,7 @@
     "next": "Bisha xigta"
   },
   "book": {
-    "title": "Buugga",
+    "title": "Aqoonta aragtida",
     "close": "Xir hubinta",
     "empty": "Weli buug kuma jiro qalabka.",
     "missing": "Casharku kuma jiro qalabka.",

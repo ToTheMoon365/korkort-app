@@ -47,7 +47,7 @@ function isChecked(name: string | RegExp): boolean {
 /** From the settings to the first question of test area 1. */
 async function practiseFromSettings() {
   await press('Tillbaka');
-  await press(/^Din plan, /);
+  await press(/^Övning, /);
   await press('Testområde 1, 30 frågor');
 }
 

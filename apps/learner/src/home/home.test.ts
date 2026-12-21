@@ -3,7 +3,17 @@ import { describe, expect, it } from '@jest/globals';
 import { standingOf, testDayOf } from './home';
 
 const format = { scored: 65, passMark: 52 };
-const likely = () => ({ expected: 47.4, low: 44, high: 50, probability: 0.1 });
+const likely = () => ({
+  expected: 47.4,
+  low: 44,
+  high: 50,
+  probability: 0.1,
+  areas: [
+    { testArea: 'vehicle', expectedShare: 0.8 },
+    { testArea: 'rules', expectedShare: 0.62 },
+    { testArea: 'safety', expectedShare: 0.62 },
+  ],
+});
 
 describe('where the learner stands (SWR-APP-175)', () => {
   it('TC-APP-138 counts the answers left before the 20th answer', () => {
@@ -19,7 +29,13 @@ describe('where the learner stands (SWR-APP-175)', () => {
       high: 50,
       scored: 65,
       passMark: 52,
+      weakest: 'rules',
     });
+  });
+
+  it('names the test area where the learner is weakest, for the door of Övning (D-163)', () => {
+    const standing = standingOf(20, likely, format);
+    expect(standing.kind === 'score' ? standing.weakest : undefined).toBe('rules');
   });
 
   it('shows no likely score when the package cannot assemble an exam, and does not estimate one', () => {
