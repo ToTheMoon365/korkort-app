@@ -105,6 +105,29 @@ const stepRow = st => `<div class="sstep${st.state === 'done' ? ' fin' : st.stat
     <div class="art">${STEP_ART[st.part](40)}</div>
     <div class="txt"><div class="nm">${st.name}</div><div class="kd">${stepKind(st)}</div></div>
     ${st.state === 'done' ? '' : `<span class="smeta">${st.state === 'now' ? '<b>Nu</b>' : ''}<span class="mins">${st.mins} min</span></span>`}</div>`;
+// A long day folds (proposed to the PO on 2026-12-22): once the learner has done more steps in a day than the
+// card needs, they fold, so that the card keeps to what comes next. A: one row, Gjort idag, which says what the
+// checks gave and how many steps, with the drawings of the two latest parts. B: the latest step stays with what
+// its check gave, and the earlier ones fold into one quiet line. A tap opens them.
+const COUNT_WORD = { understood: ['förstått', 'förstådda'], partly: ['delvis', 'delvis'], not: ['inte förstått', 'inte förstådda'] };
+const foldArt = done => {
+  const parts = [...new Set(done.map(st => st.part).reverse())].slice(0, 2);
+  if (parts.length < 2) return `<div class="art">${STEP_ART[parts[0]](40)}</div>`;
+  return `<div class="art stack"><span class="under">${STEP_ART[parts[1]](34)}</span><span class="over">${STEP_ART[parts[0]](34)}</span></div>`;
+};
+const foldRow = done => {
+  const counts = ['understood', 'partly', 'not'].map(s => [s, done.filter(st => st.result === s).length]).filter(([, c]) => c);
+  return `<div class="sstep fin fold">${foldArt(done)}
+    <div class="txt"><div class="nm">Gjort idag <span class="cnt">· ${done.length} steg</span></div><div class="kd">${counts.map(([s, c]) => stateChip(s, `${c} ${COUNT_WORD[s][c === 1 ? 0 : 1]}`)).join('')}</div></div>
+    <span class="smeta">${icon('chevron-down', 20, 'var(--muted)', 2.2)}</span></div>`;
+};
+const earlierRow = count => `<div class="sfold"><span>${count} steg tidigare idag</span>${icon('chevron-down', 18, 'var(--muted)', 2.2)}</div>`;
+const stepsOf = S => {
+  if (!S.fold) return S.steps.map(stepRow).join('');
+  const done = S.steps.filter(st => st.state === 'done'), rest = S.steps.filter(st => st.state !== 'done');
+  if (S.fold === 'all') return foldRow(done) + rest.map(stepRow).join('');
+  return earlierRow(done.length - 1) + stepRow(done[done.length - 1]) + rest.map(stepRow).join('');
+};
 // Today's session (C41, SWR-APP-190): the study time of the day against the daily goal, as a number and as a
 // line in the plan's green, and the steps. Once it is done it says so, and names the next step for a learner
 // who wants more, which the button at the foot starts. On the test day it holds the warm-up alone, without
@@ -115,7 +138,7 @@ const sessionCard = (P, g) => {
     <div class="dhead"><b>${S.finished ? 'Klart för idag' : 'Dagens pass'}</b>${S.calm ? `<span>${S.steps.reduce((m, st) => m + st.mins, 0)} min</span>`
       : `<span><b>${S.done}</b> av ${S.goal} min</span>`}</div>
     ${S.calm ? '' : `<div class="sbar">${share ? `<i style="width:${n(share * 100)}%;background:linear-gradient(90deg, ${ROAD_START}, ${g.road})"></i>` : ''}</div>`}
-    <div class="steps2">${S.steps.map(stepRow).join('')}</div>
+    <div class="steps2">${stepsOf(S)}</div>
     ${S.more ? `<div class="smore"><span class="mlabel">Mer idag?</span><span class="mtext"><b>${S.more.name}</b> · ${S.more.mins} min</span></div>` : ''}
     ${S.note ? `<div class="cnote">${S.note}</div>` : ''}</div>`;
 };
@@ -154,6 +177,8 @@ const weekCard = (W, g) => {
   const grid = total ? Array.from({ length: top / 30 }, (_, j) => (j + 1) * 30) : [];
   const near = v => W.goal && Math.abs((v - W.goal) * k) < 18;
   const today = sumOf(W.days[6][1]);
+  // Today's bubble stands next to the lines' minutes, so a line's minutes stay off where the bubble would touch them.
+  const bubbleTop = base - Math.max(8, today * k) - 30, touches = v => today && y(v) + 9 > bubbleTop && y(v) - 9 < bubbleTop + 28;
   const byPart = WEEK_PARTS.map(([key, c, art]) => [key, c, art, W.days.reduce((s, [, p]) => s + (p[key] || 0), 0)]).filter(([, , , m]) => m > 0)
     .sort((a, b) => b[3] - a[3]);
   return `<div class="hcard white week">
@@ -169,9 +194,9 @@ const weekCard = (W, g) => {
         <line x1="0" x2="${PLOT_W}" y1="${base + 0.5}" y2="${base + 0.5}" stroke="#e3dccf" stroke-width="1"/>
         ${W.goal ? `<line x1="0" x2="${PLOT_W + 6}" y1="${y(W.goal)}" y2="${y(W.goal)}" stroke="${g.ink}" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}
         ${bars}</svg>
-      ${grid.filter(v => !near(v)).map(v => `<span class="tick" style="top:${n(y(v) - 9)}px">${v}</span>`).join('')}
+      ${grid.filter(v => !near(v) && !touches(v)).map(v => `<span class="tick" style="top:${n(y(v) - 9)}px">${v}</span>`).join('')}
       ${W.goal ? `<span class="tick goal" style="top:${n(y(W.goal) - 9)}px;color:${g.ink}">Mål</span>` : ''}
-      ${today ? `<span class="bubble" style="left:${n(cx(6))}px;top:${n(base - Math.max(8, today * k) - 30)}px">${today} min</span>` : ''}
+      ${today ? `<span class="bubble" style="left:${n(cx(6))}px;top:${n(bubbleTop)}px">${today} min</span>` : ''}
     </div>
     <div class="days2">${W.days.map(([label], i) => `<span class="${i === 6 ? 'now' : ''}" style="left:${n(cx(i))}px">${label}</span>`).join('')}</div>
     ${byPart.length ? `<div class="split">${byPart.map(([, c, , m]) => `<i style="flex:${m};background:linear-gradient(${barTop(c)}, ${barFoot(c)})"></i>`).join('')}</div>
@@ -389,7 +414,24 @@ const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', line: 
   week: { range: '24–30 december', back: true, goal: 0, days: [['tor', {}], ['fre', { book: 12, practice: 20 }], ['lör', { exam: 62 }],
     ['sön', { book: 10, practice: 25 }], ['mån', { practice: 30, signs: 6 }], ['tis', { practice: 15 }], ['Idag', {}]] } };
 
+// A long day: Elin has done seven steps, far more than her 20 minutes: three moments with their checks, Övning,
+// a whole exam and its mistakes, and one moment more. As built, the steps stand under each other; A folds them
+// into one row, and B keeps the latest and folds the earlier ones.
+const MANY_STEPS = [
+  { part: 'book', name: momentOf('give-way').name, mins: 7, state: 'done', result: 'understood' },
+  { part: 'book', name: momentOf('information-signs').name, mins: 7, state: 'done', result: 'understood' },
+  { part: 'book', name: momentOf('roundabouts').name, mins: 7, state: 'done', result: 'partly' },
+  { part: 'practice', name: 'Övning', mins: 10, state: 'done' },
+  { part: 'exam', name: 'Ett helt prov', mins: 50, state: 'done' },
+  { part: 'practice', name: 'Mina fel', mins: 9, state: 'done' },
+  { part: 'book', name: momentOf('meeting-and-overtaking').name, mins: 7, state: 'done', result: 'understood' }];
+const ELIN_MANY = { ...PLAN_ELIN, session: { done: 97, goal: 20, finished: true, more: { name: momentOf('no-overtaking').name, mins: 7 }, steps: MANY_STEPS },
+  week: { ...PLAN_ELIN.week, days: ELIN_WEEK.map(([d, p], i) => [d, i === 6 ? { book: 28, practice: 19, exam: 50 } : p]) } };
+const folded = fold => ({ ...ELIN_MANY, session: { ...ELIN_MANY.session, fold } });
 const PLAN_VIEW = {
+  many: () => planScreen(ELIN_MANY, { to: 'session', button: 'Ett steg till' }),
+  foldAll: () => planScreen(folded('all'), { to: 'session', button: 'Ett steg till' }),
+  foldEarlier: () => planScreen(folded('earlier'), { to: 'session', button: 'Ett steg till' }),
   noah: () => planScreen(PLAN_NOAH),
   elin: () => planScreen(PLAN_ELIN),
   elinWeek: () => planScreen(PLAN_ELIN, { to: 'week' }),
