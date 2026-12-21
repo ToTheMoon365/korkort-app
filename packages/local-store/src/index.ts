@@ -19,6 +19,7 @@ export {
   installedRelease,
   installRelease,
   lessonOf,
+  momentsWithLessons,
   publishedMoments,
   publishedQuestions,
   publishedRoadSigns,

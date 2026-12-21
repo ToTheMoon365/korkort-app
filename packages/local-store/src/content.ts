@@ -230,6 +230,17 @@ export function publishedMoments(db: Database, packageId: string): StoredMoment[
   return contents(db, 'moments', packageId) as StoredMoment[];
 }
 
+/**
+ * The IDs of the moments that have a lesson in the package's release on the
+ * device. In the pilot, the lessons come a few at a time.
+ */
+export function momentsWithLessons(db: Database, packageId: string): Set<string> {
+  const rows = db.getAllSync<{ moment: string }>('SELECT moment FROM lessons WHERE package = ?', [
+    packageId,
+  ]);
+  return new Set(rows.map((row) => row.moment));
+}
+
 /** The lesson of a moment in the package's release on the device, if it has one (SWR-APP-159). */
 export function lessonOf(
   db: Database,

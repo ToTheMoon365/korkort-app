@@ -9,6 +9,7 @@ import {
   latestChecks,
   lessonOf,
   migrate,
+  momentsWithLessons,
   publishedMoments,
   recordCheckAnswer,
   uuidV7,
@@ -121,6 +122,9 @@ describe('the book on the device (SWR-APP-047, SWR-APP-159)', () => {
       'paragraph',
     ]);
     expect(lesson?.check).toHaveLength(3);
+    expect(momentsWithLessons(db, 'test')).toEqual(
+      new Set(testPackage.lessons.map((candidate) => candidate.moment)),
+    );
     expect(lesson).not.toHaveProperty('origin');
     expect(lessonOf(db, 'test', 'test-moment-9-9')).toBeUndefined();
     expect(lessonOf(db, 'other', 'test-moment-1-1')).toBeUndefined();
@@ -135,6 +139,7 @@ describe('the book on the device (SWR-APP-047, SWR-APP-159)', () => {
 
     expect(publishedMoments(db, 'test')).toHaveLength(testPackage.moments.length - 1);
     expect(lessonOf(db, 'test', 'test-moment-3-3')).toBeUndefined();
+    expect(momentsWithLessons(db, 'test').has('test-moment-3-3')).toBe(false);
   });
 
   it('installs the release again after the update that adds the book, so that the moments come in', () => {
