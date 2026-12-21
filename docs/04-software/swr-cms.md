@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.10
-date: 2026-12-20
+version: 1.11
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -197,7 +197,7 @@ The content checks shall reject a content release in which the knowledge point o
 id: SWR-CMS-011
 title: Link from a question to theory
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-044, SYS-205
@@ -282,7 +282,7 @@ The content schema shall store each moment with its package, its test area, its 
 id: SWR-CMS-055
 title: Moment model
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-205, SYS-207
@@ -299,7 +299,7 @@ The content schema shall store the goals of each package's course plan with the 
 id: SWR-CMS-056
 title: Course plan goals
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-206
@@ -316,7 +316,7 @@ The content checks shall reject a content release in which a goal of the package
 id: SWR-CMS-057
 title: Course plan coverage
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-206
@@ -1058,3 +1058,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.8 | 2026-12-16 | Change request for D-134: the free tier comes into the pilot, so SWR-CMS-038 moves from the launch to the pilot. SWR-CMS-053 gives the free exam simulation an exam format of its own, and SWR-CMS-054 sets the free tier of car B. |
 | 1.9 | 2026-12-16 | SWR-CMS-038 and SWR-CMS-053 are verified: WP-085 adds the free tier with its own exam format to the package definition, the checks of the free tier and the free exam format, and the release check that each release has a free tier whose questions it holds. Releases move to format 3. TC-CMS-024 and TC-CMS-030 pass. SWR-CMS-054 waits for the approved car B questions (WP-089). |
 | 1.10 | 2026-12-20 | Change request for the plan (D-151, D-152, D-155): SWR-CMS-055 stores the moments, SWR-CMS-056 and SWR-CMS-057 store the goals of the course plan and reject a release that leaves one without a moment, SWR-CMS-058 and SWR-CMS-059 store three to five check questions for each moment, and SWR-CMS-060 rejects a lesson paragraph without a source. SWR-CMS-010 stores one lesson for each moment, SWR-CMS-011 links a question to the theory through the moment of its knowledge point, and both move from the launch to the pilot. The introduction counts every requirement, also SWR-CMS-052 to SWR-CMS-054. |
+| 1.11 | 2026-12-21 | SWR-CMS-055, SWR-CMS-056 and SWR-CMS-057 are verified, and SWR-CMS-011 is implemented: WP-124 adds the moment and the course plan to the content schema, the course plan of car B from TSFS 2011:20 with its 50 goals, the 60 moments of car B, and the release checks of the places, the knowledge points and the goals of the moments. Releases move to format 4. TC-CMS-032, TC-CMS-033 and TC-CMS-036 pass. TC-CMS-007 also checks the lessons and the video, so SWR-CMS-011 is verified when they are built (WP-129). |
