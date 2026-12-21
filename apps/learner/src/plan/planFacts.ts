@@ -39,7 +39,7 @@ const activityDays = 14;
 const likelyScoreFrom = 20;
 
 /** The number of a day such as 2027-03-31: the days since 1970-01-01, in which the plan counts. */
-function dayNumber(day: string): number {
+export function dayNumber(day: string): number {
   const [year = 1970, month = 1, date = 1] = day.split('-').map(Number);
   return Math.round(Date.UTC(year, month - 1, date) / dayMs);
 }

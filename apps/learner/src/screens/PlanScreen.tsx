@@ -24,6 +24,8 @@ import { PhaseCard } from '../plan/PhaseCard';
 import { dayOfNumber, planOfToday, type PlanFacts } from '../plan/planFacts';
 import { headOf, phaseOf, practiceOf, sessionOf, type Head } from '../plan/planView';
 import { SessionCard } from '../plan/SessionCard';
+import { weekOf } from '../plan/week';
+import { WeekCard } from '../plan/WeekCard';
 import { practiceQuestionsOf } from '../practice/offeredQuestions';
 import { scopeParams } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -48,8 +50,8 @@ const weekdayKeys = [
  * S32 Din plan (D-165 to D-168, WP-125): the learner's own way to the test,
  * which follows the learner's data and says what holds now. The page answers
  * in the order a learner asks: where do I stand, with the head and the phase,
- * and what do I do today, with today's session, whose first step Börja at
- * the foot starts.
+ * what do I do today, with today's session, whose first step Börja at the
+ * foot starts, and what did I do this week, with Din vecka.
  */
 export function PlanScreen() {
   const release = useStudyPackage();
@@ -77,8 +79,17 @@ function Plan({ release }: { release: InstalledRelease }) {
   // time it comes into view, in state and effects, not while rendering,
   // because the React Compiler may reuse a value computed while rendering.
   const [facts, setFacts] = useState(() => planOfToday(db, release, answers, new Date()));
+  // Din vecka, the number of weeks that it has stepped back, and its days.
+  const [weeksBack, setWeeksBack] = useState(0);
+  const [week, setWeek] = useState(() =>
+    facts === undefined ? undefined : weekOf(db, packageId, facts.today, 0),
+  );
   const read = useCallback(() => {
-    setFacts(planOfToday(db, release, learnerAnswers.get(), new Date()));
+    const next = planOfToday(db, release, learnerAnswers.get(), new Date());
+    setFacts(next);
+    // Din vecka shows the last 7 days again when the page comes back into view.
+    setWeeksBack(0);
+    setWeek(next === undefined ? undefined : weekOf(db, release.package, next.today, 0));
   }, [db, release]);
   useFocusEffect(read);
   const [moments] = useState(() => publishedMoments(db, packageId));
@@ -114,6 +125,14 @@ function Plan({ release }: { release: InstalledRelease }) {
   const free = freeMoments(moments);
   const practiceLock: Lock = offer === 'nothing' ? studyLock(access) : 'open';
   const { examInProgress } = facts;
+
+  /** Steps Din vecka 7 days back, or forward (SWR-APP-200). */
+  function stepWeek(weeks: 1 | -1) {
+    if (facts === undefined) return;
+    const back = Math.max(0, weeksBack + weeks);
+    setWeeksBack(back);
+    setWeek(weekOf(db, packageId, facts.today, back));
+  }
 
   function open(target: Href, locked: LockedFunction, lock: Lock) {
     if (lock === 'open') router.push(target);
@@ -193,6 +212,15 @@ function Plan({ release }: { release: InstalledRelease }) {
           facts={facts}
           examQuestions={release.definition.examFormat.questions}
         />
+        {week === undefined ? null : (
+          <WeekCard
+            week={week}
+            goal={facts.testDay === facts.today ? undefined : facts.plan.goal.minutes}
+            today={facts.today}
+            goalColour={green.ink}
+            onStep={stepWeek}
+          />
+        )}
       </ScrollView>
       <BookFooter
         label={session.finished ? t('plan.oneMore') : t('home.start')}

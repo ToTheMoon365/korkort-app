@@ -690,6 +690,39 @@
       "repetition": "Revision"
     },
     "oneMore": "One more step",
-    "empty": "Your plan comes when the package has questions in every area."
+    "empty": "Your plan comes when the package has questions in every area.",
+    "week": {
+      "title": "Your week",
+      "back": "The week before",
+      "forward": "The week after",
+      "datesInMonth": "{{from}}–{{to}}",
+      "dates": "{{from}} – {{to}}",
+      "mean": "average {{minutes}} min a day",
+      "meanSpoken": "average {{time}} a day",
+      "empty": "Here you see how long you study each day, and in which parts of the app.",
+      "goal": "Goal",
+      "today": "Today",
+      "day0": "Sun",
+      "day1": "Mon",
+      "day2": "Tue",
+      "day3": "Wed",
+      "day4": "Thu",
+      "day5": "Fri",
+      "day6": "Sat",
+      "hourUnit": "h",
+      "minuteUnit": "min",
+      "minutes": "{{minutes}} min",
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "spokenMinutes_one": "{{count}} minute",
+      "spokenMinutes_other": "{{count}} minutes",
+      "spokenHours_one": "{{count}} hour",
+      "spokenHours_other": "{{count}} hours",
+      "spokenBoth": "{{hours}} and {{minutes}}",
+      "bar": "{{day}}: {{time}}",
+      "barParts": "{{day}}: {{time}}. {{parts}}",
+      "part": "{{part}} {{time}}",
+      "separator": ", "
+    }
   }
 }

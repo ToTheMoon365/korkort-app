@@ -4,14 +4,17 @@
 // with the pass mark 8. Today is Friday 11 December 2026.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
+import type { StudyActivity } from '@kortklar/core';
 import { addStudyTime, recordAnswer } from '@kortklar/local-store';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
+import { dateOf } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
 import * as planFacts from '../plan/planFacts';
 import { openStore } from '../store/StoreProvider';
+import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { LessonScreen } from './LessonScreen';
@@ -48,6 +51,33 @@ function answer(count: number) {
       { now: start - 2 * day - (count - index) * minute, random: new Uint8Array(10).fill(index) },
     );
   });
+}
+
+/** Adds `minutes` of study time to an activity `daysAgo` days before today, from 9 in the morning. */
+function study(activity: StudyActivity, minutes: number, daysAgo: number) {
+  const from = start - daysAgo * day;
+  addStudyTime(openStore(), {
+    package: 'test',
+    activityId: `${activity}-${String(daysAgo)}`,
+    activity,
+    day: dateOf(new Date(from)),
+    from,
+    to: from + minutes * minute,
+  });
+}
+
+/** The study time of TC-APP-156 today, and 20 minutes of Teorikunskap two days ago (TC-APP-157). */
+function studyTheWeek() {
+  study('lesson', 6, 0);
+  study('check', 2, 0);
+  study('practice', 5, 0);
+  study('warm-up', 4, 0);
+  study('mistakes', 3, 0);
+  study('signs', 4, 0);
+  study('exam', 41, 0);
+  study('review', 5, 0);
+  study('situation', 1, 0);
+  study('lesson', 20, 2);
 }
 
 async function openPlan() {
@@ -177,5 +207,100 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
 
     expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+  });
+});
+
+describe('Din vecka (SWR-APP-198 to SWR-APP-200)', () => {
+  const theWeek = '1 timme och 31 minuter, 5–11 december, snitt 13 minuter om dagen';
+
+  it('TC-APP-157 shows the time of the 7 days, a bar for each day by part, today last, the goal, and where the time went in words', async () => {
+    studyTheWeek();
+    await openPlan();
+
+    expect(screen.getByTestId('plan-week-total')).toHaveProp('accessibilityLabel', theWeek);
+    expect(screen.getByTestId('plan-week-time')).toHaveTextContent('1 h 31 min');
+    expect(screen.getByText('5–11 december · snitt 13 min om dagen')).toBeOnTheScreen();
+    expect(screen.getByTestId('plan-week-day-6')).toHaveProp(
+      'accessibilityLabel',
+      'Idag: 1 timme och 11 minuter. Prov 46 minuter, Övning 12 minuter, Teorikunskap 8 minuter, Vägmärken 4 minuter, Simulator 1 minut',
+    );
+    expect(screen.getByTestId('plan-week-day-4')).toHaveProp(
+      'accessibilityLabel',
+      'onsdag 9 december: 20 minuter. Teorikunskap 20 minuter',
+    );
+    expect(screen.getByTestId('plan-week-day-0')).toHaveProp(
+      'accessibilityLabel',
+      'lördag 5 december: 0 minuter',
+    );
+    expect(screen.getByTestId('plan-week-today')).toHaveTextContent('71 min');
+    // The chart's lines and words are hidden from the screen reader, which reads the bars.
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('plan-week-goal', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('Mål', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('90', hidden)).toBeOnTheScreen();
+    expect(
+      screen
+        .getAllByTestId(/^plan-week-(theory|practice|signs|exam|simulator)$/u)
+        .map((row) => row.props.accessibilityLabel as string),
+    ).toEqual([
+      'Prov, 46 minuter',
+      'Teorikunskap, 28 minuter',
+      'Övning, 12 minuter',
+      'Vägmärken, 4 minuter',
+      'Simulator, 1 minut',
+    ]);
+    expect(screen.getByTestId('plan-week-theory')).toHaveTextContent(/28 min/u);
+    expectAccessible();
+  });
+
+  it('TC-APP-157 steps back to the 7 days of the first day of study, and forward again to the last 7 days', async () => {
+    studyTheWeek();
+    study('practice', 15, 10);
+    await openPlan();
+
+    expect(screen.getByTestId('plan-week-forward')).toBeDisabled();
+    await fireEvent.press(screen.getByTestId('plan-week-back'));
+
+    expect(screen.getByTestId('plan-week-total')).toHaveProp(
+      'accessibilityLabel',
+      '15 minuter, 28 november – 4 december, snitt 2 minuter om dagen',
+    );
+    expect(screen.getByTestId('plan-week-day-3')).toHaveProp(
+      'accessibilityLabel',
+      'tisdag 1 december: 15 minuter. Övning 15 minuter',
+    );
+    expect(screen.queryByTestId('plan-week-today')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('plan-week-back')).toBeDisabled();
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-week-forward'));
+
+    expect(screen.getByTestId('plan-week-total')).toHaveProp('accessibilityLabel', theWeek);
+    expect(screen.getByTestId('plan-week-forward')).toBeDisabled();
+  });
+
+  it('TC-APP-157 says what Din vecka shows before the first study, and cannot step', async () => {
+    await openPlan();
+
+    expect(screen.getByTestId('plan-week-total')).toHaveProp(
+      'accessibilityLabel',
+      '0 minuter, 5–11 december',
+    );
+    expect(
+      screen.getByText('Här ser du hur länge du pluggar varje dag, och i vilka delar av appen.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('plan-week-back')).toBeDisabled();
+    expect(screen.getByTestId('plan-week-forward')).toBeDisabled();
+  });
+
+  it('TC-APP-157 draws no goal on the test day', async () => {
+    learnerAnswers.set({ test: '2026-12-11' });
+    studyTheWeek();
+    await openPlan();
+
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByText('90', hidden)).toBeOnTheScreen();
+    expect(screen.queryByTestId('plan-week-goal', hidden)).not.toBeOnTheScreen();
+    expect(screen.queryByText('Mål', hidden)).not.toBeOnTheScreen();
   });
 });

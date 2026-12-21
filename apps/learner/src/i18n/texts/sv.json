@@ -690,6 +690,39 @@
       "repetition": "Repetition"
     },
     "oneMore": "Ett steg till",
-    "empty": "Din plan kommer när paketet har frågor i alla områden."
+    "empty": "Din plan kommer när paketet har frågor i alla områden.",
+    "week": {
+      "title": "Din vecka",
+      "back": "Veckan före",
+      "forward": "Veckan efter",
+      "datesInMonth": "{{from}}–{{to}}",
+      "dates": "{{from}} – {{to}}",
+      "mean": "snitt {{minutes}} min om dagen",
+      "meanSpoken": "snitt {{time}} om dagen",
+      "empty": "Här ser du hur länge du pluggar varje dag, och i vilka delar av appen.",
+      "goal": "Mål",
+      "today": "Idag",
+      "day0": "sön",
+      "day1": "mån",
+      "day2": "tis",
+      "day3": "ons",
+      "day4": "tor",
+      "day5": "fre",
+      "day6": "lör",
+      "hourUnit": "h",
+      "minuteUnit": "min",
+      "minutes": "{{minutes}} min",
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "spokenMinutes_one": "{{count}} minut",
+      "spokenMinutes_other": "{{count}} minuter",
+      "spokenHours_one": "{{count}} timme",
+      "spokenHours_other": "{{count}} timmar",
+      "spokenBoth": "{{hours}} och {{minutes}}",
+      "bar": "{{day}}: {{time}}",
+      "barParts": "{{day}}: {{time}}. {{parts}}",
+      "part": "{{part}} {{time}}",
+      "separator": ", "
+    }
   }
 }

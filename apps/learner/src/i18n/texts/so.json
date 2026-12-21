@@ -690,6 +690,39 @@
       "repetition": "Dib u eegis"
     },
     "oneMore": "Tallaabo kale",
-    "empty": "Qorshahaagu wuxuu iman doonaa marka xirmadu ay su'aalo ku yeelato qayb kasta."
+    "empty": "Qorshahaagu wuxuu iman doonaa marka xirmadu ay su'aalo ku yeelato qayb kasta.",
+    "week": {
+      "title": "Toddobaadkaaga",
+      "back": "Toddobaadkii ka horreeyay",
+      "forward": "Toddobaadka ku xiga",
+      "datesInMonth": "{{from}}–{{to}}",
+      "dates": "{{from}} – {{to}}",
+      "mean": "celcelis {{minutes}} daq maalintii",
+      "meanSpoken": "celcelis {{time}} maalintii",
+      "empty": "Halkan waxaad ku aragtaa inta aad wax barato maalin kasta, iyo qaybaha app-ka aad ku barato.",
+      "goal": "Hadaf",
+      "today": "Maanta",
+      "day0": "Axd",
+      "day1": "Isn",
+      "day2": "Tal",
+      "day3": "Arb",
+      "day4": "Kha",
+      "day5": "Jim",
+      "day6": "Sab",
+      "hourUnit": "saac",
+      "minuteUnit": "daq",
+      "minutes": "{{minutes}} daq",
+      "hours": "{{hours}} saac",
+      "hoursMinutes": "{{hours}} saac {{minutes}} daq",
+      "spokenMinutes_one": "{{count}} daqiiqo",
+      "spokenMinutes_other": "{{count}} daqiiqo",
+      "spokenHours_one": "{{count}} saac",
+      "spokenHours_other": "{{count}} saacadood",
+      "spokenBoth": "{{hours}} iyo {{minutes}}",
+      "bar": "{{day}}: {{time}}",
+      "barParts": "{{day}}: {{time}}. {{parts}}",
+      "part": "{{part}} {{time}}",
+      "separator": ", "
+    }
   }
 }

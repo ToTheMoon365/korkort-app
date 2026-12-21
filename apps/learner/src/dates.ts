@@ -45,6 +45,16 @@ export function dayAndMonth(day: string, language: Language): string {
   }).format(new Date(`${day}T00:00:00Z`));
 }
 
+/** A day such as 2027-03-31 with its weekday, such as onsdag 31 mars, as a screen reader says it. */
+export function weekdayAndDate(day: string, language: Language): string {
+  return new Intl.DateTimeFormat(dateLocales[language], {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`));
+}
+
 /** A month, such as March 2027, in the language: December 2026 for (2026, 11). */
 export function monthName(year: number, month: number, language: Language): string {
   const name = new Intl.DateTimeFormat(dateLocales[language], {
