@@ -98,14 +98,20 @@ function Session({ packageId, provisions, scope }: SessionProps) {
   }
 
   if (question === undefined) {
-    const finished = scope.kind === 'mistakes' && session.size > 0;
+    // A session of mistakes ends when each mistake is right, and a step of
+    // Din plan when each of its questions is answered.
+    const finished = (scope.kind === 'mistakes' || scope.kind === 'step') && session.size > 0;
     return (
       <Screen>
         <SessionBar answered={session.answered} correct={session.correct} />
         <ScrollView contentContainerStyle={styles.end}>
-          {finished && <Icon icon={PartyPopper} colour={colours.correct} />}
+          {finished && scope.kind === 'mistakes' && (
+            <Icon icon={PartyPopper} colour={colours.correct} />
+          )}
           <AppText variant="title" accessibilityRole="header" style={styles.centred}>
-            {finished ? t('practice.mistakesDone') : t('practice.noQuestions')}
+            {finished
+              ? t(scope.kind === 'step' ? 'practice.stepDone' : 'practice.mistakesDone')
+              : t('practice.noQuestions')}
           </AppText>
           <Button
             label={t('common.back')}

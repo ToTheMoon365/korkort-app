@@ -9,6 +9,7 @@ import {
   sessionQuestions,
   studyActivityOf,
   type PracticeScope,
+  type PracticeStep,
 } from './session';
 
 const questions = [
@@ -55,6 +56,16 @@ describe('the questions of a session', () => {
     const events = [answer('removed', false, 1), answer('q1', false, 2)];
 
     expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(['q1']);
+  });
+
+  it("practises the questions that Din plan chose for a step, in the plan's order (S32)", () => {
+    const scope: PracticeScope = {
+      kind: 'step',
+      step: 'weak',
+      questions: ['q4', 'removed', 'q1'],
+    };
+
+    expect(sessionQuestions(scope, questions, [])).toEqual(['q4', 'q1']);
   });
 
   it('practises only the saved questions that the release still has (SWR-APP-007)', () => {
@@ -114,6 +125,20 @@ describe('the next question', () => {
     ).toBeUndefined();
   });
 
+  it("takes the questions of a step of Din plan once each, in the plan's order", () => {
+    const scope: PracticeScope = { kind: 'step', step: 'warm-up', questions: ['q3', 'q1'] };
+    const random = seededRandom(1);
+    const request = { scope, questions: ['q3', 'q1'], sessionId: 'now', now: start };
+
+    expect(nextQuestion({ ...request, events: [answer('q3', true, 1)] }, random)).toBe('q3');
+    // A wrong answer does not come back: the plan takes it into its next steps.
+    const once = [answer('q3', false, 2, 'now')];
+    expect(nextQuestion({ ...request, events: once }, random)).toBe('q1');
+    expect(
+      nextQuestion({ ...request, events: [...once, answer('q1', true, 3, 'now')] }, random),
+    ).toBeUndefined();
+  });
+
   it('has none when the scope is empty', () => {
     expect(
       nextQuestion(
@@ -144,6 +169,19 @@ describe('the study time of a session (SWR-APP-173, SWR-APP-197)', () => {
     expect(studyActivityOf({ kind: 'mistakes' })).toBe('mistakes');
     expect(studyActivityOf({ kind: 'saved' })).toBe('saved');
   });
+
+  it("counts a step of Din plan as a warm-up, as the practice of an exam's mistakes, or as practice", () => {
+    const step = (kind: PracticeStep): PracticeScope => ({
+      kind: 'step',
+      step: kind,
+      questions: [],
+    });
+    expect(studyActivityOf(step('warm-up'))).toBe('warm-up');
+    expect(studyActivityOf(step('mistakes'))).toBe('mistakes');
+    expect(studyActivityOf(step('repetition'))).toBe('practice');
+    expect(studyActivityOf(step('weak'))).toBe('practice');
+    expect(studyActivityOf(step('questions'))).toBe('practice');
+  });
 });
 
 describe('the scope in the route', () => {
@@ -153,6 +191,7 @@ describe('the scope in the route', () => {
       { kind: 'area', testArea: 'traffic-rules' },
       { kind: 'mistakes' },
       { kind: 'saved' },
+      { kind: 'step', step: 'repetition', questions: ['q1', 'q2', 'q3'] },
     ];
     for (const scope of scopes) expect(scopeFromParams(scopeParams(scope))).toEqual(scope);
   });
@@ -162,5 +201,11 @@ describe('the scope in the route', () => {
     expect(scopeFromParams({ scope: 'area' })).toEqual({ kind: 'all' });
     expect(scopeFromParams({ scope: 'other' })).toEqual({ kind: 'all' });
     expect(scopeFromParams({ scope: ['mistakes', 'all'] })).toEqual({ kind: 'mistakes' });
+    expect(scopeFromParams({ scope: 'step', step: 'other', questions: 'q1' })).toEqual({
+      kind: 'all',
+    });
+    expect(scopeFromParams({ scope: 'step', step: 'weak', questions: '' })).toEqual({
+      kind: 'all',
+    });
   });
 });

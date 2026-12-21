@@ -163,7 +163,8 @@
     "video": "Film",
     "videoLater": "Filmen visas i en senare version av appen.",
     "mistakesDone": "Bra jobbat! Du har svarat rätt på alla dina fel.",
-    "noQuestions": "Det finns inga frågor att öva på här."
+    "noQuestions": "Det finns inga frågor att öva på här.",
+    "stepDone": "Steget är klart."
   },
   "provision": {
     "swedishOnly": "Lagtexten finns bara på svenska.",

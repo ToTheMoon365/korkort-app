@@ -163,7 +163,8 @@
     "video": "Video",
     "videoLater": "The video appears in a later version of the app.",
     "mistakesDone": "Well done! You have answered all your mistakes correctly.",
-    "noQuestions": "There are no questions to practise here."
+    "noQuestions": "There are no questions to practise here.",
+    "stepDone": "The step is done."
   },
   "provision": {
     "swedishOnly": "The wording of the law is only available in Swedish.",
