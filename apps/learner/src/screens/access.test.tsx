@@ -156,7 +156,7 @@ async function signInThroughTheApp() {
 
 /** Whether the start screen offers the study of the package. */
 function offersStudy(): boolean {
-  const study = ['Öva', 'Gör ett prov', 'Vägmärken'].map((name) =>
+  const study = [/^Din plan, /, /^Prov, /, /^Vägmärken, /].map((name) =>
     screen.queryByRole('button', { name }),
   );
   if (study.every((button) => button !== null)) return true;
@@ -178,13 +178,13 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     expect(offersStudy()).toBe(false);
     expect(screen.getByText(signInNotice)).toBeOnTheScreen();
     // The progress belongs to an account (D-134).
-    expect(screen.getByRole('button', { name: locked('Framsteg') })).toBeOnTheScreen();
+    expect(screen.getByTestId('standing-open')).toHaveProp('accessibilityHint', locked('Framsteg'));
 
     await signInThroughTheApp();
 
     expect(offersStudy()).toBe(true);
-    expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
-    await press('Öva');
+    expect(screen.getByTestId('standing-open')).toBeOnTheScreen();
+    await press(/^Din plan, /);
     expect(screen.getByRole('button', { name: /^Alla provområden/ })).toBeOnTheScreen();
   });
 
@@ -251,14 +251,14 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
   it('offers the free practice and the free exam without an account, and keeps the rest for an account', async () => {
     await renderRouter(appDirectory, { initialUrl: '/' });
 
-    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
     expect(screen.getByText(freeNotice)).toBeOnTheScreen();
     // The rest shows locked.
-    expect(screen.getByRole('button', { name: locked('Framsteg') })).toBeOnTheScreen();
+    expect(screen.getByTestId('standing-open')).toHaveProp('accessibilityHint', locked('Framsteg'));
     expect(screen.getByRole('button', { name: locked('Vägmärken') })).toBeOnTheScreen();
 
-    await press('Öva');
+    await press(/^Din plan, /);
     expect(screen.getByText('Du övar på gratisfrågorna.')).toBeOnTheScreen();
     expect(
       screen.getByRole('button', {
@@ -325,13 +325,13 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     await renderRouter(appDirectory, { initialUrl: '/' });
     await wait(0);
 
-    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
     expect(screen.getByText(freeWithoutAccess)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Logga in' })).toBeNull();
     // The progress is the account's own, and a lock leads to access and purchase.
-    expect(screen.getByRole('button', { name: 'Framsteg' })).toBeOnTheScreen();
+    expect(screen.getByTestId('standing-open')).toBeOnTheScreen();
     await press(lockedForAccount('Vägmärken'));
     expect(await screen.findByRole('header', { name: 'Åtkomst och köp' })).toBeOnTheScreen();
   });
@@ -426,13 +426,13 @@ describe('TC-APP-118 trying without an account (SWR-APP-153)', () => {
 
   it('offers the free tier below the sign-in from a lock, and leads back to it', async () => {
     await renderRouter(appDirectory, { initialUrl: '/' });
-    await press(locked('Framsteg'));
+    await fireEvent.press(screen.getByTestId('standing-open'));
 
     expect(screen.getByRole('button', { name: 'Prova gratis utan konto' })).toBeOnTheScreen();
     await press('Prova gratis utan konto');
 
     expect(screen).toHavePathname('/');
-    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
     expect(screen.getByText(freeNotice)).toBeOnTheScreen();
   });
 

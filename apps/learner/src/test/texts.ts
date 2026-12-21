@@ -21,6 +21,28 @@ export function textsOf(language: Language): Set<string> {
   return new Set([...values(texts[language]), ...Object.values(ownNames), 'Kortklar']);
 }
 
+/**
+ * Whether a shown text is a text of the language, as it is or with the
+ * values of its placeholders filled in, such as 60 moment, ett i taget.
+ */
+export function isTextOf(language: Language): (text: string) => boolean {
+  const all = textsOf(language);
+  const escaped = (part: string) => part.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+  const templates = [...all]
+    .filter((text) => text.includes('{{'))
+    .map(
+      (text) =>
+        new RegExp(
+          `^${text
+            .split(/\{\{[^}]+\}\}/u)
+            .map(escaped)
+            .join('.+')}$`,
+          'u',
+        ),
+    );
+  return (text) => all.has(text) || templates.some((template) => template.test(text));
+}
+
 /** The content of every text element on the screen. */
 export function shownTexts(): string[] {
   return screen.queryAllByText(/./).map((element) => values(element.props.children).join(''));

@@ -42,7 +42,20 @@ export function cardInRing(left: number, top: number, size: number) {
  * accent stands out from the page by more than 3 to 1, and the row under the
  * button says the same in words, so the ring is not the only sign.
  */
-export function CardRing({ size, filled }: { size: number; filled: SharedValue<number> }) {
+export function CardRing({
+  size,
+  filled,
+  colours: ringColours = {
+    disc: brandColours.cardShade,
+    track: colours.divider,
+    arc: colours.accent,
+  },
+}: {
+  size: number;
+  filled: SharedValue<number>;
+  /** The soft disc, the track and the arc, which Home draws in the plan's green (S01). */
+  colours?: { disc: string; track: string; arc: string };
+}) {
   const { line, middle, radius, disc } = ringOf(size);
   const length = 2 * Math.PI * radius;
   const arc = useAnimatedProps(() => ({
@@ -57,13 +70,13 @@ export function CardRing({ size, filled }: { size: number; filled: SharedValue<n
       importantForAccessibility="no-hide-descendants"
       testID="card-ring"
     >
-      <Circle cx={middle} cy={middle} r={disc} fill={brandColours.cardShade} />
+      <Circle cx={middle} cy={middle} r={disc} fill={ringColours.disc} />
       <Circle
         cx={middle}
         cy={middle}
         r={radius}
         fill="none"
-        stroke={colours.divider}
+        stroke={ringColours.track}
         strokeWidth={line}
       />
       <AnimatedCircle
@@ -71,7 +84,7 @@ export function CardRing({ size, filled }: { size: number; filled: SharedValue<n
         cy={middle}
         r={radius}
         fill="none"
-        stroke={colours.accent}
+        stroke={ringColours.arc}
         strokeWidth={line}
         strokeLinecap="round"
         strokeDasharray={`${String(length)} ${String(length)}`}

@@ -57,7 +57,7 @@ afterEach(() => {
 describe('practice', () => {
   it('offers all test areas, each test area and the mistakes, with their questions (SWR-APP-001)', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await press('Öva');
+    await press(/^Din plan, /);
 
     expect(screen.getByRole('header', { name: 'Öva' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Alla provområden, 90 frågor' })).toBeEnabled();

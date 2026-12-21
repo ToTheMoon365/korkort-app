@@ -50,7 +50,7 @@ const routes = {
 async function startApp() {
   const app = await renderRouter(routes, { initialUrl: '/' });
   // The first screen shows once the app has read whether someone is signed in.
-  await screen.findAllByTestId(/^(welcome-tour|screen)$/);
+  await screen.findAllByTestId(/^(welcome-tour|screen|home)$/);
   return app;
 }
 
@@ -245,13 +245,13 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     tourStore.markSeen();
     await startApp();
     expect(screen.queryByTestId('welcome-tour')).toBeNull();
-    expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
+    expect(screen.getByText('Inget prov bokat än')).toBeOnTheScreen();
   });
 
   it('shows the tour again from the settings of a development build', async () => {
     tourStore.markSeen();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
     expect(screen.getByRole('header', { name: 'Välkomsttouren' })).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Visa touren igen' }));
@@ -267,7 +267,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     setDevelopmentBuild(false);
     tourStore.markSeen();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
     expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: 'Välkomsttouren' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Visa touren igen' })).toBeNull();
@@ -278,7 +278,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     secureItems().set('session.email', 'learner@example.org');
     await startApp();
     expect(screen.queryByTestId('welcome-tour')).toBeNull();
-    expect(screen.getByText('Förbered dig inför kunskapsprovet för körkort')).toBeOnTheScreen();
+    expect(screen.getByText('Inget prov bokat än')).toBeOnTheScreen();
   });
 
   it('sizes each picture to the space between the wave and the texts, within its least and largest size', async () => {
@@ -538,8 +538,8 @@ describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', ()
 
     expect(screen).toHavePathname('/');
     expect(screen.queryByTestId('welcome-tour')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
   });
 
   it('offers to try everything without an account in a build without the API (D-116)', async () => {
@@ -549,7 +549,7 @@ describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', ()
 
     expect(screen.getByRole('button', { name: 'Prova gratis utan konto' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Prova gratis utan konto' }));
-    expect(screen.getByRole('button', { name: 'Öva' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-plan')).toBeOnTheScreen();
   });
 
   it('offers nothing to try where the package has no free tier and the API is there', async () => {

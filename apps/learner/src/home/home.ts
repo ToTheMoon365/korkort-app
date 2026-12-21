@@ -1,0 +1,131 @@
+// What Home (S01) shows, from what the app knows: where the learner stands,
+// the days to the test, how far the plan has come and the next step over
+// Börja. WP-136 (#302) chooses the next step by its chart once Din plan
+// gives the moment of now.
+import type { LikelyScore } from '@kortklar/core';
+
+import type { Book, BookMoment } from '../book/book';
+import { daysUntil } from '../dates';
+import type { Level } from '../newLearner/answers';
+
+/** The answers after which Home shows the likely score (SWR-APP-175). */
+const likelyScoreFrom = 20;
+
+/** Where the learner stands, on the card on top of Home. */
+export type Standing =
+  /** Before the 20th answer: how many answers are left until the likely score. */
+  | { kind: 'first'; left: number; answered: number }
+  /** The likely score with its range, against the scored questions and the pass mark. */
+  | {
+      kind: 'score';
+      expected: number;
+      low: number;
+      high: number;
+      scored: number;
+      passMark: number;
+    };
+
+/**
+ * Where the learner stands after `answered` questions of the package: the
+ * likely score with its range from the 20th answer, and before it how many
+ * answers are left (SWR-APP-175). `estimate` runs only when it is shown.
+ */
+export function standingOf(
+  answered: number,
+  estimate: () => LikelyScore,
+  format: { scored: number; passMark: number },
+): Standing {
+  if (answered < likelyScoreFrom) {
+    return { kind: 'first', left: likelyScoreFrom - answered, answered };
+  }
+  const { expected, low, high } = estimate();
+  return {
+    kind: 'score',
+    expected: Math.round(expected),
+    low,
+    high,
+    scored: format.scored,
+    passMark: format.passMark,
+  };
+}
+
+/** How far the ring round the learner's card has filled: the share of the scored questions of the likely score. */
+export function ringShare(standing: Standing): number {
+  return standing.kind === 'score' ? Math.min(1, standing.expected / standing.scored) : 0;
+}
+
+/** The learner's test day, from the answer of S31. */
+export type TestDay =
+  { kind: 'none' } | { kind: 'days'; days: number } | { kind: 'today' } | { kind: 'passed' };
+
+/** The test day `test`, such as 2027-03-14 or an empty string, seen from `now`. */
+export function testDayOf(test: string, now = new Date()): TestDay {
+  if (test === '') return { kind: 'none' };
+  const days = daysUntil(test, now);
+  if (days > 0) return { kind: 'days', days };
+  return days === 0 ? { kind: 'today' } : { kind: 'passed' };
+}
+
+/** The share of the plan's moments that the learner has understood, from 0 to 1. */
+export function planShare(book: Book): number {
+  if (book.momentCount === 0) return 0;
+  const understood = book.chapters.reduce((sum, chapter) => sum + chapter.understood, 0);
+  return understood / book.momentCount;
+}
+
+/** The moments that the learner has not understood after a check: to read again. */
+export function toReadAgain(book: Book): number {
+  return book.chapters
+    .flatMap((chapter) => chapter.moments)
+    .filter((item) => item.state === 'partly understood' || item.state === 'not understood').length;
+}
+
+/** The next step over Börja, and why it comes now (SWR-APP-158, SWR-APP-170). */
+export type NextStep =
+  /** A moment's lesson: the plan's first, the plan's next, or one whose check showed a gap. */
+  | { kind: 'lesson'; moment: BookMoment; reason: 'first' | 'next' | 'gap' }
+  /**
+   * Practice with questions from all test areas: the first step of a learner
+   * who has studied some, more practice when every moment that the learner
+   * may read is understood, or practice when the release has no lessons yet.
+   */
+  | { kind: 'practice'; reason: 'level' | 'more' | 'all' }
+  /** An exam simulation: the first step of a learner whose test is soon. */
+  | { kind: 'exam' };
+
+/**
+ * The next step. Before the first answer and the first check, it is the
+ * first step that the level gives (SWR-APP-158): the plan's first moment for
+ * "just begun" and a learner who skipped the question, questions from all
+ * test areas for "studied some", and an exam simulation for "test soon".
+ * After it, it is the lesson that Boken gives to read next, the first moment
+ * of the plan that the learner has not understood, and practice when every
+ * moment that the learner may read is understood.
+ */
+export function nextStepOf({
+  level,
+  started,
+  book,
+}: {
+  level: Level | '';
+  /** Whether the learner has answered a question or a check of the package. */
+  started: boolean;
+  book: Book;
+}): NextStep {
+  if (!started && level === 'some') return { kind: 'practice', reason: 'level' };
+  if (!started && level === 'soon') return { kind: 'exam' };
+  const readable = book.chapters
+    .flatMap((chapter) => chapter.moments)
+    .filter((item) => item.lock === 'open' && item.hasLesson)
+    .sort((a, b) => a.moment.plan - b.moment.plan);
+  const first = readable[0];
+  if (first === undefined) return { kind: 'practice', reason: started ? 'all' : 'level' };
+  if (!started) return { kind: 'lesson', moment: first, reason: 'first' };
+  const next = readable.find((item) => item.state !== 'understood');
+  if (next === undefined) return { kind: 'practice', reason: 'more' };
+  return {
+    kind: 'lesson',
+    moment: next,
+    reason: next.state === 'not done' ? (next === first ? 'first' : 'next') : 'gap',
+  };
+}

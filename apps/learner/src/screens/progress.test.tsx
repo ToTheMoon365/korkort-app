@@ -59,7 +59,7 @@ describe('the progress screen (SWR-APP-033, SWR-APP-034)', () => {
     answer(1, false, start - minute);
 
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByRole('button', { name: 'Framsteg' }));
+    await fireEvent.press(screen.getByTestId('standing-open'));
 
     expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
     // 150 questions in all, less the 2 answered.

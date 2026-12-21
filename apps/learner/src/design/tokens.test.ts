@@ -90,10 +90,10 @@ describe('the line heights of the type scale', () => {
 
   it('gives the sizes of the parts the line heights of the sheets, and Arabic 4 dp more', () => {
     expect(Object.values(partSizes).map((size) => lineHeightFor(size))).toEqual([
-      18, 21, 26, 32, 36,
+      18, 21, 26, 32, 36, 36,
     ]);
     expect(Object.values(partSizes).map((size) => lineHeightFor(size, 'rtl'))).toEqual([
-      22, 25, 30, 36, 40,
+      22, 25, 30, 36, 40, 40,
     ]);
   });
 

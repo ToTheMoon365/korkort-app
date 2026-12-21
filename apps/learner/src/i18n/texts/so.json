@@ -1,13 +1,69 @@
 {
   "start": {
-    "tagline": "Isu diyaari imtixaanka aragtida ee shatiga darawalnimada",
     "settings": "Dejinta",
-    "practise": "Ku tababaro",
     "noContent": "Weli su’aalo kuma jiraan qalabka.",
-    "exam": "Gal imtixaan",
-    "book": "Buugga",
-    "progress": "Horumarka",
-    "signs": "Calaamadaha waddada"
+    "progress": "Horumarka"
+  },
+  "home": {
+    "hello": "Haye {{name}}",
+    "helloNoName": "Haye!",
+    "days_one": "{{count}} maalin ilaa imtixaanka",
+    "days_other": "{{count}} maalmood ilaa imtixaanka",
+    "testToday": "Imtixaanku waa maanta",
+    "testPassed": "Maalintii imtixaanka way dhaaftay",
+    "noTest": "Weli imtixaan ma aadan ballansan",
+    "firstPicture_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal kadib.",
+    "firstPicture_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood kadib.",
+    "firstPictureLeft_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal oo kale kadib.",
+    "firstPictureLeft_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood oo kale kadib.",
+    "score": "{{score}} ka mid ah {{scored}}",
+    "scoreLine": "Dhibcaha la filayo {{low}}–{{high}} · xadka {{passMark}}",
+    "scoreSpoken": "Dhibcaha la filayo waa {{score}} ka mid ah {{scored}}, malaha inta u dhexeysa {{low}} iyo {{high}}. Xadku waa {{passMark}}.",
+    "openProgress": "Wuxuu muujinayaa horumarkaaga",
+    "start": "Bilow",
+    "parts": {
+      "plan": "Qorshahaaga",
+      "book": "Buugga",
+      "exam": "Imtixaan",
+      "sim": "Simulator",
+      "signs": "Calaamadaha waddada",
+      "drive": "Tababarka wadista"
+    },
+    "doors": {
+      "planStart_one": "{{count}} mawduuc",
+      "planStart_other": "{{count}} mawduuc, mid mid",
+      "planProgress_one": "{{understood}} ka mid ah {{count}} mawduuc ayaa la fahmay",
+      "planProgress_other": "{{understood}} ka mid ah {{count}} mawduuc ayaa la fahmay",
+      "bookUnderstood_one": "{{count}} la fahmay",
+      "bookUnderstood_other": "{{count}} la fahmay",
+      "bookAgain_one": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
+      "bookAgain_other": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
+      "exam": "{{questions}} su'aalood {{minutes}} daqiiqo gudahood",
+      "sim": "Xaalado taraafik oo aad xalliso",
+      "signs": "Calaamad kasta iyo macnaheeda",
+      "drive": "Ka hor casharka wadista ee xiga"
+    },
+    "next": {
+      "label": "Tallaabada xigta",
+      "lessonMeta_one": "{{count}} su'aal · qiyaastii {{minutes}} daqiiqo",
+      "lessonMeta_other": "{{count}} su'aalood · qiyaastii {{minutes}} daqiiqo",
+      "first": "Halkan ayuu qorshuhu ka bilaabmayaa.",
+      "next": "Mawduuca xiga ee qorshaha.",
+      "gap": "Hubintu waxay muujisay daldalool. Mar kale akhri.",
+      "practiceTitle": "Su'aalo ka yimid dhammaan qaybaha",
+      "practiceLevel": "Si qorshuhu u arko halka aad taagan tahay.",
+      "practiceMore": "Waxaad fahantay mawduuc kasta oo aad hadda akhrin karto.",
+      "practiceAll": "Su'aalaha aad ugu baahan tahay ayaa marka hore imanaya.",
+      "examTitle": "Imtixaan dhan",
+      "examMeta_one": "{{count}} su'aal · {{minutes}} daqiiqo",
+      "examMeta_other": "{{count}} su'aalood · {{minutes}} daqiiqo",
+      "exam": "Imtixaankaagu waa dhow yahay. Eeg halka aad taagan tahay."
+    },
+    "soon": {
+      "title": "Waa la horumarinayaa",
+      "sim": "Halkan waxaa iman doona xaalado taraafik oo aad adigu xalliso, oo aad aragto waxa dhaca.",
+      "drive": "Halkan waxaa iman doona tababarradaada wadista iyo waxa aad ku tababaran karto ka hor casharka wadista ee xiga."
+    }
   },
   "launch": {
     "tagline": "Abka kaa caawinaya inaad ku gudubto imtixaanka aragtida"

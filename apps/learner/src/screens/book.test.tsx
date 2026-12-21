@@ -101,7 +101,7 @@ afterEach(() => {
 describe('Boken (SWR-APP-047, SWR-APP-164)', () => {
   it('TC-APP-036 shows the test areas as chapters in their order, each with its moments in the order of the book', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await press('Boken');
+    await press(/^Boken, /);
 
     expect(screen.getByRole('header', { name: 'Teorin bakom svaren' })).toBeOnTheScreen();
     expect(
