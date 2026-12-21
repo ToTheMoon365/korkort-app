@@ -200,6 +200,11 @@ export interface LikelyScore {
   high: number;
   /** The probability of passing, the share of the scores at or above the pass mark (SWR-APP-031). */
   probability: number;
+  /**
+   * The expected share of each test area of the format, which the score rests
+   * on, so that Home can name the area where the learner is weakest (D-163).
+   */
+  areas: AreaReadiness[];
 }
 
 /**
@@ -211,7 +216,7 @@ export interface LikelyScore {
  * from the 20th answer (SWR-APP-175).
  */
 export function estimateLikelyScore(request: ReadinessRequest): LikelyScore {
-  const { chances } = scoreEstimate(request);
+  const { areas, chances } = scoreEstimate(request);
   return {
     expected: chances.reduce((sum, chance, score) => sum + chance * score, 0),
     // The whole scores whose half points lie within the 10th and 90th
@@ -220,6 +225,7 @@ export function estimateLikelyScore(request: ReadinessRequest): LikelyScore {
     low: Math.min(request.format.scored, Math.max(0, Math.round(percentile(chances, 0.1) + 0.5))),
     high: Math.max(0, Math.min(request.format.scored, Math.round(percentile(chances, 0.9) - 0.5))),
     probability: atLeast(chances, request.format.passMark),
+    areas,
   };
 }
 

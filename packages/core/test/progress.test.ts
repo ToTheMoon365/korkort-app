@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   areaProgress,
+  estimateLikelyScore,
   estimateReadiness,
   passProbability,
   readinessData,
@@ -372,6 +373,22 @@ describe('readiness estimate', () => {
         examSessionIds: new Set(['day-2']),
       });
     expect(estimate([...events, ...removed])).toEqual(estimate(events));
+  });
+
+  it('gives the likely score the expected share of each area, so that Home can name the weakest', () => {
+    const ids = (testArea: string) => questionsOf(testArea, 20).map(({ id }) => id);
+    const request = {
+      questions,
+      events: [...answersOn(0, all(true, ids('a'))), ...answersOn(0, all(false, ids('b')), 'b')],
+      now: start + dayMs,
+      format,
+      examSessionIds: new Set<string>(),
+    };
+    const likely = estimateLikelyScore(request);
+    expect(likely.areas).toEqual(estimateReadiness(request).areas);
+    const [a, b] = likely.areas;
+    expect([a?.testArea, b?.testArea]).toEqual(['a', 'b']);
+    expect(a?.expectedShare).toBeGreaterThan(b?.expectedShare ?? 1);
   });
 
   it('refuses a test area of the format without questions', () => {
