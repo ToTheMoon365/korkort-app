@@ -50,3 +50,14 @@ catalog:
   vitest: ^5.1.2
   yaml: ^2.9.1
   zod: ^4.6.7
+
+# High and critical advisories fail `pnpm check:audit` (process handbook,
+# section 12). An advisory that does not affect the project is ignored here
+# with its reason, and the entry is removed once no dependency needs it.
+auditConfig:
+  ignoreGhsas:
+    # plist below 5.0.1 can recurse without limit on a crafted property list.
+    # Only Expo's build tools reach it, through xcode and simple-plist, to
+    # edit the app's own native project files. It never runs in the app and
+    # never reads input from outside the repository.
+    - GHSA-rwwr-mcmf-whxp
