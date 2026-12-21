@@ -15,9 +15,13 @@ import {
   planRules,
   questionRecords,
   readinessData,
+  repetitionQuestions,
+  seededRandom,
+  sessionPlan,
   stepMinutes,
   stepTimes,
   todaysSession,
+  warmUpQuestions,
   weakQuestions,
   type AnswerEvent,
   type ExamQuestion,
@@ -426,6 +430,15 @@ describe('the weak questions (SWR-APP-204)', () => {
     expect(questionRecords(twice).get('q1')?.mastery).toBe(0.828125);
     expect(weakQuestions({ scope, events: twice, now: now + 60_000 })).toEqual(['q2', 'q4', 'q3']);
   });
+
+  it('fills a warm-up with questions answered right, and a repetition with as many as Din plan asks (D-168)', () => {
+    const random = seededRandom(7);
+    const request = { scope, events, now };
+    expect([...warmUpQuestions(request, random)].sort()).toEqual(['q3', 'q4', 'q5']);
+    expect(warmUpQuestions(request, random, 2)).toHaveLength(2);
+    expect(new Set(repetitionQuestions(request, random))).toEqual(new Set(scope));
+    expect(repetitionQuestions(request, random, 4)).toHaveLength(4);
+  });
 });
 
 describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP-189)', () => {
@@ -473,30 +486,30 @@ describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP
 describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
   const questions = questionsOf(sixty);
   const today = 200;
-  const session = (request: Partial<SessionRequest>): PlanStep[] =>
-    todaysSession({
-      moments: sixty,
-      states: new Map(),
-      ranking: sixty.map((m) => m.id),
-      mastery: new Map(),
-      level: 'some',
-      today,
-      todayStart: today * dayMs,
-      testDay: today + 35,
-      firstStepTaken: true,
-      examInProgress: false,
-      lastStudyDay: today,
-      kortklar: false,
-      likelyAtPass: false,
-      latestExam: undefined,
-      checkedAt: new Map(),
-      weak: [],
-      goal: 30,
-      studiedToday: 0,
-      warmedUpToday: false,
-      times: defaults,
-      ...request,
-    });
+  const full = (request: Partial<SessionRequest>): SessionRequest => ({
+    moments: sixty,
+    states: new Map(),
+    ranking: sixty.map((m) => m.id),
+    mastery: new Map(),
+    level: 'some',
+    today,
+    todayStart: today * dayMs,
+    testDay: today + 35,
+    firstStepTaken: true,
+    examInProgress: false,
+    lastStudyDay: today,
+    kortklar: false,
+    likelyAtPass: false,
+    latestExam: undefined,
+    checkedAt: new Map(),
+    weak: [],
+    goal: 30,
+    studiedToday: 0,
+    warmedUpToday: false,
+    times: defaults,
+    ...request,
+  });
+  const session = (request: Partial<SessionRequest>): PlanStep[] => todaysSession(full(request));
   const minutes = (steps: readonly PlanStep[]) =>
     steps.reduce((sum, step) => sum + stepMinutes(step, defaults), 0);
 
@@ -527,6 +540,12 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       ['m9', 'm14'].map((id) => ({ kind: 'moment', moment: id, lesson: false })),
     );
     expect(session({ ...elin, studiedToday: 30 })).toEqual([]);
+    // Once the session is done, the next step is there for a learner who wants more.
+    expect(sessionPlan(full({ ...elin, studiedToday: 30 })).following).toEqual({
+      kind: 'moment',
+      moment: 'm4',
+      lesson: false,
+    });
 
     const examAt = (today - 1) * dayMs;
     const behind = ['m2', 'm3', 'm5', 'm6', 'm7', 'm8'];
@@ -557,6 +576,9 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
     ]);
     expect(aminaSession.map((step) => stepMinutes(step, defaults))).toEqual([10.5, 12]);
     expect(minutes(aminaSession) + 50).toBe(72.5);
+    // The exam would take the day far over the goal, so it comes the next day (SWR-APP-190).
+    expect(sessionPlan(full(amina)).following).toEqual({ kind: 'exam' });
+    expect(sessionPlan(full({ ...amina, testDay: today })).following).toBeUndefined();
     expect(session({ ...amina, testDay: today })).toEqual([{ kind: 'warm-up', questions: 10 }]);
     expect(minutes(session({ ...amina, testDay: today }))).toBe(5);
     expect(session({ ...amina, testDay: today, warmedUpToday: true })).toEqual([]);
