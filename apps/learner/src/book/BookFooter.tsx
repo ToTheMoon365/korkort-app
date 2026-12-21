@@ -7,13 +7,7 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import {
-  colours,
-  lineHeightFor,
-  pageMargin,
-  partSizes,
-  spacing,
-} from '../design/tokens';
+import { colours, lineHeightFor, pageMargin, partSizes, spacing } from '../design/tokens';
 
 import { bookColours } from './bookColours';
 

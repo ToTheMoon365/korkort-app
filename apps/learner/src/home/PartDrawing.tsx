@@ -38,7 +38,7 @@ const lighter = (hex: string, at: number) => mixColours(hex, '#ffffff', at);
 const darker = (hex: string, at: number) => mixColours(hex, '#000000', at);
 
 /** An ID for the gradients of one drawing, which SVG references accept. */
-export function useDrawingId(): string {
+function useDrawingId(): string {
   return `d${useId().replace(/[^a-zA-Z0-9]/gu, '')}`;
 }
 
@@ -291,10 +291,22 @@ function BookDrawing({ size }: { size: number }) {
             d="M24 19.2C18.6 16 10.2 15.6 3 16.8V40C10.2 39 18.6 39.4 24 42.6C29.4 39.4 37.8 39 45 40V16.8C37.8 15.6 29.4 16 24 19.2Z"
             fill={`url(#${id}k)`}
           />
-          <Path d="M24 17.6C18.8 14.4 11 13.9 4.6 14.9V38.4C11 37.5 18.8 37.9 24 41.1Z" fill="#e8e5d7" />
-          <Path d="M24 17.6C29.2 14.4 37 13.9 43.4 14.9V38.4C37 37.5 29.2 37.9 24 41.1Z" fill="#e8e5d7" />
-          <Path d="M24 16.6C18.9 13.3 11.3 12.8 5.3 13.8V37.4C11.3 36.6 18.9 37 24 40.2Z" fill="#f2f0e6" />
-          <Path d="M24 16.6C29.1 13.3 36.7 12.8 42.7 13.8V37.4C36.7 36.6 29.1 37 24 40.2Z" fill="#f2f0e6" />
+          <Path
+            d="M24 17.6C18.8 14.4 11 13.9 4.6 14.9V38.4C11 37.5 18.8 37.9 24 41.1Z"
+            fill="#e8e5d7"
+          />
+          <Path
+            d="M24 17.6C29.2 14.4 37 13.9 43.4 14.9V38.4C37 37.5 29.2 37.9 24 41.1Z"
+            fill="#e8e5d7"
+          />
+          <Path
+            d="M24 16.6C18.9 13.3 11.3 12.8 5.3 13.8V37.4C11.3 36.6 18.9 37 24 40.2Z"
+            fill="#f2f0e6"
+          />
+          <Path
+            d="M24 16.6C29.1 13.3 36.7 12.8 42.7 13.8V37.4C36.7 36.6 29.1 37 24 40.2Z"
+            fill="#f2f0e6"
+          />
           <Path
             d="M24 16C19 12.6 11.6 12 6 13V36.6C11.6 35.8 19 36.4 24 39.6Z"
             fill={`url(#${id}l)`}

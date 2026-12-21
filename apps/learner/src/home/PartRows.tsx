@@ -64,7 +64,10 @@ export function PartRows({ rows }: { rows: readonly PartRow[] }) {
                 testID={`door-${row.part}`}
               >
                 <View
-                  style={[styles.tile, { width: 46 * fit, height: 46 * fit, borderRadius: 13 * fit }]}
+                  style={[
+                    styles.tile,
+                    { width: 46 * fit, height: 46 * fit, borderRadius: 13 * fit },
+                  ]}
                 >
                   <PartDrawing part={row.part} size={46 * fit} />
                 </View>

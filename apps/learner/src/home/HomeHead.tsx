@@ -181,7 +181,14 @@ const nowhere: Place = {
  * start edge and its top while it shrinks, and the two places draw the same
  * letters at two sizes, so it lands on its place in the bar.
  */
-function intoBar(at: number, rest: Place, bar: Place, restTop: number, barTop: number, rtl: boolean) {
+function intoBar(
+  at: number,
+  rest: Place,
+  bar: Place,
+  restTop: number,
+  barTop: number,
+  rtl: boolean,
+) {
   'worklet';
   if (rest.text.height === 0 || bar.text.height === 0) {
     return [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
@@ -271,7 +278,12 @@ export function HomeHead({
   const wordsWidth = width - (20 + measures.ringFromEnd + measures.collar / 2 + 12) * fit;
 
   // Where the score's two texts lie at rest and in the bar, measured once they are laid out.
-  const score = useSharedValue({ number: nowhere, of: nowhere, barNumber: nowhere, barOf: nowhere });
+  const score = useSharedValue({
+    number: nowhere,
+    of: nowhere,
+    barNumber: nowhere,
+    barOf: nowhere,
+  });
   function measure(key: 'number' | 'of' | 'barNumber' | 'barOf', part: 'row' | 'text') {
     return (layout: LayoutRectangle) => {
       const now = score.get();
@@ -388,8 +400,7 @@ export function HomeHead({
           colour: standing.expected >= standing.passMark ? ringGreen : headColours.ink,
         }
       : undefined;
-  const of =
-    standing.kind === 'score' ? ` ${t('home.scoreOf', { scored: standing.scored })}` : '';
+  const of = standing.kind === 'score' ? ` ${t('home.scoreOf', { scored: standing.scored })}` : '';
   // The texts keep their start edge and their top while they shrink.
   const origin = rtl ? 'right top' : 'left top';
   // The score's letters at the bar's sizes, in lines as much smaller as the letters.
@@ -397,11 +408,7 @@ export function HomeHead({
   const ofLine = lineHeightFor(partSizes.lesson, direction);
 
   return (
-    <View
-      style={[styles.head, { height: headHeight }]}
-      pointerEvents="box-none"
-      testID="standing"
-    >
+    <View style={[styles.head, { height: headHeight }]} pointerEvents="box-none" testID="standing">
       <Field width={width} height={headHeight} mirrored={rtl} fieldProps={fieldProps} />
       <Animated.View style={[styles.field, contourStyle]} pointerEvents="none">
         <Lines
