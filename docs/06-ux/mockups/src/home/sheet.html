@@ -487,15 +487,15 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
   title = states ? 'Din plan: the states of the plan follower' : 'Din plan: the plan and its follower';
   sub = states
-    ? `S32 for WP-125 (#278), proposed: what the follower says in each state (SWR-APP-193 to SWR-APP-196, SWR-APP-201). It states facts and never presses: no red, no exclamation marks and no words of blame (D-165). Efter and Hinner inte take the app's amber, and Paus is grey.`
+    ? `S32 for WP-125 (#278), proposed: what the follower says in each state (SWR-APP-193 to SWR-APP-196, SWR-APP-201). It states facts and never presses: no exclamation marks and no words of blame (D-165). Each status takes the colour of what it means, as all of the page does: Före and I fas green, Efter orange, Hinner inte red and Paus grey, each with a dot beside its name.`
     : `S32 designed again for WP-125 (#278), as the PO decided on 2026-12-21 (D-165), proposed. The page answers four questions in the order a learner asks them: does my plan hold, what do I do today, what did I do this week, and how far is the way to the test. Three learners of D-165 who knew different amounts before they came.`;
   const phones = states ? [
     [PLAN_VIEW.done(), 'Klart för idag', 'and the offer of reminders',
-      `Elin back from her third step: 21 of her 20 minutes. The first time she finishes today's session, a sheet (C31) offers a daily reminder at the time she began, 19.08, rounded to the quarter. Inte nu closes it for good, and Settings change it (S24). Under it the next step for more, which Ett steg till starts.`],
+      `Elin back from her third step: 21 of her 20 minutes. The first time she finishes today's session, a sheet (C31) offers a daily reminder at the time she began, 19.08, rounded to the quarter. Inte nu closes it for good, and Settings change it (S24). Her steps show what their checks gave, in the symbols of C33, and under them the next step for more, which Ett steg till starts.`],
     [PLAN_VIEW.behind(), 'Efter', 'the forecast after the test',
-      `Elin after two slower weeks. In her pace she is kortklar 13 days after the test, and 30 minutes a day catch up, so today's session fills 30 minutes. Din vecka shows the slow days without a word of blame.`],
+      `Elin after two slower weeks, in orange. In her pace she is kortklar 13 days after the test, and 30 minutes a day catch up, so today's session fills 30 minutes. Din vecka shows the slow days without a word of blame.`],
     [PLAN_VIEW.out(), 'Hinner inte', 'and the suggestion to move the test',
-      `11 days before the test, the date would need more than 120 minutes a day. The status has its own action, Flytta provet, and the sheet comes once for each test date with the facts side by side (SWR-APP-195).`],
+      `11 days before the test, the date would need more than 120 minutes a day, in red, as is the fact in the sheet that says so. The status has its own action, Flytta provet, and the sheet comes once for each test date with the facts side by side (SWR-APP-195).`],
     [PLAN_VIEW.book(), 'No test date', 'Dags att boka provet?',
       `Noah two weeks in. His forecasts have stayed within a week for 7 days, so the plan suggests booking the test from the day of the forecast (SWR-APP-196). Without a status, the title gives the forecast alone.`],
     [PLAN_VIEW.pause(), 'Paus', 'four days without study',
@@ -504,15 +504,15 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       `Amina on the morning of her test, kortklar. The fifth phase, and a session of one step: a warm-up of 10 questions she knows, to start the day calm (SWR-APP-180).`],
   ] : [
     [PLAN_VIEW.noah(), 'Noah', 'has just begun and not booked: the first start',
-      `No test date, so no status, and no forecast before his third day. The title says that the plan begins, and the line says that the plan will suggest a date. His session is the plan's first moment with its lesson, 13 minutes of his 15.`],
+      `No test date, so no status, and no forecast before his third day. The title says that the plan begins, and the line says that the plan will suggest a date. His session is the plan's first moment with its lesson, 13 minutes of his 15, and Din vecka says what it will show.`],
     [PLAN_VIEW.elin(), 'Elin', 'has studied some: a week in',
-      `Före: kortklar 16 days before her test with 20 minutes a day. The phase Momenten, with her weakest area first. Her session has three moments, each started with its check; the first is done, and Börja starts the second.`],
+      `Före, in green: kortklar 16 days before her test with 20 minutes a day. The phase Momenten, with her weakest area first. Her session has three moments, each started with its check: the first is done and understood, and Börja starts the second, on the app's blue.`],
     [PLAN_VIEW.elinWeek(), 'Elin', 'scrolled to her week',
-      `Din vecka: each day a bar in the colours of the parts where she studied, with a gap between two colours, the goal as a dashed line, and each part in words. The arrow steps a week back; the forward arrow is off at this week.`],
+      `Din vecka: 2 h 47 min, 24 a day. Each day a capsule in the colours of the parts where she studied, today's minutes over its bar, and her goal as a dashed line. Under the bars, where the time went, the most first. The arrow steps a week back; the forward arrow is off at this week.`],
     [PLAN_VIEW.elinEnd(), 'Elin', 'scrolled to the end',
-      `The road to the test as Home draws it: green behind the car with the moments understood, the car at the moment of now, the next moments of her weakest area, and the flag at the test with the day that exam training begins. Then the plan's own pages.`],
+      `The road to the test as Home draws it, with the road, its stops and the car on one centre line. Behind the car the moments understood, with those partly and not understood counted in their colours; the car at the moment of now; the next moments of her weakest area; the flag at the test. Then the plan's own pages, Mina misstag in red.`],
     [PLAN_VIEW.amina(), 'Amina', 'knew a lot and has 10 days',
-      `I fas, in the phase Provträning. Her session is the practice of yesterday's 21 wrong answers and the checks of their 6 moments as one step. The next whole exam would take the day far over her 35 minutes, so the card says that it comes tomorrow.`],
+      `I fas, in the phase Provträning. Her session is the practice of yesterday's 21 wrong answers, flagged in red, and then the checks of the 6 moments behind them, flagged in orange. The next whole exam would take the day far over her 35 minutes, so the card says that it comes tomorrow.`],
   ];
   phones.forEach(([state, id, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
@@ -520,8 +520,8 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   html.push(side(SIDE, SIDE_W, states ? `
     <h2>The follower's states</h2>
     <ol>
-      <li><b>Före and I fas</b> in the plan's green, as Elin and Amina show on the first sheet.</li>
-      <li><b>Efter and Hinner inte</b> in the app's amber, with the minutes a day that the test day needs. Only Hinner inte has an action of its own.</li>
+      <li><b>Före and I fas</b> in green, as Elin and Amina show on the first sheet.</li>
+      <li><b>Efter in orange and Hinner inte in red</b>, with the minutes a day that the test day needs. Only Hinner inte has an action of its own.</li>
       <li><b>Paus</b> in grey, with the last day of study.</li>
       <li><b>No status</b> without a test date or before the third day of study: the forecast alone when there is one, and the suggestion to book when the forecasts hold still.</li>
     </ol>
@@ -532,11 +532,12 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     </ul>` : `
     <h2>What is new</h2>
     <ol>
-      <li><b>The status under the title.</b> The forecast is the title. Beside the status's tag, two short lines give the room to the test and the minutes a day that it needs (C40).</li>
-      <li><b>The phase.</b> Which of the five phases, what the learner does in it, and the way through the five on the plan's green.</li>
-      <li><b>Today's session (C41).</b> The minutes of the day against the daily goal, as a number and a green line, and each step with the drawing of the part where it is done and its minutes, Nu over the minutes of the step that Börja starts, and Klart in green on the steps done, with no tick.</li>
-      <li><b>Din vecka (C39).</b> The study time of the last 7 days as bars in the colours of the parts, the goal as a dashed line, and each part in words. The arrows step a week back.</li>
-      <li><b>The road as on Home.</b> Asphalt in a light black ahead of the car, green behind it, and the finish flag at the test.</li>
+      <li><b>The status under the title.</b> The forecast is the title. Beside the status in its colour, two short lines give the room to the test and the minutes a day that it needs (C40).</li>
+      <li><b>The phase.</b> Which of the five phases and what the learner does in it, on the plan's green with the wave's contour lines, and the way through the five, the phase of now filled as far as the learner has come in it.</li>
+      <li><b>Today's session (C41).</b> The minutes of the day against the daily goal, as a number and a green line, and each step with the drawing of its part and its minutes. The step that Börja starts stands on the app's blue with Nu, and a step done shows what its check gave.</li>
+      <li><b>Din vecka (C39).</b> The week's time as one large number and the mean a day. Seven capsules, today last, each made of the parts where the learner studied, today's minutes over its bar and the goal at the right. Then where the time went: the week split by part, and each part with its drawing and its minutes, the most first. The arrows step a week back.</li>
+      <li><b>The road as on Home</b>, in one drawing, so that the road, its stops and the car share one centre line: green behind the car, a light black ahead of it, and the finish line with the flag at the test.</li>
+      <li><b>Colours that mean something</b> (the PO, 2026-12-21). Red for wrong answers, a moment not understood and a test out of reach; orange for partly understood, what to read again and a plan behind; green for understood, done and on track; grey for not done and paused. A dot or the symbol of C33 goes with each, so that the colour is never the only sign. The plan's green stays the colour of progress, and the app's blue marks what Börja starts. The same rule is to hold in the whole app.</li>
     </ol>
     <div class="gap"></div>
     <h2>The same as the other parts</h2>

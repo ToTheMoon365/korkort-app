@@ -1,55 +1,67 @@
 /* S32 Din plan, designed again for the plan and its follower (D-165), a proposal for WP-125. What it adds
    to home.css, book.css and heads.css. Sizes are dp on an iPhone 15 (393 × 852). */
 
-/* The white cards of the page float as Home's card of the parts does. */
+/* The white cards of the page float as Home's card of the parts does, and the figures keep their width. */
 .session, .week, .suggest { border-radius: 24px; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.part { font-variant-numeric: tabular-nums; }
 
-/* The status under the title: its name in a tag, and one sentence of facts beside it. */
-.pstatus { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; }
-.spill { flex: none; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px;
-  font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
-.stext { flex: 1; min-width: 0; padding-top: 2px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+/* A flag: the colour of what a thing is, with a dot, so that the colour is never the only sign. */
+.fchip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 8px; border-radius: 12px;
+  font-weight: 600; font-size: 13px; line-height: 18px; white-space: nowrap; }
+.fchip i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.fchip svg { margin-left: -2px; }
+.fchip.lg { height: 28px; padding: 0 11px 0 10px; border-radius: 14px; font-size: 14px; line-height: 20px; }
+.fchip.lg i { width: 8px; height: 8px; }
+
+/* The status under the title: its flag, and the facts beside it. */
+.pstatus { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
+.pstatus .fchip { flex: none; }
+.stext { flex: 1; min-width: 0; padding-top: 3px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
 .actbtn { display: inline-flex; align-items: center; height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 12px;
   border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 15px; }
 
-/* The phase, on the plan's green: its name and its place among the five, what the learner does in it, and the
-   way through the five. */
-.phase { margin-top: 16px; padding: 14px 16px 16px; border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+/* The phase, on the plan's green with the wave's contour lines: its name and its place among the five, what
+   the learner does in it, and the way through the five. */
+.phase { position: relative; overflow: hidden; margin-top: 16px; padding: 16px 16px 18px; border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(30, 42, 59, .04); }
+.ptopo { position: absolute; right: 0; top: 0; }
+.phead, .pwhat, .ptrack { position: relative; }
 .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .phase .pname { font-weight: 600; font-size: 20px; line-height: 26px; }
 .phase .count { font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
 .phase .pwhat { margin-top: 2px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
-.ptrack { display: flex; gap: 4px; margin-top: 12px; }
-.ptrack i { flex: 1; height: 6px; border-radius: 3px; }
+.ptrack { display: flex; gap: 5px; margin-top: 14px; }
+.ptrack i { position: relative; flex: 1; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .85); overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(30, 42, 59, .06); }
+.ptrack i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 
-/* Today's session: the steps of the day, each with its part's drawing, its kind and its minutes. */
-.session { margin-top: 12px; padding: 14px 16px 6px; }
+/* Today's session: the steps of the day, each with its part's drawing, what it holds and its minutes. */
+.session { margin-top: 12px; padding: 16px 16px 6px; }
 .dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.dhead b { font-weight: 600; font-size: 17px; line-height: 23px; }
-.dhead span { font-size: 15px; line-height: 22px; color: var(--muted); white-space: nowrap; }
-.sbar { position: relative; height: 6px; margin-top: 10px; border-radius: 3px; background: #ece6dc; overflow: hidden; }
-.sbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.dhead > b { font-weight: 600; font-size: 17px; line-height: 23px; }
+.dhead > span { font-size: 15px; line-height: 22px; color: var(--muted); white-space: nowrap; }
+.dhead > span b { font-weight: 600; color: var(--text); }
+.sbar { position: relative; height: 8px; margin-top: 10px; border-radius: 4px; background: #efe9e0; overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(30, 42, 59, .05); }
+.sbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 .steps2 { margin-top: 6px; }
-.sstep { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 0; box-sizing: border-box; border-top: 1px solid #eee8de; }
+.sstep { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 10px 0; border-top: 1px solid #eee8de; }
 .sstep:first-child { border-top: 0; }
-.sstep.now { margin: 2px -8px; padding: 10px 8px; border-top: 0; border-radius: 16px; }
+.sstep.now { margin: 2px -8px; padding: 10px 8px; border-top: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(41, 88, 142, .12); }
 .sstep.now + .sstep { border-top: 0; }
 .sstep .art { flex: none; width: 40px; height: 40px; border-radius: 11px; overflow: hidden; }
 .sstep .txt { flex: 1; min-width: 0; }
 .sstep .nm { font-weight: 600; font-size: 16px; line-height: 22px; }
-.sstep .kd { font-size: 14px; line-height: 20px; color: var(--muted); }
-.sstep .kd b { font-weight: 600; }
+.sstep .kd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .sstep .smeta { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
-.sstep .smeta b { font-weight: 600; font-size: 14px; line-height: 20px; }
-.sstep .mins { flex: none; font-size: 15px; line-height: 22px; color: var(--ink); white-space: nowrap; }
+.sstep .smeta b { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
+.sstep .mins { font-size: 15px; line-height: 22px; color: var(--ink); white-space: nowrap; }
 .sstep.fin .nm { color: var(--muted); }
 .sstep.fin .art { opacity: .55; }
-.sstep .klart { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
-.sstep .klart i { width: 8px; height: 8px; border-radius: 4px; }
-.more { display: flex; flex-direction: column; padding: 10px 0 8px; border-top: 1px solid #eee8de; }
-.more .mlabel { font-weight: 600; font-size: 14px; line-height: 20px; }
-.more .mtext { font-size: 15px; line-height: 22px; color: var(--ink); }
-.more .mtext b { font-weight: 600; color: var(--text); }
+.smore { display: flex; flex-direction: column; padding: 10px 0 8px; border-top: 1px solid #eee8de; }
+.smore .mlabel { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
+.smore .mtext { font-size: 15px; line-height: 22px; color: var(--ink); }
+.smore .mtext b { font-weight: 600; color: var(--text); }
 .cnote { padding: 10px 0 8px; border-top: 1px solid #eee8de; font-size: 14px; line-height: 20px; color: var(--muted); }
 
 /* A suggestion of the plan follower, such as booking the test: a white card with the plan's calendar. */
@@ -61,57 +73,61 @@
 .suggest .sbtn { display: inline-flex; align-items: center; height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 12px;
   border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 15px; }
 
-/* Din vecka: seven bars of minutes, today last, each made of the parts where the learner studied, in their
-   colours, with a gap of 2 dp so that two colours never touch, and the daily goal as a dashed line across. */
-.week { margin-top: 12px; padding: 14px 16px 16px; }
-.whead { display: flex; justify-content: space-between; align-items: baseline; }
-.whead b { font-weight: 600; font-size: 17px; line-height: 23px; }
-.whead .tot { font-weight: 600; font-size: 17px; line-height: 23px; }
-.wsub { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-top: -2px; }
-.wsub > span:first-child { font-size: 14px; line-height: 20px; color: var(--muted); }
-.warrows { display: flex; margin-right: -12px; }
-.warrows i { display: flex; align-items: center; justify-content: center; width: 44px; height: 40px; }
-.warrows i.off { opacity: .3; }
-.chart { position: relative; margin-top: 8px; }
-.chart .base { position: absolute; right: 0; bottom: 0; height: 1px; background: #e6dfd3; }
-.chart .goal { position: absolute; right: 0; height: 0; border-top: 1.5px dashed; }
-.chart .glabel { position: absolute; left: 0; width: 44px; font-weight: 600; font-size: 12px; line-height: 15px; white-space: nowrap; }
-.chart .col { position: absolute; bottom: 1px; width: 22px; display: flex; flex-direction: column-reverse; gap: 2px; }
-.chart .col i { display: block; width: 22px; border-radius: 2px; }
-.chart .col i:last-child { border-radius: 7px 7px 2px 2px; }
-.chart .col.empty i { height: 4px; border-radius: 2px; background: #ece6dc; }
-.days { position: relative; height: 20px; margin-top: 6px; }
-.days span { position: absolute; width: 44px; margin-left: -22px; text-align: center; font-size: 13px; line-height: 18px; color: var(--muted); }
-.days span.today { color: var(--text); font-weight: 600; }
-.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee8de; }
-.legend div { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink); white-space: nowrap; }
-.legend div i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
-.legend div b { margin-left: auto; font-weight: 600; color: var(--text); }
-.wempty { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee8de; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+/* Din vecka: the week's time as one large number, seven capsules of minutes by part, the goal, and where the
+   time went. */
+.week { margin-top: 12px; padding: 16px 16px 14px; }
+.whead { display: flex; justify-content: space-between; align-items: center; height: 36px; margin-top: -6px; }
+.whead > b { font-weight: 600; font-size: 17px; line-height: 23px; }
+.warrows { display: flex; gap: 8px; }
+.warrows i { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #f3efe8; }
+.warrows i.off { opacity: .35; }
+.wtotal { margin-top: 2px; line-height: 38px; }
+.wtotal b { font-weight: 600; font-size: 32px; letter-spacing: -.5px; }
+.wtotal span { margin-left: 3px; font-weight: 600; font-size: 17px; color: var(--muted); }
+.wsub { font-size: 14px; line-height: 20px; color: var(--muted); }
+.chart2 { position: relative; margin-top: 14px; }
+.chart2 .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.chart2 .tick { position: absolute; right: 0; width: 34px; font-size: 12px; line-height: 18px; color: #7d8799; }
+.chart2 .tick.goal { font-weight: 600; }
+.chart2 .bubble { position: absolute; transform: translateX(-50%); height: 24px; padding: 0 9px; border-radius: 12px; background: #1e2a3b; color: #ffffff;
+  font-weight: 600; font-size: 13px; line-height: 24px; white-space: nowrap; box-shadow: 0 2px 6px rgba(30, 42, 59, .18); }
+.chart2 .bubble::after { content: ''; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: #1e2a3b; }
+.days2 { position: relative; height: 24px; margin-top: 8px; }
+.days2 span { position: absolute; top: 0; transform: translateX(-50%); height: 24px; padding: 0 8px; border-radius: 12px;
+  font-size: 13px; line-height: 24px; color: var(--muted); white-space: nowrap; }
+.days2 span.now { background: #1e2a3b; color: #ffffff; font-weight: 600; }
+.split { display: flex; gap: 2px; height: 10px; margin-top: 18px; border-radius: 5px; overflow: hidden; }
+.split i { display: block; min-width: 4px; }
+.plist { margin-top: 6px; }
+.prow2 { display: flex; align-items: center; gap: 12px; height: 42px; }
+.prow2 + .prow2 { border-top: 1px solid #f1ece4; }
+.prow2 .pico { flex: none; width: 30px; height: 30px; border-radius: 9px; overflow: hidden; }
+.prow2 .pnm { flex: 1; font-size: 15px; line-height: 22px; color: var(--ink); }
+.prow2 b { font-weight: 600; font-size: 15px; line-height: 22px; }
+.wempty { margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee8de; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
 
-/* The road, as Home's Din plan draws it: asphalt in a light black ahead of the car, green behind it, the white
-   line along all of it and the finish flag at the test. */
+/* The road, as Home's Din plan draws it, in one drawing so that the road, its stops and the car share one
+   centre line. */
 .roadhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 24px; padding: 0 2px; }
 .roadhead b { font-weight: 600; font-size: 17px; line-height: 23px; white-space: nowrap; }
 .roadhead span { font-size: 14px; line-height: 20px; color: var(--muted); text-align: right; }
-.road2 { margin-top: 10px; border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
-.r2band { position: absolute; left: 18px; top: 0; width: 22px; border: 2.2px solid #43484f; border-top: 0; border-radius: 0 0 13px 13px; background: #565b62;
-  box-shadow: 1px 2px 0 rgba(30, 42, 59, .12); }
-.r2green { position: absolute; left: 18px; top: 0; width: 22px; border: 2.2px solid #17663a; border-top: 0; border-bottom: 0; }
-.r2line { position: absolute; left: 30.4px; top: 0; width: 1.5px; background: repeating-linear-gradient(#ffffff 0 6px, transparent 6px 12px); }
+.road2 { margin-top: 10px; border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(30, 42, 59, .04); }
+.r2svg { position: absolute; left: 0; top: 0; }
 .r2rows { position: absolute; left: 0; right: 0; top: 8px; }
-.r2stop { position: relative; display: flex; align-items: center; padding: 0 14px 0 60px; }
-.r2dot { position: absolute; left: 23px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #ffffff; border: 2.5px solid #43484f; box-sizing: border-box; }
-.r2dot.behind { width: 18px; height: 18px; left: 22px; margin-top: -9px; }
+.r2stop { position: relative; display: flex; align-items: center; padding: 0 14px 0 70px; }
 .r2name { font-size: 16px; line-height: 22px; }
 .r2name b { font-weight: 600; }
 .r2name small { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.r2chips { display: flex; gap: 6px; margin-top: 5px; }
 .r2stop.r2more .r2name { font-size: 14px; line-height: 20px; color: var(--ink); }
-.r2car { position: absolute; left: 17px; top: 50%; margin-top: -20px; }
-.r2card { flex: 1; padding: 10px 14px; border-radius: 16px; border: 2px solid; background: var(--surface);
-  box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.r2card { flex: 1; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--accent); background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .08); }
+.r2card .nlabel { color: var(--accent); }
 .r2card .area { font-size: 13px; line-height: 18px; color: var(--muted); }
-.rflag { position: absolute; left: 27px; top: 50%; margin-top: -29px; }
+
+/* A tile of the plan's own pages may carry a flag under its name: its dot and its words. */
+.tile .tflag { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.tile .tflag i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
 
 /* A sheet (C31) over the dimmed page, from the foot, as the app's sheets are. */
 .dim { position: absolute; inset: 0; background: rgba(30, 42, 59, .5); }
