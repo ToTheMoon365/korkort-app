@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.48
+version: 1.49
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 141 test cases: 24 unit, 13 component, 8 integration, 86 system, 6 review, 4 analysis.
+This file has 143 test cases: 24 unit, 14 component, 8 integration, 87 system, 6 review, 4 analysis.
 
 ## 1. Practice
 
@@ -1589,7 +1589,7 @@ id: TC-APP-128
 title: State from the check
 verifies: SWR-APP-163, SYS-209
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-129 State shown
@@ -1769,7 +1769,7 @@ id: TC-APP-143
 title: The states explained
 verifies: SWR-APP-184
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -1825,3 +1825,4 @@ status: approved
 | 1.46 | 2026-12-20 | Change request for D-145: TC-APP-076 is not run in the pilot, because the pilot takes no payments. It runs before the launch. |
 | 1.47 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds TC-APP-125 to TC-APP-141 for the lesson and its read-aloud, the check and the state of a moment, Din plan's road, its order and the moment of now, the next step with its reason and kortklar, the forecast, the study time, the likely score, the answers of the checks, the warm-up and the first result. TC-APP-036 opens the book and the lesson of a question's moment, TC-APP-038 checks the daily goal in minutes, and TC-APP-124 starts a beginner with the plan's first moment. The introduction counts every test case. |
 | 1.48 | 2026-12-21 | Change request for D-156 and D-157: TC-APP-129 checks that a row shows the state as a symbol only. TC-APP-142 verifies the free moments, and TC-APP-143 the symbols explained at the end of Boken. |
+| 1.49 | 2026-12-21 | WP-132: TC-APP-128 and TC-APP-143 pass in the automated tests of the core, the store and Boken. The introduction counts TC-APP-142 and TC-APP-143. |
