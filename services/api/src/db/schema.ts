@@ -336,8 +336,8 @@ export const officialResults = pgTable(
 
 /**
  * The order in which the API takes the changes of every account: answer
- * events and settings. A device's sync asks for the changes after the last
- * one it has (SWR-API-065).
+ * events, settings and the answers of the first questions. A device's sync
+ * asks for the changes after the last one it has (SWR-API-065).
  */
 export const syncChanges = pgSequence('sync_changes');
 
@@ -371,6 +371,22 @@ export const answerEvents = pgTable(
 
 /** The learner's settings (SWR-API-068). The newest change wins. */
 export const settings = pgTable('settings', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  values: jsonb('values').notNull(),
+  /** When the device changed them, in milliseconds since 1970. */
+  changedAt: bigint('changed_at', { mode: 'number' }).notNull(),
+  change: bigint('change', { mode: 'number' }).notNull().default(nextChange()),
+});
+
+/**
+ * The answers of a new learner's first questions (S31): the chosen name, the
+ * picture, the licence package, the level and the planned test date
+ * (SWR-API-106, D-140). They are personal data, deleted with the account.
+ * The newest change wins, as for the settings.
+ */
+export const profiles = pgTable('profiles', {
   userId: uuid('user_id')
     .primaryKey()
     .references(() => users.id, { onDelete: 'cascade' }),
