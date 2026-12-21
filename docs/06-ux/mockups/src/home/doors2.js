@@ -121,3 +121,18 @@ const DOORS_C = {
   bElin: () => screenDoors('bKept', ELIN_C),
   bElinEnd: () => screenDoors('bKept', ELIN_C, DOORS_END.bKept),
 };
+
+// C with the head as a slim bar (headBar in heads.js): the doors pass under the bar. Noah's next step has
+// a title of two lines, so his sheet stands 26 dp higher and Home scrolls 26 dp further.
+const screenBar = (L, scroll = 0) => {
+  const g = greenAt(L.share);
+  return `<div class="phone"><div class="layer"><div class="home" style="top:${DOORS_B - scroll}px">${rowsCardC(L, g)}</div>${headBar(L, scroll)}</div>
+    ${footSheet(L, g)}<div class="gb"></div>${statusBar}</div>`;
+};
+const DOORS_BAR = {
+  elin: () => screenBar(ELIN_C),
+  elinHalf: () => screenBar(ELIN_C, BAR_COLLAPSE / 2),
+  elinEnd: () => screenBar(ELIN_C, DOORS_END.c),
+  aminaEnd: () => screenBar(AMINA_C, DOORS_END.c),
+  noahEnd: () => screenBar(NOAH_C, DOORS_END.c + 26),
+};

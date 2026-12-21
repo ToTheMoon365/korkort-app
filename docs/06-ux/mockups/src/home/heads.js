@@ -215,3 +215,33 @@ const HOME_B = {
   noah: () => screenB(NOAH_NOW),
   amina: () => screenB(AMINA_NOW),
 };
+
+// ---------------------------------------------------------------- the head as a slim bar
+
+// The head pressed to a slim bar when Home scrolls, which the PO asked to try on 2026-12-21, so that the
+// learner's card in its ring and the likely score stay in sight. Over the first 136 dp of the scroll the
+// arc presses to a band of one line in the same blue, whose edge keeps a little of the arc's rise, and its
+// left end goes up with the doors, so nothing jumps. The ring goes up into the band and shrinks to 36 dp,
+// beside the settings button, and the likely score goes up and shrinks to the line of the band. The
+// greeting, the days to the test and the range fade out over the first 54 dp, because the band has room
+// for the standing only. The doors pass under the band, which casts a soft shadow on them. Scrolled to its
+// end, Din plan stands 13 dp under the band, about as far as the cards stand from each other.
+const ARC_BAR = [[PW, 78], [296, 79], [168, 81.5], [0, 82]];
+const BAR_COLLAPSE = 136, BAR_RING = [305, 48], BAR_RING_SCALE = 40 / 102;
+const headBar = (L, scroll = 0) => {
+  const t = clamp(scroll / BAR_COLLAPSE), c = HEAD_BLUE, s = L.score, at = (a, b) => n(lerp(a, b, t));
+  const edge = ARC_EDGE.map(([x, y], i) => [at(x, ARC_BAR[i][0]), at(y, ARC_BAR[i][1])]);
+  const path = `M0 0 H${PW} V${edge[0][1]} C${edge[1]} ${edge[2]} ${edge[3]} Z`;
+  const gone = `opacity:${n(clamp(1 - t * 2.5))}`, top = at(98, 30);
+  const words = `<div class="hello" style="top:${n(34 - scroll)}px;${gone}">Hej ${L.who.name}</div>
+    <div class="days" style="top:${n(70 - scroll)}px;color:${c.ink};${gone}">${L.sub}</div>
+    ${s.first ? `<div class="first" style="top:${at(102, 28)}px;font-size:${at(18, 15)}px;line-height:${at(24, 20)}px;width:${at(236, 240)}px">${s.first}</div>`
+    : `<div class="score" style="top:${top}px"><b style="font-size:${at(44, 26)}px;line-height:${at(50, 32)}px">${s.value}</b><span style="color:${c.ink};font-size:${at(17, 15)}px">${s.of}</span></div>
+    <div class="range" style="top:${n(top + lerp(50, 32, t))}px;color:${c.ink};${gone}">${s.small}</div>`}`;
+  const [rx, ry] = [lerp(ARC_RING[0], BAR_RING[0], t), lerp(ARC_RING[1], BAR_RING[1], t)];
+  return `<div class="hx" style="filter:drop-shadow(0 6px 14px rgba(30, 42, 59, ${n(0.1 * t)}))">${headField(path, c, 236)}${words}
+    <div style="position:absolute;left:${n(rx - 51)}px;top:${n(ry - 51)}px;width:102px;height:102px;transform:scale(${at(1, BAR_RING_SCALE)})">
+      <div class="collar" style="left:0;top:0"></div>
+      <div class="ringat" style="left:5px;top:5px">${ringWithMark(cardOf(L.who), 92, s.ring, c.track, s.mark, c.ink)}</div></div>
+    <div style="position:absolute;left:0;top:${at(0, -4)}px;width:${PW}px">${headGear}</div></div>`;
+};

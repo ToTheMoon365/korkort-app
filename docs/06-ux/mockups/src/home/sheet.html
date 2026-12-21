@@ -431,6 +431,31 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>Teorikunskap</b> opens the chapters of the book (S39), under the new name.</li>
     </ul>
   </div>`);
+} else if (VIEW === 'bar') {
+  // The head as a slim bar when Home scrolls, which the PO asked to try on 2026-12-21, beside the head
+  // that fades out (sheet.html?view=c), which stays if the PO prefers it.
+  const SIDE = X(5), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 80;
+  title = 'Home: the head as a slim bar when Home scrolls';
+  sub = `Asked for by the PO on 2026-12-21: the learner's card in its ring and the likely score stay in sight when Home scrolls. Shown beside the head that fades out, which stays if the PO prefers it. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [[DOORS_BAR.elin(), 'Elin', 'at rest'], [DOORS_BAR.elinHalf(), 'Elin', 'halfway'], [DOORS_BAR.elinEnd(), 'Elin', 'scrolled to the end'],
+    [DOORS_C.elinEnd(), 'Elin', 'the head that fades, as before'], [DOORS_BAR.aminaEnd(), 'Amina', 'scrolled to the end'], ];
+  phones.forEach(([state, who, text], i) => { framed(state, X(i), TOP); cap(X(i), TOP, who, text); });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>The slim bar</h2>
+    <ol>
+      <li><b>The arc presses to a band</b> in the same blue of one line over the first 136 dp of the scroll. Its edge keeps a little of the arc's rise, and its left end goes up with the doors, so that nothing jumps.</li>
+      <li><b>The learner's card in its ring goes up into the band</b> and shrinks to 36 dp, beside the settings button. The pass mark stays a dot on the ring.</li>
+      <li><b>The likely score goes up and shrinks</b> to the line of the band.</li>
+      <li><b>The greeting, the days to the test and the range fade out</b> over the first 54 dp, because the band has room for the standing only.</li>
+      <li><b>The doors pass under the band</b>, which casts a soft shadow on them. Scrolled to its end, Din plan stands 13 dp under the band, about as far as the cards stand from each other, so that no card ends just at its edge.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The head that fades</h2>
+    <ul>
+      <li>The fourth phone shows the head as before: it goes up with the doors, its words, ring and settings button fade out, and only the blue edge stays under the status bar. It stays if the PO prefers it.</li>
+    </ul>
+  </div>`);
 } else if (VIEW === 'bkept') {
   // B, kept at the PO's wish on 2026-12-21 in case of a change, with the door to Övning and the PO's order.
   const SIDE = X(2), SIDE_W = 520;
