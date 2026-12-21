@@ -168,6 +168,24 @@ describe('Boken (SWR-APP-047, SWR-APP-164, SWR-APP-184)', () => {
     await press('Börja läsa');
     expect(screen.getByRole('header', { name: lessonOf(first.id).title.sv })).toBeOnTheScreen();
   });
+
+  it('puts the lesson opened last on top, until its moment is understood', async () => {
+    const opened = momentOf('test-moment-2-3');
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press('Kapitel 2, Testområde 2, 0 av 3 förstådda');
+    await press(`${opened.name.sv}, Inte gjort`);
+    await press('Tillbaka');
+
+    const next = screen.getByTestId('book-next');
+    expect(within(next).getByText('Läs härnäst')).toBeOnTheScreen();
+    expect(within(next).getByText(opened.name.sv)).toBeOnTheScreen();
+
+    await press('Läs lektionen');
+    await press('Gör kontrollen');
+    await answer(opened.id, [true, true, true]);
+    await press('Klar');
+    expect(within(screen.getByTestId('book-next')).getByText(first.name.sv)).toBeOnTheScreen();
+  });
 });
 
 describe('a lesson (SWR-APP-159)', () => {

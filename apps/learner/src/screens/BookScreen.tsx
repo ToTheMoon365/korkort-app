@@ -24,6 +24,7 @@ import { BookBar, BookTag } from '../book/BookBar';
 import { bookColours, stateOrder } from '../book/bookColours';
 import { BookFooter } from '../book/BookFooter';
 import { LockMark, StateSymbol } from '../book/StateSymbol';
+import { lastLesson } from '../book/lastLesson';
 import { useCountWord, useStateWord } from '../book/stateWords';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
@@ -75,14 +76,17 @@ function Book({ release }: { release: InstalledRelease }) {
 
   const [moments] = useState(() => publishedMoments(db, packageId));
   const [withLessons] = useState(() => momentsWithLessons(db, packageId));
-  // A check changes the state of its moment, so the checks are read again
-  // each time Boken comes into view. They are read in state and effects, not
-  // while rendering, because the React Compiler may reuse a value computed
-  // while rendering. useFocusEffect needs a stable callback.
+  // A check changes the state of its moment, and a lesson opened changes the
+  // lesson on top, so both are read again each time Boken comes into view.
+  // They are read in state and effects, not while rendering, because the
+  // React Compiler may reuse a value computed while rendering.
+  // useFocusEffect needs a stable callback.
   const [checks, setChecks] = useState(() => latestChecks(db, packageId));
+  const [lastOpened, setLastOpened] = useState(() => lastLesson(packageId));
   useFocusEffect(
     useCallback(() => {
       setChecks(latestChecks(db, packageId));
+      setLastOpened(lastLesson(packageId));
     }, [db, packageId]),
   );
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
@@ -94,6 +98,7 @@ function Book({ release }: { release: InstalledRelease }) {
     withLessons,
     checks,
     access,
+    lastOpened,
   });
   const { next } = book;
   const nextLesson = next === undefined ? undefined : lessonOf(db, packageId, next.moment.id);

@@ -37,13 +37,14 @@ export interface Book {
   chapters: BookChapter[];
   momentCount: number;
   /**
-   * The lesson to read next, on top of Boken: the first moment of the plan
-   * that the learner may open, whose lesson the release has and that the
-   * learner has not understood yet, or the first that they may open when
-   * they have understood every one.
+   * The lesson to read next, on top of Boken (S39): the lesson that the
+   * learner opened last while they have not understood its moment, and
+   * otherwise the first moment of the plan that they may open, whose lesson
+   * the release has and that they have not understood yet, or the first that
+   * they may open when they have understood every one.
    */
   next: BookMoment | undefined;
-  /** Whether the learner has taken a whole check of a moment. */
+  /** Whether the learner has opened a lesson or taken a whole check of a moment. */
   started: boolean;
 }
 
@@ -56,10 +57,19 @@ interface BookFacts {
   /** The answers of the latest whole check of each moment, by the moment's ID. */
   checks: ReadonlyMap<string, readonly StoredCheckAnswer[]>;
   access: Access;
+  /** The moment whose lesson the learner opened last, if any. */
+  lastOpened?: string | undefined;
 }
 
 /** The book of the package for the learner. */
-export function bookOf({ testAreas, moments, withLessons, checks, access }: BookFacts): Book {
+export function bookOf({
+  testAreas,
+  moments,
+  withLessons,
+  checks,
+  access,
+  lastOpened,
+}: BookFacts): Book {
   const free = freeMoments(moments);
   const shown = (moment: StoredMoment): BookMoment => ({
     moment,
@@ -85,11 +95,15 @@ export function bookOf({ testAreas, moments, withLessons, checks, access }: Book
     .flatMap((chapter) => chapter.moments)
     .filter((moment) => moment.lock === 'open' && moment.hasLesson)
     .sort((a, b) => a.moment.plan - b.moment.plan);
+  const notUnderstood = readable.filter((moment) => moment.state !== 'understood');
   return {
     chapters,
     momentCount: moments.length,
-    next: readable.find((moment) => moment.state !== 'understood') ?? readable[0],
-    started: checks.size > 0,
+    next:
+      notUnderstood.find((moment) => moment.moment.id === lastOpened) ??
+      notUnderstood[0] ??
+      readable[0],
+    started: checks.size > 0 || lastOpened !== undefined,
   };
 }
 

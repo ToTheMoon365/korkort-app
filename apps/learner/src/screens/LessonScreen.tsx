@@ -2,7 +2,7 @@ import type { Provision } from '@kortklar/content-schema';
 import type { InstalledRelease, StoredLesson } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -10,6 +10,7 @@ import { checkMinutes, readShare } from '../book/book';
 import { BookBar, BookTag } from '../book/BookBar';
 import { bookColours } from '../book/bookColours';
 import { BookFooter } from '../book/BookFooter';
+import { rememberLesson } from '../book/lastLesson';
 import { MomentGate, type OpenMoment } from '../book/MomentGate';
 import { SourceTags } from '../book/SourceTags';
 import { ContentImage } from '../content/ContentImage';
@@ -66,6 +67,10 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
   const { moment, lesson, chapter } = open;
   const title = textIn(lesson.title, language);
   const questions = lesson.check.length;
+  // Boken shows this lesson on top until the learner has understood its moment.
+  useEffect(() => {
+    rememberLesson(release.package, moment.id);
+  }, [release.package, moment.id]);
 
   return (
     <View style={[styles.screen, { direction }]} testID="lesson">

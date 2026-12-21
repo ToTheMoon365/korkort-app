@@ -110,6 +110,30 @@ describe('the book (SWR-APP-047)', () => {
     for (const moment of moments) facts.checks.set(moment.id, check(moment.id, [true, true, true]));
     expect(bookOf(facts).next?.moment.id).toBe('test-moment-1-1');
   });
+
+  it('reads next the lesson opened last, until its moment is understood', () => {
+    const facts = {
+      testAreas,
+      moments,
+      withLessons: allLessons,
+      checks: new Map<string, StoredCheckAnswer[]>(),
+      access: 'open' as const,
+      lastOpened: 'test-moment-2-3',
+    };
+    expect(bookOf(facts).next?.moment.id).toBe('test-moment-2-3');
+
+    // A check with a gap leaves it on top, to be read again.
+    facts.checks.set('test-moment-2-3', check('test-moment-2-3', [true, false, false]));
+    expect(bookOf(facts).next?.moment.id).toBe('test-moment-2-3');
+
+    // Understood, it gives way to the plan.
+    facts.checks.set('test-moment-2-3', check('test-moment-2-3', [true, true, true]));
+    expect(bookOf(facts).next?.moment.id).toBe('test-moment-1-1');
+
+    // A lesson opened last that the learner may no longer open gives way too.
+    const signedOut = { ...facts, access: 'signed out' as const, lastOpened: 'test-moment-3-3' };
+    expect(bookOf(signedOut).next?.moment.id).toBe('test-moment-1-1');
+  });
 });
 
 describe('the free moments in the book (SWR-APP-183)', () => {
