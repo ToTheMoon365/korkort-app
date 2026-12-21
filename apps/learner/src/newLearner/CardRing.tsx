@@ -42,11 +42,33 @@ export function cardInRing(left: number, top: number, size: number) {
  * accent stands out from the page by more than 3 to 1, and the row under the
  * button says the same in words, so the ring is not the only sign.
  */
-export function CardRing({ size, filled }: { size: number; filled: SharedValue<number> }) {
+export function CardRing({
+  size,
+  filled,
+  colours: ringColours = {
+    disc: brandColours.cardShade,
+    track: colours.divider,
+    arc: colours.accent,
+  },
+  mark,
+}: {
+  size: number;
+  filled: SharedValue<number>;
+  /** The soft disc, the track and the arc, which Home draws in the head's colours (S01, D-163). */
+  colours?: { disc: string; track: string; arc: string };
+  /**
+   * The pass mark as a small dot on the track, `at` of the way round from the
+   * top, in `colour`, so that the learner sees the arc pass it (S01, D-163).
+   */
+  mark?: { at: number; colour: string };
+}) {
   const { line, middle, radius, disc } = ringOf(size);
   const length = 2 * Math.PI * radius;
+  const markAngle = ((mark?.at ?? 0) * 2 - 0.5) * Math.PI;
+  // An empty ring draws no arc, not even the dot of its round end.
   const arc = useAnimatedProps(() => ({
     strokeDashoffset: length * (1 - Math.min(1, Math.max(0, filled.get()))),
+    strokeOpacity: filled.get() > 0 ? 1 : 0,
   }));
   return (
     <Svg
@@ -57,13 +79,13 @@ export function CardRing({ size, filled }: { size: number; filled: SharedValue<n
       importantForAccessibility="no-hide-descendants"
       testID="card-ring"
     >
-      <Circle cx={middle} cy={middle} r={disc} fill={brandColours.cardShade} />
+      <Circle cx={middle} cy={middle} r={disc} fill={ringColours.disc} />
       <Circle
         cx={middle}
         cy={middle}
         r={radius}
         fill="none"
-        stroke={colours.divider}
+        stroke={ringColours.track}
         strokeWidth={line}
       />
       <AnimatedCircle
@@ -71,13 +93,24 @@ export function CardRing({ size, filled }: { size: number; filled: SharedValue<n
         cy={middle}
         r={radius}
         fill="none"
-        stroke={colours.accent}
+        stroke={ringColours.arc}
         strokeWidth={line}
         strokeLinecap="round"
         strokeDasharray={`${String(length)} ${String(length)}`}
         animatedProps={arc}
         transform={`rotate(-90 ${String(middle)} ${String(middle)})`}
       />
+      {mark === undefined ? null : (
+        <Circle
+          cx={middle + radius * Math.cos(markAngle)}
+          cy={middle + radius * Math.sin(markAngle)}
+          r={(4.2 * size) / 92}
+          fill={mark.colour}
+          stroke="#ffffff"
+          strokeWidth={(1.8 * size) / 92}
+          testID="card-ring-mark"
+        />
+      )}
     </Svg>
   );
 }

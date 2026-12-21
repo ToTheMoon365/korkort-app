@@ -47,7 +47,7 @@ function isChecked(name: string | RegExp): boolean {
 /** From the settings to the first question of test area 1. */
 async function practiseFromSettings() {
   await press('Tillbaka');
-  await press('Öva');
+  await press(/^Övning, /);
   await press('Testområde 1, 30 frågor');
 }
 
@@ -80,7 +80,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await press('Avsluta');
     await press('Tillbaka');
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
     await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /English/ }));
     expect(isChecked(/English/)).toBe(true);
     await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /العربية/ }));

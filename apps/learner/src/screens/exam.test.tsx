@@ -89,7 +89,7 @@ async function startApp() {
 
 async function startExam(limit?: RegExp) {
   await startApp();
-  await press('Gör ett prov');
+  await press(/^Prov, /);
   if (limit !== undefined) await press(limit, 'radio');
   await press('Starta provet');
 }
@@ -116,7 +116,7 @@ afterEach(() => {
 describe('starting an exam (SWR-APP-012, SWR-APP-022)', () => {
   it('shows the exam format of the package before the start', async () => {
     await startApp();
-    await press('Gör ett prov');
+    await press(/^Prov, /);
 
     expect(screen.getByRole('header', { name: 'Prov' })).toBeOnTheScreen();
     expect(screen.getByText('Frågor: 12')).toBeOnTheScreen();
@@ -126,7 +126,7 @@ describe('starting an exam (SWR-APP-012, SWR-APP-022)', () => {
 
   it('TC-APP-018 offers the normal and both extended time limits, and submits the exam at the chosen one', async () => {
     await startApp();
-    await press('Gör ett prov');
+    await press(/^Prov, /);
 
     expect(
       screen.getAllByRole('radio').map((option) => String(option.props.accessibilityLabel)),
@@ -157,7 +157,7 @@ describe('starting an exam (SWR-APP-012, SWR-APP-022)', () => {
     // The preview of the car B drafts has 20 questions in one test area.
     jest.mocked(releases.bundledReleases).mockRestore();
     await startApp();
-    await press('Gör ett prov');
+    await press(/^Prov, /);
 
     expect(
       screen.getByText('Paketet har ännu inte tillräckligt många frågor för ett prov.'),
@@ -290,7 +290,7 @@ describe('during the exam', () => {
     await act(() => {
       router.back();
     });
-    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
   });
 });
 
@@ -408,7 +408,7 @@ describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
 
     await press('Tillbaka');
     await press('Klar');
-    expect(screen.getByRole('button', { name: 'Gör ett prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
   });
 });
 
@@ -416,7 +416,7 @@ describe('the exam in Arabic (SWR-APP-060)', () => {
   it('lays out the exam from right to left, with the arrow back to the question mirrored', async () => {
     setDeviceLanguage('ar', 'rtl');
     await startApp();
-    await fireEvent.press(screen.getByTestId('exam'));
+    await fireEvent.press(screen.getByTestId('door-exam'));
     expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
 
     await fireEvent.press(screen.getByTestId('start-exam'));
@@ -435,7 +435,7 @@ describe("the development build's choice of package", () => {
   it('studies the preview of the drafts first, and the test package once the PO chooses it in the settings', async () => {
     jest.mocked(releases.bundledReleases).mockRestore();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
 
     expect(screen.getByRole('header', { name: 'Paket' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Förhandsvisning av B-utkasten' })).toBeChecked();
@@ -443,30 +443,30 @@ describe("the development build's choice of package", () => {
     expect(screen.getByRole('radio', { name: 'Testpaketet' })).toBeChecked();
 
     await press('Tillbaka');
-    await press('Gör ett prov');
+    await press(/^Prov, /);
     expect(screen.getByText('Frågor: 12')).toBeOnTheScreen();
 
     // The choice stays when the app starts again.
     await screen.unmount();
     await startApp();
-    await press('Gör ett prov');
+    await press(/^Prov, /);
     expect(screen.getByText('Frågor: 12')).toBeOnTheScreen();
   });
 
   it('offers no choice in a production build, which ignores a choice made before', async () => {
     jest.mocked(releases.bundledReleases).mockRestore();
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
     await press('Testpaketet', 'radio');
 
     // The same device starts a production build, which keeps the store.
     await screen.unmount();
     setDevelopmentBuild(false);
     await startApp();
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
     expect(screen.queryByRole('header', { name: 'Paket' })).toBeNull();
     await press('Tillbaka');
-    await press('Gör ett prov');
+    await press(/^Prov, /);
     expect(
       screen.getByText('Paketet har ännu inte tillräckligt många frågor för ett prov.'),
     ).toBeOnTheScreen();

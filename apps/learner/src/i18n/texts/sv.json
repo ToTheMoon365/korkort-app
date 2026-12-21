@@ -1,13 +1,76 @@
 {
   "start": {
-    "tagline": "Förbered dig inför kunskapsprovet för körkort",
     "settings": "Inställningar",
-    "practise": "Öva",
     "noContent": "Det finns inga frågor på enheten ännu.",
-    "exam": "Gör ett prov",
-    "book": "Boken",
-    "progress": "Framsteg",
-    "signs": "Vägmärken"
+    "progress": "Framsteg"
+  },
+  "home": {
+    "hello": "Hej {{name}}",
+    "helloNoName": "Hej!",
+    "days_one": "{{count}} dag till provet",
+    "days_other": "{{count}} dagar till provet",
+    "testToday": "Provet är i dag",
+    "testPassed": "Provdagen har varit",
+    "noTest": "Inget prov bokat än",
+    "firstPicture_one": "Din första bild kommer efter {{count}} fråga.",
+    "firstPicture_other": "Din första bild kommer efter {{count}}\u00a0frågor.",
+    "firstPictureLeft_one": "Din första bild kommer efter {{count}} fråga till.",
+    "firstPictureLeft_other": "Din första bild kommer efter {{count}}\u00a0frågor till.",
+    "noScore": "Din första bild kommer när alla områden har frågor.",
+    "scoreOf": "av {{scored}}",
+    "scoreLine": "Trolig poäng {{low}}–{{high}} · gräns {{passMark}}",
+    "scoreSpoken": "Trolig poäng {{score}} av {{scored}}, troligen mellan {{low}} och {{high}}. Gränsen är {{passMark}}.",
+    "openProgress": "Visar dina framsteg",
+    "start": "Börja",
+    "parts": {
+      "plan": "Din plan",
+      "book": "Teorikunskap",
+      "signs": "Vägmärken",
+      "practice": "Övning",
+      "exam": "Prov",
+      "sim": "Simulator",
+      "drive": "Övningskörning"
+    },
+    "doors": {
+      "planStart_one": "{{count}} moment",
+      "planStart_other": "{{count}} moment, ett i taget",
+      "planProgress_one": "{{understood}} av {{count}} moment förstådda",
+      "planProgress_other": "{{understood}} av {{count}} moment förstådda",
+      "bookUnderstood_one": "{{count}} förstådd",
+      "bookUnderstood_other": "{{count}} förstådda",
+      "bookAgain_one": "{{understood}} förstådda, {{count}} att läsa igen",
+      "bookAgain_other": "{{understood}} förstådda, {{count}} att läsa igen",
+      "bookAgainOnly_one": "{{count}} att läsa igen",
+      "bookAgainOnly_other": "{{count}} att läsa igen",
+      "practiceWeakest": "Svagast just nu: {{area}}",
+      "practiceStart": "Hitta dina starka och svaga sidor",
+      "exam": "{{questions}} frågor på {{minutes}} minuter",
+      "sim": "Trafiksituationer att lösa",
+      "signs": "Alla skyltar och vad de betyder",
+      "drive": "Inför nästa körlektion"
+    },
+    "next": {
+      "label": "Nästa steg",
+      "lessonMeta_one": "{{count}} fråga · ca {{minutes}} min",
+      "lessonMeta_other": "{{count}} frågor · ca {{minutes}} min",
+      "first": "Här börjar planen.",
+      "next": "Nästa moment i planen.",
+      "gap": "Kontrollen visade en lucka. Läs igen.",
+      "practiceTitle": "Frågor från alla områden",
+      "practiceLevel": "Så ser planen var du står.",
+      "practiceMore": "Du har förstått alla moment som du kan läsa nu.",
+      "practiceAll": "De frågor som du behöver mest kommer först.",
+      "examTitle": "Ett helt prov",
+      "examMeta_one": "{{count}} fråga · {{minutes}} min",
+      "examMeta_other": "{{count}} frågor · {{minutes}} min",
+      "exam": "Provet är snart. Se var du står."
+    },
+    "soon": {
+      "title": "Under utveckling",
+      "plan": "Här kommer din plan, moment för moment, och dagen då du är kortklar.",
+      "sim": "Här kommer trafiksituationer som du löser själv, och du ser vad som händer.",
+      "drive": "Här kommer dina övningskörningar och det du kan öva inför nästa körlektion."
+    }
   },
   "launch": {
     "tagline": "Appen som hjälper dig att klara kunskapsprovet"
@@ -483,7 +546,7 @@
     "next": "Nästa månad"
   },
   "book": {
-    "title": "Boken",
+    "title": "Teorikunskap",
     "close": "Stäng kontrollen",
     "empty": "Det finns ingen bok på enheten ännu.",
     "missing": "Lektionen finns inte på enheten.",

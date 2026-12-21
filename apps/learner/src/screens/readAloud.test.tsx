@@ -93,7 +93,7 @@ describe('read-aloud (SWR-APP-064, SWR-APP-065, SWR-APP-067)', () => {
     await renderRouter(routes, { initialUrl: '/settings' });
     await fireEvent.press(screen.getByTestId('speed-1.25'));
     await press('Tillbaka');
-    await press('Öva');
+    await press(/^Övning, /);
     await press('Testområde 2, 30 frågor');
     await press('Läs upp');
 

@@ -77,7 +77,7 @@ beforeEach(() => {
 describe('open-source notices (SWR-APP-142)', () => {
   it('opens from the settings and lists every package with its version and licence', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByText('Inställningar'));
+    await fireEvent.press(screen.getByTestId('settings'));
 
     expect(screen.getByRole('header', { name: 'Om appen' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('link', { name: 'Öppen källkod' }));
@@ -177,7 +177,7 @@ describe('open-source notices in Arabic (SWR-APP-060, SWR-APP-061)', () => {
   it('lays the screen out from right to left and writes the licence texts from left to right', async () => {
     setDeviceLanguage('ar', 'rtl');
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByText('الإعدادات'));
+    await fireEvent.press(screen.getByTestId('settings'));
 
     expect(screen.getByTestId('open-source-chevron', { includeHiddenElements: true })).toHaveStyle({
       transform: [{ scaleX: -1 }],

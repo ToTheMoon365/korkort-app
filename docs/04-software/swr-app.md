@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.52
+version: 1.53
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1802,7 +1802,7 @@ The home screen shall offer as the learner's first step the practice that the le
 id: SWR-APP-158
 title: Start from the level
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-179
@@ -2942,7 +2942,7 @@ The core shall estimate the likely score of an exam simulation as the expected n
 id: SWR-APP-174
 title: Likely score
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214
@@ -2959,7 +2959,7 @@ The app shall show the likely score with its range once the learner has answered
 id: SWR-APP-175
 title: Likely score shown
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214
@@ -3212,3 +3212,4 @@ rationale: The long names of laws and regulations made a lesson dense, so a shor
 | 1.50 | 2026-12-21 | WP-132 builds Boken, a lesson and its check. SWR-APP-047, SWR-APP-161, SWR-APP-164, SWR-APP-177, SWR-APP-179 and SWR-APP-183 are implemented. SWR-APP-163 and SWR-APP-184 are verified, because TC-APP-128 and TC-APP-143 pass. SWR-APP-159 stays approved until the lessons play their scenes (WP-110), SWR-APP-162 until Din plan starts a check too, and SWR-APP-178 until the app uploads the check answers. The introduction counts SWR-APP-183 and SWR-APP-184. |
 | 1.51 | 2026-12-21 | Change request for D-159 and D-160. SWR-APP-184 no longer explains the states at the end of Boken: a tap on a moment's state symbol opens a dialog with the meaning of the state, the result of the latest check and the questions answered wrong, and it goes back from verified to approved. SWR-APP-185 enables the check at the end of a lesson only when the learner has read to the end, and SWR-APP-186 names the sources of a paragraph in one line each, by a short name where the content gives one. |
 | 1.52 | 2026-12-21 | WP-132 builds D-159 and D-160. SWR-APP-184, SWR-APP-185 and SWR-APP-186 are verified, because TC-APP-143, TC-APP-144 and TC-APP-145 pass in the automated tests of Boken and on the emulator at 100 % and 200 % text size. |
+| 1.53 | 2026-12-21 | WP-060 builds Home with its design (D-162 to D-164). SWR-APP-158, SWR-APP-174 and SWR-APP-175 are verified, because TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |

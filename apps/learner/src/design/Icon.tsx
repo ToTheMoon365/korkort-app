@@ -20,6 +20,8 @@ interface IconProps {
    * welcome tour, needs less. It grows with the screen in a Fit (D-136).
    */
   size?: number;
+  /** The width of its lines at 24 dp, 2 unless a drawing asks for a bolder line, such as the doors of Home. */
+  strokeWidth?: number;
   testID?: string;
 }
 
@@ -29,6 +31,7 @@ export function Icon({
   directional = false,
   colour = colours.text,
   size = iconSize,
+  strokeWidth = 2,
   testID,
 }: IconProps) {
   const { direction } = useLanguage();
@@ -41,7 +44,7 @@ export function Icon({
       importantForAccessibility="no-hide-descendants"
       style={{ transform: [{ scaleX: mirrored ? -1 : 1 }] }}
     >
-      <Glyph color={colour} size={size * fit} />
+      <Glyph color={colour} size={size * fit} strokeWidth={strokeWidth} />
     </View>
   );
 }

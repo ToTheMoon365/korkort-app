@@ -1,13 +1,76 @@
 {
   "start": {
-    "tagline": "Get ready for the driving licence theory test",
     "settings": "Settings",
-    "practise": "Practise",
     "noContent": "There are no questions on the device yet.",
-    "exam": "Take an exam",
-    "book": "The book",
-    "progress": "Progress",
-    "signs": "Road signs"
+    "progress": "Progress"
+  },
+  "home": {
+    "hello": "Hi {{name}}",
+    "helloNoName": "Hi!",
+    "days_one": "{{count}} day to the test",
+    "days_other": "{{count}} days to the test",
+    "testToday": "The test is today",
+    "testPassed": "The test day has passed",
+    "noTest": "No test booked yet",
+    "firstPicture_one": "Your first picture comes after {{count}} question.",
+    "firstPicture_other": "Your first picture comes after {{count}}\u00a0questions.",
+    "firstPictureLeft_one": "Your first picture comes after {{count}} more question.",
+    "firstPictureLeft_other": "Your first picture comes after {{count}}\u00a0more questions.",
+    "noScore": "Your first picture comes when every area has questions.",
+    "scoreOf": "of {{scored}}",
+    "scoreLine": "Likely score {{low}}–{{high}} · pass mark {{passMark}}",
+    "scoreSpoken": "Likely score {{score}} of {{scored}}, probably between {{low}} and {{high}}. The pass mark is {{passMark}}.",
+    "openProgress": "Shows your progress",
+    "start": "Start",
+    "parts": {
+      "plan": "Your plan",
+      "book": "Theory",
+      "signs": "Road signs",
+      "practice": "Practice",
+      "exam": "Exam",
+      "sim": "Simulator",
+      "drive": "Practice driving"
+    },
+    "doors": {
+      "planStart_one": "{{count}} moment",
+      "planStart_other": "{{count}} moments, one at a time",
+      "planProgress_one": "{{understood}} of {{count}} moment understood",
+      "planProgress_other": "{{understood}} of {{count}} moments understood",
+      "bookUnderstood_one": "{{count}} understood",
+      "bookUnderstood_other": "{{count}} understood",
+      "bookAgain_one": "{{understood}} understood, {{count}} to read again",
+      "bookAgain_other": "{{understood}} understood, {{count}} to read again",
+      "bookAgainOnly_one": "{{count}} to read again",
+      "bookAgainOnly_other": "{{count}} to read again",
+      "practiceWeakest": "Weakest now: {{area}}",
+      "practiceStart": "Find your strong and weak areas",
+      "exam": "{{questions}} questions in {{minutes}} minutes",
+      "sim": "Traffic situations to solve",
+      "signs": "Every sign and what it means",
+      "drive": "Before your next driving lesson"
+    },
+    "next": {
+      "label": "Next step",
+      "lessonMeta_one": "{{count}} question · about {{minutes}} min",
+      "lessonMeta_other": "{{count}} questions · about {{minutes}} min",
+      "first": "This is where the plan begins.",
+      "next": "The next moment of the plan.",
+      "gap": "The check showed a gap. Read it again.",
+      "practiceTitle": "Questions from every area",
+      "practiceLevel": "So the plan sees where you stand.",
+      "practiceMore": "You have understood every moment that you can read now.",
+      "practiceAll": "The questions that you need most come first.",
+      "examTitle": "A whole exam",
+      "examMeta_one": "{{count}} question · {{minutes}} min",
+      "examMeta_other": "{{count}} questions · {{minutes}} min",
+      "exam": "Your test is soon. See where you stand."
+    },
+    "soon": {
+      "title": "Under development",
+      "plan": "Here comes your plan, moment by moment, and the day you are ready for your licence.",
+      "sim": "Here come traffic situations that you solve yourself, and you see what happens.",
+      "drive": "Here come your practice drives and what to practise before your next driving lesson."
+    }
   },
   "launch": {
     "tagline": "The app that helps you pass the theory test"
@@ -483,7 +546,7 @@
     "next": "Next month"
   },
   "book": {
-    "title": "The book",
+    "title": "Theory",
     "close": "Close the check",
     "empty": "There is no book on the device yet.",
     "missing": "The lesson is not on the device.",

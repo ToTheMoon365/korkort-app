@@ -127,7 +127,7 @@ async function wait(ms: number) {
 /** Answers the first question of test area 2 in practice, which shows its explanation. */
 async function practiseOneQuestion(initialUrl = '/practice') {
   await renderRouter(routes, { initialUrl });
-  if (initialUrl === '/') await press('Öva');
+  if (initialUrl === '/') await press(/^Övning, /);
   await press('Testområde 2, 30 frågor');
   await fireEvent.press(screen.getByTestId('option-b'));
   await press('Svara');
@@ -194,7 +194,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
       { type: 'end', questionsLeft: 19 },
     ]);
     await renderRouter(routes, { initialUrl: '/' });
-    await press('Gör ett prov');
+    await press(/^Prov, /);
     await press('Starta provet');
     await fireEvent.press(screen.getByTestId('open-overview'));
     await press('Lämna in provet');
@@ -399,10 +399,10 @@ describe('the coach unavailable (SWR-APP-042)', () => {
     // Progress and the exam open.
     await fireEvent.press(screen.getByTestId('end-session'));
     await press('Tillbaka');
-    await press('Framsteg');
+    await press(/^Hej/);
     expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
     await press('Tillbaka');
-    await press('Gör ett prov');
+    await press(/^Prov, /);
     await press('Starta provet');
     expect(screen.getByTestId(/^question-test-q-/)).toBeOnTheScreen();
   });

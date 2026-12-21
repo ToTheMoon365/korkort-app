@@ -23,7 +23,7 @@ const routes = {
   'signs/practice': SignPracticeScreen,
 };
 
-async function press(name: string) {
+async function press(name: string | RegExp) {
   await fireEvent.press(screen.getByRole('button', { name }));
 }
 
@@ -58,7 +58,7 @@ afterEach(() => {
 describe('road sign library (SWR-APP-043)', () => {
   it('TC-APP-034 shows every sign, grouped by category, with its image, name and meaning', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await press('Vägmärken');
+    await press(/^Vägmärken, /);
 
     for (const category of testRelease.package.roadSignCategories) {
       const group = screen.getByTestId(`category-${category.id}`);

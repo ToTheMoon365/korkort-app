@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.51
+version: 1.52
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -901,7 +901,7 @@ id: TC-APP-124
 title: Start from the level
 verifies: SWR-APP-158, SYS-179
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-065 Credentials in secure storage
@@ -1697,7 +1697,7 @@ id: TC-APP-137
 title: Likely score and its range
 verifies: SWR-APP-174, SYS-214
 level: analysis
-status: approved
+status: passed
 ```
 
 ### TC-APP-138 Likely score shown
@@ -1709,7 +1709,7 @@ id: TC-APP-138
 title: Likely score shown
 verifies: SWR-APP-175, SYS-214
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-139 Check answers as events, outside the estimates
@@ -1852,3 +1852,4 @@ status: passed
 | 1.49 | 2026-12-21 | WP-132: TC-APP-128 and TC-APP-143 pass in the automated tests of the core, the store and Boken. The introduction counts TC-APP-142 and TC-APP-143. |
 | 1.50 | 2026-12-21 | Change request for D-159 and D-160: TC-APP-143 tests the dialog that a tap on a state symbol opens, instead of the states explained at the end of Boken, and goes back to approved. TC-APP-144 tests that the check opens at the end of a lesson, and TC-APP-145 the sources of a paragraph. |
 | 1.51 | 2026-12-21 | WP-132: TC-APP-143, TC-APP-144 and TC-APP-145 pass in the automated tests of Boken and its source line, and on the emulator at 100 % and 200 % text size. |
+| 1.52 | 2026-12-21 | WP-060: TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |

@@ -1,0 +1,68 @@
+/* Home (S01) with a head, the doors and a foot that each have a shape of their own (heads.js), proposals
+   for WP-060 after the PO's test on the phone on 2026-12-21. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* The head: the plan's green from edge to edge and up behind the status bar. */
+.hx { position: absolute; left: 0; top: 0; width: 393px; height: 236px; }
+.hx .hfield { position: absolute; left: 0; top: 0; display: block; }
+.hx .hello { position: absolute; left: 20px; top: 34px; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -.2px; }
+.hx .days { position: absolute; left: 20px; top: 70px; font-size: 15px; line-height: 22px; }
+.hx .score { position: absolute; left: 20px; top: 98px; display: flex; align-items: baseline; gap: 7px; }
+.hx .score b { font-weight: 600; font-size: 44px; line-height: 50px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.hx .score span { font-weight: 600; font-size: 17px; line-height: 22px; }
+.hx .range { position: absolute; left: 20px; top: 148px; font-size: 14px; line-height: 20px; }
+.hx .ringat { position: absolute; filter: drop-shadow(0 4px 10px rgba(30, 42, 59, .10)); }
+.hx .round.gear { left: auto; right: 16px; top: 32px; box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 4px 12px rgba(30, 42, 59, .06); }
+/* B: the white collar that holds the ring on the edge of the arc. */
+.hx .collar { position: absolute; width: 102px; height: 102px; border-radius: 51px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 8px 20px rgba(30, 42, 59, .12); }
+
+/* The doors, with a round handle in the part's colour and a soft light along their top. */
+.door.hx-door { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+.hx-door .handle { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 15px; }
+
+/* The foot: a white sheet on the bottom edge, over which the doors pass. */
+.fsheet { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 18px 20px 50px;
+  background: var(--surface); border-radius: 28px 28px 0 0;
+  box-shadow: 0 -1px 2px rgba(30, 42, 59, .05), 0 -10px 30px rgba(30, 42, 59, .09); }
+.fsheet .btn { margin-top: 14px; }
+
+/* Today's foot, as built: the page fades out over the next step's card and Börja. */
+.tfade { position: absolute; left: 0; right: 0; top: 618px; height: 26px; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg)); }
+.tfoot { position: absolute; left: 0; right: 0; top: 644px; bottom: 0; padding: 0 20px; background: var(--bg); }
+.tfoot .btn { margin-top: 12px; }
+
+/* B, the head that the PO chose: the first result's promise in place of the score, the drawings of the
+   parts on tiles that float over their doors, and the words of the head fading out at the status bar. */
+.hx .first { position: absolute; left: 20px; top: 102px; width: 236px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
+.hx-door .art2 { flex: none; width: 52px; height: 52px; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 1px 1px rgba(30, 42, 59, .06), 0 3px 8px rgba(30, 42, 59, .08); }
+.door.hx-door { gap: 14px; padding: 0 14px 0 12px; }
+
+/* The doors redrawn (doors2.js). A: a mosaic in the parts' colours; B: the same on white cards that float;
+   C: the six parts as rows of one white card. */
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bento > .span2 { grid-column: span 2; }
+.bento .handle, .bhero .handle { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; }
+.bhero { position: relative; height: 116px; border-radius: 24px; overflow: hidden; padding: 14px 16px; box-sizing: border-box; }
+.bhero .hroad { position: absolute; left: 0; top: 0; }
+.bhero .bname, .bhero .bline { position: relative; }
+.btile { position: relative; height: 150px; border-radius: 24px; padding: 14px; box-sizing: border-box; }
+.btile .art2 { width: 52px; height: 52px; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 1px rgba(30, 42, 59, .06), 0 3px 8px rgba(30, 42, 59, .08); }
+.bname { font-weight: 600; font-size: 17px; line-height: 23px; }
+.btile .bname { margin-top: 12px; }
+.bline { font-size: 14px; line-height: 20px; color: var(--muted); }
+.btile .bline { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bento .bwide { position: relative; border-radius: 24px; }
+.bento .bwide .handle { position: static; }
+.bhero, .btile, .bwide { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+.bhero.white, .btile.white, .bwide.white { background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+
+.rowscard { background: var(--surface); border-radius: 24px; padding: 6px 0; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.crow { display: flex; align-items: center; gap: 14px; height: 66px; padding: 0 14px 0 12px; }
+.crow .art3 { flex: none; width: 46px; height: 46px; border-radius: 13px; overflow: hidden; }
+.crow .cchev { flex: none; display: flex; }
+.hair { height: 1px; margin: 0 14px 0 72px; background: #eee8de; }
+.crow .txt { flex: 1; min-width: 0; }
+.crow .name { font-weight: 600; font-size: 17px; line-height: 23px; }
+.crow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cplan { margin-bottom: 12px; }

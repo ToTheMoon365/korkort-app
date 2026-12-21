@@ -23,6 +23,7 @@ export {
 } from './practice.ts';
 export {
   areaProgress,
+  estimateLikelyScore,
   estimateReadiness,
   passProbability,
   readinessData,
@@ -30,6 +31,7 @@ export {
   readinessMinimumPerArea,
   type AreaProgress,
   type AreaReadiness,
+  type LikelyScore,
   type ProgressRequest,
   type Readiness,
   type ReadinessData,
