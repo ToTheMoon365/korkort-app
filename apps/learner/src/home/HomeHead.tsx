@@ -5,13 +5,13 @@
 // ring on a white collar on the arc's edge, with the pass mark on the ring.
 //
 // When Home scrolls, the head shrinks into a slim blue bar at the top, in
-// step with the finger (the PO, 2026-12-21): the arc flattens, the ring and
-// the likely score grow smaller and move into the bar, where they stay, and
-// the greeting and the lines under it fade out on the way. The greeting and
-// the days to the test go up as fast as the score, so that it never passes
-// over them while they fade (the PO, 2026-12-22). The arc's low end
-// keeps the same room over Din plan's card until the head is a bar, and the
-// doors then pass under the bar.
+// step with the finger (the PO, 2026-12-21): the arc flattens, and the ring
+// grows smaller and moves into the bar, where it stays. The words shrink with
+// the room that the blue leaves them, down to the greeting's size in the bar,
+// and from there each line goes, from the bottom up, as the edge of the blue
+// reaches it, until the greeting alone is left in the bar (the PO,
+// 2026-12-22, D-170). The arc's low end keeps the same room over Din plan's
+// card until the head is a bar, and the doors then pass under the bar.
 import Settings from 'lucide-react-native/icons/settings';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,7 @@ import {
   StyleSheet,
   View,
   useWindowDimensions,
-  type LayoutRectangle,
+  type LayoutChangeEvent,
 } from 'react-native';
 import Animated, {
   Extrapolation,
@@ -37,14 +37,7 @@ import { AppText } from '../design/AppText';
 import { contours } from '../design/contours';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import {
-  brandColours,
-  colours,
-  fontSizes,
-  lineHeightFor,
-  minTouchSize,
-  partSizes,
-} from '../design/tokens';
+import { brandColours, colours, fontSizes, minTouchSize, partSizes } from '../design/tokens';
 import { dayAndMonth } from '../dates';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { initialOf } from '../newLearner/answers';
@@ -94,8 +87,8 @@ const measures = {
   ring: 92,
 } as const;
 
-/** The score and its points in the bar, as large as the type scale's small sizes allow. */
-const barSizes = { score: 24, of: 15 } as const;
+/** How large the greeting is in the bar, a fifth smaller than at rest. */
+const helloInBar = 0.78;
 
 /** The head's least height under the status bar, in dp at a fit of 1. */
 export const leastHeadHeight = measures.least;
@@ -166,92 +159,65 @@ function bandAt(at: number, width: number, rest: Curve, bar: Curve): string {
   );
 }
 
-/** Where a text lies in the head: the row it stands in, and its place in the row. */
-interface Place {
-  row: LayoutRectangle;
-  text: LayoutRectangle;
+/** A line of the words, as laid out at rest within them. */
+interface Line {
+  y: number;
+  height: number;
+  width: number;
 }
-const nowhere: Place = {
-  row: { x: 0, y: 0, width: 0, height: 0 },
-  text: { x: 0, y: 0, width: 0, height: 0 },
-};
+const noLine: Line = { y: 0, height: 0, width: 0 };
+
+/** The room of a line of the words as the head shrinks. */
+interface LineRoom {
+  /** The line's bottom within the words at rest, or 0 while it is not laid out. */
+  bottom: number;
+  /** The edge of the blue under the line's end, at rest and in the bar. */
+  rest: number;
+  bar: number;
+  /** The room kept between the line and the edge: 8 dp, or less where the arc passes closer at rest. */
+  gap: number;
+}
+
+/** The room of the words: their top, how far they move to put the greeting in the bar's middle, and their lines. */
+interface WordsRoom {
+  top: number;
+  lift: number;
+  /** How far the edge moves over a line while the line fades out. */
+  fade: number;
+  lines: LineRoom[];
+}
+
+/** The lowest point that a line may reach at `at`, from 0 at rest to 1 as a bar. */
+function limitOf(line: LineRoom, at: number): number {
+  'worklet';
+  return line.rest + (line.bar - line.rest) * at - line.gap;
+}
 
 /**
- * Moves a text of the score from its place at rest, in a row `restTop` dp
- * from the top, to its place in the bar, in a row `barTop` dp from the top,
- * and makes it smaller on the way, at `at` from 0 to 1. The text keeps its
- * start edge and its top while it shrinks, and the two places draw the same
- * letters at two sizes, so it lands on its place in the bar.
+ * How the words fit the head at `at` (the PO, 2026-12-22, D-170): they move
+ * towards the bar's middle and shrink with the room that the edge of the blue
+ * leaves the tightest line, but no smaller than the greeting in the bar.
  */
-function intoBar(
-  at: number,
-  rest: Place,
-  bar: Place,
-  restTop: number,
-  barTop: number,
-  rtl: boolean,
-) {
+function wordsAt(at: number, room: WordsRoom): { lift: number; scale: number } {
   'worklet';
-  if (rest.text.height === 0 || bar.text.height === 0) {
-    return [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
+  const lift = room.lift * at;
+  let scale = 1;
+  for (const line of room.lines) {
+    if (line.bottom > 0) {
+      scale = Math.min(scale, (limitOf(line, at) - room.fade - room.top - lift) / line.bottom);
+    }
   }
-  const startOf = ({ row, text }: Place) => row.x + text.x + (rtl ? text.width : 0);
-  return [
-    { translateX: (startOf(bar) - startOf(rest)) * at },
-    { translateY: (barTop + bar.row.y + bar.text.y - (restTop + rest.row.y + rest.text.y)) * at },
-    { scale: 1 + (bar.text.height / rest.text.height - 1) * at },
-  ];
+  return { lift, scale: Math.max(helloInBar, scale) };
 }
 
-/** Where the score's two texts lie at rest and in the bar. */
-export interface ScorePlaces {
-  number: Place;
-  of: Place;
-  barNumber: Place;
-  barOf: Place;
-}
-const unmeasured: ScorePlaces = {
-  number: nowhere,
-  of: nowhere,
-  barNumber: nowhere,
-  barOf: nowhere,
-};
-
-/**
- * Gathers where the score's texts lie as they are laid out, and gives each
- * whole set of places to `give`. A shared value set on the JavaScript thread
- * reaches the UI thread later, so a place must never be added to what the
- * shared value gives back there: that loses the places set just before, and
- * the score then stopped under the bar (the PO, 2026-12-22).
- */
-export function gatherPlaces(give: (places: ScorePlaces) => void) {
-  let places = unmeasured;
-  return (key: keyof ScorePlaces, part: keyof Place) => (layout: LayoutRectangle) => {
-    places = { ...places, [key]: { ...places[key], [part]: layout } };
-    give(places);
-  };
-}
-
-/**
- * How far the top of the score goes up from its place at rest, in a row
- * `restTop` dp from the top, to its place in the bar, `barTop` dp from the
- * top: at least the 8 dp that the words over it go up as they fade. The
- * greeting and the days to the test go up as far, so that the score never
- * passes over them while they fade (the PO, 2026-12-22).
- */
-export function scoreRise(
-  { number, barNumber }: Pick<ScorePlaces, 'number' | 'barNumber'>,
-  restTop: number,
-  barTop: number,
-  fit: number,
-): number {
+/** How much of the line `index` shows at `at`: all of it while it fits over the edge, and none once the edge has reached it. */
+function lineShown(at: number, room: WordsRoom, index: number): number {
   'worklet';
-  const least = -8 * fit;
-  if (number.text.height === 0 || barNumber.text.height === 0) return least;
-  return Math.min(
-    least,
-    barTop + barNumber.row.y + barNumber.text.y - (restTop + number.row.y + number.text.y),
-  );
+  const line = room.lines[index];
+  if (line === undefined || line.bottom <= 0) return 1;
+  const { lift, scale } = wordsAt(at, room);
+  const bottom = room.top + lift + scale * line.bottom;
+  return Math.min(1, Math.max(0, (limitOf(line, at) - bottom) / room.fade));
 }
 
 interface HomeHeadProps {
@@ -303,10 +269,17 @@ export function HomeHead({
   }, [filled, ring]);
 
   // The head grows with its words, so that the arc stays under them at any text size,
-  // and the bar with the score.
+  // and the bar with the greeting.
   const [wordsHeight, setWordsHeight] = useState(134 * fit);
-  const [helloHeight, setHelloHeight] = useState(36 * fit);
-  const [barRowHeight, setBarRowHeight] = useState(30 * fit);
+  // The greeting, the days to the test, the likely score and the last line, as laid out at rest.
+  const [lines, setLines] = useState({ hello: noLine, days: noLine, score: noLine, last: noLine });
+  function layoutOf(name: keyof typeof lines) {
+    return (event: LayoutChangeEvent) => {
+      const { y, height, width: lineWidth } = event.nativeEvent.layout;
+      setLines((now) => ({ ...now, [name]: { y, height, width: lineWidth } }));
+    };
+  }
+  const helloHeight = lines.hello.height === 0 ? 36 * fit : lines.hello.height;
   const headHeight = Math.round(
     Math.max(
       top + measures.least * fit,
@@ -317,7 +290,7 @@ export function HomeHead({
     onHeight(headHeight);
   }, [onHeight, headHeight]);
 
-  const barHeight = Math.max(measures.barHeight * fit, barRowHeight + 12 * fit);
+  const barHeight = Math.max(measures.barHeight * fit, helloHeight * helloInBar + 12 * fit);
   const barMiddle = top + barHeight / 2;
   const rest = arcOf(width, headHeight, fit);
   const bar = barOf(width, top + barHeight, fit);
@@ -329,15 +302,31 @@ export function HomeHead({
   const place = cardInRing(0, 0, ringBox);
   const wordsTop = top + measures.wordsTop * fit;
   const wordsWidth = width - (20 + measures.ringFromEnd + measures.collar / 2 + 12) * fit;
-
-  // Where the score's two texts lie at rest and in the bar, measured once they
-  // are laid out, gathered on the JavaScript thread and given whole to the UI thread.
-  const score = useSharedValue<ScorePlaces>(unmeasured);
-  const [measure] = useState(() =>
-    gatherPlaces((places) => {
-      score.set(places);
-    }),
-  );
+  const fade = 8 * fit;
+  const roomOf = (line: Line): LineRoom => {
+    if (line.height === 0) return { bottom: 0, rest: 0, bar: 0, gap: 0 };
+    // The arc rises to the end side, so the edge comes closest to a line under its end.
+    const end = Math.min(width, 20 * fit + line.width);
+    const restEdge = arcAt(rest, end);
+    const bottom = line.y + line.height;
+    return {
+      bottom,
+      rest: restEdge,
+      bar: arcAt(bar, end),
+      gap: Math.min(8 * fit, restEdge - (wordsTop + bottom) - fade),
+    };
+  };
+  const room: WordsRoom = {
+    top: wordsTop,
+    lift: barMiddle - (wordsTop + (helloInBar * helloHeight) / 2),
+    fade,
+    lines: [
+      lines.hello,
+      lines.days,
+      standing.kind === 'score' ? lines.score : noLine,
+      lines.last,
+    ].map(roomOf),
+  };
 
   const fieldProps = useAnimatedProps(() => ({
     d: fieldAt(shrunk(scroll.get(), collapse), width, rest, bar),
@@ -364,57 +353,20 @@ export function HomeHead({
       ],
     };
   });
-  const numberStyle = useAnimatedStyle(() => {
-    const { number, barNumber } = score.get();
-    return {
-      transform: intoBar(shrunk(scroll.get(), collapse), number, barNumber, wordsTop, top, rtl),
-    };
+  // The words shrink with their room, and the greeting stays in the bar (D-170).
+  const wordsStyle = useAnimatedStyle(() => {
+    const { lift, scale } = wordsAt(shrunk(scroll.get(), collapse), room);
+    return { transform: [{ translateY: lift }, { scale }] };
   });
-  const ofStyle = useAnimatedStyle(() => {
-    const { of, barOf: inBar } = score.get();
-    return {
-      transform: intoBar(shrunk(scroll.get(), collapse), of, inBar, wordsTop, top, rtl),
-    };
-  });
-  // The greeting stays in the bar while there is no score, a little smaller.
-  const helloStyle = useAnimatedStyle(() => {
-    const at = shrunk(scroll.get(), collapse);
-    if (standing.kind !== 'score') {
-      return {
-        opacity: 1,
-        transform: [
-          { translateY: (barMiddle - (wordsTop + helloHeight / 2)) * at },
-          { scale: 1 - 0.22 * at },
-        ],
-      };
-    }
-    // With a score, the greeting goes up with it and fades, before it goes under the status bar.
-    return {
-      opacity: interpolate(at, [0, 0.3], [1, 0], Extrapolation.CLAMP),
-      transform: [{ translateY: scoreRise(score.get(), wordsTop, top, fit) * at }, { scale: 1 }],
-    };
-  });
-  const daysStyle = useAnimatedStyle(() => {
-    const at = shrunk(scroll.get(), collapse);
-    return {
-      opacity: interpolate(at, [0, 0.35], [1, 0], Extrapolation.CLAMP),
-      transform: [
-        {
-          translateY:
-            standing.kind === 'score'
-              ? scoreRise(score.get(), wordsTop, top, fit) * at
-              : interpolate(at, [0, 0.35], [0, -8 * fit], Extrapolation.CLAMP),
-        },
-      ],
-    };
-  });
-  const linesStyle = useAnimatedStyle(() => {
-    const at = shrunk(scroll.get(), collapse);
-    return {
-      opacity: interpolate(at, [0, 0.25], [1, 0], Extrapolation.CLAMP),
-      transform: [{ translateY: interpolate(at, [0, 0.25], [0, -8 * fit], Extrapolation.CLAMP) }],
-    };
-  });
+  const daysStyle = useAnimatedStyle(() => ({
+    opacity: lineShown(shrunk(scroll.get(), collapse), room, 1),
+  }));
+  const scoreStyle = useAnimatedStyle(() => ({
+    opacity: lineShown(shrunk(scroll.get(), collapse), room, 2),
+  }));
+  const lastStyle = useAnimatedStyle(() => ({
+    opacity: lineShown(shrunk(scroll.get(), collapse), room, 3),
+  }));
   const gearStyle = useAnimatedStyle(() => ({
     transform: [
       {
@@ -457,11 +409,6 @@ export function HomeHead({
         }
       : undefined;
   const of = standing.kind === 'score' ? ` ${t('home.scoreOf', { scored: standing.scored })}` : '';
-  // The texts keep their start edge and their top while they shrink.
-  const origin = rtl ? 'right top' : 'left top';
-  // The score's letters at the bar's sizes, in lines as much smaller as the letters.
-  const numberLine = lineHeightFor(partSizes.score, direction);
-  const ofLine = lineHeightFor(partSizes.lesson, direction);
 
   return (
     <View style={[styles.head, { height: headHeight }]} pointerEvents="box-none" testID="standing">
@@ -477,58 +424,6 @@ export function HomeHead({
           bandProps={bandProps}
         />
       </Animated.View>
-      {standing.kind === 'score' ? (
-        // The score's places in the bar, which the score shrinks into. Only its places show.
-        <View
-          style={[styles.barRow, { top, start: 20 * fit, width: wordsWidth, height: barHeight }]}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          pointerEvents="none"
-        >
-          <View
-            style={styles.scoreRow}
-            onLayout={(event) => {
-              const layout = event.nativeEvent.layout;
-              setBarRowHeight(layout.height);
-              measure('barNumber', 'row')(layout);
-              measure('barOf', 'row')(layout);
-            }}
-          >
-            <AppText
-              style={[
-                styles.score,
-                styles.hidden,
-                {
-                  fontSize: barSizes.score,
-                  lineHeight: (numberLine * barSizes.score) / partSizes.score,
-                  letterSpacing: (-1 * barSizes.score) / partSizes.score,
-                },
-              ]}
-              onLayout={(event) => {
-                measure('barNumber', 'text')(event.nativeEvent.layout);
-              }}
-            >
-              {String(standing.expected)}
-            </AppText>
-            <AppText
-              style={[
-                styles.of,
-                styles.hidden,
-                {
-                  fontSize: barSizes.of,
-                  lineHeight: (ofLine * barSizes.of) / partSizes.lesson,
-                  marginStart: (3 * fit * barSizes.of) / partSizes.lesson,
-                },
-              ]}
-              onLayout={(event) => {
-                measure('barOf', 'text')(event.nativeEvent.layout);
-              }}
-            >
-              {of}
-            </AppText>
-          </View>
-        </View>
-      ) : null}
       <Animated.View style={[styles.pressable, pressable]}>
         <Pressable
           accessibilityRole="button"
@@ -538,51 +433,49 @@ export function HomeHead({
           style={[styles.open, { minHeight: minTouchSize * fit }]}
           testID="standing-open"
         >
-          <View
-            style={[styles.words, { top: wordsTop, start: 20 * fit, width: wordsWidth }]}
+          <Animated.View
+            style={[
+              styles.words,
+              {
+                top: wordsTop,
+                start: 20 * fit,
+                width: wordsWidth,
+                transformOrigin: rtl ? 'right top' : 'left top',
+              },
+              wordsStyle,
+            ]}
             onLayout={(event) => {
               setWordsHeight(event.nativeEvent.layout.height);
             }}
+            testID="standing-words"
           >
-            <Animated.View
-              style={[helloStyle, { transformOrigin: rtl ? 'right center' : 'left center' }]}
-              onLayout={(event) => {
-                setHelloHeight(event.nativeEvent.layout.height);
-              }}
-            >
+            <View style={styles.line} onLayout={layoutOf('hello')} testID="standing-hello">
               <AppText style={styles.hello}>{hello}</AppText>
-            </Animated.View>
-            <Animated.View style={daysStyle}>
+            </View>
+            <Animated.View
+              style={[styles.line, daysStyle]}
+              onLayout={layoutOf('days')}
+              testID="standing-days"
+            >
               <AppText style={[styles.days, { color: headColours.ink }]}>{days}</AppText>
             </Animated.View>
             {standing.kind === 'score' ? (
               <>
-                <View
-                  style={[styles.scoreRow, { marginTop: 6 * fit }]}
-                  onLayout={(event) => {
-                    measure('number', 'row')(event.nativeEvent.layout);
-                    measure('of', 'row')(event.nativeEvent.layout);
-                  }}
+                <Animated.View
+                  style={[styles.scoreRow, styles.line, { marginTop: 6 * fit }, scoreStyle]}
+                  onLayout={layoutOf('score')}
                   testID="standing-score"
                 >
-                  <Animated.View
-                    style={[numberStyle, { transformOrigin: origin }]}
-                    onLayout={(event) => {
-                      measure('number', 'text')(event.nativeEvent.layout);
-                    }}
-                  >
-                    <AppText style={styles.score}>{String(standing.expected)}</AppText>
-                  </Animated.View>
-                  <Animated.View
-                    style={[ofStyle, { transformOrigin: origin, marginStart: 3 * fit }]}
-                    onLayout={(event) => {
-                      measure('of', 'text')(event.nativeEvent.layout);
-                    }}
-                  >
-                    <AppText style={[styles.of, { color: headColours.ink }]}>{of}</AppText>
-                  </Animated.View>
-                </View>
-                <Animated.View style={linesStyle}>
+                  <AppText style={styles.score}>{String(standing.expected)}</AppText>
+                  <AppText style={[styles.of, { color: headColours.ink, marginStart: 3 * fit }]}>
+                    {of}
+                  </AppText>
+                </Animated.View>
+                <Animated.View
+                  style={[styles.line, lastStyle]}
+                  onLayout={layoutOf('last')}
+                  testID="standing-last"
+                >
                   <AppText
                     style={[styles.range, { color: headColours.ink }]}
                     testID="standing-range"
@@ -596,7 +489,11 @@ export function HomeHead({
                 </Animated.View>
               </>
             ) : (
-              <Animated.View style={[linesStyle, { marginTop: 10 * fit }]}>
+              <Animated.View
+                style={[styles.line, { marginTop: 10 * fit }, lastStyle]}
+                onLayout={layoutOf('last')}
+                testID="standing-last"
+              >
                 <AppText
                   style={styles.first}
                   testID={standing.kind === 'first' ? 'standing-first' : 'standing-unknown'}
@@ -607,7 +504,7 @@ export function HomeHead({
                 </AppText>
               </Animated.View>
             )}
-          </View>
+          </Animated.View>
           <Animated.View
             style={[
               styles.collar,
@@ -793,13 +690,6 @@ const styles = StyleSheet.create({
   mirrored: {
     transform: [{ scaleX: -1 }],
   },
-  barRow: {
-    position: 'absolute',
-    justifyContent: 'center',
-  },
-  hidden: {
-    opacity: 0,
-  },
   pressable: {
     position: 'absolute',
     top: 0,
@@ -811,6 +701,10 @@ const styles = StyleSheet.create({
   },
   words: {
     position: 'absolute',
+  },
+  line: {
+    // As wide as its words, so that the edge of the blue is measured under their end.
+    alignSelf: 'flex-start',
   },
   hello: {
     fontSize: partSizes.page,
