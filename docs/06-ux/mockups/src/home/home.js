@@ -290,12 +290,6 @@ const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size
 
 // ---------------------------------------------------------------- Home
 
-// Where the learner stands: the plan's green with the wave's contour lines, and the card in its ring. A tap
-// opens Progress (S16), a page of Din plan.
-const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }, g) => `<div class="hcard score" style="background:${g.pill}">${topo(230, 104, mixHex(g.pill, g.line, 0.5))}
-    <div class="say"><div class="slabel" style="color:${g.ink}">${label}</div>${big ? `<div class="big">${big}</div>` : ''}${main ? `<div class="main">${main}</div>` : ''}${small ? `<div class="small">${small}</div>` : ''}</div>
-    <div class="ringbox">${ring(cardOf(who), 80, done, 'rgba(255, 255, 255, .8)')}</div></div>`;
-
 // A door to a part: its drawing, its name, a line made for the learner, on the part's colours `c`. Home has
 // six doors (D-154), so a door is a little lower than in the design of five doors, and Home still fits on
 // one screen.
@@ -308,10 +302,18 @@ const nextCard = ({ title, meta, why }, g) => `<div class="hcard white nextcard"
     <div class="nhead"><span class="nlabel" style="color:${g.ink}">Nästa steg</span><span class="nmeta">${meta}</span></div>
     <div class="nt">${title}</div><div class="nwhy">${why}</div></div>`;
 
-const homePage = (L, g = greenAt(L.share)) => `<div class="home">
-    ${settingsButton}
+// The plan's green on Home deepens with how far the learner has come and how ready they are for the test
+// (the PO, 2026-12-21): the mean of the plan's share done and the ring's share towards kortklar.
+const greenOf = L => greenAt((L.share + L.score.ring) / 2);
+// The top of Home, in the plan's green from the top of the screen down past where the learner stands: the
+// greeting and the days to the test, the likely score, and the learner's card in its ring, with the wave's
+// contour lines behind them. A tap on it opens Progress (S16), and the gear opens Settings (S24).
+const HEAD = 216;
+const homeHead = (L, scroll, g) => { const s = L.score; return `<div class="hhead" style="top:${-scroll}px;background:${g.pill}">${topo(270, HEAD, mixHex(g.pill, g.line, 0.5))}
     <div class="hello">Hej ${L.who.name}</div><div class="hello-sub">${L.sub}</div>
-    ${scoreCard({ who: L.who, ...L.score }, g)}
+    <div class="hscore"><div class="slabel" style="color:${g.ink}">${s.label}</div>${s.big ? `<div class="big">${s.big}</div>` : ''}${s.main ? `<div class="main">${s.main}</div>` : ''}${s.small ? `<div class="small">${s.small}</div>` : ''}</div>
+    <div class="ringbox">${ring(cardOf(L.who), 100, s.ring, 'rgba(255, 255, 255, .8)')}</div>${settingsButton}</div>`; };
+const homePage = (L, scroll = 0, g = greenOf(L)) => `${homeHead(L, scroll, g)}<div class="home" style="top:${HEAD + 16 - scroll}px">
     <div class="doors">
       ${door(g, planIcon(L.share), L.doors.plan)}
       ${door(PART.book, bookIcon(), L.doors.book)}
@@ -319,8 +321,7 @@ const homePage = (L, g = greenAt(L.share)) => `<div class="home">
       ${door(PART.sim, simIcon(L.doors.scene), L.doors.sim)}
       ${door(PART.signs, signsIcon(), L.doors.signs)}
       ${door(PART.drive, driveIcon(), L.doors.drive)}
-    </div></div>
-  ${nextCard(L.next, g)}`;
+    </div></div>`;
 
 const NOAH = {
   who: LEARNERS.noah, sub: 'Inget prov bokat än', share: 0,
@@ -350,8 +351,13 @@ const AMINA = {
 
 // Home's foot: Börja, and how far today's plan has come.
 const homeFoot = today => ({ labels: [['Börja', 1]], quiet: [['centre', 1, 0, `<span class="today">${today}</span>`]] });
-const homeScreen = L => `<div class="phone">
-    <div class="layer">${homePage(L)}</div>
+// Home scrolls under the status bar, and the next step and Börja stand still. At the top, the fifth door
+// is cut by the next step, so that the learner sees that more doors follow; at `scroll` 108 the last door
+// shows whole.
+const HOME_END = 108;
+const homeScreen = (L, scroll = 0) => `<div class="phone">
+    <div class="layer">${homePage(L, scroll)}</div>
+    ${scroll > 0 ? '<div class="topcover"></div>' : ''}<div class="homefade"></div>${nextCard(L.next, greenOf(L))}
     <div class="gb"></div>${footer(homeFoot(L.today))}${statusBar}</div>`;
 
 // ---------------------------------------------------------------- the pages of the parts

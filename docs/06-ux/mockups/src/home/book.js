@@ -44,43 +44,84 @@ const lockMark = (size = 24) => `<span class="lockmark" style="width:${size}px;h
 
 // ---------------------------------------------------------------- the pictures of the lessons
 
-// The pictures of a lesson are drawn as the simulator draws its scenes (D-146, D-152): the road from above,
-// the learner's car in Boken's colours, the other road users grey, and the order in which they go as
-// numbers on Boken's ink. Each is animated in the app; the sheets show its key frame.
+// The pictures of a lesson are our own (D-152), drawn from above as the simulator draws its scenes (D-146),
+// with depth: a soft light from the top left and a shadow under all that stands, kerbs, gardens and slate
+// roofs round the roads, and the path of each road user as a ribbon in Boken's colour. The learner's car has
+// Boken's colours, and the other road users are grey. In the app each picture moves, and stands still with
+// reduced motion; the sheets show its key frame, where the car that moves leaves a fading trail.
 const BOOK_CAR = ['#e6f0c8', '#c6dc8c', '#9dbb55', '#46591a'];
-const order = (x, y, k) => `<circle cx="${n(x)}" cy="${n(y)}" r="9" fill="${BK.ink}" stroke="#ffffff" stroke-width="1.6"/>
-  <text x="${n(x)}" y="${n(y + 3.9)}" text-anchor="middle" font-family="Readex" font-weight="600" font-size="11" fill="#ffffff">${k}</text>`;
-const arrow = (d, end) => `<path d="${d}" fill="none" stroke="${BK.ink}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
-  <path d="${end}" fill="${BK.ink}"/>`;
+const WHITE_CAR = ['#ffffff', '#eef1f5', '#d3d9e1', '#6b7686'];
+const ASPHALT = '#d4dae2', KERB = '#ece7dd';
 let sceneIds = 0;
+// A small generator of numbers, so that the grass comes out the same every time.
+const seeded = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const lawn = (w, h, id, seed = 7) => {
+  const r = seeded(seed);
+  const tufts = Array.from({ length: Math.round((w * h) / 240) }, () =>
+    `M${n(r() * w)} ${n(r() * h)}l${n(0.8 + r() * 1.4)} ${n(-1.8 - r() * 2)}`).join('');
+  return `<rect width="${w}" height="${h}" fill="url(#${id}g)"/><path d="${tufts}" stroke="#bad6ad" stroke-width=".9" stroke-linecap="round"/>`;
+};
+const sceneDefs = id => `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4f0db"/><stop offset="1" stop-color="#d0e4c6"/></linearGradient>
+  <radialGradient id="${id}t" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#bfe0ad"/><stop offset=".65" stop-color="#95c486"/><stop offset="1" stop-color="#7aab6c"/></radialGradient>
+  <radialGradient id="${id}v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#1e2a3b" stop-opacity="0"/><stop offset="1" stop-color="#1e2a3b" stop-opacity=".09"/></radialGradient>
+  <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dfe6"/><stop offset="1" stop-color="#ced5de"/></linearGradient>`;
+// A tree from above: its shadow to the bottom right, its crown in the light, and a glint.
+const tree = (id, x, y, r) => `<circle cx="${n(x + r * 0.35)}" cy="${n(y + r * 0.45)}" r="${r}" fill="#1e2a3b" opacity=".13"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}t)"/><circle cx="${n(x - r * 0.32)}" cy="${n(y - r * 0.32)}" r="${n(r * 0.42)}" fill="#ffffff" opacity=".16"/>`;
+// A house from above: its roof in two slopes of slate, the ridge, the chimney and the shadow.
+const roof = (x, y, w, h) => `<rect x="${x + 3}" y="${y + 4}" width="${w}" height="${h}" rx="2" fill="#1e2a3b" opacity=".12"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h / 2}" rx="1.5" fill="#e0e4ea"/><rect x="${x}" y="${y + h / 2}" width="${w}" height="${h / 2}" rx="1.5" fill="#c3cad4"/>
+  <path d="M${x + 1.5} ${y + h / 2}H${x + w - 1.5}" stroke="#f1f3f6" stroke-width="1.2"/><rect x="${n(x + w * 0.7)}" y="${y + 4}" width="5" height="6" rx="1" fill="#a9b2be"/>`;
+// The path of a road user: a soft ribbon in Boken's colour, with a white centre and a head.
+const ribbon = (d, head) => `<path d="${d}" fill="none" stroke="${BK.line}" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+  <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/><path d="${head}" fill="${BK.ink}"/>`;
+// The car that moves leaves a trail of fading copies of itself.
+const trail = (x, y, angle, s, c, dx, dy) => [3, 2, 1].map(k => `<g opacity="${n(0.06 * (4 - k))}">${car(x + dx * k, y + dy * k, angle, s, c)}</g>`).join('');
+// Who goes first: a number on Boken's ink.
+const order = (x, y, k) => `<circle cx="${n(x + 0.8)}" cy="${n(y + 1.4)}" r="9.5" fill="#1e2a3b" opacity=".16"/>
+  <circle cx="${n(x)}" cy="${n(y)}" r="9" fill="${BK.ink}" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="${n(x)}" y="${n(y + 3.9)}" text-anchor="middle" font-family="Readex" font-weight="600" font-size="11" fill="#ffffff">${k}</text>`;
+// A police officer from above, in the yellow vest, with the arms out to stop the traffic.
+const officer = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="2" cy="3" rx="9" ry="5" fill="#1e2a3b" opacity=".14"/>
+  <path d="M-10 0H10" stroke="#2b4a70" stroke-width="3.2" stroke-linecap="round"/><rect x="-5" y="-4" width="10" height="8" rx="3.5" fill="#f2d33f"/>
+  <rect x="-5" y="-.6" width="10" height="1.4" fill="#e4e8ee"/><circle cx="0" cy="0" r="3.4" fill="#22405f"/></g>`;
 const SCENE = {
   // Högerregeln: two cars meet in a crossroads without signs, and the one from the right goes first.
-  crossroads: (w, h, { numbers = true, police = false } = {}) => {
-    const cx = w / 2 + 30, cy = h / 2 + 4, half = 22;
-    return `<rect width="${w}" height="${h}" fill="#e2eedc"/>
-      ${[[26, 22, 13], [52, 14, 9], [w - 40, h - 20, 12], [w - 18, h - 34, 8], [30, h - 18, 10], [w - 30, 18, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#cbe2c6"/>`).join('')}
-      <rect x="${cx - half}" y="0" width="${2 * half}" height="${h}" fill="#dde4ed"/><rect x="0" y="${cy - half}" width="${w}" height="${2 * half}" fill="#dde4ed"/>
-      <path d="M${cx} 0V${cy - half - 6}M${cx} ${cy + half + 6}V${h}M0 ${cy}H${cx - half - 6}M${cx + half + 6} ${cy}H${w}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-      ${numbers ? arrow(`M${cx + half + 4} ${cy - 11}H${cx - half - 34}`, `M${cx - half - 40} ${cy - 11}l8 -5v10z`) : ''}
-      ${car(cx + 11, cy + half + 30, 180, 1.02, BOOK_CAR)}${car(cx + half + 34, cy - 11, 90, 1.02, GREY_CAR)}
-      ${police ? `<g transform="translate(${cx - 9} ${cy - 2})"><ellipse cx="0" cy="13" rx="7" ry="2" fill="#1e2a3b" opacity=".18"/>
-        <path d="M-9 -1L9 -1" stroke="#26476e" stroke-width="3" stroke-linecap="round"/><rect x="-4.4" y="-4" width="8.8" height="15" rx="3.6" fill="#f2d33f"/>
-        <circle cx="0" cy="-8" r="3.6" fill="#26476e"/></g>` : ''}
-      ${numbers ? order(cx + half + 34, cy - 31, 1) + order(cx + 33, cy + half + 30, 2) : ''}`;
+  crossroads: (w, h, id, { numbers = true, police = false } = {}) => {
+    const cx = 206, cy = 98, half = 24;
+    const blocks = [[-20, -20, cx - half + 20, cy - half + 20], [cx + half, -20, w - cx - half + 20, cy - half + 20],
+      [-20, cy + half, cx - half + 20, h - cy - half + 20], [cx + half, cy + half, w - cx - half + 20, h - cy - half + 20]];
+    return `<defs>${sceneDefs(id)}<clipPath id="${id}c">${blocks.map(([x, y, bw, bh]) => `<rect x="${x + 7}" y="${y + 7}" width="${bw - 14}" height="${bh - 14}" rx="8"/>`).join('')}</clipPath></defs>
+      <rect width="${w}" height="${h}" fill="url(#${id}a)"/>
+      ${blocks.map(([x, y, bw, bh]) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="14" fill="${KERB}" stroke="#d8d0c2" stroke-width="1"/>`).join('')}
+      <g clip-path="url(#${id}c)">${lawn(w, h, id)}
+        ${roof(40, 8, 66, 42)}${roof(28, 140, 58, 38)}${roof(296, 136, 52, 34)}
+        ${tree(id, 144, 38, 14)}${tree(id, 126, 58, 8)}${tree(id, 262, 28, 14)}${tree(id, 300, 18, 10)}${tree(id, 334, 50, 13)}
+        ${tree(id, 140, 154, 12)}${tree(id, 264, 160, 13)}</g>
+      <path d="M0 ${cy}H${cx - half - 8}M${cx + half + 8} ${cy}H${w}M${cx} 0V${cy - half - 8}M${cx} ${cy + half + 8}V${h}" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="8 6"/>
+      ${numbers ? ribbon(`M${cx + half + 16} ${cy - 12}H${cx - half - 38}`, `M${cx - half - 48} ${cy - 12}l9 -6v12z`) : ''}
+      ${numbers ? trail(cx + half + 40, cy - 12, 90, 1.02, GREY_CAR, 13, 0) : ''}
+      ${car(cx + 12, cy + half + 34, 180, 1.02, BOOK_CAR)}${car(cx + half + 40, cy - 12, 90, 1.02, GREY_CAR)}
+      ${police ? officer(cx - 4, cy + 2) : ''}
+      ${numbers ? order(cx + half + 40, cy - 33, 1) + order(cx + 34, cy + half + 34, 2) : ''}
+      <rect width="${w}" height="${h}" fill="url(#${id}v)"/>`;
   },
   // Ut från en parkering: the learner's car waits at the exit while a car from the left passes.
-  parking: (w, h) => {
-    const top = 14, bottom = 58, mid = (top + bottom) / 2;
-    return `<rect width="${w}" height="${h}" fill="#e2eedc"/>
-      ${[[w - 30, h - 16, 11], [w - 58, h - 10, 7], [22, 8, 8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#cbe2c6"/>`).join('')}
-      <rect x="0" y="${top}" width="${w}" height="${bottom - top}" fill="#dde4ed"/>
-      <path d="M0 ${mid}H${w}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 6"/>
-      <rect x="18" y="${bottom + 8}" width="200" height="${h - bottom - 8}" rx="6" fill="#e8ebf0"/>
-      ${[0, 1, 2, 3, 4].map(i => `<path d="M${30 + i * 34} ${h}V${h - 22}" stroke="#ffffff" stroke-width="1.6"/>`).join('')}
-      <rect x="150" y="${bottom}" width="40" height="10" fill="#e8ebf0"/>
-      ${car(170, bottom + 26, 180, 0.95, BOOK_CAR)}${car(64, bottom - 11, -90, 0.95, GREY_CAR)}
-      ${arrow(`M84 ${bottom - 11}H${w - 40}`, `M${w - 34} ${bottom - 11}l-8 -5v10z`)}
-      ${order(64, bottom - 31, 1)}${order(196, bottom + 26, 2)}`;
+  parking: (w, h, id) => {
+    const top = 8, bottom = 56, mid = 32;
+    return `<defs>${sceneDefs(id)}</defs>${lawn(w, h, id, 11)}
+      <rect x="0" y="0" width="${w}" height="${bottom + 8}" fill="${KERB}"/><rect x="0" y="${top}" width="${w}" height="${bottom - top}" fill="url(#${id}a)"/>
+      <path d="M0 ${top}H${w}M0 ${bottom}H146M198 ${bottom}H${w}" stroke="#d8d0c2" stroke-width="1"/>
+      <rect x="12" y="${bottom + 8}" width="236" height="${h - bottom}" rx="8" fill="#dde2e9"/><rect x="146" y="${bottom}" width="52" height="12" fill="#dde2e9"/>
+      ${[0, 1, 2, 3].map(i => `<path d="M${26 + i * 36} ${h}V${h - 24}" stroke="#ffffff" stroke-width="1.6"/>`).join('')}
+      ${car(44, h - 12, 0, 0.82, WHITE_CAR)}${car(116, h - 10, 0, 0.82, GREY_CAR)}
+      ${tree(id, 280, 84, 12)}${tree(id, 316, 94, 14)}${tree(id, 344, 76, 9)}
+      <path d="M0 ${mid}H${w}" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="8 6"/>
+      ${ribbon(`M88 ${bottom - 12}H${w - 44}`, `M${w - 34} ${bottom - 12}l-9 -6v12z`)}
+      ${trail(66, bottom - 12, -90, 0.95, GREY_CAR, -13, 0)}${car(66, bottom - 12, -90, 0.95, GREY_CAR)}
+      ${car(172, bottom + 24, 180, 0.95, BOOK_CAR)}
+      ${order(66, bottom - 33, 1)}${order(196, bottom + 24, 2)}
+      <rect width="${w}" height="${h}" fill="url(#${id}v)"/>`;
   },
 };
 // A picture at w × h. A small one, such as the picture of the lesson on top of Boken, shows the part
@@ -88,8 +129,8 @@ const SCENE = {
 const scene = (kind, w, h, opts = {}) => {
   const id = `sc${sceneIds++}`, [dw, dh] = opts.design || [w, h], box = opts.box || [0, 0, dw, dh];
   return `<svg class="scene" width="${w}" height="${h}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><clipPath id="${id}"><rect width="${dw}" height="${dh}"/></clipPath></defs>
-    <g clip-path="url(#${id})">${SCENE[kind](dw, dh, opts)}</g></svg>`;
+    <defs><clipPath id="${id}x"><rect width="${dw}" height="${dh}"/></clipPath></defs>
+    <g clip-path="url(#${id}x)">${SCENE[kind](dw, dh, id, opts)}</g></svg>`;
 };
 const THUMB = { numbers: false, design: [353, 188], box: [136, 30, 140, 140] };
 
@@ -112,27 +153,39 @@ const FREE = PLAN.slice(0, 3).map(m => m.id);
 
 // ---------------------------------------------------------------- S39 Boken
 
-const chapterOf = key => MOMENTS.findIndex(([area]) => area === key);
 const understoodIn = (list, states) => list.filter(([id]) => states[id] === 'understood').length;
 
-// A moment's row: its state, its name and the state's word, and Kontroll, which starts its check without
-// the lesson (SWR-APP-162). A tap on the row opens the lesson (S40). A locked moment shows the lock, and a
-// tap leads to the sign-in.
+// A moment's row: its state, its name, and the check, which starts without the lesson (SWR-APP-162). A tap on
+// the row opens the lesson (S40). The state's word is read by TalkBack and explained once at the end of
+// the book, so the row carries only its symbol, whose shape tells the state without the colour. The columns
+// line up with the chapter's: the symbol under its number, the name under its title and the check under its
+// ring. A locked moment shows the lock, and a tap leads to the sign-in.
+const checkButton = `<span class="checkbtn" style="background:${BK.tint}">${icon('clipboard-check', 20, BK.ink, 2)}</span>`;
 const momentRow = (id, name, { states = {}, locked = false } = {}) => {
-  if (locked) return `<div class="mrow locked">${lockMark()}<div class="txt"><div class="name">${name}</div><div class="state">Med konto</div></div></div>`;
-  const state = states[id] || 'none', s = MSTATE[state], now = id === NOW && states === ELIN_STATES;
-  return `<div class="mrow${now ? ' now' : ''}"${now ? ` style="background:${BK.tint}"` : ''}>${stateMark(state)}
-    <div class="txt"><div class="name">${name}</div><div class="state" style="color:${s.ink}">${s.word}${now ? `<span class="nowword" style="color:${BK.ink}"> · läs härnäst</span>` : ''}</div></div>
-    <span class="checklink">Kontroll</span></div>`;
+  if (locked) return `<div class="mrow locked"><span class="mark">${lockMark()}</span><div class="name">${name}</div></div>`;
+  const state = states[id] || 'none', now = id === NOW && states === ELIN_STATES;
+  return `<div class="mrow${now ? ' now' : ''}"${now ? ` style="background:${BK.tint}"` : ''}><span class="mark">${stateMark(state)}</span>
+    <div class="name">${name}${now ? `<span class="nowpill" style="background:${BK.pill};color:${BK.ink}">Nu</span>` : ''}</div>${checkButton}</div>`;
 };
-// A chapter: a test area, with its number, how many of its moments are understood, and its moments in the
-// order of the book. `from` and `to` choose the rows that the drawing needs.
-const chapter = (index, { states = {}, free = false, from = 0, to = 99, head = true } = {}) => {
+// How far a chapter has come: a ring that fills in the green of progress with the moments understood, and
+// the count inside it.
+const chapterRing = (done, total, size = 40) => {
+  const c = size / 2, r = c - 3, len = 2 * Math.PI * r;
+  return `<svg class="cring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <circle cx="${c}" cy="${c}" r="${r}" fill="#ffffff" stroke="#e5ebdc" stroke-width="3.5"/>
+    ${done > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"
+      stroke-dasharray="${n(len)}" stroke-dashoffset="${n(len * (1 - done / total))}" transform="rotate(-90 ${c} ${c})"/>` : ''}
+    <text x="${c}" y="${c + 4}" text-anchor="middle" font-family="Readex" font-weight="600" font-size="11.5" fill="#1e2a3b">${done}/${total}</text></svg>`;
+};
+// A chapter: its number, its title, the ring and the chevron. Every chapter is closed when Boken opens, and a
+// tap on its head opens or closes it. An open chapter shows its moments in the order of the book.
+const chapter = (index, { states = {}, free = false, open = false, to = 99 } = {}) => {
   const [area, list] = MOMENTS[index];
-  const rows = list.slice(from, to).map(([id, name]) => momentRow(id, name, { states, locked: free && !FREE.includes(id) })).join('');
-  const count = free ? `${list.filter(([id]) => FREE.includes(id)).length} av ${list.length} fria` : `${understoodIn(list, states)} av ${list.length} förstådda`;
-  return `<div class="chapter">${head ? `<div class="chead"><div class="clabel" style="color:${BK.ink}">Kapitel ${index + 1} · ${count}</div>
-    <div class="cname">${AREA[area].name}</div></div>` : ''}${rows}</div>`;
+  const rows = open ? list.slice(0, to).map(([id, name]) => momentRow(id, name, { states, locked: free && !FREE.includes(id) })).join('') : '';
+  return `<div class="chapter${open ? ' open' : ''}"><div class="chead">
+      <span class="cnum" style="background:${BK.pill};color:${BK.ink}">${index + 1}</span>
+      <div class="cname">${AREA[area].name}</div>${chapterRing(understoodIn(list, states), list.length)}
+      <span class="cchev" style="transform:rotate(${open ? 180 : 0}deg)">${icon('chevron-down', 22, 'var(--muted)', 2.2)}</span></div>${rows}</div>`;
 };
 // The lesson to read next, on top: the moment of now, or the lesson the learner last opened.
 const bookHero = ({ label, id, meta, picture }) => `<div class="hcard bookhero" style="background:${BK.tint}">
@@ -140,29 +193,25 @@ const bookHero = ({ label, id, meta, picture }) => `<div class="hcard bookhero" 
     <div class="bpic">${scene(...picture)}</div></div>`;
 
 const BOOK_TITLE = heading('Teorin bakom svaren', `${MOMENT_COUNT} moment i fem kapitel. Läs eller lyssna, och visa sedan att du förstått.`);
-const bookPage = () => `${BOOK_TITLE}
-    ${bookHero({ label: 'Läs härnäst', id: NOW, meta: 'Trafikregler · läs på 5 min', picture: ['crossroads', 96, 96, THUMB] })}
-    ${chapter(0, { states: ELIN_STATES })}`;
-// Further down: the chapter of the rules, whose name stays on top while its moments pass under it.
-const bookPageRules = () => `${chapter(3, { states: ELIN_STATES, to: 10, head: false })}`;
+const ELIN_HERO = bookHero({ label: 'Läs härnäst', id: NOW, meta: 'Trafikregler · läs på 5 min', picture: ['crossroads', 96, 96, THUMB] });
+const chapters = (states, open = -1, extra = {}) => MOMENTS.map((_, i) => chapter(i, { states, open: i === open, ...extra })).join('');
+const bookPage = () => `${BOOK_TITLE}${ELIN_HERO}<div class="chapters">${chapters(ELIN_STATES)}</div>`;
+// Further down, after a tap on the chapter of the rules: its moments open under its head.
+const BOOK_RULES_SCROLL = 330;
+const bookPageRules = () => bookPage().replace(chapters(ELIN_STATES), chapters(ELIN_STATES, 3, { to: 9 }));
 const bookPageFree = () => `${BOOK_TITLE}
     ${bookHero({ label: 'Börja här', id: FREE[0], meta: 'Fri att läsa · 5 min', picture: ['crossroads', 96, 96, { ...THUMB, police: true }] })}
-    <div class="prow signin"><span class="lockround">${icon('lock', 18, BK.ink, 2.2)}</span><div class="txt"><div class="name">Logga in för alla ${MOMENT_COUNT} moment</div>
+    <div class="prow signin"><span class="lockround" style="background:${BK.pill}">${icon('lock', 18, BK.ink, 2.2)}</span><div class="txt"><div class="name">Logga in för alla ${MOMENT_COUNT} moment</div>
       <div class="line">Tre moment är fria att prova</div></div>${chevron('var(--muted)')}</div>
-    ${chapter(0, { free: true, states: {}, to: 5 })}`;
+    <div class="chapters">${chapter(0, { free: true, open: true, to: 4 })}</div>`;
 
 // A screen of Boken: the back button, the tag of Boken, the page and its button. `scroll` moves the page
-// under the tag, and `sticky` holds the name of the chapter on top while its rows pass under it.
-const bookScreen = ({ body, button, quiet = [], scroll = 0, sticky = '', extra = '', top = 92 }) => `<div class="phone">
+// under the bar of the back button, which gets a line when the page has scrolled.
+const bookScreen = ({ body, button, quiet = [], scroll = 0, extra = '', top = 92 }) => `<div class="phone">
     <div class="layer"><div class="part" style="top:${top - scroll}px">${body}</div></div>
-    ${sticky}<div class="footfade"></div>
+    ${scroll > 0 ? '<div class="bar"></div>' : ''}<div class="footfade"></div>
     <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(BK)}</div>${extra}
     <div class="gb"></div>${footer({ labels: [[button, 1]], quiet })}${statusBar}</div>`;
-const stickyChapter = index => {
-  const [area, list] = MOMENTS[index];
-  return `<div class="sticky"><div class="clabel" style="color:${BK.ink}">Kapitel ${index + 1} · ${understoodIn(list, ELIN_STATES)} av ${list.length} förstådda</div>
-    <div class="cname small">${AREA[area].name}</div></div>`;
-};
 
 // ---------------------------------------------------------------- S40 A lesson
 
@@ -222,8 +271,9 @@ const endPage = () => `<div class="endtitle">${stateMark('partly', 30)}<span>Del
 
 const BOOK = {
   home: () => homeScreen(ELIN),
+  homeEnd: () => homeScreen(ELIN, HOME_END),
   book: () => bookScreen({ body: bookPage(), button: 'Läs lektionen' }),
-  rules: () => bookScreen({ body: bookPageRules(), button: 'Läs lektionen', top: 104, sticky: stickyChapter(3) }),
+  rules: () => bookScreen({ body: bookPageRules(), button: 'Läs lektionen', scroll: BOOK_RULES_SCROLL }),
   free: () => bookScreen({ body: bookPageFree(), button: 'Börja läsa' }),
   lesson: () => bookScreen({ body: lessonPage(), button: 'Gör kontrollen', quiet: [['centre', 1, 0, '<span class="today">4 frågor · ca 2 min</span>']],
     extra: listen() + readLine(0.32) }),

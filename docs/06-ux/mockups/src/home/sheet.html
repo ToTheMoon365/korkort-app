@@ -105,22 +105,24 @@ if (VIEW === 'learners') {
 
 const side = (x, w, html) => `<div class="side" style="left:${x}px;top:${TOP - 34}px;width:${w}px">${html}</div>`;
 if (VIEW === 'book' || VIEW === 'lesson') {
-  const SIDE = X(4), SIDE_W = 520;
-  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
   const book = VIEW === 'book';
+  const SIDE = X(book ? 5 : 4), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
   title = book ? 'Boken: a door of its own, and the book in chapters' : 'Boken: a lesson and its check';
   sub = book
     ? `A proposal for WP-132 (#285), after the PO gave the book a door of its own on Home (D-154). Boken holds Kortklar's own lessons (D-152): the five test areas as chapters, in the order Trafikverket gives them, each with its moments in the order of the book and each moment with its state. Boken is pistachio, the colour the PO chose. Shown for Elin, a week in, and for a learner without an account. Swedish texts on an iPhone 15, 393 × 852 dp.`
     : `A proposal for WP-132 (#285): a moment's lesson in our own words, with its pictures, the source of each paragraph and read-aloud (S40), and its check of four questions, with the feedback after each answer and the moment's new state at the end (S41). Shown for Väjningsplikt och högerregeln. The texts and the questions are samples, written from the law: the real ones come with WP-129 (#282). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const phones = book ? [
     [BOOK.home(), 'S01 Home', 'with the sixth door',
-      `Elin's Home with Boken as its second door, after Din plan (D-154), and still on one screen: each door is 6 dp lower than before. Her door says how many moments she has understood and how many she should read again.`],
+      `Elin's Home. The plan's green reaches from the top of the screen down past where she stands, and deepens with her progress and how ready she is. Boken is the second door (D-154). Each door keeps its room, and the fifth is cut by the next step, so she sees that Home scrolls.`],
+    [BOOK.homeEnd(), 'S01 Home', 'scrolled to the last door',
+      `Home scrolls under the status bar, and the next step and Börja stand still. Her Boken door says how many moments she has understood and how many she should read again.`],
     [BOOK.book(), 'S39 Boken', 'the top of the book',
-      `On top, the lesson to read next: the moment of now, or the lesson she opened last. Under it the chapters, each with how many moments are understood. Läs lektionen opens the lesson on top.`],
-    [BOOK.rules(), 'S39 Boken', 'further down, in Trafikregler',
-      `The list scrolls within the page (D-148), and the chapter's name stays on top while its moments pass. Each moment shows its state in colour, with a symbol and a word (C33). The moment of now has Boken's colour.`],
+      `On top, the lesson to read next: the moment of now, or the lesson she opened last. Under it the five chapters, all closed: each with its number, its title, and a ring of the moments understood. Läs lektionen opens the lesson on top.`],
+    [BOOK.rules(), 'S39 Boken', 'Trafikregler opened',
+      `A tap on a chapter opens it, and its moments line up under its head: the state under the number, the name under the title, and the check under the ring. The symbol's shape tells the state without the colour (C33), and Nu marks the moment of now.`],
     [BOOK.free(), 'S39 Boken', 'without an account',
-      `The first three moments of the plan are free to read and check, to show a new learner what the book is. The rest show a lock, which leads to the sign-in. From the launch, a learner without a pass sees the same, and the lock leads to the passes (S28).`],
+      `Chapter 1 opened. The first three moments of the plan are free to read and check, to show a new learner what the book is. The rest show a lock, which leads to the sign-in. From the launch, a learner without a pass sees the same, and the lock leads to the passes (S28).`],
   ] : [
     [BOOK.lesson(), 'S40 A lesson', 'Väjningsplikt och högerregeln',
       `The moment's chapter and name, an animated picture of our own, and the text in short paragraphs, each with its source: a tap opens the provision's wording (S10). Lyssna reads the lesson aloud. The line under the tag shows how far she has read.`],
@@ -137,11 +139,12 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   html.push(side(SIDE, SIDE_W, book ? `
     <h2>What is new</h2>
     <ol>
-      <li><b>A door of its own (D-154).</b> Home has six doors, and Boken stands second, after Din plan, in pistachio. Home still fits on one screen.</li>
-      <li><b>The book in chapters.</b> The five test areas in Trafikverket's order, each with its moments in the order of the law (D-151): ${MOMENT_COUNT} moments from the course plan (WP-124).</li>
-      <li><b>Every moment shows its state.</b> Förstått in green and full, Delvis in orange and half, Inte förstått in red with a quarter, and Inte gjort in grey and empty. The symbol fills as the ring of S31 does, with no ticks.</li>
-      <li><b>Kontroll on every moment.</b> A tap on a moment opens its lesson. Kontroll starts its check without the lesson, for a learner who already knows it (SWR-APP-162).</li>
-      <li><b>A few moments are free.</b> Without an account, the first three moments of the plan are open, as a taste of the book. The rest show a lock (D-156, proposed).</li>
+      <li><b>A door of its own (D-154).</b> Boken is the second door, after Din plan, in pistachio.</li>
+      <li><b>Home scrolls (the PO, 2026-12-21).</b> The doors keep their room, and the door cut by the next step shows that more follow. This changes "Home fits on one screen" in D-148 and D-154.</li>
+      <li><b>The green reaches the top.</b> The plan's green covers the greeting, the likely score and the ring, and deepens with the learner's progress and how ready they are for the test.</li>
+      <li><b>The book in closed chapters.</b> The five test areas in Trafikverket's order, each a card with its number, its title, a ring of the moments understood and a chevron. All are closed when Boken opens; a tap opens one. ${MOMENT_COUNT} moments from the course plan (WP-124).</li>
+      <li><b>Symbols instead of words.</b> A moment shows its state as a symbol whose shape tells it: full in green, half in orange, a quarter in red, empty in grey. TalkBack reads the word, and the end of the book explains the symbols once. The check is an icon under the ring.</li>
+      <li><b>A few moments are free.</b> Without an account, the first three moments of the plan are open. The rest show a lock (D-156, proposed).</li>
     </ol>
     <div class="gap"></div>
     <h2>The same as the other parts</h2>
@@ -151,7 +154,8 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     </ul>` : `
     <h2>What is new</h2>
     <ol>
-      <li><b>Lessons in our own words (D-152).</b> Short paragraphs, each with its source, written from the course plan and the law. The pictures are our own and animated, as the simulator's scenes are, and stand still with reduced motion.</li>
+      <li><b>Lessons in our own words (D-152).</b> Short paragraphs, each with its source, written from the course plan and the law.</li>
+      <li><b>Pictures with depth.</b> Our own scenes from above, as the simulator will draw them: light from the top left and a shadow under all that stands, kerbs, gardens and roofs, the path of each road user as a ribbon, and a fading trail behind the car that moves. They move in the app, and stand still with reduced motion.</li>
       <li><b>Read or listen.</b> Lyssna reads the lesson aloud with the voices of the questions (SWR-APP-160), and the paragraph being read takes Boken's colour.</li>
       <li><b>A check of a few questions.</b> Three to five questions on what the lesson said, with the feedback after each answer (SWR-APP-161).</li>
       <li><b>The state from the check.</b> Every answer right is Förstått, half or more is Delvis, and fewer is Inte förstått (SWR-APP-163). The symbol fills to its new state at the end, in colour, and keeps its size.</li>

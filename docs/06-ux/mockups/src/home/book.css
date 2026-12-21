@@ -10,32 +10,35 @@
   box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 10px rgba(30, 42, 59, .08); }
 .scene { display: block; }
 
-/* A chapter: its number and how far the learner has come, its name, and its moments. */
-.chapter { margin-top: 16px; border-radius: 20px; overflow: hidden; background: var(--surface);
+/* The chapters: each a card with its number, its title, the ring of the moments understood and the
+   chevron. Every chapter is closed when Boken opens, and its head opens and closes it. */
+.chapters { margin-top: 16px; }
+.chapter { border-radius: 20px; overflow: hidden; background: var(--surface);
   box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
-.chead { padding: 14px 16px 10px; }
-.clabel { font-weight: 600; font-size: 14px; line-height: 20px; }
-.cname { margin-top: 2px; font-weight: 600; font-size: 19px; line-height: 25px; text-wrap: balance; }
-.cname.small { font-size: 17px; line-height: 22px; margin-top: 0; }
+.chapter + .chapter { margin-top: 10px; }
+.chead { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 8px 10px 12px; }
+.cnum { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px;
+  font-weight: 600; font-size: 18px; }
+.cname { flex: 1; min-width: 0; font-weight: 600; font-size: 16px; line-height: 21px; text-wrap: balance; }
+.cring { flex: none; display: block; }
+.cchev { flex: none; display: flex; width: 24px; justify-content: center; }
 
-/* A moment: its state, its name and the state's word, and Kontroll. */
-.mrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 4px 8px 16px; border-top: 1px solid #eee8de; }
-.chapter .mrow:first-child { border-top: none; }
-.mrow .txt { flex: 1; min-width: 0; }
-.mrow .name { font-weight: 600; font-size: 16px; line-height: 22px; }
-.mrow .state { font-size: 14px; line-height: 20px; }
-.checklink { flex: none; display: flex; align-items: center; height: 48px; padding: 0 12px; color: var(--accent); font-weight: 600; font-size: 14px; }
-.mrow.locked .name, .mrow.locked .state { color: var(--muted); }
-.mrow.locked .name { font-weight: 400; }
+/* A moment of an open chapter: its symbol under the chapter's number, its name under the title, and the
+   check under the ring. */
+.mrow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 12px; border-top: 1px solid #eee8de; }
+.mrow .mark { flex: none; display: flex; justify-content: center; width: 40px; }
+.mrow .name { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; line-height: 21px; }
+.checkbtn { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: 36px; border-radius: 20px; }
+.nowpill { display: inline-block; margin-left: 8px; padding: 0 8px; height: 20px; border-radius: 10px; font-weight: 600; font-size: 12px; line-height: 20px; vertical-align: 1px; }
+.mrow.locked .name { color: var(--muted); font-weight: 400; }
 .lockmark { flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1eee8; }
 
-/* The name of the chapter stays on top while its moments pass under it. */
-.sticky { position: absolute; left: 0; right: 0; top: 82px; height: 58px; padding: 6px 20px 0; background: var(--bg);
-  box-shadow: 0 1px 0 #e6dfd3; }
+/* When the page has scrolled, the bar of the back button covers it, with a line under it. */
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 84px; background: var(--bg); box-shadow: 0 1px 0 #e6dfd3; }
 
 /* Without an account: the way to the sign-in, under the lesson to read first. */
 .prow.signin { margin-top: 12px; padding-left: 10px; }
-.lockround { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--pill, #dfecbc); }
+.lockround { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; }
 
 /* S40: read aloud at the top, how far the learner has read, the moment's name, its picture, and the
    text in short paragraphs, each with its source. */
