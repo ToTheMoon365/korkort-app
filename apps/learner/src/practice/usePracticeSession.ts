@@ -21,6 +21,8 @@ import { nextQuestion, sessionCounts, sessionQuestions, type PracticeScope } fro
 const idBytes = 10;
 
 export interface PracticeSession {
+  /** The ID of the session, which its answer events carry. */
+  sessionId: string;
   /** The number of questions that the session practises. */
   size: number;
   /** The question on the screen, or undefined when no question is left. */
@@ -112,6 +114,7 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   }
 
   return {
+    sessionId: start.sessionId,
     size: start.questions.length,
     question,
     selected,

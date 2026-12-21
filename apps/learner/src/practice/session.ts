@@ -1,7 +1,13 @@
 // The rules of a practice session (WP-007): which questions it practises,
 // which question comes next, and how a scope travels in the route. The
 // screens hold no rules of their own, so the unit tests check these.
-import { mistakes, nextAdaptiveQuestion, type AnswerEvent, type Random } from '@kortklar/core';
+import {
+  mistakes,
+  nextAdaptiveQuestion,
+  type AnswerEvent,
+  type Random,
+  type StudyActivity,
+} from '@kortklar/core';
 
 /** What a practice session practises (SWR-APP-001, SWR-APP-007, SWR-APP-008). */
 export type PracticeScope =
@@ -70,6 +76,14 @@ export function sessionCounts(
 ): { answered: number; correct: number } {
   const own = events.filter((event) => event.sessionId === sessionId);
   return { answered: own.length, correct: own.filter((event) => event.correct).length };
+}
+
+/**
+ * The activity whose study time a session counts (SWR-APP-173): the practice
+ * of mistakes or of saved questions, or otherwise practice.
+ */
+export function studyActivityOf(scope: PracticeScope): StudyActivity {
+  return scope.kind === 'mistakes' || scope.kind === 'saved' ? scope.kind : 'practice';
 }
 
 /** The route parameters that carry a scope to the session screen. */

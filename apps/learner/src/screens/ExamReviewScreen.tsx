@@ -24,6 +24,7 @@ import { ReportButton } from '../report/ReportButton';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
+import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /** Every question of a submitted exam with the learner's stored answer, if any. */
 function reviewOf(db: Database, examId: string | string[] | undefined) {
@@ -32,6 +33,7 @@ function reviewOf(db: Database, examId: string | string[] | undefined) {
   if (exam?.submittedAt === undefined) return undefined;
   const answers = new Map(sessionAnswers(db, examId).map((event) => [event.questionId, event]));
   return {
+    package: exam.package,
     items: exam.questionIds.map((id) => ({
       id,
       question: storedQuestion(db, exam.package, id),
@@ -55,6 +57,12 @@ export function ExamReviewScreen() {
   const [index, setIndex] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
   const shown = useQuestionLanguage(review?.items[index]?.question);
+  const [activityId] = useState(newActivityId);
+  useStudyActivity(
+    review === undefined
+      ? undefined
+      : { package: review.package, activity: 'review', id: activityId },
+  );
 
   if (review === undefined) {
     return <MessageScreen message={t('exam.notFound')} />;

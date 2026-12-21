@@ -19,6 +19,7 @@ import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
 type Mode = 'sign-to-name' | 'name-to-sign';
 
@@ -56,6 +57,11 @@ function Session({ mode, signs }: { mode: Mode; signs: StoredRoadSign[] }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const [items, setItems] = useState<SignPracticeItem[]>(() => signPractice(signs, Math.random));
+  const [activityId] = useState(newActivityId);
+  const packageId = signs[0]?.package;
+  useStudyActivity(
+    packageId === undefined ? undefined : { package: packageId, activity: 'signs', id: activityId },
+  );
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string>();
   const [answered, setAnswered] = useState<string>();

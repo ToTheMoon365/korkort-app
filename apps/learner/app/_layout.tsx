@@ -11,6 +11,7 @@ import { LaunchCover } from '../src/launch/LaunchCover';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
 import { StartPrompts } from '../src/prompts/StartPrompts';
 import { StoreProvider } from '../src/store/StoreProvider';
+import { StudyClockProvider } from '../src/studyTime/StudyClockProvider';
 import { SyncProvider } from '../src/sync/SyncProvider';
 import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
 import { UpdatesProvider } from '../src/updates/UpdatesProvider';
@@ -44,8 +45,10 @@ export default function RootLayout() {
                 <StudyPackageProvider>
                   <AccountProvider>
                     <SyncProvider>
-                      <Navigator />
-                      <StartPrompts />
+                      <StudyClockProvider>
+                        <Navigator />
+                        <StartPrompts />
+                      </StudyClockProvider>
                     </SyncProvider>
                   </AccountProvider>
                 </StudyPackageProvider>
