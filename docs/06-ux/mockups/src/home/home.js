@@ -297,10 +297,11 @@ const door = (c, art, line) => `<div class="door" style="background:${c.tint}">
     <div class="art">${art}</div>
     <div class="txt"><div class="name">${c.name}</div><div class="line">${line}</div></div>${chevron(c.ink)}</div>`;
 
-// The plan's next step, just over Börja, which starts it. Its label has the plan's green.
-const nextCard = ({ title, meta, why }, g) => `<div class="hcard white nextcard">
+// The plan's next step, just over Börja, which starts it. Its label has the plan's green. The doors fade out
+// just over its top, which rises when a long name takes two lines.
+const nextCard = ({ title, meta, why }, g) => `<div class="nextwrap"><div class="hcard white nextcard">
     <div class="nhead"><span class="nlabel" style="color:${g.ink}">Nästa steg</span><span class="nmeta">${meta}</span></div>
-    <div class="nt">${title}</div><div class="nwhy">${why}</div></div>`;
+    <div class="nt">${title}</div><div class="nwhy">${why}</div></div></div>`;
 
 // The plan's green on Home deepens with how far the learner has come and how ready they are for the test
 // (the PO, 2026-12-21): the mean of the plan's share done and the ring's share towards kortklar.
@@ -329,7 +330,7 @@ const NOAH = {
   score: { ring: 0, main: 'Din första bild kommer efter 20&nbsp;frågor.' },
   doors: { plan: `${MOMENT_COUNT} moment, ett i taget`, book: 'Teorin, med bilder och ljud', exam: '70 frågor på 50 minuter', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
     signs: 'Alla skyltar och vad de betyder', drive: 'Välj vad ni ska öva' },
-  next: { title: 'Vägmärken', meta: '10 frågor · ca 8 min', why: 'Vi börjar med skyltarna. De finns i hela provet.' },
+  next: { title: PLAN[0].name, meta: '4 frågor · ca 5 min', why: 'Planens första moment, grunden för resten.' },
   today: 'Idag 0 av 15 min',
 };
 const ELIN_READY = 18;

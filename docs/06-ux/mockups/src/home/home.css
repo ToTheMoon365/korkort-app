@@ -35,14 +35,15 @@
 .door .art { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; background: var(--surface); }
 /* Home's page fades out above the next step, which stands still over Börja while the page scrolls. */
 .topcover { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: var(--bg); box-shadow: 0 1px 0 #e6dfd3; }
-.homefade { position: absolute; left: 0; right: 0; top: 566px; bottom: 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 36px); }
+.homefade { position: absolute; left: 0; right: 0; bottom: 0; height: 148px; background: var(--bg); }
+.nextwrap { position: absolute; left: 0; right: 0; bottom: 148px; padding: 26px 20px 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 24px); }
 .art svg { display: block; }
 .door .txt, .prow .txt { flex: 1; min-width: 0; }
 .door .name { font-weight: 600; font-size: 17px; line-height: 23px; }
 .door .line, .prow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* The plan's next step, just over Börja. */
-.nextcard { position: absolute; left: 20px; right: 20px; bottom: 148px; padding: 14px 16px; }
+.nextcard { padding: 14px 16px; }
 .nhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nlabel { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
 .nmeta { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
