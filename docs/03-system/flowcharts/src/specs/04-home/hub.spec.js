@@ -30,6 +30,7 @@ window.SPEC = {
 
     { id: 'nWhere', kind: 'note', x: 60, below: ['aPlan', 'aBook', 'aExam', 'aSim', 'aSigns', 'aDrive'], gap: 56, w: 740, text: ['The learner always knows where they are. Each part has a colour of its own, which no other part shares, and its door, its page and every page under it follow that colour. Every page shows the part\'s name at the top in a tag of that colour. The back button, and Android\'s back, go one step up.'] },
     { id: 'nScroll', kind: 'note', x: 866, alignTop: 'nWhere', w: 740, text: ['Home scrolls to its last door, and the next step and Börja stand still (D-157). Long lists scroll within their own page, such as every moment or every sign. A session, an exam or a situation runs over the pages and goes back to the page it started from. The coach stays in each question (S17).'] },
+    { id: 'nSoon', kind: 'note', x: 60, below: ['nWhere', 'nScroll'], gap: 26, w: 1546, text: ['Until a part has its page (D-161): Din plan, Simulator and Övningskörning open S42, a page with the part\'s tag that says "Under utveckling" and what the part will hold, and Back goes to Home. Prov opens the start of an exam (S11) and Vägmärken the road signs (S18) as the app has them today, until S33 and the designed S18 are built. Boken opens S39.'] },
   ],
   edges: [
     { from: 'start', fs: 'b', to: 'home', ts: 't' },

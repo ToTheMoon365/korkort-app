@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.30
+version: 0.31
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -165,6 +165,8 @@ Today the app is a stack of screens. Home (S01) leads to Öva, Gör ett prov, Fr
 
 **Decided (D-148):** Home is a hub, with no tab bar. Home shows where the learner stands, the next step with Börja, and one door to each part of the app, and scrolls to its last door under the next step and Börja, which stand still (D-157). The doors lead to Din plan, Boken, Prov, Simulator, Vägmärken and Övningskörning. Boken, Kortklar's own digital book, got its door on 2026-12-20 (D-154). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. It is saved before its code, so the app does not have it yet (D-153). The PO approved the door of Boken and its pages on 2026-12-21, with Home's top as one card in the plan's green (D-157). WP-060 (#190) builds Home, and WP-074, WP-125 to WP-128 and WP-132 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
+**Decided (D-161):** Until a part has its page, its door opens S42, a plain page that says that the part is under development, with the part's tag and the back button. Prov opens the start of an exam simulation (S11) and Vägmärken the road signs (S18) as the app has them today, until S33 and the designed S18 are built. Din plan, Simulator and Övningskörning open S42 until WP-125, WP-127 and WP-128 build their pages, and Boken opens S39.
+
 The table lists the pilot's screens. "Built" means that a working version exists in the app today. "With its design" means that the screen is built as its screenshots in [mockups](mockups/README.md) show it; the other screens are plain test versions of their functions until their design is made (D-143). The designer may change everything about how a test version looks, and its flow where this document allows it. The [flowcharts](../03-system/flowcharts/README.md) show what each screen does today.
 
 | ID | Screen | Built today | Work package |
@@ -210,6 +212,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S39 | Boken: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060), and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285) |
 | S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110), and with the easier reading of D-160 | WP-132 (#285), WP-129 (#282) |
 | S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
+| S42 | A part under development | No: decided on 2026-12-21 (D-161) | WP-060 (#190) |
 
 ## 7. The screens of the pilot
 
@@ -624,6 +627,15 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
 
+### S42 A part under development
+
+- **Purpose:** a door on Home whose part has no page yet leads somewhere honest, so that the learner sees every part that is coming and always gets back (D-161).
+- **Opened from:** the doors of Din plan, Simulator and Övningskörning on Home (S01), until WP-125, WP-127 and WP-128 build S32, S34 and S35.
+- **Shows:** the back button with the part's name in a tag of the part's colour, as on every page of a part; the part's drawing from its door; the title Under utveckling; and one line on what the part will hold. The page is milk white, with nothing else on it.
+- **Actions:** back to Home, with the button or the phone's Back.
+- **States:** one for each of the three parts.
+- **Requirements:** none of its own. It stands in for the pages of the parts until they are built.
+
 ## 8. Flows of the pilot
 
 These flows join the screens into the learner's main tasks. The designer turns them into flow diagrams.
@@ -825,3 +837,4 @@ Practical notes:
 | 0.28 | 2026-12-21 | WP-132 builds S39, S40 and S41 with their design. Home opens Boken with a button until it has its door, a lesson shows the description of each scene until the scenes play, and read-aloud and the practice after a check come later. |
 | 0.29 | 2026-12-21 | Change request for D-159 and D-160. In Boken a tap on a state's symbol opens what the state means (C34), which replaces the symbols explained at the end of Boken. A lesson names its sources in a quiet line under each paragraph (C35), with a short name for a long one, has 22 dp between its paragraphs, and opens the check when the learner has read to the end, with a button that fills as the learner reads; the line under the tag that showed how far the learner had read goes. |
 | 0.30 | 2026-12-21 | WP-132 builds C34, C35 and the check that opens at the end of a lesson (D-159, D-160). Section 6 says that S39 and S40 have them. |
+| 0.31 | 2026-12-21 | D-161: until a part has its page, its door on Home opens S42, a page that says that the part is under development, and Prov and Vägmärken open the screens that the app has today. WP-060 was split, and WP-136 (#302) builds the next step by its chart, the study time and the first result. |
