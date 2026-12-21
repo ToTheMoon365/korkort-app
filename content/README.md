@@ -5,7 +5,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 | Path | Contents |
 |---|---|
 | [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas, the exam format and the record of its check against Trafikverket's pages, and later the free tier |
-| [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved |
+| [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved, and a short name, such as Unece 121, for a name longer than 24 characters (SWR-CMS-061) |
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
 | [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
 | [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |

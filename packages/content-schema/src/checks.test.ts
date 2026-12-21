@@ -554,3 +554,33 @@ describe('origin', () => {
     ]);
   });
 });
+
+describe('provisions', () => {
+  /** A provision of a source with the given name, and a short name when one is given. */
+  function provision(name: string, short?: string): unknown {
+    return {
+      kind: 'provision',
+      id: 'p-1',
+      package: 'test',
+      ...source,
+      name,
+      ...(short === undefined ? {} : { short }),
+      wording: 'The wording of the provision.',
+      source: 'https://example.org/provision',
+      retrieved: '2026-12-01',
+    };
+  }
+
+  it('TC-CMS-037 requires a short name of at most 24 characters for a name longer than 24', () => {
+    const name24 = 'N'.repeat(24);
+    const name25 = 'N'.repeat(25);
+    expect(problems(provision(name24))).toEqual([]);
+    expect(problems(provision(name25))).toEqual([
+      'p-1: short: the name is longer than 24 characters, so it needs a short name (SWR-CMS-061)',
+    ]);
+    expect(problems(provision(name25, 'S'.repeat(24)))).toEqual([]);
+    expect(problems(provision(name24, 'S'.repeat(25)))).toEqual([
+      'p-1: short: is longer than 24 characters (SWR-CMS-061)',
+    ]);
+  });
+});

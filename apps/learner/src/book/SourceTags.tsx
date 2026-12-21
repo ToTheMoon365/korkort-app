@@ -27,9 +27,9 @@ interface SourceTagsProps {
 }
 
 /**
- * The sources of a paragraph of a lesson, or of the explanation of a check
- * (S40, S41): each a tag with the scale, the name of the law and the
- * section, on Boken's tint. Screen readers hear the whole reference with its
+ * The sources of the explanation of a check (S41): each a tag with the scale,
+ * the name of the law, by its short name where it has one as a lesson names
+ * it (D-160), and the section. Screen readers hear the whole reference with its
  * number. References are Swedish law, so they are written in Swedish in
  * every language. A tap opens the wording of the provision (S10), which a
  * release carries for every source that it cites (SWR-CMS-004).
@@ -59,7 +59,7 @@ export function SourceTags({ sources, provisions, onOpen, onFeedback = false }: 
           <>
             <Icon icon={Scale} colour={bookColours.ink} size={15} />
             <ContentText language="sv" style={styles.text}>
-              {`${source.name} ${source.section}`}
+              {`${provision?.short ?? source.name} ${source.section}`}
             </ContentText>
           </>
         );

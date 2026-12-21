@@ -16,6 +16,7 @@ import {
   type Lesson,
   type LocalizedText,
   type Moment,
+  type Provision,
   type SourceReference,
   type Question,
   type RoadSign,
@@ -284,6 +285,35 @@ function checkLesson(lesson: Lesson, report: Report): void {
 }
 
 /** The goals of a course plan have IDs of their own, so that a moment names each one without doubt (SWR-CMS-056). */
+/** The longest name of a source that a lesson writes as it is, and the longest short name (SWR-CMS-061). */
+const longestSourceName = 24;
+
+/**
+ * A provision whose name is longer than a lesson's line of sources can hold
+ * has a short name that it can (SWR-CMS-061, D-160).
+ */
+export function checkProvision(provision: Provision): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const limit = String(longestSourceName);
+  if (provision.short === undefined && provision.name.length > longestSourceName) {
+    problems.push({
+      item: provision.id,
+      path: 'short',
+      message: `the name is longer than ${limit} characters, so it needs a short name`,
+      requirement: 'SWR-CMS-061',
+    });
+  }
+  if (provision.short !== undefined && provision.short.length > longestSourceName) {
+    problems.push({
+      item: provision.id,
+      path: 'short',
+      message: `is longer than ${limit} characters`,
+      requirement: 'SWR-CMS-061',
+    });
+  }
+  return problems;
+}
+
 export function checkCoursePlan(coursePlan: CoursePlan): ContentProblem[] {
   return duplicates(coursePlan.goals.map(({ id }) => id)).map((goal) => ({
     item: coursePlan.id,

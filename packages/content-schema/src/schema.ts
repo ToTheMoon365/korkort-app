@@ -311,6 +311,11 @@ export const provisionSchema = z.strictObject({
   id: slug,
   package: slug,
   ...sourceReferenceSchema.shape,
+  /**
+   * The short name by which a lesson names a source with a long name, such as
+   * Unece 121 (SWR-CMS-061, D-160). The wording keeps the full name.
+   */
+  short: text.optional(),
   /** The official wording, in the language of the statute. */
   wording: text,
   /** The web address that the wording was copied from. */

@@ -14,6 +14,7 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { expectAccessible } from '../test/accessibility';
 import { eventLines, streamedResponse } from '../test/coach';
+import { readLessonToEnd } from '../test/lesson';
 import {
   clearStoredChoices,
   deleteStore,
@@ -90,7 +91,7 @@ describe('TC-APP-053 and TC-APP-055: every screen', () => {
 });
 
 describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
-  it('Boken: an open chapter, a lesson, a check with its feedback, and the end', async () => {
+  it('Boken: an open chapter, the meaning of a state, a lesson, a check with its feedback, and the end', async () => {
     const moment = testRelease.moments.find((candidate) => candidate.id === 'test-moment-1-1');
     const lesson = testRelease.lessons.find((candidate) => candidate.moment === moment?.id);
     if (moment === undefined || lesson === undefined) throw new Error('No moment 1-1.');
@@ -98,7 +99,13 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Kapitel 1, Testområde 1, 0 av 3 förstådda');
     expectAccessible();
 
+    await fireEvent.press(screen.getByTestId(`moment-state-${moment.id}`));
+    expectAccessible();
+    await press('Stäng');
+
     await press(`${moment.name.sv}, Inte gjort`);
+    expectAccessible();
+    await readLessonToEnd();
     expectAccessible();
 
     await press('Gör kontrollen');

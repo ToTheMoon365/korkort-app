@@ -6,13 +6,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { checkMinutes, readShare } from '../book/book';
+import { atLessonEnd, checkMinutes, readShare } from '../book/book';
 import { BookBar, BookTag } from '../book/BookBar';
 import { bookColours } from '../book/bookColours';
 import { BookFooter } from '../book/BookFooter';
 import { rememberLesson } from '../book/lastLesson';
 import { MomentGate, type OpenMoment } from '../book/MomentGate';
-import { SourceTags } from '../book/SourceTags';
+import { SourceLine } from '../book/SourceLine';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
@@ -29,11 +29,12 @@ const pictureHeight = 156;
 
 /**
  * S40 A lesson (SWR-APP-159): the moment's chapter and name, and the lesson
- * from the release on the device in short paragraphs, each with the tags of
- * its sources, which open the provision's wording (S10), and its pictures,
- * each with its text alternative. Until the scenes move with the simulator's
- * drawings (D-146), a scene shows its text alternative. A line under the bar
- * shows how far the learner has read, and the button starts the check.
+ * from the release on the device in short paragraphs, each with a quiet line
+ * of its sources, whose sections open the provision's wording (S10,
+ * SWR-APP-186), and its pictures, each with its text alternative. Until the
+ * scenes move with the simulator's drawings (D-146), a scene shows its text
+ * alternative. The button starts the check once the learner has read to the
+ * end, and fills as they read until then (SWR-APP-185, D-160).
  */
 export function LessonScreen() {
   const { t } = useTranslation();
@@ -64,6 +65,11 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
   const [contentHeight, setContentHeight] = useState(0);
   const [viewHeight, setViewHeight] = useState(0);
   const read = readShare(offset, contentHeight, viewHeight);
+  // The check stays open once the learner has reached the end, also when
+  // they scroll up again or a picture makes the page longer.
+  const [ended, setEnded] = useState(false);
+  const atEnd = atLessonEnd(offset, contentHeight, viewHeight);
+  if (atEnd && !ended) setEnded(true);
   const { moment, lesson, chapter } = open;
   const title = textIn(lesson.title, language);
   const questions = lesson.check.length;
@@ -77,19 +83,6 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
       <BookBar kind="back" scrolled={false}>
         <BookTag />
       </BookBar>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={[styles.readTrack, { height: 3 * fit }]}
-        testID="lesson-read"
-      >
-        <View
-          style={[
-            styles.readLine,
-            { width: `${String(Math.round(read * 100))}%`, borderRadius: 2 * fit },
-          ]}
-        />
-      </View>
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: pageMargin * fit,
@@ -106,6 +99,7 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
           setViewHeight(event.nativeEvent.layout.height);
         }}
         scrollEventThrottle={32}
+        testID="lesson-scroll"
       >
         {chapter === undefined ? null : (
           <AppText style={styles.chapter}>
@@ -137,6 +131,7 @@ function Lesson({ release, open }: { release: InstalledRelease; open: OpenMoment
           questions: t('practice.questionCount', { count: questions }),
           minutes: checkMinutes(questions),
         })}
+        gate={{ open: ended || atEnd, read, hint: t('book.readToEnd') }}
         onPress={() => {
           router.push({ pathname: '/book/check', params: { moment: moment.id, from: 'lesson' } });
         }}
@@ -153,15 +148,18 @@ interface LessonBlocksProps {
   onOpenProvision: (id: string) => void;
 }
 
-/** The blocks of a lesson: its paragraphs with their sources, its pictures and its scenes. */
+/**
+ * The blocks of a lesson: its paragraphs with their sources, its pictures and
+ * its scenes, 22 dp apart and 14 dp under the title (D-160).
+ */
 function LessonBlocks({ packageId, lesson, provisions, onOpenProvision }: LessonBlocksProps) {
   const { language } = useLanguage();
   const fit = useFit();
-  const gap = { marginTop: 14 * fit };
-  const card = [styles.card, gap, { borderRadius: 20 * fit, padding: spacing.m * fit }];
   return lesson.blocks.map((block, index) => {
     // A lesson's blocks never change order in a release, so their places are their keys.
     const key = `${block.type}-${String(index)}`;
+    const gap = { marginTop: (index === 0 ? 14 : 22) * fit };
+    const card = [styles.card, gap, { borderRadius: 20 * fit, padding: spacing.m * fit }];
     switch (block.type) {
       case 'paragraph': {
         const text = textIn(block.text, language);
@@ -170,7 +168,12 @@ function LessonBlocks({ packageId, lesson, provisions, onOpenProvision }: Lesson
             <ContentText language={text.language} style={[styles.paragraph, gap]}>
               {text.text}
             </ContentText>
-            <SourceTags sources={block.sources} provisions={provisions} onOpen={onOpenProvision} />
+            <SourceLine
+              sources={block.sources}
+              provisions={provisions}
+              onOpen={onOpenProvision}
+              testID={`lesson-sources-${String(index)}`}
+            />
           </View>
         );
       }
@@ -208,13 +211,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colours.background,
-  },
-  readTrack: {
-    backgroundColor: bookColours.readTrack,
-  },
-  readLine: {
-    height: '100%',
-    backgroundColor: bookColours.line,
   },
   chapter: {
     color: bookColours.ink,

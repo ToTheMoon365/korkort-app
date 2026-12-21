@@ -19,10 +19,17 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { signInFor, type LockedFunction } from '../access/locks';
 import { useAccess } from '../access/useAccess';
-import { bookOf, readingMinutes, type BookChapter, type BookMoment } from '../book/book';
+import {
+  bookOf,
+  checkOutcome,
+  readingMinutes,
+  type BookChapter,
+  type BookMoment,
+} from '../book/book';
 import { BookBar, BookTag } from '../book/BookBar';
-import { bookColours, stateOrder } from '../book/bookColours';
+import { bookColours } from '../book/bookColours';
 import { BookFooter } from '../book/BookFooter';
+import { StateDialog } from '../book/StateDialog';
 import { LockMark, StateSymbol } from '../book/StateSymbol';
 import { lastLesson } from '../book/lastLesson';
 import { useCountWord, useStateWord } from '../book/stateWords';
@@ -48,10 +55,10 @@ const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.06), 0 6px 16px rgba(30, 42, 59
  * on a chapter opens it, with its moments in the order of the book, each
  * with the symbol of its state (SWR-APP-164). A row opens the moment's
  * lesson, and its check button starts the check without the lesson
- * (SWR-APP-162). Without access, the first three moments of the plan are
+ * (SWR-APP-162). A tap on the symbol of a state opens what the state means
+ * (C34, SWR-APP-184). Without access, the first three moments of the plan are
  * open, and the others show a lock that leads to the sign-in or the passes
- * (SWR-APP-183). The book ends with the symbols of the states, each with its
- * word (SWR-APP-184).
+ * (SWR-APP-183).
  */
 export function BookScreen() {
   const { t } = useTranslation();
@@ -91,6 +98,8 @@ function Book({ release }: { release: InstalledRelease }) {
   );
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
   const [scrolled, setScrolled] = useState(false);
+  // The moment whose state the dialog explains, while it is shown.
+  const [explained, setExplained] = useState<string | undefined>(undefined);
 
   const book = bookOf({
     testAreas: release.definition.testAreas,
@@ -103,6 +112,12 @@ function Book({ release }: { release: InstalledRelease }) {
   const { next } = book;
   const nextLesson = next === undefined ? undefined : lessonOf(db, packageId, next.moment.id);
   const withoutAccess = access === 'signed out' || access === 'none';
+  const explainedItem =
+    explained === undefined
+      ? undefined
+      : book.chapters
+          .flatMap((chapter) => chapter.moments)
+          .find((item) => item.moment.id === explained);
 
   function openLesson(moment: string) {
     router.push({ pathname: '/book/lesson', params: { moment } });
@@ -212,14 +227,35 @@ function Book({ release }: { release: InstalledRelease }) {
               }}
               onLesson={openLesson}
               onCheck={openCheck}
+              onExplain={setExplained}
               onLocked={(moment) => {
                 unlock({ pathname: '/book/lesson', params: { moment } });
               }}
             />
           ))}
         </View>
-        <StatesExplained />
       </ScrollView>
+      {explainedItem === undefined ? null : (
+        <StateDialog
+          state={explainedItem.state}
+          name={explainedItem.moment.name}
+          outcome={checkOutcome(
+            checks.get(explainedItem.moment.id),
+            lessonOf(db, packageId, explainedItem.moment.id)?.check ?? [],
+          )}
+          onClosed={() => {
+            setExplained(undefined);
+          }}
+          onLesson={() => {
+            setExplained(undefined);
+            openLesson(explainedItem.moment.id);
+          }}
+          onCheck={() => {
+            setExplained(undefined);
+            openCheck(explainedItem.moment.id);
+          }}
+        />
+      )}
       {next !== undefined && nextLesson !== undefined ? (
         <BookFooter
           label={book.started ? t('book.readLesson') : t('book.startReading')}
@@ -322,6 +358,7 @@ interface ChapterProps {
   onToggle: () => void;
   onLesson: (moment: string) => void;
   onCheck: (moment: string) => void;
+  onExplain: (moment: string) => void;
   onLocked: (moment: string) => void;
 }
 
@@ -334,6 +371,7 @@ function Chapter({
   onToggle,
   onLesson,
   onCheck,
+  onExplain,
   onLocked,
 }: ChapterProps) {
   const { t } = useTranslation();
@@ -398,6 +436,7 @@ function Chapter({
                 signedOut={signedOut}
                 onLesson={onLesson}
                 onCheck={onCheck}
+                onExplain={onExplain}
                 onLocked={onLocked}
               />
             ))}
@@ -450,17 +489,27 @@ interface MomentRowProps {
   signedOut: boolean;
   onLesson: (moment: string) => void;
   onCheck: (moment: string) => void;
+  onExplain: (moment: string) => void;
   onLocked: (moment: string) => void;
 }
 
 /**
  * A moment of an open chapter: the symbol of its state under the chapter's
- * number, its name under the title, and the check under the ring. The row
- * opens the lesson, and the check starts without it (SWR-APP-162). A locked
+ * number, its name under the title, and the check under the ring. The symbol
+ * explains its state (SWR-APP-184), the name opens the lesson, and the check
+ * starts without it (SWR-APP-162). A locked
  * moment shows the lock and leads to the sign-in or the passes, and a moment
  * whose lesson the release does not have yet says that it comes soon.
  */
-function MomentRow({ item, now, signedOut, onLesson, onCheck, onLocked }: MomentRowProps) {
+function MomentRow({
+  item,
+  now,
+  signedOut,
+  onLesson,
+  onCheck,
+  onExplain,
+  onLocked,
+}: MomentRowProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
@@ -540,6 +589,23 @@ function MomentRow({ item, now, signedOut, onLesson, onCheck, onLocked }: Moment
     <View style={[row, now && styles.now]} testID={`moment-${id}`}>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={stateWord(item.state)}
+        accessibilityHint={t('book.meaning.hint')}
+        hitSlop={{ left: 4 * fit, right: 4 * fit }}
+        onPress={() => {
+          onExplain(id);
+        }}
+        style={({ pressed }) => [
+          styles.mark,
+          { width: 40 * fit, minHeight: minTouchSize * fit, borderRadius: 20 * fit },
+          pressed && styles.momentPressed,
+        ]}
+        testID={`moment-state-${id}`}
+      >
+        <StateSymbol state={item.state} />
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
         accessibilityLabel={`${name.text}, ${stateWord(item.state)}${now ? `, ${t('book.now')}` : ''}`}
         accessibilityHint={t('book.opensLesson')}
         onPress={() => {
@@ -547,14 +613,11 @@ function MomentRow({ item, now, signedOut, onLesson, onCheck, onLocked }: Moment
         }}
         style={({ pressed }) => [
           styles.momentOpen,
-          { gap: spacing.m * fit - spacing.xs * fit, minHeight: minTouchSize * fit },
+          { minHeight: minTouchSize * fit },
           pressed && styles.momentPressed,
         ]}
         testID={`moment-open-${id}`}
       >
-        <View style={[styles.mark, { width: 40 * fit }]}>
-          <StateSymbol state={item.state} />
-        </View>
         <View style={[styles.rowText, styles.nameLine, { gap: spacing.s * fit }]}>
           <ContentText language={name.language} style={styles.momentName}>
             {name.text}
@@ -595,34 +658,6 @@ function MomentRow({ item, now, signedOut, onLesson, onCheck, onLocked }: Moment
           </View>
         )}
       </Pressable>
-    </View>
-  );
-}
-
-/** The end of Boken: the symbol of each state of a moment, each with its word (SWR-APP-184). */
-function StatesExplained() {
-  const fit = useFit();
-  const stateWord = useStateWord();
-  return (
-    <View
-      style={[
-        styles.legend,
-        { marginTop: spacing.l * fit, rowGap: spacing.m * fit - spacing.xs * fit },
-      ]}
-      testID="states-explained"
-    >
-      {stateOrder.map((state) => (
-        <View
-          key={state}
-          accessible
-          accessibilityLabel={stateWord(state)}
-          style={[styles.legendItem, { gap: spacing.s * fit }]}
-          testID={`state-word-${state.replaceAll(' ', '-')}`}
-        >
-          <StateSymbol state={state} size={20} />
-          <AppText variant="muted">{stateWord(state)}</AppText>
-        </View>
-      ))}
     </View>
   );
 }
@@ -779,15 +814,5 @@ const styles = StyleSheet.create({
   },
   checkPressed: {
     backgroundColor: bookColours.pill,
-  },
-  legend: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    columnGap: spacing.l,
-  },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
   },
 });

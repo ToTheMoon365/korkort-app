@@ -2,6 +2,7 @@ kind: provision
 id: tsfs-2019-74-2-2
 package: se-b
 name: Transportstyrelsens föreskrifter och allmänna råd om vägmärken och andra anordningar
+short: TSFS 2019:74
 number: TSFS 2019:74
 section: 2 kap. 2 §
 # The section has not changed since the regulation came into force: its

@@ -2,18 +2,21 @@
 // local store, with the release of the test package: 3 test areas with 3
 // moments each, and a lesson with a check of 3 questions for every moment.
 // The system test cases TC-APP-036, TC-APP-125, TC-APP-127, TC-APP-130 and
-// TC-APP-142 check the same on a device (WP-132).
+// TC-APP-142 check the same on a device (WP-132), and the component test
+// cases TC-APP-143 and TC-APP-144 run here.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { formatSourceReference, parseRelease } from '@kortklar/content-schema';
 import { answerEvents, latestChecks } from '@kortklar/local-store';
 import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { StyleSheet, type ViewStyle } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { readLessonToEnd, scrollLesson } from '../test/lesson';
 
 import { BookScreen } from './BookScreen';
 import { CheckScreen } from './CheckScreen';
@@ -95,7 +98,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('Boken (SWR-APP-047, SWR-APP-164, SWR-APP-184)', () => {
+describe('Boken (SWR-APP-047, SWR-APP-164)', () => {
   it('TC-APP-036 shows the test areas as chapters in their order, each with its moments in the order of the book', async () => {
     await renderRouter(routes, { initialUrl: '/' });
     await press('Boken');
@@ -127,38 +130,6 @@ describe('Boken (SWR-APP-047, SWR-APP-164, SWR-APP-184)', () => {
     ).toHaveLength(3);
   });
 
-  it('TC-APP-143 ends with the symbol of each state and its word, in their order', async () => {
-    await renderRouter(routes, { initialUrl: '/book' });
-
-    const end = screen.getByTestId('states-explained');
-    expect(
-      within(end)
-        .getAllByTestId(/^state-word-/)
-        .map((item) => item.props.accessibilityLabel as string),
-    ).toEqual(['Förstått', 'Delvis förstått', 'Inte förstått', 'Inte gjort']);
-    for (const state of ['understood', 'partly-understood', 'not-understood', 'not-done']) {
-      expect(
-        within(end).getByTestId(`state-${state}`, { includeHiddenElements: true }),
-      ).toBeOnTheScreen();
-    }
-  });
-
-  it.each<[string, 'ltr' | 'rtl', string[]]>([
-    ['en', 'ltr', ['Understood', 'Partly understood', 'Not understood', 'Not done']],
-    ['ar', 'rtl', ['مفهوم', 'مفهوم جزئيًا', 'غير مفهوم', 'لم يُنجز']],
-  ])(
-    'TC-APP-143 writes the words of the states in the language %s',
-    async (language, direction, words) => {
-      setDeviceLanguage(language, direction);
-      await renderRouter(routes, { initialUrl: '/book' });
-      expect(
-        within(screen.getByTestId('states-explained'))
-          .getAllByTestId(/^state-word-/)
-          .map((item) => item.props.accessibilityLabel as string),
-      ).toEqual(words);
-    },
-  );
-
   it('puts the lesson to read next on top, which starts with the first moment of the plan', async () => {
     await renderRouter(routes, { initialUrl: '/book' });
 
@@ -181,6 +152,7 @@ describe('Boken (SWR-APP-047, SWR-APP-164, SWR-APP-184)', () => {
     expect(within(next).getByText(opened.name.sv)).toBeOnTheScreen();
 
     await press('Läs lektionen');
+    await readLessonToEnd();
     await press('Gör kontrollen');
     await answer(opened.id, [true, true, true]);
     await press('Klar');
@@ -203,6 +175,7 @@ describe('a lesson (SWR-APP-159)', () => {
         expect(screen.getByRole('image', { name: block.alt.sv })).toBeOnTheScreen();
       if (block.type === 'scene') expect(screen.getByText(block.alt.sv)).toBeOnTheScreen();
     }
+    await readLessonToEnd();
     expect(screen.getByText('3 frågor · ca 2 min')).toBeOnTheScreen();
 
     // A source opens the wording of its provision.
@@ -217,10 +190,55 @@ describe('a lesson (SWR-APP-159)', () => {
   });
 });
 
+describe('the check at the end of a lesson (SWR-APP-185)', () => {
+  /** The width of the fill of the waiting button, as a share of the button. */
+  function filled(): ViewStyle['width'] {
+    const fill = screen.getByTestId('lesson-check-read');
+    return StyleSheet.flatten(fill.props.style as ViewStyle | undefined)?.width;
+  }
+
+  it('TC-APP-144 opens the check when the learner has read to the end, and fills the button until then', async () => {
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press('Börja läsa');
+
+    // The button waits, dimmed, says why, and does nothing.
+    const waiting = screen.getByRole('button', { name: 'Gör kontrollen' });
+    expect(waiting).toBeDisabled();
+    expect(waiting.props.accessibilityHint).toBe('Läs till slutet, så öppnas kontrollen');
+    expect(
+      screen.getByText('Läs till slutet, så öppnas kontrollen', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('3 frågor · ca 2 min')).toBeNull();
+    await fireEvent.press(waiting);
+    expect(screen.queryByText('Fråga 1 av 3')).toBeNull();
+
+    // It fills as the learner reads, and opens at the end.
+    await scrollLesson(500);
+    expect(filled()).toBe('50%');
+    await readLessonToEnd();
+    expect(screen.getByRole('button', { name: 'Gör kontrollen' })).toBeEnabled();
+    expect(screen.getByText('3 frågor · ca 2 min')).toBeOnTheScreen();
+
+    // It stays open when the learner scrolls up again.
+    await scrollLesson(0);
+    expect(screen.getByRole('button', { name: 'Gör kontrollen' })).toBeEnabled();
+    await press('Gör kontrollen');
+    expect(screen.getByText('Fråga 1 av 3')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-144 opens the check at once when the lesson fits on the screen', async () => {
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press('Börja läsa');
+    await scrollLesson(0, { view: 800, content: 500 });
+    expect(screen.getByRole('button', { name: 'Gör kontrollen' })).toBeEnabled();
+  });
+});
+
 describe('the check of a moment (SWR-APP-161, SWR-APP-163, SWR-APP-177, SWR-APP-178)', () => {
   it('TC-APP-127 shows the feedback after each answer, and at the end the new state with the ways on', async () => {
     await renderRouter(routes, { initialUrl: '/book' });
     await press('Börja läsa');
+    await readLessonToEnd();
     await press('Gör kontrollen');
 
     expect(screen.getByText('Fråga 1 av 3')).toBeOnTheScreen();
@@ -278,6 +296,123 @@ describe('the check of a moment (SWR-APP-161, SWR-APP-163, SWR-APP-177, SWR-APP-
     await press('Stäng kontrollen');
 
     expect(screen.getByRole('button', { name: `${first.name.sv}, Inte gjort` })).toBeOnTheScreen();
+  });
+});
+
+describe('the meaning of a state (SWR-APP-184)', () => {
+  const [understood, partly, not] = ['test-moment-1-1', 'test-moment-1-2', 'test-moment-1-3'].map(
+    momentOf,
+  );
+  const notDone = momentOf('test-moment-2-1');
+
+  /** Takes the check of a moment from its row with the given answers, and goes back to Boken. */
+  async function check(moment: string, rights: readonly boolean[]) {
+    await press(`Gör kontrollen om ${momentOf(moment).name.sv}`);
+    await answer(moment, rights);
+    await press(rights.every(Boolean) ? 'Klar' : 'Tillbaka');
+  }
+
+  /** Taps the symbol of a moment's state, and gives the dialog that it opens. */
+  async function explain(moment: string) {
+    await fireEvent.press(screen.getByTestId(`moment-state-${moment}`));
+    return screen.getByTestId('state-dialog');
+  }
+
+  it('TC-APP-143 explains each state on a tap on its symbol, with the result, the questions answered wrong and the ways on', async () => {
+    if (understood === undefined || partly === undefined || not === undefined) {
+      throw new Error('The test package has fewer moments.');
+    }
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press('Kapitel 1, Testområde 1, 0 av 3 förstådda');
+    await check(understood.id, [true, true, true]);
+    await check(partly.id, [true, false, true]);
+    await check(not.id, [false, false, true]);
+
+    // The symbol is a button that says its state and that a tap explains it.
+    const symbol = screen.getByRole('button', { name: 'Delvis förstått' });
+    expect(symbol.props.accessibilityHint).toBe('Visar vad det betyder');
+
+    // Understood: the result and its meaning, nothing to practise, and Klar closes.
+    let dialog = await explain(understood.id);
+    expect(within(dialog).getByRole('header', { name: 'Förstått' })).toBeOnTheScreen();
+    expect(within(dialog).getByText(understood.name.sv)).toBeOnTheScreen();
+    expect(within(dialog).getByTestId('state-dialog-meaning')).toHaveTextContent(
+      '3 av 3 rätt på senaste kontrollen. Du har förstått momentet. Gör gärna om kontrollen inför provet, så sitter det kvar.',
+    );
+    expect(within(dialog).queryByTestId('state-dialog-missed')).toBeNull();
+    expect(within(dialog).getByRole('button', { name: 'Gör om kontrollen' })).toBeOnTheScreen();
+    await fireEvent.press(within(dialog).getByRole('button', { name: 'Klar' }));
+    expect(screen.queryByTestId('state-dialog')).toBeNull();
+
+    // Partly understood: the question answered wrong without its answers, and the lesson.
+    const [, wrong] = optionsOf(partly.id);
+    if (wrong === undefined) throw new Error('The check has fewer questions.');
+    dialog = await explain(partly.id);
+    expect(within(dialog).getByRole('header', { name: 'Delvis förstått' })).toBeOnTheScreen();
+    expect(within(dialog).getByTestId('state-dialog-meaning')).toHaveTextContent(
+      '2 av 3 rätt på senaste kontrollen. Du kan det mesta. Läs om det du missade, och gör sedan om kontrollen.',
+    );
+    const missed = within(dialog).getByTestId('state-dialog-missed');
+    expect(within(missed).getByText('Det här behöver du öva på')).toBeOnTheScreen();
+    expect(within(missed).getByText(wrong.question.text.sv)).toBeOnTheScreen();
+    expect(within(dialog).queryByText(wrong.right)).toBeNull();
+    await fireEvent.press(within(dialog).getByRole('button', { name: 'Läs lektionen' }));
+    expect(screen.queryByTestId('state-dialog')).toBeNull();
+    expect(screen.getByRole('header', { name: lessonOf(partly.id).title.sv })).toBeOnTheScreen();
+    await press('Tillbaka');
+
+    // Not understood: the two questions answered wrong, in the order of the check. The cross closes.
+    dialog = await explain(not.id);
+    expect(within(dialog).getByRole('header', { name: 'Inte förstått' })).toBeOnTheScreen();
+    const [firstMissed, secondMissed, answeredRight] = optionsOf(not.id);
+    if (firstMissed === undefined || secondMissed === undefined || answeredRight === undefined) {
+      throw new Error('The check has fewer questions.');
+    }
+    const list = within(dialog).getByTestId('state-dialog-missed');
+    expect(within(list).getByText(firstMissed.question.text.sv)).toBeOnTheScreen();
+    expect(within(list).getByText(secondMissed.question.text.sv)).toBeOnTheScreen();
+    expect(within(list).queryByText(answeredRight.question.text.sv)).toBeNull();
+    await fireEvent.press(within(dialog).getByRole('button', { name: 'Stäng' }));
+    expect(screen.queryByTestId('state-dialog')).toBeNull();
+
+    // A tap outside closes it too, and its link starts the check again.
+    await explain(not.id);
+    // The dimmed screen is no element for screen readers, which close with the cross or Back.
+    await fireEvent.press(
+      screen.getByTestId('state-dialog-scrim', { includeHiddenElements: true }),
+    );
+    expect(screen.queryByTestId('state-dialog')).toBeNull();
+    dialog = await explain(not.id);
+    await fireEvent.press(within(dialog).getByRole('button', { name: 'Gör om kontrollen' }));
+    expect(screen.getByText('Fråga 1 av 3')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-143 tells a moment not done to read the lesson and take the check', async () => {
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press('Kapitel 2, Testområde 2, 0 av 3 förstådda');
+    const dialog = await explain(notDone.id);
+    expect(within(dialog).getByRole('header', { name: 'Inte gjort' })).toBeOnTheScreen();
+    expect(within(dialog).getByTestId('state-dialog-meaning')).toHaveTextContent(
+      'Du har inte gjort kontrollen än. Läs lektionen och gör sedan kontrollen, så ser du vad du har förstått och vad du behöver öva på.',
+    );
+    expect(within(dialog).getByRole('button', { name: 'Läs lektionen' })).toBeOnTheScreen();
+    await fireEvent.press(within(dialog).getByRole('button', { name: 'Gör kontrollen' }));
+    expect(screen.getByText('Fråga 1 av 3')).toBeOnTheScreen();
+  });
+
+  it.each<[string, 'ltr' | 'rtl', string, string]>([
+    ['en', 'ltr', 'Not done', 'Take the check'],
+    ['ar', 'rtl', 'لم يُنجز', 'اختبر فهمك'],
+  ])('TC-APP-143 explains a state in the language %s', async (language, direction, word, link) => {
+    setDeviceLanguage(language, direction);
+    await renderRouter(routes, { initialUrl: '/book' });
+    await press(/^(Chapter|الفصل) 1/u);
+    const dialog = await explain(momentOf('test-moment-1-1').id);
+    expect(within(dialog).getByRole('header', { name: word })).toBeOnTheScreen();
+    expect(within(dialog).getByRole('button', { name: link })).toBeOnTheScreen();
+    expect(StyleSheet.flatten(dialog.props.style as ViewStyle | undefined)?.direction).toBe(
+      direction,
+    );
   });
 });
 
