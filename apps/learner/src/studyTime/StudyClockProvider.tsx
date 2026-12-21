@@ -2,7 +2,7 @@ import { addStudyTime, uuidV7 } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useFocusEffect } from 'expo-router';
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
-import { AppState, StyleSheet, View, type AppStateStatus } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 
 import { useStore } from '../store/StoreProvider';
 
@@ -56,7 +56,7 @@ export function StudyClockProvider({ children }: { children: ReactNode }) {
 }
 
 /** Whether the app is in the foreground: not in the background, and not covered by the system, as by a call. */
-function inForeground(state: AppStateStatus): boolean {
+function inForeground(state: string | null | undefined): boolean {
   return state !== 'background' && state !== 'inactive';
 }
 
