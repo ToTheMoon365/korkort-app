@@ -1,0 +1,28 @@
+kind: moment
+id: se-b-moment-load-and-trailers
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+name:
+  sv: 'Last, takräcke och släp'
+  en: 'Loads, roof racks and trailers'
+book: 6
+plan: 53
+knowledgePoints:
+  [securing-the-load, load-and-handling, roof-box-and-roof-rack, b-licence-trailer-weights]
+goals: [2-2-1-1, 2-2-1-12, 2-2-2, 2-2-6]
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T00:19:00Z

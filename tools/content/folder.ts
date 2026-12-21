@@ -7,6 +7,7 @@ import type {
   ContentItem,
   ContentPackage,
   ContentProblem,
+  CoursePlan,
   PackageContent,
   Provision,
 } from '@kortklar/content-schema';
@@ -26,6 +27,7 @@ export function readPackageFolder(folder: string): FolderResult {
   const problems: ContentProblem[] = [];
   const items: ContentItem[] = [];
   const provisions: Provision[] = [];
+  const coursePlans: CoursePlan[] = [];
   const definitions: ContentPackage[] = [];
 
   const files = listFiles(folder).filter((file) => file.endsWith('.yaml'));
@@ -36,6 +38,7 @@ export function readPackageFolder(folder: string): FolderResult {
     if (content === undefined) continue;
     if (content.kind === 'package') definitions.push(content);
     else if (content.kind === 'provision') provisions.push(content);
+    else if (content.kind === 'course-plan') coursePlans.push(content);
     else items.push(content);
   }
 
@@ -48,13 +51,21 @@ export function readPackageFolder(folder: string): FolderResult {
     }
   }
 
+  const [coursePlan, ...otherPlans] = coursePlans;
+  for (const other of otherPlans) {
+    const message = `is a second course plan, but the package folder may have only one, and has ${coursePlan?.id ?? ''}`;
+    problems.push({ item: other.id, path: '', message, requirement: 'SWR-CMS-056' });
+  }
+
   const [definition] = definitions;
   if (definition === undefined) {
     const message = 'the package folder has no package.yaml with a valid package definition';
     problems.push({ item: '', path: '', message, requirement: 'SWR-CMS-036' });
     return { content: undefined, problems };
   }
-  return { content: { definition, items, provisions }, problems };
+  const content: PackageContent = { definition, items, provisions };
+  if (coursePlan !== undefined) content.coursePlan = coursePlan;
+  return { content, problems };
 }
 
 /** The media files that an item names, as paths in the package folder. */
@@ -71,6 +82,8 @@ export function mediaFiles(item: ContentItem): string[] {
       return [item.image];
     case 'theory-section':
       return item.images.map(({ file }) => file);
+    case 'moment':
+      return [];
   }
 }
 

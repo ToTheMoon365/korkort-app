@@ -1,0 +1,10 @@
+kind: provision
+id: tsfs-2011-20-4-3
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 4 kap. 3 §
+wording: |-
+  Målet är uppnått när eleven bedömer hur egna val och motiv till resande och bilkörning kan påverka det egna förarbeteendet, trafiksäkerheten och miljön.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20

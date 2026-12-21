@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { ContentProblem } from './problems.ts';
 import {
+  momentSchema,
   packageSchema,
   provisionSchema,
   questionSchema,
@@ -9,6 +10,8 @@ import {
   theorySectionSchema,
   type ContentItem,
   type ContentPackage,
+  type CoursePlan,
+  type Moment,
   type Provision,
   type Question,
   type RoadSign,
@@ -18,10 +21,10 @@ import { formatSourceReference } from './sources.ts';
 /**
  * Grows when the shape of a release changes, so that a reader can tell the
  * shapes apart. Format 2 added the category and meaning of each road sign and
- * the road sign categories of the package (WP-014), and format 3 the free tier
- * of the package (WP-085).
+ * the road sign categories of the package (WP-014), format 3 the free tier
+ * of the package (WP-085), and format 4 its moments (WP-124).
  */
-export const releaseFormat = 3;
+export const releaseFormat = 4;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -51,6 +54,8 @@ export const releaseSchema = z.strictObject({
   questions: z.array(questionSchema.extend(publishedAt)),
   roadSigns: z.array(roadSignSchema.extend(publishedAt)),
   theorySections: z.array(theorySectionSchema.extend(publishedAt)),
+  /** The moments of the book and the plan (SWR-CMS-055). */
+  moments: z.array(momentSchema.extend(publishedAt)),
   /** The wording of every provision that the released items cite (SWR-CMS-004). */
   provisions: z.array(provisionSchema),
   /**
@@ -88,11 +93,13 @@ export function parseRelease(data: unknown): ContentRelease {
   return result.data;
 }
 
-/** What a package folder holds: the definition, the items in any state and the provisions. */
+/** What a package folder holds: the definition, the items in any state, the provisions and the course plan. */
 export interface PackageContent {
   definition: ContentPackage;
   items: ContentItem[];
   provisions: Provision[];
+  /** The goals that the moments cover (SWR-CMS-056). A package may have none. */
+  coursePlan?: CoursePlan;
 }
 
 export interface ReleaseResult {
@@ -124,6 +131,13 @@ export interface ReleaseResult {
  * - The package has a free tier whose questions are released questions
  *   (SWR-CMS-038), and the free exam takes from each test area the number of
  *   questions that its format gives (SWR-CMS-053).
+ * - Every released moment belongs to the package and to one of its test
+ *   areas, and has a place in the book and in the plan of its own
+ *   (SWR-CMS-055).
+ * - The knowledge point of every released question belongs to exactly one
+ *   released moment (SWR-CMS-011).
+ * - Every moment covers goals of the package's course plan, and every goal
+ *   is covered by a released moment (SWR-CMS-056, SWR-CMS-057).
  *
  * The caller writes the release only when there are no problems.
  */
@@ -165,10 +179,14 @@ export function buildRelease(
 
   const questions = byId(released.filter((item) => item.kind === 'question'));
   const roadSigns = byId(released.filter((item) => item.kind === 'road-sign'));
+  const moments = byId(released.filter((item) => item.kind === 'moment'));
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
   problems.push(...checkSignCategories(definition, roadSigns));
   problems.push(...checkFreeTier(definition, questions));
+  problems.push(...checkMoments(definition, moments));
+  problems.push(...checkMomentsOfQuestions(questions, moments));
+  problems.push(...checkCoursePlan(definition, content.coursePlan, moments));
   const provisions = citedProvisions(released, content.provisions, problems);
 
   const release: ContentRelease = {
@@ -179,6 +197,7 @@ export function buildRelease(
     questions,
     roadSigns,
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
+    moments,
     provisions,
     published,
   };
@@ -211,7 +230,12 @@ function stillPublished(
   if (previous === undefined) return [];
   const inFolder = new Map(items.map((item) => [itemKey(item), item]));
   const releasing = new Set(released.map(itemKey));
-  const earlier = [...previous.questions, ...previous.roadSigns, ...previous.theorySections];
+  const earlier = [
+    ...previous.questions,
+    ...previous.roadSigns,
+    ...previous.theorySections,
+    ...previous.moments,
+  ];
   return earlier.filter((item) => {
     const key = itemKey(item);
     const now = inFolder.get(key);
@@ -303,6 +327,140 @@ function checkSignCategories(definition: ContentPackage, signs: RoadSign[]): Con
       message: `names road sign category ${sign.category}, which the package does not have`,
       requirement: 'SWR-CMS-051',
     }));
+}
+
+/**
+ * A moment belongs to the package and to one of its test areas, and no two
+ * moments share a place in the plan, or a place in the book within their test
+ * area, so both orders are clear (SWR-CMS-055).
+ */
+function checkMoments(definition: ContentPackage, moments: Moment[]): ContentProblem[] {
+  const areas = new Set(definition.testAreas.map(({ id }) => id));
+  const problems: ContentProblem[] = [];
+  const report = (item: string, path: string, message: string): void => {
+    problems.push({ item, path, message, requirement: 'SWR-CMS-055' });
+  };
+  const inPlan = new Map<number, string>();
+  const inBook = new Map<string, string>();
+  for (const moment of moments) {
+    if (moment.package !== definition.id) {
+      const message = `belongs to package ${moment.package}, but the folder holds package ${definition.id}`;
+      report(moment.id, 'package', message);
+    }
+    if (!areas.has(moment.testArea)) {
+      report(
+        moment.id,
+        'testArea',
+        `names test area ${moment.testArea}, which the package does not have`,
+      );
+    }
+    const before = inPlan.get(moment.plan);
+    if (before !== undefined) {
+      report(
+        moment.id,
+        'plan',
+        `has place ${String(moment.plan)} in the plan, as moment ${before} has`,
+      );
+    }
+    inPlan.set(moment.plan, moment.id);
+    const place = `${moment.testArea} ${String(moment.book)}`;
+    const beforeInBook = inBook.get(place);
+    if (beforeInBook !== undefined) {
+      const message = `has place ${String(moment.book)} in the book in test area ${moment.testArea}, as moment ${beforeInBook} has`;
+      report(moment.id, 'book', message);
+    }
+    inBook.set(place, moment.id);
+  }
+  return problems;
+}
+
+/**
+ * The knowledge point of every question belongs to exactly one moment, so a
+ * question opens exactly one lesson (SWR-CMS-011). A knowledge point that two
+ * moments list is rejected even before a question tests it.
+ */
+function checkMomentsOfQuestions(questions: Question[], moments: Moment[]): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const owners = new Map<string, string>();
+  for (const moment of moments) {
+    moment.knowledgePoints.forEach((point, index) => {
+      const owner = owners.get(point);
+      if (owner === undefined) {
+        owners.set(point, moment.id);
+      } else if (owner !== moment.id) {
+        problems.push({
+          item: moment.id,
+          path: `knowledgePoints[${String(index)}]`,
+          message: `lists knowledge point ${point}, which moment ${owner} lists too`,
+          requirement: 'SWR-CMS-011',
+        });
+      }
+    });
+  }
+  for (const question of questions) {
+    if (!owners.has(question.knowledgePoint)) {
+      problems.push({
+        item: question.id,
+        path: 'knowledgePoint',
+        message: `has knowledge point ${question.knowledgePoint}, which belongs to no moment`,
+        requirement: 'SWR-CMS-011',
+      });
+    }
+  }
+  return problems;
+}
+
+/**
+ * The moments cover the goals of the package's course plan: each moment names
+ * goals that the course plan has (SWR-CMS-056), and each goal is covered by at
+ * least one released moment (SWR-CMS-057). Without a course plan, a moment
+ * names no goals.
+ */
+function checkCoursePlan(
+  definition: ContentPackage,
+  coursePlan: CoursePlan | undefined,
+  moments: Moment[],
+): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const report = (
+    item: string,
+    path: string,
+    message: string,
+    requirement = 'SWR-CMS-056',
+  ): void => {
+    problems.push({ item, path, message, requirement });
+  };
+  if (coursePlan === undefined) {
+    for (const moment of moments.filter(({ goals }) => goals.length > 0)) {
+      report(moment.id, 'goals', 'names goals, but the package has no course plan');
+    }
+    return problems;
+  }
+  if (coursePlan.package !== definition.id) {
+    const message = `belongs to package ${coursePlan.package}, but the folder holds package ${definition.id}`;
+    report(coursePlan.id, 'package', message);
+  }
+  const goals = new Set(coursePlan.goals.map(({ id }) => id));
+  const covered = new Set<string>();
+  for (const moment of moments) {
+    if (moment.goals.length === 0) report(moment.id, 'goals', 'covers no goal of the course plan');
+    moment.goals.forEach((goal, index) => {
+      if (goals.has(goal)) covered.add(goal);
+      else
+        report(
+          moment.id,
+          `goals[${String(index)}]`,
+          `names goal ${goal}, which the course plan does not have`,
+        );
+    });
+  }
+  coursePlan.goals.forEach((goal, index) => {
+    if (!covered.has(goal.id)) {
+      const message = `has goal ${goal.id} (${goal.section}), which no moment covers`;
+      report(coursePlan.id, `goals[${String(index)}]`, message, 'SWR-CMS-057');
+    }
+  });
+  return problems;
 }
 
 function checkKnowledgePoints(definition: ContentPackage, questions: Question[]): ContentProblem[] {

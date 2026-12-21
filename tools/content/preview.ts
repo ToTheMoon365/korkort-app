@@ -82,17 +82,19 @@ function isMissingFreeTier({ path, requirement }: ContentProblem): boolean {
 
 /**
  * The items of a package that are not withdrawn, as approved items of its
- * preview package, with the provisions of the package.
+ * preview package, with the provisions and the course plan of the package.
  */
 function previewContent(content: PackageContent): PackageContent {
   const id = previewPackageId(content.definition.id);
-  return {
+  const preview: PackageContent = {
     definition: { ...content.definition, id },
     items: content.items
       .filter(({ state }) => state !== 'withdrawn')
       .map((item) => ({ ...item, package: id, state: 'approved' as const })),
     provisions: content.provisions.map((provision) => ({ ...provision, package: id })),
   };
+  if (content.coursePlan !== undefined) preview.coursePlan = { ...content.coursePlan, package: id };
+  return preview;
 }
 
 /**
@@ -113,6 +115,7 @@ function sameContent(a: ContentRelease, b: ContentRelease): boolean {
         questions: unpublished(release.questions),
         roadSigns: unpublished(release.roadSigns),
         theorySections: unpublished(release.theorySections),
+        moments: unpublished(release.moments),
       }),
     );
   };

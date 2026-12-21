@@ -33,6 +33,8 @@ export const shape = {
    */
   roadSignsPerCategory: [6, 4, 2],
   theorySectionsPerArea: 2,
+  /** Each moment teaches 5 knowledge points, so the 3 moments of a test area hold its 15. */
+  momentsPerArea: 3,
 } as const;
 
 /** Files in content/ that the generator does not write, because they are binary. */
@@ -41,6 +43,7 @@ export const committedFiles: readonly string[] = ['media/test-video.mp4'];
 const verifiedAt = '2026-12-01T12:00:00Z';
 const verifier = { kind: 'agent', name: 'test-verifier', model: 'test-model' } as const;
 const statute = { name: 'Testförordningen', number: '2026:1' };
+const coursePlanSource = { name: 'Testkursplanen', number: '2026:2' };
 const letters = ['A', 'B', 'C', 'D', 'E'];
 
 /** Every file of the test package by its path in content/. */
@@ -55,7 +58,13 @@ export function testPackageFiles(): Map<string, string> {
       const item = theorySection(area, number);
       files.set(`theory/${item.id}.yaml`, toYaml(item));
     }
+    for (const number of range(shape.momentsPerArea)) {
+      const item = moment(area, number);
+      files.set(`moments/${item.id}.yaml`, toYaml(item));
+    }
   }
+  const plan = coursePlan();
+  files.set(`${plan.id}.yaml`, toYaml(plan));
   for (const number of range(shape.roadSigns)) {
     const item = roadSign(number);
     files.set(`road-signs/${item.id}.yaml`, toYaml(item));
@@ -292,6 +301,73 @@ function theorySection(area: number, number: number): Input<'theory-section'> {
     sources: [source],
     origin: { work: 'original', ai: false },
     verifications: verifications([source]),
+  };
+}
+
+/**
+ * Moment `number` of test area `area`, with 5 of the area's knowledge points
+ * and one goal of the course plan, numbered like the area's moments. Moment 1
+ * of test area 1 also covers the goal that is a dash. The plan takes the first
+ * moment of each test area, then the second of each, and so on.
+ */
+function moment(area: number, number: number): Input<'moment'> {
+  const a = String(area);
+  const n = String(number);
+  const first = (number - 1) * 5 + 1;
+  const source = { ...statute, section: `${a} kap. ${String(first)} §` };
+  return {
+    kind: 'moment',
+    id: `test-moment-${a}-${n}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    testArea: areaId(area),
+    name: {
+      sv: `Testmoment ${n} i testområde ${a}`,
+      en: `Test moment ${n} in test area ${a}`,
+      ar: `لحظة الاختبار ${n} في مجال الاختبار ${a}`,
+      so: `Qaybta-hoosaadka tijaabada ${n} ee qaybta tijaabada ${a}`,
+    },
+    book: number,
+    plan: (number - 1) * shape.testAreas + area,
+    knowledgePoints: range(5).map((offset) => `kp-${a}-${pad(first + offset - 1)}`),
+    goals: [`${a}-2-${n}`, ...(area === 1 && number === 1 ? ['1-3-1'] : [])],
+    sources: [source],
+    origin: { work: 'original', ai: false },
+    verifications: verifications([source]),
+  };
+}
+
+/**
+ * The fictional course plan of the test package (SWR-CMS-056): one goal for
+ * each moment, in section 2 of the test area's chapter, and one goal that is a
+ * dash of section 3.
+ */
+function coursePlan(): Input<'course-plan'> {
+  const goals = range(shape.testAreas).flatMap((area) =>
+    range(shape.momentsPerArea).map((number) => ({
+      id: `${String(area)}-2-${String(number)}`,
+      section: `${String(area)} kap. 2 §`,
+      point: number,
+      wording: `redogör för testmål ${String(number)} i testområde ${String(area)}`,
+    })),
+  );
+  return {
+    kind: 'course-plan',
+    id: 'test-course-plan',
+    package: testPackageId,
+    ...coursePlanSource,
+    source: 'https://example.com/testkursplanen-2026-2',
+    retrieved: '2026-12-01',
+    goals: [
+      ...goals,
+      {
+        id: '1-3-1',
+        section: '1 kap. 3 §',
+        dash: 1,
+        wording: 'bedömer sin förmåga i testområde 1',
+      },
+    ],
   };
 }
 

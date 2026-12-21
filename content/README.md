@@ -7,13 +7,18 @@ This folder holds the study content of the packages, in the file format of [@kor
 | [se-b/package.yaml](se-b/package.yaml) | The package definition: content languages, test areas, the exam format and the record of its check against Trafikverket's pages, and later the free tier |
 | [se-b/provisions/](se-b/provisions/) | The official wording of every provision that an item cites, one file per section, with the source address and the date it was retrieved |
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
+| [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
+| [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |
 
-[tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks four things:
+[tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks that:
 
 - every file passes the content checks;
 - the exam format is right, and the record of its check names Trafikverket's pages;
 - every cited provision has its wording in the folder;
-- every question has a passed check of its Swedish text against each provision it cites.
+- every item has a passed check of its Swedish text against each provision it cites;
+- the course plan has its 50 goals, every goal is covered by a moment, and each moment cites the sections of its goals;
+- the knowledge point of every question belongs to exactly one moment of its test area;
+- each moment has a place of its own in the plan, and in the book of its test area.
 
 ## The exam format
 
@@ -50,6 +55,19 @@ The flow follows D-037.
    - `pnpm content:release` lists a random review sample for the PO (SWR-CMS-031).
    - The PO approves by merging.
    - Releases are built only from the main branch (SWR-CMS-030).
+
+## The moments and the course plan
+
+The plan and the book teach the theory in moments, each of which is one topic in one test area (SYS-205, D-151). The moments of car B come from the course plan for B, Transportstyrelsen's TSFS 2011:20. Its goals are in `se-b-course-plan.yaml`, each with its wording and the chapter and section it comes from, and the wording of those sections is in `provisions/`. Every goal is covered by at least one moment, and each moment cites the sections of its goals (SWR-CMS-056, SWR-CMS-057).
+
+Each moment has a name in every content language, its test area, its knowledge points, the goals that it covers and two places:
+
+- `book` is its place in the book within its test area. The book follows the course plan and the statutes: the car and its driving properties before the risks and manoeuvring, the rules in the order of trafikförordningen, and then the road signs, road markings and traffic signals (D-151, D-154).
+- `plan` is its place in the plan of the whole package. The plan starts with what a beginner needs first, such as the basic rules, the controls of the car and the first road signs, and it mixes the test areas so that practice stays varied (D-155).
+
+The knowledge point of every question belongs to exactly one moment, so a question leads to the lesson of its moment (SWR-CMS-011). A moment may also hold knowledge points that no question has yet. The lessons and their checks come with WP-129.
+
+A moment is made like a question: an AI agent drafts it from the course plan and the statutes, a second agent checks it against each provision it cites, and the PO approves it (D-037). A course book is used only to check that the moments cover what it covers. Its names, texts and order are never copied (D-151, TC-CMS-036).
 
 ## The free tier
 

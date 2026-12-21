@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   agent,
+  approvedMoment,
   approvedQuestion,
   approvedRoadSign,
   approvedTheorySection,
   changed,
+  coursePlan,
   inAllLanguages,
   option,
   passedRecords,
@@ -21,7 +23,101 @@ function problems(...items: unknown[]): string[] {
 
 describe('the complete fixtures', () => {
   it('pass every check', () => {
-    expect(problems(approvedQuestion(), approvedRoadSign(), approvedTheorySection())).toEqual([]);
+    expect(
+      problems(
+        approvedQuestion(),
+        approvedRoadSign(),
+        approvedTheorySection(),
+        approvedMoment(),
+        coursePlan(),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('moments and the course plan', () => {
+  it('TC-CMS-032 accepts a complete moment, and names each field of the model that a copy lacks', () => {
+    expect(problems(approvedMoment())).toEqual([]);
+    const fields: [string[], string][] = [
+      [['package'], 'SWR-CMS-055'],
+      [['testArea'], 'SWR-CMS-055'],
+      [['name'], 'SWR-CMS-055'],
+      [['name', 'sv'], 'SWR-CMS-055'],
+      [['book'], 'SWR-CMS-055'],
+      [['plan'], 'SWR-CMS-055'],
+      [['knowledgePoints'], 'SWR-CMS-055'],
+      [['sources'], 'SWR-CMS-003'],
+      [['version'], 'SWR-CMS-055'],
+      [['state'], 'SWR-CMS-025'],
+    ];
+    for (const [path, requirement] of fields) {
+      expect(problems(removed(approvedMoment(), ...path))).toEqual([
+        `moment-1: ${path.join('.')}: is required (${requirement})`,
+      ]);
+    }
+    // A moment may cover no goal, as in a package without a course plan.
+    expect(problems(removed(approvedMoment(), 'goals'))).toEqual([]);
+  });
+
+  it('TC-CMS-032 rejects a moment without knowledge points, a place below 1, and a knowledge point or goal listed twice', () => {
+    expect(problems(changed(approvedMoment(), ['knowledgePoints'], []))).toEqual([
+      'moment-1: knowledgePoints: needs at least one knowledge point (SWR-CMS-055)',
+    ]);
+    expect(problems(changed(approvedMoment(), ['plan'], 0))).toEqual([
+      'moment-1: plan: must be 1 or more (SWR-CMS-055)',
+    ]);
+    expect(problems(changed(approvedMoment(), ['book'], 1.5))).toEqual([
+      'moment-1: book: must be a whole number (SWR-CMS-055)',
+    ]);
+    const twice = changed(
+      changed(approvedMoment(), ['knowledgePoints'], ['kp-1', 'kp-2', 'kp-1']),
+      ['goals'],
+      ['1-2-1', '1-2-1'],
+    );
+    expect(problems(twice)).toEqual([
+      'moment-1: knowledgePoints: lists knowledge point kp-1 twice (SWR-CMS-055)',
+      'moment-1: goals: lists goal 1-2-1 twice (SWR-CMS-056)',
+    ]);
+  });
+
+  it('TC-CMS-032 lets a draft moment lack the translations of its name, and requires them from the state verified on', () => {
+    const swedishOnly = changed(approvedMoment(), ['name'], { sv: 'Väjningsplikt' });
+    expect(problems(changed(swedishOnly, ['state'], 'draft'))).toEqual([]);
+    expect(problems(changed(swedishOnly, ['state'], 'verified'))).toEqual([
+      'moment-1: name.en: the name lacks English (SWR-CMS-013)',
+      'moment-1: name.ar: the name lacks Arabic (SWR-CMS-013)',
+      'moment-1: name.so: the name lacks Somali (SWR-CMS-013)',
+    ]);
+  });
+
+  it('TC-CMS-032 accepts the goals of a course plan with their chapters and sections, and names what a copy lacks', () => {
+    expect(problems(coursePlan())).toEqual([]);
+    const fields = [
+      ['name'],
+      ['number'],
+      ['source'],
+      ['retrieved'],
+      ['goals'],
+      ['goals', 0, 'id'],
+      ['goals', 0, 'section'],
+      ['goals', 0, 'wording'],
+    ];
+    for (const path of fields) {
+      const at = path
+        .map((key, index) =>
+          typeof key === 'number' ? `[${String(key)}]` : index === 0 ? key : `.${key}`,
+        )
+        .join('');
+      expect(problems(removed(coursePlan(), ...path))).toEqual([
+        `test-course-plan: ${at}: is required (SWR-CMS-056)`,
+      ]);
+    }
+    expect(problems(changed(coursePlan(), ['goals'], []))).toEqual([
+      'test-course-plan: goals: needs at least one goal (SWR-CMS-056)',
+    ]);
+    expect(problems(changed(coursePlan(), ['goals', 1, 'id'], '1-2-1'))).toEqual([
+      'test-course-plan: goals: has goal 1-2-1 twice (SWR-CMS-056)',
+    ]);
   });
 });
 

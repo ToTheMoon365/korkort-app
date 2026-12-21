@@ -102,11 +102,12 @@ describe('provisions', () => {
       ...(release?.questions ?? []),
       ...(release?.roadSigns ?? []),
       ...(release?.theorySections ?? []),
+      ...(release?.moments ?? []),
     ];
     const missing = items.flatMap((item) =>
       item.sources.map(formatSourceReference).filter((reference) => !wording.has(reference)),
     );
-    expect(items).toHaveLength(108);
+    expect(items).toHaveLength(117);
     expect(missing).toEqual([]);
 
     const content = testPackage();
@@ -116,6 +117,7 @@ describe('provisions', () => {
     };
     const { problems: found } = buildRelease(withoutOne, { builtAt: firstBuild });
     expect(found.map(({ item, requirement }) => `${item} ${requirement}`)).toEqual([
+      'test-moment-1-1 SWR-CMS-004',
       'test-q-1-01 SWR-CMS-004',
       'test-q-1-02 SWR-CMS-004',
       'test-theory-1-1 SWR-CMS-004',
@@ -160,6 +162,131 @@ describe('road sign categories', () => {
   });
 });
 
+describe('moments and the course plan (WP-124)', () => {
+  type Item = PackageContent['items'][number];
+
+  /** The test package with each item that `change` returns in place of the item. */
+  function changedItems(change: (item: Item) => Item): PackageContent {
+    const content = testPackage();
+    return { ...content, items: content.items.map(change) };
+  }
+
+  /** The release problems that break `requirement`, as the content checks print them. */
+  function problemsOf(content: PackageContent, requirement: string): string[] {
+    return buildRelease(content, { builtAt: firstBuild })
+      .problems.filter((problem) => problem.requirement === requirement)
+      .map(formatProblem);
+  }
+
+  it('puts the moments into the release, and keeps the course plan in the content folder', () => {
+    const { release, problems } = buildRelease(testPackage(), { builtAt: firstBuild });
+    expect(problems).toEqual([]);
+    expect(release.moments.map(({ id }) => id)).toEqual([
+      'test-moment-1-1',
+      'test-moment-1-2',
+      'test-moment-1-3',
+      'test-moment-2-1',
+      'test-moment-2-2',
+      'test-moment-2-3',
+      'test-moment-3-1',
+      'test-moment-3-2',
+      'test-moment-3-3',
+    ]);
+    expect(release.moments.every(({ publishedAt }) => publishedAt === firstBuild)).toBe(true);
+    expect(Object.keys(release)).not.toContain('coursePlan');
+  });
+
+  it('TC-CMS-033 rejects a release in which no moment covers a goal of the course plan, and names the goal', () => {
+    const content = testPackage();
+    expect(problemsOf(content, 'SWR-CMS-057')).toEqual([]);
+    const withoutOne = {
+      ...content,
+      items: content.items.filter(({ id }) => id !== 'test-moment-2-1'),
+    };
+    expect(problemsOf(withoutOne, 'SWR-CMS-057')).toEqual([
+      'test-course-plan: goals[3]: has goal 2-2-1 (2 kap. 2 §), which no moment covers (SWR-CMS-057)',
+    ]);
+  });
+
+  it('TC-CMS-007 rejects a release in which the knowledge point of a question belongs to no moment, and one in which it belongs to two moments', () => {
+    const noMoment = changedItems((item) =>
+      item.id === 'test-q-1-01' ? { ...item, knowledgePoint: 'kp-1-99' } : item,
+    );
+    expect(problemsOf(noMoment, 'SWR-CMS-011')).toEqual([
+      'test-q-1-01: knowledgePoint: has knowledge point kp-1-99, which belongs to no moment (SWR-CMS-011)',
+    ]);
+    const twoMoments = changedItems((item) =>
+      item.id === 'test-moment-1-2' && item.kind === 'moment'
+        ? { ...item, knowledgePoints: [...item.knowledgePoints, 'kp-1-01'] }
+        : item,
+    );
+    expect(problemsOf(twoMoments, 'SWR-CMS-011')).toEqual([
+      'test-moment-1-2: knowledgePoints[5]: lists knowledge point kp-1-01, which moment test-moment-1-1 lists too (SWR-CMS-011)',
+    ]);
+  });
+
+  it('needs a place of its own in the plan and in the book of the test area, and a test area of the package', () => {
+    const content = changedItems((item) => {
+      if (item.kind !== 'moment') return item;
+      if (item.id === 'test-moment-1-2') return { ...item, plan: 1 };
+      if (item.id === 'test-moment-2-2') return { ...item, book: 1 };
+      if (item.id === 'test-moment-3-3') return { ...item, testArea: 'area-9' };
+      return item;
+    });
+    expect(problemsOf(content, 'SWR-CMS-055')).toEqual([
+      'test-moment-1-2: plan: has place 1 in the plan, as moment test-moment-1-1 has (SWR-CMS-055)',
+      'test-moment-2-2: book: has place 1 in the book in test area area-2, as moment test-moment-2-1 has (SWR-CMS-055)',
+      'test-moment-3-3: testArea: names test area area-9, which the package does not have (SWR-CMS-055)',
+    ]);
+  });
+
+  it('needs goals that the course plan has, at least one in each moment, and no goals without a course plan', () => {
+    const content = changedItems((item) => {
+      if (item.kind !== 'moment') return item;
+      if (item.id === 'test-moment-3-2') return { ...item, goals: ['3-2-2', '9-2-1'] };
+      if (item.id === 'test-moment-3-3') return { ...item, goals: [] };
+      return item;
+    });
+    expect(problemsOf(content, 'SWR-CMS-056')).toEqual([
+      'test-moment-3-2: goals[1]: names goal 9-2-1, which the course plan does not have (SWR-CMS-056)',
+      'test-moment-3-3: goals: covers no goal of the course plan (SWR-CMS-056)',
+    ]);
+    expect(problemsOf(content, 'SWR-CMS-057')).toEqual([
+      'test-course-plan: goals[8]: has goal 3-2-3 (3 kap. 2 §), which no moment covers (SWR-CMS-057)',
+    ]);
+
+    const { definition, items, provisions, coursePlan } = testPackage();
+    if (coursePlan === undefined) throw new Error('The test package has no course plan.');
+    const otherPackage = {
+      definition,
+      items,
+      provisions,
+      coursePlan: { ...coursePlan, package: 'other' },
+    };
+    expect(problemsOf(otherPackage, 'SWR-CMS-056')).toEqual([
+      'test-course-plan: package: belongs to package other, but the folder holds package test (SWR-CMS-056)',
+    ]);
+    const withoutPlan = problemsOf({ definition, items, provisions }, 'SWR-CMS-056');
+    expect(withoutPlan).toHaveLength(9);
+    expect(withoutPlan[0]).toBe(
+      'test-moment-1-1: goals: names goals, but the package has no course plan (SWR-CMS-056)',
+    );
+  });
+
+  it('reads one course plan from the package folder and refuses a second', () => {
+    expect(testPackage().coursePlan?.goals).toHaveLength(10);
+    const folder = packageCopy();
+    const second = readFileSync(path.join(folder, 'test-course-plan.yaml'), 'utf8').replace(
+      'id: test-course-plan',
+      'id: a-course-plan',
+    );
+    writeFileSync(path.join(folder, 'a-course-plan.yaml'), second);
+    expect(readPackageFolder(folder).problems.map(formatProblem)).toEqual([
+      'test-course-plan: is a second course plan, but the package folder may have only one, and has a-course-plan (SWR-CMS-056)',
+    ]);
+  });
+});
+
 describe('exam format', () => {
   it('TC-CMS-005 rejects a format that does not add up, a scored count or pass mark above the total, and too few knowledge points', () => {
     const { definition } = testPackage();
@@ -187,8 +314,9 @@ describe('exam format', () => {
           : item,
       ),
     };
+    // The new knowledge points belong to no moment either, which SWR-CMS-011 rejects too.
     const { problems } = buildRelease(fewPoints, { builtAt: firstBuild });
-    expect(problems).toEqual([
+    expect(problems.filter(({ requirement }) => requirement === 'SWR-CMS-009')).toEqual([
       {
         item: 'test',
         path: 'examFormat.questionsPerTestArea.area-2',
@@ -561,7 +689,7 @@ describe('the command', () => {
     const archive = temporaryFolder();
     const output = run(testPackageFolder, '--archive', archive, '--seed', '5', '--check');
     expect(output).toContain('Release 1 of package test: 90 questions, 12 road signs');
-    expect(output).toContain('Review sample with seed 5: 20 of 108 new or changed items.');
+    expect(output).toContain('Review sample with seed 5: 20 of 117 new or changed items.');
     expect(latestRelease(archive)).toBeUndefined();
 
     const folder = packageCopy();
@@ -666,14 +794,16 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
 
     expect(problems.map(formatProblem)).toEqual([]);
     expect(release?.package.id).toBe(previewPackageId('se-b'));
-    expect(release?.questions.map(({ id }) => id)).toEqual(shown.map(({ id }) => id).sort());
+    const ids = (kind: string): string[] =>
+      shown.flatMap((item) => (item.kind === kind ? [item.id] : [])).sort();
+    expect(release?.questions.map(({ id }) => id)).toEqual(ids('question'));
     expect(release?.questions.map(({ id }) => id)).not.toContain('se-b-q-0002');
-    const items = [...(release?.questions ?? []), ...(release?.provisions ?? [])];
+    expect(release?.moments.map(({ id }) => id)).toEqual(ids('moment'));
+    const released = [...(release?.questions ?? []), ...(release?.moments ?? [])];
+    const items = [...released, ...(release?.provisions ?? [])];
     expect(new Set(items.map((item) => item.package))).toEqual(new Set(['se-b-preview']));
-    expect(new Set(release?.questions.map(({ state }) => state))).toEqual(new Set(['approved']));
-    const cited = new Set(
-      release?.questions.flatMap(({ sources }) => sources.map(formatSourceReference)),
-    );
+    expect(new Set(released.map(({ state }) => state))).toEqual(new Set(['approved']));
+    const cited = new Set(released.flatMap(({ sources }) => sources.map(formatSourceReference)));
     expect(new Set(release?.provisions.map(formatSourceReference))).toEqual(cited);
   });
 
