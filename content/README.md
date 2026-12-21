@@ -76,7 +76,7 @@ A moment is made like a question: an AI agent drafts it from the course plan and
 
 Kortklar writes its own lessons (D-152). A lesson teaches one moment in short paragraphs, with pictures and scenes, and ends with a check of three to five questions that sets the moment's state. The flow follows D-037, like the flow of a question.
 
-1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152).
+1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152). A fact that no free official text states is left out, until the driving instructor has checked it in the review before the release (D-158).
 2. **Write.** An AI agent writes the lesson in Swedish as a draft at version 1, with `origin: { work: original, ai: true }`:
    - one fact or rule per paragraph, in plain words that a 17-year-old understands;
    - under each paragraph the sections that back it;
