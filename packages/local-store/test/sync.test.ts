@@ -280,6 +280,89 @@ describe('the same data on two devices (SWR-APP-085, SWR-APP-086)', () => {
   });
 });
 
+describe('the answers of the first questions (SWR-APP-154)', () => {
+  /**
+   * An API that keeps the answers as services/api/src/sync.ts does: the
+   * newest change wins, and a sync gets them when they changed since its
+   * cursor. `withProfile: false` answers as an API from before WP-095.
+   */
+  function profileApi({ withProfile = true } = {}) {
+    let stored: SettingsSnapshot | null = null;
+    let change = 0;
+    const sent: (SettingsSnapshot | null)[] = [];
+    const via: SyncConnection = {
+      sync: (request) => {
+        sent.push(request.profile);
+        if (
+          request.profile !== null &&
+          (stored === null || stored.changedAt < request.profile.changedAt)
+        ) {
+          stored = request.profile;
+          change += 1;
+        }
+        const since = request.cursor ?? 0;
+        return Promise.resolve({
+          cursor: change,
+          confirmed: request.events.map((event) => event.id),
+          events: [],
+          settings: null,
+          entitlements: [],
+          ...(withProfile ? { profile: stored !== null && change > since ? stored : null } : {}),
+        });
+      },
+      deliver: () => Promise.resolve('sent'),
+    };
+    return { via, sent };
+  }
+
+  const answers = (name: string, changedAt: number): SettingsSnapshot => ({
+    values: { name, picture: 'scarf', licence: 'B', level: 'some', testDate: '2027-03-14' },
+    changedAt,
+  });
+
+  it('takes the answers to a new phone and keeps the newest change on both', async () => {
+    const api = profileApi();
+    const changedAt = Date.now() - minute;
+    const phoneAnswers = settingsOf(answers('Amina', changedAt));
+    const phone = newDevice();
+    await syncWithApi(phone, api.via, settingsOf(null).port, Date.now, phoneAnswers.port);
+
+    const tabletAnswers = settingsOf(null);
+    const tablet = newDevice();
+    await syncWithApi(tablet, api.via, settingsOf(null).port, Date.now, tabletAnswers.port);
+    expect(tabletAnswers.applied).toEqual([answers('Amina', changedAt)]);
+
+    tabletAnswers.change(answers('Mina', changedAt + 1000));
+    await syncWithApi(tablet, api.via, settingsOf(null).port, Date.now, tabletAnswers.port);
+    await syncWithApi(phone, api.via, settingsOf(null).port, Date.now, phoneAnswers.port);
+    expect(phoneAnswers.port.local()).toEqual(answers('Mina', changedAt + 1000));
+
+    // An older change does not replace a newer one on the device.
+    const older = settingsOf(answers('Amina', changedAt + 2000));
+    const third = newDevice();
+    await syncWithApi(third, api.via, settingsOf(null).port, Date.now, older.port);
+    expect(older.applied).toEqual([]);
+  });
+
+  it('sends the answers once in a sync of many requests, and goes on with an API that does not keep them', async () => {
+    const api = profileApi({ withProfile: false });
+    const phone = newDevice();
+    answer(phone, 1001);
+    const changedAt = Date.now();
+    const phoneAnswers = settingsOf(answers('Amina', changedAt));
+    const outcome = await syncWithApi(
+      phone,
+      api.via,
+      settingsOf(null).port,
+      Date.now,
+      phoneAnswers.port,
+    );
+    expect(outcome.completed).toBe(true);
+    expect(api.sent).toEqual([answers('Amina', changedAt), null]);
+    expect(phoneAnswers.applied).toEqual([]);
+  });
+});
+
 describe('reports and entitlements', () => {
   const errorReport = {
     kind: 'error-report',

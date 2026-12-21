@@ -33,10 +33,10 @@ window.SPEC = {
     { id: 'rBlocked', kind: 'state', x: RX, below: 'rWrong', gap: 16, w: RW, text: ['"För många fel försök. Be om en ny kod." The button becomes "Skicka ny kod" (SWR-API-010).'] },
     { id: 'rOffline2', kind: 'state', x: RX, below: 'rBlocked', gap: 16, w: RW, text: ['"Det gick inte att nå servern. Kontrollera anslutningen och försök igen." The digits stay.'] },
 
-    { id: 'right', kind: 'ok', x: MX, below: 'dCode', gap: 64, w: MW, minY: (N) => N.rOffline2.y + N.rOffline2.h + 40, title: 'The cells turn green', text: ['"Du är inloggad.", or "Välkommen tillbaka, Amina." for an account whose learner chose a name on this phone. After a second, the app keeps the session.'], ids: 'SWR-APP-156' },
+    { id: 'right', kind: 'ok', x: MX, below: 'dCode', gap: 64, w: MW, minY: (N) => N.rOffline2.y + N.rOffline2.h + 40, title: 'The cells turn green', text: ['"Du är inloggad.", or "Välkommen tillbaka, Amina." for an account whose learner chose a name, which the answer to the code gives, also on a new phone. After a second, the app keeps the session.'], ids: 'SWR-APP-156' },
     { id: 'dNew', kind: 'decision', cx: MC, below: 'right', gap: 64, w: 250, html: 'A new account?' },
     { id: 's31', kind: 'connector', x: RX, alignMid: 'dNew', w: 320, title: 'Getting to know (S31)', link: '../03-new-learner/flowchart.drawio.svg' },
-    { id: 'restore', kind: 'step', x: MX, below: 'dNew', gap: 64, w: MW, text: ['The app goes straight on, and the first sync brings the access, the settings and the progress back in the background.'], ids: 'SWR-APP-085' },
+    { id: 'restore', kind: 'step', x: MX, below: 'dNew', gap: 64, w: MW, text: ['The app goes straight on, and the first sync brings the access, the settings, the answers of S31 and the progress back in the background.'], ids: 'SWR-APP-085' },
     { id: 'dWhere', kind: 'decision', cx: MC, below: 'restore', gap: 64, w: 270, h: 124, html: 'Where did the<br>sign-in open?' },
     { id: 'homeTour', kind: 'connector', x: LX, alignMid: 'dWhere', w: LW, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
     { id: 'homeOther', kind: 'connector', x: RX, alignMid: 'dWhere', w: 320, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
