@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.7
-date: 2026-12-20
+version: 1.8
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -542,6 +542,23 @@ verification: test
 rationale: The situations are what makes Kortklar different, so a learner who tries it for free meets one of each kind of the pilot (D-146). They are marked as free in the content, as the free questions are (SYS-095).
 ```
 
+### SYS-219 Free moments
+
+The free tier of each package shall give access to the lessons and checks of the first three moments of the package's plan.
+
+```req
+id: SYS-219
+title: Free moments
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-025
+sources: D-156
+verification: test
+rationale: A new or doubtful learner sees what a lesson and its check are before signing in or buying (D-156). The first three moments of the plan are the most basic, so they show the book without giving it away. They follow from the plan's order and need no mark in the content.
+```
+
 ### SYS-097 Gift codes
 
 The system shall let a buyer buy a gift code that gives a package with a stated access period to the person who redeems it.
@@ -780,3 +797,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.5 | 2026-12-16 | Change request for D-134: the free tier without an account comes into the pilot. SYS-080, SYS-095 and SYS-096 move from the launch to the pilot, and SYS-080 becomes a must. SYS-176 is new: the free tier of car B gives five practice questions and an exam simulation of ten other questions in seven minutes, with a pass mark of eight. |
 | 1.6 | 2026-12-18 | Change request for D-140: SYS-177 gets to know a new learner once after the first sign-in, and SYS-178 keeps the answers with the account. |
 | 1.7 | 2026-12-20 | Change request for D-145 and D-146: SYS-084, SYS-085 and SYS-088 move from the pilot to the launch, because payments wait until all functions work well. SYS-203 puts three traffic situations in the free tier of each package. |
+| 1.8 | 2026-12-21 | Change request for D-156: SYS-219 gives the free tier the lessons and checks of the first three moments of the plan. |

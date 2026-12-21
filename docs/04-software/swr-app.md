@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.48
-date: 2026-12-20
+version: 1.49
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1626,19 +1626,19 @@ rationale: Trying the app without an account lowers the threshold to start (D-01
 
 ### SWR-APP-096 Free tier contents
 
-Without a valid entitlement to a package, the app shall offer only the package's free-tier questions and its free-tier exam simulation, and show the rest of the package as locked.
+Without a valid entitlement to a package, the app shall offer only the package's free-tier questions, its free-tier exam simulation and its free moments (SWR-APP-183), and show the rest of the package as locked.
 
 ```req
 id: SWR-APP-096
 title: Free tier contents
 type: functional
-status: verified
+status: approved
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-017, D-134
+sources: D-017, D-134, D-156
 verification: test
-rationale: The free tier shows the product without giving it away (D-017).
+rationale: The free tier shows the product without giving it away (D-017). The free moments joined it on 2026-12-21 (D-156), so the requirement goes back to approved until the app has them.
 ```
 
 ### SWR-APP-097 Free progress kept
@@ -2766,7 +2766,7 @@ rationale: With four questions, four right is understood, two or three right is 
 
 ### SWR-APP-164 State shown
 
-Wherever the app lists a moment, it shall show the moment's state in a colour, with a symbol and a word of its own: green for understood, orange for partly understood, red for not understood and grey for not done.
+Wherever the app lists a moment, it shall show the moment's state as a symbol whose shape tells the state, full in green for understood, half in orange for partly understood, a quarter in red for not understood and empty in grey for not done, and shall give the screen reader the word of the state.
 
 ```req
 id: SWR-APP-164
@@ -2776,9 +2776,9 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-209, SYS-062
-sources: D-152
+sources: D-152, D-157
 verification: test
-rationale: The PO chose the colours (D-152). The symbol and the word make the state clear without the colour (WCAG 2.2, 1.4.1).
+rationale: The PO chose the colours (D-152), and asked that symbols replace long texts in the rows (D-157). The shape makes the state clear without the colour (WCAG 2.2, 1.4.1), the screen reader reads its word (WCAG 2.2, 1.1.1), and the end of Boken explains the symbols (SWR-APP-184).
 ```
 
 ### SWR-APP-165 Din plan's road
@@ -3087,6 +3087,40 @@ verification: test
 rationale: "Här står du" is the first picture of where the learner stands, free for every learner, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145).
 ```
 
+### SWR-APP-183 Free moments
+
+Without a valid entitlement to a package, the app shall open the lessons and checks of the first three moments of the package's plan, and show every other moment as locked.
+
+```req
+id: SWR-APP-183
+title: Free moments
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-219
+sources: D-156
+verification: test
+rationale: The first three moments show a new learner what Boken is (D-156). A locked moment opens the sign-in, or from the launch the passes, as every locked function does (SWR-APP-152).
+```
+
+### SWR-APP-184 The states explained
+
+Boken shall end with the symbol of each state of a moment, each with the word of its state.
+
+```req
+id: SWR-APP-184
+title: The states explained
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-209
+sources: D-157
+verification: test
+rationale: A row shows the state as a symbol only (SWR-APP-164), so the book explains the four symbols once, where a learner who wonders looks (D-157).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -3140,3 +3174,4 @@ rationale: "Här står du" is the first picture of where the learner stands, fre
 | 1.46 | 2026-12-20 | WP-101, D-143: the rationale of SWR-APP-154 points to the screenshots of S31 in `docs/06-ux/mockups/03-new-learner`, in place of the drawing, which leaves the mockups. The statement is unchanged. |
 | 1.47 | 2026-12-20 | Change request for D-145: the rationale of SWR-APP-099 says that the API takes no payments in the pilot, so the app says that purchases are not open yet. The statement is unchanged. The introduction counts every requirement. |
 | 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and kortklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |
+| 1.49 | 2026-12-21 | Change request for D-156 and D-157: SWR-APP-164 shows the state of a moment as a symbol whose shape tells it, and gives the screen reader its word. SWR-APP-183 opens the first three moments of the plan without an entitlement, and SWR-APP-096 counts them in the free tier, so it goes back to approved. SWR-APP-184 explains the symbols at the end of Boken. |
