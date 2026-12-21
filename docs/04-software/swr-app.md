@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.57
+version: 1.58
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3297,7 +3297,7 @@ rationale: The plan says what holds now and never forecasts, so of the statuses 
 
 ### SWR-APP-194 Head of Din plan
 
-The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; the day since when the learner is kortklar; the planned test date; and that the learner has no test date. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
+The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; that the learner is kortklar; the planned test date; and that the learner has no test date. Under the title that the learner is kortklar, it shall show the day since when. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
 
 ```req
 id: SWR-APP-194
@@ -3307,7 +3307,7 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-220
-sources: D-165, D-166, D-167
+sources: D-165, D-166, D-167, D-168
 verification: test
 rationale: The head says what holds now, in facts and never as pressure (D-165). It never forecasts and never advises the learner against taking the test, because whether to take it is up to the learner (D-167). Two short sentences read at a glance (D-166).
 ```
@@ -3527,3 +3527,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.55 | 2026-12-21 | Change request for the design of S32 (D-166), which the PO approved with five changes. SWR-APP-187 never cuts the first step of a day, plans a later step only when it fits, so that today's session is done when no step fits, and plans the warm-up alone on the test day. SWR-APP-190 shows what each step holds, the state that a moment's check gave, the exam simulation of the next day and the test day without the daily goal. SWR-APP-194 gives the status in its colour with at most two short sentences that leave out the forecast, which is the title. SWR-APP-201 offers the reminders the first time that today's session is done, instead of the first time that the daily goal is reached. SWR-APP-203 shows the state of what the app flags in the colour of its meaning, in the whole app. |
 | 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
 | 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |
+| 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |

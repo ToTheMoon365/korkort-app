@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.56
+version: 1.57
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1884,7 +1884,7 @@ status: passed
 
 ### TC-APP-153 Head of Din plan
 
-Render Din plan in Swedish and Arabic, with TalkBack, for a learner on the test day, a learner who is kortklar, a learner with a planned test date, a learner without one, and the first case of TC-APP-152. Expected: the title is the wish of good luck, the day since when the learner is kortklar, the test date and that the learner has no test date, as the UX specification gives them. The paused learner sees Paus in grey with a dot under the title, with at most two short sentences that state the last day of study and the minutes of today's session, and Börja starts today's session. No case shows a forecast of when the learner will be kortklar, any of Före, I fas, Efter or Hinner inte, or a suggestion to move the test.
+Render Din plan in Swedish and Arabic, with TalkBack, for a learner on the test day, a learner who is kortklar, a learner with a planned test date, a learner without one, and the first case of TC-APP-152. Expected: the title is the wish of good luck, that the learner is kortklar with the day since when under it, the test date and that the learner has no test date, as the UX specification gives them, each on one line. The paused learner sees Paus in grey with a dot under the title, with at most two short sentences that state the last day of study and the minutes of today's session, and Börja starts today's session. No case shows a forecast of when the learner will be kortklar, any of Före, I fas, Efter or Hinner inte, or a suggestion to move the test.
 
 ```test
 id: TC-APP-153
@@ -2039,3 +2039,4 @@ status: passed
 | 1.54 | 2026-12-21 | Change request for the design of S32 (D-166): TC-APP-148 adds Noah after his first step, when no step fits and today's session is done, and Amina on her test day, with the warm-up alone. TC-APP-151 adds the state of a step done, Noah after his first step, the exam simulation of Amina's next day and the test day. TC-APP-153 checks each status in its colour, with at most two short sentences that leave out the forecast. TC-APP-158 offers the reminders the first time that today's session is done. TC-APP-159 verifies the colours of meaning in the whole app (SWR-APP-203). |
 | 1.55 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. TC-APP-135, TC-APP-147 and TC-APP-154 are not run, because SWR-APP-172, SYS-225 and SWR-APP-195 are deprecated, and they stay for traceability. TC-APP-038 sets the daily goal from the minutes left alone. TC-APP-133 puts the mistakes of an exam simulation first also 40 days before the test, and starts a day with a moment not understood or 10 weak questions. TC-APP-146 sets its target for the learners whose test is 21 days or more ahead. TC-APP-149 counts the gaps and the weak questions in the exam training, TC-APP-150 adds every moment checked, TC-APP-152 keeps only the pause, TC-APP-153 tests the head of Din plan without a forecast, TC-APP-155 suggests booking once the learner is kortklar, and TC-APP-159 drops the colours of the statuses that went. TC-APP-160 tests the weak questions. |
 | 1.56 | 2026-12-21 | WP-140: TC-APP-038, TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass in the automated tests of the core, the store and the app. TC-APP-146 passes in the analysis of 1,000 learners at each level, which `pnpm simulate:plan` runs: of the learners whose test is 21 days or more ahead, 95.1 % who had just begun, 98.6 % who had studied some and 97.8 % whose test was soon are kortklar on the test day. The tests run its first 100 learners at each level against the same target. TC-APP-160 gives answers that give its mastery estimates of 0.79, 0.58 and 0.91, because the answers of 1.55 could not give 0.7, 0.6 and 0.9, and the expected order stays the same. |
+| 1.57 | 2026-12-21 | D-168: TC-APP-153 expects the title Kortklar with the day since when under it, and each title on one line. |
