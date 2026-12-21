@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.55
+version: 1.56
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 202 software requirements, of which SWR-APP-138 is deprecated. Of the 201 in force, 162 are for the pilot, 35 for the launch and 4 for later.
+This file has 204 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 201 in force, 162 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -828,7 +828,7 @@ rationale: The study plan and the result prompt depend on the date. A new learne
 
 ### SWR-APP-050 Daily goal
 
-The core shall set the learner's daily goal in minutes as the learner's average study minutes a day over the last 14 days, times the days to the forecast of kortklar, divided by the days left before the planned test date, and without a forecast as the minutes left in the plan (SWR-APP-189) divided by the days left, rounded up to a multiple of 5 and kept between 10 and 120 minutes, and at 15 minutes without a planned test date. The app shall recompute it at the first start of each day and when the learner changes the test date.
+The core shall set the learner's daily goal in minutes as the minutes left in the plan (SWR-APP-189) divided by the days left before the planned test day, at least 1, rounded up to a multiple of 5 and kept between 10 and 120 minutes; at 10 minutes when the learner is kortklar (SWR-APP-171); and at 15 minutes without a planned test date. The app shall recompute it at the first start of each day and when the learner changes the test date.
 
 ```req
 id: SWR-APP-050
@@ -838,9 +838,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-045
-sources: D-153, D-155, D-165
+sources: D-153, D-155, D-165, D-167
 verification: test
-rationale: The goal is the minutes a day that the test day needs, as the approved chart of the next step says (D-153), and Home shows it as "Idag 0 av 15 min". A learner whose forecast comes before the test day may study less, and one whose forecast comes after it more. The forecast is that of SWR-APP-172. Before there is a forecast, the goal comes from the work left in the plan, so that the learner has a goal made for them from the first day (D-165).
+rationale: The goal is the work that the learner's data shows is left, spread over the days to the test, and Home shows it as "Idag 0 av 15 min" (D-153). It grows when the data shows more gaps and shrinks as the learner mends them, and it never comes from a forecast (D-167). It holds for the day, so that it does not move while the learner studies. A learner who is kortklar keeps the knowledge warm with 10 minutes a day.
 ```
 
 ### SWR-APP-051 Study reminders
@@ -1291,7 +1291,7 @@ rationale: Both appearances must be readable.
 
 ### SWR-APP-203 Colours of meaning
 
-Wherever the app flags the state of an answer, a moment, a step or the plan, it shall show the state in the colour of its meaning, with a dot, or for a moment the symbol of its state (SWR-APP-164), beside its words: red for a wrong answer, a moment not understood and a plan out of reach; orange for a moment partly understood, the checks of the moments behind wrong answers and a plan behind; green for a right answer, a moment understood, a step done and a plan ahead or on track; and grey for a moment not done and a plan paused.
+Wherever the app flags the state of an answer, a moment, a step or the plan, it shall show the state in the colour of its meaning, with a dot, or for a moment the symbol of its state (SWR-APP-164), beside its words: red for a wrong answer and a moment not understood; orange for a moment partly understood and the checks of the moments behind wrong answers; green for a right answer, a moment understood and a step done; and grey for a moment not done and a plan paused.
 
 ```req
 id: SWR-APP-203
@@ -1301,9 +1301,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-062, SYS-209, SYS-220
-sources: D-152, D-166
+sources: D-152, D-166, D-167
 verification: test
-rationale: The PO asked for the right colour where it is due, everywhere in the app, so that the learner sees at once what needs care (D-166). The colours are those of the moment's states (D-152), and the dot, the symbol and the words make the state clear without the colour (WCAG 2.2, 1.4.1).
+rationale: The PO asked for the right colour where it is due, everywhere in the app, so that the learner sees at once what needs care (D-166). The colours are those of the moment's states (D-152), and the dot, the symbol and the words make the state clear without the colour (WCAG 2.2, 1.4.1). The plan's statuses other than the pause went with D-167.
 ```
 
 ## 11. Offline use and sync
@@ -2868,7 +2868,7 @@ rationale: A learner who has studied shows first what they know, and reads the l
 
 ### SWR-APP-169 Next step
 
-When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; 10 questions, those due for repetition first, when the learner is kortklar; when the planned test day is 14 days away or less or the likely score has reached the pass mark, the practice of the wrong answers of the latest exam simulation while that practice is not done, then, as one step, the checks of the moments of those answers whose state is other than understood, while any of them has not been done since that exam simulation, and an exam simulation otherwise; and otherwise the moment of now.
+When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the wrong answers of the latest exam simulation, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those answers whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is kortklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
 
 ```req
 id: SWR-APP-169
@@ -2877,10 +2877,10 @@ type: functional
 status: approved
 priority: must
 phase: pilot
-parents: SYS-211
-sources: D-148, D-153, D-155, D-165
+parents: SYS-211, SYS-220
+sources: D-148, D-153, D-155, D-165, D-167
 verification: test
-rationale: Home shows the next step with Börja (D-148), and the cases follow the approved chart of the next step (D-153). After an exam simulation, the checks of the moments behind its mistakes show whether the learner has understood the rule and not only the answer (D-165).
+rationale: Home shows the next step with Börja (D-148). The plan reads all of the learner's data after every step and goes to the weakest spot first (D-167). The mistakes of an exam simulation come first wherever the learner took it, and the checks of the moments behind them show whether the learner has understood the rule and not only the answer (D-165). A day starts with what the learner has not understood and then goes on with new moments, so that the plan mends the gaps without standing still (D-167).
 ```
 
 ### SWR-APP-170 Reason for the next step
@@ -2911,7 +2911,7 @@ type: functional
 status: approved
 priority: should
 phase: pilot
-parents: SYS-211, SYS-213
+parents: SYS-211, SYS-222
 sources: D-153, D-155
 verification: test
 rationale: Kortklar means that the learner would pass the test 9 times in 10, with the answers that the estimate needs, as the approved chart of the next step says (D-153).
@@ -2925,13 +2925,13 @@ From the learner's third day of study, the core shall forecast the day on which 
 id: SWR-APP-172
 title: Forecast of kortklar
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: pilot
 parents: SYS-213, SYS-225
-sources: D-153, D-155
+sources: D-153, D-155, D-167
 verification: test
-rationale: The lower end of the range reaches the pass mark when the chance to pass reaches 9 in 10. The forecast follows the learner's pace and how fast the score rises (D-153), and it does not guess for a learner whose score stands still.
+rationale: The lower end of the range reaches the pass mark when the chance to pass reaches 9 in 10. The forecast followed the learner's pace and how fast the score rose (D-153). Deprecated by D-167: the plan never forecasts.
 ```
 
 ### SWR-APP-173 Study time
@@ -2945,7 +2945,7 @@ type: functional
 status: approved
 priority: should
 phase: pilot
-parents: SYS-045, SYS-213
+parents: SYS-045, SYS-223
 sources: D-155, D-165
 verification: test
 rationale: The daily goal and the minutes of today need the minutes that the learner really studies, and a phone left on the table must not count (D-155). The road signs and the review of an exam are study too, and Din vecka shows them (D-165).
@@ -3178,7 +3178,7 @@ Din plan gives the learner today's session and says every day whether the plan h
 
 ### SWR-APP-187 Today's session
 
-The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and their checks had shown their moments understood. It shall plan the next step whatever its minutes when the learner has not studied that day, and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
+The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and had gone well, so that their checks showed their moments understood and their questions were answered right. It shall plan the next step whatever its minutes when the learner has not studied that day, and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
 
 ```req
 id: SWR-APP-187
@@ -3188,9 +3188,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-045, SYS-224
-sources: D-165, D-166
+sources: D-165, D-166, D-167
 verification: test
-rationale: Today's session tells the learner what the plan asks today and how long it takes (D-165). A check is planned as if it went well, so that the session does not grow from a gap that has not shown, and the session is planned again after each step. The first step of a day is never cut, so a day that starts with an exam simulation is that exam. After it, a step comes only when it fits, so that the session is done when the next step would take the day far over the goal, and the test day starts calm with the warm-up (D-166).
+rationale: Today's session tells the learner what the plan asks today and how long it takes (D-165). A step is planned as if it went well, so that the session does not grow from a gap that has not shown, and the session is planned again after each step. The first step of a day is never cut, so a day that starts with an exam simulation is that exam. After it, a step comes only when it fits, so that the session is done when the next step would take the day far over the goal, and the test day starts calm with the warm-up (D-166).
 ```
 
 ### SWR-APP-188 Minutes of a step
@@ -3212,7 +3212,7 @@ rationale: The plan needs the length of each step to fill the daily goal (D-165)
 
 ### SWR-APP-189 Minutes left in the plan
 
-The core shall estimate the minutes left in the plan as 35 minutes for each day of the exam training, which is the last 14 days before the planned test day or every day left when fewer are left, plus, when more than 14 days are left, the minutes (SWR-APP-188) of every moment whose state is other than understood, with its lesson when its check has shown a gap.
+The core shall estimate the minutes left in the plan as the sum of: 35 minutes for each of the last 14 days before the planned test day, or for every day left when fewer are left; the minutes (SWR-APP-188) of each moment whose check has shown a gap, with its lesson; the minutes of a question for each weak question (SWR-APP-204); and, outside the exam training (SWR-APP-169), the minutes of each moment not done.
 
 ```req
 id: SWR-APP-189
@@ -3222,9 +3222,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-045, SYS-224
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: Before the learner has a forecast, the daily goal comes from the work left in the plan (D-165). The moments come first, and the last 14 days are exam training: an exam simulation about every other day, and its mistakes and their checks on the day between, about 35 minutes a day.
+rationale: The daily goal comes from the work that the learner's data shows is left (D-167): the gaps that the checks have shown, the questions answered wrongly or weakly, and before the exam training the moments not done. The last 14 days are exam training: an exam simulation, its mistakes and the checks behind them, about 35 minutes a day (D-165). In the exam training, the exams and their follow-up take the place of the moments not done.
 ```
 
 ### SWR-APP-190 Today's session shown
@@ -3246,7 +3246,7 @@ rationale: The learner sees the whole day at once and starts it with one button 
 
 ### SWR-APP-191 Phase
 
-The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is kortklar; exam training, when the planned test day is 14 days away or less or the likely score has reached the pass mark; and the moments otherwise.
+The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is kortklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
 
 ```req
 id: SWR-APP-191
@@ -3256,7 +3256,7 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-207, SYS-211
-sources: D-165
+sources: D-165, D-167
 verification: test
 rationale: The phases tell the learner where the steps of SWR-APP-169 come from, in the order in which they come (D-165). The UX specification gives their Swedish names: Kom igång, Momenten, Provträning, Håll formen and Provdagen.
 ```
@@ -3280,7 +3280,7 @@ rationale: The learner sees where they are on the way to the test and what comes
 
 ### SWR-APP-193 Plan status
 
-The core shall set the plan's status as the first of these that applies: paused, when the learner has studied on an earlier day but not today or on the 3 days before; none, without a planned test date or before the learner's third day of study; ahead, when the learner is kortklar or the forecast of kortklar is at least 7 days before the planned test day; out of reach, when the daily goal is over 120 minutes before it is kept within 120 minutes (SWR-APP-050); behind, when the forecast is after the planned test day or there is no forecast; and on track otherwise. It shall set it again at the first start of each day and after each step.
+The core shall set the plan's status to paused when the learner has studied on an earlier day but not today or on the 3 days before, and to none otherwise. It shall set it again at the first start of each day and after each step.
 
 ```req
 id: SWR-APP-193
@@ -3290,26 +3290,26 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-220
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: The plan follower answers one question: will the learner be kortklar by the test? A week of margin counts as ahead, and a test day that would need more than the 120 minutes that the daily goal allows is out of reach (D-165). The forecast exists from the third day of study (SWR-APP-172). The UX specification gives the Swedish names: Paus, Före, Hinner inte, Efter and I fas.
+rationale: The plan says what holds now and never forecasts, so of the statuses of D-165 only the pause stays (D-167). A plan that follows the learner's data also notices when no data comes. The UX specification gives its Swedish name, Paus.
 ```
 
-### SWR-APP-194 Status shown
+### SWR-APP-194 Head of Din plan
 
-The app shall show on Din plan the plan's status by its name in the colour of its meaning (SWR-APP-203), with at most two short sentences of facts and one action: to start today's session, or to move the test when the status is out of reach. The sentences shall state the minutes a day that the planned test day needs and, unless the status is out of reach, how many days before or after it the forecast of kortklar falls; or the day since when the learner is kortklar; or, when the status is paused, the last day of study and the minutes of today's session. They shall leave out the forecast, which stands as the page's title. Without a status, the app shall show the forecast alone when there is one.
+The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; the day since when the learner is kortklar; the planned test date; and that the learner has no test date. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
 
 ```req
 id: SWR-APP-194
-title: Status shown
+title: Head of Din plan
 type: functional
 status: approved
 priority: should
 phase: pilot
 parents: SYS-220
-sources: D-165, D-166
+sources: D-165, D-166, D-167
 verification: test
-rationale: The follower says what holds in facts, never as pressure, and offers one thing to do (D-165). The forecast is the page's title, so the sentences do not say it again, and two short sentences read at a glance (D-166).
+rationale: The head says what holds now, in facts and never as pressure (D-165). It never forecasts and never advises the learner against taking the test, because whether to take it is up to the learner (D-167). Two short sentences read at a glance (D-166).
 ```
 
 ### SWR-APP-195 Suggest moving the test
@@ -3320,18 +3320,18 @@ When the plan's status becomes out of reach, the app shall suggest once for each
 id: SWR-APP-195
 title: Suggest moving the test
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: pilot
 parents: SYS-221
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: Once is enough: the status keeps the action to move the test, and the learner who keeps the date is not asked again until the date changes (D-165).
+rationale: Once is enough: the status kept the action to move the test, and the learner who kept the date was not asked again until the date changed (D-165). Deprecated by D-167: the plan never advises the learner against taking the test, and the idea waits on the shelf (WP-144).
 ```
 
 ### SWR-APP-196 Suggest a test date
 
-Without a planned test date, when the learner is kortklar or has had a forecast of kortklar on each of the last 7 days and those forecasts differ by at most 7 days, the app shall suggest on Din plan booking the test for the day of the forecast or later, and shall open the setting of the test date (SWR-APP-049) when the learner accepts.
+Without a planned test date, when the learner is kortklar (SWR-APP-171), the app shall suggest on Din plan booking the test, and shall open the setting of the test date (SWR-APP-049) when the learner accepts.
 
 ```req
 id: SWR-APP-196
@@ -3341,9 +3341,9 @@ status: approved
 priority: should
 phase: pilot
 parents: SYS-222
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: A forecast that has held for a week is a date that the learner can book from (D-165).
+rationale: A learner who is kortklar would pass the test 9 times in 10, so it is time to book, and the plan says so without a forecast (D-167).
 ```
 
 ### SWR-APP-197 Study time by part
@@ -3448,6 +3448,23 @@ verification: test
 rationale: The PO asked that the reminders are a setting (D-165). The reminder time is one of the settings that the API stores (SWR-API-068).
 ```
 
+### SWR-APP-204 Weak questions
+
+The core shall count as weak, among the questions of the package that the learner has answered, those whose latest answer was wrong, the oldest such answer first, and then those whose mastery estimate is below the threshold of SWR-APP-025, the lowest first.
+
+```req
+id: SWR-APP-204
+title: Weak questions
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-220
+sources: D-167
+verification: test
+rationale: The plan goes to the weak spots first (D-167). A wrong answer is a weak spot until the learner answers the question right, and a question answered right whose mastery is still low is one too. A question answered right that is only due for repetition is not: the warm-up and the steps of a learner who is kortklar repeat those (SWR-APP-169, SWR-APP-180).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -3508,3 +3525,4 @@ rationale: The PO asked that the reminders are a setting (D-165). The reminder t
 | 1.53 | 2026-12-21 | WP-060 builds Home with its design (D-162 to D-164). SWR-APP-158, SWR-APP-174 and SWR-APP-175 are verified, because TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |
 | 1.54 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds today's session (SWR-APP-187 to SWR-APP-190), the phases (SWR-APP-191, SWR-APP-192), the plan's status (SWR-APP-193, SWR-APP-194), the suggestions to move the test and to book it (SWR-APP-195, SWR-APP-196), Din vecka (SWR-APP-197 to SWR-APP-200) and the offer and setting of the reminders (SWR-APP-201, SWR-APP-202). SWR-APP-050 sets the daily goal from the work left in the plan when there is no forecast, instead of 15 minutes. SWR-APP-169 puts the checks of the moments behind an exam's mistakes after their practice, as one step. SWR-APP-173 counts a road sign practice and the review of an exam simulation as study time. SWR-APP-051 moves from the launch to the pilot and from could to should. SWR-APP-172 traces also to SYS-225, the accuracy of its forecast. |
 | 1.55 | 2026-12-21 | Change request for the design of S32 (D-166), which the PO approved with five changes. SWR-APP-187 never cuts the first step of a day, plans a later step only when it fits, so that today's session is done when no step fits, and plans the warm-up alone on the test day. SWR-APP-190 shows what each step holds, the state that a moment's check gave, the exam simulation of the next day and the test day without the daily goal. SWR-APP-194 gives the status in its colour with at most two short sentences that leave out the forecast, which is the title. SWR-APP-201 offers the reminders the first time that today's session is done, instead of the first time that the daily goal is reached. SWR-APP-203 shows the state of what the app flags in the colour of its meaning, in the whole app. |
+| 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |

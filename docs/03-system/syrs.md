@@ -3,7 +3,7 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.14
+version: 1.15
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -85,7 +85,8 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | Check | Three to five questions at the end of a lesson that show whether the learner has understood it. They are not part of the question bank (D-152). |
 | Plan | The package's moments in an order that starts with what a beginner needs first and, once the learner has answered, puts the weakest test area first, with the moment of now: the first moment that the learner has not done, and when every moment is done, the first gap (D-155). |
 | Today's session | The steps that the plan gives the learner for one day, starting with the next step, as many as fit the daily goal, and on the test day the warm-up alone (D-165, D-166). The session is done when no further step fits. |
-| Plan follower | The part of the plan that compares every day what the learner did with the plan, and tells the learner whether the learner will be kortklar by the planned test date (D-165). |
+| Plan follower | The part of the plan that reads all of the learner's data again after every step, wherever the learner took it, and plans the next steps from it, with the learner's weak spots first. It says what holds now and never forecasts when the learner will be kortklar (D-165, D-167). |
+| Weak spot | The wrong answers of the latest exam simulation and the moments behind them, a moment whose check showed that it is not understood or partly understood, and a question whose latest answer was wrong or whose mastery estimate is below the threshold (D-167). |
 | Kortklar | The state of a learner whose readiness estimate (SYS-025) is at least 0.9, with the answers that the estimate needs (SYS-026): the learner would pass the test 9 times in 10, and the lower end of the range of the likely score has reached the pass mark (D-155). |
 | Likely score | The number of correct answers that the learner would most likely get in an exam simulation today, out of the exam's scored questions (D-155). |
 | Traffic situation | An animated scene of road users seen from above, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
@@ -111,7 +112,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-225 system requirements, of which SYS-168 is deprecated. Of the 224 in force, 156 are for the pilot, 57 for the public launch and 11 for later. 156 are must, 65 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
+225 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 221 in force, 153 are for the pilot, 57 for the public launch and 11 for later. 156 are must, 62 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
 
 ## Change log
 
@@ -132,3 +133,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.12 | 2026-12-20 | Change request for the plan (D-151 to D-155): SYS-205 to SYS-218 add the moments, their coverage of the course plan, the plan moment by moment, the check of a moment and its state, the next step with its reason, the forecast of kortklar, the likely score, the sources of a lesson, the practice of a moment, the first result and the warm-up, for STK-068 and STK-069 and as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move to the pilot, and SYS-179 starts a beginner with the plan's first moment. The definitions add the moment, the lesson, the check, the plan, kortklar and the likely score. |
 | 1.13 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 to SYS-225 in sys-01, and SYS-046 moves to the pilot. Section 5 defines today's session and the plan follower. The table of files names SYS-219 in sys-03, where D-156 put it, and the summary counts SYS-219 too. |
 | 1.14 | 2026-12-21 | Change request for the design of S32 (D-166): section 5 defines today's session as the steps that fit the daily goal, done when no further step fits, and the warm-up alone on the test day. The rationale of SYS-046 in sys-01 says that the learner is asked about the reminders the first time that today's session is done. |
+| 1.15 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, SYS-221 and SYS-225 in sys-01 are deprecated, and SYS-220, SYS-222 and SYS-224 change. Section 5 defines the plan follower again and adds the weak spot, and the summary counts the requirements in force. |

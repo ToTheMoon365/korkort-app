@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.6
+version: 1.7
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1436,13 +1436,13 @@ The system shall forecast the day on which the learner will be kortklar at the p
 id: SYS-213
 title: Forecast of kortklar
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: pilot
 parents: STK-012, STK-008
-sources: D-153, D-155
+sources: D-153, D-155, D-167
 verification: test
-rationale: The forecast, such as "Kortklar runt 20 januari", tells the learner whether the pace is enough for the test date. It comes from the learner's pace and how fast the score rises, as the approved chart of the next step says (D-153). Kortklar is defined in the SyRS, section 5 (D-155).
+rationale: The forecast, such as "Kortklar runt 20 januari", told the learner whether the pace was enough for the test date (D-153, D-155). Deprecated by D-167: the plan says what holds now and never forecasts, because a simulated forecast was right to within 7 days for only a quarter to a third of the learners.
 ```
 
 ### SYS-214 Likely score
@@ -1530,21 +1530,21 @@ verification: test
 rationale: On the test day, new questions only make the learner unsure, and after a break, questions that the learner knew bring them back, as the approved chart of the next step says (D-153).
 ```
 
-### SYS-220 Keeping to the plan
+### SYS-220 Plan from the learner's data
 
-From the learner's third day of study, the system shall tell a learner who has a planned test date every day whether the learner will be kortklar by that date at the pace of the last 14 days, and the minutes of study a day that the date needs.
+After each step that the learner takes, wherever the learner took it, the system shall plan the learner's next steps again from all of the learner's answers, with the learner's weak spots before new moments.
 
 ```req
 id: SYS-220
-title: Keeping to the plan
+title: Plan from the learner's data
 type: functional
 status: approved
 priority: should
 phase: pilot
 parents: STK-012
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: A plan without a follower is only a list. The learner needs to know every day whether the plan holds, said as facts and never as pressure (D-165).
+rationale: A plan without a follower is only a list (D-165). The plan is dynamic: whatever the learner does gives data, and the plan guides the learner to their weak spots. It says what holds now, in facts and never as pressure, never forecasts or guesses when the learner will be ready, and never advises the learner against taking the test (D-167).
 ```
 
 ### SYS-221 Moving the test
@@ -1555,18 +1555,18 @@ When the planned test date would need more than 120 minutes of study a day, the 
 id: SYS-221
 title: Moving the test
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: pilot
 parents: STK-012
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: A learner who cannot be ready in time does better to move the test than to fail it, and the forecast says when the learner can be ready (D-165).
+rationale: A learner who cannot be ready in time does better to move the test than to fail it, and the forecast said when the learner could be ready (D-165). Deprecated by D-167: the plan never forecasts and never advises the learner against taking the test. The idea waits on the shelf until there is a good engine for it (WP-144).
 ```
 
 ### SYS-222 Booking the test
 
-For a learner without a planned test date, the system shall suggest booking the test when the learner is kortklar or the forecasts of kortklar of the last 7 days differ by at most 7 days.
+For a learner without a planned test date, the system shall suggest booking the test when the learner is kortklar.
 
 ```req
 id: SYS-222
@@ -1576,9 +1576,9 @@ status: approved
 priority: should
 phase: pilot
 parents: STK-012
-sources: D-165
+sources: D-165, D-167
 verification: test
-rationale: A learner without a test date does not know when to book, and a forecast that has held for a week is a date that the learner can trust (D-165).
+rationale: A learner without a test date does not know when to book (D-165). Kortklar is a fact of now: the learner would pass 9 times in 10, so it is time to book, without a forecast (D-167).
 ```
 
 ### SYS-223 Study time by part
@@ -1600,7 +1600,7 @@ rationale: The PO asked that the learner sees how active they are, and in which 
 
 ### SYS-224 Plan reaches kortklar
 
-Of simulated learners who study the daily goal on every day before a planned test date between 10 and 90 days ahead, and whose daily goal stays at or below 120 minutes, at least 90 % shall be kortklar on the planned test day, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
+Of simulated learners who take today's session on every day before a planned test date between 21 and 90 days ahead, at least 90 % shall be kortklar on the planned test day, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
 
 ```req
 id: SYS-224
@@ -1610,9 +1610,9 @@ status: approved
 priority: should
 phase: pilot
 parents: STK-012
-sources: D-165
+sources: D-165, D-167
 verification: analysis
-rationale: STK-012 promises a daily plan that leads to readiness by the test date. The plan is validated by simulation before its code, and in the pilot against the results that learners report (D-165, SYS-052).
+rationale: STK-012 promises a daily plan that leads to readiness by the test date. The simulation tests the plan's rules on synthetic learners and a synthetic bank before the code, and again on the real bank, and its numbers are no promise to a learner (D-167). A test sooner than 3 weeks leaves a beginner too little time in the simulation, so those learners are reported without a target, and the plan never tells a learner that the time is too short (D-167). In the pilot, kortklar is compared with the results that learners report (SYS-052).
 ```
 
 ### SYS-225 Forecast accuracy
@@ -1623,13 +1623,13 @@ For simulated learners who become kortklar, the forecast of kortklar made 14 day
 id: SYS-225
 title: Forecast accuracy
 type: quality
-status: approved
+status: deprecated
 priority: should
 phase: pilot
 parents: STK-012, STK-008
-sources: D-165
+sources: D-165, D-167
 verification: analysis
-rationale: Din plan says "Kortklar runt 20 januari", and the learner books the test from it (SYS-222), so the date must hold (D-165).
+rationale: Din plan said "Kortklar runt 20 januari", and the learner booked the test from it (SYS-222), so the date had to hold (D-165). Deprecated by D-167: in the simulation the forecast held for only a quarter to a third of the learners, and the plan no longer forecasts.
 ```
 
 ## Change log
@@ -1643,3 +1643,4 @@ rationale: Din plan says "Kortklar runt 20 januari", and the learner books the t
 | 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of kortklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |
 | 1.5 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 tells the learner every day whether the plan holds, SYS-221 suggests moving a test that cannot be made, SYS-222 suggests booking the test, SYS-223 shows the study time by part, and SYS-224 and SYS-225 set how the plan and its forecast are validated. SYS-046, the study reminders, moves from the launch to the pilot and from could to should. |
 | 1.6 | 2026-12-21 | Change request for the design of S32 (D-166): the rationale of SYS-046 says that the learner is asked about the reminders the first time that today's session is done, instead of the first time that the learner reaches the daily goal. |
+| 1.7 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, the forecast of kortklar, SYS-221, moving the test, and SYS-225, the forecast's accuracy, are deprecated. SYS-220 plans the next steps again from all of the learner's answers after each step, with the weak spots before new moments, SYS-222 suggests booking the test once the learner is kortklar, and SYS-224 sets its target for the learners whose test is 21 days away or more. |
