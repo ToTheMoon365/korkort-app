@@ -828,7 +828,13 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(release?.questions.map(({ id }) => id)).toEqual(ids('question'));
     expect(release?.questions.map(({ id }) => id)).not.toContain('se-b-q-0002');
     expect(release?.moments.map(({ id }) => id)).toEqual(ids('moment'));
-    const released = [...(release?.questions ?? []), ...(release?.moments ?? [])];
+    expect(release?.lessons.map(({ id }) => id)).toEqual(ids('lesson'));
+    expect(ids('lesson').length).toBeGreaterThan(0);
+    const released = [
+      ...(release?.questions ?? []),
+      ...(release?.moments ?? []),
+      ...(release?.lessons ?? []),
+    ];
     const items = [...released, ...(release?.provisions ?? [])];
     expect(new Set(items.map((item) => item.package))).toEqual(new Set(['se-b-preview']));
     expect(new Set(released.map(({ state }) => state))).toEqual(new Set(['approved']));
