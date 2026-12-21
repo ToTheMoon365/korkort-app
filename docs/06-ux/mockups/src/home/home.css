@@ -2,11 +2,19 @@
    the sign-in's and S31's screens (../sign-in/signin.css, ../new-learner/learner.css). Sizes are dp on an
    iPhone 15 (393 × 852). */
 
-/* Home starts under the status bar and fits on one screen. */
-.home { position: absolute; left: 20px; right: 20px; top: 34px; }
-.round.gear { left: auto; right: 0; top: 0; }
-.hello { font-weight: 600; font-size: 32px; line-height: 40px; }
-.hello-sub { font-size: 16px; line-height: 24px; color: var(--muted); }
+/* Home's top: one card in the plan's green within the margins, with the greeting, the likely score, the
+   card in its ring and the gear in its corner. The doors follow under it, and Home scrolls. */
+.hcard.hhead { position: absolute; left: 20px; right: 20px; height: 156px; border-radius: 24px; }
+.hhead .topo { position: absolute; right: 0; top: 0; }
+.hhead .hello { position: absolute; left: 18px; top: 14px; font-weight: 600; font-size: 28px; line-height: 36px; }
+.hhead .hello-sub { position: absolute; left: 18px; top: 50px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.hhead .hscore { position: absolute; left: 18px; top: 86px; width: 210px; }
+.hhead .big { font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
+.hhead .main { font-weight: 600; font-size: 17px; line-height: 23px; text-wrap: balance; }
+.hhead .small { font-size: 14px; line-height: 20px; color: var(--ink); }
+.hhead .ringbox { position: absolute; right: 14px; top: 54px; }
+.round.gear { left: auto; right: 10px; top: 10px; }
+.home { position: absolute; left: 20px; right: 20px; }
 
 /* A tag that names what a page shows, as the tour's tags do. On a page of a part it takes the part's colour. */
 .tagpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
@@ -18,28 +26,24 @@
 .pad { padding: 16px; }
 .chev { flex: none; display: flex; }
 
-/* Where the learner stands: the plan's green and the wave's contour lines, with the card in its ring. */
-.score { height: 104px; margin-top: 16px; }
-.score .topo { position: absolute; right: 0; top: 0; }
-.score .ringbox { position: absolute; right: 14px; top: 12px; }
-.score .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 214px; display: flex; flex-direction: column; justify-content: center; }
-.score .slabel { font-size: 14px; line-height: 20px; font-weight: 600; }
-.score .big { margin-top: 2px; font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
-.score .main { margin-top: 4px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
-.score .small { font-size: 15px; line-height: 22px; color: var(--muted); }
-
-/* The doors, one to each part: its drawing on white, its name, and a line made for the learner. */
-.doors { margin-top: 12px; }
-.door { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 12px 0 8px; border-radius: 18px; }
-.door + .door { margin-top: 8px; }
+/* The doors, one to each of the six parts: its drawing on white, its name, and a line made for the
+   learner. With six doors Home scrolls, and the door cut by the next step shows that more follow (the PO,
+   2026-12-21): each door keeps its room rather than shrinking to fit. */
+.doors { margin-top: 0; }
+.door { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 16px 0 14px; border-radius: 20px; }
+.door + .door { margin-top: 12px; }
 .door .art { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; background: var(--surface); }
+/* Home's page fades out above the next step, which stands still over Börja while the page scrolls. */
+.topcover { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: var(--bg); box-shadow: 0 1px 0 #e6dfd3; }
+.homefade { position: absolute; left: 0; right: 0; bottom: 0; height: 148px; background: var(--bg); }
+.nextwrap { position: absolute; left: 0; right: 0; bottom: 148px; padding: 26px 20px 0; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 24px); }
 .art svg { display: block; }
 .door .txt, .prow .txt { flex: 1; min-width: 0; }
-.door .name { font-weight: 600; font-size: 17px; line-height: 22px; }
+.door .name { font-weight: 600; font-size: 17px; line-height: 23px; }
 .door .line, .prow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* The plan's next step, just over Börja. */
-.nextcard { position: absolute; left: 20px; right: 20px; bottom: 148px; padding: 14px 16px; }
+.nextcard { padding: 14px 16px; }
 .nhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nlabel { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
 .nmeta { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }

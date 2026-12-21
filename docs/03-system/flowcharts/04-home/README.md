@@ -15,7 +15,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 ## Home as a hub, approved and not built yet
 
-The PO decided that Home is a hub (D-148). Home fits on one screen and has a door to each part of the app, and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and it is saved here before its code, so the app does not have it yet (D-153). WP-060 (#190) builds Home, and WP-074 and WP-125 to WP-128 build the pages of the parts. The book got a door of its own on Home after the approval (D-154), and WP-132 (#285) adds it to this chart with its design.
+The PO decided that Home is a hub (D-148). Home has a door to each part of the app and scrolls to the last door (D-157), and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and it is saved here before its code, so the app does not have it yet (D-153). WP-060 (#190) builds Home, and WP-074 and WP-125 to WP-128 build the pages of the parts. The book got a door of its own on Home after the approval (D-154), and the PO approved it with its pages on 2026-12-21 in WP-132 (#285).
 
 [![Home as a hub, with a door to each part](hub.drawio.svg)](hub.drawio.svg)
 
@@ -24,6 +24,12 @@ The PO decided that Home is a hub (D-148). Home fits on one screen and has a doo
 How Home plans the learner's way to the test moment by moment, how it chooses the moment to practise now, and the texts round it. The PO approved the design on 2026-12-20, and its boxes marked "Approved" are not built yet (D-153). WP-060 (#190) builds it, with the moments of WP-124. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
 
 [![How Home chooses the next step](next-step.drawio.svg)](next-step.drawio.svg)
+
+## Boken, approved and not built yet
+
+Boken, Kortklar's own digital book (D-152, D-154): the five test areas as chapters, a lesson for each moment, and the check that sets the moment's state. Without an account, the first three moments of the plan are open (D-156). The PO approved the flow and the design on 2026-12-21, and its boxes marked "Approved" are not built yet (D-153). WP-132 (#285) builds Boken, and WP-129 (#282) writes the lessons and the checks. The drawings of the screens are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md).
+
+[![Boken, its lessons and checks](book.drawio.svg)](book.drawio.svg)
 
 ## Where it leads
 

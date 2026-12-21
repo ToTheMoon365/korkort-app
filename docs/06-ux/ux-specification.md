@@ -3,8 +3,8 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.24
-date: 2026-12-20
+version: 0.25
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -155,7 +155,7 @@ The questions are long, and the screens must never cut a question, an option or 
 ### 5.8 Screen sizes
 
 - The designs are drawn for 393 × 852 dp, the size of an iPhone 15. On a larger phone a screen grows its texts, controls, icons, corners and spaces by as much as the phone is larger in both directions, at most by a fifth, and the system text size applies on top. On a smaller phone it keeps the sizes of the design, and its texts wrap into more lines (D-136).
-- A tall phone shows no empty space. A screen uses its extra height for larger texts and more room between its groups, and a short phone closes those gaps first, so that nothing scrolls at the normal text size.
+- A tall phone shows no empty space. A screen uses its extra height for larger texts and more room between its groups, and a short phone closes those gaps first, so that nothing scrolls at the normal text size. Home is the exception: it scrolls to its last door, so that each door keeps its room (D-157).
 - Texts break into lines of even length. A text under a title never ends in a short line, a line never ends with a word of one letter, such as "i", and a short phrase never breaks: a non-breaking space binds its words.
 - Every screen is checked at 360 × 720, 393 × 852, 412 × 920 and 448 × 997 dp, and at 200 % text size.
 
@@ -163,7 +163,7 @@ The questions are long, and the screens must never cut a question, an option or 
 
 Today the app is a stack of screens. Home (S01) leads to Öva, Gör ett prov, Framsteg, Vägmärken and Inställningar, and every other screen has a back button.
 
-**Decided (D-148):** Home is a hub, with no tab bar. Home fits on one screen and shows where the learner stands, the next step with Börja, and one door to each part of the app: Din plan, Boken, Prov, Simulator, Vägmärken and Övningskörning. Boken, Kortklar's own digital book, got its door on 2026-12-20 (D-154). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. It is saved before its code, so the app does not have it yet (D-153). The approved design has five doors, and the door of Boken and its pages are designed in WP-132 (#285). WP-060 (#190) builds Home, and WP-074, WP-125 to WP-128 and WP-132 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
+**Decided (D-148):** Home is a hub, with no tab bar. Home shows where the learner stands, the next step with Börja, and one door to each part of the app, and scrolls to its last door under the next step and Börja, which stand still (D-157). The doors lead to Din plan, Boken, Prov, Simulator, Vägmärken and Övningskörning. Boken, Kortklar's own digital book, got its door on 2026-12-20 (D-154). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. It is saved before its code, so the app does not have it yet (D-153). The PO approved the door of Boken and its pages on 2026-12-21, with Home's top as one card in the plan's green (D-157). WP-060 (#190) builds Home, and WP-074, WP-125 to WP-128 and WP-132 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
 The table lists the pilot's screens. "Built" means that a working version exists in the app today. "With its design" means that the screen is built as its screenshots in [mockups](mockups/README.md) show it; the other screens are plain test versions of their functions until their design is made (D-143). The designer may change everything about how a test version looks, and its flow where this document allows it. The [flowcharts](../03-system/flowcharts/README.md) show what each screen does today.
 
@@ -207,9 +207,9 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
-| S39 | Boken: the test areas as chapters, with every moment and its state | No: decided on 2026-12-20 (D-154), designed in WP-132 | WP-132 (#285) |
-| S40 | A lesson | No | WP-132 (#285), WP-129 (#282) |
-| S41 | The check of a moment | No | WP-132 (#285), WP-129 (#282) |
+| S39 | Boken: the test areas as chapters, with every moment and its state | No: designed and approved on 2026-12-21 (D-154, D-157) | WP-132 (#285) |
+| S40 | A lesson | No: designed and approved on 2026-12-21 (D-157) | WP-132 (#285), WP-129 (#282) |
+| S41 | The check of a moment | No: designed and approved on 2026-12-21 (D-157) | WP-132 (#285), WP-129 (#282) |
 
 ## 7. The screens of the pilot
 
@@ -246,6 +246,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - no access to the package and no free tier: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-20, and with Boken's door, the green card on top and the doors that scroll on 2026-12-21 (D-153, D-157). The app does not have them yet.
 - **Requirements:** SWR-APP-001, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-152, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158.
 
 ### S02 Sign-in: email address
@@ -600,9 +601,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S39 Boken
 
 - **Purpose:** Kortklar's own digital book, in which the learner reads any moment (D-152, D-154).
-- **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33). **Proposal:** on top, the lesson to read next, which is the moment of now or the lesson last opened.
-- **Actions:** open the lesson of a moment (S40), or start its check without the lesson (S41).
-- **States:** no moment done; some moments done; every moment understood.
+- **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened. The chapters are closed when Boken opens, and each shows its number, its title and the count of the moments understood beside a small ring. At the end, what the symbols of the states mean.
+- **Actions:** open or close a chapter, open the lesson of a moment (S40), or start its check without the lesson (S41).
+- **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app does not have them yet.
 - **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164.
 
 ### S40 A lesson
@@ -611,6 +613,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the moment's name and its test area; the text in paragraphs with its pictures and animated scenes, and with each paragraph its sources, where a provision opens its wording (S10); the read-aloud control; at the end, the way to the check (S41).
 - **Actions:** read, listen, open a source, start the check.
 - **States:** read for the first time; read again after a check with a gap; opened from a question's explanation (SWR-APP-048); without animations, each scene stands still; at 200 % text size.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The texts in them are samples until WP-129 (#282).
 - **Requirements:** SWR-APP-048, SWR-APP-159, SWR-APP-160.
 
 ### S41 The check of a moment
@@ -618,6 +621,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
 - **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation. At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
 
 ## 8. Flows of the pilot
@@ -813,3 +817,4 @@ Practical notes:
 | 0.22 | 2026-12-20 | WP-101: the facts follow the app as it is today. Section 6 says which screens are built with their design and which are test versions, and that S09, S16, S18 to S21 and the saved questions are built. S01 shows the free tier and its locks, and S02 offers to try without an account, which leave the table of the launch's functions; the test day of S31 also leaves it. S24 has the other language of the questions, S30 counts as seen when the sign-in opens, and section 13 names Readex Pro and the approved design language. |
 | 0.23 | 2026-12-20 | D-148: Home is a hub with a page for each part of the app and no tab bar. Section 6 records the decision, section 15 closes it, and the table of screens proposes S32 to S36 for the pages of the parts and a situation of the simulator. Each part has a colour of its own, which every page of the part follows, and Din plan's green deepens with the learner's progress. D-149: S37 and S38 for the recorded practice drives. D-153: the PO approved the design of the hub on 2026-12-20, and it is saved before its code. |
 | 0.24 | 2026-12-20 | D-154: the book gets a door of its own on Home, so section 6 has six doors and the table of screens proposes S39 Boken, S40 a lesson and S41 the check of a moment, which section 7 describes. D-155: S01 starts a beginner with the plan's first moment and lists what the hub's Home shows, with proposals for the reasons of the next step. C33 shows the state of a moment. The theory, the study plan and the result prompt leave the table of the launch's functions, because they are in the pilot, and the study reminders stay there. |
+| 0.25 | 2026-12-21 | D-157: the PO approved the design of Boken, its lessons and checks, S39 to S41, and of Home with its sixth door. Home scrolls to its last door, which amends section 6 and the rule of section 5.8 for Home, and S01, S39, S40 and S41 link their drawings. D-156: without an account, the first three moments of the plan are open in Boken, which S39's states describe. |
