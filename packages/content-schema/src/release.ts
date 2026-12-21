@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { ContentProblem } from './problems.ts';
 import {
+  lessonSchema,
   momentSchema,
   packageSchema,
   provisionSchema,
@@ -11,6 +12,7 @@ import {
   type ContentItem,
   type ContentPackage,
   type CoursePlan,
+  type Lesson,
   type Moment,
   type Provision,
   type Question,
@@ -22,9 +24,10 @@ import { formatSourceReference } from './sources.ts';
  * Grows when the shape of a release changes, so that a reader can tell the
  * shapes apart. Format 2 added the category and meaning of each road sign and
  * the road sign categories of the package (WP-014), format 3 the free tier
- * of the package (WP-085), and format 4 its moments (WP-124).
+ * of the package (WP-085), format 4 its moments (WP-124), and format 5 the
+ * lessons of the moments with their checks (WP-129).
  */
-export const releaseFormat = 4;
+export const releaseFormat = 5;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -56,6 +59,8 @@ export const releaseSchema = z.strictObject({
   theorySections: z.array(theorySectionSchema.extend(publishedAt)),
   /** The moments of the book and the plan (SWR-CMS-055). */
   moments: z.array(momentSchema.extend(publishedAt)),
+  /** The lessons of the moments, each with its check (SWR-CMS-010, SWR-CMS-058). */
+  lessons: z.array(lessonSchema.extend(publishedAt)),
   /** The wording of every provision that the released items cite (SWR-CMS-004). */
   provisions: z.array(provisionSchema),
   /**
@@ -180,6 +185,7 @@ export function buildRelease(
   const questions = byId(released.filter((item) => item.kind === 'question'));
   const roadSigns = byId(released.filter((item) => item.kind === 'road-sign'));
   const moments = byId(released.filter((item) => item.kind === 'moment'));
+  const lessons = byId(released.filter((item) => item.kind === 'lesson'));
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
   problems.push(...checkSignCategories(definition, roadSigns));
@@ -187,6 +193,7 @@ export function buildRelease(
   problems.push(...checkMoments(definition, moments));
   problems.push(...checkMomentsOfQuestions(questions, moments));
   problems.push(...checkCoursePlan(definition, content.coursePlan, moments));
+  problems.push(...checkLessons(definition, lessons, moments));
   const provisions = citedProvisions(released, content.provisions, problems);
 
   const release: ContentRelease = {
@@ -198,6 +205,7 @@ export function buildRelease(
     roadSigns,
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
     moments,
+    lessons,
     provisions,
     published,
   };
@@ -235,6 +243,7 @@ function stillPublished(
     ...previous.roadSigns,
     ...previous.theorySections,
     ...previous.moments,
+    ...previous.lessons,
   ];
   return earlier.filter((item) => {
     const key = itemKey(item);
@@ -245,6 +254,42 @@ function stillPublished(
       (now.state === 'draft' || now.state === 'verified')
     );
   });
+}
+
+/**
+ * A lesson belongs to the package and teaches a released moment, and no two
+ * lessons teach the same moment (SWR-CMS-010).
+ */
+function checkLessons(
+  definition: ContentPackage,
+  lessons: Lesson[],
+  moments: Moment[],
+): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const report = (item: string, path: string, message: string): void => {
+    problems.push({ item, path, message, requirement: 'SWR-CMS-010' });
+  };
+  const released = new Set(moments.map(({ id }) => id));
+  const taught = new Map<string, string>();
+  for (const lesson of lessons) {
+    if (lesson.package !== definition.id) {
+      const message = `belongs to package ${lesson.package}, but the folder holds package ${definition.id}`;
+      report(lesson.id, 'package', message);
+    }
+    if (!released.has(lesson.moment)) {
+      report(
+        lesson.id,
+        'moment',
+        `teaches moment ${lesson.moment}, which the release does not have`,
+      );
+    }
+    const before = taught.get(lesson.moment);
+    if (before !== undefined) {
+      report(lesson.id, 'moment', `teaches moment ${lesson.moment}, as lesson ${before} does`);
+    }
+    taught.set(lesson.moment, lesson.id);
+  }
+  return problems;
 }
 
 /** A question belongs to the package and to one of its test areas (SWR-CMS-023). */

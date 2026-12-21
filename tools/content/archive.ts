@@ -135,7 +135,12 @@ export function writeRelease(
   if (existsSync(folder)) {
     throw new Error(`The archive already has release ${String(release.number)} in ${folder}.`);
   }
-  const items = [...release.questions, ...release.roadSigns, ...release.theorySections];
+  const items = [
+    ...release.questions,
+    ...release.roadSigns,
+    ...release.theorySections,
+    ...release.lessons,
+  ];
   for (const file of new Set(items.flatMap(mediaFiles))) {
     mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
     copyFileSync(path.join(packageFolder, file), path.join(folder, file));

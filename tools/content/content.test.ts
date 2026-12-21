@@ -117,6 +117,7 @@ describe('provisions', () => {
     };
     const { problems: found } = buildRelease(withoutOne, { builtAt: firstBuild });
     expect(found.map(({ item, requirement }) => `${item} ${requirement}`)).toEqual([
+      'test-lesson-1-1 SWR-CMS-004',
       'test-moment-1-1 SWR-CMS-004',
       'test-q-1-01 SWR-CMS-004',
       'test-q-1-02 SWR-CMS-004',
@@ -194,6 +195,34 @@ describe('moments and the course plan (WP-124)', () => {
     ]);
     expect(release.moments.every(({ publishedAt }) => publishedAt === firstBuild)).toBe(true);
     expect(Object.keys(release)).not.toContain('coursePlan');
+  });
+
+  it("TC-CMS-034 puts each moment's lesson with its check into the release, and no check question into the question bank", () => {
+    const { release, problems } = buildRelease(testPackage(), { builtAt: firstBuild });
+    expect(problems).toEqual([]);
+    expect(release.lessons.map(({ moment }) => moment)).toEqual(
+      release.moments.map(({ id }) => id),
+    );
+    const checkQuestions = new Set(
+      release.lessons.flatMap(({ check }) => check.map(({ id }) => id)),
+    );
+    expect(checkQuestions.size).toBe(27);
+    expect(release.questions.filter(({ id }) => checkQuestions.has(id))).toEqual([]);
+  });
+
+  it('TC-CMS-007 rejects a release with a lesson of a moment that it does not have, or two lessons of one moment', () => {
+    const missing = changedItems((item) =>
+      item.id === 'test-lesson-1-1' ? { ...item, moment: 'test-moment-1-9' } : item,
+    );
+    expect(problemsOf(missing, 'SWR-CMS-010')).toEqual([
+      'test-lesson-1-1: moment: teaches moment test-moment-1-9, which the release does not have (SWR-CMS-010)',
+    ]);
+    const twice = changedItems((item) =>
+      item.id === 'test-lesson-1-2' ? { ...item, moment: 'test-moment-1-1' } : item,
+    );
+    expect(problemsOf(twice, 'SWR-CMS-010')).toEqual([
+      'test-lesson-1-2: moment: teaches moment test-moment-1-1, as lesson test-lesson-1-1 does (SWR-CMS-010)',
+    ]);
   });
 
   it('TC-CMS-033 rejects a release in which no moment covers a goal of the course plan, and names the goal', () => {
@@ -689,7 +718,7 @@ describe('the command', () => {
     const archive = temporaryFolder();
     const output = run(testPackageFolder, '--archive', archive, '--seed', '5', '--check');
     expect(output).toContain('Release 1 of package test: 90 questions, 12 road signs');
-    expect(output).toContain('Review sample with seed 5: 20 of 117 new or changed items.');
+    expect(output).toContain('Review sample with seed 5: 20 of 126 new or changed items.');
     expect(latestRelease(archive)).toBeUndefined();
 
     const folder = packageCopy();

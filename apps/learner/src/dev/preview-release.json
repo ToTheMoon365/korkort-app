@@ -1,7 +1,7 @@
 {
-  "format": 4,
+  "format": 5,
   "number": 1,
-  "builtAt": "2026-12-21T00:20:08.228Z",
+  "builtAt": "2026-12-21T01:44:29.978Z",
   "package": {
     "kind": "package",
     "id": "se-b-preview",
@@ -265,7 +265,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -428,7 +428,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -644,7 +644,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -896,7 +896,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1083,7 +1083,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1246,7 +1246,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1457,7 +1457,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1644,7 +1644,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1807,7 +1807,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -1970,7 +1970,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -2181,7 +2181,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -2344,7 +2344,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -2555,7 +2555,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -2718,7 +2718,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -2934,7 +2934,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3097,7 +3097,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3313,7 +3313,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3500,7 +3500,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3711,7 +3711,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3874,7 +3874,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -3944,7 +3944,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4031,7 +4031,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4101,7 +4101,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4183,7 +4183,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4265,7 +4265,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4335,7 +4335,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4417,7 +4417,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4487,7 +4487,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4557,7 +4557,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4668,7 +4668,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4779,7 +4779,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4861,7 +4861,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -4943,7 +4943,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5013,7 +5013,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5083,7 +5083,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5153,7 +5153,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5264,7 +5264,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5334,7 +5334,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5438,7 +5438,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5520,7 +5520,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5602,7 +5602,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5684,7 +5684,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5766,7 +5766,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5836,7 +5836,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5906,7 +5906,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -5988,7 +5988,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6058,7 +6058,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6128,7 +6128,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6198,7 +6198,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6268,7 +6268,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6350,7 +6350,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6461,7 +6461,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6543,7 +6543,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6613,7 +6613,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6683,7 +6683,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6770,7 +6770,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6852,7 +6852,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -6934,7 +6934,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -7016,7 +7016,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "question",
@@ -7086,7 +7086,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     }
   ],
   "roadSigns": [],
@@ -7156,7 +7156,7 @@
         "3-2-1-2",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7205,7 +7205,7 @@
       "goals": [
         "4-2-1-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7255,7 +7255,7 @@
         "3-2-8",
         "3-2-9"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7305,7 +7305,7 @@
         "3-2-3-1",
         "3-2-7"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7373,7 +7373,7 @@
         "5-2-1-4",
         "5-2-2-1"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7456,7 +7456,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7526,7 +7526,7 @@
         "2-2-6",
         "2-3-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7576,7 +7576,7 @@
         "2-2-1-3",
         "2-2-4"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7643,7 +7643,7 @@
         "3-2-6",
         "4-2-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7709,7 +7709,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7777,7 +7777,7 @@
         "2-2-1-2",
         "3-2-5"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7859,7 +7859,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7908,7 +7908,7 @@
       "goals": [
         "2-2-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -7958,7 +7958,7 @@
         "2-2-1-5",
         "2-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8025,7 +8025,7 @@
         "5-2-2-1",
         "5-2-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8075,7 +8075,7 @@
         "4-2-1-2",
         "4-2-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8142,7 +8142,7 @@
         "3-2-1-2",
         "3-3-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8191,7 +8191,7 @@
       "goals": [
         "2-2-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8345,7 +8345,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8412,7 +8412,7 @@
         "5-2-2-1",
         "5-3-1"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8465,7 +8465,7 @@
         "2-2-1-12",
         "2-2-6"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8513,7 +8513,7 @@
       "goals": [
         "5-2-2-1"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8614,7 +8614,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8682,7 +8682,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8732,7 +8732,7 @@
         "3-2-3-2",
         "3-2-7"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8902,7 +8902,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -8953,7 +8953,7 @@
         "2-2-1-1",
         "2-2-1-11"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9105,7 +9105,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9157,7 +9157,7 @@
         "2-2-2",
         "2-2-6"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9223,7 +9223,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9290,7 +9290,7 @@
         "2-2-4",
         "2-3-1"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9461,7 +9461,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9546,7 +9546,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9663,7 +9663,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9712,7 +9712,7 @@
       "goals": [
         "2-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9830,7 +9830,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -9948,7 +9948,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10016,7 +10016,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10084,7 +10084,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10151,7 +10151,7 @@
         "5-2-2-3",
         "5-3-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10218,7 +10218,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10287,7 +10287,7 @@
         "2-2-1-10",
         "2-3-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10370,7 +10370,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10438,7 +10438,7 @@
         "3-2-7",
         "4-2-1-4"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10486,7 +10486,7 @@
       "goals": [
         "3-2-4"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10537,7 +10537,7 @@
         "2-2-1-4",
         "2-2-1-6"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10586,7 +10586,7 @@
         "3-3-1-2",
         "3-3-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10668,7 +10668,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10717,7 +10717,7 @@
         "3-2-1-3",
         "3-2-6"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10836,7 +10836,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -10955,7 +10955,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11022,7 +11022,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11107,7 +11107,7 @@
         "4-3",
         "5-2-1-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11226,7 +11226,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11279,7 +11279,7 @@
         "2-2-2",
         "2-2-6"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11347,7 +11347,7 @@
         "2-2-3",
         "2-3-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11396,7 +11396,7 @@
       "goals": [
         "2-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11464,7 +11464,7 @@
         "2-2-6",
         "2-3-3"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11531,7 +11531,7 @@
         "3-2-1-1",
         "3-2-2"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     },
     {
       "kind": "moment",
@@ -11598,9 +11598,10 @@
         "3-2-6",
         "4-2-1-4"
       ],
-      "publishedAt": "2026-12-21T00:20:08.228Z"
+      "publishedAt": "2026-12-21T01:44:29.978Z"
     }
   ],
+  "lessons": [],
   "provisions": [
     {
       "kind": "provision",
@@ -12376,721 +12377,721 @@
   "published": {
     "moment/se-b-moment-accident-duties": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1d806897e1a5f9"
       }
     },
     "moment/se-b-moment-alcohol-and-drugs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1e3ada59b62f7e"
       }
     },
     "moment/se-b-moment-anticipation": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0f308918578374"
       }
     },
     "moment/se-b-moment-attention": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1310a64f1f5ce0"
       }
     },
     "moment/se-b-moment-attitudes": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1464d83ae3946d"
       }
     },
     "moment/se-b-moment-basic-rules": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1091f05cef0615"
       }
     },
     "moment/se-b-moment-braking": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0874e282f81e1b"
       }
     },
     "moment/se-b-moment-controls": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "100032514d943d"
       }
     },
     "moment/se-b-moment-darkness": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0cfdd3f80adab8"
       }
     },
     "moment/se-b-moment-direction-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "087d6f2774fd1d"
       }
     },
     "moment/se-b-moment-eco-driving": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0a81a92d3cfcc5"
       }
     },
     "moment/se-b-moment-emergency-vehicles-and-railways": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1487f7e1838d1e"
       }
     },
     "moment/se-b-moment-environmental-impact": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0bae01799fdd0c"
       }
     },
     "moment/se-b-moment-environmental-requirements": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0d6f4fdf7e6676"
       }
     },
     "moment/se-b-moment-experience": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0b8e237658cfa3"
       }
     },
     "moment/se-b-moment-fatigue-and-stress": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "18827031b8f3be"
       }
     },
     "moment/se-b-moment-first-aid": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "07d16a78e0326c"
       }
     },
     "moment/se-b-moment-fuels-and-electric-cars": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1b94444067eb3f"
       }
     },
     "moment/se-b-moment-give-way": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1cfb1a0542d7df"
       }
     },
     "moment/se-b-moment-group-pressure": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0b9fc14011e7a7"
       }
     },
     "moment/se-b-moment-handling": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0f078f91091cd8"
       }
     },
     "moment/se-b-moment-health": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0390266ed8c613"
       }
     },
     "moment/se-b-moment-in-the-car": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "058003bab7fc88"
       }
     },
     "moment/se-b-moment-information-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "190becc501fdce"
       }
     },
     "moment/se-b-moment-interaction": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0c2e74727cbf8e"
       }
     },
     "moment/se-b-moment-lanes": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1059b5a50d08b1"
       }
     },
     "moment/se-b-moment-laws-of-motion": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1abe332ac97dac"
       }
     },
     "moment/se-b-moment-lights": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "063ea66ff4ee37"
       }
     },
     "moment/se-b-moment-load-and-trailers": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0803184cfae8fa"
       }
     },
     "moment/se-b-moment-mandatory-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1c676744267dbe"
       }
     },
     "moment/se-b-moment-manoeuvring": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1a9860224ad88c"
       }
     },
     "moment/se-b-moment-meeting-and-overtaking": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1306c8f71d95d5"
       }
     },
     "moment/se-b-moment-motorways": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "19c482e35e5acc"
       }
     },
     "moment/se-b-moment-no-overtaking": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "14bd8074bdcab1"
       }
     },
     "moment/se-b-moment-owning-a-car": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "15923ffd2f669e"
       }
     },
     "moment/se-b-moment-pedestrians-and-cyclists": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1c9e85a28d716d"
       }
     },
     "moment/se-b-moment-placement": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "005d2cb52b0f6b"
       }
     },
     "moment/se-b-moment-priority-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "02d3a695541016"
       }
     },
     "moment/se-b-moment-prohibitory-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1cdc83a88470c8"
       }
     },
     "moment/se-b-moment-risk-taking": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0fc5efca326c89"
       }
     },
     "moment/se-b-moment-road-markings": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1825ebdc4557e9"
       }
     },
     "moment/se-b-moment-road-surface": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "08587e65f719ff"
       }
     },
     "moment/se-b-moment-roundabouts": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0f60be01dec0c4"
       }
     },
     "moment/se-b-moment-rural-roads": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1dfb12bde92984"
       }
     },
     "moment/se-b-moment-safety-margins": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1c51dd47993e54"
       }
     },
     "moment/se-b-moment-safety-systems": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0fa06131b5f4b5"
       }
     },
     "moment/se-b-moment-self-insight": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0e6c158aca95ff"
       }
     },
     "moment/se-b-moment-signals-to-others": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "145e4bc5a04a17"
       }
     },
     "moment/se-b-moment-speed-and-risk": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "188a2e471c56a9"
       }
     },
     "moment/se-b-moment-speed-rules": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1ec47395d8234c"
       }
     },
     "moment/se-b-moment-stopping-and-parking": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "09e916cfa48f06"
       }
     },
     "moment/se-b-moment-traffic-signals": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "182318a8ba73a0"
       }
     },
     "moment/se-b-moment-travel-choices": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0ff7b4d6c849ba"
       }
     },
     "moment/se-b-moment-turning": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "114599f2f34952"
       }
     },
     "moment/se-b-moment-tyres": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "07f452db4de6a2"
       }
     },
     "moment/se-b-moment-vehicle-checks": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "06c83021bf3d42"
       }
     },
     "moment/se-b-moment-vehicle-types": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1deae5ac5d6d5f"
       }
     },
     "moment/se-b-moment-visibility": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0996d092442cb6"
       }
     },
     "moment/se-b-moment-warning-signs": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1df4c731bb8d5c"
       }
     },
     "moment/se-b-moment-winter-and-weather": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0facf8301fd6bd"
       }
     },
     "question/se-b-q-0001": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0ac66ea68e2a9d"
       }
     },
     "question/se-b-q-0002": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "086bb8c8e44eca"
       }
     },
     "question/se-b-q-0003": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "09c470fd773b3f"
       }
     },
     "question/se-b-q-0004": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1f65b790e856a5"
       }
     },
     "question/se-b-q-0005": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1b80290cb4312a"
       }
     },
     "question/se-b-q-0006": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "071e458a4bf817"
       }
     },
     "question/se-b-q-0007": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0e917f90c42fab"
       }
     },
     "question/se-b-q-0008": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "08c6b05a72a0ea"
       }
     },
     "question/se-b-q-0009": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1a87d2d07fdd81"
       }
     },
     "question/se-b-q-0010": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "10e16f13f605f6"
       }
     },
     "question/se-b-q-0011": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1f5a0c7902024f"
       }
     },
     "question/se-b-q-0012": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "053981651f37fe"
       }
     },
     "question/se-b-q-0013": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0e24def2444862"
       }
     },
     "question/se-b-q-0014": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "03fd893150c919"
       }
     },
     "question/se-b-q-0015": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1914a2b8b6024d"
       }
     },
     "question/se-b-q-0016": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1274f73103a6ce"
       }
     },
     "question/se-b-q-0017": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1c2fc1886acc4e"
       }
     },
     "question/se-b-q-0018": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0f2b11904d23f8"
       }
     },
     "question/se-b-q-0019": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1cb768a1db469d"
       }
     },
     "question/se-b-q-0020": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1ea74445726ef8"
       }
     },
     "question/se-b-q-0021": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "06efa74eeae431"
       }
     },
     "question/se-b-q-0022": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0bb308cfc6201a"
       }
     },
     "question/se-b-q-0023": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "07e13f3cca12ac"
       }
     },
     "question/se-b-q-0024": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "01ef61f03f2ecf"
       }
     },
     "question/se-b-q-0025": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "162fd33ac1f0e2"
       }
     },
     "question/se-b-q-0026": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1bb79c511e4177"
       }
     },
     "question/se-b-q-0027": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "09f6f549cead4d"
       }
     },
     "question/se-b-q-0028": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "06ed11ce0d54e7"
       }
     },
     "question/se-b-q-0029": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "10c39fb999cbcf"
       }
     },
     "question/se-b-q-0030": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1b9a49e50196c4"
       }
     },
     "question/se-b-q-0031": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0bf853ba26b59e"
       }
     },
     "question/se-b-q-0032": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "19879b0d98d227"
       }
     },
     "question/se-b-q-0033": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "03858c5f1865be"
       }
     },
     "question/se-b-q-0034": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "125cb835e36960"
       }
     },
     "question/se-b-q-0035": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0b94fe7ae6a270"
       }
     },
     "question/se-b-q-0036": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "007733ed8d979b"
       }
     },
     "question/se-b-q-0037": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1baf114b504645"
       }
     },
     "question/se-b-q-0038": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1337008d340fbb"
       }
     },
     "question/se-b-q-0039": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0df04525cb472e"
       }
     },
     "question/se-b-q-0040": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "15cf5a15210616"
       }
     },
     "question/se-b-q-0041": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "04e815ca3730a2"
       }
     },
     "question/se-b-q-0042": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1cf57b3f939f8b"
       }
     },
     "question/se-b-q-0043": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "019343f9b994f6"
       }
     },
     "question/se-b-q-0044": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1293e400ff0bb4"
       }
     },
     "question/se-b-q-0045": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1490917dfec6ad"
       }
     },
     "question/se-b-q-0046": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "00baa874a781f4"
       }
     },
     "question/se-b-q-0047": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1c5e582cd1294d"
       }
     },
     "question/se-b-q-0048": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0794f6f99e01f3"
       }
     },
     "question/se-b-q-0049": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0226f5f609cdf4"
       }
     },
     "question/se-b-q-0050": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "11e412b8c9f4e4"
       }
     },
     "question/se-b-q-0051": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1744978128786c"
       }
     },
     "question/se-b-q-0052": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1f8ef1253243eb"
       }
     },
     "question/se-b-q-0053": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0967b7fcc71bc1"
       }
     },
     "question/se-b-q-0054": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1f1088aed4bb36"
       }
     },
     "question/se-b-q-0055": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "0c16b3f2337308"
       }
     },
     "question/se-b-q-0056": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "161651bc70214c"
       }
     },
     "question/se-b-q-0057": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "12ea26ba7e7d2f"
       }
     },
     "question/se-b-q-0058": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "1792c7bc3524f2"
       }
     },
     "question/se-b-q-0059": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "00c69cd96c349b"
       }
     },
     "question/se-b-q-0060": {
       "1": {
-        "at": "2026-12-21T00:20:08.228Z",
+        "at": "2026-12-21T01:44:29.978Z",
         "fingerprint": "074c252d4ec688"
       }
     }

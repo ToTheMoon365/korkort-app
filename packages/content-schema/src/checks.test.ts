@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import {
   agent,
+  approvedLesson,
   approvedMoment,
   approvedQuestion,
   approvedRoadSign,
   approvedTheorySection,
   changed,
+  checkQuestion,
   coursePlan,
   inAllLanguages,
   option,
@@ -29,9 +31,93 @@ describe('the complete fixtures', () => {
         approvedRoadSign(),
         approvedTheorySection(),
         approvedMoment(),
+        approvedLesson(),
         coursePlan(),
       ),
     ).toEqual([]);
+  });
+});
+
+describe('lessons and their checks (WP-129)', () => {
+  const lesson = approvedLesson();
+  const other = { name: 'Trafikförordningen', number: '1998:1276', section: '3 kap. 21 §' };
+
+  it('TC-CMS-007 accepts a lesson in every language with its paragraphs, picture, scene and the sources of each paragraph, and names each field that a copy lacks', () => {
+    expect(problems(lesson)).toEqual([]);
+    const fields: [(string | number)[], string][] = [
+      [['moment'], 'lesson-1: moment: is required (SWR-CMS-010)'],
+      [['title'], 'lesson-1: title: is required (SWR-CMS-010)'],
+      [['blocks'], 'lesson-1: blocks: is required (SWR-CMS-010)'],
+      [['check'], 'lesson-1: check: is required (SWR-CMS-058)'],
+      [['blocks', 1, 'alt'], 'lesson-1: blocks[1].alt: is required (SWR-CMS-010)'],
+      [['blocks', 2, 'file'], 'lesson-1: blocks[2].file: is required (SWR-CMS-010)'],
+      [['check', 0, 'explanation'], 'lesson-1: check[0].explanation: is required (SWR-CMS-058)'],
+    ];
+    for (const [path, problem] of fields) {
+      expect(problems(removed(lesson, ...path))).toEqual([problem]);
+    }
+  });
+
+  it('TC-CMS-007 lets a draft lesson lack its translations, and requires them from the state verified on', () => {
+    const swedishOnly = changed(
+      changed(lesson, ['blocks', 0, 'text'], { sv: 'När du ska väja' }),
+      ['state'],
+      'draft',
+    );
+    expect(problems(swedishOnly)).toEqual([]);
+    expect(problems(changed(swedishOnly, ['state'], 'verified'))).toEqual([
+      'lesson-1: blocks[0].text.en: the text of block 1 lacks English (SWR-CMS-013)',
+      'lesson-1: blocks[0].text.ar: the text of block 1 lacks Arabic (SWR-CMS-013)',
+      'lesson-1: blocks[0].text.so: the text of block 1 lacks Somali (SWR-CMS-013)',
+    ]);
+  });
+
+  it('TC-CMS-034 accepts a check of three and of five questions, and rejects one of two and one of six', () => {
+    const withQuestions = (count: number): unknown =>
+      changed(
+        lesson,
+        ['check'],
+        Array.from({ length: count }, (_, index) => checkQuestion(`check-${String(index + 1)}`)),
+      );
+    expect(problems(withQuestions(3))).toEqual([]);
+    expect(problems(withQuestions(5))).toEqual([]);
+    expect(problems(withQuestions(2))).toEqual([
+      'lesson-1: check: a check needs 3 to 5 questions, not 2 (SWR-CMS-059)',
+    ]);
+    expect(problems(withQuestions(6))).toEqual([
+      'lesson-1: check: a check needs 3 to 5 questions, not 6 (SWR-CMS-059)',
+    ]);
+  });
+
+  it('TC-CMS-034 requires each check question to have one right answer, options of its own and an ID of its own', () => {
+    expect(problems(changed(lesson, ['check', 0, 'options', 0, 'correct'], true))).toEqual([
+      'lesson-1: check[0].options: question check-1 needs exactly one right answer, not 2 (SWR-CMS-058)',
+    ]);
+    expect(problems(changed(lesson, ['check', 1, 'options', 2, 'id'], 'a'))).toEqual([
+      'lesson-1: check[1].options: question check-2 has option a twice (SWR-CMS-058)',
+    ]);
+    expect(problems(changed(lesson, ['check', 2, 'id'], 'check-1'))).toEqual([
+      'lesson-1: check: has question check-1 twice (SWR-CMS-058)',
+    ]);
+  });
+
+  it('TC-CMS-035 rejects a lesson with a paragraph that references no source, and names the paragraph', () => {
+    expect(problems(changed(lesson, ['blocks', 3, 'sources'], []))).toEqual([
+      'lesson-1: blocks[3].sources: paragraph 2 references no source (SWR-CMS-060)',
+    ]);
+    expect(problems(removed(lesson, 'blocks', 0, 'sources'))).toEqual([
+      'lesson-1: blocks[0].sources: paragraph 1 references no source (SWR-CMS-060)',
+    ]);
+  });
+
+  it('TC-CMS-035 requires the lesson to list every source that a paragraph or a check question cites', () => {
+    const cited = formatSourceReference(other);
+    expect(problems(changed(lesson, ['blocks', 0, 'sources'], [other]))).toEqual([
+      `lesson-1: blocks[0].sources: paragraph 1 cites ${cited}, which the lesson's sources do not list (SWR-CMS-003)`,
+    ]);
+    expect(problems(changed(lesson, ['check', 1, 'sources'], [other]))).toEqual([
+      `lesson-1: check[1].sources: question check-2 cites ${cited}, which the lesson's sources do not list (SWR-CMS-003)`,
+    ]);
   });
 });
 
