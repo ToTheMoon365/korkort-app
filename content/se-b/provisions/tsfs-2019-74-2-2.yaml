@@ -1,0 +1,21 @@
+kind: provision
+id: tsfs-2019-74-2-2
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om vägmärken och andra anordningar
+number: TSFS 2019:74
+section: 2 kap. 2 §
+# The section has not changed since the regulation came into force: its
+# amendments TSFS 2022:81 and TSFS 2024:4 change other sections. The table
+# of the section is given row by row.
+wording: |-
+  Varningsmärken ska vara uppsatta på följande avstånd före faran, om inte något annat anges i vägmärkesförordningen (2007:90) eller i dessa föreskrifter.
+
+  Högsta tillåtna hastighet – Avstånd
+  50 kilometer i timmen eller lägre – 5–75 meter
+  60 eller 70 kilometer i timmen – 50–200 meter
+  80 eller 90 kilometer i timmen – 150–250 meter
+  högre än 90 kilometer i timmen – 200–400 meter
+
+  Ett varningsmärke får sättas upp på längre avstånd före faran om det finns särskilda skäl för det och om det kan ske utan fara för trafiksäkerheten. I sådana fall ska avståndet anges på tilläggstavla T2, avstånd.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202019_74.pdf
+retrieved: 2026-12-21

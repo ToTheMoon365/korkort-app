@@ -1,0 +1,12 @@
+kind: provision
+id: vagmarkesforordningen-2-4
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 2 kap. 4 §
+wording: |-
+  Varningsmärken varnar för en fara och upplyser om farans art. Varningsmärken är uppsatta på det avstånd från faran som gör dem mest effektiva såväl på dagen som på natten.
+
+  Om ett varningsmärke används för att ange en fara som sträcker sig över en längre vägsträcka är sträckans längd angiven på en tilläggstavla. Om det behövs kan märket vara upprepat på lämpliga avstånd.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-21

@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.22
-date: 2026-12-19
+version: 1.23
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
@@ -169,7 +169,7 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Tool | Ring | Use | Notes |
 |---|---|---|---|
 | Node.js 26 | Adopt | Runtime | – |
-| Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. Version 4.13: Hono 5.0 came out on 8 December 2026 and is checked when Dependabot proposes it. |
+| Hono | Adopt | HTTP framework | Small and built on web standards. It runs on Node.js and on edge runtimes, which keeps the choice of EU host open. Requests are validated with Zod, and the OpenAPI document comes from the same schemas. Version 5.0, which is ESM only and has its runtime adapters in packages of their own. The API already serves it through `@hono/node-server` and uses none of the removed APIs, so the update changed no code. |
 | Hono's Node.js adapter (`@hono/node-server`) | Adopt | HTTP server of the API's container | Serves the Hono app with the HTTP server of Node.js (WP-010). Version 2.1. MIT, without dependencies, from the Hono project. |
 | PostgreSQL | Adopt | Database | The newest version the chosen EU host offers. |
 | Drizzle ORM | Adopt | Data access and migrations | The app's local store uses plain SQL instead (section 4.4). |
@@ -360,3 +360,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.20 | 2026-12-15 | WP-054 adds Readex Pro through `@expo-google-fonts/readex-pro` 0.4.1 and expo-font 58.0.12 to the learner app (ADR-012). The font pair in Assess is decided. |
 | 1.21 | 2026-12-18 | WP-058 adds expo-haptics 58.0.8 to the learner app for the one haptic of a right and of a wrong code in the sign-in (S03). It is built into Expo Go. |
 | 1.22 | 2026-12-19 | WP-101 adds draw.io for the flowcharts of every subsystem (D-142). It runs on a developer computer or in the browser, and no package of the repository depends on it. |
+| 1.23 | 2026-12-21 | Dependabot's update of the shipped libraries (#294) moves Hono from 4.13 to 5.0, Better Auth to 1.7.30, `@anthropic-ai/bedrock-sdk` to 1.3.0, i18next to 27.2.12 and lucide-react-native to 1.91.0. The lint, the type check and every test pass without a change of code, and the open-source notices name the new versions. |

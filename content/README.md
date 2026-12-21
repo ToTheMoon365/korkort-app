@@ -10,6 +10,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 | [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
 | [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |
 | [se-b/lessons/](se-b/lessons/) | Kortklar's own lessons, one file per moment, each with its check |
+| [se-b/media/](se-b/media/) | The pictures that the items show, as SVG files: the road signs come from Transportstyrelsen |
 
 [tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks that:
 
@@ -75,7 +76,7 @@ A moment is made like a question: an AI agent drafts it from the course plan and
 
 Kortklar writes its own lessons (D-152). A lesson teaches one moment in short paragraphs, with pictures and scenes, and ends with a check of three to five questions that sets the moment's state. The flow follows D-037, like the flow of a question.
 
-1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152).
+1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152). A fact that no free official text states is left out, until the driving instructor has checked it in the review before the release (D-158).
 2. **Write.** An AI agent writes the lesson in Swedish as a draft at version 1, with `origin: { work: original, ai: true }`:
    - one fact or rule per paragraph, in plain words that a 17-year-old understands;
    - under each paragraph the sections that back it;
@@ -86,6 +87,20 @@ Kortklar writes its own lessons (D-152). A lesson teaches one moment in short pa
 5. **Translate and approve.** The other languages, the driving instructor's review before the pilot's release, and the PO's approval follow as for the questions.
 
 The writing rules below hold for lessons too: make no claim stronger than the source, and add the condition under which a rule holds.
+
+## The pictures of road signs
+
+The road signs in `se-b/media/` are Transportstyrelsen's own sign files, from its pages of road signs, such as [the warning signs](https://www.transportstyrelsen.se/sv/vagtrafik/trafikregler-och-vagmarken/vagmarken/varningsmarken/). Its press page says that the files may be downloaded and used freely, without its approval, and asks that the signs are shown only in their right context, because their message is important. The files of the warning signs in the warning-signs lesson were retrieved on 2026-12-21.
+
+Transportstyrelsen gives each sign as a PNG picture and as an EPS file for print. The app shows SVG only (ADR-011), so the tool turns the EPS file into an SVG:
+
+```sh
+pnpm content:sign <sign.eps> <sign.png> content/se-b/media/sign-<code>.svg
+```
+
+It reads the paths of the drawing, which stay exact vectors, and takes the colours from the PNG picture, because the EPS file gives them in print colours. It reads only the files that Adobe Illustrator 8 wrote, as most of the sign files are. It refuses others, such as A39, the kryssmärke, whose file Illustrator 12 wrote: that sign has no picture yet. Compare each new SVG with the PNG picture before it is used.
+
+A file is named after the sign's code and Transportstyrelsen's variant, such as `sign-a1-1.svg` for A1-1. A lesson names the sign and its code in the text, and its text alternative says what the picture shows.
 
 ## The free tier
 
