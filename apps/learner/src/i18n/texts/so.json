@@ -671,7 +671,16 @@
       "lesson": "Cashar, hubin iyo {{questions}} su'aalood",
       "check": "Hubin iyo {{questions}} su'aalood",
       "questions_one": "{{count}} su'aal",
-      "questions_other": "{{count}} su'aalood"
+      "questions_other": "{{count}} su'aalood",
+      "doneToday": "Maanta la sameeyay",
+      "steps_one": "{{count}} tallaabo",
+      "steps_other": "{{count}} tallaabo",
+      "understoodCount_one": "{{count}} la fahmay",
+      "understoodCount_other": "{{count}} la fahmay",
+      "partlyCount_one": "{{count}} qayb ahaan",
+      "partlyCount_other": "{{count}} qayb ahaan",
+      "notCount_one": "{{count}} lama fahmin",
+      "notCount_other": "{{count}} lama fahmin"
     },
     "steps": {
       "mistakesToday": "Khaladaadka imtixaanka maanta",

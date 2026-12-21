@@ -84,10 +84,14 @@ function Plan({ release }: { release: InstalledRelease }) {
   const [week, setWeek] = useState(() =>
     facts === undefined ? undefined : weekOf(db, packageId, facts.today, 0),
   );
+  // Whether the row of the steps done today, Gjort idag, is open (D-169).
+  const [doneOpen, setDoneOpen] = useState(false);
   const read = useCallback(() => {
     const next = planOfToday(db, release, learnerAnswers.get(), new Date());
     setFacts(next);
-    // Din vecka shows the last 7 days again when the page comes back into view.
+    // The steps done fold again, and Din vecka shows the last 7 days again,
+    // when the page comes back into view.
+    setDoneOpen(false);
     setWeeksBack(0);
     setWeek(next === undefined ? undefined : weekOf(db, release.package, next.today, 0));
   }, [db, release]);
@@ -211,6 +215,10 @@ function Plan({ release }: { release: InstalledRelease }) {
           session={session}
           facts={facts}
           examQuestions={release.definition.examFormat.questions}
+          doneOpen={doneOpen}
+          onToggleDone={() => {
+            setDoneOpen((open) => !open);
+          }}
         />
         {week === undefined ? null : (
           <WeekCard

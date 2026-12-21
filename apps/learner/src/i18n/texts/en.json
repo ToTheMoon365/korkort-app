@@ -671,7 +671,16 @@
       "lesson": "Lesson, check and {{questions}} questions",
       "check": "Check and {{questions}} questions",
       "questions_one": "{{count}} question",
-      "questions_other": "{{count}} questions"
+      "questions_other": "{{count}} questions",
+      "doneToday": "Done today",
+      "steps_one": "{{count}} step",
+      "steps_other": "{{count}} steps",
+      "understoodCount_one": "{{count}} understood",
+      "understoodCount_other": "{{count}} understood",
+      "partlyCount_one": "{{count}} partly",
+      "partlyCount_other": "{{count}} partly",
+      "notCount_one": "{{count}} not understood",
+      "notCount_other": "{{count}} not understood"
     },
     "steps": {
       "mistakesToday": "The mistakes from today's exam",

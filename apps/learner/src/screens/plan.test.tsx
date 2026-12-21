@@ -6,13 +6,15 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { parseRelease } from '@kortklar/content-schema';
 import type { StudyActivity } from '@kortklar/core';
 import { addStudyTime, recordAnswer } from '@kortklar/local-store';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { router } from 'expo-router';
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { dateOf } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
 import * as planFacts from '../plan/planFacts';
+import type { DoneToday } from '../plan/planFacts';
 import { openStore } from '../store/StoreProvider';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
@@ -82,6 +84,15 @@ function studyTheWeek() {
 
 async function openPlan() {
   await renderRouter(routes, { initialUrl: '/plan' });
+}
+
+/** The steps done today, given in place of those that the store gives, with the ID of each moment of the package. */
+function doneToday(steps: (moments: string[]) => DoneToday[]) {
+  const actual = planFacts.planOfToday;
+  jest.spyOn(planFacts, 'planOfToday').mockImplementation((...request) => {
+    const facts = actual(...request);
+    return facts && { ...facts, doneToday: steps(facts.moments.map((moment) => moment.id)) };
+  });
 }
 
 beforeEach(() => {
@@ -207,6 +218,86 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
 
     expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+  });
+});
+
+describe('the steps done today (SWR-APP-205, D-169)', () => {
+  /** Three checks, which gave Förstått twice and Delvis once, and an exam simulation. */
+  const four = ([first = '', second = '', third = '']: string[]): DoneToday[] => [
+    { kind: 'check', moment: first, state: 'understood' },
+    { kind: 'check', moment: second, state: 'understood' },
+    { kind: 'check', moment: third, state: 'partly understood' },
+    { kind: 'activity', activity: 'exam', questions: 12 },
+  ];
+
+  it('TC-APP-161 shows one step done as a row of its own', async () => {
+    doneToday(([first = '']) => [{ kind: 'check', moment: first, state: 'understood' }]);
+    await openPlan();
+
+    expect(screen.queryByTestId('plan-done')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('plan-step-0')).toHaveProp(
+      'accessibilityLabel',
+      'Testmoment 1 i testområde 1, Förstått',
+    );
+  });
+
+  it('TC-APP-161 folds four steps done into Gjort idag, which a tap opens and closes', async () => {
+    doneToday(four);
+    await openPlan();
+
+    expect(screen.getByTestId('plan-done')).toHaveProp(
+      'accessibilityLabel',
+      'Gjort idag, 4 steg, 2 förstådda, 1 delvis',
+    );
+    expect(screen.getByTestId('plan-done')).toHaveTextContent(/^Gjort idag · 4 steg/u);
+    expect(screen.getByTestId('plan-done')).toBeCollapsed();
+    expect(screen.queryByTestId('plan-step-0')).not.toBeOnTheScreen();
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-done'));
+
+    expect(screen.getByTestId('plan-done')).toBeExpanded();
+    expect(screen.getByTestId('plan-step-0')).toHaveProp(
+      'accessibilityLabel',
+      'Testmoment 1 i testområde 1, Förstått',
+    );
+    expect(screen.getByTestId('plan-step-2')).toHaveProp(
+      'accessibilityLabel',
+      expect.stringMatching(/, Delvis förstått$/u),
+    );
+    expect(screen.getByTestId('plan-step-3')).toHaveProp(
+      'accessibilityLabel',
+      'Ett helt prov, Klart',
+    );
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-done'));
+
+    expect(screen.getByTestId('plan-done')).toBeCollapsed();
+    expect(screen.queryByTestId('plan-step-0')).not.toBeOnTheScreen();
+  });
+
+  it('TC-APP-161 folds the steps done again when Din plan comes back into view', async () => {
+    doneToday(four);
+    await openPlan();
+    await fireEvent.press(screen.getByTestId('plan-done'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
+    await act(() => {
+      router.back();
+    });
+
+    expect(screen.getByTestId('plan-done')).toBeCollapsed();
+    expect(screen.queryByTestId('plan-step-0')).not.toBeOnTheScreen();
+  });
+
+  it('TC-APP-161 gives the row no flags when no check was done', async () => {
+    doneToday(() => [
+      { kind: 'activity', activity: 'exam', questions: 12 },
+      { kind: 'activity', activity: 'practice', questions: 10 },
+    ]);
+    await openPlan();
+
+    expect(screen.getByTestId('plan-done')).toHaveProp('accessibilityLabel', 'Gjort idag, 2 steg');
   });
 });
 

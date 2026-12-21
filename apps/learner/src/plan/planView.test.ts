@@ -5,7 +5,7 @@ import { describe, expect, it } from '@jest/globals';
 import { seededRandom, type Plan } from '@kortklar/core';
 
 import type { PlanFacts } from './planFacts';
-import { headOf, phaseOf, practiceOf, sessionOf } from './planView';
+import { foldOf, headOf, phaseOf, practiceOf, sessionOf } from './planView';
 
 const today = 100;
 
@@ -182,6 +182,50 @@ describe("today's session shown (SWR-APP-190, D-168)", () => {
       start: warmUp,
     });
     expect(sessionOf(factsOf({ examInProgress: 'exam-1' })).start).toEqual({ kind: 'exam' });
+  });
+});
+
+describe('the steps done today folded (SWR-APP-205, D-169)', () => {
+  it('TC-APP-161 folds two or more steps done into one row with their number, the states of their checks and the latest two parts', () => {
+    expect(foldOf([])).toBeUndefined();
+    expect(foldOf([{ kind: 'check', moment: 'm1', state: 'understood' }])).toBeUndefined();
+    expect(
+      foldOf([
+        { kind: 'check', moment: 'm1', state: 'partly understood' },
+        { kind: 'check', moment: 'm2', state: 'understood' },
+        { kind: 'activity', activity: 'practice', questions: 10 },
+        { kind: 'check', moment: 'm3', state: 'understood' },
+        { kind: 'activity', activity: 'exam', questions: 65 },
+      ]),
+    ).toEqual({
+      count: 5,
+      states: [
+        { state: 'understood', count: 2 },
+        { state: 'partly understood', count: 1 },
+      ],
+      front: 'exam',
+      back: 'book',
+    });
+  });
+
+  it('TC-APP-161 counts no state without a check, and draws one part twice when every step was done there', () => {
+    expect(
+      foldOf([
+        { kind: 'activity', activity: 'warm-up', questions: 10 },
+        { kind: 'activity', activity: 'mistakes', questions: 21 },
+      ]),
+    ).toEqual({ count: 2, states: [], front: 'practice', back: 'practice' });
+  });
+
+  it("TC-APP-161 gives today's session the row of the steps done from the second", () => {
+    const one = { kind: 'check', moment: 'm1', state: 'not understood' } as const;
+    expect(sessionOf(factsOf({ doneToday: [one] })).fold).toBeUndefined();
+    expect(sessionOf(factsOf({ doneToday: [one, one] })).fold).toEqual({
+      count: 2,
+      states: [{ state: 'not understood', count: 2 }],
+      front: 'book',
+      back: 'book',
+    });
   });
 });
 

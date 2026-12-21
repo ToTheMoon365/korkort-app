@@ -671,7 +671,16 @@
       "lesson": "Lektion, kontroll och {{questions}} frågor",
       "check": "Kontroll och {{questions}} frågor",
       "questions_one": "{{count}} fråga",
-      "questions_other": "{{count}} frågor"
+      "questions_other": "{{count}} frågor",
+      "doneToday": "Gjort idag",
+      "steps_one": "{{count}} steg",
+      "steps_other": "{{count}} steg",
+      "understoodCount_one": "{{count}} förstått",
+      "understoodCount_other": "{{count}} förstådda",
+      "partlyCount_one": "{{count}} delvis",
+      "partlyCount_other": "{{count}} delvis",
+      "notCount_one": "{{count}} inte förstått",
+      "notCount_other": "{{count}} inte förstådda"
     },
     "steps": {
       "mistakesToday": "Felen från provet idag",

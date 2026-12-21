@@ -16,6 +16,7 @@ import {
   type Random,
 } from '@kortklar/core';
 
+import type { Part } from '../home/parts';
 import type { PracticeScope } from '../practice/session';
 
 import type { DoneToday, PlanFacts } from './planFacts';
@@ -142,12 +143,67 @@ export interface SessionView {
   examTomorrow: number | undefined;
   /** The step that the button at the foot starts: the first planned step, or the step for more. */
   start: PlanStep | undefined;
+  /** The steps done today as one row, Gjort idag, once two or more are done (D-169). */
+  fold: DoneFold | undefined;
+}
+
+/** From how many steps done today they fold into one row (D-169). */
+const foldFrom = 2;
+
+/** The states that a check gives, in the order in which the row of the steps done counts them. */
+const checkStates = [
+  'understood',
+  'partly understood',
+  'not understood',
+] as const satisfies readonly MomentState[];
+
+/** The steps done today as one row, Gjort idag (D-169, SWR-APP-205). */
+export interface DoneFold {
+  /** How many steps are done today. */
+  count: number;
+  /** How many checks gave each state, in the order of checkStates, without the states that none gave. */
+  states: { state: (typeof checkStates)[number]; count: number }[];
+  /** The part of the latest step, whose drawing stands in front. */
+  front: Part;
+  /** The part done before it, or the same part when every step was done there. */
+  back: Part;
+}
+
+/** The part of the app where a step done today was done. */
+export function partOfDone(done: DoneToday): Part {
+  if (done.kind === 'check') return 'book';
+  return done.activity === 'exam' ? 'exam' : 'practice';
+}
+
+/**
+ * The steps done today as one row once two or more are done (D-169): how
+ * many, what their checks gave, and the parts of the latest two. The steps
+ * come in the order in which they began, so the latest is the last.
+ */
+export function foldOf(done: readonly DoneToday[]): DoneFold | undefined {
+  if (done.length < foldFrom) return undefined;
+  const parts: Part[] = [];
+  for (const step of [...done].reverse()) {
+    const part = partOfDone(step);
+    if (!parts.includes(part)) parts.push(part);
+  }
+  const [front = 'book', back = front] = parts;
+  return {
+    count: done.length,
+    states: checkStates.flatMap((state) => {
+      const count = done.filter((step) => step.kind === 'check' && step.state === state).length;
+      return count === 0 ? [] : [{ state, count }];
+    }),
+    front,
+    back,
+  };
 }
 
 /**
  * Today's session as Din plan shows it (C41, SWR-APP-190): the steps done
- * today, then the planned steps, with the steps of repetition of a learner
- * who is kortklar as one step (D-168). While an exam simulation is in
+ * today, which fold into one row from the second (D-169), then the planned
+ * steps, with the steps of repetition of a learner who is kortklar as one
+ * step (D-168). While an exam simulation is in
  * progress, the session is that exam, which Börja continues.
  */
 export function sessionOf(facts: PlanFacts): SessionView {
@@ -178,6 +234,7 @@ export function sessionOf(facts: PlanFacts): SessionView {
     examTomorrow:
       !finished && plan.following?.kind === 'exam' ? minutes(plan.following) : undefined,
     start: planned[0] ?? more?.step,
+    fold: foldOf(facts.doneToday),
   };
 }
 

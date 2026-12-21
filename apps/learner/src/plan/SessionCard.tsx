@@ -4,17 +4,22 @@
 // where it is done, its name, what it holds, flagged where it is due, and its
 // minutes. The step that Börja starts stands on the app's light blue with Nu
 // over its minutes; a step done shows the state that its check gave, or Klart.
-// Once the session is done it says so and names the next step for a learner
-// who wants more; on the test day it holds the warm-up without the goal.
+// From the second step done in a day, the steps done fold into one row, Gjort
+// idag, which a tap opens and closes, as a chapter of Boken (D-169). Once the
+// session is done it says so and names the next step for a learner who wants
+// more; on the test day it holds the warm-up without the goal.
 import type { MomentState, PlanStep } from '@kortklar/core';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { useStateWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { Icon } from '../design/Icon';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
 import { mixColours, type Part } from '../home/parts';
@@ -23,7 +28,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 
 import { Flag, meaningOfState, type Meaning } from './Flag';
 import type { DoneToday, PlanFacts } from './planFacts';
-import type { SessionRow, SessionView } from './planView';
+import { partOfDone, type DoneFold, type SessionRow, type SessionView } from './planView';
 
 /** The green of the line of the day: light where it begins, and deeper at its end the further the plan has come. */
 const lineStart = '#a6d9b5';
@@ -32,6 +37,12 @@ const lineEnd = '#1f8a45';
 const momentQuestions = 10;
 /** The line between two steps. */
 const rowLine = '#eee8de';
+/** The words that count the checks of the steps done that gave each state (D-169). */
+const countKeys = {
+  understood: 'plan.session.understoodCount',
+  'partly understood': 'plan.session.partlyCount',
+  'not understood': 'plan.session.notCount',
+} as const satisfies Record<DoneFold['states'][number]['state'], string>;
 
 /** What a row says: its part's drawing, its name, its flag, what it holds and its minutes. */
 interface RowText {
@@ -46,11 +57,16 @@ export function SessionCard({
   session,
   facts,
   examQuestions,
+  doneOpen,
+  onToggleDone,
 }: {
   session: SessionView;
   facts: PlanFacts;
   /** The questions of an exam simulation. */
   examQuestions: number;
+  /** Whether the row of the steps done is open (D-169). */
+  doneOpen: boolean;
+  onToggleDone: () => void;
 }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -143,9 +159,10 @@ export function SessionCard({
   }
 
   function doneText(done: DoneToday): RowText {
+    const part = partOfDone(done);
     if (done.kind === 'check') {
       return {
-        part: 'book',
+        part,
         name: momentName(done.moment),
         flag: {
           meaning: meaningOfState[done.state],
@@ -157,18 +174,33 @@ export function SessionCard({
     const finished = { meaning: 'good' as const, text: t('plan.session.finished') };
     switch (done.activity) {
       case 'practice':
-        return { part: 'practice', name: t('home.parts.practice'), flag: finished };
+        return { part, name: t('home.parts.practice'), flag: finished };
       case 'warm-up':
-        return { part: 'practice', name: t('plan.steps.warmUp'), flag: finished };
+        return { part, name: t('plan.steps.warmUp'), flag: finished };
       case 'mistakes':
-        return { part: 'practice', name: t('practice.mistakes'), flag: finished };
+        return { part, name: t('practice.mistakes'), flag: finished };
       case 'exam':
-        return { part: 'exam', name: t('home.next.examTitle'), flag: finished };
+        return { part, name: t('home.next.examTitle'), flag: finished };
     }
   }
 
   const rowText = (row: SessionRow): RowText =>
     row.kind === 'done' ? doneText(row.done) : plannedText(row.step, row.minutes);
+  // The rows keep their places in the session in their test IDs, also while
+  // the steps done are folded into one row.
+  const rows = session.rows.map((row, index) => ({ row, index }));
+  const doneRows = rows.filter(({ row }) => row.kind === 'done');
+  const plannedRows = rows.filter(({ row }) => row.kind === 'planned');
+  const fold = session.fold;
+  const stepRow = ({ row, index }: { row: SessionRow; index: number }, line: boolean) => (
+    <StepRow
+      key={`${row.kind}-${String(index)}`}
+      text={rowText(row)}
+      state={isNow(row) ? 'now' : row.kind === 'done' ? 'done' : 'next'}
+      line={line}
+      testID={`plan-step-${String(index)}`}
+    />
+  );
   const planned = session.rows.reduce(
     (sum, row) => sum + (row.kind === 'planned' ? row.minutes : 0),
     0,
@@ -209,16 +241,27 @@ export function SessionCard({
         />
       )}
       <View style={{ marginTop: 6 * fit }}>
-        {session.rows.map((row, index) => (
-          <StepRow
-            key={`${row.kind}-${String(index)}`}
-            text={rowText(row)}
-            state={isNow(row) ? 'now' : row.kind === 'done' ? 'done' : 'next'}
+        {fold === undefined ? (
+          doneRows.map((item, position) => stepRow(item, position > 0))
+        ) : (
+          <>
+            <DoneRow fold={fold} open={doneOpen} onToggle={onToggleDone} />
+            {doneOpen ? (
+              <Animated.View entering={FadeIn.duration(180)}>
+                {doneRows.map((item) => stepRow(item, true))}
+              </Animated.View>
+            ) : null}
+          </>
+        )}
+        {plannedRows.map((item, position) =>
+          stepRow(
+            item,
             // The step of now stands on its own ground, with no line over it or under it.
-            line={index > 0 && !isNow(row) && !isNow(session.rows[index - 1])}
-            testID={`plan-step-${String(index)}`}
-          />
-        ))}
+            (position > 0 || doneRows.length > 0) &&
+              !isNow(item.row) &&
+              !isNow(plannedRows[position - 1]?.row),
+          ),
+        )}
       </View>
       {more === undefined || session.more === undefined ? null : (
         <View
@@ -279,6 +322,108 @@ function DayLine({ share, plan }: { share: number; plan: number }) {
           <Rect width={filled} height={8 * fit} rx={4 * fit} fill={`url(#${id})`} />
         </Svg>
       ) : null}
+    </View>
+  );
+}
+
+/** The steps done today as one row, Gjort idag, which a tap opens and closes (D-169, SWR-APP-205). */
+function DoneRow({
+  fold,
+  open,
+  onToggle,
+}: {
+  fold: DoneFold;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  const name = t('plan.session.doneToday');
+  const steps = t('plan.session.steps', { count: fold.count });
+  const flags = fold.states.map(({ state, count }) => ({
+    state,
+    text: t(countKeys[state], { count }),
+  }));
+  // The chevron turns as a chapter's does in Boken.
+  const chevron = useAnimatedStyle(() => ({
+    transform: [{ rotate: withTiming(open ? '180deg' : '0deg', { duration: 200 }) }],
+  }));
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      accessibilityLabel={[name, steps, ...flags.map((flag) => flag.text)].join(', ')}
+      onPress={onToggle}
+      style={({ pressed }) => [
+        styles.row,
+        {
+          minHeight: 66 * fit,
+          gap: 12 * fit,
+          paddingVertical: 10 * fit,
+          // The ground of a press reaches past the row's drawing and chevron, as the step of now does.
+          marginHorizontal: -8 * fit,
+          paddingHorizontal: 8 * fit,
+          borderRadius: 16 * fit,
+        },
+        pressed && styles.pressed,
+      ]}
+      testID="plan-done"
+    >
+      <DoneStack front={fold.front} back={fold.back} />
+      <View style={styles.texts}>
+        <AppText style={[styles.name, styles.doneName]}>
+          {name}
+          <AppText style={styles.stepCount}>{` · ${steps}`}</AppText>
+        </AppText>
+        {flags.length === 0 ? null : (
+          <View style={[styles.kind, { gap: 6 * fit, marginTop: 2 * fit }]}>
+            {flags.map((flag) => (
+              <Flag
+                key={flag.state}
+                meaning={meaningOfState[flag.state]}
+                text={flag.text}
+                state={flag.state}
+              />
+            ))}
+          </View>
+        )}
+      </View>
+      <Animated.View style={chevron}>
+        <Icon icon={ChevronDown} colour={colours.mutedText} size={20} />
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+/** The drawings of the parts of the latest two steps done, as a stack with the latest in front. */
+function DoneStack({ front, back }: { front: Part; back: Part }) {
+  const fit = useFit();
+  const tile = 32 * fit;
+  const corner = 10 * fit;
+  return (
+    <View style={{ width: 40 * fit, height: 40 * fit }}>
+      <View
+        style={[
+          styles.art,
+          styles.behind,
+          { start: 8 * fit, top: 0, width: tile, height: tile, borderRadius: corner },
+        ]}
+      >
+        <PartDrawing part={back} size={tile} />
+      </View>
+      {/* The white edge keeps the drawing behind from showing through the faded one in front. */}
+      <View
+        style={[
+          styles.edge,
+          { start: 0, top: 4 * fit, padding: 2 * fit, borderRadius: corner + 2 * fit },
+        ]}
+      >
+        <View
+          style={[styles.art, styles.faded, { width: tile, height: tile, borderRadius: corner }]}
+        >
+          <PartDrawing part={front} size={tile} />
+        </View>
+      </View>
     </View>
   );
 }
@@ -418,6 +563,18 @@ const styles = StyleSheet.create({
   faded: {
     opacity: 0.55,
   },
+  behind: {
+    position: 'absolute',
+    // Fainter than a step done, so that the drawing in front leads.
+    opacity: 0.55 * 0.7,
+  },
+  edge: {
+    position: 'absolute',
+    backgroundColor: colours.surface,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
+  },
   texts: {
     flex: 1,
   },
@@ -428,6 +585,9 @@ const styles = StyleSheet.create({
   },
   doneName: {
     color: colours.mutedText,
+  },
+  stepCount: {
+    fontWeight: '400',
   },
   kind: {
     flexDirection: 'row',
