@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.53
+version: 1.54
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1824,7 +1824,7 @@ status: approved
 
 ### TC-APP-148 Today's session for three learners
 
-Give the core the default minutes of SWR-APP-188 and these learners in turn. Noah, who has just begun and has no test date, at his first start, with a daily goal of 15 minutes. Elin, who has studied some, with her test 35 days ahead and a daily goal of 30 minutes, after the 20 questions of her first step, which took 10 minutes and showed Trafiksäkerhet as her weakest test area. Amina, whose test is 10 days ahead and whose daily goal is 35 minutes, on the day after her first exam simulation, which had 21 wrong answers in 6 moments not done. Elin on a day on which the next step is an exam simulation. Elin once she has studied 30 minutes in a day. Then let Elin do the first step of her session. Expected: Noah's session is the plan's first moment, Grundregler och polisens anvisningar, with its lesson, its check and 10 questions, 13 minutes, because a second moment would take the session to 26 minutes, more than 5 over the goal. Elin's session is the first three moments of Trafiksäkerhet in the plan's order, each started with its check, 7 minutes each, which with her 10 minutes make 31. Amina's session is the practice of the 21 wrong answers, 10.5 minutes, and then the checks of the 6 moments as one step, 12 minutes, without an exam simulation, which would take it to 72.5 minutes. On the day of the exam simulation, Elin's session is the exam alone, 50 minutes. Once she has studied 30 minutes, the core plans no step. After her first step, the core plans the session again from the next step.
+Give the core the default minutes of SWR-APP-188 and these learners in turn. Noah, who has just begun and has no test date, at his first start, with a daily goal of 15 minutes, and after he has done his first step in 13 minutes. Elin, who has studied some, with her test 35 days ahead and a daily goal of 30 minutes, after the 20 questions of her first step, which took 10 minutes and showed Trafiksäkerhet as her weakest test area. Amina, whose test is 10 days ahead and whose daily goal is 35 minutes, on the day after her first exam simulation, which had 21 wrong answers in 6 moments not done, and Amina on her test day. Elin on a day on which the next step is an exam simulation. Elin once she has studied 30 minutes in a day. Then let Elin do the first step of her session. Expected: Noah's session is the plan's first moment, Grundregler och polisens anvisningar, with its lesson, its check and 10 questions, 13 minutes, because a second moment would take the session to 26 minutes, more than 5 over the goal. After his step, the core plans no step for him, for the same reason, and today's session is done. Elin's session is the first three moments of Trafiksäkerhet in the plan's order, each started with its check, 7 minutes each, which with her 10 minutes make 31. Amina's session is the practice of the 21 wrong answers, 10.5 minutes, and then the checks of the 6 moments as one step, 12 minutes, without an exam simulation, which would take it to 72.5 minutes. On her test day, Amina's session is the warm-up alone, 10 questions, 5 minutes. On the day of the exam simulation, Elin's session is the exam alone, 50 minutes. Once she has studied 30 minutes, the core plans no step. After her first step, the core plans the session again from the next step.
 
 ```test
 id: TC-APP-148
@@ -1860,7 +1860,7 @@ status: approved
 
 ### TC-APP-151 Today's session and the phase shown
 
-Render Din plan in Swedish, with TalkBack, for Elin with the session of TC-APP-148: before she starts it, after she has done its first step in 7 minutes, and after she has studied 30 minutes that day. Expected: Din plan shows the phase Momenten, what she does in it and its place among the five phases, and the session's steps with their names and minutes. After the first step, it shows that step as done and 17 of her 30 minutes, and Börja starts the second step. After 30 minutes, it says that today's session is done and offers the next step. TalkBack reads each step with its minutes and whether it is done.
+Render Din plan in Swedish, with TalkBack, for Elin with the session of TC-APP-148: before she starts it, after she has done its first step in 7 minutes, with its check understood, and after she has studied 30 minutes that day. Render it also for Noah after his first step, for Amina with the session of TC-APP-148, and for Amina on her test day. Expected: Din plan shows the phase Momenten, what she does in it and its place among the five phases, and the session's steps with their names, what they hold and their minutes. After the first step, it shows that step as done and understood and 17 of her 30 minutes, and Börja starts the second step. After 30 minutes, it says that today's session is done and offers the next step, and so it does for Noah after his first step. Amina's session says that a whole exam comes the next day, 50 minutes. On her test day, Din plan shows the warm-up without the daily goal. TalkBack reads each step with its minutes and whether it is done.
 
 ```test
 id: TC-APP-151
@@ -1884,7 +1884,7 @@ status: approved
 
 ### TC-APP-153 Status shown
 
-Render Din plan for each case of TC-APP-152 in Swedish and Arabic, with TalkBack. Expected: each status shows by its Swedish name, Paus, Före, I fas, Efter or Hinner inte, with one sentence as the UX specification gives it, which states the forecast and the minutes a day that the test day needs, or for Paus the last day of study, and one action: to start today's session, or for Hinner inte to move the test. Without a status, Din plan shows the forecast alone, or nothing when there is none.
+Render Din plan for each case of TC-APP-152 in Swedish and Arabic, with TalkBack. Expected: each status shows by its Swedish name in its colour with a dot: Före and I fas in green, Efter in orange, Hinner inte in red and Paus in grey. Beside it, at most two short sentences as the UX specification gives them state how many days before or after the test day the forecast falls and the minutes a day that the test day needs, without the forecast, which is the page's title; for Hinner inte the minutes alone; for the kortklar learner the day since when; and for Paus the last day of study and the minutes of today's session. Each status has one action: to start today's session, or for Hinner inte to move the test. Without a status, Din plan shows the forecast alone, or nothing when there is none.
 
 ```test
 id: TC-APP-153
@@ -1944,13 +1944,25 @@ status: approved
 
 ### TC-APP-158 Reminders
 
-On a phone on which the app may not notify yet, let a new learner begin to study at 19:08 and reach the daily goal for the first time. Say yes to the offer, and allow notifications in the operating system's dialog. Then turn the reminders off and on again in the settings, set the time to 07:30, turn off the app's notifications in the operating system, and open the settings again. Repeat with a learner who says no to the offer. Expected: the offer comes once, with 19:15, and the operating system asks only after the yes. A reminder is scheduled at 19:15 each day and moves to 07:30. The settings say that the operating system does not let the app notify, and a tap opens the app's notification settings. The learner who says no gets no question from the operating system and no reminder, and is not asked again.
+On a phone on which the app may not notify yet, let a new learner begin to study at 19:08 and finish today's session for the first time. Say yes to the offer, and allow notifications in the operating system's dialog. Then turn the reminders off and on again in the settings, set the time to 07:30, turn off the app's notifications in the operating system, and open the settings again. Repeat with a learner who says no to the offer. Expected: the offer comes once, with 19:15, and the operating system asks only after the yes. A reminder is scheduled at 19:15 each day and moves to 07:30. The settings say that the operating system does not let the app notify, and a tap opens the app's notification settings. The learner who says no gets no question from the operating system and no reminder, and is not asked again.
 
 ```test
 id: TC-APP-158
 title: Reminders
 verifies: SWR-APP-201, SWR-APP-202, SWR-APP-051, SYS-046
 level: system
+status: approved
+```
+
+### TC-APP-159 Colours of meaning
+
+Render in Swedish, at 200 % text size and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and for each status of TC-APP-152; and Mina misstag on Din plan with 14 questions. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood, Mina misstag and Hinner inte show in red; the moment partly understood, the checks of the moments behind Amina's wrong answers and Efter in orange; the right answer, the moment understood, Elin's step done, Före and I fas in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
+
+```test
+id: TC-APP-159
+title: Colours of meaning
+verifies: SWR-APP-203, SYS-062
+level: component
 status: approved
 ```
 
@@ -2012,3 +2024,4 @@ status: approved
 | 1.51 | 2026-12-21 | WP-132: TC-APP-143, TC-APP-144 and TC-APP-145 pass in the automated tests of Boken and its source line, and on the emulator at 100 % and 200 % text size. |
 | 1.52 | 2026-12-21 | WP-060: TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |
 | 1.53 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds TC-APP-146 to TC-APP-158: the simulation of the plan and of its forecast, today's session and the daily goal for Noah, Elin and Amina, the phases, the plan's status, the suggestions, Din vecka and the reminders. TC-APP-038 expects the daily goal from the work left in the plan when the forecast is removed, and TC-APP-133 expects the checks of the moments behind an exam's mistakes after their practice. |
+| 1.54 | 2026-12-21 | Change request for the design of S32 (D-166): TC-APP-148 adds Noah after his first step, when no step fits and today's session is done, and Amina on her test day, with the warm-up alone. TC-APP-151 adds the state of a step done, Noah after his first step, the exam simulation of Amina's next day and the test day. TC-APP-153 checks each status in its colour, with at most two short sentences that leave out the forecast. TC-APP-158 offers the reminders the first time that today's session is done. TC-APP-159 verifies the colours of meaning in the whole app (SWR-APP-203). |

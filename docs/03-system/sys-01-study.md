@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -872,9 +872,9 @@ status: approved
 priority: should
 phase: pilot
 parents: STK-012
-sources: D-165
+sources: D-165, D-166
 verification: test
-rationale: Reminders help learners keep to the plan. They come into the pilot with the plan follower, and the learner is asked once, the first time that the learner reaches the daily goal (D-165).
+rationale: Reminders help learners keep to the plan. They come into the pilot with the plan follower, and the learner is asked once, the first time that today's session is done (D-165, D-166).
 ```
 
 ### SYS-047 Video media
@@ -1642,3 +1642,4 @@ rationale: Din plan says "Kortklar runt 20 januari", and the learner books the t
 | 1.3 | 2026-12-20 | Change request for D-144 and D-146: section 8 adds the traffic situations, SYS-180 to SYS-197. The pilot gets the right-of-way order, the decision and the stopping distance, and the launch gets the hazard to tap and the risks to find. SYS-198 and SYS-199 name the misunderstandings that wrong answers show, from the launch. SYS-200 and SYS-201 give the coach a simpler explanation and a link to a situation. SYS-043 makes the theory lessons with animated scenes, SYS-044 links a question to its lesson, and SYS-202 reads the lessons aloud. |
 | 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of kortklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |
 | 1.5 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 tells the learner every day whether the plan holds, SYS-221 suggests moving a test that cannot be made, SYS-222 suggests booking the test, SYS-223 shows the study time by part, and SYS-224 and SYS-225 set how the plan and its forecast are validated. SYS-046, the study reminders, moves from the launch to the pilot and from could to should. |
+| 1.6 | 2026-12-21 | Change request for the design of S32 (D-166): the rationale of SYS-046 says that the learner is asked about the reminders the first time that today's session is done, instead of the first time that the learner reaches the daily goal. |
