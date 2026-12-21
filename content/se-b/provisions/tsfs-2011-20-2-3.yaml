@@ -1,0 +1,13 @@
+kind: provision
+id: tsfs-2011-20-2-3
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 2 kap. 3 §
+wording: |-
+  Målet är uppnått när eleven bedömer sin förmåga
+  – att manövrera en bil på ett säkert sätt,
+  – att klara en uppkommen krissituation,
+  – att upptäcka risker förknippade med fordonets funktion och manövrering.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20

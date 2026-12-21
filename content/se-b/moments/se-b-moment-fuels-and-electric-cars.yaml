@@ -1,0 +1,27 @@
+kind: moment
+id: se-b-moment-fuels-and-electric-cars
+package: se-b
+version: 1
+state: draft
+testArea: environment
+name:
+  sv: 'Drivmedel och elbilar'
+  en: 'Fuels and electric cars'
+book: 3
+plan: 49
+knowledgePoints: [renewable-fuels, electric-cars, charging-an-electric-car, hybrid-cars]
+goals: [2-2-1-3]
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: independent-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T00:19:00Z

@@ -1,7 +1,7 @@
 {
   "format": 4,
   "number": 1,
-  "builtAt": "2026-12-20T22:46:09.234Z",
+  "builtAt": "2026-12-21T00:20:08.228Z",
   "package": {
     "kind": "package",
     "id": "test",
@@ -285,7 +285,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -464,7 +464,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -627,7 +627,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -806,7 +806,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -953,7 +953,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1132,7 +1132,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1295,7 +1295,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1474,7 +1474,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1637,7 +1637,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1832,7 +1832,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -1995,7 +1995,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -2174,7 +2174,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -2337,7 +2337,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -2516,7 +2516,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -2663,7 +2663,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -2842,7 +2842,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3005,7 +3005,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3184,7 +3184,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3347,7 +3347,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3542,7 +3542,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3705,7 +3705,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -3884,7 +3884,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4047,7 +4047,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4226,7 +4226,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4373,7 +4373,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4552,7 +4552,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4715,7 +4715,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -4894,7 +4894,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5057,7 +5057,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5252,7 +5252,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5426,7 +5426,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5617,7 +5617,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5780,7 +5780,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -5959,7 +5959,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6106,7 +6106,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6285,7 +6285,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6448,7 +6448,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6627,7 +6627,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6790,7 +6790,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -6985,7 +6985,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7148,7 +7148,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7327,7 +7327,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7490,7 +7490,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7669,7 +7669,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7816,7 +7816,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -7995,7 +7995,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -8158,7 +8158,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -8337,7 +8337,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -8500,7 +8500,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -8695,7 +8695,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -8858,7 +8858,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9037,7 +9037,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9200,7 +9200,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9379,7 +9379,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9526,7 +9526,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9705,7 +9705,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -9868,7 +9868,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10047,7 +10047,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10210,7 +10210,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10405,7 +10405,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10568,7 +10568,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10747,7 +10747,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -10910,7 +10910,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11089,7 +11089,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11236,7 +11236,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11415,7 +11415,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11578,7 +11578,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11757,7 +11757,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -11920,7 +11920,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12115,7 +12115,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12278,7 +12278,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12457,7 +12457,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12620,7 +12620,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12799,7 +12799,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -12946,7 +12946,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13125,7 +13125,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13288,7 +13288,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13467,7 +13467,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13630,7 +13630,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13825,7 +13825,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -13988,7 +13988,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14167,7 +14167,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14330,7 +14330,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14509,7 +14509,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14656,7 +14656,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14835,7 +14835,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -14998,7 +14998,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -15177,7 +15177,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -15340,7 +15340,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "question",
@@ -15546,7 +15546,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     }
   ],
   "roadSigns": [
@@ -15669,7 +15669,7 @@
         "so": "Calaamadda tijaabada Z1 waxay muujisaa xeerka tijaabada 9.1."
       },
       "image": "media/sign-z1.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -15790,7 +15790,7 @@
         "so": "Calaamadda tijaabada Z2 waxay muujisaa xeerka tijaabada 9.2."
       },
       "image": "media/sign-z2.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -15911,7 +15911,7 @@
         "so": "Calaamadda tijaabada Z3 waxay muujisaa xeerka tijaabada 9.3."
       },
       "image": "media/sign-z3.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16032,7 +16032,7 @@
         "so": "Calaamadda tijaabada Z4 waxay muujisaa xeerka tijaabada 9.4."
       },
       "image": "media/sign-z4.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16153,7 +16153,7 @@
         "so": "Calaamadda tijaabada Z5 waxay muujisaa xeerka tijaabada 9.5."
       },
       "image": "media/sign-z5.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16274,7 +16274,7 @@
         "so": "Calaamadda tijaabada Z6 waxay muujisaa xeerka tijaabada 9.6."
       },
       "image": "media/sign-z6.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16395,7 +16395,7 @@
         "so": "Calaamadda tijaabada Z7 waxay muujisaa xeerka tijaabada 9.7."
       },
       "image": "media/sign-z7.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16516,7 +16516,7 @@
         "so": "Calaamadda tijaabada Z8 waxay muujisaa xeerka tijaabada 9.8."
       },
       "image": "media/sign-z8.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16637,7 +16637,7 @@
         "so": "Calaamadda tijaabada Z9 waxay muujisaa xeerka tijaabada 9.9."
       },
       "image": "media/sign-z9.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16758,7 +16758,7 @@
         "so": "Calaamadda tijaabada Z10 waxay muujisaa xeerka tijaabada 9.10."
       },
       "image": "media/sign-z10.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -16879,7 +16879,7 @@
         "so": "Calaamadda tijaabada Z11 waxay muujisaa xeerka tijaabada 9.11."
       },
       "image": "media/sign-z11.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "road-sign",
@@ -17000,7 +17000,7 @@
         "so": "Calaamadda tijaabada Z12 waxay muujisaa xeerka tijaabada 9.12."
       },
       "image": "media/sign-z12.svg",
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     }
   ],
   "theorySections": [
@@ -17121,7 +17121,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 1.1 ilaa 1.8."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "theory-section",
@@ -17240,7 +17240,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 1.9 ilaa 1.15."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "theory-section",
@@ -17359,7 +17359,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 2.1 ilaa 2.8."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "theory-section",
@@ -17478,7 +17478,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 2.9 ilaa 2.15."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "theory-section",
@@ -17597,7 +17597,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 3.1 ilaa 3.8."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     },
     {
       "kind": "theory-section",
@@ -17716,10 +17716,1128 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 3.9 ilaa 3.15."
       },
       "images": [],
-      "publishedAt": "2026-12-20T22:46:09.234Z"
+      "publishedAt": "2026-12-21T00:20:08.228Z"
     }
   ],
-  "moments": [],
+  "moments": [
+    {
+      "kind": "moment",
+      "id": "test-moment-1-1",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "1 kap. 1 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 1 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 1 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 1 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 1 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-1",
+      "name": {
+        "sv": "Testmoment 1 i testområde 1",
+        "en": "Test moment 1 in test area 1",
+        "ar": "لحظة الاختبار 1 في مجال الاختبار 1",
+        "so": "Qaybta-hoosaadka tijaabada 1 ee qaybta tijaabada 1"
+      },
+      "book": 1,
+      "plan": 1,
+      "knowledgePoints": [
+        "kp-1-01",
+        "kp-1-02",
+        "kp-1-03",
+        "kp-1-04",
+        "kp-1-05"
+      ],
+      "goals": [
+        "1-2-1",
+        "1-3-1"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-1-2",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "1 kap. 6 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 1 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 1 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 1 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 1 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-1",
+      "name": {
+        "sv": "Testmoment 2 i testområde 1",
+        "en": "Test moment 2 in test area 1",
+        "ar": "لحظة الاختبار 2 في مجال الاختبار 1",
+        "so": "Qaybta-hoosaadka tijaabada 2 ee qaybta tijaabada 1"
+      },
+      "book": 2,
+      "plan": 4,
+      "knowledgePoints": [
+        "kp-1-06",
+        "kp-1-07",
+        "kp-1-08",
+        "kp-1-09",
+        "kp-1-10"
+      ],
+      "goals": [
+        "1-2-2"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-1-3",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "1 kap. 11 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 1 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 1 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 1 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 1 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-1",
+      "name": {
+        "sv": "Testmoment 3 i testområde 1",
+        "en": "Test moment 3 in test area 1",
+        "ar": "لحظة الاختبار 3 في مجال الاختبار 1",
+        "so": "Qaybta-hoosaadka tijaabada 3 ee qaybta tijaabada 1"
+      },
+      "book": 3,
+      "plan": 7,
+      "knowledgePoints": [
+        "kp-1-11",
+        "kp-1-12",
+        "kp-1-13",
+        "kp-1-14",
+        "kp-1-15"
+      ],
+      "goals": [
+        "1-2-3"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-2-1",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "2 kap. 1 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 2 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 2 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 2 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 2 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-2",
+      "name": {
+        "sv": "Testmoment 1 i testområde 2",
+        "en": "Test moment 1 in test area 2",
+        "ar": "لحظة الاختبار 1 في مجال الاختبار 2",
+        "so": "Qaybta-hoosaadka tijaabada 1 ee qaybta tijaabada 2"
+      },
+      "book": 1,
+      "plan": 2,
+      "knowledgePoints": [
+        "kp-2-01",
+        "kp-2-02",
+        "kp-2-03",
+        "kp-2-04",
+        "kp-2-05"
+      ],
+      "goals": [
+        "2-2-1"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-2-2",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "2 kap. 6 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 2 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 2 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 2 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 2 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-2",
+      "name": {
+        "sv": "Testmoment 2 i testområde 2",
+        "en": "Test moment 2 in test area 2",
+        "ar": "لحظة الاختبار 2 في مجال الاختبار 2",
+        "so": "Qaybta-hoosaadka tijaabada 2 ee qaybta tijaabada 2"
+      },
+      "book": 2,
+      "plan": 5,
+      "knowledgePoints": [
+        "kp-2-06",
+        "kp-2-07",
+        "kp-2-08",
+        "kp-2-09",
+        "kp-2-10"
+      ],
+      "goals": [
+        "2-2-2"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-2-3",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "2 kap. 11 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 2 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 2 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 2 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 2 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-2",
+      "name": {
+        "sv": "Testmoment 3 i testområde 2",
+        "en": "Test moment 3 in test area 2",
+        "ar": "لحظة الاختبار 3 في مجال الاختبار 2",
+        "so": "Qaybta-hoosaadka tijaabada 3 ee qaybta tijaabada 2"
+      },
+      "book": 3,
+      "plan": 8,
+      "knowledgePoints": [
+        "kp-2-11",
+        "kp-2-12",
+        "kp-2-13",
+        "kp-2-14",
+        "kp-2-15"
+      ],
+      "goals": [
+        "2-2-3"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-3-1",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "3 kap. 1 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 3 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 3 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 3 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 3 kap. 1 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-3",
+      "name": {
+        "sv": "Testmoment 1 i testområde 3",
+        "en": "Test moment 1 in test area 3",
+        "ar": "لحظة الاختبار 1 في مجال الاختبار 3",
+        "so": "Qaybta-hoosaadka tijaabada 1 ee qaybta tijaabada 3"
+      },
+      "book": 1,
+      "plan": 3,
+      "knowledgePoints": [
+        "kp-3-01",
+        "kp-3-02",
+        "kp-3-03",
+        "kp-3-04",
+        "kp-3-05"
+      ],
+      "goals": [
+        "3-2-1"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-3-2",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "3 kap. 6 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 3 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 3 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 3 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 3 kap. 6 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-3",
+      "name": {
+        "sv": "Testmoment 2 i testområde 3",
+        "en": "Test moment 2 in test area 3",
+        "ar": "لحظة الاختبار 2 في مجال الاختبار 3",
+        "so": "Qaybta-hoosaadka tijaabada 2 ee qaybta tijaabada 3"
+      },
+      "book": 2,
+      "plan": 6,
+      "knowledgePoints": [
+        "kp-3-06",
+        "kp-3-07",
+        "kp-3-08",
+        "kp-3-09",
+        "kp-3-10"
+      ],
+      "goals": [
+        "3-2-2"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    },
+    {
+      "kind": "moment",
+      "id": "test-moment-3-3",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Testförordningen",
+          "number": "2026:1",
+          "section": "3 kap. 11 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Testförordningen (2026:1) 3 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Testförordningen (2026:1) 3 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Testförordningen (2026:1) 3 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Testförordningen (2026:1) 3 kap. 11 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "testArea": "area-3",
+      "name": {
+        "sv": "Testmoment 3 i testområde 3",
+        "en": "Test moment 3 in test area 3",
+        "ar": "لحظة الاختبار 3 في مجال الاختبار 3",
+        "so": "Qaybta-hoosaadka tijaabada 3 ee qaybta tijaabada 3"
+      },
+      "book": 3,
+      "plan": 9,
+      "knowledgePoints": [
+        "kp-3-11",
+        "kp-3-12",
+        "kp-3-13",
+        "kp-3-14",
+        "kp-3-15"
+      ],
+      "goals": [
+        "3-2-3"
+      ],
+      "publishedAt": "2026-12-21T00:20:08.228Z"
+    }
+  ],
   "provisions": [
     {
       "kind": "provision",
@@ -18350,651 +19468,705 @@
     }
   ],
   "published": {
+    "moment/test-moment-1-1": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "199d32a595a9fa"
+      }
+    },
+    "moment/test-moment-1-2": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "007b45927f46f3"
+      }
+    },
+    "moment/test-moment-1-3": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "15db25a66fbb63"
+      }
+    },
+    "moment/test-moment-2-1": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "1bf3cb994adc0a"
+      }
+    },
+    "moment/test-moment-2-2": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "01006ab2aa5bb8"
+      }
+    },
+    "moment/test-moment-2-3": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "08de0f3d26535b"
+      }
+    },
+    "moment/test-moment-3-1": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "0d8a90a3c71a97"
+      }
+    },
+    "moment/test-moment-3-2": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "1b88a43d36ae5e"
+      }
+    },
+    "moment/test-moment-3-3": {
+      "1": {
+        "at": "2026-12-21T00:20:08.228Z",
+        "fingerprint": "033904be7a1f64"
+      }
+    },
     "question/test-q-1-01": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1778a06dd9f70e"
       }
     },
     "question/test-q-1-02": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "063e5c77d511cc"
       }
     },
     "question/test-q-1-03": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0a2e00a1f0a906"
       }
     },
     "question/test-q-1-04": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0195c351d38c91"
       }
     },
     "question/test-q-1-05": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1412a501b0da09"
       }
     },
     "question/test-q-1-06": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "12945d60f226c3"
       }
     },
     "question/test-q-1-07": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1f486527f463a0"
       }
     },
     "question/test-q-1-08": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "04506102655cf0"
       }
     },
     "question/test-q-1-09": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "14375553bd24c0"
       }
     },
     "question/test-q-1-10": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1c1fa273d734e0"
       }
     },
     "question/test-q-1-11": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "036d671c8e64ab"
       }
     },
     "question/test-q-1-12": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1e56f2ae436fd5"
       }
     },
     "question/test-q-1-13": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1adb8a82d52201"
       }
     },
     "question/test-q-1-14": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1a3f5fc0ba0882"
       }
     },
     "question/test-q-1-15": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "00893516ecd3e8"
       }
     },
     "question/test-q-1-16": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "05bf31eba84ba2"
       }
     },
     "question/test-q-1-17": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0d848d7637e45e"
       }
     },
     "question/test-q-1-18": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0263b31f7dfc3f"
       }
     },
     "question/test-q-1-19": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1d31cd48d6a458"
       }
     },
     "question/test-q-1-20": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "187e807e1ceb73"
       }
     },
     "question/test-q-1-21": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "00ee7575ac8f2e"
       }
     },
     "question/test-q-1-22": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0d7c966954b1c6"
       }
     },
     "question/test-q-1-23": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "059afc7f78a0f2"
       }
     },
     "question/test-q-1-24": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0416bbae26e140"
       }
     },
     "question/test-q-1-25": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "16122a8c691c02"
       }
     },
     "question/test-q-1-26": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1fc0462176e2c8"
       }
     },
     "question/test-q-1-27": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1efbfc3a67a976"
       }
     },
     "question/test-q-1-28": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "044c90cee6568b"
       }
     },
     "question/test-q-1-29": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0f17ce5105097f"
       }
     },
     "question/test-q-1-30": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "01f1427a022dbe"
       }
     },
     "question/test-q-2-01": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "15bcec2023996f"
       }
     },
     "question/test-q-2-02": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "07c036a54b761c"
       }
     },
     "question/test-q-2-03": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "122eb375acab2e"
       }
     },
     "question/test-q-2-04": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1ba6765df8a156"
       }
     },
     "question/test-q-2-05": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1ff22fa4ebdcb1"
       }
     },
     "question/test-q-2-06": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1a3e95bda6a7a4"
       }
     },
     "question/test-q-2-07": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "135f25f80ee58c"
       }
     },
     "question/test-q-2-08": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "117442be2d736c"
       }
     },
     "question/test-q-2-09": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "179aa268645d1e"
       }
     },
     "question/test-q-2-10": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0b0efba97661c7"
       }
     },
     "question/test-q-2-11": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "168b6fb002b259"
       }
     },
     "question/test-q-2-12": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0344f9c6529f2e"
       }
     },
     "question/test-q-2-13": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0a49eff4f0b602"
       }
     },
     "question/test-q-2-14": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1fcdf8f46e87ca"
       }
     },
     "question/test-q-2-15": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0e65bdc195dc21"
       }
     },
     "question/test-q-2-16": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1c2eef0fb7153d"
       }
     },
     "question/test-q-2-17": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0e2e4fc95fb411"
       }
     },
     "question/test-q-2-18": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "18e7460893a22f"
       }
     },
     "question/test-q-2-19": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0b8cad84414ec9"
       }
     },
     "question/test-q-2-20": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0efea6455d8627"
       }
     },
     "question/test-q-2-21": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "07cff43b5397e5"
       }
     },
     "question/test-q-2-22": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "00813a081a925d"
       }
     },
     "question/test-q-2-23": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "061cd2367de301"
       }
     },
     "question/test-q-2-24": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1d9bcfc3131845"
       }
     },
     "question/test-q-2-25": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0925852c917232"
       }
     },
     "question/test-q-2-26": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1f3c61467da1f8"
       }
     },
     "question/test-q-2-27": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0bda1838b2a074"
       }
     },
     "question/test-q-2-28": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0736b73244aa41"
       }
     },
     "question/test-q-2-29": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "04a6c4c97eac97"
       }
     },
     "question/test-q-2-30": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "07d543a4c14f0e"
       }
     },
     "question/test-q-3-01": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0cc24876299122"
       }
     },
     "question/test-q-3-02": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "15fd95fc6ee089"
       }
     },
     "question/test-q-3-03": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0c2c47011082f6"
       }
     },
     "question/test-q-3-04": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "16bfb7ada3f966"
       }
     },
     "question/test-q-3-05": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0ac466aaf5ed7f"
       }
     },
     "question/test-q-3-06": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "04ad1834074ecb"
       }
     },
     "question/test-q-3-07": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0d521c85bf07f5"
       }
     },
     "question/test-q-3-08": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1013c8ea0f223d"
       }
     },
     "question/test-q-3-09": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1e6ddbc3801374"
       }
     },
     "question/test-q-3-10": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0792efd9b7d621"
       }
     },
     "question/test-q-3-11": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "09e398c002fd86"
       }
     },
     "question/test-q-3-12": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1e27ca6336b5bc"
       }
     },
     "question/test-q-3-13": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0e7d3e48f85397"
       }
     },
     "question/test-q-3-14": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0c44fc65dfd5a5"
       }
     },
     "question/test-q-3-15": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "15af1b7eb1717c"
       }
     },
     "question/test-q-3-16": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "01889350cd0f75"
       }
     },
     "question/test-q-3-17": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "196d7f3fdb5970"
       }
     },
     "question/test-q-3-18": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "059ab266946652"
       }
     },
     "question/test-q-3-19": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "043f4ae0384c0b"
       }
     },
     "question/test-q-3-20": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0938d936b8a430"
       }
     },
     "question/test-q-3-21": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "153f2d670d201c"
       }
     },
     "question/test-q-3-22": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1fd6962332760c"
       }
     },
     "question/test-q-3-23": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "01fddd196efed0"
       }
     },
     "question/test-q-3-24": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "17c6bfb42d718a"
       }
     },
     "question/test-q-3-25": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "16f59f2f9ca1f2"
       }
     },
     "question/test-q-3-26": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "082b699ce7988d"
       }
     },
     "question/test-q-3-27": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0a4fbe76501d25"
       }
     },
     "question/test-q-3-28": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "19643f43603c01"
       }
     },
     "question/test-q-3-29": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0df73f90888c4e"
       }
     },
     "question/test-q-3-30": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0501f077be4d4a"
       }
     },
     "road-sign/test-sign-01": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "146d1cc92afa91"
       }
     },
     "road-sign/test-sign-02": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1eb4c8b7415aef"
       }
     },
     "road-sign/test-sign-03": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1a90fbdcf9740a"
       }
     },
     "road-sign/test-sign-04": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "18be560cdac323"
       }
     },
     "road-sign/test-sign-05": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "12bc8b1237a43d"
       }
     },
     "road-sign/test-sign-06": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1bf8c1e846a91d"
       }
     },
     "road-sign/test-sign-07": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1f1c589dd29fdc"
       }
     },
     "road-sign/test-sign-08": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1b26800ea8989c"
       }
     },
     "road-sign/test-sign-09": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1e9df3dbb00e88"
       }
     },
     "road-sign/test-sign-10": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1809a42396e27b"
       }
     },
     "road-sign/test-sign-11": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0e5e0a1a3d2bb5"
       }
     },
     "road-sign/test-sign-12": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0dab4b7fb8472c"
       }
     },
     "theory-section/test-theory-1-1": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "184dcf28d9ca4c"
       }
     },
     "theory-section/test-theory-1-2": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "02a6bbe0ef1745"
       }
     },
     "theory-section/test-theory-2-1": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1212185e61ea40"
       }
     },
     "theory-section/test-theory-2-2": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "13c6226ace6222"
       }
     },
     "theory-section/test-theory-3-1": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "0ebbd85838e686"
       }
     },
     "theory-section/test-theory-3-2": {
       "1": {
-        "at": "2026-12-20T22:46:09.234Z",
+        "at": "2026-12-21T00:20:08.228Z",
         "fingerprint": "1c54d5c35d55e5"
       }
     }

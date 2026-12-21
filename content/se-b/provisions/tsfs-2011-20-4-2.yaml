@@ -1,0 +1,15 @@
+kind: provision
+id: tsfs-2011-20-4-2
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 4 kap. 2 §
+wording: |-
+  Målet är uppnått när eleven
+  1. redogör för
+  – hur val av färdmedel, ressällskap och färdväg påverkar trafiksäkerhet och miljö,
+  – hur påverkan av medicin, alkohol, andra droger, stress och trötthet påverkar förarbeteende och trafiksäkerhet,
+  – hur bilkörning vid olika tidpunkter på dygnet påverkar förarbeteende och trafiksäkerhet,
+  – hur olika väglag och vägmiljöer påverkar förarbeteende och trafiksäkerhet.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20

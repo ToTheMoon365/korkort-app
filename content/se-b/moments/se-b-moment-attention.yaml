@@ -1,0 +1,27 @@
+kind: moment
+id: se-b-moment-attention
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+name:
+  sv: 'Uppmärksamhet och avsökning'
+  en: 'Attention and scanning'
+book: 1
+plan: 6
+knowledgePoints: [scanning-routines, distraction, looking-far-ahead, seeing-and-being-seen]
+goals: [3-2-3-1, 3-2-7]
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T00:01:00Z

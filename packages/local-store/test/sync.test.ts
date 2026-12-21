@@ -44,8 +44,14 @@ function testRelease(): ContentRelease {
   const { release, problems } = buildRelease(
     {
       definition: testPackage.definition,
-      items: [...testPackage.questions, ...testPackage.roadSigns, ...testPackage.theorySections],
+      items: [
+        ...testPackage.questions,
+        ...testPackage.roadSigns,
+        ...testPackage.theorySections,
+        ...testPackage.moments,
+      ],
       provisions: testPackage.provisions,
+      coursePlan: testPackage.coursePlan,
     },
     { builtAt: '2026-12-10T10:00:00.000Z' },
   );

@@ -1,0 +1,24 @@
+kind: provision
+id: tsfs-2011-20-3-2
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 3 kap. 2 §
+wording: |-
+  Målet är uppnått när eleven
+  1. redogör för
+  – de trafikregler som gäller för bilkörning,
+  – vilka åtgärder som kan vidtas vid en trafikolycka och kunskaper om första hjälpen,
+  – hastighetens inverkan på risken att dödas eller skadas i trafiken,
+  2. tillämpar de regler som gäller för bilkörning,
+  3. visar
+  – goda avsökningsrutiner i olika trafikmiljöer,
+  – gott omdöme i samspelet med andra trafikanter,
+  4. kör med tillräckliga säkerhetsmarginaler,
+  5. använder en körteknik som medför låg bränsleförbrukning,
+  6. anpassar hastighet, placering och övrig körning utifrån de omständigheter som råder,
+  7. identifierar risker i olika trafiksituationer och trafikmiljöer,
+  8. förutser olika händelseförlopp i trafiken,
+  9. bedömer konsekvenser av olika händelseförlopp.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20
