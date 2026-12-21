@@ -108,6 +108,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
 | `pnpm admin` | The business owner's admin scripts for invitations and the ending of access in the pilot ([tools/admin](tools/admin/README.md)) |
 | `pnpm content:dev-release` | Builds the two releases that the development build of the app installs, after a change to the test package or to `content/se-b`: the release of the test package and the preview of the car B content |
+| `pnpm content:sign <eps> <png> <svg>` | Turns a road sign file from Transportstyrelsen into the SVG picture that the app shows, as [content/README.md](content/README.md) describes |
 | `pnpm trace` | Checks traceability |
 | `pnpm trace:matrix` | Writes the traceability matrix to build/ |
 | `pnpm check:branch <name>` | Checks a branch name |
