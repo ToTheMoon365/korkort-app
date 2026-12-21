@@ -777,6 +777,35 @@ export function repetitionQuestions(
     .slice(0, count);
 }
 
+/**
+ * The questions of the first step of a learner who has studied some
+ * (SWR-APP-158): 20 from all test areas, or `count`, taken from each area in
+ * turn, so that the areas are as even as their questions allow, at random
+ * within each area.
+ */
+export function questionsFromAllAreas(
+  questions: readonly { id: string; testArea: string }[],
+  random: Random,
+  count: number = planRules.firstStepQuestions,
+): string[] {
+  const byArea = new Map<string, string[]>();
+  for (const question of questions) {
+    const ids = byArea.get(question.testArea) ?? [];
+    ids.push(question.id);
+    byArea.set(question.testArea, ids);
+  }
+  const queues = [...byArea.values()].map((ids) => shuffled(ids, random));
+  const longest = Math.max(0, ...queues.map((queue) => queue.length));
+  const picked: string[] = [];
+  for (let round = 0; round < longest; round += 1) {
+    for (const queue of queues) {
+      const id = queue[round];
+      if (id !== undefined && picked.length < count) picked.push(id);
+    }
+  }
+  return picked;
+}
+
 // ---------------------------------------------------------------------------
 // The plan of the day, from what the app keeps
 

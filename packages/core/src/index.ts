@@ -55,6 +55,7 @@ export {
   planOfTheDay,
   planPhase,
   planRules,
+  questionsFromAllAreas,
   rankMoments,
   repetitionQuestions,
   sessionPlan,

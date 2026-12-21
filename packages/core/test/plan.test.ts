@@ -14,6 +14,7 @@ import {
   planPhase,
   planRules,
   questionRecords,
+  questionsFromAllAreas,
   readinessData,
   repetitionQuestions,
   seededRandom,
@@ -429,6 +430,20 @@ describe('the weak questions (SWR-APP-204)', () => {
     const twice = [...once, answer('q1', true, now + 60_000)];
     expect(questionRecords(twice).get('q1')?.mastery).toBe(0.828125);
     expect(weakQuestions({ scope, events: twice, now: now + 60_000 })).toEqual(['q2', 'q4', 'q3']);
+  });
+
+  it('TC-APP-148 takes the 20 questions of the first step of a learner who has studied some from each test area in turn', () => {
+    const area = (name: string, count: number) =>
+      Array.from({ length: count }, (_, index) => ({
+        id: `${name}${String(index)}`,
+        testArea: name,
+      }));
+    const all = [...area('a', 2), ...area('b', 5), ...area('c', 10)];
+    const picked = questionsFromAllAreas(all, seededRandom(3), 9);
+    const inArea = (name: string) => picked.filter((id) => id.startsWith(name)).length;
+    expect(new Set(picked).size).toBe(9);
+    expect([inArea('a'), inArea('b'), inArea('c')]).toEqual([2, 4, 3]);
+    expect(questionsFromAllAreas(all, seededRandom(3))).toHaveLength(17);
   });
 
   it('fills a warm-up with questions answered right, and a repetition with as many as Din plan asks (D-168)', () => {
