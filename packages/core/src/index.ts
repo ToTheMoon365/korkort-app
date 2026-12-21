@@ -35,6 +35,7 @@ export {
   type ReadinessData,
   type ReadinessRequest,
 } from './progress.ts';
+export { freeMomentCount, freeMoments, momentState, type MomentState } from './moments.ts';
 export { seededRandom, type Random } from './random.ts';
 export {
   signChoiceCount,

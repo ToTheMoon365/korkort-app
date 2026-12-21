@@ -9,14 +9,24 @@ export {
   type StoredAnswer,
 } from './answers.ts';
 export {
+  latestChecks,
+  recordCheckAnswer,
+  type NewCheckAnswer,
+  type StoredCheckAnswer,
+} from './checks.ts';
+export {
   installedPackages,
   installedRelease,
   installRelease,
+  lessonOf,
+  publishedMoments,
   publishedQuestions,
   publishedRoadSigns,
   publishedTheorySections,
   storedQuestion,
   type InstalledRelease,
+  type StoredLesson,
+  type StoredMoment,
   type StoredQuestion,
   type StoredRoadSign,
   type StoredTheorySection,
