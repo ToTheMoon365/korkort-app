@@ -34,6 +34,8 @@ jest.unmock('../welcome/tourStore');
 const hidden = { includeHiddenElements: true };
 /** Whether the API says that the right code created the account. */
 let newAccount: boolean;
+/** The name that the API says the account chose, or null. */
+let chosenName: string | null;
 
 beforeEach(() => {
   clearStoredChoices();
@@ -41,12 +43,13 @@ beforeEach(() => {
   introduction.end();
   setDeviceLanguage('sv');
   newAccount = true;
+  chosenName = null;
   jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
   globalThis.fetch = jest.fn((url: string) => {
     const route = url.replace('https://api.kortklar.test', '');
     const body =
       route === '/api/auth/sign-in/email-otp'
-        ? { token: 'session-token', newAccount, user: {} }
+        ? { token: 'session-token', newAccount, chosenName, user: {} }
         : { success: true };
     return Promise.resolve({ status: 200, json: () => Promise.resolve(body) });
   }) as unknown as typeof fetch;
@@ -611,6 +614,15 @@ describe('TC-APP-122 S03 greets an account that exists by its chosen name (SWR-A
     learnerAnswers.set({ name: ' Amina ' });
     await signIn('/sign-in', 'Välkommen tillbaka, Amina.');
     expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Kul att ha dig här.' })).toBeNull();
+  });
+
+  it('greets the account by the name from the API on a phone without its answers', async () => {
+    newAccount = false;
+    chosenName = 'Amina';
+    learnerAnswers.begin('haidar@exempel.se');
+    learnerAnswers.set({ name: 'Haidar' });
+    await signIn('/sign-in', 'Välkommen tillbaka, Amina.');
     expect(screen.queryByRole('header', { name: 'Kul att ha dig här.' })).toBeNull();
   });
 

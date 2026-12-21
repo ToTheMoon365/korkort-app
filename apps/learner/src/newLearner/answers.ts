@@ -4,13 +4,17 @@
 // and one that the learner does not give keeps its default (SWR-APP-155).
 // The answers belong to the account that gave them: a new account starts
 // with none, so that one learner's answers never show for another on the
-// same phone (PD-027). The sync takes the answers to the account in WP-095.
+// same phone (PD-027). Each change keeps its time, so that the sync takes
+// the newest answers to the account and to the learner's other phones
+// (src/sync/profile.ts, SWR-APP-154).
 import Storage from 'expo-sqlite/kv-store';
+
+import { noteChange } from '../sync/changes';
 
 import { avatars, type AvatarId } from './avatars';
 
 /** The licence packages that the learner can choose: car B is here now, and the others come (D-129). */
-const licences = ['B'] as const;
+export const licences = ['B'] as const;
 export type Licence = (typeof licences)[number];
 
 /**
@@ -48,12 +52,14 @@ const noAnswers: LearnerAnswers = {
 };
 
 /** A day such as 2027-03-14. */
-const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
+export const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The longest name that the app keeps, which the API takes too (WP-095). */
 export const nameMaxLength = 40;
 
 const key = 'learnerAnswers';
+/** When the learner last changed an answer, on this phone or another, in milliseconds since 1970. */
+const changedAtKey = 'learnerAnswersChangedAt';
 const listeners = new Set<() => void>();
 let cached: LearnerAnswers | undefined;
 
@@ -87,9 +93,14 @@ export const learnerAnswers = {
     cached ??= read();
     return cached;
   },
-  /** Keeps a change of one or more answers at once, so that an app that closes keeps it. */
+  /**
+   * Keeps a change of one or more answers at once, so that an app that
+   * closes keeps it, with the time of the change for the sync.
+   */
   set: (change: Partial<Omit<LearnerAnswers, 'account'>>): void => {
     keep({ ...learnerAnswers.get(), ...change });
+    Storage.setItemSync(changedAtKey, String(Date.now()));
+    noteChange();
   },
   /**
    * Starts the answers of a new account, which has given none yet. They
@@ -97,6 +108,20 @@ export const learnerAnswers = {
    */
   begin: (account: string): void => {
     keep({ ...noAnswers, account });
+    Storage.removeItemSync(changedAtKey);
+  },
+  /** When the answers last changed, or null when the account on the phone has given none. */
+  changedAt: (): number | null => {
+    const stored = Storage.getItemSync(changedAtKey);
+    return stored === null ? null : Number(stored);
+  },
+  /**
+   * Takes the answers of the account from another phone, with the time of
+   * their change, in place of those on this phone.
+   */
+  adopt: (answers: LearnerAnswers, changedAt: number): void => {
+    keep(answers);
+    Storage.setItemSync(changedAtKey, String(changedAt));
   },
   /** Calls the listener when the answers change. */
   subscribe: (listener: () => void): (() => void) => {

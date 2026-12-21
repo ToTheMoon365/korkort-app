@@ -31,7 +31,6 @@ What the app and the system do not have yet, as of 2026-12-20. Each line names t
 |---|---|---|
 | 01 Welcome tour | The time from a cold start to Home is not measured yet. | SWR-APP-126 |
 | 02 Sign-in | S05, a screen that shows the restore after the sign-in on a phone without the learner's data. Today the app goes straight on, and the first sync brings the data back in the background. | WP-059 |
-| 02 Sign-in, 03 Getting to know a new learner | The new learner's answers with the account, so that another phone gets them and the sign-in greets the learner by name there. The API keeps them (WP-095), and the app does not send them yet. | SWR-APP-156, SYS-178, WP-134 |
 | 03 Getting to know a new learner, 11 Settings | Changing the answers of S31 in the settings, and changing or removing the test day. | SWR-APP-049, SWR-APP-157 |
 | 04 Home | Home built from the answers of S31: the name, the picture, the days to the test and the first step that the level gives. | SWR-APP-158 |
 | 04 Home | Home as a hub, with a door to each part, and the pages of the parts: S32 Din plan, S33 Prov, S34 Simulator, S18 as Vägmärken's page and S35 Övningskörning. Their design is approved and saved before the code (D-148, D-153). | WP-060, WP-074, WP-125 to WP-128 |
