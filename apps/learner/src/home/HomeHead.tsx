@@ -29,7 +29,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { ClipPath, Defs, LinearGradient, Mask, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { contours } from '../design/contours';
@@ -145,6 +145,22 @@ function fieldAt(at: number, width: number, rest: Curve, bar: Curve): string {
   return (
     `M0 0H${String(width)}V${String(y(0))}` +
     `C${String(rest[1][0])} ${String(y(1))} ${String(rest[2][0])} ${String(y(2))} 0 ${String(y(3))}Z`
+  );
+}
+
+/**
+ * The band between the edge at `at` and the edge at rest, which the contour
+ * lines would still fill while they fade out, since they keep the field at
+ * rest. It takes the page's colour there.
+ */
+function bandAt(at: number, width: number, rest: Curve, bar: Curve): string {
+  'worklet';
+  const y = (index: 0 | 1 | 2 | 3) => rest[index][1] + (bar[index][1] - rest[index][1]) * at;
+  const x1 = String(rest[1][0]);
+  const x2 = String(rest[2][0]);
+  return (
+    `M0 ${String(y(3))}C${x2} ${String(y(2))} ${x1} ${String(y(1))} ${String(width)} ${String(y(0))}` +
+    `V${String(rest[0][1])}C${x1} ${String(rest[1][1])} ${x2} ${String(rest[2][1])} 0 ${String(rest[3][1])}Z`
   );
 }
 
@@ -268,8 +284,11 @@ export function HomeHead({
   }));
   // The contour lines belong to the head at rest: they fade out as soon as it
   // shrinks, so the bar is plain blue, and they never lie outside the field.
-  const linesProps = useAnimatedProps(() => ({
-    opacity: interpolate(shrunk(scroll.get(), collapse), [0, 0.12], [1, 0], Extrapolation.CLAMP),
+  const contourStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP),
+  }));
+  const bandProps = useAnimatedProps(() => ({
+    d: bandAt(shrunk(scroll.get(), collapse), width, rest, bar),
   }));
   const pressable = useAnimatedStyle(() => ({
     height: rest[3][1] + (bar[3][1] - rest[3][1]) * shrunk(scroll.get(), collapse),
@@ -383,16 +402,18 @@ export function HomeHead({
       pointerEvents="box-none"
       testID="standing"
     >
-      <Field
-        width={width}
-        height={headHeight}
-        top={top}
-        fit={fit}
-        mirrored={rtl}
-        field={fieldAt(0, width, rest, bar)}
-        fieldProps={fieldProps}
-        linesProps={linesProps}
-      />
+      <Field width={width} height={headHeight} mirrored={rtl} fieldProps={fieldProps} />
+      <Animated.View style={[styles.field, contourStyle]} pointerEvents="none">
+        <Lines
+          width={width}
+          height={headHeight}
+          top={top}
+          fit={fit}
+          mirrored={rtl}
+          field={fieldAt(0, width, rest, bar)}
+          bandProps={bandProps}
+        />
+      </Animated.View>
       {standing.kind === 'score' ? (
         // The score's places in the bar, which the score shrinks into. Only its places show.
         <View
@@ -613,32 +634,20 @@ function linesIn(scale: number, shift: number): string {
 }
 
 /**
- * The blue field down to its edge, with the wave's contour lines at its end
- * side, which fade out before the words. Mirrored when the interface reads
- * from right to left, so that the arc rises to the ring.
+ * The blue field down to its edge. Mirrored when the interface reads from
+ * right to left, so that the arc rises to the ring.
  */
 function Field({
   width,
   height,
-  top,
-  fit,
   mirrored,
-  field,
   fieldProps,
-  linesProps,
 }: {
   width: number;
   height: number;
-  top: number;
-  fit: number;
   mirrored: boolean;
-  /** The field at rest, which the contour lines stay inside. */
-  field: string;
   fieldProps: Partial<{ d: string }>;
-  linesProps: Partial<{ opacity: number }>;
 }) {
-  // The contour lines lie as the sheets draw them under a status bar of 26 dp.
-  const lines = linesIn(width / 393, top - 26 * fit);
   return (
     <Svg
       width={width}
@@ -648,28 +657,60 @@ function Field({
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
     >
+      <AnimatedPath animatedProps={fieldProps} fill={headColours.field} />
+    </Svg>
+  );
+}
+
+/**
+ * The wave's contour lines on the field at rest, as the sign-in's wave draws
+ * them (BrandWave): inside the field, and calm behind the words, where the
+ * field's blue lies over them and gives way towards the end side.
+ */
+function Lines({
+  width,
+  height,
+  top,
+  fit,
+  mirrored,
+  field,
+  bandProps,
+}: {
+  width: number;
+  height: number;
+  top: number;
+  fit: number;
+  mirrored: boolean;
+  /** The field at rest, which the lines stay inside. */
+  field: string;
+  /** The band that the field has left as it shrinks, in the page's colour. */
+  bandProps: Partial<{ d: string }>;
+}) {
+  // The contour lines lie as the sheets draw them under a status bar of 26 dp.
+  const lines = linesIn(width / 393, top - 26 * fit);
+  return (
+    <Svg
+      width={width}
+      height={height}
+      style={mirrored && styles.mirrored}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+    >
       <Defs>
-        <ClipPath id="headField">
+        <ClipPath id="headLinesField">
           <Path d={field} />
         </ClipPath>
-        <LinearGradient id="headFade" x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0.34" stopColor="#ffffff" stopOpacity={0} />
-          <Stop offset="0.66" stopColor="#ffffff" stopOpacity={1} />
+        <LinearGradient id="headLinesCalm" x1="0" y1="0" x2="1" y2="0">
+          <Stop offset="0.34" stopColor={headColours.field} stopOpacity={1} />
+          <Stop offset="0.66" stopColor={headColours.field} stopOpacity={0} />
         </LinearGradient>
-        <Mask id="headMask">
-          <Rect width={width} height={height} fill="url(#headFade)" />
-        </Mask>
       </Defs>
-      <AnimatedPath animatedProps={fieldProps} fill={headColours.field} />
-      <AnimatedPath
-        d={lines}
-        fill="none"
-        stroke={headColours.line}
-        strokeWidth={1.3}
-        clipPath="url(#headField)"
-        mask="url(#headMask)"
-        animatedProps={linesProps}
-      />
+      <G clipPath="url(#headLinesField)">
+        <Path d={lines} fill="none" stroke={headColours.line} strokeWidth={1.3} />
+        <Rect width={width} height={height} fill="url(#headLinesCalm)" />
+      </G>
+      <AnimatedPath animatedProps={bandProps} fill={colours.background} />
     </Svg>
   );
 }
