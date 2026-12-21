@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { minutesByPart, studySpans, type StudyActivity, type StudySignal } from '../src/index.ts';
+import {
+  advanceStudyClock,
+  minutesByPart,
+  stoppedStudyClock,
+  studySpans,
+  type StudyActivity,
+  type StudySignal,
+  type StudySpan,
+} from '../src/index.ts';
 
 const minute = 60 * 1000;
 
@@ -72,5 +80,27 @@ describe('the study time by part (SWR-APP-197)', () => {
     const counted = minutesByPart(minutesOf(signals));
     expect(counted.parts).toEqual({ theory: 8, practice: 12, signs: 4, exam: 46, simulator: 1 });
     expect(counted.total).toBe(71);
+  });
+});
+
+describe('the study clock, one signal at a time (SWR-APP-173)', () => {
+  it('TC-APP-136 gives each span as its signal comes, as the spans of all signals', () => {
+    const signals: StudySignal[] = [
+      ...shown('lesson', 0, 5),
+      { kind: 'show', at: 5 * minute, activity: 'practice' },
+      { kind: 'hide', at: 15 * minute },
+      { kind: 'touch', at: 17 * minute },
+      ...shown('check', 20, 2),
+    ];
+    let state = stoppedStudyClock;
+    const spans: StudySpan[] = [];
+    for (const signal of signals) {
+      const step = advanceStudyClock(state, signal);
+      if (step.span !== undefined) spans.push(step.span);
+      state = step.state;
+    }
+    expect(spans).toEqual(studySpans(signals));
+    expect(spans.at(-1)).toEqual({ activity: 'check', from: 21 * minute, to: 22 * minute });
+    expect(state.activity).toBeUndefined();
   });
 });

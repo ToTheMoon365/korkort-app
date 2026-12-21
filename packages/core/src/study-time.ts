@@ -55,31 +55,61 @@ export interface StudySpan {
   to: number;
 }
 
+/** Where the study clock stands between two signals. */
+export interface StudyClockState {
+  /** The activity in the foreground, if any. */
+  activity: StudyActivity | undefined;
+  /** The time of its showing or of the latest touch. */
+  lastActive: number;
+  /** The time of the latest signal. */
+  previous: number;
+}
+
+/** The clock before any signal: nothing is shown. */
+export const stoppedStudyClock: StudyClockState = {
+  activity: undefined,
+  lastActive: 0,
+  previous: 0,
+};
+
 /**
- * The study time in the signals (SWR-APP-173): the time in which an activity
- * is in the foreground, up to 3 minutes after its showing or the latest
- * touch. A signal before the first showing, and a touch while no activity is
+ * Takes one signal (SWR-APP-173): the study time since the signal before, if
+ * an activity was shown and the learner was active, and the clock after the
+ * signal. The time counts up to 3 minutes after the showing or the latest
+ * touch, so that a phone left on the table does not count, and it counts
+ * again from the next touch. The app gives the signals as they come, and
+ * keeps each span at once.
+ */
+export function advanceStudyClock(
+  state: StudyClockState,
+  signal: StudySignal,
+): { state: StudyClockState; span: StudySpan | undefined } {
+  let span: StudySpan | undefined;
+  if (state.activity !== undefined) {
+    const to = Math.min(signal.at, state.lastActive + idleLimitMs);
+    if (to > state.previous) span = { activity: state.activity, from: state.previous, to };
+  }
+  const next: StudyClockState =
+    signal.kind === 'show'
+      ? { activity: signal.activity, lastActive: signal.at, previous: signal.at }
+      : signal.kind === 'touch'
+        ? { ...state, lastActive: signal.at, previous: signal.at }
+        : { activity: undefined, lastActive: state.lastActive, previous: signal.at };
+  return { state: next, span };
+}
+
+/**
+ * The study time in the signals (SWR-APP-173), as `advanceStudyClock` counts
+ * it. A signal before the first showing, and a touch while no activity is
  * shown, count for nothing. The signals must come in time order.
  */
 export function studySpans(signals: readonly StudySignal[]): StudySpan[] {
   const spans: StudySpan[] = [];
-  let activity: StudyActivity | undefined;
-  let lastActive = 0;
-  let previous = 0;
+  let state = stoppedStudyClock;
   for (const signal of signals) {
-    if (activity !== undefined) {
-      const to = Math.min(signal.at, lastActive + idleLimitMs);
-      if (to > previous) spans.push({ activity, from: previous, to });
-    }
-    if (signal.kind === 'show') {
-      activity = signal.activity;
-      lastActive = signal.at;
-    } else if (signal.kind === 'touch') {
-      lastActive = signal.at;
-    } else {
-      activity = undefined;
-    }
-    previous = signal.at;
+    const step = advanceStudyClock(state, signal);
+    if (step.span !== undefined) spans.push(step.span);
+    state = step.state;
   }
   return spans;
 }

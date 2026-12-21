@@ -86,12 +86,15 @@ export {
   type SignPracticeItem,
 } from './signs.ts';
 export {
+  advanceStudyClock,
   idleLimitMs,
   minutesByPart,
   partOfActivity,
+  stoppedStudyClock,
   studySpans,
   type PartMinutes,
   type StudyActivity,
+  type StudyClockState,
   type StudyPart,
   type StudySignal,
   type StudySpan,
