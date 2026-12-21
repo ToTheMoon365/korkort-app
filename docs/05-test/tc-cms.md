@@ -4,7 +4,7 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -151,7 +151,7 @@ id: TC-CMS-034
 title: Check questions
 verifies: SWR-CMS-058, SWR-CMS-059, SYS-208
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-035 Sources in a lesson
@@ -163,7 +163,7 @@ id: TC-CMS-035
 title: Sources in a lesson
 verifies: SWR-CMS-060, SYS-215
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-CMS-036 Moments against course books
@@ -479,3 +479,4 @@ status: approved
 | 1.8 | 2026-12-16 | TC-CMS-024 and TC-CMS-030 passed: Vitest tests in tools/content that carry their IDs build releases of the test package with its free tier, with 50 free practice questions, and with faulty free exam formats and exams (WP-085). |
 | 1.9 | 2026-12-20 | Change request for the plan (D-151, D-152, D-155): TC-CMS-032 to TC-CMS-035 check the moments and the goals of the course plan, the coverage of the course plan, the check questions and the sources of a lesson, and TC-CMS-036 reviews the moments against two course books. TC-CMS-007 checks the lessons and the link from a question through the moment of its knowledge point. The introduction counts every test case. |
 | 1.10 | 2026-12-21 | TC-CMS-032, TC-CMS-033 and TC-CMS-036 passed (WP-124). TC-CMS-032 no longer names the estimated minutes of a moment, which SWR-CMS-055 does not store. Vitest tests in packages/content-schema, packages/test-package and tools/content that carry their IDs check the moments and the course plan of the test package, and build a release without the only moment that covers a goal. The review on 2026-12-21 compared the 60 moments of car B with the tables of contents of two current course books for car B. It found no moment for the car owner's duties or for vehicle types and sizes, which both books give chapters, so WP-124 added the two moments and the knowledge point of cycle streets. After that, every topic that a book gives a chapter or a section of its own within the five test areas is covered by a moment. The introduction of one book, on the licence process and the two tests, lies outside the five test areas (D-151), and the court cases in the other book are examples across the rules, not a topic. The notes are in `.research/`, and no name, text or order of a book is copied. TC-CMS-007 checks the link from a question to its moment (SWR-CMS-011) in a Vitest test that carries its ID, and stays approved until the lessons and the video are built. |
+| 1.11 | 2026-12-21 | TC-CMS-034 and TC-CMS-035 passed (WP-129): Vitest tests in packages/content-schema, packages/test-package and tools/content that carry their IDs validate lessons with two, three, five and six check questions, a paragraph without a source and a source that the lesson does not list, and build a release of the test package with a lesson for each moment and no check question in its question bank. TC-CMS-007 has tests for the lessons, and stays approved until the explanation with a video block is tested. |

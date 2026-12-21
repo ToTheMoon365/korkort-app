@@ -1,0 +1,139 @@
+kind: lesson
+id: se-b-lesson-basic-rules
+package: se-b
+version: 1
+state: draft
+moment: se-b-moment-basic-rules
+title:
+  sv: 'Grundregler och polisens anvisningar'
+blocks:
+  - type: paragraph
+    text:
+      sv: 'Trafikens grundregel handlar om försiktighet. Var så omsorgsfull och varsam som situationen kräver, så att det inte blir någon olycka.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 1 §' }
+  - type: paragraph
+    text:
+      sv: 'Visa särskild hänsyn mot barn, äldre och skolpatruller, och mot personer som du ser har en sjukdom eller ett funktionshinder som gör trafiken svårare för dem.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 1 §' }
+  - type: paragraph
+    text:
+      sv: 'Kör så att du inte hindrar eller stör andra i onödan, och ta hänsyn till dem som bor eller vistas vid vägen.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 1 §' }
+  - type: paragraph
+    text:
+      sv: 'Följ vägmärken, vägmarkeringar och trafiksignaler. Säger de något annat än en trafikregel, gäller det som märket, markeringen eller signalen säger.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 2 §' }
+  - type: paragraph
+    text:
+      sv: 'Lyser en trafiksignal med fast sken, alltså utan att blinka, är det signalen som gäller och inte ett vägmärke om väjningsplikt eller stopplikt i samma korsning. Blinkar signalen gult eller är den släckt, gäller vägmärket.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 2 §' }
+  - type: scene
+    scene: police-directing-traffic
+    alt:
+      sv: 'En polis står i en korsning och visar med armarna att bilarna ska stanna, trots att trafiksignalen lyser grönt.'
+  - type: paragraph
+    text:
+      sv: 'Anvisningar från en polis går före trafikreglerna, vägmärkena, vägmarkeringarna och trafiksignalerna. Visar polisen att du ska stanna, så stannar du, även om du har grönt ljus.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 3 §' }
+  - type: paragraph
+    text:
+      sv: 'Samma sak gäller anvisningar från andra som en myndighet har gett i uppdrag att övervaka eller styra trafiken, till exempel en bilinspektör eller en vägtransportledare.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 3 §' }
+check:
+  - id: police-before-signals
+    text:
+      sv: 'En polis i korsningen visar att du ska stanna, men trafiksignalen lyser grönt för dig. Vad gör du?'
+    scene:
+      scene: police-directing-traffic
+      alt:
+        sv: 'En polis i korsningen visar att bilarna ska stanna. Signalen lyser grönt.'
+    options:
+      - id: a
+        text: { sv: 'Du stannar' }
+        correct: true
+      - id: b
+        text: { sv: 'Du kör, eftersom signalen gäller före polisen' }
+      - id: c
+        text: { sv: 'Du kör, men långsamt' }
+    explanation:
+      sv: 'En anvisning från en polis gäller före trafikreglerna och före vägmärken och trafiksignaler. Därför stannar du.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 3 §' }
+  - id: signal-before-sign
+    text:
+      sv: 'Vid en korsning står ett vägmärke om väjningsplikt, och trafiksignalen lyser med fast grönt sken för dig. Vad gäller?'
+    options:
+      - id: a
+        text: { sv: 'Vägmärket gäller, så du har väjningsplikt' }
+      - id: b
+        text: { sv: 'Signalen gäller, inte vägmärket' }
+        correct: true
+      - id: c
+        text: { sv: 'Du väljer själv vilket du följer' }
+    explanation:
+      sv: 'Ett fast sken i en trafiksignal gäller före ett vägmärke om väjningsplikt eller stopplikt.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 2 §' }
+  - id: sign-before-rule
+    text:
+      sv: 'Ett vägmärke säger något annat än en trafikregel. Vad gäller?'
+    options:
+      - id: a
+        text: { sv: 'Trafikregeln' }
+      - id: b
+        text: { sv: 'Det som verkar säkrast för dig' }
+      - id: c
+        text: { sv: 'Vägmärket' }
+        correct: true
+    explanation:
+      sv: 'När ett vägmärke, en vägmarkering eller en signal avviker från en trafikregel, är det anvisningen som gäller.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 2 §' }
+  - id: care-for-children
+    text:
+      sv: 'Barn leker nära vägen där du kör. Vad säger grundreglerna?'
+    options:
+      - id: a
+        text: { sv: 'Barnen ska hålla sig borta från vägen, så du kör som vanligt' }
+      - id: b
+        text: { sv: 'Du ska tuta, så att barnen hör att du kommer' }
+      - id: c
+        text: { sv: 'Du ska visa särskild hänsyn mot barnen' }
+        correct: true
+    explanation:
+      sv: 'För att undvika olyckor ska du vara omsorgsfull och varsam och visa särskild hänsyn mot barn.'
+    sources:
+      - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 1 §' }
+sources:
+  - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 1 §' }
+  - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 2 §' }
+  - { name: Trafikförordningen, number: '1998:1276', section: '2 kap. 3 §' }
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T05:13:00Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T05:13:00Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T05:13:00Z

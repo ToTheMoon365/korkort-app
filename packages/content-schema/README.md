@@ -17,12 +17,13 @@ questions/<id>.yaml     a question
 road-signs/<id>.yaml    a road sign
 theory/<id>.yaml        a theory section
 moments/<id>.yaml       a moment of the plan and the book
+lessons/<id>.yaml       the lesson of a moment, with its check
 <id>.yaml               the course plan, at most one per package
 provisions/<id>.yaml    the wording of a provision that items cite
 media/                  the images and videos that the items name
 ```
 
-Each file states its `kind`: `package`, `question`, `road-sign`, `theory-section`, `moment`, `course-plan` or `provision`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
+Each file states its `kind`: `package`, `question`, `road-sign`, `theory-section`, `moment`, `lesson`, `course-plan` or `provision`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
 
 A question has this shape:
 
@@ -140,6 +141,59 @@ sources:
 - `knowledgePoints` lists at least one knowledge point, and `goals` the goals of the course plan that the moment covers (SWR-CMS-056). Neither lists an ID twice.
 - From the state `verified` on, the name needs every content language of the package (SWR-CMS-013).
 
+A lesson is Kortklar's own theory of one moment, and ends with the check of three to five questions that sets the moment's state (SWR-CMS-010, SWR-CMS-058, D-152). It has the item fields of a question and this shape:
+
+```yaml
+kind: lesson
+id: se-b-lesson-give-way
+package: se-b
+version: 1
+state: draft
+moment: se-b-moment-give-way
+title:
+  sv: Väjningsplikt och högerregeln
+blocks:
+  - type: paragraph
+    text:
+      sv: När din väg korsar en annan bils väg ska du släppa fram bilen som kommer från höger.
+    sources:
+      - name: Trafikförordningen
+        number: 1998:1276
+        section: 3 kap. 21 §
+  - type: scene
+    scene: crossroads-right-hand-rule
+    alt:
+      sv: En korsning ovanifrån. En bil kommer från höger, och din bil väntar.
+check:
+  - id: give-way-from-a-car-park
+    text:
+      sv: Du kör ut från en parkering, och en bil kommer från vänster. Vem ska släppa fram den andra?
+    options:
+      - id: a
+        text: { sv: Du ska släppa fram bilen }
+        correct: true
+      - id: b
+        text: { sv: Bilen ska släppa fram dig }
+    explanation:
+      sv: Den som kör ut från en parkering har väjningsplikt mot alla på vägen.
+    sources:
+      - name: Trafikförordningen
+        number: 1998:1276
+        section: 3 kap. 21 §
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 21 §
+origin: { work: original, ai: true }
+```
+
+- `moment` is the ID of the moment that the lesson teaches. A moment has one lesson.
+- `blocks` are the lesson in order: a `paragraph` with the sources that back it, a `picture` from the media folder or a `scene`, each with its text alternative. A scene is a picture that the app draws and animates, named by a slug that the app knows, as the traffic simulator draws its situations (D-146). With reduced motion the app shows it still.
+- Every paragraph references at least one source: a provision, the course plan or a publication of an authority (SWR-CMS-060).
+- `check` holds three to five questions (SWR-CMS-059). Each has an ID of its own that stays across versions, because the app stores the answers with it, two to five options with exactly one right, one explanation of the right answer, and its sources (SWR-CMS-058). Check questions stay apart from the question bank.
+- `sources` lists every source that a paragraph or a check question cites, so that the verification records cover each one (SWR-CMS-026).
+- From the state `verified` on, every text needs every content language of the package (SWR-CMS-013).
+
 The course plan holds the goals of the authority's course plan for the package's licence (SWR-CMS-056). A package folder has at most one:
 
 ```yaml
@@ -229,6 +283,7 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 - Every released moment belongs to the package and to one of its test areas, and has a place in the plan that no other moment has and a place in the book that no other moment of its test area has (SWR-CMS-055).
 - The knowledge point of every released question belongs to a released moment, and no knowledge point belongs to two moments (SWR-CMS-011).
 - The moments name only goals of the package's course plan, each moment at least one (SWR-CMS-056), and every goal is covered by a moment (SWR-CMS-057).
+- Every released lesson belongs to the package and teaches a released moment, and no two lessons teach the same moment (SWR-CMS-010).
 
 The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
 
@@ -236,7 +291,7 @@ A release holds the package definition, the released items with their `published
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
-`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, and format 4 the moments. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, format 4 the moments, and format 5 the lessons with their checks. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 

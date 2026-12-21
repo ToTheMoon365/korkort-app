@@ -150,7 +150,10 @@ export const roadSignSchema = z.strictObject({
   image: imageFile,
 });
 
-/** A theory section. SWR-CMS-010 completes it for the launch. */
+/**
+ * A theory section of a test area. The lesson of a moment replaced it in the
+ * pilot (SWR-CMS-010), and it stays for the releases that hold it.
+ */
 export const theorySectionSchema = z.strictObject({
   kind: z.literal('theory-section'),
   ...itemFields,
@@ -186,6 +189,74 @@ export const momentSchema = z.strictObject({
   knowledgePoints: z.array(slug).min(1, { error: 'needs at least one knowledge point' }),
   /** The IDs of the goals of the package's course plan that the moment covers (SWR-CMS-056). */
   goals: z.array(slug).default([]),
+});
+
+// Lessons.
+
+/** A picture of the package's own, with its text alternative. */
+const pictureSchema = z.strictObject({ file: imageFile, alt: localizedTextSchema });
+
+/**
+ * A scene that the app draws and animates, as the traffic simulator draws its
+ * situations (D-146, D-152), named by a slug that the app knows, with its text
+ * alternative. With reduced motion the app shows it still.
+ */
+const sceneSchema = z.strictObject({ scene: slug, alt: localizedTextSchema });
+
+/**
+ * One block of a lesson: a paragraph with the source references that back it
+ * (SWR-CMS-060), a picture or a scene. The content checks reject a paragraph
+ * that references no source.
+ */
+const lessonBlockSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('paragraph'),
+    text: localizedTextSchema,
+    sources: z.array(sourceReferenceSchema).default([]),
+  }),
+  z.strictObject({ type: z.literal('picture'), ...pictureSchema.shape }),
+  z.strictObject({ type: z.literal('scene'), ...sceneSchema.shape }),
+]);
+
+/** An answer option of a check question. Its ID stays the same across versions, as a question's does. */
+const checkOptionSchema = z.strictObject({
+  id: z.string().regex(/^[a-z]$/, { error: 'must be one lowercase letter' }),
+  text: localizedTextSchema,
+  correct: z.boolean().default(false),
+});
+
+/**
+ * A question of a moment's check (SWR-CMS-058): its text, maybe a picture or
+ * a scene, its answer options with the right one, and one explanation of the
+ * right answer with its sources. Check questions stay apart from the question
+ * bank, and their answers stay out of the estimates of the test.
+ */
+const checkQuestionSchema = z.strictObject({
+  /** Stays the same across versions, because the app stores the answers of the check with it. */
+  id: slug,
+  text: localizedTextSchema,
+  picture: pictureSchema.optional(),
+  scene: sceneSchema.optional(),
+  options: z.array(checkOptionSchema),
+  explanation: localizedTextSchema,
+  sources: z.array(sourceReferenceSchema).min(1, { error: 'needs at least one source reference' }),
+});
+
+/**
+ * The lesson of a moment (SWR-CMS-010): Kortklar's own theory of the moment in
+ * blocks of paragraphs, pictures and scenes, and the check of three to five
+ * questions that ends it (SWR-CMS-058, SWR-CMS-059, D-152). The item's sources
+ * list every source that a paragraph or a check question references, so that
+ * the verifications cover each one (SWR-CMS-026).
+ */
+export const lessonSchema = z.strictObject({
+  kind: z.literal('lesson'),
+  ...itemFields,
+  /** The ID of the moment that the lesson teaches. A moment has one lesson. */
+  moment: slug,
+  title: localizedTextSchema,
+  blocks: z.array(lessonBlockSchema).min(1, { error: 'needs at least one paragraph' }),
+  check: z.array(checkQuestionSchema),
 });
 
 /** A goal of a course plan with the chapter and the section that it comes from (SWR-CMS-056). */
@@ -334,6 +405,7 @@ export const contentItemSchema = z.discriminatedUnion('kind', [
   roadSignSchema,
   theorySectionSchema,
   momentSchema,
+  lessonSchema,
 ]);
 
 /** Everything that a content file can hold: one item, a provision, the course plan or the package definition. */
@@ -342,6 +414,7 @@ export const contentFileSchema = z.discriminatedUnion('kind', [
   roadSignSchema,
   theorySectionSchema,
   momentSchema,
+  lessonSchema,
   provisionSchema,
   coursePlanSchema,
   packageSchema,
@@ -358,6 +431,9 @@ export type Question = z.output<typeof questionSchema>;
 export type RoadSign = z.output<typeof roadSignSchema>;
 export type TheorySection = z.output<typeof theorySectionSchema>;
 export type Moment = z.output<typeof momentSchema>;
+export type Lesson = z.output<typeof lessonSchema>;
+export type LessonBlock = z.output<typeof lessonBlockSchema>;
+export type CheckQuestion = z.output<typeof checkQuestionSchema>;
 export type CoursePlan = z.output<typeof coursePlanSchema>;
 export type CoursePlanGoal = z.output<typeof coursePlanGoalSchema>;
 export type ExamFormat = z.output<typeof examFormatSchema>;
