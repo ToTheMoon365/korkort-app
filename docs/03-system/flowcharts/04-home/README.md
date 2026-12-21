@@ -7,7 +7,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 | Screens | S01 Home, S22 Survey, S23 Reason after a break, C25 Update notice, and S39 Teorikunskap (named Boken until D-163), S40 A lesson and S41 The check of a moment |
 | Design | Home is built with its design (D-163, D-164), and so are Teorikunskap, its lessons and checks (D-157) |
 | Requirements | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, SWR-APP-158, SWR-APP-174, SWR-APP-175, and for Teorikunskap SWR-APP-047, SWR-APP-159, SWR-APP-161 to SWR-APP-164, SWR-APP-177 to SWR-APP-179, SWR-APP-183, SWR-APP-184 |
-| Decisions | D-002, D-040, D-116, D-125, D-134, D-148, D-161 to D-164, ADR-010, for Teorikunskap D-152, D-154, D-156 to D-158, and for the plan follower, proposed, D-165 |
+| Decisions | D-002, D-040, D-116, D-125, D-134, D-148, D-161 to D-164, ADR-010, for Teorikunskap D-152, D-154, D-156 to D-158, and for the plan follower and the design of S32, approved and not built yet, D-165 and D-166 |
 
 ## The flowchart
 
@@ -25,9 +25,9 @@ How Home plans the learner's way to the test moment by moment, how it chooses th
 
 [![How Home chooses the next step](next-step.drawio.svg)](next-step.drawio.svg)
 
-## Din plan: the plan and its follower, proposed
+## Din plan: the plan and its follower, approved and not built yet
 
-How the plan sets the daily goal, the phase and today's session every day, and how the plan follower tells the learner whether the learner will be kortklar by the test, with the suggestions to move or book the test, Din vecka and the offer of reminders. The PO asked for it on 2026-12-21 and accepted Claude's proposal the same day (D-165). Its boxes marked "Proposed" wait for the PO's approval of the requirements, and then S32 is designed again for them before WP-125 (#278) builds it. The notes follow Noah, Elin and Amina, the three learners of D-165.
+How the plan sets the daily goal, the phase and today's session every day, and how the plan follower tells the learner whether the learner will be kortklar by the test, with the suggestions to move or book the test, Din vecka and the offer of reminders. The PO asked for it on 2026-12-21 and accepted Claude's proposal the same day (D-165). The PO approved its requirements with the merge of #307 and the design of S32 on 2026-12-21, with the changes of D-166: today's session is done when no further step fits, the offer of reminders comes the first time that it is done, the status's lines leave out the forecast, and the test day has the warm-up alone. Its boxes marked "Approved" are not built yet (D-153). WP-140 (#308) builds the engine of the plan, and WP-125 (#278) the page. The drawings of S32 are in [docs/06-ux/mockups/04-home](../../../06-ux/mockups/04-home/README.md). The notes follow Noah, Elin and Amina, the three learners of D-165.
 
 [![Din plan: the plan and the plan follower](plan.drawio.svg)](plan.drawio.svg)
 

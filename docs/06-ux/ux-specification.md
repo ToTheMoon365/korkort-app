@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.34
+version: 0.35
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -130,6 +130,7 @@ The questions are long, and the screens must never cut a question, an option or 
 - The app has a light and a dark appearance. It follows the system setting, and the learner can choose either one in the settings (SWR-APP-074).
 - Text and control borders meet the WCAG 2.2 AA contrast ratios in both appearances (SWR-APP-075): 4.5:1 for normal text, 3:1 for large text and 3:1 for the borders of controls.
 - Colour is never the only sign of a state. Right and wrong always show an icon and a word as well (WCAG 1.4.1).
+- **Colours of meaning (D-166).** Wherever a screen flags the state of an answer, a moment, a step or the plan, the state takes the colour of its meaning, with a dot, or for a moment the symbol of its state (C33), beside its words (C42, SWR-APP-203): red for a wrong answer, a moment not understood and a test out of reach; orange for a moment partly understood, the checks of the moments behind wrong answers and a plan behind; green for a right answer, a moment understood, a step done and a plan ahead or on track; and grey for a moment not done and a pause. The plan's green stays the colour of progress and of Din plan, each part keeps its colour, and the app's blue marks the step that Börja starts. WP-141 (#310) brings the screens already built to the rule.
 - The focus order follows the reading order, and it is mirrored in Arabic.
 - **Proposal:** the screen reader announces the result of an answer when it appears, and animations follow the system's setting for reduced motion.
 
@@ -202,7 +203,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S29 | Launch screen | Yes, with its design | WP-053 (#182) |
 | S30 | Welcome tour | Yes, with its design | WP-055 (#185) |
 | S31 | Getting to know a new learner | Yes, every page, with its design; the answers follow the account to every phone | WP-096 to WP-099 (#239 to #242), WP-095 (#238), WP-134 (#293) |
-| S32 | Din plan: the plan's status and phase, today's session, Din vecka, and the plan moment by moment with every moment, the mistakes and the saved questions | No: designed and approved on 2026-12-20 (D-148, D-153), and to be designed again for the plan follower (D-165) | WP-125 (#278) |
+| S32 | Din plan: the plan's status and phase, today's session, Din vecka, and the plan moment by moment with every moment, the mistakes and the saved questions | No: designed again for the plan follower and approved on 2026-12-21 (D-165, D-166) | WP-125 (#278) |
 | S33 | Prov: whole exams, their results and the real test | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-126 (#279) |
 | S34 | Simulator: the situation of the day and the kinds of situation | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-127 (#280), EP-023 (#252) |
 | S35 | Övningskörning: the recorded drives, and before a driving lesson | No: designed and approved on 2026-12-20 (D-148, D-153); the recorded drives come in the pilot (D-149) | WP-128 (#281), EP-024 (#271) |
@@ -606,35 +607,38 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S32 Din plan
 
 - **Purpose:** the learner's own way to the test, made from the answers of S31, and the plan follower, which says every day whether the plan holds (D-148, D-155, D-165).
-- **Shows:**
+- **Shows**, in the order in which a learner asks: does my plan hold, what do I do today, what did I do this week, and how far is the way to the test (D-166):
   - the part's name in the tag of its green next to the back button, as on every page of a part;
-  - the forecast as the title, such as "Kortklar runt 20 januari", and the moments understood, such as "18 av 60 moment är klara" (SWR-APP-165, SWR-APP-172);
-  - the plan's status (C40), from the third day of study for a learner with a test date: its name, one sentence of facts and one action (SWR-APP-193, SWR-APP-194). The texts are proposals, which the design settles:
-    - I fas: I din takt är du kortklar runt 20 januari, 6 dagar före provet. Action: Börja dagens pass.
-    - Före: Du är kortklar runt 10 januari, 16 dagar före provet. 15 minuter om dagen räcker.
-    - Efter: I din takt blir du kortklar runt 12 februari, efter provet. 35 minuter om dagen räcker för att hinna.
-    - Hinner inte: Provet 5 februari skulle kräva mer än 120 minuter om dagen. I din takt är du kortklar runt 30 mars. Action: Flytta provet.
-    - Paus: Du pluggade senast i måndags. Dagens pass är 20 minuter.
-    - Without a status: the forecast alone, such as I din takt är du kortklar runt 20 mars.
-  - the phase, with what the learner does in it and its place among the five phases (SWR-APP-191, SWR-APP-192). The texts are proposals:
+  - the title: the forecast, such as "Kortklar runt 20 januari", or "Kortklar sedan 27 december" once the learner is kortklar; "Lycka till idag" on the test day; and "Här börjar din plan" before the first forecast (SWR-APP-172). Without a test date, the line under it says "Inget provdatum än.", and before the first forecast "Inget provdatum än. Planen föreslår ett när den har sett din takt.";
+  - the plan's status (C40), from the third day of study for a learner with a test date: its name as a flag in the colour of its meaning (C42), two short lines of facts that leave out the forecast, and one action (SWR-APP-193, SWR-APP-194):
+    - Före, in green: 16 dagar före provet 5 februari. 20 minuter om dagen räcker. On the test day: Du är kortklar sedan 27 december.
+    - I fas, in green: 3 dagar före provet 30 december. 35 minuter om dagen räcker.
+    - Efter, in orange: 13 dagar efter provet 5 februari. Med 30 minuter om dagen hinner du.
+    - Hinner inte, in red: Provet 5 februari skulle kräva mer än 120 minuter om dagen. Its action, Flytta provet, stands under it as a button outlined in the app's blue.
+    - Paus, in grey: Du pluggade senast i onsdags. Dagens pass är 20 minuter.
+    - The action of every other status is Börja at the bottom.
+  - the phase, on the plan's green with the wave's contour lines: its name, "Fas 2 av 5", what the learner does in it, and the way through the five phases, the phases done in the plan's green and the phase of now filled as far as the learner has come in it: the answers out of 20 in Kom igång, the moments understood in Momenten, the days of the exam training gone in Provträning, and in full in Håll formen and Provdagen (SWR-APP-191, SWR-APP-192):
     - Kom igång: De första passen visar var du står.
     - Momenten: Ett moment i taget, ditt svagaste område först.
     - Provträning: Hela prov, och felen från dem.
     - Håll formen: Du är kortklar. Håll kunskapen varm.
     - Provdagen: Lycka till. Bara frågor du kan.
-  - today's session (C41): its steps with their names and minutes, such as "Väjningsplikt och högerregeln, kontroll och 10 frågor, 7 min", the steps done today in the plan's green, and the minutes of the day against the daily goal, such as "17 av 30 min". Once the goal is reached: Klart för idag, with the next step for a learner who wants more (SWR-APP-187, SWR-APP-190);
-  - the suggestions, when they apply: moving the test, as a sheet (C31) once for each test date (SWR-APP-195), and booking the test, for a learner without a test date: Dags att boka provet? I din takt är du kortklar runt 20 mars, with Lägg in provdatum (SWR-APP-196);
-  - Din vecka (C39): the study time of the last 7 days by part, the daily goal as a line, the week's total and each part in words, and the weeks before (SWR-APP-197 to SWR-APP-200);
-  - the road of the plan moment by moment, with the moment of now, and the plan's own pages: every moment, Framsteg, Mina misstag and Sparade frågor;
+  - the suggestion to book the test, for a learner without a test date, as a white card with the plan's calendar over the phase: Dags att boka provet? I din takt är du kortklar runt 20 mars. Välj den dagen eller senare, så följer planen dig dit. With Lägg in provdatum, which opens the test date (SWR-APP-196);
+  - today's session (C41): "Dagens pass" with the minutes of the day against the daily goal, such as "7 av 20 min", and a line in the plan's green. Each step has the drawing of the part where it is done, its name, what it holds, such as "Kontroll och 10 frågor" or "Lektion, kontroll och 10 frågor", a flag where it is due (C42), such as "21 fel" in red on "Felen från provet igår" and "6 med luckor" in orange on "Momenten bakom felen", and its minutes. The step that Börja starts stands on the app's light blue with "Nu" over its minutes. A moment done shows the state that its check gave (C33), such as Förstått, and another step done shows Klart in green. When an exam would follow the planned steps: "Imorgon väntar ett helt prov, 50 min." When no further step fits: "Klart för idag", the minutes of the day, and "Mer idag?" with the next step and its minutes, which "Ett steg till" at the bottom starts. On the test day: the warm-up alone, "Uppvärmning", flagged "10 frågor du kan" in green, with its minutes and without the daily goal, and "Ta med giltig legitimation till provet." (SWR-APP-181, SWR-APP-187, SWR-APP-190);
+  - Din vecka (C39): the week's study time and the mean a day, the bars of the 7 days by part, the daily goal, where the time went, and the weeks before (SWR-APP-197 to SWR-APP-200). Before the first study: "Här ser du hur länge du pluggar varje dag, och i vilka delar av appen.";
+  - the road of the plan, "Vägen till provet", with "16 av 60 moment förstådda": drawn as Home draws it, in one drawing, so that the road, its stops and the car share one centre line. Green behind the car, with the moments understood and those partly and not understood counted in flags with their symbols (C42), such as "2 delvis" and "1 inte förstått"; the car at the moment of now, in a white card outlined in the app's blue with "Nu", its minutes and its test area; the next moments with their test areas; "och 36 moment till"; and the finish line with the flag at the test, such as "Provet 5 februari" with "Provträning från 22 januari" (SWR-APP-165);
+  - the plan's own pages as tiles: Alla moment ("60 i fem områden"), Framsteg ("Trolig poäng 46 av 65"), Mina misstag ("14 frågor", flagged in red) and Sparade frågor ("6 frågor");
   - Börja at the bottom, which starts the first planned step of today's session (D-162).
 - **Actions:** start today's session; open a moment from the road; open a page of the plan; act on the status or a suggestion; step Din vecka back and forward.
 - **States:** before the first step, in the phase Kom igång with the first step from the level; the three learners of D-165: Noah without a test date, Elin in the phase Momenten and Amina in Provträning; each status and no status; today's session done; kortklar; the test day; without an account, where the first three moments of the plan are open (D-156); without animations; at 200 % text size.
+- **Sheets (C31):**
+  - Moving the test, once for each test date when the status is Hinner inte (SWR-APP-195): "Flytta provet?" I din takt är du kortklar runt 30 mars. Det ger dig tid att lära dig allt utan att stressa. The facts: Kortklar i din takt 30 mars, Provet nu 5 februari, and Till dess krävs över 120 min om dagen, in red. "Välj ett nytt datum" opens the test date, "Behåll 5 februari" closes the sheet, and under them: Har du bokat provet flyttar du det hos Trafikverket.
+  - The offer of reminders, once, the first time that today's session is done, at the time when the learner began that day, rounded to the quarter (SWR-APP-201): "En påminnelse varje dag?" Du började plugga kl. 19.08 idag. Vill du få en påminnelse kl. 19.15 varje dag? With Ja tack and Inte nu, and under them: Du ändrar det när du vill under Inställningar. The settings change it (S24).
 - **Notes:**
-  - The follower states facts and never presses: no red, no exclamation marks and no words of blame (D-165).
+  - The follower states facts and never presses: no exclamation marks and no words of blame (D-165). Its colours follow their meaning, so red marks only what is wrong or out of reach (D-166, section 5.4).
   - The time of a part goes to the part where the learner studied, wherever the learner started it, so Din plan has no colour of its own in Din vecka (SWR-APP-197).
-  - The offer of reminders comes once, as a sheet (C31) at the end of the step with which the learner first reaches the daily goal, at the time when the learner began that day: Vill du få en påminnelse kl. 19.15 varje dag? with Ja tack and Inte nu (SWR-APP-201). The settings change it (S24).
-- **Design:** the drawing that the PO approved on 2026-12-20 (`home-parts.png`, D-153) gives way to a new design, as the PO decided on 2026-12-21: S32 is designed again for the plan and its follower (D-165). The new design comes before the code of WP-125.
-- **Requirements:** SWR-APP-165 to SWR-APP-167, SWR-APP-187 to SWR-APP-200.
+- **Design:** `s32-plan.png` and `s32-plan-states.png` in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-166). They replace the S32 of `home-parts.png`, approved on 2026-12-20, and are saved before the code of WP-125 (D-153).
+- **Requirements:** SWR-APP-165 to SWR-APP-167, SWR-APP-181, SWR-APP-187 to SWR-APP-203.
 
 ### S39 Teorikunskap
 
@@ -783,9 +787,10 @@ These are the building blocks that the designer specifies with all their variant
 | C37 | Doors of Home | S01 | Din plan as a wide white card with the road of the plan: light black asphalt ahead of the learner's car, green with a white centre line behind it, and a flag in black and white. The other parts as the rows of one white card, each with its drawing on a tile in the part's colour, its name, its line and a chevron in the part's ink, at least 78 dp tall, in a card with 8 dp at its top and bottom; a locked part shows the lock; pressed. At rest the card runs on under the foot, and scrolled to its end it stands 16 dp over it (D-163, D-164) | SWR-APP-152 |
 | C38 | Foot of Home | S01 | A white sheet on the bottom edge, with round corners at its top and a soft shadow upwards, that grows upwards with its text: "Nästa steg" with the time it takes, the step's title and its reason, over Börja at the bottom (D-162, D-163) | SWR-APP-169, SWR-APP-170 |
 | C35 | Sources of a paragraph | S40 | A quiet line under the paragraph for each source, in a smaller type in the deep colour of Teorikunskap: the scale, the source's short name or its name, and its sections, each a link with a touch target of at least 48 dp that opens the wording of its provision with the full name (D-160) | SWR-APP-186 |
-| C39 | Din vecka | S32 | Seven bars of minutes, today last, each made of the parts' colours with a 2 dp gap between them, so that two colours never touch; the daily goal as a line across; the total of the 7 days in hours and minutes; under the bars each part in words; arrows to the weeks before and back. Variants: an empty week, a day over the goal, the first week. **Proposed:** designed with S32 (D-165) | SWR-APP-198 to SWR-APP-200 |
-| C40 | Plan status | S32 | The status's name, one sentence of facts and one action. Variants: I fas, Före, Efter, Hinner inte, Paus and the forecast alone. Never red. **Proposed:** designed with S32 (D-165) | SWR-APP-193, SWR-APP-194 |
-| C41 | Today's session | S32 | The steps of the day, each with its name, its kind and its minutes, the steps done in the plan's green, and the minutes of the day against the goal. Variants: before the first step, under way, done for the day, a day that is one exam. **Proposed:** designed with S32 (D-165) | SWR-APP-187, SWR-APP-190 |
+| C39 | Din vecka | S32 | The week's study time as one large number, such as 2 h 47 min, with the dates and the mean a day. Seven bars, today last, each a capsule made of the parts where the learner studied, in the part's colour from light at its top to deep at its foot, with a 2 dp white gap between two parts and a soft shadow; a day without study as a grey stub. Today's minutes in a dark bubble over its bar, and Idag as a dark tag. Gridlines every 30 minutes and the daily goal as a dashed line, labelled at the right. Under the bars, the week split by part as one bar, and each part with its drawing, its name and its minutes, the most first. Round arrows to the weeks before and back. Variants: an empty week, low, with its text; a day over the goal; the test day without a goal (D-165, D-166) | SWR-APP-198 to SWR-APP-200 |
+| C40 | Plan status | S32 | The status's name as a flag (C42) in the colour of its meaning: Före and I fas green, Efter orange, Hinner inte red and Paus grey. Beside it, two short lines of facts without the forecast, which is the title, and for Hinner inte the action Flytta provet under it. Variants: I fas, Före, Efter, Hinner inte, Paus and the forecast alone (D-165, D-166) | SWR-APP-193, SWR-APP-194 |
+| C41 | Today's session | S32 | A white card: Dagens pass with the minutes of the day against the goal and a line in the plan's green; the steps, each with its part's drawing, its name, what it holds, a flag where it is due (C42) and its minutes; the step that Börja starts on the app's light blue with Nu over its minutes; a moment done with the state that its check gave (C33), and another step done with Klart in green; a note when an exam comes the next day. Variants: before the first step, under way, Klart för idag with Mer idag?, a day that is one exam, and the test day with the warm-up alone and what to bring (D-165, D-166) | SWR-APP-187, SWR-APP-190 |
+| C42 | Flag | S32, and every screen that flags a state | A short word or count in the colour of its meaning on a light ground of the same colour, with a dot before it, or for a moment the symbol of its state (C33): red for a wrong answer, a moment not understood and a test out of reach; orange for a moment partly understood, the checks of the moments behind wrong answers and a plan behind; green for a right answer, a moment understood, a step done and a plan ahead or on track; grey for a moment not done and a pause. On a tile, the dot and the words without the ground. The screen reader reads the words (D-166) | SWR-APP-203 |
 
 ## 11. The web pages of the pilot
 
@@ -888,3 +893,4 @@ Practical notes:
 | 0.32 | 2026-12-21 | D-162 and D-163: the PO approved a new design of Home, with the head in the wave's blue (C36), Din plan as a wide card and the other parts as the rows of one card (C37), and the foot as a sheet with the next step over Börja at the bottom (C38). Home has a seventh door, to Övning (S43, WP-137), which opens S06 until its page is built. Boken is named Teorikunskap. The button of each page of the book stands at the bottom, with its quiet line or hint over it. |
 | 0.33 | 2026-12-21 | WP-060 builds Home with its design (C36, C37, C38), and S01 has its screenshots. D-164: the head shrinks to a slim bar as Home scrolls, with the ring and the likely score in it, instead of fading out (C36), and the rows of the doors have more air (C37). |
 | 0.34 | 2026-12-21 | D-165: S32 Din plan gets a section of its own, with the plan follower: the plan's status, the phase, today's session, Din vecka and the suggestions to move or book the test, and proposed texts. Its drawing of 2026-12-20 gives way to a new design. C39 Din vecka, C40 the plan status and C41 today's session are proposed. S24 gets the study reminders, which move from the launch (section 9) to the pilot. |
+| 0.35 | 2026-12-21 | D-166: the PO approved the design of S32 Din plan for the plan and its follower, with its images in `mockups/04-home`. S32 has its texts: the title, the statuses in two short lines without the forecast, the phase filled as far as the learner has come, today's session done when no further step fits and the warm-up alone on the test day, Din vecka with the week's time and where it went, the road in one drawing, and the two sheets. C39 to C41 have their design, and C42, the flag, is new. Section 5.4 gives the colours of meaning for the whole app, and the note that the follower never shows red goes. |

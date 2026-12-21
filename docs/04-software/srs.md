@@ -3,11 +3,11 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.13, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165
+sources: SYRS-001 v1.14, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166
 ---
 
 # Software Requirements Specification
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-202 | 202 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-203 | 203 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-450 software requirements, of which SWR-APP-138 and SWR-WEB-003 are deprecated. Of the 448 in force, 309 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 108 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+451 software requirements, of which SWR-APP-138 and SWR-WEB-003 are deprecated. Of the 449 in force, 310 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 109 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
 
 ## Change log
 
@@ -162,3 +162,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.9 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-ADM-016, SWR-API-034 to SWR-API-038, SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 and SWR-WEB-006 move to the launch, and SWR-WEB-003 is deprecated. The document map and the summary count every requirement up to SWR-APP-158, SWR-API-108 and SWR-CMS-054. SYS-180 to SYS-204 (D-144 to D-146) get their software requirements with their work packages. |
 | 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): SWR-APP-159 to SWR-APP-182, SWR-API-109 and SWR-CMS-055 to SWR-CMS-060 for SYS-202 and SYS-205 to SYS-218, which came after ADR-001, and section 5 allocates those system requirements. The theory, the study plan, the result prompt and their software requirements move into the pilot. The document map and the summary count every requirement up to SWR-APP-182, SWR-API-109 and SWR-CMS-060. |
 | 1.11 | 2026-12-21 | Change request for the plan follower (D-165): SWR-APP-187 to SWR-APP-202 for SYS-220 to SYS-225, which section 5 allocates to the app, with SYS-219 (D-156), which had no row. SWR-APP-050, SWR-APP-051, SWR-APP-169, SWR-APP-172 and SWR-APP-173 change, and SWR-APP-051 moves to the pilot. The document map counts SWR-APP-183 to SWR-APP-202 and SWR-CMS-061, and the summary counts every requirement again. |
+| 1.12 | 2026-12-21 | Change request for the design of S32 (D-166): SWR-APP-203 shows the state of what the app flags in the colour of its meaning, under SYS-062, SYS-209 and SYS-220, and SWR-APP-187, SWR-APP-190, SWR-APP-194 and SWR-APP-201 change with the design. The document map and the summary count SWR-APP-203. |
