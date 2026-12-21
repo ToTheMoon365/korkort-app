@@ -1,0 +1,15 @@
+kind: provision
+id: tsfs-2011-20-3-3
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 3 kap. 3 §
+wording: |-
+  Målet är uppnått när eleven
+  1. värderar
+  – konsekvenserna av sin egen erfarenhet av bilkörning,
+  – det egna körbeteendet,
+  – sin förmåga att kunna vidta rätt åtgärder vid en trafikolycka och kunna ge första hjälpen,
+  2. accepterar ett kritiskt tänkande om det egna körbeteendet.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20

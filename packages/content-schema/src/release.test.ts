@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  approvedMoment,
   approvedQuestion,
   approvedRoadSign,
   approvedTheorySection,
@@ -50,6 +51,7 @@ const release = {
   ],
   roadSigns: [{ ...approvedRoadSign(), publishedAt: builtAt }],
   theorySections: [{ ...approvedTheorySection(), publishedAt: builtAt }],
+  moments: [{ ...approvedMoment(), publishedAt: builtAt }],
   provisions: [
     {
       kind: 'provision',

@@ -1,0 +1,12 @@
+kind: provision
+id: tsfs-2011-20-5-3
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+section: 5 kap. 3 §
+wording: |-
+  Målet är uppnått när eleven värderar sin förmåga
+  – att stå emot grupptryck,
+  – att motstå till exempel impulsiva handlingar, sökande efter äventyr, spänning, nöje, lek osv.
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20

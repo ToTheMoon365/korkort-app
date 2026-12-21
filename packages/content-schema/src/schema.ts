@@ -14,6 +14,9 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
 
 const count = z.int({ error: 'must be a whole number' });
 
+/** A place in an order, or the number of a point or a dash, which counts from 1. */
+const place = count.min(1, { error: 'must be 1 or more' });
+
 /** A file in the media folder of the package. The schema checks the name, not that the file exists. */
 const imageFile = z.string().regex(/^media\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpg|png|svg|webp)$/, {
   error: 'must be an image in the media folder, for example media/sign-a1.svg',
@@ -157,6 +160,73 @@ export const theorySectionSchema = z.strictObject({
   images: z.array(z.strictObject({ file: imageFile, alt: localizedTextSchema })).default([]),
 });
 
+// Moments and the course plan.
+
+/**
+ * A moment with everything that SWR-CMS-055 lists: what the learner studies
+ * at one time, one topic of one test area with the knowledge points that its
+ * questions test. The book shows the moments of each test area by their place
+ * in the book, and Din plan takes all of them by their place in the plan
+ * (D-154, D-155).
+ */
+export const momentSchema = z.strictObject({
+  kind: z.literal('moment'),
+  ...itemFields,
+  testArea: slug,
+  name: localizedTextSchema,
+  /**
+   * The place of the moment among the moments of its test area, from 1. The
+   * test areas are the chapters of the book, in the order of the package
+   * definition.
+   */
+  book: place,
+  /** The place of the moment in the plan, from 1, which starts with what a beginner needs first. */
+  plan: place,
+  /** The knowledge points that the moment teaches. The knowledge point of a question belongs to one moment (SWR-CMS-011). */
+  knowledgePoints: z.array(slug).min(1, { error: 'needs at least one knowledge point' }),
+  /** The IDs of the goals of the package's course plan that the moment covers (SWR-CMS-056). */
+  goals: z.array(slug).default([]),
+});
+
+/** A goal of a course plan with the chapter and the section that it comes from (SWR-CMS-056). */
+const coursePlanGoalSchema = z.strictObject({
+  /**
+   * For example 2-2-1-3: the chapter, the section, and the point and the dash
+   * in it, where the section has them.
+   */
+  id: slug,
+  /** The chapter and the section, for example 2 kap. 2 §. */
+  section: text,
+  /** The number of the point in the section, where the section numbers its goals. */
+  point: place.optional(),
+  /** The place of the dash in the point or the section, where the goal is one of a list of dashes. */
+  dash: place.optional(),
+  /** The official wording of the goal, in the language of the course plan. */
+  wording: text,
+});
+
+/**
+ * The authority's course plan for the licence of a package, whose goals the
+ * moments cover (SWR-CMS-056, SWR-CMS-057). Like a provision, it holds the
+ * official text with its source. Like the record of the format check, it
+ * stays in the content folder and never goes into a release: the content
+ * checks need it, and the app does not.
+ */
+export const coursePlanSchema = z.strictObject({
+  kind: z.literal('course-plan'),
+  id: slug,
+  package: slug,
+  /** The title of the regulation, for example Transportstyrelsens föreskrifter om kursplan, behörighet B. */
+  name: text,
+  /** Its number in the authority's series, for example TSFS 2011:20. */
+  number: text,
+  /** The web address that the goals were copied from. */
+  source: z.url({ protocol: /^https$/, error: 'must be the https address of the source' }),
+  /** The day the goals were copied, for example 2026-12-21. */
+  retrieved: z.iso.date({ error: 'must be a date such as 2026-12-21' }),
+  goals: z.array(coursePlanGoalSchema).min(1, { error: 'needs at least one goal' }),
+});
+
 // Provisions.
 
 /**
@@ -263,14 +333,17 @@ export const contentItemSchema = z.discriminatedUnion('kind', [
   questionSchema,
   roadSignSchema,
   theorySectionSchema,
+  momentSchema,
 ]);
 
-/** Everything that a content file can hold: one item, a provision or the package definition. */
+/** Everything that a content file can hold: one item, a provision, the course plan or the package definition. */
 export const contentFileSchema = z.discriminatedUnion('kind', [
   questionSchema,
   roadSignSchema,
   theorySectionSchema,
+  momentSchema,
   provisionSchema,
+  coursePlanSchema,
   packageSchema,
 ]);
 
@@ -284,6 +357,9 @@ export type AnswerOption = z.output<typeof answerOptionSchema>;
 export type Question = z.output<typeof questionSchema>;
 export type RoadSign = z.output<typeof roadSignSchema>;
 export type TheorySection = z.output<typeof theorySectionSchema>;
+export type Moment = z.output<typeof momentSchema>;
+export type CoursePlan = z.output<typeof coursePlanSchema>;
+export type CoursePlanGoal = z.output<typeof coursePlanGoalSchema>;
 export type ExamFormat = z.output<typeof examFormatSchema>;
 export type FreeTier = z.output<typeof freeTierSchema>;
 export type ContentPackage = z.output<typeof packageSchema>;

@@ -7,6 +7,8 @@ import {
   formatProblem,
   type ContentPackage,
   type ContentProblem,
+  type CoursePlan,
+  type Moment,
   type Provision,
   type Question,
   type RoadSign,
@@ -22,7 +24,9 @@ export interface TestPackage {
   questions: Question[];
   roadSigns: RoadSign[];
   theorySections: TheorySection[];
+  moments: Moment[];
   provisions: Provision[];
+  coursePlan: CoursePlan;
 }
 
 /** Reads and checks every content file of the test package, and throws with every problem if one fails. */
@@ -31,8 +35,10 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
   const questions: Question[] = [];
   const roadSigns: RoadSign[] = [];
   const theorySections: TheorySection[] = [];
+  const moments: Moment[] = [];
   const provisions: Provision[] = [];
   let definition: ContentPackage | undefined;
+  let coursePlan: CoursePlan | undefined;
 
   const files = listFiles(folder).filter((name) => name.endsWith('.yaml'));
   for (const file of files) {
@@ -53,18 +59,27 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
       case 'theory-section':
         theorySections.push(content);
         break;
+      case 'moment':
+        moments.push(content);
+        break;
       case 'provision':
         provisions.push(content);
+        break;
+      case 'course-plan':
+        coursePlan = content;
         break;
     }
   }
 
-  if (definition === undefined || problems.length > 0) {
-    const missing = files.includes('package.yaml') ? [] : ['package.yaml is missing'];
+  if (definition === undefined || coursePlan === undefined || problems.length > 0) {
+    const missing = [
+      ...(files.includes('package.yaml') ? [] : ['package.yaml is missing']),
+      ...(coursePlan === undefined ? ['the course plan is missing'] : []),
+    ];
     const lines = [...missing, ...problems.map(formatProblem)];
     throw new Error(`The test package fails the content checks:\n${lines.join('\n')}`);
   }
-  return { definition, questions, roadSigns, theorySections, provisions };
+  return { definition, questions, roadSigns, theorySections, moments, provisions, coursePlan };
 }
 
 /** Every file below `folder` as a relative path with forward slashes, in a stable order. */

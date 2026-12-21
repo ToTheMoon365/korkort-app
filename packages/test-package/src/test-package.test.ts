@@ -46,6 +46,28 @@ describe('the test package', () => {
     expect(items.every((item) => item.state === 'approved')).toBe(true);
   });
 
+  it('TC-CMS-032 has 3 moments in each test area with its 15 knowledge points, and a course plan whose goals they cover', () => {
+    const { definition, questions, moments, coursePlan } = loadTestPackage();
+    for (const area of definition.testAreas) {
+      const inArea = moments.filter((moment) => moment.testArea === area.id);
+      expect(inArea).toHaveLength(shape.momentsPerArea);
+      expect(inArea.map(({ book }) => book).sort()).toEqual([1, 2, 3]);
+      const points = questions
+        .filter((question) => question.testArea === area.id)
+        .map(({ knowledgePoint }) => knowledgePoint);
+      expect(inArea.flatMap(({ knowledgePoints }) => knowledgePoints).sort()).toEqual(
+        [...new Set(points)].sort(),
+      );
+    }
+    expect(moments.map(({ plan }) => plan).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: moments.length }, (_, index) => index + 1),
+    );
+    expect(moments.every((moment) => moment.state === 'approved')).toBe(true);
+    const covered = new Set(moments.flatMap(({ goals }) => goals));
+    expect(coursePlan.goals.map(({ id }) => id).filter((goal) => !covered.has(goal))).toEqual([]);
+    expect(coursePlan.goals.some(({ dash }) => dash !== undefined)).toBe(true);
+  });
+
   it('has a free tier of 5 practice questions and an exam of 10 others, with both road sign questions', () => {
     const { definition, questions } = loadTestPackage();
     const { practiceQuestions = [], examQuestions = [], examFormat } = definition.freeTier ?? {};
@@ -131,7 +153,7 @@ describe('loadTestPackage', () => {
     try {
       writeFileSync(path.join(folder, 'package.yaml'), 'kind: package\nid: test\n');
       expect(() => loadTestPackage(folder)).toThrow(
-        /fails the content checks:\ntest: country: is required \(SWR-CMS-036\)/,
+        /fails the content checks:\nthe course plan is missing\ntest: country: is required \(SWR-CMS-036\)/,
       );
     } finally {
       rmSync(folder, { recursive: true, force: true });

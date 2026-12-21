@@ -62,3 +62,56 @@ describe('the car B package', () => {
     expect(unchecked).toEqual([]);
   });
 });
+
+describe('the moments of car B and their course plan (WP-124)', () => {
+  const items = content?.items ?? [];
+  const moments = items.flatMap((item) => (item.kind === 'moment' ? [item] : []));
+  const questions = items.flatMap((item) => (item.kind === 'question' ? [item] : []));
+  const coursePlan = content?.coursePlan;
+
+  it('has the course plan of TSFS 2011:20 with its 50 goals, and a moment for each goal (SWR-CMS-056, SWR-CMS-057)', () => {
+    expect(coursePlan).toMatchObject({ id: 'se-b-course-plan', number: 'TSFS 2011:20' });
+    expect(coursePlan?.goals).toHaveLength(50);
+    const covered = new Set(moments.flatMap(({ goals }) => goals));
+    expect(coursePlan?.goals.map(({ id }) => id).filter((goal) => !covered.has(goal))).toEqual([]);
+  });
+
+  it('cites the section of TSFS 2011:20 that holds each goal of a moment', () => {
+    const sections = new Map(coursePlan?.goals.map(({ id, section }) => [id, section]));
+    const uncited = moments.flatMap((moment) =>
+      moment.goals
+        .filter(
+          (goal) =>
+            !moment.sources.some(
+              ({ number, section }) => number === 'TSFS 2011:20' && section === sections.get(goal),
+            ),
+        )
+        .map((goal) => `${moment.id}: ${goal}`),
+    );
+    expect(uncited).toEqual([]);
+  });
+
+  it('puts the knowledge point of every question into exactly one moment of its test area (SWR-CMS-011)', () => {
+    const misplaced = questions.flatMap((question) => {
+      const holders = moments.filter(({ knowledgePoints }) =>
+        knowledgePoints.includes(question.knowledgePoint),
+      );
+      const [holder] = holders;
+      return holders.length === 1 && holder?.testArea === question.testArea
+        ? []
+        : [`${question.id}: ${question.knowledgePoint}`];
+    });
+    expect(misplaced).toEqual([]);
+  });
+
+  it('gives each moment a place of its own in the plan and in the book of its test area (SWR-CMS-055)', () => {
+    const places = (list: number[]): number[] => [...list].sort((a, b) => a - b);
+    const oneTo = (count: number): number[] => Array.from({ length: count }, (_, i) => i + 1);
+    expect(places(moments.map(({ plan }) => plan))).toEqual(oneTo(moments.length));
+    for (const area of content?.definition.testAreas ?? []) {
+      const book = moments.filter(({ testArea }) => testArea === area.id).map(({ book }) => book);
+      expect(book.length).toBeGreaterThan(0);
+      expect(places(book)).toEqual(oneTo(book.length));
+    }
+  });
+});

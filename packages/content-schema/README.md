@@ -16,11 +16,13 @@ package.yaml            the package definition
 questions/<id>.yaml     a question
 road-signs/<id>.yaml    a road sign
 theory/<id>.yaml        a theory section
+moments/<id>.yaml       a moment of the plan and the book
+<id>.yaml               the course plan, at most one per package
 provisions/<id>.yaml    the wording of a provision that items cite
 media/                  the images and videos that the items name
 ```
 
-Each file states its `kind`: `package`, `question`, `road-sign`, `theory-section` or `provision`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
+Each file states its `kind`: `package`, `question`, `road-sign`, `theory-section`, `moment`, `course-plan` or `provision`. An item's file is named after its `id`, which uses lowercase letters and digits joined by hyphens. A key that the schema does not know is an error, so a misspelled key is caught. [packages/test-package/content](../test-package/content/) is a complete example.
 
 A question has this shape:
 
@@ -112,6 +114,53 @@ freeTier:
 - A package folder may lack its free tier while its questions are written, but a release needs it, and every question that it names must be in the release.
 - The free format follows no authority, so it needs no record of a check (SWR-CMS-007).
 
+A moment is one topic of the theory in one test area (SWR-CMS-055). It has the item fields of a question, such as its state, sources and verification records, and this shape:
+
+```yaml
+kind: moment
+id: se-b-moment-give-way
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+name:
+  sv: Väjningsplikt och högerregeln
+  en: Giving way and the right-hand rule
+book: 7
+plan: 5
+knowledgePoints: [ right-hand-rule, showing-give-way, ... ]
+goals: [ 3-2-1-1, 3-2-2 ]
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+```
+
+- `book` is the moment's place in the book within its test area, and `plan` its place in the plan of the package. Both count from 1.
+- `knowledgePoints` lists at least one knowledge point, and `goals` the goals of the course plan that the moment covers (SWR-CMS-056). Neither lists an ID twice.
+- From the state `verified` on, the name needs every content language of the package (SWR-CMS-013).
+
+The course plan holds the goals of the authority's course plan for the package's licence (SWR-CMS-056). A package folder has at most one:
+
+```yaml
+kind: course-plan
+id: se-b-course-plan
+package: se-b
+name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+number: TSFS 2011:20
+source: https://www.transportstyrelsen.se/tsfs/TSFS%202011_20.pdf
+retrieved: 2026-12-20
+goals:
+  - id: 3-2-1-1
+    section: 3 kap. 2 §
+    point: 1
+    dash: 1
+    wording: redogör för de trafikregler som gäller för bilkörning
+```
+
+- `section` is the chapter and section that the goal comes from, `point` its numbered point and `dash` its dash under the point, when it has them.
+- No goal ID appears twice. The course plan stays in the package folder, and a release does not hold it.
+
 ## States and checks
 
 | State | Meaning | The checks require |
@@ -177,6 +226,9 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 - Every released question belongs to the package and to one of its test areas (SWR-CMS-023).
 - Every released road sign is in one of the road sign categories of the package (SWR-CMS-051).
 - The package has a free tier whose questions are in the release (SWR-CMS-038), and whose exam matches its format (SWR-CMS-053).
+- Every released moment belongs to the package and to one of its test areas, and has a place in the plan that no other moment has and a place in the book that no other moment of its test area has (SWR-CMS-055).
+- The knowledge point of every released question belongs to a released moment, and no knowledge point belongs to two moments (SWR-CMS-011).
+- The moments name only goals of the package's course plan, each moment at least one (SWR-CMS-056), and every goal is covered by a moment (SWR-CMS-057).
 
 The package definition must also have a consistent exam format (SWR-CMS-005): the test areas add up to the number of questions, and neither the scored questions nor the pass mark exceed it. The pass mark may not exceed the scored questions either, because no one could pass.
 
@@ -184,7 +236,7 @@ A release holds the package definition, the released items with their `published
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
-`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, and format 3 the free tier of the package. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, and format 4 the moments. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 

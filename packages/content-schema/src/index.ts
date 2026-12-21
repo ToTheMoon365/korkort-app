@@ -1,6 +1,6 @@
 // The content schema, the content checks and the release build. The YAML
 // reader is in `@kortklar/content-schema/files`.
-export { checkItem, checkPackage } from './checks.ts';
+export { checkCoursePlan, checkItem, checkPackage } from './checks.ts';
 export {
   contentLanguages,
   languageNames,
@@ -13,6 +13,8 @@ export {
   contentFileSchema,
   contentItemSchema,
   contentStates,
+  coursePlanSchema,
+  momentSchema,
   packageSchema,
   provisionSchema,
   questionSchema,
@@ -24,9 +26,12 @@ export {
   type ContentItem,
   type ContentPackage,
   type ContentState,
+  type CoursePlan,
+  type CoursePlanGoal,
   type ExamFormat,
   type FreeTier,
   type LocalizedText,
+  type Moment,
   type Origin,
   type Provision,
   type Question,
