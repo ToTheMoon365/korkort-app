@@ -103,7 +103,7 @@ export function Feedback({
 }
 
 /** The provision that a source reference cites, matched by its name, number and section. */
-function provisionOf(
+export function provisionOf(
   provisions: readonly Provision[],
   source: SourceReference,
 ): Provision | undefined {

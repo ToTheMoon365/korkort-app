@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.49
+version: 1.50
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 182 software requirements, of which SWR-APP-138 is deprecated. Of the 181 in force, 141 are for the pilot, 36 for the launch and 4 for later.
+This file has 184 software requirements, of which SWR-APP-138 is deprecated. Of the 183 in force, 143 are for the pilot, 36 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -783,7 +783,7 @@ The app shall show the book: the package's test areas in their order, each with 
 id: SWR-APP-047
 title: The book
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-043, SYS-205
@@ -2721,7 +2721,7 @@ The app shall show after each answer of a check whether it was right, with the e
 id: SWR-APP-161
 title: Feedback in a check
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-208
@@ -2755,7 +2755,7 @@ The core shall set a moment's state from the learner's latest check of it: under
 id: SWR-APP-163
 title: State from the check
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-209
@@ -2772,7 +2772,7 @@ Wherever the app lists a moment, it shall show the moment's state as a symbol wh
 id: SWR-APP-164
 title: State shown
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-209, SYS-062
@@ -2993,7 +2993,7 @@ At the end of a check, the app shall show the moment's new state and, when the s
 id: SWR-APP-177
 title: End of a check
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-208, SYS-209
@@ -3027,7 +3027,7 @@ The core shall leave the answers of checks out of the mastery estimates, the rea
 id: SWR-APP-179
 title: Check answers outside the estimates
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-208
@@ -3095,7 +3095,7 @@ Without a valid entitlement to a package, the app shall open the lessons and che
 id: SWR-APP-183
 title: Free moments
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-219
@@ -3112,7 +3112,7 @@ Boken shall end with the symbol of each state of a moment, each with the word of
 id: SWR-APP-184
 title: The states explained
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-209
@@ -3175,3 +3175,4 @@ rationale: A row shows the state as a symbol only (SWR-APP-164), so the book exp
 | 1.47 | 2026-12-20 | Change request for D-145: the rationale of SWR-APP-099 says that the API takes no payments in the pilot, so the app says that purchases are not open yet. The statement is unchanged. The introduction counts every requirement. |
 | 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and kortklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |
 | 1.49 | 2026-12-21 | Change request for D-156 and D-157: SWR-APP-164 shows the state of a moment as a symbol whose shape tells it, and gives the screen reader its word. SWR-APP-183 opens the first three moments of the plan without an entitlement, and SWR-APP-096 counts them in the free tier, so it goes back to approved. SWR-APP-184 explains the symbols at the end of Boken. |
+| 1.50 | 2026-12-21 | WP-132 builds Boken, a lesson and its check. SWR-APP-047, SWR-APP-161, SWR-APP-164, SWR-APP-177, SWR-APP-179 and SWR-APP-183 are implemented. SWR-APP-163 and SWR-APP-184 are verified, because TC-APP-128 and TC-APP-143 pass. SWR-APP-159 stays approved until the lessons play their scenes (WP-110), SWR-APP-162 until Din plan starts a check too, and SWR-APP-178 until the app uploads the check answers. The introduction counts SWR-APP-183 and SWR-APP-184. |

@@ -101,13 +101,31 @@ export const fontSizes = {
   display: 32,
 } as const;
 
-/** The line height of each font size of the type scale. */
+/**
+ * The sizes that the sheets of Home and its parts draw beside the type scale
+ * (docs/06-ux/mockups/04-home), in dp: the tag of a source, the name of a
+ * moment, the text and the title of a lesson, and the title of a part's page.
+ */
+export const partSizes = {
+  source: 13,
+  moment: 15,
+  lesson: 17,
+  lessonTitle: 26,
+  page: 28,
+} as const;
+
+/** The line height of each font size of the type scale, and of the sizes of the parts as the sheets draw them. */
 const lineHeights: Readonly<Record<number, number>> = {
   [fontSizes.small]: 20,
   [fontSizes.body]: 24,
   [fontSizes.question]: 28,
   [fontSizes.title]: 32,
   [fontSizes.display]: 40,
+  [partSizes.source]: 18,
+  [partSizes.moment]: 21,
+  [partSizes.lesson]: 26,
+  [partSizes.lessonTitle]: 32,
+  [partSizes.page]: 36,
 };
 
 /**

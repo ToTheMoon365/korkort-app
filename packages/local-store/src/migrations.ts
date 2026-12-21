@@ -6,7 +6,7 @@ import type { Database } from './database.ts';
  * transaction. A released step never changes: a change to the schema is a
  * new step at the end.
  */
-const steps: readonly string[] = [
+export const steps: readonly string[] = [
   // 1: the installed content release of each package with its items, and the answer events (WP-006).
   `
   CREATE TABLE releases (
@@ -182,6 +182,63 @@ const steps: readonly string[] = [
   CREATE TABLE refused_events (
     id TEXT NOT NULL PRIMARY KEY
   ) STRICT;
+  `,
+  // 8: the moments and lessons of the release, and the answers of the
+  // checks (WP-132). Each answer of a check is an event that never changes,
+  // marked as a check answer by its own table, so that the estimates and the
+  // answer events of the questions never hold it (SWR-APP-178, SWR-APP-179).
+  // It records the size of its check, so that only a whole check sets the
+  // moment's state (SWR-APP-163). The release on the device is marked as
+  // stored in no format, so that the next start installs it again with its
+  // moments and lessons.
+  `
+  CREATE TABLE moments (
+    package TEXT NOT NULL REFERENCES releases (package) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    test_area TEXT NOT NULL,
+    content TEXT NOT NULL,
+    PRIMARY KEY (package, id)
+  ) STRICT;
+
+  CREATE TABLE lessons (
+    package TEXT NOT NULL REFERENCES releases (package) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    moment TEXT NOT NULL,
+    content TEXT NOT NULL,
+    PRIMARY KEY (package, id)
+  ) STRICT;
+
+  CREATE TABLE check_answers (
+    id TEXT NOT NULL PRIMARY KEY,
+    package TEXT NOT NULL,
+    moment TEXT NOT NULL,
+    lesson TEXT NOT NULL,
+    lesson_version INTEGER NOT NULL,
+    release INTEGER NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+    check_id TEXT NOT NULL,
+    check_size INTEGER NOT NULL CHECK (check_size > 0),
+    answered_at INTEGER NOT NULL,
+    without_account INTEGER NOT NULL DEFAULT 0 CHECK (without_account IN (0, 1))
+  ) STRICT;
+
+  CREATE INDEX check_answers_by_moment ON check_answers (package, moment, answered_at);
+
+  CREATE TRIGGER check_answers_cannot_change BEFORE UPDATE ON check_answers
+  BEGIN
+    SELECT RAISE(ABORT, 'A check answer cannot change.');
+  END;
+
+  CREATE TRIGGER check_answers_cannot_be_deleted BEFORE DELETE ON check_answers
+  BEGIN
+    SELECT RAISE(ABORT, 'A check answer cannot be deleted.');
+  END;
+
+  UPDATE releases SET format = 0;
   `,
 ];
 

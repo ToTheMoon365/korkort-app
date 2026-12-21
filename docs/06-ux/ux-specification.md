@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.27
+version: 0.28
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -207,9 +207,9 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
-| S39 | Boken: the test areas as chapters, with every moment and its state | No: designed and approved on 2026-12-21 (D-154, D-157) | WP-132 (#285) |
-| S40 | A lesson | No: designed and approved on 2026-12-21 (D-157) | WP-132 (#285), WP-129 (#282) |
-| S41 | The check of a moment | No: designed and approved on 2026-12-21 (D-157) | WP-132 (#285), WP-129 (#282) |
+| S39 | Boken: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060) | WP-132 (#285) |
+| S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110) | WP-132 (#285), WP-129 (#282) |
+| S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
 
 ## 7. The screens of the pilot
 
@@ -604,7 +604,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened. The chapters are closed when Boken opens, and each shows its number, its title and the count of the moments understood beside a small ring. At the end, what the symbols of the states mean.
 - **Actions:** open or close a chapter, open the lesson of a moment (S40), or start its check without the lesson (S41).
 - **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
-- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app does not have them yet.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132.
 - **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184.
 
 ### S40 A lesson
@@ -820,3 +820,4 @@ Practical notes:
 | 0.25 | 2026-12-21 | D-157: the PO approved the design of Boken, its lessons and checks, S39 to S41, and of Home with its sixth door. Home scrolls to its last door, which amends section 6 and the rule of section 5.8 for Home, and S01, S39, S40 and S41 link their drawings. D-156: without an account, the first three moments of the plan are open in Boken, which S39's states describe. |
 | 0.26 | 2026-12-21 | Change request for D-156 and D-157: C33 shows the state as a symbol only in a row, with its word for the screen reader and explained at the end of Boken (SWR-APP-184), and S39 names the free moments (SWR-APP-183). |
 | 0.27 | 2026-12-21 | WP-134: the answers of S31 follow the account to every phone with the sync, and S03 greets an account by the name that the answer to the code gives, also on a new phone. |
+| 0.28 | 2026-12-21 | WP-132 builds S39, S40 and S41 with their design. Home opens Boken with a button until it has its door, a lesson shows the description of each scene until the scenes play, and read-aloud and the practice after a check come later. |

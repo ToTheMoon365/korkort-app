@@ -87,6 +87,17 @@ export function StartScreen() {
                 </>
               )}
               {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
+              {/* Boken opens its free moments also without access (SWR-APP-183). */}
+              {access === 'checking' || access === 'other account' ? null : (
+                <Button
+                  variant="secondary"
+                  label={t('start.book')}
+                  onPress={() => {
+                    router.push('/book');
+                  }}
+                  testID="book"
+                />
+              )}
               {/* What needs an account or access shows locked, and leads to it (SWR-APP-096, SWR-APP-152). */}
               {progressLock(access) === 'open' ? (
                 <Button

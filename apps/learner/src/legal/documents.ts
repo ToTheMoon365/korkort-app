@@ -38,7 +38,7 @@ export function legalDocument(
 
 function privacyNotice(name: string, email: string): LegalDocument {
   return {
-    version: '1.3',
+    version: '1.4',
     date: '2026-12-21',
     sections: [
       {
@@ -59,6 +59,7 @@ function privacyNotice(name: string, email: string): LegalDocument {
         heading: 'Ditt plugg',
         paragraphs: [
           'Appen sparar dina svar på frågorna, med tiden och om svaret var rätt, dina provsimuleringar, de frågor som du har sparat och dina inställningar, till exempel språk och uppläsningens hastighet. Vi använder dem för att visa hur det går för dig, välja frågor åt dig, uppskatta hur redo du är för provet och synka mellan dina enheter. Dina svar och inställningar synkas till servern när du är inloggad. De frågor som du har sparat finns bara på telefonen.',
+          'I Boken sparar appen dina svar i kontrollerna, med tiden och om svaret var rätt, för att visa vilka moment du har förstått, och vilken lektion du senast öppnade, för att visa den överst. Båda finns än så länge bara på telefonen.',
           'Provar du appen utan konto finns dina svar bara på telefonen. När du loggar in skickas dina svar på gratisfrågorna till ditt konto, så att du behåller det du har gjort.',
           'Efter din första inloggning kan du berätta vad du vill att appen kallar dig, till exempel ditt förnamn eller ett smeknamn, välja en tecknad bild som står för dig, och säga vilket körkort du pluggar för, hur långt du har kommit med teorin och vilken dag ditt prov är. Appen tar inga foton. Svaren är frivilliga. Appen använder dem för att hälsa på dig, för att välja var din övning börjar och för att räkna ner till provet, och bara du ser dem. De sparas på telefonen och med ditt konto, så att de följer med till varje telefon där du loggar in, och de raderas med kontot.',
           'Rapporterar du resultatet från ditt riktiga kunskapsprov sparar vi datumet, behörigheten, vilket försök det var, om du klarade provet och appens uppskattning av hur redo du var den dagen. Det gör du frivilligt. Vi använder uppgifterna för att mäta hur många som klarar provet och för att göra uppskattningen bättre.',
@@ -95,7 +96,7 @@ function privacyNotice(name: string, email: string): LegalDocument {
       {
         heading: 'På din telefon',
         paragraphs: [
-          'Appen sparar dina svar, dina inställningar, de frågor som du har sparat och dina svar om dig själv på telefonen. Rapporter som väntar på att skickas ligger kvar tills servern har tagit emot dem. Appen sparar också när du senast använde den, för att kunna fråga varför efter ett uppehåll, och den uppgiften lämnar aldrig telefonen. Din inloggning sparas i telefonens säkra lagring.',
+          'Appen sparar dina svar, dina svar i Bokens kontroller och den lektion som du senast öppnade, dina inställningar, de frågor som du har sparat och dina svar om dig själv på telefonen. Rapporter som väntar på att skickas ligger kvar tills servern har tagit emot dem. Appen sparar också när du senast använde den, för att kunna fråga varför efter ett uppehåll, och den uppgiften lämnar aldrig telefonen. Din inloggning sparas i telefonens säkra lagring.',
           'Uppgifterna på telefonen finns kvar tills du tar bort appen eller rensar dess data.',
         ],
       },

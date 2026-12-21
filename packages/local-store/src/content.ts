@@ -1,6 +1,8 @@
 import {
   parseRelease,
   type ContentPackage,
+  type Lesson,
+  type Moment,
   type Provision,
   type Question,
   type Released,
@@ -20,6 +22,10 @@ export type StoredQuestion = Omit<Released<Question>, FlowField>;
 export type StoredRoadSign = Omit<Released<RoadSign>, FlowField>;
 /** A theory section as the app shows it. */
 export type StoredTheorySection = Omit<Released<TheorySection>, FlowField>;
+/** A moment of the book and the plan, as the app shows it. */
+export type StoredMoment = Omit<Released<Moment>, FlowField>;
+/** The lesson of a moment with its check, as the app shows it. */
+export type StoredLesson = Omit<Released<Lesson>, FlowField>;
 
 /** The content release of a package that the device holds. */
 export interface InstalledRelease {
@@ -64,7 +70,14 @@ export function installRelease(db: Database, data: unknown, installedAt: string)
   const packageId = release.package.id;
 
   db.withTransactionSync(() => {
-    for (const table of ['questions', 'road_signs', 'theory_sections', 'releases']) {
+    for (const table of [
+      'questions',
+      'road_signs',
+      'theory_sections',
+      'moments',
+      'lessons',
+      'releases',
+    ]) {
       db.runSync(`DELETE FROM ${table} WHERE package = ?`, [packageId]);
     }
     db.runSync(
@@ -98,6 +111,18 @@ export function installRelease(db: Database, data: unknown, installedAt: string)
       db.runSync(
         'INSERT INTO theory_sections (package, id, version, test_area, content) VALUES (?, ?, ?, ?, ?)',
         [packageId, section.id, section.version, section.testArea, shown(section)],
+      );
+    }
+    for (const moment of release.moments) {
+      db.runSync(
+        'INSERT INTO moments (package, id, version, test_area, content) VALUES (?, ?, ?, ?, ?)',
+        [packageId, moment.id, moment.version, moment.testArea, shown(moment)],
+      );
+    }
+    for (const lesson of release.lessons) {
+      db.runSync(
+        'INSERT INTO lessons (package, id, version, moment, content) VALUES (?, ?, ?, ?, ?)',
+        [packageId, lesson.id, lesson.version, lesson.moment, shown(lesson)],
       );
     }
   });
@@ -198,13 +223,45 @@ export function publishedTheorySections(
 }
 
 /**
+ * The moments of the package's release on the device, in the order of their
+ * IDs (SWR-APP-047). The app orders them for the book or the plan.
+ */
+export function publishedMoments(db: Database, packageId: string): StoredMoment[] {
+  return contents(db, 'moments', packageId) as StoredMoment[];
+}
+
+/**
+ * The IDs of the moments that have a lesson in the package's release on the
+ * device. In the pilot, the lessons come a few at a time.
+ */
+export function momentsWithLessons(db: Database, packageId: string): Set<string> {
+  const rows = db.getAllSync<{ moment: string }>('SELECT moment FROM lessons WHERE package = ?', [
+    packageId,
+  ]);
+  return new Set(rows.map((row) => row.moment));
+}
+
+/** The lesson of a moment in the package's release on the device, if it has one (SWR-APP-159). */
+export function lessonOf(
+  db: Database,
+  packageId: string,
+  momentId: string,
+): StoredLesson | undefined {
+  const rows = db.getAllSync<{ content: string }>(
+    'SELECT content FROM lessons WHERE package = ? AND moment = ?',
+    [packageId, momentId],
+  );
+  return rows.map((row) => JSON.parse(row.content) as StoredLesson).at(0);
+}
+
+/**
  * The items of one table, as the store wrote them from a parsed release. A
  * change of the release format reinstalls the release (installRelease), so
  * the stored JSON always has the shape of the current format.
  */
 function contents(
   db: Database,
-  table: 'questions' | 'road_signs' | 'theory_sections',
+  table: 'questions' | 'road_signs' | 'theory_sections' | 'moments',
   packageId: string,
   testArea?: string,
 ): unknown[] {

@@ -3,7 +3,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import type { Access } from './access';
-import { hrefOf, lockedFunctionOf, progressLock, signInFor, studyLock } from './locks';
+import { hrefOf, lockedFunctionOf, momentLock, progressLock, signInFor, studyLock } from './locks';
 
 describe('which functions show locked (SWR-APP-096)', () => {
   it.each<[Access, string, string]>([
@@ -16,6 +16,34 @@ describe('which functions show locked (SWR-APP-096)', () => {
   ])('with the access %s, the study is %s and the progress %s', (access, study, progress) => {
     expect(studyLock(access)).toBe(study);
     expect(progressLock(access)).toBe(progress);
+  });
+});
+
+describe('which moments of Boken show locked (SWR-APP-183)', () => {
+  it.each<[Access, string, string]>([
+    ['open', 'open', 'open'],
+    ['granted', 'open', 'open'],
+    ['signed out', 'open', 'locked'],
+    ['none', 'open', 'locked'],
+    ['checking', 'hidden', 'hidden'],
+    ['other account', 'hidden', 'hidden'],
+  ])('with the access %s, a free moment is %s and another %s', (access, free, other) => {
+    expect(momentLock(access, true)).toBe(free);
+    expect(momentLock(access, false)).toBe(other);
+  });
+
+  it('opens the lesson or the check of the moment after the sign-in', () => {
+    const lesson = {
+      pathname: '/book/lesson',
+      params: { moment: 'se-b-moment-give-way' },
+    } as const;
+    expect(lockedFunctionOf({ next: '/book/lesson', moment: 'se-b-moment-give-way' })).toEqual(
+      lesson,
+    );
+    expect(lockedFunctionOf({ next: '/book/check', moment: 'se-b-moment-give-way' })).toEqual({
+      pathname: '/book/check',
+      params: { moment: 'se-b-moment-give-way' },
+    });
   });
 });
 

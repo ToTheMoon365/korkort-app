@@ -3,14 +3,15 @@
 const COL = [60, 280, 500, 720, 940]; // the API's modules, and the app's clients above them
 const CW = 200;
 const AIX = 1220, AIW = 360; // the AI and ADM column
-const FX = (i) => 60 + i * 220; // the app's functions
+const FX = (i) => 60 + i * 192; // the app's functions
+const FW = 172;
 const KW = 346; // the steps of the content
 const bottom = (N, ids) => Math.max(...ids.map((k) => N[k].y + N[k].h));
 const clients = ['cSignIn', 'cSync', 'cUpdate', 'cPurchase', 'cReports', 'cCoach'];
 const modules = ['mSignIn', 'mSync', 'mContent', 'mAccess', 'mReports', 'mGate'];
 const services = ['xMail', 'xDb', 'xMollie', 'xCockpit', 'xBedrock'];
 const content = ['kContent', 'kBuild', 'kPublish'];
-const fns = ['fPractice', 'fExam', 'fSigns', 'fProgress', 'fCoach', 'fAccess', 'fSettings'];
+const fns = ['fBook', 'fPractice', 'fExam', 'fSigns', 'fProgress', 'fCoach', 'fAccess', 'fSettings'];
 window.SPEC = {
   id: 'system',
   name: 'The whole system',
@@ -24,16 +25,17 @@ window.SPEC = {
     { id: 'newLearner', kind: 'subsystem', x: 920, y: 60, w: 240, h: 140, title: 'Getting to know a new learner', text: ['S31: a welcome, five optional questions and an end'], ux: 'designed', link: '03-new-learner/flowchart.drawio.svg' },
     { id: 'home', kind: 'subsystem', x: 1200, y: 60, w: 380, h: 140, title: 'Home', text: ['S01, S22, S23: where the learner starts to study, and the questions at the start'], ux: 'plain', link: '04-home/flowchart.drawio.svg' },
 
-    { id: 'fPractice', kind: 'subsystem', x: FX(0), y: (N) => N.home.y + N.home.h + 110, w: CW, h: 140, title: 'Practice', text: ['S06 to S10, S20'], ux: 'plain', link: '05-practice/flowchart.drawio.svg' },
-    { id: 'fExam', kind: 'subsystem', x: FX(1), alignTop: 'fPractice', w: CW, h: 140, title: 'Exam', text: ['S11 to S15'], ux: 'plain', link: '06-exam/flowchart.drawio.svg' },
-    { id: 'fSigns', kind: 'subsystem', x: FX(2), alignTop: 'fPractice', w: CW, h: 140, title: 'Road signs', text: ['S18, S19'], ux: 'plain', link: '07-road-signs/flowchart.drawio.svg' },
-    { id: 'fProgress', kind: 'subsystem', x: FX(3), alignTop: 'fPractice', w: CW, h: 140, title: 'Progress', text: ['S16, S21'], ux: 'plain', link: '08-progress/flowchart.drawio.svg' },
-    { id: 'fCoach', kind: 'subsystem', x: FX(4), alignTop: 'fPractice', w: CW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'plain', link: '09-coach/flowchart.drawio.svg' },
-    { id: 'fAccess', kind: 'subsystem', x: FX(5), alignTop: 'fPractice', w: CW, h: 140, title: 'Access and purchase', text: ['S28. Payments are off'], ux: 'plain', link: '10-access-and-purchase/flowchart.drawio.svg' },
-    { id: 'fSettings', kind: 'subsystem', x: FX(6), alignTop: 'fPractice', w: CW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },
+    { id: 'fBook', kind: 'subsystem', x: FX(0), y: (N) => N.home.y + N.home.h + 110, w: FW, h: 140, title: 'Boken', text: ['S39 to S41'], ux: 'designed', link: '04-home/book.drawio.svg' },
+    { id: 'fPractice', kind: 'subsystem', x: FX(1), alignTop: 'fBook', w: FW, h: 140, title: 'Practice', text: ['S06 to S10, S20'], ux: 'plain', link: '05-practice/flowchart.drawio.svg' },
+    { id: 'fExam', kind: 'subsystem', x: FX(2), alignTop: 'fBook', w: FW, h: 140, title: 'Exam', text: ['S11 to S15'], ux: 'plain', link: '06-exam/flowchart.drawio.svg' },
+    { id: 'fSigns', kind: 'subsystem', x: FX(3), alignTop: 'fBook', w: FW, h: 140, title: 'Road signs', text: ['S18, S19'], ux: 'plain', link: '07-road-signs/flowchart.drawio.svg' },
+    { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21'], ux: 'plain', link: '08-progress/flowchart.drawio.svg' },
+    { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'plain', link: '09-coach/flowchart.drawio.svg' },
+    { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Access and purchase', text: ['S28. Payments are off'], ux: 'plain', link: '10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },
 
     // APP: what every function stands on.
-    { id: 'store', kind: 'step', x: 60, y: (N) => bottom(N, fns) + 40, w: 1080, title: 'The local store on the phone (SQLite)', text: ['Every function reads and writes it, also offline, since all study logic runs on the phone (ADR-001): the content releases, the answers, the exams and the settings, kept apart for each account (packages/local-store).'] },
+    { id: 'store', kind: 'step', x: 60, y: (N) => bottom(N, fns) + 40, w: 1080, title: 'The local store on the phone (SQLite)', text: ['Every function reads and writes it, also offline, since all study logic runs on the phone (ADR-001): the content releases with their moments and lessons, the answers and the answers of the checks, the exams and the settings, kept apart for each account (packages/local-store).'] },
     { id: 'voice', kind: 'step', x: 1160, alignTop: 'store', w: 420, title: 'Read-aloud', text: ['The phone\'s own voices for Swedish, English and Arabic (ADR-006).'] },
     { id: 'cSignIn', kind: 'step', x: COL[0], y: (N) => bottom(N, ['store', 'voice']) + 30, w: CW, title: 'The sign-in client', text: ['The codes, the session and the change of address'] },
     { id: 'cSync', kind: 'step', x: COL[1], alignTop: 'cSignIn', w: CW, title: 'The sync client', text: ['At the start, on return and while open (SWR-APP-086, SWR-APP-087)'] },
