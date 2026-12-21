@@ -240,6 +240,25 @@ export const steps: readonly string[] = [
 
   UPDATE releases SET format = 0;
   `,
+  // 9: the study time of each activity on each day (WP-140), for the plan
+  // and Din vecka (SWR-APP-173, SWR-APP-197). It stays on the device in the
+  // pilot. An activity is one practice session, exam, check, lesson, road
+  // sign practice, review or traffic situation, and its time on a day is one
+  // row, so that an activity over midnight counts on both days.
+  `
+  CREATE TABLE study_time (
+    package TEXT NOT NULL,
+    activity_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    activity TEXT NOT NULL,
+    started_at INTEGER NOT NULL,
+    ms INTEGER NOT NULL CHECK (ms >= 0),
+    questions INTEGER NOT NULL DEFAULT 0 CHECK (questions >= 0),
+    PRIMARY KEY (package, activity_id, day)
+  ) STRICT;
+
+  CREATE INDEX study_time_by_day ON study_time (package, day);
+  `,
 ];
 
 /** The schema version that this code expects. */

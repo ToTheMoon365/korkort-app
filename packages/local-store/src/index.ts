@@ -1,6 +1,6 @@
 // The learner's local store on the device (WP-006): the installed content
-// release of each package, the answer events and the exam simulations
-// (WP-008), in SQLite.
+// release of each package, the answer events, the exam simulations (WP-008)
+// and the study time (WP-140), in SQLite.
 export {
   answerEvents,
   recordAnswer,
@@ -77,6 +77,15 @@ export {
   type SurveyQuestion,
   type SurveyReply,
 } from './surveys.ts';
+export {
+  addStudyTime,
+  studiedActivities,
+  studyMinutesByDay,
+  studyTimeByDay,
+  type NewStudyTime,
+  type StudiedActivity,
+  type StudyTime,
+} from './study-time.ts';
 export {
   maxMessageLength,
   maxStackLength,
