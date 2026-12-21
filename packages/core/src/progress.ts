@@ -30,6 +30,13 @@ const overallPriorWeight = 2;
 /** How many exam answers the estimate from practice counts as against the exam simulations of the last 30 days. */
 const examPriorWeight = 35;
 /**
+ * How much of the spread of `LearnerModel` the estimate averages over. The
+ * spread alone made the range of the likely score hold 9 scores in 10 instead
+ * of 8, because it counts no practice answers; at this scale the simulations
+ * of TC-APP-024 and TC-APP-137 hold both the readiness estimate and the range.
+ */
+const spreadScale = 0.7;
+/**
  * Gauss–Hermite nodes and weights, with which the probability of passing is
  * averaged over the uncertainty of the expected shares.
  */
@@ -179,6 +186,52 @@ export interface Readiness {
  * when `readinessData` needs no more answers (SWR-APP-033).
  */
 export function estimateReadiness(request: ReadinessRequest): Readiness {
+  const { areas, chances } = scoreEstimate(request);
+  return { probability: atLeast(chances, request.format.passMark), areas };
+}
+
+/** The likely score of an exam simulation (SWR-APP-174). */
+export interface LikelyScore {
+  /** The expected number of correct answers of the scored questions. */
+  expected: number;
+  /** The lowest score of the range in which the score falls with 80 % probability. */
+  low: number;
+  /** The highest score of that range. */
+  high: number;
+  /** The probability of passing, the share of the scores at or above the pass mark (SWR-APP-031). */
+  probability: number;
+}
+
+/**
+ * Estimates the score of an exam simulation that the format assembles now
+ * (SWR-APP-174), from the same mastery estimates and exam simulations as
+ * `estimateReadiness`: the expected score, and the range from the 10th to the
+ * 90th percentile of the scores, in which the score falls 8 times in 10. The
+ * range is wide after few answers and narrows as the learner answers. Show it
+ * from the 20th answer (SWR-APP-175).
+ */
+export function estimateLikelyScore(request: ReadinessRequest): LikelyScore {
+  const { chances } = scoreEstimate(request);
+  return {
+    expected: chances.reduce((sum, chance, score) => sum + chance * score, 0),
+    // The whole scores whose half points lie within the 10th and 90th
+    // percentiles, so that the range holds close to 8 scores in 10, where
+    // whole percentiles would hold their ends' chances in full.
+    low: Math.min(request.format.scored, Math.max(0, Math.round(percentile(chances, 0.1) + 0.5))),
+    high: Math.max(0, Math.min(request.format.scored, Math.round(percentile(chances, 0.9) - 0.5))),
+    probability: atLeast(chances, request.format.passMark),
+  };
+}
+
+/**
+ * Steps 1 to 5 of `estimateReadiness`: the expected share of each test area,
+ * and the chances of each score of the scored questions, averaged over the
+ * uncertainty of the shares.
+ */
+function scoreEstimate(request: ReadinessRequest): {
+  areas: AreaReadiness[];
+  chances: number[];
+} {
   const model = learnerModel(request);
   const byArea = questionsByArea(request.questions);
   const areas = examAreas(request.format).map((testArea) => {
@@ -190,30 +243,40 @@ export function estimateReadiness(request: ReadinessRequest): Readiness {
     return { testArea, expectedShare: clamp(sum / inArea.length + model.examShift) };
   });
   const spread = model.spread(areas);
-  let probability = 0;
+  const chances = new Array<number>(request.format.scored + 1).fill(0);
   let weights = 0;
   for (const [node, weight] of uncertaintyNodes) {
-    const offset = node * Math.SQRT2 * spread;
+    const offset = node * Math.SQRT2 * spread * spreadScale;
     const shifted = areas.map((area) => ({
       ...area,
       expectedShare: clamp(area.expectedShare + offset),
     }));
-    probability += weight * passProbability(request.format, shifted);
+    scoreChances(request.format, shifted).forEach((chance, score) => {
+      chances[score] = (chances[score] ?? 0) + weight * chance;
+    });
     weights += weight;
   }
-  return { probability: clamp(probability / weights), areas };
+  return { areas, chances: chances.map((chance) => chance / weights) };
 }
 
 /**
  * The chance that the correct scored answers reach the pass mark, when every
  * answer is independent and correct with its area's expected share.
+ */
+export function passProbability(format: ExamFormat, areas: readonly AreaReadiness[]): number {
+  return atLeast(scoreChances(format, areas), format.passMark);
+}
+
+/**
+ * The chances of each score from 0 to the number of scored questions, when
+ * every answer is independent and correct with its area's expected share.
  *
  * The exam leaves a random choice of its questions unscored, and that choice
  * does not depend on the answers. With c correct answers among all the exam's
  * questions, the correct answers among the unscored ones therefore follow the
  * hypergeometric distribution, and the score is c minus them.
  */
-export function passProbability(format: ExamFormat, areas: readonly AreaReadiness[]): number {
+function scoreChances(format: ExamFormat, areas: readonly AreaReadiness[]): number[] {
   let correctInAll = [1];
   let questions = 0;
   for (const testArea of examAreas(format)) {
@@ -224,14 +287,37 @@ export function passProbability(format: ExamFormat, areas: readonly AreaReadines
     questions += count;
   }
   const unscored = questions - format.scored;
-  let passing = 0;
+  const allWays = choose(questions, unscored);
+  const chances = new Array<number>(format.scored + 1).fill(0);
   correctInAll.forEach((chance, correct) => {
-    for (let inUnscored = 0; correct - inUnscored >= format.passMark; inUnscored += 1) {
+    for (let inUnscored = 0; inUnscored <= Math.min(correct, unscored); inUnscored += 1) {
+      const score = correct - inUnscored;
+      if (score > format.scored) continue;
       const ways = choose(correct, inUnscored) * choose(questions - correct, unscored - inUnscored);
-      passing += chance * ways;
+      chances[score] = (chances[score] ?? 0) + (chance * ways) / allWays;
     }
   });
-  return clamp(passing / choose(questions, unscored));
+  return chances;
+}
+
+/** The chance of a score at or above `mark`. */
+function atLeast(chances: readonly number[], mark: number): number {
+  return clamp(chances.slice(mark).reduce((sum, chance) => sum + chance, 0));
+}
+
+/**
+ * Where the scores reach the probability `share`, when each score's chance is
+ * spread evenly over the half points on its sides, so that score k covers
+ * k - 0.5 to k + 0.5.
+ */
+function percentile(chances: readonly number[], share: number): number {
+  let below = 0;
+  for (let score = 0; score < chances.length; score += 1) {
+    const chance = chances[score] ?? 0;
+    if (chance > 0 && below + chance >= share) return score - 0.5 + (share - below) / chance;
+    below += chance;
+  }
+  return chances.length - 0.5;
 }
 
 /** The test areas that the format draws questions from, in its order. */

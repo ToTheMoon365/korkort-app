@@ -35,6 +35,11 @@ export interface LearnerSettings {
   transfer: number;
   /** The chance that the learner forgets a known question on a given day. */
   forget: number;
+  /**
+   * When given, the learner stops after this many answers in practice,
+   * without exam simulations, as a new learner does (TC-APP-137).
+   */
+  answers?: number;
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -55,6 +60,8 @@ export interface SimulatedLearner {
   now: number;
   /** The true chance to pass an exam simulation assembled now, averaged over 20 exams. */
   passRate: number;
+  /** The true chances of each score of such an exam, averaged over the same 20 exams. */
+  scoreChances: number[];
 }
 
 const testAreas = ['area-1', 'area-2', 'area-3', 'area-4', 'area-5'];
@@ -185,13 +192,16 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
     answeredPerArea.reduce((sum, answered) => sum + answered, 0) >= readinessMinimumAnswered &&
     answeredPerArea.every((answered) => answered >= readinessMinimumPerArea);
 
+  const stopAfter = settings.answers;
+  const done = (day: number): boolean =>
+    stopAfter === undefined ? day >= days && canEstimate() : events.length >= stopAfter;
   let day = 0;
-  for (; day < days || !canEstimate(); day += 1) {
+  for (; !done(day); day += 1) {
     time = start + day * dayMs + 17 * 60 * 60 * 1000;
     for (let index = 0; index < count; index += 1) {
       if (known[index] === 1 && random() < settings.forget) known[index] = 0;
     }
-    if (day % examEveryDays === examEveryDays - 1) {
+    if (stopAfter === undefined && day % examEveryDays === examEveryDays - 1) {
       const exam = assembleExam(questions, simulatedFormat, random);
       examSessionIds.add(sessionId(day, true));
       exam.paper.questionIds.forEach((id, position) => {
@@ -200,6 +210,7 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
     }
     const shownAt = new Int32Array(count).fill(-1);
     for (let position = 0; position < perDay; position += 1) {
+      if (stopAfter !== undefined && events.length >= stopAfter) break;
       const index = nextQuestion(day, position, shownAt);
       answer(index, day, position, false);
       shownAt[index] = position;
@@ -215,6 +226,7 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
     return area * (1 - settings.examSlip) + (1 - area) * settings.guess;
   };
   let passRate = 0;
+  const scoreChances = new Array<number>(simulatedFormat.scored + 1).fill(0);
   for (let exam = 0; exam < truthExams; exam += 1) {
     const { key } = assembleExam(questions, simulatedFormat, random);
     let scores = [1];
@@ -228,8 +240,11 @@ function simulateLearner(settings: LearnerSettings, random: Random): SimulatedLe
       scores = next;
     }
     passRate += scores.slice(key.passMark).reduce((sum, value) => sum + value, 0) / truthExams;
+    scores.forEach((chance, score) => {
+      scoreChances[score] = (scoreChances[score] ?? 0) + chance / truthExams;
+    });
   }
-  return { events, examSessionIds, now, passRate };
+  return { events, examSessionIds, now, passRate, scoreChances };
 }
 
 const indexById = new Map(simulatedQuestions.map((question, index) => [question.id, index]));
