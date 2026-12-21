@@ -107,6 +107,7 @@ Everything is described in the [process handbook](docs/01-process/process-handbo
 | `pnpm notices` | Writes the open-source notices that the app shows, after a dependency of the app changes ([tools/deps/licence-texts](tools/deps/licence-texts/README.md)) |
 | `pnpm notices:native` | Lists the native libraries of the Android build with their licence texts, when the licence check asks for it. It needs Java 17 and the Android SDK ([tools/deps/licence-texts](tools/deps/licence-texts/README.md)) |
 | `pnpm check:audit` | Fails on high or critical security advisories |
+| `pnpm simulate:plan` | Runs the analysis of the plan before each delivery: 1,000 simulated learners at each level follow Din plan, and it prints the report of TC-APP-146 and fails when fewer than 9 in 10 of those whose test is 21 days or more ahead are kortklar on the test day. It takes about 8 minutes |
 | `pnpm content:release <folder> --archive <folder>` | Checks a package folder and builds its next content release, with the review sample |
 | `pnpm admin` | The business owner's admin scripts for invitations and the ending of access in the pilot ([tools/admin](tools/admin/README.md)) |
 | `pnpm content:dev-release` | Builds the two releases that the development build of the app installs, after a change to the test package or to `content/se-b`: the release of the test package and the preview of the car B content |

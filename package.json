@@ -20,6 +20,7 @@
     "notices:native": "node tools/deps/write-native-notices.ts",
     "check:audit": "pnpm audit --audit-level high",
     "check:texts": "node tools/i18n/check-texts.ts",
+    "simulate:plan": "node packages/core/test/simulate-plan.ts",
     "content:release": "node tools/content/release.ts",
     "content:dev-release": "node tools/content/dev-release.ts",
     "content:sign": "node tools/content/sign.ts",

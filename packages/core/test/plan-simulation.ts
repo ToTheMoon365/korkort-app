@@ -1,9 +1,9 @@
-// Simulated learners who follow the plan of Din plan, for TC-APP-146 and
-// TC-APP-147. Each learner's chance to answer a knowledge point right starts
-// in the range of their level and rises with each lesson, check and answer,
-// at a speed that differs between learners. Every day the learner takes the
-// steps of today's session in order, as the plan plans them again after each
-// step, and on the planned test day the plan says whether they are kortklar.
+// Simulated learners who follow the plan of Din plan, for TC-APP-146. Each
+// learner's chance to answer a knowledge point right starts in the range of
+// their level and rises with each lesson, check and answer, at a speed that
+// differs between learners. Every day the learner takes the steps of today's
+// session in order, as the plan plans them again after each step, and on the
+// planned test day the plan says whether they are kortklar.
 
 import {
   assembleExam,
@@ -34,7 +34,7 @@ const questionsPerPoint = 4;
 const checkQuestions = 4;
 
 /** 60 moments whose test areas take turns in the plan, each with 3 knowledge points. */
-export const planMoments: PlanMoment[] = Array.from(
+const planMoments: PlanMoment[] = Array.from(
   { length: testAreas.length * momentsPerArea },
   (_, index) => {
     const id = `moment-${String(index + 1)}`;
@@ -51,7 +51,7 @@ export const planMoments: PlanMoment[] = Array.from(
 );
 
 /** 4 questions of each knowledge point: 720 in all, 144 in each test area. */
-export const planQuestions: ExamQuestion[] = planMoments.flatMap((moment) =>
+const planQuestions: ExamQuestion[] = planMoments.flatMap((moment) =>
   moment.knowledgePoints.flatMap((knowledgePoint) =>
     Array.from({ length: questionsPerPoint }, (_, index) => ({
       id: `${knowledgePoint}-q${String(index + 1)}`,
@@ -62,7 +62,7 @@ export const planQuestions: ExamQuestion[] = planMoments.flatMap((moment) =>
 );
 
 /** The car B format of SYS-013, with the 70 questions spread evenly over five test areas. */
-export const planFormat: ExamFormat = {
+const planFormat: ExamFormat = {
   questions: 70,
   scored: 65,
   passMark: 52,
@@ -90,7 +90,7 @@ export interface PlanLearnerSettings {
   onDay?: (day: number, plan: Plan, minutesBefore: number) => void;
 }
 
-export const levelStarts: Readonly<Record<PlanLevel, readonly [number, number]>> = {
+const levelStarts: Readonly<Record<PlanLevel, readonly [number, number]>> = {
   begun: [0.3, 0.5],
   some: [0.5, 0.75],
   soon: [0.65, 0.85],
@@ -385,4 +385,87 @@ function shuffle<T>(items: readonly T[], random: Random): T[] {
     copy[other] = item;
   }
   return copy;
+}
+
+/** How many of the learners in a group are kortklar on their test day. */
+interface KortklarShare {
+  learners: number;
+  share: number;
+}
+
+/** The report of TC-APP-146 for one level. */
+export interface PlanSimulationReport {
+  level: PlanLevel;
+  learners: number;
+  /** Kortklar on the test day, by the days from the start to the test day. */
+  days10to20: KortklarShare;
+  days21to41: KortklarShare;
+  days42to90: KortklarShare;
+  /** The target group: the learners whose test day is 21 days or more ahead. */
+  target: KortklarShare;
+  meanGoal: number;
+  highestGoal: number;
+  meanMinutes: number;
+  /** The mean true chance to pass on the test day. */
+  meanTrueChance: number;
+  /** The share of the learners whose true chance to pass is 9 in 10 or more on the test day. */
+  trueChanceAtNine: number;
+}
+
+function kortklarShare(results: readonly PlanLearnerResult[], from: number, to: number) {
+  const group = results.filter((result) => result.testDay >= from && result.testDay <= to);
+  const kortklar = group.filter((result) => result.kortklarOnTestDay).length;
+  return { learners: group.length, share: kortklar / Math.max(1, group.length) };
+}
+
+function mean(values: readonly number[]): number {
+  return values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
+}
+
+export function simulationReport(
+  level: PlanLevel,
+  results: readonly PlanLearnerResult[],
+): PlanSimulationReport {
+  const goals = results.flatMap((result) => result.goals);
+  return {
+    level,
+    learners: results.length,
+    days10to20: kortklarShare(results, 10, 20),
+    days21to41: kortklarShare(results, 21, 41),
+    days42to90: kortklarShare(results, 42, 90),
+    target: kortklarShare(results, 21, Infinity),
+    meanGoal: mean(goals),
+    highestGoal: Math.max(...goals),
+    meanMinutes: mean(results.flatMap((result) => result.minutes)),
+    meanTrueChance: mean(results.map((result) => result.truePassChance)),
+    trueChanceAtNine:
+      results.filter((result) => result.truePassChance >= 0.9).length / results.length,
+  };
+}
+
+/** The reports as a Markdown table, for the record of the analysis. */
+export function reportTable(reports: readonly PlanSimulationReport[]): string {
+  const percent = (value: number) => `${(100 * value).toFixed(1)} %`;
+  const share = ({ share: value, learners }: KortklarShare) =>
+    `${percent(value)} of ${String(learners)}`;
+  return [
+    '| Level | Learners | Test 10 to 20 days ahead | 21 to 41 days | 42 to 90 days | 21 days or more (target 90 %) | Daily goal, mean and highest | Minutes a day, mean | True chance to pass, mean | True chance 9 in 10 or more |',
+    '|---|---|---|---|---|---|---|---|---|---|',
+    ...reports
+      .map((report) =>
+        [
+          report.level,
+          String(report.learners),
+          share(report.days10to20),
+          share(report.days21to41),
+          share(report.days42to90),
+          share(report.target),
+          `${report.meanGoal.toFixed(0)} and ${String(report.highestGoal)} min`,
+          `${report.meanMinutes.toFixed(0)} min`,
+          percent(report.meanTrueChance),
+          percent(report.trueChanceAtNine),
+        ].join(' | '),
+      )
+      .map((row) => `| ${row} |`),
+  ].join('\n');
 }
