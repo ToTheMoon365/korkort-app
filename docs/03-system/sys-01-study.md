@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.4
-date: 2026-12-20
+version: 1.5
+date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -869,11 +869,12 @@ id: SYS-046
 title: Study reminders
 type: functional
 status: approved
-priority: could
-phase: launch
+priority: should
+phase: pilot
 parents: STK-012
+sources: D-165
 verification: test
-rationale: Reminders help learners keep to the plan.
+rationale: Reminders help learners keep to the plan. They come into the pilot with the plan follower, and the learner is asked once, the first time that the learner reaches the daily goal (D-165).
 ```
 
 ### SYS-047 Video media
@@ -1289,7 +1290,7 @@ rationale: Finding every risk in a scene trains the scanning of the road that ha
 
 ## 9. Moments, checks and the plan
 
-The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to kortklar (D-151, D-152, D-154, D-155).
+The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to kortklar (D-151, D-152, D-154, D-155). The plan follower tells the learner every day whether the plan holds (D-165).
 
 ### SYS-205 Moments
 
@@ -1529,6 +1530,108 @@ verification: test
 rationale: On the test day, new questions only make the learner unsure, and after a break, questions that the learner knew bring them back, as the approved chart of the next step says (D-153).
 ```
 
+### SYS-220 Keeping to the plan
+
+From the learner's third day of study, the system shall tell a learner who has a planned test date every day whether the learner will be kortklar by that date at the pace of the last 14 days, and the minutes of study a day that the date needs.
+
+```req
+id: SYS-220
+title: Keeping to the plan
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-165
+verification: test
+rationale: A plan without a follower is only a list. The learner needs to know every day whether the plan holds, said as facts and never as pressure (D-165).
+```
+
+### SYS-221 Moving the test
+
+When the planned test date would need more than 120 minutes of study a day, the system shall suggest once for each planned test date that the learner moves the test to the day of the forecast of kortklar or later.
+
+```req
+id: SYS-221
+title: Moving the test
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-165
+verification: test
+rationale: A learner who cannot be ready in time does better to move the test than to fail it, and the forecast says when the learner can be ready (D-165).
+```
+
+### SYS-222 Booking the test
+
+For a learner without a planned test date, the system shall suggest booking the test when the learner is kortklar or the forecasts of kortklar of the last 7 days differ by at most 7 days.
+
+```req
+id: SYS-222
+title: Booking the test
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-165
+verification: test
+rationale: A learner without a test date does not know when to book, and a forecast that has held for a week is a date that the learner can trust (D-165).
+```
+
+### SYS-223 Study time by part
+
+The system shall show the learner the study time of each of the last 7 days, and of the weeks before them, split by the part of the app in which the learner studied.
+
+```req
+id: SYS-223
+title: Study time by part
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-165
+verification: test
+rationale: The PO asked that the learner sees how active they are, and in which parts of the app they spend their time (D-165).
+```
+
+### SYS-224 Plan reaches kortklar
+
+Of simulated learners who study the daily goal on every day before a planned test date between 10 and 90 days ahead, and whose daily goal stays at or below 120 minutes, at least 90 % shall be kortklar on the planned test day, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
+
+```req
+id: SYS-224
+title: Plan reaches kortklar
+type: quality
+status: approved
+priority: should
+phase: pilot
+parents: STK-012
+sources: D-165
+verification: analysis
+rationale: STK-012 promises a daily plan that leads to readiness by the test date. The plan is validated by simulation before its code, and in the pilot against the results that learners report (D-165, SYS-052).
+```
+
+### SYS-225 Forecast accuracy
+
+For simulated learners who become kortklar, the forecast of kortklar made 14 days before they become kortklar shall be within 7 days of that day for at least 80 % of them, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
+
+```req
+id: SYS-225
+title: Forecast accuracy
+type: quality
+status: approved
+priority: should
+phase: pilot
+parents: STK-012, STK-008
+sources: D-165
+verification: analysis
+rationale: Din plan says "Kortklar runt 20 januari", and the learner books the test from it (SYS-222), so the date must hold (D-165).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -1538,3 +1641,4 @@ rationale: On the test day, new questions only make the learner unsure, and afte
 | 1.2 | 2026-12-18 | Change request for D-140: SYS-179 suggests where a learner starts practising from the level that the learner gave. |
 | 1.3 | 2026-12-20 | Change request for D-144 and D-146: section 8 adds the traffic situations, SYS-180 to SYS-197. The pilot gets the right-of-way order, the decision and the stopping distance, and the launch gets the hazard to tap and the risks to find. SYS-198 and SYS-199 name the misunderstandings that wrong answers show, from the launch. SYS-200 and SYS-201 give the coach a simpler explanation and a link to a situation. SYS-043 makes the theory lessons with animated scenes, SYS-044 links a question to its lesson, and SYS-202 reads the lessons aloud. |
 | 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of kortklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |
+| 1.5 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 tells the learner every day whether the plan holds, SYS-221 suggests moving a test that cannot be made, SYS-222 suggests booking the test, SYS-223 shows the study time by part, and SYS-224 and SYS-225 set how the plan and its forecast are validated. SYS-046, the study reminders, moves from the launch to the pilot and from could to should. |
