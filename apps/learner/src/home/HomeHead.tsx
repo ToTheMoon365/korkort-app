@@ -204,11 +204,32 @@ function intoBar(
 }
 
 /** Where the score's two texts lie at rest and in the bar. */
-interface ScorePlaces {
+export interface ScorePlaces {
   number: Place;
   of: Place;
   barNumber: Place;
   barOf: Place;
+}
+const unmeasured: ScorePlaces = {
+  number: nowhere,
+  of: nowhere,
+  barNumber: nowhere,
+  barOf: nowhere,
+};
+
+/**
+ * Gathers where the score's texts lie as they are laid out, and gives each
+ * whole set of places to `give`. A shared value set on the JavaScript thread
+ * reaches the UI thread later, so a place must never be added to what the
+ * shared value gives back there: that loses the places set just before, and
+ * the score then stopped under the bar (the PO, 2026-12-22).
+ */
+export function gatherPlaces(give: (places: ScorePlaces) => void) {
+  let places = unmeasured;
+  return (key: keyof ScorePlaces, part: keyof Place) => (layout: LayoutRectangle) => {
+    places = { ...places, [key]: { ...places[key], [part]: layout } };
+    give(places);
+  };
 }
 
 /**
@@ -309,19 +330,14 @@ export function HomeHead({
   const wordsTop = top + measures.wordsTop * fit;
   const wordsWidth = width - (20 + measures.ringFromEnd + measures.collar / 2 + 12) * fit;
 
-  // Where the score's two texts lie at rest and in the bar, measured once they are laid out.
-  const score = useSharedValue<ScorePlaces>({
-    number: nowhere,
-    of: nowhere,
-    barNumber: nowhere,
-    barOf: nowhere,
-  });
-  function measure(key: 'number' | 'of' | 'barNumber' | 'barOf', part: 'row' | 'text') {
-    return (layout: LayoutRectangle) => {
-      const now = score.get();
-      score.set({ ...now, [key]: { ...now[key], [part]: layout } });
-    };
-  }
+  // Where the score's two texts lie at rest and in the bar, measured once they
+  // are laid out, gathered on the JavaScript thread and given whole to the UI thread.
+  const score = useSharedValue<ScorePlaces>(unmeasured);
+  const [measure] = useState(() =>
+    gatherPlaces((places) => {
+      score.set(places);
+    }),
+  );
 
   const fieldProps = useAnimatedProps(() => ({
     d: fieldAt(shrunk(scroll.get(), collapse), width, rest, bar),
