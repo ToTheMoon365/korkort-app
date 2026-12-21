@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.49
+version: 1.50
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 143 test cases: 24 unit, 14 component, 8 integration, 87 system, 6 review, 4 analysis.
+This file has 145 test cases: 24 unit, 16 component, 8 integration, 87 system, 6 review, 4 analysis.
 
 ## 1. Practice
 
@@ -1760,16 +1760,40 @@ level: system
 status: approved
 ```
 
-### TC-APP-143 The states explained
+### TC-APP-143 The meaning of a state
 
-Open Boken and scroll to its end in Swedish, English and Arabic, and with TalkBack. Expected: the end shows the four symbols of the states, each with its word, in the order understood, partly understood, not understood and not done. In Arabic they stand right to left, and TalkBack reads each word.
+Open Boken with four moments, one in each state, the latest check of the partly understood and the not understood moments with wrong answers, and tap the state symbol of each, in Swedish, English and Arabic and with TalkBack. Expected: a dialog opens in the middle of the screen with the state's symbol and word in a head of the state's colour, the moment's name, the result of the latest check and the meaning of the state. Partly and not understood list the questions answered wrong in the latest check, without their right answers, and offer "Läs lektionen" and "Gör om kontrollen". Understood offers "Klar", which closes the dialog, and "Gör om kontrollen", and not done offers "Läs lektionen" and "Gör kontrollen". "Läs lektionen" opens the lesson, the links start the check, and the cross, a tap outside the dialog and back close it. The symbol's touch target is at least 48 dp, TalkBack reads the state's word and that a tap explains it, and in Arabic the dialog runs right to left.
 
 ```test
 id: TC-APP-143
-title: The states explained
+title: The meaning of a state
 verifies: SWR-APP-184
 level: component
-status: passed
+status: approved
+```
+
+### TC-APP-144 Check at the end of a lesson
+
+Open a lesson that is longer than the screen and one that fits on it, at 100 % and 200 % text size, and with TalkBack. Expected: in the long lesson, "Gör kontrollen" is not enabled, its button fills as the learner scrolls, and the hint says that the check opens at the end. Scrolling to the end enables the button, which then starts the check, and scrolling up again leaves it enabled. In the short lesson the button is enabled at once. TalkBack reads the closed button as dimmed with the hint, and the row of the moment in Boken starts the check without the lesson.
+
+```test
+id: TC-APP-144
+title: Check at the end of a lesson
+verifies: SWR-APP-185
+level: component
+status: approved
+```
+
+### TC-APP-145 Sources of a paragraph
+
+Open a lesson whose paragraphs cite one section of a source, two sections of the same source, two sources, and a source with a short name. Expected: each source is named once under its paragraph, by its short name where it has one, with its sections after it, and each section opens the wording of its provision with the full name. Each section has a touch target of at least 48 dp, and TalkBack reads the source's name with the section.
+
+```test
+id: TC-APP-145
+title: Sources of a paragraph
+verifies: SWR-APP-186
+level: component
+status: approved
 ```
 
 ## Change log
@@ -1826,3 +1850,4 @@ status: passed
 | 1.47 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds TC-APP-125 to TC-APP-141 for the lesson and its read-aloud, the check and the state of a moment, Din plan's road, its order and the moment of now, the next step with its reason and kortklar, the forecast, the study time, the likely score, the answers of the checks, the warm-up and the first result. TC-APP-036 opens the book and the lesson of a question's moment, TC-APP-038 checks the daily goal in minutes, and TC-APP-124 starts a beginner with the plan's first moment. The introduction counts every test case. |
 | 1.48 | 2026-12-21 | Change request for D-156 and D-157: TC-APP-129 checks that a row shows the state as a symbol only. TC-APP-142 verifies the free moments, and TC-APP-143 the symbols explained at the end of Boken. |
 | 1.49 | 2026-12-21 | WP-132: TC-APP-128 and TC-APP-143 pass in the automated tests of the core, the store and Boken. The introduction counts TC-APP-142 and TC-APP-143. |
+| 1.50 | 2026-12-21 | Change request for D-159 and D-160: TC-APP-143 tests the dialog that a tap on a state symbol opens, instead of the states explained at the end of Boken, and goes back to approved. TC-APP-144 tests that the check opens at the end of a lesson, and TC-APP-145 the sources of a paragraph. |

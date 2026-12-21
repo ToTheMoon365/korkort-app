@@ -206,11 +206,11 @@ const bookPageFree = () => `${BOOK_TITLE}
 
 // A screen of Boken: the back button, the tag of Boken, the page and its button. `scroll` moves the page
 // under the bar of the back button, which gets a line when the page has scrolled.
-const bookScreen = ({ body, button, quiet = [], scroll = 0, extra = '', top = 92 }) => `<div class="phone">
+const bookScreen = ({ body, button, quiet = [], scroll = 0, extra = '', top = 92, foot }) => `<div class="phone">
     <div class="layer"><div class="part" style="top:${top - scroll}px">${body}</div></div>
     ${scroll > 0 ? '<div class="bar"></div>' : ''}<div class="footfade"></div>
     <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(BK)}</div>${extra}
-    <div class="gb"></div>${footer({ labels: [[button, 1]], quiet })}${statusBar}</div>`;
+    <div class="gb"></div>${foot ?? footer({ labels: [[button, 1]], quiet })}${statusBar}</div>`;
 
 // ---------------------------------------------------------------- S40 A lesson
 
@@ -266,6 +266,77 @@ const endPage = () => `<div class="endtitle">${stateMark('partly', 30)}<span>Del
     ${prow({ name: 'Gör om kontrollen', line: '4 frågor · ca 2 min' })}
     ${prow({ name: 'Öva på provfrågorna', line: 'Frågor som på provet, om momentet' })}`;
 
+// ---------------------------------------------------------------- C34 what a state means (proposed)
+
+// A tap on a moment's symbol opens a dialog in the middle of the screen (D-159, proposed by the PO on
+// 2026-12-21), in place of the symbols explained at the end of Boken. Its head takes the colour of the
+// state, with the symbol and the word, and keeps one height in every state. Under it stand the moment, what
+// the latest check showed and what the state means, and what the learner should practise: the questions
+// missed in the latest check, without their answers, so that the lesson gives them. The button leads on,
+// to the lesson, and the link to the check. A tap outside, the cross or back closes it.
+const STATE_DIALOG = {
+  understood: { title: 'Förstått', head: '#e2f3e7' },
+  partly: { title: 'Delvis förstått', head: '#fcebd8' },
+  not: { title: 'Inte förstått', head: '#fbe3e0' },
+  none: { title: 'Inte gjort', head: '#eeebe5' },
+};
+const stateDialog = ({ state, moment, result, meaning, practise = [], button, link }) => {
+  const look = STATE_DIALOG[state], ink = MSTATE[state].ink;
+  return `<div class="scrim"></div><div class="sdialog">
+    <div class="shead" style="background:${look.head}">${stateMark(state, 36)}
+      <div class="stitle" style="color:${ink}">${look.title}</div>
+      <span class="sclose">${icon('x', 22, 'var(--text)', 2.2)}</span></div>
+    <div class="sbody"><div class="smoment">${moment}</div><div class="smeaning"><b>${result}</b> ${meaning}</div>
+      ${practise.length ? `<div class="hl spl" style="color:${ink}">Det här behöver du öva på</div>
+      <ol class="spractise">${practise.map(q => `<li>${q}</li>`).join('')}</ol>` : ''}</div>
+    <div class="sfoot"><div class="btn"><span>${button}</span></div><div class="quiet"><div class="centre">${link}</div></div></div>
+  </div>`;
+};
+// A screen with the dialog over it: the scrim covers the page, its footer and the bar, and the status bar
+// stays on top, as Android draws it.
+const withDialog = (screen, dialog) => screen.replace(/<\/div>\s*$/, `${dialog}${statusBar}</div>`);
+const DIALOGS = {
+  understood: stateDialog({ state: 'understood', moment: 'Grundregler och polisens anvisningar', result: '4 av 4 rätt på senaste kontrollen.',
+    meaning: 'Du har förstått momentet. Gör gärna om kontrollen inför provet, så sitter det kvar.', button: 'Klar', link: 'Gör om kontrollen' }),
+  partly: stateDialog({ state: 'partly', moment: 'Körfält och körfältsbyte', result: '3 av 4 rätt på senaste kontrollen.',
+    meaning: 'Du kan det mesta. Läs om det du missade, och gör sedan om kontrollen.',
+    practise: ['Vem ska lämna företräde när du byter körfält?'], button: 'Läs lektionen', link: 'Gör om kontrollen' }),
+  not: stateDialog({ state: 'not', moment: 'Placering och avstånd', result: '1 av 4 rätt på senaste kontrollen.',
+    meaning: 'Läs lektionen igen med de här frågorna i tankarna, och gör sedan om kontrollen.',
+    practise: ['Var på vägen ska du köra när inget annat gäller?', 'Hur långt avstånd ska du hålla till bilen framför dig?', 'Var ska du placera bilen inför en vänstersväng?'],
+    button: 'Läs lektionen', link: 'Gör om kontrollen' }),
+  none: stateDialog({ state: 'none', moment: 'Väjningsplikt och högerregeln', result: 'Du har inte gjort kontrollen än.',
+    meaning: 'Läs lektionen och gör sedan kontrollen, så ser du vad du har förstått och vad du behöver öva på.', button: 'Läs lektionen', link: 'Gör kontrollen' }),
+};
+
+// The paragraphs of the lesson Kontrollamporna i bilen (WP-129), each with its sources as the app shows them
+// today (`full`) and as proposed (`short`): the short name of each law, and its sections.
+const CONTROLS_LESSON = [["En tänd kontrollampa visar att något i bilen är påslaget eller avslaget, att något fungerar eller inte, att något är i rätt eller fel läge, eller att ett fel har uppstått.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 2.5"], [["Unece 121", ["punkt 2.5"]]]], ["En kontrollampa ska bara lysa när den visar ett fel eller ett läge som den övervakar, eller vid en kontroll av att lampan fungerar.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.3.5"], [["Unece 121", ["punkt 5.3.5"]]]], ["Internationella föreskrifter om bilars reglage och kontrollampor bestämmer vilken färg många kontrollampor ska ha.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["punkt 5.4"]]]], ["Kontrollampan för helljuset är blå.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollampan för körriktningsvisarna är grön.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollampan för säkerhetsbältet är röd.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollamporna för fel i ABS-systemet, för fel i motorn och för det bakre dimljuset är gula.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollampan som visar en avstängd krockkudde för passageraren är gul.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollamporna för oljetrycket, motorns kylvätsketemperatur och batteriets laddning är som regel röda.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Kontrollampan för bränslenivån är som regel gul.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["Dessa fyra lampor får också lysa i andra färger för att ge olika meddelanden, enligt en internationell standard för färgerna.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) tabellen över manöverorgan, kontrollampor och visare", "Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["tabellen", "punkt 5.4"]]]], ["För kontrollampor som föreskrifterna inte räknar upp får tillverkaren själv välja färg. Färgen ska följa den internationella standarden och får inte störa eller skymma märkningen av de kontrollampor, reglage och visare som föreskrifterna räknar upp.", ["Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) punkt 5.4"], [["Unece 121", ["punkt 5.4"]]]]];
+
+// ---------------------------------------------------------------- S40 reading a lesson (proposed, D-160)
+
+// The PO found the lessons dense on the phone on 2026-12-21: with the real lessons, a short paragraph could
+// carry two source tags longer than itself. Proposed: under each paragraph a quiet line of its sources, with
+// the short name of each law and its sections as the links, and more room between the paragraphs. Gör
+// kontrollen opens when the learner has scrolled to the end. Until then the button fills in Boken's colour
+// as they read, and the line under it says why it waits. The line under the tag goes, as the button shows
+// the same.
+const sourceLine = groups => `<div class="srcline">${icon('scale', 14, BK.ink, 2)}<span>${groups
+  .map(([name, sections]) => `${name} ${sections.map(section => `<b>${section}</b>`).join('<i> · </i>')}`).join('<i> · </i>')}</span></div>`;
+const controlsPage = proposed => `<div class="llabel" style="color:${BK.ink}">Kapitel 1 · Fordonskännedom och manövrering</div>
+    <div class="ltitle">Kontrollamporna i bilen</div>
+    ${CONTROLS_LESSON.map(([text, full, short]) => proposed
+      ? `<p class="ltext airy">${text}</p>${sourceLine(short)}`
+      : `<p class="ltext">${text}</p>${full.map(t => source(t).replace('class="source"', 'class="source grow"')).join(' ')}`).join('')}`;
+// The button waits while the lesson has more to read: a track in a warm grey, filled in Boken's colour as far
+// as the learner has read, with the label in Boken's ink at 4.5 to 1 or more on both. At the end it turns
+// the app's blue, and the line under it gives the length of the check.
+const readFoot = share => share < 1
+  ? `<div class="foot" style="top:${FOOT}px"><div class="btn readwait"><i style="width:${n(share * 100)}%"></i><span>Gör kontrollen</span></div>
+      <div class="quiet"><div class="centre waithint">${icon('chevron-down', 18, 'var(--muted)', 2.2)}<span>Läs till slutet, så öppnas kontrollen</span></div></div></div>`
+  : footer({ labels: [['Gör kontrollen', 1]], quiet: [['centre', 1, 0, '<span class="today">4 frågor · ca 2 min</span>']] });
+const CONTROLS_END_SCROLL = 1040;
+
 // ---------------------------------------------------------------- the screens
 
 const BOOK = {
@@ -279,4 +350,9 @@ const BOOK = {
   right: () => checkScreen(0),
   wrong: () => checkScreen(1),
   end: () => bookScreen({ body: endPage(), button: 'Läs igen' }),
+  state: state => withDialog(BOOK.rules(), DIALOGS[state]),
+  controlsToday: () => bookScreen({ body: controlsPage(false), button: 'Gör kontrollen', extra: readLine(0.12),
+    quiet: [['centre', 1, 0, '<span class="today">4 frågor · ca 2 min</span>']] }),
+  controlsReading: () => bookScreen({ body: controlsPage(true), foot: readFoot(0.35) }),
+  controlsEnd: () => bookScreen({ body: controlsPage(true), scroll: CONTROLS_END_SCROLL, foot: readFoot(1) }),
 };
