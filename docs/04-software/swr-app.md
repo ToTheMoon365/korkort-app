@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.58
-date: 2026-12-21
+version: 1.59
+date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -3244,6 +3244,23 @@ verification: test
 rationale: The learner sees the whole day at once and starts it with one button at the bottom, where every page has it (D-162, D-165). A step done shows what its check gave, so that the learner sees at once what needs care, and an exam simulation, the longest step, is told a day ahead (D-166). A learner who wants more may go on, as the chart of the next step says (D-153). On the test day only a calm start counts, not the minutes.
 ```
 
+### SWR-APP-205 Steps done today folded
+
+When two or more steps are done today, the app shall show them in today's session as one row that gives their number and how many checks gave each state, and that shows the steps done, each as SWR-APP-190 shows it, while the learner has opened it with a tap. The row shall be closed each time Din plan comes into view.
+
+```req
+id: SWR-APP-205
+title: Steps done today folded
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-169
+verification: test
+rationale: On a long day the steps done would fill the card, so that what comes next falls out of sight (D-169). One row keeps the card short and still says what the day gave, and the steps stay one tap away.
+```
+
 ### SWR-APP-191 Phase
 
 The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is kortklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
@@ -3528,3 +3545,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
 | 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |
 | 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
+| 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |

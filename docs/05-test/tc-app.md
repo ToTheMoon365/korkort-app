@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.57
-date: 2026-12-21
+version: 1.58
+date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1978,6 +1978,18 @@ level: unit
 status: passed
 ```
 
+### TC-APP-161 Steps done today folded
+
+Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner who has done one check today, which gave Förstått. Then let the learner do two more checks, which give Förstått and Delvis, and an exam simulation, open Din plan, tap the row of the steps done, tap it again, open it once more, leave Din plan and come back. Repeat with a learner whose steps done today are an exam simulation and Övning. Expected: with one step done, the step stands as a row of its own with Förstått. With four steps done, one row says Gjort idag · 4 steg with the flags 2 förstådda and 1 delvis, and the steps done are hidden. A tap shows the four steps, each with its flag or Klart, and TalkBack says that the row is open; a second tap hides them. Back on Din plan, the row is closed. The second learner's row says Gjort idag · 2 steg, without flags.
+
+```test
+id: TC-APP-161
+title: Steps done today folded
+verifies: SWR-APP-205
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2040,3 +2052,4 @@ status: passed
 | 1.55 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. TC-APP-135, TC-APP-147 and TC-APP-154 are not run, because SWR-APP-172, SYS-225 and SWR-APP-195 are deprecated, and they stay for traceability. TC-APP-038 sets the daily goal from the minutes left alone. TC-APP-133 puts the mistakes of an exam simulation first also 40 days before the test, and starts a day with a moment not understood or 10 weak questions. TC-APP-146 sets its target for the learners whose test is 21 days or more ahead. TC-APP-149 counts the gaps and the weak questions in the exam training, TC-APP-150 adds every moment checked, TC-APP-152 keeps only the pause, TC-APP-153 tests the head of Din plan without a forecast, TC-APP-155 suggests booking once the learner is kortklar, and TC-APP-159 drops the colours of the statuses that went. TC-APP-160 tests the weak questions. |
 | 1.56 | 2026-12-21 | WP-140: TC-APP-038, TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass in the automated tests of the core, the store and the app. TC-APP-146 passes in the analysis of 1,000 learners at each level, which `pnpm simulate:plan` runs: of the learners whose test is 21 days or more ahead, 95.1 % who had just begun, 98.6 % who had studied some and 97.8 % whose test was soon are kortklar on the test day. The tests run its first 100 learners at each level against the same target. TC-APP-160 gives answers that give its mastery estimates of 0.79, 0.58 and 0.91, because the answers of 1.55 could not give 0.7, 0.6 and 0.9, and the expected order stays the same. |
 | 1.57 | 2026-12-21 | D-168: TC-APP-153 expects the title Kortklar with the day since when under it, and each title on one line. |
+| 1.58 | 2026-12-22 | D-169: TC-APP-161 for the steps done today, folded into one row from the second. |
