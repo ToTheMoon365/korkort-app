@@ -45,6 +45,14 @@ describe('the symbol of a state (SWR-APP-164)', () => {
       expect(contrast(ink, colours.background)).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  it('TC-APP-143 draws each symbol at 3 to 1 or more, and writes each word at 4.5 to 1 or more, on the head of its dialog', () => {
+    for (const state of stateOrder) {
+      const { mark, ink, head } = stateLooks[state];
+      expect(contrast(mark, head)).toBeGreaterThanOrEqual(3);
+      expect(contrast(ink, head)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });
 
 describe("TC-APP-057 the contrast of Boken's colours (SWR-APP-075)", () => {
@@ -53,6 +61,11 @@ describe("TC-APP-057 the contrast of Boken's colours (SWR-APP-075)", () => {
     expect(contrast(bookColours.ink, bookColours.pill)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(colours.text, bookColours.tint)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(colours.mutedText, bookColours.tint)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('TC-APP-144 writes Gör kontrollen at 4.5 to 1 or more on its track and on its fill while it waits', () => {
+    expect(contrast(bookColours.ink, bookColours.readWait)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(bookColours.ink, bookColours.readFill)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('draws the edge of an answer option and the green of a ring at 3 to 1 or more where it marks a state', () => {

@@ -12,7 +12,7 @@ export const bookColours = {
   tint: '#eef5db',
   /** The tag of Boken, the number of a chapter and the Nu pill. */
   pill: '#dfecbc',
-  /** How far the learner has read, and the answered questions of a check. */
+  /** The answered questions of a check. */
   line: '#a3c35c',
   /** Texts in Boken's colour, on its tint and its pill. */
   ink: '#46591a',
@@ -24,20 +24,29 @@ export const bookColours = {
   rowLine: '#eee8de',
   /** The round behind the lock of a locked moment. */
   lockRound: '#f1eee8',
-  /** The track of the line of how far the learner has read. */
-  readTrack: '#ece6dc',
+  /** The dots between the sources of a paragraph, which are decoration (D-160). */
+  sourceDot: '#b9b2a6',
+  /** The track of Gör kontrollen while the lesson has more to read, with Boken's ink at 6.7 to 1 (D-160). */
+  readWait: '#f1eee8',
+  /** How far the learner has read, which fills the track, with Boken's ink at 5.6 to 1 (D-160). */
+  readFill: '#cfe39b',
   /** The edge of an answer option of a check. */
   optionEdge: '#d6cfc3',
 } as const;
 
-/** How a state of a moment looks: its symbol's colour, its word's colour, and how much of the symbol is filled. */
+/**
+ * How a state of a moment looks: its symbol's colour, its word's colour, how
+ * much of the symbol is filled, and the head of the dialog that explains it.
+ */
 interface StateLook {
-  /** Draws the symbol, at 3 to 1 or more on white. */
+  /** Draws the symbol, at 3 to 1 or more on white and on the head. */
   mark: string;
-  /** Writes the word, at 4.5 to 1 or more on white and on the milk white. */
+  /** Writes the word, at 4.5 to 1 or more on white, on the milk white and on the head. */
   ink: string;
   /** The share of the symbol that is filled, as a ring fills. */
   fill: number;
+  /** The soft tint of the state behind the head of the dialog (C34, D-159). */
+  head: string;
 }
 
 /**
@@ -46,13 +55,13 @@ interface StateLook {
  * quarter in red when fewer were, and empty in grey before the first check.
  */
 export const stateLooks: Readonly<Record<MomentState, StateLook>> = {
-  understood: { mark: '#16a34a', ink: colours.correct, fill: 1 },
-  'partly understood': { mark: '#d26a0c', ink: colours.warning, fill: 0.5 },
-  'not understood': { mark: '#c9372c', ink: colours.incorrect, fill: 0.25 },
-  'not done': { mark: colours.border, ink: colours.mutedText, fill: 0 },
+  understood: { mark: '#16a34a', ink: colours.correct, fill: 1, head: '#eef8f1' },
+  'partly understood': { mark: '#d26a0c', ink: colours.warning, fill: 0.5, head: '#fcebd8' },
+  'not understood': { mark: '#c9372c', ink: colours.incorrect, fill: 0.25, head: '#fbe3e0' },
+  'not done': { mark: colours.border, ink: colours.mutedText, fill: 0, head: '#eeebe5' },
 };
 
-/** The states in the order in which the end of Boken explains them (SWR-APP-184). */
+/** The states from understood to not done. */
 export const stateOrder: readonly MomentState[] = [
   'understood',
   'partly understood',

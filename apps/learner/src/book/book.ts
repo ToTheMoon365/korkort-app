@@ -2,7 +2,7 @@
 // in the order of the package, each with its moments in the order of the
 // book (SWR-APP-047), the state of each moment from its latest check
 // (SWR-APP-163), and which moments the learner may open (SWR-APP-183).
-import type { LocalizedText } from '@kortklar/content-schema';
+import type { CheckQuestion, LocalizedText } from '@kortklar/content-schema';
 import { freeMoments, momentState, type MomentState } from '@kortklar/core';
 import type { StoredCheckAnswer, StoredLesson, StoredMoment } from '@kortklar/local-store';
 
@@ -132,4 +132,45 @@ export function readShare(offset: number, contentHeight: number, viewHeight: num
   const scrollable = contentHeight - viewHeight;
   if (scrollable <= 0) return 1;
   return Math.min(1, Math.max(0, offset / scrollable));
+}
+
+/** How close to the end the page may stop and still count as read to the end, in dp. */
+const endSlack = 8;
+
+/**
+ * Whether the learner has scrolled to the end of a lesson, or the lesson fits
+ * on the screen (SWR-APP-185), once the page has been measured.
+ */
+export function atLessonEnd(offset: number, contentHeight: number, viewHeight: number): boolean {
+  if (contentHeight === 0 || viewHeight === 0) return false;
+  return offset >= contentHeight - viewHeight - endSlack;
+}
+
+/** What the latest check of a moment showed, as the dialog of its state tells it (C34, SWR-APP-184). */
+export interface CheckOutcome {
+  /** The right answers of the latest whole check, and its questions. Both are 0 before the first check. */
+  right: number;
+  total: number;
+  /** The questions answered wrong, in the order of the check, without their answers. */
+  missed: CheckQuestion[];
+}
+
+/**
+ * The outcome of the latest check of a moment from its answers. A question
+ * that the lesson no longer has, because a newer version of the lesson
+ * changed its check, is counted but not listed.
+ */
+export function checkOutcome(
+  answers: readonly StoredCheckAnswer[] | undefined,
+  check: readonly CheckQuestion[],
+): CheckOutcome {
+  if (answers === undefined) return { right: 0, total: 0, missed: [] };
+  const wrong = new Set(
+    answers.filter((answer) => !answer.correct).map((answer) => answer.question),
+  );
+  return {
+    right: answers.filter((answer) => answer.correct).length,
+    total: answers.length,
+    missed: check.filter((question) => wrong.has(question.id)),
+  };
 }

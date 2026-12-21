@@ -7,7 +7,7 @@ import type { StoredCheckAnswer } from '@kortklar/local-store';
 
 import * as releases from '../content/releases';
 
-import { bookOf, checkMinutes, readingMinutes, readShare } from './book';
+import { atLessonEnd, bookOf, checkMinutes, checkOutcome, readingMinutes, readShare } from './book';
 
 const [testRelease] = releases
   .bundledReleases()
@@ -201,5 +201,44 @@ describe('the times and the reading of a lesson', () => {
     expect(readShare(150, 1300, 800)).toBeCloseTo(0.3);
     expect(readShare(-20, 1300, 800)).toBe(0);
     expect(readShare(900, 1300, 800)).toBe(1);
+  });
+});
+
+describe('the end of a lesson (SWR-APP-185)', () => {
+  it('TC-APP-144 counts a lesson as read at its end, within 8 dp, or at once when it fits, once measured', () => {
+    expect(atLessonEnd(0, 0, 800)).toBe(false);
+    expect(atLessonEnd(0, 1300, 0)).toBe(false);
+    expect(atLessonEnd(0, 600, 800)).toBe(true);
+    expect(atLessonEnd(400, 1300, 800)).toBe(false);
+    expect(atLessonEnd(492, 1300, 800)).toBe(true);
+    expect(atLessonEnd(500, 1300, 800)).toBe(true);
+  });
+});
+
+describe('the outcome of the latest check (SWR-APP-184)', () => {
+  const lesson = testRelease.lessons.find((candidate) => candidate.moment === 'test-moment-1-1');
+  if (lesson === undefined) throw new Error('The test package has no lesson of moment 1-1.');
+  const answers = (rights: readonly boolean[]): StoredCheckAnswer[] =>
+    check('test-moment-1-1', rights).map((answer, index) => ({
+      ...answer,
+      question: lesson.check[index]?.id ?? answer.question,
+    }));
+
+  it('TC-APP-143 counts the right answers and lists the questions answered wrong in the order of the check', () => {
+    const outcome = checkOutcome(answers([false, true, false]), lesson.check);
+    expect(outcome.right).toBe(1);
+    expect(outcome.total).toBe(3);
+    expect(outcome.missed.map((question) => question.id)).toEqual([
+      lesson.check[0]?.id,
+      lesson.check[2]?.id,
+    ]);
+  });
+
+  it('TC-APP-143 has no result before the first check, and leaves out a question that the lesson no longer has', () => {
+    expect(checkOutcome(undefined, lesson.check)).toEqual({ right: 0, total: 0, missed: [] });
+    const gone = answers([false, true, true]).map((answer, index) =>
+      index === 0 ? { ...answer, question: 'a-question-taken-out' } : answer,
+    );
+    expect(checkOutcome(gone, lesson.check)).toMatchObject({ right: 2, total: 3, missed: [] });
   });
 });

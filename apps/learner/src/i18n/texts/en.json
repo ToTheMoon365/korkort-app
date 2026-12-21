@@ -513,6 +513,7 @@
     "startReading": "Start reading",
     "chapterOf": "Chapter {{number}} · {{name}}",
     "takeCheck": "Take the check",
+    "readToEnd": "Read to the end to open the check",
     "checkLength": "{{questions}} · about {{minutes}} min",
     "questionOf": "Question {{number}} of {{total}}",
     "right": "Right",
@@ -523,6 +524,17 @@
     "missed": "What you missed",
     "takeAgain": "Take the check again",
     "done": "Done",
-    "readAgain": "Read again"
+    "readAgain": "Read again",
+    "meaning": {
+      "hint": "Shows what it means",
+      "close": "Close",
+      "result": "{{right}} of {{total}} right in the latest check.",
+      "noCheck": "You have not taken the check yet.",
+      "understood": "You have understood the moment. Take the check again before the test, so that it stays with you.",
+      "partly": "You know most of it. Read again what you missed, then take the check again.",
+      "not": "Read the lesson again with these questions in mind, then take the check again.",
+      "none": "Read the lesson, then take the check, and you will see what you have understood and what to practise.",
+      "practise": "What you need to practise"
+    }
   }
 }

@@ -513,6 +513,7 @@
     "startReading": "Bilow akhriska",
     "chapterOf": "Cutubka {{number}} · {{name}}",
     "takeCheck": "Samee hubinta",
+    "readToEnd": "Akhri ilaa dhammaadka si hubintu u furanto",
     "checkLength": "{{questions}} · qiyaastii {{minutes}} daqiiqo",
     "questionOf": "Su’aasha {{number}} ee {{total}}",
     "right": "Sax",
@@ -523,6 +524,17 @@
     "missed": "Waxaad seegtay",
     "takeAgain": "Mar kale samee hubinta",
     "done": "Dhammaad",
-    "readAgain": "Dib u akhri"
+    "readAgain": "Dib u akhri",
+    "meaning": {
+      "hint": "Wuxuu muujinayaa waxa ay ka dhigan tahay",
+      "close": "Xir",
+      "result": "{{right}} ka mid ah {{total}} waa sax hubintii ugu dambeysay.",
+      "noCheck": "Weli ma aadan samayn hubinta.",
+      "understood": "Waad fahantay mawduucan. Mar kale samee hubinta ka hor imtixaanka, si ay kuugu sii jirto.",
+      "partly": "Inta badan waad garanaysaa. Dib u akhri waxaad seegtay, kadibna mar kale samee hubinta.",
+      "not": "Dib u akhri casharka adoo su'aalahan maskaxda ku haya, kadibna mar kale samee hubinta.",
+      "none": "Akhri casharka, kadibna samee hubinta, si aad u aragto waxaad fahantay iyo waxaad u baahan tahay inaad ku celceliso.",
+      "practise": "Waxaad u baahan tahay inaad ku celceliso"
+    }
   }
 }

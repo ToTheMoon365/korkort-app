@@ -513,6 +513,7 @@
     "startReading": "Börja läsa",
     "chapterOf": "Kapitel {{number}} · {{name}}",
     "takeCheck": "Gör kontrollen",
+    "readToEnd": "Läs till slutet, så öppnas kontrollen",
     "checkLength": "{{questions}} · ca {{minutes}} min",
     "questionOf": "Fråga {{number}} av {{total}}",
     "right": "Rätt",
@@ -523,6 +524,17 @@
     "missed": "Det du missade",
     "takeAgain": "Gör om kontrollen",
     "done": "Klar",
-    "readAgain": "Läs igen"
+    "readAgain": "Läs igen",
+    "meaning": {
+      "hint": "Visar vad det betyder",
+      "close": "Stäng",
+      "result": "{{right}} av {{total}} rätt på senaste kontrollen.",
+      "noCheck": "Du har inte gjort kontrollen än.",
+      "understood": "Du har förstått momentet. Gör gärna om kontrollen inför provet, så sitter det kvar.",
+      "partly": "Du kan det mesta. Läs om det du missade, och gör sedan om kontrollen.",
+      "not": "Läs lektionen igen med de här frågorna i tankarna, och gör sedan om kontrollen.",
+      "none": "Läs lektionen och gör sedan kontrollen, så ser du vad du har förstått och vad du behöver öva på.",
+      "practise": "Det här behöver du öva på"
+    }
   }
 }
