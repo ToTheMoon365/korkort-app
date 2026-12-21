@@ -42,7 +42,7 @@
    C: the six parts as rows of one white card. */
 .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bento > .span2 { grid-column: span 2; }
-.bento .handle { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; }
+.bento .handle, .bhero .handle { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; }
 .bhero { position: relative; height: 116px; border-radius: 24px; overflow: hidden; padding: 14px 16px; box-sizing: border-box; }
 .bhero .hroad { position: absolute; left: 0; top: 0; }
 .bhero .bname, .bhero .bline { position: relative; }
@@ -65,3 +65,4 @@
 .crow .txt { flex: 1; min-width: 0; }
 .crow .name { font-weight: 600; font-size: 17px; line-height: 23px; }
 .crow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cplan { margin-bottom: 12px; }

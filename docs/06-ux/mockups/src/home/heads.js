@@ -177,9 +177,10 @@ const ringWithMark = (card, size, done, track, mark, ink) => {
 };
 
 // When Home scrolls, the head goes up with the doors, and its words, the ring and the gear fade out over
-// the first 96 dp, so that only the blue edge stays at the top, under the status bar.
+// the first 64 dp, so that only the blue edge stays at the top, under the status bar, and no half-faded
+// word stays there when Home can scroll no further.
 const headB = (L, scroll = 0) => {
-  const c = HEAD_BLUE, [cx, cy] = ARC_RING, s = L.score, o = () => `opacity:${n(clamp(1 - scroll / 96))}`;
+  const c = HEAD_BLUE, [cx, cy] = ARC_RING, s = L.score, o = () => `opacity:${n(clamp(1 - scroll / 64))}`;
   const words = `<div class="hello" style="${o(34)}">Hej ${L.who.name}</div><div class="days" style="color:${c.ink};${o(70)}">${L.sub}</div>
     ${s.first ? `<div class="first" style="${o(100)}">${s.first}</div>` : `<div class="score" style="${o(98)}"><b>${s.value}</b><span style="color:${c.ink}">${s.of}</span></div>
     <div class="range" style="color:${c.ink};${o(148)}">${s.small}</div>`}`;

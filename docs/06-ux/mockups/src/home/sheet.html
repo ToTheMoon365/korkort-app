@@ -376,6 +376,35 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>At large text</b>, a mosaic turns into one column of the same cards, so that no line is cut.</li>
     </ul>
   </div>`);
+} else if (VIEW === 'bc') {
+  // B and C side by side after the PO's notes on 2026-12-21: a row for each way, with Elin at rest, Elin
+  // scrolled to the end, and Amina ten days before her test.
+  const SIDE = X(3), SIDE_W = 560, ROW2 = TOP + PH + 150;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 80;
+  title = 'Home: B and C, with Din plan as wide as in B';
+  sub = `The two ways that the PO liked on 2026-12-21, after the PO's notes: the road of the plan black ahead of the car and green where the learner has driven, the flag in black and white, Din plan as wide as in B in both, and no card that ends just at the foot. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const rows = [
+    [TOP, 'B', [[DOORS2.white(), 'Elin', 'at rest'], [DOORS2.whiteEnd(), 'Elin', 'scrolled to the end'], [DOORS2.whiteAmina(), 'Amina', 'ten days before her test']]],
+    [ROW2, 'C', [[DOORS2.rows(), 'Elin', 'at rest'], [DOORS2.rowsEnd(), 'Elin', 'scrolled to the end'], [DOORS2.rowsAmina(), 'Amina', 'ten days before her test']]],
+  ];
+  rows.forEach(([y, way, phones]) => phones.forEach(([state, who, text], i) => {
+    framed(state, X(i), y); cap(X(i), y, `${way} ${who}`, text);
+  }));
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What changed after the PO's notes</h2>
+    <ol>
+      <li><b>The road of the plan.</b> Asphalt in a light black with darker edges ahead of the car, and green where the learner has driven, with the white centre line along all of it. The finish flag is black and white.</li>
+      <li><b>Din plan as wide as in B, in both ways</b>, so that it stands out over the other parts.</li>
+      <li><b>No card ends just at the foot.</b> At rest the doors run on under the sheet. Scrolled to the end, the last card stands 16 dp over the sheet, as far as the cards stand from each other.</li>
+      <li><b>The head fades out sooner</b>, over the first 64 dp, so that no half-faded word stays under the status bar when Home can scroll no further.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>B or C</h2>
+    <ul>
+      <li><b>B</b> keeps a mosaic: four tiles two by two, and Övningskörning wide. Each part's drawing has room, but the page has seven cards.</li>
+      <li><b>C</b> has the fewest boxes: the head, Din plan, one card of rows and the foot. The calmest, and the closest to what the PO asked for when Home was too rectangular. Recommended.</li>
+    </ul>
+  </div>`);
 } else if (VIEW === 'one') {
   const kind = new URLSearchParams(location.search).get('kind') || 'arcBlue';
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;

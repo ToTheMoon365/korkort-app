@@ -8,7 +8,10 @@
 const handleOf = c => `<span class="handle" style="background:${c.pill}">${icon('chevron-right', 18, c.ink, 2.4)}</span>`;
 
 // Din plan as a wide card: the road runs from where the plan begins at the left, under the words, and rises
-// to the finish flag at the right. Green behind the car, deeper up to it, and white ahead.
+// to the finish flag at the right. The road ahead of the car is asphalt in a light black with darker
+// edges, and the road the learner has driven turns green, with the white centre line along all of it; the
+// flag is black and white (the PO, 2026-12-21).
+const ROAD_EDGE = '#43484f', ROAD_ASPHALT = '#565b62', FLAG_INK = '#1b1f24', ROAD_GREEN = ['#46b06d', '#1f8a45'], ROAD_GREEN_EDGE = '#17663a';
 const PLAN_HERO_ROAD = [[-14, 100], [110, 116], [212, 60], [316, 86]];
 const planHero = (L, g, white = false) => {
   const id = `ph${ic2++}`, p = PLAN_HERO_ROAD, at = clamp(L.share, 0.06, 0.94), [x, y] = bend(p, at), d = cubic(p);
@@ -18,19 +21,19 @@ const planHero = (L, g, white = false) => {
   return `<div class="bhero span2${white ? ' white' : ''}" style="${white ? '' : `background:${g.tint}`}">
     <svg class="hroad" width="353" height="116" viewBox="0 0 353 116" aria-hidden="true">
       <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${p[0][0]}" y1="0" x2="${n(x)}" y2="0">
-          <stop offset="0" stop-color="${ROAD_START}"/><stop offset="1" stop-color="${g.road}"/></linearGradient>
+          <stop offset="0" stop-color="${ROAD_GREEN[0]}"/><stop offset="1" stop-color="${ROAD_GREEN[1]}"/></linearGradient>
         <pattern id="${id}c" width="5" height="5" patternUnits="userSpaceOnUse" x="321" y="58"><rect width="5" height="5" fill="#ffffff"/>
-          <rect width="2.5" height="2.5" fill="${g.ink}"/><rect x="2.5" y="2.5" width="2.5" height="2.5" fill="${g.ink}"/></pattern>
+          <rect width="2.5" height="2.5" fill="${FLAG_INK}"/><rect x="2.5" y="2.5" width="2.5" height="2.5" fill="${FLAG_INK}"/></pattern>
         <radialGradient id="${id}s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".22"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient></defs>
-      <path d="${d}" transform="translate(.8 2.2)" fill="none" stroke="#1e2a3b" stroke-opacity=".08" stroke-width="19"/>
-      <path d="${d}" fill="none" stroke="${lighter(g.line, white ? 0.6 : 0.4)}" stroke-width="19"/>
-      <path d="${d}" fill="none" stroke="#ffffff" stroke-width="15"/>
-      <path d="${driven}" fill="none" stroke="url(#${id})" stroke-width="15"/>
-      <path d="${d}" fill="none" stroke="${lighter(g.line, 0.15)}" stroke-width="1.4" stroke-dasharray="6 6"/>
-      <path d="${driven}" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 6"/>
+      <path d="${d}" transform="translate(.8 2.4)" fill="none" stroke="#1e2a3b" stroke-opacity=".12" stroke-width="20"/>
+      <path d="${d}" fill="none" stroke="${ROAD_EDGE}" stroke-width="20"/>
+      <path d="${d}" fill="none" stroke="${ROAD_ASPHALT}" stroke-width="15.6"/>
+      <path d="${driven}" fill="none" stroke="${ROAD_GREEN_EDGE}" stroke-width="20"/>
+      <path d="${driven}" fill="none" stroke="url(#${id})" stroke-width="15.6"/>
+      <path d="${d}" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 6"/>
       <ellipse cx="320" cy="88" rx="7" ry="2" fill="url(#${id}s)"/>
-      <path d="M320 88V57" stroke="${darker(g.ink, 0.1)}" stroke-width="2" stroke-linecap="round"/>
-      <path d="${flag}" fill="url(#${id}c)" stroke="${g.ink}" stroke-width=".7" stroke-linejoin="round"/>
+      <path d="M320 88V57" stroke="${FLAG_INK}" stroke-width="2" stroke-linecap="round"/>
+      <path d="${flag}" fill="url(#${id}c)" stroke="${FLAG_INK}" stroke-width=".8" stroke-linejoin="round"/>
       ${car(x, y, angleAlong(p, at), 0.92, SKY)}</svg>
     <div class="bname">${g.name}</div><div class="bline">${L.doors.plan}</div>${handleOf(g)}</div>`;
 };
@@ -53,8 +56,9 @@ const bento = (L, g, white = false) => `<div class="bento">
 const cardRow = (c, art, line) => `<div class="crow"><div class="art3">${art}</div>
     <div class="txt"><div class="name">${c.name}</div><div class="line">${line}</div></div>
     <span class="cchev">${icon('chevron-right', 20, c.ink, 2.2)}</span></div>`;
-const rowsCard = (L, g) => `<div class="rowscard">${[
-  cardRow(g, planIcon2(L.share, 46, true), L.doors.plan),
+// Din plan stands over the card as wide as in B (the PO, 2026-12-21). The card never ends just at the foot:
+// at rest it runs on under the sheet, and scrolled to its end it stands 16 dp over the sheet.
+const rowsCard = (L, g) => `<div class="cplan">${planHero(L, g, true)}</div><div class="rowscard">${[
   cardRow(PART.book, bookIcon2(46, true), L.doors.book),
   cardRow(PART.exam, examIcon2(46, true), L.doors.exam),
   cardRow(PART.sim, simIcon2(46, true), L.doors.sim),
@@ -69,9 +73,15 @@ const screenDoors = (kind, L = ELIN_B, scroll = 0) => {
     <div class="home" style="top:${DOORS_B - scroll}px">${DOORS_OF[kind](L, g)}</div></div>
     ${footSheet(L, g)}<div class="gb"></div>${statusBar}</div>`;
 };
+// The end of each way's scroll: its doors' bottom 16 dp over the sheet, whose top stands at 652 for Elin.
+const DOORS_END = { white: DOORS_B + 116 + 12 + 150 + 12 + 150 + 12 + 76 + 16 - 652, rows: DOORS_B + 116 + 12 + 5 * 66 + 4 + 12 + 16 - 652 };
 const DOORS2 = {
   now: () => screenB(ELIN_B),
   colour: () => screenDoors('colour'),
   white: () => screenDoors('white'),
   rows: () => screenDoors('rows'),
+  whiteEnd: () => screenDoors('white', ELIN_B, DOORS_END.white),
+  rowsEnd: () => screenDoors('rows', ELIN_B, DOORS_END.rows),
+  whiteAmina: () => screenDoors('white', AMINA_NOW),
+  rowsAmina: () => screenDoors('rows', AMINA_NOW),
 };
