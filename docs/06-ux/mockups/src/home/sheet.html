@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Home as a hub: a proposal for WP-060</title>
+<title>Home as a hub: a proposal for WP-060 and WP-132</title>
 <link rel="stylesheet" href="../sign-in/signin.css">
 <link rel="stylesheet" href="../new-learner/learner.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="book.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -30,10 +31,12 @@
 <script src="../welcome/packages.js"></script>
 <script src="../new-learner/learner.js"></script>
 <script src="home.js"></script>
+<script src="book.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
-// Two sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the five parts, for
-// Elin.
+// The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
+// ?view=book, the door of Boken and its chapters (WP-132); ?view=lesson, a lesson and its check; and
+// ?view=colours, the six colours that the PO compared for Boken.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -97,6 +100,83 @@ if (VIEW === 'learners') {
   ];
   parts.forEach(([state, name, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, name, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+}
+
+const side = (x, w, html) => `<div class="side" style="left:${x}px;top:${TOP - 34}px;width:${w}px">${html}</div>`;
+if (VIEW === 'book' || VIEW === 'lesson') {
+  const SIDE = X(4), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
+  const book = VIEW === 'book';
+  title = book ? 'Boken: a door of its own, and the book in chapters' : 'Boken: a lesson and its check';
+  sub = book
+    ? `A proposal for WP-132 (#285), after the PO gave the book a door of its own on Home (D-154). Boken holds Kortklar's own lessons (D-152): the five test areas as chapters, in the order Trafikverket gives them, each with its moments in the order of the book and each moment with its state. Boken is pistachio, the colour the PO chose. Shown for Elin, a week in, and for a learner without an account. Swedish texts on an iPhone 15, 393 × 852 dp.`
+    : `A proposal for WP-132 (#285): a moment's lesson in our own words, with its pictures, the source of each paragraph and read-aloud (S40), and its check of four questions, with the feedback after each answer and the moment's new state at the end (S41). Shown for Väjningsplikt och högerregeln. The texts and the questions are samples, written from the law: the real ones come with WP-129 (#282). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = book ? [
+    [BOOK.home(), 'S01 Home', 'with the sixth door',
+      `Elin's Home with Boken as its second door, after Din plan (D-154), and still on one screen: each door is 6 dp lower than before. Her door says how many moments she has understood and how many she should read again.`],
+    [BOOK.book(), 'S39 Boken', 'the top of the book',
+      `On top, the lesson to read next: the moment of now, or the lesson she opened last. Under it the chapters, each with how many moments are understood. Läs lektionen opens the lesson on top.`],
+    [BOOK.rules(), 'S39 Boken', 'further down, in Trafikregler',
+      `The list scrolls within the page (D-148), and the chapter's name stays on top while its moments pass. Each moment shows its state in colour, with a symbol and a word (C33). The moment of now has Boken's colour.`],
+    [BOOK.free(), 'S39 Boken', 'without an account',
+      `The first three moments of the plan are free to read and check, to show a new learner what the book is. The rest show a lock, which leads to the sign-in. From the launch, a learner without a pass sees the same, and the lock leads to the passes (S28).`],
+  ] : [
+    [BOOK.lesson(), 'S40 A lesson', 'Väjningsplikt och högerregeln',
+      `The moment's chapter and name, an animated picture of our own, and the text in short paragraphs, each with its source: a tap opens the provision's wording (S10). Lyssna reads the lesson aloud. The line under the tag shows how far she has read.`],
+    [BOOK.right(), 'S41 The check', 'a right answer',
+      `One question at a time, as in practice. After each answer the feedback rises from the foot: right or wrong, the explanation and its source (SWR-APP-161). The segments next to the close button count the questions.`],
+    [BOOK.wrong(), 'S41 The check', 'a wrong answer',
+      `A wrong answer shows the learner's answer in red and the right one in green, each with a symbol and a word, and the same explanation. The answers stay out of the estimates of the test (SWR-APP-179).`],
+    [BOOK.end(), 'S41 The end', 'partly understood',
+      `Three of four right: the moment is partly understood, and turns orange in Boken and in Din plan. The end shows what she missed, with the right answer and its source, then Läs igen, Gör om kontrollen and practice with the moment's questions (SWR-APP-176, SWR-APP-177).`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, book ? `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>A door of its own (D-154).</b> Home has six doors, and Boken stands second, after Din plan, in pistachio. Home still fits on one screen.</li>
+      <li><b>The book in chapters.</b> The five test areas in Trafikverket's order, each with its moments in the order of the law (D-151): ${MOMENT_COUNT} moments from the course plan (WP-124).</li>
+      <li><b>Every moment shows its state.</b> Förstått in green and full, Delvis in orange and half, Inte förstått in red with a quarter, and Inte gjort in grey and empty. The symbol fills as the ring of S31 does, with no ticks.</li>
+      <li><b>Kontroll on every moment.</b> A tap on a moment opens its lesson. Kontroll starts its check without the lesson, for a learner who already knows it (SWR-APP-162).</li>
+      <li><b>A few moments are free.</b> Without an account, the first three moments of the plan are open, as a taste of the book. The rest show a lock (D-156, proposed).</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The same as the other parts</h2>
+    <ul>
+      <li><b>The tag of the part</b> next to the back button, a title of one line, a card on top in the part's colour, and the page's own button in the app's blue.</li>
+      <li><b>At most two steps from Home</b>: Boken and a lesson. The check runs over the lesson and goes back to where it started.</li>
+    </ul>` : `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>Lessons in our own words (D-152).</b> Short paragraphs, each with its source, written from the course plan and the law. The pictures are our own and animated, as the simulator's scenes are, and stand still with reduced motion.</li>
+      <li><b>Read or listen.</b> Lyssna reads the lesson aloud with the voices of the questions (SWR-APP-160), and the paragraph being read takes Boken's colour.</li>
+      <li><b>A check of a few questions.</b> Three to five questions on what the lesson said, with the feedback after each answer (SWR-APP-161).</li>
+      <li><b>The state from the check.</b> Every answer right is Förstått, half or more is Delvis, and fewer is Inte förstått (SWR-APP-163). The symbol fills to its new state at the end, in colour, and keeps its size.</li>
+      <li><b>From a gap back to the lesson.</b> Läs igen opens the lesson, and Gör om kontrollen starts the check again. Practice with the moment's questions follows (D-155).</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Motion</h2>
+    <ul>
+      <li><b>The feedback</b> rises from the foot in 320 ms on the curve of the system's sheets, and Nästa fråga stands still where the button is.</li>
+      <li><b>The questions</b> change with the tour's page motion, and the segments fill as they are answered.</li>
+    </ul>`));
+} else if (VIEW === 'colours') {
+  SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
+  title = 'Boken: the six colours that the PO compared';
+  sub = `Kept so that the choice can be made again. Each column shows Elin's six doors with one colour for Boken, and the states of the moments on that colour. The PO chose Pistage on 2026-12-21. Turkos was the other strong one, and Violett and Indigo stand too close to Prov's lilac and Övningskörning's blue.`;
+  const g = greenAt(ELIN.share);
+  BOOK_COLOURS.forEach(([label, c], i) => {
+    const x = M + i * 393;
+    html.push(`<div class="cap" style="left:${x}px;top:${TOP - 34}px"><b>${label}</b>${i === 0 ? ' chosen' : ''}</div>
+      <div style="position:absolute;left:${x}px;top:${TOP}px;width:353px">
+        ${door(g, planIcon(ELIN.share), ELIN.doors.plan)}${door(c, bookIcon(48, c), ELIN.doors.book)}${door(PART.exam, examIcon(), ELIN.doors.exam)}
+        ${door(PART.sim, simIcon('crossroads'), ELIN.doors.sim)}${door(PART.signs, signsIcon(), ELIN.doors.signs)}${door(PART.drive, driveIcon(), ELIN.doors.drive)}
+        <div class="hcard" style="margin-top:14px;padding:12px 14px;background:${c.tint};display:flex;flex-wrap:wrap;gap:12px">
+          ${['understood', 'partly', 'not', 'none'].map(s => `<span style="display:flex;align-items:center;gap:6px;font-size:14px">${stateMark(s, 20)}${MSTATE[s].word}</span>`).join('')}</div>
+        <div style="margin-top:14px">${partPill(c)}</div></div>`);
   });
 }
 

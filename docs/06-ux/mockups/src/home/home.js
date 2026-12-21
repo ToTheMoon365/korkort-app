@@ -1,6 +1,7 @@
-// Draws Home (S01) as the hub that the PO decided on 2026-12-20 (D-148), and the pages of the five parts
-// of the app, a proposal for WP-060. Home fits on one screen: where the learner stands, one door to each
-// part, and the next step over Börja. Each part has its own colour and its own drawing, which come back on
+// Draws Home (S01) as the hub that the PO decided on 2026-12-20 (D-148), and the pages of the parts of
+// the app, a proposal for WP-060. Home fits on one screen: where the learner stands, one door to each
+// part, and the next step over Börja. The book got a door of its own on 2026-12-20 (D-154), so Home has
+// six doors; book.js draws the book's pages (WP-132). Each part has its own colour and its own drawing, which come back on
 // its page, and every page of a part shows the part's name in the blue tag next to the back button, so that
 // the learner always knows where they are. Sizes are dp on an iPhone 15 (393 × 852), and the texts are the
 // design's Swedish texts. The page loads ../ux/icons.js, ../ux/brand.js, ../sign-in/signin.js,
@@ -17,11 +18,13 @@ const LEARNERS = {
 };
 const cardOf = who => ({ name: who.name, photo: who.photo, licence: true, exam: who.exam, vehicle: true });
 
-// The five parts of the app (D-148). Each has a colour of its own, which no other part shares, and its
+// The parts of the app (D-148, D-154). Each has a colour of its own, which no other part shares, and its
 // door, its page and every page under it follow that colour (the PO, 2026-12-20). `tint` is the part's
 // soft colour, `pill` the tag with its name, `line` its drawn lines and dots, and `ink` writes on the tint
-// and the tag at 4.5 to 1 or more.
+// and the tag at 4.5 to 1 or more. Boken is pistachio, the colour the PO chose on 2026-12-21 from the
+// six of BOOK_COLOURS.
 const PART = {
+  book: { name: 'Boken', tint: '#eef5db', pill: '#dfecbc', line: '#a3c35c', ink: '#46591a' },
   exam: { name: 'Prov', tint: '#efe8fc', pill: '#e3d9f9', line: '#ab98e3', ink: '#523f8f' },
   sim: { name: 'Simulator', tint: '#fde5dc', pill: '#fbd5c7', line: '#ec9a80', ink: '#93402b' },
   signs: { name: 'Vägmärken', tint: '#fbf0c6', pill: '#f5e2a0', line: '#dcb63f', ink: '#6b5212' },
@@ -45,26 +48,30 @@ const greenAt = share => {
     road: mixHex(ROAD_START, ROAD_END, clamp(share)) };
 };
 
-// The test areas, named on the moments of Din plan. They take no colour of their own, so that no colour
-// of another part shows within the plan.
+// The test areas of car B, in the order Trafikverket gives them, with the names of the package. They
+// take no colour of their own, so that no colour of another part shows within the plan or the book.
 const AREA = {
-  vehicle: { name: 'Fordonskännedom' },
+  vehicle: { name: 'Fordonskännedom och manövrering' },
   environment: { name: 'Miljö' },
   safety: { name: 'Trafiksäkerhet' },
   rules: { name: 'Trafikregler' },
   personal: { name: 'Personliga förutsättningar' },
 };
 
-// The moments of car B: the parts of the five test areas, named as a driver names them. The names are a
-// proposal, and they wait for the PO's word (D-119).
+// The 60 moments of car B from content/se-b/moments (WP-124): each test area with its moments in the
+// order of the book, and each moment with its id, its name and its place in the plan.
 const MOMENTS = [
-  ['vehicle', ['Bilens reglage', 'Kontroller före körning', 'Däck och bromsar', 'Lampor och ljus', 'Last och släp', 'Manövrering']],
-  ['environment', ['Sparsam körning', 'Bränsle och utsläpp', 'Tomgång och miljözoner']],
-  ['safety', ['Hastighet', 'Avstånd', 'Mörker', 'Halka', 'Vilt', 'Se risker i tid', 'Olyckor och första hjälpen']],
-  ['rules', ['Vägmärken', 'Väjningsplikt', 'Korsningar', 'Rondeller', 'Signaler', 'Omkörning', 'Motorväg', 'Stanna och parkera', 'Gående och cyklister', 'Järnväg och spårvagn']],
-  ['personal', ['Alkohol och droger', 'Mediciner', 'Trötthet', 'Stress och känslor', 'Mobilen och annat som stör']],
+  ['vehicle', [['controls', 'Förarplatsen, reglage och varningslampor', 2], ['vehicle-checks', 'Kontroller av bilen', 22], ['tyres', 'Däck och hjul', 36], ['owning-a-car', 'Bilägarens ansvar', 51], ['vehicle-types', 'Fordonsslag och mått', 52], ['load-and-trailers', 'Last, takräcke och släp', 53], ['safety-systems', 'Skyddssystem och skyddsutrustning', 32], ['handling', 'Styrbarhet, stabilitet och drivsystem', 43], ['laws-of-motion', 'Naturlagarna och bilens rörelse', 25], ['braking', 'Bromsar och olika sätt att bromsa', 27], ['road-surface', 'Väglag, halka och vattenplaning', 44], ['visibility', 'Sikt och döda vinklar', 47], ['manoeuvring', 'Manövrering i låg fart', 10]]],
+  ['environment', [['environmental-impact', 'Bilens påverkan på miljön', 37], ['environmental-requirements', 'Miljökrav på bilen', 50], ['fuels-and-electric-cars', 'Drivmedel och elbilar', 49], ['eco-driving', 'Sparsam körning', 24], ['travel-choices', 'Val av färdmedel och resväg', 59]]],
+  ['safety', [['attention', 'Uppmärksamhet och avsökning', 6], ['interaction', 'Samspel med andra trafikanter', 18], ['speed-and-risk', 'Hastighet och risk', 9], ['safety-margins', 'Säkerhetsmarginaler', 26], ['anticipation', 'Förutseende körning', 41], ['first-aid', 'Första hjälpen och olycksplatsen', 55], ['darkness', 'Mörkerkörning', 35], ['winter-and-weather', 'Vinter och dåligt väder', 45], ['rural-roads', 'Landsväg och vilt', 46]]],
+  ['rules', [['basic-rules', 'Grundregler och polisens anvisningar', 1], ['emergency-vehicles-and-railways', 'Utryckningsfordon och järnvägskorsningar', 40], ['accident-duties', 'Skyldigheter vid trafikolycka', 54], ['placement', 'Placering och avstånd', 12], ['lanes', 'Körfält och körfältsbyte', 14], ['speed-rules', 'Hastighetsregler', 8], ['give-way', 'Väjningsplikt och högerregeln', 5], ['roundabouts', 'Cirkulationsplatser', 21], ['turning', 'Svänga, vända och backa', 16], ['meeting-and-overtaking', 'Möte och omkörning', 28], ['no-overtaking', 'Särskilda omkörningsregler', 29], ['stopping-and-parking', 'Stanna och parkera', 30], ['pedestrians-and-cyclists', 'Gående och cyklister', 19], ['signals-to-others', 'Körriktningsvisare och signalhorn', 17], ['lights', 'Bilens ljus', 34], ['in-the-car', 'Passagerare, bälte och mobiltelefon', 31], ['motorways', 'Motorväg och motortrafikled', 39], ['warning-signs', 'Varningsmärken', 3], ['priority-signs', 'Väjningspliktsmärken och huvudled', 4], ['prohibitory-signs', 'Förbudsmärken och tilläggstavlor', 7], ['mandatory-signs', 'Påbudsmärken', 11], ['information-signs', 'Anvisningsmärken', 20], ['direction-signs', 'Lokaliseringsmärken', 38], ['road-markings', 'Vägmarkeringar', 13], ['traffic-signals', 'Trafiksignaler', 15]]],
+  ['personal', [['experience', 'Erfarenhet, ålder och prövotid', 56], ['self-insight', 'Självinsikt och det egna körbeteendet', 60], ['alcohol-and-drugs', 'Alkohol, droger och mediciner', 23], ['fatigue-and-stress', 'Trötthet och stress', 33], ['group-pressure', 'Grupptryck', 42], ['risk-taking', 'Spänning och risktagande', 48], ['attitudes', 'Attityder och viljan att följa regler', 57], ['health', 'Syn och hälsa', 58]]],
 ];
 const MOMENT_COUNT = MOMENTS.reduce((sum, [, list]) => sum + list.length, 0);
+// The moments in the order of the plan, each with its area.
+const PLAN = MOMENTS.flatMap(([area, list]) => list.map(([id, name, plan]) => ({ id, name, plan, area })))
+  .sort((a, b) => a.plan - b.plan);
+const momentOf = id => PLAN.find(m => m.id === id);
 
 // The tag with a part's name, in the part's colours `c`.
 const partPill = c => `<span class="tagpill" style="background:${c.pill};color:${c.ink}">${c.name}</span>`;
@@ -250,6 +257,25 @@ const driveIcon = (size = 48) => partTile(PART.drive, shadow => `
     <rect x="17" y="17.6" width="14" height="12.2" rx="4.6" fill="${PART.drive.line}" stroke="${PART.drive.ink}" stroke-width="2"/>
     <rect x="21" y="21.8" width="6" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>`, size);
 
+// Boken: an open book with its ribbon, in Boken's colours. The left page has lines of text and the right
+// page a small picture of a road, because each lesson explains with pictures of its own (D-152).
+const bookIcon = (size = 48, c = PART.book) => partTile(c, shadow => {
+  const id = `bk${iconIds++}`;
+  return `<defs><linearGradient id="${id}l" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ecebe2"/><stop offset=".3" stop-color="#ffffff"/></linearGradient>
+      <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecebe2"/><stop offset=".3" stop-color="#ffffff"/></linearGradient></defs>
+    <ellipse cx="24" cy="43.4" rx="18.4" ry="2.2" fill="${shadow}"/>
+    <path d="M24 18.2C18.6 15 10.4 14.6 3.6 15.8V38.8C10.4 37.8 18.6 38.2 24 41.4C29.4 38.2 37.6 37.8 44.4 38.8V15.8C37.6 14.6 29.4 15 24 18.2Z" fill="${c.ink}"/>
+    <path d="M24 16C19 12.6 11.6 12 6 13V36.6C11.6 35.8 19 36.4 24 39.6Z" fill="url(#${id}l)"/>
+    <path d="M24 16C29 12.6 36.4 12 42 13V36.6C36.4 35.8 29 36.4 24 39.6Z" fill="url(#${id}r)"/>
+    <path d="M24 16V39.6" stroke="${c.pill}" stroke-width="1.1"/>
+    ${[0, 1, 2, 3].map(i => `<path d="M9.4 ${n(19 + i * 4.3)}C12.8 ${n(18.5 + i * 4.3)} 16.4 ${n(18.8 + i * 4.3)} ${[20.4, 20.4, 19.2, 15.4][i]} ${n(20.2 + i * 4.3)}" stroke="${c.line}" stroke-width="1.7" stroke-linecap="round" fill="none"/>`).join('')}
+    <path d="M27.4 18.8C30.8 17.2 34.6 16.8 38.6 17.2V28C34.6 27.6 30.8 28 27.4 29.6Z" fill="${c.tint}" stroke="${c.pill}" stroke-width=".8"/>
+    <path d="M29.2 29.2C31 26.2 33.6 22.8 36.6 17.2" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M29.2 29.2C31 26.2 33.6 22.8 36.6 17.2" stroke="${c.line}" stroke-width=".7" stroke-dasharray="1.4 1.4" fill="none"/>
+    <path d="M27.6 33.4C31 32.1 34.6 31.7 38.4 32" stroke="${c.line}" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+    <path d="M31 9.6V22.4L32.8 20.8L34.6 22.4V9.6Z" fill="${c.ink}"/>`;
+}, size);
+
 // A recorded drive on a small map: the streets in white on a soft ground, the route in Övningskörning's
 // blue from its start, and a ringed dot at each place on it that becomes a situation.
 const routeMap = (size = 96) => `<svg class="map" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">
@@ -270,7 +296,9 @@ const scoreCard = ({ who, ring: done, label, big = '', main = '', small = '' }, 
     <div class="say"><div class="slabel" style="color:${g.ink}">${label}</div>${big ? `<div class="big">${big}</div>` : ''}${main ? `<div class="main">${main}</div>` : ''}${small ? `<div class="small">${small}</div>` : ''}</div>
     <div class="ringbox">${ring(cardOf(who), 80, done, 'rgba(255, 255, 255, .8)')}</div></div>`;
 
-// A door to a part: its drawing, its name, a line made for the learner, on the part's colours `c`.
+// A door to a part: its drawing, its name, a line made for the learner, on the part's colours `c`. Home has
+// six doors (D-154), so a door is a little lower than in the design of five doors, and Home still fits on
+// one screen.
 const door = (c, art, line) => `<div class="door" style="background:${c.tint}">
     <div class="art">${art}</div>
     <div class="txt"><div class="name">${c.name}</div><div class="line">${line}</div></div>${chevron(c.ink)}</div>`;
@@ -286,6 +314,7 @@ const homePage = (L, g = greenAt(L.share)) => `<div class="home">
     ${scoreCard({ who: L.who, ...L.score }, g)}
     <div class="doors">
       ${door(g, planIcon(L.share), L.doors.plan)}
+      ${door(PART.book, bookIcon(), L.doors.book)}
       ${door(PART.exam, examIcon(), L.doors.exam)}
       ${door(PART.sim, simIcon(L.doors.scene), L.doors.sim)}
       ${door(PART.signs, signsIcon(), L.doors.signs)}
@@ -296,24 +325,24 @@ const homePage = (L, g = greenAt(L.share)) => `<div class="home">
 const NOAH = {
   who: LEARNERS.noah, sub: 'Inget prov bokat än', share: 0,
   score: { ring: 0, label: 'Här står du', main: 'Din första bild kommer efter 20&nbsp;frågor.' },
-  doors: { plan: `${MOMENT_COUNT} moment, ett i taget`, exam: '70 frågor på 50 minuter', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
+  doors: { plan: `${MOMENT_COUNT} moment, ett i taget`, book: 'Teorin, med bilder och ljud', exam: '70 frågor på 50 minuter', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
     signs: 'Alla skyltar och vad de betyder', drive: 'Välj vad ni ska öva' },
   next: { title: 'Vägmärken', meta: '10 frågor · ca 8 min', why: 'Vi börjar med skyltarna. De finns i hela provet.' },
   today: 'Idag 0 av 15 min',
 };
-const ELIN_READY = 9;
+const ELIN_READY = 18;
 const ELIN = {
   who: LEARNERS.elin, sub: '47 dagar till provet', share: ELIN_READY / MOMENT_COUNT,
   score: { ring: 0.72, label: 'Om provet vore idag', big: '47 av 65', small: 'Gränsen är 52' },
-  doors: { plan: 'Kortklar runt 20 januari', exam: 'Senast 44 av 65 · nästa 8 jan', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
+  doors: { plan: 'Kortklar runt 20 januari', book: '15 förstådda, 3 att läsa igen', exam: 'Senast 44 av 65 · nästa 8 jan', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
     signs: '12 skyltar att öva igen', drive: 'Öva på gårdagens rutt' },
-  next: { title: 'Väjningsplikt', meta: '12 frågor · ca 10 min', why: 'Du kan svaret, men inte regeln än.' },
+  next: { title: 'Väjningsplikt och högerregeln', meta: '4 frågor · ca 6 min', why: 'Du kan svaret, men inte regeln än.' },
   today: 'Idag 0 av 15 min',
 };
 const AMINA = {
-  who: LEARNERS.amina, sub: '10 dagar till provet', share: 26 / MOMENT_COUNT,
+  who: LEARNERS.amina, sub: '10 dagar till provet', share: 50 / MOMENT_COUNT,
   score: { ring: 0.92, label: 'Om provet vore idag', big: '7 av 10', small: 'gånger skulle du klara det' },
-  doors: { plan: 'Kortklar runt 27 december', exam: 'Nästa prov imorgon', sim: 'Dagens: Hinner du stanna?', scene: 'crossing',
+  doors: { plan: 'Kortklar runt 27 december', book: 'Läs igen: Mörkerkörning', exam: 'Nästa prov imorgon', sim: 'Dagens: Hinner du stanna?', scene: 'crossing',
     signs: 'Alla skyltar och vad de betyder', drive: 'Inför lektionen: Mörker' },
   next: { title: 'Det du missade i provet', meta: '10 frågor · ca 8 min', why: 'Mest Fordonskännedom, från dagens prov.' },
   today: 'Idag 50 av 60 min',
@@ -343,7 +372,7 @@ const prow = ({ art = '', name, line }) => `<div class="prow${art ? ' with-art' 
 // S32 Din plan: the plan moment by moment, as a road on the plan's green. The moments that are ready lie
 // behind in the strong green of progress, the car stands at the moment of now, and the next moments come
 // with the names of their areas.
-const PLAN_AHEAD = [['rules', 'Korsningar'], ['rules', 'Rondeller'], ['safety', 'Se risker i tid'], ['rules', 'Signaler'], ['safety', 'Mörker']];
+const PLAN_AHEAD = ['information-signs', 'roundabouts', 'vehicle-checks', 'alcohol-and-drugs', 'eco-driving'].map(id => [momentOf(id).area, momentOf(id).name]);
 const planPage = (g = greenAt(ELIN.share)) => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
     <div class="tiles">${[['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', '47 av 65 idag'], ['Mina misstag', '14 frågor'], ['Sparade frågor', '6 frågor']]
       .map(([name, line]) => `<div class="tile"><b>${name}</b><span>${line}</span></div>`).join('')}</div>
@@ -352,7 +381,7 @@ const planPage = (g = greenAt(ELIN.share)) => `${heading('Kortklar runt 20 janua
       <div class="stop done"><span class="dot" style="background:${g.road}"></span><span class="sname"><b>${ELIN_READY} moment</b> klara</span></div>
       <div class="stop now"><svg class="carat" width="28" height="40" viewBox="0 0 28 40" aria-hidden="true">${car(14, 20, 0, 0.95)}</svg>
         <div class="nowcard" style="border-color:${g.ink}"><div class="nhead"><span class="nlabel" style="color:${g.ink}">Nu</span><span class="nmeta">12 frågor · ca 10 min</span></div>
-          <div class="nt">Väjningsplikt</div><div class="area">${AREA.rules.name}</div></div></div>
+          <div class="nt">Väjningsplikt och högerregeln</div><div class="area">${AREA.rules.name}</div></div></div>
       ${PLAN_AHEAD.map(([area, name]) => `<div class="stop"><span class="dot" style="background:#ffffff;border-color:${g.line}"></span>
         <span class="sname">${name}<small>${AREA[area].name}</small></span></div>`).join('')}
     </div></div>`;

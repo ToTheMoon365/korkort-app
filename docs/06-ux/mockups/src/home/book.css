@@ -1,0 +1,90 @@
+/* Boken (S39 to S41), a proposal for WP-132: what it adds to Home's pages (home.css). Sizes are dp on an
+   iPhone 15 (393 × 852). */
+
+/* S39: the lesson to read next, on Boken's colour, with its picture. */
+.bookhero { display: flex; gap: 14px; align-items: center; margin-top: 16px; padding: 14px 14px 14px 16px; }
+.bookhero .say { flex: 1; min-width: 0; }
+.bookhero .t { margin-top: 2px; font-weight: 600; font-size: 20px; line-height: 26px; text-wrap: balance; }
+.bookhero .meta { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.bookhero .bpic { flex: none; width: 96px; height: 96px; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 10px rgba(30, 42, 59, .08); }
+.scene { display: block; }
+
+/* A chapter: its number and how far the learner has come, its name, and its moments. */
+.chapter { margin-top: 16px; border-radius: 20px; overflow: hidden; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.chead { padding: 14px 16px 10px; }
+.clabel { font-weight: 600; font-size: 14px; line-height: 20px; }
+.cname { margin-top: 2px; font-weight: 600; font-size: 19px; line-height: 25px; text-wrap: balance; }
+.cname.small { font-size: 17px; line-height: 22px; margin-top: 0; }
+
+/* A moment: its state, its name and the state's word, and Kontroll. */
+.mrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 4px 8px 16px; border-top: 1px solid #eee8de; }
+.chapter .mrow:first-child { border-top: none; }
+.mrow .txt { flex: 1; min-width: 0; }
+.mrow .name { font-weight: 600; font-size: 16px; line-height: 22px; }
+.mrow .state { font-size: 14px; line-height: 20px; }
+.checklink { flex: none; display: flex; align-items: center; height: 48px; padding: 0 12px; color: var(--accent); font-weight: 600; font-size: 14px; }
+.mrow.locked .name, .mrow.locked .state { color: var(--muted); }
+.mrow.locked .name { font-weight: 400; }
+.lockmark { flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1eee8; }
+
+/* The name of the chapter stays on top while its moments pass under it. */
+.sticky { position: absolute; left: 0; right: 0; top: 82px; height: 58px; padding: 6px 20px 0; background: var(--bg);
+  box-shadow: 0 1px 0 #e6dfd3; }
+
+/* Without an account: the way to the sign-in, under the lesson to read first. */
+.prow.signin { margin-top: 12px; padding-left: 10px; }
+.lockround { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--pill, #dfecbc); }
+
+/* S40: read aloud at the top, how far the learner has read, the moment's name, its picture, and the
+   text in short paragraphs, each with its source. */
+.listen { position: absolute; right: 16px; top: 34px; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 11px;
+  border-radius: 20px; background: var(--surface); font-weight: 600; font-size: 15px; }
+.readline { position: absolute; left: 0; right: 0; top: 82px; height: 3px; background: #ece6dc; }
+.readline > div { height: 3px; border-radius: 0 2px 2px 0; }
+.llabel { font-weight: 600; font-size: 14px; line-height: 20px; }
+.ltitle { margin-top: 2px; font-weight: 600; font-size: 26px; line-height: 32px; text-wrap: balance; }
+.lpic { margin-top: 14px; height: 188px; }
+.replay { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 18px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(30, 42, 59, .1), 0 3px 8px rgba(30, 42, 59, .1); }
+.ltext { margin-top: 14px; font-size: 17px; line-height: 26px; text-wrap: pretty; }
+.source { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-top: 8px; padding: 0 11px 0 9px; border-radius: 15px;
+  font-weight: 600; font-size: 13px; line-height: 18px; }
+
+/* S41: the check's progress next to the close button, the question, its picture and its answers. */
+.checkbar { position: absolute; left: 68px; right: 24px; top: 51px; display: flex; gap: 6px; }
+.checkbar span { flex: 1; height: 6px; border-radius: 3px; }
+.qtext { margin-top: 4px; font-weight: 600; font-size: 20px; line-height: 28px; text-wrap: pretty; }
+.qpic { margin-top: 12px; height: 108px; }
+.opts { margin-top: 12px; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 14px; background: var(--surface);
+  border: 1px solid #d6cfc3; }
+.opt + .opt { margin-top: 8px; }
+.opt span:not(.radio) { flex: 1; font-size: 16px; line-height: 22px; }
+.opt b { flex: none; font-weight: 600; font-size: 13px; line-height: 18px; }
+.opt.right { border: 2px solid var(--correct); background: var(--correct-bg); padding: 0 13px; }
+.opt.right b { color: var(--correct); }
+.opt.wrong { border: 2px solid var(--incorrect); background: var(--incorrect-bg); padding: 0 13px; }
+.opt.wrong b { color: var(--incorrect); }
+.radio { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--border); }
+
+/* The feedback after an answer rises from the foot, in the colour of right or wrong, with the
+   explanation and its source; the next question stands where every screen has its button. */
+.feedback { position: absolute; left: 0; right: 0; top: 534px; bottom: 0; padding: 20px 20px 0; border-radius: 24px 24px 0 0;
+  box-shadow: 0 -6px 18px rgba(30, 42, 59, .08); }
+.feedback.ok { background: var(--correct-bg); }
+.feedback.bad { background: var(--incorrect-bg); }
+.fhead { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; line-height: 26px; }
+.feedback.ok .fhead { color: var(--correct); }
+.feedback.bad .fhead { color: var(--incorrect); }
+.feedback p { margin-top: 8px; font-size: 16px; line-height: 24px; }
+.feedback .source { background: rgba(255, 255, 255, .7) !important; }
+
+/* The end of the check: the new state, what the learner missed, and the ways on. */
+.endtitle { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; line-height: 36px; }
+.missed { margin-top: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.missed .mq { margin-top: 4px; font-weight: 600; font-size: 16px; line-height: 22px; }
+.missed .ma { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.missed .ma b { color: var(--correct); font-weight: 600; }
+.missed + .prow { margin-top: 16px; }

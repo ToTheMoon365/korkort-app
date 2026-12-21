@@ -19,27 +19,29 @@
 .chev { flex: none; display: flex; }
 
 /* Where the learner stands: the plan's green and the wave's contour lines, with the card in its ring. */
-.score { height: 104px; margin-top: 16px; }
+.score { height: 96px; margin-top: 14px; }
 .score .topo { position: absolute; right: 0; top: 0; }
-.score .ringbox { position: absolute; right: 14px; top: 12px; }
+.score .ringbox { position: absolute; right: 14px; top: 8px; }
 .score .say { position: absolute; left: 16px; top: 0; bottom: 0; width: 214px; display: flex; flex-direction: column; justify-content: center; }
 .score .slabel { font-size: 14px; line-height: 20px; font-weight: 600; }
 .score .big { margin-top: 2px; font-weight: 600; font-size: 30px; line-height: 36px; letter-spacing: -.2px; }
 .score .main { margin-top: 4px; font-weight: 600; font-size: 18px; line-height: 24px; text-wrap: balance; }
 .score .small { font-size: 15px; line-height: 22px; color: var(--muted); }
 
-/* The doors, one to each part: its drawing on white, its name, and a line made for the learner. */
-.doors { margin-top: 12px; }
-.door { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 12px 0 8px; border-radius: 18px; }
-.door + .door { margin-top: 8px; }
-.door .art { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; background: var(--surface); }
+/* The doors, one to each of the six parts: its drawing on white, its name, and a line made for the
+   learner. Six doors fit where the design of five had them, a little lower each (D-154). */
+.doors { margin-top: 10px; }
+.door { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 12px 0 7px; border-radius: 18px; }
+.door + .door { margin-top: 6px; }
+.door .art { flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.door .art svg { width: 44px; height: 44px; }
 .art svg { display: block; }
 .door .txt, .prow .txt { flex: 1; min-width: 0; }
 .door .name { font-weight: 600; font-size: 17px; line-height: 22px; }
 .door .line, .prow .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* The plan's next step, just over Börja. */
-.nextcard { position: absolute; left: 20px; right: 20px; bottom: 148px; padding: 14px 16px; }
+.nextcard { position: absolute; left: 20px; right: 20px; bottom: 148px; padding: 12px 16px; }
 .nhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nlabel { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--accent); }
 .nmeta { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
