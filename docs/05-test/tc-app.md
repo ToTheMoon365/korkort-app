@@ -1781,7 +1781,7 @@ id: TC-APP-144
 title: Check at the end of a lesson
 verifies: SWR-APP-185
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-145 Sources of a paragraph
@@ -1851,4 +1851,4 @@ status: passed
 | 1.48 | 2026-12-21 | Change request for D-156 and D-157: TC-APP-129 checks that a row shows the state as a symbol only. TC-APP-142 verifies the free moments, and TC-APP-143 the symbols explained at the end of Boken. |
 | 1.49 | 2026-12-21 | WP-132: TC-APP-128 and TC-APP-143 pass in the automated tests of the core, the store and Boken. The introduction counts TC-APP-142 and TC-APP-143. |
 | 1.50 | 2026-12-21 | Change request for D-159 and D-160: TC-APP-143 tests the dialog that a tap on a state symbol opens, instead of the states explained at the end of Boken, and goes back to approved. TC-APP-144 tests that the check opens at the end of a lesson, and TC-APP-145 the sources of a paragraph. |
-| 1.51 | 2026-12-21 | WP-132: TC-APP-143 and TC-APP-145 pass in the automated tests of Boken and its source line. TC-APP-144 passes in its automated tests, and stays approved until the PO's test on the phone at 200 % text size. |
+| 1.51 | 2026-12-21 | WP-132: TC-APP-143, TC-APP-144 and TC-APP-145 pass in the automated tests of Boken and its source line, and on the emulator at 100 % and 200 % text size. |
