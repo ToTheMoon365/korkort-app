@@ -61,6 +61,8 @@ export function testPackageFiles(): Map<string, string> {
     for (const number of range(shape.momentsPerArea)) {
       const item = moment(area, number);
       files.set(`moments/${item.id}.yaml`, toYaml(item));
+      const itsLesson = lesson(area, number);
+      files.set(`lessons/${itsLesson.id}.yaml`, toYaml(itsLesson));
     }
   }
   const plan = coursePlan();
@@ -332,6 +334,86 @@ function moment(area: number, number: number): Input<'moment'> {
     plan: (number - 1) * shape.testAreas + area,
     knowledgePoints: range(5).map((offset) => `kp-${a}-${pad(first + offset - 1)}`),
     goals: [`${a}-2-${n}`, ...(area === 1 && number === 1 ? ['1-3-1'] : [])],
+    sources: [source],
+    origin: { work: 'original', ai: false },
+    verifications: verifications([source]),
+  };
+}
+
+/**
+ * The lesson of moment `number` of test area `area` (SWR-CMS-010): two
+ * paragraphs that cite the moment's first section, with a scene between them,
+ * and a check of three questions with three options each (SWR-CMS-058). The
+ * lesson of moment 1 of each test area has a picture too.
+ */
+function lesson(area: number, number: number): Input<'lesson'> {
+  const a = String(area);
+  const n = String(number);
+  const source = { ...statute, section: `${a} kap. ${String((number - 1) * 5 + 1)} §` };
+  const texts = (sv: string, en: string): Texts => ({
+    sv,
+    en,
+    ar: `${en} (بالعربية)`,
+    so: `${en} (af Soomaali)`,
+  });
+  const check = range(3).map((place) => {
+    const p = String(place);
+    return {
+      id: `test-check-${a}-${n}-${p}`,
+      text: texts(
+        `Kontrollfråga ${p} om testmoment ${n}?`,
+        `Check question ${p} on test moment ${n}?`,
+      ),
+      options: ['a', 'b', 'c'].map((id) => ({
+        id,
+        text: texts(`Svar ${id}`, `Answer ${id}`),
+        correct: id === letters[place - 1]?.toLowerCase(),
+      })),
+      explanation: texts(`Svaret står i ${source.section}.`, `The answer is in ${source.section}.`),
+      sources: [source],
+    };
+  });
+  return {
+    kind: 'lesson',
+    id: `test-lesson-${a}-${n}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    moment: `test-moment-${a}-${n}`,
+    title: texts(`Lektionen om testmoment ${n}`, `The lesson on test moment ${n}`),
+    blocks: [
+      {
+        type: 'paragraph',
+        text: texts(
+          `Det första stycket om testmoment ${n}.`,
+          `The first paragraph on test moment ${n}.`,
+        ),
+        sources: [source],
+      },
+      {
+        type: 'scene',
+        scene: 'crossroads',
+        alt: texts('En korsning sedd ovanifrån.', 'A crossroads seen from above.'),
+      },
+      ...(number === 1
+        ? [
+            {
+              type: 'picture' as const,
+              file: signFile(1),
+              alt: texts('Testskylt 1.', 'Test sign 1.'),
+            },
+          ]
+        : []),
+      {
+        type: 'paragraph',
+        text: texts(
+          `Det andra stycket om testmoment ${n}.`,
+          `The second paragraph on test moment ${n}.`,
+        ),
+        sources: [source],
+      },
+    ],
+    check,
     sources: [source],
     origin: { work: 'original', ai: false },
     verifications: verifications([source]),

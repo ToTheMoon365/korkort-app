@@ -68,6 +68,12 @@ describe('the test package', () => {
     expect(coursePlan.goals.some(({ dash }) => dash !== undefined)).toBe(true);
   });
 
+  it('TC-CMS-034 has a lesson for each moment, with a check of 3 questions', () => {
+    const { moments, lessons } = loadTestPackage();
+    expect(lessons.map(({ moment }) => moment).sort()).toEqual(moments.map(({ id }) => id).sort());
+    expect(lessons.every(({ check }) => check.length === 3)).toBe(true);
+  });
+
   it('has a free tier of 5 practice questions and an exam of 10 others, with both road sign questions', () => {
     const { definition, questions } = loadTestPackage();
     const { practiceQuestions = [], examQuestions = [], examFormat } = definition.freeTier ?? {};
