@@ -1,0 +1,20 @@
+kind: provision
+id: unece-121-5-4
+package: se-b
+name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+number: EUT L 5, 8.1.2016, s. 9
+section: punkt 5.4
+# The Swedish text in the Official Journal of the EU, which includes the 01
+# series of amendments, in force from 15 June 2015.
+# 5.4.1.1 is as the source gives it: it names footnote 18, while the table
+# gives the permission for other colours in footnote 20, and "får" is doubled.
+wording: |-
+  5.4 Färg
+
+  5.4.1 Ljuset från varje kontrollampa som förtecknas i tabellen ska ha den färg som visas i kolumn 5 i tabellen.
+
+  5.4.1.1 Om de redan monterats på fordonet såsom anges i tabellen med den färg som specificeras i kolumn 5, får dock varje symbol med fotnoten 18 får icke desto mindre visas i andra färger, för att symbolisera olika meddelanden, enligt den allmänna färgkodning som föreslås i punkt 5 i ISO-standard 2575:2004.
+
+  5.4.2 För visare och kontrollampor och symboler för visare och manöverorgan som inte förtecknas i tabellen står det tillverkaren fritt att välja färg, men den valda färgen får dock inte störa eller skymma märkningen av de kontrollampor, manöverorgan och visare som anges i tabellen. Färgen ska överensstämma med riktlinjerna i punkt 5 i ISO-standard 2575:2004.
+source: https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:42016X0108(01)
+retrieved: 2026-12-21

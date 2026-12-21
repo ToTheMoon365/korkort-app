@@ -1,0 +1,31 @@
+kind: provision
+id: unece-121-table
+package: se-b
+name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+number: EUT L 5, 8.1.2016, s. 9
+section: tabellen över manöverorgan, kontrollampor och visare
+# The Swedish text in the Official Journal of the EU, which includes the 01
+# series of amendments, in force from 15 June 2015.
+# The rows of the tell-tales that the lessons cite, each as its number, its
+# function, its footnotes and the colour of column 5, and the footnotes.
+wording: |-
+  Nr – Funktion – Fotnoter – Färg
+  3. Helljus – Kontrollampa – Blå
+  5. Körriktningsvisare – Kontrollampa – Grön
+  8. Bakre dimljus – Kontrollampa – Gul
+  9. Bränslenivå – (20) – Kontrollampa – Gul
+  10. Oljetryck – (7) (20) – Kontrollampa – Röd
+  11. Motorns kylvätsketemperatur – (7) (20) – Kontrollampa – Röd
+  12. Laddningstillstånd – (20) – Kontrollampa – Röd
+  21. Säkerhetsbälte – Kontrollampa – Röd
+  24. Passagerarkrockkudden avaktiverad – Kontrollampa – Gul
+  26. Funktionsfel i ABS-systemet – (11) – Kontrollampa – Gul
+  30. Omborddiagnossystem för motorn eller funktionsfel i motorn – Kontrollampa – Gul
+
+  (7) Det är tillåtet att kombinera symbolen för oljetryck och symbolen för kylvätsketemperatur i en enda kontrollampa.
+
+  (11) Om en enda kontrollampa används för att indikera fler än ett tillstånd i bromssystemet, måste symbolen för Funktionsfel i bromssystemet användas.
+
+  (20) Symbolen får visas med andra färger än de som anges i kolumn 5 för att framföra olika meddelanden, enligt den allmänna färgkodning som föreslås i punkt 5 i ISO-standard 2575-2004.
+source: https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:42016X0108(01)
+retrieved: 2026-12-21

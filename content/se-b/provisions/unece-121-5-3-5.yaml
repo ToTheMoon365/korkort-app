@@ -1,0 +1,12 @@
+kind: provision
+id: unece-121-5-3-5
+package: se-b
+name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+number: EUT L 5, 8.1.2016, s. 9
+section: punkt 5.3.5
+# The Swedish text in the Official Journal of the EU, which includes the 01
+# series of amendments, in force from 15 June 2015.
+wording: |-
+  5.3.5 En kontrollampa ska endast lysa när den indikerar ett funktionsfel eller ett tillstånd hos fordonet som den ska övervaka, eller vid en glödlampskontroll.
+source: https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:42016X0108(01)
+retrieved: 2026-12-21
