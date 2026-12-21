@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   dailyGoal,
-  forecastDays,
   isKortklar,
+  isPaused,
   latestExam,
   minutesLeft,
   momentOfNow,
@@ -13,7 +13,6 @@ import {
   planOfTheDay,
   planPhase,
   planRules,
-  planStatus,
   readinessData,
   stepMinutes,
   stepTimes,
@@ -175,6 +174,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     mastery: new Map<string, number>(),
     level: 'some' as const,
     today,
+    todayStart: today * dayMs,
     testDay: today + 40,
     firstStepTaken: true,
     examInProgress: false,
@@ -183,6 +183,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     likelyAtPass: false,
     latestExam: undefined,
     checkedAt: new Map<string, number>(),
+    weak: [] as string[],
   };
 
   it('TC-APP-133 proposes each step of the chart of the next step', () => {
@@ -220,6 +221,30 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     expect(nextStep({ ...base, likelyAtPass: true })).toEqual({ kind: 'exam' });
     expect(nextStep(base)).toEqual({ kind: 'moment', moment: 'A1', lesson: false });
     expect(nextStep({ ...base, examInProgress: true })).toBeUndefined();
+  });
+
+  it('TC-APP-133 takes the weakest spot as the first step of the day', () => {
+    const gaps = states({ A1: 'understood', B1: 'partly understood', C1: 'not understood' });
+    const yesterday = new Map([['C1', (today - 1) * dayMs + 3_600_000]]);
+    const weak = Array.from({ length: 12 }, (_, index) => `A1-q${String(index + 1)}`);
+    const first = { ...base, states: gaps, checkedAt: yesterday, weak, firstOfDay: true };
+    expect(nextStep(first)).toEqual({ kind: 'moment', moment: 'C1', lesson: true });
+
+    const checkedToday = new Map([['C1', today * dayMs + 3_600_000]]);
+    expect(nextStep({ ...first, checkedAt: checkedToday })).toEqual({
+      kind: 'weak',
+      questions: weak.slice(0, 10),
+    });
+    expect(nextStep({ ...first, checkedAt: checkedToday, weak: weak.slice(0, 9) })).toEqual({
+      kind: 'moment',
+      moment: 'A2',
+      lesson: false,
+    });
+    expect(nextStep({ ...first, firstOfDay: false })).toEqual({
+      kind: 'moment',
+      moment: 'A2',
+      lesson: false,
+    });
   });
 
   it('TC-APP-133 counts the learner as kortklar only with the answers that the estimate needs', () => {
@@ -261,43 +286,17 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
   });
 });
 
-describe('the forecast of kortklar (SWR-APP-172)', () => {
-  it('TC-APP-135 follows the rise of the lower end over the last 14 days', () => {
-    const passMark = 52;
-    expect(forecastDays({ dayOfStudy: 2, low: 40, lowBefore: 38, days: 1, passMark })).toBe(
-      undefined,
-    );
-    expect(forecastDays({ dayOfStudy: 15, low: 45, lowBefore: 38, days: 14, passMark })).toBe(14);
-    expect(forecastDays({ dayOfStudy: 15, low: 45, lowBefore: 45, days: 14, passMark })).toBe(
-      undefined,
-    );
-    expect(forecastDays({ dayOfStudy: 15, low: 53, lowBefore: 50, days: 14, passMark })).toBe(0);
-  });
-});
-
 describe('the daily goal (SWR-APP-050)', () => {
-  it('TC-APP-038 follows the forecast, the test date and the minutes left', () => {
-    const goal = (testDay: number | undefined, forecastDay: number | undefined, left = 0) =>
-      dailyGoal({ today: 0, testDay, forecastDay, averageMinutes: 30, minutesLeft: left }).minutes;
-    expect(goal(40, 20)).toBe(15);
-    expect(goal(10, 20)).toBe(60);
-    expect(goal(2, 20)).toBe(120);
-    expect(goal(40, 2)).toBe(10);
-    expect(goal(40, undefined, 910)).toBe(25);
-    expect(goal(undefined, undefined)).toBe(15);
-    expect(
-      dailyGoal({
-        today: 1,
-        testDay: undefined,
-        forecastDay: undefined,
-        averageMinutes: 45,
-        minutesLeft: 0,
-      }).minutes,
-    ).toBe(15);
-    expect(
-      dailyGoal({ today: 0, testDay: 2, forecastDay: 20, averageMinutes: 30, minutesLeft: 0 })
-        .needed,
-    ).toBe(300);
+  it('TC-APP-038 divides the minutes left by the days left', () => {
+    const goal = (testDay: number | undefined, left: number, kortklar = false) =>
+      dailyGoal({ today: 0, testDay, minutesLeft: left, kortklar }).minutes;
+    expect(goal(40, 910)).toBe(25);
+    expect(goal(40, 800)).toBe(20);
+    expect(goal(10, 0)).toBe(10);
+    expect(goal(2, 900)).toBe(120);
+    expect(goal(0, 300)).toBe(120);
+    expect(goal(40, 910, true)).toBe(10);
+    expect(goal(undefined, 910)).toBe(15);
   });
 });
 
@@ -312,17 +311,22 @@ describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP
     level: 'begun' | 'some' | 'soon',
     testDay: number,
     done: Map<string, MomentState> = new Map(),
-  ) => minutesLeft({ level, moments: sixty, states: done, today: 0, testDay, times: defaults });
-  const goal = (testDay: number, minutes: number) =>
-    dailyGoal({
+    weak = 0,
+  ) =>
+    minutesLeft({
+      level,
+      moments: sixty,
+      states: done,
       today: 0,
       testDay,
-      forecastDay: undefined,
-      averageMinutes: 0,
-      minutesLeft: minutes,
+      times: defaults,
+      weak,
+      examTraining: testDay <= 14,
     });
+  const goal = (testDay: number, minutes: number) =>
+    dailyGoal({ today: 0, testDay, minutesLeft: minutes, kortklar: false });
 
-  it('TC-APP-149 gives Elin, Amina and Noah a goal before there is a forecast', () => {
+  it('TC-APP-149 gives Elin, Amina and Noah a goal from the first day', () => {
     expect(left('some', 35)).toBe(910);
     expect(goal(35, 910).minutes).toBe(30);
 
@@ -334,18 +338,13 @@ describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP
 
     expect(left('soon', 10)).toBe(350);
     expect(goal(10, 350).minutes).toBe(35);
+    expect(left('soon', 10, twenty, 30)).toBe(350 + 130 + 15);
 
     expect(left('begun', 90)).toBe(1270);
     expect(goal(90, 1270).minutes).toBe(15);
-    expect(
-      dailyGoal({
-        today: 0,
-        testDay: undefined,
-        forecastDay: undefined,
-        averageMinutes: 0,
-        minutesLeft: 0,
-      }).minutes,
-    ).toBe(15);
+    expect(dailyGoal({ today: 0, testDay: undefined, minutesLeft: 0, kortklar: false })).toEqual({
+      minutes: 15,
+    });
   });
 });
 
@@ -360,6 +359,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       mastery: new Map(),
       level: 'some',
       today,
+      todayStart: today * dayMs,
       testDay: today + 35,
       firstStepTaken: true,
       examInProgress: false,
@@ -368,6 +368,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       likelyAtPass: false,
       latestExam: undefined,
       checkedAt: new Map(),
+      weak: [],
       goal: 30,
       studiedToday: 0,
       warmedUpToday: false,
@@ -447,6 +448,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
     const plan = planOfTheDay({
       level: 'begun',
       today,
+      todayStart: today * dayMs,
       now: today * dayMs + 17 * 60 * 60 * 1000,
       testDay: undefined,
       questions,
@@ -464,10 +466,11 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       firstStepTaken: false,
       examInProgress: false,
       keptOrder: undefined,
+      keptGoal: undefined,
     });
     expect(plan.goal.minutes).toBe(15);
     expect(plan.phase).toBe('getting started');
-    expect(plan.status).toBe('none');
+    expect(plan.paused).toBe(false);
     expect(plan.momentOfNow).toBe('basic-rules');
     expect(plan.session).toEqual([{ kind: 'moment', moment: 'basic-rules', lesson: true }]);
   });
@@ -507,6 +510,7 @@ describe('the phase (SWR-APP-191)', () => {
         answered: 200,
         kortklar: false,
         likelyAtPass: false,
+        allMomentsDone: false,
         ...request,
       });
     expect(phase({ testDay: 0 })).toBe('test day');
@@ -514,61 +518,22 @@ describe('the phase (SWR-APP-191)', () => {
     expect(phase({ kortklar: true })).toBe('keeping in form');
     expect(phase({ testDay: 14 })).toBe('exam training');
     expect(phase({ likelyAtPass: true })).toBe('exam training');
+    expect(phase({ allMomentsDone: true })).toBe('exam training');
     expect(phase({})).toBe('moments');
     expect(phase({ testDay: undefined, kortklar: true })).toBe('keeping in form');
   });
 });
 
-describe("the plan's status (SWR-APP-193)", () => {
+describe("the plan's pause (SWR-APP-193)", () => {
   const today = 100;
-  const testDay = 130;
   const studied = (from: number, to: number) =>
     new Map(Array.from({ length: to - from + 1 }, (_, index) => [from + index, 30]));
-  const fortnight = studied(today - 14, today - 1);
-  const status = (
-    forecastDay: number | undefined,
-    request: {
-      minutesByDay?: Map<number, number>;
-      kortklar?: boolean;
-      testDay?: number | null;
-    } = {},
-  ) => {
-    const test = request.testDay === null ? undefined : (request.testDay ?? testDay);
-    const minutesByDay = request.minutesByDay ?? fortnight;
-    const goal = dailyGoal({
-      today,
-      testDay: test,
-      forecastDay,
-      averageMinutes: 30,
-      minutesLeft: 900,
-    });
-    return planStatus({
-      today,
-      testDay: test,
-      minutesByDay,
-      kortklar: request.kortklar ?? false,
-      forecastDay,
-      goal,
-    });
-  };
 
-  it('TC-APP-152 is paused, none, ahead, on track, behind or out of reach', () => {
-    expect(status(undefined, { minutesByDay: studied(80, 96) })).toBe('paused');
-    expect(status(undefined, { minutesByDay: studied(99, 99) })).toBe('none');
-    expect(status(undefined, { kortklar: true })).toBe('ahead');
-    expect(status(testDay - 8)).toBe('ahead');
-    expect(status(testDay - 3)).toBe('on track');
-    expect(status(testDay + 5)).toBe('behind');
-    expect(
-      dailyGoal({ today, testDay, forecastDay: testDay + 5, averageMinutes: 30, minutesLeft: 0 })
-        .needed,
-    ).toBe(35);
-    expect(status(testDay + 120)).toBe('out of reach');
-    expect(
-      dailyGoal({ today, testDay, forecastDay: testDay + 120, averageMinutes: 30, minutesLeft: 0 })
-        .needed,
-    ).toBe(150);
-    expect(status(undefined, { minutesByDay: studied(96, 99) })).toBe('behind');
-    expect(status(undefined, { minutesByDay: studied(96, 99), testDay: null })).toBe('none');
+  it('TC-APP-152 pauses after 3 days without study and never says the learner is behind', () => {
+    expect(isPaused(studied(80, 96), today)).toBe(true);
+    expect(isPaused(studied(80, 97), today)).toBe(false);
+    expect(isPaused(studied(100, 100), today)).toBe(false);
+    expect(isPaused(new Map(), today)).toBe(false);
+    expect(isPaused(new Map([[90, 0]]), today)).toBe(false);
   });
 });
