@@ -123,6 +123,23 @@ const signsIcon2 = (size = 52, solid = false) => tile2(PART.signs, (shadow, id) 
       <path d="${GIVE_WAY_OUTER}" fill="url(#${id}r)"/><path d="${GIVE_WAY_INNER}" fill="url(#${id}y)"/>
       <path d="${GIVE_WAY_OUTER}" fill="url(#${id}h)"/></g>`, size, solid);
 
+// Övning: a fan of question cards, the front one with a question mark, because Övning is where the learner
+// practises many questions, sees their strong and weak test areas, and gets ready for an exam (the PO,
+// 2026-12-21). The cards fan out from their foot, and the front card lies on the others with its shadow.
+const practiceIcon2 = (size = 52, solid = false, c = PART.practice) => tile2(c, (shadow, id) => `<defs>
+    <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${lighter(c.tint, 0.35)}"/></linearGradient>
+    <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.pill, 0.35)}"/><stop offset="1" stop-color="${c.pill}"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighter(c.line, 0.3)}"/><stop offset="1" stop-color="${c.line}"/></linearGradient></defs>
+    <ellipse cx="24.6" cy="43.4" rx="15.6" ry="2.3" fill="${shadow}"/>
+    <g transform="rotate(-16 19 41)"><rect x="9.2" y="9.6" width="21.6" height="30" rx="3.6" fill="url(#${id}b)"/></g>
+    <g transform="rotate(-6 22 41)"><rect x="12.4" y="8.4" width="21.6" height="30" rx="3.6" fill="url(#${id}m)" stroke="${lighter(c.line, 0.25)}" stroke-width=".8"/></g>
+    <g transform="rotate(7 28 41)">
+      <rect x="16.4" y="8.8" width="22" height="30.4" rx="3.6" fill="#1e2a3b" opacity=".09"/>
+      <rect x="15.6" y="7.4" width="22" height="30.4" rx="3.6" fill="url(#${id}p)" stroke="${c.pill}" stroke-width="1"/>
+      <path d="M22.6 17C22.6 14.1 24.5 12.4 26.7 12.4C29 12.4 30.8 14 30.8 16.2C30.8 18.4 29.2 19.3 28.1 20.2C27.1 21 26.7 21.8 26.7 23.3" fill="none" stroke="${c.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26.7" cy="27.3" r="1.65" fill="${c.ink}"/>
+      <rect x="20.2" y="31.6" width="13" height="2.1" rx="1.05" fill="${c.line}"/></g>`, size, solid);
+
 // Övningskörning: the steering wheel, with its rim, its three spokes and the hub. The rim is light at its
 // top and deep at its foot, and catches the light along its upper edge.
 const driveIcon2 = (size = 52, solid = false) => { const c = PART.drive; return tile2(c, (shadow, id) => `<defs>

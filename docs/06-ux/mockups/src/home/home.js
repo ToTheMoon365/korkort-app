@@ -29,6 +29,9 @@ const PART = {
   sim: { name: 'Simulator', tint: '#fde5dc', pill: '#fbd5c7', line: '#ec9a80', ink: '#93402b' },
   signs: { name: 'Vägmärken', tint: '#fbf0c6', pill: '#f5e2a0', line: '#dcb63f', ink: '#6b5212' },
   drive: { name: 'Övningskörning', tint: '#e2edfb', pill: '#d3e3f8', line: '#8fb3e3', ink: '#24507f' },
+  // Övning, the door that the PO added on 2026-12-21: turquoise, the colour that the PO also liked for Boken,
+  // between the yellow of Vägmärken and the lilac of Prov in the order of the doors.
+  practice: { name: 'Övning', tint: '#ddf2f4', pill: '#c4e8ec', line: '#5cb8c4', ink: '#165c66' },
 };
 // Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar,
 // as the PO asked: light at the start, and with more contrast the further the learner has come. The card

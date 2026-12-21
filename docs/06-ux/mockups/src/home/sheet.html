@@ -41,7 +41,9 @@
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
 // ?view=book, the door of Boken and its chapters (WP-132); ?view=lesson, a lesson and its check;
 // ?view=states, what a state means, approved as D-159; ?view=reading, a lesson that is easy to read,
-// approved as D-160; and ?view=colours, the six colours that the PO compared for Boken.
+// approved as D-160; ?view=colours, the six colours that the PO compared for Boken; and the proposals for
+// Home's head and doors of 2026-12-21: ?view=heads, ?view=arc, ?view=icons, ?view=doors, ?view=bc, and
+// ?view=c, the way that the PO chose, with ?view=bkept, the way kept in case of a change.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -403,6 +405,46 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>B</b> keeps a mosaic: four tiles two by two, and Övningskörning wide. Each part's drawing has room, but the page has seven cards.</li>
       <li><b>C</b> has the fewest boxes: the head, Din plan, one card of rows and the foot. The calmest, and the closest to what the PO asked for when Home was too rectangular. Recommended.</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'c') {
+  // C, which the PO chose on 2026-12-21, with the door to Övning, the PO's order and the name Teorikunskap.
+  const SIDE = X(4), SIDE_W = 560;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 80;
+  title = 'Home: C, with a door to Övning';
+  sub = `The way that the PO chose on 2026-12-21: Din plan wide, and the parts as rows of one white card. The same day the PO added a door to Övning, set the order of the parts, and named Boken Teorikunskap. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [[DOORS_C.noah(), 'Noah', 'at the first start'], [DOORS_C.elin(), 'Elin', 'a week in'],
+    [DOORS_C.elinEnd(), 'Elin', 'scrolled to the end'], [DOORS_C.amina(), 'Amina', 'ten days before her test']];
+  phones.forEach(([state, who, text], i) => { framed(state, X(i), TOP); cap(X(i), TOP, who, text); });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What changed after the PO's notes</h2>
+    <ol>
+      <li><b>A door to Övning</b>, where the learner practises many questions, sees their strong and weak test areas, and gets ready for Prov. Its line names the test area where the learner is weakest now, the same area whose moments Din plan gives first (D-155), and before the first 20 answers it says what the part finds. Its colour is turquoise, which the PO also liked for Boken, and its drawing is a fan of question cards.</li>
+      <li><b>The PO's order:</b> Teorikunskap, Vägmärken, Övning, Prov, Simulator and Övningskörning. First what to learn, then what to practise, then what to test and try, and last the drives.</li>
+      <li><b>Boken is named Teorikunskap</b>, because the name says what the part holds, where a book could be the driving school's book. Noah's line says "Lektioner med bilder och ljud", so that theory is not said twice.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Where the doors lead until each page is built</h2>
+    <ul>
+      <li><b>Övning</b> opens the practice that the app has today (S06), until its page is designed and built.</li>
+      <li><b>Din plan</b> opens the page under development (S42) again, as D-161 says, because practice now has a door of its own.</li>
+      <li><b>Teorikunskap</b> opens the chapters of the book (S39), under the new name.</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'bkept') {
+  // B, kept at the PO's wish on 2026-12-21 in case of a change, with the door to Övning and the PO's order.
+  const SIDE = X(2), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 80;
+  title = 'Home: B, kept';
+  sub = `The PO chose C on 2026-12-21 and asked to keep B in case of a change. Here B has the door to Övning and the PO's order. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  [[DOORS_C.bElin(), 'Elin', 'a week in'], [DOORS_C.bElinEnd(), 'Elin', 'scrolled to the end']]
+    .forEach(([state, who, text], i) => { framed(state, X(i), TOP); cap(X(i), TOP, `B ${who}`, text); });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>B with seven doors</h2>
+    <ul>
+      <li><b>Din plan</b> is wide, as in C, with the road of the plan.</li>
+      <li><b>The six parts</b> are white tiles, three rows of two, in the PO's order: Teorikunskap and Vägmärken, Övning and Prov, Simulator and Övningskörning.</li>
+      <li><b>Home scrolls further</b> than in C, because a tile is taller than a row.</li>
     </ul>
   </div>`);
 } else if (VIEW === 'one') {

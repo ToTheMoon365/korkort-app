@@ -13,10 +13,11 @@ const handleOf = c => `<span class="handle" style="background:${c.pill}">${icon(
 // flag is black and white (the PO, 2026-12-21).
 const ROAD_EDGE = '#43484f', ROAD_ASPHALT = '#565b62', FLAG_INK = '#1b1f24', ROAD_GREEN = ['#46b06d', '#1f8a45'], ROAD_GREEN_EDGE = '#17663a';
 const PLAN_HERO_ROAD = [[-14, 100], [110, 116], [212, 60], [316, 86]];
+// A new learner's car stands whole at the start of the road, with no green behind it.
 const planHero = (L, g, white = false) => {
-  const id = `ph${ic2++}`, p = PLAN_HERO_ROAD, at = clamp(L.share, 0.06, 0.94), [x, y] = bend(p, at), d = cubic(p);
-  const driven = Array.from({ length: 61 }, (_, i) => i / 60).filter(t => t <= at)
-    .map((t, i) => { const [px, py] = bend(p, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('') + ` L${n(x)} ${n(y)}`;
+  const id = `ph${ic2++}`, p = PLAN_HERO_ROAD, at = clamp(L.share, 0.1, 0.94), [x, y] = bend(p, at), d = cubic(p);
+  const driven = L.share > 0 ? Array.from({ length: 61 }, (_, i) => i / 60).filter(t => t <= at)
+    .map((t, i) => { const [px, py] = bend(p, t); return `${i ? 'L' : 'M'}${n(px)} ${n(py)}`; }).join('') + ` L${n(x)} ${n(y)}` : 'M0 0';
   const flag = 'M321 58.6C324.8 56.6 328.6 60.2 334 58V69.2C328.6 71.4 324.8 67.8 321 69.8Z';
   return `<div class="bhero span2${white ? ' white' : ''}" style="${white ? '' : `background:${g.tint}`}">
     <svg class="hroad" width="353" height="116" viewBox="0 0 353 116" aria-hidden="true">
@@ -84,4 +85,39 @@ const DOORS2 = {
   rowsEnd: () => screenDoors('rows', ELIN_B, DOORS_END.rows),
   whiteAmina: () => screenDoors('white', AMINA_NOW),
   rowsAmina: () => screenDoors('rows', AMINA_NOW),
+};
+
+// ---------------------------------------------------------------- C, the way that the PO chose
+
+// The PO chose C on 2026-12-21 and kept B in case of a change. The same day the PO added a door, Övning,
+// where the learner practises many questions, sees their strong and weak test areas, and gets ready for
+// Prov, and set the order of the parts under Din plan: what to learn first, then what to practise, then
+// what to test and try. Boken is named Teorikunskap, as the PO proposed, because the name says what the
+// part holds, where a book could be the driving school's book.
+const THEORY = { ...PART.book, name: 'Teorikunskap' };
+const PARTS_IN_ORDER = [[THEORY, bookIcon2, 'book'], [PART.signs, signsIcon2, 'signs'], [PART.practice, practiceIcon2, 'practice'],
+  [PART.exam, examIcon2, 'exam'], [PART.sim, simIcon2, 'sim'], [PART.drive, driveIcon2, 'drive']];
+// Övning's line names the test area where the learner is weakest now, which is also the area whose moments
+// Din plan gives first (D-155), and before 20 answers what the part finds.
+const withPractice = (L, practice, book = L.doors.book) => ({ ...L, doors: { ...L.doors, practice, book } });
+const NOAH_C = withPractice(NOAH_NOW, 'Hitta dina starka och svaga sidor', 'Lektioner med bilder och ljud');
+const ELIN_C = withPractice(ELIN_B, 'Svagast just nu: Trafikregler');
+const AMINA_C = withPractice(AMINA_NOW, 'Svagast just nu: Trafiksäkerhet');
+
+const rowsCardC = (L, g) => `<div class="cplan">${planHero(L, g, true)}</div><div class="rowscard">${PARTS_IN_ORDER
+  .map(([c, art, key]) => cardRow(c, art(46, true, c), L.doors[key])).join('<div class="hair"></div>')}</div>`;
+// B, kept: the six parts as tiles three rows of two under Din plan, in the same order.
+const bentoKept = (L, g) => `<div class="bento">${planHero(L, g, true)}${PARTS_IN_ORDER
+  .map(([c, art, key]) => bentoTile(c, art(52, true, c), L.doors[key], true)).join('')}</div>`;
+DOORS_OF.c = rowsCardC;
+DOORS_OF.bKept = bentoKept;
+DOORS_END.c = DOORS_B + 116 + 12 + 6 * 66 + 5 + 12 + 16 - 652;
+DOORS_END.bKept = DOORS_B + 116 + 12 + 3 * 150 + 2 * 12 + 16 - 652;
+const DOORS_C = {
+  noah: () => screenDoors('c', NOAH_C),
+  elin: () => screenDoors('c', ELIN_C),
+  elinEnd: () => screenDoors('c', ELIN_C, DOORS_END.c),
+  amina: () => screenDoors('c', AMINA_C),
+  bElin: () => screenDoors('bKept', ELIN_C),
+  bElinEnd: () => screenDoors('bKept', ELIN_C, DOORS_END.bKept),
 };
