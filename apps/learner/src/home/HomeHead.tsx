@@ -7,7 +7,9 @@
 // When Home scrolls, the head shrinks into a slim blue bar at the top, in
 // step with the finger (the PO, 2026-12-21): the arc flattens, the ring and
 // the likely score grow smaller and move into the bar, where they stay, and
-// the greeting and the lines under it fade out on the way. The arc's low end
+// the greeting and the lines under it fade out on the way. The greeting and
+// the days to the test go up as fast as the score, so that it never passes
+// over them while they fade (the PO, 2026-12-22). The arc's low end
 // keeps the same room over Din plan's card until the head is a bar, and the
 // doors then pass under the bar.
 import Settings from 'lucide-react-native/icons/settings';
@@ -201,6 +203,36 @@ function intoBar(
   ];
 }
 
+/** Where the score's two texts lie at rest and in the bar. */
+interface ScorePlaces {
+  number: Place;
+  of: Place;
+  barNumber: Place;
+  barOf: Place;
+}
+
+/**
+ * How far the top of the score goes up from its place at rest, in a row
+ * `restTop` dp from the top, to its place in the bar, `barTop` dp from the
+ * top: at least the 8 dp that the words over it go up as they fade. The
+ * greeting and the days to the test go up as far, so that the score never
+ * passes over them while they fade (the PO, 2026-12-22).
+ */
+export function scoreRise(
+  { number, barNumber }: Pick<ScorePlaces, 'number' | 'barNumber'>,
+  restTop: number,
+  barTop: number,
+  fit: number,
+): number {
+  'worklet';
+  const least = -8 * fit;
+  if (number.text.height === 0 || barNumber.text.height === 0) return least;
+  return Math.min(
+    least,
+    barTop + barNumber.row.y + barNumber.text.y - (restTop + number.row.y + number.text.y),
+  );
+}
+
 interface HomeHeadProps {
   name: string;
   picture: AvatarId | '';
@@ -278,7 +310,7 @@ export function HomeHead({
   const wordsWidth = width - (20 + measures.ringFromEnd + measures.collar / 2 + 12) * fit;
 
   // Where the score's two texts lie at rest and in the bar, measured once they are laid out.
-  const score = useSharedValue({
+  const score = useSharedValue<ScorePlaces>({
     number: nowhere,
     of: nowhere,
     barNumber: nowhere,
@@ -340,16 +372,24 @@ export function HomeHead({
         ],
       };
     }
+    // With a score, the greeting goes up with it and fades, before it goes under the status bar.
     return {
-      opacity: interpolate(at, [0, 0.4], [1, 0], Extrapolation.CLAMP),
-      transform: [{ translateY: -6 * fit * at }, { scale: 1 }],
+      opacity: interpolate(at, [0, 0.3], [1, 0], Extrapolation.CLAMP),
+      transform: [{ translateY: scoreRise(score.get(), wordsTop, top, fit) * at }, { scale: 1 }],
     };
   });
   const daysStyle = useAnimatedStyle(() => {
     const at = shrunk(scroll.get(), collapse);
     return {
       opacity: interpolate(at, [0, 0.35], [1, 0], Extrapolation.CLAMP),
-      transform: [{ translateY: interpolate(at, [0, 0.35], [0, -8 * fit], Extrapolation.CLAMP) }],
+      transform: [
+        {
+          translateY:
+            standing.kind === 'score'
+              ? scoreRise(score.get(), wordsTop, top, fit) * at
+              : interpolate(at, [0, 0.35], [0, -8 * fit], Extrapolation.CLAMP),
+        },
+      ],
     };
   });
   const linesStyle = useAnimatedStyle(() => {
