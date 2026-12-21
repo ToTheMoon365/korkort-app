@@ -61,3 +61,9 @@ auditConfig:
     # edit the app's own native project files. It never runs in the app and
     # never reads input from outside the repository.
     - GHSA-rwwr-mcmf-whxp
+    # parse5 below 8.1.1 can be slowed down by a crafted text. It comes with
+    # jsdom 26, which jest-expo installs through jest-environment-jsdom for
+    # its web preset, and even the newest jest-environment-jsdom needs jsdom
+    # 26. No test uses jsdom: Jest runs the app's tests in the preset for the
+    # phone, and Vitest runs in Node. It never runs in the app or the API.
+    - GHSA-wp8c-jm64-5g84
