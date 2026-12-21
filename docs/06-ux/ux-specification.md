@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.26
+version: 0.27
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -199,7 +199,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S28 | Access and purchase | Yes, while the running API refuses a purchase until payments are on; the web checkout (W01) that it opens follows | WP-030 (#91), WP-028 |
 | S29 | Launch screen | Yes, with its design | WP-053 (#182) |
 | S30 | Welcome tour | Yes, with its design | WP-055 (#185) |
-| S31 | Getting to know a new learner | Yes, every page, with its design; the answers stay on the phone until WP-095 | WP-096 to WP-099 (#239 to #242), WP-095 (#238) |
+| S31 | Getting to know a new learner | Yes, every page, with its design; the answers follow the account to every phone | WP-096 to WP-099 (#239 to #242), WP-095 (#238), WP-134 (#293) |
 | S32 | Din plan: the plan moment by moment, with every moment, the mistakes and the saved questions | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-125 (#278) |
 | S33 | Prov: whole exams, their results and the real test | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-126 (#279) |
 | S34 | Simulator: the situation of the day and the kinds of situation | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-127 (#280), EP-023 (#252) |
@@ -819,3 +819,4 @@ Practical notes:
 | 0.24 | 2026-12-20 | D-154: the book gets a door of its own on Home, so section 6 has six doors and the table of screens proposes S39 Boken, S40 a lesson and S41 the check of a moment, which section 7 describes. D-155: S01 starts a beginner with the plan's first moment and lists what the hub's Home shows, with proposals for the reasons of the next step. C33 shows the state of a moment. The theory, the study plan and the result prompt leave the table of the launch's functions, because they are in the pilot, and the study reminders stay there. |
 | 0.25 | 2026-12-21 | D-157: the PO approved the design of Boken, its lessons and checks, S39 to S41, and of Home with its sixth door. Home scrolls to its last door, which amends section 6 and the rule of section 5.8 for Home, and S01, S39, S40 and S41 link their drawings. D-156: without an account, the first three moments of the plan are open in Boken, which S39's states describe. |
 | 0.26 | 2026-12-21 | Change request for D-156 and D-157: C33 shows the state as a symbol only in a row, with its word for the screen reader and explained at the end of Boken (SWR-APP-184), and S39 names the free moments (SWR-APP-183). |
+| 0.27 | 2026-12-21 | WP-134: the answers of S31 follow the account to every phone with the sync, and S03 greets an account by the name that the answer to the code gives, also on a new phone. |
