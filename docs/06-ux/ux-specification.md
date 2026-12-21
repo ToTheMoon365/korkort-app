@@ -631,7 +631,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Notes:**
   - The follower states facts and never presses: no exclamation marks and no words of blame (D-165). It never forecasts when the learner will be kortklar, and never advises the learner against taking the test: whether to take it is up to the learner (D-167). Its colours follow their meaning, so red marks only what is wrong (D-166, section 5.4).
   - The time of a part goes to the part where the learner studied, wherever the learner started it, so Din plan has no colour of its own in Din vecka (SWR-APP-197).
-- **Design:** `s32-plan.png` and `s32-plan-states.png` in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-166). They replace the S32 of `home-parts.png`, approved on 2026-12-20, and are saved before the code of WP-125 (D-153). They still show the forecast as the title, the statuses Före, I fas, Efter and Hinner inte, and the sheet Flytta provet?, which D-167 removed, so WP-125 draws the head, the suggestion to book and the states again with the texts above before its code.
+- **Design:** `s32-plan.png` and `s32-plan-states.png` in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-166). They replace the S32 of `home-parts.png`, approved on 2026-12-20, and are saved before the code of WP-125 (D-153). WP-125 drew the head, the suggestion to book and the states again for D-167, for the PO's review before its code.
 - **Requirements:** SWR-APP-165 to SWR-APP-167, SWR-APP-181, SWR-APP-187 to SWR-APP-203.
 
 ### S39 Teorikunskap
