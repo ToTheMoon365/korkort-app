@@ -67,7 +67,6 @@
     },
     "soon": {
       "title": "Under utveckling",
-      "plan": "Här kommer din plan: vad du pluggar härnäst, med det du behöver mest först.",
       "sim": "Här kommer trafiksituationer som du löser själv, och du ser vad som händer.",
       "drive": "Här kommer dina övningskörningar och det du kan öva inför nästa körlektion."
     }
@@ -600,5 +599,97 @@
       "none": "Läs lektionen och gör sedan kontrollen, så ser du vad du har förstått och vad du behöver öva på.",
       "practise": "Det här behöver du öva på"
     }
+  },
+  "plan": {
+    "title": {
+      "testDay": "Lycka till idag",
+      "kortklar": "Kortklar",
+      "date": "Provet {{date}}",
+      "none": "Inget provdatum än"
+    },
+    "line": {
+      "none": "Planen säger till när du är kortklar.",
+      "days_one": "Om {{count}} dag.",
+      "days_other": "Om {{count}} dagar.",
+      "sinceDays_one": "Sedan {{date}}. Provet om {{count}} dag.",
+      "sinceDays_other": "Sedan {{date}}. Provet om {{count}} dagar.",
+      "sinceNoDate": "Sedan {{date}}. Inget provdatum än.",
+      "sinceTestDay": "Du är kortklar sedan {{date}}."
+    },
+    "pause": {
+      "name": "Paus",
+      "weekday0": "Du pluggade senast i söndags.",
+      "weekday1": "Du pluggade senast i måndags.",
+      "weekday2": "Du pluggade senast i tisdags.",
+      "weekday3": "Du pluggade senast i onsdags.",
+      "weekday4": "Du pluggade senast i torsdags.",
+      "weekday5": "Du pluggade senast i fredags.",
+      "weekday6": "Du pluggade senast i lördags.",
+      "date": "Du pluggade senast den {{date}}.",
+      "session": "Dagens pass är {{minutes}} minuter."
+    },
+    "phase": {
+      "count": "Fas {{number}} av {{total}}"
+    },
+    "phases": {
+      "start": {
+        "name": "Kom igång",
+        "what": "De första passen visar var du står."
+      },
+      "moments": {
+        "name": "Momenten",
+        "what": "Ett moment i taget, ditt svagaste område först."
+      },
+      "training": {
+        "name": "Provträning",
+        "what": "Hela prov, och felen från dem."
+      },
+      "form": {
+        "name": "Håll formen",
+        "what": "Du är kortklar. Håll kunskapen varm."
+      },
+      "day": {
+        "name": "Provdagen",
+        "what": "Lycka till. Bara frågor du kan."
+      }
+    },
+    "book": {
+      "title": "Dags att boka provet?",
+      "text": "Du är kortklar: du skulle klara provet {{times}} gånger av {{of}}. Välj en dag som passar dig, så följer planen dig dit.",
+      "button": "Lägg in provdatum"
+    },
+    "session": {
+      "title": "Dagens pass",
+      "done": "Klart för idag",
+      "ofGoal": "av {{goal}} min",
+      "minutes": "{{minutes}} min",
+      "now": "Nu",
+      "more": "Mer idag?",
+      "examTomorrow": "Imorgon väntar ett helt prov, {{minutes}} min.",
+      "bring": "Ta med giltig legitimation till provet.",
+      "finished": "Klart",
+      "lesson": "Lektion, kontroll och {{questions}} frågor",
+      "check": "Kontroll och {{questions}} frågor",
+      "questions_one": "{{count}} fråga",
+      "questions_other": "{{count}} frågor"
+    },
+    "steps": {
+      "mistakesToday": "Felen från provet idag",
+      "mistakesYesterday": "Felen från provet igår",
+      "mistakesEarlier": "Felen från ditt senaste prov",
+      "mistakesFlag_one": "{{count}} fel",
+      "mistakesFlag_other": "{{count}} fel",
+      "checks": "Momenten bakom felen",
+      "checksFlag_one": "{{count}} med luckor",
+      "checksFlag_other": "{{count}} med luckor",
+      "weak": "Dina svaga frågor",
+      "weakWhat": "Frågor du har svarat fel på eller är osäker på",
+      "warmUp": "Uppvärmning",
+      "warmUpFlag_one": "{{count}} fråga du kan",
+      "warmUpFlag_other": "{{count}} frågor du kan",
+      "repetition": "Repetition"
+    },
+    "oneMore": "Ett steg till",
+    "empty": "Din plan kommer när paketet har frågor i alla områden."
   }
 }

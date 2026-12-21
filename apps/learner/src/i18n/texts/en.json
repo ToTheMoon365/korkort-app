@@ -67,7 +67,6 @@
     },
     "soon": {
       "title": "Under development",
-      "plan": "Here comes your plan: what you study next, with what you need most first.",
       "sim": "Here come traffic situations that you solve yourself, and you see what happens.",
       "drive": "Here come your practice drives and what to practise before your next driving lesson."
     }
@@ -600,5 +599,97 @@
       "none": "Read the lesson, then take the check, and you will see what you have understood and what to practise.",
       "practise": "What you need to practise"
     }
+  },
+  "plan": {
+    "title": {
+      "testDay": "Good luck today",
+      "kortklar": "Test-ready",
+      "date": "Test on {{date}}",
+      "none": "No test date yet"
+    },
+    "line": {
+      "none": "The plan tells you when you are test-ready.",
+      "days_one": "In {{count}} day.",
+      "days_other": "In {{count}} days.",
+      "sinceDays_one": "Since {{date}}. The test is in {{count}} day.",
+      "sinceDays_other": "Since {{date}}. The test is in {{count}} days.",
+      "sinceNoDate": "Since {{date}}. No test date yet.",
+      "sinceTestDay": "You have been test-ready since {{date}}."
+    },
+    "pause": {
+      "name": "Pause",
+      "weekday0": "You last studied on Sunday.",
+      "weekday1": "You last studied on Monday.",
+      "weekday2": "You last studied on Tuesday.",
+      "weekday3": "You last studied on Wednesday.",
+      "weekday4": "You last studied on Thursday.",
+      "weekday5": "You last studied on Friday.",
+      "weekday6": "You last studied on Saturday.",
+      "date": "You last studied on {{date}}.",
+      "session": "Today's session is {{minutes}} minutes."
+    },
+    "phase": {
+      "count": "Phase {{number}} of {{total}}"
+    },
+    "phases": {
+      "start": {
+        "name": "Getting started",
+        "what": "The first sessions show where you stand."
+      },
+      "moments": {
+        "name": "The moments",
+        "what": "One moment at a time, your weakest area first."
+      },
+      "training": {
+        "name": "Exam training",
+        "what": "Whole exams, and the mistakes from them."
+      },
+      "form": {
+        "name": "Stay in shape",
+        "what": "You are test-ready. Keep your knowledge fresh."
+      },
+      "day": {
+        "name": "Test day",
+        "what": "Good luck. Only questions you know."
+      }
+    },
+    "book": {
+      "title": "Time to book the test?",
+      "text": "You are test-ready: you would pass the test {{times}} times out of {{of}}. Choose a day that suits you, and the plan will take you there.",
+      "button": "Add a test date"
+    },
+    "session": {
+      "title": "Today's session",
+      "done": "Done for today",
+      "ofGoal": "of {{goal}} min",
+      "minutes": "{{minutes}} min",
+      "now": "Now",
+      "more": "More today?",
+      "examTomorrow": "A whole exam awaits you tomorrow, {{minutes}} min.",
+      "bring": "Bring valid identification to the test.",
+      "finished": "Done",
+      "lesson": "Lesson, check and {{questions}} questions",
+      "check": "Check and {{questions}} questions",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions"
+    },
+    "steps": {
+      "mistakesToday": "The mistakes from today's exam",
+      "mistakesYesterday": "The mistakes from yesterday's exam",
+      "mistakesEarlier": "The mistakes from your latest exam",
+      "mistakesFlag_one": "{{count}} mistake",
+      "mistakesFlag_other": "{{count}} mistakes",
+      "checks": "The moments behind the mistakes",
+      "checksFlag_one": "{{count}} with gaps",
+      "checksFlag_other": "{{count}} with gaps",
+      "weak": "Your weak questions",
+      "weakWhat": "Questions you have answered wrong or are unsure of",
+      "warmUp": "Warm-up",
+      "warmUpFlag_one": "{{count}} question you know",
+      "warmUpFlag_other": "{{count}} questions you know",
+      "repetition": "Revision"
+    },
+    "oneMore": "One more step",
+    "empty": "Your plan comes when the package has questions in every area."
   }
 }

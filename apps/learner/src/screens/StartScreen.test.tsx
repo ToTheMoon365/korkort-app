@@ -14,6 +14,7 @@ import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { PartUnderDevelopmentScreen } from './PartUnderDevelopmentScreen';
+import { PlanScreen } from './PlanScreen';
 import { PracticeScopeScreen } from './PracticeScopeScreen';
 import { StartScreen } from './StartScreen';
 
@@ -21,6 +22,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   soon: PartUnderDevelopmentScreen,
+  plan: PlanScreen,
   'practice/index': PracticeScopeScreen,
 };
 
@@ -108,15 +110,13 @@ describe('Home as a hub (D-148, D-161, D-163)', () => {
     expect(screen.getByTestId('scope-all')).toBeOnTheScreen();
   });
 
-  it('opens S42 for Din plan until its page is built', async () => {
+  it('opens Din plan (S32) from its door', async () => {
     await openHome();
 
     await fireEvent.press(screen.getByTestId('door-plan'));
 
-    expect(screen.getByRole('header', { name: 'Under utveckling' })).toBeOnTheScreen();
-    expect(screen.getByTestId('under-development-line')).toHaveTextContent(
-      'Här kommer din plan: vad du pluggar härnäst, med det du behöver mest först.',
-    );
+    expect(screen.getByTestId('plan')).toBeOnTheScreen();
+    expect(screen.getByTestId('plan-title')).toHaveTextContent('Inget provdatum än');
   });
 
   it('says that no test is booked, and greets without a name when there is none', async () => {

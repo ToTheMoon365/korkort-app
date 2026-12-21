@@ -1,0 +1,241 @@
+// What Din plan (S32) shows of the plan, from the facts of the device
+// (planFacts.ts): the head, the phase and today's session. The texts come in
+// the components; these rules hold no words, so that the unit tests check
+// them in any language.
+import {
+  planRules,
+  questionsFromAllAreas,
+  repetitionQuestions,
+  stepMinutes,
+  warmUpQuestions,
+  type AnswerEvent,
+  type MomentState,
+  type Plan,
+  type PlanPhase,
+  type PlanStep,
+  type Random,
+} from '@kortklar/core';
+
+import type { PracticeScope } from '../practice/session';
+
+import type { DoneToday, PlanFacts } from './planFacts';
+
+/** The five phases in the order in which a learner meets them (SWR-APP-191, SWR-APP-192). */
+export const phases = [
+  'getting started',
+  'moments',
+  'exam training',
+  'keeping in form',
+  'test day',
+] as const satisfies readonly PlanPhase[];
+
+/**
+ * The title of Din plan, the first that applies (SWR-APP-194, D-167): the
+ * wish of good luck on the test day, that the learner is kortklar, the test
+ * date, and that the learner has no test date.
+ */
+type Title = 'test day' | 'kortklar' | 'date' | 'none';
+
+export interface Head {
+  title: Title;
+  /** The days to the test, while there is a test date. */
+  daysLeft: number | undefined;
+  /** The day since when the learner is kortklar, while the learner is. */
+  kortklarSince: number | undefined;
+  /**
+   * The pause (C40, SWR-APP-193): the last day of study, how many days ago
+   * it was, and the minutes of today's session.
+   */
+  pause: { lastStudyDay: number; daysAgo: number; minutes: number } | undefined;
+}
+
+/** The head of Din plan. It says what holds now and never forecasts (D-167). */
+export function headOf(facts: PlanFacts): Head {
+  const { plan, today, testDay, kortklarSince, lastStudyDay } = facts;
+  const title: Title =
+    testDay === today
+      ? 'test day'
+      : plan.kortklar
+        ? 'kortklar'
+        : testDay === undefined
+          ? 'none'
+          : 'date';
+  return {
+    title,
+    daysLeft: testDay === undefined ? undefined : testDay - today,
+    kortklarSince,
+    pause:
+      plan.paused && lastStudyDay !== undefined
+        ? { lastStudyDay, daysAgo: today - lastStudyDay, minutes: sessionMinutes(facts) }
+        : undefined,
+  };
+}
+
+/** The minutes of today's session as the pause states them: the daily goal, or on the test day the warm-up. */
+function sessionMinutes({ plan, today, testDay }: PlanFacts): number {
+  if (testDay !== today) return plan.goal.minutes;
+  return Math.round(plan.session.reduce((sum, step) => sum + stepMinutes(step, plan.times), 0));
+}
+
+export interface PhaseView {
+  /** Its place among the five phases, from 0. */
+  index: number;
+  /**
+   * How far the learner has come in it, from 0 to 1 (SWR-APP-192): the
+   * answers out of 20 in Kom igång, the moments understood in Momenten, the
+   * days of the exam training gone in Provträning, and in full in Håll
+   * formen and Provdagen. Without a test date the exam training has no days,
+   * so it shows the moments understood.
+   */
+  share: number;
+}
+
+export function phaseOf(facts: {
+  plan: Pick<Plan, 'phase' | 'answered'>;
+  today: number;
+  testDay: number | undefined;
+  moments: readonly { id: string }[];
+  states: ReadonlyMap<string, MomentState>;
+}): PhaseView {
+  const { plan, today, testDay, moments, states } = facts;
+  const index = phases.indexOf(plan.phase);
+  const understood =
+    moments.length === 0
+      ? 0
+      : moments.filter((moment) => states.get(moment.id) === 'understood').length / moments.length;
+  const share = (() => {
+    switch (plan.phase) {
+      case 'getting started':
+        return plan.answered / planRules.answeredForOrder;
+      case 'moments':
+        return understood;
+      case 'exam training':
+        return testDay === undefined
+          ? understood
+          : (planRules.examTrainingDays - (testDay - today)) / planRules.examTrainingDays;
+      default:
+        return 1;
+    }
+  })();
+  return { index, share: Math.min(1, Math.max(0, share)) };
+}
+
+/** A row of today's session (C41). */
+export type SessionRow =
+  /** A planned step, with its minutes; the first is the step that Börja starts. */
+  | { kind: 'planned'; step: PlanStep; minutes: number; first: boolean }
+  /** A step that the learner did today. */
+  | { kind: 'done'; done: DoneToday };
+
+export interface SessionView {
+  rows: SessionRow[];
+  /** The minutes that the learner has studied today. */
+  studied: number;
+  goal: number;
+  /** Whether it is the test day, when the session is the warm-up without the daily goal (SWR-APP-190). */
+  testDay: boolean;
+  /** Whether today's session is done (SWR-APP-187). */
+  finished: boolean;
+  /** Once the session is done, the next step for a learner who wants more, with its minutes. */
+  more: { step: PlanStep; minutes: number } | undefined;
+  /** The minutes of the exam simulation that comes the next day, when one would follow the session. */
+  examTomorrow: number | undefined;
+  /** The step that the button at the foot starts: the first planned step, or the step for more. */
+  start: PlanStep | undefined;
+}
+
+/**
+ * Today's session as Din plan shows it (C41, SWR-APP-190): the steps done
+ * today, then the planned steps, with the steps of repetition of a learner
+ * who is kortklar as one step (D-168). While an exam simulation is in
+ * progress, the session is that exam, which Börja continues.
+ */
+export function sessionOf(facts: PlanFacts): SessionView {
+  const { plan, today, testDay } = facts;
+  const minutes = (step: PlanStep) => Math.round(stepMinutes(step, plan.times));
+  const planned: PlanStep[] =
+    facts.examInProgress === undefined ? joinRepetition(plan.session) : [{ kind: 'exam' }];
+  const finished = planned.length === 0;
+  const more =
+    finished && plan.following !== undefined
+      ? { step: plan.following, minutes: minutes(plan.following) }
+      : undefined;
+  return {
+    rows: [
+      ...facts.doneToday.map((done): SessionRow => ({ kind: 'done', done })),
+      ...planned.map((step, index): SessionRow => ({
+        kind: 'planned',
+        step,
+        minutes: minutes(step),
+        first: index === 0,
+      })),
+    ],
+    studied: Math.round(plan.studiedToday),
+    goal: plan.goal.minutes,
+    testDay: testDay === today,
+    finished,
+    more,
+    examTomorrow:
+      !finished && plan.following?.kind === 'exam' ? minutes(plan.following) : undefined,
+    start: planned[0] ?? more?.step,
+  };
+}
+
+/** The steps of repetition that follow each other, as one step with all their questions (D-168). */
+function joinRepetition(steps: readonly PlanStep[]): PlanStep[] {
+  const joined: PlanStep[] = [];
+  for (const step of steps) {
+    const last = joined.at(-1);
+    if (step.kind === 'repetition' && last?.kind === 'repetition') {
+      joined[joined.length - 1] = {
+        kind: 'repetition',
+        questions: last.questions + step.questions,
+      };
+    } else {
+      joined.push(step);
+    }
+  }
+  return joined;
+}
+
+/**
+ * The practice of a step that practises questions (S32): the questions that
+ * the plan named, or the warm-up, the repetition and the first questions of a
+ * learner who has studied some, filled from the questions that the learner
+ * may practise when the step starts. Undefined for a moment, its checks and
+ * an exam simulation.
+ */
+export function practiceOf(
+  step: PlanStep,
+  offered: readonly { id: string; testArea: string }[],
+  events: readonly AnswerEvent[],
+  now: number,
+  random: Random,
+): PracticeScope | undefined {
+  const fill = { scope: offered.map((question) => question.id), events, now };
+  switch (step.kind) {
+    case 'weak':
+    case 'mistakes':
+      return { kind: 'step', step: step.kind, questions: step.questions };
+    case 'warm-up':
+      return {
+        kind: 'step',
+        step: 'warm-up',
+        questions: warmUpQuestions(fill, random, step.questions),
+      };
+    case 'repetition':
+      return {
+        kind: 'step',
+        step: 'repetition',
+        questions: repetitionQuestions(fill, random, step.questions),
+      };
+    case 'questions':
+      return {
+        kind: 'step',
+        step: 'questions',
+        questions: questionsFromAllAreas(offered, random, step.questions),
+      };
+    default:
+      return undefined;
+  }
+}

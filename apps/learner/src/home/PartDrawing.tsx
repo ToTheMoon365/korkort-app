@@ -75,7 +75,7 @@ export function PartDrawing({
  * at its foot, with a light edge along its top. `children` gets the fill of a
  * soft shadow and an ID for its own gradients.
  */
-function Tile({
+export function Tile({
   size,
   colours,
   children,

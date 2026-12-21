@@ -15,7 +15,7 @@ import {
  * learner who is kortklar, the weak questions and the wrong answers of the
  * latest exam simulation.
  */
-export const practiceSteps = ['questions', 'warm-up', 'repetition', 'weak', 'mistakes'] as const;
+const practiceSteps = ['questions', 'warm-up', 'repetition', 'weak', 'mistakes'] as const;
 export type PracticeStep = (typeof practiceSteps)[number];
 
 /** What a practice session practises (SWR-APP-001, SWR-APP-007, SWR-APP-008). */

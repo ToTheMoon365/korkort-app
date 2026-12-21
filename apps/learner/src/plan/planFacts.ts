@@ -1,0 +1,235 @@
+// The plan of Din plan (S32) from what the device holds (WP-125): the
+// learner's answers, checks, exams and study time, the answers of S31 and
+// what the plan kept from earlier today, as the plan's engine needs them
+// (`planOfTheDay`, D-167). The engine counts whole days from any fixed day,
+// so the app counts the device's local days from 1970-01-01.
+import {
+  examShortfalls,
+  momentState,
+  planOfTheDay,
+  type MomentState,
+  type Plan,
+  type PlanMoment,
+} from '@kortklar/core';
+import {
+  answerEvents,
+  latestChecks,
+  momentsWithLessons,
+  ongoingExam,
+  publishedMoments,
+  publishedQuestions,
+  studiedActivities,
+  studyMinutesByDay,
+  submittedExamIds,
+  type Database,
+  type InstalledRelease,
+  type StoredMoment,
+  type StudiedActivity,
+} from '@kortklar/local-store';
+
+import { dateOf, localDay } from '../dates';
+import type { LearnerAnswers } from '../newLearner/answers';
+
+import { keepPlan, readKeptPlan } from './keptPlan';
+
+const dayMs = 24 * 60 * 60 * 1000;
+/** The days of activities from which the plan takes the learner's own minutes of a step (SWR-APP-188). */
+const activityDays = 14;
+/** The answers after which the likely score counts in the plan's green, as on Home (SWR-APP-175). */
+const likelyScoreFrom = 20;
+
+/** The number of a day such as 2027-03-31: the days since 1970-01-01, in which the plan counts. */
+function dayNumber(day: string): number {
+  const [year = 1970, month = 1, date = 1] = day.split('-').map(Number);
+  return Math.round(Date.UTC(year, month - 1, date) / dayMs);
+}
+
+/** The day such as 2027-03-31 whose number is `day`. */
+export function dayOfNumber(day: number): string {
+  return new Date(day * dayMs).toISOString().slice(0, 10);
+}
+
+/** A step that the learner did today, in the order of the day. */
+export type DoneToday =
+  /** The check of a moment, with the state that it gave (SWR-APP-190). */
+  | { kind: 'check'; moment: string; state: MomentState }
+  /** Practice, a warm-up, the practice of mistakes or an exam simulation, with its answers. */
+  | { kind: 'activity'; activity: 'practice' | 'warm-up' | 'mistakes' | 'exam'; questions: number };
+
+/** Everything that Din plan shows, from the device. */
+export interface PlanFacts {
+  plan: Plan;
+  today: number;
+  /** The planned test day, while it has not passed. */
+  testDay: number | undefined;
+  /** The moments of the plan, those whose lessons the release has, in the plan's order. */
+  moments: readonly StoredMoment[];
+  /** The state of each moment that the learner has checked (SWR-APP-163). */
+  states: ReadonlyMap<string, MomentState>;
+  /** What the learner did today, in the order in which the learner began it. */
+  doneToday: readonly DoneToday[];
+  /** The latest day before today on which the learner studied. */
+  lastStudyDay: number | undefined;
+  /** The day since when the learner is kortklar, while the learner is (D-168). */
+  kortklarSince: number | undefined;
+  /** How deep the plan's green is, from 0 to 1, as on Home's door of Din plan. */
+  share: number;
+  /** The ID of the exam simulation in progress, which Börja continues. */
+  examInProgress: string | undefined;
+  /** The day of the latest exam simulation, whose mistakes a step practises. */
+  latestExamDay: number | undefined;
+}
+
+/**
+ * The plan of today for the learner, from the device, or undefined when the
+ * package cannot estimate a likely score because a test area of its exam has
+ * no questions. It keeps the day's order and goal, and the day since when the
+ * learner is kortklar, for the next reading.
+ */
+export function planOfToday(
+  db: Database,
+  release: InstalledRelease,
+  answers: LearnerAnswers,
+  now: Date,
+): PlanFacts | undefined {
+  const packageId = release.package;
+  const format = release.definition.examFormat;
+  const questions = publishedQuestions(db, packageId);
+  const withQuestions = new Set(questions.map((question) => question.testArea));
+  const empty = Object.entries(format.questionsPerTestArea).some(
+    ([area, count]) => count > 0 && !withQuestions.has(area),
+  );
+  if (empty) return undefined;
+
+  const todayText = dateOf(now);
+  const today = dayNumber(todayText);
+  const planned = answers.test === '' ? undefined : dayNumber(answers.test);
+  const testDay = planned !== undefined && planned >= today ? planned : undefined;
+  const withLessons = momentsWithLessons(db, packageId);
+  const allMoments = publishedMoments(db, packageId);
+  const moments = allMoments
+    .filter((moment) => withLessons.has(moment.id))
+    .sort((a, b) => a.plan - b.plan);
+  const checks = latestChecks(db, packageId);
+  const states = new Map<string, MomentState>();
+  const checkedAt = new Map<string, number>();
+  for (const [moment, check] of checks) {
+    states.set(moment, momentState(check));
+    checkedAt.set(moment, Math.max(...check.map((answer) => answer.answeredAt)));
+  }
+  const minutesByDay = new Map<number, number>();
+  for (const [day, minutes] of studyMinutesByDay(db, packageId)) {
+    minutesByDay.set(dayNumber(day), minutes);
+  }
+  const studied = studiedActivities(db, packageId, dayOfNumber(today - activityDays));
+  const events = answerEvents(db, packageId);
+  const examSessionIds = submittedExamIds(db, packageId);
+  let examAt: number | undefined;
+  for (const event of events) {
+    if (
+      examSessionIds.has(event.sessionId) &&
+      (examAt === undefined || event.answeredAt > examAt)
+    ) {
+      examAt = event.answeredAt;
+    }
+  }
+  const ongoing = ongoingExam(db);
+  const kept = readKeptPlan(answers.account);
+  const plan = planOfTheDay({
+    level: answers.level === '' ? 'begun' : answers.level,
+    today,
+    todayStart: localDay(todayText).getTime(),
+    now: now.getTime(),
+    testDay,
+    questions,
+    events,
+    examSessionIds,
+    format,
+    moments: moments.map((moment): PlanMoment => ({
+      id: moment.id,
+      testArea: moment.testArea,
+      plan: moment.plan,
+      knowledgePoints: moment.knowledgePoints,
+    })),
+    states,
+    checkedAt,
+    minutesByDay,
+    activities: studied.map((activity) => ({
+      activity: activity.activity,
+      day: dayNumber(activity.day),
+      minutes: activity.minutes,
+      questions: activity.questions,
+    })),
+    firstStepTaken: events.length > 0 || checks.size > 0,
+    examInProgress: ongoing !== undefined,
+    keptOrder: kept.order,
+    keptGoal: kept.goal,
+  });
+
+  const since = kept.kortklarSince === '' ? todayText : kept.kortklarSince;
+  const kortklarSince = plan.kortklar ? since : '';
+  keepPlan({ account: answers.account, order: plan.order, goal: plan.keptGoal, kortklarSince });
+
+  let lastStudyDay: number | undefined;
+  for (const [day, minutes] of minutesByDay) {
+    if (minutes > 0 && day < today && (lastStudyDay === undefined || day > lastStudyDay)) {
+      lastStudyDay = day;
+    }
+  }
+  const understood = [...states.values()].filter((state) => state === 'understood').length;
+  const ring =
+    plan.answered >= likelyScoreFrom && examShortfalls(questions, format).length === 0
+      ? Math.min(1, plan.likely.expected / format.scored)
+      : 0;
+  return {
+    plan,
+    today,
+    testDay,
+    moments,
+    states,
+    doneToday: doneOf(
+      studied.filter((activity) => activity.day === todayText),
+      checks,
+    ),
+    lastStudyDay,
+    kortklarSince: kortklarSince === '' ? undefined : dayNumber(kortklarSince),
+    share: ((allMoments.length === 0 ? 0 : understood / allMoments.length) + ring) / 2,
+    examInProgress: ongoing?.id,
+    latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
+  };
+}
+
+/**
+ * The steps that the learner did today: each check of a moment that is still
+ * the moment's latest, with its state, and each practice with answers, warm-up,
+ * practice of mistakes and exam simulation, in the order in which they began.
+ */
+function doneOf(
+  today: readonly StudiedActivity[],
+  checks: ReturnType<typeof latestChecks>,
+): DoneToday[] {
+  const byCheck = new Map(
+    [...checks].flatMap(([moment, answers]) =>
+      answers[0] === undefined ? [] : [[answers[0].checkId, { moment, answers }] as const],
+    ),
+  );
+  return today.flatMap((activity): DoneToday[] => {
+    switch (activity.activity) {
+      case 'check': {
+        const check = byCheck.get(activity.activityId);
+        return check === undefined
+          ? []
+          : [{ kind: 'check', moment: check.moment, state: momentState(check.answers) }];
+      }
+      case 'practice':
+      case 'warm-up':
+      case 'mistakes':
+      case 'exam':
+        return activity.questions > 0
+          ? [{ kind: 'activity', activity: activity.activity, questions: activity.questions }]
+          : [];
+      default:
+        return [];
+    }
+  });
+}

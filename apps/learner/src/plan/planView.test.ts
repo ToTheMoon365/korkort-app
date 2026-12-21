@@ -1,0 +1,208 @@
+// What Din plan (S32) shows of the plan: the head, the phase, today's session
+// and the practice of a step, from facts made by hand, so that each rule is
+// checked apart from the store and the texts.
+import { describe, expect, it } from '@jest/globals';
+import { seededRandom, type Plan } from '@kortklar/core';
+
+import type { PlanFacts } from './planFacts';
+import { headOf, phaseOf, practiceOf, sessionOf } from './planView';
+
+const today = 100;
+
+/** A learner on day 100 without a test date who has not studied, with `change` over it. */
+function factsOf(
+  change: Partial<Omit<PlanFacts, 'plan'>> & { plan?: Partial<Plan> } = {},
+): PlanFacts {
+  const plan: Plan = {
+    order: { day: today, byArea: false, ranking: [] },
+    momentOfNow: undefined,
+    answered: 0,
+    likely: { expected: 0, low: 0, high: 0, probability: 0, areas: [] },
+    kortklar: false,
+    likelyAtPass: false,
+    phase: 'getting started',
+    paused: false,
+    times: { lesson: 6, check: 2, question: 0.5, exam: 50 },
+    weak: [],
+    minutesLeft: undefined,
+    goal: { minutes: 15 },
+    keptGoal: { day: today, testDay: undefined, goal: { minutes: 15 } },
+    studiedToday: 0,
+    next: undefined,
+    session: [],
+    following: undefined,
+    ...change.plan,
+  };
+  return {
+    today,
+    testDay: undefined,
+    moments: [],
+    states: new Map(),
+    doneToday: [],
+    lastStudyDay: undefined,
+    kortklarSince: undefined,
+    share: 0,
+    examInProgress: undefined,
+    latestExamDay: undefined,
+    ...change,
+    plan,
+  };
+}
+
+describe('the head of Din plan (SWR-APP-194, D-167, D-168)', () => {
+  it('TC-APP-153 says what holds now: the test day, kortklar, the test date, or no test date', () => {
+    expect(headOf(factsOf()).title).toBe('none');
+    expect(headOf(factsOf({ testDay: today + 47 }))).toMatchObject({
+      title: 'date',
+      daysLeft: 47,
+    });
+    const kortklar = { plan: { kortklar: true }, kortklarSince: today - 1 };
+    expect(headOf(factsOf({ ...kortklar, testDay: today + 2 }))).toMatchObject({
+      title: 'kortklar',
+      daysLeft: 2,
+      kortklarSince: today - 1,
+    });
+    expect(headOf(factsOf({ ...kortklar, testDay: today })).title).toBe('test day');
+  });
+
+  it('TC-APP-153 states the last day of study and the minutes of today when the plan is paused', () => {
+    const paused = { plan: { paused: true, goal: { minutes: 20 } }, lastStudyDay: today - 4 };
+    expect(headOf(factsOf(paused)).pause).toEqual({
+      lastStudyDay: today - 4,
+      daysAgo: 4,
+      minutes: 20,
+    });
+    // On the test day, today's session is the warm-up alone.
+    expect(
+      headOf(
+        factsOf({
+          ...paused,
+          testDay: today,
+          plan: { ...paused.plan, session: [{ kind: 'warm-up', questions: 10 }] },
+        }),
+      ).pause?.minutes,
+    ).toBe(5);
+    expect(headOf(factsOf({ lastStudyDay: today - 4 })).pause).toBeUndefined();
+  });
+});
+
+describe('the phase shown (SWR-APP-192)', () => {
+  const moments = [{ id: 'm1' }, { id: 'm2' }, { id: 'm3' }, { id: 'm4' }];
+  const states = new Map([['m1', 'understood' as const]]);
+  const phase = (plan: Pick<Plan, 'phase' | 'answered'>, testDay?: number) =>
+    phaseOf({ plan, today, testDay, moments, states });
+
+  it('TC-APP-151 places the phase among the five and fills it as far as the learner has come', () => {
+    expect(phase({ phase: 'getting started', answered: 10 })).toEqual({ index: 0, share: 0.5 });
+    expect(phase({ phase: 'moments', answered: 40 })).toEqual({ index: 1, share: 0.25 });
+    expect(phase({ phase: 'exam training', answered: 40 }, today + 10)).toEqual({
+      index: 2,
+      share: 4 / 14,
+    });
+    expect(phase({ phase: 'exam training', answered: 40 })).toEqual({ index: 2, share: 0.25 });
+    expect(phase({ phase: 'keeping in form', answered: 90 })).toEqual({ index: 3, share: 1 });
+    expect(phase({ phase: 'test day', answered: 90 }, today)).toEqual({ index: 4, share: 1 });
+  });
+});
+
+describe("today's session shown (SWR-APP-190, D-168)", () => {
+  it('TC-APP-151 shows the steps done today, then the planned steps with their minutes', () => {
+    const session = sessionOf(
+      factsOf({
+        plan: {
+          phase: 'moments',
+          studiedToday: 6.6,
+          goal: { minutes: 20 },
+          session: [
+            { kind: 'moment', moment: 'm2', lesson: false },
+            { kind: 'moment', moment: 'm3', lesson: true },
+          ],
+        },
+        doneToday: [{ kind: 'check', moment: 'm1', state: 'understood' }],
+      }),
+    );
+    expect(session.rows).toEqual([
+      { kind: 'done', done: { kind: 'check', moment: 'm1', state: 'understood' } },
+      {
+        kind: 'planned',
+        step: { kind: 'moment', moment: 'm2', lesson: false },
+        minutes: 7,
+        first: true,
+      },
+      {
+        kind: 'planned',
+        step: { kind: 'moment', moment: 'm3', lesson: true },
+        minutes: 13,
+        first: false,
+      },
+    ]);
+    expect(session).toMatchObject({ studied: 7, goal: 20, finished: false, testDay: false });
+    expect(session.start).toEqual({ kind: 'moment', moment: 'm2', lesson: false });
+  });
+
+  it('TC-APP-151 shows the steps of repetition of a learner who is kortklar as one step (D-168)', () => {
+    const repetition = { kind: 'repetition' as const, questions: 10 };
+    const session = sessionOf(
+      factsOf({ plan: { kortklar: true, session: [repetition, repetition] } }),
+    );
+    expect(session.rows).toEqual([
+      { kind: 'planned', step: { kind: 'repetition', questions: 20 }, minutes: 10, first: true },
+    ]);
+  });
+
+  it('TC-APP-151 says that the exam comes the next day when it would follow the session', () => {
+    const session = sessionOf(
+      factsOf({
+        plan: {
+          session: [
+            { kind: 'mistakes', questions: Array.from({ length: 21 }, (_, n) => `q${String(n)}`) },
+          ],
+          following: { kind: 'exam' },
+        },
+      }),
+    );
+    expect(session.rows[0]).toMatchObject({ minutes: 11, first: true });
+    expect(session.examTomorrow).toBe(50);
+    expect(session.more).toBeUndefined();
+  });
+
+  it('TC-APP-151 says when the session is done, with the next step for a learner who wants more', () => {
+    const next = { kind: 'moment' as const, moment: 'm4', lesson: false };
+    const session = sessionOf(
+      factsOf({ plan: { studiedToday: 21, goal: { minutes: 20 }, following: next } }),
+    );
+    expect(session).toMatchObject({ finished: true, examTomorrow: undefined, start: next });
+    expect(session.more).toEqual({ step: next, minutes: 7 });
+  });
+
+  it('holds the warm-up on the test day, and continues an exam in progress', () => {
+    const warmUp = { kind: 'warm-up' as const, questions: 10 };
+    expect(sessionOf(factsOf({ testDay: today, plan: { session: [warmUp] } }))).toMatchObject({
+      testDay: true,
+      start: warmUp,
+    });
+    expect(sessionOf(factsOf({ examInProgress: 'exam-1' })).start).toEqual({ kind: 'exam' });
+  });
+});
+
+describe('the practice of a step (SWR-APP-187)', () => {
+  const offered = ['a', 'b', 'c'].flatMap((area) =>
+    Array.from({ length: 10 }, (_, n) => ({ id: `${area}${String(n)}`, testArea: area })),
+  );
+  const random = seededRandom(5);
+
+  it('practises the questions that the plan named, and fills the others when the step starts', () => {
+    expect(practiceOf({ kind: 'weak', questions: ['a1', 'b2'] }, offered, [], 0, random)).toEqual({
+      kind: 'step',
+      step: 'weak',
+      questions: ['a1', 'b2'],
+    });
+    const first = practiceOf({ kind: 'questions', questions: 20 }, offered, [], 0, random);
+    expect(first?.kind === 'step' ? first.questions : []).toHaveLength(20);
+    const repetition = practiceOf({ kind: 'repetition', questions: 20 }, offered, [], 0, random);
+    expect(repetition?.kind === 'step' ? repetition.questions : []).toHaveLength(20);
+    expect(
+      practiceOf({ kind: 'moment', moment: 'm1', lesson: true }, offered, [], 0, random),
+    ).toBeUndefined();
+  });
+});
