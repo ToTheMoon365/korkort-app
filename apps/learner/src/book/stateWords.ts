@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 /**
  * The word of each state of a moment in the interface language, which
- * screen readers hear with the moment's name (SWR-APP-164) and which the end
- * of Boken writes beside each symbol (SWR-APP-184).
+ * screen readers hear with the moment's name (SWR-APP-164) and which heads
+ * the dialog that explains the state (SWR-APP-184).
  */
 export function useStateWord(): (state: MomentState) => string {
   const { t } = useTranslation();

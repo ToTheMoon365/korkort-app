@@ -4,7 +4,7 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.12
+version: 1.13
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -187,7 +187,7 @@ id: TC-CMS-037
 title: Short name of a source
 verifies: SWR-CMS-061
 level: unit
-status: approved
+status: passed
 ```
 
 ## 4. Languages and translations
@@ -493,3 +493,4 @@ status: approved
 | 1.10 | 2026-12-21 | TC-CMS-032, TC-CMS-033 and TC-CMS-036 passed (WP-124). TC-CMS-032 no longer names the estimated minutes of a moment, which SWR-CMS-055 does not store. Vitest tests in packages/content-schema, packages/test-package and tools/content that carry their IDs check the moments and the course plan of the test package, and build a release without the only moment that covers a goal. The review on 2026-12-21 compared the 60 moments of car B with the tables of contents of two current course books for car B. It found no moment for the car owner's duties or for vehicle types and sizes, which both books give chapters, so WP-124 added the two moments and the knowledge point of cycle streets. After that, every topic that a book gives a chapter or a section of its own within the five test areas is covered by a moment. The introduction of one book, on the licence process and the two tests, lies outside the five test areas (D-151), and the court cases in the other book are examples across the rules, not a topic. The notes are in `.research/`, and no name, text or order of a book is copied. TC-CMS-007 checks the link from a question to its moment (SWR-CMS-011) in a Vitest test that carries its ID, and stays approved until the lessons and the video are built. |
 | 1.11 | 2026-12-21 | TC-CMS-034 and TC-CMS-035 passed (WP-129): Vitest tests in packages/content-schema, packages/test-package and tools/content that carry their IDs validate lessons with two, three, five and six check questions, a paragraph without a source and a source that the lesson does not list, and build a release of the test package with a lesson for each moment and no check question in its question bank. TC-CMS-007 has tests for the lessons, and stays approved until the explanation with a video block is tested. |
 | 1.12 | 2026-12-21 | D-160: TC-CMS-037 checks the short name of a source. |
+| 1.13 | 2026-12-21 | TC-CMS-037 passes in the Vitest tests of packages/content-schema (WP-132). |

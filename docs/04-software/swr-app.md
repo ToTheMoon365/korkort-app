@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.51
+version: 1.52
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3112,7 +3112,7 @@ When the learner taps the state symbol of a moment in Boken, the app shall open 
 id: SWR-APP-184
 title: The meaning of a state
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-209
@@ -3129,7 +3129,7 @@ The app shall enable the button that starts the check at the end of a lesson onl
 id: SWR-APP-185
 title: Check at the end of a lesson
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-208
@@ -3146,7 +3146,7 @@ Under each paragraph of a lesson, the app shall name each source of the paragrap
 id: SWR-APP-186
 title: Sources of a paragraph
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-215
@@ -3211,3 +3211,4 @@ rationale: The long names of laws and regulations made a lesson dense, so a shor
 | 1.49 | 2026-12-21 | Change request for D-156 and D-157: SWR-APP-164 shows the state of a moment as a symbol whose shape tells it, and gives the screen reader its word. SWR-APP-183 opens the first three moments of the plan without an entitlement, and SWR-APP-096 counts them in the free tier, so it goes back to approved. SWR-APP-184 explains the symbols at the end of Boken. |
 | 1.50 | 2026-12-21 | WP-132 builds Boken, a lesson and its check. SWR-APP-047, SWR-APP-161, SWR-APP-164, SWR-APP-177, SWR-APP-179 and SWR-APP-183 are implemented. SWR-APP-163 and SWR-APP-184 are verified, because TC-APP-128 and TC-APP-143 pass. SWR-APP-159 stays approved until the lessons play their scenes (WP-110), SWR-APP-162 until Din plan starts a check too, and SWR-APP-178 until the app uploads the check answers. The introduction counts SWR-APP-183 and SWR-APP-184. |
 | 1.51 | 2026-12-21 | Change request for D-159 and D-160. SWR-APP-184 no longer explains the states at the end of Boken: a tap on a moment's state symbol opens a dialog with the meaning of the state, the result of the latest check and the questions answered wrong, and it goes back from verified to approved. SWR-APP-185 enables the check at the end of a lesson only when the learner has read to the end, and SWR-APP-186 names the sources of a paragraph in one line each, by a short name where the content gives one. |
+| 1.52 | 2026-12-21 | WP-132 builds D-159 and D-160. SWR-APP-184 and SWR-APP-186 are verified, because TC-APP-143 and TC-APP-145 pass in the automated tests of Boken. SWR-APP-185 is implemented, and TC-APP-144 passes in its automated tests, while the test at 200 % text size waits for the PO's test on the phone. |

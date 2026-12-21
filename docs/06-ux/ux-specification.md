@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.29
+version: 0.30
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -207,8 +207,8 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
-| S39 | Boken: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060). The meaning of a state on a tap (C34, D-159) is approved and not built yet | WP-132 (#285) |
-| S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110). The easier reading of D-160 is approved and not built yet | WP-132 (#285), WP-129 (#282) |
+| S39 | Boken: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060), and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285) |
+| S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110), and with the easier reading of D-160 | WP-132 (#285), WP-129 (#282) |
 | S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
 
 ## 7. The screens of the pilot
@@ -604,7 +604,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened. The chapters are closed when Boken opens, and each shows its number, its title and the count of the moments understood beside a small ring.
 - **Actions:** open or close a chapter, open the lesson of a moment (S40), start its check without the lesson (S41), or tap the state's symbol to see what the state means (C34, D-159).
 - **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
-- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132. The meaning of a state replaces the symbols explained at the end of Boken, as the drawing of the four states shows it, which the PO approved on the same day (D-159).
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132. The meaning of a state replaces the symbols explained at the end of Boken, as the drawing of the four states shows it, which the PO approved on the same day (D-159). The app has it since WP-132.
 - **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184.
 
 ### S40 A lesson
@@ -613,7 +613,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the moment's name and its test area; the text in paragraphs 22 dp apart with its pictures and animated scenes, and under each paragraph its sources (C35), where a section opens the wording of its provision (S10); the read-aloud control; at the end, the way to the check (S41). The button "Gör kontrollen" opens when the learner has scrolled to the end. Until then it is dimmed and fills in Boken's colour as the learner reads, with the hint "Läs till slutet, så öppnas kontrollen" (D-160).
 - **Actions:** read, listen, open a source, start the check.
 - **States:** read for the first time, before the end and at the end; a lesson that fits on the screen, whose check opens at once; read again after a check with a gap; opened from a question's explanation (SWR-APP-048); without animations, each scene stands still; at 200 % text size.
-- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The texts in them are samples until WP-129 (#282). The sources in a line, the space between the paragraphs and the check that opens at the end follow the drawing of the reading, which the PO approved on the same day (D-160), and the line under the tag that showed how far the learner had read goes.
+- **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The texts in them are samples until WP-129 (#282). The sources in a line, the space between the paragraphs and the check that opens at the end follow the drawing of the reading, which the PO approved on the same day (D-160), and the line under the tag that showed how far the learner had read goes. The app has them since WP-132.
 - **Requirements:** SWR-APP-048, SWR-APP-159, SWR-APP-160, SWR-APP-185, SWR-APP-186.
 
 ### S41 The check of a moment
@@ -824,3 +824,4 @@ Practical notes:
 | 0.27 | 2026-12-21 | WP-134: the answers of S31 follow the account to every phone with the sync, and S03 greets an account by the name that the answer to the code gives, also on a new phone. |
 | 0.28 | 2026-12-21 | WP-132 builds S39, S40 and S41 with their design. Home opens Boken with a button until it has its door, a lesson shows the description of each scene until the scenes play, and read-aloud and the practice after a check come later. |
 | 0.29 | 2026-12-21 | Change request for D-159 and D-160. In Boken a tap on a state's symbol opens what the state means (C34), which replaces the symbols explained at the end of Boken. A lesson names its sources in a quiet line under each paragraph (C35), with a short name for a long one, has 22 dp between its paragraphs, and opens the check when the learner has read to the end, with a button that fills as the learner reads; the line under the tag that showed how far the learner had read goes. |
+| 0.30 | 2026-12-21 | WP-132 builds C34, C35 and the check that opens at the end of a lesson (D-159, D-160). Section 6 says that S39 and S40 have them. |

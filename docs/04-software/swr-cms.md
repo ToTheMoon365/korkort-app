@@ -4,7 +4,7 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.13
+version: 1.14
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -384,7 +384,7 @@ The content checks shall reject a provision whose name is longer than 24 charact
 id: SWR-CMS-061
 title: Short name of a source
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-109, SYS-215
@@ -1078,3 +1078,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.11 | 2026-12-21 | SWR-CMS-055, SWR-CMS-056 and SWR-CMS-057 are verified, and SWR-CMS-011 is implemented: WP-124 adds the moment and the course plan to the content schema, the course plan of car B from TSFS 2011:20 with its 50 goals, the 60 moments of car B, and the release checks of the places, the knowledge points and the goals of the moments. Releases move to format 4. TC-CMS-032, TC-CMS-033 and TC-CMS-036 pass. TC-CMS-007 also checks the lessons and the video, so SWR-CMS-011 is verified when they are built (WP-129). |
 | 1.12 | 2026-12-21 | SWR-CMS-058, SWR-CMS-059 and SWR-CMS-060 are verified, and SWR-CMS-010 is implemented: WP-129 adds the lesson of a moment with its check to the content schema, its checks and release format 5, and the first lessons of car B. TC-CMS-007 still waits for the explanation with a video block. |
 | 1.13 | 2026-12-21 | D-160: SWR-CMS-061 requires a short name of a source whose name is long, so that a lesson names it in one short line. |
+| 1.14 | 2026-12-21 | SWR-CMS-061 is verified: WP-132 adds the short name to the provisions of the content schema and its check, and TC-CMS-037 passes. |
