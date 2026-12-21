@@ -20,7 +20,8 @@
 .cnum { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px;
   font-weight: 600; font-size: 18px; }
 .cname { flex: 1; min-width: 0; font-weight: 600; font-size: 16px; line-height: 21px; text-wrap: balance; }
-.cring { flex: none; display: block; }
+.cprog { flex: none; display: flex; align-items: center; gap: 7px; }
+.ccount { min-width: 36px; text-align: right; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--muted); }
 .cchev { flex: none; display: flex; width: 24px; justify-content: center; }
 
 /* A moment of an open chapter: its symbol under the chapter's number, its name under the title, and the
@@ -28,7 +29,7 @@
 .mrow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 12px; border-top: 1px solid #eee8de; }
 .mrow .mark { flex: none; display: flex; justify-content: center; width: 40px; }
 .mrow .name { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; line-height: 21px; }
-.checkbtn { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: 36px; border-radius: 20px; }
+.checkbtn { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: 25px; border-radius: 20px; }
 .nowpill { display: inline-block; margin-left: 8px; padding: 0 8px; height: 20px; border-radius: 10px; font-weight: 600; font-size: 12px; line-height: 20px; vertical-align: 1px; }
 .mrow.locked .name { color: var(--muted); font-weight: 400; }
 .lockmark { flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1eee8; }

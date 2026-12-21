@@ -167,15 +167,14 @@ const momentRow = (id, name, { states = {}, locked = false } = {}) => {
   return `<div class="mrow${now ? ' now' : ''}"${now ? ` style="background:${BK.tint}"` : ''}><span class="mark">${stateMark(state)}</span>
     <div class="name">${name}${now ? `<span class="nowpill" style="background:${BK.pill};color:${BK.ink}">Nu</span>` : ''}</div>${checkButton}</div>`;
 };
-// How far a chapter has come: a ring that fills in the green of progress with the moments understood, and
-// the count inside it.
-const chapterRing = (done, total, size = 40) => {
-  const c = size / 2, r = c - 3, len = 2 * Math.PI * r;
-  return `<svg class="cring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
-    <circle cx="${c}" cy="${c}" r="${r}" fill="#ffffff" stroke="#e5ebdc" stroke-width="3.5"/>
+// How far a chapter has come: the count of the moments understood, and a small ring beside it that fills in
+// the green of progress. The count stands beside the ring, so that two digits never touch its colour.
+const chapterRing = (done, total, size = 26) => {
+  const c = size / 2, r = c - 2.5, len = 2 * Math.PI * r;
+  return `<span class="cprog"><span class="ccount">${done}/${total}</span><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="display:block">
+    <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#e3e9d9" stroke-width="3.5"/>
     ${done > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"
-      stroke-dasharray="${n(len)}" stroke-dashoffset="${n(len * (1 - done / total))}" transform="rotate(-90 ${c} ${c})"/>` : ''}
-    <text x="${c}" y="${c + 4}" text-anchor="middle" font-family="Readex" font-weight="600" font-size="11.5" fill="#1e2a3b">${done}/${total}</text></svg>`;
+      stroke-dasharray="${n(len)}" stroke-dashoffset="${n(len * (1 - done / total))}" transform="rotate(-90 ${c} ${c})"/>` : ''}</svg></span>`;
 };
 // A chapter: its number, its title, the ring and the chevron. Every chapter is closed when Boken opens, and a
 // tap on its head opens or closes it. An open chapter shows its moments in the order of the book.
