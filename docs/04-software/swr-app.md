@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.50
+version: 1.51
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 184 software requirements, of which SWR-APP-138 is deprecated. Of the 183 in force, 143 are for the pilot, 36 for the launch and 4 for later.
+This file has 186 software requirements, of which SWR-APP-138 is deprecated. Of the 185 in force, 145 are for the pilot, 36 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -3104,21 +3104,55 @@ verification: test
 rationale: The first three moments show a new learner what Boken is (D-156). A locked moment opens the sign-in, or from the launch the passes, as every locked function does (SWR-APP-152).
 ```
 
-### SWR-APP-184 The states explained
+### SWR-APP-184 The meaning of a state
 
-Boken shall end with the symbol of each state of a moment, each with the word of its state.
+When the learner taps the state symbol of a moment in Boken, the app shall open a dialog that shows the state's word in a head of the state's colour, the moment's name, the result of its latest check, the meaning of the state and the questions answered wrong in the latest check without their right answers, and that offers to start the check and, unless the moment is understood, to read its lesson.
 
 ```req
 id: SWR-APP-184
-title: The states explained
+title: The meaning of a state
 type: functional
-status: verified
+status: approved
 priority: must
 phase: pilot
 parents: SYS-209
-sources: D-157
+sources: D-157, D-159
 verification: test
-rationale: A row shows the state as a symbol only (SWR-APP-164), so the book explains the four symbols once, where a learner who wonders looks (D-157).
+rationale: A row shows the state as a symbol only (SWR-APP-164). A tap on the symbol tells a learner who wonders what it means where the symbol is, and what to practise, which the PO chose over the symbols explained at the end of Boken (D-159). The right answers stay out, so that the learner reads the lesson before the next check.
+```
+
+### SWR-APP-185 Check at the end of a lesson
+
+The app shall enable the button that starts the check at the end of a lesson only when the learner has scrolled to the end of the lesson, or at once when the lesson fits on the screen, and until then shall show in the button how much of the lesson the learner has read and why the button is not enabled.
+
+```req
+id: SWR-APP-185
+title: Check at the end of a lesson
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-208
+sources: D-160
+verification: test
+rationale: The check is about the lesson, so the learner reads it to the end first, and a button that shows how far there is to go does not leave the learner wondering why it does not work (D-160). A learner who wants the check without the lesson starts it from the moment's row (SWR-APP-162).
+```
+
+### SWR-APP-186 Sources of a paragraph
+
+Under each paragraph of a lesson, the app shall name each source of the paragraph once, by its short name where the package data gives one and otherwise by its name, followed by the paragraph's sections of that source, each of which opens the wording of its provision.
+
+```req
+id: SWR-APP-186
+title: Sources of a paragraph
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-215
+sources: D-152, D-160
+verification: test
+rationale: The long names of laws and regulations made a lesson dense, so a short name and one quiet line per source keep the text in front (D-160). The wording that a section opens shows the full name (SWR-APP-011).
 ```
 
 ## Change log
@@ -3176,3 +3210,4 @@ rationale: A row shows the state as a symbol only (SWR-APP-164), so the book exp
 | 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and kortklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |
 | 1.49 | 2026-12-21 | Change request for D-156 and D-157: SWR-APP-164 shows the state of a moment as a symbol whose shape tells it, and gives the screen reader its word. SWR-APP-183 opens the first three moments of the plan without an entitlement, and SWR-APP-096 counts them in the free tier, so it goes back to approved. SWR-APP-184 explains the symbols at the end of Boken. |
 | 1.50 | 2026-12-21 | WP-132 builds Boken, a lesson and its check. SWR-APP-047, SWR-APP-161, SWR-APP-164, SWR-APP-177, SWR-APP-179 and SWR-APP-183 are implemented. SWR-APP-163 and SWR-APP-184 are verified, because TC-APP-128 and TC-APP-143 pass. SWR-APP-159 stays approved until the lessons play their scenes (WP-110), SWR-APP-162 until Din plan starts a check too, and SWR-APP-178 until the app uploads the check answers. The introduction counts SWR-APP-183 and SWR-APP-184. |
+| 1.51 | 2026-12-21 | Change request for D-159 and D-160. SWR-APP-184 no longer explains the states at the end of Boken: a tap on a moment's state symbol opens a dialog with the meaning of the state, the result of the latest check and the questions answered wrong, and it goes back from verified to approved. SWR-APP-185 enables the check at the end of a lesson only when the learner has read to the end, and SWR-APP-186 names the sources of a paragraph in one line each, by a short name where the content gives one. |

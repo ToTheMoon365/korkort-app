@@ -92,3 +92,37 @@
 .missed .ma { margin-top: 6px; font-size: 15px; line-height: 22px; }
 .missed .ma b { color: var(--correct); font-weight: 600; }
 .missed + .prow { margin-top: 16px; }
+
+/* C34, what a state means: a dialog in the middle of the screen, over a scrim (proposed, D-159). */
+.scrim { position: absolute; inset: 0; background: rgba(30, 42, 59, .5); }
+.sdialog { position: absolute; left: 24px; right: 24px; top: 50%; transform: translateY(-50%); border-radius: 28px; overflow: hidden;
+  background: var(--bg); box-shadow: 0 24px 56px rgba(30, 42, 59, .22); }
+.shead { position: relative; display: flex; align-items: center; gap: 12px; height: 72px; padding: 0 64px 0 20px; }
+.stitle { font-weight: 600; font-size: 22px; line-height: 28px; white-space: nowrap; }
+.smoment { font-weight: 600; font-size: 17px; line-height: 24px; color: var(--text); }
+.sclose { position: absolute; top: 16px; right: 12px; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center;
+  justify-content: center; background: rgba(255, 255, 255, .7); }
+.sbody { padding: 18px 20px 4px; }
+.smeaning { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--ink); text-wrap: pretty; }
+.smeaning b { font-weight: 600; color: var(--text); }
+.spl { margin-top: 16px; }
+.spractise { margin-top: 6px; padding-left: 22px; }
+.spractise li { margin-top: 6px; padding-left: 2px; font-size: 15px; line-height: 22px; color: var(--text);
+  display: list-item; }
+.sfoot { padding: 16px 20px 8px; }
+.sfoot .quiet { margin-top: 4px; }
+
+/* S40 reading a lesson (proposed, D-160): a quiet line of sources, more room, and the check that opens at the end. */
+/* As the app draws a tag today: it grows with its text. */
+.source.grow { height: auto; min-height: 30px; padding: 6px 11px 6px 9px; line-height: 18px; align-items: flex-start; }
+.source.grow svg { margin-top: 1px; }
+.ltext.airy { margin-top: 22px; }
+.ltitle + .ltext.airy { margin-top: 14px; }
+.srcline { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.srcline svg { margin-top: 2px; }
+.srcline b { color: #46591a; font-weight: 600; }
+.srcline i { font-style: normal; color: #b9b2a6; }
+.btn.readwait { overflow: hidden; background: #f1eee8; color: #46591a; }
+.btn.readwait i { position: absolute; left: 0; top: 0; bottom: 0; background: #cfe39b; }
+.quiet .waithint { gap: 6px; color: var(--muted); font-weight: 400; font-size: 15px; }
+

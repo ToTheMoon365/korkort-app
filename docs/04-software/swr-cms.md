@@ -4,7 +4,7 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.12
+version: 1.13
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 60 software requirements: 47 for the pilot, 11 for the launch and 2 for later.
+This file has 61 software requirements: 48 for the pilot, 11 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -374,6 +374,23 @@ parents: SYS-215
 sources: D-037, D-152
 verification: test
 rationale: Every fact of a lesson can be checked (SYS-215).
+```
+
+### SWR-CMS-061 Short name of a source
+
+The content checks shall reject a provision whose name is longer than 24 characters and that has no short name, and a provision whose short name is longer than 24 characters.
+
+```req
+id: SWR-CMS-061
+title: Short name of a source
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: SYS-109, SYS-215
+sources: D-160
+verification: test
+rationale: A lesson names each source in one short line under its paragraph (SWR-APP-186), so a long name, such as the name of UN/ECE Regulation No 121, needs a short one, such as "Unece 121" (D-160).
 ```
 
 ## 4. Languages and translations
@@ -1060,3 +1077,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.10 | 2026-12-20 | Change request for the plan (D-151, D-152, D-155): SWR-CMS-055 stores the moments, SWR-CMS-056 and SWR-CMS-057 store the goals of the course plan and reject a release that leaves one without a moment, SWR-CMS-058 and SWR-CMS-059 store three to five check questions for each moment, and SWR-CMS-060 rejects a lesson paragraph without a source. SWR-CMS-010 stores one lesson for each moment, SWR-CMS-011 links a question to the theory through the moment of its knowledge point, and both move from the launch to the pilot. The introduction counts every requirement, also SWR-CMS-052 to SWR-CMS-054. |
 | 1.11 | 2026-12-21 | SWR-CMS-055, SWR-CMS-056 and SWR-CMS-057 are verified, and SWR-CMS-011 is implemented: WP-124 adds the moment and the course plan to the content schema, the course plan of car B from TSFS 2011:20 with its 50 goals, the 60 moments of car B, and the release checks of the places, the knowledge points and the goals of the moments. Releases move to format 4. TC-CMS-032, TC-CMS-033 and TC-CMS-036 pass. TC-CMS-007 also checks the lessons and the video, so SWR-CMS-011 is verified when they are built (WP-129). |
 | 1.12 | 2026-12-21 | SWR-CMS-058, SWR-CMS-059 and SWR-CMS-060 are verified, and SWR-CMS-010 is implemented: WP-129 adds the lesson of a moment with its check to the content schema, its checks and release format 5, and the first lessons of car B. TC-CMS-007 still waits for the explanation with a video block. |
+| 1.13 | 2026-12-21 | D-160: SWR-CMS-061 requires a short name of a source whose name is long, so that a lesson names it in one short line. |

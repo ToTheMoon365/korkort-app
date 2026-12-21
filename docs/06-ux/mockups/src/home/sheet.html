@@ -35,8 +35,9 @@
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
-// ?view=book, the door of Boken and its chapters (WP-132); ?view=lesson, a lesson and its check; and
-// ?view=colours, the six colours that the PO compared for Boken.
+// ?view=book, the door of Boken and its chapters (WP-132); ?view=lesson, a lesson and its check;
+// ?view=states, what a state means, approved as D-159; ?view=reading, a lesson that is easy to read,
+// approved as D-160; and ?view=colours, the six colours that the PO compared for Boken.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -166,6 +167,71 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>The feedback</b> rises from the foot in 320 ms on the curve of the system's sheets, and Nästa fråga stands still where the button is.</li>
       <li><b>The questions</b> change with the tour's page motion, and the segments fill as they are answered.</li>
+    </ul>`));
+} else if (VIEW === 'states') {
+  const SIDE = X(4), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Boken: what a state means, a tap on its symbol';
+  sub = `The design that the PO approved on 2026-12-21 as D-159, asked for while testing WP-132 (#285) on the phone: in place of the symbols explained at the end of Boken, a tap on a moment's symbol opens a dialog that says what its state means and what to practise (C34). Shown over Elin's Boken with Trafikregler opened, for each of the four states. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    ['understood', 'Förstått', 'every answer right',
+      `Grundregler och polisens anvisningar. Nothing to practise, so Klar closes the dialog, and the check can be taken again before the test.`],
+    ['partly', 'Delvis förstått', 'half or more right',
+      `Körfält och körfältsbyte. The question she missed, without its answer, so that the lesson gives it. Läs lektionen opens the lesson, and the check follows from there.`],
+    ['not', 'Inte förstått', 'fewer than half right',
+      `Placering och avstånd. The three questions she missed, which she reads the lesson for. The head turns red, and the list keeps to what the latest check asked.`],
+    ['none', 'Inte gjort', 'before the first check',
+      `Väjningsplikt och högerregeln, the moment of now. No check yet, so the dialog says how to find out: read the lesson, then take the check.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(BOOK.state(state), X(i), TOP); cap(X(i), TOP, `C34 ${id}`, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>The symbol is a button.</b> A tap on a moment's symbol, in a target of 48 dp, opens the dialog. TalkBack reads the moment and its state, and that the button shows what it means.</li>
+      <li><b>A head in the state's colour.</b> The symbol, the word and the moment, on a soft tint of the state's colour: green, orange, red or grey.</li>
+      <li><b>What it means for this moment.</b> What the latest check showed, in numbers, and one or two lines on what to do.</li>
+      <li><b>What to practise.</b> The questions missed in the latest check, without their answers, so that the learner reads the lesson for them.</li>
+      <li><b>On from there.</b> Läs lektionen opens the lesson, and the link starts the check again. When the moment is understood, Klar closes the dialog.</li>
+      <li><b>No symbols at the end of Boken.</b> The dialog explains a state where the learner meets it, so the explanation at the end goes. This amends D-157 and SWR-APP-184.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Motion</h2>
+    <ul>
+      <li><b>In:</b> the scrim fades in while the dialog rises 12 dp and fades in, in 240 ms on the curve of the system's sheets. With reduced motion, both only fade.</li>
+      <li><b>Out:</b> a tap outside, the cross or back, the same way back.</li>
+    </ul>`));
+} else if (VIEW === 'reading') {
+  const SIDE = X(3), SIDE_W = 560;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Boken: a lesson that is easy to read, and the check after it';
+  sub = `The design that the PO approved on 2026-12-21 as D-160, asked for while testing WP-132 (#285) on the phone with the real lessons (WP-129): the text was dense where it had sources, and Gör kontrollen should open when the learner has scrolled to the end, in a way that does not confuse. Shown with the lesson Kontrollamporna i bilen. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [BOOK.controlsToday(), 'S40 today', 'as WP-132 built it',
+      `The approved tags, with the real sources: a law's full name in a pill under each paragraph, often longer than the paragraph. The line under the tag shows how far she has read.`],
+    [BOOK.controlsReading(), 'S40 approved', 'while she reads',
+      `A quiet line of sources under each paragraph: the law's short name, and its sections as the links, in Boken's ink. More room between the paragraphs. The button fills as she reads, and says why it waits.`],
+    [BOOK.controlsEnd(), 'S40 approved', 'at the end',
+      `She has scrolled to the end, so the button turns the app's blue and opens the check, with its length under it. A lesson that fits on the screen opens the check at once.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>Short names.</b> A law with a long name gets a short one in the content, such as Unece 121 for the UN's regulation on controls and tell-tales and TSFS 2019:74 for Transportstyrelsen's rules on signs. The provision and TalkBack keep the full name.</li>
+      <li><b>A quiet line of sources.</b> No pills: a small scale, the law's name once, and its sections as the links in Boken's ink, each with a target of 48 dp.</li>
+      <li><b>More room.</b> 22 dp between the paragraphs, so that each paragraph and its sources read as one.</li>
+      <li><b>The check opens at the end.</b> Gör kontrollen waits until she has scrolled to the end of the lesson. The row in Boken still starts the check without the lesson (SWR-APP-162).</li>
+      <li><b>Why it waits.</b> The button fills in Boken's colour as she reads, and the line under it says Läs till slutet, så öppnas kontrollen. TalkBack reads that the button is dimmed and why.</li>
+      <li><b>One sign of progress.</b> The line under the tag goes, as the button shows how far she has read.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Motion</h2>
+    <ul>
+      <li><b>The fill</b> follows the scroll, and at the end the button turns blue in 240 ms. With reduced motion it turns blue at once.</li>
     </ul>`));
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
