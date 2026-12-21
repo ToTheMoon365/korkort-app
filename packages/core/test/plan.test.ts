@@ -13,10 +13,12 @@ import {
   planOfTheDay,
   planPhase,
   planRules,
+  questionRecords,
   readinessData,
   stepMinutes,
   stepTimes,
   todaysSession,
+  weakQuestions,
   type AnswerEvent,
   type ExamQuestion,
   type MomentState,
@@ -198,6 +200,11 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     expect(unpractised?.moments).toEqual(['A1', 'B1']);
     const training = { ...base, testDay: today + 10, latestExam: unpractised };
     expect(nextStep(training)).toEqual({ kind: 'mistakes', questions: wrong });
+    // The mistakes of an exam come first also 40 days before the test.
+    expect(nextStep({ ...base, latestExam: unpractised })).toEqual({
+      kind: 'mistakes',
+      questions: wrong,
+    });
 
     const practised = latestExam(questions, six, [...exam, ...practice], new Set(['exam-1']));
     expect(nextStep({ ...training, latestExam: practised })).toEqual({
@@ -219,6 +226,15 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     ).toEqual({ kind: 'exam' });
 
     expect(nextStep({ ...base, likelyAtPass: true })).toEqual({ kind: 'exam' });
+    const everyChecked = states({
+      A1: 'understood',
+      B1: 'understood',
+      C1: 'partly understood',
+      A2: 'understood',
+      B2: 'not understood',
+      C2: 'understood',
+    });
+    expect(nextStep({ ...base, states: everyChecked })).toEqual({ kind: 'exam' });
     expect(nextStep(base)).toEqual({ kind: 'moment', moment: 'A1', lesson: false });
     expect(nextStep({ ...base, examInProgress: true })).toBeUndefined();
   });
@@ -305,6 +321,112 @@ const areas = ['traffic-rules', 'vehicle', 'environment', 'traffic-safety', 'per
 const sixty = Array.from({ length: 60 }, (_, index) =>
   moment(index === 0 ? 'basic-rules' : `m${String(index + 1)}`, areas[index % 5] ?? '', index + 1),
 );
+
+describe('the daily goal kept for the day (SWR-APP-050)', () => {
+  const day = 200;
+  const understood = new Map<string, MomentState>(
+    sixty.slice(0, 20).map((m) => [m.id, 'understood']),
+  );
+  const plan = (request: Partial<Parameters<typeof planOfTheDay>[0]>) =>
+    planOfTheDay({
+      level: 'some',
+      today: day,
+      todayStart: day * dayMs,
+      now: day * dayMs + 9 * 60 * 60 * 1000,
+      testDay: day + 40,
+      questions: questionsOf(sixty),
+      events: [],
+      examSessionIds: new Set(),
+      format: {
+        ...simulatedFormat,
+        questionsPerTestArea: Object.fromEntries(areas.map((area) => [area, 14])),
+      },
+      moments: sixty,
+      states: new Map(),
+      checkedAt: new Map(),
+      minutesByDay: new Map(),
+      activities: [],
+      firstStepTaken: true,
+      examInProgress: false,
+      keptOrder: undefined,
+      keptGoal: undefined,
+      ...request,
+    });
+
+  it('TC-APP-038 holds the goal during the day, and sets it again on a new day and for a new test date', () => {
+    const first = plan({});
+    expect(first.minutesLeft).toBe(910);
+    expect(first.goal.minutes).toBe(25);
+
+    // 20 moments understood leave 770 minutes, but the goal holds for the day.
+    const later = plan({ states: understood, keptGoal: first.keptGoal });
+    expect(later.minutesLeft).toBe(770);
+    expect(later.goal.minutes).toBe(25);
+
+    const next = plan({
+      today: day + 1,
+      todayStart: (day + 1) * dayMs,
+      now: (day + 1) * dayMs,
+      states: understood,
+      keptGoal: later.keptGoal,
+    });
+    expect(next.goal.minutes).toBe(20);
+
+    const moved = plan({
+      today: day + 1,
+      todayStart: (day + 1) * dayMs,
+      now: (day + 1) * dayMs,
+      testDay: day + 30,
+      states: understood,
+      keptGoal: next.keptGoal,
+    });
+    expect(moved.goal.minutes).toBe(30);
+  });
+});
+
+describe('the weak questions (SWR-APP-204)', () => {
+  const now = 100 * dayMs;
+  const daysAgo = (days: number) => now - days * dayMs;
+  const answer = (questionId: string, correct: boolean, answeredAt: number): AnswerEvent => ({
+    questionId,
+    correct,
+    sessionId: 's',
+    answeredAt,
+  });
+  const scope = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+  const events = [
+    answer('q3', false, daysAgo(9)),
+    answer('q4', false, daysAgo(9)),
+    answer('q3', false, daysAgo(8)),
+    answer('q4', false, daysAgo(8)),
+    answer('q3', true, daysAgo(7)),
+    answer('q5', true, daysAgo(7)),
+    answer('q3', true, daysAgo(6)),
+    answer('q4', true, daysAgo(5)),
+    answer('q5', true, daysAgo(4)),
+    answer('q1', false, daysAgo(3)),
+    answer('q2', false, daysAgo(1)),
+  ];
+
+  it('TC-APP-160 takes the wrong answers, the oldest first, and then the low mastery, the lowest first', () => {
+    const records = questionRecords(events);
+    expect(records.get('q3')?.mastery).toBe(0.7890625);
+    expect(records.get('q4')?.mastery).toBe(0.578125);
+    expect(records.get('q5')?.mastery).toBe(0.90625);
+    // The fifth is due for repetition: its interval of 3 days has passed.
+    expect(records.get('q5')?.intervalDays).toBe(3);
+
+    expect(weakQuestions({ scope, events, now })).toEqual(['q1', 'q2', 'q4', 'q3']);
+
+    const once = [...events, answer('q1', true, now)];
+    expect(questionRecords(once).get('q1')?.mastery).toBe(0.65625);
+    expect(weakQuestions({ scope, events: once, now })).toEqual(['q2', 'q4', 'q1', 'q3']);
+
+    const twice = [...once, answer('q1', true, now + 60_000)];
+    expect(questionRecords(twice).get('q1')?.mastery).toBe(0.828125);
+    expect(weakQuestions({ scope, events: twice, now: now + 60_000 })).toEqual(['q2', 'q4', 'q3']);
+  });
+});
 
 describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP-189)', () => {
   const left = (
