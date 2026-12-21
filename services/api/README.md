@@ -11,7 +11,7 @@ The app signs in through Better Auth's routes under `/api/auth`:
 | Route | Does |
 |---|---|
 | `POST /api/auth/email-otp/send-verification-otp` with `{ "email", "type": "sign-in" }` | Sends a sign-in code to the address |
-| `POST /api/auth/sign-in/email-otp` with `{ "email", "otp" }` | Signs in, and returns the session token |
+| `POST /api/auth/sign-in/email-otp` with `{ "email", "otp" }` | Signs in, and returns the session token, `newAccount`, which says whether the code created the account (SWR-API-107), and `chosenName`, the name that the learner chose, or `null` (SWR-API-108) |
 | `GET /api/auth/get-session` with `Authorization: Bearer <token>` | Returns the session and the user, or `null` |
 | `POST /api/auth/email-otp/request-email-change` with `{ "newEmail" }` and the session | Sends a code to the new address (SWR-API-015) |
 | `POST /api/auth/email-otp/change-email` with `{ "newEmail", "otp" }` and the session | Changes the address with that code, and sends a notice to the old address |
@@ -72,14 +72,15 @@ No other content of a package comes without a session. The free tier holds no ot
 A device syncs with `POST /api/sync` and its session as a bearer token:
 
 ```json
-{ "cursor": 1234, "events": [ ... ], "settings": { "values": { ... }, "changedAt": 1781000000000 } }
+{ "cursor": 1234, "events": [ ... ], "settings": { "values": { ... }, "changedAt": 1781000000000 }, "profile": { "values": { ... }, "changedAt": 1781000000000 } }
 ```
 
 - `events` are the device's new answer events, as `@kortklar/local-store` stores them, at most 1000 at a time. The API stores each one once, by the ID that the device made, with its content version, and confirms every ID that it has, also one that came before (SWR-API-006, SWR-API-064).
 - An answer that the device made without an account, before it signed in, carries `"withoutAccount": true` (SWR-APP-097). It joins the account only when its question is in the free tier of its own release (SWR-API-063, SWR-API-105). The others come back in `refused` and never join, so the device need not send them again. One from a release that the API does not hold is neither confirmed nor refused, so the device sends it again later.
 - `settings` are the learner's settings with the time of their change: the interface language, the secondary language (D-117), the read-aloud speed, the reminder times and the appearance. The newest change wins (SWR-API-068).
-- The answer has a new `cursor`, the answer events from the account's other devices since the old one, the settings when they changed, and the entitlements that hold now, with their packages and end dates (SWR-API-065, SWR-API-007).
-- A sync with `"cursor": null` is a restore: it returns all answer events, the settings and the entitlements of the account (SWR-API-066).
+- `profile` holds the answers of a new learner's first questions (S31, D-140) with the time of their change: `name`, at most 40 characters; `picture`, the name of one of the app's eight drawings, such as `scarf`; `licence`, `B`; `level`, `begun`, `some` or `soon`; and `testDate`, such as `2027-03-14`. Each is `null` when the learner has not given it. The newest change wins, and a value outside these is refused with 400 (SWR-API-106). The table `profiles` keeps them, and the deletion of the account deletes them.
+- The answer has a new `cursor`, the answer events from the account's other devices since the old one, the settings and the answers of the first questions when they changed, and the entitlements that hold now, with their packages and end dates (SWR-API-065, SWR-API-007).
+- A sync with `"cursor": null` is a restore: it returns all answer events, the settings, the answers of the first questions and the entitlements of the account (SWR-API-066).
 
 Every change gets its place from one PostgreSQL sequence, `sync_changes`, and the syncs of one account run one at a time under a lock, so a device never skips a change. An event dated more than a day in the future is refused.
 

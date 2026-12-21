@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.17
+version: 1.18
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -259,7 +259,7 @@ id: TC-API-063
 title: The answer to a right code
 verifies: SWR-API-107, SWR-API-108
 level: integration
-status: approved
+status: passed
 ```
 
 ## 4. Guardians and supervisors
@@ -581,7 +581,7 @@ id: TC-API-062
 title: Answers kept with the account
 verifies: SWR-API-106, SYS-178
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-API-064 Check answers in the sync
@@ -830,3 +830,4 @@ status: approved
 | 1.15 | 2026-12-16 | TC-API-060 and TC-API-061 passed: Vitest tests in services/api/test/free-tier.test.ts that carry their IDs (WP-086). TC-API-060 follows the pilot, in which the app carries its releases and the API serves no other content of a package: the free tier holds no other question, and the coach refuses a learner without an account. |
 | 1.16 | 2026-12-18 | Change request for D-140: TC-API-062 checks that the answers to a new learner's first questions are kept with the account and deleted with it, and TC-API-063 that the answer to a right code says whether it created the account and gives the chosen name. |
 | 1.17 | 2026-12-20 | Change request for the plan (D-152, D-155): TC-API-064 checks that the answers of the checks of the moments come into the sync. The introduction counts every test case. |
+| 1.18 | 2026-12-21 | TC-API-062 and TC-API-063 passed (WP-095): Vitest tests in services/api/test/sync.test.ts and services/api/test/sign-in.test.ts that carry their IDs. |

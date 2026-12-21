@@ -1,8 +1,9 @@
 // The sync between the learner's devices and the API (WP-025). A device
-// uploads its new answer events and changed settings, and gets back what
-// changed on the account since its previous sync, with the valid
-// entitlements (SWR-API-006, SWR-API-007, SWR-API-064 to SWR-API-066,
-// SWR-API-068) and a survey for the learner (SWR-API-072). A sync without a
+// uploads its new answer events, changed settings and changed answers of the
+// first questions, and gets back what changed on the account since its
+// previous sync, with the valid entitlements (SWR-API-006, SWR-API-007,
+// SWR-API-064 to SWR-API-066, SWR-API-068, SWR-API-106) and a survey for the
+// learner (SWR-API-072). A sync without a
 // cursor is a restore: it returns everything. The first sync after sign-in
 // also brings the answers that the device made without an account, of which
 // only those to free-tier questions join the account (SWR-API-063,
@@ -12,7 +13,7 @@ import { z } from 'zod';
 
 import { isFreeQuestion, type ContentReleases } from './content.ts';
 import type { Database } from './db/database.ts';
-import { answerEvents, settings } from './db/schema.ts';
+import { answerEvents, profiles, settings } from './db/schema.ts';
 import { validEntitlements, type ValidEntitlement } from './entitlements.ts';
 import { surveyFor, type SurveyForApp } from './surveys.ts';
 
@@ -75,11 +76,53 @@ const changedSettings = z.object({
   changedAt: z.number().int().min(0),
 });
 
+/** The longest name that a learner can choose, as the app keeps it (SWR-API-106). */
+const nameMaxLength = 40;
+
+/**
+ * The drawn pictures that a learner can choose in S31, by name. They are
+ * the ids in apps/learner/src/newLearner/avatars.ts; the API keeps a name,
+ * never an image.
+ */
+const pictureNames = [
+  'short',
+  'long',
+  'scarf',
+  'curly',
+  'bun',
+  'beard',
+  'ponytail',
+  'fade',
+] as const;
+
+/**
+ * The answers of a new learner's first questions (S31, D-140). Each is
+ * optional, and null when the learner has not given it: the chosen name, the
+ * picture (null for the initial of the name), the licence package (car B
+ * now, D-129), the level and the planned test date.
+ */
+const profileValues = z.object({
+  name: z.string().trim().min(1).max(nameMaxLength).nullable().default(null),
+  picture: z.enum(pictureNames).nullable().default(null),
+  licence: z.enum(['B']).nullable().default(null),
+  level: z.enum(['begun', 'some', 'soon']).nullable().default(null),
+  testDate: z.iso.date().nullable().default(null),
+});
+export type ProfileValues = z.output<typeof profileValues>;
+
+const changedProfile = z.object({
+  values: profileValues,
+  /** When the device changed them, in milliseconds since 1970. */
+  changedAt: z.number().int().min(0),
+});
+
 export const syncRequest = z.object({
   /** The last change that the device has from the API, or null for a restore. */
   cursor: z.number().int().min(0).nullable(),
   events: z.array(uploadedEvent).max(maxEventsPerSync).default([]),
   settings: changedSettings.nullable().default(null),
+  /** The answers of the first questions when they changed on the device, or null. */
+  profile: changedProfile.nullable().default(null),
 });
 export type SyncRequest = z.output<typeof syncRequest>;
 
@@ -100,6 +143,8 @@ export interface SyncResponse {
   events: SyncedAnswerEvent[];
   /** The settings when they changed since the cursor, or null. */
   settings: z.output<typeof changedSettings> | null;
+  /** The answers of the first questions when they changed since the cursor, or null (SWR-API-106). */
+  profile: z.output<typeof changedProfile> | null;
   /** The entitlements that hold now, with their packages and end dates (SWR-API-007). */
   entitlements: ValidEntitlement[];
   /** A survey of the account's group that it has not replied to yet, or null (SWR-API-072). */
@@ -191,6 +236,18 @@ export async function sync(
       }
     }
 
+    if (request.profile !== null) {
+      const [stored] = await tx.select().from(profiles).where(eq(profiles.userId, userId));
+      if (stored === undefined) {
+        await tx.insert(profiles).values({ userId, ...request.profile });
+      } else if (stored.changedAt < request.profile.changedAt) {
+        await tx
+          .update(profiles)
+          .set({ ...request.profile, change: sql`nextval('sync_changes')` })
+          .where(eq(profiles.userId, userId));
+      }
+    }
+
     const since = request.cursor ?? 0;
     const changed = await tx
       .select()
@@ -198,8 +255,14 @@ export async function sync(
       .where(and(eq(answerEvents.userId, userId), gt(answerEvents.change, since)))
       .orderBy(asc(answerEvents.change));
     const [current] = await tx.select().from(settings).where(eq(settings.userId, userId));
+    const [profile] = await tx.select().from(profiles).where(eq(profiles.userId, userId));
     const uploaded = new Set(taken.map((event) => event.id));
-    const cursor = Math.max(since, ...changed.map((event) => event.change), current?.change ?? 0);
+    const cursor = Math.max(
+      since,
+      ...changed.map((event) => event.change),
+      current?.change ?? 0,
+      profile?.change ?? 0,
+    );
     return {
       cursor,
       confirmed: [...uploaded],
@@ -208,6 +271,10 @@ export async function sync(
       settings:
         current !== undefined && current.change > since
           ? { values: settingValues.parse(current.values), changedAt: current.changedAt }
+          : null,
+      profile:
+        profile !== undefined && profile.change > since
+          ? { values: profileValues.parse(profile.values), changedAt: profile.changedAt }
           : null,
     };
   });
@@ -218,4 +285,14 @@ export async function sync(
       survey: await surveyFor(db, userId, now),
     },
   };
+}
+
+/** The name that the learner chose for the account, or null when there is none (SWR-API-108). */
+export async function chosenName(db: Database, userId: string): Promise<string | null> {
+  const [profile] = await db
+    .select({ values: profiles.values })
+    .from(profiles)
+    .where(eq(profiles.userId, userId));
+  if (profile === undefined) return null;
+  return profileValues.safeParse(profile.values).data?.name ?? null;
 }

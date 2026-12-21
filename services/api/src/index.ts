@@ -76,6 +76,7 @@ export {
 } from './surveys.ts';
 export {
   maxEventsPerSync,
+  type ProfileValues,
   type SettingValues,
   type SyncedAnswerEvent,
   type SyncRequest,
