@@ -39,6 +39,8 @@
       "bookUnderstood_other": "{{count}} förstådda",
       "bookAgain_one": "{{understood}} förstådda, {{count}} att läsa igen",
       "bookAgain_other": "{{understood}} förstådda, {{count}} att läsa igen",
+      "bookAgainOnly_one": "{{count}} att läsa igen",
+      "bookAgainOnly_other": "{{count}} att läsa igen",
       "exam": "{{questions}} frågor på {{minutes}} minuter",
       "sim": "Trafiksituationer att lösa",
       "signs": "Alla skyltar och vad de betyder",

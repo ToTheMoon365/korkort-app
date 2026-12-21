@@ -10,7 +10,6 @@ import { Icon } from '../design/Icon';
 import {
   colours,
   lineHeightFor,
-  minTouchSize,
   pageMargin,
   partSizes,
   spacing,
@@ -41,13 +40,13 @@ interface BookFooterProps {
 }
 
 /**
- * The foot of a page of Boken (book.js): the page's main button where every
- * screen has its button, and under it a quiet line, whose room stays when it
- * is empty, so that the button stands at the same place on every page. A
- * gated button waits, dimmed, until the learner has read to the end of the
- * lesson: it fills in Boken's colour as they read, the line under it says
- * why, and at the end it turns the app's blue in 240 ms, at once with
- * reduced motion (D-160).
+ * The foot of a page of Boken (book.js): the page's main button at the bottom
+ * of the screen, where Home has Börja, so that the button stands at the same
+ * place on every page (the PO, 2026-12-21, D-162), and over it a quiet line
+ * when the page has one. A gated button waits, dimmed, until the learner has
+ * read to the end of the lesson: it fills in Boken's colour as they read, the
+ * line over it says why, and at the end it turns the app's blue in 240 ms, at
+ * once with reduced motion (D-160).
  */
 export function BookFooter({
   label,
@@ -68,12 +67,30 @@ export function BookFooter({
         {
           paddingHorizontal: pageMargin * fit,
           paddingTop: spacing.s * fit,
-          paddingBottom: insets.bottom + spacing.s * fit,
+          paddingBottom: insets.bottom + spacing.m * fit,
         },
         onFeedback ? null : styles.solid,
       ]}
       testID="action-bar"
     >
+      {waiting ? (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.quiet, styles.hint, { gap: 6 * fit, marginBottom: spacing.s * fit }]}
+        >
+          <View
+            style={[styles.hintMark, { height: lineHeightFor(partSizes.moment) * fit * fontScale }]}
+          >
+            <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
+          </View>
+          <AppText style={styles.hintText}>{gate.hint}</AppText>
+        </View>
+      ) : quiet === undefined ? null : (
+        <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
+          <AppText style={styles.quietText}>{quiet}</AppText>
+        </View>
+      )}
       {waiting ? (
         <Pressable
           accessibilityRole="button"
@@ -99,27 +116,6 @@ export function BookFooter({
           <Button label={label} onPress={onPress} disabled={disabled} testID={testID} />
         </Animated.View>
       )}
-      <View style={[styles.quiet, { minHeight: minTouchSize * fit, marginTop: spacing.s * fit }]}>
-        {waiting ? (
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={[styles.hint, { gap: 6 * fit }]}
-          >
-            <View
-              style={[
-                styles.hintMark,
-                { height: lineHeightFor(partSizes.moment) * fit * fontScale },
-              ]}
-            >
-              <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
-            </View>
-            <AppText style={styles.hintText}>{gate.hint}</AppText>
-          </View>
-        ) : quiet === undefined ? null : (
-          <AppText style={styles.quietText}>{quiet}</AppText>
-        )}
-      </View>
     </View>
   );
 }

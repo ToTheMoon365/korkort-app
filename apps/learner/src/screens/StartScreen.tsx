@@ -31,8 +31,8 @@ import {
 } from '../access/locks';
 import { useAccess, useOffer } from '../access/useAccess';
 import { bookOf, checkMinutes, readingMinutes } from '../book/book';
-import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
+import { Button } from '../design/Button';
 import { Fit, useFit } from '../design/fit';
 import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
@@ -202,8 +202,9 @@ function Hub({ release }: { release: InstalledRelease }) {
         const understood = book.chapters.reduce((sum, chapter) => sum + chapter.understood, 0);
         const again = toReadAgain(book);
         if (understood === 0 && again === 0) return t('book.heading');
-        return again === 0
-          ? t('home.doors.bookUnderstood', { count: understood })
+        if (again === 0) return t('home.doors.bookUnderstood', { count: understood });
+        return understood === 0
+          ? t('home.doors.bookAgainOnly', { count: again })
           : t('home.doors.bookAgain', { understood, count: again });
       }
       case 'exam':
@@ -341,6 +342,8 @@ function Hub({ release }: { release: InstalledRelease }) {
             );
           })}
       </ScrollView>
+      {/* Home scrolls under the status bar, which keeps the page's colour, so that no text runs into it. */}
+      <View style={[styles.statusBar, { height: insets.top }]} pointerEvents="none" />
       <View style={styles.foot}>
         <Svg
           width="100%"
@@ -368,12 +371,18 @@ function Hub({ release }: { release: InstalledRelease }) {
             <AccessNotice access={access} />
           </View>
         ) : (
-          <>
-            <View style={{ paddingHorizontal: pageMargin * fit }}>
-              <NextStepCard title={step.title} meta={step.meta} why={step.why} ink={green.ink} />
-            </View>
-            <BookFooter label={t('home.start')} onPress={step.start} testID="start" />
-          </>
+          // The next step and Börja stand at the foot, with Börja at the bottom (the PO, 2026-12-21).
+          <View
+            style={{
+              paddingHorizontal: pageMargin * fit,
+              paddingBottom: insets.bottom + spacing.m * fit,
+              gap: 12 * fit,
+            }}
+            testID="action-bar"
+          >
+            <NextStepCard title={step.title} meta={step.meta} why={step.why} ink={green.ink} />
+            <Button label={t('home.start')} onPress={step.start} testID="start" />
+          </View>
         )}
       </View>
     </View>
@@ -393,6 +402,13 @@ function lockedTarget(target: Href): LockedFunction {
 const styles = StyleSheet.create({
   hub: {
     flex: 1,
+    backgroundColor: colours.background,
+  },
+  statusBar: {
+    position: 'absolute',
+    top: 0,
+    start: 0,
+    end: 0,
     backgroundColor: colours.background,
   },
   foot: {

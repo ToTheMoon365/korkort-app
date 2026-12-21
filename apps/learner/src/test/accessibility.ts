@@ -183,9 +183,8 @@ function inFixedPart(element: TestInstance): boolean {
 /**
  * The test IDs of the parts that stay on the screen while the rest scrolls:
  * the back button, the bars at the top of a practice session, an exam and a
- * page of Boken, the bar with the main action at the bottom, the next step
- * over Börja on Home (D-157), and the coach's field for the question above
- * the keyboard. They must stay short.
+ * page of Boken, the bar with the main action at the bottom, and the coach's
+ * field for the question above the keyboard. They must stay short.
  */
 const fixedParts = [
   'back-button',
@@ -193,7 +192,6 @@ const fixedParts = [
   'exam-bar',
   'book-bar',
   'action-bar',
-  'next-step',
   'coach-bar',
 ];
 

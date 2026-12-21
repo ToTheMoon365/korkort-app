@@ -39,6 +39,8 @@
       "bookUnderstood_other": "{{count}} la fahmay",
       "bookAgain_one": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
       "bookAgain_other": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
+      "bookAgainOnly_one": "{{count}} in mar kale la akhriyo",
+      "bookAgainOnly_other": "{{count}} in mar kale la akhriyo",
       "exam": "{{questions}} su'aalood {{minutes}} daqiiqo gudahood",
       "sim": "Xaalado taraafik oo aad xalliso",
       "signs": "Calaamad kasta iyo macnaheeda",

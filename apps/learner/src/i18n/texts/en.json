@@ -39,6 +39,8 @@
       "bookUnderstood_other": "{{count}} understood",
       "bookAgain_one": "{{understood}} understood, {{count}} to read again",
       "bookAgain_other": "{{understood}} understood, {{count}} to read again",
+      "bookAgainOnly_one": "{{count}} to read again",
+      "bookAgainOnly_other": "{{count}} to read again",
       "exam": "{{questions}} questions in {{minutes}} minutes",
       "sim": "Traffic situations to solve",
       "signs": "Every sign and what it means",
