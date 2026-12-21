@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 
-import { checkCoursePlan, checkItem, checkPackage } from './checks.ts';
+import { checkCoursePlan, checkItem, checkPackage, checkProvision } from './checks.ts';
 import { formatPath, type ContentProblem } from './problems.ts';
 import { contentFileSchema, type ContentFile } from './schema.ts';
 
@@ -42,7 +42,7 @@ export function validateContent(input: unknown, name = ''): ValidationResult {
   };
 }
 
-/** The checks on single files that the schema cannot express. A provision has none. */
+/** The checks on single files that the schema cannot express. */
 function checksFor(content: ContentFile): ContentProblem[] {
   switch (content.kind) {
     case 'package':
@@ -50,7 +50,7 @@ function checksFor(content: ContentFile): ContentProblem[] {
     case 'course-plan':
       return checkCoursePlan(content);
     case 'provision':
-      return [];
+      return checkProvision(content);
     default:
       return checkItem(content);
   }

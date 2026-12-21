@@ -2,6 +2,7 @@ kind: provision
 id: tsfs-2011-20-5-3
 package: se-b
 name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+short: TSFS 2011:20
 number: TSFS 2011:20
 section: 5 kap. 3 §
 wording: |-

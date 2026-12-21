@@ -2,8 +2,9 @@ kind: provision
 id: unece-121-table
 package: se-b
 name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+short: Unece 121
 number: EUT L 5, 8.1.2016, s. 9
-section: tabellen över manöverorgan, kontrollampor och visare
+section: tabellen
 # The Swedish text in the Official Journal of the EU, which includes the 01
 # series of amendments, in force from 15 June 2015.
 # The rows of the tell-tales that the lessons cite, each as its number, its
