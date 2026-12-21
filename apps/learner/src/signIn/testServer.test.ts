@@ -48,6 +48,7 @@ describe('the test server of the sign-in (D-137)', () => {
     expect(await signInWithCode(fetch, testServerUrl, email, testCodes.right)).toEqual({
       token: 'test-session',
       newAccount: true,
+      chosenName: null,
     });
     expect(await signInWithCode(fetch, testServerUrl, email, '654321')).toEqual({
       refused: 'wrong code',
@@ -66,17 +67,20 @@ describe('the test server of the sign-in (D-137)', () => {
       {
         token: 'test-session',
         newAccount: true,
+        chosenName: null,
       },
     );
     expect(await signInWithCode(fetch, testServerUrl, 'amina@exempel.se', testCodes.right)).toEqual(
       {
         token: 'test-session',
         newAccount: false,
+        chosenName: null,
       },
     );
     expect(await signInWithCode(fetch, testServerUrl, 'sam@exempel.se', testCodes.right)).toEqual({
       token: 'test-session',
       newAccount: true,
+      chosenName: null,
     });
   });
 

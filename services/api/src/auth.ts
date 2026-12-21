@@ -11,6 +11,7 @@ import { accounts, sessions, users, verifications } from './db/schema.ts';
 import { claimInvitations, hasValidInvitation, maySignIn } from './invitations.ts';
 import { jsonLogger, type Logger } from './log.ts';
 import { emailChangeCodeEmail, emailChangedNotice, signInCodeEmail, type Mailer } from './mail.ts';
+import { chosenName } from './sync.ts';
 
 /** The rules of the sign-in codes (SWR-API-009, SWR-API-010). */
 export const signInCodes = { digits: 6, validMinutes: 10, allowedAttempts: 5 } as const;
@@ -30,6 +31,8 @@ export interface AuthOptions {
 }
 
 const codeRequest = z.object({ email: z.string() });
+/** The part of Better Auth's answer to a right sign-in code that the hook reads. */
+const signedIn = z.looseObject({ token: z.string(), user: z.looseObject({ id: z.string() }) });
 const emailChangeRequest = z.object({ newEmail: z.string() });
 
 /**
@@ -37,9 +40,15 @@ const emailChangeRequest = z.object({ newEmail: z.string() });
  * email, and device sessions that the app sends as bearer tokens. In the
  * pilot only invited testers can get an account (SWR-API-012). A signed-in
  * learner changes the address with a code sent to the new address, and the
- * old address gets a notice (SWR-API-015).
+ * old address gets a notice (SWR-API-015). The answer to a right code says
+ * whether the code created the account, and gives the name that the learner
+ * chose (SWR-API-107, SWR-API-108).
  */
 export function createAuth({ db, mailer, secret, baseURL, log = jsonLogger }: AuthOptions) {
+  // The accounts that a sign-in has created and whose answer has not gone
+  // out yet. Only a right code creates an account through Better Auth, and
+  // its answer takes the account out again.
+  const created = new Set<string>();
   return betterAuth({
     secret,
     baseURL,
@@ -110,29 +119,53 @@ export function createAuth({ db, mailer, secret, baseURL, log = jsonLogger }: Au
           });
         }
       }),
-      // After a change of address, the notice goes to the old address. The
-      // session of the request still holds the old address, and the new
-      // session the new one.
       after: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== '/email-otp/change-email' || ctx.context.returned instanceof Error) return;
+        // The answer to a right code says whether the code created the
+        // account, and gives the chosen name, or null (SWR-API-107,
+        // SWR-API-108). A refused code keeps its answer.
+        if (ctx.path === '/sign-in/email-otp') {
+          const answer = signedIn.safeParse(ctx.context.returned);
+          if (!answer.success) return undefined;
+          const { id } = answer.data.user;
+          return ctx.json({
+            ...answer.data,
+            newAccount: created.delete(id),
+            chosenName: await chosenName(db, id),
+          });
+        }
+        // After a change of address, the notice goes to the old address. The
+        // session of the request still holds the old address, and the new
+        // session the new one.
+        if (ctx.path !== '/email-otp/change-email' || ctx.context.returned instanceof Error) {
+          return undefined;
+        }
         const before = ctx.context.session?.user.email;
         const after = ctx.context.newSession?.user.email;
-        if (before === undefined || after === undefined || before === after) return;
+        if (before === undefined || after === undefined || before === after) return undefined;
         try {
           await mailer.send(emailChangedNotice(before));
         } catch {
           // The address has changed. The log names no address (SWR-API-091).
           log('error', { event: 'email-change-notice-failed' });
         }
+        return undefined;
       }),
     },
     databaseHooks: {
       user: {
         create: {
+          // A new account keeps no name or picture address from the request:
+          // the chosen name and picture are answers that the sync keeps,
+          // checked (SWR-API-106, G-2 of the data inventory).
           async before(user) {
             if (!(await hasValidInvitation(db, user.email.toLowerCase(), new Date()))) {
               throw new APIError('FORBIDDEN', { message: 'This address has no valid invitation.' });
             }
+            return { data: { ...user, name: '', image: null } };
+          },
+          after(user) {
+            created.add(user.id);
+            return Promise.resolve();
           },
         },
       },

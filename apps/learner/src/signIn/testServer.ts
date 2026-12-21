@@ -11,7 +11,8 @@
 //   expired, which the API answers in the same way.
 // - The first sign-in of an address creates its account, which the answer
 //   says (SWR-API-107), and later sign-ins of the address find the account,
-//   until the app starts again.
+//   until the app starts again. No account has a chosen name, because the
+//   test server keeps no answers (SWR-API-108).
 //
 // The session that it gives reaches no server. The app then works signed in
 // without one, as it works without an account (D-116).
@@ -87,7 +88,7 @@ export function createTestServer({
       const email = field(init.body, 'email');
       const newAccount = !accounts.has(email);
       accounts.add(email);
-      return answer(200, { token: 'test-session', newAccount, user: { email } });
+      return answer(200, { token: 'test-session', newAccount, chosenName: null, user: { email } });
     }
     if (route === '/api/auth/sign-out') return answer(200, { success: true });
     return answer(404);

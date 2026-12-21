@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.21
+version: 1.22
 date: 2026-12-20
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -514,7 +514,7 @@ In its answer to a right sign-in code, the API shall say whether that code creat
 id: SWR-API-107
 title: New account in the answer to a code
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-177
@@ -531,7 +531,7 @@ In its answer to a right sign-in code, the API shall give the name that the lear
 id: SWR-API-108
 title: Chosen name in the answer to a code
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-178
@@ -1331,7 +1331,7 @@ The API shall store the learner's chosen name, picture, licence package, level a
 id: SWR-API-106
 title: Answers stored with the account
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-178
@@ -1886,3 +1886,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.19 | 2026-12-18 | Change request for D-140: SWR-API-106 stores the answers to a new learner's first questions with the account, and the answer to a right sign-in code says whether the code created the account (SWR-API-107) and gives the learner's chosen name (SWR-API-108). |
 | 1.20 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-API-034 to SWR-API-038 move from the pilot to the launch. They stay verified, and their code stays. The introduction counts every requirement. |
 | 1.21 | 2026-12-20 | Change request for the plan (D-152, D-155): SWR-API-109 takes the answers of the checks of the moments into the sync, so that the states of the moments follow the learner to every device. |
+| 1.22 | 2026-12-21 | SWR-API-106, SWR-API-107 and SWR-API-108 are verified: WP-095 keeps a new learner's answers with the account in the sync, and the answer to a right code says whether it created the account and gives the chosen name. |

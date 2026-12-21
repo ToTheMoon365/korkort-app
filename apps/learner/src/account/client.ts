@@ -48,6 +48,12 @@ export type SignInResult =
        * so yet counts as an account that exists.
        */
       newAccount: boolean;
+      /**
+       * The name that the learner chose for the account, or null without
+       * one (SWR-API-108), so that the sign-in greets the learner by it also
+       * on a new phone (SWR-APP-156). An API that does not say so gives null.
+       */
+      chosenName: string | null;
     }
   | { refused: 'wrong code' | 'too many attempts' | 'offline' };
 
@@ -65,8 +71,14 @@ export async function signInWithCode(
       const body = typeof data === 'object' && data !== null ? data : {};
       const token: unknown = Reflect.get(body, 'token');
       const newAccount: unknown = Reflect.get(body, 'newAccount');
+      const chosenName: unknown = Reflect.get(body, 'chosenName');
       if (typeof token === 'string' && token !== '')
-        return { token, newAccount: newAccount === true };
+        return {
+          token,
+          newAccount: newAccount === true,
+          chosenName:
+            typeof chosenName === 'string' && chosenName.trim() !== '' ? chosenName : null,
+        };
       return { refused: 'offline' };
     }
     if (response.status === 403) return { refused: 'too many attempts' };
