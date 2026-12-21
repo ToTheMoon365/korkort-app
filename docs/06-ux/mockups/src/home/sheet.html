@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../new-learner/learner.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="heads.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -32,6 +33,7 @@
 <script src="../new-learner/learner.js"></script>
 <script src="home.js"></script>
 <script src="book.js"></script>
+<script src="heads.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -233,6 +235,45 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>The fill</b> follows the scroll, and at the end the button turns blue in 240 ms. With reduced motion it turns blue at once.</li>
     </ul>`));
+} else if (VIEW === 'heads') {
+  const SIDE = X(4), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Home: a head, the doors and a foot, each with a shape of its own';
+  sub = `Asked for by the PO on 2026-12-21 after testing the built Home (S01) on the phone: Home was too rectangular. The card on top, the six doors, the next step and Börja were rounded boxes of one width, so the eye could not see where the head ends and the foot begins. Three proposals for the head, each with the doors as they are and the foot as a sheet. Shown for Elin, a week in, with the texts of the built app. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [HEADS.today(), 'Today', 'as WP-060 built it',
+      `One card within the margins, six doors, and the next step in a card over Börja: boxes of one width from the top to the foot.`],
+    [HEADS.wave(), 'A The wave', 'the wave of the brand',
+      `The head goes from edge to edge and up behind the clock, and ends in the wave of the tour and the sign-in, deep under the words and high under the ring.`],
+    [HEADS.arc(), 'B The arc', 'the ring on the edge',
+      `The head ends in one arc that rises to the right. Elin's card in its ring stands on the edge, on a white collar that floats over it, and holds the head and the doors together.`],
+    [HEADS.road(), 'C The road', 'where she is in the plan',
+      `The head ends in a road. It is green behind the car, up to where Elin is in the plan, and white ahead. The road takes the place of the contour lines.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What is new</h2>
+    <ol>
+      <li><b>Three parts, three shapes.</b> The head hangs from the top edge, the doors float on milk white, and the foot stands on the bottom edge, so the eye sees at once where each begins.</li>
+      <li><b>The head is no card.</b> The plan's green goes from edge to edge and up behind the status bar, a shade lighter at the top, and deepens with the learner's progress as before. The likely score is one big number with the points it is out of.</li>
+      <li><b>The foot is a sheet.</b> The next step and Börja lie on one white sheet with round corners at its top and a soft shadow upwards. The doors pass under it, and the fade over the next step goes.</li>
+      <li><b>The doors as they are</b>, each with a round handle in its part's colour and a soft light along its top.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The three heads</h2>
+    <ul>
+      <li><b>A The wave</b> is the wave of the tour and the sign-in, so Home looks like the app that the learner met first. Calm, and its contour lines give the green a texture. Recommended.</li>
+      <li><b>B The arc</b> puts the learner's own card on the edge between the head and the doors. The boldest shape, and the ring needs 12 dp more.</li>
+      <li><b>C The road</b> tells where the learner is in the plan in the head, but Din plan's door shows the same road, and the head gets two signs of progress next to each other.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>When Home scrolls</h2>
+    <ul>
+      <li>The head scrolls away with the doors, and the status bar gets milk white under it. The sheet stands still.</li>
+    </ul>
+  </div>`);
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';

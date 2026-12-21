@@ -1,0 +1,32 @@
+/* Home (S01) with a head, the doors and a foot that each have a shape of their own (heads.js), proposals
+   for WP-060 after the PO's test on the phone on 2026-12-21. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* The head: the plan's green from edge to edge and up behind the status bar. */
+.hx { position: absolute; left: 0; top: 0; width: 393px; height: 236px; }
+.hx .hfield { position: absolute; left: 0; top: 0; display: block; }
+.hx .hello { position: absolute; left: 20px; top: 34px; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -.2px; }
+.hx .days { position: absolute; left: 20px; top: 70px; font-size: 15px; line-height: 22px; }
+.hx .score { position: absolute; left: 20px; top: 98px; display: flex; align-items: baseline; gap: 7px; }
+.hx .score b { font-weight: 600; font-size: 44px; line-height: 50px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.hx .score span { font-weight: 600; font-size: 17px; line-height: 22px; }
+.hx .range { position: absolute; left: 20px; top: 148px; font-size: 14px; line-height: 20px; }
+.hx .ringat { position: absolute; filter: drop-shadow(0 4px 10px rgba(30, 42, 59, .10)); }
+.hx .round.gear { left: auto; right: 16px; top: 32px; box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 4px 12px rgba(30, 42, 59, .06); }
+/* B: the white collar that holds the ring on the edge of the arc. */
+.hx .collar { position: absolute; width: 102px; height: 102px; border-radius: 51px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 8px 20px rgba(30, 42, 59, .12); }
+
+/* The doors, with a round handle in the part's colour and a soft light along their top. */
+.door.hx-door { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+.hx-door .handle { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 15px; }
+
+/* The foot: a white sheet on the bottom edge, over which the doors pass. */
+.fsheet { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; box-sizing: border-box; padding: 18px 20px 0;
+  background: var(--surface); border-radius: 28px 28px 0 0;
+  box-shadow: 0 -1px 2px rgba(30, 42, 59, .05), 0 -10px 30px rgba(30, 42, 59, .09); }
+.fsheet .btn { margin-top: 14px; }
+
+/* Today's foot, as built: the page fades out over the next step's card and Börja. */
+.tfade { position: absolute; left: 0; right: 0; top: 618px; height: 26px; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg)); }
+.tfoot { position: absolute; left: 0; right: 0; top: 644px; bottom: 0; padding: 0 20px; background: var(--bg); }
+.tfoot .btn { margin-top: 12px; }
