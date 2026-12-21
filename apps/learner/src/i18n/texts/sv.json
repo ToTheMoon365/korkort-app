@@ -67,7 +67,7 @@
     },
     "soon": {
       "title": "Under utveckling",
-      "plan": "Här kommer din plan, som visar vad du ska plugga härnäst och tar det du behöver mest först.",
+      "plan": "Här kommer din plan: vad du pluggar härnäst, med det du behöver mest först.",
       "sim": "Här kommer trafiksituationer som du löser själv, och du ser vad som händer.",
       "drive": "Här kommer dina övningskörningar och det du kan öva inför nästa körlektion."
     }
