@@ -1,0 +1,574 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  dailyGoal,
+  forecastDays,
+  isKortklar,
+  latestExam,
+  minutesLeft,
+  momentOfNow,
+  nextStep,
+  notDone,
+  orderOfTheDay,
+  planOfTheDay,
+  planPhase,
+  planRules,
+  planStatus,
+  readinessData,
+  stepMinutes,
+  stepTimes,
+  todaysSession,
+  type AnswerEvent,
+  type ExamQuestion,
+  type MomentState,
+  type PlanMoment,
+  type PlanStep,
+  type SessionRequest,
+  type StepTimes,
+} from '../src/index.ts';
+import { simulatedFormat, simulatedQuestions } from './simulated-learners.ts';
+
+const dayMs = 24 * 60 * 60 * 1000;
+const defaults: StepTimes = { lesson: 6, check: 2, question: 0.5, exam: 50 };
+
+/** A moment with one knowledge point of the same name. */
+function moment(id: string, testArea: string, plan: number): PlanMoment {
+  return { id, testArea, plan, knowledgePoints: [`${id}-kp`] };
+}
+
+/** Twelve questions of each moment's knowledge point. */
+function questionsOf(moments: readonly PlanMoment[]): ExamQuestion[] {
+  return moments.flatMap((m) =>
+    Array.from({ length: 12 }, (_, index) => ({
+      id: `${m.id}-q${String(index + 1)}`,
+      testArea: m.testArea,
+      knowledgePoint: `${m.id}-kp`,
+    })),
+  );
+}
+
+function states(entries: Record<string, MomentState>): Map<string, MomentState> {
+  return new Map(Object.entries(entries));
+}
+
+const six = [
+  moment('A1', 'A', 1),
+  moment('B1', 'B', 2),
+  moment('C1', 'C', 3),
+  moment('A2', 'A', 4),
+  moment('B2', 'B', 5),
+  moment('C2', 'C', 6),
+];
+
+describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)', () => {
+  const shares = (a: number, b: number, c: number): Map<string, number> =>
+    new Map([
+      ['A', a],
+      ['B', b],
+      ['C', c],
+    ]);
+  const now = (ranking: readonly string[], done: Map<string, MomentState>, mastery = new Map()) =>
+    momentOfNow({ moments: six, states: done, ranking, mastery });
+
+  it('TC-APP-132 follows the plan, then the weakest test area, and keeps the order for the day', () => {
+    const first = orderOfTheDay(undefined, {
+      today: 1,
+      moments: six,
+      answered: 10,
+      areaShares: shares(0.9, 0.5, 0.3),
+    });
+    expect(first.ranking).toEqual(['A1', 'B1', 'C1', 'A2', 'B2', 'C2']);
+    expect(now(first.ranking, new Map())).toBe('A1');
+
+    const doneA1 = states({ A1: 'understood' });
+    const second = orderOfTheDay(undefined, {
+      today: 1,
+      moments: six,
+      answered: 20,
+      areaShares: shares(0.8, 0.6, 0.4),
+    });
+    expect(notDone(second.ranking, doneA1)).toEqual(['C1', 'C2', 'B1', 'B2', 'A2']);
+    expect(now(second.ranking, doneA1)).toBe('C1');
+
+    const sameDay = orderOfTheDay(second, {
+      today: 1,
+      moments: six,
+      answered: 25,
+      areaShares: shares(0.8, 0.3, 0.6),
+    });
+    expect(notDone(sameDay.ranking, doneA1)).toEqual(['C1', 'C2', 'B1', 'B2', 'A2']);
+
+    const newDay = orderOfTheDay(sameDay, {
+      today: 2,
+      moments: six,
+      answered: 30,
+      areaShares: shares(0.8, 0.3, 0.6),
+    });
+    expect(notDone(newDay.ranking, doneA1)).toEqual(['B1', 'B2', 'C1', 'C2', 'A2']);
+
+    const allDone = states({
+      A1: 'understood',
+      B1: 'partly understood',
+      C1: 'understood',
+      A2: 'understood',
+      B2: 'understood',
+      C2: 'not understood',
+    });
+    expect(now(newDay.ranking, allDone)).toBe('B1');
+
+    const allUnderstood = new Map<string, MomentState>(six.map((m) => [m.id, 'understood']));
+    const mastery = new Map([
+      ['A1', 0.9],
+      ['B1', 0.8],
+      ['C1', 0.85],
+      ['A2', 0.6],
+      ['B2', 0.7],
+      ['C2', 0.95],
+    ]);
+    expect(now(newDay.ranking, allUnderstood, mastery)).toBe('A2');
+  });
+
+  it('TC-APP-132 makes the order again once the learner reaches 20 answers during the day', () => {
+    const morning = orderOfTheDay(undefined, {
+      today: 1,
+      moments: six,
+      answered: 0,
+      areaShares: shares(0.5, 0.5, 0.5),
+    });
+    const after = orderOfTheDay(morning, {
+      today: 1,
+      moments: six,
+      answered: 20,
+      areaShares: shares(0.8, 0.6, 0.4),
+    });
+    expect(after.ranking.slice(0, 2)).toEqual(['C1', 'C2']);
+  });
+});
+
+/** An exam simulation that ends at `at`, with `wrong` answers wrong and others right. */
+function examEvents(questions: readonly string[], wrong: ReadonlySet<string>, at: number) {
+  return questions.map((questionId, index): AnswerEvent => ({
+    questionId,
+    correct: !wrong.has(questionId),
+    sessionId: 'exam-1',
+    answeredAt: at - (questions.length - index) * 20_000,
+  }));
+}
+
+describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
+  const questions = questionsOf(six);
+  const today = 100;
+  const examAt = (today - 1) * dayMs;
+  const wrong = ['A1-q1', 'A1-q2', 'A1-q3', 'B1-q1', 'B1-q2', 'B1-q3'];
+  const examQuestions = [...wrong, 'C1-q1', 'A2-q1', 'B2-q1', 'C2-q1'];
+  const exam = examEvents(examQuestions, new Set(wrong), examAt);
+  const practice = wrong.map((questionId, index): AnswerEvent => ({
+    questionId,
+    correct: true,
+    sessionId: 'practice-1',
+    answeredAt: examAt + 60_000 * (index + 1),
+  }));
+  const base = {
+    moments: six,
+    states: new Map<string, MomentState>(),
+    ranking: six.map((m) => m.id),
+    mastery: new Map<string, number>(),
+    level: 'some' as const,
+    today,
+    testDay: today + 40,
+    firstStepTaken: true,
+    examInProgress: false,
+    lastStudyDay: today - 1,
+    kortklar: false,
+    likelyAtPass: false,
+    latestExam: undefined,
+    checkedAt: new Map<string, number>(),
+  };
+
+  it('TC-APP-133 proposes each step of the chart of the next step', () => {
+    expect(nextStep({ ...base, testDay: today })).toEqual({ kind: 'warm-up', questions: 10 });
+    expect(nextStep({ ...base, lastStudyDay: today - 15 })).toEqual({
+      kind: 'warm-up',
+      questions: 10,
+    });
+    expect(nextStep({ ...base, kortklar: true })).toEqual({ kind: 'repetition', questions: 10 });
+
+    const unpractised = latestExam(questions, six, exam, new Set(['exam-1']));
+    expect(unpractised?.moments).toEqual(['A1', 'B1']);
+    const training = { ...base, testDay: today + 10, latestExam: unpractised };
+    expect(nextStep(training)).toEqual({ kind: 'mistakes', questions: wrong });
+
+    const practised = latestExam(questions, six, [...exam, ...practice], new Set(['exam-1']));
+    expect(nextStep({ ...training, latestExam: practised })).toEqual({
+      kind: 'checks',
+      moments: ['A1', 'B1'],
+    });
+
+    const checked = new Map([
+      ['A1', examAt + dayMs / 2],
+      ['B1', examAt + dayMs / 2],
+    ]);
+    expect(
+      nextStep({
+        ...training,
+        latestExam: practised,
+        checkedAt: checked,
+        states: states({ A1: 'partly understood', B1: 'understood' }),
+      }),
+    ).toEqual({ kind: 'exam' });
+
+    expect(nextStep({ ...base, likelyAtPass: true })).toEqual({ kind: 'exam' });
+    expect(nextStep(base)).toEqual({ kind: 'moment', moment: 'A1', lesson: false });
+    expect(nextStep({ ...base, examInProgress: true })).toBeUndefined();
+  });
+
+  it('TC-APP-133 counts the learner as kortklar only with the answers that the estimate needs', () => {
+    const answer = (ids: readonly string[]): AnswerEvent[] =>
+      ids.map((questionId, index) => ({
+        questionId,
+        correct: true,
+        sessionId: 's',
+        answeredAt: index,
+      }));
+    const perArea = (count: number, area: number): string[] =>
+      simulatedQuestions
+        .filter((q) => q.testArea === `area-${String(area)}`)
+        .slice(0, count)
+        .map((q) => q.id);
+    const short = [30, 30, 30, 30, 29].flatMap((count, index) => perArea(count, index + 1));
+    const enough = [30, 30, 30, 30, 30].flatMap((count, index) => perArea(count, index + 1));
+    const request = (ids: readonly string[]) => ({
+      questions: simulatedQuestions,
+      events: answer(ids),
+      now: 0,
+      format: simulatedFormat,
+    });
+    expect(short).toHaveLength(149);
+    expect(isKortklar(readinessData(request(short)).needed, 0.92)).toBe(false);
+    expect(isKortklar(readinessData(request(enough)).needed, 0.92)).toBe(true);
+    expect(isKortklar(readinessData(request(enough)).needed, 0.89)).toBe(false);
+  });
+
+  it('TC-APP-133 gives the first step that the level gives before it is taken', () => {
+    const first = { ...base, firstStepTaken: false };
+    expect(nextStep({ ...first, level: 'begun' })).toEqual({
+      kind: 'moment',
+      moment: 'A1',
+      lesson: true,
+    });
+    expect(nextStep({ ...first, level: 'some' })).toEqual({ kind: 'questions', questions: 20 });
+    expect(nextStep({ ...first, level: 'soon' })).toEqual({ kind: 'exam' });
+  });
+});
+
+describe('the forecast of kortklar (SWR-APP-172)', () => {
+  it('TC-APP-135 follows the rise of the lower end over the last 14 days', () => {
+    const passMark = 52;
+    expect(forecastDays({ dayOfStudy: 2, low: 40, lowBefore: 38, days: 1, passMark })).toBe(
+      undefined,
+    );
+    expect(forecastDays({ dayOfStudy: 15, low: 45, lowBefore: 38, days: 14, passMark })).toBe(14);
+    expect(forecastDays({ dayOfStudy: 15, low: 45, lowBefore: 45, days: 14, passMark })).toBe(
+      undefined,
+    );
+    expect(forecastDays({ dayOfStudy: 15, low: 53, lowBefore: 50, days: 14, passMark })).toBe(0);
+  });
+});
+
+describe('the daily goal (SWR-APP-050)', () => {
+  it('TC-APP-038 follows the forecast, the test date and the minutes left', () => {
+    const goal = (testDay: number | undefined, forecastDay: number | undefined, left = 0) =>
+      dailyGoal({ today: 0, testDay, forecastDay, averageMinutes: 30, minutesLeft: left }).minutes;
+    expect(goal(40, 20)).toBe(15);
+    expect(goal(10, 20)).toBe(60);
+    expect(goal(2, 20)).toBe(120);
+    expect(goal(40, 2)).toBe(10);
+    expect(goal(40, undefined, 910)).toBe(25);
+    expect(goal(undefined, undefined)).toBe(15);
+    expect(
+      dailyGoal({
+        today: 1,
+        testDay: undefined,
+        forecastDay: undefined,
+        averageMinutes: 45,
+        minutesLeft: 0,
+      }).minutes,
+    ).toBe(15);
+    expect(
+      dailyGoal({ today: 0, testDay: 2, forecastDay: 20, averageMinutes: 30, minutesLeft: 0 })
+        .needed,
+    ).toBe(300);
+  });
+});
+
+/** A plan of 60 moments whose test areas take turns, starting with the basic rules. */
+const areas = ['traffic-rules', 'vehicle', 'environment', 'traffic-safety', 'personal'];
+const sixty = Array.from({ length: 60 }, (_, index) =>
+  moment(index === 0 ? 'basic-rules' : `m${String(index + 1)}`, areas[index % 5] ?? '', index + 1),
+);
+
+describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP-189)', () => {
+  const left = (
+    level: 'begun' | 'some' | 'soon',
+    testDay: number,
+    done: Map<string, MomentState> = new Map(),
+  ) => minutesLeft({ level, moments: sixty, states: done, today: 0, testDay, times: defaults });
+  const goal = (testDay: number, minutes: number) =>
+    dailyGoal({
+      today: 0,
+      testDay,
+      forecastDay: undefined,
+      averageMinutes: 0,
+      minutesLeft: minutes,
+    });
+
+  it('TC-APP-149 gives Elin, Amina and Noah a goal before there is a forecast', () => {
+    expect(left('some', 35)).toBe(910);
+    expect(goal(35, 910).minutes).toBe(30);
+
+    const twenty = new Map<string, MomentState>(
+      sixty.slice(40).map((m, index) => [m.id, index < 10 ? 'partly understood' : 'understood']),
+    );
+    expect(left('some', 20, twenty)).toBe(280 + 130 + 490);
+    expect(goal(20, 900).minutes).toBe(45);
+
+    expect(left('soon', 10)).toBe(350);
+    expect(goal(10, 350).minutes).toBe(35);
+
+    expect(left('begun', 90)).toBe(1270);
+    expect(goal(90, 1270).minutes).toBe(15);
+    expect(
+      dailyGoal({
+        today: 0,
+        testDay: undefined,
+        forecastDay: undefined,
+        averageMinutes: 0,
+        minutesLeft: 0,
+      }).minutes,
+    ).toBe(15);
+  });
+});
+
+describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
+  const questions = questionsOf(sixty);
+  const today = 200;
+  const session = (request: Partial<SessionRequest>): PlanStep[] =>
+    todaysSession({
+      moments: sixty,
+      states: new Map(),
+      ranking: sixty.map((m) => m.id),
+      mastery: new Map(),
+      level: 'some',
+      today,
+      testDay: today + 35,
+      firstStepTaken: true,
+      examInProgress: false,
+      lastStudyDay: today,
+      kortklar: false,
+      likelyAtPass: false,
+      latestExam: undefined,
+      checkedAt: new Map(),
+      goal: 30,
+      studiedToday: 0,
+      warmedUpToday: false,
+      times: defaults,
+      ...request,
+    });
+  const minutes = (steps: readonly PlanStep[]) =>
+    steps.reduce((sum, step) => sum + stepMinutes(step, defaults), 0);
+
+  it('TC-APP-148 plans Noah, Elin and Amina as the approved design shows them', () => {
+    const noah = { level: 'begun' as const, testDay: undefined, goal: 15, lastStudyDay: undefined };
+    const noahFirst = session({ ...noah, firstStepTaken: false });
+    expect(noahFirst).toEqual([{ kind: 'moment', moment: 'basic-rules', lesson: true }]);
+    expect(minutes(noahFirst)).toBe(13);
+    expect(
+      session({ ...noah, studiedToday: 13, states: states({ 'basic-rules': 'understood' }) }),
+    ).toEqual([]);
+
+    const elinOrder = orderOfTheDay(undefined, {
+      today,
+      moments: sixty,
+      answered: 20,
+      areaShares: new Map(areas.map((area) => [area, area === 'traffic-safety' ? 0.4 : 0.7])),
+    });
+    const elin = { ranking: elinOrder.ranking, studiedToday: 10 };
+    const elinSession = session(elin);
+    expect(elinSession).toEqual(
+      ['m4', 'm9', 'm14'].map((id) => ({ kind: 'moment', moment: id, lesson: false })),
+    );
+    expect(10 + minutes(elinSession)).toBe(31);
+
+    const after = session({ ...elin, studiedToday: 17, states: states({ m4: 'understood' }) });
+    expect(after).toEqual(
+      ['m9', 'm14'].map((id) => ({ kind: 'moment', moment: id, lesson: false })),
+    );
+    expect(session({ ...elin, studiedToday: 30 })).toEqual([]);
+
+    const examAt = (today - 1) * dayMs;
+    const behind = ['m2', 'm3', 'm5', 'm6', 'm7', 'm8'];
+    const wrong = behind.flatMap((id, index) =>
+      Array.from({ length: index < 3 ? 4 : 3 }, (_, n) => `${id}-q${String(n + 1)}`),
+    );
+    const right = ['m10', 'm11', 'm12', 'm13', 'm15'].flatMap((id) =>
+      Array.from({ length: 12 }, (_, n) => `${id}-q${String(n + 1)}`),
+    );
+    const exam = latestExam(
+      questions,
+      sixty,
+      examEvents([...wrong, ...right].slice(0, 70), new Set(wrong), examAt),
+      new Set(['exam-1']),
+    );
+    expect(exam?.unpractised).toHaveLength(21);
+    const amina = {
+      level: 'soon' as const,
+      testDay: today + 10,
+      goal: 35,
+      latestExam: exam,
+      lastStudyDay: today - 1,
+    };
+    const aminaSession = session(amina);
+    expect(aminaSession).toEqual([
+      { kind: 'mistakes', questions: wrong },
+      { kind: 'checks', moments: behind },
+    ]);
+    expect(aminaSession.map((step) => stepMinutes(step, defaults))).toEqual([10.5, 12]);
+    expect(minutes(aminaSession) + 50).toBe(72.5);
+    expect(session({ ...amina, testDay: today })).toEqual([{ kind: 'warm-up', questions: 10 }]);
+    expect(minutes(session({ ...amina, testDay: today }))).toBe(5);
+    expect(session({ ...amina, testDay: today, warmedUpToday: true })).toEqual([]);
+
+    const examDay = session({ ...elin, studiedToday: 0, testDay: today + 14 });
+    expect(examDay).toEqual([{ kind: 'exam' }]);
+    expect(minutes(examDay)).toBe(50);
+  });
+
+  it('TC-APP-148 plans Noah from what the app keeps', () => {
+    const plan = planOfTheDay({
+      level: 'begun',
+      today,
+      now: today * dayMs + 17 * 60 * 60 * 1000,
+      testDay: undefined,
+      questions,
+      events: [],
+      examSessionIds: new Set(),
+      format: {
+        ...simulatedFormat,
+        questionsPerTestArea: Object.fromEntries(areas.map((a) => [a, 14])),
+      },
+      moments: sixty,
+      states: new Map(),
+      checkedAt: new Map(),
+      minutesByDay: new Map(),
+      activities: [],
+      firstStepTaken: false,
+      examInProgress: false,
+      keptOrder: undefined,
+    });
+    expect(plan.goal.minutes).toBe(15);
+    expect(plan.phase).toBe('getting started');
+    expect(plan.status).toBe('none');
+    expect(plan.momentOfNow).toBe('basic-rules');
+    expect(plan.session).toEqual([{ kind: 'moment', moment: 'basic-rules', lesson: true }]);
+  });
+
+  it("takes the learner's own mean minutes after three of a kind in 14 days", () => {
+    const lessons = [7, 8, 9].map((minutes, index) => ({
+      activity: 'lesson' as const,
+      day: today - index,
+      minutes,
+    }));
+    const old = { activity: 'check' as const, day: today - 14, minutes: 9 };
+    const checks = [1, 1, old].map((item, index) =>
+      typeof item === 'number'
+        ? { activity: 'check' as const, day: today - index, minutes: 1 }
+        : item,
+    );
+    const practice = [
+      { activity: 'practice' as const, day: today, minutes: 10, questions: 20 },
+      { activity: 'warm-up' as const, day: today - 1, minutes: 4, questions: 10 },
+      { activity: 'mistakes' as const, day: today - 2, minutes: 6, questions: 10 },
+    ];
+    expect(stepTimes(simulatedFormat, [...lessons, ...checks, ...practice], today)).toEqual({
+      lesson: 8,
+      check: planRules.checkMinutes,
+      question: 0.5,
+      exam: 50,
+    });
+  });
+});
+
+describe('the phase (SWR-APP-191)', () => {
+  it('TC-APP-150 follows the test day, the answers, kortklar and the likely score', () => {
+    const phase = (request: Partial<Parameters<typeof planPhase>[0]>) =>
+      planPhase({
+        today: 0,
+        testDay: 30,
+        answered: 200,
+        kortklar: false,
+        likelyAtPass: false,
+        ...request,
+      });
+    expect(phase({ testDay: 0 })).toBe('test day');
+    expect(phase({ answered: 19 })).toBe('getting started');
+    expect(phase({ kortklar: true })).toBe('keeping in form');
+    expect(phase({ testDay: 14 })).toBe('exam training');
+    expect(phase({ likelyAtPass: true })).toBe('exam training');
+    expect(phase({})).toBe('moments');
+    expect(phase({ testDay: undefined, kortklar: true })).toBe('keeping in form');
+  });
+});
+
+describe("the plan's status (SWR-APP-193)", () => {
+  const today = 100;
+  const testDay = 130;
+  const studied = (from: number, to: number) =>
+    new Map(Array.from({ length: to - from + 1 }, (_, index) => [from + index, 30]));
+  const fortnight = studied(today - 14, today - 1);
+  const status = (
+    forecastDay: number | undefined,
+    request: {
+      minutesByDay?: Map<number, number>;
+      kortklar?: boolean;
+      testDay?: number | null;
+    } = {},
+  ) => {
+    const test = request.testDay === null ? undefined : (request.testDay ?? testDay);
+    const minutesByDay = request.minutesByDay ?? fortnight;
+    const goal = dailyGoal({
+      today,
+      testDay: test,
+      forecastDay,
+      averageMinutes: 30,
+      minutesLeft: 900,
+    });
+    return planStatus({
+      today,
+      testDay: test,
+      minutesByDay,
+      kortklar: request.kortklar ?? false,
+      forecastDay,
+      goal,
+    });
+  };
+
+  it('TC-APP-152 is paused, none, ahead, on track, behind or out of reach', () => {
+    expect(status(undefined, { minutesByDay: studied(80, 96) })).toBe('paused');
+    expect(status(undefined, { minutesByDay: studied(99, 99) })).toBe('none');
+    expect(status(undefined, { kortklar: true })).toBe('ahead');
+    expect(status(testDay - 8)).toBe('ahead');
+    expect(status(testDay - 3)).toBe('on track');
+    expect(status(testDay + 5)).toBe('behind');
+    expect(
+      dailyGoal({ today, testDay, forecastDay: testDay + 5, averageMinutes: 30, minutesLeft: 0 })
+        .needed,
+    ).toBe(35);
+    expect(status(testDay + 120)).toBe('out of reach');
+    expect(
+      dailyGoal({ today, testDay, forecastDay: testDay + 120, averageMinutes: 30, minutesLeft: 0 })
+        .needed,
+    ).toBe(150);
+    expect(status(undefined, { minutesByDay: studied(96, 99) })).toBe('behind');
+    expect(status(undefined, { minutesByDay: studied(96, 99), testDay: null })).toBe('none');
+  });
+});
