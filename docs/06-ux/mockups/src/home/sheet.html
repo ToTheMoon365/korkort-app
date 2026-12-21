@@ -544,17 +544,19 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>The plan's own pages</b> stay at the end: every moment, Framsteg, Mina misstag and Sparade frågor.</li>
     </ul>`));
 } else if (VIEW === 'planfold') {
-  const SIDE = X(3), SIDE_W = 540;
+  const SIDE = X(4), SIDE_W = 540;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
   title = 'Din plan: a long day folds';
-  sub = `Proposed to the PO on 2026-12-22, who found that the steps done in a long day stack up under Dagens pass until the card is tiring to look at. Elin has done seven steps today, far more than her 20 minutes. Two ways to keep the card to what comes next; a tap opens the steps that fold.`;
+  sub = `S32 for WP-125 (#278), as the PO approved it on 2026-12-22 (D-169, SWR-APP-205), after finding that the steps done in a long day stack up under Dagens pass until the card is tiring to look at. From the second step done in a day, the steps done fold into one row, Gjort idag, so that the card keeps to what comes next.`;
   const phones = [
     [PLAN_VIEW.many(), 'As built', 'seven steps under each other',
-      `Each step done stands as a row of its own, with what its check gave or Klart: seven rows before Mer idag?, and the card fills the screen.`],
-    [PLAN_VIEW.foldAll(), 'A', 'one row, Gjort idag',
-      `From the second step done, the steps fold into one row: Gjort idag, what the checks gave as flags (C42) and the number of steps, with the drawings of the two latest parts. Recommended: the card always has the same short shape.`],
-    [PLAN_VIEW.foldEarlier(), 'B', 'the latest step stays',
-      `The latest step stays with what its check gave, and the six before it fold into one quiet line over it. The newest result stays in sight, and the card grows by one line.`],
+      `Elin has done seven steps today, far more than her 20 minutes. Each step done stood as a row of its own, with what its check gave or Klart, and the card filled the screen.`],
+    [PLAN_VIEW.foldClosed(), 'Gjort idag', 'one row for the steps done',
+      `The steps done fold into one row: Gjort idag with their number, and how many checks gave each state as flags (C42). The drawings of the two latest parts stand as a stack, the latest in front.`],
+    [PLAN_VIEW.foldOpen(), 'Opened', 'a tap shows the steps done',
+      `A tap opens the steps done, each with what its check gave or Klart, as before, and the chevron turns. A tap closes them again, and they are closed each time Din plan comes into view.`],
+    [PLAN_VIEW.foldNoChecks(), 'Without a check', 'Amina after an exam',
+      `Amina has done a whole exam and Övning today, and the exam's mistakes come next. No check was done, so the row has no flags.`],
   ];
   phones.forEach(([state, id, text, note], i) => {
     framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
@@ -562,9 +564,11 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   html.push(side(SIDE, SIDE_W, `
     <h2>A long day folds</h2>
     <ol>
-      <li><b>Today's session keeps to what comes next.</b> The steps done fold once there is more than one, and the next step, Mer idag?, stays in sight.</li>
-      <li><b>A tap opens the steps done</b>, each with what its check gave, as now, and a tap closes them again.</li>
-      <li><b>The colours keep their meaning</b>: the flags of the checks say how many moments were understood, partly understood and not understood today.</li>
+      <li><b>Today's session keeps to what comes next.</b> From the second step done in a day, the steps done fold into one row, Gjort idag, and the steps planned and Mer idag? follow it.</li>
+      <li><b>The row says what the day gave</b>: the number of steps, and the flags of the checks in the colours of their meaning, such as 3 förstådda in green and 1 delvis in orange.</li>
+      <li><b>A tap opens the steps done</b>, each as before, and a tap closes them again. The chevron turns and the steps fade in, as a chapter of Boken opens.</li>
+      <li><b>Folded by default.</b> The row is closed each time Din plan comes into view, so the learner who comes back from a step sees the short card.</li>
+      <li><b>TalkBack</b> reads the row as a button, such as "Gjort idag, 7 steg, 3 förstådda, 1 delvis", and says whether it is open.</li>
     </ol>`));
 } else if (VIEW === 'planone') {
   const kind = new URLSearchParams(location.search).get('kind') || 'elin';

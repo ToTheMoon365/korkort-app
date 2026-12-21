@@ -105,28 +105,25 @@ const stepRow = st => `<div class="sstep${st.state === 'done' ? ' fin' : st.stat
     <div class="art">${STEP_ART[st.part](40)}</div>
     <div class="txt"><div class="nm">${st.name}</div><div class="kd">${stepKind(st)}</div></div>
     ${st.state === 'done' ? '' : `<span class="smeta">${st.state === 'now' ? '<b>Nu</b>' : ''}<span class="mins">${st.mins} min</span></span>`}</div>`;
-// A long day folds (proposed to the PO on 2026-12-22): once the learner has done more steps in a day than the
-// card needs, they fold, so that the card keeps to what comes next. A: one row, Gjort idag, which says what the
-// checks gave and how many steps, with the drawings of the two latest parts. B: the latest step stays with what
-// its check gave, and the earlier ones fold into one quiet line. A tap opens them.
+// A long day folds (D-169, SWR-APP-205): from the second step done in a day, the steps done fold into one row,
+// Gjort idag, with how many there are and how many checks gave each state as flags (C42). The drawings of the
+// latest two parts stand as a stack, the latest in front. A tap opens the steps done, each as before, and a tap
+// closes them again. A day without a check has no flags.
 const COUNT_WORD = { understood: ['förstått', 'förstådda'], partly: ['delvis', 'delvis'], not: ['inte förstått', 'inte förstådda'] };
 const foldArt = done => {
-  const parts = [...new Set(done.map(st => st.part).reverse())].slice(0, 2);
-  if (parts.length < 2) return `<div class="art">${STEP_ART[parts[0]](40)}</div>`;
-  return `<div class="art stack"><span class="under">${STEP_ART[parts[1]](34)}</span><span class="over">${STEP_ART[parts[0]](34)}</span></div>`;
+  const parts = [...new Set(done.map(st => st.part).reverse())];
+  return `<div class="art stack"><span class="under">${STEP_ART[parts[1] ?? parts[0]](32)}</span><span class="over">${STEP_ART[parts[0]](32)}</span></div>`;
 };
-const foldRow = done => {
+const foldRow = (done, open) => {
   const counts = ['understood', 'partly', 'not'].map(s => [s, done.filter(st => st.result === s).length]).filter(([, c]) => c);
   return `<div class="sstep fin fold">${foldArt(done)}
-    <div class="txt"><div class="nm">Gjort idag <span class="cnt">· ${done.length} steg</span></div><div class="kd">${counts.map(([s, c]) => stateChip(s, `${c} ${COUNT_WORD[s][c === 1 ? 0 : 1]}`)).join('')}</div></div>
-    <span class="smeta">${icon('chevron-down', 20, 'var(--muted)', 2.2)}</span></div>`;
+    <div class="txt"><div class="nm">Gjort idag <span class="cnt">· ${done.length} steg</span></div>${counts.length ? `<div class="kd">${counts.map(([s, c]) => stateChip(s, `${c} ${COUNT_WORD[s][c === 1 ? 0 : 1]}`)).join('')}</div>` : ''}</div>
+    <span class="smeta" style="transform:rotate(${open ? 180 : 0}deg)">${icon('chevron-down', 20, 'var(--muted)', 2.2)}</span></div>`;
 };
-const earlierRow = count => `<div class="sfold"><span>${count} steg tidigare idag</span>${icon('chevron-down', 18, 'var(--muted)', 2.2)}</div>`;
 const stepsOf = S => {
-  if (!S.fold) return S.steps.map(stepRow).join('');
   const done = S.steps.filter(st => st.state === 'done'), rest = S.steps.filter(st => st.state !== 'done');
-  if (S.fold === 'all') return foldRow(done) + rest.map(stepRow).join('');
-  return earlierRow(done.length - 1) + stepRow(done[done.length - 1]) + rest.map(stepRow).join('');
+  if (!S.fold || done.length < 2) return S.steps.map(stepRow).join('');
+  return foldRow(done, S.fold === 'open') + (S.fold === 'open' ? done.map(stepRow).join('') : '') + rest.map(stepRow).join('');
 };
 // Today's session (C41, SWR-APP-190): the study time of the day against the daily goal, as a number and as a
 // line in the plan's green, and the steps. Once it is done it says so, and names the next step for a learner
@@ -415,8 +412,7 @@ const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', line: 
     ['sön', { book: 10, practice: 25 }], ['mån', { practice: 30, signs: 6 }], ['tis', { practice: 15 }], ['Idag', {}]] } };
 
 // A long day: Elin has done seven steps, far more than her 20 minutes: three moments with their checks, Övning,
-// a whole exam and its mistakes, and one moment more. As built, the steps stand under each other; A folds them
-// into one row, and B keeps the latest and folds the earlier ones.
+// a whole exam and its mistakes, and one moment more. As built, the steps stood under each other; now they fold.
 const MANY_STEPS = [
   { part: 'book', name: momentOf('give-way').name, mins: 7, state: 'done', result: 'understood' },
   { part: 'book', name: momentOf('information-signs').name, mins: 7, state: 'done', result: 'understood' },
@@ -428,10 +424,18 @@ const MANY_STEPS = [
 const ELIN_MANY = { ...PLAN_ELIN, session: { done: 97, goal: 20, finished: true, more: { name: momentOf('no-overtaking').name, mins: 7 }, steps: MANY_STEPS },
   week: { ...PLAN_ELIN.week, days: ELIN_WEEK.map(([d, p], i) => [d, i === 6 ? { book: 28, practice: 19, exam: 50 } : p]) } };
 const folded = fold => ({ ...ELIN_MANY, session: { ...ELIN_MANY.session, fold } });
+// Amina's day without a check: a whole exam and Övning, and the mistakes of the exam next.
+const AMINA_FOLD = { ...PLAN_AMINA, session: { done: 60, goal: 35, fold: 'closed', steps: [
+  { part: 'exam', name: 'Ett helt prov', mins: 50, state: 'done' },
+  { part: 'practice', name: 'Övning', mins: 10, state: 'done' },
+  { part: 'practice', name: 'Felen från provet idag', flag: ['wrong', '21 fel'], what: '', mins: 11, state: 'now' },
+  { part: 'book', name: 'Momenten bakom felen', flag: ['gap', '6 med luckor'], what: '', mins: 12 }] },
+  week: { ...PLAN_AMINA.week, days: PLAN_AMINA.week.days.map(([d, p], i) => [d, i === 6 ? { exam: 50, practice: 10 } : p]) } };
 const PLAN_VIEW = {
   many: () => planScreen(ELIN_MANY, { to: 'session', button: 'Ett steg till' }),
-  foldAll: () => planScreen(folded('all'), { to: 'session', button: 'Ett steg till' }),
-  foldEarlier: () => planScreen(folded('earlier'), { to: 'session', button: 'Ett steg till' }),
+  foldClosed: () => planScreen(folded('closed'), { to: 'session', button: 'Ett steg till' }),
+  foldOpen: () => planScreen(folded('open'), { to: 'session', button: 'Ett steg till' }),
+  foldNoChecks: () => planScreen(AMINA_FOLD, { to: 'session' }),
   noah: () => planScreen(PLAN_NOAH),
   elin: () => planScreen(PLAN_ELIN),
   elinWeek: () => planScreen(PLAN_ELIN, { to: 'week' }),
