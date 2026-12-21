@@ -36,7 +36,7 @@ What the app and the system do not have yet, as of 2026-12-21. Each line names t
 | 04 Home | Din plan with the moments of the course plan and their states (D-151, D-155), and the lessons and checks of the moments that have none yet (D-152). How the plan chooses the next step, its reason, the forecast of kortklar and the daily goal (D-155). | WP-129, WP-125, WP-136 |
 | 04 Home | In Teorikunskap, named Boken until D-163: the read-aloud of a lesson, the scenes, the way from an explanation to the lesson of its moment, the practice after a check, and the answers of the checks in the sync. | WP-132, WP-110, SWR-APP-048, SWR-APP-160, SWR-APP-176, SWR-API-109 |
 | 04 Home | Recorded practice drives (S37, S38) (D-149). | EP-024, WP-114, WP-119 to WP-122 |
-| 04 Home | The notices on Home (C25) for an ended access and for an exam in progress, as the UX specification describes them. Today an ended access shows as a dialog over any screen, and an exam goes on at once. | UX specification, C25 |
+| 04 Home | The notices on Home (C25) for an ended access and for an exam in progress, as the UX specification describes them. Today an ended access shows as a dialog over any screen, and an exam goes on at once. | UX specification, C25, WP-138 |
 | 05 Practice | Read-aloud in Somali. | SWR-APP-066, SWR-API-008, SWR-CMS-016 to SWR-CMS-020, WP-031 |
 | 05 Practice | The time to the next question is not measured yet. | SWR-APP-128 |
 | 06 Exam | Practice from the result, as the UX specification describes S14. | UX specification, S14 |
