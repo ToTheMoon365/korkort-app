@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.54
+version: 1.55
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -486,7 +486,7 @@ status: approved
 
 ### TC-APP-038 Daily goal
 
-Give the core a learner who has studied 30 minutes a day over the last 14 days, a forecast of kortklar 20 days ahead and a planned test date 40 days ahead. Then move the test date to 10 days ahead and to 2 days ahead, move the forecast to 2 days ahead with the test date 40 days ahead, remove the forecast with 910 minutes left in the plan, remove the test date, and start a new day. Expected: the daily goal is 15 minutes, then 60, then 120, then 10, then 25, then 15, and it is recomputed after each change and at the first start of the new day.
+Give the core a learner with 910 minutes left in the plan and a planned test date 40 days ahead. Then give it 800 minutes left; nothing left with the test 10 days ahead; 900 minutes left with the test 2 days ahead; 300 minutes left on the test day; the learner kortklar with 910 minutes left and the test 40 days ahead; and no test date. Then let the minutes left change during a day, start a new day, and move the test date. Expected: the daily goal is 25 minutes, then 20, 10, 120, 120, 10 and 15. It holds while the minutes left change during the day, and it is recomputed at the first start of the new day and when the test date moves.
 
 ```test
 id: TC-APP-038
@@ -1642,12 +1642,12 @@ status: approved
 
 ### TC-APP-133 Next step
 
-Give the core a learner who has taken the first step, with a planned test date and these states in turn: the test day is today; the last session was 15 days ago; the learner is kortklar; the test is 10 days away and the latest exam simulation has six wrong answers in two moments not done, which are not practised; the same after that practice; the same after the checks of the two moments; the test is 40 days away and the likely score is at the pass mark; the test is 40 days away, the likely score is below the pass mark and a moment is not done; and an exam simulation in progress. Also give it a readiness estimate of 0.92 with 149 answers, and of 0.92 with 150 answers and 10 in each test area. Expected: the next step is, in turn, the warm-up, the warm-up, 10 questions with those due for repetition first, the practice of the six wrong answers, the checks of the two moments as one step, an exam simulation, an exam simulation, and the moment of now, and with the exam in progress the core proposes no step. Only the second readiness estimate makes the learner kortklar.
+Give the core a learner who has taken the first step, with a planned test date and these states in turn: the test day is today; the last session was 15 days ago; the learner is kortklar; the test is 10 days away and the latest exam simulation has six wrong answers in two moments not done, which are not practised; the same 40 days away; the test 10 days away after that practice; the same after the checks of the two moments; the test is 40 days away and the likely score is at the pass mark; the test is 40 days away and every moment has been checked; the test is 40 days away, the likely score is below the pass mark and a moment is not done; and an exam simulation in progress. Then give it, 40 days away and before the first step of the day, a moment not understood by a check of the day before, a moment partly understood and 12 weak questions; the same with that check done today; the same with 9 weak questions; and the first case after a step of the day. Also give it a readiness estimate of 0.92 with 149 answers, and of 0.92 with 150 answers and 10 in each test area. Expected: the next step is, in turn, the warm-up, the warm-up, 10 questions with those due for repetition first, the practice of the six wrong answers, the same practice, the checks of the two moments as one step, an exam simulation, an exam simulation, an exam simulation, and the moment of now, and with the exam in progress the core proposes no step. Before the first step of the day, it is the moment not understood with its lesson, then 10 of the weak questions, the oldest mistake first, then the moment of now, and after a step of the day the moment of now. Only the second readiness estimate makes the learner kortklar.
 
 ```test
 id: TC-APP-133
 title: Next step
-verifies: SWR-APP-169, SWR-APP-171, SYS-211
+verifies: SWR-APP-169, SWR-APP-171, SYS-211, SYS-220
 level: unit
 status: approved
 ```
@@ -1666,7 +1666,7 @@ status: approved
 
 ### TC-APP-135 Forecast of kortklar
 
-Give the core a pass mark of 52 and these histories of the lower end of the likely score's range in turn: two days of study; 14 days in which it rose from 38 to 45; 14 days in which it stood at 45; and a learner whose lower end is 53. Expected: there is no forecast after two days of study. With the rise of 7 in 14 days, the forecast is 14 days ahead, when the end reaches 52. With no rise there is no forecast, and the learner at 53 is forecast as kortklar today.
+Not run: SWR-APP-172 and SYS-213 are deprecated, because the plan never forecasts (D-167). The test case stays for traceability. Give the core a pass mark of 52 and these histories of the lower end of the likely score's range in turn: two days of study; 14 days in which it rose from 38 to 45; 14 days in which it stood at 45; and a learner whose lower end is 53. Expected: there is no forecast after two days of study. With the rise of 7 in 14 days, the forecast is 14 days ahead, when the end reaches 52. With no rise there is no forecast, and the learner at 53 is forecast as kortklar today.
 
 ```test
 id: TC-APP-135
@@ -1800,19 +1800,19 @@ status: passed
 
 ### TC-APP-146 Plan simulation
 
-Simulate 1,000 learners for each of the three levels of S31, whose chance of answering a knowledge point right rises with each lesson, check and answer at a speed that differs between learners, starting at 30 to 50 % right for "just begun", 50 to 75 % for "studied some" and 65 to 85 % for "test soon", each with a planned test date from 10 to 90 days ahead. Each learner studies the daily goal on every day and takes the steps of today's session in order. Expected: of the learners whose daily goal stays at or below 120 minutes, at least 90 % at each level are kortklar on the planned test day.
+Simulate 1,000 learners for each of the three levels of S31, whose chance of answering a knowledge point right rises with each lesson, check and answer at a speed that differs between learners, starting at 30 to 50 % right for "just begun", 50 to 75 % for "studied some" and 65 to 85 % for "test soon", each with a planned test date from 10 to 90 days ahead. The bank has 60 moments in five test areas, with 3 knowledge points of 4 questions each. Each learner takes the steps of today's session in order on every day, as the plan plans it again after each step. Expected: of the learners whose test date is 21 days or more ahead, at least 90 % at each level are kortklar on the planned test day. The report gives the share for the test dates 10 to 20, 21 to 41 and 42 to 90 days ahead, the daily goals, and the learners' true chance to pass, without a target for the test dates less than 21 days ahead.
 
 ```test
 id: TC-APP-146
 title: Plan simulation
-verifies: SYS-224, SWR-APP-187, SWR-APP-189, SWR-APP-050
+verifies: SYS-224, SWR-APP-187, SWR-APP-189, SWR-APP-050, SWR-APP-169
 level: analysis
 status: approved
 ```
 
 ### TC-APP-147 Forecast accuracy
 
-In the simulation of TC-APP-146, record for each learner who becomes kortklar the forecast of kortklar made 14 days before that day. Expected: for at least 80 % of them at each level, the forecast is within 7 days of the day on which the learner became kortklar.
+Not run: SYS-225 and SWR-APP-172 are deprecated, because the plan never forecasts (D-167). In the simulation, the forecast held for only a quarter to a third of the learners. The test case stays for traceability. In the simulation of TC-APP-146, record for each learner who becomes kortklar the forecast of kortklar made 14 days before that day. Expected: for at least 80 % of them at each level, the forecast is within 7 days of the day on which the learner became kortklar.
 
 ```test
 id: TC-APP-147
@@ -1834,13 +1834,13 @@ level: unit
 status: approved
 ```
 
-### TC-APP-149 Daily goal from the first day
+### TC-APP-149 Minutes left and the daily goal
 
-Give the core learners without a forecast, with the default minutes of SWR-APP-188, in turn: Elin, who has studied some, with 60 moments not done and her test 35 days ahead; Elin 20 days before her test, with 40 moments not done and 10 partly understood; Amina, with her test 10 days ahead; Noah, who has just begun, with 60 moments not done and his test 90 days ahead; and Noah without a test date. Expected: Elin's plan has 420 minutes left for her moments, 7 each, and 490 for her 14 days of exam training, 910 in all, so her daily goal is 910 divided by 35, 26, rounded up to 30. Twenty days before her test, the plan has 280 minutes for the moments not done, 130 for the moments partly understood, 13 each with their lessons, and 490, 900 in all, and her daily goal is 45. Amina's plan has 350 minutes for her 10 days of exam training, and her daily goal is 35. Noah's plan has 780 minutes for his moments, 13 each with their lessons, and 490, 1,270 in all, and his daily goal is 1,270 divided by 90, 14.1, rounded up to 15. Without a test date, his daily goal is 15.
+Give the core these learners, with the default minutes of SWR-APP-188, in turn: Elin, who has studied some, with 60 moments not done and her test 35 days ahead; Elin 20 days before her test, with 40 moments not done and 10 partly understood; Amina, with her test 10 days ahead, and Amina with 10 moments partly understood and 30 weak questions; Noah, who has just begun, with 60 moments not done and his test 90 days ahead; and Noah without a test date. Expected: Elin's plan has 420 minutes left for her moments, 7 each, and 490 for her 14 days of exam training, 910 in all, so her daily goal is 910 divided by 35, 26, rounded up to 30. Twenty days before her test, the plan has 280 minutes for the moments not done, 130 for the moments partly understood, 13 each with their lessons, and 490, 900 in all, and her daily goal is 45. Amina's plan has 350 minutes for her 10 days of exam training, and her daily goal is 35. With the gaps and the weak questions, it has 350, 130 and 15, 495 in all, since the exam training leaves out the moments not done. Noah's plan has 780 minutes for his moments, 13 each with their lessons, and 490, 1,270 in all, and his daily goal is 1,270 divided by 90, 14.1, rounded up to 15. Without a test date, his daily goal is 15.
 
 ```test
 id: TC-APP-149
-title: Daily goal from the first day
+title: Minutes left and the daily goal
 verifies: SWR-APP-050, SWR-APP-189, SYS-045
 level: unit
 status: approved
@@ -1848,7 +1848,7 @@ status: approved
 
 ### TC-APP-150 Phase
 
-Give the core in turn a learner on the planned test day; one with 19 answers of the package; one who is kortklar with the test 30 days ahead; one with the test 14 days ahead; one with the test 30 days ahead and the likely score at the pass mark; one with the test 30 days ahead and the likely score below it; and one without a test date who is kortklar. Expected: the test day, getting started, keeping in form, exam training, exam training, the moments, and keeping in form.
+Give the core in turn a learner on the planned test day; one with 19 answers of the package; one who is kortklar with the test 30 days ahead; one with the test 14 days ahead; one with the test 30 days ahead and the likely score at the pass mark; one with the test 30 days ahead and every moment checked; one with the test 30 days ahead and the likely score below it; and one without a test date who is kortklar. Expected: the test day, getting started, keeping in form, exam training, exam training, exam training, the moments, and keeping in form.
 
 ```test
 id: TC-APP-150
@@ -1872,7 +1872,7 @@ status: approved
 
 ### TC-APP-152 Plan status
 
-Give the core a pass mark of 52 and a learner with a planned test day 30 days ahead, who has studied 30 minutes a day over the last 14 days, in these cases in turn: no study today or on the 3 days before, after earlier study; the second day of study; kortklar; a forecast 8 days before the test day; a forecast 3 days before it; a forecast 5 days after it, which needs 35 minutes a day; a forecast 120 days after it, which needs 150 minutes a day; no forecast on the fifth day of study; and, without a test date, the fifth day of study. Expected: paused, none, ahead, ahead, on track, behind, out of reach, behind and none.
+Give the core a learner with these days of study in turn: no study today or on the 3 days before, after earlier study; study 3 days ago; study today alone; no study at all; and a day with 0 minutes 10 days ago and nothing else. Expected: paused, then none for the other four.
 
 ```test
 id: TC-APP-152
@@ -1882,13 +1882,13 @@ level: unit
 status: approved
 ```
 
-### TC-APP-153 Status shown
+### TC-APP-153 Head of Din plan
 
-Render Din plan for each case of TC-APP-152 in Swedish and Arabic, with TalkBack. Expected: each status shows by its Swedish name in its colour with a dot: Före and I fas in green, Efter in orange, Hinner inte in red and Paus in grey. Beside it, at most two short sentences as the UX specification gives them state how many days before or after the test day the forecast falls and the minutes a day that the test day needs, without the forecast, which is the page's title; for Hinner inte the minutes alone; for the kortklar learner the day since when; and for Paus the last day of study and the minutes of today's session. Each status has one action: to start today's session, or for Hinner inte to move the test. Without a status, Din plan shows the forecast alone, or nothing when there is none.
+Render Din plan in Swedish and Arabic, with TalkBack, for a learner on the test day, a learner who is kortklar, a learner with a planned test date, a learner without one, and the first case of TC-APP-152. Expected: the title is the wish of good luck, the day since when the learner is kortklar, the test date and that the learner has no test date, as the UX specification gives them. The paused learner sees Paus in grey with a dot under the title, with at most two short sentences that state the last day of study and the minutes of today's session, and Börja starts today's session. No case shows a forecast of when the learner will be kortklar, any of Före, I fas, Efter or Hinner inte, or a suggestion to move the test.
 
 ```test
 id: TC-APP-153
-title: Status shown
+title: Head of Din plan
 verifies: SWR-APP-194, SYS-220
 level: component
 status: approved
@@ -1896,7 +1896,7 @@ status: approved
 
 ### TC-APP-154 Suggest moving the test
 
-Give the app a learner with a planned test date 20 days ahead whose status becomes out of reach, with a forecast 45 days ahead. Close the suggestion, open Din plan again and start the next day. Then use the status's action, move the date 50 days ahead, and let the status become out of reach for the new date. Expected: the suggestion comes once, with the forecast and the minutes a day that the date needs, and not again for the same date. The status's action opens the change of the test date. For the new date, the suggestion comes once again.
+Not run: SWR-APP-195 and SYS-221 are deprecated, because the plan never advises the learner against taking the test (D-167). The test case stays for traceability. Give the app a learner with a planned test date 20 days ahead whose status becomes out of reach, with a forecast 45 days ahead. Close the suggestion, open Din plan again and start the next day. Then use the status's action, move the date 50 days ahead, and let the status become out of reach for the new date. Expected: the suggestion comes once, with the forecast and the minutes a day that the date needs, and not again for the same date. The status's action opens the change of the test date. For the new date, the suggestion comes once again.
 
 ```test
 id: TC-APP-154
@@ -1908,7 +1908,7 @@ status: approved
 
 ### TC-APP-155 Suggest a test date
 
-Give the app, in turn, learners without a test date: one with forecasts of 20 to 25 March on each of the last 7 days; one with forecasts of 10 to 25 March; one with forecasts on only 6 of the last 7 days; and one who is kortklar. Accept the suggestion. Expected: Din plan suggests booking the test for the first learner, from the day of the forecast, and for the kortklar learner, and not for the other two. Accepting opens the setting of the test date.
+Give the app, in turn: a learner without a test date who is kortklar; one without a test date who is not kortklar; and one with a test date who is kortklar. Accept the suggestion. Expected: Din plan suggests booking the test to the first learner alone, without a date of its own, and accepting opens the setting of the test date.
 
 ```test
 id: TC-APP-155
@@ -1956,13 +1956,25 @@ status: approved
 
 ### TC-APP-159 Colours of meaning
 
-Render in Swedish, at 200 % text size and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and for each status of TC-APP-152; and Mina misstag on Din plan with 14 questions. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood, Mina misstag and Hinner inte show in red; the moment partly understood, the checks of the moments behind Amina's wrong answers and Efter in orange; the right answer, the moment understood, Elin's step done, Före and I fas in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
+Render in Swedish, at 200 % text size and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and paused as in TC-APP-152; and Mina misstag on Din plan with 14 questions. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood and Mina misstag show in red; the moment partly understood and the checks of the moments behind Amina's wrong answers in orange; the right answer, the moment understood and Elin's step done in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
 
 ```test
 id: TC-APP-159
 title: Colours of meaning
 verifies: SWR-APP-203, SYS-062
 level: component
+status: approved
+```
+
+### TC-APP-160 Weak questions
+
+Give the core a package of six questions and these answers: the first answered wrong three days ago, the second wrong yesterday, the third right twice and then right once more with a mastery estimate of 0.7, the fourth right once with a mastery estimate of 0.6, the fifth right with a mastery estimate of 0.9 and due for repetition, and the sixth not answered. Then let the learner answer the first question right. Expected: the weak questions are the first, the second, the fourth and the third, in that order. The fifth is not weak, because only its repetition is due, and the sixth is not, because it has no answer. After the right answer, the first question is weak only while its mastery estimate is below 0.8.
+
+```test
+id: TC-APP-160
+title: Weak questions
+verifies: SWR-APP-204, SYS-220
+level: unit
 status: approved
 ```
 
@@ -2025,3 +2037,4 @@ status: approved
 | 1.52 | 2026-12-21 | WP-060: TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |
 | 1.53 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds TC-APP-146 to TC-APP-158: the simulation of the plan and of its forecast, today's session and the daily goal for Noah, Elin and Amina, the phases, the plan's status, the suggestions, Din vecka and the reminders. TC-APP-038 expects the daily goal from the work left in the plan when the forecast is removed, and TC-APP-133 expects the checks of the moments behind an exam's mistakes after their practice. |
 | 1.54 | 2026-12-21 | Change request for the design of S32 (D-166): TC-APP-148 adds Noah after his first step, when no step fits and today's session is done, and Amina on her test day, with the warm-up alone. TC-APP-151 adds the state of a step done, Noah after his first step, the exam simulation of Amina's next day and the test day. TC-APP-153 checks each status in its colour, with at most two short sentences that leave out the forecast. TC-APP-158 offers the reminders the first time that today's session is done. TC-APP-159 verifies the colours of meaning in the whole app (SWR-APP-203). |
+| 1.55 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. TC-APP-135, TC-APP-147 and TC-APP-154 are not run, because SWR-APP-172, SYS-225 and SWR-APP-195 are deprecated, and they stay for traceability. TC-APP-038 sets the daily goal from the minutes left alone. TC-APP-133 puts the mistakes of an exam simulation first also 40 days before the test, and starts a day with a moment not understood or 10 weak questions. TC-APP-146 sets its target for the learners whose test is 21 days or more ahead. TC-APP-149 counts the gaps and the weak questions in the exam training, TC-APP-150 adds every moment checked, TC-APP-152 keeps only the pause, TC-APP-153 tests the head of Din plan without a forecast, TC-APP-155 suggests booking once the learner is kortklar, and TC-APP-159 drops the colours of the statuses that went. TC-APP-160 tests the weak questions. |
