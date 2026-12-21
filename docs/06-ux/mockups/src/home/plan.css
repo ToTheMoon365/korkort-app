@@ -146,7 +146,9 @@
 .bsheet .facts div { display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; font-size: 15px; line-height: 22px; color: var(--ink); }
 .bsheet .facts div + div { border-top: 1px solid #e6dfd3; }
 .bsheet .facts b { font-weight: 600; color: var(--text); white-space: nowrap; }
+.bsheet .kd2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--muted); }
+.bsheet .flink { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid #e6dfd3; color: var(--accent); font-weight: 600; font-size: 15px; }
 .bsheet .btn2 { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 20px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; }
 .bsheet .quiet2 { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 4px; color: var(--accent); font-weight: 600; font-size: 16px; }
-.bsheet .note2 { margin-top: 2px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.bsheet .note2 { margin-top: 2px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: balance; }
 .bsheet .pad2 { height: 34px; }

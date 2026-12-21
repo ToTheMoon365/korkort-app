@@ -570,6 +570,34 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>Folded by default.</b> The row is closed each time Din plan comes into view, so the learner who comes back from a step sees the short card.</li>
       <li><b>TalkBack</b> reads the row as a button, such as "Gjort idag, 7 steg, 3 förstådda, 1 delvis", and says whether it is open.</li>
     </ol>`));
+} else if (VIEW === 'planstep') {
+  const SIDE = X(4), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Din plan: a tap on a step';
+  sub = `S32 for WP-125 (#278), proposed on 2026-12-22 after the PO tapped Ett helt prov in today's session and nothing happened: the rows only showed what the session holds, and did not say why a step is there. A tap on a step now opens it: a step to come in a sheet that says what it is and why the plan has it today, with Börja for that step; a moment done in what its state means, as Teorikunskap shows it.`;
+  const phones = [
+    [PLAN_VIEW.stepExam(), 'Ett helt prov', 'a step to come, as the PO met it',
+      `Amina nine days before her test. The sheet says what the exam holds, that it is like the real test, and that its mistakes become her next step. Börja provet starts it, and Inte nu, a swipe down or a tap on the page closes the sheet.`],
+    [PLAN_VIEW.stepMistakes(), 'Felen från provet', 'which questions she missed',
+      `Yesterday's 21 mistakes: what the step does, and the areas they came from, the most first. Se de 21 frågorna opens them in the exam's review (S15), each with her answer and the right one.`],
+    [PLAN_VIEW.stepLater(), 'A moment later on', 'the learner chooses',
+      `Elin taps the moment after the step of now. The sheet says why it is in her plan: her weakest area. Börja starts it now, and the step of now stays for later: the plan guides, and the learner chooses.`],
+    [PLAN_VIEW.stepDone(), 'A moment done', 'what its state means (C34)',
+      `A moment done opens what its state means, as a tap on its symbol does in Teorikunskap (D-159): what the check showed, the question she missed without its answer, Läs lektionen and Gör om kontrollen. A whole exam done opens its review.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>A tap on a step</h2>
+    <ol>
+      <li><b>Every row of today's session answers a tap.</b> A step to come opens its sheet (C31), a moment done what its state means (C34), a whole exam done its review (S15), and Gjort idag opens and closes as before.</li>
+      <li><b>The sheet says why.</b> What the step holds, and why the plan has it today, in the plan's own words for each kind of step: the weakest area, the mistakes of the latest exam, the exam training, the repetition or the warm-up. Facts only, and no forecast (D-167).</li>
+      <li><b>Börja for that step.</b> Also for a step later in the day: the plan guides, and the learner chooses. The step of now keeps Nu, and the foot's Börja still starts it.</li>
+      <li><b>Which questions.</b> The mistakes of an exam show the areas they came from, and a link to the questions themselves.</li>
+      <li><b>A sheet, not a start</b>, so that a tap by mistake never starts a whole exam.</li>
+      <li><b>TalkBack</b> reads each row as a button with its name, what it holds and its minutes, and says that it shows the step.</li>
+    </ol>`));
 } else if (VIEW === 'planone') {
   const kind = new URLSearchParams(location.search).get('kind') || 'elin';
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;

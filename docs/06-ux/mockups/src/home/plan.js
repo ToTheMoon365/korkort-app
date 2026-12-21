@@ -301,6 +301,19 @@ const planSheet = ({ art, title, text, facts = [], yes, no, note = '' }) => `<di
     ${facts.length ? `<div class="facts">${facts.map(([k, v, flag]) => `<div><span>${k}</span><b${flag ? ` style="color:${FLAG[flag].ink}"` : ''}>${v}</b></div>`).join('')}</div>` : ''}
     <div class="btn2">${yes}</div><div class="quiet2">${no}</div>${note ? `<div class="note2">${note}</div>` : ''}<div class="pad2"></div></div>`;
 
+// ---------------------------------------------------------------- a step's sheet (proposed, 2026-12-22)
+
+// The PO tapped "Ett helt prov" in today's session on 2026-12-22, and nothing happened: the rows only showed
+// what the session holds. Proposed: a tap on a step to come opens its sheet (C31), with the drawing of its
+// part, its name, what it holds, why the plan has it today, and Börja for that step. A sheet rather than a
+// start, so that a tap by mistake never starts a whole exam. The facts can end in a link, such as to the
+// questions that an exam's mistakes are made of.
+const stepSheet = ({ part, name, kind, text, facts = [], link = '', yes = 'Börja', no = 'Inte nu', note = '' }) => `<div class="dim"></div><div class="bsheet">
+    <div class="grab"></div><div class="bart">${STEP_ART[part](56)}</div><h3>${name}</h3><div class="kd2">${kind}</div><p>${text}</p>
+    ${facts.length || link ? `<div class="facts">${facts.map(([k, v, flag]) => `<div><span>${k}</span><b${flag ? ` style="color:${FLAG[flag].ink}"` : ''}>${v}</b></div>`).join('')}${link
+      ? `<div class="flink"><span>${link}</span>${icon('chevron-right', 20, 'var(--accent)', 2.4)}</div>` : ''}</div>` : ''}
+    <div class="btn2">${yes}</div><div class="quiet2">${no}</div>${note ? `<div class="note2">${note}</div>` : ''}<div class="pad2"></div></div>`;
+
 // ---------------------------------------------------------------- three learners (D-165)
 
 const moment = id => [momentOf(id).name, momentOf(id).area];
@@ -431,7 +444,34 @@ const AMINA_FOLD = { ...PLAN_AMINA, session: { done: 60, goal: 35, fold: 'closed
   { part: 'practice', name: 'Felen från provet idag', flag: ['wrong', '21 fel'], what: '', mins: 11, state: 'now' },
   { part: 'book', name: 'Momenten bakom felen', flag: ['gap', '6 med luckor'], what: '', mins: 12 }] },
   week: { ...PLAN_AMINA.week, days: PLAN_AMINA.week.days.map(([d, p], i) => [d, i === 6 ? { exam: 50, practice: 10 } : p]) } };
+// The steps' sheets. Amina on Monday 21 December, nine days before her test: the whole exam that the plan
+// moved to today, as the PO met it in the app.
+const AMINA_EXAM = { ...PLAN_AMINA, line: 'Om 9 dagar.', phaseShare: 5 / 14,
+  session: { done: 0, goal: 35, steps: [{ part: 'exam', name: 'Ett helt prov', what: '70 frågor', mins: 50, state: 'now' }] },
+  week: { range: '15–21 december', back: true, goal: 35, days: [['tis', {}], ['ons', { exam: 62 }], ['tor', { book: 30, practice: 18 }],
+    ['fre', { book: 22, practice: 15, signs: 8 }], ['lör', { exam: 62, practice: 8 }], ['sön', { practice: 11, book: 12 }], ['Idag', {}]] } };
+const EXAM_SHEET = stepSheet({ part: 'exam', name: 'Ett helt prov', kind: '<span>70 frågor · 50 min</span>',
+  text: 'Som det riktiga provet, med frågor från alla fem områden. Felen du gör blir ditt nästa steg i planen.',
+  facts: [['Frågor', '70, varav 65 räknas'], ['Tid', '50 minuter'], ['För godkänt', '52 rätt']], yes: 'Börja provet' });
+// Amina on Sunday 20 December: yesterday's mistakes, and which areas they came from, the most first.
+const MISTAKES_SHEET = stepSheet({ part: 'practice', name: 'Felen från provet igår', kind: `${chip('wrong', '21 fel')}<span>11 min</span>`,
+  text: 'Frågorna du svarade fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.',
+  facts: [[AREA.rules.name, '8 fel'], [AREA.safety.name, '6 fel'], [AREA.vehicle.name, '4 fel'], [AREA.environment.name, '3 fel']],
+  link: 'Se de 21 frågorna' });
+// Elin: a moment after the step of now. Börja starts it before the step of now, which stays for later.
+const LATER_SHEET = stepSheet({ part: 'book', name: momentOf('roundabouts').name, kind: `${stateChip('none')}<span>7 min</span>`,
+  text: `Ett moment i ${AREA.rules.name}, ditt svagaste område. Du gör kontrollen och sedan 10 frågor om momentet.`,
+  note: `${momentOf('information-signs').name} står före i planen, men du väljer själv.` });
+// Elin at the end of her day: a moment done opens what its state means (C34), as Teorikunskap shows it.
+const ELIN_DAY_OPEN = { ...ELIN_DONE, session: { ...ELIN_DONE.session, fold: 'open' } };
+const DONE_DIALOG = stateDialog({ state: 'partly', moment: momentOf('information-signs').name, result: '3 av 4 rätt på senaste kontrollen.',
+  meaning: 'Du kan det mesta. Läs om det du missade, och gör sedan om kontrollen.',
+  practise: ['Vad betyder skylten Enkelriktad trafik?'], button: 'Läs lektionen', link: 'Gör om kontrollen' });
 const PLAN_VIEW = {
+  stepExam: () => planScreen(AMINA_EXAM, { to: 'session', button: 'Börja', sheet: EXAM_SHEET }),
+  stepMistakes: () => planScreen(PLAN_AMINA, { to: 'session', sheet: MISTAKES_SHEET }),
+  stepLater: () => planScreen(PLAN_ELIN, { to: 'session', sheet: LATER_SHEET }),
+  stepDone: () => withDialog(planScreen(ELIN_DAY_OPEN, { to: 'session', button: 'Ett steg till' }), DONE_DIALOG),
   many: () => planScreen(ELIN_MANY, { to: 'session', button: 'Ett steg till' }),
   foldClosed: () => planScreen(folded('closed'), { to: 'session', button: 'Ett steg till' }),
   foldOpen: () => planScreen(folded('open'), { to: 'session', button: 'Ett steg till' }),
