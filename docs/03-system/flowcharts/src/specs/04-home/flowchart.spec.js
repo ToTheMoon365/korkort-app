@@ -12,7 +12,8 @@ const noticesTop = (N) => entriesBottom(N) + 56;
 const noticesBottom = (N) => bottomOf(N, 'updOk', 'uNo', 'aEnded') + 30;
 const promptsTop = (N) => noticesBottom(N) + 56;
 const promptsBottom = (N) => bottomOf(N, 'pSent', 'pNo', 'pNone') + 30;
-const entry = (id, title, link, extra) => ({ id, kind: 'connector', w: 262, title, link, ...extra });
+// Six entries of the same size fill the row between the margins of the first and the last.
+const entry = (id, title, link, extra) => ({ id, kind: 'connector', w: 219, h: 44, title, link, ...extra });
 window.SPEC = {
   id: 'home',
   name: 'Home',
@@ -32,15 +33,16 @@ window.SPEC = {
     { id: 'dOffer', kind: 'decision', cx: MC, below: 'dContent', gap: 64, minY: (N) => N.exResult.y + N.exResult.h + 30, w: 300, h: 124, html: 'What may the<br>learner study?' },
     { id: 'nOffer', kind: 'note', x: LX, alignTop: 'dOffer', dy: -34, w: LW, text: ['The access and the free tier of the release decide (offerOf). The access comes only from the entitlements of the last sync (SWR-APP-100).'] },
 
-    { id: 'va', kind: 'screen', x: VA, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the whole package', text: ['An entitlement holds today, or the build has no server (D-116).'], items: ['"Öva" and "Gör ett prov" on the whole package', '"Framsteg" and "Vägmärken"', 'The link "Inställningar"'], ux: 'plain', ids: 'SWR-APP-001, SWR-APP-100, D-116' },
-    { id: 'vb', kind: 'screen', x: VB, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the free tier', text: ['Nobody is signed in, or no entitlement of the account holds, and the release has a free tier.'], items: ['"Öva" and "Gör ett prov" on the free questions and the free exam', 'Signed out: "Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in …"', 'With an account: "Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet."', '"Framsteg", locked when signed out, and "Vägmärken", locked'], ux: 'plain', ids: 'SWR-APP-095, SWR-APP-096, D-134, WP-087, WP-088' },
-    { id: 'vc', kind: 'screen', x: VC, below: 'dOffer', gap: 84, w: VW, title: 'S01 with nothing to study', text: ['The app still checks the account, the phone holds another account\'s study, or the release has no free tier.'], items: ['Signed out: "Logga in med din e-postadress för att öva." and "Logga in"', 'No entitlement: "Ditt konto har ingen åtkomst till övningarna just nu." and "Åtkomst och köp"', 'Another account: "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna …"', '"Framsteg", and "Vägmärken" locked, or hidden for another account'], ux: 'plain', ids: 'SWR-APP-100, SWR-APP-152' },
+    { id: 'va', kind: 'screen', x: VA, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the whole package', text: ['An entitlement holds today, or the build has no server (D-116).'], items: ['"Öva" and "Gör ett prov" on the whole package', '"Boken", "Framsteg" and "Vägmärken"', 'The link "Inställningar"'], ux: 'plain', ids: 'SWR-APP-001, SWR-APP-100, D-116' },
+    { id: 'vb', kind: 'screen', x: VB, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the free tier', text: ['Nobody is signed in, or no entitlement of the account holds, and the release has a free tier.'], items: ['"Öva" and "Gör ett prov" on the free questions and the free exam', 'Signed out: "Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in …"', 'With an account: "Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet."', '"Boken", with the first three moments of the plan open (D-156)', '"Framsteg", locked when signed out, and "Vägmärken", locked'], ux: 'plain', ids: 'SWR-APP-095, SWR-APP-096, SWR-APP-183, D-134, WP-087, WP-088' },
+    { id: 'vc', kind: 'screen', x: VC, below: 'dOffer', gap: 84, w: VW, title: 'S01 with nothing to study', text: ['The app still checks the account, the phone holds another account\'s study, or the release has no free tier.'], items: ['Signed out: "Logga in med din e-postadress för att öva." and "Logga in"', 'No entitlement: "Ditt konto har ingen åtkomst till övningarna just nu." and "Åtkomst och köp"', 'Another account: "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna …"', 'Signed out or without an entitlement: "Boken", with the first three moments of the plan open (D-156)', '"Framsteg", and "Vägmärken" locked, or hidden for another account'], ux: 'plain', ids: 'SWR-APP-100, SWR-APP-152, SWR-APP-183' },
 
     entry('cPractice', 'Practice (S06 to S10, S20)', '../05-practice/flowchart.drawio.svg', { x: 109, y: (N) => entriesTop(N) + 58 }),
-    entry('cExam', 'Exam (S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 28, alignTop: 'cPractice' }),
-    entry('cSigns', 'Road signs (S18, S19)', '../07-road-signs/flowchart.drawio.svg', { rightOf: 'cExam', gapX: 28, alignTop: 'cPractice' }),
-    entry('cProgress', 'Progress (S16, S21)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 28, alignTop: 'cPractice' }),
-    entry('cSettings', 'Settings (S24 to S27)', '../11-settings/flowchart.drawio.svg', { rightOf: 'cProgress', gapX: 28, alignTop: 'cPractice' }),
+    entry('cExam', 'Exam (S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cBook', 'Boken (S39 to S41)', 'book.drawio.svg', { rightOf: 'cExam', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cSigns', 'Road signs (S18, S19)', '../07-road-signs/flowchart.drawio.svg', { rightOf: 'cBook', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cProgress', 'Progress (S16, S21)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cSettings', 'Settings (S24 to S27)', '../11-settings/flowchart.drawio.svg', { rightOf: 'cProgress', gapX: 21.6, alignTop: 'cPractice' }),
     { id: 'locked', kind: 'step', x: 109, below: 'cPractice', gap: 60, w: 440, text: ['A locked entry: "Vägmärken. Låst, logga in för att låsa upp.", or with an account "Vägmärken. Låst, kräver åtkomst till paketet." (D-134)'] },
     { id: 'dSigned', kind: 'decision', cx: MC, alignMid: 'locked', w: 270, h: 110, html: 'Is anyone<br>signed in?' },
     { id: 'toSignIn', kind: 'connector', x: 1097, alignMid: 'dSigned', w: 420, title: 'Sign-in, and then the locked function (SWR-APP-152)', link: '../02-sign-in/flowchart.drawio.svg' },

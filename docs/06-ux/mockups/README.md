@@ -11,7 +11,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | Welcome tour | S29, S30 | [01-welcome-tour](01-welcome-tour/README.md) | [01-welcome-tour](../../03-system/flowcharts/01-welcome-tour/README.md) |
 | Sign-in | S02, S03, S04 | [02-sign-in](02-sign-in/README.md) | [02-sign-in](../../03-system/flowcharts/02-sign-in/README.md) |
 | Getting to know a new learner | S31 | [03-new-learner](03-new-learner/README.md) | [03-new-learner](../../03-system/flowcharts/03-new-learner/README.md) |
-| Home, proposed on the branch of WP-060 | S01 | [04-home](04-home/README.md) | [04-home](../../03-system/flowcharts/04-home/README.md) |
+| Home and Boken | S01, S39 to S41 | [04-home](04-home/README.md) | [04-home](../../03-system/flowcharts/04-home/README.md) |
 
 ## An image without a folder
 
