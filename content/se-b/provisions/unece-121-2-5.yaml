@@ -1,0 +1,12 @@
+kind: provision
+id: unece-121-2-5
+package: se-b
+name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+number: EUT L 5, 8.1.2016, s. 9
+section: punkt 2.5
+# The Swedish text in the Official Journal of the EU, which includes the 01
+# series of amendments, in force from 15 June 2015.
+wording: |-
+  2.5 kontrollampa: optisk signal som när den är tänd indikerar att en anordning är aktiverad eller avaktiverad, eller visar en korrekt eller felaktig funktion, ett korrekt eller felaktigt tillstånd, eller signalerar att ett funktionsfel inträffat.
+source: https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:42016X0108(01)
+retrieved: 2026-12-21

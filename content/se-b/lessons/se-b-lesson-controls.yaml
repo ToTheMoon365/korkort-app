@@ -1,0 +1,236 @@
+kind: lesson
+id: se-b-lesson-controls
+package: se-b
+version: 1
+state: draft
+moment: se-b-moment-controls
+title:
+  sv: 'Kontrollamporna i bilen'
+blocks:
+  - type: paragraph
+    text:
+      sv: 'En tänd kontrollampa visar att något i bilen är påslaget eller avslaget, att något fungerar eller inte, att något är i rätt eller fel läge, eller att ett fel har uppstått.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 2.5
+  - type: paragraph
+    text:
+      sv: 'En kontrollampa ska bara lysa när den visar ett fel eller ett läge som den övervakar, eller vid en kontroll av att lampan fungerar.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.3.5
+  - type: paragraph
+    text:
+      sv: 'Internationella föreskrifter om bilars reglage och kontrollampor bestämmer vilken färg många kontrollampor ska ha.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollampan för helljuset är blå.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollampan för körriktningsvisarna är grön.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollampan för säkerhetsbältet är röd.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollamporna för fel i ABS-systemet, för fel i motorn och för det bakre dimljuset är gula.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollampan som visar en avstängd krockkudde för passageraren är gul.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollamporna för oljetrycket, motorns kylvätsketemperatur och batteriets laddning är som regel röda.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Kontrollampan för bränslenivån är som regel gul.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'Dessa fyra lampor får också lysa i andra färger för att ge olika meddelanden, enligt en internationell standard för färgerna.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - type: paragraph
+    text:
+      sv: 'För kontrollampor som föreskrifterna inte räknar upp får tillverkaren själv välja färg. Färgen ska följa den internationella standarden och får inte störa eller skymma märkningen av de kontrollampor, reglage och visare som föreskrifterna räknar upp.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+check:
+  - id: main-beam-colour
+    text:
+      sv: 'Vilken färg har kontrollampan för helljuset?'
+    options:
+      - id: a
+        text: { sv: 'Grön' }
+      - id: b
+        text: { sv: 'Gul' }
+      - id: c
+        text: { sv: 'Blå' }
+        correct: true
+    explanation:
+      sv: 'Kontrollampan för helljuset är blå.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - id: yellow-lamp
+    text:
+      sv: 'Vilken av de här kontrollamporna är gul?'
+    options:
+      - id: a
+        text: { sv: 'Lampan för fel i ABS-systemet' }
+        correct: true
+      - id: b
+        text: { sv: 'Lampan för helljuset' }
+      - id: c
+        text: { sv: 'Lampan för körriktningsvisarna' }
+    explanation:
+      sv: 'Kontrollampan för fel i ABS-systemet är gul. Lampan för helljuset är blå, och lampan för körriktningsvisarna är grön.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+  - id: when-a-lamp-lights
+    text:
+      sv: 'När ska en kontrollampa lysa?'
+    options:
+      - id: a
+        text: { sv: 'Hela tiden medan motorn är igång, så att du ser att lampan fungerar' }
+      - id: b
+        text: { sv: 'Bara när den visar ett fel eller ett tillstånd, eller vid en lampkontroll' }
+        correct: true
+      - id: c
+        text: { sv: 'Bara när bilen står stilla, så att du inte störs medan du kör' }
+    explanation:
+      sv: 'En kontrollampa ska bara lysa när den visar ett fel eller ett läge som den övervakar, eller vid en kontroll av att lampan fungerar.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.3.5
+  - id: seat-belt-colour
+    text:
+      sv: 'Vilken färg har kontrollampan för säkerhetsbältet?'
+    options:
+      - id: a
+        text: { sv: 'Grön' }
+      - id: b
+        text: { sv: 'Blå' }
+      - id: c
+        text: { sv: 'Röd' }
+        correct: true
+    explanation:
+      sv: 'Kontrollampan för säkerhetsbältet är röd.'
+    sources:
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: tabellen över manöverorgan, kontrollampor och visare
+      - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+        number: EUT L 5, 8.1.2016, s. 9
+        section: punkt 5.4
+sources:
+  - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+    number: EUT L 5, 8.1.2016, s. 9
+    section: punkt 2.5
+  - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+    number: EUT L 5, 8.1.2016, s. 9
+    section: punkt 5.3.5
+  - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+    number: EUT L 5, 8.1.2016, s. 9
+    section: punkt 5.4
+  - name: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece)
+    number: EUT L 5, 8.1.2016, s. 9
+    section: tabellen över manöverorgan, kontrollampor och visare
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) (EUT L 5, 8.1.2016, s. 9) punkt 2.5
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T07:45:00Z
+  - version: 1
+    language: sv
+    against: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) (EUT L 5, 8.1.2016, s. 9) punkt 5.3.5
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T07:45:00Z
+  - version: 1
+    language: sv
+    against: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) (EUT L 5, 8.1.2016, s. 9) punkt 5.4
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T07:45:00Z
+  - version: 1
+    language: sv
+    against: Föreskrifter nr 121 från Förenta nationernas ekonomiska kommission för Europa (Unece) (EUT L 5, 8.1.2016, s. 9) tabellen över manöverorgan, kontrollampor och visare
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-5 }
+    at: 2026-12-21T07:45:00Z
