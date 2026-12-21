@@ -33,6 +33,7 @@
 <script src="../new-learner/learner.js"></script>
 <script src="home.js"></script>
 <script src="book.js"></script>
+<script src="icons2.js"></script>
 <script src="heads.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
@@ -274,6 +275,78 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li>The head scrolls away with the doors, and the status bar gets milk white under it. The sheet stands still.</li>
     </ul>
   </div>`);
+} else if (VIEW === 'icons') {
+  // The drawings of the six parts, as built and with more depth, each on its door's tint: at the size of the
+  // door, and three times as large.
+  const BIG = 156, CELL = 220;
+  const zoom = (svg, from, to) => svg.replace(`width="${from}" height="${from}"`, `width="${to}" height="${to}"`);
+  const g = greenAt(ELIN.share);
+  const rows = [
+    ['Today', 48, 13, [planIcon(ELIN.share), bookIcon(), examIcon(), simIcon('crossroads'), signsIcon(), driveIcon()], ''],
+    ['New', 52, 14, [planIcon2(ELIN.share), bookIcon2(), examIcon2(), simIcon2(), signsIcon2(), driveIcon2()], 'lift'],
+  ];
+  const colours = [g, PART.book, PART.exam, PART.sim, PART.signs, PART.drive];
+  SHEET_W = M + 6 * CELL + 5 * 24 + M; SHEET_H = TOP + 2 * (CELL + 120) + 40;
+  title = 'Home: the drawings of the parts, with more depth';
+  sub = `The same six drawings, so that a learner knows the doors again, with light from the top left: each thing is lighter at its top and has a soft shadow under it, and its tile floats over the door with a light edge along its top. On each door's tint, at the door's size and three times as large.`;
+  rows.forEach(([label, size, radius, icons, lift], r) => {
+    const y = TOP + r * (CELL + 120);
+    html.push(`<div class="cap" style="left:${M}px;top:${y - 34}px"><b>${label}</b></div>`);
+    icons.forEach((svg, i) => {
+      const x = M + i * (CELL + 24), c = colours[i], k = BIG / size;
+      html.push(`<div style="position:absolute;left:${x}px;top:${y}px;width:${CELL}px;height:${CELL}px;border-radius:28px;background:${c.tint};display:flex;align-items:center;justify-content:center">
+        <div class="${lift ? 'tile2' : ''}" style="width:${BIG}px;height:${BIG}px;border-radius:${radius * k}px;overflow:hidden${lift ? ';box-shadow:0 3px 3px rgba(30,42,59,.06),0 9px 24px rgba(30,42,59,.10)' : ''}">${zoom(svg, size, BIG)}</div></div>
+        <div style="position:absolute;left:${x}px;top:${y + CELL + 16}px;width:${CELL}px;height:76px;border-radius:20px;background:${c.tint};display:flex;align-items:center;gap:14px;padding:0 14px;box-sizing:border-box">
+          <div style="flex:none;width:${size}px;height:${size}px;border-radius:${radius}px;overflow:hidden${lift ? ';box-shadow:0 1px 1px rgba(30,42,59,.06),0 3px 8px rgba(30,42,59,.08)' : ''}">${svg}</div>
+          <div style="font-weight:600;font-size:17px">${c.name}</div></div>`);
+    });
+  });
+} else if (VIEW === 'arc') {
+  const SIDE = X(4), SIDE_W = 560;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
+  title = 'Home: the head in the blue of the wave, the ring on its edge';
+  sub = `The head that the PO chose on 2026-12-21 (B), in the blue of the brand's wave, so that Din plan is the only green, with the foot as a sheet and the drawings of the parts with more depth. Shown for three learners with the texts of the built app. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [HOME_B.noah(), 'Noah', 'the first start',
+      `No answers yet, so the ring is empty and the head promises the first result. His first step is the plan's first moment.`],
+    [HOME_B.elin(), 'Elin', 'a week in',
+      `Likely 46 of 65, from 42 to 50, and 52 passes. The green of her ring stops short of the dot of the pass mark.`],
+    [HOME_B.elinEnd(), 'Elin', 'scrolled to the last door',
+      `The head goes up with the doors, and the sheet stands still. The last door shows whole over the sheet.`],
+    [HOME_B.amina(), 'Amina', 'ten days before her test',
+      `Likely 56, from 53 to 59: the green of her ring has passed the dot, which turns green. Din plan's green is deep, as she has come far.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>What is new</h2>
+    <ol>
+      <li><b>The head in the wave's blue.</b> The blue of the tour and the sign-in, from edge to edge and up behind the status bar, so that Din plan is the only green on Home (the PO, 2026-12-21). Dark text has 6.6 to 1 on it, and the blue ink 5.3 to 1.</li>
+      <li><b>The learner's card on the edge.</b> The ring stands on a white collar that floats over the arc, between the head and the doors.</li>
+      <li><b>The pass mark on the ring.</b> A dot on the ring marks the pass mark. The green fills towards the likely score, and when it passes the dot, the dot turns green.</li>
+      <li><b>One big number.</b> The likely score stands as one big number with the points it is out of, and the range and the pass mark under it.</li>
+      <li><b>Drawings with more depth.</b> Light from the top left, a soft shadow under each thing, and tiles that float over their doors with a light edge along their top (sheet.html?view=icons). The simulator's drawing shows the path of the learner's car as a ribbon.</li>
+      <li><b>A round handle</b> in the part's colour opens each door.</li>
+      <li><b>The foot is a sheet.</b> The next step and Börja lie on one white sheet that the doors pass under. It grows upwards when the next step takes two lines, and Börja keeps its place.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>When Home scrolls</h2>
+    <ul>
+      <li>The head goes up with the doors, and its words, the ring and the gear fade out over the first 96 dp, so that only the blue edge stays under the status bar. The sheet stands still.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>What this amends</h2>
+    <ul>
+      <li><b>D-157:</b> the card on top was in the plan's green and deepened with progress. Now only Din plan deepens.</li>
+      <li><b>D-131:</b> the wave's blue carries text in Home's head.</li>
+    </ul>
+  </div>`);
+} else if (VIEW === 'one') {
+  const kind = new URLSearchParams(location.search).get('kind') || 'arcBlue';
+  SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
+  title = 'Home'; sub = '';
+  framed(HEADS[kind](), M, TOP);
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
