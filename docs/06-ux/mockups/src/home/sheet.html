@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="heads.css">
+<link rel="stylesheet" href="plan.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -36,6 +37,7 @@
 <script src="icons2.js"></script>
 <script src="heads.js"></script>
 <script src="doors2.js"></script>
+<script src="plan.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -43,7 +45,9 @@
 // ?view=states, what a state means, approved as D-159; ?view=reading, a lesson that is easy to read,
 // approved as D-160; ?view=colours, the six colours that the PO compared for Boken; and the proposals for
 // Home's head and doors of 2026-12-21: ?view=heads, ?view=arc, ?view=icons, ?view=doors, ?view=bc, and
-// ?view=c, the way that the PO chose, with ?view=bkept, the way kept in case of a change.
+// ?view=c, the way that the PO chose, with ?view=bkept, the way kept in case of a change; and S32 Din plan
+// designed again for the plan and its follower (D-165): ?view=plan for three learners, and ?view=planstates
+// for the states of the follower, with ?view=planone&kind=elin for one phone at a time.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -477,6 +481,74 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
   title = 'Home'; sub = '';
   framed(HEADS[kind](), M, TOP);
+} else if (VIEW === 'plan' || VIEW === 'planstates') {
+  const states = VIEW === 'planstates';
+  const SIDE = X(states ? 6 : 5), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
+  title = states ? 'Din plan: the states of the plan follower' : 'Din plan: the plan and its follower';
+  sub = states
+    ? `S32 for WP-125 (#278), proposed: what the follower says in each state (SWR-APP-193 to SWR-APP-196, SWR-APP-201). It states facts and never presses: no red, no exclamation marks and no words of blame (D-165). Efter and Hinner inte take the app's amber, and Paus is grey.`
+    : `S32 designed again for WP-125 (#278), as the PO decided on 2026-12-21 (D-165), proposed. The page answers four questions in the order a learner asks them: does my plan hold, what do I do today, what did I do this week, and how far is the way to the test. Three learners of D-165 who knew different amounts before they came.`;
+  const phones = states ? [
+    [PLAN_VIEW.done(), 'Klart för idag', 'and the offer of reminders',
+      `Elin back from her third step: 21 of her 20 minutes. The first time she finishes today's session, a sheet (C31) offers a daily reminder at the time she began, 19.08, rounded to the quarter. Inte nu closes it for good, and Settings change it (S24). Under it the next step for more, which Ett steg till starts.`],
+    [PLAN_VIEW.behind(), 'Efter', 'the forecast after the test',
+      `Elin after two slower weeks. In her pace she is kortklar 13 days after the test, and 30 minutes a day catch up, so today's session fills 30 minutes. Din vecka shows the slow days without a word of blame.`],
+    [PLAN_VIEW.out(), 'Hinner inte', 'and the suggestion to move the test',
+      `11 days before the test, the date would need more than 120 minutes a day. The status has its own action, Flytta provet, and the sheet comes once for each test date with the facts side by side (SWR-APP-195).`],
+    [PLAN_VIEW.book(), 'No test date', 'Dags att boka provet?',
+      `Noah two weeks in. His forecasts have stayed within a week for 7 days, so the plan suggests booking the test from the day of the forecast (SWR-APP-196). Without a status, the title gives the forecast alone.`],
+    [PLAN_VIEW.pause(), 'Paus', 'four days without study',
+      `Elin after four days off. The status says when she studied last and how long today's session takes, and Din vecka further down shows the empty days. Nothing else changes: the plan waits for her.`],
+    [PLAN_VIEW.day(), 'Provdagen', 'the test day',
+      `Amina on the morning of her test, kortklar. The fifth phase, and a session of one step: a warm-up of 10 questions she knows, to start the day calm (SWR-APP-180).`],
+  ] : [
+    [PLAN_VIEW.noah(), 'Noah', 'has just begun and not booked: the first start',
+      `No test date, so no status, and no forecast before his third day. The title says that the plan begins, and the line says that the plan will suggest a date. His session is the plan's first moment with its lesson, 13 minutes of his 15.`],
+    [PLAN_VIEW.elin(), 'Elin', 'has studied some: a week in',
+      `Före: kortklar 16 days before her test with 20 minutes a day. The phase Momenten, with her weakest area first. Her session has three moments, each started with its check; the first is done, and Börja starts the second.`],
+    [PLAN_VIEW.elinWeek(), 'Elin', 'scrolled to her week',
+      `Din vecka: each day a bar in the colours of the parts where she studied, with a gap between two colours, the goal as a dashed line, and each part in words. The arrow steps a week back; the forward arrow is off at this week.`],
+    [PLAN_VIEW.elinEnd(), 'Elin', 'scrolled to the end',
+      `The road to the test as Home draws it: green behind the car with the moments understood, the car at the moment of now, the next moments of her weakest area, and the flag at the test with the day that exam training begins. Then the plan's own pages.`],
+    [PLAN_VIEW.amina(), 'Amina', 'knew a lot and has 10 days',
+      `I fas, in the phase Provträning. Her session is the practice of yesterday's 21 wrong answers and the checks of their 6 moments as one step. The next whole exam would take the day far over her 35 minutes, so the card says that it comes tomorrow.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, states ? `
+    <h2>The follower's states</h2>
+    <ol>
+      <li><b>Före and I fas</b> in the plan's green, as Elin and Amina show on the first sheet.</li>
+      <li><b>Efter and Hinner inte</b> in the app's amber, with the minutes a day that the test day needs. Only Hinner inte has an action of its own.</li>
+      <li><b>Paus</b> in grey, with the last day of study.</li>
+      <li><b>No status</b> without a test date or before the third day of study: the forecast alone when there is one, and the suggestion to book when the forecasts hold still.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Sheets (C31)</h2>
+    <ul>
+      <li><b>One question each, once.</b> The reminder comes the first time a session is done, and moving the test once for each test date. Each sheet gives the facts first, the answer in the app's blue, and the other answer quiet under it.</li>
+    </ul>` : `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>The status under the title.</b> The forecast is the title. Beside the status's tag, two short lines give the room to the test and the minutes a day that it needs (C40).</li>
+      <li><b>The phase.</b> Which of the five phases, what the learner does in it, and the way through the five on the plan's green.</li>
+      <li><b>Today's session (C41).</b> The minutes of the day against the daily goal, as a number and a green line, and each step with the drawing of the part where it is done and its minutes, Nu over the minutes of the step that Börja starts, and Klart in green on the steps done, with no tick.</li>
+      <li><b>Din vecka (C39).</b> The study time of the last 7 days as bars in the colours of the parts, the goal as a dashed line, and each part in words. The arrows step a week back.</li>
+      <li><b>The road as on Home.</b> Asphalt in a light black ahead of the car, green behind it, and the finish flag at the test.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The same as the other parts</h2>
+    <ul>
+      <li><b>The tag of the part</b> next to the back button, a title of one line, white cards that float as Home's do, and the page's own button in the app's blue.</li>
+      <li><b>The plan's own pages</b> stay at the end: every moment, Framsteg, Mina misstag and Sparade frågor.</li>
+    </ul>`));
+} else if (VIEW === 'planone') {
+  const kind = new URLSearchParams(location.search).get('kind') || 'elin';
+  SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
+  title = 'Din plan'; sub = '';
+  framed(PLAN_VIEW[kind](), M, TOP);
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
@@ -504,7 +576,8 @@ function fit() {
   document.body.dataset.size = `${SHEET_W}x${SHEET_H}`;
 }
 fit();
-document.fonts.ready.then(fit);
+scrollFrames();
+document.fonts.ready.then(() => { fit(); scrollFrames(); });
 document.title = title;
 </script>
 </body>
