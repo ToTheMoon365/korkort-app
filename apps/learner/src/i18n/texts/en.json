@@ -16,6 +16,7 @@
     "firstPicture_other": "Your first picture comes after {{count}}\u00a0questions.",
     "firstPictureLeft_one": "Your first picture comes after {{count}} more question.",
     "firstPictureLeft_other": "Your first picture comes after {{count}}\u00a0more questions.",
+    "noScore": "Your first picture comes when every area has questions.",
     "score": "{{score}} of {{scored}}",
     "scoreLine": "Likely score {{low}}–{{high}} · pass mark {{passMark}}",
     "scoreSpoken": "Likely score {{score}} of {{scored}}, probably between {{low}} and {{high}}. The pass mark is {{passMark}}.",

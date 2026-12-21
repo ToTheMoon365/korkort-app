@@ -28,6 +28,7 @@
     "firstPictureLeft_few": "تظهر صورتك الأولى بعد {{count}} أسئلة أخرى.",
     "firstPictureLeft_many": "تظهر صورتك الأولى بعد {{count}} سؤالًا آخر.",
     "firstPictureLeft_other": "تظهر صورتك الأولى بعد {{count}} سؤال آخر.",
+    "noScore": "تظهر صورتك الأولى عندما تتوفر أسئلة في كل المجالات.",
     "score": "{{score}} من {{scored}}",
     "scoreLine": "الدرجة المرجّحة {{low}}–{{high}} · حد النجاح {{passMark}}",
     "scoreSpoken": "الدرجة المرجّحة {{score}} من {{scored}}، على الأرجح بين {{low}} و{{high}}. حد النجاح {{passMark}}.",

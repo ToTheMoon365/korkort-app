@@ -15,6 +15,11 @@ const likelyScoreFrom = 20;
 export type Standing =
   /** Before the 20th answer: how many answers are left until the likely score. */
   | { kind: 'first'; left: number; answered: number }
+  /**
+   * After the 20th answer in a package that cannot assemble an exam, such as
+   * the preview of the drafts, whose likely score has no exam to stand for.
+   */
+  | { kind: 'unknown' }
   /** The likely score with its range, against the scored questions and the pass mark. */
   | {
       kind: 'score';
@@ -28,16 +33,18 @@ export type Standing =
 /**
  * Where the learner stands after `answered` questions of the package: the
  * likely score with its range from the 20th answer, and before it how many
- * answers are left (SWR-APP-175). `estimate` runs only when it is shown.
+ * answers are left (SWR-APP-175). `estimate` runs only when it is shown, and
+ * is undefined when the package cannot assemble an exam of the format.
  */
 export function standingOf(
   answered: number,
-  estimate: () => LikelyScore,
+  estimate: (() => LikelyScore) | undefined,
   format: { scored: number; passMark: number },
 ): Standing {
   if (answered < likelyScoreFrom) {
     return { kind: 'first', left: likelyScoreFrom - answered, answered };
   }
+  if (estimate === undefined) return { kind: 'unknown' };
   const { expected, low, high } = estimate();
   return {
     kind: 'score',

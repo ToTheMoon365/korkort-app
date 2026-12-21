@@ -94,7 +94,9 @@ export function StandingCard({
           high: standing.high,
           passMark: standing.passMark,
         })
-      : firstPicture(t, standing.left, standing.answered);
+      : standing.kind === 'first'
+        ? firstPicture(t, standing.left, standing.answered)
+        : t('home.noScore');
 
   return (
     <View
@@ -148,9 +150,13 @@ export function StandingCard({
                   })}
                 </AppText>
               </>
-            ) : (
+            ) : standing.kind === 'first' ? (
               <AppText style={styles.main} testID="standing-first">
                 {firstPicture(t, standing.left, standing.answered)}
+              </AppText>
+            ) : (
+              <AppText style={styles.main} testID="standing-unknown">
+                {t('home.noScore')}
               </AppText>
             )}
           </View>

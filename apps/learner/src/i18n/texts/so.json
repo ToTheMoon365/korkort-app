@@ -16,6 +16,7 @@
     "firstPicture_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood kadib.",
     "firstPictureLeft_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal oo kale kadib.",
     "firstPictureLeft_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood oo kale kadib.",
+    "noScore": "Sawirkaaga ugu horreeya wuxuu iman doonaa marka qayb kasta ay leedahay su'aalo.",
     "score": "{{score}} ka mid ah {{scored}}",
     "scoreLine": "Dhibcaha la filayo {{low}}–{{high}} · xadka {{passMark}}",
     "scoreSpoken": "Dhibcaha la filayo waa {{score}} ka mid ah {{scored}}, malaha inta u dhexeysa {{low}} iyo {{high}}. Xadku waa {{passMark}}.",

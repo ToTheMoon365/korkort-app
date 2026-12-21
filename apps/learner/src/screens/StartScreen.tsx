@@ -1,4 +1,4 @@
-import { estimateLikelyScore, readinessData } from '@kortklar/core';
+import { estimateLikelyScore, examShortfalls, readinessData } from '@kortklar/core';
 import {
   answerEvents,
   latestChecks,
@@ -122,7 +122,14 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease) {
     answered,
     started: events.length > 0 || checks.size > 0,
     checks,
-    standing: standingOf(answered, () => estimateLikelyScore(request), format),
+    // The likely score stands for an exam that the package can assemble (SWR-APP-174).
+    standing: standingOf(
+      answered,
+      examShortfalls(questions, format).length === 0
+        ? () => estimateLikelyScore(request)
+        : undefined,
+      format,
+    ),
   };
 }
 

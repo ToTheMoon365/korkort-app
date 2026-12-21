@@ -16,6 +16,7 @@
     "firstPicture_other": "Din första bild kommer efter {{count}}\u00a0frågor.",
     "firstPictureLeft_one": "Din första bild kommer efter {{count}} fråga till.",
     "firstPictureLeft_other": "Din första bild kommer efter {{count}}\u00a0frågor till.",
+    "noScore": "Din första bild kommer när alla områden har frågor.",
     "score": "{{score}} av {{scored}}",
     "scoreLine": "Trolig poäng {{low}}–{{high}} · gräns {{passMark}}",
     "scoreSpoken": "Trolig poäng {{score}} av {{scored}}, troligen mellan {{low}} och {{high}}. Gränsen är {{passMark}}.",
