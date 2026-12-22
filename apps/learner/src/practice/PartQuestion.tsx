@@ -1,7 +1,8 @@
 // A question of a practice session in its part's colours (practice.css in
-// docs/06-ux/mockups/src/home, D-175): the question, its picture on a card
-// with a button that opens it in full screen, and its answer options, of
-// which the learner selects exactly one (SWR-APP-003). The selected option
+// docs/06-ux/mockups/src/home, D-175): its picture on a card with a button
+// that opens it in full screen, then the question, as in the real test
+// (D-181), and its answer options, of which the learner selects exactly one
+// (SWR-APP-003). The selected option
 // takes the part's colour; after the answer, the right option shows in green
 // with Rätt svar and a wrong answer in red with Ditt svar, each with a symbol
 // (SWR-APP-005).
@@ -17,6 +18,7 @@ import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { fullLines } from '../design/lineBreaks';
 import { colours, fontSizes, minTouchSize } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
@@ -50,13 +52,6 @@ export function PartQuestion({
   const text = textIn(question.text, language);
   return (
     <View testID={`question-${question.id}`}>
-      <ContentText
-        language={text.language}
-        accessibilityRole="header"
-        style={[styles.question, { marginTop: 8 * fit }]}
-      >
-        {text.text}
-      </ContentText>
       {question.media?.type === 'image' ? (
         <Picture
           packageId={question.package}
@@ -68,6 +63,14 @@ export function PartQuestion({
       ) : (
         <PicturePlaceholder testArea={question.testArea} look={look} />
       )}
+      <ContentText
+        language={text.language}
+        accessibilityRole="header"
+        {...fullLines}
+        style={[styles.question, { marginTop: 18 * fit }]}
+      >
+        {text.text}
+      </ContentText>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={text.text}
@@ -127,7 +130,7 @@ function Picture({
       style={[
         styles.picture,
         {
-          marginTop: 14 * fit,
+          marginTop: 8 * fit,
           height: 176 * fit,
           borderRadius: 20 * fit,
           padding: 8 * fit,

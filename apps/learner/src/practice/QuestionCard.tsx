@@ -12,6 +12,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
+import { fullLines } from '../design/lineBreaks';
 import { Icon } from '../design/Icon';
 import { colours, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -40,8 +41,9 @@ interface QuestionCardProps {
 }
 
 /**
- * The question screen's content (SWR-APP-003): the question text, its image
- * when it has one, and all its answer options, of which the learner selects
+ * The question screen's content (SWR-APP-003): its image when it has one,
+ * then the question text, as in the real test (D-181), and all its answer
+ * options, of which the learner selects
  * exactly one. Once the learner has answered, the card marks the chosen
  * option as correct or incorrect and highlights the correct option
  * (SWR-APP-005). Each mark has an icon and a text as well as a colour. In an
@@ -61,9 +63,6 @@ export function QuestionCard({
   const text = textIn(question.text, language);
   return (
     <View style={styles.card} testID={`question-${question.id}`}>
-      <ContentText language={text.language} accessibilityRole="header" style={styles.question}>
-        {text.text}
-      </ContentText>
       {question.media?.type === 'image' && (
         <QuestionImage
           packageId={question.package}
@@ -75,6 +74,14 @@ export function QuestionCard({
       {question.media?.type === 'video' && (
         <VideoStandIn media={question.media} language={language} />
       )}
+      <ContentText
+        language={text.language}
+        accessibilityRole="header"
+        {...fullLines}
+        style={styles.question}
+      >
+        {text.text}
+      </ContentText>
       <View accessibilityRole="radiogroup" accessibilityLabel={text.text} style={styles.options}>
         {question.options.map((option) => (
           <Option
