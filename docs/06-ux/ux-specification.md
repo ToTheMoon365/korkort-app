@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.42
+version: 0.43
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -229,16 +229,17 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the first step that the learner's level gives: the plan's first moment, questions from all test areas, or an exam simulation (SWR-APP-158);
   - where the learner stands, in the head (C36): the likely score with its range and the pass mark from the 20th answer, and before it how many answers are left (SWR-APP-174, SWR-APP-175). A tap on the head opens Framsteg (S16);
   - the seven doors, one to each part of the app (C37), and the settings button (D-163);
-  - **Approved, not built yet (D-172):** the next step in the foot (C38), which is the step of now of today's session, the same step as Din plan's Börja (D-167), with its reason and Börja (SWR-APP-169, SWR-APP-170); once the daily goal is reached, the foot's label asks Mer idag? over the step that comes next. Din plan's door (C37) shows the minutes studied today against the daily goal: Idag 7 av 30 min on a thin track in the plan's green, Klart för idag · 34 min in green once the goal is reached, and Provet idag on the test day, which has no goal (SWR-APP-211). After the 20th answer, Här står du (C44) shows the first result once (SWR-APP-182). The image is `docs/06-ux/mockups/04-home/s01-home-next.png`. The reasons:
+  - **Built by WP-136 (D-172):** the next step in the foot (C38), which is the step of now of today's session, the same step as Din plan's Börja (D-167), with its reason and Börja (SWR-APP-169, SWR-APP-170); once today's session is done, the foot's label asks Mer idag? over the step that comes next, with the reason Om du vill göra mer idag. On the test day, after the warm-up, Mer idag? offers another warm-up, since the plan has no new questions and no exam that day. Din plan's door (C37) shows the minutes studied today against the daily goal: Idag 7 av 30 min on a thin track in the plan's green, Klart för idag · 34 min in green once the goal is reached, and Provet idag on the test day, which has no goal (SWR-APP-211). After the 20th answer, Här står du (C44) shows the first result once (SWR-APP-182). The image is `docs/06-ux/mockups/04-home/s01-home-next.png`. The reasons:
     - the first step that the level gives: Här börjar planen. for the first moment, Så ser planen var du står. for questions from all areas, and Provet är snart. Se var du står. for an exam simulation (SWR-APP-158);
     - the warm-up on the test day: Lycka till idag. Bara frågor du kan. Under it, what to bring: Ta med giltig legitimation till provet. (SWR-APP-181);
     - the warm-up after a break: Välkommen tillbaka. Vi börjar med det du kunde.
-    - the wrong answers of the latest exam simulation: Mest Fordonskännedom, från dagens prov.
+    - the wrong answers of the latest exam simulation: Mest Fordonskännedom, från dagens prov., or från gårdagens prov. or från ditt senaste prov., and Frågorna du svarade fel på i provet. when the release no longer has any of their questions;
     - the checks of the moments behind them: Momenten bakom felen i provet.
     - kortklar: Du är kortklar. Håll kunskapen varm. Without a test day: Du är kortklar. Dags att boka provet.
     - the first moment of a day that a check showed not understood: Kontrollen visade en lucka. Läs igen.
     - 10 weak questions, the first step of a day (D-167): Frågor du har svarat fel på eller är osäker på.
     - an exam simulation: Nu övar du på hela prov.
+    - the exam simulation in progress, which Börja continues: Provet som du har börjat på.
     - the moment of now in the plan's order, before the 20th answer: Nästa moment i planen.
     - the moment of now in the weakest test area: Trafiksäkerhet är ditt svagaste område.
     - the moment of now in another test area, by the order of the areas: Planen tar dina svagaste områden först.
@@ -898,3 +899,4 @@ Practical notes:
 | 0.40 | 2026-12-22 | S32: a tap on a moment of the road that is not understood opens its sheet (C43), and the tiles name the pages as the app does: Mina fel, as in Öva, with the numbers in digits. A tile without questions does not open (SWR-APP-210). The sheet of a moment that the plan takes in its order says why in words that hold for every moment of the road: Planen tar momenten i tur och ordning tills den vet var du står. In Din vecka (C39), today's bubble moves toward the start as far as it must to stay clear of the labels at the right. |
 | 0.41 | 2026-12-22 | D-171: the words of Home's head (C36) shrink with the room that the blue leaves them as Home scrolls, and then go line by line from the bottom up, so that the greeting alone stays in the bar. |
 | 0.42 | 2026-12-22 | D-172: Home's next step is the step of now of today's session with the plan's reasons, Din plan's door shows today's minutes against the daily goal (C37), the foot asks Mer idag? once the goal is reached and shows what to bring on the test day (C38), and Här står du (C44) shows the first result once. |
+| 0.43 | 2026-12-22 | WP-136 built the next step of S01 with the plan's reasons, today's minutes on Din plan's door (C37), Mer idag? and what to bring in the foot (C38), and Här står du (C44). On the test day, after the warm-up, Mer idag? offers another warm-up. |
