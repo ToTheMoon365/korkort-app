@@ -13,7 +13,6 @@ import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
 import { Sheet } from '../design/Sheet';
 import { developmentPackageNames } from '../content/releases';
-import { resetDevice } from '../dev/resetDevice';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
@@ -27,6 +26,20 @@ import { tourStore } from '../welcome/tourStore';
 
 /** The update modes in the order the settings show them, the default first (D-125). */
 const updateModes: readonly UpdateMode[] = ['ask', 'automatic'];
+
+/**
+ * Deletes all that the learner has done on this device and starts the app
+ * again (the PO, 2026-12-22). Only the development build shows the button.
+ * Metro drops a require in a __DEV__ branch from a production build, so the
+ * reset never reaches its bundles, which `pnpm check:licences` checks.
+ */
+function resetDevice(): void {
+  if (__DEV__) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- an import would put the reset into every build
+    const reset = require('../dev/resetDevice') as typeof import('../dev/resetDevice');
+    void reset.resetDevice();
+  }
+}
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -273,9 +286,7 @@ export function SettingsScreen() {
               title={t('settings.resetTitle')}
               action={{
                 label: t('settings.resetConfirm'),
-                onPress: () => {
-                  void resetDevice();
-                },
+                onPress: resetDevice,
                 testID: 'confirm-reset',
               }}
               quiet={{
