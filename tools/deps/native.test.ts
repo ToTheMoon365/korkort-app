@@ -121,7 +121,7 @@ describe('the licence of a native library', () => {
     );
   });
 
-  it('reads Google\'s licence of Play services by its name and address (D-182)', () => {
+  it("reads Google's licence of Play services by its name and address (D-182)", () => {
     const android = 'LicenseRef-Android-SDK-License';
     expect(
       licenceOfModule(
@@ -135,7 +135,9 @@ describe('the licence of a native library', () => {
     ).toBe(android);
     expect(
       licenceOfModule(
-        module('g', 'a', [{ name: 'SDK terms', url: 'https://developer.android.com/studio/terms' }]),
+        module('g', 'a', [
+          { name: 'SDK terms', url: 'https://developer.android.com/studio/terms' },
+        ]),
       ),
     ).toBe(android);
   });
@@ -363,7 +365,7 @@ describe('the native notices', () => {
     );
   });
 
-  it('lets one library of a group take its own text before the group\'s', () => {
+  it("lets one library of a group take its own text before the group's", () => {
     const { notices, problems, unused } = buildNativeNotices(
       [
         module('androidx.datastore', 'datastore-core', [apache], '1.1.7'),
