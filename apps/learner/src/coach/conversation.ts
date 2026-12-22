@@ -1,22 +1,22 @@
 // The learner's questions to the coach during one visit to the coach screen,
 // with the answers as far as they have arrived (UXS S17).
 import type { CoachError } from '@kortklar/coach/protocol';
+import type { CoachExchange } from '@kortklar/local-store';
 
 import type { CoachFailure, CoachUpdate } from './client';
 
-/** A question of the learner and the coach's answer to it. */
-export interface Exchange {
-  question: string;
-  answer: string;
-  /** The IDs of the provisions that the answer cites, in the order that they arrived. */
-  sources: string[];
-}
+/**
+ * A question of the learner and the coach's answer to it, as far as it has
+ * arrived, which the history on the device keeps once it is whole
+ * (SWR-APP-233).
+ */
+export type Exchange = CoachExchange;
 
 /** Why the last question got no answer. */
 export type CoachProblem = CoachError | CoachFailure;
 
 export interface Conversation {
-  /** The answered questions of this visit, oldest first. */
+  /** The answered questions, from the history and this visit, oldest first. */
   answered: Exchange[];
   /** The question whose answer is on its way, with the part that has arrived. */
   asking: Exchange | undefined;
@@ -33,7 +33,16 @@ export const newConversation: Conversation = {
   questionsLeft: undefined,
 };
 
-export type ConversationAction = { type: 'ask'; question: string } | CoachUpdate;
+export type ConversationAction =
+  | {
+      type: 'ask';
+      question: string;
+      /** Whether the test coach answers (D-177). */
+      preview: boolean;
+      /** When the learner asked, in milliseconds since 1970. */
+      askedAt: number;
+    }
+  | CoachUpdate;
 
 /**
  * The conversation after an action: the learner asks, a part of the answer
@@ -47,7 +56,13 @@ export function converse(state: Conversation, action: ConversationAction): Conve
     case 'ask':
       return {
         ...state,
-        asking: { question: action.question, answer: '', sources: [] },
+        asking: {
+          question: action.question,
+          answer: '',
+          sources: [],
+          preview: action.preview,
+          askedAt: action.askedAt,
+        },
         problem: undefined,
       };
     case 'text':

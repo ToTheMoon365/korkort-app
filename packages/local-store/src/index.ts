@@ -48,6 +48,7 @@ export {
 } from './exams.ts';
 export { uuidV7 } from './ids.ts';
 export { migrate, schemaVersion } from './migrations.ts';
+export { coachExchanges, saveCoachExchange, type CoachExchange } from './coach.ts';
 export { isSaved, savedQuestionIds, toggleSaved } from './saved.ts';
 export {
   queueReport,

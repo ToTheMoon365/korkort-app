@@ -11,6 +11,8 @@
 // says instead that the coach opens when the pilot's server runs (D-116).
 import Storage from 'expo-sqlite/kv-store';
 
+import { dateOf } from '../dates';
+
 import type { CoachUpdate } from './client';
 
 /** The coach questions a day of the free version, which the test coach allows (SWR-APP-229). */
@@ -23,12 +25,6 @@ export const wordTime = 60;
 /** The day and the number of the questions asked on it, such as "2026-12-22 2". */
 const key = 'testCoachQuestions';
 
-/** The phone's calendar day, such as 2026-12-22. */
-function dayOf(at: Date): string {
-  const two = (value: number) => String(value).padStart(2, '0');
-  return `${String(at.getFullYear())}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
-}
-
 /** The questions that the learner has asked the test coach on the day. */
 function askedOn(day: string): number {
   const [storedDay, count] = (Storage.getItemSync(key) ?? '').split(' ');
@@ -38,7 +34,7 @@ function askedOn(day: string): number {
 
 /** The questions that the learner has left today with the test coach (SWR-APP-229). */
 export function testQuestionsLeft(now = new Date()): number {
-  return Math.max(0, freeQuestions - askedOn(dayOf(now)));
+  return Math.max(0, freeQuestions - askedOn(dateOf(now)));
 }
 
 /** Waits the time, or until the signal aborts. */
@@ -74,7 +70,7 @@ export async function* askTestCoach(
   signal: AbortSignal,
   now: () => Date = () => new Date(),
 ): AsyncGenerator<CoachUpdate> {
-  const day = dayOf(now());
+  const day = dateOf(now());
   const asked = askedOn(day);
   if (asked >= freeQuestions) {
     yield { type: 'error', error: 'daily-limit', questionsLeft: 0 };

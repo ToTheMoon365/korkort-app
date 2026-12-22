@@ -26,8 +26,6 @@ interface CoachAnswerProps {
   /** The colours of the part that the coach opens from: the learner's question stands in its pill, and the cited sections in its ink. */
   look: PartColours;
   onOpenProvision: (provisionId: string) => void;
-  /** Whether the answer comes from the test coach of a development build, whose fixed text no AI wrote (D-177). */
-  preview?: boolean;
 }
 
 /**
@@ -50,7 +48,6 @@ export function CoachAnswer({
   provisions,
   look,
   onOpenProvision,
-  preview = false,
 }: CoachAnswerProps) {
   const { t } = useTranslation();
   const fit = useFit();
@@ -116,7 +113,7 @@ export function CoachAnswer({
             testID="coach-answer"
           >
             <AppText style={styles.label}>
-              {t(preview ? 'coach.previewLabel' : 'coach.aiLabel')}
+              {t(exchange.preview ? 'coach.previewLabel' : 'coach.aiLabel')}
             </AppText>
             <ContentText
               language={language}

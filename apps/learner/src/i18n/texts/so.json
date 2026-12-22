@@ -294,6 +294,8 @@
     "aiLabel": "Jawaab uu sameeyay AI",
     "previewLabel": "Muuqaal hore",
     "previewAnswer": "Waxaan ahay tababaraha AI, laakiin weli lama i diyaarin, sidaas darteed ma jawaabi karo su’aashaada. Marka aan shaqeeyo, halkan ayaan uga jawaabi doonaa si kooban, anigoo ku salaynaya sharraxaadda iyo sharciga.",
+    "today": "Maanta",
+    "yesterday": "Shalay",
     "answering": "Tababaruhu wuu jawaabayaa …",
     "answered": "Tababaruhu wuu jawaabay.",
     "left_one": "{{count}} su’aal ayaa kuu hartay maanta",
