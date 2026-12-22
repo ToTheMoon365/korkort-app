@@ -35,9 +35,11 @@ const updateModes: readonly UpdateMode[] = ['ask', 'automatic'];
  */
 function resetDevice(): void {
   if (__DEV__) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- an import would put the reset into every build
-    const reset = require('../dev/resetDevice') as typeof import('../dev/resetDevice');
-    void reset.resetDevice();
+    /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the reset into every build */
+    const { resetDevice: reset } =
+      require('../dev/resetDevice') as typeof import('../dev/resetDevice');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    void reset();
   }
 }
 
