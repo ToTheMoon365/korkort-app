@@ -38,10 +38,6 @@
       "planProgress_other": "{{understood}} ka mid ah {{count}} mawduuc ayaa la fahmay",
       "bookUnderstood_one": "{{count}} la fahmay",
       "bookUnderstood_other": "{{count}} la fahmay",
-      "bookAgain_one": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
-      "bookAgain_other": "{{understood}} la fahmay, {{count}} in mar kale la akhriyo",
-      "bookAgainOnly_one": "{{count}} in mar kale la akhriyo",
-      "bookAgainOnly_other": "{{count}} in mar kale la akhriyo",
       "practiceWeakest": "Ugu daciifsan hadda: {{area}}",
       "practiceStart": "Hel xooggaaga iyo daciifnimadaada",
       "exam": "{{questions}} su'aalood {{minutes}} daqiiqo gudahood",
@@ -50,7 +46,9 @@
       "drive": "Ka hor casharka wadista ee xiga",
       "planToday": "Maanta {{studied}} ka mid ah {{goal}} daqiiqo",
       "planDone": "Maanta waad dhammaysay · {{minutes}} daqiiqo",
-      "planTestDay": "Imtixaanku waa maanta"
+      "planTestDay": "Imtixaanku waa maanta",
+      "bookReadAgain_one": "{{count}} in mar kale la akhriyo",
+      "bookReadAgain_other": "{{count}} in mar kale la akhriyo"
     },
     "next": {
       "label": "Tallaabada xigta",
@@ -128,7 +126,8 @@
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale."
   },
   "common": {
-    "back": "Dib u noqo"
+    "back": "Dib u noqo",
+    "passLine": "Xariiqdu waxay muujinaysaa xadka gudbitaanka: {{percent}}% sax."
   },
   "settings": {
     "title": "Dejinta",

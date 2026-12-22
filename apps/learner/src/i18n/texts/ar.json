@@ -62,18 +62,6 @@
       "bookUnderstood_few": "فهمت {{count}} مواضيع",
       "bookUnderstood_many": "فهمت {{count}} موضوعًا",
       "bookUnderstood_other": "فهمت {{count}} موضوع",
-      "bookAgain_zero": "فهمت {{understood}}",
-      "bookAgain_one": "فهمت {{understood}}، وموضوع واحد لتقرأه مجددًا",
-      "bookAgain_two": "فهمت {{understood}}، وموضوعان لتقرأهما مجددًا",
-      "bookAgain_few": "فهمت {{understood}}، و{{count}} مواضيع لتقرأها مجددًا",
-      "bookAgain_many": "فهمت {{understood}}، و{{count}} موضوعًا لتقرأها مجددًا",
-      "bookAgain_other": "فهمت {{understood}}، و{{count}} موضوع لتقرأها مجددًا",
-      "bookAgainOnly_zero": "لا شيء لتقرأه مجددًا",
-      "bookAgainOnly_one": "موضوع واحد لتقرأه مجددًا",
-      "bookAgainOnly_two": "موضوعان لتقرأهما مجددًا",
-      "bookAgainOnly_few": "{{count}} مواضيع لتقرأها مجددًا",
-      "bookAgainOnly_many": "{{count}} موضوعًا لتقرأها مجددًا",
-      "bookAgainOnly_other": "{{count}} موضوع لتقرأها مجددًا",
       "practiceWeakest": "الأضعف الآن: {{area}}",
       "practiceStart": "اكتشف نقاط قوتك وضعفك",
       "exam": "{{questions}} سؤالًا في {{minutes}} دقيقة",
@@ -82,7 +70,13 @@
       "drive": "قبل درس القيادة القادم",
       "planToday": "اليوم {{studied}} من {{goal}} دقيقة",
       "planDone": "انتهيت لهذا اليوم · {{minutes}} دقيقة",
-      "planTestDay": "الاختبار اليوم"
+      "planTestDay": "الاختبار اليوم",
+      "bookReadAgain_zero": "لا شيء لتقرأه مجددًا",
+      "bookReadAgain_one": "موضوع واحد لتقرأه مجددًا",
+      "bookReadAgain_two": "موضوعان لتقرأهما مجددًا",
+      "bookReadAgain_few": "{{count}} مواضيع لتقرأها مجددًا",
+      "bookReadAgain_many": "{{count}} موضوعًا لتقرأها مجددًا",
+      "bookReadAgain_other": "{{count}} موضوع لتقرأها مجددًا"
     },
     "next": {
       "label": "الخطوة التالية",
@@ -168,7 +162,8 @@
     "offline": "تعذّر الوصول إلى الخادم. تحقق من الاتصال وحاول مرة أخرى."
   },
   "common": {
-    "back": "رجوع"
+    "back": "رجوع",
+    "passLine": "يُظهر الخط حد النجاح: {{percent}}٪ صحيحة."
   },
   "settings": {
     "title": "الإعدادات",

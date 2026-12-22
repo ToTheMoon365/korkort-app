@@ -7,12 +7,12 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { parseRelease } from '@kortklar/content-schema';
 import { answerEvents, ongoingExam, storedExam } from '@kortklar/local-store';
 import { router } from 'expo-router';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
-import { fontSizes, widestDigit } from '../design/tokens';
+import { fontSizes, meaningColours, widestDigit } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import {
   clearStoredChoices,
@@ -409,6 +409,42 @@ describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
     await press('Tillbaka');
     await press('Klar');
     expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
+  });
+});
+
+describe('the result against the pass mark (SWR-APP-212, D-173)', () => {
+  it('TC-APP-168 colours the share of each test area against the pass mark, which it marks on the bar and says in words', async () => {
+    await startExam();
+    // Two of the four questions of Testområde 1 wrong, and every other question right.
+    let wrongInFirst = 0;
+    for (let index = 0; index < 12; index += 1) {
+      const wrong = byId.get(shownQuestion())?.testArea === 'area-1' && wrongInFirst < 2;
+      if (wrong) wrongInFirst += 1;
+      await answer(wrong ? 'wrong' : 'right');
+      if (index < 11) await press('Nästa');
+    }
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    await press('Lämna in provet');
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+
+    expect(screen.getByTestId('pass-line-exam')).toHaveTextContent(
+      'Strecket visar gränsen för godkänt: 80 % rätt.',
+    );
+    for (const [area, words, meaning, percent] of [
+      ['area-1', '2 av 4 rätt (50 %)', 'gap', '50%'],
+      ['area-2', '4 av 4 rätt (100 %)', 'good', '100%'],
+    ] as const) {
+      const row = within(screen.getByTestId(`area-${area}`));
+      const part = (testID: string) => row.getByTestId(testID, { includeHiddenElements: true });
+      expect(row.getByText(words)).toBeOnTheScreen();
+      expect(part('area-bar-fill')).toHaveStyle({
+        backgroundColor: meaningColours[meaning].mark,
+        width: percent,
+      });
+      expect(part('area-bar-pass')).toHaveStyle({ start: '80%' });
+      // Screen readers hear the share and the pass mark in words, and skip the bar.
+      expect(part('area-bar')).toHaveProp('accessibilityElementsHidden', true);
+    }
   });
 });
 

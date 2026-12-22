@@ -6,7 +6,7 @@ import { AppText } from '../design/AppText';
 import { spacing } from '../design/tokens';
 
 import { percentOf, type ProgressSummary } from './summary';
-import { inPackageOrder, ShareBar, TestAreaName, type TestAreas } from './TestArea';
+import { AreaBar, inPackageOrder, PassLine, TestAreaName, type TestAreas } from './TestArea';
 
 interface ReadinessViewProps {
   summary: ProgressSummary;
@@ -15,9 +15,10 @@ interface ReadinessViewProps {
 
 /**
  * The learner's chance to pass, with the expected share of correct answers
- * in each test area next to it (SWR-APP-031, SWR-APP-032). Until the learner
- * has answered enough questions, it shows how many more answers the estimate
- * needs instead (SWR-APP-033).
+ * in each test area next to it (SWR-APP-031, SWR-APP-032), on a bar against
+ * the pass mark (SWR-APP-212). Until the learner has answered enough
+ * questions, it shows how many more answers the estimate needs instead
+ * (SWR-APP-033).
  */
 export function ReadinessView({ summary, testAreas }: ReadinessViewProps) {
   const { t } = useTranslation();
@@ -46,13 +47,14 @@ export function ReadinessView({ summary, testAreas }: ReadinessViewProps) {
           <AppText accessibilityRole="header" style={styles.heading}>
             {t('progress.expectedPerArea')}
           </AppText>
+          <PassLine pass={summary.pass} testID="pass-line-expected" />
           {inPackageOrder(readiness.areas, testAreas).map((area) => (
             <View key={area.testArea} style={styles.area} testID={`expected-${area.testArea}`}>
               <TestAreaName id={area.testArea} testAreas={testAreas} />
               <AppText variant="muted">
                 {t('progress.expectedShare', { percent: percentOf(area.expectedShare) })}
               </AppText>
-              <ShareBar share={area.expectedShare} />
+              <AreaBar share={area.expectedShare} pass={summary.pass} />
             </View>
           ))}
         </View>

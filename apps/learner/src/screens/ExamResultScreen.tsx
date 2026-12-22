@@ -22,6 +22,7 @@ import { Screen } from '../design/Screen';
 import { colours, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { AreaBar, PassLine } from '../progress/TestArea';
 import { useStore } from '../store/StoreProvider';
 
 /** What the result shows of a submitted exam. */
@@ -52,6 +53,8 @@ export function ExamResultScreen() {
   }
   const { exam, outcome, testAreas } = result;
   const colour = outcome.passed ? colours.correct : colours.incorrect;
+  // The pass mark's share of the scored questions, which each area's bar marks (SWR-APP-212).
+  const pass = outcome.passMark / outcome.scored;
   const timeRanOut = exam.submittedAt !== undefined && exam.submittedAt >= exam.endsAt;
 
   return (
@@ -78,11 +81,13 @@ export function ExamResultScreen() {
         <AppText accessibilityRole="header" style={styles.heading}>
           {t('exam.perArea')}
         </AppText>
+        <PassLine pass={pass} testID="pass-line-exam" />
         {inOrder(outcome.areas, testAreas).map((area) => (
           <AreaResult
             key={area.testArea}
             area={area}
             name={testAreas.find((candidate) => candidate.id === area.testArea)?.name}
+            pass={pass}
           />
         ))}
       </ScrollView>
@@ -122,14 +127,20 @@ function inOrder(
 interface AreaResultProps {
   area: AreaOutcome;
   name: ContentPackage['testAreas'][number]['name'] | undefined;
+  /** The pass mark's share of the scored questions, from 0 to 1. */
+  pass: number;
 }
 
-/** One test area: its name, the correct answers among its questions, and a bar of the share. */
-function AreaResult({ area, name }: AreaResultProps) {
+/**
+ * One test area: its name, the correct answers among its questions, and a bar
+ * of the share against the pass mark (SWR-APP-212).
+ */
+function AreaResult({ area, name, pass }: AreaResultProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const shown = name === undefined ? undefined : textIn(name, language);
-  const percent = area.questions === 0 ? 0 : Math.round((100 * area.correct) / area.questions);
+  const share = area.questions === 0 ? 0 : area.correct / area.questions;
+  const percent = Math.round(100 * share);
   return (
     <View style={styles.area} testID={`area-${area.testArea}`}>
       {shown === undefined ? (
@@ -142,9 +153,7 @@ function AreaResult({ area, name }: AreaResultProps) {
       <AppText variant="muted">
         {t('exam.areaScore', { correct: area.correct, questions: area.questions, percent })}
       </AppText>
-      <View style={styles.track} accessible={false} importantForAccessibility="no-hide-descendants">
-        <View style={[styles.fill, { width: `${String(percent)}%` }]} />
-      </View>
+      <AreaBar share={share} pass={pass} />
     </View>
   );
 }
@@ -181,16 +190,6 @@ const styles = StyleSheet.create({
   areaName: {
     alignSelf: 'flex-start',
     fontWeight: '600',
-  },
-  track: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colours.divider,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: 8,
-    backgroundColor: colours.accent,
   },
   actions: {
     gap: spacing.s,

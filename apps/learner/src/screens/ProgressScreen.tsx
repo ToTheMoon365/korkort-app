@@ -71,7 +71,7 @@ function Progress({ release }: { release: InstalledRelease }) {
           {t('progress.title')}
         </AppText>
         <ReadinessView summary={summary} testAreas={testAreas} />
-        <AreaProgressList areas={summary.areas} testAreas={testAreas} />
+        <AreaProgressList areas={summary.areas} testAreas={testAreas} pass={summary.pass} />
         <Button
           variant="secondary"
           label={t('resultReport.open')}

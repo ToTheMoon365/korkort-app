@@ -17,9 +17,10 @@ import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { Screen } from '../design/Screen';
-import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours, minTouchSize, radius, spacing, type Meaning } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { Flag } from '../plan/Flag';
 import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -123,6 +124,8 @@ function PracticeScope() {
                 ? t('practice.noMistakes')
                 : t('practice.questionCount', { count: mistakeCount })
             }
+            // The wrong answers in their red (C42, D-173).
+            meaning={mistakeCount === 0 ? undefined : 'wrong'}
             disabled={mistakeCount === 0}
             onPress={() => {
               start({ kind: 'mistakes' });
@@ -165,12 +168,23 @@ interface ChoiceProps {
   /** The language of a title that comes from the content, such as a test area's name. */
   titleLanguage?: ComponentProps<typeof ContentText>['language'];
   count: string;
+  /** The meaning of the count, whose flag shows it (C42), such as the red of the wrong answers. */
+  meaning?: Meaning;
   disabled: boolean;
   onPress: () => void;
   testID: string;
 }
 
-function Choice({ icon, title, titleLanguage, count, disabled, onPress, testID }: ChoiceProps) {
+function Choice({
+  icon,
+  title,
+  titleLanguage,
+  count,
+  meaning,
+  disabled,
+  onPress,
+  testID,
+}: ChoiceProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -190,7 +204,11 @@ function Choice({ icon, title, titleLanguage, count, disabled, onPress, testID }
             {title}
           </ContentText>
         )}
-        <AppText variant="muted">{count}</AppText>
+        {meaning === undefined ? (
+          <AppText variant="muted">{count}</AppText>
+        ) : (
+          <Flag meaning={meaning} text={count} bare testID={`${testID}-flag`} />
+        )}
       </View>
       {!disabled && <Icon icon={ChevronRight} directional colour={colours.mutedText} />}
     </Pressable>

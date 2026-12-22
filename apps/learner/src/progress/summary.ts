@@ -35,6 +35,11 @@ export interface ProgressSummary {
   readiness: Readiness | undefined;
   /** The progress in each test area that has questions (SWR-APP-034). */
   areas: AreaProgress[];
+  /**
+   * The pass mark's share of the scored questions, from 0 to 1, against
+   * which the bar of each test area shows its share (SWR-APP-212).
+   */
+  pass: number;
 }
 
 /** The learner's readiness and progress in the package. */
@@ -44,6 +49,7 @@ export function progressSummary(input: ProgressInput): ProgressSummary {
     data,
     readiness: data.needed === 0 ? estimateReadiness(input) : undefined,
     areas: areaProgress(input),
+    pass: input.format.passMark / input.format.scored,
   };
 }
 

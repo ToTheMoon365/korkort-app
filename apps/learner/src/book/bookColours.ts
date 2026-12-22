@@ -5,7 +5,7 @@
 // it, and a word for screen readers (SWR-APP-164).
 import type { MomentState } from '@kortklar/core';
 
-import { colours } from '../design/tokens';
+import { meaningColours, type Meaning } from '../design/tokens';
 
 export const bookColours = {
   /** Boken's cards and the tags of its sources. */
@@ -19,7 +19,7 @@ export const bookColours = {
   /** The track of a chapter's ring. */
   ringTrack: '#e3e9d9',
   /** The green of progress, which fills a chapter's ring. */
-  ring: '#16a34a',
+  ring: meaningColours.good.mark,
   /** The line between the moments of a chapter. */
   rowLine: '#eee8de',
   /** The round behind the lock of a locked moment. */
@@ -49,16 +49,22 @@ interface StateLook {
   head: string;
 }
 
+/** The look of a state in the colours of its meaning, with the share of its symbol that is filled. */
+function lookOf(meaning: Meaning, fill: number): StateLook {
+  const { mark, ink, head } = meaningColours[meaning];
+  return { mark, ink, fill, head };
+}
+
 /**
  * The look of each state of a moment (C33): full in green when every answer
  * of the latest check was right, half in orange when at least half were, a
  * quarter in red when fewer were, and empty in grey before the first check.
  */
 export const stateLooks: Readonly<Record<MomentState, StateLook>> = {
-  understood: { mark: '#16a34a', ink: colours.correct, fill: 1, head: '#eef8f1' },
-  'partly understood': { mark: '#d26a0c', ink: colours.warning, fill: 0.5, head: '#fcebd8' },
-  'not understood': { mark: '#c9372c', ink: colours.incorrect, fill: 0.25, head: '#fbe3e0' },
-  'not done': { mark: colours.border, ink: colours.mutedText, fill: 0, head: '#eeebe5' },
+  understood: lookOf('good', 1),
+  'partly understood': lookOf('gap', 0.5),
+  'not understood': lookOf('wrong', 0.25),
+  'not done': lookOf('quiet', 0),
 };
 
 /** The states from understood to not done. */

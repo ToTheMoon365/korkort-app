@@ -1,9 +1,11 @@
 import type { ContentPackage } from '@kortklar/content-schema';
-import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
-import { colours } from '../design/tokens';
+import { PassBar } from '../design/PassBar';
+import { spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -26,15 +28,21 @@ export function TestAreaName({ id, testAreas }: { id: string; testAreas: TestAre
 }
 
 /**
- * A bar of a share between 0 and 1. A text next to it always gives the
- * share, so screen readers skip the bar.
+ * The line that says where the pass mark stands on the bars of the test
+ * areas (SWR-APP-212), so that its words go with the tick on each bar.
  */
-export function ShareBar({ share }: { share: number }) {
+export function PassLine({ pass, testID }: { pass: number; testID?: string }) {
+  const { t } = useTranslation();
   return (
-    <View style={styles.track} accessible={false} importantForAccessibility="no-hide-descendants">
-      <View style={[styles.fill, { width: `${String(Math.round(100 * share))}%` }]} />
-    </View>
+    <AppText variant="muted" testID={testID}>
+      {t('common.passLine', { percent: Math.round(100 * pass) })}
+    </AppText>
   );
+}
+
+/** The bar of a test area's share against the pass mark, with room for its tick. */
+export function AreaBar({ share, pass }: { share: number; pass: number }) {
+  return <PassBar share={share} pass={pass} style={styles.bar} testID="area-bar" />;
 }
 
 /** The given areas in the order of the package's test areas, and any other area after them. */
@@ -54,14 +62,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     fontWeight: '600',
   },
-  track: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colours.divider,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: 8,
-    backgroundColor: colours.accent,
+  bar: {
+    marginVertical: spacing.xs / 2,
   },
 });

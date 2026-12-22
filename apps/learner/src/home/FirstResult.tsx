@@ -10,11 +10,8 @@ import { StyleSheet, View, type DimensionValue } from 'react-native';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
+import { PassBar } from '../design/PassBar';
 import { colours, fontSizes, partSizes } from '../design/tokens';
-import { meaningLooks } from '../plan/Flag';
-
-/** The range of the likely score, in a soft orange, as the sheet draws it. */
-const rangeColour = '#f2d4a6';
 
 interface FirstResultProps {
   open: boolean;
@@ -123,7 +120,6 @@ export function FirstResult({
       <View style={{ marginTop: 4 * fit }}>
         {areas.map((area) => {
           const percent = Math.round(area.share * 100);
-          const look = area.share >= pass ? meaningLooks.good : meaningLooks.gap;
           return (
             <View
               key={area.id}
@@ -140,30 +136,13 @@ export function FirstResult({
                 <AppText style={styles.areaText}>{area.name}</AppText>
                 <AppText style={styles.areaPercent}>{t('home.first.percent', { percent })}</AppText>
               </View>
-              <View
-                style={[styles.bar, { height: 6 * fit, borderRadius: 3 * fit, marginTop: 4 * fit }]}
-              >
-                <View
-                  style={{
-                    width: `${String(Math.min(100, Math.max(0, percent)))}%`,
-                    height: '100%',
-                    borderRadius: 3 * fit,
-                    backgroundColor: look.mark,
-                  }}
-                />
-                <View
-                  style={[
-                    styles.pass,
-                    {
-                      start: `${String(passPercent)}%`,
-                      top: -3 * fit,
-                      width: 2 * fit,
-                      height: 12 * fit,
-                      marginStart: -1 * fit,
-                    },
-                  ]}
-                />
-              </View>
+              <PassBar
+                share={area.share}
+                pass={pass}
+                height={6}
+                style={{ marginTop: 4 * fit }}
+                testID={`first-result-bar-${area.id}`}
+              />
             </View>
           );
         })}
@@ -230,7 +209,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    backgroundColor: rangeColour,
+    backgroundColor: colours.scoreRange,
   },
   dot: {
     position: 'absolute',
@@ -268,14 +247,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.small,
     fontWeight: '600',
     color: colours.text,
-  },
-  bar: {
-    backgroundColor: colours.divider,
-  },
-  pass: {
-    position: 'absolute',
-    backgroundColor: colours.text,
-    opacity: 0.55,
   },
   facts: {
     overflow: 'hidden',

@@ -38,10 +38,6 @@
       "planProgress_other": "{{understood}} of {{count}} moments understood",
       "bookUnderstood_one": "{{count}} understood",
       "bookUnderstood_other": "{{count}} understood",
-      "bookAgain_one": "{{understood}} understood, {{count}} to read again",
-      "bookAgain_other": "{{understood}} understood, {{count}} to read again",
-      "bookAgainOnly_one": "{{count}} to read again",
-      "bookAgainOnly_other": "{{count}} to read again",
       "practiceWeakest": "Weakest now: {{area}}",
       "practiceStart": "Find your strong and weak areas",
       "exam": "{{questions}} questions in {{minutes}} minutes",
@@ -50,7 +46,9 @@
       "drive": "Before your next driving lesson",
       "planToday": "Today {{studied}} of {{goal}} min",
       "planDone": "Done for today · {{minutes}} min",
-      "planTestDay": "The test is today"
+      "planTestDay": "The test is today",
+      "bookReadAgain_one": "{{count}} to read again",
+      "bookReadAgain_other": "{{count}} to read again"
     },
     "next": {
       "label": "Next step",
@@ -128,7 +126,8 @@
     "offline": "The server could not be reached. Check the connection and try again."
   },
   "common": {
-    "back": "Back"
+    "back": "Back",
+    "passLine": "The line marks the pass mark: {{percent}}% correct."
   },
   "settings": {
     "title": "Settings",

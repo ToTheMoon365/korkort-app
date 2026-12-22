@@ -14,9 +14,8 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes, partSizes } from '../design/tokens';
+import { colours, fontSizes, meaningColours, partSizes } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { meaningLooks } from '../plan/Flag';
 
 import { Car, sky } from './PartDrawing';
 import type { PartColours } from './parts';
@@ -91,7 +90,7 @@ export function PlanCard({
             <AppText
               style={[
                 styles.line,
-                today?.done === true && { color: meaningLooks.good.ink, fontWeight: '600' },
+                today?.done === true && { color: meaningColours.good.ink, fontWeight: '600' },
               ]}
               testID="door-plan-line"
             >
@@ -107,7 +106,7 @@ export function PlanCard({
                     width: `${String(Math.round(Math.min(1, today.share) * 100))}%`,
                     height: '100%',
                     borderRadius: 3 * fit,
-                    backgroundColor: today.done ? meaningLooks.good.mark : green.ink,
+                    backgroundColor: today.done ? meaningColours.good.mark : green.ink,
                   }}
                 />
               </View>

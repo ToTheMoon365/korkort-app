@@ -238,13 +238,10 @@ function Hub({ release }: { release: InstalledRelease }) {
           : t('home.doors.planProgress', { understood, count: book.momentCount });
       }
       case 'book': {
+        // The moments to read again follow in their flag (flagOf).
         const understood = book.chapters.reduce((sum, chapter) => sum + chapter.understood, 0);
-        const again = toReadAgain(book);
-        if (understood === 0 && again === 0) return t('book.heading');
-        if (again === 0) return t('home.doors.bookUnderstood', { count: understood });
-        return understood === 0
-          ? t('home.doors.bookAgainOnly', { count: again })
-          : t('home.doors.bookAgain', { understood, count: again });
+        if (understood > 0) return t('home.doors.bookUnderstood', { count: understood });
+        return toReadAgain(book) === 0 ? t('book.heading') : '';
       }
       case 'practice': {
         // Övning names the test area where the learner is weakest now (D-163).
@@ -335,22 +332,31 @@ function Hub({ release }: { release: InstalledRelease }) {
 
   const progress = progressLock(access);
   const shown = parts.filter((part) => locks[part] !== 'hidden');
-  function labelOf(part: Part, name: string, line: string): string {
+  /** The flag after the line of a door (C42): the moments to read again on Teorikunskap's (D-173). */
+  function flagOf(part: Part): PartRow['flag'] {
+    const again = part === 'book' ? toReadAgain(book) : 0;
+    return again === 0
+      ? undefined
+      : { meaning: 'gap', text: t('home.doors.bookReadAgain', { count: again }) };
+  }
+  function labelOf(part: Part, name: string, line: string, flag?: string): string {
     return locks[part] === 'locked'
       ? t(access === 'signed out' ? 'access.lockedSignedOut' : 'access.lockedNone', { name })
-      : `${name}, ${line}`;
+      : [name, line, flag].filter((words) => words !== undefined && words !== '').join(', ');
   }
   const rows = shown.flatMap((part): PartRow[] => {
     if (part === 'plan') return [];
     const name = t(`home.parts.${part}`);
     const line = lineOf(part);
+    const flag = flagOf(part);
     return [
       {
         part,
         name,
         line,
+        flag,
         locked: locks[part] === 'locked',
-        label: labelOf(part, name, line),
+        label: labelOf(part, name, line, flag?.text),
         onPress: () => {
           open(doorTarget(part), locks[part]);
         },

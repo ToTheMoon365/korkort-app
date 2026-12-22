@@ -5,13 +5,14 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import type { MomentState, PlanStep, StudyActivity } from '@kortklar/core';
-import { addStudyTime, recordAnswer } from '@kortklar/local-store';
+import { addStudyTime, lessonOf, recordAnswer, recordCheckAnswer } from '@kortklar/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { dateOf } from '../dates';
+import { meaningColours } from '../design/tokens';
 import { learnerAnswers } from '../newLearner/answers';
 import * as planFacts from '../plan/planFacts';
 import type { PlanFacts } from '../plan/planFacts';
@@ -497,5 +498,68 @@ describe('TC-APP-141 the first result (SWR-APP-182, D-172)', () => {
     answer(40, 3);
     await awayAndBack();
     expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
+  });
+});
+
+describe("TC-APP-159 the flag of Teorikunskap's door (SWR-APP-203, D-173)", () => {
+  /** Takes the check of a moment today with the given answers, right or wrong, in its order. */
+  function takeCheck(moment: string, rights: readonly boolean[]) {
+    const db = openStore();
+    const check = lessonOf(db, 'test', moment)?.check ?? [];
+    check.forEach((question, index) => {
+      const option = question.options.find(
+        (candidate) => candidate.correct === (rights[index] ?? true),
+      );
+      if (option === undefined) throw new Error(`Question ${question.id} has too few options.`);
+      recordCheckAnswer(
+        db,
+        {
+          package: 'test',
+          moment,
+          question: question.id,
+          answer: option.id,
+          checkId: `check-${moment}`,
+        },
+        { now: start - 30 * minute + index * 1000, random: new Uint8Array(10).fill(index + 1) },
+      );
+    });
+  }
+
+  it('flags the two moments to read again in orange after the moment understood, and reads them out', async () => {
+    takeCheck('test-moment-1-1', [true, true, true]);
+    takeCheck('test-moment-1-2', [true, false, true]);
+    takeCheck('test-moment-1-3', [false, false, false]);
+    await openHome();
+
+    expect(screen.getByTestId('door-book-line')).toHaveTextContent('1 förstådd');
+    const flag = screen.getByTestId('door-book-flag');
+    expect(within(flag).getByText('2 att läsa igen')).toHaveStyle({
+      color: meaningColours.gap.ink,
+      fontWeight: '600',
+    });
+    expect(screen.getByTestId('door-book')).toHaveProp(
+      'accessibilityLabel',
+      'Teorikunskap, 1 förstådd, 2 att läsa igen',
+    );
+  });
+
+  it('gives the flag alone when no moment is understood, and no flag when none is to be read again', async () => {
+    takeCheck('test-moment-1-2', [true, false, true]);
+    await openHome();
+
+    expect(screen.queryByTestId('door-book-line')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('door-book-flag')).toHaveTextContent('1 att läsa igen');
+    expect(screen.getByTestId('door-book')).toHaveProp(
+      'accessibilityLabel',
+      'Teorikunskap, 1 att läsa igen',
+    );
+  });
+
+  it('says how many moments are understood, with no flag, when none is to be read again', async () => {
+    takeCheck('test-moment-1-1', [true, true, true]);
+    await openHome();
+
+    expect(screen.getByTestId('door-book-line')).toHaveTextContent('1 förstådd');
+    expect(screen.queryByTestId('door-book-flag')).not.toBeOnTheScreen();
   });
 });

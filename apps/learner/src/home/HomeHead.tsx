@@ -37,7 +37,14 @@ import { AppText } from '../design/AppText';
 import { contours } from '../design/contours';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { brandColours, colours, fontSizes, minTouchSize, partSizes } from '../design/tokens';
+import {
+  brandColours,
+  colours,
+  fontSizes,
+  meaningColours,
+  minTouchSize,
+  partSizes,
+} from '../design/tokens';
 import { dayAndMonth } from '../dates';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { initialOf } from '../newLearner/answers';
@@ -63,7 +70,7 @@ const headColours = {
 } as const;
 
 /** The green of the ring's arc, and of the pass mark once the likely score has passed it. */
-const ringGreen = '#16a34a';
+const ringGreen = meaningColours.good.mark;
 
 /**
  * The head's measures in dp at a fit of 1, under the status bar, from
