@@ -235,6 +235,40 @@ verification: test
 rationale: The learner sees what the session practises, as every page names what it shows (D-176).
 ```
 
+### SWR-APP-226 Haptic of an answer
+
+When the learner answers with Svara in practice or in the check of a moment, the app shall give a haptic, one for a right answer and another for a wrong answer, unless the learner has turned haptics off.
+
+```req
+id: SWR-APP-226
+title: Haptic of an answer
+type: functional
+status: review
+priority: could
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation gives none, because it must not tell the answer.
+```
+
+### SWR-APP-227 Setting of haptics
+
+The app shall let the learner turn its haptics on or off in Inställningar, keep the choice on the device between app starts, and give no haptic while they are off.
+
+```req
+id: SWR-APP-227
+title: Setting of haptics
+type: functional
+status: review
+priority: could
+phase: pilot
+parents: SYS-060
+sources: D-176
+verification: test
+rationale: Some learners do not want the phone to vibrate (D-176).
+```
+
 ### SWR-APP-217 End of a practice session
 
 When the learner ends a practice session in which they have answered at least one question, the app shall show the end of the session (S44) with its answers, its test area and its minutes, its right answers out of its answers, each answer in the order given as right or wrong, and how many of its questions are now in Mina fel.
@@ -3895,4 +3929,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
 | 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
-| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. |
+| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |

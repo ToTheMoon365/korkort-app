@@ -1,5 +1,4 @@
 import { isSaved, toggleSaved } from '@kortklar/local-store';
-import * as Haptics from 'expo-haptics';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
 import { useState } from 'react';
@@ -7,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '../design/AppText';
+import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { RoundTool } from '../design/RoundTool';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
@@ -41,7 +41,7 @@ export function SaveToggle({ packageId, questionId, roundInk, onChange }: SaveTo
         onPress={() => {
           const next = toggleSaved(db, packageId, questionId, Date.now());
           setSaved(next);
-          void Haptics.selectionAsync();
+          selectionHaptic();
           onChange?.(next);
         }}
         testID="save-question"

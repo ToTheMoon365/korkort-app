@@ -8,6 +8,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
+import { readHaptics, selectionHaptic, writeHaptics } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
 import { Sheet } from '../design/Sheet';
@@ -33,6 +34,7 @@ export function SettingsScreen() {
   const { language, setLanguage, secondary, setSecondary } = useLanguage();
   const { packages, packageId, choose } = useStudyPackages();
   const [speed, setSpeed] = useState(readSpeed);
+  const [haptics, setHaptics] = useState(readHaptics);
   const [updateMode, setUpdateMode] = useState(readUpdateMode);
   const [resetting, setResetting] = useState(false);
 
@@ -132,6 +134,37 @@ export function SettingsScreen() {
               >
                 <AppText style={styles.optionNames}>{t(speedNames[option])}</AppText>
                 {option === speed && <Icon icon={Check} colour={colours.accent} />}
+              </Pressable>
+            ))}
+          </View>
+        </View>
+        <View style={styles.section}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            {t('settings.haptics')}
+          </AppText>
+          <AppText variant="muted">{t('settings.hapticsHint')}</AppText>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t('settings.haptics')}
+            style={styles.options}
+          >
+            {([true, false] as const).map((option) => (
+              <Pressable
+                key={String(option)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: option === haptics }}
+                onPress={() => {
+                  writeHaptics(option);
+                  setHaptics(option);
+                  selectionHaptic();
+                }}
+                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+                testID={option ? 'haptics-on' : 'haptics-off'}
+              >
+                <AppText style={styles.optionNames}>
+                  {option ? t('settings.hapticsOn') : t('settings.hapticsOff')}
+                </AppText>
+                {option === haptics && <Icon icon={Check} colour={colours.accent} />}
               </Pressable>
             ))}
           </View>

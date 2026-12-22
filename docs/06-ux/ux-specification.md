@@ -325,7 +325,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the question text, and the question image (C08), with a button that opens it in full screen (S09). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
 - **Actions:**
-  - select an option and answer with Svara;
+  - select an option and answer with Svara, which gives a haptic of its own, one for right and a softer one for wrong, unless Vibrationer is off (D-176);
   - switch the language;
   - read aloud;
   - save the question;
@@ -341,7 +341,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Rätt" or "Inte riktigt", with its symbol (C09);
   - the chosen option marked as right or wrong, and the right option in green with "Rätt svar" (C07);
   - the explanation of the chosen option (C10);
-  - the legal basis of the question as one quiet link: its first section, with how many more it cites, such as "Trafikförordningen 3 kap. 69 § och 2 till", which opens the wording of all of them together (C11, S10, D-176);
+  - the legal basis of the question as one quiet link: its first section, with how many more it cites, such as "Trafikförordningen 3 kap. 69 § och 2 till", which opens the wording of all of them together (C11, S10, D-176). The rules come before the course plan, which says what the learner shall know and not why the answer is right;
   - "Fråga coachen" (S17) and "Rapportera fel" (C15, S20);
   - the tools at the top, as on S07;
   - "Nästa fråga", where Svara stood.
@@ -518,6 +518,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the other language, "Andra språk": a language to which the learner can switch a question with one tap, or none, the default (SWR-APP-145);
   - the appearance: system, light or dark (SWR-APP-074);
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
+  - "Vibrationer": on, the default, or off, which holds for every haptic of the app and stays on the phone (SWR-APP-227, D-176);
   - the study reminders, "Påminnelser": on or off, and their time. When the operating system does not let the app notify, a line says so, and a tap opens the app's notification settings (SWR-APP-051, SWR-APP-202, D-165);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
   - the account: the email address and the change of it (S25), access and purchase (S28), and signing out;
@@ -655,7 +656,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S41 The check of a moment
 
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
-- **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation. At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
+- **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
@@ -925,4 +926,4 @@ Practical notes:
 | 0.44 | 2026-12-22 | D-173: the test areas of S14 (C19) and S16 (C20, C21) on a bar that is orange under the pass mark and green at or over it, with the pass mark marked; Mina fel in S06 and the moments to read again on Teorikunskap's door (C37) in the flag of their meaning (C42). |
 | 0.45 | 2026-12-22 | D-175: the design of Övning (S43) and of a practice session, as the PO approved it: S07 with the tally and the tools at the top and one language button (C12), S08 rising from the foot with Rätt or Inte riktigt, S09 with the zoom's buttons, S10 and S20 as sheets over the answer, S17 answering only about the question, and S44, the end of a session, which is new. |
 | 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). After the PO's test on the phone: C14's note and filled round, and in practice the language button stays on a question that is not yet translated. |
-| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title after the close button that names what the session practises, with the tally under it, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). S08 shows the legal basis as one link that opens the wording of every section in S10 (SWR-APP-010). |
+| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title after the close button that names what the session practises, with the tally under it, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). S08 shows the legal basis as one link that opens the wording of every section in S10, the rules before the course plan (SWR-APP-010). Svara gives a haptic for right and wrong in S07 and S41, and S24 gets Vibrationer, on or off (SWR-APP-226, SWR-APP-227). |

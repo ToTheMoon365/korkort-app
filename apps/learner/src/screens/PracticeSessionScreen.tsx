@@ -22,6 +22,7 @@ import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
+import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { RisingFeedback } from '../design/RisingFeedback';
 import { colours, pageMargin, spacing } from '../design/tokens';
@@ -32,6 +33,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { ProvisionSheet, ReportSheet } from '../practice/AnswerSheets';
 import { EndOfSession } from '../practice/EndOfSession';
 import { provisionOf } from '../practice/Feedback';
+import { rulesFirst } from '../practice/legalBasis';
 import { PartQuestion } from '../practice/PartQuestion';
 import { PracticeFeedback } from '../practice/PracticeFeedback';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
@@ -154,6 +156,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   function submit() {
     const event = session.submit();
     if (event === undefined) return;
+    answerHaptic(event.correct);
     AccessibilityInfo.announceForAccessibility(
       event.correct ? t('book.right') : t('book.notQuite'),
     );
@@ -437,9 +440,9 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   );
 }
 
-/** The provisions that a question cites, each once, in the order it cites them. */
+/** The provisions that a question cites, each once, the rules first and any course plan last. */
 function provisionsOf(question: StoredQuestion, release: InstalledRelease): Provision[] {
-  const cited = question.sources
+  const cited = rulesFirst(question.sources)
     .map((source) => provisionOf(release.provisions, source))
     .filter((provision) => provision !== undefined);
   return cited.filter((provision, index) => cited.indexOf(provision) === index);

@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import type { LucideIcon } from 'lucide-react-native';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -12,6 +11,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
+import { selectionHaptic } from './haptics';
 import { Icon } from './Icon';
 import { colours, minTouchSize, spacing } from './tokens';
 
@@ -140,7 +140,7 @@ export function Calendar({
                     accessibilityState={{ selected: chosen, disabled: closed }}
                     disabled={closed}
                     onPress={() => {
-                      void Haptics.selectionAsync();
+                      selectionHaptic();
                       onDay(cell);
                     }}
                     style={[styles.cell, { minHeight: minTouchSize * fit }]}

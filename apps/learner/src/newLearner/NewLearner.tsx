@@ -29,6 +29,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dayAndMonth, daysUntil } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { notificationHaptic } from '../design/haptics';
 import {
   firstHalf,
   pageOpacity,
@@ -82,7 +83,7 @@ const testPage = pages.indexOf('test');
 const endPage = pages.indexOf('end');
 /** The haptic of the card's check at the end (motion rules: one haptic for a success). */
 function succeed() {
-  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+  notificationHaptic(Haptics.NotificationFeedbackType.Success);
 }
 /** The card's check comes on at the end as the brand mark's check pops on the launch screen. */
 const checkPop = { duration: 400, easing: Easing.out(Easing.back(2.2)) } as const;

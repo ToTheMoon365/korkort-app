@@ -39,6 +39,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { notificationHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { pageOpacity, pageScale, secondHalf } from '../design/pageMotion';
 import { Problem } from '../design/Problem';
@@ -302,14 +303,14 @@ export function CodeStep({
     if (motion) {
       shake.set(withSequence(...shakeSteps.map((to) => withTiming(to, { duration: shakeStep }))));
     }
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    notificationHaptic(Haptics.NotificationFeedbackType.Error);
   }, [wrong, motion, red, shake]);
   useEffect(() => {
     if (!right) return;
     green.set(withTiming(1, { duration: greenTime, reduceMotion: ReduceMotion.Never }));
     away.set(withTiming(1, { duration: awayTime, reduceMotion: ReduceMotion.Never }));
     Keyboard.dismiss();
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    notificationHaptic(Haptics.NotificationFeedbackType.Success);
   }, [right, green, away]);
   useEffect(() => {
     caret.set(

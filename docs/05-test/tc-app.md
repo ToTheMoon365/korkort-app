@@ -2242,6 +2242,30 @@ level: component
 status: approved
 ```
 
+### TC-APP-183 Haptic of an answer
+
+Answer one question of a practice session right and the next wrong, in Swedish. Expected: Svara gives the haptic of a success for the right answer and the softer haptic of a warning for the wrong answer, once each.
+
+```test
+id: TC-APP-183
+title: Haptic of an answer
+verifies: SWR-APP-226
+level: component
+status: approved
+```
+
+### TC-APP-184 Setting of haptics
+
+Choose Av under Vibrationer in Inställningar, start the app again and practise: save a question and answer it. Expected: Vibrationer says På until the choice and Av after it, also after the start, and neither Spara nor Svara gives a haptic.
+
+```test
+id: TC-APP-184
+title: Setting of haptics
+verifies: SWR-APP-227
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2312,4 +2336,4 @@ status: approved
 | 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
 | 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). TC-APP-159 and TC-APP-168 passed: `apps/learner/src/plan/Flag.test.tsx` and the tests named after them in the tests of Home, Din plan, Övning, Framsteg and the exam render each flag and bar and check its colours and the words that TalkBack reads (WP-141). |
 | 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
-| 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011, WP-137). |
+| 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |

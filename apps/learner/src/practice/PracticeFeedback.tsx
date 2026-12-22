@@ -25,6 +25,7 @@ import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 
 import { provisionOf } from './Feedback';
+import { rulesFirst } from './legalBasis';
 
 interface PracticeFeedbackProps {
   question: StoredQuestion;
@@ -129,12 +130,15 @@ function LawLink({
 }) {
   const { t } = useTranslation();
   const fit = useFit();
-  const first = sourceGroups(question.sources, provisions)[0];
+  // The rules first, so that the link names the rule behind the answer and
+  // not the course plan.
+  const sources = rulesFirst(question.sources);
+  const first = sourceGroups(sources, provisions)[0];
   const section = first?.sections[0]?.source.section;
   if (first === undefined || section === undefined) return null;
-  const others = question.sources.length - 1;
-  const references = question.sources.map((source) => formatSourceReference(source));
-  const opens = question.sources.some((source) => provisionOf(provisions, source) !== undefined);
+  const others = sources.length - 1;
+  const references = sources.map((source) => formatSourceReference(source));
+  const opens = sources.some((source) => provisionOf(provisions, source) !== undefined);
   const content = (
     <>
       <Icon icon={Scale} colour={ink} size={14} />

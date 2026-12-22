@@ -28,6 +28,7 @@ import { AppText } from '../design/AppText';
 import { RightMark, WrongMark } from '../design/AnswerMarks';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
+import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { RisingFeedback } from '../design/RisingFeedback';
@@ -127,6 +128,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
       },
       { now: Date.now(), random: getRandomBytes(idBytes) },
     );
+    answerHaptic(event.correct);
     setAnswers([...answers, event]);
   }
 
