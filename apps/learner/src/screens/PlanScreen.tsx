@@ -1,6 +1,5 @@
-import { freeMoments, type MomentState, type PlanStep } from '@kortklar/core';
+import { freeMoments, type MomentState } from '@kortklar/core';
 import {
-  answerEvents,
   latestChecks,
   lessonOf,
   publishedMoments,
@@ -45,7 +44,6 @@ import {
   headOf,
   mistakesByArea,
   phaseOf,
-  practiceOf,
   roadOf,
   sessionOf,
   type Head,
@@ -54,10 +52,11 @@ import {
 } from '../plan/planView';
 import { RoadCard } from '../plan/RoadCard';
 import { SessionCard } from '../plan/SessionCard';
+import { useStartStep } from '../plan/startStep';
 import { StepSheet, type PlannedRow } from '../plan/StepSheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
-import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
+import { countMistakes, countSaved } from '../practice/offeredQuestions';
 import { scopeParams } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
@@ -153,6 +152,9 @@ function Plan({ release }: { release: InstalledRelease }) {
     { moment: string; state: MomentState; outcome: CheckOutcome } | undefined
   >(undefined);
 
+  // Starts a step of the plan where the app has it, as Home's Börja does (D-172).
+  const start = useStartStep(release, facts?.examInProgress);
+
   function back() {
     if (router.canGoBack()) router.back();
     else router.replace('/');
@@ -180,7 +182,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   const suggest = facts.plan.kortklar && facts.testDay === undefined;
   const free = freeMoments(moments);
   const practiceLock: Lock = offer === 'nothing' ? studyLock(access) : 'open';
-  const { examInProgress, latestExamId } = facts;
+  const { latestExamId } = facts;
   const testAreas = release.definition.testAreas;
   const areaName = (id: string) => {
     const area = testAreas.find((candidate) => candidate.id === id);
@@ -319,48 +321,6 @@ function Plan({ release }: { release: InstalledRelease }) {
   function openMoment(moment: string, pathname: '/book/lesson' | '/book/check') {
     const params = { moment };
     open({ pathname, params }, { pathname, params }, momentLock(access, free.has(moment)));
-  }
-
-  /** Starts a step of the plan where the app has it (SWR-APP-168). */
-  function start(step: PlanStep) {
-    switch (step.kind) {
-      case 'moment': {
-        const pathname = step.lesson ? '/book/lesson' : '/book/check';
-        const params = { moment: step.moment };
-        open({ pathname, params }, { pathname, params }, momentLock(access, free.has(step.moment)));
-        return;
-      }
-      case 'checks': {
-        const [first] = step.moments;
-        if (first === undefined) return;
-        const params = { moment: first };
-        open(
-          { pathname: '/book/check', params },
-          { pathname: '/book/check', params },
-          momentLock(access, free.has(first)),
-        );
-        return;
-      }
-      case 'exam':
-        if (examInProgress === undefined) open('/exam', { pathname: '/exam' }, practiceLock);
-        else router.push({ pathname: '/exam/session', params: { id: examInProgress } });
-        return;
-      default: {
-        const scope = practiceOf(
-          step,
-          practiceQuestionsOf(db, packageId, offer),
-          answerEvents(db, packageId),
-          Date.now(),
-          Math.random,
-        );
-        if (scope === undefined) return;
-        open(
-          { pathname: '/practice/session', params: scopeParams(scope) },
-          { pathname: '/practice' },
-          practiceLock,
-        );
-      }
-    }
   }
 
   return (
