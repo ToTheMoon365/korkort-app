@@ -12,26 +12,71 @@ options:
   - id: a
     text:
       sv: 'Vid av- och påstigning strax efter ett backkrön.'
+    explanation:
+      sv: 'Fel. Du får inte stanna på eller i närheten av ett backkrön. Varningsblinkers gör inte ett förbjudet stopp tillåtet.'
   - id: b
     correct: true
     text:
       sv: 'Vid motorhaveri på sådan plats där man utgör fara för andra trafikanter.'
+    explanation:
+      sv: 'Rätt. Varningsblinkers används för att varna andra trafikanter för en fara, till exempel när bilen har fått motorstopp på en plats där den är i vägen. Ibland behöver du också sätta ut varningstriangeln.'
   - id: c
     text:
       sv: 'Vid parkering framför utfart till fastighet.'
+    explanation:
+      sv: 'Fel. Du får inte parkera framför infarten till en fastighet. Varningsblinkers gör inte en förbjuden parkering tillåten.'
   - id: d
     text:
       sv: 'Vid av- och pålastning inom 10 meter från vägkorsningen.'
+    explanation:
+      sv: 'Fel. Du får inte stanna i en vägkorsning eller inom tio meter från den korsande körbanans närmaste ytterkant, inte heller för att lasta. Varningsblinkers gör inte ett förbjudet stopp tillåtet.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 64 §
+    section: 3 kap. 53 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 65 §
+    section: 3 kap. 55 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 57 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 64 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 53 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 55 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 57 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 64 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

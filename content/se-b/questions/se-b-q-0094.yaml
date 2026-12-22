@@ -13,19 +13,43 @@ options:
     correct: true
     text:
       sv: 'Jag läser den bifogade informationen om medicinen'
+    explanation:
+      sv: 'Rätt. I bipacksedeln, informationen som följer med läkemedlet, står det om läkemedlet kan påverka förmågan att köra. Du får inte köra om ett läkemedel gör att du inte kan köra på ett betryggande sätt.'
   - id: b
     text:
       sv: 'Jag läser innehållsförteckningen på förpackningen.'
+    explanation:
+      sv: 'Fel. Innehållsförteckningen visar vad läkemedlet innehåller, men inte hur det påverkar körningen. Det står i bipacksedeln.'
   - id: c
     text:
       sv: 'Jag kontrollerar om förpackningen är märkt med ett rött kryss.'
+    explanation:
+      sv: 'Fel. Förpackningen har ingen sådan märkning. Om läkemedlet kan påverka körningen står det i bipacksedeln.'
   - id: d
     text:
       sv: 'Jag kontrollerar om förpackningen är märkt med en överkorsad bil.'
+    explanation:
+      sv: 'Fel. Förpackningen har ingen sådan märkning. Om läkemedlet kan påverka körningen står det i bipacksedeln.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 1 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

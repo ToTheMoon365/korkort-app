@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Ca 18 meter'
+    explanation:
+      sv: 'Fel. 18 meter vore tre gånger så långt, men bromssträckan ökar med kvadraten på hastigheten. Tre gånger högre fart ger nio gånger längre bromssträcka, ungefär 54 meter.'
   - id: b
     text:
       sv: 'Ca 24 meter'
+    explanation:
+      sv: 'Fel. Tre gånger högre fart ger nio gånger längre bromssträcka. 9 × 6 meter blir ungefär 54 meter.'
   - id: c
     text:
       sv: 'Ca 36 meter'
+    explanation:
+      sv: 'Fel. Tre gånger högre fart ger nio gånger längre bromssträcka. 9 × 6 meter blir ungefär 54 meter.'
   - id: d
     correct: true
     text:
       sv: 'Ca 54 meter'
+    explanation:
+      sv: 'Rätt. 90 km/h är tre gånger så fort som 30 km/h, och bromssträckan ökar med kvadraten på hastigheten: 3 × 3 = 9 gånger. 9 × 6 meter blir ungefär 54 meter.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

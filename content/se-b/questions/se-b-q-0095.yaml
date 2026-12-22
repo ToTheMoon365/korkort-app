@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Rörelseenergin blir tre gånger större'
+    explanation:
+      sv: 'Fel. Rörelseenergin ökar med kvadraten på hastigheten, inte i samma takt som farten. Tre gånger högre fart ger nio gånger så stor rörelseenergi.'
   - id: b
     text:
       sv: 'Rörelseenergin blir sex gånger större'
+    explanation:
+      sv: 'Fel. Rörelseenergin ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger så stor rörelseenergi.'
   - id: c
     correct: true
     text:
       sv: 'Rörelseenergin blir nio gånger större'
+    explanation:
+      sv: 'Rätt. Rörelseenergin ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger så stor rörelseenergi.'
   - id: d
     text:
       sv: 'Rörelseenergin blir tolv gånger större'
+    explanation:
+      sv: 'Fel. Rörelseenergin ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger så stor rörelseenergi, inte tolv.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

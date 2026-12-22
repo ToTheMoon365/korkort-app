@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-4-10c
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 4 kap. 10 c §
+wording: |-
+  Föraren, annan ombordpersonal, ledsagare och ledare för en grupp skall vidta lämpliga åtgärder så att passagerare som är under femton år använder bilbälte eller annan särskild skyddsanordning och hjälpa passagerare att placera rullstol i enlighet med bestämmelserna i 10 b §.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

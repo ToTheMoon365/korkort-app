@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Reaktionssträckan förändras inte'
+    explanation:
+      sv: 'Fel. Reaktionssträckan beror på farten. Med dubbelt så hög hastighet hinner bilen dubbelt så långt innan du börjar bromsa.'
   - id: b
     correct: true
     text:
       sv: 'Reaktionssträckan fördubblas'
+    explanation:
+      sv: 'Rätt. Under reaktionstiden kör bilen med oförändrad fart. Med dubbelt så hög hastighet hinner bilen dubbelt så långt på samma tid.'
   - id: c
     text:
       sv: 'Reaktionssträckan blir 3 gånger längre'
+    explanation:
+      sv: 'Fel. Reaktionssträckan ökar i samma takt som farten. Dubbelt så hög hastighet ger dubbelt så lång reaktionssträcka.'
   - id: d
     text:
       sv: 'Reaktionssträckan blir 4 gånger längre'
+    explanation:
+      sv: 'Fel. Det är bromssträckan som blir fyra gånger längre när farten fördubblas. Reaktionssträckan fördubblas.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Den minskas till en femtedel.'
+    explanation:
+      sv: 'Fel. Bromssträckan ändras med kvadraten på hastigheten. Halva farten ger en fjärdedel så lång bromssträcka, inte en femtedel.'
   - id: b
     correct: true
     text:
       sv: 'Den minskas till en fjärdedel.'
+    explanation:
+      sv: 'Rätt. Bromssträckan ändras med kvadraten på hastigheten. Halva farten ger ½ × ½ = ¼, alltså en fjärdedel så lång bromssträcka.'
   - id: c
     text:
       sv: 'Den minskas till hälften.'
+    explanation:
+      sv: 'Fel. Bromssträckan ändras med kvadraten på hastigheten, inte i samma takt som farten. Halva farten ger en fjärdedel så lång bromssträcka.'
   - id: d
     text:
       sv: 'Den minskas till en tredjedel.'
+    explanation:
+      sv: 'Fel. Bromssträckan ändras med kvadraten på hastigheten. Halva farten ger en fjärdedel så lång bromssträcka.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

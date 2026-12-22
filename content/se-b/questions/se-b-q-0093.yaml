@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Kvinnor i ålder 18-24 år'
+    explanation:
+      sv: 'Fel. Unga kvinnor omkommer mer sällan med alkohol i kroppen än unga män. Andelen är störst bland män i åldern 18–24 år.'
   - id: b
     correct: true
     text:
       sv: 'Män i ålder 18-24 år'
+    explanation:
+      sv: 'Rätt. Bland personbilsförare som omkommer är andelen med alkohol i kroppen störst bland unga män i åldern 18–24 år.'
   - id: c
     text:
       sv: 'Kvinnor i ålder 30-45 år'
+    explanation:
+      sv: 'Fel. Andelen dödade förare med alkohol i kroppen är störst bland unga män i åldern 18–24 år.'
   - id: d
     text:
       sv: 'Män i ålder 30-45 år.'
+    explanation:
+      sv: 'Fel. Andelen dödade förare med alkohol i kroppen är störst bland yngre män, i åldern 18–24 år.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

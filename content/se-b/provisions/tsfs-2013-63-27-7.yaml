@@ -1,0 +1,11 @@
+kind: provision
+id: tsfs-2013-63-27-7
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+short: TSFS 2013:63
+number: TSFS 2013:63
+section: 27 kap. 7 §
+wording: |-
+  Bil som är utrustad med krockkudde framför sittplats för passagerare, med undantag för bil där krockkudden automatiskt sätts ur funktion när en bakåtvänd skyddsanordning för barn monteras eller används på sittplatsen ifråga, ska vara försedd med ett märke som på ett tydligt sätt varnar för den fara det innebär att montera och använda bakåtvänd skyddsanordning för barn på denna sittplats.
+source: https://transportstyrelsen.se/TSFS/TSFS%202013_63.pdf
+retrieved: 2026-12-22

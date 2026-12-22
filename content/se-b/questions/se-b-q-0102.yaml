@@ -12,29 +12,53 @@ options:
   - id: a
     text:
       sv: 'Bilens ägare har alltid ansvaret'
+    explanation:
+      sv: 'Fel. Det är föraren, inte bilens ägare, som ska se till att passagerare under 15 år använder bilbälte.'
   - id: b
     text:
       sv: '14-åringens föräldrar om de finns med i bilen.'
+    explanation:
+      sv: 'Fel. Föraren ska se till att passagerare under 15 år använder bilbälte, också när föräldrarna åker med.'
   - id: c
     correct: true
     text:
       sv: 'Föraren har alltid ansvaret.'
+    explanation:
+      sv: 'Rätt. Föraren ska se till att passagerare som är under 15 år använder bilbälte eller annan särskild skyddsanordning. För en 14-åring är det alltså föraren som ansvarar.'
   - id: d
     text:
       sv: '14-åringen själv eftersom passagerare över 10 år bär själva ansvaret.'
+    explanation:
+      sv: 'Fel. Föraren ansvarar för alla passagerare som är under 15 år, och en 14-åring är under 15.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 4 kap. 6 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 4 kap. 10 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 4 kap. 10 e §
+    section: 4 kap. 10 c §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 10 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 10 c §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

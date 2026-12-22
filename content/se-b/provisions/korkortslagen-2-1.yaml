@@ -1,0 +1,10 @@
+kind: provision
+id: korkortslagen-2-1
+package: se-b
+name: Körkortslagen
+number: 1998:488
+section: 2 kap. 1 §
+wording: |-
+  Personbil, lastbil, buss, motorcykel och moped klass I får köras endast av den som har ett gällande körkort för fordonet. Har släpfordon kopplats till en bil ska föraren ha körkortsbehörighet även för släpfordonet.
+source: https://data.riksdagen.se/dokument/sfs-1998-488.text
+retrieved: 2026-12-22

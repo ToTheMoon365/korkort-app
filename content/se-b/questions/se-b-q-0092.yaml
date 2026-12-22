@@ -12,17 +12,39 @@ options:
   - id: a
     text:
       sv: 'Då föraren börjar med att motionera och sedan badar i vatten som skyndar på alkoholförbränningen.'
+    explanation:
+      sv: 'Fel. Motion och bad påskyndar inte förbränningen. Levern förbränner alkoholen i sin egen takt.'
   - id: b
     text:
       sv: 'Då föraren håller noga koll på hur mycket han dricker och sedan räknar ut när han kan köra igen'
+    explanation:
+      sv: 'Fel. Att räkna ut när alkoholen är borta är osäkert, eftersom förbränningen varierar mellan personer och tillfällen. Redan 0,2 promille i blodet räknas som rattfylleri.'
   - id: c
     correct: true
     text:
       sv: 'Då föraren låter bilen stå hela dagen för att vara säker på att alkoholen inte inverkar vid körning'
+    explanation:
+      sv: 'Rätt. Efter en större mängd alkohol kan det finnas alkohol kvar i kroppen långt in på nästa dag, och redan 0,2 promille i blodet räknas som rattfylleri. Det säkraste är att låta bilen stå hela dagen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
+  - name: Lagen om straff för vissa trafikbrott
+    number: 1951:649
+    section: 4 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
+  - version: 1
+    language: sv
+    against: Lagen om straff för vissa trafikbrott (1951:649) 4 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z
