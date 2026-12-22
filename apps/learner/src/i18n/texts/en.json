@@ -691,6 +691,8 @@
     "smallNumbers": "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve",
     "readNext": "Read next",
     "startHere": "Start here",
+    "understoodCount": "{{done}} of {{total}}",
+    "understoodSpoken": "{{done}} of {{total}} moments understood",
     "freeToRead": "Free to read · {{minutes}} min",
     "readIn": "{{chapter}} · {{minutes}} min to read",
     "signInForAll": "Sign in for all {{moments}} moments",

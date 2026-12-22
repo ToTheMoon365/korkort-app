@@ -795,6 +795,8 @@
     "smallNumbers": "0,1,2,3,4,5,6,7,8,9,10,11,12",
     "readNext": "اقرأ التالي",
     "startHere": "ابدأ هنا",
+    "understoodCount": "{{done}} من {{total}}",
+    "understoodSpoken": "تم فهم {{done}} من {{total}} من المواضيع",
     "freeToRead": "مجاني للقراءة · {{minutes}} د",
     "readIn": "{{chapter}} · القراءة في {{minutes}} د",
     "signInForAll": "سجّل الدخول لكل المواضيع ({{moments}})",

@@ -1,5 +1,5 @@
-// The card on top of Övning (S43) and of the end of a session (S44), in
-// Övning's turquoise with a soft light from the top left (practice.css in
+// The card on top of Övning (S43), of the end of a session (S44) and, in its
+// own colours, of Teorikunskap (S39, D-183), here in Övning's turquoise with a soft light from the top left (practice.css in
 // docs/06-ux/mockups/src/home, D-175): a label and a title, the drawing of
 // what it opens, a meter with its figure, and a line. Every state keeps this
 // shape, so that the card keeps its place as the learner goes on.
@@ -172,13 +172,16 @@ export function AnswerStrip({ answers }: { answers: readonly boolean[] }) {
   );
 }
 
-/** The green progress to the first picture, on a white track. */
-export function ProgressMeter({ share }: { share: number }) {
+/** Green progress on a white track: to the first picture, or the moments understood (S39). */
+export function ProgressMeter({ share, testID }: { share: number; testID?: string }) {
   const fit = useFit();
   const percent = Math.round(Math.min(1, Math.max(0, share)) * 100);
   return (
     <View style={[styles.track, { height: 10 * fit, borderRadius: 6 * fit }]}>
-      <View style={[styles.progress, { width: `${String(percent)}%`, borderRadius: 6 * fit }]} />
+      <View
+        style={[styles.progress, { width: `${String(percent)}%`, borderRadius: 6 * fit }]}
+        testID={testID}
+      />
     </View>
   );
 }

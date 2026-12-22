@@ -691,6 +691,8 @@
     "smallNumbers": "noll,ett,två,tre,fyra,fem,sex,sju,åtta,nio,tio,elva,tolv",
     "readNext": "Läs härnäst",
     "startHere": "Börja här",
+    "understoodCount": "{{done}} av {{total}}",
+    "understoodSpoken": "{{done}} av {{total}} moment förstådda",
     "freeToRead": "Fri att läsa · {{minutes}} min",
     "readIn": "{{chapter}} · läs på {{minutes}} min",
     "signInForAll": "Logga in för alla {{moments}} moment",
