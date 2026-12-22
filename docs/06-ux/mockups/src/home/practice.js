@@ -30,23 +30,29 @@ const fillOf = m => `linear-gradient(90deg, ${mixHex(m.mark, '#ffffff', 0.3)}, $
 // ---------------------------------------------------------------- the drawings of the choices
 
 // Each way to practise has a drawing of its own in Övning's turquoise, made from the question card of Övning's
-// drawing: the mistakes with a red mark, the saved questions with a ribbon, the mixed questions as a shuffled
-// pair. Light from the top left, a soft shadow under each card.
+// drawing, with its mark on the tile's top left corner, half over its edge on a white ring, where it shows best
+// (the PO, 2026-12-22): the mistakes a red cross, the saved questions a bookmark, the mixed questions a shuffled
+// pair with the shuffle. Light from the top left, a soft shadow under each card.
 const cardDefs = id => `<defs><linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${lighter(PC.tint, 0.35)}"/></linearGradient></defs>`;
 const qCard = id => `<rect x="14.2" y="10.8" width="21" height="29" rx="3.6" fill="#1e2a3b" opacity=".1"/>
     <rect x="13.4" y="9.4" width="21" height="29" rx="3.6" fill="url(#${id}p)" stroke="${PC.pill}" stroke-width="1"/>
     <path d="M20.3 18.3C20.3 15.8 22 14.3 24 14.3C26 14.3 27.6 15.7 27.6 17.6C27.6 19.5 26.2 20.3 25.2 21.1C24.4 21.8 24 22.5 24 23.8" fill="none" stroke="${PC.ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="24" cy="27.3" r="1.45" fill="${PC.ink}"/><rect x="18.5" y="31.4" width="11" height="1.9" rx=".95" fill="${PC.line}"/>`;
-const markOn = (fill, body) => `<circle cx="34.6" cy="13" r="6.9" fill="#ffffff"/><circle cx="34.6" cy="13" r="5.7" fill="${fill}"/>${body}`;
+// The mark on the corner: its ring takes 46 % of the tile, and its centre stands on the curve of the corner.
+const cornerMark = (fill, body, size = 44) => { const d = 0.46 * size, at = (12 / 44) * size * (1 - Math.SQRT1_2) - d / 2;
+  return `<i class="cmark" style="width:${n(d)}px;height:${n(d)}px;top:${n(at)}px;left:${n(at)}px"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="#ffffff"/><circle cx="12" cy="12" r="10" fill="${fill}"/>${body}</svg></i>`; };
 const mistakesArt = (size = 44, done = false) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="12.4" ry="2" fill="${shadow}"/>
-    <g transform="rotate(-6 24 25)">${qCard(id)}</g>${markOn(done ? FLAG.good.mark : FLAG.wrong.mark, done
-      ? '<path d="M32.2 13.1l1.7 1.7 3.1-3.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
-      : '<path d="M32.7 11.1l3.8 3.8M36.5 11.1l-3.8 3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>')}`, size, true);
+    <g transform="rotate(-6 24 25)">${qCard(id)}</g>`, size, true) + cornerMark(done ? FLAG.good.mark : FLAG.wrong.mark, done
+      ? '<path d="M7.6 12.3l3 3 5.8-6.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>', size);
 const savedArt = (size = 44) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="12.4" ry="2" fill="${shadow}"/>
-    <g transform="rotate(5 24 25)">${qCard(id)}<path d="M28.8 7.6h5.4v11l-2.7-2-2.7 2z" fill="${PC.ink}"/></g>`, size, true);
+    <g transform="rotate(5 24 25)">${qCard(id)}</g>`, size, true)
+  + cornerMark(PC.ink, '<path d="M9.2 6.9h5.6a.8.8 0 0 1 .8.8v9.6l-3.6-2.6-3.6 2.6V7.7a.8.8 0 0 1 .8-.8z" fill="#fff"/>', size);
 const mixedArt = (size = 44) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="13.4" ry="2" fill="${shadow}"/>
     <g transform="rotate(-15 20 40)"><rect x="12.4" y="9.4" width="21" height="29" rx="3.6" fill="${PC.line}"/></g>
-    <g transform="rotate(8 26 40)">${qCard(id)}</g>${markOn(PC.ink, `<g transform="translate(31.1 9.5) scale(.29)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.shuffle}</g>`)}`, size, true);
+    <g transform="rotate(8 26 40)">${qCard(id)}</g>`, size, true)
+  + cornerMark(PC.ink, `<g transform="translate(6.96 6.96) scale(.42)" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.shuffle}</g>`, size);
 // The drawing of a sheet: a symbol of Lucide on a tile in Övning's colours.
 const iconTile = (name, size = 56) => tile2(PC, shadow => `<ellipse cx="24.4" cy="41.6" rx="11.4" ry="1.9" fill="${shadow}"/>
     <g transform="translate(12 10.4)" fill="none" stroke="${PC.ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g>`, size, true);
@@ -133,6 +139,13 @@ const Q = {
   explain: 'I en korsning utan vägmärken gäller högerregeln. Du har väjningsplikt mot den som kommer från höger.',
   source: ['Trafikförordningen', '3 kap. 18 §'],
 };
+// A second sample question, written from Trafikförordningen 3 kap. 53 §, which has no picture yet (D-176).
+const Q2 = {
+  area: AREA.rules.name, sign: 'signpost',
+  text: 'Får du stanna bilen fem meter före ett övergångsställe?',
+  options: ['Nej, inte inom tio meter före övergångsstället', 'Ja, om ingen gående är på väg över', 'Ja, om du stannar högst en minut'],
+  right: 0, chosen: -1,
+};
 const PR_CAR = ['#dcf2f4', '#a8dce3', '#5cb8c4', '#165c66'];
 const prScene = (w, h, box) => BOOK_CAR.reduce((svg, colour, i) => svg.split(colour).join(PR_CAR[i]),
   scene('crossroads', w, h, { numbers: false, design: [353, 188], box }));
@@ -146,16 +159,27 @@ const optCard = (text, kind, tap = false) => {
   if (kind === 'chosen') return `<div class="popt chosen${at}" style="border-color:${PC.line};background:${PC.tint}"><span class="pradio on" style="border-color:${PC.ink}"></span><span>${text}</span></div>`;
   return `<div class="popt${at}"><span class="pradio"></span><span>${text}</span></div>`;
 };
-const kindOf = (state, i) => {
-  if (state === 'chosen') return i === Q.chosen ? 'chosen' : '';
-  if (state === 'wrong') return i === Q.right ? 'right' : i === Q.chosen ? 'wrong' : '';
-  if (state === 'right') return i === Q.right ? 'right' : '';
+const kindOf = (state, i, q) => {
+  if (state === 'chosen') return i === q.chosen ? 'chosen' : '';
+  if (state === 'wrong') return i === q.right ? 'right' : i === q.chosen ? 'wrong' : '';
+  if (state === 'right') return i === q.right ? 'right' : '';
   return '';
 };
-const questionBody = (state, tapOption = -1) => `<div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
-    <div class="qtext">${Q.text}</div>
-    <div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
-    <div class="popts">${Q.options.map((text, i) => optCard(text, kindOf(state, i), i === tapOption)).join('')}</div>`;
+// The place of a question's picture while it has none (D-176), as PicturePlaceholder draws it in the app: a
+// calm road to the horizon in Övning's colours, where the sign of the question's test area stands.
+const placeholderOf = sign => `<div class="hcard qpic2 qplace" style="background:${PC.tint}">
+    <svg viewBox="0 0 320 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 76 C28 64 62 60 96 70 C118 76 136 82 160 82 C186 82 204 66 240 62 C272 58 300 66 320 72 V88 H0 Z" fill="${PC.pill}"/>
+      <path d="M0 88 H320 V176 H0 Z" fill="#ffffff" fill-opacity=".55"/><path d="M154 88 H166 L262 176 H58 Z" fill="#ffffff"/>
+      <path d="M154 88 L58 176 M166 88 L262 176" stroke="${PC.pill}" stroke-width="2"/>
+      ${[[126, 133, 1.6], [143, 155, 2.2], [164, 184, 3]].map(([a, b, w]) => `<line x1="160" y1="${a}" x2="160" y2="${b}" stroke="${PC.line}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}
+    </svg><span class="qsign">${icon(sign, 28, PC.ink)}</span></div>`;
+// The question: in a session of mixed questions its test area as a tag in Övning's colours, as the tags that
+// name what a page shows, and in a session of one area no tag, because the title names the area (D-176).
+const questionBody = (state, tapOption = -1, { q = Q, tag = false } = {}) => `${tag ? `<span class="atag" style="background:${PC.pill};color:${PC.ink}">${q.area}</span>` : ''}
+    <div class="qtext${tag ? ' tagged' : ''}">${q.text}</div>
+    ${q.sign ? placeholderOf(q.sign) : `<div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>`}
+    <div class="popts">${q.options.map((text, i) => optCard(text, kindOf(state, i, q), i === tapOption)).join('')}</div>`;
 // The feedback rises from the foot after Svara, as in Teorikunskap's check (SWR-APP-161): right or wrong, the
 // explanation, its source (S10), Fråga coachen (S17) and Rapportera fel (S20). Nästa fråga stands where the
 // button is.
@@ -165,16 +189,17 @@ const feedbackSheet = right => `<div class="prfeed ${right ? 'ok' : 'bad'}">
     <div class="srcline">${icon('scale', 14, PC.ink, 2)}<span>${Q.source[0]} <b style="color:${PC.ink}">${Q.source[1]}</b></span></div>
     <div class="factions"><span class="coachbtn" style="background:#ffffff;color:${PC.ink}">${icon('message-circle-question-mark', 18, PC.ink, 2)}Fråga coachen</span>
       <span class="reportlink">${icon('flag', 16, 'var(--muted)', 2)}Rapportera fel</span></div></div>`;
-// A screen of the session: the close button, which ends the session, the tally of the session in Övning's tag,
-// the tools, the question, and the button. The tools are round: with a second language (D-117) the button that
+// A screen of the session: the close button, which ends the session, after it in small type the title of the
+// session with its tally under it from the first answer, so that the question keeps the room (D-176), the
+// tools, the question, and the button. The tools are round: with a second language (D-117) the button that
 // names the other language, AR while the question shows in Swedish and SV while it shows in Arabic, and then
 // Spara and Lyssna, which keep their places at the right edge without it. With the feedback the page scrolls,
 // so that the answers stand over it, and the bar gets its line.
-const sessionScreen = ({ state, tally, button, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1, other = 'AR' }) => `<div class="phone">
-    <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption)}</div></div>
+const sessionScreen = ({ state, tally, button, title = Q.area, q = Q, tag = false, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1, other = 'AR' }) => `<div class="phone">
+    <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption, { q, tag })}</div></div>
     ${feedback ? '<div class="bar"></div>' : '<div class="footfade low"></div>'}${feedback}
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
-    <span class="tally" style="background:${PC.pill};color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</span>
+    <div class="stitle"><b>${title}</b>${tally ? `<i style="color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</i>` : ''}</div>
     <div class="qtools">${other ? `<span class="qround qlang"><b>${other}</b></span>` : ''}<span class="qround">${icon(saved ? 'bookmark-check' : 'bookmark', 20, saved ? PC.ink : 'var(--text)', 2)}</span>
       <span class="qround">${icon('volume-2', 20, 'var(--text)')}</span></div>
     <div class="gb"></div>${footOf(button, { off, tap: tap === 'button' })}${sheet}${statusBar}</div>`;
@@ -309,6 +334,8 @@ const PRACTICE_VIEW = {
   coach: () => coachScreen(COACH_TALK.theory),
   coachOther: () => coachScreen(COACH_TALK.other),
   report: () => sessionScreen({ state: 'wrong', tally: [7, 10], button: 'Nästa fråga', feedback: feedbackSheet(false), sheet: REPORT_SHEET }),
+  // A new session of mixed questions: the area's tag over the question, and the drawing in its picture's place.
+  mixed: () => sessionScreen({ state: 'open', title: 'Blandade frågor', q: Q2, tag: true, button: 'Svara', off: true }),
   mistakesDone: MISTAKES_DONE,
 };
 

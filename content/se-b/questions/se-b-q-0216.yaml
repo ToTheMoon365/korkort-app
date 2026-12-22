@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 6, question 6 (D-174).
+kind: question
+id: se-b-q-0216
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: dipping-main-beam
+text:
+  sv: 'Vilken belysning får inte användas samtidigt vid färd av personbil?'
+options:
+  - id: a
+    text:
+      sv: 'Helljus och dimljus'
+    explanation:
+      sv: 'Fel. Förbudet gäller dimljus och halvljus, eller annat ljus som ersätter halvljuset i dagsljus. Helljus och dimljus omfattas inte av förbudet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Halvljus och dimljus'
+    explanation:
+      sv: 'Rätt. Dimljus och halvljus får inte användas samtidigt. I dimma och vid kraftig nederbörd får dimljus användas i stället för halvljus.'
+  - id: c
+    text:
+      sv: 'Halvljus och parkeringsljus'
+    explanation:
+      sv: 'Fel. Förbudet gäller dimljus och halvljus. Parkeringsljuset behöver inte vara tänt när du använder halvljus, men det är inte förbjudet.'
+  - id: d
+    text:
+      sv: 'Helljus och parkeringsljus'
+    explanation:
+      sv: 'Fel. Förbudet gäller dimljus och halvljus. Parkeringsljuset behöver inte vara tänt när du använder helljus, men det är inte förbjudet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 68 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 71 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 68 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 71 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

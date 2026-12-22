@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 1, question 13 (D-174).
+kind: question
+id: se-b-q-0073
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: engine-heater
+text:
+  sv: 'På vilket sätt kan du påverka bränsleförbrukningen i din bil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Bränsleförbrukningen blir lägre om jag använder motorvärmare på vintern.'
+    explanation:
+      sv: 'Rätt. Med motorvärmare är motorn redan varm när du startar. En kall motor drar mycket mer bränsle de första kilometrarna och släpper ut mer avgaser.'
+  - id: b
+    text:
+      sv: 'Bränsleförbrukningen blir lägre om jag kör på låga växlar.'
+    explanation:
+      sv: 'Fel. Låga växlar ger höga varvtal och högre förbrukning. Förbrukningen blir lägre om du kör på hög växel med låga varvtal.'
+  - id: c
+    text:
+      sv: 'Bränsleförbrukningen blir högre om bilen får regelbunden service.'
+    explanation:
+      sv: 'Fel. Regelbunden service håller motorn och bilen i gott skick, och det håller nere förbrukningen. Det är en bil som inte får service som kan dra mer bränsle.'
+  - id: d
+    text:
+      sv: 'Bränsleförbrukningen blir högre om jag har högt lufttryck i däcken.'
+    explanation:
+      sv: 'Fel. Högre lufttryck ger lägre rullmotstånd, så förbrukningen blir inte högre. Det är för lågt lufttryck som ökar förbrukningen. Följ tillverkarens rekommendation.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

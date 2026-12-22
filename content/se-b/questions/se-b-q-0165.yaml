@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 46 (D-174).
+kind: question
+id: se-b-q-0165
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: registration-certificate
+text:
+  sv: 'Du ändrar din bil så att den inte överensstämmer med registreringsbeviset. När måste du registreringsbesikta bilen?'
+options:
+  - id: a
+    text:
+      sv: 'Inom 1 vecka'
+    explanation:
+      sv: 'Fel. Huvudregeln är en månad från det att ändringen gjordes. En vecka gäller bara en avställd bil, räknat från att avställningen upphörde.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Inom 1 månad'
+    explanation:
+      sv: 'Rätt. Har bilen ändrats så att den inte längre stämmer med utförandet när den besiktades, ska ägaren låta den registreringsbesiktas inom en månad från det att ändringen gjordes.'
+  - id: c
+    text:
+      sv: 'Inom 3 veckor'
+    explanation:
+      sv: 'Fel. Tiden är en månad, inte tre veckor. Registreringsbesiktningen ska ske inom en månad från det att ändringen gjordes.'
+  - id: d
+    text:
+      sv: 'Inom 3 månader'
+    explanation:
+      sv: 'Fel. Det är för lång tid. Registreringsbesiktningen ska ske inom en månad från det att ändringen gjordes.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 4 kap. 20 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 4 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

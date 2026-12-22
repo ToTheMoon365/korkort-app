@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.45
+version: 0.47
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -320,19 +320,19 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 - **Purpose:** answer one question.
 - **Shows** (D-175), in Övning's turquoise:
-  - at the top, the close button and the tally of the session, such as "7 av 9 rätt", and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
-  - the test area of the question;
-  - the question text, and the question image if there is one (C08), with a button that opens it in full screen (S09);
+  - at the top, the close button and after it, in small type, a title of one line that names what the session practises: Blandade frågor, the name of the test area, Mina fel, Sparade frågor or Dagens pass (D-176), with the tally of the session under it from the first answer, such as "7 av 9 rätt"; and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
+  - the test area of the question as a tag in Övning's colours, with room before the question; a session of one test area leaves the tag out, because its title names the area;
+  - the question text, and the question image (C08), with a button that opens it in full screen (S09). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
 - **Actions:**
-  - select an option and answer with Svara;
+  - select an option and answer with Svara, which gives a haptic of its own, one for right and a softer one for wrong, unless Vibrationer is off (D-176);
   - switch the language;
   - read aloud;
   - save the question;
   - end the session with the close button, which shows its end (S44).
 - **States:** no option selected, with Svara dimmed; an option selected; answered, which leads to S08.
 - **Notes:** the learner selects an option and then taps Svara, so that a slip of the finger does not count. The report of an error opens from the answer (S08).
-- **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129.
+- **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129, SWR-APP-215, SWR-APP-216, SWR-APP-224, SWR-APP-225.
 
 ### S08 Answer and explanation
 
@@ -341,14 +341,14 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Rätt" or "Inte riktigt", with its symbol (C09);
   - the chosen option marked as right or wrong, and the right option in green with "Rätt svar" (C07);
   - the explanation of the chosen option (C10);
-  - the source of the question, which opens its wording (C11, S10);
+  - the legal basis of the question as one quiet link: its first section, with how many more it cites, such as "Trafikförordningen 3 kap. 69 § och 2 till", which opens the wording of all of them together (C11, S10, D-176). The rules come before the course plan, which says what the learner shall know and not why the answer is right;
   - "Fråga coachen" (S17) and "Rapportera fel" (C15, S20);
   - the tools at the top, as on S07;
   - "Nästa fråga", where Svara stood.
 - **Actions:** read the explanation or the law, ask the coach, report an error, save, read aloud, switch the language, go to the next question, end the session.
 - **States:** right; wrong; the coach unavailable (SWR-APP-042).
 - **Notes:** the explanation of each option says why it is right or wrong. **Proposal:** let the learner also read the explanations of the options they did not choose.
-- **Requirements:** SWR-APP-005, SWR-APP-006, SWR-APP-009, SWR-APP-010, SWR-APP-011, SWR-APP-035, SWR-APP-053, SWR-APP-062, SWR-APP-064.
+- **Requirements:** SWR-APP-005, SWR-APP-006, SWR-APP-009, SWR-APP-010, SWR-APP-011, SWR-APP-035, SWR-APP-053, SWR-APP-062, SWR-APP-064, SWR-APP-215, SWR-APP-216, SWR-APP-221.
 
 ### S09 Image in full screen
 
@@ -356,15 +356,15 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the image on black, as large as the screen allows, with the close button, a hint on how to zoom, and buttons that zoom out and in with the size between them, such as "200 %" (D-175).
 - **Actions:** zoom to at least three times the size with the fingers or the buttons, pan, close.
 - **States:** loading; shown; zoomed.
-- **Requirements:** SWR-APP-004, SWR-APP-072.
+- **Requirements:** SWR-APP-004, SWR-APP-072, SWR-APP-223.
 
 ### S10 Wording of a provision
 
 - **Purpose:** read the law that an explanation rests on.
-- **Shows:** a sheet over the answer (C31, D-175), so that the learner keeps their place. The section is its title, such as "3 kap. 18 §", with the statute under it, such as "Trafikförordningen, SFS 1998:1276", then the full Swedish wording, and where and when it was taken. Some sections are over 1,300 characters long and have numbered lists, and the sheet scrolls.
+- **Shows:** a sheet over the answer (C31, D-175), so that the learner keeps their place. The section is its title, such as "3 kap. 18 §", with the statute under it, such as "Trafikförordningen, SFS 1998:1276", then the full Swedish wording, and where and when it was taken. When the question cites more than one section, the title is "Lagstöd", and each section heads its own statute and wording, in the order the question cites them (D-176). Some sections are over 1,300 characters long and have numbered lists, and the sheet scrolls.
 - **Actions:** read, scroll, copy the text with "Kopiera texten", go back with "Tillbaka till frågan".
 - **States:** shown, also without a connection.
-- **Requirements:** SWR-APP-011.
+- **Requirements:** SWR-APP-011, SWR-APP-221.
 
 ### S11 Exam start
 
@@ -447,7 +447,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the daily limit reached;
   - the coach unavailable, because of the network, the service or the monthly cost cap (SWR-APP-042). Everything else keeps working.
 - **Notes:** the coach answers in the content language shown (SWR-APP-036). It answers only about the question and the theory for the licence, and declines any other topic in a sentence or two (SWR-AI-005), so that it is no general chat.
-- **Requirements:** SWR-APP-035 to SWR-APP-042.
+- **Requirements:** SWR-APP-035 to SWR-APP-042, SWR-APP-222.
 
 ### S18 Road sign library
 
@@ -480,7 +480,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - something else.
 - **Actions:** choose a category, write a comment, send, cancel.
 - **States:** not complete; sending; sent; saved to send later, when there is no connection (SWR-APP-054).
-- **Requirements:** SWR-APP-053, SWR-APP-054.
+- **Requirements:** SWR-APP-053, SWR-APP-054, SWR-APP-221.
 
 ### S21 Report an official result
 
@@ -518,6 +518,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the other language, "Andra språk": a language to which the learner can switch a question with one tap, or none, the default (SWR-APP-145);
   - the appearance: system, light or dark (SWR-APP-074);
   - the read-aloud speed, from 0.75 to 1.5 times in steps of 0.25 (SWR-APP-067);
+  - "Vibrationer": on, the default, or off, which holds for every haptic of the app and stays on the phone (SWR-APP-227, D-176);
   - the study reminders, "Påminnelser": on or off, and their time. When the operating system does not let the app notify, a line says so, and a tap opens the app's notification settings (SWR-APP-051, SWR-APP-202, D-165);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
   - the account: the email address and the change of it (S25), access and purchase (S28), and signing out;
@@ -655,7 +656,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S41 The check of a moment
 
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
-- **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation. At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
+- **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
@@ -684,7 +685,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Actions:** Börja öva starts the session of the card on top, and Gör ett prov opens the start of an exam (S11). A tap on an area or a way to practise starts its session.
 - **States:** before the first picture; a week in; every area at or over the pass mark; without an account; a way to practise without questions, in grey, which cannot be chosen.
 - **Notes:** the share of each area comes from the same mastery estimates as the likely score (SWR-APP-175). Until S43 is built, the door of Övning on Home opens S06.
-- **Requirements:** SYS-001, SYS-006, SYS-020, SYS-021, SYS-028. Its software requirements come with its code.
+- **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-096, SWR-APP-212, SWR-APP-213, SWR-APP-214.
 
 ### S44 The end of a session
 
@@ -698,7 +699,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - after the last mistake of Mina fel: "Inga fel kvar", with "Bra jobbat! Du har svarat rätt på alla dina fel.", and Mina fel empty and grey.
 - **Actions:** Klar goes back to where the session began, and Öva vidare over it goes on practising (D-162). A tap on Mina fel or Din plan opens it.
 - **States:** a session of an area or a mix; the end of Mina fel; a session without answers, which goes back without S44.
-- **Requirements:** SYS-001, SYS-020. Its software requirements come with its code.
+- **Requirements:** SWR-APP-217 to SWR-APP-220.
 
 ## 8. Flows of the pilot
 
@@ -774,13 +775,13 @@ These are the building blocks that the designer specifies with all their variant
 | C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
 | C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
 | C07 | Answer option | S07, S08, S12, S15, S19 | Text or image option. States: not selected, pressed, selected, chosen and right, chosen and wrong, right but not chosen, after the answer, and in the exam | SWR-APP-003, SWR-APP-005, SWR-APP-015, SWR-APP-072 |
-| C08 | Question with image | S07, S12, S15 | Without an image, with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004 |
+| C08 | Question with image | S07, S12, S15 | Without an image, which in practice shows the drawing that holds its place (D-176), with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004, SWR-APP-224 |
 | C09 | Result of an answer | S08 | Right and wrong, each with an icon and a word | SWR-APP-005 |
 | C10 | Explanation | S08, S15 | The explanation text, the sources, and its actions | SWR-APP-009, SWR-APP-010 |
 | C11 | Legal source | S08, S15, S17 | A link with the name, number and section | SWR-APP-010, SWR-APP-011, SWR-APP-038 |
 | C12 | Language switch for a question | S07, S08, S12, S15 | One button, only when the learner has a secondary language: it names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (D-117, D-175) | SWR-APP-062 |
 | C13 | Read-aloud | S07, S08, S12 | Ready, reading, paused, and no voice installed, with help to install one | SWR-APP-064, SWR-APP-065, SWR-APP-066, SWR-APP-067 |
-| C14 | Save control | S07, S08 | Saved and not saved | SWR-APP-006 |
+| C14 | Save control | S07, S08 | Saved and not saved. Saved, the round fills in the part's ink with a white bookmark, and a note under the bar says "Sparad i Sparade frågor" for a moment, or "Borttagen från Sparade frågor" (the PO, 2026-12-22) | SWR-APP-006 |
 | C15 | Report control | S08, S15 | Rapportera fel, which opens S20 as a sheet over the answer (D-175) | SWR-APP-053 |
 | C16 | Remaining time | S12, S13 | Normal. **Proposal:** a low-time variant in the last 5 minutes, which must say nothing about the answers | SWR-APP-016 |
 | C17 | Question position | S12, S15 | "Question 12 of 70", with previous and next | SWR-APP-019 |
@@ -924,3 +925,5 @@ Practical notes:
 | 0.43 | 2026-12-22 | WP-136 built the next step of S01 with the plan's reasons, today's minutes on Din plan's door (C37), Mer idag? and what to bring in the foot (C38), and Här står du (C44). On the test day, after the warm-up, Mer idag? offers another warm-up. The PO approved these states, which the design did not draw, on 2026-12-22. |
 | 0.44 | 2026-12-22 | D-173: the test areas of S14 (C19) and S16 (C20, C21) on a bar that is orange under the pass mark and green at or over it, with the pass mark marked; Mina fel in S06 and the moments to read again on Teorikunskap's door (C37) in the flag of their meaning (C42). |
 | 0.45 | 2026-12-22 | D-175: the design of Övning (S43) and of a practice session, as the PO approved it: S07 with the tally and the tools at the top and one language button (C12), S08 rising from the foot with Rätt or Inte riktigt, S09 with the zoom's buttons, S10 and S20 as sheets over the answer, S17 answering only about the question, and S44, the end of a session, which is new. |
+| 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). After the PO's test on the phone: C14's note and filled round, and in practice the language button stays on a question that is not yet translated. |
+| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title after the close button that names what the session practises, with the tally under it, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). S08 shows the legal basis as one link that opens the wording of every section in S10, the rules before the course plan (SWR-APP-010). Svara gives a haptic for right and wrong in S07 and S41, and S24 gets Vibrationer, on or off (SWR-APP-226, SWR-APP-227). |

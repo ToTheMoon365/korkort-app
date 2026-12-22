@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 44 (D-174).
+kind: question
+id: se-b-q-0164
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: brake-warning-signs
+text:
+  sv: 'Varningslampan för färdbromsen tänds under färd. Vad ska du göra?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kör till närmast verkstad'
+    explanation:
+      sv: 'Fel. Varningslampan kan betyda att bromsarna inte fungerar som de ska. Stanna och kontrollera bromsvätskenivån innan du kör vidare.'
+  - id: b
+    text:
+      sv: 'Jag åtgärdar felet vid nästa service'
+    explanation:
+      sv: 'Fel. Ett fel på bromsarna kan inte vänta till nästa service. Stanna och kontrollera bromsvätskenivån direkt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag stannar omedelbart för att kontrollera bromsvätskenivån'
+    explanation:
+      sv: 'Rätt. Varningslampan kan betyda att det är för lite bromsvätska, till exempel på grund av en läcka. Stanna så snart det kan ske säkert och kontrollera bromsvätskenivån innan du kör vidare. I många bilar tänds samma lampa när parkeringsbromsen är åtdragen.'
+  - id: d
+    text:
+      sv: 'Jag fyller på bromsvätska vid nästa tankning'
+    explanation:
+      sv: 'Fel. Det kan inte vänta till nästa tankning. Är det för lite bromsvätska kan det finnas en läcka, och då kan bromsverkan försvinna. Stanna och kontrollera nivån direkt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

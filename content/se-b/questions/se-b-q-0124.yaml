@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 1, question 66 (D-174).
+kind: question
+id: se-b-q-0124
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Kan en bilförare bli straffad för rattfylleri om han eller hon har 0,1 promille alkohol i blodet?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, eftersom gränsen för rattfylleri går vid 0 promille'
+    explanation:
+      sv: 'Fel. Gränsen för rattfylleri är 0,2 promille, inte 0 promille. Under gränsen kan du ändå dömas om du är så påverkad att du inte kan köra på ett betryggande sätt.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, om föraren bedöms olämplig som bilförare'
+    explanation:
+      sv: 'Rätt. Under 0,2 promille kan du ändå dömas för rattfylleri, om du är så påverkad av alkohol att du inte kan antas köra på ett betryggande sätt.'
+  - id: c
+    text:
+      sv: 'Nej'
+    explanation:
+      sv: 'Fel. Du kan dömas för rattfylleri även under 0,2 promille, om du är så påverkad av alkohol att du inte kan antas köra på ett betryggande sätt.'
+  - id: d
+    text:
+      sv: 'Ja, men endast om föraren anses vållande till en trafikolycka'
+    explanation:
+      sv: 'Fel. Det krävs ingen olycka. Du kan dömas om du är så påverkad av alkohol att du inte kan antas köra på ett betryggande sätt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Lagen om straff för vissa trafikbrott
+    number: 1951:649
+    section: 4 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Lagen om straff för vissa trafikbrott (1951:649) 4 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

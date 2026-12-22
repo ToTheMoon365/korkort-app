@@ -1,0 +1,59 @@
+# The PO's own question bank, binder 3, question 11 (D-174).
+kind: question
+id: se-b-q-0146
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: winter-tyre-requirement
+text:
+  sv: 'Du kör en lätt lastbil i januari och det är halt väglag. Måste lastbilen ha vinterdäck?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja'
+    explanation:
+      sv: 'Rätt. Kravet på vinterdäck gäller även lätt lastbil. Den 1 december–31 mars ska den ha vinterdäck eller likvärdig utrustning när det är vinterväglag, alltså när det finns snö, is, snömodd eller frost på någon del av vägen.'
+  - id: b
+    text:
+      sv: 'Nej'
+    explanation:
+      sv: 'Fel. Kravet på vinterdäck gäller lätt lastbil på samma sätt som personbil, den 1 december–31 mars när det är vinterväglag.'
+  - id: c
+    text:
+      sv: 'Ja, enbart om lastbilen har tillkopplat släp.'
+    explanation:
+      sv: 'Fel. Kravet gäller lastbilen själv, med eller utan släp. Har den släpvagn ska även släpvagnen ha vinterdäck eller likvärdig utrustning.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 18 a §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 18 a §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

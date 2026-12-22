@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 10 (D-174).
+kind: question
+id: se-b-q-0070
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: exhaust-pollutants
+text:
+  sv: 'Vilket ämne i avgaserna bidrar till försurningen i våra skogar och sjöar?'
+options:
+  - id: a
+    text:
+      sv: 'Kolväten'
+    explanation:
+      sv: 'Fel. Kolväten skadar hälsan och bidrar till marknära ozon, men det är kväveoxiderna som bidrar till försurningen av skog och sjöar.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Kväveoxider'
+    explanation:
+      sv: 'Rätt. Kväveoxider från avgaserna bildar syror i luften. De följer med nederbörden ner och försurar mark, skog och sjöar.'
+  - id: c
+    text:
+      sv: 'Kolmonoxid'
+    explanation:
+      sv: 'Fel. Kolmonoxid är giftig att andas in, men den bidrar inte till försurningen. Det gör kväveoxiderna.'
+  - id: d
+    text:
+      sv: 'Koldioxid'
+    explanation:
+      sv: 'Fel. Koldioxid bidrar främst till växthuseffekten. Det är kväveoxiderna i avgaserna som bidrar till försurningen av skog och sjöar.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

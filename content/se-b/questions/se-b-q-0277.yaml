@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 29 (D-174).
+kind: question
+id: se-b-q-0277
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: head-restraints
+text:
+  sv: 'Är det någon skillnad mellan män och kvinnor när det gäller risken att få nackskador av pisksnärtstyp (whiplash) vid en trafikolycka?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, män löper större risk att få nackskador.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Nej, det är ingen skillnad'
+  - id: c
+    text:
+      sv: 'Ja, kvinnor löper större risk att få nackskador.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

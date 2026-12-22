@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-4-5
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 4 kap. 5 §
+wording: |-
+  Fordon som dras av ett annat fordon skall vara kopplade på ett från trafiksäkerhetssynpunkt tillfredsställande sätt.
+
+  Vid färd på väg skall kopplingsanordningen vara tydligt utmärkt om det dragna fordonet inte är inrättat för koppling till dragfordonet och avståndet mellan fordonen överstiger 2,0 meter.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

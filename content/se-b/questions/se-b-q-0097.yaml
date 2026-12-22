@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 38 (D-174).
+kind: question
+id: se-b-q-0097
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Vilket av följande påverkar reaktionssträckans längd?'
+options:
+  - id: a
+    text:
+      sv: 'Väglaget'
+    explanation:
+      sv: 'Fel. Väglaget påverkar bromssträckan, men inte reaktionssträckan. Under reaktionstiden har du ännu inte börjat bromsa.'
+  - id: b
+    text:
+      sv: 'Fordonets skick'
+    explanation:
+      sv: 'Fel. Fordonets skick påverkar bromssträckan, men inte reaktionssträckan. Under reaktionstiden har du ännu inte börjat bromsa.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förarens tillstånd'
+    explanation:
+      sv: 'Rätt. Reaktionssträckan beror på farten och på hur snabbt du reagerar. Trötthet, alkohol, stress och distraktion gör att du reagerar långsammare, så att bilen hinner längre innan du börjar bromsa.'
+  - id: d
+    text:
+      sv: 'Väderleken'
+    explanation:
+      sv: 'Fel. Väderleken påverkar väglaget och därmed bromssträckan. Reaktionssträckan beror på farten och på hur snabbt du reagerar.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

@@ -1,0 +1,41 @@
+# The PO's own question bank, binder 6, question 50 (D-174).
+kind: question
+id: se-b-q-0253
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: speed-and-injury-risk
+text:
+  sv: 'Vilket påstående är rätt angående trafikolyckor?'
+options:
+  - id: a
+    text:
+      sv: 'De flesta dödsolyckor inträffar inom tätbebyggt område, eftersom det är tät och snabb trafik där.'
+    explanation:
+      sv: 'Fel. I tätbebyggt område är hastigheterna oftast lägre. De flesta dödsolyckor inträffar utanför tätbebyggt område, där hastigheten är hög.'
+  - id: b
+    text:
+      sv: 'De flesta dödsolyckor inträffar hos förare som är över 65 år eftersom de oftast har sämre reaktionsförmåga.'
+    explanation:
+      sv: 'Fel. Äldre förare kan ha sämre reaktionsförmåga, men de flesta dödsolyckor gäller inte förare över 65 år. De flesta inträffar utanför tätbebyggt område, där hastigheten är hög.'
+  - id: c
+    correct: true
+    text:
+      sv: 'De flesta dödsolyckor inträffar utanför tätbebyggt område, eftersom hastigheten är hög där.'
+    explanation:
+      sv: 'Rätt. De flesta dödsolyckor inträffar på vägar utanför tätbebyggt område. Där är hastigheten högre, och ju högre hastighet, desto större blir krockvåldet och desto svårare blir skadorna.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

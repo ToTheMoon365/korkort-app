@@ -1,1 +1,1 @@
-export { PracticeScopeScreen as default } from '../../src/screens/PracticeScopeScreen';
+export { PracticeScreen as default } from '../../src/screens/PracticeScreen';

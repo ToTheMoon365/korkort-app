@@ -1,0 +1,16 @@
+kind: provision
+id: trafikforordningen-10-1
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 10 kap. 1 §
+# The part of the section that the items cite: the introduction and point 16,
+# on stopping and parking.
+wording: |-
+  Särskilda trafikregler får, utom i de fall som avses i 10 och 14 §§, meddelas genom lokala trafikföreskrifter för en viss väg eller vägsträcka eller för samtliga vägar inom ett visst område eller för ett område eller en färdled i terräng. Särskilda trafikregler om stannande eller parkering får även meddelas genom lokala trafikföreskrifter för samtliga vägar som inte är enskilda inom ett visst område.
+
+  De särskilda trafikreglerna får gälla följande:
+
+  16. Tillåtelse att stanna eller parkera fordon med avvikelse från bestämmelserna i 3 kap. 48 §, 49 a § första stycket, 52 §, 53 § första stycket 2-5, 9 och 10, 54 §, 55 § första stycket 3-5 eller 8 kap. 1 och 1 a §§ eller förbud mot att parkera eller mot att stanna och parkera fordon.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

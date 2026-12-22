@@ -344,7 +344,7 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
 
-    expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+    expect(screen.getByTestId('practice-session')).toBeOnTheScreen();
   });
 });
 
@@ -623,7 +623,7 @@ describe('the road and the pages of the plan (SWR-APP-165, SWR-APP-210, D-166)',
 
     await fireEvent.press(screen.getByTestId('plan-page-mistakes'));
 
-    expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+    expect(screen.getByTestId('practice-session')).toBeOnTheScreen();
   });
 
   it('TC-APP-166 gives the likely score from the 20th answer, and opens Teorikunskap, the progress and the saved questions', async () => {
@@ -646,7 +646,7 @@ describe('the road and the pages of the plan (SWR-APP-165, SWR-APP-210, D-166)',
     });
 
     await fireEvent.press(screen.getByTestId('plan-page-saved'));
-    expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+    expect(screen.getByTestId('practice-session')).toBeOnTheScreen();
     await act(() => {
       router.back();
     });

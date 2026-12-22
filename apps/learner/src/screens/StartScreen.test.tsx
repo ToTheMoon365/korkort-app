@@ -23,7 +23,7 @@ import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/devi
 import { CheckScreen } from './CheckScreen';
 import { PartUnderDevelopmentScreen } from './PartUnderDevelopmentScreen';
 import { PlanScreen } from './PlanScreen';
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
@@ -31,7 +31,7 @@ const routes = {
   index: StartScreen,
   soon: PartUnderDevelopmentScreen,
   plan: PlanScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'book/check': CheckScreen,
 };
 
@@ -161,7 +161,7 @@ describe('Home as a hub (D-148, D-161, D-163)', () => {
 
     await fireEvent.press(screen.getByTestId('door-practice'));
 
-    expect(screen.getByTestId('scope-all')).toBeOnTheScreen();
+    expect(screen.getByTestId('practice')).toBeOnTheScreen();
   });
 
   it('opens Din plan (S32) from its door', async () => {

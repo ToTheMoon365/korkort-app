@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 4, question 54 (D-174).
+kind: question
+id: se-b-q-0186
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: stopping-on-the-right-side
+text:
+  sv: 'Du vill parkera nära en busshållplats som saknar markering. Inom vilket område är det förbjudet att parkera?'
+options:
+  - id: a
+    text:
+      sv: 'Från 12 meter före till 12 meter efter hållplatsmärket.'
+    explanation:
+      sv: 'Fel. När hållplatsen saknar markering gäller förbudet från tjugo meter före till fem meter efter hållplatsmärket.'
+  - id: b
+    text:
+      sv: 'Från 24 meter före till direkt efter hållplatsmärket'
+    explanation:
+      sv: 'Fel. När hållplatsen saknar markering gäller förbudet från tjugo meter före till fem meter efter hållplatsmärket.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Från 20 meter före till 5 meter efter hållplatsmärket.'
+    explanation:
+      sv: 'Rätt. Om inget annat anges gäller förbudet från tjugo meter före till fem meter efter busshållplatsmärket när hållplatsen saknar markering. Där får du bara stanna för på- eller avstigning som kan ske utan hinder för linjetrafiken.'
+  - id: d
+    text:
+      sv: 'Från 10 meter före till 10 meter efter hållplatsmärket.'
+    explanation:
+      sv: 'Fel. När hållplatsen saknar markering gäller förbudet från tjugo meter före till fem meter efter hållplatsmärket.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 54 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 10 kap. 1 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 54 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 10 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

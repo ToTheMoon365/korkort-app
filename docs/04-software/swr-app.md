@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.66
+version: 1.69
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -150,6 +150,210 @@ verification: test
 rationale: Targeted repetition of mistakes is the simplest form of adaptive practice.
 ```
 
+### SWR-APP-213 Card on top of Övning
+
+The app shall show on top of Övning (S43) the practice that the page's main button starts: questions from every test area until the learner has answered 20 questions of the package, then the test area with the lowest expected share of right answers, and an exam simulation once the expected share of every test area is at or over the pass mark's share of the scored questions.
+
+```req
+id: SWR-APP-213
+title: Card on top of Övning
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-001, SYS-021, SYS-028
+sources: D-163, D-175
+verification: test
+rationale: The learner starts the practice that helps most now with one tap, and the card says why (D-175). The 20 answers are those after which Home shows the likely score (SWR-APP-175), and the shares are that estimate's.
+```
+
+### SWR-APP-214 Test areas on Övning
+
+The app shall list each test area of the package on Övning (S43): in the package's order with its number of questions until the learner has answered 20 questions of the package, and from then on with its expected share of right answers on a bar against the pass mark, as SWR-APP-212 shows it, the lowest share first.
+
+```req
+id: SWR-APP-214
+title: Test areas on Övning
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-028, SYS-001
+sources: D-173, D-175
+verification: test
+rationale: The learner sees the weak and the strong areas where they choose what to practise, in the colours of Här står du (D-173).
+```
+
+### SWR-APP-215 Tally of a session
+
+The app shall show at the top of a practice session its right answers out of its answers so far, such as "7 av 9 rätt".
+
+```req
+id: SWR-APP-215
+title: Tally of a session
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-001
+sources: D-175
+verification: test
+rationale: The learner sees how the session goes without leaving the question (D-175).
+```
+
+### SWR-APP-224 Place of a missing picture
+
+When a question of a practice session has no picture, the app shall show in the picture's place a drawing in Övning's colours with the sign of the question's test area, which screen readers skip.
+
+```req
+id: SWR-APP-224
+title: Place of a missing picture
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: Every question shall have a picture (D-176). Until WP-147 makes them, the drawing holds the picture's frame, so that nothing moves once the picture comes.
+```
+
+### SWR-APP-225 Title of a practice session
+
+The app shall show beside the close button of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Mina fel, Sparade frågor or Dagens pass.
+
+```req
+id: SWR-APP-225
+title: Title of a practice session
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: The learner sees what the session practises, as every page names what it shows (D-176).
+```
+
+### SWR-APP-226 Haptic of an answer
+
+When the learner answers with Svara in practice or in the check of a moment, the app shall give a haptic, one for a right answer and another for a wrong answer, unless the learner has turned haptics off.
+
+```req
+id: SWR-APP-226
+title: Haptic of an answer
+type: functional
+status: verified
+priority: could
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation gives none, because it must not tell the answer.
+```
+
+### SWR-APP-227 Setting of haptics
+
+The app shall let the learner turn its haptics on or off in Inställningar, keep the choice on the device between app starts, and give no haptic while they are off.
+
+```req
+id: SWR-APP-227
+title: Setting of haptics
+type: functional
+status: verified
+priority: could
+phase: pilot
+parents: SYS-060
+sources: D-176
+verification: test
+rationale: Some learners do not want the phone to vibrate (D-176).
+```
+
+### SWR-APP-217 End of a practice session
+
+When the learner ends a practice session in which they have answered at least one question, the app shall show the end of the session (S44) with its answers, its test area and its minutes, its right answers out of its answers, each answer in the order given as right or wrong, and how many of its questions are now in Mina fel.
+
+```req
+id: SWR-APP-217
+title: End of a practice session
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-001, SYS-006
+sources: D-175
+verification: test
+rationale: The learner sees what the session gave and where its mistakes went (D-175). A session without answers goes back at once, because it has nothing to sum up.
+```
+
+### SWR-APP-218 Gain of a session
+
+When the learner had answered 20 questions of the package before a practice session, its end (S44) shall show the expected share of right answers before and after the session on a bar against the pass mark, with the change in percentage points, of the session's test area, or of all test areas together for a session that was not of one test area.
+
+```req
+id: SWR-APP-218
+title: Gain of a session
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-020, SYS-028
+sources: D-175
+verification: test
+rationale: The learner sees that the practice moves the share that Övning and Home show (D-175). Before the 20th answer the estimate is not shown (SWR-APP-175), and the first result on Home marks the 20th answer (SWR-APP-182).
+```
+
+### SWR-APP-219 Mina fel and Din plan at the end of a session
+
+The end of a practice session (S44) shall show the questions in Mina fel with how many of them the session added, and today's study minutes against the daily goal, and start a session of Mina fel or open Din plan when the learner taps them.
+
+```req
+id: SWR-APP-219
+title: Mina fel and Din plan at the end of a session
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-220, SYS-001
+sources: D-165, D-175
+verification: test
+rationale: The learner sees where the session's mistakes went and what it added to today's goal (SWR-APP-211, D-175).
+```
+
+### SWR-APP-220 No mistakes left
+
+When a session of mistakes has no question left whose most recent answer is wrong, the app shall say at its end that no mistakes are left.
+
+```req
+id: SWR-APP-220
+title: No mistakes left
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-006
+sources: D-175
+verification: test
+rationale: Mina fel empties as the learner answers each mistake right, and the end says so (D-175).
+```
+
+### SWR-APP-223 Zoom buttons
+
+The image in full screen (S09) shall offer a button that zooms in and a button that zooms out, with the size between them in percent.
+
+```req
+id: SWR-APP-223
+title: Zoom buttons
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-003, SYS-062
+sources: D-175
+verification: test
+rationale: A learner who cannot pinch can still zoom, and the size says how far (D-175, WCAG 2.2, 2.5.7).
+```
+
 ## 2. Explanations and sources
 
 ### SWR-APP-009 Explanation for the chosen option
@@ -170,7 +374,7 @@ rationale: An explanation of the specific choice addresses the learner's actual 
 
 ### SWR-APP-010 Source with the explanation
 
-The app shall show every source reference of the current question with its explanation, as the name of the statute, ordinance or regulation, its number and the section.
+The app shall show with the explanation of the current question its legal basis: at least its first source reference, as the name of the statute, ordinance or regulation and the section, with how many more the question cites, and every source reference in full, with its number, at most one tap away.
 
 ```req
 id: SWR-APP-010
@@ -180,8 +384,9 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-010
+sources: D-176
 verification: test
-rationale: The learner sees why the answer is right, not only that it is right.
+rationale: The learner sees why the answer is right, not only that it is right. A link for each of up to eight sections was too many to be of use, so practice shows one link that opens them all (D-176).
 ```
 
 ### SWR-APP-011 Provision wording
@@ -198,6 +403,23 @@ phase: pilot
 parents: SYS-011
 verification: test
 rationale: Statutes and regulations are free to use and can be read offline.
+```
+
+### SWR-APP-221 Sheets over the answer
+
+The app shall open the wording of a provision (S10) and the report of an error (S20) from the answer of a practice question as a sheet over the session, which shows the same question and answer when it closes.
+
+```req
+id: SWR-APP-221
+title: Sheets over the answer
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-011, SYS-048
+sources: D-175
+verification: test
+rationale: The learner reads the law or reports an error without losing their place in the session (D-175).
 ```
 
 ## 3. Exam simulation
@@ -709,6 +931,23 @@ verification: test
 rationale: An AI outage shall not stop core study (STK-047).
 ```
 
+### SWR-APP-222 Coach's question and scope
+
+The coach (S17) shall show the question that it is about with its right answer, and say under its title that it answers only about the question and the theory for the licence.
+
+```req
+id: SWR-APP-222
+title: Coach's question and scope
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-175, ADR-005
+verification: test
+rationale: The learner sees what the coach answers about, so that it is not taken for a general chat (SWR-AI-005, D-175).
+```
+
 ## 6. Study content
 
 ### SWR-APP-043 Road sign library
@@ -1082,6 +1321,23 @@ parents: SYS-056
 sources: D-117
 verification: test
 rationale: A learner reads in one language and checks a hard question in the one other language they know, without a choice of four on every question.
+```
+
+### SWR-APP-216 One language button
+
+When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; in a practice session, on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
+
+```req
+id: SWR-APP-216
+title: One language button
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-056
+sources: D-117, D-175
+verification: test
+rationale: One button in the round tools at the top replaces two pills, and its name says where it leads (D-175). The switch keeps the answer, as SWR-APP-062 asks.
 ```
 
 ## 9. Read-aloud
@@ -3672,3 +3928,6 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.64 | 2026-12-22 | WP-136 builds Home's next step, today's minutes and Här står du (D-172). SWR-APP-170, SWR-APP-181 and SWR-APP-182 are verified, because TC-APP-134, TC-APP-167 and TC-APP-141 passed. |
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
 | 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
+| 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
+| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |
+| 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |

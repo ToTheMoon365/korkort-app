@@ -15,7 +15,7 @@ import * as releases from '../content/releases';
 import { BookScreen } from '../screens/BookScreen';
 import { CheckScreen } from '../screens/CheckScreen';
 import { LessonScreen } from '../screens/LessonScreen';
-import { PracticeScopeScreen } from '../screens/PracticeScopeScreen';
+import { PracticeScreen } from '../screens/PracticeScreen';
 import { PracticeSessionScreen } from '../screens/PracticeSessionScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { openStore } from '../store/StoreProvider';
@@ -27,7 +27,7 @@ const routes = {
   'book/index': BookScreen,
   'book/lesson': LessonScreen,
   'book/check': CheckScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
 

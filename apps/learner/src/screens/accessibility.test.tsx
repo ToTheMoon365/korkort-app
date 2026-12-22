@@ -135,7 +135,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
 
     await press('Testförordningen (2026:1) 2 kap. 1 §', 'link');
     expectAccessible();
-    await press('Tillbaka');
+    await press('Tillbaka till frågan');
 
     await fireEvent.press(screen.getByRole('imagebutton', { name: 'Testmärke Z1' }));
     expectAccessible();
@@ -158,7 +158,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Avsluta');
     expectAccessible();
 
-    await press('Mina fel, 1 fråga');
+    await press('Mina fel, 1 fråga, 1 ny');
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
     await press('Svara');
     await press('Nästa fråga');
@@ -210,6 +210,8 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
   it('reports: an error in a question and the result of an official test', async () => {
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
+    await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().wrong}`));
+    await press('Svara');
     await press('Rapportera fel');
     expectAccessible();
     await press('Rätt svar är fel', 'radio');
@@ -299,12 +301,12 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
 
     await press('Jag förstår');
     expectAccessible();
-    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Varför?');
+    await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Varför?');
     await press('Skicka');
     await screen.findByText('Regeln gäller här, eftersom vägen saknar skyltar.');
     expectAccessible();
 
-    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Och nu?');
+    await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Och nu?');
     await press('Skicka');
     await screen.findByText(/dagens alla frågor/);
     expectAccessible();

@@ -1,0 +1,68 @@
+# The PO's own question bank, binder 1, question 52 (D-174).
+kind: question
+id: se-b-q-0111
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: probationary-period
+text:
+  sv: 'Vilka krav ställs på en privat handledare för att du ska kunna övningsköra med honom?'
+options:
+  - id: a
+    text:
+      sv: 'Handledaren måste ha körkort sedan tre år tillbaka.'
+    explanation:
+      sv: 'Fel. Det räcker inte att ha haft körkort i tre år. Handledaren måste vara godkänd, ha fyllt 24 år och ha haft körkort i minst fem av de senaste tio åren.'
+  - id: b
+    text:
+      sv: 'Eleven har ansvar för körningen enligt lagen.'
+    explanation:
+      sv: 'Fel. Vid övningskörning räknas handledaren som förare. Det är alltså handledaren som har förarens ansvar.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Handledaren måste vara godkänd.'
+    explanation:
+      sv: 'Rätt. Den som har uppsikt vid privat övningskörning måste vara godkänd som handledare. För att bli godkänd måste handledaren bland annat ha fyllt 24 år och ha haft körkort i minst fem av de senaste tio åren.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 4 kap. 5 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 4 kap. 7 §
+  - name: Körkortsförordningen
+    number: 1998:980
+    section: 4 kap. 7 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 4 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 4 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Körkortsförordningen (1998:980) 4 kap. 7 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

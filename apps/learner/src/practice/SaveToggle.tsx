@@ -6,13 +6,19 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '../design/AppText';
+import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { RoundTool } from '../design/RoundTool';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { useStore } from '../store/StoreProvider';
 
 interface SaveToggleProps {
   packageId: string;
   questionId: string;
+  /** The ink of a part, in which a round tool at the top of a question shows that it is saved (D-175). */
+  roundInk?: string;
+  /** Tells the screen that the learner saved the question or took it off the list, so that it can say so. */
+  onChange?: (saved: boolean) => void;
 }
 
 /**
@@ -21,10 +27,33 @@ interface SaveToggleProps {
  * the question and with its explanation. Give it the question's ID as its
  * key, so that it reads the state of each new question.
  */
-export function SaveToggle({ packageId, questionId }: SaveToggleProps) {
+export function SaveToggle({ packageId, questionId, roundInk, onChange }: SaveToggleProps) {
   const { t } = useTranslation();
   const db = useStore();
   const [saved, setSaved] = useState(() => isSaved(db, packageId, questionId));
+  if (roundInk !== undefined) {
+    return (
+      <RoundTool
+        role="togglebutton"
+        label={t('practice.save')}
+        checked={saved}
+        fill={saved ? roundInk : undefined}
+        onPress={() => {
+          const next = toggleSaved(db, packageId, questionId, Date.now());
+          setSaved(next);
+          selectionHaptic();
+          onChange?.(next);
+        }}
+        testID="save-question"
+      >
+        <Icon
+          icon={saved ? BookmarkCheck : Bookmark}
+          colour={saved ? colours.surface : colours.text}
+          size={20}
+        />
+      </RoundTool>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="togglebutton"

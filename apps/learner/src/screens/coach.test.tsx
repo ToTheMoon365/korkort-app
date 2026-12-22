@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import type { CoachEvent } from '@kortklar/coach/protocol';
 import { parseRelease } from '@kortklar/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
@@ -27,7 +27,7 @@ import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
 import { ExamStartScreen } from './ExamStartScreen';
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { ProvisionScreen } from './ProvisionScreen';
@@ -42,7 +42,7 @@ const routes = {
   coach: CoachScreen,
   progress: ProgressScreen,
   'sign-in': SignInScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   'practice/provision': ProvisionScreen,
   'exam/index': ExamStartScreen,
@@ -140,7 +140,7 @@ async function openCoach() {
 }
 
 async function ask(text: string) {
-  await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), text);
+  await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), text);
   await press('Skicka');
 }
 
@@ -149,6 +149,46 @@ function shownQuestion(): string {
   const card = screen.getByTestId(/^question-test-q-/);
   return String(card.props.testID).replace(/^question-/, '');
 }
+
+describe("the coach's question and scope (SWR-APP-222)", () => {
+  it('TC-APP-178 says what the coach answers about, and shows the question with its right answer', async () => {
+    await practiseOneQuestion();
+    await press('Fråga coachen');
+
+    expect(screen.getByTestId('coach-part')).toHaveTextContent('Övning');
+    expect(screen.getByRole('header', { name: 'Fråga coachen' })).toBeOnTheScreen();
+    expect(screen.getByTestId('coach-scope')).toHaveTextContent(
+      'Coachen svarar bara om frågan och teorin för körkortet.',
+    );
+    const subject = within(screen.getByTestId('coach-subject'));
+    expect(subject.getByText('Frågan')).toBeOnTheScreen();
+    expect(subject.getByText('Testfråga 1 i testområde 2: vilket svar är rätt?')).toBeOnTheScreen();
+    expect(subject.getByLabelText('Rätt svar: Svar A')).toBeOnTheScreen();
+    await press('Jag förstår');
+    // The question and its right answer stay over the conversation.
+    expect(screen.getByLabelText('Rätt svar: Svar A')).toBeOnTheScreen();
+    const field = screen.getByLabelText('Vad undrar du om frågan?');
+    expect(field).toHaveProp('placeholder', 'Vad undrar du om frågan?');
+    // The count of characters shows while the learner writes.
+    expect(screen.queryByTestId('coach-characters')).toBeNull();
+    await fireEvent.changeText(field, 'Varför?');
+    expect(screen.getByTestId('coach-characters')).toHaveTextContent('7 av 500 tecken');
+  });
+
+  it("takes the exam's tag when the exam review opens it", async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    await press(/^Prov, /);
+    await press('Starta provet');
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    await press('Lämna in provet');
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    await press('Gå igenom provet');
+    await press('Fråga coachen');
+
+    expect(screen.getByTestId('coach-part')).toHaveTextContent('Prov');
+    expect(screen.getByTestId('coach-scope')).toBeOnTheScreen();
+  });
+});
 
 describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
   it('TC-APP-028 asks about a practice question in the content language shown, with at most 500 characters', async () => {
@@ -165,7 +205,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     expect(
       screen.getByText('سؤال الاختبار 1 في مجال الاختبار 2: ما الإجابة الصحيحة؟'),
     ).toBeOnTheScreen();
-    const field = screen.getByLabelText('Din fråga till coachen');
+    const field = screen.getByLabelText('Vad undrar du om frågan?');
     expect(field).toHaveProp('maxLength', 500);
     await fireEvent.changeText(field, 'x'.repeat(500));
     expect(screen.getByTestId('coach-characters')).toHaveTextContent('500 av 500 tecken');
@@ -220,7 +260,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     });
 
     expect(screen.getByText('Logga in för att fråga coachen.')).toBeOnTheScreen();
-    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+    expect(screen.queryByLabelText('Vad undrar du om frågan?')).toBeNull();
     await press('Logga in');
     expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
   });
@@ -231,7 +271,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     await press('Fråga coachen');
 
     expect(screen.getByText('Coachen öppnar när pilotens server är i drift.')).toBeOnTheScreen();
-    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+    expect(screen.queryByLabelText('Vad undrar du om frågan?')).toBeNull();
   });
 });
 
@@ -296,7 +336,7 @@ describe('the answer (SWR-APP-037, SWR-APP-038)', () => {
       ),
     ).toBeOnTheScreen();
     expect(screen.queryByText('Det här')).toBeNull();
-    expect(screen.getByLabelText('Din fråga till coachen')).toHaveProp(
+    expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp(
       'value',
       'En fråga som coachen avböjer',
     );
@@ -317,7 +357,7 @@ describe('the AI notice and label (SWR-APP-039, SWR-APP-040)', () => {
     await press('Fråga coachen');
 
     expect(screen.getByRole('header', { name: 'Svaren skapas av AI' })).toBeOnTheScreen();
-    expect(screen.queryByLabelText('Din fråga till coachen')).toBeNull();
+    expect(screen.queryByLabelText('Vad undrar du om frågan?')).toBeNull();
     await press('Jag förstår');
     await ask('Första frågan?');
     await screen.findByText('Svar ett.');
@@ -328,7 +368,7 @@ describe('the AI notice and label (SWR-APP-039, SWR-APP-040)', () => {
     await press('Tillbaka');
     await press('Fråga coachen');
     expect(screen.queryByText('Svaren skapas av AI')).toBeNull();
-    expect(screen.getByLabelText('Din fråga till coachen')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Vad undrar du om frågan?')).toBeOnTheScreen();
   });
 });
 
@@ -386,7 +426,7 @@ describe('the coach unavailable (SWR-APP-042)', () => {
       await ask('Varför?');
       expect(await screen.findByText(unavailable)).toBeOnTheScreen();
       expect(screen.queryByText('Därför att')).toBeNull();
-      expect(screen.getByLabelText('Din fråga till coachen')).toHaveProp('value', 'Varför?');
+      expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('value', 'Varför?');
     }
     expect(calls).toHaveLength(4);
 
@@ -395,9 +435,10 @@ describe('the coach unavailable (SWR-APP-042)', () => {
     await press('Nästa fråga');
     await fireEvent.press(screen.getByTestId('option-a'));
     await press('Svara');
-    expect(screen.getByTestId('session-counts')).toHaveTextContent(/^Besvarade: 2 · /);
+    expect(screen.getByTestId('session-tally')).toHaveTextContent(/ av 2 rätt$/u);
     // Progress and the exam open.
-    await fireEvent.press(screen.getByTestId('end-session'));
+    await press('Avsluta');
+    await press('Klar');
     await press('Tillbaka');
     await press(/^Hej/);
     expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();

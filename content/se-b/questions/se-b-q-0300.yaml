@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 67 (D-174).
+kind: question
+id: se-b-q-0300
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-gears
+text:
+  sv: 'Vilken av dessa åtgärder är den bästa om du vill minska utsläppen av koldioxid från din bil?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kör på lägsta möjliga växel'
+    explanation:
+      sv: 'Fel. På låg växel går motorn på högt varvtal, och då ökar bränsleförbrukningen och koldioxidutsläppen.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag kör på högsta möjliga växel'
+    explanation:
+      sv: 'Rätt. På högsta möjliga växel går motorn på lågt varvtal och förbrukar mindre bränsle. Mindre bränsle ger mindre koldioxid.'
+  - id: c
+    text:
+      sv: 'Jag kör med lågoktanig bensin'
+    explanation:
+      sv: 'Fel. Använd det bränsle som biltillverkaren anger. Lågoktanig bensin minskar inte koldioxidutsläppen.'
+  - id: d
+    text:
+      sv: 'Jag kör med högoktanig bensin'
+    explanation:
+      sv: 'Fel. Högre oktantal än biltillverkaren anger minskar inte koldioxidutsläppen nämnvärt. Det som hjälper mest är att köra på högsta möjliga växel.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

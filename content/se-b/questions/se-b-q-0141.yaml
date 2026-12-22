@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 3, question 6 (D-174).
+kind: question
+id: se-b-q-0141
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: brake-warning-signs
+text:
+  sv: 'Din bil, som är utrustad med bromsservosystem ska bogseras med avstängd motor. Vilken effekt kan du förvänta dig?'
+options:
+  - id: a
+    text:
+      sv: 'Bromsen slutar fungera.'
+    explanation:
+      sv: 'Fel. Bromsarna fungerar även när motorn är avstängd. Men utan bromsservons hjälp måste du trycka mycket hårdare på pedalen.'
+  - id: b
+    text:
+      sv: 'Det blir lätt att trycka ner bromspedalen'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Bromsservon får i regel sin kraft från motorn, så när motorn är avstängd blir det tyngre att trycka ner bromspedalen.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Det blir hårdare att trycka ner bromspedalen'
+    explanation:
+      sv: 'Rätt. Bromsservon får i regel sin kraft från motorn. När motorn är avstängd räcker den kraft som finns kvar bara till någon enstaka inbromsning. Sedan måste du trycka mycket hårdare på bromspedalen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

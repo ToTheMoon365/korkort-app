@@ -1,0 +1,17 @@
+kind: provision
+id: trafikbrottslagen-4a
+package: se-b
+name: Lagen om straff för vissa trafikbrott
+short: Trafikbrottslagen
+number: 1951:649
+section: 4 a §
+wording: |-
+  Är ett brott som avses i 4 § första, andra eller tredje stycket att anse som grovt, skall föraren dömas för grovt rattfylleri till fängelse i högst två år. Vid bedömande av om brottet är grovt skall särskilt beaktas om
+
+  1. föraren har haft en alkoholkoncentration som uppgått till minst 1,0 promille i blodet eller 0,50 milligram per liter i utandningsluften,
+
+  2. föraren annars har varit avsevärt påverkad av alkohol eller något annat medel, eller
+
+  3. framförandet av fordonet har inneburit en påtaglig fara för trafiksäkerheten.
+source: https://data.riksdagen.se/dokument/sfs-1951-649.text
+retrieved: 2026-12-22

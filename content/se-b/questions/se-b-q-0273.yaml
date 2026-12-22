@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 24 (D-174).
+kind: question
+id: se-b-q-0273
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Vilket påstående är sant om katalysatorn i en bensindriven bil?'
+options:
+  - id: a
+    text:
+      sv: 'Katalysatorn renar avgaserna effektivast när motorn är kall.'
+    explanation:
+      sv: 'Fel. Katalysatorn renar avgaserna effektivast när den är varm. När motorn är kall renar den dåligt.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Katalysatorns höga arbetstemperatur gör att lättantändliga föremål i närheten kan börja brinna'
+    explanation:
+      sv: 'Rätt. Katalysatorn blir mycket varm när den arbetar. Parkera därför inte över torrt gräs, löv eller annat som lätt kan börja brinna.'
+  - id: c
+    text:
+      sv: 'Katalysatorn gör att bränslet används effektivare.'
+    explanation:
+      sv: 'Fel. Katalysatorn renar avgaserna men gör inte att bränslet används effektivare.'
+  - id: d
+    text:
+      sv: 'Katalysatorn kan lätt överhettas om motorns tomgångsvarvtal är felinställt'
+    explanation:
+      sv: 'Fel. Det som kan överhetta katalysatorn är främst oförbränt bränsle, till exempel vid feltändning. Det viktiga att känna till är att den blir mycket varm och kan antända till exempel torrt gräs.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

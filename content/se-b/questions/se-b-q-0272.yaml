@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 23 (D-174).
+kind: question
+id: se-b-q-0272
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Många unga förare omkommer i trafiken på helgnätter under sommaren. Vilken är den vanligaste orsaken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Att de har druckit alkohol.'
+    explanation:
+      sv: 'Rätt. Alkohol är en vanlig orsak när unga förare omkommer på helgnätter. Alkohol försämrar omdömet och reaktionsförmågan och får förare att ta större risker.'
+  - id: b
+    text:
+      sv: 'Att de omkommer i en omkörningsolycka.'
+    explanation:
+      sv: 'Fel. Omkörningsolyckor förekommer, men vid dödsolyckor med unga förare på helgnätter är alkohol den vanligaste orsaken.'
+  - id: c
+    text:
+      sv: 'Att de råkar ut för en viltolycka.'
+    explanation:
+      sv: 'Fel. Viltolyckor förekommer, men vid dödsolyckor med unga förare på helgnätter är alkohol den vanligaste orsaken.'
+  - id: d
+    text:
+      sv: 'Att de är trötta.'
+    explanation:
+      sv: 'Fel. Trötthet bidrar ofta, men vid dödsolyckor med unga förare på helgnätter är alkohol den vanligaste orsaken.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 64 (D-174).
+kind: question
+id: se-b-q-0297
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Du kör i 50 km/h. Hur många meter rullar ditt fordon på en sekund?'
+options:
+  - id: a
+    text:
+      sv: 'Ca 5 m'
+    explanation:
+      sv: 'Fel. 5 meter per sekund motsvarar ungefär 18 km/h. I 50 km/h rullar bilen ungefär 14 meter på en sekund.'
+  - id: b
+    text:
+      sv: 'Ca 9 m'
+    explanation:
+      sv: 'Fel. 9 meter per sekund motsvarar ungefär 32 km/h. I 50 km/h rullar bilen ungefär 14 meter på en sekund.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ca 14 m'
+    explanation:
+      sv: 'Rätt. Dela hastigheten med 3,6: 50 delat med 3,6 är ungefär 14. Bilen rullar alltså ungefär 14 meter på en sekund.'
+  - id: d
+    text:
+      sv: 'Ca 24 m'
+    explanation:
+      sv: 'Fel. 24 meter per sekund motsvarar ungefär 86 km/h. I 50 km/h rullar bilen ungefär 14 meter på en sekund.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

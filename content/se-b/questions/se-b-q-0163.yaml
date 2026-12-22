@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 3, question 43 (D-174).
+kind: question
+id: se-b-q-0163
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: periodic-vehicle-inspection
+text:
+  sv: 'Du har inte låtit besikta din personbil inom den tidsperiod som gäller. Vad händer?'
+options:
+  - id: a
+    text:
+      sv: 'Jag får använda bilen tills jag får besked om körförbud från vägverket.'
+    explanation:
+      sv: 'Fel. Du behöver inget besked. Körförbudet inträder automatiskt från och med kalendermånaden efter den månad då bilen senast skulle ha besiktats.'
+  - id: b
+    text:
+      sv: 'Jag får använda bilen tills jag får besked om körförbud från polisen'
+    explanation:
+      sv: 'Fel. Du behöver inget besked från polisen. Körförbudet inträder automatiskt från och med kalendermånaden efter den månad då bilen senast skulle ha besiktats.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bilen får automatiskt körförbud när perioden är slut.'
+    explanation:
+      sv: 'Rätt. Om bilen inte har kontrollbesiktats inom den tid som gäller, inträder körförbud automatiskt. Det gäller från och med kalendermånaden efter den månad då bilen senast skulle ha besiktats.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 6 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 6 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

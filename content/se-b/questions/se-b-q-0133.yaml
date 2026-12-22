@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 2, question 31 (D-174).
+kind: question
+id: se-b-q-0133
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: driving-on-snow
+text:
+  sv: 'När är risken störst att en förare kan råka ut för feltolkningar och synvillor?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid körning i snöyra med helljuset tänt.'
+    explanation:
+      sv: 'Rätt. I snöyra reflekteras helljuset i snöflingorna, så att du bländas och ser sämre. Snön som virvlar mot bilen kan också göra det svårt att bedöma fart och riktning.'
+  - id: b
+    text:
+      sv: 'Vid körning på en motorväg en varm sommardag.'
+    explanation:
+      sv: 'Fel. På en motorväg en varm sommardag kan det uppstå hägringar, men risken för feltolkningar och synvillor är större i snöyra med helljuset tänt, när snön bländar dig.'
+  - id: c
+    text:
+      sv: 'Vid körning på en rak grusväg en varm (torr) sommardag.'
+    explanation:
+      sv: 'Fel. På en rak grusväg en torr sommardag kan dammet skymma sikten, men risken för feltolkningar och synvillor är störst i snöyra med helljuset tänt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

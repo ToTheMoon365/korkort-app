@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 27 (D-174).
+kind: question
+id: se-b-q-0275
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: idling-rules
+text:
+  sv: 'Du stannar vid en järnvägskorsning där bommarna är på väg ner. Tåget som ska passera är ett mycket långt godståg. Hur bör du göra med tanke på miljön?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Stänga av motorn'
+    explanation:
+      sv: 'Rätt. När du får vänta länge, som vid ett långt godståg, är det bäst för miljön att stänga av motorn. Tomgång ger onödiga avgaser och bränsleförbrukning, och många kommuner har regler som begränsar tomgångskörning.'
+  - id: b
+    text:
+      sv: 'Ha motorn på tomgång och ettans växel ilagd'
+    explanation:
+      sv: 'Fel. Med motorn på tomgång släpper bilen ut onödiga avgaser, och med växeln ilagd kan bilen rulla iväg om du släpper kopplingen. Stäng av motorn i stället.'
+  - id: c
+    text:
+      sv: 'Ha kopplingen i dragläge för att snabbt komma igång när tåget passerat.'
+    explanation:
+      sv: 'Fel. Kopplingen i dragläge sliter på kopplingen, och motorn går ändå på tomgång och släpper ut onödiga avgaser. Stäng av motorn i stället.'
+  - id: d
+    text:
+      sv: 'Ha motorn på tomgång, växeln i friläge och parkeringsbromsen åtdragen'
+    explanation:
+      sv: 'Fel. Det är säkert, men motorn på tomgång släpper ut onödiga avgaser. När du ska vänta länge är det bättre för miljön att stänga av motorn.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

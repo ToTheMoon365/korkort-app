@@ -1,0 +1,12 @@
+kind: provision
+id: fordonsforordningen-2-1
+package: se-b
+name: Fordonsförordningen
+number: 2009:211
+section: 2 kap. 1 §
+wording: |-
+  Ett fordon får användas endast om det är tillförlitligt från säkerhetssynpunkt och i övrigt lämpligt för trafik. I dessa hänseenden gäller bestämmelserna i detta kapitel samt de föreskrifter som myndigheter meddelar med stöd av bestämmelserna i 8 kap.
+
+  Undantag från första stycket gäller om ett fordon behöver användas för provkörning eller bogsering av det eller för liknande ändamål och det kan ske utan fara för trafiksäkerheten. Detsamma gäller i fall som avses i 11 § 2 lagen (2019:370) om fordons registrering och användning.
+source: https://data.riksdagen.se/dokument/sfs-2009-211.text
+retrieved: 2026-12-22

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 6, question 44 (D-174).
+kind: question
+id: se-b-q-0248
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: emergency-braking
+text:
+  sv: 'Du kör en bil utrustad med ABS-bromsar. Vilket alternativ beskriver bäst hur du ska agera för att få kortast möjliga bromssträcka?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag bromsar hårt, frikopplar och styr i vägens riktning.'
+    explanation:
+      sv: 'Rätt. Med ABS ska du bromsa så hårt du kan och hålla kvar trycket på pedalen. ABS hindrar hjulen från att låsa sig, så att du samtidigt kan styra. Trampa ner kopplingen så att motorn inte stannar.'
+  - id: b
+    text:
+      sv: 'Jag bromsar först hårt och frikopplar och lättar sedan trycket på bromsen om det behövs för att undvika att hjulen låser sig.'
+    explanation:
+      sv: 'Fel. Med ABS ska du inte lätta på bromsen. ABS hindrar själv hjulen från att låsa sig, och lättar du på trycket blir bromssträckan längre.'
+  - id: c
+    text:
+      sv: 'Jag bromsar mjukt, frikopplar och styr i vägens riktning.'
+    explanation:
+      sv: 'Fel. En mjuk inbromsning ger längre bromssträcka. Med ABS ska du bromsa så hårt du kan.'
+  - id: d
+    text:
+      sv: 'Jag bromsar först mjukt och frikopplar och ökar sedan trycket på bromsen för att undvika att hjulen låser sig.'
+    explanation:
+      sv: 'Fel. Med ABS behöver du inte öka trycket gradvis. Bromsa direkt så hårt du kan, så hindrar ABS hjulen från att låsa sig.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

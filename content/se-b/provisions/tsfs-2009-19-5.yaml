@@ -1,0 +1,18 @@
+kind: provision
+id: tsfs-2009-19-5
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+short: TSFS 2009:19
+number: TSFS 2009:19
+section: 5 §
+# The consolidated text, which includes the changes up to TSFS 2025:68.
+wording: |-
+  Vid färd på väg den 1 december–31 mars när vinterväglag råder får slitbanan på däck
+
+  1. till personbil klass I, personbil klass II med en totalvikt av högst 3 500 kg, lätt lastbil och lätt buss samt släpvagn som dras av sådana fordon, inte vara mer nött än att det kvarvarande profildjupet i huvudmönstret uppgår till 3 mm i de mittersta 75 % av slitbanans bredd, och
+
+  2. till personbil klass II med en totalvikt över 3 500 kg, inte vara mer nött än att de kvarvarande profildjupet i huvudmönstret uppgår till 5 mm i de mittersta 75 % av slitbanans bredd.
+
+  Första stycket gäller inte vid tillfällig användning av reservhjul efter inträffad skada på ett däck.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf
+retrieved: 2026-12-22

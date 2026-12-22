@@ -1,0 +1,27 @@
+kind: provision
+id: trafikforordningen-4-20
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 4 kap. 20 §
+# The part of the section that the items cite: the introduction of the
+# second table, its first and last rows, and the paragraph on a lower limit
+# for the road.
+wording: |-
+  Om det till ett motorfordon, ett motorredskap klass I eller en tung terrängvagn har kopplats ytterligare fordon, får fordonen på väg inte föras med högre hastighet än som anges nedan.
+
+  Fordon – Förutsättningar – Hastighet kilometer i timmen
+
+  1. Motorfordon med en släpvagn – a. Släpvagnen är försedd med effektiva bromsar som kan manövreras från motorfordonets färdbroms, – 80
+
+  b. släpvagnen har oledad dragstång och en totalvikt som inte överstiger 3,5 ton och är försedd med påskjutsbroms, – 80
+
+  c. släpvagnen har en totalvikt eller, när släpvagnen inte är lastad, en tjänstevikt som inte överstiger motorfordonets halva tjänstevikt, dock högst 750 kilogram, – 80
+
+  d. släpvagnen är kopplad till en motorcykel – 80
+
+  9. Motorfordon, motorredskap klass I eller tung terrängvagn med ett eller flera fordon i andra fall än 1-8 a – 30
+
+  Om lägre hastighet är föreskriven för vägen än vad som framgår av första-tredje styckena, gäller den hastighetsbegränsningen.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

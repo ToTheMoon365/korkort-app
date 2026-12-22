@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { Icon } from '../design/Icon';
+import { RoundTool } from '../design/RoundTool';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import type { Language } from '../i18n/languages';
 
@@ -17,6 +18,11 @@ interface ReadAloudButtonProps {
   texts: readonly string[];
   /** The language that the texts are in. */
   language: Language;
+  /**
+   * Shows the button as a round tool at the top of a question (D-175), which
+   * hands its notice to the screen rather than showing it under itself.
+   */
+  round?: { onNotice: (notice: string | undefined) => void };
 }
 
 /**
@@ -27,10 +33,14 @@ interface ReadAloudButtonProps {
  * changes with the question and the language, so that a new question stops
  * the reading.
  */
-export function ReadAloudButton({ texts, language }: ReadAloudButtonProps) {
+export function ReadAloudButton({ texts, language, round }: ReadAloudButtonProps) {
   const { t } = useTranslation();
   const [speaking, setSpeaking] = useState(false);
-  const [notice, setNotice] = useState<string>();
+  const [notice, setOwnNotice] = useState<string>();
+  function setNotice(next: string | undefined) {
+    setOwnNotice(next);
+    round?.onNotice(next);
+  }
 
   // The reading stops when the question or the screen goes.
   useEffect(() => stopSpeaking, []);
@@ -52,18 +62,31 @@ export function ReadAloudButton({ texts, language }: ReadAloudButtonProps) {
     });
   }
 
+  function toggle() {
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+    } else {
+      void start();
+    }
+  }
+
+  if (round !== undefined) {
+    return (
+      <RoundTool
+        label={speaking ? t('readAloud.stop') : t('readAloud.read')}
+        onPress={toggle}
+        testID="read-aloud"
+      >
+        <Icon icon={speaking ? Square : Volume2} colour={colours.text} size={20} />
+      </RoundTool>
+    );
+  }
   return (
     <View style={styles.box}>
       <Pressable
         accessibilityRole="button"
-        onPress={() => {
-          if (speaking) {
-            stopSpeaking();
-            setSpeaking(false);
-          } else {
-            void start();
-          }
-        }}
+        onPress={toggle}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
         testID="read-aloud"
       >

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 2, question 47 (D-174).
+kind: question
+id: se-b-q-0137
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: pedestrian-priority-areas
+text:
+  sv: 'Vad är sant angående parkering på en gårdsgata?'
+options:
+  - id: a
+    text:
+      sv: 'Jag måste ha särskilt tillstånd för att få parkera på en gårdsgata.'
+  - id: b
+    text:
+      sv: 'På en gårdsgata får jag parkera var som helst om jag inte hindrar annan trafik.'
+  - id: c
+    correct: true
+    text:
+      sv: 'På en gårdsgata får jag parkera endast på markerade parkeringsplatser.'
+  - id: d
+    text:
+      sv: 'Man får aldrig parkera på en gårdsgata.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

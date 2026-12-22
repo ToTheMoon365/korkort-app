@@ -1,0 +1,18 @@
+kind: provision
+id: korkortslagen-4-7
+package: se-b
+name: Körkortslagen
+number: 1998:488
+section: 4 kap. 7 §
+wording: |-
+  Godkännande som handledare enligt 5 § 4 får endast meddelas den som
+
+  1. har fyllt 24 år,
+
+  2. har behörighet för fordon av det slag som körningen avser, och
+
+  3. under sammanlagt minst fem av de senaste tio åren har haft sådan behörighet.
+
+  Ett godkännande som handledare får dock inte meddelas den vars körkort under de senaste tre åren har varit återkallat enligt 6 § andra och fjärde styckena. Ett godkännande som handledare får inte heller meddelas den vars körkortsinnehav är eller under de tre senaste åren har varit förenat med villkor om alkolås.
+source: https://data.riksdagen.se/dokument/sfs-1998-488.text
+retrieved: 2026-12-22

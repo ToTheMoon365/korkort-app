@@ -1,0 +1,45 @@
+# The PO's own question bank, binder 8, question 22 (D-174).
+kind: question
+id: se-b-q-0271
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Kan man få körkortet återkallat om man upprepade gånger omhändertas av polisen för fylleri, även om man inte kört bil i berusat tillstånd?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja, körkortet kan återkallas.'
+    explanation:
+      sv: 'Rätt. Körkortet ska återkallas om körkortshavaren på grund av opålitlighet i nykterhetshänseende inte bör ha körkort. Att upprepade gånger omhändertas för fylleri kan visa en sådan opålitlighet, även om du inte har kört berusad.'
+  - id: b
+    text:
+      sv: 'Nej, körkortet kan enbart återkallas om man kör bil i berusat tillstånd.'
+    explanation:
+      sv: 'Fel. Körkortet ska återkallas också om körkortshavaren på grund av opålitlighet i nykterhetshänseende inte bör ha körkort, och upprepade omhändertaganden för fylleri kan visa det.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

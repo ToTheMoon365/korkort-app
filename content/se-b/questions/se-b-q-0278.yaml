@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 8, question 30 (D-174).
+kind: question
+id: se-b-q-0278
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: medicines-and-driving
+text:
+  sv: 'Vem är det som till sist avgör om du ska köra bil eller inte, när du använder ett läkemedel?'
+options:
+  - id: a
+    text:
+      sv: 'Apotekspersonal som lämnat ut läkemedlet.'
+    explanation:
+      sv: 'Fel. Apotekspersonalen kan ge dig råd om läkemedlet, men det är du som förare som ansvarar för att du kan köra på ett betryggande sätt.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag själv som använder läkemedlet.'
+    explanation:
+      sv: 'Rätt. Läkaren och apoteket kan informera dig om hur läkemedlet påverkar din körförmåga, men det är du som förare som ansvarar för att du kan köra på ett betryggande sätt.'
+  - id: c
+    text:
+      sv: 'Läkaren som skrivit ut läkemedlet.'
+    explanation:
+      sv: 'Fel. Läkaren kan informera dig om hur läkemedlet påverkar din körförmåga, men det är du som förare som ansvarar för att du kan köra på ett betryggande sätt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 1 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 10 (D-174).
+kind: question
+id: se-b-q-0145
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: winter-tyre-requirement
+text:
+  sv: 'När måste du ha vinterdäck på din personbil?'
+options:
+  - id: a
+    text:
+      sv: '1 december till 31 mars även när det inte är vinterväglag.'
+    explanation:
+      sv: 'Fel. Kravet gäller bara när det är vinterväglag. Den 1 december–31 mars får du köra utan vinterdäck när det inte är vinterväglag.'
+  - id: b
+    text:
+      sv: '1 november till 31 mars även när det inte är vinterväglag'
+    explanation:
+      sv: 'Fel. Perioden börjar den 1 december, inte den 1 november, och kravet gäller bara när det är vinterväglag.'
+  - id: c
+    text:
+      sv: '1 oktober till 30 april när det är vinterväglag.'
+    explanation:
+      sv: 'Fel. Perioden är 1 december–31 mars, inte 1 oktober–30 april.'
+  - id: d
+    correct: true
+    text:
+      sv: '1 december till 31 mars när det är vinterväglag'
+    explanation:
+      sv: 'Rätt. Den 1 december–31 mars ska en personbil ha vinterdäck eller likvärdig utrustning när det är vinterväglag.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 18 a §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 18 a §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

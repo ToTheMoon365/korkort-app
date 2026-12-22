@@ -1,0 +1,51 @@
+# The PO's own question bank, binder 1, question 32 (D-174).
+kind: question
+id: se-b-q-0091
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Kan man göra någonting för att påskynda förbränningen av alkoholen i kroppen?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, man kan sova längre.'
+    explanation:
+      sv: 'Fel. När du sover förbränns alkoholen i samma takt som annars. Du kan vara påverkad när du vaknar, också efter en natts sömn.'
+  - id: b
+    text:
+      sv: 'Ja, man kan bada bastu.'
+    explanation:
+      sv: 'Fel. Bastu påskyndar inte förbränningen. Det är levern som förbränner alkoholen, och den arbetar i sin egen takt.'
+  - id: c
+    text:
+      sv: 'Ja, man kan ta en lång promenad'
+    explanation:
+      sv: 'Fel. En promenad kan få dig att känna dig piggare, men alkoholen förbränns inte snabbare.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Nej, man kan inte öka förbränningen'
+    explanation:
+      sv: 'Rätt. Det är levern som förbränner alkoholen, och den arbetar i sin egen takt. Varken sömn, bastu, promenader eller kaffe gör att alkoholen försvinner snabbare.'
+  - id: e
+    text:
+      sv: 'Ja, man kan dricka kaffe med mjölk'
+    explanation:
+      sv: 'Fel. Kaffe kan få dig att känna dig piggare, men det påskyndar inte förbränningen av alkoholen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

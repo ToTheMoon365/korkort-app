@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 69 (D-174).
+kind: question
+id: se-b-q-0302
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: time-of-day-and-sleep
+text:
+  sv: 'Vilken tid på dygnet sker flest dödsolyckor?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '00.00 – 02.00'
+  - id: b
+    text:
+      sv: '06.00 – 08.00'
+  - id: c
+    text:
+      sv: '11.00 – 14.00'
+  - id: d
+    text:
+      sv: '18.00 – 20.00'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

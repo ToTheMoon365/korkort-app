@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 48 (D-174).
+kind: question
+id: se-b-q-0167
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: traffic-insurance
+text:
+  sv: 'Vilken försäkring måste finnas för att en personbil ska få användas i trafik?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Trafikförsäkring'
+    explanation:
+      sv: 'Rätt. Trafikförsäkring ska finnas för ett motordrivet fordon som är registrerat i vägtrafikregistret och inte är avställt, och för annat motordrivet fordon som brukas i trafik.'
+  - id: b
+    text:
+      sv: 'Halvförsäkring'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att bilen måste ha halvförsäkring. Det är trafikförsäkring som måste finnas.'
+  - id: c
+    text:
+      sv: 'Helförsäkring'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att bilen måste ha helförsäkring. Det är trafikförsäkring som måste finnas.'
+  - id: d
+    text:
+      sv: 'Vagnskadeförsäkring'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att bilen måste ha vagnskadeförsäkring. Det är trafikförsäkring som måste finnas.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikskadelagen
+    number: 1975:1410
+    section: 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikskadelagen (1975:1410) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 1, question 3 (D-174).
+kind: question
+id: se-b-q-0063
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: vehicle-types
+text:
+  sv: 'Vad innebär begreppet lätt lastbil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Lastbil som har totalvikt på högst 3,5 ton'
+    explanation:
+      sv: 'Rätt. En lätt lastbil är en lastbil med en totalvikt av högst 3,5 ton. Totalvikten är bilens tjänstevikt plus vikten av det största antal passagerare och den största mängd gods som bilen är inrättad för.'
+  - id: b
+    text:
+      sv: 'Lastbil som har en maxlastvikt på högst 3,5 ton'
+    explanation:
+      sv: 'Fel. Maximilasten är skillnaden mellan bilens totalvikt och tjänstevikt, alltså hur mycket passagerare och gods den får ta. Gränsen 3,5 ton för en lätt lastbil gäller totalvikten.'
+  - id: c
+    text:
+      sv: 'Lastbil som har en bruttovikt på högst 3,5 ton'
+    explanation:
+      sv: 'Fel. Bruttovikten är den vikt som fordonet trycker mot vägen vid ett visst tillfälle, med den last det har just då. Gränsen 3,5 ton för en lätt lastbil gäller totalvikten.'
+  - id: d
+    text:
+      sv: 'Lastbil som har en tjänstevikt på högst 3,5 ton'
+    explanation:
+      sv: 'Fel. Tjänstevikten är vad bilen väger körklar med föraren, men utan passagerare och last. Gränsen 3,5 ton för en lätt lastbil gäller totalvikten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Lagen om vägtrafikdefinitioner
+    number: 2001:559
+    section: 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Lagen om vägtrafikdefinitioner (2001:559) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

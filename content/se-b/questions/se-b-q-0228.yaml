@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 6, question 21 (D-174).
+kind: question
+id: se-b-q-0228
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: black-ice
+text:
+  sv: 'Du kör på halt vinterväg. Vid vilket tillfälle kan du räkna med att det är extra halt?'
+options:
+  - id: a
+    text:
+      sv: 'Då du kör över backkrön.'
+    explanation:
+      sv: 'Fel. Ett backkrön kan visserligen vara halt, men det du säkert kan räkna med är att det blir extra halt när du ökar farten kraftigt. Då börjar drivhjulen lätt att slira, och greppet blir sämre.'
+  - id: b
+    text:
+      sv: 'Då du kör genom en kurva.'
+    explanation:
+      sv: 'Fel. I en kurva behöver bilen mer grepp, men det du säkert kan räkna med är att det blir extra halt när du ökar farten kraftigt. Då börjar drivhjulen lätt att slira, och greppet blir sämre.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Då du ökar farten kraftigt.'
+    explanation:
+      sv: 'Rätt. Om du ökar farten kraftigt på halt väglag börjar drivhjulen lätt att slira, och då blir greppet ännu sämre. Öka farten försiktigt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

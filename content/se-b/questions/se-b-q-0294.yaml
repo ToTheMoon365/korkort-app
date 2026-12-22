@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 60 (D-174).
+kind: question
+id: se-b-q-0294
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: securing-the-scene
+text:
+  sv: 'Du kommer som första person fram till en trafikolycka. Vad är det första du bör göra?'
+options:
+  - id: a
+    text:
+      sv: 'Varna andra'
+    explanation:
+      sv: 'Fel. Att varna andra är viktigt, men först behöver du överblicka situationen för att veta vad som har hänt och vad som behöver göras.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Överblicka situationen'
+    explanation:
+      sv: 'Rätt. Överblicka först situationen: hur många som är skadade, om det finns risk för brand eller nya olyckor och vad som behöver göras först. Sedan kan du varna, larma och ge första hjälpen i rätt ordning.'
+  - id: c
+    text:
+      sv: 'Larma 112'
+    explanation:
+      sv: 'Fel. Du ska larma 112, men först behöver du överblicka situationen, så att du kan berätta vad som har hänt och hur många som är skadade.'
+  - id: d
+    text:
+      sv: 'Ge första hjälpen åt skadade'
+    explanation:
+      sv: 'Fel. Att ge första hjälpen är viktigt, men först behöver du överblicka situationen, så att du inte själv hamnar i fara och vet vem som behöver hjälp först.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

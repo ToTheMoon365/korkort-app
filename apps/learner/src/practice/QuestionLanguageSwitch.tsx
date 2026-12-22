@@ -1,10 +1,10 @@
 import type { StoredQuestion } from '@kortklar/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
-import { ContentText } from '../design/ContentText';
-import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { AppText } from '../design/AppText';
+import { RoundTool } from '../design/RoundTool';
 import { ownNames, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -32,6 +32,8 @@ interface QuestionLanguage {
   language: Language;
   /** The languages that the switch offers, none when the question has no switch. */
   options: Language[];
+  /** The learner's secondary language when the question lacks it, so that a session can say so. */
+  lacking: Language | undefined;
   choose: (language: Language) => void;
 }
 
@@ -45,74 +47,89 @@ export function useQuestionLanguage(question: StoredQuestion | undefined): Quest
   const { language, secondary } = useLanguage();
   const [choice, setChoice] = useState<{ questionId: string; language: Language }>();
   const options = question === undefined ? [] : switchLanguages(question, language, secondary);
+  const lacking =
+    question !== undefined &&
+    options.length === 0 &&
+    secondary !== undefined &&
+    secondary !== language &&
+    question.text[secondary] === undefined
+      ? secondary
+      : undefined;
   const chosen =
     question !== undefined && choice?.questionId === question.id ? choice.language : language;
   return {
     language: chosen,
     options,
+    lacking,
     choose: (next) => {
       if (question !== undefined) setChoice({ questionId: question.id, language: next });
     },
   };
 }
 
-interface QuestionLanguageSwitchProps {
+interface LanguageButtonProps {
   question: QuestionLanguage;
+  /**
+   * What the button says when the question lacks the learner's secondary
+   * language. With it, the button keeps its place on every question of a
+   * practice session and says so on a tap; without it, as in an exam, the
+   * button shows only on a question that switches.
+   */
+  onMissing?: (notice: string) => void;
 }
 
 /**
- * Switches the question, its options and its explanation between the primary
- * and the secondary language with one tap, and keeps the answer
- * (SWR-APP-062). Each language is named in that language.
+ * One round button among the tools of a question (C12, D-175), only when the
+ * question switches between two languages: it names the other language by its
+ * short name, such as AR while the question shows in Swedish and SV while it
+ * shows in Arabic, and switches the question, its options and its
+ * explanation to it with one tap, keeping the answer (SWR-APP-062,
+ * SWR-APP-216). Screen readers hear the language's own name.
  */
-export function QuestionLanguageSwitch({ question }: QuestionLanguageSwitchProps) {
+export function LanguageButton({ question, onMissing }: LanguageButtonProps) {
   const { t } = useTranslation();
-  const { options, choose } = question;
-  if (options.length < 2) return null;
+  const { options, choose, lacking } = question;
+  if (options.length < 2) {
+    if (lacking === undefined || onMissing === undefined) return null;
+    return (
+      <RoundTool
+        label={ownNames[lacking]}
+        labelLanguage={lacking}
+        hint={t('practice.showIn')}
+        onPress={() => {
+          const notice = t('practice.notTranslated');
+          AccessibilityInfo.announceForAccessibility(notice);
+          onMissing(notice);
+        }}
+        testID={`question-language-${lacking}`}
+      >
+        <AppText style={styles.short}>{lacking.toUpperCase()}</AppText>
+      </RoundTool>
+    );
+  }
   const shown = options.includes(question.language) ? question.language : options[0];
+  const other = options.find((option) => option !== shown);
+  if (other === undefined) return null;
   return (
-    <View
-      accessibilityRole="radiogroup"
-      accessibilityLabel={t('practice.questionLanguage')}
-      style={styles.row}
-      testID="question-language"
+    <RoundTool
+      label={ownNames[other]}
+      labelLanguage={other}
+      hint={t('practice.showIn')}
+      onPress={() => {
+        choose(other);
+      }}
+      testID={`question-language-${other}`}
     >
-      {options.map((option) => (
-        <Pressable
-          key={option}
-          accessibilityRole="radio"
-          accessibilityLabel={ownNames[option]}
-          accessibilityLanguage={option}
-          accessibilityState={{ checked: option === shown }}
-          onPress={() => {
-            choose(option);
-          }}
-          style={[styles.option, option === shown && styles.chosen]}
-          testID={`question-language-${option}`}
-        >
-          <ContentText language={option}>{ownNames[option]}</ContentText>
-        </Pressable>
-      ))}
-    </View>
+      <AppText style={styles.short}>{other.toUpperCase()}</AppText>
+    </RoundTool>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s,
-  },
-  option: {
-    justifyContent: 'center',
-    minHeight: minTouchSize,
-    paddingHorizontal: spacing.m,
-    borderRadius: radius,
-    borderWidth: 1,
-    borderColor: colours.border,
-  },
-  chosen: {
-    borderColor: colours.accent,
-    backgroundColor: colours.selected,
+  short: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '600',
+    letterSpacing: 0.6,
   },
 });

@@ -1,0 +1,60 @@
+# The PO's own question bank, binder 1, question 63 (D-174).
+kind: question
+id: se-b-q-0121
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: new-drivers-and-risk
+text:
+  sv: 'Vilken av de här förarna löper störst risk att dödas i trafiken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'En 20-årig man'
+    explanation:
+      sv: 'Rätt. Unga män löper störst risk att dödas i trafiken. De saknar erfarenhet och tar oftare större risker, till exempel med hög hastighet.'
+  - id: b
+    text:
+      sv: 'En 20-årig kvinna'
+    explanation:
+      sv: 'Fel. Unga kvinnor löper också högre risk som nya förare, men unga män löper störst risk att dödas i trafiken.'
+  - id: c
+    text:
+      sv: 'En 35-årig kvinna'
+    explanation:
+      sv: 'Fel. En 35-årig kvinna har erfarenhet och löper lägre risk. Unga män löper störst risk att dödas i trafiken.'
+  - id: d
+    text:
+      sv: 'En 50-årig man'
+    explanation:
+      sv: 'Fel. En 50-årig man har mer erfarenhet och löper lägre risk än en ung man. Unga män löper störst risk att dödas i trafiken.'
+  - id: e
+    text:
+      sv: 'En 50-årig kvinna.'
+    explanation:
+      sv: 'Fel. En 50-årig kvinna löper lägre risk. Unga män löper störst risk att dödas i trafiken.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

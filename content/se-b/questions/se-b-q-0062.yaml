@@ -1,0 +1,95 @@
+# The PO's own question bank, binder 1, question 2 (D-174).
+kind: question
+id: se-b-q-0062
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: probationary-period
+text:
+  sv: 'Du har körkort med prövotid. Vad gäller?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag måste göra om både kunskapsprovet och körprovet om körkortet återkallas under periodtiden.'
+    explanation:
+      sv: 'Rätt. Om körkortet återkallas under prövotiden behöver du i regel körkortstillstånd och ett nytt godkänt förarprov för att få ett nytt körkort. För behörigheten B består förarprovet av både ett kunskapsprov och ett körprov.'
+  - id: b
+    text:
+      sv: 'Jag behöver enbart göra om körprovet om körkortet återkallas under periodtiden'
+    explanation:
+      sv: 'Fel. För behörigheten B består förarprovet av både ett kunskapsprov och ett körprov. Om körkortet återkallas under prövotiden behöver du i regel göra om båda, inte bara körprovet.'
+  - id: c
+    text:
+      sv: 'Körkortet återkallas i två månader om man bötfälls för felparkering.'
+    explanation:
+      sv: 'Fel. En felparkering är inget skäl för att återkalla körkortet. Skälen står i körkortslagen, till exempel rattfylleri, grov vårdslöshet i trafik och fortkörning som inte är ringa.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 3 kap. 4 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 3 kap. 18 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 5 kap. 3 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 5 kap. 14 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 5 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 3 kap. 4 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 3 kap. 18 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 5 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 5 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

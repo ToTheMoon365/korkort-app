@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 3, question 27 (D-174).
+kind: question
+id: se-b-q-0156
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Du har last på bilen som skjuter ut 70 cm framför bilen. Måste lasten märkas ut?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, alltid'
+    explanation:
+      sv: 'Fel. Last som skjuter ut mindre än en meter framför bilen behöver inte märkas ut om den utskjutande delen syns tydligt för andra trafikanter.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, om det inte syns tydligt.'
+    explanation:
+      sv: 'Rätt. Last som skjuter ut framför bilen ska vara tydligt utmärkt. Skjuter den ut mindre än en meter, som här, behöver den inte märkas ut om den syns tydligt för andra trafikanter.'
+  - id: c
+    text:
+      sv: 'Nej'
+    explanation:
+      sv: 'Fel. Last som skjuter ut framför bilen ska märkas ut. Bara om den skjuter ut mindre än en meter och syns tydligt för andra trafikanter behöver den inte märkas ut.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 82 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 82 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

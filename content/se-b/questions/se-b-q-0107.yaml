@@ -1,0 +1,41 @@
+# The PO's own question bank, binder 1, question 48 (D-174).
+kind: question
+id: se-b-q-0107
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: child-restraints
+text:
+  sv: 'När är det dags att byta bilbarnstolen till en bälteskudde?'
+options:
+  - id: a
+    text:
+      sv: 'När barnet kan sitta utan stöd.'
+    explanation:
+      sv: 'Fel. Att barnet kan sitta utan stöd betyder inte att det har vuxit ur bilbarnstolen. Byt när barnets huvud når stolens överkant.'
+  - id: b
+    text:
+      sv: 'När barnet har fyllt två år.'
+    explanation:
+      sv: 'Fel. Åldern avgör inte när det är dags. Byt när barnet har vuxit ur bilbarnstolen, alltså när huvudet når stolens överkant.'
+  - id: c
+    correct: true
+    text:
+      sv: 'När barnets huvud är i höjd med stolens överkant.'
+    explanation:
+      sv: 'Rätt. När barnets huvud når upp till stolens överkant har barnet vuxit ur bilbarnstolen, eftersom stolen då inte längre skyddar huvudet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

@@ -12,7 +12,7 @@ import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -21,7 +21,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   settings: SettingsScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
 
@@ -64,7 +64,7 @@ afterEach(() => {
 });
 
 describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
-  it('TC-APP-111 offers one secondary language other than the primary one, or none', async () => {
+  it('TC-APP-111 TC-APP-172 offers one secondary language other than the primary one, or none, with one button that names the other language', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
 
     expect(isChecked('Inget')).toBe(true);
@@ -76,7 +76,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await practiseFromSettings();
     expect(screen.getByTestId(/^question-test-q-1-/)).toBeOnTheScreen();
-    expect(screen.queryByTestId('question-language')).not.toBeOnTheScreen();
+    expect(screen.queryByTestId(/^question-language-/)).not.toBeOnTheScreen();
 
     await press('Avsluta');
     await press('Tillbaka');
@@ -89,10 +89,40 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
     expect(isChecked('Inget')).toBe(false);
 
     await practiseFromSettings();
-    const languageSwitch = within(screen.getByTestId('question-language'));
-    expect(languageSwitch.getAllByRole('radio').map((radio) => String(radio.props.testID))).toEqual(
-      ['question-language-sv', 'question-language-ar'],
+    // One round button names the other language: AR while the question shows in Swedish (SWR-APP-216).
+    expect(screen.getByRole('button', { name: 'العربية' })).toHaveProp(
+      'testID',
+      'question-language-ar',
     );
+    expect(screen.queryByTestId('question-language-sv')).not.toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    expect(screen.getByTestId('question-language-sv')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-172 keeps the language button on a question without the secondary language, and says that it is not translated', async () => {
+    languageStore.writeSecondary('ar');
+    // The PO's bank, which is in Swedish only for now.
+    jest.mocked(releases.bundledReleases).mockReturnValue([
+      {
+        ...testRelease,
+        questions: testRelease.questions.map((question) => ({
+          ...question,
+          text: { sv: question.text.sv },
+        })),
+      },
+    ]);
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    const swedish = testRelease.questions.find((question) => question.id === 'test-q-2-01')?.text
+      .sv;
+
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+
+    expect(
+      screen.getByText('Frågan finns inte översatt än, så den visas på svenska.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: swedish })).toBeOnTheScreen();
+    expect(screen.getByTestId('question-language-ar')).toBeOnTheScreen();
   });
 
   it('TC-APP-047 switches the question and its explanation to Somali and back, keeping the answer', async () => {
@@ -113,7 +143,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
     await fireEvent.press(screen.getByTestId('option-b'));
     await press('Svara');
     const answered = () =>
-      screen.getAllByTestId(/^option-b-(correct|incorrect)$/, { includeHiddenElements: true });
+      screen.getAllByTestId(/^option-b-(right|wrong)$/, { includeHiddenElements: true });
     expect(answered()).toHaveLength(1);
 
     await fireEvent.press(screen.getByTestId('question-language-so'));

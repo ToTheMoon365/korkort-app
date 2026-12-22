@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 25 (D-174).
+kind: question
+id: se-b-q-0274
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Kamraterna till en ung man visar tydligt att de inte accepterar att han kör bil när han är onykter. Den unge mannen påverkas av deras åsikter och kör därför aldrig mer bil när han är berusad. Vad kallas detta?'
+options:
+  - id: a
+    text:
+      sv: 'Imitationsinlärning'
+    explanation:
+      sv: 'Fel. Imitationsinlärning är när du lär dig genom att härma hur andra gör. Här ändrar mannen sitt beteende för att kamraterna inte accepterar det, och det är grupptryck.'
+  - id: b
+    text:
+      sv: 'Bortträngning'
+    explanation:
+      sv: 'Fel. Bortträngning är när man omedvetet skjuter undan obehagliga tankar. Här ändrar mannen sitt beteende för att kamraterna inte accepterar det, och det är grupptryck.'
+  - id: c
+    text:
+      sv: 'Sannolikhetsinlärning'
+    explanation:
+      sv: 'Fel. Sannolikhetsinlärning är när du lär dig av hur ofta något händer, till exempel att du sällan åker fast. Här ändrar mannen sitt beteende för att kamraterna inte accepterar det, och det är grupptryck.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Grupptryck'
+    explanation:
+      sv: 'Rätt. Mannen ändrar sitt beteende för att gruppen inte accepterar det, och det är grupptryck. Grupptryck kan alltså också påverka i rätt riktning.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 8, question 18 (D-174).
+kind: question
+id: se-b-q-0267
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: unguarded-pedestrian-crossings
+text:
+  sv: 'Du kommer till ett obevakat övergångsställe där en grupp dagisbarn just skall gå över. Hur ska du uppträda?'
+options:
+  - id: a
+    text:
+      sv: 'Om det finns en lucka mellan barnen, så får jag passera med stor försiktighet.'
+    explanation:
+      sv: 'Fel. Du har väjningsplikt mot gående som har gått ut på eller just ska gå ut på övergångsstället. Du får inte köra in i en lucka mellan barnen.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag har väjningsplikt och stannar och väntar tills alla barn passerat.'
+    explanation:
+      sv: 'Rätt. Vid ett obevakat övergångsställe har du väjningsplikt mot gående som har gått ut på eller just ska gå ut på övergångsstället. Stanna och vänta tills alla barn har gått över, eftersom barn kan vara svåra att förutse.'
+  - id: c
+    text:
+      sv: 'Jag stannar och vinkar fram barnen.'
+    explanation:
+      sv: 'Fel. Du ska stanna och låta barnen gå över, men vinka inte fram dem. De ska själva kunna avgöra när det är säkert, och en förare i ett annat körfält kanske inte stannar.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 61 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 61 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

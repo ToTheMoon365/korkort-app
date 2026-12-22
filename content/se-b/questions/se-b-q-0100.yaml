@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 41 (D-174).
+kind: question
+id: se-b-q-0100
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: braking-distance
+text:
+  sv: 'Vad händer med bromssträckan om du ökar farten från 35 km/h till 105 km/h (tre gånger)?'
+options:
+  - id: a
+    text:
+      sv: 'Bromssträckan blir tre gånger längre'
+    explanation:
+      sv: 'Fel. Bromssträckan ökar med kvadraten på hastigheten, inte i samma takt som farten. Tre gånger högre fart ger nio gånger längre bromssträcka.'
+  - id: b
+    text:
+      sv: 'Bromssträckan blir sex gånger längre'
+    explanation:
+      sv: 'Fel. Bromssträckan ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger längre bromssträcka.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bromssträckan blir nio gånger längre'
+    explanation:
+      sv: 'Rätt. Bromssträckan ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger längre bromssträcka.'
+  - id: d
+    text:
+      sv: 'Bromssträckan blir tolv gånger längre'
+    explanation:
+      sv: 'Fel. Bromssträckan ökar med kvadraten på hastigheten. Tre gånger högre fart ger 3 × 3 = 9 gånger längre bromssträcka, inte tolv.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

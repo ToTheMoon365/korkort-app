@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 8, question 72 (D-174).
+kind: question
+id: se-b-q-0304
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Var går minsta gränsen för rattfylleri om polisen skall straffa dig?'
+options:
+  - id: a
+    text:
+      sv: '0,2 promille'
+    explanation:
+      sv: 'Fel. Från 0,2 promille döms du för rattfylleri, men du kan dömas även med lägre halt om du är så påverkad av alkohol att det kan antas att du inte kan köra på ett betryggande sätt.'
+  - id: b
+    text:
+      sv: '0,5 promille'
+    explanation:
+      sv: 'Fel. Rattfylleri gäller redan från 0,2 promille, och även under det om du är så påverkad av alkohol att det kan antas att du inte kan köra på ett betryggande sätt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Oavsett hur mycket alkohol du har i blodet så kan polisen straffa dig om du kör på ett sätt som innebär risk för andra trafikanter.'
+    explanation:
+      sv: 'Rätt. Från 0,2 promille döms du för rattfylleri. Men den som är så påverkad av alkohol att det kan antas att hen inte kan köra på ett betryggande sätt döms också för rattfylleri, oavsett halten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Lagen om straff för vissa trafikbrott
+    number: 1951:649
+    section: 4 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Lagen om straff för vissa trafikbrott (1951:649) 4 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

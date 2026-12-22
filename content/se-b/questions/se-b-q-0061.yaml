@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 1, question 1 (D-174).
+kind: question
+id: se-b-q-0061
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: lane-choice-at-low-speed-limits
+text:
+  sv: 'Vilket påstående om körfält är riktigt?'
+options:
+  - id: a
+    text:
+      sv: 'Vägrenen är ett körfält.'
+    explanation:
+      sv: 'Fel. Vägrenen är en del av vägen som inte hör till körbanan. Ett körfält är alltid ett fält av körbanan, så vägrenen är inget körfält.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ett körfält behöver inte anges med vägmarkering.'
+    explanation:
+      sv: 'Rätt. Ett körfält anges oftast med vägmarkering. Men om det inte finns någon vägmarkering räknas ett fält av körbanan som körfält om det är tillräckligt brett för trafik i en fil med fyrhjuliga fordon.'
+  - id: c
+    text:
+      sv: 'Ett körfält måste alltid anges med markering.'
+    explanation:
+      sv: 'Fel. Ett körfält behöver inte vara markerat. Om det inte finns någon vägmarkering räknas ett fält av körbanan som körfält om det är tillräckligt brett för trafik i en fil med fyrhjuliga fordon.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Förordningen om vägtrafikdefinitioner
+    number: 2001:651
+    section: 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Förordningen om vägtrafikdefinitioner (2001:651) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

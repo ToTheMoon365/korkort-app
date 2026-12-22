@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 1, question 46 (D-174).
+kind: question
+id: se-b-q-0105
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: child-restraints
+text:
+  sv: 'Hur vet du att en bilbarnstol är godkänd som en skyddsutrustning?'
+options:
+  - id: a
+    text:
+      sv: 'Om bilbarnstolen är märkt med A eller D'
+  - id: b
+    correct: true
+    text:
+      sv: 'Om bilbarnstolen är märkt med T eller E'
+  - id: c
+    text:
+      sv: 'Alla bilbarnstolar är godkända'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 6 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 10 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 10 e §
+origin:
+  work: original
+  ai: false

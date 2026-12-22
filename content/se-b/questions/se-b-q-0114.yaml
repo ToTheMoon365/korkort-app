@@ -1,0 +1,41 @@
+# The PO's own question bank, binder 1, question 56 (D-174).
+kind: question
+id: se-b-q-0114
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: overconfidence
+text:
+  sv: 'Hur uppfattar unga förare i allmänhet sin körförmåga?'
+options:
+  - id: a
+    text:
+      sv: 'De flesta unga kvinnor tror att de kör bättre än genomsnittsbilisten'
+    explanation:
+      sv: 'Fel. Det är framför allt unga män som tror att de kör bättre än genomsnittsbilisten. Unga kvinnor bedömer i regel sin förmåga mer försiktigt.'
+  - id: b
+    correct: true
+    text:
+      sv: 'De flesta unga män tror att de kör bättre än genomsnittsbilisten'
+    explanation:
+      sv: 'Rätt. Unga män överskattar ofta sin förmåga, och de flesta tror att de kör bättre än genomsnittet. Det kan leda till att de tar större risker.'
+  - id: c
+    text:
+      sv: 'Alla unga förare tror att de kör bättre än genomsnittsbilisten'
+    explanation:
+      sv: 'Fel. Inte alla unga förare tror det. Det är framför allt unga män som överskattar sin förmåga.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

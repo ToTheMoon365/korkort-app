@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 6, question 22 (D-174).
+kind: question
+id: se-b-q-0229
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: skids
+text:
+  sv: 'Du kör en bil utan ABS-bromsar. Hur bör du göra om du får sladd i halt väglag?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag frikopplar och styr mot vägens riktning'
+    explanation:
+      sv: 'Rätt. När du frikopplar slutar motorn att driva och bromsa hjulen, så att de lättare får grepp igen. Styr samtidigt dit du vill att bilen ska åka, alltså i vägens riktning.'
+  - id: b
+    text:
+      sv: 'Jag bromsar hårt och styr mot vägens riktning'
+    explanation:
+      sv: 'Fel. Utan ABS låser sig hjulen lätt vid en hård inbromsning, och med låsta hjul går bilen inte att styra.'
+  - id: c
+    text:
+      sv: 'Jag bromsar mjukt och styr åt höger'
+    explanation:
+      sv: 'Fel. Du ska styra dit du vill att bilen ska åka, i vägens riktning, inte åt höger. Undvik också att bromsa medan du rättar upp sladden.'
+  - id: d
+    text:
+      sv: 'Jag frikopplar och bromsar hårt'
+    explanation:
+      sv: 'Fel. Att frikoppla är rätt, men en hård inbromsning låser hjulen på en bil utan ABS. Då går bilen inte att styra.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

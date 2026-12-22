@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 6 (D-174).
+kind: question
+id: se-b-q-0066
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: exhaust-pollutants
+text:
+  sv: 'När är risken störst att du drabbas av kolmonoxidförgiftning?'
+options:
+  - id: a
+    text:
+      sv: 'När jag kör med fönstren öppna i hög hastighet.'
+    explanation:
+      sv: 'Fel. När du kör fort med öppna fönster byts luften i bilen hela tiden. Risken är störst där avgaserna inte kan vädras bort, som i ett garage med dålig ventilation.'
+  - id: b
+    correct: true
+    text:
+      sv: 'När jag kör motorn på tomgång i ett garage med dålig ventilation.'
+    explanation:
+      sv: 'Rätt. I ett garage med dålig ventilation samlas avgaserna, och halten av kolmonoxid kan snabbt bli farligt hög. Låt aldrig motorn gå på tomgång i ett stängt garage.'
+  - id: c
+    text:
+      sv: 'När jag kör sakta i en trafikkö inom tätbebyggt område.'
+    explanation:
+      sv: 'Fel. I en kö kan avgaser komma in i bilen, men utomhus späds de ut i luften. Risken är störst när avgaserna samlas i ett slutet utrymme, som ett garage med dålig ventilation.'
+  - id: d
+    text:
+      sv: 'När jag kör med fönstren öppna i låg hastighet.'
+    explanation:
+      sv: 'Fel. Med öppna fönster byts luften i bilen. Risken är störst när avgaserna samlas i ett slutet utrymme, som ett garage med dålig ventilation.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 3, question 55 (D-174).
+kind: question
+id: se-b-q-0173
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checking-fluid-levels
+text:
+  sv: 'På en säkerhetskontroll upptäcker du att bromsvätskenivån är för låg. Vad kan orsaken vara?'
+options:
+  - id: a
+    text:
+      sv: 'Vätskan har förbrukats så som den gör när man bromsar'
+    explanation:
+      sv: 'Fel. Bromsvätskan förbrukas inte när du bromsar. Nivån sjunker bara lite när bromsbeläggen slits. En för låg nivå kan bero på en läcka.'
+  - id: b
+    text:
+      sv: 'Vätskan har avdunstat.'
+    explanation:
+      sv: 'Fel. Bromsvätskan avdunstar inte ur bromssystemet. En för låg nivå kan bero på en läcka.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bromsledningarna har gått sönder så att vätskan har läckt ut.'
+    explanation:
+      sv: 'Rätt. Bromsvätskan förbrukas inte och avdunstar inte. Är nivån för låg kan det bero på en läcka, till exempel i en bromsledning. Låt en verkstad kontrollera bromsarna innan du kör vidare.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

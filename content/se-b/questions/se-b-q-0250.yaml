@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 6, question 46 (D-174).
+kind: question
+id: se-b-q-0250
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Vad kan hända om du lastar släpvagnen så att det medför ett för lågt kultryck?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Släpvagnen kan börja åla'
+    explanation:
+      sv: 'Rätt. Kultrycket är den vikt som släpvagnen trycker ner på bilens dragkula med. Är det för lågt blir släpvagnen instabil och kan börja åla, särskilt i hög fart.'
+  - id: b
+    text:
+      sv: 'Slitage på bilens bakdäck kan öka.'
+    explanation:
+      sv: 'Fel. Det är snarare ett för högt kultryck som belastar bilens bakaxel och bakdäck mer. Ett för lågt kultryck kan få släpvagnen att börja åla.'
+  - id: c
+    text:
+      sv: 'Släpvagnens bromsar fungerar sämre'
+    explanation:
+      sv: 'Fel. Kultrycket har inget direkt med släpvagnens bromsar att göra. Ett för lågt kultryck kan däremot få släpvagnen att börja åla.'
+  - id: d
+    text:
+      sv: 'Bilens halvljus kan bli bländande.'
+    explanation:
+      sv: 'Fel. Det är ett för högt kultryck som kan pressa ner bilens bakvagn så att halvljuset lyser för högt och bländar. Ett för lågt kultryck kan få släpvagnen att börja åla.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

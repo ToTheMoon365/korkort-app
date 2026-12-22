@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 53 (D-174).
+kind: question
+id: se-b-q-0171
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Du kör i dagsljus och har last som skjuter mer än 1 meter bakåt. Hur ska markeringen se ut?'
+options:
+  - id: a
+    text:
+      sv: 'Gul flagga'
+  - id: b
+    text:
+      sv: 'Röd flagga'
+  - id: c
+    correct: true
+    text:
+      sv: 'Rödgul flagga'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

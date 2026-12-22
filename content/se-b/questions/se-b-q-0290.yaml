@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 8, question 46 (D-174).
+kind: question
+id: se-b-q-0290
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: choosing-the-mode-of-transport
+text:
+  sv: 'Vilket är det mest miljövänliga transportmedlet när du ska åka 30 mil?'
+options:
+  - id: a
+    text:
+      sv: 'Flyg'
+    explanation:
+      sv: 'Fel. Flyget släpper ut mycket koldioxid per person, särskilt på korta sträckor. Tåget är det mest miljövänliga alternativet.'
+  - id: b
+    text:
+      sv: 'Motorcykel'
+    explanation:
+      sv: 'Fel. En motorcykel släpper ut mer per person än tåget. Tåget är det mest miljövänliga alternativet.'
+  - id: c
+    text:
+      sv: 'Personbil'
+    explanation:
+      sv: 'Fel. En personbil släpper ut mer per person än tåget, särskilt om du åker ensam. Tåget är det mest miljövänliga alternativet.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Tåg'
+    explanation:
+      sv: 'Rätt. Tåget släpper ut minst per person, eftersom det tar många resenärer och i Sverige oftast drivs med el.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

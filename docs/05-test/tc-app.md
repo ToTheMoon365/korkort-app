@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.64
+version: 1.67
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2074,6 +2074,198 @@ level: component
 status: passed
 ```
 
+### TC-APP-169 Card on top of Övning
+
+Render Övning (S43) in Swedish for a learner without answers, for one with 12 answers, for one with 40 answers whose expected share is lowest in Trafikregler, and for one whose expected share is at or over 80 % in every test area. Expected: the card says Börja här, Blandade frågor and 0 av 20, then 12 av 20, and Börja öva starts a session of every test area; then Öva härnäst and Trafikregler with its share, and Börja öva starts a session of Trafikregler; then Redo för ett helt prov? with 5 av 5, and the page's button Gör ett prov opens the start of an exam.
+
+```test
+id: TC-APP-169
+title: Card on top of Övning
+verifies: SWR-APP-213, SYS-021
+level: component
+status: passed
+```
+
+### TC-APP-170 Test areas on Övning
+
+Render Övning in Swedish for a learner with 12 answers and for one with 40 answers. Expected: with 12 answers, Dina områden lists the five test areas in the package's order with their questions; with 40, it lists them by their expected share, the lowest first, each on a bar that is orange under 80 % and green at or over it, with the pass mark marked and said in words. A tap on an area starts a session of it.
+
+```test
+id: TC-APP-170
+title: Test areas on Övning
+verifies: SWR-APP-214, SYS-028
+level: component
+status: passed
+```
+
+### TC-APP-171 Tally of a session
+
+Answer three questions of a practice session in Swedish, the second one wrong. Expected: no tally shows before the first answer, and then 1 av 1 rätt, 1 av 2 rätt and 2 av 3 rätt, each when Svara is tapped.
+
+```test
+id: TC-APP-171
+title: Tally of a session
+verifies: SWR-APP-215
+level: component
+status: passed
+```
+
+### TC-APP-172 One language button
+
+Render a practice question and an exam question in Swedish for a learner without a secondary language, and for one with Arabic as the secondary language, with a question that has an Arabic text and one that has not. Expected: without a secondary language no language button shows, and Spara and Lyssna stand where they stand with it. With Arabic, the question with an Arabic text has the button AR, which shows it in Arabic and then says SV, and the answer given stays. In practice, the question without one keeps the button AR, and a tap says that the question is not yet translated while it stays in Swedish; in an exam, that question has no language button.
+
+```test
+id: TC-APP-172
+title: One language button
+verifies: SWR-APP-216, SWR-APP-062, SYS-056
+level: component
+status: passed
+```
+
+### TC-APP-173 End of a practice session
+
+Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Mina fel, and Klar goes back to Övning. The session without answers goes back to Övning without the end.
+
+```test
+id: TC-APP-173
+title: End of a practice session
+verifies: SWR-APP-217, SYS-001
+level: component
+status: passed
+```
+
+### TC-APP-174 Gain of a session
+
+Close a session of Trafikregler for a learner who had answered 40 questions before it, a session of every test area for the same learner, and a session for a learner who had answered 10 questions before it. Expected: the first end shows Trafikregler's expected share before and after the session, with the change in percentage points, on a bar that marks 80 %; the second shows the share of all test areas together; the third shows no share.
+
+```test
+id: TC-APP-174
+title: Gain of a session
+verifies: SWR-APP-218, SYS-020
+level: component
+status: passed
+```
+
+### TC-APP-175 Mina fel and Din plan at the end of a session
+
+Close a session with two new mistakes for a learner who had three questions in Mina fel and has studied 7 of 15 minutes today. Expected: the end shows Mina fel with 5 frågor, 2 nya, and Din plan with today's minutes against 15. A tap on Mina fel starts a session of the mistakes, and a tap on Din plan opens Din plan.
+
+```test
+id: TC-APP-175
+title: Mina fel and Din plan at the end of a session
+verifies: SWR-APP-219, SYS-220
+level: component
+status: passed
+```
+
+### TC-APP-176 No mistakes left
+
+Answer a session of Mina fel with two mistakes in Swedish, one of them wrong at the first try. Expected: after the last right answer, the end says Inga fel kvar and Bra jobbat! Du har svarat rätt på alla dina fel., with 2 av 3 rätt, and Mina fel shows in grey that it has no mistakes.
+
+```test
+id: TC-APP-176
+title: No mistakes left
+verifies: SWR-APP-220, SYS-006
+level: component
+status: passed
+```
+
+### TC-APP-177 Sheets over the answer
+
+Answer a practice question wrong in Swedish, open its source and close the sheet, then open Rapportera fel and cancel it. Expected: the wording of the provision opens as a sheet over the session with its section and the date it was fetched, and closes to the same question with its answer and explanation; the report opens as a sheet with the kinds of error, and closes to the same answer.
+
+```test
+id: TC-APP-177
+title: Sheets over the answer
+verifies: SWR-APP-221, SYS-011
+level: component
+status: passed
+```
+
+### TC-APP-178 Coach's question and scope
+
+Open Fråga coachen from the answer of a practice question in Swedish. Expected: the coach says under its title that it answers only about the question and the theory for the licence, shows the question with its right answer, and its field asks Vad undrar du om frågan?.
+
+```test
+id: TC-APP-178
+title: Coach's question and scope
+verifies: SWR-APP-222, SYS-029
+level: component
+status: passed
+```
+
+### TC-APP-179 Zoom buttons
+
+Open a question image in full screen in Swedish, tap the button that zooms in until it is dimmed, and then the button that zooms out once. Expected: the size between the buttons says 100 %, then 200 %, 300 % and 400 %, where the button that zooms in is dimmed, and then 300 %; at 100 % the button that zooms out is dimmed, and TalkBack reads each button's name and the size.
+
+```test
+id: TC-APP-179
+title: Zoom buttons
+verifies: SWR-APP-223, SYS-003
+level: component
+status: passed
+```
+
+### TC-APP-180 Place of a missing picture
+
+Practise Testområde 2 in Swedish, whose first question has a picture and whose next question has none. Expected: the first question shows its picture; the next shows in the picture's place the drawing with the sign of its test area, and TalkBack skips the drawing.
+
+```test
+id: TC-APP-180
+title: Place of a missing picture
+verifies: SWR-APP-224
+level: component
+status: passed
+```
+
+### TC-APP-181 Title of a practice session
+
+Start a session of mixed questions, and then a session of Testområde 2, in Swedish. Expected: the first says Blandade frågor beside the close button, with the test area of its question as a tag; the second says Testområde 2, with no tag.
+
+```test
+id: TC-APP-181
+title: Title of a practice session
+verifies: SWR-APP-225
+level: component
+status: passed
+```
+
+### TC-APP-182 Legal basis in one link
+
+Answer a question in practice, in Swedish, that cites three sections of Testförordningen, and tap its legal basis. Expected: one link says Testförordningen 2 kap. 1 § och 2 till, and TalkBack reads all three references in full; the sheet says Lagstöd, with the wording of each section under its own heading.
+
+```test
+id: TC-APP-182
+title: Legal basis in one link
+verifies: SWR-APP-010, SWR-APP-011
+level: component
+status: passed
+```
+
+### TC-APP-183 Haptic of an answer
+
+Answer one question of a practice session right and the next wrong, in Swedish. Expected: Svara gives the haptic of a success for the right answer and the softer haptic of a warning for the wrong answer, once each.
+
+```test
+id: TC-APP-183
+title: Haptic of an answer
+verifies: SWR-APP-226
+level: component
+status: passed
+```
+
+### TC-APP-184 Setting of haptics
+
+Choose Av under Vibrationer in Inställningar, start the app again and practise: save a question and answer it. Expected: Vibrationer says På until the choice and Av after it, also after the start, and neither Spara nor Svara gives a haptic.
+
+```test
+id: TC-APP-184
+title: Setting of haptics
+verifies: SWR-APP-227
+level: component
+status: passed
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2143,3 +2335,6 @@ status: passed
 | 1.62 | 2026-12-22 | Change request for Home's next step and today's minutes (D-172): TC-APP-134 tests the reasons of the plan of D-167 on Home, TC-APP-141 the number of rules answered unevenly, and TC-APP-167 is new. |
 | 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
 | 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). TC-APP-159 and TC-APP-168 passed: `apps/learner/src/plan/Flag.test.tsx` and the tests named after them in the tests of Home, Din plan, Övning, Framsteg and the exam render each flag and bar and check its colours and the words that TalkBack reads (WP-141). |
+| 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
+| 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |
+| 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |

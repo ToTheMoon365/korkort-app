@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 68 (D-174).
+kind: question
+id: se-b-q-0301
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: overconfidence
+text:
+  sv: 'En person säger om sig själv att han aldrig gör misstag i trafiken. Vilket begrepp anger den förare som beskriver sig själv på detta sätt?'
+options:
+  - id: a
+    text:
+      sv: 'Mogen'
+    explanation:
+      sv: 'Fel. En mogen förare vet att alla kan göra misstag, även hen själv, och kör med marginaler för det.'
+  - id: b
+    text:
+      sv: 'Impulsiv'
+    explanation:
+      sv: 'Fel. Impulsiv innebär att man handlar utan att tänka efter. Den som tror att hen aldrig gör misstag har snarare en omogen bild av sig själv som förare.'
+  - id: c
+    text:
+      sv: 'Defensiv'
+    explanation:
+      sv: 'Fel. En defensiv förare räknar med att både hen själv och andra kan göra misstag och kör med marginaler. Den som tror att hen aldrig gör misstag är omogen.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Omogen'
+    explanation:
+      sv: 'Rätt. Den som tror att hen aldrig gör misstag har en omogen bild av sig själv som förare. En mogen förare vet att alla kan göra misstag och kör med marginaler för både sina egna och andras.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

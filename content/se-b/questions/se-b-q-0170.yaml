@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 52 (D-174).
+kind: question
+id: se-b-q-0170
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: studded-tyres
+text:
+  sv: 'Det är vinterväglag och du kör en personbil med dubbdäck och du ska koppla en släpvagn till din bil. Vilka däck måste du ha på släpvagnen?'
+options:
+  - id: a
+    text:
+      sv: 'Sommardäck'
+    explanation:
+      sv: 'Fel. När bilen har dubbade däck och det är vinterväglag ska även släpvagnens däck vara dubbade.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Dubbdäck'
+    explanation:
+      sv: 'Rätt. När en bil med en totalvikt av högst 3 500 kg har dubbade däck och det är vinterväglag, ska även däcken på släpvagnen vara dubbade.'
+  - id: c
+    text:
+      sv: 'Vinterdäck'
+    explanation:
+      sv: 'Fel. Odubbade vinterdäck räcker inte här. När bilen har dubbade däck och det är vinterväglag ska även släpvagnens däck vara dubbade.'
+  - id: d
+    text:
+      sv: 'Friktionsdäck'
+    explanation:
+      sv: 'Fel. Friktionsdäck är odubbade vinterdäck och räcker inte här. När bilen har dubbade däck och det är vinterväglag ska även släpvagnens däck vara dubbade.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 11 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 11 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 41 (D-174).
+kind: question
+id: se-b-q-0287
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: wildlife-collisions
+text:
+  sv: 'Varför är det stor risk att älgar finns nära vägarna under sommarmånaderna maj-juni?'
+options:
+  - id: a
+    text:
+      sv: 'Älgjakten börjar'
+    explanation:
+      sv: 'Fel. Älgjakten börjar på hösten, inte i maj och juni. På försommaren stöts förra årets kalvar bort av korna, och de unga älgarna rör sig då mycket.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Förra årets älgkalvar stöts bort av älgkorna'
+    explanation:
+      sv: 'Rätt. På försommaren föder älgkorna nya kalvar och stöter bort förra årets kalvar. De unga älgarna vandrar då omkring, ofta nära vägarna, och är oerfarna i trafiken.'
+  - id: c
+    text:
+      sv: 'Tillgången på mat ökar'
+    explanation:
+      sv: 'Fel. Det som gör att många älgar rör sig nära vägarna i maj och juni är att förra årets kalvar stöts bort av korna och vandrar omkring.'
+  - id: d
+    text:
+      sv: 'Värmen gör att älgarna söker sig till öppna ytor'
+    explanation:
+      sv: 'Fel. Det som gör att många älgar rör sig nära vägarna i maj och juni är att förra årets kalvar stöts bort av korna och vandrar omkring.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

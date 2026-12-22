@@ -17,7 +17,7 @@ import { ExamOverview } from '../exam/ExamOverview';
 import { RemainingTime } from '../exam/RemainingTime';
 import { useExamSession } from '../exam/useExamSession';
 import { QuestionCard } from '../practice/QuestionCard';
-import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { ReportButton } from '../report/ReportButton';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
@@ -129,7 +129,7 @@ function Session({ initial }: { initial: StoredExam }) {
             <AppText variant="muted" testID="question-number">
               {t('exam.questionOf', { number: index + 1, total })}
             </AppText>
-            <QuestionLanguageSwitch question={shown} />
+            <LanguageButton question={shown} />
             {question === undefined ? (
               <AppText>{t('exam.missing')}</AppText>
             ) : (

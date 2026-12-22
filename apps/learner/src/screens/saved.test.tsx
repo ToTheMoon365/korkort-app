@@ -9,14 +9,14 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
   _layout: RootLayout,
   index: StartScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
 
@@ -74,7 +74,10 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     const first = shownQuestion();
     await toggleSave();
     expect(isSavedOnScreen()).toBe(true);
-    expect(screen.getByText('Sparad')).toBeOnTheScreen();
+    // A note under the bar says it for a moment, and the round fills in Övning's ink.
+    expect(screen.getByTestId('saved-note', { includeHiddenElements: true })).toHaveTextContent(
+      'Sparad i Sparade frågor',
+    );
     await answerShownQuestion();
     await press('Nästa fråga');
     const second = shownQuestion();
@@ -91,8 +94,12 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     expect(isSavedOnScreen()).toBe(true);
     await toggleSave();
     expect(isSavedOnScreen()).toBe(false);
+    expect(screen.getByTestId('saved-note', { includeHiddenElements: true })).toHaveTextContent(
+      'Borttagen från Sparade frågor',
+    );
 
     await press('Avsluta');
+    await press('Klar');
     await press('Sparade frågor, 2 frågor');
 
     const shown = new Set<string>();

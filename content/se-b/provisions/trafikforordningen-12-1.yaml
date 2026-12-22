@@ -1,0 +1,14 @@
+kind: provision
+id: trafikforordningen-12-1
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 12 kap. 1 §
+# The part of the section that the items cite: the introduction and point 2,
+# on meeting and overtaking vehicles used in road maintenance work.
+wording: |-
+  Om omständigheterna kräver det och särskild försiktighet iakttas, får vid väghållningsarbete, bärgning och liknande arbete
+
+  2. möte med eller omkörning av fordon som används i sådant arbete ske med avvikelse från 3 kap. 30 § första stycket och 31 § första stycket,
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

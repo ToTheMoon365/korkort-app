@@ -1,0 +1,60 @@
+# The PO's own question bank, binder 3, question 26 (D-174).
+kind: question
+id: se-b-q-0155
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Du kör i mörker och du har last som skjuter ut framåt så mycket att du måste markera den. Hur ska markeringen se ut?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vit lykta och vit reflex'
+    explanation:
+      sv: 'Rätt. I mörker ska last som skjuter ut framåt märkas ut med en lykta som visar vitt ljus framåt och med vita reflexer.'
+  - id: b
+    text:
+      sv: 'Röd och gul flagga'
+    explanation:
+      sv: 'Fel. Flaggor räcker inte i mörker. Framtill ska lasten märkas ut med en lykta som visar vitt ljus framåt och med vita reflexer.'
+  - id: c
+    text:
+      sv: 'Röd lykta och röd reflex'
+    explanation:
+      sv: 'Fel. Röd lykta och röda reflexer används baktill. Framtill ska det vara en lykta med vitt ljus och vita reflexer.'
+  - id: d
+    text:
+      sv: 'Enbart röda reflexer.'
+    explanation:
+      sv: 'Fel. Röda reflexer används baktill, och reflexer räcker inte. Framtill ska det vara en lykta med vitt ljus och vita reflexer.'
+  - id: e
+    text:
+      sv: 'Röda och gula reflexer.'
+    explanation:
+      sv: 'Fel. Framtill ska lasten märkas ut med en lykta som visar vitt ljus framåt och med vita reflexer.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 82 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 82 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

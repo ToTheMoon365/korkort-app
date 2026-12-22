@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 5, question 21 (D-174).
+kind: question
+id: se-b-q-0196
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: rural-junctions
+text:
+  sv: 'Du närmar dig en korsning på landsväg och ska svänga vänster. Vilket mötande fordon är det svårast att bedöma hastigheten på?'
+options:
+  - id: a
+    text:
+      sv: 'Traktor'
+    explanation:
+      sv: 'Fel. En traktor är stor och kör oftast långsamt, så den är lättare att bedöma. En motorcykel är smal och liten, och det gör den svårast att bedöma.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Motorcykel'
+    explanation:
+      sv: 'Rätt. En motorcykel är smal och syns som en liten punkt på avstånd. Därför är det svårt att bedöma hur långt bort den är och hur fort den kör.'
+  - id: c
+    text:
+      sv: 'Lastbil'
+    explanation:
+      sv: 'Fel. En lastbil är stor och lätt att se. En motorcykel är smal och liten, och det gör den svårast att bedöma.'
+  - id: d
+    text:
+      sv: 'Personbil'
+    explanation:
+      sv: 'Fel. En personbil är lättare att bedöma än en motorcykel, som är smal och liten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

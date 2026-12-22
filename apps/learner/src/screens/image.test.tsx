@@ -11,14 +11,14 @@ import * as releases from '../content/releases';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { ImageScreen } from './ImageScreen';
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
   _layout: RootLayout,
   index: StartScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   image: ImageScreen,
 };
@@ -45,8 +45,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('the image of a question in full screen (SWR-APP-004)', () => {
-  it('opens the image, zooms it to four times its size with the buttons, and closes it', async () => {
+describe('the image of a question in full screen (SWR-APP-004, SWR-APP-223)', () => {
+  it('TC-APP-179 opens the image, zooms it to four times its size with the buttons, and closes it', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
     expect(screen.getByRole('image', { name: 'Testmärke Z1' })).toBeOnTheScreen();
@@ -54,8 +54,14 @@ describe('the image of a question in full screen (SWR-APP-004)', () => {
     await fireEvent.press(screen.getByRole('imagebutton', { name: 'Testmärke Z1' }));
     expect(screen.getByTestId('zoomed-image')).toBeOnTheScreen();
     expect(screen.getByRole('image', { name: 'Testmärke Z1' })).toBeOnTheScreen();
+    expect(screen.getByTestId('zoom-hint')).toHaveTextContent(
+      'Nyp för att zooma, eller använd knapparna. Tryck på en punkt för att flytta den till mitten.',
+    );
+    // The size between the buttons, which screen readers announce as it changes.
     expect(screen.getByTestId('zoom-level')).toHaveTextContent('100 %');
+    expect(screen.getByTestId('zoom-level')).toHaveProp('accessibilityLiveRegion', 'polite');
     expect(screen.getByRole('button', { name: 'Zooma ut' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Zooma in' })).toBeEnabled();
 
     for (const level of ['200 %', '300 %', '400 %']) {
       await press('Zooma in');

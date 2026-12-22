@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 8, question 21 (D-174).
+kind: question
+id: se-b-q-0270
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: head-restraints
+text:
+  sv: 'För att minska risken att få en pisksnärtsskada (whiplash) måste du ha huvudstödet (nackskyddet) rätt inställt. Vad krävs dessutom?'
+options:
+  - id: a
+    text:
+      sv: 'Att bilen är utrustad med krockkudde.'
+    explanation:
+      sv: 'Fel. Pisksnärtsskador uppstår ofta vid påkörning bakifrån, och där hjälper inte krockkudden framför dig. Det som krävs utöver ett rätt inställt nackskydd är att du använder bilbältet rätt.'
+  - id: b
+    text:
+      sv: 'Att bilen har ABS-bromsar'
+    explanation:
+      sv: 'Fel. ABS hjälper dig att styra när du bromsar hårt, men minskar inte risken för pisksnärtsskada vid en krock. Använd bilbältet rätt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Att jag använder bilbälte på rätt sätt.'
+    explanation:
+      sv: 'Rätt. Bilbältet håller kroppen på plats i sätet, så att nackskyddet kan ta emot huvudet vid en krock. Bältet ska vara väl åtdraget, med höftbandet lågt över höfterna.'
+  - id: d
+    text:
+      sv: 'Att bilen har antisladdsystem.'
+    explanation:
+      sv: 'Fel. Antisladdsystemet hjälper dig att undvika sladd, men minskar inte risken för pisksnärtsskada vid en krock. Använd bilbältet rätt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 31 (D-174).
+kind: question
+id: se-b-q-0160
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-trailer-weights
+text:
+  sv: 'Vilket alternativ är riktigt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Tjänstevikt + maxlast = totalvikt'
+    explanation:
+      sv: 'Rätt. Maxlasten, eller maximilasten, är skillnaden mellan totalvikten och tjänstevikten. Alltså är tjänstevikt + maxlast = totalvikt.'
+  - id: b
+    text:
+      sv: 'Tjänstevikt + totalvikt = maxlast'
+    explanation:
+      sv: 'Fel. Maxlasten är skillnaden mellan totalvikten och tjänstevikten. Tjänstevikt + maxlast = totalvikt.'
+  - id: c
+    text:
+      sv: 'Tjänstevikt + totalvikt = bruttovikt'
+    explanation:
+      sv: 'Fel. Bruttovikten är den vikt som bilen trycker mot vägen vid ett visst tillfälle. Rätt samband är tjänstevikt + maxlast = totalvikt.'
+  - id: d
+    text:
+      sv: 'Totalvikt + maxlast = tjänstevikt'
+    explanation:
+      sv: 'Fel. Det är tvärtom: tjänstevikt + maxlast = totalvikt. Tjänstevikten får du genom att dra av maxlasten från totalvikten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Lagen om vägtrafikdefinitioner
+    number: 2001:559
+    section: 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Lagen om vägtrafikdefinitioner (2001:559) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

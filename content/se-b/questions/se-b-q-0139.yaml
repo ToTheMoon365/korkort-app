@@ -1,0 +1,73 @@
+# The PO's own question bank, binder 3, question 3 (D-174).
+kind: question
+id: se-b-q-0139
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: defects-that-forbid-driving
+text:
+  sv: 'Får du köra en bil där färdbromsen är ur funktion om parkeringsbromsen fungerar bra?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Nej jag måste anlita en bärgningsbil.'
+    explanation:
+      sv: 'Rätt. Ett fordon får bara användas om det är tillförlitligt från säkerhetssynpunkt. Utan färdbroms är bilen inte det, och parkeringsbromsen ersätter inte färdbromsen. Bilen kan inte heller bromsa säkert om den bogseras med lina, så den behöver bärgas.'
+  - id: b
+    text:
+      sv: 'Ja, men endast i gångfart'
+    explanation:
+      sv: 'Fel. Bilen får inte köras alls, inte heller i gångfart. Ett fordon får bara användas om det är tillförlitligt från säkerhetssynpunkt, och utan färdbroms är bilen inte det.'
+  - id: c
+    text:
+      sv: 'Ja, men endast närmaste vägen till en verkstad.'
+    explanation:
+      sv: 'Fel. Undantaget för provkörning, bogsering och liknande gäller bara om det kan ske utan fara för trafiksäkerheten. Att köra utan fungerande färdbroms är farligt, även en kort sträcka.'
+  - id: d
+    text:
+      sv: 'Nej, jag måste bogsera bilen med en bogseringslina.'
+    explanation:
+      sv: 'Fel. En bil som bogseras med lina måste kunna bromsa själv, annars kan den köra in i bilen framför. Utan färdbroms kan den inte dras med lina på ett trafiksäkert sätt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 2 kap. 1 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 2 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

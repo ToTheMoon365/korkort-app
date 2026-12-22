@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 2, question 7 (D-174).
+kind: question
+id: se-b-q-0130
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: reading-the-traffic
+text:
+  sv: 'Vilket påstående är rätt om ett defensivt körsätt?'
+options:
+  - id: a
+    text:
+      sv: 'Jag lämnar alltid företräde till all korsande trafik.'
+    explanation:
+      sv: 'Fel. Att alltid lämna företräde till all korsande trafik vore oväntat och kan skapa farliga situationer. Defensiv körning betyder att du är beredd att anpassa dig.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag är alltid beredd att anpassa mig till situationer som uppstår.'
+    explanation:
+      sv: 'Rätt. Att köra defensivt betyder att du förutser vad som kan hända och alltid är beredd att anpassa dig, till exempel om någon annan gör ett misstag.'
+  - id: c
+    text:
+      sv: 'Jag kör med låg hastighet i alla situationer'
+    explanation:
+      sv: 'Fel. Defensiv körning betyder inte att du alltid kör långsamt. Du anpassar farten efter situationen, och en onödigt låg fart kan också hindra eller störa trafiken.'
+  - id: d
+    text:
+      sv: 'Jag kör offensivt'
+    explanation:
+      sv: 'Fel. Offensiv körning är motsatsen till defensiv körning. Den som kör defensivt har goda marginaler och är beredd att anpassa sig.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 1 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

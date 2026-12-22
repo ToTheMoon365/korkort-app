@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 1, question 21 (D-174).
+kind: question
+id: se-b-q-0080
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Vad menas med grupptrycket?'
+options:
+  - id: a
+    text:
+      sv: 'Då du blir stressad när du ser en polisbil.'
+    explanation:
+      sv: 'Fel. Att bli stressad av en polisbil har inget med grupptryck att göra. Grupptryck är när andra, till exempel kamraterna i bilen, påverkar hur du kör.'
+  - id: b
+    text:
+      sv: 'Då du blir irriterad av andra trafikanter'
+    explanation:
+      sv: 'Fel. Att bli irriterad på andra trafikanter är en känsla, inte grupptryck. Grupptryck är när andra, till exempel kamraterna i bilen, påverkar hur du kör.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Då man blir påverkad av sina kamrater i bilen, att man kör på ett sätt som man normalt inte gör.'
+    explanation:
+      sv: 'Rätt. Grupptryck betyder att du påverkas av människorna omkring dig, till exempel kamraterna i bilen, så att du kör på ett sätt som du annars inte skulle göra.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

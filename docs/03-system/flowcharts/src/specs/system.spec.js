@@ -26,11 +26,11 @@ window.SPEC = {
     { id: 'home', kind: 'subsystem', x: 1200, y: 60, w: 380, h: 140, title: 'Home', text: ['S01, where the learner starts to study, and the questions at the start, S22 and S23, still test versions'], ux: 'designed', link: '04-home/flowchart.drawio.svg' },
 
     { id: 'fBook', kind: 'subsystem', x: FX(0), y: (N) => N.home.y + N.home.h + 110, w: FW, h: 140, title: 'Teorikunskap', text: ['S39 to S41'], ux: 'designed', link: '04-home/book.drawio.svg' },
-    { id: 'fPractice', kind: 'subsystem', x: FX(1), alignTop: 'fBook', w: FW, h: 140, title: 'Practice', text: ['S06 to S10, S20'], ux: 'plain', link: '05-practice/flowchart.drawio.svg' },
+    { id: 'fPractice', kind: 'subsystem', x: FX(1), alignTop: 'fBook', w: FW, h: 140, title: 'Practice', text: ['S43, S07 to S10, S20, S44'], ux: 'designed', link: '05-practice/flowchart.drawio.svg' },
     { id: 'fExam', kind: 'subsystem', x: FX(2), alignTop: 'fBook', w: FW, h: 140, title: 'Exam', text: ['S11 to S15'], ux: 'plain', link: '06-exam/flowchart.drawio.svg' },
     { id: 'fSigns', kind: 'subsystem', x: FX(3), alignTop: 'fBook', w: FW, h: 140, title: 'Road signs', text: ['S18, S19'], ux: 'plain', link: '07-road-signs/flowchart.drawio.svg' },
     { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21'], ux: 'plain', link: '08-progress/flowchart.drawio.svg' },
-    { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'plain', link: '09-coach/flowchart.drawio.svg' },
+    { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'designed', link: '09-coach/flowchart.drawio.svg' },
     { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Access and purchase', text: ['S28. Payments are off'], ux: 'plain', link: '10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },
 

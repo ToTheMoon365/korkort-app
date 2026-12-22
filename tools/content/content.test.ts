@@ -843,14 +843,26 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
   });
 
   it('lets the drafts leave test areas empty and go without a free tier, but keeps the other release rules', () => {
-    // The drafts cover one test area, so the content build would fail on SWR-CMS-009.
     const { content } = readPackageFolder(previewPackageFolder);
-    const testAreas = new Set(
-      content?.items.flatMap((item) => (item.kind === 'question' ? [item.testArea] : [])),
-    );
-    expect(testAreas.size).toBeLessThan(content?.definition.testAreas.length ?? 0);
     // The free questions are chosen once the questions are approved (SWR-CMS-038).
     expect(content?.definition.freeTier).toBeUndefined();
+
+    // Drafts that leave a test area empty would fail the content build on SWR-CMS-009.
+    const oneAreaEmpty = carBCopy();
+    for (const item of content?.items ?? []) {
+      if (item.kind === 'question' && item.testArea === 'environment') {
+        rmSync(path.join(oneAreaEmpty, 'questions', `${item.id}.yaml`));
+      }
+    }
+    const withoutArea = nextPreviewRelease({
+      previous: undefined,
+      builtAt: firstBuild,
+      packageFolder: oneAreaEmpty,
+    });
+    expect(withoutArea.problems.map(formatProblem)).toEqual([]);
+    expect(withoutArea.release?.questions.some(({ testArea }) => testArea === 'environment')).toBe(
+      false,
+    );
 
     const folder = carBCopy();
     rmSync(path.join(folder, 'provisions', 'trafikforordningen-3-18.yaml'));

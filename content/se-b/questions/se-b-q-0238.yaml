@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 6, question 32 (D-174).
+kind: question
+id: se-b-q-0238
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: signs-of-fatigue
+text:
+  sv: 'Du kör bil och är trött. Kan du bli straffad om polisen stoppar dig?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, alltid'
+  - id: b
+    text:
+      sv: 'Nej'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ja, om det händer en olycka på grund av trötthet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

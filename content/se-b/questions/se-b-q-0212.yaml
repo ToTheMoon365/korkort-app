@@ -1,0 +1,95 @@
+# The PO's own question bank, binder 6, question 2 (D-174).
+kind: question
+id: se-b-q-0212
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checking-lights-and-indicators
+text:
+  sv: 'Vilken belysning måste finnas framtill på en personbil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Helljus, halvljus, parkeringsljus och körriktningsvisare.'
+    explanation:
+      sv: 'Rätt. En bil ska ha helljus- och halvljusstrålkastare, främre positionslyktor, alltså parkeringsljus, och körriktningsvisare som syns framifrån.'
+  - id: b
+    text:
+      sv: 'Helljus, halvljus, körriktningsvisare och dimljus'
+    explanation:
+      sv: 'Fel. En bil får ha dimljus, men det är inte obligatoriskt. Däremot ska bilen ha parkeringsljus framtill.'
+  - id: c
+    text:
+      sv: 'Helljus, varselljus, dimljus och körriktningsvisare.'
+    explanation:
+      sv: 'Fel. En bil får ha dimljus, men det är inte obligatoriskt. Däremot ska bilen ha både halvljus och parkeringsljus framtill.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 21 kap. 20 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 21 kap. 32 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 21 kap. 46 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 21 kap. 54 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 21 kap. 82 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 21 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 21 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 21 kap. 46 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 21 kap. 54 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 21 kap. 82 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

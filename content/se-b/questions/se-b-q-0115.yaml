@@ -1,0 +1,59 @@
+# The PO's own question bank, binder 1, question 57 (D-174).
+kind: question
+id: se-b-q-0115
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Vilken påföljd är vanligast att en förare får vid grovt rattfylleri?'
+options:
+  - id: a
+    text:
+      sv: 'Enbart körkortsåterkallelse'
+    explanation:
+      sv: 'Fel. Körkortet ska återkallas, men grovt rattfylleri ger också straff. Straffskalan är fängelse i högst två år.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Körkortsåterkallelse och fängelse'
+    explanation:
+      sv: 'Rätt. Straffskalan för grovt rattfylleri är fängelse i högst två år. Dessutom ska körkortet återkallas.'
+  - id: c
+    text:
+      sv: 'Enbart fängelse'
+    explanation:
+      sv: 'Fel. Förutom straffet, som kan bli fängelse i högst två år, ska körkortet återkallas.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Lagen om straff för vissa trafikbrott
+    number: 1951:649
+    section: 4 a §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Lagen om straff för vissa trafikbrott (1951:649) 4 a §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

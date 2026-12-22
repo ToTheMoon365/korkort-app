@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 32 (D-174).
+kind: question
+id: se-b-q-0280
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: airbags
+text:
+  sv: 'Hur lång bör en person minst vara för att sitta på en plats i framsätet där det finns krockkudde (airbag)'
+options:
+  - id: a
+    text:
+      sv: '100 cm'
+    explanation:
+      sv: 'Fel. 100 centimeter är för kort. Transportstyrelsen rekommenderar minst 140 centimeter framför en aktiverad krockkudde, eftersom krockkudden kan skada en kort person allvarligt när den löser ut.'
+  - id: b
+    text:
+      sv: '120 cm'
+    explanation:
+      sv: 'Fel. 120 centimeter är för kort. Transportstyrelsen rekommenderar minst 140 centimeter framför en aktiverad krockkudde, eftersom krockkudden kan skada en kort person allvarligt när den löser ut.'
+  - id: c
+    correct: true
+    text:
+      sv: '140 cm'
+    explanation:
+      sv: 'Rätt. Transportstyrelsen rekommenderar att den som sitter framför en aktiverad krockkudde är minst 140 centimeter lång, om inte biltillverkaren rekommenderar något annat. Ett barn får aldrig färdas i en bakåtvänd skyddsanordning framför en krockkudde som inte har satts ur funktion.'
+  - id: d
+    text:
+      sv: '160 cm'
+    explanation:
+      sv: 'Fel. Transportstyrelsen rekommenderar minst 140 centimeter framför en aktiverad krockkudde, så 160 centimeter är mer än vad som behövs.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av bilbälten och av särskilda skyddsanordningar för barn
+    number: TSFS 2014:52
+    section: 8 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av bilbälten och av särskilda skyddsanordningar för barn (TSFS 2014:52) 8 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

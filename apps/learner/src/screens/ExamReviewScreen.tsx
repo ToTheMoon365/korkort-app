@@ -19,7 +19,7 @@ import { Screen } from '../design/Screen';
 import { colours, spacing } from '../design/tokens';
 import { Feedback } from '../practice/Feedback';
 import { QuestionCard } from '../practice/QuestionCard';
-import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { ReportButton } from '../report/ReportButton';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
@@ -95,7 +95,7 @@ export function ExamReviewScreen() {
         <AppText variant="muted" testID="question-number">
           {t('exam.questionOf', { number: index + 1, total: items.length })}
         </AppText>
-        <QuestionLanguageSwitch question={shown} />
+        <LanguageButton question={shown} />
         {question === undefined ? (
           <AppText>{t('exam.missing')}</AppText>
         ) : (
@@ -123,7 +123,7 @@ export function ExamReviewScreen() {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
               }}
             />
-            <CoachButton question={question} language={shown.language} />
+            <CoachButton question={question} language={shown.language} part="exam" />
             <ReportButton question={question} language={shown.language} />
             <ReadAloudButton
               key={`${question.id}-${shown.language}`}

@@ -1,0 +1,73 @@
+# The PO's own question bank, binder 1, question 4 (D-174).
+kind: question
+id: se-b-q-0064
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-entitlements
+text:
+  sv: 'Vilket fordon får du köra med behörighet B?'
+options:
+  - id: a
+    text:
+      sv: 'Personbil med tillkopplat tungt släpfordon'
+    explanation:
+      sv: 'Fel. Med behörighet B får du bara dra ett lätt släpfordon. Ett släpfordon är tungt när dess totalvikt är över 750 kilogram och bilens och släpets sammanlagda totalvikt är över 3,5 ton. Det kräver en annan behörighet, till exempel utökad behörighet B eller BE.'
+  - id: b
+    text:
+      sv: 'Buss godkänd för 10 passagerare'
+    explanation:
+      sv: 'Fel. En buss har fler än åtta sittplatser utöver förarplatsen. För att köra en buss för 10 passagerare behöver du behörighet D1 eller D.'
+  - id: c
+    text:
+      sv: 'Motorcykel med sidovagn'
+    explanation:
+      sv: 'Fel. En motorcykel med sidovagn är en tvåhjulig motorcykel med en sidvagn kopplad till sig. Behörighet B gäller bara tre- och fyrhjuliga motorcyklar.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Lastbil med totalvikt på 3.1 ton'
+    explanation:
+      sv: 'Rätt. En lastbil med en totalvikt av högst 3,5 ton är en lätt lastbil, och den får du köra med behörighet B.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 2 kap. 5 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 2 kap. 7 a §
+  - name: Lagen om vägtrafikdefinitioner
+    number: 2001:559
+    section: 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 2 kap. 7 a §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Lagen om vägtrafikdefinitioner (2001:559) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

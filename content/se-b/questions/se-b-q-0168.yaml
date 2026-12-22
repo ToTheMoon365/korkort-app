@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 49 (D-174).
+kind: question
+id: se-b-q-0168
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: traffic-insurance
+text:
+  sv: 'Du tvingas väja från ett djur och kör i diket med din bil och bilen skadas. Vilken försäkring måste du ha för att ha ersättning ur din egen försäkring för reparationskostnader och bärgning?'
+options:
+  - id: a
+    text:
+      sv: 'Halvförsäkring'
+    explanation:
+      sv: 'Fel. En halvförsäkring täcker bland annat stöld, brand och glasskador, men inte skador på bilen när du kör av vägen. Det gör vagnskadeförsäkringen, som ingår i en helförsäkring.'
+  - id: b
+    text:
+      sv: 'Trafikförsäkring'
+    explanation:
+      sv: 'Fel. Skador på din egen bil ersätts från trafikförsäkringen bara om ett annat motordrivet fordon har orsakat dem, och då från det fordonets trafikförsäkring. Här behövs en helförsäkring.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Helförsäkring'
+    explanation:
+      sv: 'Rätt. En helförsäkring innehåller vagnskadeförsäkring, som ersätter skador på din egen bil, till exempel när du kör i diket. Trafikförsäkringen ersätter inte sådana skador.'
+  - id: d
+    text:
+      sv: 'Hemförsäkring'
+    explanation:
+      sv: 'Fel. Hemförsäkringen gäller inte skador på bilen. Här behövs en helförsäkring.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikskadelagen
+    number: 1975:1410
+    section: 10 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikskadelagen (1975:1410) 10 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

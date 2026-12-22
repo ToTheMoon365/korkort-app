@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 6, question 11 (D-174).
+kind: question
+id: se-b-q-0220
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: fog-rear-light
+text:
+  sv: 'I vilken situation får du inte ha dimbakljuset tänt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid lätt duggregn i mörker'
+    explanation:
+      sv: 'Rätt. Dimbakljus får användas endast i dimma, vid kraftig nederbörd eller under jämförliga siktförhållanden. Lätt duggregn är inte kraftig nederbörd, och dimbakljuset kan blända förare bakom dig.'
+  - id: b
+    text:
+      sv: 'Vid dimma i dagsljus'
+    explanation:
+      sv: 'Fel. I dimma får du använda dimbakljus, även i dagsljus, så länge förare bakom dig inte bländas.'
+  - id: c
+    text:
+      sv: 'Vid dimma i mörker'
+    explanation:
+      sv: 'Fel. I dimma får du använda dimbakljus, så länge förare bakom dig inte bländas.'
+  - id: d
+    text:
+      sv: 'Vid kraftig snörök i dagsljuset'
+    explanation:
+      sv: 'Fel. Kraftig snörök kan ge siktförhållanden som är jämförliga med dimma, och då får du använda dimbakljus, så länge förare bakom dig inte bländas.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 72 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 72 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

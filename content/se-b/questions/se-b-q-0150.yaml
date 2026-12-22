@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 3, question 20 (D-174).
+kind: question
+id: se-b-q-0150
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Vad är viktigt att tänka på när din bil blir bogserad med motorn avslagen?'
+options:
+  - id: a
+    text:
+      sv: 'Jag ska låta en låg växel ligga i.'
+    explanation:
+      sv: 'Fel. Växeln ska ligga i friläge när bilen bogseras. Med en växel i bromsar motorn bilen, och den blir svår att dra.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Det kan bli svårare att styra.'
+    explanation:
+      sv: 'Rätt. Servostyrningen fungerar i regel inte när motorn är avstängd, så ratten blir tung och bilen svårare att styra. Bromsservon hjälper inte heller till, så du måste trycka hårdare på bromspedalen.'
+  - id: c
+    text:
+      sv: 'Belysningen fungerar inte.'
+    explanation:
+      sv: 'Fel. Belysningen får ström från batteriet och fungerar även när motorn är avstängd, så länge batteriet räcker.'
+  - id: d
+    text:
+      sv: 'Bromsarna kan bli helt slut att fungera.'
+    explanation:
+      sv: 'Fel. Bromsarna fungerar, men utan bromsservons hjälp måste du trycka mycket hårdare på bromspedalen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

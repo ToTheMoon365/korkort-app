@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 1, question 14 (D-174).
+kind: question
+id: se-b-q-0074
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-gears
+text:
+  sv: 'Kan du spara bensin genom ditt val av växel?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja, genom att köra med så hög växel som möjligt.'
+    explanation:
+      sv: 'Rätt. På hög växel går motorn på låga varvtal och drar mindre bensin. Växla upp tidigt, men inte så tidigt att motorn får för låga varv och börjar arbeta tungt.'
+  - id: b
+    text:
+      sv: 'Ja, genom att köra med så låg växel som möjligt.'
+    explanation:
+      sv: 'Fel. En låg växel ger höga varvtal och högre bensinförbrukning.'
+  - id: c
+    text:
+      sv: 'Valet av växel har ingen betydelse för bensinåtgången.'
+    explanation:
+      sv: 'Fel. Växeln bestämmer motorns varvtal och därmed hur mycket bensin som går åt. Ju högre växel motorn orkar dra, desto mindre bensin går åt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

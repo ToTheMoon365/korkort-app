@@ -154,8 +154,13 @@ describe('starting an exam (SWR-APP-012, SWR-APP-022)', () => {
   });
 
   it('tells the learner when the package has too few questions for an exam', async () => {
-    // The preview of the car B drafts has 20 questions in one test area.
-    jest.mocked(releases.bundledReleases).mockRestore();
+    // The test package with the questions of one test area alone.
+    jest.mocked(releases.bundledReleases).mockReturnValue([
+      {
+        ...testRelease,
+        questions: testRelease.questions.filter((question) => question.testArea === 'area-1'),
+      },
+    ]);
     await startApp();
     await press(/^Prov, /);
 
@@ -503,8 +508,7 @@ describe("the development build's choice of package", () => {
     expect(screen.queryByRole('header', { name: 'Paket' })).toBeNull();
     await press('Tillbaka');
     await press(/^Prov, /);
-    expect(
-      screen.getByText('Paketet har ännu inte tillräckligt många frågor för ett prov.'),
-    ).toBeOnTheScreen();
+    // The exam of car B, from the preview of its drafts, and not the test package's.
+    expect(screen.getByText('Frågor: 70')).toBeOnTheScreen();
   });
 });

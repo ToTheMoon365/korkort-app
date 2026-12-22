@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 1, question 67 (D-174).
+kind: question
+id: se-b-q-0125
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Vad kan vara orsaken till att en förare får förlängd reaktionstid?'
+options:
+  - id: a
+    text:
+      sv: 'Att det är halt väglag'
+    explanation:
+      sv: 'Fel. Halt väglag förlänger bromssträckan, men inte din reaktionstid.'
+  - id: b
+    text:
+      sv: 'Att bilen är i dåligt skick'
+    explanation:
+      sv: 'Fel. En bil i dåligt skick kan förlänga bromssträckan, men inte din reaktionstid.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Att föraren är sjuk eller trött.'
+    explanation:
+      sv: 'Rätt. Reaktionstiden beror på föraren. Sjukdom, trötthet, alkohol och distraktion gör att du reagerar långsammare. Är du så sjuk eller trött att du inte kan köra på ett betryggande sätt får du inte köra.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 1 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

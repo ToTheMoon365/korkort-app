@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 8, question 17 (D-174).
+kind: question
+id: se-b-q-0266
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: eyes-in-the-dark
+text:
+  sv: 'Många gående skadas på övergångsställe i tätort under mörker. Vad kan orsaken vara?'
+options:
+  - id: a
+    text:
+      sv: 'Gående har svårt att upptäcka bilar under mörker'
+    explanation:
+      sv: 'Fel. Gående ser oftast bilarnas strålkastare tydligt. Problemet är att förare tror att de ser alla gående, fast gående utan reflexer syns dåligt i mörker.'
+  - id: b
+    text:
+      sv: 'Förare har svårt att bedöma avstånd under mörker'
+    explanation:
+      sv: 'Fel. Avstånd kan vara svårare att bedöma i mörker, men en vanlig orsak är att förare tror att de ser alla gående och därför inte är tillräckligt uppmärksamma.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förarna tror att de ser alla gående och är därför inte uppmärksamma.'
+    explanation:
+      sv: 'Rätt. Med gatubelysning kan förare tro att de ser allt, men en gående i mörka kläder syns dåligt, särskilt när andra bilars strålkastare bländar. Var därför extra uppmärksam vid övergångsställen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

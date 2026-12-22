@@ -1,0 +1,41 @@
+# The PO's own question bank, binder 1, question 69 (D-174).
+kind: question
+id: se-b-q-0127
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: braking-distance
+text:
+  sv: 'Vad kallas hela sträckan från att du upptäcker ett hinder tills bilen står stilla?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Stoppsträcka'
+    explanation:
+      sv: 'Rätt. Stoppsträckan är hela sträckan från att du upptäcker hindret tills bilen står still. Den är reaktionssträckan plus bromssträckan.'
+  - id: b
+    text:
+      sv: 'Reaktionssträcka'
+    explanation:
+      sv: 'Fel. Reaktionssträckan är bara sträckan som bilen kör innan du börjar bromsa. Hela sträckan, med bromssträckan, kallas stoppsträcka.'
+  - id: c
+    text:
+      sv: 'Bromssträcka'
+    explanation:
+      sv: 'Fel. Bromssträckan är bara sträckan från att du börjar bromsa tills bilen står still. Hela sträckan, med reaktionssträckan, kallas stoppsträcka.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

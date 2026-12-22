@@ -10,29 +10,14 @@ import { getRandomBytes } from 'expo-crypto';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
-import Animated, {
-  ReduceMotion,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
-import Svg, { Circle, Path } from 'react-native-svg';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useWithoutAccount } from '../access/useAccess';
 import { checkMinutes } from '../book/book';
 import { BookBar, BookTag } from '../book/BookBar';
-import { bookColours, stateLooks } from '../book/bookColours';
+import { bookColours } from '../book/bookColours';
 import { BookFooter } from '../book/BookFooter';
 import { MomentGate, type OpenMoment } from '../book/MomentGate';
 import { SourceTags } from '../book/SourceTags';
@@ -40,11 +25,13 @@ import { StateSymbol } from '../book/StateSymbol';
 import { useStateWord } from '../book/stateWords';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
+import { RightMark, WrongMark } from '../design/AnswerMarks';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
+import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
-import { sheetRise } from '../design/Sheet';
+import { RisingFeedback } from '../design/RisingFeedback';
 import { colours, fontSizes, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
@@ -141,6 +128,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
       },
       { now: Date.now(), random: getRandomBytes(idBytes) },
     );
+    answerHaptic(event.correct);
     setAnswers([...answers, event]);
   }
 
@@ -326,46 +314,6 @@ function Check({ release, open, fromLesson }: CheckProps) {
   );
 }
 
-interface RisingFeedbackProps {
-  children: ReactNode;
-  /** Tells the check how high the feedback is, so that the question can scroll above it. */
-  onHeight: (height: number) => void;
-  style: StyleProp<ViewStyle>;
-  testID: string;
-}
-
-/**
- * The feedback after an answer, which rises from the foot on the curve of
- * the app's sheets, and stands still with reduced motion. It shows from the
- * first frame in which its height is known, so that it never jumps.
- */
-function RisingFeedback({ children, onHeight, style, testID }: RisingFeedbackProps) {
-  const [height, setHeight] = useState<number | undefined>(undefined);
-  const progress = useSharedValue(0);
-  useEffect(() => {
-    if (height !== undefined) {
-      progress.set(withTiming(1, { ...sheetRise, reduceMotion: ReduceMotion.System }));
-    }
-  }, [height, progress]);
-  const rising = useAnimatedStyle(() => ({
-    opacity: height === undefined ? 0 : 1,
-    transform: [{ translateY: (1 - progress.get()) * (height ?? 0) }],
-  }));
-  return (
-    <Animated.View
-      onLayout={(event) => {
-        const measured = event.nativeEvent.layout.height;
-        setHeight((current) => current ?? measured);
-        onHeight(measured);
-      }}
-      style={[style, rising]}
-      testID={testID}
-    >
-      {children}
-    </Animated.View>
-  );
-}
-
 /** The explanation of the right answer of a check question. */
 function Explanation({ question, language }: { question: CheckQuestion; language: Language }) {
   const fit = useFit();
@@ -516,41 +464,6 @@ function Radio({ chosen }: { chosen: boolean }) {
         />
       ) : null}
     </View>
-  );
-}
-
-/** The green round with a white check of a right answer. */
-function RightMark() {
-  const fit = useFit();
-  return (
-    <Svg width={22 * fit} height={22 * fit} viewBox="0 0 24 24">
-      <Circle cx={12} cy={12} r={12} fill={stateLooks.understood.mark} />
-      <Path
-        d="M7.2 12.4l3.2 3.2 6.4-6.6"
-        fill="none"
-        stroke={colours.surface}
-        strokeWidth={2.4}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
-
-/** The red round with a white cross of a wrong answer. */
-function WrongMark() {
-  const fit = useFit();
-  return (
-    <Svg width={22 * fit} height={22 * fit} viewBox="0 0 24 24">
-      <Circle cx={12} cy={12} r={12} fill={colours.incorrect} />
-      <Path
-        d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"
-        fill="none"
-        stroke={colours.surface}
-        strokeWidth={2.4}
-        strokeLinecap="round"
-      />
-    </Svg>
   );
 }
 

@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 57 (D-174).
+kind: question
+id: se-b-q-0292
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: thrill-seeking
+text:
+  sv: 'En del personer söker efter äventyr och spänning i livet. Hur brukar sådana personer bete sig när de kör bil?'
+options:
+  - id: a
+    text:
+      sv: 'De samspelar tydligt med sina medtrafikanter.'
+    explanation:
+      sv: 'Fel. Personer som söker äventyr och spänning brukar snarare ta större risker och visa mindre hänsyn mot andra trafikanter.'
+  - id: b
+    text:
+      sv: 'De följer alltid trafikreglerna korrekt.'
+    explanation:
+      sv: 'Fel. Personer som söker äventyr och spänning brukar snarare ta större risker, till exempel genom att köra för fort.'
+  - id: c
+    text:
+      sv: 'De planerar sin körning för att undvika kraftiga inbromsningar.'
+    explanation:
+      sv: 'Fel. Personer som söker äventyr och spänning brukar snarare köra ryckigt och ta större risker.'
+  - id: d
+    correct: true
+    text:
+      sv: 'De tar större risker och visar mindre hänsyn än andra.'
+    explanation:
+      sv: 'Rätt. Personer som söker äventyr och spänning brukar ta större risker och visa mindre hänsyn än andra, till exempel genom att köra fort eller köra om på farliga ställen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

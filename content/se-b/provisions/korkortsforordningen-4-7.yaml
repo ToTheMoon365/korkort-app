@@ -1,0 +1,10 @@
+kind: provision
+id: korkortsforordningen-4-7
+package: se-b
+name: Körkortsförordningen
+number: 1998:980
+section: 4 kap. 7 §
+wording: |-
+  Den som har uppsikt över övningskörning anses som förare vid körningen.
+source: https://data.riksdagen.se/dokument/sfs-1998-980.text
+retrieved: 2026-12-22

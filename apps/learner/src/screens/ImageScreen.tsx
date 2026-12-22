@@ -1,7 +1,8 @@
 import { storedQuestion } from '@kortklar/local-store';
-import { useLocalSearchParams } from 'expo-router';
-import ZoomIn from 'lucide-react-native/icons/zoom-in';
-import ZoomOut from 'lucide-react-native/icons/zoom-out';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import Minus from 'lucide-react-native/icons/minus';
+import Plus from 'lucide-react-native/icons/plus';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
@@ -14,16 +15,17 @@ import {
   useTapGesture,
 } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { BookBar } from '../book/BookBar';
 import { ContentImage } from '../content/ContentImage';
 import { aspectRatioOf, imageXml } from '../content/images';
 import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
+import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { colours } from '../design/tokens';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import {
@@ -39,14 +41,23 @@ import {
 } from '../practice/zoom';
 import { useStore } from '../store/StoreProvider';
 
+/** The black behind the picture, as the flow of practice draws it (practice-flow.png). */
+const black = '#0f141a';
+/** The light texts and marks on the black. */
+const light = 'rgba(255, 255, 255, 0.72)';
+
 /**
- * The image of a question in full screen, where the learner zooms it to four
- * times its size and moves it (SWR-APP-004). The question comes from the
- * route: `/image?package=…&question=…`.
+ * The image of a question in full screen on black (UXS S09, D-175), where
+ * the learner zooms it to four times its size and moves it (SWR-APP-004):
+ * the round close button at the top, the picture as large as the screen
+ * allows, a hint on how to zoom, and a dark pill with the buttons that zoom
+ * out and in and the size between them (SWR-APP-223). The question comes
+ * from the route: `/image?package=…&question=…`.
  */
 export function ImageScreen() {
   const { t } = useTranslation();
-  const { language } = useLanguage();
+  const router = useRouter();
+  const { language, direction } = useLanguage();
   const params = useLocalSearchParams<{ package?: string; question?: string }>();
   const db = useStore();
   const question =
@@ -59,14 +70,24 @@ export function ImageScreen() {
     return <MessageScreen message={t('image.missing')} back={t('image.close')} />;
   }
   return (
-    <Screen>
-      <BackButton label={t('image.close')} />
+    <View style={[styles.screen, { direction }]} testID="image">
+      <StatusBar style="light" />
+      <BookBar
+        kind="close"
+        tone="dark"
+        scrolled={false}
+        label={t('image.close')}
+        onPress={() => {
+          if (router.canGoBack()) router.back();
+          else router.replace('/');
+        }}
+      />
       <ZoomableImage
         packageId={question.package}
         file={media.file}
         alt={media.alt === undefined ? undefined : textIn(media.alt, language)}
       />
-    </Screen>
+    </View>
   );
 }
 
@@ -85,6 +106,8 @@ interface ZoomableImageProps {
  */
 function ZoomableImage({ packageId, file, alt }: ZoomableImageProps) {
   const { t } = useTranslation();
+  const fit = useFit();
+  const insets = useSafeAreaInsets();
   const xml = imageXml(packageId, file);
   const ratio = xml === undefined ? 1 : aspectRatioOf(xml);
   const [view, setView] = useState({ width: 0, height: 0 });
@@ -216,25 +239,44 @@ function ZoomableImage({ packageId, file, alt }: ZoomableImageProps) {
           </Animated.View>
         </View>
       </GestureDetector>
-      <View testID="action-bar">
-        <AppText variant="muted" style={styles.hint}>
+      <View style={[styles.foot, { paddingBottom: insets.bottom + 40 * fit }]} testID="action-bar">
+        <AppText
+          style={[styles.hint, { marginTop: 20 * fit, marginHorizontal: 36 * fit }]}
+          testID="zoom-hint"
+        >
           {t('image.hint')}
         </AppText>
-        <View style={styles.controls}>
+        <View
+          style={[
+            styles.controls,
+            {
+              marginTop: 32 * fit,
+              minHeight: 52 * fit,
+              borderRadius: 26 * fit,
+              paddingHorizontal: 6 * fit,
+              gap: 4 * fit,
+            },
+          ]}
+          testID="zoom-controls"
+        >
           <ZoomButton
             label={t('image.zoomOut')}
-            icon={ZoomOut}
+            icon={Minus}
             disabled={percent <= zoomPercent(minZoom)}
             onPress={() => {
               zoomBy(-zoomStep);
             }}
           />
-          <AppText accessibilityLiveRegion="polite" style={styles.level} testID="zoom-level">
+          <AppText
+            accessibilityLiveRegion="polite"
+            style={[styles.level, { minWidth: 64 * fit }]}
+            testID="zoom-level"
+          >
             {t('image.zoomLevel', { percent })}
           </AppText>
           <ZoomButton
             label={t('image.zoomIn')}
-            icon={ZoomIn}
+            icon={Plus}
             disabled={percent >= zoomPercent(maxZoom)}
             onPress={() => {
               zoomBy(zoomStep);
@@ -248,35 +290,41 @@ function ZoomableImage({ packageId, file, alt }: ZoomableImageProps) {
 
 interface ZoomButtonProps {
   label: string;
-  icon: typeof ZoomIn;
+  icon: typeof Plus;
   disabled: boolean;
   onPress: () => void;
 }
 
+/** A round button of the dark pill, 44 dp with 2 dp around it as a target of 48 dp, dimmed at the end of the zoom. */
 function ZoomButton({ label, icon, disabled, onPress }: ZoomButtonProps) {
+  const fit = useFit();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       disabled={disabled}
+      hitSlop={2 * fit}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
+        { width: 44 * fit, height: 44 * fit, borderRadius: 22 * fit },
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
     >
-      <Icon icon={icon} colour={disabled ? colours.mutedText : colours.accent} />
+      <Icon icon={icon} colour={colours.surface} size={22} strokeWidth={2.2} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: black,
+  },
   area: {
     flex: 1,
-    gap: spacing.s,
-    paddingBottom: spacing.m,
   },
   stage: {
     flex: 1,
@@ -284,32 +332,33 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  foot: {
+    alignItems: 'center',
+  },
   hint: {
+    color: light,
+    fontSize: 14,
     textAlign: 'center',
   },
   controls: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.l,
+    backgroundColor: 'rgba(255, 255, 255, 0.13)',
   },
   level: {
-    minWidth: 64,
+    color: colours.surface,
+    fontWeight: '600',
     textAlign: 'center',
   },
   button: {
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: minTouchSize,
-    minHeight: minTouchSize,
-    borderRadius: radius,
-    borderWidth: 1,
-    borderColor: colours.border,
   },
   pressed: {
-    backgroundColor: colours.pressed,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
   },
   disabled: {
-    opacity: 0.5,
+    opacity: 0.35,
   },
 });

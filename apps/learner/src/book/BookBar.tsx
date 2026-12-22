@@ -21,8 +21,12 @@ interface BookBarProps {
   onPress?: () => void;
   /** Whether the page has scrolled under the bar, which then gets a line under it. */
   scrolled: boolean;
+  /** What screen readers call the button, when it is not back or close, such as Avsluta in a practice session. */
+  label?: string;
   /** What stands beside the button: the tag of Boken, or the progress of a check. */
   children?: ReactNode;
+  /** Light on the milk white of the app, and dark over a picture on black, such as the picture in full screen (S09). */
+  tone?: 'light' | 'dark';
 }
 
 /**
@@ -30,7 +34,14 @@ interface BookBarProps {
  * under the status bar, and beside it the tag of Boken or the progress of a
  * check. The page scrolls under it, and a line under it shows when it has.
  */
-export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
+export function BookBar({
+  kind,
+  onPress,
+  scrolled,
+  label,
+  children,
+  tone = 'light',
+}: BookBarProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -53,13 +64,14 @@ export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
           paddingBottom: spacing.xs * fit,
           gap: spacing.s * fit,
         },
+        tone === 'dark' && styles.darkBar,
         scrolled && styles.scrolled,
       ]}
       testID="book-bar"
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={kind === 'back' ? t('common.back') : t('book.close')}
+        accessibilityLabel={label ?? (kind === 'back' ? t('common.back') : t('book.close'))}
         onPress={onPress ?? back}
         style={[styles.target, { width: minTouchSize * fit, height: minTouchSize * fit }]}
         testID={kind === 'back' ? 'back-button' : 'close-button'}
@@ -69,10 +81,15 @@ export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
             style={[
               styles.round,
               { width: round, height: round, borderRadius: round / 2 },
-              pressed && styles.pressed,
+              tone === 'dark' && styles.darkRound,
+              pressed && (tone === 'dark' ? styles.darkPressed : styles.pressed),
             ]}
           >
-            <Icon icon={kind === 'back' ? ArrowLeft : X} directional={kind === 'back'} />
+            <Icon
+              icon={kind === 'back' ? ArrowLeft : X}
+              directional={kind === 'back'}
+              colour={tone === 'dark' ? colours.surface : colours.text}
+            />
           </View>
         )}
       </Pressable>
@@ -84,15 +101,40 @@ export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
 /** The tag of Boken beside the back button, which names the part that the page belongs to. */
 export function BookTag() {
   const { t } = useTranslation();
+  return <PartTag label={t('book.title')} pill={bookColours.pill} ink={bookColours.ink} />;
+}
+
+/**
+ * The tag of a part beside the back button, in the part's colours, which
+ * names the part that the page belongs to, or a short fact of the page, such
+ * as the tally of a practice session.
+ */
+export function PartTag({
+  label,
+  pill,
+  ink,
+  testID,
+}: {
+  label: string;
+  pill: string;
+  ink: string;
+  testID?: string;
+}) {
   const fit = useFit();
   return (
     <View
       style={[
         styles.tag,
-        { height: 28 * fit, borderRadius: 14 * fit, paddingHorizontal: 12 * fit },
+        {
+          height: 28 * fit,
+          borderRadius: 14 * fit,
+          paddingHorizontal: 12 * fit,
+          backgroundColor: pill,
+        },
       ]}
+      testID={testID}
     >
-      <AppText style={styles.tagText}>{t('book.title')}</AppText>
+      <AppText style={[styles.tagText, { color: ink }]}>{label}</AppText>
     </View>
   );
 }
@@ -119,12 +161,19 @@ const styles = StyleSheet.create({
   pressed: {
     backgroundColor: colours.pressed,
   },
+  darkBar: {
+    backgroundColor: 'transparent',
+  },
+  darkRound: {
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+  },
+  darkPressed: {
+    backgroundColor: 'rgba(255, 255, 255, 0.24)',
+  },
   tag: {
     justifyContent: 'center',
-    backgroundColor: bookColours.pill,
   },
   tagText: {
-    color: bookColours.ink,
     fontSize: fontSizes.small,
     fontWeight: '600',
   },

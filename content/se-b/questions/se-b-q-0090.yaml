@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 31 (D-174).
+kind: question
+id: se-b-q-0090
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'En frisk man (70 kg) konsumerar 25 cl 40-procentig sprit. Hur lång tid dröjer det innan kroppen förbränner innehållet?'
+options:
+  - id: a
+    text:
+      sv: '8 timmar'
+  - id: b
+    text:
+      sv: '10 timmar'
+  - id: c
+    correct: true
+    text:
+      sv: '14 timmar'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 5, question 38 (D-174).
+kind: question
+id: se-b-q-0204
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: using-the-hard-shoulder
+text:
+  sv: 'Vilken regel gäller när en förare ska köra in på körbanan från vägrenen?'
+options:
+  - id: a
+    text:
+      sv: 'Högerregeln ska tillämpas.'
+    explanation:
+      sv: 'Fel. Högerregeln gäller inte här. En förare som kommer in på körbanan från vägrenen har väjningsplikt mot fordon på körbanan.'
+  - id: b
+    text:
+      sv: 'Kugghjulsprincipen ska tillämpas.'
+    explanation:
+      sv: 'Fel. Kugghjulsprincipen används när två körfält löper samman till ett. När du kör in på körbanan från vägrenen har du väjningsplikt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förare på vägrenen har väjningsplikt.'
+    explanation:
+      sv: 'Rätt. En förare har väjningsplikt mot fordon på en körbana när föraren kommer in på den från en vägren.'
+  - id: d
+    text:
+      sv: 'Förare på körbanan har väjningsplikt.'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Den som kommer in på körbanan från vägrenen har väjningsplikt mot fordon på körbanan.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 21 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 44 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 21 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 44 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

@@ -1,0 +1,12 @@
+kind: provision
+id: korkortslagen-3-18
+package: se-b
+name: Körkortslagen
+number: 1998:488
+section: 3 kap. 18 §
+wording: |-
+  För ett körkort som utfärdats efter godkänt förarprov gäller en prövotid av ett år för behörigheten AM och två år för övriga behörigheter från dagen för provet.
+
+  Om körkortshavaren redan har ett giltigt körkort med annan behörighet än AM, ska prövotiden omfatta endast den tid som återstår av prövotiden för det äldre körkortet.
+source: https://data.riksdagen.se/dokument/sfs-1998-488.text
+retrieved: 2026-12-22

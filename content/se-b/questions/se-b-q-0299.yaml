@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 8, question 66 (D-174).
+kind: question
+id: se-b-q-0299
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: communicating-with-others
+text:
+  sv: 'Vilken av de här förarna visar exempel på säkert samspel i trafiken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'En förare som saktar in för att visa att han har väjningsplikt'
+    explanation:
+      sv: 'Rätt. En förare som har väjningsplikt ska tydligt visa det genom att i god tid sänka hastigheten eller stanna. Då förstår andra vad föraren ska göra, och det är säkert samspel.'
+  - id: b
+    text:
+      sv: 'En förare som alltid håller på sin rätt enligt reglerna'
+    explanation:
+      sv: 'Fel. Den som alltid håller på sin rätt kan hamna i farliga situationer när andra gör misstag. Säkert samspel innebär att visa tydligt vad man ska göra och ge efter när det behövs.'
+  - id: c
+    text:
+      sv: 'En förare som överträder hastighetsgränsen för att följa trafikrytmen'
+    explanation:
+      sv: 'Fel. Hastighetsgränsen gäller även när andra kör fortare. Säkert samspel innebär att visa tydligt vad man ska göra, inte att bryta mot reglerna.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

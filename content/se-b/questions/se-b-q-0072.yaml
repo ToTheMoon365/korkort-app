@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 1, question 12 (D-174).
+kind: question
+id: se-b-q-0072
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-anticipation
+text:
+  sv: 'Hur kan du på bästa sätt minska bränsleförbrukningen?'
+options:
+  - id: a
+    text:
+      sv: 'Jag försöker hela tiden köra på höga motorvarv'
+    explanation:
+      sv: 'Fel. Höga varvtal ökar bränsleförbrukningen. Växla upp tidigt och kör med låga varvtal.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag släpper gasen i god tid för att undvika bromsning'
+    explanation:
+      sv: 'Rätt. När du släpper gasen i god tid rullar bilen vidare på sin egen fart, och många bilar stänger då av bränsletillförseln. Varje onödig inbromsning gör om rörelseenergi som du har betalat med bränsle till värme.'
+  - id: c
+    text:
+      sv: 'Jag använder bilens farthållare'
+    explanation:
+      sv: 'Fel. Farthållaren håller farten jämn och kan spara bränsle på plan väg, men den förutser inte trafiken. Mest sparar du genom att köra förutseende och släppa gasen i god tid.'
+  - id: d
+    text:
+      sv: 'Jag växlar till en lägre växel i alla uppförsbackar.'
+    explanation:
+      sv: 'Fel. En lägre växel ger högre varvtal och högre förbrukning. Behåll en så hög växel som motorn orkar dra, också i uppförsbackar.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

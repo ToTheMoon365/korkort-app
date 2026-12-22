@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 26 (D-174).
+kind: question
+id: se-b-q-0085
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: ageing-and-driving
+text:
+  sv: 'Vilken typ av olyckor drabbar äldre förare oftare än andra förare?'
+options:
+  - id: a
+    text:
+      sv: 'Omkörningsolyckor'
+    explanation:
+      sv: 'Fel. Omkörningsolyckor är inte den typ av olycka som drabbar äldre förare oftare än andra. Det gör korsningsolyckor, där föraren måste uppfatta mycket på kort tid.'
+  - id: b
+    text:
+      sv: 'Singelolyckor'
+    explanation:
+      sv: 'Fel. Singelolyckor är vanligare bland unga förare. Äldre förare är oftare inblandade i korsningsolyckor.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Korsningsolyckor'
+    explanation:
+      sv: 'Rätt. Med åren kan det bli svårare att snabbt uppfatta och bedöma flera trafikanter samtidigt. Därför är äldre förare oftare inblandade i olyckor i korsningar, där mycket händer på en gång.'
+  - id: d
+    text:
+      sv: 'Olyckor där föraren är alkoholpåverkad'
+    explanation:
+      sv: 'Fel. Äldre förare är inte oftare än andra inblandade i olyckor med alkohol. Det är i korsningar som de oftare råkar ut för olyckor.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

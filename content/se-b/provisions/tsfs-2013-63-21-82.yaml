@@ -1,0 +1,13 @@
+kind: provision
+id: tsfs-2013-63-21-82
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+short: TSFS 2013:63
+number: TSFS 2013:63
+section: 21 kap. 82 §
+# The consolidated text, with the changes up to TSFS 2025:6. The regulation
+# applies to cars taken into use before 1 July 2010 (1 kap. 1 §).
+wording: |-
+  Bil och släpvagn ska ha ett jämnt antal körriktningsvisare som avger bakifrån synligt orangegult ljus. Fordon av 1975 eller tidigare års modell, får dock ha körriktningsvisare som avger rött ljus. Bil ska ha ett jämnt antal körriktningsvisare som avger framifrån synligt orangegult ljus. Fordon av 1975 eller tidigare års modell, får dock ha körriktningsvisare som avger vitt ljus. Bil av 1986 eller senare års modell, ska ha en körriktningsvisare (kategori 5) på vardera sidan som avger orangegult ljus åt sidan.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202013_63k.pdf
+retrieved: 2026-12-22

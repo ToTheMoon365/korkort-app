@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 5, question 4 (D-174).
+kind: question
+id: se-b-q-0188
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: speeds-of-vehicle-types
+text:
+  sv: 'Du kopplar en lätt släpvagn som är försedd med bromsar till din personbil. Vilken är högsta tillåtna hastighet?'
+options:
+  - id: a
+    text:
+      sv: '30 km/h'
+    explanation:
+      sv: 'Fel. 30 km/h gäller när en bil drar ett annat fordon som inte är en släpvagn, till exempel vid bogsering. Med en släpvagn som har bromsar är gränsen 80 km/h.'
+  - id: b
+    correct: true
+    text:
+      sv: '80 km/h'
+    explanation:
+      sv: 'Rätt. En personbil med en släpvagn som har bromsar får köras i högst 80 km/h. Gäller en lägre hastighet på vägen, gäller den.'
+  - id: c
+    text:
+      sv: '90 km/h'
+    explanation:
+      sv: 'Fel. Det är för fort. En personbil med en släpvagn som har bromsar får köras i högst 80 km/h.'
+  - id: d
+    text:
+      sv: '110 km/h'
+    explanation:
+      sv: 'Fel. Det är för fort. En personbil med en släpvagn som har bromsar får köras i högst 80 km/h.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 20 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

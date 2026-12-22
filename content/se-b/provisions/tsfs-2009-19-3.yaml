@@ -1,0 +1,16 @@
+kind: provision
+id: tsfs-2009-19-3
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+short: TSFS 2009:19
+number: TSFS 2009:19
+section: 3 §
+# Only the general advice that follows the section, which says when there
+# are winter road conditions. From the consolidated text, which includes the
+# changes up to TSFS 2025:68.
+wording: |-
+  Allmänna råd
+
+  Fordon som har lämpligt slirskydd, till exempel snökedjor eller sandspridare, bör anses vara försedda med likvärdig utrustning enligt 4 kap. 18 a och 18 b §§ trafikförordningen (1998:1276). Vinterväglag bör anses råda när det finns snö, is, snömodd eller frost på någon del av vägen.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf
+retrieved: 2026-12-22

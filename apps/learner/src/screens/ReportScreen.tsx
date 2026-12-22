@@ -1,5 +1,4 @@
-import { queueReport, storedQuestion } from '@kortklar/local-store';
-import { getRandomBytes } from 'expo-crypto';
+import { storedQuestion } from '@kortklar/local-store';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,16 +14,13 @@ import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '.
 import { textIn } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
+import {
+  maxComment,
+  reportCategories,
+  sendReport,
+  type ReportCategory,
+} from '../report/errorReport';
 import { useStore } from '../store/StoreProvider';
-
-/** The categories of an error report (D-118), as the API takes them. */
-const reportCategories = ['wrong-answer', 'explanation', 'translation', 'image', 'other'] as const;
-type ReportCategory = (typeof reportCategories)[number];
-
-/** The longest comment (SWR-APP-053). */
-const maxComment = 500;
-
-const idBytes = 10;
 
 /**
  * The error report of a question (SWR-APP-053): one category from a fixed
@@ -105,20 +101,7 @@ export function ReportScreen() {
           disabled={category === undefined}
           onPress={() => {
             if (category === undefined) return;
-            queueReport(
-              db,
-              {
-                kind: 'error-report',
-                report: {
-                  questionId: question.id,
-                  contentVersion: question.version,
-                  contentLanguage: language,
-                  category,
-                  comment: comment.trim(),
-                },
-              },
-              { now: Date.now(), random: getRandomBytes(idBytes) },
-            );
+            sendReport(db, question, language, category, comment);
             setSent(true);
           }}
           testID="send-report"

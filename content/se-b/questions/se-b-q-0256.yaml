@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 3 (D-174).
+kind: question
+id: se-b-q-0256
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: passengers-influence
+text:
+  sv: 'Olika körsätt innebär att körningen påverkar miljön olika mycket. Körsättet varierar också med kombinationen av förare och passagerare. Med vilken av dessa kombinationer är det troligt att körsättet påverkar miljön mest negativt?'
+options:
+  - id: a
+    text:
+      sv: 'Både föraren och passagerarna är unga kvinnor.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
+  - id: b
+    text:
+      sv: 'Föraren är en medelålders man och passagerarna är kvinnor.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
+  - id: c
+    text:
+      sv: 'Föraren är en medelålders kvinna och passagerarna är män.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Både föraren och passagerarna är unga män'
+    explanation:
+      sv: 'Rätt. Unga män kör oftare fort och ryckigt än andra, särskilt med andra unga män i bilen. Hög fart och hårda accelerationer ökar bränsleförbrukningen och utsläppen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

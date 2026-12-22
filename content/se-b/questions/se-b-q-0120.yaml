@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 62 (D-174).
+kind: question
+id: se-b-q-0120
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: carbon-dioxide-and-climate
+text:
+  sv: 'Biltrafiken bidrar till att växthusgaserna ökar i atmosfären. Hur påverkas jorden av ökningen?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Medeltemperaturen höjs'
+    explanation:
+      sv: 'Rätt. Växthusgaser som koldioxid håller kvar värme i atmosfären. När halten ökar stiger jordens medeltemperatur.'
+  - id: b
+    text:
+      sv: 'Magnetfältet försvagas'
+    explanation:
+      sv: 'Fel. Växthusgaserna påverkar inte jordens magnetfält. De håller kvar värme i atmosfären, så att medeltemperaturen stiger.'
+  - id: c
+    text:
+      sv: 'Medeltemperaturen sänks'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Växthusgaserna håller kvar värme i atmosfären, så att medeltemperaturen stiger.'
+  - id: d
+    text:
+      sv: 'Magnetfältet stärks'
+    explanation:
+      sv: 'Fel. Växthusgaserna påverkar inte jordens magnetfält. De håller kvar värme i atmosfären, så att medeltemperaturen stiger.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

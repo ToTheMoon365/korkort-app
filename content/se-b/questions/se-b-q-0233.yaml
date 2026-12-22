@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 6, question 27 (D-174).
+kind: question
+id: se-b-q-0233
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: duties-after-an-accident
+text:
+  sv: 'En trafikolycka inträffar när en bil som kör om dig krockar med mötande fordon. Måste du stanna på olycksplatsen?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, men endast om mitt fordon blir skadat.'
+    explanation:
+      sv: 'Fel. Skyldigheten att stanna gäller den som med eller utan egen skuld har haft del i olyckan, oavsett om det egna fordonet har skadats.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, alltid'
+    explanation:
+      sv: 'Rätt. En trafikant som med eller utan egen skuld har haft del i en trafikolycka ska stanna kvar på platsen. Olyckan inträffade när bilen körde om dig, så du har haft del i den. I mån av förmåga ska du hjälpa skadade.'
+  - id: c
+    text:
+      sv: 'Ja, men endast om jag avser att vittna om olyckan.'
+    explanation:
+      sv: 'Fel. Skyldigheten att stanna gäller oavsett om du tänker vittna. Den gäller den som med eller utan egen skuld har haft del i olyckan.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 8 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

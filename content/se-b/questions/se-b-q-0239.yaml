@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 6, question 33 (D-174).
+kind: question
+id: se-b-q-0239
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: wildlife-collisions
+text:
+  sv: 'Vid vilken tid på dygnet är det farligast att passera ett viltstråk?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid gryning och skymning då djuren förflyttar sig mest.'
+    explanation:
+      sv: 'Rätt. Många vilda djur, som älg och rådjur, rör sig mest i gryning och skymning. Då är också sikten sämre, så risken att krocka med ett djur är störst.'
+  - id: b
+    text:
+      sv: 'Nattetid eftersom djuren söker efter föda då.'
+    explanation:
+      sv: 'Fel. Djuren kan röra sig även på natten, men de rör sig mest i gryning och skymning. Då är risken störst.'
+  - id: c
+    text:
+      sv: 'Mitt på dagen eftersom djuren är mest aktiva då.'
+    explanation:
+      sv: 'Fel. Mitt på dagen är de flesta vilda djur mindre aktiva. De rör sig mest i gryning och skymning.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

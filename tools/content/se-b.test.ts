@@ -43,8 +43,14 @@ describe('the car B package', () => {
     expect(missing).toEqual([]);
   });
 
-  it('records a passed check of the Swedish text against every cited provision', () => {
-    const unchecked = (content?.items ?? []).flatMap((item) =>
+  it('records a passed check of the Swedish text against every cited provision, in each item that AI wrote or that is past draft', () => {
+    // The PO's own bank comes in as drafts that people wrote, and each of its
+    // questions is checked against its provisions when it is verified (D-174,
+    // SWR-CMS-026). What AI writes is checked before it comes in.
+    const checked = (content?.items ?? []).filter(
+      (item) => item.origin.ai || item.state !== 'draft',
+    );
+    const unchecked = checked.flatMap((item) =>
       item.sources
         .map(formatSourceReference)
         .filter(

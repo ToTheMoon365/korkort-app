@@ -1,0 +1,68 @@
+# The PO's own question bank, binder 3, question 41 (D-174).
+kind: question
+id: se-b-q-0162
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: periodic-vehicle-inspection
+text:
+  sv: 'Vid kontrollbesiktningen på bilprovningen har din bil ett fel som måste åtgärdas. Bilen blir underkänd men du behöver inte återkomma för ny besiktning om du åtgärdar felet snarast. Vad kan följden bli om du inte rättar till felet och du blir stoppad i en poliskontroll.'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Polisen kan ålägga mig att låta bilprovningen göra en ny kontrollbesiktning.'
+    explanation:
+      sv: 'Rätt. Felet fanns redan vid kontrollbesiktningen, och du skulle ha åtgärdat det. Vid en flygande inspektion, till exempel i en poliskontroll, kan du då föreläggas att inom en viss tid låta bilen genomgå en kontrollbesiktning eller låta reparera och prova den hos en ackrediterad verkstad.'
+  - id: b
+    text:
+      sv: 'Bilen får körförbud.'
+    explanation:
+      sv: 'Fel. Vid en flygande inspektion meddelas körförbud direkt bara om bristerna är så stora att bilen inte kan användas utan uppenbar fara för trafiksäkerheten. För ett mindre fel kan du i stället föreläggas att låta bilen kontrollbesiktas.'
+  - id: c
+    text:
+      sv: 'Polisen kan ålägga mig att åtgärda felet inom tre dagar och därefter kontakta polisen för kontroll.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att åtgärda felet inom tre dagar och sedan kontakta polisen. Att visa polisen att bristerna har avhjälpts gäller bara fordon som inte är registreringspliktiga.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 6 kap. 17 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 6 kap. 26 §
+  - name: Fordonsförordningen
+    number: 2009:211
+    section: 6 kap. 28 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 6 kap. 17 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 6 kap. 26 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Fordonsförordningen (2009:211) 6 kap. 28 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

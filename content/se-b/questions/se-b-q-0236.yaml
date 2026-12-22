@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 6, question 30 (D-174).
+kind: question
+id: se-b-q-0236
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: l-abc
+text:
+  sv: 'Du har kommit till en trafikolycka. Hur ska du hjälpa en person som är medvetslös och slutat andas?'
+options:
+  - id: a
+    text:
+      sv: 'Jag ger en konstgjord andning och när personen andas lägger jag honom eller henne med benen högt samt lägger en filt på personen'
+    explanation:
+      sv: 'Fel. När personen andas igen ska hen ligga i stabilt sidoläge, så att luftvägarna hålls fria. En medvetslös person som ligger på rygg kan få luftvägarna blockerade av tungan eller av kräkningar.'
+  - id: b
+    text:
+      sv: 'Jag ger konstgjord andning och när han eller hon andas lägger jag personen på ryggen'
+    explanation:
+      sv: 'Fel. En medvetslös person som ligger på rygg kan få luftvägarna blockerade av tungan eller av kräkningar. När personen andas igen ska hen ligga i stabilt sidoläge.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag ser till att personen har fria luftvägar, ger konstgjord andning och när han eller hon andas lägger jag personen i stabilt sidoläge'
+    explanation:
+      sv: 'Rätt. Se först till att luftvägarna är fria. Andas personen inte normalt, larma 112 och starta hjärt-lungräddning med bröstkompressioner och inblåsningar. När personen andas igen lägger du hen i stabilt sidoläge, så att luftvägarna hålls fria.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

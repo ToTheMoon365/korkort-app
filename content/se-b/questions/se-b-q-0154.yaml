@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 25 (D-174).
+kind: question
+id: se-b-q-0154
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: roof-box-and-roof-rack
+text:
+  sv: 'Du ska transportera en säng på takräcket på din bil. Bilen är 160 cm bred och du ska köra på allmän väg. Hur bred får sängen maximalt vara?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '200 cm'
+    explanation:
+      sv: 'Rätt. Lasten får skjuta ut högst 20 cm på varje sida. Sängen får alltså vara 160 + 20 + 20 = 200 cm bred, om den ligger mitt på bilen.'
+  - id: b
+    text:
+      sv: '180 cm'
+    explanation:
+      sv: 'Fel. Lasten får skjuta ut 20 cm på varje sida, inte bara på den ena. Sängen får vara 200 cm bred, om den ligger mitt på bilen.'
+  - id: c
+    text:
+      sv: '160 cm'
+    explanation:
+      sv: 'Fel. Lasten får vara bredare än bilen. Den får skjuta ut högst 20 cm på varje sida, så sängen får vara 200 cm bred.'
+  - id: d
+    text:
+      sv: '220 cm'
+    explanation:
+      sv: 'Fel. Då skjuter sängen ut 30 cm på varje sida. Gränsen är 20 cm, så sängen får vara högst 200 cm bred.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

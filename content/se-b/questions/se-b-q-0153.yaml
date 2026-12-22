@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 3, question 24 (D-174).
+kind: question
+id: se-b-q-0153
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Din personbil är 180 cm bred. Hur mycket får lasten som mest skjuta ut utanför bilens ena sida vid färd på allmän väg?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Högst 20 cm'
+    explanation:
+      sv: 'Rätt. Lasten får skjuta ut högst 20 cm utanför bilen på någondera sidan. Skjuter den ut mer får bilen i regel bara köras på enskild väg.'
+  - id: b
+    text:
+      sv: 'Högst 10 cm'
+    explanation:
+      sv: 'Fel. Lasten får skjuta ut mer än så, högst 20 cm på varje sida.'
+  - id: c
+    text:
+      sv: 'Högst 30 cm'
+    explanation:
+      sv: 'Fel. Det är för mycket. Lasten får skjuta ut högst 20 cm utanför bilen på varje sida.'
+  - id: d
+    text:
+      sv: 'Högst 40 cm'
+    explanation:
+      sv: 'Fel. Det är för mycket. Lasten får skjuta ut högst 20 cm utanför bilen på varje sida.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

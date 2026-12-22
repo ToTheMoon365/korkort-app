@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 1, question 30 (D-174).
+kind: question
+id: se-b-q-0089
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'En frisk man konsumerar 40-procentig sprit. Hur många cl alkohol förbränner han på en timme?'
+options:
+  - id: a
+    text:
+      sv: '1 cl'
+    explanation:
+      sv: 'Fel. Kroppen förbränner mer än så. En man som väger omkring 70 kilo förbränner ungefär 2 cl 40-procentig sprit i timmen.'
+  - id: b
+    correct: true
+    text:
+      sv: '2 cl'
+    explanation:
+      sv: 'Rätt. Kroppen förbränner ungefär 0,1 gram alkohol per kilo kroppsvikt och timme. För en man som väger omkring 70 kilo motsvarar det ungefär 2 cl 40-procentig sprit i timmen.'
+  - id: c
+    text:
+      sv: '3 cl'
+    explanation:
+      sv: 'Fel. Kroppen förbränner mindre än så. En man som väger omkring 70 kilo förbränner ungefär 2 cl 40-procentig sprit i timmen.'
+  - id: d
+    text:
+      sv: '4 cl'
+    explanation:
+      sv: 'Fel. Kroppen förbränner mindre än så. En man som väger omkring 70 kilo förbränner ungefär 2 cl 40-procentig sprit i timmen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:35:13Z

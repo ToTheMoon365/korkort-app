@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 6, question 37 (D-174).
+kind: question
+id: se-b-q-0242
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: dazzle
+text:
+  sv: 'Du möter en bil när du kör på en landsväg. Det är mörkt och vägen saknar belysning. Vart ska du rikta blicken för att inte bli bländad och för att göra mötet säkert?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Långt fram utmed höger vägkant'
+    explanation:
+      sv: 'Rätt. Titta långt fram längs höger vägkant. Då bländas du mindre av den mötande bilens strålkastare, och du ser fortfarande var vägen går och om något finns vid kanten.'
+  - id: b
+    text:
+      sv: 'I backspegeln'
+    explanation:
+      sv: 'Fel. Tittar du i backspegeln ser du inte vägen framför dig. Titta i stället långt fram längs höger vägkant.'
+  - id: c
+    text:
+      sv: 'Till vänster om strålkastarna på den mötande bilen'
+    explanation:
+      sv: 'Fel. Då tittar du nära strålkastarna och bort från din egen sida av vägen. Titta i stället långt fram längs höger vägkant.'
+  - id: d
+    text:
+      sv: 'Mitt emellan strålkastarna på den mötande bilen'
+    explanation:
+      sv: 'Fel. Tittar du mellan strålkastarna bländas du. Titta i stället långt fram längs höger vägkant.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

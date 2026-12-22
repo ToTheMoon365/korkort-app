@@ -28,3 +28,8 @@ export async function followAddress(from: string, to: string): Promise<void> {
     await SecureStore.setItemAsync(ownerKey, to);
   }
 }
+
+/** Forgets the account that the device's answers belong to, for the development build's reset. */
+export async function forgetOwner(): Promise<void> {
+  await SecureStore.deleteItemAsync(ownerKey);
+}

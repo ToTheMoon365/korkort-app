@@ -1,0 +1,50 @@
+# The PO's own question bank, binder 3, question 23 (D-174).
+kind: question
+id: se-b-q-0152
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: vehicle-length-and-width
+text:
+  sv: 'Hur stor är den största tillåtna fordonsbredden med lasten inräknad?'
+options:
+  - id: a
+    text:
+      sv: '280 cm'
+    explanation:
+      sv: 'Fel. Gränsen är 260 cm. Är fordonet bredare, lasten inräknad, får det bara köras på enskild väg, med vissa undantag.'
+  - id: b
+    text:
+      sv: '240 cm'
+    explanation:
+      sv: 'Fel. Fordonet får vara bredare än så. Den största tillåtna bredden, lasten inräknad, är 260 cm.'
+  - id: c
+    correct: true
+    text:
+      sv: '260 cm'
+    explanation:
+      sv: 'Rätt. Bredden, lasten inräknad, får vara högst 260 cm. Är fordonet bredare får det bara köras på enskild väg, med vissa undantag. För en buss är gränsen 255 cm.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 15 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 15 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

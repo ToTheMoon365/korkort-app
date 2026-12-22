@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 1, question 58 (D-174).
+kind: question
+id: se-b-q-0116
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: fewer-car-journeys
+text:
+  sv: 'Kortare bilresor medför större utsläpp av avgaser per km än längre bilresor. Hur stor andel av samtliga bilresor i Sverige är kortare än 5 km?'
+options:
+  - id: a
+    text:
+      sv: 'Ca 15 procent'
+    explanation:
+      sv: 'Fel. Andelen är större än så. Nästan hälften av alla bilresor i Sverige är kortare än fem kilometer.'
+  - id: b
+    text:
+      sv: 'Ca 30 procent'
+    explanation:
+      sv: 'Fel. Andelen är större än så. Nästan hälften av alla bilresor i Sverige är kortare än fem kilometer.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ca 45 procent'
+    explanation:
+      sv: 'Rätt. Nästan hälften av alla bilresor i Sverige är kortare än fem kilometer. Många av dem kan göras till fots, med cykel eller med kollektivtrafik.'
+  - id: d
+    text:
+      sv: 'Ca 60 procent'
+    explanation:
+      sv: 'Fel. Andelen är mindre än så. Nästan hälften av alla bilresor i Sverige är kortare än fem kilometer.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

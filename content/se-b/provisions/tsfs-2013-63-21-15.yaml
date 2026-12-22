@@ -1,0 +1,13 @@
+kind: provision
+id: tsfs-2013-63-21-15
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+short: TSFS 2013:63
+number: TSFS 2013:63
+section: 21 kap. 15 §
+# The consolidated text, with the changes up to TSFS 2025:6. The regulation
+# applies to cars taken into use before 1 July 2010 (1 kap. 1 §).
+wording: |-
+  Annat ljus som enligt 3 kap. 71 § trafikförordningen (1998:1276) är tillräckligt för att uppmärksamma andra trafikanter på fordonet får endast avges med varsellykta, dimstrålkastare eller spänningsreducerad halvljusstrålkastare. Endast två sådana lyktor eller strålkastare får samtidigt lysa. Utan hinder av 3 kap. 68 § trafikförordningen får fordon brukas med halvljus eller varselljus utan att skyltlykta är tänd. Detta gäller dock inte vid färd i mörker, i gryning eller skymning eller då väderleksförhållandena eller liknande omständigheter föranleder att skyltlyktan behöver vara tänd. Bil som uppfyller kraven för varsellykta i avsnitt 6.19 i ECE-reglemente 48 får (se 3 kap. 1 §), utan hinder av 3 kap. 68 § trafikförordningen, brukas under dagsljus utan att föreskrivna lyktor baktill och på sidan är tända.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202013_63k.pdf
+retrieved: 2026-12-22

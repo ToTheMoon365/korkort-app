@@ -61,6 +61,10 @@ jest.mock('expo-sqlite', () => {
             throw error;
           }
         },
+        // The connections of a name share one database, which deleteDatabaseSync closes.
+        closeSync() {
+          return undefined;
+        },
       };
     },
     deleteDatabaseSync(name: string) {

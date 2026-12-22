@@ -1,0 +1,55 @@
+# The PO's own question bank, binder 8, question 12 (D-174).
+kind: question
+id: se-b-q-0262
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checks-before-driving
+text:
+  sv: 'Vad ska du kontrollera för trafiksäkerheten efter du har tvättat din bil på biltvätt?'
+options:
+  - id: a
+    text:
+      sv: 'Elsystemet.'
+    explanation:
+      sv: 'Fel. Elsystemet påverkas normalt inte av en biltvätt. Kontrollera i stället bromsarna, som kan vara blöta och bromsa sämre.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Bromsarna.'
+    explanation:
+      sv: 'Rätt. Efter tvätten kan bromsarna vara blöta, och då bromsar de sämre. Provbromsa försiktigt när det är säkert, så att bromsarna torkar och du känner att de tar.'
+  - id: c
+    text:
+      sv: 'Servosystemet.'
+    explanation:
+      sv: 'Fel. Servosystemet påverkas normalt inte av en biltvätt. Kontrollera i stället bromsarna, som kan vara blöta och bromsa sämre.'
+  - id: d
+    text:
+      sv: 'Kylarvätskan.'
+    explanation:
+      sv: 'Fel. Kylarvätskan påverkas inte av en biltvätt. Kontrollera i stället bromsarna, som kan vara blöta och bromsa sämre.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

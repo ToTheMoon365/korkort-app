@@ -1,0 +1,64 @@
+# The PO's own question bank, binder 8, question 15 (D-174).
+kind: question
+id: se-b-q-0264
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: choosing-the-mode-of-transport
+text:
+  sv: 'Du ska till kiosken som ligger 2 km längre bort. Hur ska du ta dig dit om du ska tänka på miljön?'
+options:
+  - id: a
+    text:
+      sv: 'Jag tar min bil som har haft motorvärmare'
+    explanation:
+      sv: 'Fel. Motorvärmaren minskar utsläppen vid kallstart, men bilen släpper ändå ut mer än en cykel. På en så kort sträcka hinner motorn och katalysatorn dessutom knappt bli varma.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag cyklar'
+    explanation:
+      sv: 'Rätt. En cykel släpper inte ut några avgaser och drivs bara av din egen kraft. På en kort sträcka som 2 km är cykeln ofta nästan lika snabb som bilen.'
+  - id: c
+    text:
+      sv: 'Jag tar min eldrivna moped'
+    explanation:
+      sv: 'Fel. En eldriven moped släpper inte ut några avgaser när du kör, men den förbrukar el. En cykel påverkar miljön minst.'
+  - id: d
+    text:
+      sv: 'Jag åker med min granne som också ska dit'
+    explanation:
+      sv: 'Fel. Att samåka är bättre än att köra varsin bil, men bilen släpper ändå ut avgaser. På 2 km är cykeln bäst för miljön.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
