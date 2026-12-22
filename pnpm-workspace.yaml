@@ -67,3 +67,10 @@ auditConfig:
     # 26. No test uses jsdom: Jest runs the app's tests in the preset for the
     # phone, and Vitest runs in Node. It never runs in the app or the API.
     - GHSA-wp8c-jm64-5g84
+    # domutils below 4.1.0 can use much CPU on a deeply nested or very wide
+    # document. It comes with css-select, which react-native-svg needs only
+    # for its CSS support (SvgCss), and css-select 5 accepts only domutils 3.
+    # The app uses no SvgCss and draws only its own bundled drawings, so no
+    # document from outside reaches it. Remove this entry when
+    # react-native-svg brings a fixed version.
+    - GHSA-42h4-gpjh-8xhf
