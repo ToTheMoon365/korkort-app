@@ -6,10 +6,10 @@ import {
   type InstalledRelease,
 } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import Circle from 'lucide-react-native/icons/circle';
 import CircleDot from 'lucide-react-native/icons/circle-dot';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -17,6 +17,8 @@ import { AccessGate } from '../access/AccessGate';
 import { LockedButton } from '../access/LockedButton';
 import { freeExamQuestions } from '../access/offer';
 import { useOffer, useWithoutAccount } from '../access/useAccess';
+import { CoachConversationsLink } from '../coach/CoachConversationsLink';
+import { readConversations } from '../coach/conversations';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -70,6 +72,15 @@ function ExamStart({ release, free }: { release: InstalledRelease; free: boolean
     return freeTier === undefined ? all : freeExamQuestions(all, freeTier);
   });
   const [ongoing] = useState(() => ongoingExam(db));
+  // The page leads to the coach's conversations when there are any (SWR-APP-239).
+  const [conversations, setConversations] = useState(
+    () => readConversations(db, release.package).length,
+  );
+  useFocusEffect(
+    useCallback(() => {
+      setConversations(readConversations(db, release.package).length);
+    }, [db, release.package]),
+  );
   const [limit, setLimit] = useState(format.timeLimitMinutes);
 
   if (ongoing !== undefined) {
@@ -144,6 +155,7 @@ function ExamStart({ release, free }: { release: InstalledRelease; free: boolean
         ) : (
           <AppText>{t('exam.tooFewQuestions')}</AppText>
         )}
+        {conversations > 0 && <CoachConversationsLink part="exam" count={conversations} />}
         {freeTier !== undefined ? (
           // The whole exam shows locked (SWR-APP-096).
           <LockedButton

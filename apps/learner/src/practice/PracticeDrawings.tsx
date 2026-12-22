@@ -2,7 +2,9 @@
 // docs/06-ux/mockups/src/home, D-175), made from the question card of
 // Övning's drawing in its turquoise, each with its mark on the tile's corner:
 // Mina fel a red cross, or a green check once no mistake is left, Sparade
-// frågor a bookmark, and Blandade frågor a shuffled pair with the shuffle.
+// frågor a bookmark, Blandade frågor a shuffled pair with the shuffle, and
+// AI-coachen three dots, as the coach's bubble shows them while it writes
+// (D-180), in the colours of the part that leads to it.
 // Light falls from the top left, with a soft shadow under each card, as on
 // the drawings of the parts (D-163).
 import type { ReactNode } from 'react';
@@ -11,12 +13,12 @@ import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 
 
 import { meaningColours } from '../design/tokens';
 import { Tile } from '../home/PartDrawing';
-import { mixColours, partColours } from '../home/parts';
+import { mixColours, partColours, type PartColours } from '../home/parts';
 
 const c = partColours.practice;
 
 /** The light gradient of a question card, and the card with its question mark and its line. */
-function QuestionCard({ id }: { id: string }) {
+function QuestionCard({ id, colours = c }: { id: string; colours?: PartColours }) {
   return (
     <>
       <Rect
@@ -33,29 +35,35 @@ function QuestionCard({ id }: { id: string }) {
         height="29"
         rx="3.6"
         fill={`url(#${id}p)`}
-        stroke={c.pill}
+        stroke={colours.pill}
         strokeWidth={1}
       />
       <Path
         d="M20.3 18.3C20.3 15.8 22 14.3 24 14.3C26 14.3 27.6 15.7 27.6 17.6C27.6 19.5 26.2 20.3 25.2 21.1C24.4 21.8 24 22.5 24 23.8"
         fill="none"
-        stroke={c.ink}
+        stroke={colours.ink}
         strokeWidth={2.3}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <Circle cx="24" cy="27.3" r="1.45" fill={c.ink} />
-      <Rect transform="translate(18.5 31.4)" width="11" height="1.9" rx="0.95" fill={c.line} />
+      <Circle cx="24" cy="27.3" r="1.45" fill={colours.ink} />
+      <Rect
+        transform="translate(18.5 31.4)"
+        width="11"
+        height="1.9"
+        rx="0.95"
+        fill={colours.line}
+      />
     </>
   );
 }
 
-function CardLight({ id }: { id: string }) {
+function CardLight({ id, colours = c }: { id: string; colours?: PartColours }) {
   return (
     <Defs>
       <LinearGradient id={`${id}p`} x1="0" y1="0" x2="0" y2="1">
         <Stop offset="0" stopColor="#ffffff" />
-        <Stop offset="1" stopColor={mixColours(c.tint, '#ffffff', 0.35)} />
+        <Stop offset="1" stopColor={mixColours(colours.tint, '#ffffff', 0.35)} />
       </LinearGradient>
     </Defs>
   );
@@ -218,6 +226,34 @@ export function MixedDrawing({ size }: { size: number }) {
             </G>
             <G transform="rotate(8 26 40)">
               <QuestionCard id={id} />
+            </G>
+          </>
+        )}
+      </Tile>
+    </Marked>
+  );
+}
+
+/** AI-coachen: a question card with the three dots of the coach's bubble, in the colours of the part that leads to it. */
+export function CoachDrawing({ size, colours = c }: { size: number; colours?: PartColours }) {
+  return (
+    <Marked
+      size={size}
+      mark={
+        <CornerMark size={size} fill={colours.ink}>
+          <Circle cx="7.9" cy="12" r="1.65" fill="#ffffff" />
+          <Circle cx="12" cy="12" r="1.65" fill="#ffffff" />
+          <Circle cx="16.1" cy="12" r="1.65" fill="#ffffff" />
+        </CornerMark>
+      }
+    >
+      <Tile size={size} colours={colours}>
+        {(shadow, id) => (
+          <>
+            <CardLight id={id} colours={colours} />
+            <Ellipse cx="24.4" cy="43" rx="12.4" ry="2" fill={shadow} />
+            <G transform="rotate(-3 24 25)">
+              <QuestionCard id={id} colours={colours} />
             </G>
           </>
         )}

@@ -33,10 +33,12 @@ import { BookFooter } from '../book/BookFooter';
 import { askToNotify, notifyAnswered } from '../coach/answerNotification';
 import { askCoach, type CoachUpdate } from '../coach/client';
 import { CoachAnswer } from '../coach/CoachAnswer';
+import { coachPartNames, coachPartOf } from '../coach/coachPart';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
+import { DayLine } from '../coach/DayLine';
 import { acceptNotice, noticeAccepted } from '../coach/notice';
 import { askTestCoach, freeQuestions, testQuestionsLeft } from '../coach/testCoach';
-import { dateOf, daysUntil, weekdayAndDate } from '../dates';
+import { dateOf } from '../dates';
 import { RightMark } from '../design/AnswerMarks';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
@@ -44,6 +46,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { coachAnsweredHaptic, sendHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { fullLines } from '../design/lineBreaks';
 import { MessageScreen } from '../design/MessageScreen';
 import { Sheet } from '../design/Sheet';
 import {
@@ -88,14 +91,6 @@ interface Subject {
   provisions: readonly Provision[];
 }
 
-/** The parts that open the coach, from a practice answer (S08) and the exam review (S15). */
-type CoachPart = 'practice' | 'exam';
-
-const partNames = {
-  practice: 'home.parts.practice',
-  exam: 'home.parts.exam',
-} as const satisfies Record<CoachPart, string>;
-
 /** Tells the screen whether its page has scrolled under the bar, which then gets its line. */
 type OnScrolled = (scrolled: boolean) => void;
 
@@ -116,7 +111,8 @@ function scrollTracker(onScrolled: OnScrolled) {
  * The coach answers in the content language in which the question shows
  * (SWR-APP-036). The question comes from the route:
  * `/coach?package=…&question=…&language=…&part=…`, where the part is
- * practice unless the exam review opens the coach.
+ * practice unless the exam review opens the coach, or AI-coachen from Prov
+ * or Vägmärken (S45, D-180).
  */
 export function CoachScreen() {
   const { t } = useTranslation();
@@ -141,7 +137,7 @@ export function CoachScreen() {
     languages.find((candidate) => candidate === params.language) ?? interfaceLanguage;
 
   if (subject === undefined) return <MessageScreen message={t('coach.missing')} />;
-  const part: CoachPart = params.part === 'exam' ? 'exam' : 'practice';
+  const part = coachPartOf(params.part);
   const look = partColours[part];
   return (
     <View style={[styles.screen, { direction }]} testID="coach">
@@ -153,7 +149,12 @@ export function CoachScreen() {
           else router.replace('/');
         }}
       >
-        <PartTag label={t(partNames[part])} pill={look.pill} ink={look.ink} testID="coach-part" />
+        <PartTag
+          label={t(coachPartNames[part])}
+          pill={look.pill}
+          ink={look.ink}
+          testID="coach-part"
+        />
       </BookBar>
       <Coach
         subject={subject}
@@ -319,7 +320,11 @@ function CoachHeader({ subject, shown, look }: Omit<CoachProps, 'onScrolled'>) {
         testID="coach-subject"
       >
         <AppText style={[styles.cardLabel, { color: look.ink }]}>{t('coach.subject')}</AppText>
-        <ContentText language={shown.language} style={[styles.subject, { marginTop: 2 * fit }]}>
+        <ContentText
+          language={shown.language}
+          {...fullLines}
+          style={[styles.subject, { marginTop: 2 * fit }]}
+        >
           {shown.text}
         </ContentText>
         {answer === undefined ? null : (
@@ -369,29 +374,6 @@ function Notice() {
       </View>
       <AppText>{t('coach.notice')}</AppText>
     </View>
-  );
-}
-
-/**
- * The day over the first exchange of each day in the conversation, such as
- * I dag, I går or Måndag 21 december (SWR-APP-233).
- */
-function DayLine({ day }: { day: string }) {
-  const { t } = useTranslation();
-  const { language } = useLanguage();
-  const fit = useFit();
-  const away = daysUntil(day);
-  const date = weekdayAndDate(day, language);
-  const text =
-    away === 0
-      ? t('coach.today')
-      : away === -1
-        ? t('coach.yesterday')
-        : date.charAt(0).toUpperCase() + date.slice(1);
-  return (
-    <AppText style={[styles.day, { marginTop: 22 * fit }]} testID="coach-day">
-      {text}
-    </AppText>
   );
 }
 
@@ -765,12 +747,6 @@ const styles = StyleSheet.create({
   count: {
     color: colours.mutedText,
     fontSize: partSizes.source,
-  },
-  day: {
-    textAlign: 'center',
-    color: colours.mutedText,
-    fontSize: partSizes.source,
-    fontWeight: '600',
   },
   field: {
     flexDirection: 'row',

@@ -19,6 +19,7 @@ import type { Offer } from '../access/offer';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { useCountWord } from '../book/stateWords';
+import { readConversations } from '../coach/conversations';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
@@ -41,7 +42,12 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
 import { HeroCard, ProgressMeter, Segments } from '../practice/HeroCard';
 import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
-import { MistakesDrawing, MixedDrawing, SavedDrawing } from '../practice/PracticeDrawings';
+import {
+  CoachDrawing,
+  MistakesDrawing,
+  MixedDrawing,
+  SavedDrawing,
+} from '../practice/PracticeDrawings';
 import { practicePageOf, type PracticeArea, type PracticePage } from '../practice/practicePage';
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
@@ -110,6 +116,7 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
     offered: offered.length,
     mistakes: countMistakes(db, packageId, offer),
     saved: countSaved(db, packageId, offer),
+    conversations: readConversations(db, packageId).length,
   };
 }
 
@@ -308,6 +315,24 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
                 : undefined
             }
             testID="practice-mixed"
+          />
+          <Hairline />
+          <WayRow
+            art={<CoachDrawing size={44 * fit} />}
+            name={t('coach.conversations.title')}
+            line={
+              facts.conversations > 0
+                ? t('coach.conversations.count', { count: facts.conversations })
+                : t('coach.conversations.none')
+            }
+            onPress={
+              facts.conversations > 0
+                ? () => {
+                    router.push({ pathname: '/coach/conversations', params: { part: 'practice' } });
+                  }
+                : undefined
+            }
+            testID="practice-coach"
           />
         </WhiteCard>
       </ScrollView>
