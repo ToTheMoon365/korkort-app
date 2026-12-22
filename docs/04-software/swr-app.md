@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.68
+version: 1.69
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -158,7 +158,7 @@ The app shall show on top of Övning (S43) the practice that the page's main but
 id: SWR-APP-213
 title: Card on top of Övning
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
@@ -175,7 +175,7 @@ The app shall list each test area of the package on Övning (S43): in the packag
 id: SWR-APP-214
 title: Test areas on Övning
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028, SYS-001
@@ -192,7 +192,7 @@ The app shall show at the top of a practice session its right answers out of its
 id: SWR-APP-215
 title: Tally of a session
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-001
@@ -209,7 +209,7 @@ When a question of a practice session has no picture, the app shall show in the 
 id: SWR-APP-224
 title: Place of a missing picture
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-001
@@ -226,7 +226,7 @@ The app shall show beside the close button of a practice session a title that na
 id: SWR-APP-225
 title: Title of a practice session
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-001
@@ -243,7 +243,7 @@ When the learner answers with Svara in practice or in the check of a moment, the
 id: SWR-APP-226
 title: Haptic of an answer
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-001
@@ -260,7 +260,7 @@ The app shall let the learner turn its haptics on or off in Inställningar, keep
 id: SWR-APP-227
 title: Setting of haptics
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-060
@@ -277,7 +277,7 @@ When the learner ends a practice session in which they have answered at least on
 id: SWR-APP-217
 title: End of a practice session
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-001, SYS-006
@@ -294,7 +294,7 @@ When the learner had answered 20 questions of the package before a practice sess
 id: SWR-APP-218
 title: Gain of a session
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-020, SYS-028
@@ -311,7 +311,7 @@ The end of a practice session (S44) shall show the questions in Mina fel with ho
 id: SWR-APP-219
 title: Mina fel and Din plan at the end of a session
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-220, SYS-001
@@ -328,7 +328,7 @@ When a session of mistakes has no question left whose most recent answer is wron
 id: SWR-APP-220
 title: No mistakes left
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-006
@@ -345,7 +345,7 @@ The image in full screen (S09) shall offer a button that zooms in and a button t
 id: SWR-APP-223
 title: Zoom buttons
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-003, SYS-062
@@ -380,7 +380,7 @@ The app shall show with the explanation of the current question its legal basis:
 id: SWR-APP-010
 title: Source with the explanation
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-010
@@ -413,7 +413,7 @@ The app shall open the wording of a provision (S10) and the report of an error (
 id: SWR-APP-221
 title: Sheets over the answer
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-011, SYS-048
@@ -939,7 +939,7 @@ The coach (S17) shall show the question that it is about with its right answer, 
 id: SWR-APP-222
 title: Coach's question and scope
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1331,7 +1331,7 @@ When the learner has a secondary language, the app shall show on a question one 
 id: SWR-APP-216
 title: One language button
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-056
@@ -3930,3 +3930,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
 | 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |
+| 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |

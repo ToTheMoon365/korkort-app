@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.66
+version: 1.67
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2083,7 +2083,7 @@ id: TC-APP-169
 title: Card on top of Övning
 verifies: SWR-APP-213, SYS-021
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-170 Test areas on Övning
@@ -2095,7 +2095,7 @@ id: TC-APP-170
 title: Test areas on Övning
 verifies: SWR-APP-214, SYS-028
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-171 Tally of a session
@@ -2107,7 +2107,7 @@ id: TC-APP-171
 title: Tally of a session
 verifies: SWR-APP-215
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-172 One language button
@@ -2119,7 +2119,7 @@ id: TC-APP-172
 title: One language button
 verifies: SWR-APP-216, SWR-APP-062, SYS-056
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-173 End of a practice session
@@ -2131,7 +2131,7 @@ id: TC-APP-173
 title: End of a practice session
 verifies: SWR-APP-217, SYS-001
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-174 Gain of a session
@@ -2143,7 +2143,7 @@ id: TC-APP-174
 title: Gain of a session
 verifies: SWR-APP-218, SYS-020
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-175 Mina fel and Din plan at the end of a session
@@ -2155,7 +2155,7 @@ id: TC-APP-175
 title: Mina fel and Din plan at the end of a session
 verifies: SWR-APP-219, SYS-220
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-176 No mistakes left
@@ -2167,7 +2167,7 @@ id: TC-APP-176
 title: No mistakes left
 verifies: SWR-APP-220, SYS-006
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-177 Sheets over the answer
@@ -2179,7 +2179,7 @@ id: TC-APP-177
 title: Sheets over the answer
 verifies: SWR-APP-221, SYS-011
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-178 Coach's question and scope
@@ -2191,7 +2191,7 @@ id: TC-APP-178
 title: Coach's question and scope
 verifies: SWR-APP-222, SYS-029
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-179 Zoom buttons
@@ -2203,7 +2203,7 @@ id: TC-APP-179
 title: Zoom buttons
 verifies: SWR-APP-223, SYS-003
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-180 Place of a missing picture
@@ -2215,7 +2215,7 @@ id: TC-APP-180
 title: Place of a missing picture
 verifies: SWR-APP-224
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-181 Title of a practice session
@@ -2227,7 +2227,7 @@ id: TC-APP-181
 title: Title of a practice session
 verifies: SWR-APP-225
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-182 Legal basis in one link
@@ -2239,7 +2239,7 @@ id: TC-APP-182
 title: Legal basis in one link
 verifies: SWR-APP-010, SWR-APP-011
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-183 Haptic of an answer
@@ -2251,7 +2251,7 @@ id: TC-APP-183
 title: Haptic of an answer
 verifies: SWR-APP-226
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-184 Setting of haptics
@@ -2263,7 +2263,7 @@ id: TC-APP-184
 title: Setting of haptics
 verifies: SWR-APP-227
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2337,3 +2337,4 @@ status: approved
 | 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). TC-APP-159 and TC-APP-168 passed: `apps/learner/src/plan/Flag.test.tsx` and the tests named after them in the tests of Home, Din plan, Övning, Framsteg and the exam render each flag and bar and check its colours and the words that TalkBack reads (WP-141). |
 | 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
 | 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |
+| 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |
