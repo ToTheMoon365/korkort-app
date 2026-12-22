@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Det är risk att den får paraffinutfällningar med tiden'
+    explanation:
+      sv: 'Fel. Paraffinutfällningar är ett problem för diesel i kyla, inte för bromsvätska. Bromsvätskan byts för att den drar till sig vatten, som sänker kokpunkten.'
   - id: b
     text:
       sv: 'Den drar till sig dammpartiklar'
+    explanation:
+      sv: 'Fel. Det är inte damm som är problemet. Bromsvätskan drar till sig vatten, och vattnet sänker kokpunkten.'
   - id: c
     text:
       sv: 'Den blir trögflytande med tiden'
+    explanation:
+      sv: 'Fel. Det är inte trögheten som är problemet. Bromsvätskan drar till sig vatten, och vattnet sänker kokpunkten.'
   - id: d
     correct: true
     text:
       sv: 'Den drar till sig vatten vilket sänker kokpunkten'
+    explanation:
+      sv: 'Rätt. Bromsvätskan drar med tiden till sig vatten, och vattnet sänker kokpunkten. Vid kraftig och långvarig bromsning kan vätskan då koka, så att det bildas ånga i systemet och bromsverkan kan försvinna.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

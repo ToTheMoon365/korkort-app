@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Jag hör att det tjuter om däcken'
+    explanation:
+      sv: 'Fel. Tjutande däck visar inte att ABS fungerar. Det kan tvärtom betyda att hjulen låser sig eller glider.'
   - id: b
     correct: true
     text:
       sv: 'Jag känner vibrationer i bromspedalen'
+    explanation:
+      sv: 'Rätt. När ABS arbetar släpper systemet och lägger an bromsarna många gånger per sekund. Det känns som vibrationer i bromspedalen, och ofta hörs ett knattrande ljud.'
   - id: c
     text:
       sv: 'Jag märker att hjulen låser sig'
+    explanation:
+      sv: 'Fel. Om hjulen låser sig fungerar inte ABS. ABS ska just hindra hjulen från att låsa sig.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

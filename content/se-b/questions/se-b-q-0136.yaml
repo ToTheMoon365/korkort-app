@@ -12,17 +12,48 @@ options:
   - id: a
     text:
       sv: 'Jag måste ha glasögon med mig i bilen men använder de enbart vid behov, t.ex. i mörker.'
+    explanation:
+      sv: 'Fel. Det räcker inte att ha glasögonen med sig och använda dem vid behov. Villkoret betyder att du måste använda glasögon eller linser varje gång du kör.'
   - id: b
     text:
       sv: 'Jag behöver använda glasögon eller linser.'
+    explanation:
+      sv: 'Fel. Villkoret gäller inte bara när du själv tycker att du behöver dem. Du måste använda glasögon eller linser varje gång du kör.'
   - id: c
     correct: true
     text:
       sv: 'Jag måste använda glasögon eller linser.'
+    explanation:
+      sv: 'Rätt. Ett villkor i körkortet ska följas varje gång du kör. Med villkor om glasögon måste du alltså använda glasögon eller linser. Den som kör utan att följa villkoret kan dömas till böter.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 5 kap. 2 §
+  - name: Körkortslagen
+    number: 1998:488
+    section: 3 kap. 10 §
+  - name: Lagen om straff för vissa trafikbrott
+    number: 1951:649
+    section: 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Körkortslagen (1998:488) 3 kap. 10 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Lagen om straff för vissa trafikbrott (1951:649) 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

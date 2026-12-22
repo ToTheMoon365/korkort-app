@@ -13,16 +13,38 @@ options:
     correct: true
     text:
       sv: '30 km/h'
+    explanation:
+      sv: 'Rätt. När en bil drar ett annat fordon som inte är en släpvagn, till exempel med en bogseringslina, får fordonen inte köras fortare än 30 km/h.'
   - id: b
     text:
       sv: '40 km/h.'
+    explanation:
+      sv: 'Fel. Det är för fort. När en bil drar ett annat fordon med lina får fordonen inte köras fortare än 30 km/h.'
   - id: c
     text:
       sv: '50 km/h.'
+    explanation:
+      sv: 'Fel. Det är för fort. Vid bogsering med lina är den högsta tillåtna hastigheten 30 km/h.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 20 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

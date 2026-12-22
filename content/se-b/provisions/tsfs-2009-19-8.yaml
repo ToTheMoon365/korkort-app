@@ -1,0 +1,12 @@
+kind: provision
+id: tsfs-2009-19-8
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+short: TSFS 2009:19
+number: TSFS 2009:19
+section: 8 §
+# The consolidated text, which includes the changes up to TSFS 2025:68.
+wording: |-
+  På andra bilar och släpvagnar än utryckningsfordon samt släpvagn kopplat till utryckningsfordon får dubbade däck inte användas den 16 april–30 september annat än när det råder vinterväglag eller sådant kan befaras och detta motiverar att dubbade däck används.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf
+retrieved: 2026-12-22

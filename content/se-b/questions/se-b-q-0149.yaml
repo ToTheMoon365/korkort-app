@@ -12,23 +12,58 @@ options:
   - id: a
     text:
       sv: 'Däcket får aldrig monteras på bilen om övriga däck är dubbade.'
+    explanation:
+      sv: 'Fel. Förbudet mot att blanda dubbade och odubbade däck gäller inte när ett reservhjul används tillfälligt efter en skada på ett däck. Reservhjulet behöver inte heller vara av samma typ som de andra däcken.'
   - id: b
     text:
       sv: 'Däcket åldras snabbare än vanliga däck.'
+    explanation:
+      sv: 'Fel. Det är inte nödhjulets begränsning. Det viktiga är att aldrig köra fortare än den hastighet som står på däcket.'
   - id: c
     correct: true
     text:
       sv: 'Däcket får aldrig köras i högre hastighet än vad som anges på däcket.'
+    explanation:
+      sv: 'Rätt. Ett nödhjul är bara gjort för tillfälligt bruk. Kör aldrig fortare än den hastighet som står på däcket, ofta 80 km/h.'
   - id: d
     text:
       sv: 'Däcket får endast användas på torr vägbana.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att nödhjulet bara får användas på torr väg. Kör försiktigt och aldrig fortare än den hastighet som står på däcket.'
   - id: e
     text:
       sv: 'Däcket får aldrig köras i högre hastighet än 30 km/h.'
+    explanation:
+      sv: 'Fel. Gränsen är inte 30 km/h. Gränsen är den hastighet som står på däcket, ofta 80 km/h.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 10 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 33 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 10 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 33 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

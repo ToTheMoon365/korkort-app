@@ -1,0 +1,10 @@
+kind: provision
+id: korkortslagen-3-10
+package: se-b
+name: Körkortslagen
+number: 1998:488
+section: 3 kap. 10 §
+wording: |-
+  När ett körkortstillstånd meddelas eller ett körkort utfärdas, får de särskilda villkor för innehavet av körkortstillståndet eller körkortet som är nödvändiga från trafiksäkerhetssynpunkt beslutas. Sådana villkor får också beslutas efter det att körkortstillståndet har meddelats eller körkortet utfärdats.
+source: https://data.riksdagen.se/dokument/sfs-1998-488.text
+retrieved: 2026-12-22

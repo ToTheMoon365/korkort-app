@@ -12,20 +12,53 @@ options:
   - id: a
     text:
       sv: 'Ja, efter tillstånd av vägverket.'
+    explanation:
+      sv: 'Fel. Det behövs inget tillstånd. Den 16 april–30 september får dubbdäck användas när det är vinterväglag eller sådant kan befaras.'
   - id: b
     text:
       sv: 'Ja, efter tillstånd av polisen.'
+    explanation:
+      sv: 'Fel. Det behövs inget tillstånd från polisen. Den 16 april–30 september får dubbdäck användas när det är vinterväglag eller sådant kan befaras.'
   - id: c
     text:
       sv: 'Nej, inte förrän den första oktober.'
+    explanation:
+      sv: 'Fel. Dubbdäck får användas före den 1 oktober om det är vinterväglag eller om sådant kan befaras.'
   - id: d
     correct: true
     text:
       sv: 'Ja, eftersom det är vinterväglag.'
+    explanation:
+      sv: 'Rätt. Den 16 april–30 september får dubbdäck bara användas när det är vinterväglag eller sådant kan befaras. Snö på vägen är vinterväglag, så du får ha dubbdäck.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 8 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+    number: TSFS 2009:19
+    section: 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 8 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar (TSFS 2009:19) 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

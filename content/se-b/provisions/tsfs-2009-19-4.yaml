@@ -1,0 +1,14 @@
+kind: provision
+id: tsfs-2009-19-4
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+short: TSFS 2009:19
+number: TSFS 2009:19
+section: 4 §
+# The consolidated text, which includes the changes up to TSFS 2025:68.
+wording: |-
+  Slitbana på däck får inte vara mer nött än att det kvarvarande profildjupet i huvudmönstret uppgår till 1,6 mm i de mittersta 75 % av slitbanans bredd. Se dock kraven i 5 §.
+
+  Vid dubbelmonterade hjul på fordon med totalvikt över 3 500 kg får dock yttre däcks slitbana vara mer nött men inte så mycket att däckets armering blottläggs.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf
+retrieved: 2026-12-22

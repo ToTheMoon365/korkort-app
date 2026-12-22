@@ -1,0 +1,22 @@
+kind: provision
+id: trafikforordningen-4-18a
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 4 kap. 18 a §
+wording: |-
+  Vid färd på väg under perioden den 1 december-31 mars ska följande fordon vara försedda med vinterdäck eller likvärdig utrustning när vinterväglag råder:
+
+  1. personbil klass I,
+
+  2. personbil klass II,
+
+  3. traktor som utgörs av en ombyggd bil,
+
+  4. lätt lastbil,
+
+  5. lätt buss, och
+
+  6. släpvagn som dras av ett fordon som avses i 1-5.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Att förslitningen på bromsarna minskar.'
+    explanation:
+      sv: 'Fel. ABS minskar inte slitaget på bromsarna. Fördelen är att du kan styra bilen även när du bromsar så hårt du kan.'
   - id: b
     text:
       sv: 'Att man inte behöver trycka så hårt på bromspedalen.'
+    explanation:
+      sv: 'Fel. Du behöver trycka lika hårt på bromspedalen. Det är bromsservon som minskar den kraft du behöver, inte ABS.'
   - id: c
     correct: true
     text:
       sv: 'Att bilen går att styra även vid maximal inbromsning.'
+    explanation:
+      sv: 'Rätt. ABS hindrar hjulen från att låsa sig. Därför går bilen att styra även när du bromsar så hårt du kan.'
   - id: d
     text:
       sv: 'Att bromsarna låser sig vid kraftiga inbromsningar och därmed ger kortare bromssträcka.'
+    explanation:
+      sv: 'Fel. Det är tvärtom. ABS hindrar hjulen från att låsa sig. Med låsta hjul går bilen inte att styra.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z

@@ -13,12 +13,18 @@ options:
     correct: true
     text:
       sv: 'Vid hård bromsning är risken för sladd mindre med ABS'
+    explanation:
+      sv: 'Rätt. ABS hindrar hjulen från att låsa sig när du bromsar hårt. Då kan du fortsätta att styra, och risken för sladd blir mindre.'
   - id: b
     text:
       sv: 'Bromssträckan blir alltid kortare med ABS'
+    explanation:
+      sv: 'Fel. Bromssträckan blir inte alltid kortare. På till exempel grus eller lös snö kan den bli längre med ABS. Fördelen är att du kan styra när du bromsar hårt.'
   - id: c
     text:
       sv: 'Bromssystemet är underhållsfritt eftersom ABS-systemet är slutet'
+    explanation:
+      sv: 'Fel. ABS gör inte bromssystemet underhållsfritt. Bromsarna behöver kontrolleras och underhållas som vanligt.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:55:04Z
