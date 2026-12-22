@@ -6,7 +6,7 @@ import { useFit } from './fit';
 import { colours, pageMargin } from './tokens';
 
 /** One choice of the row: its key and its label. */
-export interface ChoiceOption {
+interface ChoiceOption {
   key: string;
   label: string;
 }
