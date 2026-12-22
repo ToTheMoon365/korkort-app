@@ -99,6 +99,32 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
     expect(screen.getByTestId('question-language-sv')).toBeOnTheScreen();
   });
 
+  it('TC-APP-172 keeps the language button on a question without the secondary language, and says that it is not translated', async () => {
+    languageStore.writeSecondary('ar');
+    // The PO's bank, which is in Swedish only for now.
+    jest.mocked(releases.bundledReleases).mockReturnValue([
+      {
+        ...testRelease,
+        questions: testRelease.questions.map((question) => ({
+          ...question,
+          text: { sv: question.text.sv },
+        })),
+      },
+    ]);
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    const swedish = testRelease.questions.find((question) => question.id === 'test-q-2-01')?.text
+      .sv;
+
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+
+    expect(
+      screen.getByText('Frågan finns inte översatt än, så den visas på svenska.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: swedish })).toBeOnTheScreen();
+    expect(screen.getByTestId('question-language-ar')).toBeOnTheScreen();
+  });
+
   it('TC-APP-047 switches the question and its explanation to Somali and back, keeping the answer', async () => {
     languageStore.writeSecondary('so');
     const question = testRelease.questions.find((candidate) => candidate.id === 'test-q-2-01');

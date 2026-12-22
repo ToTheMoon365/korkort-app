@@ -147,6 +147,12 @@
     "tour": "Bogagga soo dhaweynta",
     "tourHint": "Abku mar kale ayuu muujinayaa bogagga, sida marka uu abku markii ugu horreysay bilaabmo iyadoo aan cidi gelin. Badhankan waxa uu ku jiraa nooca horumarinta oo keliya.",
     "showTour": "Mar kale muuji bogagga",
+    "reset": "Ka bilow eber",
+    "resetHint": "Waxay tirtirtaa wax kasta oo aad appka ku samaysay qalabkan: jawaabaha, imtixaannada, su’aalaha la kaydiyay, waqtiga waxbarashada iyo doorashooyinkaaga. Kadib appku wuxuu u bilaabmaa sidii markii ugu horreysay. Badhanku wuxuu ku jiraa oo keliya nooca horumarinta.",
+    "resetApp": "Dib u habee appka",
+    "resetTitle": "Dib u habee appka?",
+    "resetText": "Wax kasta oo aad appka ku samaysay qalabkan waa la tirtirayaa, lamana celin karo.",
+    "resetConfirm": "Dib u habee",
     "about": "Ku saabsan abka",
     "openSource": "Barnaamijyada il-furan"
   },
@@ -252,7 +258,10 @@
     "showIn": "Waxay su’aasha ku muujinaysaa luqadda kale.",
     "backToQuestion": "Ku noqo su’aasha",
     "cancel": "Jooji",
-    "tally": "{{right}} ka mid ah {{total}} sax"
+    "tally": "{{right}} ka mid ah {{total}} sax",
+    "notTranslated": "Su’aasha weli lama turjumin, sidaas darteed waxay ku muuqataa iswiidhish.",
+    "savedNote": "Waa lagu kaydiyay Su’aalaha la kaydiyay",
+    "unsavedNote": "Waa laga saaray Su’aalaha la kaydiyay"
   },
   "provision": {
     "swedishOnly": "Qoraalka sharciga waxa uu ku qoran yahay oo keliya af-Iswiidhish.",

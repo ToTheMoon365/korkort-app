@@ -780,7 +780,7 @@ These are the building blocks that the designer specifies with all their variant
 | C11 | Legal source | S08, S15, S17 | A link with the name, number and section | SWR-APP-010, SWR-APP-011, SWR-APP-038 |
 | C12 | Language switch for a question | S07, S08, S12, S15 | One button, only when the learner has a secondary language: it names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (D-117, D-175) | SWR-APP-062 |
 | C13 | Read-aloud | S07, S08, S12 | Ready, reading, paused, and no voice installed, with help to install one | SWR-APP-064, SWR-APP-065, SWR-APP-066, SWR-APP-067 |
-| C14 | Save control | S07, S08 | Saved and not saved | SWR-APP-006 |
+| C14 | Save control | S07, S08 | Saved and not saved. Saved, the round fills in the part's ink with a white bookmark, and a note under the bar says "Sparad i Sparade frågor" for a moment, or "Borttagen från Sparade frågor" (the PO, 2026-12-22) | SWR-APP-006 |
 | C15 | Report control | S08, S15 | Rapportera fel, which opens S20 as a sheet over the answer (D-175) | SWR-APP-053 |
 | C16 | Remaining time | S12, S13 | Normal. **Proposal:** a low-time variant in the last 5 minutes, which must say nothing about the answers | SWR-APP-016 |
 | C17 | Question position | S12, S15 | "Question 12 of 70", with previous and next | SWR-APP-019 |
@@ -924,4 +924,4 @@ Practical notes:
 | 0.43 | 2026-12-22 | WP-136 built the next step of S01 with the plan's reasons, today's minutes on Din plan's door (C37), Mer idag? and what to bring in the foot (C38), and Här står du (C44). On the test day, after the warm-up, Mer idag? offers another warm-up. The PO approved these states, which the design did not draw, on 2026-12-22. |
 | 0.44 | 2026-12-22 | D-173: the test areas of S14 (C19) and S16 (C20, C21) on a bar that is orange under the pass mark and green at or over it, with the pass mark marked; Mina fel in S06 and the moments to read again on Teorikunskap's door (C37) in the flag of their meaning (C42). |
 | 0.45 | 2026-12-22 | D-175: the design of Övning (S43) and of a practice session, as the PO approved it: S07 with the tally and the tools at the top and one language button (C12), S08 rising from the foot with Rätt or Inte riktigt, S09 with the zoom's buttons, S10 and S20 as sheets over the answer, S17 answering only about the question, and S44, the end of a session, which is new. |
-| 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). |
+| 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). After the PO's test on the phone: C14's note and filled round, and in practice the language button stays on a question that is not yet translated. |

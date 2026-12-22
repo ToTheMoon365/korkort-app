@@ -3,13 +3,16 @@
 // Study reads only from this store, so it works without a network connection
 // (SWR-APP-002, SWR-APP-076).
 import { installRelease, migrate, type Database } from '@kortklar/local-store';
-import { openDatabaseSync } from 'expo-sqlite';
+import { deleteDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { createContext, use, useState, type ReactNode } from 'react';
 
 import { bundledReleases } from '../content/releases';
 
 /** The name of the SQLite database that holds the store. */
 export const storeName = 'kortklar.db';
+
+/** The store that the app opened, which the development build's reset closes before it deletes the file. */
+let opened: SQLiteDatabase | undefined;
 
 /**
  * Opens the store, brings its schema up to date and installs the releases
@@ -18,10 +21,22 @@ export const storeName = 'kortklar.db';
  */
 export function openStore(): Database {
   const db = openDatabaseSync(storeName);
+  opened = db;
   migrate(db);
   const installedAt = new Date().toISOString();
   for (const release of bundledReleases()) installRelease(db, release, installedAt);
   return db;
+}
+
+/**
+ * Closes the store and deletes it from the device, for the development
+ * build's reset, which starts the app again at once. The answer events can
+ * never be deleted one by one (SWR-APP-077), so the reset deletes the file.
+ */
+export function deleteStoreFromDevice(): void {
+  opened?.closeSync();
+  opened = undefined;
+  deleteDatabaseSync(storeName);
 }
 
 const StoreContext = createContext<Database | null>(null);

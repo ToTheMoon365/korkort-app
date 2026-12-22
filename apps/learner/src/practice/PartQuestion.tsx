@@ -51,7 +51,7 @@ export function PartQuestion({
       <ContentText
         language={text.language}
         accessibilityRole="header"
-        style={[styles.question, { marginTop: 4 * fit }]}
+        style={[styles.question, { marginTop: 8 * fit }]}
       >
         {text.text}
       </ContentText>
@@ -67,7 +67,7 @@ export function PartQuestion({
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={text.text}
-        style={{ marginTop: 14 * fit, gap: 10 * fit }}
+        style={{ marginTop: 24 * fit, gap: 12 * fit }}
       >
         {question.options.map((option) => (
           <Option
@@ -198,10 +198,10 @@ function Option({
       style={({ pressed }) => [
         styles.option,
         {
-          minHeight: 56 * fit,
+          minHeight: 60 * fit,
           gap: 12 * fit,
           borderRadius: 16 * fit,
-          paddingVertical: 8 * fit,
+          paddingVertical: 12 * fit,
           paddingHorizontal: (marked ? 13.5 : 14) * fit,
           borderWidth: marked ? 2 : 1.5,
         },
@@ -261,7 +261,7 @@ function Option({
 const styles = StyleSheet.create({
   question: {
     fontSize: fontSizes.question,
-    lineHeight: 28,
+    lineHeight: 29,
     fontWeight: '600',
     alignSelf: 'stretch',
   },
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: fontSizes.body,
-    lineHeight: 22,
+    lineHeight: 23,
     alignSelf: 'stretch',
   },
   optionImage: {

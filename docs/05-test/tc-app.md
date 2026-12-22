@@ -2112,7 +2112,7 @@ status: approved
 
 ### TC-APP-172 One language button
 
-Render a practice question and an exam question in Swedish for a learner without a secondary language, and for one with Arabic as the secondary language, with a question that has an Arabic text and one that has not. Expected: without a secondary language no language button shows, and Spara and Lyssna stand where they stand with it. With Arabic, the question with an Arabic text has the button AR, which shows it in Arabic and then says SV, and the answer given stays; the question without one has no language button.
+Render a practice question and an exam question in Swedish for a learner without a secondary language, and for one with Arabic as the secondary language, with a question that has an Arabic text and one that has not. Expected: without a secondary language no language button shows, and Spara and Lyssna stand where they stand with it. With Arabic, the question with an Arabic text has the button AR, which shows it in Arabic and then says SV, and the answer given stays. In practice, the question without one keeps the button AR, and a tap says that the question is not yet translated while it stays in Swedish; in an exam, that question has no language button.
 
 ```test
 id: TC-APP-172

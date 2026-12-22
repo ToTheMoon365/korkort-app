@@ -1256,7 +1256,7 @@ rationale: A learner reads in one language and checks a hard question in the one
 
 ### SWR-APP-216 One language button
 
-When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it.
+When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; in a practice session, on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
 
 ```req
 id: SWR-APP-216

@@ -74,6 +74,10 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     const first = shownQuestion();
     await toggleSave();
     expect(isSavedOnScreen()).toBe(true);
+    // A note under the bar says it for a moment, and the round fills in Övning's ink.
+    expect(screen.getByTestId('saved-note', { includeHiddenElements: true })).toHaveTextContent(
+      'Sparad i Sparade frågor',
+    );
     await answerShownQuestion();
     await press('Nästa fråga');
     const second = shownQuestion();
@@ -90,6 +94,9 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     expect(isSavedOnScreen()).toBe(true);
     await toggleSave();
     expect(isSavedOnScreen()).toBe(false);
+    expect(screen.getByTestId('saved-note', { includeHiddenElements: true })).toHaveTextContent(
+      'Borttagen från Sparade frågor',
+    );
 
     await press('Avsluta');
     await press('Klar');

@@ -147,6 +147,12 @@
     "tour": "Välkomsttouren",
     "tourHint": "Visar touren igen, som när appen startar första gången och ingen är inloggad. Knappen finns bara i utvecklingsversionen.",
     "showTour": "Visa touren igen",
+    "reset": "Börja om från noll",
+    "resetHint": "Raderar allt du har gjort i appen på den här enheten: svar, prov, sparade frågor, studietid och dina val. Appen startar sedan som första gången. Knappen finns bara i utvecklingsversionen.",
+    "resetApp": "Nollställ appen",
+    "resetTitle": "Nollställa appen?",
+    "resetText": "Allt du har gjort i appen på den här enheten raderas, och det går inte att ångra.",
+    "resetConfirm": "Nollställ",
     "about": "Om appen",
     "openSource": "Öppen källkod"
   },
@@ -252,7 +258,10 @@
     "showIn": "Visar frågan på det andra språket.",
     "backToQuestion": "Tillbaka till frågan",
     "cancel": "Avbryt",
-    "tally": "{{right}} av {{total}} rätt"
+    "tally": "{{right}} av {{total}} rätt",
+    "notTranslated": "Frågan finns inte översatt än, så den visas på svenska.",
+    "savedNote": "Sparad i Sparade frågor",
+    "unsavedNote": "Borttagen från Sparade frågor"
   },
   "provision": {
     "swedishOnly": "Lagtexten finns bara på svenska.",

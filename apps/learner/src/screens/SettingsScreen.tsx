@@ -10,7 +10,9 @@ import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
 import { Screen } from '../design/Screen';
+import { Sheet } from '../design/Sheet';
 import { developmentPackageNames } from '../content/releases';
+import { resetDevice } from '../dev/resetDevice';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { languages, ownNames, type Language } from '../i18n/languages';
@@ -32,6 +34,7 @@ export function SettingsScreen() {
   const { packages, packageId, choose } = useStudyPackages();
   const [speed, setSpeed] = useState(readSpeed);
   const [updateMode, setUpdateMode] = useState(readUpdateMode);
+  const [resetting, setResetting] = useState(false);
 
   function packageName(id: string): string {
     const name = developmentPackageNames()[id];
@@ -212,6 +215,49 @@ export function SettingsScreen() {
             </View>
           </View>
         )}
+        {/* A tester follows the data from the first start again, on the same device (the PO, 2026-12-22). */}
+        {__DEV__ && (
+          <View style={styles.section}>
+            <AppText accessibilityRole="header" style={styles.sectionTitle}>
+              {t('settings.reset')}
+            </AppText>
+            <AppText variant="muted">{t('settings.resetHint')}</AppText>
+            <View style={styles.options}>
+              <Button
+                label={t('settings.resetApp')}
+                variant="secondary"
+                onPress={() => {
+                  setResetting(true);
+                }}
+                testID="reset-app"
+              />
+            </View>
+            <Sheet
+              open={resetting}
+              onClose={() => {
+                setResetting(false);
+              }}
+              title={t('settings.resetTitle')}
+              action={{
+                label: t('settings.resetConfirm'),
+                onPress: () => {
+                  void resetDevice();
+                },
+                testID: 'confirm-reset',
+              }}
+              quiet={{
+                label: t('practice.cancel'),
+                onPress: () => {
+                  setResetting(false);
+                },
+                testID: 'cancel-reset',
+              }}
+              testID="reset-sheet"
+            >
+              <AppText style={styles.sheetText}>{t('settings.resetText')}</AppText>
+            </Sheet>
+          </View>
+        )}
         <AccountSection />
         <View style={styles.section}>
           <AboutSection />
@@ -261,6 +307,9 @@ function LanguageOption({ language, selected, onSelect, testID }: LanguageOption
 }
 
 const styles = StyleSheet.create({
+  sheetText: {
+    marginTop: spacing.xs,
+  },
   pressed: {
     backgroundColor: colours.pressed,
   },

@@ -15,6 +15,8 @@ interface RoundToolProps {
   role?: AccessibilityRole;
   /** Whether a toggle is on, such as a saved question. */
   checked?: boolean;
+  /** The colour that fills the round, such as a part's ink while a question is saved. */
+  fill?: string;
   onPress: () => void;
   testID: string;
   children: ReactNode;
@@ -31,6 +33,7 @@ export function RoundTool({
   hint,
   role = 'button',
   checked,
+  fill,
   onPress,
   testID,
   children,
@@ -51,7 +54,14 @@ export function RoundTool({
       testID={testID}
     >
       {({ pressed }) => (
-        <View style={[styles.round, { borderRadius: size / 2 }, pressed && styles.pressed]}>
+        <View
+          style={[
+            styles.round,
+            { borderRadius: size / 2 },
+            fill !== undefined && { backgroundColor: fill },
+            pressed && styles.pressed,
+          ]}
+        >
           {children}
         </View>
       )}

@@ -1,6 +1,8 @@
 import type { InstalledRelease } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
@@ -10,12 +12,14 @@ import {
   View,
   type ScrollViewInstance,
 } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AccessGate } from '../access/AccessGate';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { Icon } from '../design/Icon';
 import { RisingFeedback } from '../design/RisingFeedback';
 import { colours, fontSizes, pageMargin, spacing } from '../design/tokens';
 import { partColours } from '../home/parts';
@@ -118,6 +122,19 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const [footerHeight, setFooterHeight] = useState(0);
   const [feedbackHeight, setFeedbackHeight] = useState(0);
   const [notice, setNotice] = useState<string>();
+  // What the learner just did with Spara, which a note under the bar says
+  // for a moment (the PO, 2026-12-22).
+  const [savedNote, setSavedNote] = useState<{ saved: boolean; at: number }>();
+  const [barHeight, setBarHeight] = useState(0);
+  useEffect(() => {
+    if (savedNote === undefined) return undefined;
+    const timer = setTimeout(() => {
+      setSavedNote(undefined);
+    }, 1800);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [savedNote]);
   const [provisionId, setProvisionId] = useState<string>();
   const [reporting, setReporting] = useState(false);
   const [reported, setReported] = useState(false);
@@ -140,6 +157,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
     session.next();
     setNotice(undefined);
     setReported(false);
+    setSavedNote(undefined);
     scroll.current?.scrollTo({ y: 0, animated: false });
   }
 
@@ -188,37 +206,49 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const shownFeedback = answer === undefined ? 0 : feedbackHeight - footerHeight;
   return (
     <View style={[styles.screen, { direction }]} testID="practice-session">
-      <BookBar
-        kind="close"
-        label={t('practice.end')}
-        onPress={close}
-        scrolled={scrolled || answer !== undefined}
+      <View
+        onLayout={(event) => {
+          setBarHeight(event.nativeEvent.layout.height);
+        }}
       >
-        <View style={[styles.top, { gap: spacing.s * fit }]}>
-          {session.answered === 0 ? null : (
-            <PartTag
-              label={t('practice.tally', { right: session.correct, total: session.answered })}
-              pill={look.pill}
-              ink={look.ink}
-              testID="session-tally"
-            />
-          )}
-          <View style={[styles.tools, { gap: spacing.s * fit }]}>
-            <LanguageButton question={shown} />
-            <SaveToggle
-              key={question.id}
-              packageId={release.package}
-              questionId={question.id}
-              roundInk={look.ink}
-            />
-            <ReadAloudButton
-              key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
-              {...readAloudTexts(question, shown.language, answer?.answer)}
-              round={{ onNotice: setNotice }}
-            />
+        <BookBar
+          kind="close"
+          label={t('practice.end')}
+          onPress={close}
+          scrolled={scrolled || answer !== undefined}
+        >
+          <View style={[styles.top, { gap: spacing.s * fit }]}>
+            {session.answered === 0 ? null : (
+              <PartTag
+                label={t('practice.tally', { right: session.correct, total: session.answered })}
+                pill={look.pill}
+                ink={look.ink}
+                testID="session-tally"
+              />
+            )}
+            <View style={[styles.tools, { gap: spacing.s * fit }]}>
+              <LanguageButton question={shown} onMissing={setNotice} />
+              <SaveToggle
+                key={question.id}
+                packageId={release.package}
+                questionId={question.id}
+                roundInk={look.ink}
+                onChange={(saved) => {
+                  AccessibilityInfo.announceForAccessibility(
+                    saved ? t('practice.savedNote') : t('practice.unsavedNote'),
+                  );
+                  setSavedNote({ saved, at: Date.now() });
+                }}
+              />
+              <ReadAloudButton
+                key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
+                {...readAloudTexts(question, shown.language, answer?.answer)}
+                round={{ onNotice: setNotice }}
+              />
+            </View>
           </View>
-        </View>
-      </BookBar>
+        </BookBar>
+      </View>
       <ScrollView
         ref={scroll}
         onScroll={(event) => {
@@ -314,6 +344,36 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           <BookFooter label={t('practice.next')} onPress={next} onFeedback testID="next" />
         )}
       </View>
+      {savedNote === undefined ? null : (
+        <View style={[styles.notePlace, { top: barHeight + spacing.s * fit }]}>
+          <Animated.View
+            key={savedNote.at}
+            entering={FadeIn.duration(160)}
+            exiting={FadeOut.duration(200)}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={[
+              styles.note,
+              {
+                gap: spacing.s * fit,
+                minHeight: 36 * fit,
+                borderRadius: 18 * fit,
+                paddingHorizontal: spacing.m * fit,
+              },
+            ]}
+            testID="saved-note"
+          >
+            <Icon
+              icon={savedNote.saved ? BookmarkCheck : Bookmark}
+              colour={colours.surface}
+              size={16}
+            />
+            <AppText style={styles.noteText}>
+              {savedNote.saved ? t('practice.savedNote') : t('practice.unsavedNote')}
+            </AppText>
+          </Animated.View>
+        </View>
+      )}
       <ProvisionSheet
         provision={release.provisions.find((provision) => provision.id === provisionId)}
         look={look}
@@ -376,5 +436,24 @@ const styles = StyleSheet.create({
   },
   feedbackWrong: {
     backgroundColor: colours.incorrectBackground,
+  },
+  notePlace: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+    pointerEvents: 'none',
+  },
+  note: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: look.ink,
+    boxShadow: '0 4px 14px rgba(22, 92, 102, 0.25)',
+  },
+  noteText: {
+    color: colours.surface,
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '600',
   },
 });
