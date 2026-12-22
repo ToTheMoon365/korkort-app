@@ -677,17 +677,17 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>At most two steps from Home</b>: Övning and a session, which goes back to Övning when it ends.</li>
     </ul>`));
 } else if (VIEW === 'practiceflow') {
-  const ROW2 = TOP + PH + 230, SIDE = X(6), SIDE_W = PW;
-  SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 180;
+  const ROW2 = TOP + PH + 230, SIDE = X(7), SIDE_W = PW;
+  SHEET_W = X(8) - GAP + M; SHEET_H = ROW2 + PH + 180;
   title = "Övning: the whole flow, from Home's door to every page under it";
-  sub = `WP-137 (#304), as the PO asked and approved on 2026-12-22: every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer. The question is a sample written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `WP-137 (#304), as the PO asked and approved on 2026-12-22, with the changes of the PO's test on the phone the same day (D-176): every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer, and a session of mixed questions. The questions are samples written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const row1 = [
     [PRACTICE_VIEW.home(), 'S01 Home', 'Elin taps Övning',
       `Övning's door, in turquoise, with her weakest area as its line.`],
     [PRACTICE_VIEW.start(), 'S43 Övning', 'Börja öva',
       `Öva härnäst is her weakest area, and Börja öva starts it. A tap on an area or on a way to practise starts that instead.`],
     [PRACTICE_VIEW.question(), 'S07 The question', 'one at a time',
-      `The tally of the session, and the tools at the top. Elin has Arabic as her second language, so AR shows the question, its answers and its explanation in Arabic, and then SV shows them in Swedish again (D-117). Then Spara and Lyssna. Svara waits in grey.`],
+      `After the close button, the title names what she practises, with the tally under it (D-176). One area, so no tag. AR shows the question, its answers and its explanation in Arabic, her second language, and SV in Swedish again (D-117). Svara waits in grey.`],
     [PRACTICE_VIEW.chosen(), 'S07 An answer chosen', 'Svara',
       `The chosen answer takes Övning's turquoise, and Svara turns blue.`],
     [PRACTICE_VIEW.wrong(), 'S08 The answer', 'wrong',
@@ -710,6 +710,8 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       `A sheet over the answer with the five kinds of D-118 and a comment. Skicka keeps the report on the phone until the app is online.`],
     [PRACTICE_VIEW.mistakesDone(), 'S44 The end of Mina fel', 'no mistakes left',
       `The questions she answered wrong came back until she knew them. Mina fel is empty and grey, and new mistakes land there when she practises.`],
+    [PRACTICE_VIEW.mixed(), 'S07 Blandade frågor', 'a question without its picture yet',
+      `A session of mixed questions names the test area of each question in a tag in Övning's colours. Until the question has its picture, a calm drawing holds its place: a road to the horizon with the sign of the area. The tally comes with the first answer (D-176).`],
   ];
   row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
   row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
@@ -720,7 +722,16 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
   }).join('')}</svg>`);
   taps.forEach((tap, i) => html.push(`<div class="alabel" style="left:${X(i) + PW + 4}px;top:${arrowY + 14}px;width:${GAP - 8}px">${tap}</div>`));
-  html.push(`<div class="side" style="left:${SIDE}px;top:${ROW2 - 34}px;width:${SIDE_W}px">
+  html.push(`<div class="side" style="left:${SIDE}px;top:${TOP - 34}px;width:${SIDE_W}px">
+    <h2>After the PO's test on the phone</h2>
+    <ul>
+      <li><b>The title of a session</b> stands after the close button in small type, with the tally under it from the first answer: Blandade frågor, an area, Mina fel, Sparade frågor or Dagens pass (D-176).</li>
+      <li><b>The test area as a tag</b> over the question in a session of mixed questions, like the tags that name what a page shows.</li>
+      <li><b>Every question gets a picture</b> (WP-147). Until then a calm drawing in Övning's colours holds the picture's place, and nothing moves when the picture comes.</li>
+      <li><b>One law link</b> after an answer names the first section and how many more, and opens them all in one sheet.</li>
+      <li><b>A haptic on Svara</b>, one for right and a softer one for wrong, and none in an exam. Inställningar has Vibrationer, on or off.</li>
+    </ul>
+    <div class="gap"></div>
     <h2>The coach: theory only</h2>
     <ul>
       <li><b>It opens only from a question</b>, and sees only that question, its explanations and the wording of its provisions (SWR-AI-001, SWR-AI-002).</li>

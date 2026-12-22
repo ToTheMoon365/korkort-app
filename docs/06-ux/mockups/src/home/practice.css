@@ -54,17 +54,23 @@
 .aflag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; line-height: 20px; }
 .aflag i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
 
-/* S07: the tally of the session next to the close button, Spara and Lyssna at the top, the question, its
-   picture and the answers. */
-.tally { position: absolute; left: 68px; top: 40px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
-  font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
+/* S07: the title of the session after the close button with its tally under it (D-176), Spara and Lyssna at
+   the top, the question, its picture and the answers. */
+.stitle { position: absolute; left: 68px; right: 160px; top: 34px; height: 40px; display: flex; flex-direction: column; justify-content: center; }
+.stitle b { font-weight: 600; font-size: 16px; line-height: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stitle i { font-style: normal; font-weight: 600; font-size: 13px; line-height: 17px; }
+.atag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.qtext.tagged { margin-top: 8px; }
+.qplace { display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.qplace svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.qsign { position: relative; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 30px; background: var(--surface);
+  box-shadow: 0 2px 8px rgba(30, 42, 59, .12); }
 .qtools { position: absolute; right: 16px; top: 34px; display: flex; gap: 8px; }
 .qround, .qlisten { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 20px; background: var(--surface);
   box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 4px 12px rgba(30, 42, 59, .06); }
 .qround { width: 40px; }
 .qlang b { font-weight: 700; font-size: 14px; letter-spacing: .6px; color: var(--text); }
 .qlisten { gap: 6px; padding: 0 14px 0 11px; font-weight: 600; font-size: 15px; }
-.qlabel { font-weight: 600; font-size: 14px; line-height: 20px; }
 .qpic2 { margin-top: 14px; height: 176px; border-radius: 20px; }
 .zoom { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 18px; background: var(--surface);
   display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(30, 42, 59, .1), 0 3px 8px rgba(30, 42, 59, .1); }

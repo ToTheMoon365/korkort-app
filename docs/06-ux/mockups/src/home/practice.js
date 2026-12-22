@@ -139,6 +139,13 @@ const Q = {
   explain: 'I en korsning utan vägmärken gäller högerregeln. Du har väjningsplikt mot den som kommer från höger.',
   source: ['Trafikförordningen', '3 kap. 18 §'],
 };
+// A second sample question, written from Trafikförordningen 3 kap. 53 §, which has no picture yet (D-176).
+const Q2 = {
+  area: AREA.rules.name, sign: 'signpost',
+  text: 'Får du stanna bilen fem meter före ett övergångsställe?',
+  options: ['Nej, inte inom tio meter före övergångsstället', 'Ja, om ingen gående är på väg över', 'Ja, om du stannar högst en minut'],
+  right: 0, chosen: -1,
+};
 const PR_CAR = ['#dcf2f4', '#a8dce3', '#5cb8c4', '#165c66'];
 const prScene = (w, h, box) => BOOK_CAR.reduce((svg, colour, i) => svg.split(colour).join(PR_CAR[i]),
   scene('crossroads', w, h, { numbers: false, design: [353, 188], box }));
@@ -152,16 +159,27 @@ const optCard = (text, kind, tap = false) => {
   if (kind === 'chosen') return `<div class="popt chosen${at}" style="border-color:${PC.line};background:${PC.tint}"><span class="pradio on" style="border-color:${PC.ink}"></span><span>${text}</span></div>`;
   return `<div class="popt${at}"><span class="pradio"></span><span>${text}</span></div>`;
 };
-const kindOf = (state, i) => {
-  if (state === 'chosen') return i === Q.chosen ? 'chosen' : '';
-  if (state === 'wrong') return i === Q.right ? 'right' : i === Q.chosen ? 'wrong' : '';
-  if (state === 'right') return i === Q.right ? 'right' : '';
+const kindOf = (state, i, q) => {
+  if (state === 'chosen') return i === q.chosen ? 'chosen' : '';
+  if (state === 'wrong') return i === q.right ? 'right' : i === q.chosen ? 'wrong' : '';
+  if (state === 'right') return i === q.right ? 'right' : '';
   return '';
 };
-const questionBody = (state, tapOption = -1) => `<div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
-    <div class="qtext">${Q.text}</div>
-    <div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
-    <div class="popts">${Q.options.map((text, i) => optCard(text, kindOf(state, i), i === tapOption)).join('')}</div>`;
+// The place of a question's picture while it has none (D-176), as PicturePlaceholder draws it in the app: a
+// calm road to the horizon in Övning's colours, where the sign of the question's test area stands.
+const placeholderOf = sign => `<div class="hcard qpic2 qplace" style="background:${PC.tint}">
+    <svg viewBox="0 0 320 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 76 C28 64 62 60 96 70 C118 76 136 82 160 82 C186 82 204 66 240 62 C272 58 300 66 320 72 V88 H0 Z" fill="${PC.pill}"/>
+      <path d="M0 88 H320 V176 H0 Z" fill="#ffffff" fill-opacity=".55"/><path d="M154 88 H166 L262 176 H58 Z" fill="#ffffff"/>
+      <path d="M154 88 L58 176 M166 88 L262 176" stroke="${PC.pill}" stroke-width="2"/>
+      ${[[126, 133, 1.6], [143, 155, 2.2], [164, 184, 3]].map(([a, b, w]) => `<line x1="160" y1="${a}" x2="160" y2="${b}" stroke="${PC.line}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}
+    </svg><span class="qsign">${icon(sign, 28, PC.ink)}</span></div>`;
+// The question: in a session of mixed questions its test area as a tag in Övning's colours, as the tags that
+// name what a page shows, and in a session of one area no tag, because the title names the area (D-176).
+const questionBody = (state, tapOption = -1, { q = Q, tag = false } = {}) => `${tag ? `<span class="atag" style="background:${PC.pill};color:${PC.ink}">${q.area}</span>` : ''}
+    <div class="qtext${tag ? ' tagged' : ''}">${q.text}</div>
+    ${q.sign ? placeholderOf(q.sign) : `<div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>`}
+    <div class="popts">${q.options.map((text, i) => optCard(text, kindOf(state, i, q), i === tapOption)).join('')}</div>`;
 // The feedback rises from the foot after Svara, as in Teorikunskap's check (SWR-APP-161): right or wrong, the
 // explanation, its source (S10), Fråga coachen (S17) and Rapportera fel (S20). Nästa fråga stands where the
 // button is.
@@ -171,16 +189,17 @@ const feedbackSheet = right => `<div class="prfeed ${right ? 'ok' : 'bad'}">
     <div class="srcline">${icon('scale', 14, PC.ink, 2)}<span>${Q.source[0]} <b style="color:${PC.ink}">${Q.source[1]}</b></span></div>
     <div class="factions"><span class="coachbtn" style="background:#ffffff;color:${PC.ink}">${icon('message-circle-question-mark', 18, PC.ink, 2)}Fråga coachen</span>
       <span class="reportlink">${icon('flag', 16, 'var(--muted)', 2)}Rapportera fel</span></div></div>`;
-// A screen of the session: the close button, which ends the session, the tally of the session in Övning's tag,
-// the tools, the question, and the button. The tools are round: with a second language (D-117) the button that
+// A screen of the session: the close button, which ends the session, after it in small type the title of the
+// session with its tally under it from the first answer, so that the question keeps the room (D-176), the
+// tools, the question, and the button. The tools are round: with a second language (D-117) the button that
 // names the other language, AR while the question shows in Swedish and SV while it shows in Arabic, and then
 // Spara and Lyssna, which keep their places at the right edge without it. With the feedback the page scrolls,
 // so that the answers stand over it, and the bar gets its line.
-const sessionScreen = ({ state, tally, button, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1, other = 'AR' }) => `<div class="phone">
-    <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption)}</div></div>
+const sessionScreen = ({ state, tally, button, title = Q.area, q = Q, tag = false, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1, other = 'AR' }) => `<div class="phone">
+    <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption, { q, tag })}</div></div>
     ${feedback ? '<div class="bar"></div>' : '<div class="footfade low"></div>'}${feedback}
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
-    <span class="tally" style="background:${PC.pill};color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</span>
+    <div class="stitle"><b>${title}</b>${tally ? `<i style="color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</i>` : ''}</div>
     <div class="qtools">${other ? `<span class="qround qlang"><b>${other}</b></span>` : ''}<span class="qround">${icon(saved ? 'bookmark-check' : 'bookmark', 20, saved ? PC.ink : 'var(--text)', 2)}</span>
       <span class="qround">${icon('volume-2', 20, 'var(--text)')}</span></div>
     <div class="gb"></div>${footOf(button, { off, tap: tap === 'button' })}${sheet}${statusBar}</div>`;
@@ -315,6 +334,8 @@ const PRACTICE_VIEW = {
   coach: () => coachScreen(COACH_TALK.theory),
   coachOther: () => coachScreen(COACH_TALK.other),
   report: () => sessionScreen({ state: 'wrong', tally: [7, 10], button: 'Nästa fråga', feedback: feedbackSheet(false), sheet: REPORT_SHEET }),
+  // A new session of mixed questions: the area's tag over the question, and the drawing in its picture's place.
+  mixed: () => sessionScreen({ state: 'open', title: 'Blandade frågor', q: Q2, tag: true, button: 'Svara', off: true }),
   mistakesDone: MISTAKES_DONE,
 };
 
