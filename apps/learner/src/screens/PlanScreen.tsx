@@ -1,5 +1,12 @@
-import { freeMoments, type PlanStep } from '@kortklar/core';
-import { answerEvents, publishedMoments, type InstalledRelease } from '@kortklar/local-store';
+import { freeMoments, type MomentState, type PlanStep } from '@kortklar/core';
+import {
+  answerEvents,
+  latestChecks,
+  lessonOf,
+  publishedMoments,
+  storedQuestion,
+  type InstalledRelease,
+} from '@kortklar/local-store';
 import { Redirect, useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,8 +14,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { momentLock, signInFor, studyLock, type Lock, type LockedFunction } from '../access/locks';
 import { useAccess, useOffer } from '../access/useAccess';
+import { checkOutcome, type CheckOutcome } from '../book/book';
 import { BookBar } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
+import { StateDialog } from '../book/StateDialog';
 import { dateOf, dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { Calendar } from '../design/Calendar';
@@ -16,14 +25,24 @@ import { Fit, useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
 import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
 import { planColours, type PartColours } from '../home/parts';
+import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { learnerAnswers } from '../newLearner/answers';
 import { CalendarDrawing } from '../plan/CalendarDrawing';
 import { Flag } from '../plan/Flag';
 import { PhaseCard } from '../plan/PhaseCard';
 import { dayOfNumber, planOfToday, type PlanFacts } from '../plan/planFacts';
-import { headOf, phaseOf, practiceOf, sessionOf, type Head } from '../plan/planView';
+import {
+  headOf,
+  mistakesByArea,
+  phaseOf,
+  practiceOf,
+  sessionOf,
+  type Head,
+  type SessionRow,
+} from '../plan/planView';
 import { SessionCard } from '../plan/SessionCard';
+import { StepSheet, type PlannedRow } from '../plan/StepSheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
 import { practiceQuestionsOf } from '../practice/offeredQuestions';
@@ -51,7 +70,9 @@ const weekdayKeys = [
  * which follows the learner's data and says what holds now. The page answers
  * in the order a learner asks: where do I stand, with the head and the phase,
  * what do I do today, with today's session, whose first step Börja at the
- * foot starts, and what did I do this week, with Din vecka.
+ * foot starts, and what did I do this week, with Din vecka. A tap on a step
+ * of the session opens it (D-170): a step to come its sheet, a moment done
+ * what its state means, and an exam done its review.
  */
 export function PlanScreen() {
   const release = useStudyPackage();
@@ -67,7 +88,7 @@ export function PlanScreen() {
 
 function Plan({ release }: { release: InstalledRelease }) {
   const { t } = useTranslation();
-  const { direction } = useLanguage();
+  const { language, direction } = useLanguage();
   const router = useRouter();
   const db = useStore();
   const access = useAccess();
@@ -100,6 +121,14 @@ function Plan({ release }: { release: InstalledRelease }) {
   const [scrolled, setScrolled] = useState(false);
   // Whether the calendar of the test date is open.
   const [picking, setPicking] = useState(false);
+  // The step whose sheet is open, or going out, with the mistakes of the exam by test area (D-170).
+  const [sheet, setSheet] = useState<
+    { row: PlannedRow; open: boolean; mistakes: { area: string; count: number }[] } | undefined
+  >(undefined);
+  // The moment done whose state the dialog explains, with what its latest check showed.
+  const [explained, setExplained] = useState<
+    { moment: string; state: MomentState; outcome: CheckOutcome } | undefined
+  >(undefined);
 
   function back() {
     if (router.canGoBack()) router.back();
@@ -128,7 +157,14 @@ function Plan({ release }: { release: InstalledRelease }) {
   const suggest = facts.plan.kortklar && facts.testDay === undefined;
   const free = freeMoments(moments);
   const practiceLock: Lock = offer === 'nothing' ? studyLock(access) : 'open';
-  const { examInProgress } = facts;
+  const { examInProgress, latestExamId } = facts;
+  const testAreas = release.definition.testAreas;
+  const areaName = (id: string) => {
+    const area = testAreas.find((candidate) => candidate.id === id);
+    return area === undefined ? id : textIn(area.name, language).text;
+  };
+  const explainedMoment =
+    explained === undefined ? undefined : moments.find((moment) => moment.id === explained.moment);
 
   /** Steps Din vecka 7 days back, or forward (SWR-APP-200). */
   function stepWeek(weeks: 1 | -1) {
@@ -141,6 +177,49 @@ function Plan({ release }: { release: InstalledRelease }) {
   function open(target: Href, locked: LockedFunction, lock: Lock) {
     if (lock === 'open') router.push(target);
     else router.push(access === 'signed out' ? signInFor(locked) : '/purchase');
+  }
+
+  /** Opens a step of today's session on a tap (D-170). */
+  function openRow(row: SessionRow) {
+    if (row.kind === 'planned') {
+      const { step } = row;
+      const areaOf = new Map<string, string>();
+      if (step.kind === 'mistakes') {
+        for (const id of step.questions) {
+          const area = storedQuestion(db, packageId, id)?.testArea;
+          if (area !== undefined) areaOf.set(id, area);
+        }
+      }
+      const mistakes =
+        step.kind === 'mistakes'
+          ? mistakesByArea(
+              step.questions,
+              areaOf,
+              testAreas.map((area) => area.id),
+            )
+          : [];
+      setSheet({ row, open: true, mistakes });
+      return;
+    }
+    const { done } = row;
+    if (done.kind === 'check') {
+      setExplained({
+        moment: done.moment,
+        state: done.state,
+        outcome: checkOutcome(
+          latestChecks(db, packageId).get(done.moment),
+          lessonOf(db, packageId, done.moment)?.check ?? [],
+        ),
+      });
+      return;
+    }
+    router.push({ pathname: '/exam/review', params: { id: done.id } });
+  }
+
+  /** Opens a moment's lesson or check, from the dialog of its state. */
+  function openMoment(moment: string, pathname: '/book/lesson' | '/book/check') {
+    const params = { moment };
+    open({ pathname, params }, { pathname, params }, momentLock(access, free.has(moment)));
   }
 
   /** Starts a step of the plan where the app has it (SWR-APP-168). */
@@ -219,6 +298,7 @@ function Plan({ release }: { release: InstalledRelease }) {
           onToggleDone={() => {
             setDoneOpen((open) => !open);
           }}
+          onOpen={openRow}
         />
         {week === undefined ? null : (
           <WeekCard
@@ -262,6 +342,55 @@ function Plan({ release }: { release: InstalledRelease }) {
           }}
         />
       </Sheet>
+      <StepSheet
+        row={sheet?.row}
+        open={sheet?.open ?? false}
+        facts={facts}
+        exam={release.definition.examFormat}
+        areaName={areaName}
+        mistakes={sheet?.mistakes ?? []}
+        now={session.rows.find((row): row is PlannedRow => row.kind === 'planned' && row.first)}
+        onStart={() => {
+          if (sheet === undefined) return;
+          // The sheet goes at once, as the next screen comes in.
+          setSheet(undefined);
+          start(sheet.row.step);
+        }}
+        onQuestions={
+          sheet?.row.step.kind !== 'mistakes' || latestExamId === undefined
+            ? undefined
+            : () => {
+                const step = sheet.row.step;
+                if (step.kind !== 'mistakes') return;
+                setSheet(undefined);
+                router.push({
+                  pathname: '/exam/review',
+                  params: { id: latestExamId, only: step.questions.join(',') },
+                });
+              }
+        }
+        onClose={() => {
+          setSheet((shown) => shown && { ...shown, open: false });
+        }}
+      />
+      {explained === undefined || explainedMoment === undefined ? null : (
+        <StateDialog
+          state={explained.state}
+          name={explainedMoment.name}
+          outcome={explained.outcome}
+          onClosed={() => {
+            setExplained(undefined);
+          }}
+          onLesson={() => {
+            setExplained(undefined);
+            openMoment(explained.moment, '/book/lesson');
+          }}
+          onCheck={() => {
+            setExplained(undefined);
+            openMoment(explained.moment, '/book/check');
+          }}
+        />
+      )}
     </View>
   );
 }

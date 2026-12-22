@@ -5,10 +5,11 @@
 // minutes. The step that Börja starts stands on the app's light blue with Nu
 // over its minutes; a step done shows the state that its check gave, or Klart.
 // From the second step done in a day, the steps done fold into one row, Gjort
-// idag, which a tap opens and closes, as a chapter of Boken (D-169). Once the
-// session is done it says so and names the next step for a learner who wants
-// more; on the test day it holds the warm-up without the goal.
-import type { MomentState, PlanStep } from '@kortklar/core';
+// idag, which a tap opens and closes, as a chapter of Boken (D-169). A tap on
+// a step opens it (D-170): a planned step its sheet, a moment done what its
+// state means, and an exam done its review. Once the session is done it says
+// so and names the next step for a learner who wants more; on the test day it
+// holds the warm-up without the goal.
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,25 +17,21 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { useStateWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
 import { mixColours, type Part } from '../home/parts';
-import { textIn } from '../i18n/contentText';
-import { useLanguage } from '../i18n/LanguageProvider';
 
-import { Flag, meaningOfState, type Meaning } from './Flag';
-import type { DoneToday, PlanFacts } from './planFacts';
-import { partOfDone, type DoneFold, type SessionRow, type SessionView } from './planView';
+import { Flag, meaningOfState } from './Flag';
+import type { PlanFacts } from './planFacts';
+import { opensOnTap, type DoneFold, type SessionRow, type SessionView } from './planView';
+import { useStepText, type StepText } from './stepText';
 
 /** The green of the line of the day: light where it begins, and deeper at its end the further the plan has come. */
 const lineStart = '#a6d9b5';
 const lineEnd = '#1f8a45';
-/** The questions of a moment after its check ("Kontroll och 10 frågor"). */
-const momentQuestions = 10;
 /** The line between two steps. */
 const rowLine = '#eee8de';
 /** The words that count the checks of the steps done that gave each state (D-169). */
@@ -44,21 +41,13 @@ const countKeys = {
   'not understood': 'plan.session.notCount',
 } as const satisfies Record<DoneFold['states'][number]['state'], string>;
 
-/** What a row says: its part's drawing, its name, its flag, what it holds and its minutes. */
-interface RowText {
-  part: Part;
-  name: string;
-  flag?: { meaning: Meaning; text: string; state?: MomentState };
-  what?: string;
-  minutes?: number;
-}
-
 export function SessionCard({
   session,
   facts,
   examQuestions,
   doneOpen,
   onToggleDone,
+  onOpen,
 }: {
   session: SessionView;
   facts: PlanFacts;
@@ -67,125 +56,21 @@ export function SessionCard({
   /** Whether the row of the steps done is open (D-169). */
   doneOpen: boolean;
   onToggleDone: () => void;
+  /** Opens a step on a tap (D-170): a planned step's sheet, a moment done or an exam done. */
+  onOpen: (row: SessionRow) => void;
 }) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
-  const stateWord = useStateWord();
   const fit = useFit();
-  const momentName = (id: string) => {
-    const moment = facts.moments.find((candidate) => candidate.id === id);
-    return moment === undefined ? id : textIn(moment.name, language).text;
-  };
+  const words = useStepText(facts, examQuestions);
 
-  function plannedText(step: PlanStep, minutes: number): RowText {
-    switch (step.kind) {
-      case 'moment':
-        return {
-          part: 'book',
-          name: momentName(step.moment),
-          what: t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
-            questions: momentQuestions,
-          }),
-          minutes,
-        };
-      case 'checks':
-        return {
-          part: 'book',
-          name: t('plan.steps.checks'),
-          flag: {
-            meaning: 'gap',
-            text: t('plan.steps.checksFlag', { count: step.moments.length }),
-          },
-          minutes,
-        };
-      case 'mistakes': {
-        const day = facts.latestExamDay;
-        return {
-          part: 'practice',
-          name: t(
-            day === facts.today
-              ? 'plan.steps.mistakesToday'
-              : day === facts.today - 1
-                ? 'plan.steps.mistakesYesterday'
-                : 'plan.steps.mistakesEarlier',
-          ),
-          flag: {
-            meaning: 'wrong',
-            text: t('plan.steps.mistakesFlag', { count: step.questions.length }),
-          },
-          minutes,
-        };
-      }
-      case 'weak':
-        return {
-          part: 'practice',
-          name: t('plan.steps.weak'),
-          flag: {
-            meaning: 'gap',
-            text: t('plan.session.questions', { count: step.questions.length }),
-          },
-          what: t('plan.steps.weakWhat'),
-          minutes,
-        };
-      case 'warm-up':
-        return {
-          part: 'practice',
-          name: t('plan.steps.warmUp'),
-          flag: { meaning: 'good', text: t('plan.steps.warmUpFlag', { count: step.questions }) },
-          minutes,
-        };
-      case 'repetition':
-        return {
-          part: 'practice',
-          name: t('plan.steps.repetition'),
-          what: t('plan.session.questions', { count: step.questions }),
-          minutes,
-        };
-      case 'questions':
-        return {
-          part: 'practice',
-          name: t('home.next.practiceTitle'),
-          what: t('plan.session.questions', { count: step.questions }),
-          minutes,
-        };
-      case 'exam':
-        return {
-          part: 'exam',
-          name: t('home.next.examTitle'),
-          what: t('plan.session.questions', { count: examQuestions }),
-          minutes,
-        };
-    }
-  }
-
-  function doneText(done: DoneToday): RowText {
-    const part = partOfDone(done);
-    if (done.kind === 'check') {
-      return {
-        part,
-        name: momentName(done.moment),
-        flag: {
-          meaning: meaningOfState[done.state],
-          text: stateWord(done.state),
-          state: done.state,
-        },
-      };
-    }
-    const finished = { meaning: 'good' as const, text: t('plan.session.finished') };
-    switch (done.activity) {
-      case 'practice':
-        return { part, name: t('home.parts.practice'), flag: finished };
-      case 'warm-up':
-        return { part, name: t('plan.steps.warmUp'), flag: finished };
-      case 'mistakes':
-        return { part, name: t('practice.mistakes'), flag: finished };
-      case 'exam':
-        return { part, name: t('home.next.examTitle'), flag: finished };
-    }
-  }
-
-  const rowText = (row: SessionRow): RowText =>
-    row.kind === 'done' ? doneText(row.done) : plannedText(row.step, row.minutes);
+  const rowText = (row: SessionRow): StepText =>
+    row.kind === 'done' ? words.done(row.done) : words.planned(row.step, row.minutes);
+  const hintOf = (row: SessionRow) =>
+    row.kind === 'planned'
+      ? t('plan.sheet.hintStep')
+      : row.done.kind === 'check'
+        ? t('plan.sheet.hintCheck')
+        : t('plan.sheet.hintExam');
   // The rows keep their places in the session in their test IDs, also while
   // the steps done are folded into one row.
   const rows = session.rows.map((row, index) => ({ row, index }));
@@ -198,6 +83,16 @@ export function SessionCard({
       text={rowText(row)}
       state={isNow(row) ? 'now' : row.kind === 'done' ? 'done' : 'next'}
       line={line}
+      opens={
+        opensOnTap(row, facts.examInProgress)
+          ? {
+              hint: hintOf(row),
+              onPress: () => {
+                onOpen(row);
+              },
+            }
+          : undefined
+      }
       testID={`plan-step-${String(index)}`}
     />
   );
@@ -205,7 +100,7 @@ export function SessionCard({
     (sum, row) => sum + (row.kind === 'planned' ? row.minutes : 0),
     0,
   );
-  const more = session.more === undefined ? undefined : plannedText(session.more.step, 0);
+  const more = session.more === undefined ? undefined : words.planned(session.more.step, 0);
 
   return (
     <View
@@ -428,17 +323,20 @@ function DoneStack({ front, back }: { front: Part; back: Part }) {
   );
 }
 
-/** A step of today's session. */
+/** A step of today's session, which a tap opens when it has something to open (D-170). */
 function StepRow({
   text,
   state,
   line,
+  opens,
   testID,
 }: {
-  text: RowText;
+  text: StepText;
   state: 'done' | 'now' | 'next';
   /** Whether a line separates it from the step above. */
   line: boolean;
+  /** What a tap does, and the hint that says so to a screen reader. */
+  opens: { hint: string; onPress: () => void } | undefined;
   testID: string;
 }) {
   const { t } = useTranslation();
@@ -455,30 +353,27 @@ function StepRow({
   ]
     .filter((part): part is string => part !== undefined)
     .join(', ');
-  return (
-    <View
-      style={[
-        styles.row,
-        {
-          minHeight: 66 * fit,
-          gap: 12 * fit,
-          paddingVertical: 10 * fit,
-        },
-        line && styles.rowLine,
-        now && [
-          styles.now,
-          {
-            marginHorizontal: -8 * fit,
-            marginVertical: 2 * fit,
-            paddingHorizontal: 8 * fit,
-            borderRadius: 16 * fit,
-          },
-        ],
-      ]}
-      accessible
-      accessibilityLabel={label}
-      testID={testID}
-    >
+  const ground = [
+    styles.row,
+    {
+      minHeight: 66 * fit,
+      gap: 12 * fit,
+      paddingVertical: 10 * fit,
+    },
+    line && styles.rowLine,
+    // The ground of the step of now reaches past the row's drawing and minutes.
+    now && [
+      styles.now,
+      {
+        marginHorizontal: -8 * fit,
+        marginVertical: 2 * fit,
+        paddingHorizontal: 8 * fit,
+        borderRadius: 16 * fit,
+      },
+    ],
+  ];
+  const content = (
+    <>
       <View
         style={[
           styles.art,
@@ -505,7 +400,39 @@ function StepRow({
           <AppText style={styles.minutes}>{minutes}</AppText>
         </View>
       )}
-    </View>
+    </>
+  );
+  if (opens === undefined) {
+    return (
+      <View style={ground} accessible accessibilityLabel={label} testID={testID}>
+        {content}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={opens.hint}
+      onPress={opens.onPress}
+      style={({ pressed }) => [ground, now && pressed && styles.pressed]}
+      testID={testID}
+    >
+      {({ pressed }) => (
+        <>
+          {/* The ground of a press reaches as far as the step of now's, and leaves the line above in place. */}
+          {pressed && !now ? (
+            <View
+              style={[
+                styles.pressGround,
+                { start: -8 * fit, end: -8 * fit, borderRadius: 16 * fit },
+              ]}
+            />
+          ) : null}
+          {content}
+        </>
+      )}
+    </Pressable>
   );
 }
 
@@ -573,6 +500,12 @@ const styles = StyleSheet.create({
     backgroundColor: colours.surface,
   },
   pressed: {
+    backgroundColor: colours.pressed,
+  },
+  pressGround: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
     backgroundColor: colours.pressed,
   },
   texts: {

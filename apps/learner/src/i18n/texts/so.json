@@ -732,6 +732,45 @@
       "barParts": "{{day}}: {{time}}. {{parts}}",
       "part": "{{part}} {{time}}",
       "separator": ", "
+    },
+    "sheet": {
+      "notNow": "Hadda maya",
+      "startExam": "Bilow imtixaanka",
+      "continueExam": "Sii wad imtixaanka",
+      "hintStep": "Waxay tusaysaa tallaabada",
+      "hintCheck": "Waxay tusaysaa waxa hubintu keentay",
+      "hintExam": "Waxay furaysaa dib-u-eegista imtixaanka",
+      "later": "{{now}} ayaa hore ugu jira qorshaha, laakiin adigaa doorta.",
+      "reason": {
+        "weakestArea": "Mawduuc ku jira {{area}}, qaybtaada ugu daciifsan.",
+        "areaOrder": "Mawduuc ku jira {{area}}. Qorshuhu wuxuu marka hore qaataa qaybahaaga ugu daciifsan.",
+        "planOrder": "Mawduuca xiga ee qorshaha.",
+        "partly": "Hubintaadii ugu dambeysay waxay muujisay inaad taqaanno inta badan.",
+        "not": "Hubintaadii ugu dambeysay waxay muujisay inaadan weli fahmin mawduuca.",
+        "understood": "Dhammaan mawduucyada waa la fahmay. Halkan ayay jawaabahaagu ugu hubsiimo yar yihiin hadda.",
+        "lessonWhat": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna ka jawaabaysaa {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "checkWhat": "Waxaad samaynaysaa hubinta kadibna {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "mistakesToday": "Su'aalaha aad ku khaladday imtixaanka maanta. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "mistakesYesterday": "Su'aalaha aad ku khaladday imtixaankii shalay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "mistakesEarlier": "Su'aalaha aad ku khaladday imtixaankaagii ugu dambeeyay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "checksToday": "Mawduucyada ka dambeeya khaladaadka imtixaanka maanta ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "checksYesterday": "Mawduucyada ka dambeeya khaladaadka imtixaankii shalay ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "checksEarlier": "Mawduucyada ka dambeeya khaladaadka imtixaankaagii ugu dambeeyay ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "exam": "Sida imtixaanka dhabta ah, su'aalo ka yimid qayb kasta. Khaladaadka aad samayso ayaa noqda tallaabadaada xigta ee qorshaha.",
+        "examOngoing": "Imtixaanka aad bilowday. Waxaad ka sii wadaysaa meeshii aad joojisay.",
+        "questions": "Su'aalo ka yimid qayb kasta, si qorshuhu u arko halka aad taagan tahay.",
+        "warmUpTestDay": "Su'aalo aad taqaanno, si aad maalinta imtixaanka si deggan ugu bilowdo.",
+        "warmUpBack": "Su'aalo aad taqaanno, si aad si deggan ugu soo laabato nasashada kadib.",
+        "repetition": "Su'aalo aad hore si sax ah uga jawaabtay, kuwa waqtigoodu yimid marka hore, si aqoontu u sii jirto ilaa imtixaanka.",
+        "weak": "Maalintu waxay ku bilaabataa su'aalahaaga ugu daciifsan: kuwa aad ku khaladday ama aadan hubin."
+      },
+      "questions": "Su'aalaha",
+      "questionsValue": "{{questions}}, oo {{scored}} ka mid ah la tiriyo",
+      "time": "Waqtiga",
+      "pass": "Si aad u gudubto",
+      "passValue": "{{passMark}} sax ah",
+      "seeQuestions_one": "Arag su'aasha",
+      "seeQuestions_other": "Arag {{count}}-da su'aalood"
     }
   }
 }

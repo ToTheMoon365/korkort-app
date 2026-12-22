@@ -16,6 +16,7 @@ import {
   type Random,
 } from '@kortklar/core';
 
+import { weakestOf } from '../home/home';
 import type { Part } from '../home/parts';
 import type { PracticeScope } from '../practice/session';
 
@@ -253,6 +254,108 @@ function joinRepetition(steps: readonly PlanStep[]): PlanStep[] {
     }
   }
   return joined;
+}
+
+/** The day of the latest exam simulation, as the steps of its mistakes name it. */
+export type ExamDay = 'today' | 'yesterday' | 'earlier';
+
+export function examDayOf(facts: Pick<PlanFacts, 'latestExamDay' | 'today'>): ExamDay {
+  const day = facts.latestExamDay;
+  return day === facts.today ? 'today' : day === facts.today - 1 ? 'yesterday' : 'earlier';
+}
+
+/**
+ * Why the plan has a step in today's session (SWR-APP-207, D-170), from the
+ * learner's data: the facts that put it there, and never a forecast (D-167).
+ */
+export type StepReason =
+  /** A moment not done in the learner's weakest test area, while the plan ranks the moments by area. */
+  | { kind: 'weakest area'; area: string; lesson: boolean }
+  /** A moment not done in another test area, while the plan ranks the moments by area. */
+  | { kind: 'area order'; area: string; lesson: boolean }
+  /** A moment not done, before the plan ranks the moments by area. */
+  | { kind: 'plan order'; lesson: boolean }
+  /** A moment that has a check, by what its latest check showed. */
+  | {
+      kind: 'check showed';
+      state: Exclude<MomentState, 'not done'>;
+      lesson: boolean;
+    }
+  | { kind: 'mistakes'; day: ExamDay }
+  | { kind: 'checks'; day: ExamDay }
+  /** An exam simulation, or the one in progress. */
+  | { kind: 'exam'; ongoing: boolean }
+  | { kind: 'questions' }
+  /** The warm-up, on the test day or after a pause. */
+  | { kind: 'warm-up'; testDay: boolean }
+  | { kind: 'repetition' }
+  | { kind: 'weak' };
+
+/** The reason of a step of today's session (SWR-APP-207). */
+export function reasonOf(step: PlanStep, facts: PlanFacts): StepReason {
+  switch (step.kind) {
+    case 'moment': {
+      const state = facts.states.get(step.moment) ?? 'not done';
+      if (state !== 'not done') return { kind: 'check showed', state, lesson: step.lesson };
+      const area = facts.moments.find((moment) => moment.id === step.moment)?.testArea;
+      if (!facts.plan.order.byArea || area === undefined) {
+        return { kind: 'plan order', lesson: step.lesson };
+      }
+      return {
+        kind: area === weakestOf(facts.plan.likely.areas) ? 'weakest area' : 'area order',
+        area,
+        lesson: step.lesson,
+      };
+    }
+    case 'mistakes':
+    case 'checks':
+      return { kind: step.kind, day: examDayOf(facts) };
+    case 'exam':
+      return { kind: 'exam', ongoing: facts.examInProgress !== undefined };
+    case 'warm-up':
+      return { kind: 'warm-up', testDay: facts.testDay === facts.today };
+    case 'questions':
+    case 'repetition':
+    case 'weak':
+      return { kind: step.kind };
+  }
+}
+
+/**
+ * How many of the questions of an exam's mistakes belong to each test area,
+ * the most first, and on a tie in the order of the package's test areas
+ * (SWR-APP-208).
+ */
+export function mistakesByArea(
+  questions: readonly string[],
+  areaOf: ReadonlyMap<string, string>,
+  order: readonly string[],
+): { area: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const question of questions) {
+    const area = areaOf.get(question);
+    if (area !== undefined) counts.set(area, (counts.get(area) ?? 0) + 1);
+  }
+  const place = (area: string) => {
+    const index = order.indexOf(area);
+    return index === -1 ? order.length : index;
+  };
+  return [...counts]
+    .map(([area, count]) => ({ area, count }))
+    .sort((a, b) => (a.count === b.count ? place(a.area) - place(b.area) : b.count - a.count));
+}
+
+/**
+ * Whether a row of today's session opens something on a tap (D-170): a
+ * planned step its sheet (SWR-APP-206), a moment done what its state means,
+ * and an exam simulation submitted today its review (SWR-APP-209). Other
+ * steps done have nothing to open, nor the exam simulation in progress, which
+ * the planned step continues.
+ */
+export function opensOnTap(row: SessionRow, examInProgress: string | undefined): boolean {
+  if (row.kind === 'planned') return true;
+  const { done } = row;
+  return done.kind === 'check' || (done.activity === 'exam' && done.id !== examInProgress);
 }
 
 /**

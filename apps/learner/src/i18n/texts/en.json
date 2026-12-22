@@ -732,6 +732,45 @@
       "barParts": "{{day}}: {{time}}. {{parts}}",
       "part": "{{part}} {{time}}",
       "separator": ", "
+    },
+    "sheet": {
+      "notNow": "Not now",
+      "startExam": "Start the exam",
+      "continueExam": "Continue the exam",
+      "hintStep": "Shows the step",
+      "hintCheck": "Shows what the check gave",
+      "hintExam": "Opens the review of the exam",
+      "later": "{{now}} comes first in the plan, but the choice is yours.",
+      "reason": {
+        "weakestArea": "A moment in {{area}}, your weakest area.",
+        "areaOrder": "A moment in {{area}}. The plan takes your weakest areas first.",
+        "planOrder": "The next moment of the plan.",
+        "partly": "Your latest check showed that you know most of this.",
+        "not": "Your latest check showed that you have not understood the moment yet.",
+        "understood": "Every moment is understood. This is where your answers are least sure now.",
+        "lessonWhat": "You read the lesson, do the check and then answer {{questions}} questions on the moment.",
+        "checkWhat": "You do the check and then {{questions}} questions on the moment.",
+        "mistakesToday": "The questions you got wrong in today's exam. You answer them again and see the explanation after each answer.",
+        "mistakesYesterday": "The questions you got wrong in yesterday's exam. You answer them again and see the explanation after each answer.",
+        "mistakesEarlier": "The questions you got wrong in your latest exam. You answer them again and see the explanation after each answer.",
+        "checksToday": "The moments behind the mistakes of today's exam that you have not understood yet. You do their checks again.",
+        "checksYesterday": "The moments behind the mistakes of yesterday's exam that you have not understood yet. You do their checks again.",
+        "checksEarlier": "The moments behind the mistakes of your latest exam that you have not understood yet. You do their checks again.",
+        "exam": "Like the real test, with questions from every area. The mistakes you make become your next step in the plan.",
+        "examOngoing": "The exam that you have started. You continue where you left off.",
+        "questions": "Questions from every area, so that the plan sees where you stand.",
+        "warmUpTestDay": "Questions you know, so that you start the test day calm.",
+        "warmUpBack": "Questions you know, so that you get going calmly after the break.",
+        "repetition": "Questions you have answered right before, those due for repetition first, so that the knowledge stays until the test.",
+        "weak": "The day starts with your weakest questions: those you got wrong or are unsure of."
+      },
+      "questions": "Questions",
+      "questionsValue": "{{questions}}, of which {{scored}} count",
+      "time": "Time",
+      "pass": "To pass",
+      "passValue": "{{passMark}} right",
+      "seeQuestions_one": "See the question",
+      "seeQuestions_other": "See the {{count}} questions"
     }
   }
 }

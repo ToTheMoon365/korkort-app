@@ -732,6 +732,45 @@
       "barParts": "{{day}}: {{time}}. {{parts}}",
       "part": "{{part}} {{time}}",
       "separator": ", "
+    },
+    "sheet": {
+      "notNow": "Inte nu",
+      "startExam": "Börja provet",
+      "continueExam": "Fortsätt provet",
+      "hintStep": "Visar steget",
+      "hintCheck": "Visar vad kontrollen gav",
+      "hintExam": "Öppnar genomgången av provet",
+      "later": "{{now}} står före i planen, men du väljer själv.",
+      "reason": {
+        "weakestArea": "Ett moment i {{area}}, ditt svagaste område.",
+        "areaOrder": "Ett moment i {{area}}. Planen tar dina svagaste områden först.",
+        "planOrder": "Nästa moment i planen.",
+        "partly": "Din senaste kontroll visade att du kan det mesta här.",
+        "not": "Din senaste kontroll visade att du inte har förstått momentet än.",
+        "understood": "Alla moment är förstådda. Här sitter svaren minst säkert just nu.",
+        "lessonWhat": "Du läser lektionen, gör kontrollen och svarar sedan på {{questions}} frågor om momentet.",
+        "checkWhat": "Du gör kontrollen och sedan {{questions}} frågor om momentet.",
+        "mistakesToday": "Frågorna du svarade fel på i provet idag. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "mistakesYesterday": "Frågorna du svarade fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "mistakesEarlier": "Frågorna du svarade fel på i ditt senaste prov. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "checksToday": "Momenten bakom felen i provet idag, som du inte har förstått än. Du gör om deras kontroller.",
+        "checksYesterday": "Momenten bakom felen i provet igår, som du inte har förstått än. Du gör om deras kontroller.",
+        "checksEarlier": "Momenten bakom felen i ditt senaste prov, som du inte har förstått än. Du gör om deras kontroller.",
+        "exam": "Som det riktiga provet, med frågor från alla områden. Felen du gör blir ditt nästa steg i planen.",
+        "examOngoing": "Provet som du har börjat på. Du fortsätter där du slutade.",
+        "questions": "Frågor från alla områden, så att planen ser var du står.",
+        "warmUpTestDay": "Frågor som du kan, så att du börjar provdagen lugnt.",
+        "warmUpBack": "Frågor som du kan, så att du kommer igång lugnt efter uppehållet.",
+        "repetition": "Frågor som du har svarat rätt på förut, de som är dags att repetera först, så att kunskapen sitter kvar till provet.",
+        "weak": "Dagen börjar med dina svagaste frågor: de du har svarat fel på eller är osäker på."
+      },
+      "questions": "Frågor",
+      "questionsValue": "{{questions}}, varav {{scored}} räknas",
+      "time": "Tid",
+      "pass": "För godkänt",
+      "passValue": "{{passMark}} rätt",
+      "seeQuestions_one": "Se frågan",
+      "seeQuestions_other": "Se de {{count}} frågorna"
     }
   }
 }

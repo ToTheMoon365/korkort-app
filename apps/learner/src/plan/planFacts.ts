@@ -53,8 +53,16 @@ export function dayOfNumber(day: number): string {
 export type DoneToday =
   /** The check of a moment, with the state that it gave (SWR-APP-190). */
   | { kind: 'check'; moment: string; state: MomentState }
-  /** Practice, a warm-up, the practice of mistakes or an exam simulation, with its answers. */
-  | { kind: 'activity'; activity: 'practice' | 'warm-up' | 'mistakes' | 'exam'; questions: number };
+  /**
+   * Practice, a warm-up, the practice of mistakes or an exam simulation, with
+   * its ID, which is the exam's own for an exam simulation, and its answers.
+   */
+  | {
+      kind: 'activity';
+      activity: 'practice' | 'warm-up' | 'mistakes' | 'exam';
+      id: string;
+      questions: number;
+    };
 
 /** Everything that Din plan shows, from the device. */
 export interface PlanFacts {
@@ -78,6 +86,8 @@ export interface PlanFacts {
   examInProgress: string | undefined;
   /** The day of the latest exam simulation, whose mistakes a step practises. */
   latestExamDay: number | undefined;
+  /** The ID of that exam simulation, whose review shows those mistakes (D-170). */
+  latestExamId: string | undefined;
 }
 
 /**
@@ -125,12 +135,14 @@ export function planOfToday(
   const events = answerEvents(db, packageId);
   const examSessionIds = submittedExamIds(db, packageId);
   let examAt: number | undefined;
+  let examId: string | undefined;
   for (const event of events) {
     if (
       examSessionIds.has(event.sessionId) &&
       (examAt === undefined || event.answeredAt > examAt)
     ) {
       examAt = event.answeredAt;
+      examId = event.sessionId;
     }
   }
   const ongoing = ongoingExam(db);
@@ -196,6 +208,7 @@ export function planOfToday(
     share: ((allMoments.length === 0 ? 0 : understood / allMoments.length) + ring) / 2,
     examInProgress: ongoing?.id,
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
+    latestExamId: examId,
   };
 }
 
@@ -226,7 +239,14 @@ function doneOf(
       case 'mistakes':
       case 'exam':
         return activity.questions > 0
-          ? [{ kind: 'activity', activity: activity.activity, questions: activity.questions }]
+          ? [
+              {
+                kind: 'activity',
+                activity: activity.activity,
+                id: activity.activityId,
+                questions: activity.questions,
+              },
+            ]
           : [];
       default:
         return [];

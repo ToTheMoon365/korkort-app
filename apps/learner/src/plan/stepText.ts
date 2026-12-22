@@ -1,0 +1,150 @@
+// What a step of today's session says (C41): its part, its name, its flag
+// and what it holds, for the rows of Din plan and for the sheet of a step
+// (C43, D-170), so that both say the same.
+import type { MomentState, PlanStep } from '@kortklar/core';
+import { useTranslation } from 'react-i18next';
+
+import { useStateWord } from '../book/stateWords';
+import type { Part } from '../home/parts';
+import { textIn } from '../i18n/contentText';
+import { useLanguage } from '../i18n/LanguageProvider';
+
+import { meaningOfState, type Meaning } from './Flag';
+import type { DoneToday, PlanFacts } from './planFacts';
+import { examDayOf, partOfDone } from './planView';
+
+/** The questions of a moment after its check ("Kontroll och 10 frågor"). */
+export const momentQuestions = 10;
+
+/** What a row says: its part's drawing, its name, its flag, what it holds and its minutes. */
+export interface StepText {
+  part: Part;
+  name: string;
+  flag?: { meaning: Meaning; text: string; state?: MomentState };
+  what?: string;
+  minutes?: number;
+}
+
+/** The words of the steps of today's session, planned and done. */
+export function useStepText(
+  facts: Pick<PlanFacts, 'moments' | 'latestExamDay' | 'today'>,
+  /** The questions of an exam simulation. */
+  examQuestions: number,
+) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const stateWord = useStateWord();
+  const momentName = (id: string) => {
+    const moment = facts.moments.find((candidate) => candidate.id === id);
+    return moment === undefined ? id : textIn(moment.name, language).text;
+  };
+
+  function planned(step: PlanStep, minutes: number): StepText {
+    switch (step.kind) {
+      case 'moment':
+        return {
+          part: 'book',
+          name: momentName(step.moment),
+          what: t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
+            questions: momentQuestions,
+          }),
+          minutes,
+        };
+      case 'checks':
+        return {
+          part: 'book',
+          name: t('plan.steps.checks'),
+          flag: {
+            meaning: 'gap',
+            text: t('plan.steps.checksFlag', { count: step.moments.length }),
+          },
+          minutes,
+        };
+      case 'mistakes': {
+        const day = examDayOf(facts);
+        return {
+          part: 'practice',
+          name: t(
+            day === 'today'
+              ? 'plan.steps.mistakesToday'
+              : day === 'yesterday'
+                ? 'plan.steps.mistakesYesterday'
+                : 'plan.steps.mistakesEarlier',
+          ),
+          flag: {
+            meaning: 'wrong',
+            text: t('plan.steps.mistakesFlag', { count: step.questions.length }),
+          },
+          minutes,
+        };
+      }
+      case 'weak':
+        return {
+          part: 'practice',
+          name: t('plan.steps.weak'),
+          flag: {
+            meaning: 'gap',
+            text: t('plan.session.questions', { count: step.questions.length }),
+          },
+          what: t('plan.steps.weakWhat'),
+          minutes,
+        };
+      case 'warm-up':
+        return {
+          part: 'practice',
+          name: t('plan.steps.warmUp'),
+          flag: { meaning: 'good', text: t('plan.steps.warmUpFlag', { count: step.questions }) },
+          minutes,
+        };
+      case 'repetition':
+        return {
+          part: 'practice',
+          name: t('plan.steps.repetition'),
+          what: t('plan.session.questions', { count: step.questions }),
+          minutes,
+        };
+      case 'questions':
+        return {
+          part: 'practice',
+          name: t('home.next.practiceTitle'),
+          what: t('plan.session.questions', { count: step.questions }),
+          minutes,
+        };
+      case 'exam':
+        return {
+          part: 'exam',
+          name: t('home.next.examTitle'),
+          what: t('plan.session.questions', { count: examQuestions }),
+          minutes,
+        };
+    }
+  }
+
+  function done(step: DoneToday): StepText {
+    const part = partOfDone(step);
+    if (step.kind === 'check') {
+      return {
+        part,
+        name: momentName(step.moment),
+        flag: {
+          meaning: meaningOfState[step.state],
+          text: stateWord(step.state),
+          state: step.state,
+        },
+      };
+    }
+    const finished = { meaning: 'good' as const, text: t('plan.session.finished') };
+    switch (step.activity) {
+      case 'practice':
+        return { part, name: t('home.parts.practice'), flag: finished };
+      case 'warm-up':
+        return { part, name: t('plan.steps.warmUp'), flag: finished };
+      case 'mistakes':
+        return { part, name: t('practice.mistakes'), flag: finished };
+      case 'exam':
+        return { part, name: t('home.next.examTitle'), flag: finished };
+    }
+  }
+
+  return { planned, done };
+}

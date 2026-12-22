@@ -26,15 +26,25 @@ import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
 import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
-/** Every question of a submitted exam with the learner's stored answer, if any. */
-function reviewOf(db: Database, examId: string | string[] | undefined) {
+/**
+ * Every question of a submitted exam with the learner's stored answer, if
+ * any, or only the questions named, such as the mistakes that a step of Din
+ * plan practises (SWR-APP-208), when any of them is in the exam.
+ */
+function reviewOf(
+  db: Database,
+  examId: string | string[] | undefined,
+  only: string | string[] | undefined,
+) {
   if (typeof examId !== 'string') return undefined;
   const exam = storedExam(db, examId);
   if (exam?.submittedAt === undefined) return undefined;
   const answers = new Map(sessionAnswers(db, examId).map((event) => [event.questionId, event]));
+  const named = new Set(typeof only === 'string' && only !== '' ? only.split(',') : []);
+  const shown = exam.questionIds.filter((id) => named.has(id));
   return {
     package: exam.package,
-    items: exam.questionIds.map((id) => ({
+    items: (shown.length > 0 ? shown : exam.questionIds).map((id) => ({
       id,
       question: storedQuestion(db, exam.package, id),
       answer: answers.get(id),
@@ -45,15 +55,16 @@ function reviewOf(db: Database, examId: string | string[] | undefined) {
 
 /**
  * The review of a submitted exam (SWR-APP-021): every question in the order
- * of the exam, with the learner's answer, the correct answer, the explanation
- * and the legal basis, as practice shows them after an answer.
+ * of the exam, or only those named, with the learner's answer, the correct
+ * answer, the explanation and the legal basis, as practice shows them after
+ * an answer.
  */
 export function ExamReviewScreen() {
   const { t } = useTranslation();
   const db = useStore();
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const [review] = useState(() => reviewOf(db, id));
+  const { id, only } = useLocalSearchParams<{ id: string; only?: string }>();
+  const [review] = useState(() => reviewOf(db, id, only));
   const [index, setIndex] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
   const shown = useQuestionLanguage(review?.items[index]?.question);

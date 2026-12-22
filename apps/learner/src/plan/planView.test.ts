@@ -5,7 +5,16 @@ import { describe, expect, it } from '@jest/globals';
 import { seededRandom, type Plan } from '@kortklar/core';
 
 import type { PlanFacts } from './planFacts';
-import { foldOf, headOf, phaseOf, practiceOf, sessionOf } from './planView';
+import {
+  foldOf,
+  headOf,
+  mistakesByArea,
+  opensOnTap,
+  phaseOf,
+  practiceOf,
+  reasonOf,
+  sessionOf,
+} from './planView';
 
 const today = 100;
 
@@ -44,6 +53,7 @@ function factsOf(
     share: 0,
     examInProgress: undefined,
     latestExamDay: undefined,
+    latestExamId: undefined,
     ...change,
     plan,
   };
@@ -193,9 +203,9 @@ describe('the steps done today folded (SWR-APP-205, D-169)', () => {
       foldOf([
         { kind: 'check', moment: 'm1', state: 'partly understood' },
         { kind: 'check', moment: 'm2', state: 'understood' },
-        { kind: 'activity', activity: 'practice', questions: 10 },
+        { kind: 'activity', activity: 'practice', id: 'p1', questions: 10 },
         { kind: 'check', moment: 'm3', state: 'understood' },
-        { kind: 'activity', activity: 'exam', questions: 65 },
+        { kind: 'activity', activity: 'exam', id: 'e1', questions: 65 },
       ]),
     ).toEqual({
       count: 5,
@@ -211,8 +221,8 @@ describe('the steps done today folded (SWR-APP-205, D-169)', () => {
   it('TC-APP-161 counts no state without a check, and draws one part twice when every step was done there', () => {
     expect(
       foldOf([
-        { kind: 'activity', activity: 'warm-up', questions: 10 },
-        { kind: 'activity', activity: 'mistakes', questions: 21 },
+        { kind: 'activity', activity: 'warm-up', id: 'w1', questions: 10 },
+        { kind: 'activity', activity: 'mistakes', id: 'm1', questions: 21 },
       ]),
     ).toEqual({ count: 2, states: [], front: 'practice', back: 'practice' });
   });
@@ -248,5 +258,147 @@ describe('the practice of a step (SWR-APP-187)', () => {
     expect(
       practiceOf({ kind: 'moment', moment: 'm1', lesson: true }, offered, [], 0, random),
     ).toBeUndefined();
+  });
+});
+
+describe('the reasons of the steps (SWR-APP-207, D-170)', () => {
+  const moment = (id: string, testArea: string) =>
+    ({ id, testArea }) as PlanFacts['moments'][number];
+  const moments = [moment('m1', 'rules'), moment('m2', 'safety')];
+  const byArea = {
+    order: { day: today, byArea: true, ranking: ['m1', 'm2'] },
+    likely: {
+      expected: 40,
+      low: 36,
+      high: 44,
+      probability: 0.2,
+      areas: [
+        { testArea: 'safety', expectedShare: 0.7 },
+        { testArea: 'rules', expectedShare: 0.5 },
+      ],
+    },
+  } as Partial<Plan>;
+
+  it("TC-APP-163 gives a moment not done its test area as the weakest once the plan ranks by area, and the plan's order before", () => {
+    const step = (id: string) => ({ kind: 'moment', moment: id, lesson: false }) as const;
+    expect(reasonOf(step('m1'), factsOf({ moments }))).toEqual({
+      kind: 'plan order',
+      lesson: false,
+    });
+    expect(reasonOf(step('m1'), factsOf({ moments, plan: byArea }))).toEqual({
+      kind: 'weakest area',
+      area: 'rules',
+      lesson: false,
+    });
+    expect(reasonOf(step('m2'), factsOf({ moments, plan: byArea }))).toEqual({
+      kind: 'area order',
+      area: 'safety',
+      lesson: false,
+    });
+  });
+
+  it('TC-APP-163 gives a moment that has a check what its latest check showed', () => {
+    const states = new Map([
+      ['m1', 'partly understood' as const],
+      ['m2', 'not understood' as const],
+    ]);
+    expect(
+      reasonOf({ kind: 'moment', moment: 'm1', lesson: false }, factsOf({ moments, states })),
+    ).toEqual({ kind: 'check showed', state: 'partly understood', lesson: false });
+    expect(
+      reasonOf({ kind: 'moment', moment: 'm2', lesson: true }, factsOf({ moments, states })),
+    ).toEqual({ kind: 'check showed', state: 'not understood', lesson: true });
+  });
+
+  it('TC-APP-163 names the day of the exam behind its mistakes and the checks of their moments', () => {
+    const mistakes = { kind: 'mistakes', questions: ['q1'] } as const;
+    const checks = { kind: 'checks', moments: ['m1'] } as const;
+    expect(reasonOf(mistakes, factsOf({ latestExamDay: today }))).toEqual({
+      kind: 'mistakes',
+      day: 'today',
+    });
+    expect(reasonOf(mistakes, factsOf({ latestExamDay: today - 1 }))).toEqual({
+      kind: 'mistakes',
+      day: 'yesterday',
+    });
+    expect(reasonOf(checks, factsOf({ latestExamDay: today - 5 }))).toEqual({
+      kind: 'checks',
+      day: 'earlier',
+    });
+  });
+
+  it('TC-APP-163 gives each other step the reason of its kind', () => {
+    expect(reasonOf({ kind: 'exam' }, factsOf())).toEqual({ kind: 'exam', ongoing: false });
+    expect(reasonOf({ kind: 'exam' }, factsOf({ examInProgress: 'e1' }))).toEqual({
+      kind: 'exam',
+      ongoing: true,
+    });
+    expect(reasonOf({ kind: 'questions', questions: 20 }, factsOf())).toEqual({
+      kind: 'questions',
+    });
+    expect(reasonOf({ kind: 'warm-up', questions: 10 }, factsOf({ testDay: today }))).toEqual({
+      kind: 'warm-up',
+      testDay: true,
+    });
+    expect(reasonOf({ kind: 'warm-up', questions: 10 }, factsOf())).toEqual({
+      kind: 'warm-up',
+      testDay: false,
+    });
+    expect(reasonOf({ kind: 'repetition', questions: 20 }, factsOf())).toEqual({
+      kind: 'repetition',
+    });
+    expect(reasonOf({ kind: 'weak', questions: ['q1'] }, factsOf())).toEqual({ kind: 'weak' });
+  });
+});
+
+describe('the facts of a step and the rows that open (SWR-APP-208, SWR-APP-209, D-170)', () => {
+  it('TC-APP-164 counts the mistakes of an exam by test area, the most first, and a tie in the order of the package', () => {
+    const areaOf = new Map([
+      ['q1', 'environment'],
+      ['q2', 'rules'],
+      ['q3', 'rules'],
+      ['q4', 'rules'],
+      ['q5', 'environment'],
+      ['q6', 'safety'],
+      ['q7', 'safety'],
+    ]);
+    expect(
+      mistakesByArea(['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'unknown'], areaOf, [
+        'rules',
+        'safety',
+        'environment',
+      ]),
+    ).toEqual([
+      { area: 'rules', count: 3 },
+      { area: 'safety', count: 2 },
+      { area: 'environment', count: 2 },
+    ]);
+  });
+
+  it('TC-APP-165 opens every planned step, a moment done and an exam submitted today, and nothing else', () => {
+    const planned = { kind: 'planned', step: { kind: 'exam' }, minutes: 50, first: true } as const;
+    const done = (row: Parameters<typeof opensOnTap>[0] & { kind: 'done' }) => row;
+    expect(opensOnTap(planned, undefined)).toBe(true);
+    expect(
+      opensOnTap(
+        done({ kind: 'done', done: { kind: 'check', moment: 'm1', state: 'understood' } }),
+        undefined,
+      ),
+    ).toBe(true);
+    const exam = done({
+      kind: 'done',
+      done: { kind: 'activity', activity: 'exam', id: 'e1', questions: 12 },
+    });
+    expect(opensOnTap(exam, undefined)).toBe(true);
+    expect(opensOnTap(exam, 'e1')).toBe(false);
+    expect(
+      opensOnTap(
+        done({
+          kind: 'done',
+          done: { kind: 'activity', activity: 'practice', id: 'p1', questions: 10 },
+        }),
+        undefined,
+      ),
+    ).toBe(false);
   });
 });
