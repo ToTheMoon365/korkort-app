@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.67
+version: 1.68
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2266,6 +2266,54 @@ level: component
 status: passed
 ```
 
+### TC-APP-185 Test coach
+
+In a development build without the API's address, open the coach from a practice answer, accept the AI notice and send "Varför?". Expected: the coach opens without sign-in, its bubble says that the coach is answering, and after 1.5 seconds the answer arrives word by word under the label Förhandsvisning, without the label Svar skapat av AI, and says that the AI coach is not set up yet. In a release build without the API's address, the coach says that it opens when the pilot's server runs.
+
+```test
+id: TC-APP-185
+title: Test coach
+verifies: SWR-APP-228
+level: component
+status: approved
+```
+
+### TC-APP-186 Test coach's questions of the day
+
+In a development build without the API's address, open the coach, ask three questions, leave and open it again, and then open it on the next day. Expected: the count shows 3 frågor kvar i dag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again.
+
+```test
+id: TC-APP-186
+title: Test coach's questions of the day
+verifies: SWR-APP-229
+level: component
+status: approved
+```
+
+### TC-APP-187 Coach typing indicator
+
+Send a coach question whose answer starts after a wait, first with reduced motion off and then with it on. Expected: until the first part arrives, the coach's bubble shows three dots that rise in turn, which the screen reader reads as Coachen svarar …, and the text takes their place when it arrives; with reduced motion the dots stand still.
+
+```test
+id: TC-APP-187
+title: Coach typing indicator
+verifies: SWR-APP-230
+level: component
+status: approved
+```
+
+### TC-APP-188 Sheet when the free questions are used up
+
+In a development build without the API's address, ask the test coach's three questions of the day. Expected: after the third answer has arrived, a sheet says that the free version's coach questions for today are used up and that the learner can ask again tomorrow; Okej closes it, and the field stays closed.
+
+```test
+id: TC-APP-188
+title: Sheet when the free questions are used up
+verifies: SWR-APP-231
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2338,3 +2386,4 @@ status: passed
 | 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
 | 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |
 | 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |
+| 1.68 | 2026-12-22 | D-177: TC-APP-185 to TC-APP-188 test the test coach of a development build, its questions of the day, the typing dots and the sheet when the free questions of the day are used up (WP-149). |
