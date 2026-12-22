@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.60
+version: 1.61
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2800,7 +2800,7 @@ rationale: The PO chose the colours (D-152), and asked that symbols replace long
 
 ### SWR-APP-165 Din plan's road
 
-The app shall show on Din plan the moments in the order of SWR-APP-166 with their test areas and their states, the number of moments understood, and the moment of now.
+The app shall show on Din plan the road of the plan: the number of moments understood, partly understood and not understood, the moment of now with its test area and its minutes, the next four moments that are not done in the order of SWR-APP-166 with their test areas, the number of moments after them, and the test day.
 
 ```req
 id: SWR-APP-165
@@ -2810,9 +2810,9 @@ status: approved
 priority: must
 phase: pilot
 parents: SYS-207
-sources: D-148, D-155
+sources: D-148, D-155, D-166
 verification: test
-rationale: The road shows how far the learner has come and what comes next, as the approved design of S32 shows it (D-153).
+rationale: The road shows how far the learner has come and what comes next, as the approved design of S32 shows it (D-166): the moments behind the car counted by their states, the car at the moment of now, the next moments by name, and the rest counted, so that the road fits a phone. Alla moment shows every moment with its state.
 ```
 
 ### SWR-APP-166 Order of the plan
@@ -3263,7 +3263,7 @@ rationale: On a long day the steps done would fill the card, so that what comes 
 
 ### SWR-APP-206 Sheet of a step
 
-When the learner taps a planned step of today's session, the app shall show a sheet with the drawing of the part where the step is done, the step's name, what it holds, its minutes and its reason (SWR-APP-207), with a button that starts that step and a button that closes the sheet.
+When the learner taps a planned step of today's session or a moment on Din plan's road that is not understood, the app shall show a sheet with the drawing of the part where the step is done, the step's name, what it holds, its minutes and its reason (SWR-APP-207), with a button that starts that step and a button that closes the sheet.
 
 ```req
 id: SWR-APP-206
@@ -3327,6 +3327,23 @@ parents: SYS-045
 sources: D-159, D-170
 verification: test
 rationale: A step done answers a tap with what it gave, in the place that already shows it: the meaning of a moment's state, with the questions missed, as in Teorikunskap (D-159), and the review of an exam, as in Prov (D-170).
+```
+
+### SWR-APP-210 Pages of the plan
+
+The app shall offer on Din plan four pages, each with what it holds: Alla moment with the number of moments and test areas, Framsteg with the likely score or the answers left before it, Mina fel with the number of questions whose latest answer was wrong, and Sparade frågor with the number of saved questions. A page without questions shall not open.
+
+```req
+id: SWR-APP-210
+title: Pages of the plan
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-166
+verification: test
+rationale: The plan leads to the pages that it draws on, as the approved design of S32 shows them (D-166): every moment in Teorikunskap, the progress, the mistakes and the saved questions, each with the number that says whether it is worth a visit.
 ```
 
 ### SWR-APP-191 Phase
@@ -3615,3 +3632,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
 | 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |
 | 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
+| 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. |

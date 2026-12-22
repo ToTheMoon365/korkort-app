@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.59
+version: 1.60
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1618,12 +1618,12 @@ status: approved
 
 ### TC-APP-131 Din plan's road
 
-Render Din plan for a plan of 40 moments and a learner with the same expected share of correct answers in every test area, who has done moments 1 to 10, with moments 1 to 9 understood and moment 10 partly understood. Expected: Din plan says that 9 moments are understood, shows each moment with its test area and its state in the order of the plan, and shows moment 11 as the moment of now.
+Render Din plan in Swedish for the test package of 9 moments in 3 test areas and a learner without a test date who has done the checks of the first three moments of the plan, the first two understood and the third partly understood. Then tap the moment after the moment of now. Expected: the road says that 2 of 9 moments are understood and counts the partly understood one with its flag. It shows the plan's fourth moment as the moment of now with its test area and its minutes, the next four moments with their test areas, "och 1 moment till", and the test without a date. The moment opens its sheet (SWR-APP-206).
 
 ```test
 id: TC-APP-131
 title: Din plan's road
-verifies: SWR-APP-165, SYS-207
+verifies: SWR-APP-165, SWR-APP-206, SYS-207
 level: component
 status: approved
 ```
@@ -2038,6 +2038,18 @@ level: component
 status: approved
 ```
 
+### TC-APP-166 Pages of the plan
+
+Render Din plan in Swedish for the test package and a learner who has answered 10 questions in practice, 2 of them wrongly, and has saved none. Tap Mina fel. Then render it for a learner who has answered 20 questions and saved 1, and tap each page. Expected: Alla moment says 9 i 3 områden, Framsteg Efter 10 frågor till, Mina fel 2 frågor in red, and Sparade frågor Inga än, which does not open. Mina fel opens the practice of the 2 questions. After 20 answers Framsteg gives the likely score out of 10, and Alla moment opens Teorikunskap, Framsteg the progress and Sparade frågor the practice of the saved question.
+
+```test
+id: TC-APP-166
+title: Pages of the plan
+verifies: SWR-APP-210
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2102,3 +2114,4 @@ status: approved
 | 1.57 | 2026-12-21 | D-168: TC-APP-153 expects the title Kortklar with the day since when under it, and each title on one line. |
 | 1.58 | 2026-12-22 | D-169: TC-APP-161 for the steps done today, folded into one row from the second. |
 | 1.59 | 2026-12-22 | D-170: TC-APP-162 to TC-APP-165 for a tap on a step of today's session: the sheet of a step, the reasons, the facts of an exam and of an exam's mistakes, and the steps done today opened. |
+| 1.60 | 2026-12-22 | Change request for the road and the pages of Din plan (D-166): TC-APP-131 tests the road as the approved design of S32 draws it, on the test package, and a tap on a moment of it, and TC-APP-166 tests the pages of the plan (SWR-APP-210). |
