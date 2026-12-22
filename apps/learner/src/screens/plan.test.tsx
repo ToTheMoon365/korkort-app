@@ -8,12 +8,14 @@ import { assembleExam, seededRandom, type PlanStep, type StudyActivity } from '@
 import {
   addStudyTime,
   answerExamQuestion,
+  installedRelease,
   lessonOf,
   publishedQuestions,
   recordAnswer,
   recordCheckAnswer,
   startExam,
   submitExam,
+  toggleSaved,
 } from '@kortklar/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
@@ -28,18 +30,22 @@ import { openStore } from '../store/StoreProvider';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
+import { BookScreen } from './BookScreen';
 import { CheckScreen } from './CheckScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamStartScreen } from './ExamStartScreen';
 import { LessonScreen } from './LessonScreen';
 import { PlanScreen } from './PlanScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
+import { ProgressScreen } from './ProgressScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
   _layout: RootLayout,
   index: StartScreen,
   plan: PlanScreen,
+  progress: ProgressScreen,
+  'book/index': BookScreen,
   'book/lesson': LessonScreen,
   'book/check': CheckScreen,
   'exam/index': ExamStartScreen,
@@ -57,10 +63,10 @@ const [testRelease] = releases
   .filter((release) => release.package.id === 'test');
 if (testRelease === undefined) throw new Error('The development build has no test package.');
 
-/** Answers the first `count` questions of the package rightly in practice, a minute apart. */
-function answer(count: number) {
+/** Answers the first `count` questions of the package in practice, a minute apart, the first `wrong` of them wrongly. */
+function answer(count: number, wrong = 0) {
   testRelease?.questions.slice(0, count).forEach((question, index) => {
-    const option = question.options.find((candidate) => candidate.correct);
+    const option = question.options.find((candidate) => candidate.correct === index >= wrong);
     if (option === undefined) throw new Error(`Question ${question.id} has no correct option.`);
     recordAnswer(
       openStore(),
@@ -166,10 +172,33 @@ function takeCheck(moment: string, rights: readonly boolean[]) {
     if (option === undefined) throw new Error(`Question ${question.id} has too few options.`);
     recordCheckAnswer(
       db,
-      { package: 'test', moment, question: question.id, answer: option.id, checkId: 'check' },
+      {
+        package: 'test',
+        moment,
+        question: question.id,
+        answer: option.id,
+        checkId: `check-${moment}`,
+      },
       { now: start - 30 * minute + index * 1000, random: new Uint8Array(10).fill(index + 1) },
     );
   });
+}
+
+/** The moments of the test package in the order of the plan today. */
+function planOrder(): string[] {
+  const db = openStore();
+  const release = installedRelease(db, 'test');
+  if (release === undefined) throw new Error('The test package is not installed.');
+  return (
+    planFacts.planOfToday(db, release, learnerAnswers.get(), new Date())?.plan.order.ranking ?? []
+  );
+}
+
+/** The name of a moment of the test package in Swedish, with the name of its test area. */
+function momentNamed(id: string): { name: string; area: string } {
+  const moment = testRelease?.moments.find((candidate) => candidate.id === id);
+  if (moment === undefined) throw new Error(`The test package has no moment ${id}.`);
+  return { name: moment.name.sv, area: areaName(moment.testArea) };
 }
 
 /** Today's session as the given steps, in place of those that the plan gives. */
@@ -413,7 +442,7 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     ).toBeOnTheScreen();
     expect(within(sheet()).getByTestId('step-sheet-kind')).toHaveTextContent(/Inte gjort.*7 min/u);
     expect(within(sheet()).getByTestId('step-sheet-reason')).toHaveTextContent(
-      'Nästa moment i planen. Du gör kontrollen och sedan 10 frågor om momentet.',
+      'Planen tar momenten i tur och ordning tills den vet var du står. Du gör kontrollen och sedan 10 frågor om momentet.',
     );
     expect(within(sheet()).getByTestId('sheet-note')).toHaveTextContent(
       'Frågor från alla områden står före i planen, men du väljer själv.',
@@ -516,6 +545,111 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     await fireEvent.press(row);
 
     expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 12');
+  });
+});
+
+describe('the road and the pages of the plan (SWR-APP-165, SWR-APP-210, D-166)', () => {
+  it('TC-APP-131 counts the moments behind the car, names the moment of now and the next four, and opens a moment in its sheet', async () => {
+    const order = planOrder();
+    const [first = '', second = '', third = '', now = '', ...ahead] = order;
+    takeCheck(first, [true, true, true]);
+    takeCheck(second, [true, true, true]);
+    takeCheck(third, [true, false, true]);
+    await openPlan();
+
+    expect(screen.getByTestId('plan-road-count')).toHaveTextContent('2 av 9 moment förstådda');
+    expect(screen.getByTestId('plan-road-behind')).toHaveProp(
+      'accessibilityLabel',
+      '2 moment förstådda, 1 delvis',
+    );
+    const shown = momentNamed(now);
+    expect(screen.getByTestId('plan-road-now')).toHaveProp(
+      'accessibilityLabel',
+      `Nu, ${shown.name}, ${shown.area}, 13 min`,
+    );
+    expect(
+      [0, 1, 2, 3].map(
+        (index) =>
+          screen.getByTestId(`plan-road-next-${String(index)}`).props.accessibilityLabel as string,
+      ),
+    ).toEqual(
+      ahead.slice(0, 4).map((id) => {
+        const next = momentNamed(id);
+        return `${next.name}, ${next.area}`;
+      }),
+    );
+    expect(screen.getByTestId('plan-road-more')).toHaveTextContent('och 1 moment till');
+    expect(screen.getByTestId('plan-road-finish')).toHaveProp(
+      'accessibilityLabel',
+      'Provet, Inget datum än',
+    );
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-road-next-0'));
+
+    const later = momentNamed(ahead[0] ?? '');
+    expect(
+      within(screen.getByTestId('step-sheet')).getByRole('header', { name: later.name }),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('sheet-note')).toHaveTextContent(
+      `${shown.name} står före i planen, men du väljer själv.`,
+    );
+  });
+
+  it('TC-APP-131 ends the road at the test day, with the exam training ahead of it', async () => {
+    learnerAnswers.set({ test: '2027-01-17' });
+    await openPlan();
+
+    expect(screen.getByTestId('plan-road-finish')).toHaveProp(
+      'accessibilityLabel',
+      'Provet 17 januari, Provträning från 3 januari',
+    );
+  });
+
+  it('TC-APP-166 gives each page of the plan what it holds, and a page without questions does not open', async () => {
+    answer(10, 2);
+    await openPlan();
+
+    const label = (testID: string) => screen.getByTestId(testID).props.accessibilityLabel as string;
+    expect(label('plan-page-moments')).toBe('Alla moment, 9 i 3 områden');
+    expect(label('plan-page-progress')).toBe('Framsteg, Efter 10 frågor till');
+    expect(label('plan-page-mistakes')).toBe('Mina fel, 2 frågor');
+    expect(label('plan-page-saved')).toBe('Sparade frågor, Inga än');
+    expect(screen.getByTestId('plan-page-saved')).toBeDisabled();
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-page-mistakes'));
+
+    expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-166 gives the likely score from the 20th answer, and opens Teorikunskap, the progress and the saved questions', async () => {
+    answer(20);
+    toggleSaved(openStore(), 'test', testRelease.questions[0]?.id ?? '', start);
+    await openPlan();
+
+    expect(screen.getByTestId('plan-page-progress').props.accessibilityLabel).toMatch(
+      /^Framsteg, Trolig poäng \d+ av 10$/u,
+    );
+    expect(screen.getByTestId('plan-page-saved')).toHaveProp(
+      'accessibilityLabel',
+      'Sparade frågor, 1 fråga',
+    );
+
+    await fireEvent.press(screen.getByTestId('plan-page-moments'));
+    expect(screen.getByTestId('book')).toBeOnTheScreen();
+    await act(() => {
+      router.back();
+    });
+
+    await fireEvent.press(screen.getByTestId('plan-page-saved'));
+    expect(screen.getByTestId('session-bar')).toBeOnTheScreen();
+    await act(() => {
+      router.back();
+    });
+
+    await fireEvent.press(screen.getByTestId('plan-page-progress'));
+    expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
   });
 });
 

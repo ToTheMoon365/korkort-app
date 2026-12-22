@@ -744,7 +744,7 @@
       "reason": {
         "weakestArea": "Mawduuc ku jira {{area}}, qaybtaada ugu daciifsan.",
         "areaOrder": "Mawduuc ku jira {{area}}. Qorshuhu wuxuu marka hore qaataa qaybahaaga ugu daciifsan.",
-        "planOrder": "Mawduuca xiga ee qorshaha.",
+        "planOrder": "Qorshuhu wuxuu mawduucyada u qaataa si isku xigta ilaa uu ogaado halka aad taagan tahay.",
         "partly": "Hubintaadii ugu dambeysay waxay muujisay inaad taqaanno inta badan.",
         "not": "Hubintaadii ugu dambeysay waxay muujisay inaadan weli fahmin mawduuca.",
         "understood": "Dhammaan mawduucyada waa la fahmay. Halkan ayay jawaabahaagu ugu hubsiimo yar yihiin hadda.",
@@ -771,6 +771,36 @@
       "passValue": "{{passMark}} sax ah",
       "seeQuestions_one": "Arag su'aasha",
       "seeQuestions_other": "Arag {{count}}-da su'aalood"
+    },
+    "road": {
+      "title": "Waddada imtixaanka",
+      "understood_one": "{{count}} ka mid ah {{total}} mawduuc ayaa la fahmay",
+      "understood_other": "{{count}} ka mid ah {{total}} mawduuc ayaa la fahmay",
+      "behind_one": "{{count}} mawduuc ayaa la fahmay",
+      "behind_other": "{{count}} mawduuc ayaa la fahmay",
+      "more_one": "iyo {{count}} mawduuc oo kale",
+      "more_other": "iyo {{count}} mawduuc oo kale",
+      "test": "Imtixaanka",
+      "noDate": "Weli taariikh ma jirto",
+      "today": "Maanta",
+      "trainingFrom": "Tababarka imtixaanka laga bilaabo {{date}}",
+      "daysLeft_one": "{{count}} maalin ayaa harsan",
+      "daysLeft_other": "{{count}} maalmood ayaa harsan"
+    },
+    "tiles": {
+      "moments": "Dhammaan mawduucyada",
+      "momentsLine_one": "{{moments}} oo ku jira {{count}} qaybood",
+      "momentsLine_other": "{{moments}} oo ku jira {{count}} qaybood",
+      "progress": "Horumarka",
+      "first_one": "Kadib {{count}} su'aal",
+      "first_other": "Kadib {{count}} su'aalood",
+      "firstLeft_one": "Kadib {{count}} su'aal oo kale",
+      "firstLeft_other": "Kadib {{count}} su'aalood oo kale",
+      "score": "Dhibcaha la filayo {{expected}} ee {{scored}}",
+      "noScore": "Weli sawir ma jiro",
+      "mistakes": "Khaladaadkayga",
+      "saved": "Su'aalaha la keydiyay",
+      "none": "Weli midna"
     }
   }
 }

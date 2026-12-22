@@ -744,7 +744,7 @@
       "reason": {
         "weakestArea": "A moment in {{area}}, your weakest area.",
         "areaOrder": "A moment in {{area}}. The plan takes your weakest areas first.",
-        "planOrder": "The next moment of the plan.",
+        "planOrder": "The plan takes the topics in turn until it knows where you stand.",
         "partly": "Your latest check showed that you know most of this.",
         "not": "Your latest check showed that you have not understood the moment yet.",
         "understood": "Every moment is understood. This is where your answers are least sure now.",
@@ -771,6 +771,36 @@
       "passValue": "{{passMark}} right",
       "seeQuestions_one": "See the question",
       "seeQuestions_other": "See the {{count}} questions"
+    },
+    "road": {
+      "title": "The way to the test",
+      "understood_one": "{{count}} of {{total}} topics understood",
+      "understood_other": "{{count}} of {{total}} topics understood",
+      "behind_one": "{{count}} topic understood",
+      "behind_other": "{{count}} topics understood",
+      "more_one": "and {{count}} more topic",
+      "more_other": "and {{count}} more topics",
+      "test": "The test",
+      "noDate": "No date yet",
+      "today": "Today",
+      "trainingFrom": "Exam training from {{date}}",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left"
+    },
+    "tiles": {
+      "moments": "All topics",
+      "momentsLine_one": "{{moments}} in {{count}} area",
+      "momentsLine_other": "{{moments}} in {{count}} areas",
+      "progress": "Progress",
+      "first_one": "After {{count}} question",
+      "first_other": "After {{count}} questions",
+      "firstLeft_one": "After {{count}} more question",
+      "firstLeft_other": "After {{count}} more questions",
+      "score": "Likely score {{expected}} of {{scored}}",
+      "noScore": "No picture yet",
+      "mistakes": "My mistakes",
+      "saved": "Saved questions",
+      "none": "None yet"
     }
   }
 }

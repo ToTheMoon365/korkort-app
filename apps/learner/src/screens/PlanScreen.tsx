@@ -12,7 +12,14 @@ import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { momentLock, signInFor, studyLock, type Lock, type LockedFunction } from '../access/locks';
+import {
+  momentLock,
+  progressLock,
+  signInFor,
+  studyLock,
+  type Lock,
+  type LockedFunction,
+} from '../access/locks';
 import { useAccess, useOffer } from '../access/useAccess';
 import { checkOutcome, type CheckOutcome } from '../book/book';
 import { BookBar } from '../book/BookBar';
@@ -24,6 +31,7 @@ import { Calendar } from '../design/Calendar';
 import { Fit, useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
 import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
+import { standingOf } from '../home/home';
 import { planColours, type PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -31,21 +39,25 @@ import { learnerAnswers } from '../newLearner/answers';
 import { CalendarDrawing } from '../plan/CalendarDrawing';
 import { Flag } from '../plan/Flag';
 import { PhaseCard } from '../plan/PhaseCard';
+import { PlanPages, type PlanPage } from '../plan/PlanPages';
 import { dayOfNumber, planOfToday, type PlanFacts } from '../plan/planFacts';
 import {
   headOf,
   mistakesByArea,
   phaseOf,
   practiceOf,
+  roadOf,
   sessionOf,
   type Head,
+  type RoadMoment,
   type SessionRow,
 } from '../plan/planView';
+import { RoadCard } from '../plan/RoadCard';
 import { SessionCard } from '../plan/SessionCard';
 import { StepSheet, type PlannedRow } from '../plan/StepSheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
-import { practiceQuestionsOf } from '../practice/offeredQuestions';
+import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
 import { scopeParams } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
@@ -70,9 +82,11 @@ const weekdayKeys = [
  * which follows the learner's data and says what holds now. The page answers
  * in the order a learner asks: where do I stand, with the head and the phase,
  * what do I do today, with today's session, whose first step Börja at the
- * foot starts, and what did I do this week, with Din vecka. A tap on a step
- * of the session opens it (D-170): a step to come its sheet, a moment done
- * what its state means, and an exam done its review.
+ * foot starts, what did I do this week, with Din vecka, and how far is the
+ * way to the test, with the road, followed by the plan's own pages. A tap on
+ * a step of the session opens it (D-170): a step to come its sheet, a moment
+ * done what its state means, and an exam done its review. A moment of the
+ * road that is not understood opens its sheet too.
  */
 export function PlanScreen() {
   const release = useStudyPackage();
@@ -107,15 +121,24 @@ function Plan({ release }: { release: InstalledRelease }) {
   );
   // Whether the row of the steps done today, Gjort idag, is open (D-169).
   const [doneOpen, setDoneOpen] = useState(false);
+  // The questions of the pages Mina fel and Sparade frågor (SWR-APP-210).
+  const [pageCounts, setPageCounts] = useState(() => ({
+    mistakes: countMistakes(db, release.package, offer),
+    saved: countSaved(db, release.package, offer),
+  }));
   const read = useCallback(() => {
     const next = planOfToday(db, release, learnerAnswers.get(), new Date());
     setFacts(next);
+    setPageCounts({
+      mistakes: countMistakes(db, release.package, offer),
+      saved: countSaved(db, release.package, offer),
+    });
     // The steps done fold again, and Din vecka shows the last 7 days again,
     // when the page comes back into view.
     setDoneOpen(false);
     setWeeksBack(0);
     setWeek(next === undefined ? undefined : weekOf(db, release.package, next.today, 0));
-  }, [db, release]);
+  }, [db, release, offer]);
   useFocusEffect(read);
   const [moments] = useState(() => publishedMoments(db, packageId));
   const [scrolled, setScrolled] = useState(false);
@@ -165,6 +188,8 @@ function Plan({ release }: { release: InstalledRelease }) {
   };
   const explainedMoment =
     explained === undefined ? undefined : moments.find((moment) => moment.id === explained.moment);
+  const road = roadOf(facts);
+  const pages = pagesOf();
 
   /** Steps Din vecka 7 days back, or forward (SWR-APP-200). */
   function stepWeek(weeks: 1 | -1) {
@@ -214,6 +239,80 @@ function Plan({ release }: { release: InstalledRelease }) {
       return;
     }
     router.push({ pathname: '/exam/review', params: { id: done.id } });
+  }
+
+  /** Opens the sheet of a moment of the road that is not understood (SWR-APP-206). */
+  function openRoadMoment(moment: RoadMoment) {
+    const first = session.start?.kind === 'moment' && session.start.moment === moment.step.moment;
+    setSheet({
+      row: { kind: 'planned', step: moment.step, minutes: moment.minutes, first },
+      open: true,
+      mistakes: [],
+    });
+  }
+
+  /** The plan's own pages, each with what it holds (SWR-APP-210). */
+  function pagesOf(): PlanPage[] {
+    if (facts === undefined) return [];
+    const standing = standingOf(
+      facts.plan.answered,
+      () => facts.plan.likely,
+      release.definition.examFormat,
+    );
+    const progressLine =
+      standing.kind === 'score'
+        ? t('plan.tiles.score', { expected: standing.expected, scored: standing.scored })
+        : standing.kind === 'first'
+          ? t(standing.answered === 0 ? 'plan.tiles.first' : 'plan.tiles.firstLeft', {
+              count: standing.left,
+            })
+          : t('plan.tiles.noScore');
+    const questions = (count: number) =>
+      count === 0 ? t('plan.tiles.none') : t('practice.questionCount', { count });
+    const practise = (kind: 'mistakes' | 'saved', count: number) =>
+      count === 0
+        ? undefined
+        : () => {
+            open(
+              { pathname: '/practice/session', params: scopeParams({ kind }) },
+              { pathname: '/practice' },
+              practiceLock,
+            );
+          };
+    return [
+      {
+        name: t('plan.tiles.moments'),
+        line: t('plan.tiles.momentsLine', {
+          moments: facts.moments.length,
+          count: new Set(facts.moments.map((moment) => moment.testArea)).size,
+        }),
+        onPress: () => {
+          router.push('/book');
+        },
+        testID: 'plan-page-moments',
+      },
+      {
+        name: t('plan.tiles.progress'),
+        line: progressLine,
+        onPress: () => {
+          open('/progress', { pathname: '/progress' }, progressLock(access));
+        },
+        testID: 'plan-page-progress',
+      },
+      {
+        name: t('plan.tiles.mistakes'),
+        line: questions(pageCounts.mistakes),
+        wrong: pageCounts.mistakes > 0,
+        onPress: practise('mistakes', pageCounts.mistakes),
+        testID: 'plan-page-mistakes',
+      },
+      {
+        name: t('plan.tiles.saved'),
+        line: questions(pageCounts.saved),
+        onPress: practise('saved', pageCounts.saved),
+        testID: 'plan-page-saved',
+      },
+    ];
   }
 
   /** Opens a moment's lesson or check, from the dialog of its state. */
@@ -309,6 +408,17 @@ function Plan({ release }: { release: InstalledRelease }) {
             onStep={stepWeek}
           />
         )}
+        {road === undefined ? null : (
+          <RoadCard
+            road={road}
+            facts={facts}
+            green={green}
+            examQuestions={release.definition.examFormat.questions}
+            areaName={areaName}
+            onOpen={openRoadMoment}
+          />
+        )}
+        <PlanPages pages={pages} />
       </ScrollView>
       <BookFooter
         label={session.finished ? t('plan.oneMore') : t('home.start')}

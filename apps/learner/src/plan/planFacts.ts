@@ -9,6 +9,7 @@ import {
   planOfTheDay,
   type MomentState,
   type Plan,
+  type PlanLevel,
   type PlanMoment,
 } from '@kortklar/core';
 import {
@@ -88,6 +89,8 @@ export interface PlanFacts {
   latestExamDay: number | undefined;
   /** The ID of that exam simulation, whose review shows those mistakes (D-170). */
   latestExamId: string | undefined;
+  /** The level that the learner gave, which decides whether a moment starts with its lesson (SWR-APP-168). */
+  level: PlanLevel;
 }
 
 /**
@@ -147,8 +150,9 @@ export function planOfToday(
   }
   const ongoing = ongoingExam(db);
   const kept = readKeptPlan(answers.account);
+  const level: PlanLevel = answers.level === '' ? 'begun' : answers.level;
   const plan = planOfTheDay({
-    level: answers.level === '' ? 'begun' : answers.level,
+    level,
     today,
     todayStart: localDay(todayText).getTime(),
     now: now.getTime(),
@@ -209,6 +213,7 @@ export function planOfToday(
     examInProgress: ongoing?.id,
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
     latestExamId: examId,
+    level,
   };
 }
 

@@ -6,6 +6,7 @@ import {
   planRules,
   questionsFromAllAreas,
   repetitionQuestions,
+  startsWithLesson,
   stepMinutes,
   warmUpQuestions,
   type AnswerEvent,
@@ -356,6 +357,86 @@ export function opensOnTap(row: SessionRow, examInProgress: string | undefined):
   if (row.kind === 'planned') return true;
   const { done } = row;
   return done.kind === 'check' || (done.activity === 'exam' && done.id !== examInProgress);
+}
+
+/** A moment on the road, as the step that starts it, with its minutes and its test area. */
+export interface RoadMoment {
+  step: Extract<PlanStep, { kind: 'moment' }>;
+  minutes: number;
+  testArea: string;
+}
+
+/** The road of the plan (SWR-APP-165, D-166). */
+export interface RoadView {
+  /** The moments of the plan. */
+  total: number;
+  understood: number;
+  partly: number;
+  not: number;
+  now: RoadMoment | undefined;
+  /** The next moments not done after the moment of now, in the order of the day. */
+  ahead: RoadMoment[];
+  /** The moments not done after those. */
+  more: number;
+  /**
+   * The test day with the days left to it, and the day from which the exam
+   * training runs, when that day is still ahead.
+   */
+  test: { day: number; daysLeft: number; trainingFrom: number | undefined } | undefined;
+}
+
+/** How many moments the road names after the moment of now. */
+const roadAhead = 4;
+
+/**
+ * The road of the plan (SWR-APP-165): the moments behind the car counted by
+ * their states, the moment of now, the next four moments not done in the
+ * order of the day, how many follow them, and the test day. A moment starts
+ * as Börja starts the moment of now (SWR-APP-168).
+ */
+export function roadOf(facts: PlanFacts): RoadView | undefined {
+  const { plan, moments, states } = facts;
+  if (moments.length === 0) return undefined;
+  const stateOf = (id: string): MomentState => states.get(id) ?? 'not done';
+  const count = (state: MomentState) =>
+    moments.filter((moment) => stateOf(moment.id) === state).length;
+  const roadMoment = (id: string): RoadMoment[] => {
+    const moment = moments.find((candidate) => candidate.id === id);
+    if (moment === undefined) return [];
+    const step = {
+      kind: 'moment',
+      moment: id,
+      lesson: startsWithLesson(facts.level, stateOf(id)),
+    } as const;
+    return [
+      { step, minutes: Math.round(stepMinutes(step, plan.times)), testArea: moment.testArea },
+    ];
+  };
+  const notDone = plan.order.ranking.filter(
+    (id) => id !== plan.momentOfNow && stateOf(id) === 'not done',
+  );
+  const ahead = notDone.slice(0, roadAhead).flatMap(roadMoment);
+  const daysLeft = facts.testDay === undefined ? undefined : facts.testDay - facts.today;
+  return {
+    total: moments.length,
+    understood: count('understood'),
+    partly: count('partly understood'),
+    not: count('not understood'),
+    now: plan.momentOfNow === undefined ? undefined : roadMoment(plan.momentOfNow)[0],
+    ahead,
+    more: Math.max(0, notDone.length - roadAhead),
+    test:
+      facts.testDay === undefined || daysLeft === undefined || daysLeft < 0
+        ? undefined
+        : {
+            day: facts.testDay,
+            daysLeft,
+            trainingFrom:
+              daysLeft > planRules.examTrainingDays
+                ? facts.testDay - planRules.examTrainingDays
+                : undefined,
+          },
+  };
 }
 
 /**

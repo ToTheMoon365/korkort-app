@@ -2,8 +2,10 @@
 // and the practice of a step, from facts made by hand, so that each rule is
 // checked apart from the store and the texts.
 import { describe, expect, it } from '@jest/globals';
+import { parseRelease } from '@kortklar/content-schema';
 import { seededRandom, type Plan } from '@kortklar/core';
 
+import { bundledReleases } from '../content/releases';
 import type { PlanFacts } from './planFacts';
 import {
   foldOf,
@@ -13,6 +15,7 @@ import {
   phaseOf,
   practiceOf,
   reasonOf,
+  roadOf,
   sessionOf,
 } from './planView';
 
@@ -54,6 +57,7 @@ function factsOf(
     examInProgress: undefined,
     latestExamDay: undefined,
     latestExamId: undefined,
+    level: 'begun',
     ...change,
     plan,
   };
@@ -400,5 +404,54 @@ describe('the facts of a step and the rows that open (SWR-APP-208, SWR-APP-209, 
         undefined,
       ),
     ).toBe(false);
+  });
+});
+
+describe('the road of the plan (SWR-APP-165, D-166)', () => {
+  // The nine moments of the test package, the first understood and the second not.
+  const moments =
+    bundledReleases()
+      .map(parseRelease)
+      .find((release) => release.package.id === 'test')?.moments ?? [];
+  const ids = moments.map((moment) => moment.id);
+  const roadFacts = (change: Partial<Omit<PlanFacts, 'plan'>> = {}) =>
+    factsOf({
+      moments,
+      states: new Map([
+        [ids[0] ?? '', 'understood'],
+        [ids[1] ?? '', 'not understood'],
+      ]),
+      ...change,
+      plan: {
+        order: { day: today, byArea: false, ranking: [...ids.slice(1), ...ids.slice(0, 1)] },
+        momentOfNow: ids[2],
+      },
+    });
+
+  it('TC-APP-131 counts the moments behind by state and puts the next four after the moment of now', () => {
+    const road = roadOf(roadFacts());
+
+    expect(road).toMatchObject({ total: 9, understood: 1, partly: 0, not: 1, more: 2 });
+    expect(road?.now).toEqual({
+      step: { kind: 'moment', moment: ids[2], lesson: true },
+      minutes: 13,
+      testArea: moments[2]?.testArea,
+    });
+    expect(road?.ahead.map((moment) => moment.step.moment)).toEqual(ids.slice(3, 7));
+  });
+
+  it('TC-APP-131 gives the exam training ahead of a test day more than 14 days away, and the days left nearer it', () => {
+    expect(roadOf(roadFacts({ testDay: today + 20 }))?.test).toEqual({
+      day: today + 20,
+      daysLeft: 20,
+      trainingFrom: today + 6,
+    });
+    expect(roadOf(roadFacts({ testDay: today + 14 }))?.test).toEqual({
+      day: today + 14,
+      daysLeft: 14,
+      trainingFrom: undefined,
+    });
+    expect(roadOf(roadFacts({ testDay: today - 1 }))?.test).toBeUndefined();
+    expect(roadOf(factsOf())).toBeUndefined();
   });
 });

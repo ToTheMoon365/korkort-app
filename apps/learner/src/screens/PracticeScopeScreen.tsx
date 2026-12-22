@@ -1,5 +1,3 @@
-import { mistakes } from '@kortklar/core';
-import { answerEvents, savedQuestionIds, type Database } from '@kortklar/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -12,7 +10,6 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
 import { LockedButton } from '../access/LockedButton';
-import type { Offer } from '../access/offer';
 import { useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -23,7 +20,7 @@ import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { practiceQuestionsOf } from '../practice/offeredQuestions';
+import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
@@ -160,18 +157,6 @@ function PracticeScope() {
       </ScrollView>
     </Screen>
   );
-}
-
-/** The saved questions that the release on the device still has and the learner may practise (SWR-APP-007). */
-function countSaved(db: Database, packageId: string, offer: Offer): number {
-  const ids = new Set(practiceQuestionsOf(db, packageId, offer).map((question) => question.id));
-  return savedQuestionIds(db, packageId).filter((id) => ids.has(id)).length;
-}
-
-/** The questions that the learner may practise whose most recent answer was wrong (SWR-APP-008). */
-function countMistakes(db: Database, packageId: string, offer: Offer): number {
-  const ids = practiceQuestionsOf(db, packageId, offer).map((question) => question.id);
-  return mistakes(answerEvents(db, packageId), ids).length;
 }
 
 interface ChoiceProps {
