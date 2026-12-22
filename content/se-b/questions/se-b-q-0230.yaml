@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'På framaxeln'
+    explanation:
+      sv: 'Fel. De bästa däcken ska sitta bak. Har bakhjulen sämre grepp än framhjulen kan bakvagnen få sladd, och en sladd med bakvagnen är svårare att hantera.'
   - id: b
     text:
       sv: 'Valfritt'
+    explanation:
+      sv: 'Fel. Det spelar roll. De bästa däcken ska sitta på bakaxeln, så att bakvagnen inte får sladd.'
   - id: c
     correct: true
     text:
       sv: 'På bakaxeln'
+    explanation:
+      sv: 'Rätt. Med de bästa däcken bak får bakhjulen bra grepp, och risken minskar att bakvagnen får sladd, till exempel i en kurva på våt väg. En sladd med bakvagnen är svårare att hantera än en med framvagnen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

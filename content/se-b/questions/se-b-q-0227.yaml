@@ -13,15 +13,23 @@ options:
     correct: true
     text:
       sv: 'Jag släpper gasen och styr försiktigt upp på körbanan.'
+    explanation:
+      sv: 'Rätt. Släpp gasen så att farten sjunker, och styr försiktigt tillbaka upp på körbanan. Kanten mellan asfalt och grus kan få bilen att kasta om du styr för kraftigt.'
   - id: b
     text:
       sv: 'Jag bromsar mjukt och vrider kraftigt på ratten för att snabbt komma upp på körbanan.'
+    explanation:
+      sv: 'Fel. En kraftig rattrörelse kan få bilen att kasta över vägen när hjulen kommer upp på asfalten. Styr försiktigt.'
   - id: c
     text:
       sv: 'Jag bromsar hårt och styr försiktigt upp på körbanan.'
+    explanation:
+      sv: 'Fel. En hård inbromsning när två hjul är på grus och två på asfalt kan ge sladd. Släpp gasen och styr försiktigt upp.'
   - id: d
     text:
       sv: 'Jag behåller hastigheten och styr försiktigt upp på körbanan.'
+    explanation:
+      sv: 'Fel. Sänk farten genom att släppa gasen innan du styr upp. I lägre fart är det lättare att komma upp på körbanan utan att bilen kastar.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

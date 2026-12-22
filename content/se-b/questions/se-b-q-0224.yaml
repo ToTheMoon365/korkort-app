@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Personbilen vill svänga mer än vad föraren tänkt sig.'
+    explanation:
+      sv: 'Fel. Det beskriver en överstyrd bil. En understyrd bil svänger mindre än rattutslaget motsvarar och vill fortsätta rakt fram i kurvor.'
   - id: b
     text:
       sv: 'Personbilen svänger lika mycket som rattutslaget.'
+    explanation:
+      sv: 'Fel. Det beskriver en normalstyrd bil. En understyrd bil svänger mindre än rattutslaget motsvarar och vill fortsätta rakt fram i kurvor.'
   - id: c
     correct: true
     text:
       sv: 'Personbilen vill fortsätta rakt fram i kurvor.'
+    explanation:
+      sv: 'Rätt. En understyrd bil svänger mindre än rattutslaget motsvarar och vill fortsätta rakt fram i kurvor. Det händer när framhjulen tappar greppet före bakhjulen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

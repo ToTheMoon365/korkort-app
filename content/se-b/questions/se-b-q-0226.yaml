@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Köra med tillräckligt breda däck'
+    explanation:
+      sv: 'Fel. Breda däck ökar tvärtom risken för vattenplaning, eftersom vattnet har svårare att komma undan. Det viktigaste är att hålla tillräckligt låg hastighet.'
   - id: b
     text:
       sv: 'Köra med däck som har minst 3,0 mm mönsterdjup'
+    explanation:
+      sv: 'Fel. Ett större mönsterdjup minskar risken, men det räcker inte i hög hastighet. Det viktigaste är att hålla tillräckligt låg hastighet.'
   - id: c
     correct: true
     text:
       sv: 'Köra med tillräckligt låg hastighet.'
+    explanation:
+      sv: 'Rätt. Risken för vattenplaning ökar med hastigheten. I tillräckligt låg hastighet hinner däcken pressa undan vattnet och behålla kontakten med vägen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

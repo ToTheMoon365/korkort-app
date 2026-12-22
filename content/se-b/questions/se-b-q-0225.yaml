@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Bromsa hårt och styra ut mot högerkanten.'
+    explanation:
+      sv: 'Fel. Om du bromsar hårt och styr medan däcken saknar kontakt med vägen kan bilen få sladd när greppet kommer tillbaka. Släpp gasen och undvik stora rattrörelser.'
   - id: b
     correct: true
     text:
       sv: 'Släppa gasen så att farten sjunker och undvika stora rattrörelser.'
+    explanation:
+      sv: 'Rätt. Släpp gasen så att farten sjunker och däcken får kontakt med vägen igen. Undvik stora rattrörelser, eftersom bilen kan kasta när greppet kommer tillbaka.'
   - id: c
     text:
       sv: 'Öka farten snabbt och styra över åt det håll där det är minst vatten.'
+    explanation:
+      sv: 'Fel. Högre fart gör vattenplaningen värre. Släpp gasen och undvik stora rattrörelser.'
   - id: d
     text:
       sv: 'Bromsa hårt och hålla ratten stilla.'
+    explanation:
+      sv: 'Fel. En hård inbromsning hjälper inte medan däcken saknar kontakt med vägen, och bilen kan få sladd när greppet kommer tillbaka. Släpp gasen i stället.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

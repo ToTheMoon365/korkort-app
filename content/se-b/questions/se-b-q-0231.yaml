@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Över bilens tak så att detta syns bra'
+    explanation:
+      sv: 'Fel. Varningstriangeln ska placeras på sådant avstånd från bilen och på sådant sätt att andra förare varnas i god tid. På taket syns den för sent.'
   - id: b
     text:
       sv: '5-10 meter före bilen'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om ett visst avstånd, men triangeln ska placeras så att andra förare varnas i god tid. I 70 km/h kör en bil 10 meter på ungefär en halv sekund, så 5–10 meter är alldeles för nära på en landsväg.'
   - id: c
     correct: true
     text:
       sv: 'Så att trafikanterna varnas i god tid'
+    explanation:
+      sv: 'Rätt. Varningstriangeln ska placeras på sådant avstånd från bilen och på sådant sätt att andra förare varnas i god tid. Hur långt bort den ska stå beror bland annat på hastigheten och sikten.'
   - id: d
     text:
       sv: 'Direkt bakom bilen'
+    explanation:
+      sv: 'Fel. Direkt bakom bilen varnar triangeln inte i god tid. Den ska placeras på sådant avstånd att andra förare varnas i god tid.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -29,6 +37,28 @@ sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 3 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 57 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 57 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

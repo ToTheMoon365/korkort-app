@@ -1,0 +1,13 @@
+kind: provision
+id: tsfs-2013-63-21-46
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+short: TSFS 2013:63
+number: TSFS 2013:63
+section: 21 kap. 46 §
+# The consolidated text, with the changes up to TSFS 2025:6. The regulation
+# applies to cars taken into use before 1 July 2010 (1 kap. 1 §).
+wording: |-
+  Bil får ha två dimstrålkastare som avger vitt eller gult ljus.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202013_63k.pdf
+retrieved: 2026-12-22

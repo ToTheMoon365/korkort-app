@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Där den tillåtna hastigheten är 50 km/h'
+    explanation:
+      sv: 'Fel. Har bilen blivit stående på grund av till exempel ett motorfel, gäller skyldigheten att sätta ut triangeln där den högsta tillåtna hastigheten är högre än 50 km/h. Du ska ändå vidta de åtgärder som behövs för att varna andra trafikanter.'
   - id: b
     correct: true
     text:
       sv: 'Där den tillåtna hastigheten är mer än 50 km/h'
+    explanation:
+      sv: 'Rätt. Har bilen till exempel fått motorfel och blivit stående på körbanan eller vägrenen där den högsta tillåtna hastigheten är högre än 50 km/h, ska du sätta ut varningstriangeln. Det gäller där bilen inte får stannas, till exempel där den orsakar fara eller onödigt hindrar trafiken.'
   - id: c
     text:
       sv: 'Där den tillåtna hastigheten är 30 km/h'
+    explanation:
+      sv: 'Fel. Har bilen blivit stående på grund av till exempel ett motorfel, gäller skyldigheten att sätta ut triangeln där den högsta tillåtna hastigheten är högre än 50 km/h. Du ska ändå vidta de åtgärder som behövs för att varna andra trafikanter.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -26,6 +32,37 @@ sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 3 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 47 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 57 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 47 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 57 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z

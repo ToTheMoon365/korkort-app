@@ -5,7 +5,9 @@ name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvag
 short: TSFS 2013:63
 number: TSFS 2013:63
 section: 24 kap. 1 §
+# The consolidated text, with the changes up to TSFS 2025:6. The regulation
+# applies to cars taken into use before 1 July 2010 (1 kap. 1 §).
 wording: |-
   Bil ska ha minst en varningstriangel som ska medföras då fordonet brukas.
-source: https://transportstyrelsen.se/TSFS/TSFS%202013_63.pdf
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202013_63k.pdf
 retrieved: 2026-12-22

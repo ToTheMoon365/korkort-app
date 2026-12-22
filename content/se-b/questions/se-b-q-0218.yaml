@@ -12,35 +12,48 @@ options:
   - id: a
     text:
       sv: 'Parkeringsljus'
+    explanation:
+      sv: 'Fel. I dimma behöver halvljuset vara tänt, eller dimljus i stället för halvljuset. Parkeringsljuset räcker inte.'
   - id: b
     text:
       sv: 'Dimljus tillsammans med halvljus'
+    explanation:
+      sv: 'Fel. Dimljus och halvljus får inte användas samtidigt.'
   - id: c
     correct: true
     text:
       sv: 'Dimljus tillsammans med parkeringsljus'
+    explanation:
+      sv: 'Rätt. I dimma får dimljus användas i stället för halvljus, och bilens övriga föreskrivna lyktor, som parkeringsljuset, ska vara tända. Dimljus och halvljus får däremot inte användas samtidigt.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 69 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 70 §
+    section: 3 kap. 68 §
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 71 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 72 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 74 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 75 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 68 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 71 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:25:50Z
