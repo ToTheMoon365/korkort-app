@@ -320,8 +320,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 - **Purpose:** answer one question.
 - **Shows** (D-175), in Övning's turquoise:
-  - at the top, the close button, the tally of the session, such as "7 av 9 rätt", and the tools Spara (C14) and Lyssna (C13);
-  - the test area of the question, and beside it, only when the learner has a secondary language, one button that names the other language: AR while the question shows in Swedish, and SV while it shows in Arabic (C12, D-117);
+  - at the top, the close button and the tally of the session, such as "7 av 9 rätt", and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
+  - the test area of the question;
   - the question text, and the question image if there is one (C08), with a button that opens it in full screen (S09);
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
 - **Actions:**

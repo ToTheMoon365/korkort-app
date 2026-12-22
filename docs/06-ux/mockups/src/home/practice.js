@@ -152,10 +152,7 @@ const kindOf = (state, i) => {
   if (state === 'right') return i === Q.right ? 'right' : '';
   return '';
 };
-// With a second language (D-117), one button over the question names the other language: AR while the
-// question shows in Swedish, and SV while it shows in Arabic. Without one, the button is not there.
-const questionBody = (state, tapOption = -1, other = 'AR') => `<div class="qhead"><div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
-      ${other ? `<span class="qlang" style="color:${PC.ink};background:${PC.pill}">${icon('languages', 18, PC.ink, 2)}<b>${other}</b></span>` : ''}</div>
+const questionBody = (state, tapOption = -1) => `<div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
     <div class="qtext">${Q.text}</div>
     <div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
     <div class="popts">${Q.options.map((text, i) => optCard(text, kindOf(state, i), i === tapOption)).join('')}</div>`;
@@ -169,15 +166,17 @@ const feedbackSheet = right => `<div class="prfeed ${right ? 'ok' : 'bad'}">
     <div class="factions"><span class="coachbtn" style="background:#ffffff;color:${PC.ink}">${icon('message-circle-question-mark', 18, PC.ink, 2)}Fråga coachen</span>
       <span class="reportlink">${icon('flag', 16, 'var(--muted)', 2)}Rapportera fel</span></div></div>`;
 // A screen of the session: the close button, which ends the session, the tally of the session in Övning's tag,
-// Spara and Lyssna, the question, and the button. With the feedback the page scrolls, so that the answers stand
-// over it, and the bar gets its line.
-const sessionScreen = ({ state, tally, button, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1 }) => `<div class="phone">
+// the tools, the question, and the button. The tools are round: with a second language (D-117) the button that
+// names the other language, AR while the question shows in Swedish and SV while it shows in Arabic, and then
+// Spara and Lyssna, which keep their places at the right edge without it. With the feedback the page scrolls,
+// so that the answers stand over it, and the bar gets its line.
+const sessionScreen = ({ state, tally, button, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1, other = 'AR' }) => `<div class="phone">
     <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption)}</div></div>
     ${feedback ? '<div class="bar"></div>' : '<div class="footfade low"></div>'}${feedback}
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
     <span class="tally" style="background:${PC.pill};color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</span>
-    <div class="qtools"><span class="qround">${icon(saved ? 'bookmark-check' : 'bookmark', 20, saved ? PC.ink : 'var(--text)', 2)}</span>
-      <span class="qlisten">${icon('volume-2', 20, 'var(--text)')}<span>Lyssna</span></span></div>
+    <div class="qtools">${other ? `<span class="qround qlang"><b>${other}</b></span>` : ''}<span class="qround">${icon(saved ? 'bookmark-check' : 'bookmark', 20, saved ? PC.ink : 'var(--text)', 2)}</span>
+      <span class="qround">${icon('volume-2', 20, 'var(--text)')}</span></div>
     <div class="gb"></div>${footOf(button, { off, tap: tap === 'button' })}${sheet}${statusBar}</div>`;
 
 // ---------------------------------------------------------------- S44 the end of a session (proposed)
@@ -233,6 +232,8 @@ const REPORT_SHEET = `<div class="dim"></div><div class="bsheet">
     <div class="btn2">Skicka</div><div class="quiet2">Avbryt</div><div class="pad2"></div></div>`;
 // S17: the coach, about this question. The coach's face is the tour's, and every answer says that AI made it
 // (SYS-035). The learner asks in Övning's turquoise, and the coach answers on white with its source.
+// The coach's avatar, exactly as the welcome tour and the app draw it (coachAvatar in tour-common.js and
+// apps/learner/src/welcome/art.ts, D-133).
 const coachFace = (size, id) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex:none;display:block" aria-hidden="true">
   <defs><clipPath id="${id}c"><circle cx="32" cy="32" r="32"/></clipPath>
     <linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2edf8"/><stop offset="1" stop-color="#b3cfec"/></linearGradient>
@@ -243,12 +244,18 @@ const coachFace = (size, id) => `<svg width="${size}" height="${size}" viewBox="
     <path d="M47.5 51.2 C55 54 60.6 59.4 62 68 H50 C50.6 62 49.8 56 47.5 51.2 Z" fill="#234d7d"/>
     <path d="M27 39 h10 v10.6 c-3 2.6 -7 2.6 -10 0 z" fill="#c98e6b"/>
     <path d="M25 48.6 L32 55.6 L29.4 47.2 Z M39 48.6 L32 55.6 L34.6 47.2 Z" fill="#f4f7fb"/>
+    <rect x="38" y="54.2" width="8.4" height="5.6" rx="1.3" fill="#ffffff"/><rect x="39.2" y="55.5" width="2.4" height="3" rx=".6" fill="#7faeeb"/>
+    <path d="M42.7 56.1 h2.4 M42.7 57.9 h1.6" stroke="#c9d6e6" stroke-width=".9" stroke-linecap="round"/>
     <ellipse cx="19.4" cy="29.6" rx="2.6" ry="3.6" fill="#d89b77"/><ellipse cx="44.6" cy="29.6" rx="2.6" ry="3.6" fill="#d89b77"/>
     <ellipse cx="32" cy="28.4" rx="12.8" ry="14.4" fill="url(#${id}sk)"/>
     <path d="M19.3 28 C17.8 16.6 24 10 32.6 10 C41.4 10 46.8 16.4 45 27.6 L43.9 27 C43.4 23.2 42.2 20.2 39.8 18.6 C34.6 18.8 26.8 20 21.4 25 C20.4 25.9 19.8 26.9 19.3 28 Z" fill="#3a2a24"/>
+    <path d="M25.6 14.6 C28.6 12.4 33.4 12 37.2 13.2" fill="none" stroke="#5c4338" stroke-width="1.4" stroke-linecap="round"/>
     <path d="M24.6 24.1 Q26.9 22.9 29.2 23.7 M34.8 23.7 Q37.1 22.9 39.4 24.1" fill="none" stroke="#3a2a24" stroke-width="1.3" stroke-linecap="round"/>
     <ellipse cx="27" cy="28" rx="1.35" ry="1.6" fill="#1e2a3b"/><ellipse cx="37" cy="28" rx="1.35" ry="1.6" fill="#1e2a3b"/>
+    <circle cx="27.5" cy="27.4" r=".45" fill="#ffffff"/><circle cx="37.5" cy="27.4" r=".45" fill="#ffffff"/>
     <g fill="none" stroke="#2b3a4f" stroke-width="1.1"><rect x="23.1" y="25.1" width="7.8" height="5.9" rx="2.6"/><rect x="33.1" y="25.1" width="7.8" height="5.9" rx="2.6"/><path d="M30.9 27.4 Q32 26.7 33.1 27.4"/></g>
+    <path d="M30.5 32.3 Q32 33.5 33.5 32.3" fill="none" stroke="#bf7f5e" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+    <circle cx="24.8" cy="33.4" r="2.4" fill="#e2765f" opacity=".16"/><circle cx="39.2" cy="33.4" r="2.4" fill="#e2765f" opacity=".16"/>
     <path d="M28.4 35.6 Q32 38.7 35.6 35.6" fill="none" stroke="#7a3f2c" stroke-width="1.4" stroke-linecap="round"/>
   </g>
   <circle cx="32" cy="32" r="31.2" fill="none" stroke="#ffffff" stroke-width="1.6"/></svg>`;
@@ -307,9 +314,14 @@ const PRACTICE_VIEW = {
 
 // After the sheet is drawn: each page with the feedback scrolls so that its answers stand 14 dp over the
 // feedback, and a ring marks each place that the learner taps to reach the next phone of the flow.
+// A line of the question never stands cut under the bar (84 dp): the page then scrolls on until the picture
+// meets the bar.
 const fitFeedback = () => document.querySelectorAll('.part[data-feed]').forEach(part => {
   const feed = part.closest('.phone').querySelector('.prfeed'), answers = part.querySelector('.popts');
-  part.style.top = `${feed.offsetTop - 14 - (answers.offsetTop + answers.offsetHeight)}px`;
+  const text = part.querySelector('.qtext'), picture = part.querySelector('.qpic2');
+  let top = feed.offsetTop - 14 - (answers.offsetTop + answers.offsetHeight);
+  if (top + text.offsetTop + text.offsetHeight > 84) top = Math.min(top, 84 + 10 - picture.offsetTop);
+  part.style.top = `${top}px`;
 });
 const placeTouches = () => document.querySelectorAll('.frame').forEach(frame => {
   frame.querySelectorAll('.touch').forEach(ring => ring.remove());
