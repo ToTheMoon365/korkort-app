@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.46
+version: 0.47
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -321,8 +321,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** answer one question.
 - **Shows** (D-175), in Övning's turquoise:
   - at the top, the close button and the tally of the session, such as "7 av 9 rätt", and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
-  - the test area of the question;
-  - the question text, and the question image if there is one (C08), with a button that opens it in full screen (S09);
+  - under the bar, a title of one line that names what the session practises: Blandade frågor, the name of the test area, Mina fel, Sparade frågor or Dagens pass (D-176);
+  - the test area of the question as a tag in Övning's colours, with room before the question; a session of one test area leaves the tag out, because its title names the area;
+  - the question text, and the question image (C08), with a button that opens it in full screen (S09). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
 - **Actions:**
   - select an option and answer with Svara;
@@ -332,7 +333,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - end the session with the close button, which shows its end (S44).
 - **States:** no option selected, with Svara dimmed; an option selected; answered, which leads to S08.
 - **Notes:** the learner selects an option and then taps Svara, so that a slip of the finger does not count. The report of an error opens from the answer (S08).
-- **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129, SWR-APP-215, SWR-APP-216.
+- **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129, SWR-APP-215, SWR-APP-216, SWR-APP-224, SWR-APP-225.
 
 ### S08 Answer and explanation
 
@@ -774,7 +775,7 @@ These are the building blocks that the designer specifies with all their variant
 | C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
 | C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
 | C07 | Answer option | S07, S08, S12, S15, S19 | Text or image option. States: not selected, pressed, selected, chosen and right, chosen and wrong, right but not chosen, after the answer, and in the exam | SWR-APP-003, SWR-APP-005, SWR-APP-015, SWR-APP-072 |
-| C08 | Question with image | S07, S12, S15 | Without an image, with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004 |
+| C08 | Question with image | S07, S12, S15 | Without an image, which in practice shows the drawing that holds its place (D-176), with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004, SWR-APP-224 |
 | C09 | Result of an answer | S08 | Right and wrong, each with an icon and a word | SWR-APP-005 |
 | C10 | Explanation | S08, S15 | The explanation text, the sources, and its actions | SWR-APP-009, SWR-APP-010 |
 | C11 | Legal source | S08, S15, S17 | A link with the name, number and section | SWR-APP-010, SWR-APP-011, SWR-APP-038 |
@@ -925,3 +926,4 @@ Practical notes:
 | 0.44 | 2026-12-22 | D-173: the test areas of S14 (C19) and S16 (C20, C21) on a bar that is orange under the pass mark and green at or over it, with the pass mark marked; Mina fel in S06 and the moments to read again on Teorikunskap's door (C37) in the flag of their meaning (C42). |
 | 0.45 | 2026-12-22 | D-175: the design of Övning (S43) and of a practice session, as the PO approved it: S07 with the tally and the tools at the top and one language button (C12), S08 rising from the foot with Rätt or Inte riktigt, S09 with the zoom's buttons, S10 and S20 as sheets over the answer, S17 answering only about the question, and S44, the end of a session, which is new. |
 | 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). After the PO's test on the phone: C14's note and filled round, and in practice the language button stays on a question that is not yet translated. |
+| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title that names what the session practises, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). |

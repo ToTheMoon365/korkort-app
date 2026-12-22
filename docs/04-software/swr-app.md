@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.67
+version: 1.68
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -199,6 +199,40 @@ parents: SYS-001
 sources: D-175
 verification: test
 rationale: The learner sees how the session goes without leaving the question (D-175).
+```
+
+### SWR-APP-224 Place of a missing picture
+
+When a question of a practice session has no picture, the app shall show in the picture's place a drawing in Övning's colours with the sign of the question's test area, which screen readers skip.
+
+```req
+id: SWR-APP-224
+title: Place of a missing picture
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: Every question shall have a picture (D-176). Until WP-147 makes them, the drawing holds the picture's frame, so that nothing moves once the picture comes.
+```
+
+### SWR-APP-225 Title of a practice session
+
+The app shall show at the top of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Mina fel, Sparade frågor or Dagens pass.
+
+```req
+id: SWR-APP-225
+title: Title of a practice session
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-001
+sources: D-176
+verification: test
+rationale: The learner sees what the session practises, as every page names what it shows (D-176).
 ```
 
 ### SWR-APP-217 End of a practice session
@@ -3860,3 +3894,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
 | 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
+| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title that names what it practises, as the PO asked when testing WP-137 on the phone. |

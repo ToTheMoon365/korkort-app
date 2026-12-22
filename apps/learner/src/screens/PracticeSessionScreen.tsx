@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
 import { useEffect, useRef, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
@@ -18,12 +19,14 @@ import { AccessGate } from '../access/AccessGate';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
+import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { RisingFeedback } from '../design/RisingFeedback';
-import { colours, fontSizes, pageMargin, spacing } from '../design/tokens';
+import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
+import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { ProvisionSheet, ReportSheet } from '../practice/AnswerSheets';
 import { EndOfSession } from '../practice/EndOfSession';
@@ -95,7 +98,7 @@ function PracticeSessionOfPackage() {
 function Session({ release, scope }: { release: InstalledRelease; scope: PracticeScope }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { direction } = useLanguage();
+  const { direction, language } = useLanguage();
   const fit = useFit();
   const window = useWindowDimensions();
   const leave = useLeave();
@@ -139,6 +142,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const [reporting, setReporting] = useState(false);
   const [reported, setReported] = useState(false);
   const shown = useQuestionLanguage(question);
+  const title = titleOf(scope, release, language, t);
 
   function close() {
     if (session.answered > 0) setEnded(true);
@@ -257,24 +261,47 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         scrollEventThrottle={32}
         contentContainerStyle={{
           paddingHorizontal: pageMargin * fit,
-          paddingTop: spacing.m * fit,
+          paddingTop: spacing.s * fit,
           paddingBottom: spacing.l * fit + Math.max(0, shownFeedback),
         }}
       >
-        {area === undefined ? null : (
-          <AppText style={styles.label} testID="question-area">
-            {textIn(area.name, shown.language).text}
+        {title.language === undefined ? (
+          <AppText accessibilityRole="header" style={styles.title} testID="session-title">
+            {title.text}
           </AppText>
+        ) : (
+          <ContentText
+            language={title.language}
+            accessibilityRole="header"
+            style={styles.title}
+            testID="session-title"
+          >
+            {title.text}
+          </ContentText>
+        )}
+        {/* The question's test area, as a tag like those that name what a
+            page shows, unless the session practises only that area and its
+            title names it (the PO, 2026-12-22). */}
+        {area === undefined || scope.kind === 'area' ? null : (
+          <View style={[styles.areaPlace, { marginTop: spacing.s * fit }]}>
+            <PartTag
+              label={textIn(area.name, shown.language).text}
+              pill={look.pill}
+              ink={look.ink}
+              testID="question-area"
+            />
+          </View>
         )}
         {notice === undefined ? null : (
           <AppText
             accessibilityLiveRegion="polite"
-            style={[styles.notice, { marginTop: spacing.xs * fit }]}
+            style={[styles.notice, { marginTop: spacing.s * fit }]}
             testID="read-aloud-notice"
           >
             {notice}
           </AppText>
         )}
+        <View style={{ height: spacing.s * fit }} />
         <PartQuestion
           question={question}
           language={shown.language}
@@ -398,6 +425,34 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   );
 }
 
+/**
+ * The title of a session, which names what it practises, as on the other
+ * pages (the PO, 2026-12-22): an area's name is content, in its own language.
+ */
+function titleOf(
+  scope: PracticeScope,
+  release: InstalledRelease,
+  language: Language,
+  t: TFunction,
+): { text: string; language?: Language } {
+  switch (scope.kind) {
+    case 'all':
+      return { text: t('practice.page.mixed') };
+    case 'mistakes':
+      return { text: t('practice.mistakes') };
+    case 'saved':
+      return { text: t('practice.savedScope') };
+    case 'step':
+      return { text: t('plan.session.title') };
+    case 'area': {
+      const area = release.definition.testAreas.find(
+        (candidate) => candidate.id === scope.testArea,
+      );
+      return area === undefined ? { text: t('practice.page.mixed') } : textIn(area.name, language);
+    }
+  }
+}
+
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -413,10 +468,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginStart: 'auto',
   },
-  label: {
-    color: look.ink,
-    fontSize: fontSizes.small,
+  title: {
+    fontSize: partSizes.lessonTitle,
     fontWeight: '600',
+  },
+  areaPlace: {
+    alignItems: 'flex-start',
   },
   notice: {
     color: colours.mutedText,

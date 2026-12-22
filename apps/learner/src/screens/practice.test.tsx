@@ -245,6 +245,38 @@ describe('practice', () => {
     expect(next.props.testID).not.toBe('question-test-q-2-01');
   });
 
+  it('TC-APP-180 TC-APP-181 names what an area session practises and keeps the place of a missing picture', async () => {
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+
+    // The session of one test area takes its name as the title, so no tag repeats it (SWR-APP-225).
+    expect(screen.getByRole('header', { name: 'Testområde 2' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('question-area')).toBeNull();
+    // A question with a picture shows the picture.
+    expect(screen.getByTestId('question-media')).toBeOnTheScreen();
+    expect(
+      screen.queryByTestId('question-placeholder', { includeHiddenElements: true }),
+    ).toBeNull();
+
+    await chooseShown(true);
+    await press('Nästa fråga');
+
+    // A question without a picture keeps the picture's place with a drawing
+    // that screen readers skip (SWR-APP-224).
+    expect(screen.queryByTestId('question-media')).toBeNull();
+    expect(screen.queryByTestId('question-placeholder')).toBeNull();
+    expect(
+      screen.getByTestId('question-placeholder', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+  });
+
+  it('TC-APP-181 names a session of mixed questions and tags the test area of its question', async () => {
+    await renderRouter(routes, { initialUrl: '/practice/session' });
+
+    expect(screen.getByRole('header', { name: 'Blandade frågor' })).toBeOnTheScreen();
+    expect(screen.getByTestId('question-area')).toHaveTextContent(/^Testområde \d$/u);
+  });
+
   it('TC-APP-175 TC-APP-176 practises the mistakes until each has been answered right (SWR-APP-008)', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');

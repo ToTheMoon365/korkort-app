@@ -22,6 +22,8 @@ import type { PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 
+import { PicturePlaceholder } from './PicturePlaceholder';
+
 type OptionState = 'open' | 'chosen' | 'right' | 'wrong' | 'closed';
 
 interface PartQuestionProps {
@@ -63,7 +65,9 @@ export function PartQuestion({
           look={look}
           onOpen={onOpenImage}
         />
-      ) : null}
+      ) : (
+        <PicturePlaceholder testArea={question.testArea} look={look} />
+      )}
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={text.text}

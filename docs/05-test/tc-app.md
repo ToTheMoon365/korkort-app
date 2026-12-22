@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.65
+version: 1.66
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2206,6 +2206,30 @@ level: component
 status: approved
 ```
 
+### TC-APP-180 Place of a missing picture
+
+Practise Testområde 2 in Swedish, whose first question has a picture and whose next question has none. Expected: the first question shows its picture; the next shows in the picture's place the drawing with the sign of its test area, and TalkBack skips the drawing.
+
+```test
+id: TC-APP-180
+title: Place of a missing picture
+verifies: SWR-APP-224
+level: component
+status: approved
+```
+
+### TC-APP-181 Title of a practice session
+
+Start a session of mixed questions, and then a session of Testområde 2, in Swedish. Expected: the first says Blandade frågor at the top, with the test area of its question as a tag; the second says Testområde 2, with no tag.
+
+```test
+id: TC-APP-181
+title: Title of a practice session
+verifies: SWR-APP-225
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2276,3 +2300,4 @@ status: approved
 | 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
 | 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). TC-APP-159 and TC-APP-168 passed: `apps/learner/src/plan/Flag.test.tsx` and the tests named after them in the tests of Home, Din plan, Övning, Framsteg and the exam render each flag and bar and check its colours and the words that TalkBack reads (WP-141). |
 | 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
+| 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225, WP-137). |
