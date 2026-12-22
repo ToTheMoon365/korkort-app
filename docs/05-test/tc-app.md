@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.60
+version: 1.61
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1625,7 +1625,7 @@ id: TC-APP-131
 title: Din plan's road
 verifies: SWR-APP-165, SWR-APP-206, SYS-207
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-132 Order of the plan and moment of now
@@ -1915,7 +1915,7 @@ id: TC-APP-155
 title: Suggest a test date
 verifies: SWR-APP-196, SYS-222
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-156 Study time by part
@@ -2011,7 +2011,7 @@ id: TC-APP-163
 title: Reasons of the steps
 verifies: SWR-APP-207
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-164 Facts of a step
@@ -2023,7 +2023,7 @@ id: TC-APP-164
 title: Facts of a step
 verifies: SWR-APP-208
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-165 Steps done today opened
@@ -2035,7 +2035,7 @@ id: TC-APP-165
 title: Steps done today opened
 verifies: SWR-APP-209
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-166 Pages of the plan
@@ -2047,7 +2047,7 @@ id: TC-APP-166
 title: Pages of the plan
 verifies: SWR-APP-210
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2115,3 +2115,4 @@ status: approved
 | 1.58 | 2026-12-22 | D-169: TC-APP-161 for the steps done today, folded into one row from the second. |
 | 1.59 | 2026-12-22 | D-170: TC-APP-162 to TC-APP-165 for a tap on a step of today's session: the sheet of a step, the reasons, the facts of an exam and of an exam's mistakes, and the steps done today opened. |
 | 1.60 | 2026-12-22 | Change request for the road and the pages of Din plan (D-166): TC-APP-131 tests the road as the approved design of S32 draws it, on the test package, and a tap on a moment of it, and TC-APP-166 tests the pages of the plan (SWR-APP-210). The PO approved the change in chat for WP-125. |
+| 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |
