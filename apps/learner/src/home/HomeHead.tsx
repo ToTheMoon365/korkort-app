@@ -10,7 +10,7 @@
 // the room that the blue leaves them, down to the greeting's size in the bar,
 // and from there each line goes, from the bottom up, as the edge of the blue
 // reaches it, until the greeting alone is left in the bar (the PO,
-// 2026-12-22, D-170). The arc's low end keeps the same room over Din plan's
+// 2026-12-22, D-171). The arc's low end keeps the same room over Din plan's
 // card until the head is a bar, and the doors then pass under the bar.
 import Settings from 'lucide-react-native/icons/settings';
 import { useEffect, useState } from 'react';
@@ -194,7 +194,7 @@ function limitOf(line: LineRoom, at: number): number {
 }
 
 /**
- * How the words fit the head at `at` (the PO, 2026-12-22, D-170): they move
+ * How the words fit the head at `at` (the PO, 2026-12-22, D-171): they move
  * towards the bar's middle and shrink with the room that the edge of the blue
  * leaves the tightest line, but no smaller than the greeting in the bar.
  */
@@ -353,7 +353,7 @@ export function HomeHead({
       ],
     };
   });
-  // The words shrink with their room, and the greeting stays in the bar (D-170).
+  // The words shrink with their room, and the greeting stays in the bar (D-171).
   const wordsStyle = useAnimatedStyle(() => {
     const { lift, scale } = wordsAt(shrunk(scroll.get(), collapse), room);
     return { transform: [{ translateY: lift }, { scale }] };

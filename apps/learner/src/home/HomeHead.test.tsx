@@ -1,4 +1,4 @@
-// The head of Home as it shrinks into the bar (C36, D-164, D-170).
+// The head of Home as it shrinks into the bar (C36, D-164, D-171).
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
@@ -96,7 +96,7 @@ beforeEach(() => {
   setDeviceLanguage('sv');
 });
 
-describe('the head that shrinks into the bar (D-164, D-170)', () => {
+describe('the head that shrinks into the bar (D-164, D-171)', () => {
   it('shows every line at its full size at rest', async () => {
     await renderHead(0);
 
