@@ -1,4 +1,5 @@
-import type { InstalledRelease } from '@kortklar/local-store';
+import type { Provision } from '@kortklar/content-schema';
+import type { InstalledRelease, StoredQuestion } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
@@ -23,13 +24,14 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { RisingFeedback } from '../design/RisingFeedback';
-import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
+import { colours, pageMargin, spacing } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { ProvisionSheet, ReportSheet } from '../practice/AnswerSheets';
 import { EndOfSession } from '../practice/EndOfSession';
+import { provisionOf } from '../practice/Feedback';
 import { PartQuestion } from '../practice/PartQuestion';
 import { PracticeFeedback } from '../practice/PracticeFeedback';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
@@ -138,7 +140,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
       clearTimeout(timer);
     };
   }, [savedNote]);
-  const [provisionId, setProvisionId] = useState<string>();
+  const [lawOpen, setLawOpen] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reported, setReported] = useState(false);
   const shown = useQuestionLanguage(question);
@@ -222,14 +224,36 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           scrolled={scrolled || answer !== undefined}
         >
           <View style={[styles.top, { gap: spacing.s * fit }]}>
-            {session.answered === 0 ? null : (
-              <PartTag
-                label={t('practice.tally', { right: session.correct, total: session.answered })}
-                pill={look.pill}
-                ink={look.ink}
-                testID="session-tally"
-              />
-            )}
+            {/* The title stands after the close button in small type, so
+                that the question keeps the room (the PO, 2026-12-22), and
+                the tally under it from the first answer. */}
+            <View style={styles.heading}>
+              {title.language === undefined ? (
+                <AppText
+                  accessibilityRole="header"
+                  numberOfLines={1}
+                  style={styles.title}
+                  testID="session-title"
+                >
+                  {title.text}
+                </AppText>
+              ) : (
+                <ContentText
+                  language={title.language}
+                  accessibilityRole="header"
+                  numberOfLines={1}
+                  style={styles.title}
+                  testID="session-title"
+                >
+                  {title.text}
+                </ContentText>
+              )}
+              {session.answered === 0 ? null : (
+                <AppText style={[styles.tally, { color: look.ink }]} testID="session-tally">
+                  {t('practice.tally', { right: session.correct, total: session.answered })}
+                </AppText>
+              )}
+            </View>
             <View style={[styles.tools, { gap: spacing.s * fit }]}>
               <LanguageButton question={shown} onMissing={setNotice} />
               <SaveToggle
@@ -265,25 +289,11 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           paddingBottom: spacing.l * fit + Math.max(0, shownFeedback),
         }}
       >
-        {title.language === undefined ? (
-          <AppText accessibilityRole="header" style={styles.title} testID="session-title">
-            {title.text}
-          </AppText>
-        ) : (
-          <ContentText
-            language={title.language}
-            accessibilityRole="header"
-            style={styles.title}
-            testID="session-title"
-          >
-            {title.text}
-          </ContentText>
-        )}
         {/* The question's test area, as a tag like those that name what a
             page shows, unless the session practises only that area and its
             title names it (the PO, 2026-12-22). */}
         {area === undefined || scope.kind === 'area' ? null : (
-          <View style={[styles.areaPlace, { marginTop: spacing.s * fit }]}>
+          <View style={styles.areaPlace}>
             <PartTag
               label={textIn(area.name, shown.language).text}
               pill={look.pill}
@@ -346,7 +356,9 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
               language={shown.language}
               provisions={release.provisions}
               look={look}
-              onOpenProvision={setProvisionId}
+              onOpenLaw={() => {
+                setLawOpen(true);
+              }}
               onReport={() => {
                 setReporting(true);
               }}
@@ -402,10 +414,10 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         </View>
       )}
       <ProvisionSheet
-        provision={release.provisions.find((provision) => provision.id === provisionId)}
+        provisions={lawOpen ? provisionsOf(question, release) : []}
         look={look}
         onClose={() => {
-          setProvisionId(undefined);
+          setLawOpen(false);
         }}
       />
       <ReportSheet
@@ -423,6 +435,14 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
       />
     </View>
   );
+}
+
+/** The provisions that a question cites, each once, in the order it cites them. */
+function provisionsOf(question: StoredQuestion, release: InstalledRelease): Provision[] {
+  const cited = question.sources
+    .map((source) => provisionOf(release.provisions, source))
+    .filter((provision) => provision !== undefined);
+  return cited.filter((provision, index) => cited.indexOf(provision) === index);
 }
 
 /**
@@ -468,8 +488,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginStart: 'auto',
   },
+  heading: {
+    flex: 1,
+  },
   title: {
-    fontSize: partSizes.lessonTitle,
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: '600',
+  },
+  tally: {
+    fontSize: 13,
+    lineHeight: 17,
     fontWeight: '600',
   },
   areaPlace: {

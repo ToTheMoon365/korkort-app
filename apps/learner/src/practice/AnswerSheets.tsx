@@ -49,54 +49,69 @@ function SheetArt({
 }
 
 /**
- * S10: the wording of a provision that the question cites (SWR-APP-011),
- * from the release on the device, so it opens without a connection. The
- * section is its title, the statute stands under it, and the official
- * Swedish wording, which the learner can select and copy, stands on a line
- * in the part's colour.
+ * S10: the wording of the provisions that the question cites (SWR-APP-011),
+ * from the release on the device, so it opens without a connection. With one
+ * provision, its section is the title; with more, the title is Lagstöd and
+ * each section heads its own wording, in the order the question cites them
+ * (the PO, 2026-12-22). The statute stands under each section, and the
+ * official Swedish wording, which the learner can select and copy, stands on
+ * a line in the part's colour.
  */
 export function ProvisionSheet({
-  provision,
+  provisions,
   look,
   onClose,
 }: {
-  /** The provision to show, or undefined while the sheet is closed. */
-  provision: Provision | undefined;
+  /** The provisions to show, or none while the sheet is closed. */
+  provisions: readonly Provision[];
   look: PartColours;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
-  // The sheet keeps its provision while it goes out.
-  const [shown, setShown] = useState(provision);
-  if (provision !== undefined && provision !== shown) setShown(provision);
+  // The sheet keeps its provisions while it goes out.
+  const [shown, setShown] = useState(provisions);
+  if (provisions.length > 0 && provisions !== shown) setShown(provisions);
+  const several = shown.length > 1;
+  const notes = [
+    ...new Set(
+      shown.map((provision) =>
+        t('provision.retrieved', { date: provision.retrieved, source: hostOf(provision.source) }),
+      ),
+    ),
+  ];
   return (
     <Sheet
-      open={provision !== undefined}
+      open={provisions.length > 0}
       onClose={onClose}
-      title={shown?.section ?? ''}
+      title={several ? t('practice.legalBasis') : (shown[0]?.section ?? '')}
       art={<SheetArt icon={Scale} look={look} />}
       action={{ label: t('practice.backToQuestion'), onPress: onClose, testID: 'provision-back' }}
       testID="provision-sheet"
     >
-      {shown === undefined ? null : (
-        <>
-          <ContentText language="sv" style={[styles.statute, { marginTop: 2 * fit }]}>
-            {`${shown.name} (${shown.number})`}
+      {language === 'sv' || shown.length === 0 ? null : (
+        <AppText style={[styles.note, { marginTop: 8 * fit }]}>
+          {t('provision.swedishOnly')}
+        </AppText>
+      )}
+      {shown.map((provision, index) => (
+        <View key={provision.id} style={{ marginTop: (index === 0 ? 2 : 18) * fit }}>
+          {several ? (
+            <ContentText language="sv" accessibilityRole="header" style={styles.section}>
+              {provision.section}
+            </ContentText>
+          ) : null}
+          <ContentText language="sv" style={styles.statute}>
+            {`${provision.name} (${provision.number})`}
           </ContentText>
-          {language === 'sv' ? null : (
-            <AppText style={[styles.note, { marginTop: 8 * fit }]}>
-              {t('provision.swedishOnly')}
-            </AppText>
-          )}
           <ContentText
             language="sv"
             selectable
             style={[
               styles.law,
               {
-                marginTop: 14 * fit,
+                marginTop: 12 * fit,
                 paddingStart: 14 * fit,
                 paddingVertical: 2 * fit,
                 borderColor: look.line,
@@ -104,13 +119,15 @@ export function ProvisionSheet({
             ]}
             testID="provision-wording"
           >
-            {shown.wording}
+            {provision.wording}
           </ContentText>
-          <AppText style={[styles.note, { marginTop: 12 * fit }]}>
-            {t('provision.retrieved', { date: shown.retrieved, source: hostOf(shown.source) })}
-          </AppText>
-        </>
-      )}
+        </View>
+      ))}
+      {notes.map((note) => (
+        <AppText key={note} style={[styles.note, { marginTop: 12 * fit }]}>
+          {note}
+        </AppText>
+      ))}
     </Sheet>
   );
 }
@@ -245,6 +262,11 @@ const styles = StyleSheet.create({
   art: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  section: {
+    fontSize: 17,
+    lineHeight: 24,
+    fontWeight: '600',
   },
   statute: {
     color: colours.mutedText,

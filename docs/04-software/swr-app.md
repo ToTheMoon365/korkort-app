@@ -220,7 +220,7 @@ rationale: Every question shall have a picture (D-176). Until WP-147 makes them,
 
 ### SWR-APP-225 Title of a practice session
 
-The app shall show at the top of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Mina fel, Sparade frågor or Dagens pass.
+The app shall show beside the close button of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Mina fel, Sparade frågor or Dagens pass.
 
 ```req
 id: SWR-APP-225
@@ -340,18 +340,19 @@ rationale: An explanation of the specific choice addresses the learner's actual 
 
 ### SWR-APP-010 Source with the explanation
 
-The app shall show every source reference of the current question with its explanation, as the name of the statute, ordinance or regulation, its number and the section.
+The app shall show with the explanation of the current question its legal basis: at least its first source reference, as the name of the statute, ordinance or regulation and the section, with how many more the question cites, and every source reference in full, with its number, at most one tap away.
 
 ```req
 id: SWR-APP-010
 title: Source with the explanation
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-010
+sources: D-176
 verification: test
-rationale: The learner sees why the answer is right, not only that it is right.
+rationale: The learner sees why the answer is right, not only that it is right. A link for each of up to eight sections was too many to be of use, so practice shows one link that opens them all (D-176).
 ```
 
 ### SWR-APP-011 Provision wording
@@ -3894,4 +3895,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
 | 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
-| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title that names what it practises, as the PO asked when testing WP-137 on the phone. |
+| 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. |

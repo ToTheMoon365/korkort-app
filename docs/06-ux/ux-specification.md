@@ -320,8 +320,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 - **Purpose:** answer one question.
 - **Shows** (D-175), in Övning's turquoise:
-  - at the top, the close button and the tally of the session, such as "7 av 9 rätt", and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
-  - under the bar, a title of one line that names what the session practises: Blandade frågor, the name of the test area, Mina fel, Sparade frågor or Dagens pass (D-176);
+  - at the top, the close button and after it, in small type, a title of one line that names what the session practises: Blandade frågor, the name of the test area, Mina fel, Sparade frågor or Dagens pass (D-176), with the tally of the session under it from the first answer, such as "7 av 9 rätt"; and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
   - the test area of the question as a tag in Övning's colours, with room before the question; a session of one test area leaves the tag out, because its title names the area;
   - the question text, and the question image (C08), with a button that opens it in full screen (S09). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
@@ -342,7 +341,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Rätt" or "Inte riktigt", with its symbol (C09);
   - the chosen option marked as right or wrong, and the right option in green with "Rätt svar" (C07);
   - the explanation of the chosen option (C10);
-  - the source of the question, which opens its wording (C11, S10);
+  - the legal basis of the question as one quiet link: its first section, with how many more it cites, such as "Trafikförordningen 3 kap. 69 § och 2 till", which opens the wording of all of them together (C11, S10, D-176);
   - "Fråga coachen" (S17) and "Rapportera fel" (C15, S20);
   - the tools at the top, as on S07;
   - "Nästa fråga", where Svara stood.
@@ -362,7 +361,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S10 Wording of a provision
 
 - **Purpose:** read the law that an explanation rests on.
-- **Shows:** a sheet over the answer (C31, D-175), so that the learner keeps their place. The section is its title, such as "3 kap. 18 §", with the statute under it, such as "Trafikförordningen, SFS 1998:1276", then the full Swedish wording, and where and when it was taken. Some sections are over 1,300 characters long and have numbered lists, and the sheet scrolls.
+- **Shows:** a sheet over the answer (C31, D-175), so that the learner keeps their place. The section is its title, such as "3 kap. 18 §", with the statute under it, such as "Trafikförordningen, SFS 1998:1276", then the full Swedish wording, and where and when it was taken. When the question cites more than one section, the title is "Lagstöd", and each section heads its own statute and wording, in the order the question cites them (D-176). Some sections are over 1,300 characters long and have numbered lists, and the sheet scrolls.
 - **Actions:** read, scroll, copy the text with "Kopiera texten", go back with "Tillbaka till frågan".
 - **States:** shown, also without a connection.
 - **Requirements:** SWR-APP-011, SWR-APP-221.
@@ -926,4 +925,4 @@ Practical notes:
 | 0.44 | 2026-12-22 | D-173: the test areas of S14 (C19) and S16 (C20, C21) on a bar that is orange under the pass mark and green at or over it, with the pass mark marked; Mina fel in S06 and the moments to read again on Teorikunskap's door (C37) in the flag of their meaning (C42). |
 | 0.45 | 2026-12-22 | D-175: the design of Övning (S43) and of a practice session, as the PO approved it: S07 with the tally and the tools at the top and one language button (C12), S08 rising from the foot with Rätt or Inte riktigt, S09 with the zoom's buttons, S10 and S20 as sheets over the answer, S17 answering only about the question, and S44, the end of a session, which is new. |
 | 0.46 | 2026-12-22 | The software requirements of S43 and S44 (SWR-APP-213 to SWR-APP-220), and those of S07 to S10, S17 and S20 that came with them (WP-137). After the PO's test on the phone: C14's note and filled round, and in practice the language button stays on a question that is not yet translated. |
-| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title that names what the session practises, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). |
+| 0.47 | 2026-12-22 | D-176, after the PO's test on the phone: S07 gets a title after the close button that names what the session practises, with the tally under it, the test area as a tag, and a drawing in the place of a missing picture, because every question shall have a picture (SWR-APP-224, SWR-APP-225). S08 shows the legal basis as one link that opens the wording of every section in S10 (SWR-APP-010). |

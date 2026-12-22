@@ -277,6 +277,41 @@ describe('practice', () => {
     expect(screen.getByTestId('question-area')).toHaveTextContent(/^Testområde \d$/u);
   });
 
+  it('TC-APP-182 names the legal basis in one link that opens every provision of the question', async () => {
+    const [release] = testPackageOnly;
+    if (release === undefined) throw new Error('The test package is missing.');
+    const cited = ['2 kap. 1 §', '2 kap. 2 §', '2 kap. 3 §'].map((section) => ({
+      name: 'Testförordningen',
+      number: '2026:1',
+      section,
+    }));
+    jest.mocked(releases.bundledReleases).mockReturnValue([
+      {
+        ...release,
+        questions: release.questions.map((question) =>
+          question.id === 'test-q-2-01' ? { ...question, sources: cited } : question,
+        ),
+      },
+    ]);
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await chooseShown(true);
+
+    // One link, which names the first section and how many more there are.
+    expect(screen.getByTestId('practice-sources')).toHaveTextContent(
+      'Testförordningen 2 kap. 1 § och 2 till',
+    );
+    await press(
+      'Lagstöd: Testförordningen (2026:1) 2 kap. 1 §, Testförordningen (2026:1) 2 kap. 2 §, Testförordningen (2026:1) 2 kap. 3 §',
+      'link',
+    );
+
+    const sheet = screen.getByTestId('provision-sheet');
+    expect(within(sheet).getByText('Lagstöd')).toBeOnTheScreen();
+    expect(within(sheet).getByRole('header', { name: '2 kap. 3 §' })).toBeOnTheScreen();
+    expect(within(sheet).getAllByTestId('provision-wording')).toHaveLength(3);
+  });
+
   it('TC-APP-175 TC-APP-176 practises the mistakes until each has been answered right (SWR-APP-008)', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
