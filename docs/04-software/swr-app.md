@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.64
+version: 1.65
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3354,7 +3354,7 @@ The app shall show on Din plan's door on Home the study time of the day against 
 id: SWR-APP-211
 title: Today's minutes on Home
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-220
@@ -3653,3 +3653,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.62 | 2026-12-22 | WP-125 builds S32 Din plan with its design (D-166 to D-171). SWR-APP-165, SWR-APP-196 and SWR-APP-206 to SWR-APP-210 are verified, because TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. SWR-APP-168, SWR-APP-190, SWR-APP-192, SWR-APP-194, SWR-APP-198 to SWR-APP-200 and SWR-APP-205 are implemented: their test cases also ask for a phone at 200 % text size or with TalkBack, which WP-145 (#317) does, or for the row of Boken and Din plan that starts a check without its lesson, which WP-132 (#285) builds. |
 | 1.63 | 2026-12-22 | Change request for Home's next step and today's minutes, as the PO approved the design (D-172): SWR-APP-170 gives the reasons of the plan of D-167, SWR-APP-182 the number of rules answered unevenly and what such a rule is, and SWR-APP-211 is new. |
 | 1.64 | 2026-12-22 | WP-136 builds Home's next step, today's minutes and Här står du (D-172). SWR-APP-170, SWR-APP-181 and SWR-APP-182 are verified, because TC-APP-134, TC-APP-167 and TC-APP-141 passed. |
+| 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
