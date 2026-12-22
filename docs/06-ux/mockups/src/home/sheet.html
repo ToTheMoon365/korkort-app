@@ -52,8 +52,8 @@
 // ?view=c, the way that the PO chose, with ?view=bkept, the way kept in case of a change; and S32 Din plan
 // designed again for the plan and its follower (D-165) and drawn again for D-167: ?view=plan for three learners, and ?view=planstates
 // for the states of the follower, with ?view=planone&kind=elin for one phone at a time; ?view=next, Home's next step,
-// the minutes of today and the first result (WP-136); ?view=practice, S43 Övning (WP-137), with
-// ?view=practiceone&kind=elin for one phone at a time.
+// the minutes of today and the first result (WP-136); ?view=practice, S43 Övning (WP-137), and
+// ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -646,13 +646,13 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   sub = `S43 for WP-137 (#304), a proposal after the flow that the PO approved on 2026-12-22: Övning's own page, in the turquoise of its door, which replaces the plain choice of S06 (D-163). It answers three questions in the order a learner asks them: what do I practise now, where do I stand in each test area against the pass mark, and what else can I practise. The numbers are made up, for a bank of 2 140 questions in five test areas. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const phones = [
     [PRACTICE_VIEW.noah(), 'Noah', 'at the first start',
-      `Before his 20th answer Övning does not know his strength, so the card on top says Börja här: mixed questions from every area, and when he will see where he is strong. Dina områden lists the areas in the package's order with their questions.`],
+      `Before his 20th answer Övning does not know his strength, so the card on top says Börja här: mixed questions from every area, with a green bar that fills to his 20th answer, when he will see where he is strong. Dina områden lists the areas in the package's order with their questions.`],
     [PRACTICE_VIEW.elin(), 'Elin', 'a week in',
-      `Öva härnäst is her weakest area, with its share of right answers against the pass mark, and Börja öva starts it. Dina områden shows each area on a bar, orange under the tick of the pass mark and green at or over it, the weakest first. A tap on a row starts that area.`],
+      `Öva härnäst is her weakest area, its share of right answers as a figure on a bar with the tick of the pass mark, and Börja öva starts it. Dina områden shows each area on a bar, orange under the tick and green at or over it, the weakest first. A tap on an area starts it.`],
     [PRACTICE_VIEW.elinEnd(), 'Elin', 'scrolled to the end',
-      `Fler sätt att öva: Mina fel with its 14 questions in red, her 6 saved questions, and a mix from every area. A choice without questions says so in grey and cannot be chosen.`],
+      `Fler sätt att öva, each with a drawing of its own in Övning's turquoise: Mina fel with its 14 questions in red, her 6 saved questions, and mixed questions from every area. A choice without questions says so in grey and cannot be chosen.`],
     [PRACTICE_VIEW.amina(), 'Amina', 'every area over the pass mark',
-      `Every area is green, so Öva härnäst offers a whole exam, with the drawing of Prov, and the button says Gör ett prov, which opens the start of an exam (S11). It is an offer and no judgement: the areas stay below it, the weakest first.`],
+      `Every area is green, so Öva härnäst offers a whole exam: the five areas as green segments, and the drawing of Prov. The button says Gör ett prov and opens the start of an exam (S11). It is an offer and no judgement: the areas stay below it, the weakest first.`],
     [PRACTICE_VIEW.free(), 'Without an account', 'the free questions',
       `The same page with the free questions: 10 in each area. Under the card on top, the way to the sign-in with a lock, as in Teorikunskap. From the launch, a learner signed in without a pass sees the same, and the lock leads to the passes (S28).`],
   ];
@@ -672,9 +672,74 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <div class="gap"></div>
     <h2>The same as the other parts</h2>
     <ul>
-      <li><b>One shape for the card on top</b> in every state: a label, a title, a line and a drawing, so that it keeps its place as the learner goes on.</li>
+      <li><b>One shape for the card on top</b> in every state: a label, a title, a figure on its bar, a line and a drawing, so that it keeps its place as the learner goes on.</li>
+      <li><b>Övning's turquoise</b>, from its door on Home, on the page and on every page under it. Green, orange and red keep their meaning, and the button keeps the app's blue, as in Teorikunskap.</li>
       <li><b>At most two steps from Home</b>: Övning and a session, which goes back to Övning when it ends.</li>
     </ul>`));
+} else if (VIEW === 'practiceflow') {
+  const ROW2 = TOP + PH + 230, SIDE = X(6), SIDE_W = PW;
+  SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 180;
+  title = "Övning: the whole flow, from Home's door to every page under it";
+  sub = `WP-137 (#304), as the PO asked on 2026-12-22: every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer. The question is a sample written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const row1 = [
+    [PRACTICE_VIEW.home(), 'S01 Home', 'Elin taps Övning',
+      `Övning's door, in turquoise, with her weakest area as its line.`],
+    [PRACTICE_VIEW.start(), 'S43 Övning', 'Börja öva',
+      `Öva härnäst is her weakest area, and Börja öva starts it. A tap on an area or on a way to practise starts that instead.`],
+    [PRACTICE_VIEW.question(), 'S07 The question', 'one at a time',
+      `The tally of the session in Övning's tag, Spara and Lyssna at the top, the question, its picture and three answers. Svara waits in grey until she chooses.`],
+    [PRACTICE_VIEW.chosen(), 'S07 An answer chosen', 'Svara',
+      `The chosen answer takes Övning's turquoise, and Svara turns blue.`],
+    [PRACTICE_VIEW.wrong(), 'S08 The answer', 'wrong',
+      `The feedback rises from the foot, as in Teorikunskap's check: her answer in red, the right one in green, the explanation and its source. The wrong answer goes to Mina fel.`],
+    [PRACTICE_VIEW.right(), 'S08 The answer', 'right, and saved',
+      `The next question, answered right, in green. She saved it, so the ribbon at the top is filled. The close button ends the session.`],
+    [PRACTICE_VIEW.end(), 'S44 The end of the session', 'new',
+      `A short summary: her answers in the order they came, the area's share before and after, and where the mistakes and the minutes went. Klar goes back to Övning, and Öva vidare goes on.`],
+  ];
+  const row2 = [
+    [PRACTICE_VIEW.image(), 'S09 The picture', 'from the picture of a question',
+      `On black, zoomed to 200 %, with the hint and the buttons of the zoom. The cross goes back to the question.`],
+    [PRACTICE_VIEW.provision(), 'S10 The law', 'from the source of an answer',
+      `The wording of the provision in a sheet over the answer, so that she keeps her place, with where and when it was taken, and a way to copy it.`],
+    [PRACTICE_VIEW.coach(), 'S17 The coach', 'from Fråga coachen',
+      `The question and its right answer stay on top. The coach answers from the question, its explanations and the law, in a few lines with the source, and says that AI made the answer.`],
+    [PRACTICE_VIEW.coachOther(), 'S17 The coach', 'another topic',
+      `A question about anything else gets a short no: the coach helps only with the theory for the licence, and points back to the question. It is no general chat.`],
+    [PRACTICE_VIEW.report(), 'S20 Report an error', 'from Rapportera fel',
+      `A sheet over the answer with the five kinds of D-118 and a comment. Skicka keeps the report on the phone until the app is online.`],
+    [PRACTICE_VIEW.mistakesDone(), 'S44 The end of Mina fel', 'no mistakes left',
+      `The questions she answered wrong came back until she knew them. Mina fel is empty and grey, and new mistakes land there when she practises.`],
+  ];
+  row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
+  // The arrows of the top row, each with what the learner taps.
+  const taps = ['Övning', 'Börja öva', 'an answer', 'Svara', 'Nästa fråga', 'the cross'], arrowY = TOP + 330;
+  html.push(`<svg style="position:absolute;left:0;top:0" width="${SHEET_W}" height="${SHEET_H}" aria-hidden="true">${taps.map((_, i) => {
+    const x1 = X(i) + PW + 16, x2 = X(i + 1) - 16;
+    return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
+  }).join('')}</svg>`);
+  taps.forEach((tap, i) => html.push(`<div class="alabel" style="left:${X(i) + PW + 4}px;top:${arrowY + 14}px;width:${GAP - 8}px">${tap}</div>`));
+  html.push(`<div class="side" style="left:${SIDE}px;top:${ROW2 - 34}px;width:${SIDE_W}px">
+    <h2>The coach: theory only</h2>
+    <ul>
+      <li><b>It opens only from a question</b>, and sees only that question, its explanations and the wording of its provisions (SWR-AI-001, SWR-AI-002).</li>
+      <li><b>It declines any other topic</b> in a sentence or two, and says that it helps only with the theory for the licence (SWR-AI-005).</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Övning's theme</h2>
+    <ul>
+      <li><b>Turquoise from Övning's door</b> on every page and sheet below it. Green, orange and red keep their meaning, and the button keeps the app's blue.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>For the PO's yes or no</h2>
+    <ul>
+      <li><b>S44, new</b>: a summary at the end of a session and of Mina fel.</li>
+      <li><b>S10 and S20 as sheets</b> over the answer, so that the learner keeps their place.</li>
+      <li><b>Rätt and Inte riktigt</b>, as in Teorikunskap's check, in place of Rätt! and Fel.</li>
+      <li><b>Blandade frågor</b> in place of Blandat från alla områden.</li>
+      <li><b>The coach's scope</b> under its title, and <b>Vad undrar du om frågan?</b> in place of Din fråga till coachen.</li>
+    </ul></div>`);
 } else if (VIEW === 'practiceone') {
   const kind = new URLSearchParams(location.search).get('kind') || 'elin';
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
@@ -707,8 +772,8 @@ function fit() {
   document.body.dataset.size = `${SHEET_W}x${SHEET_H}`;
 }
 fit();
-scrollFrames();
-document.fonts.ready.then(() => { fit(); scrollFrames(); });
+scrollFrames(); fitFeedback(); placeTouches();
+document.fonts.ready.then(() => { fit(); scrollFrames(); fitFeedback(); placeTouches(); });
 document.title = title;
 </script>
 </body>
