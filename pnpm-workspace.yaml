@@ -74,3 +74,8 @@ auditConfig:
     # document from outside reaches it. Remove this entry when
     # react-native-svg brings a fixed version.
     - GHSA-42h4-gpjh-8xhf
+    # domutils below 4.1.0 multiplies the media objects of nested feed items
+    # in getFeed(). It comes the same way, with css-select, which never calls
+    # getFeed(); neither react-native-svg nor the app reads a feed. Remove
+    # this entry when react-native-svg brings a fixed version.
+    - GHSA-67qx-9g9r-35qr
