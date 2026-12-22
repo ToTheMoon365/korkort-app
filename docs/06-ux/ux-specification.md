@@ -446,7 +446,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the answer arriving;
   - the answer complete;
   - the daily limit reached;
-  - the free questions of the day used up, in a development build: a sheet (C31) "Dagens frågor är slut" says "I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen i morgon.", with the button "Okej";
+  - the free questions of the day used up, in a development build: a sheet (C31) "Dagens frågor är slut" says "I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen i morgon.", with the button "OK";
   - the coach unavailable, because of the network, the service or the monthly cost cap (SWR-APP-042). Everything else keeps working.
 - **Notes:** the coach answers in the content language shown (SWR-APP-036). It answers only about the question and the theory for the licence, and declines any other topic in a sentence or two (SWR-AI-005), so that it is no general chat. A development build without the API's address has a test coach on the phone, so that the coach can be tried before the pilot's server runs (D-177): it opens after the AI notice without sign-in, writes word by word after 1.5 seconds that the AI coach is not set up yet, under the label "Förhandsvisning" instead of "Svar skapat av AI", and allows 3 questions a day, which the phone counts, with the count shown from the start. A release build without the address says that the coach opens when the pilot's server runs (D-116).
 - **Requirements:** SWR-APP-035 to SWR-APP-042, SWR-APP-222, SWR-APP-228 to SWR-APP-231.

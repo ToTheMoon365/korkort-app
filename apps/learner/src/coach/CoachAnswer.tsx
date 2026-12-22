@@ -13,6 +13,7 @@ import type { Language } from '../i18n/languages';
 import { coachAvatar } from '../welcome/art';
 
 import type { Exchange } from './conversation';
+import { TypingDots } from './TypingDots';
 
 interface CoachAnswerProps {
   exchange: Exchange;
@@ -25,6 +26,8 @@ interface CoachAnswerProps {
   /** The colours of the part that the coach opens from: the learner's question stands in its pill, and the cited sections in its ink. */
   look: PartColours;
   onOpenProvision: (provisionId: string) => void;
+  /** Whether the answer comes from the test coach of a development build, whose fixed text no AI wrote (D-177). */
+  preview?: boolean;
 }
 
 /**
@@ -32,10 +35,13 @@ interface CoachAnswerProps {
  * flow of practice draws them (practice-flow.png, D-175): the question as a
  * bubble at the end edge in the part's colour, and the answer as a white
  * bubble at the start edge beside the coach's face from the welcome tour
- * (D-133). The answer shows from its first part and grows as the rest arrives
- * (SWR-APP-037). It carries a label saying that AI generated it (SWR-APP-040),
- * and the provisions that it cites stand under it as a source line, whose
- * sections open their wording (SWR-APP-038).
+ * (D-133). Until the first part of the answer arrives, a small bubble shows
+ * three dots that rise in turn (SWR-APP-230). The answer shows from its first
+ * part and grows as the rest arrives (SWR-APP-037). It carries a label saying
+ * that AI generated it (SWR-APP-040), or Förhandsvisning from the test coach,
+ * whose fixed text no AI wrote (D-177), and the provisions that it cites
+ * stand under it as a source line, whose sections open their wording
+ * (SWR-APP-038).
  */
 export function CoachAnswer({
   exchange,
@@ -44,6 +50,7 @@ export function CoachAnswer({
   provisions,
   look,
   onOpenProvision,
+  preview = false,
 }: CoachAnswerProps) {
   const { t } = useTranslation();
   const fit = useFit();
@@ -77,20 +84,40 @@ export function CoachAnswer({
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <SvgXml xml={coachAvatar} width={36 * fit} height={36 * fit} />
         </View>
-        <View
-          style={[
-            styles.bubble,
-            {
-              paddingVertical: 12 * fit,
-              paddingHorizontal: 14 * fit,
-              borderRadius: 20 * fit,
-              borderBottomStartRadius: 6 * fit,
-            },
-          ]}
-          testID="coach-answer"
-        >
-          <AppText style={styles.label}>{t('coach.aiLabel')}</AppText>
-          {exchange.answer !== '' && (
+        {arriving && exchange.answer === '' ? (
+          <View
+            accessible
+            accessibilityLabel={t('coach.answering')}
+            accessibilityLiveRegion="polite"
+            style={[
+              styles.typing,
+              {
+                minHeight: 44 * fit,
+                paddingHorizontal: 16 * fit,
+                borderRadius: 20 * fit,
+                borderBottomStartRadius: 6 * fit,
+              },
+            ]}
+            testID="coach-typing"
+          >
+            <TypingDots ink={look.ink} />
+          </View>
+        ) : (
+          <View
+            style={[
+              styles.bubble,
+              {
+                paddingVertical: 12 * fit,
+                paddingHorizontal: 14 * fit,
+                borderRadius: 20 * fit,
+                borderBottomStartRadius: 6 * fit,
+              },
+            ]}
+            testID="coach-answer"
+          >
+            <AppText style={styles.label}>
+              {t(preview ? 'coach.previewLabel' : 'coach.aiLabel')}
+            </AppText>
             <ContentText
               language={language}
               selectable
@@ -99,28 +126,23 @@ export function CoachAnswer({
             >
               {exchange.answer}
             </ContentText>
-          )}
-          {arriving && (
-            <AppText
-              accessibilityLiveRegion="polite"
-              style={[styles.arriving, { marginTop: 4 * fit }]}
-            >
-              {t('coach.answering')}
-            </AppText>
-          )}
-          <SourceLine
-            sources={cited}
-            provisions={provisions}
-            onOpen={onOpenProvision}
-            ink={look.ink}
-            pill={look.pill}
-            testID="coach-sources"
-          />
-        </View>
+            <SourceLine
+              sources={cited}
+              provisions={provisions}
+              onOpen={onOpenProvision}
+              ink={look.ink}
+              pill={look.pill}
+              testID="coach-sources"
+            />
+          </View>
+        )}
       </View>
     </View>
   );
 }
+
+/** The soft shadow of the coach's bubbles, as the cards of practice have. */
+const shadow = '0 1px 2px rgba(30, 42, 59, 0.05), 0 8px 22px rgba(30, 42, 59, 0.07)';
 
 const styles = StyleSheet.create({
   mine: {
@@ -137,7 +159,12 @@ const styles = StyleSheet.create({
   bubble: {
     flex: 1,
     backgroundColor: colours.surface,
-    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.05), 0 8px 22px rgba(30, 42, 59, 0.07)',
+    boxShadow: shadow,
+  },
+  typing: {
+    justifyContent: 'center',
+    backgroundColor: colours.surface,
+    boxShadow: shadow,
   },
   label: {
     color: colours.mutedText,
@@ -148,8 +175,5 @@ const styles = StyleSheet.create({
   text: {
     alignSelf: 'stretch',
     fontSize: 16,
-  },
-  arriving: {
-    color: colours.mutedText,
   },
 });
