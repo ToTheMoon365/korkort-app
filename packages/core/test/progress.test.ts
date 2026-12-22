@@ -6,6 +6,7 @@ import {
   estimateReadiness,
   passProbability,
   readinessData,
+  unevenRules,
   type AnswerEvent,
   type ExamFormat,
   type ExamQuestion,
@@ -402,5 +403,38 @@ describe('readiness estimate', () => {
     expect(() => estimateReadiness(request)).toThrow(
       'Test area c of the exam format has no questions.',
     );
+  });
+});
+
+describe('unevenRules (SWR-APP-182, D-172)', () => {
+  const questions = [
+    { id: 'q1', knowledgePoint: 'kp-a' },
+    { id: 'q2', knowledgePoint: 'kp-a' },
+    { id: 'q3', knowledgePoint: 'kp-b' },
+    { id: 'q4', knowledgePoint: 'kp-b' },
+    { id: 'q5', knowledgePoint: 'kp-c' },
+  ];
+  const answer = (questionId: string, correct: boolean, answeredAt: number) => ({
+    questionId,
+    correct,
+    sessionId: 's1',
+    answeredAt,
+  });
+
+  it('TC-APP-141 counts the rules whose questions have both a right and a wrong latest answer', () => {
+    const events = [
+      answer('q1', true, 1),
+      answer('q2', false, 2),
+      answer('q3', true, 3),
+      answer('q4', true, 4),
+      answer('q5', false, 5),
+    ];
+    expect(unevenRules(questions, events)).toBe(1);
+  });
+
+  it('TC-APP-141 goes by the latest answer of each question, in the order the learner gave them', () => {
+    const events = [answer('q2', true, 9), answer('q1', true, 1), answer('q2', false, 2)];
+    expect(unevenRules(questions, events)).toBe(0);
+    expect(unevenRules(questions, [])).toBe(0);
   });
 });

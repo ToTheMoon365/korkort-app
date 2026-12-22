@@ -546,3 +546,27 @@ function shareOfCorrect(
   }
   return { answered, share: answered === 0 ? undefined : correct / answered };
 }
+
+/**
+ * The number of rules that the learner answers unevenly: the knowledge points
+ * whose questions have both a right and a wrong latest answer (SWR-APP-182,
+ * D-172). A question counts by its latest answer only, so a rule that the
+ * learner has since answered rightly throughout no longer counts.
+ */
+export function unevenRules(
+  questions: readonly Pick<ExamQuestion, 'id' | 'knowledgePoint'>[],
+  events: readonly AnswerEvent[],
+): number {
+  const latest = new Map<string, boolean>();
+  for (const event of inAnswerOrder(events)) latest.set(event.questionId, event.correct);
+  const points = new Map<string, { right: boolean; wrong: boolean }>();
+  for (const question of questions) {
+    const correct = latest.get(question.id);
+    if (correct === undefined) continue;
+    const point = points.get(question.knowledgePoint) ?? { right: false, wrong: false };
+    if (correct) point.right = true;
+    else point.wrong = true;
+    points.set(question.knowledgePoint, point);
+  }
+  return [...points.values()].filter((point) => point.right && point.wrong).length;
+}
