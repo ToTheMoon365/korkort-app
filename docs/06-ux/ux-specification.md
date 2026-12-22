@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.51
+version: 0.52
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -216,7 +216,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S42 | A part under development | No: decided on 2026-12-21 (D-161) | WP-060 (#190) |
 | S43 | Övning: the strong and weak test areas, and practice in each before an exam | Yes, with its design (D-175, D-176) | WP-137 (#304) |
 | S44 | The end of a practice session: the answers, the area's share before and after, and where the mistakes and the minutes went | Yes, with its design (D-175) | WP-137 (#304) |
-| S45 | AI-coachen: the coach's conversations, with a search and choices | No: designed on 2026-12-22 (D-180) | WP-151 (#327) |
+| S45 | AI-coachen: the coach's conversations, with a search and choices | Yes, with its design, which the PO approved on the phone on 2026-12-22 (D-180); its pictures come with WP-153 (#330) | WP-151 (#327) |
 
 ## 7. The screens of the pilot
 
@@ -720,6 +720,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - conversations;
   - a search that no conversation matches: "Inget samtal innehåller ”parkering”.";
   - a choice without conversations: "Inga samtal om vägmärken än" or "Inga samtal med coachen än", with "Fråga coachen om en fråga efter ditt svar i Övning eller Prov, så sparas samtalet här.".
+- **Design:** built in WP-151 without a drawing, and approved by the PO on the phone on 2026-12-22. Its pictures come with WP-153 (#330).
 - **Notes:** the conversations stay on the phone (PD-031). A question is about road signs when its picture or an option's picture is a road sign of the package, or when it cites a provision that a road sign of the package cites (D-180). The search ignores capitals and runs on the phone.
 - **Requirements:** SWR-APP-235 to SWR-APP-239.
 
@@ -956,3 +957,4 @@ Practical notes:
 | 0.49 | 2026-12-22 | D-179: S17 shows the earlier questions and answers of the question under the day, gives haptics on Skicka and on a finished answer, and a notification when an answer finishes in the background (WP-149). |
 | 0.50 | 2026-12-22 | D-180: S45 AI-coachen lists the coach's conversations with a search (C45) and choices (C46), all, road signs and each test area; Övning (S43), the start of an exam (S11) and the road sign library (S18) lead to it, and its conversations open S17 in the part's colours (WP-151). The table of screens says that S43 and S44 are built (WP-137, #324). |
 | 0.51 | 2026-12-22 | D-181: the picture comes first and the question under it in S07, S12, S15 and S41 (C08), as in the real test, and a question's text fills each line before it breaks; S45 shows the whole question. |
+| 0.52 | 2026-12-22 | S45 AI-coachen is built in WP-151, and the PO approved it on the phone on 2026-12-22. Its pictures come with WP-153 (#330). |
