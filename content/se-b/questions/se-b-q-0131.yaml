@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Direktseendet utgör en riktigt liten del av synfältet.'
+    explanation:
+      sv: 'Rätt. Det skarpa direktseendet täcker bara några få grader av synfältet. Resten är periferiseende, som är bra på att upptäcka rörelser men inte ser skarpt.'
   - id: b
     text:
       sv: 'Direktseendet utgör en riktigt stor del av synfältet.'
+    explanation:
+      sv: 'Fel. Direktseendet täcker bara en liten del av synfältet, några få grader. Resten är periferiseende.'
   - id: c
     text:
       sv: 'Med periferiseendet ser man skarpt i hela synfältet.'
+    explanation:
+      sv: 'Fel. Med periferiseendet ser du inte skarpt. Det är bra på att upptäcka rörelser, men för att se detaljer måste du rikta blicken dit.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

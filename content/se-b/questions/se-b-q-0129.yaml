@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Polismans tecken, trafikregler, trafiksignal, vägmärken.'
+    explanation:
+      sv: 'Fel. Trafikreglerna kommer sist. Trafiksignaler och vägmärken gäller före trafikreglerna när de avviker från dem.'
   - id: b
     text:
       sv: 'Polismans tecken, trafiksignal, trafikregler, vägmärken.'
+    explanation:
+      sv: 'Fel. Trafikreglerna kommer sist, efter vägmärkena. En anvisning genom ett vägmärke gäller före en trafikregel.'
   - id: c
     text:
       sv: 'Polismans tecken, vägmärken, trafiksignal, trafikregler'
+    explanation:
+      sv: 'Fel. En trafiksignal med fast sken gäller före vägmärken om stopplikt och väjningsplikt, så trafiksignalen kommer före vägmärkena.'
   - id: d
     correct: true
     text:
       sv: 'Polismans tecken, trafiksignal, vägmärken, trafikregler'
+    explanation:
+      sv: 'Rätt. En polismans anvisning gäller före allt annat. En trafiksignal med fast sken gäller före vägmärken om stopplikt och väjningsplikt, och vägmärken gäller före trafikreglerna.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -34,4 +42,23 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

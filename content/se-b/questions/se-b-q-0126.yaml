@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Ingenting'
+    explanation:
+      sv: 'Rätt. Katalysatorn tar inte bort någon koldioxid. Den omvandlar kolmonoxid och kolväten till bland annat koldioxid, så koldioxiden minskar bara om bilen drar mindre bränsle.'
   - id: b
     text:
       sv: 'Alltihop'
+    explanation:
+      sv: 'Fel. Katalysatorn tar inte bort någon koldioxid. Den omvandlar andra ämnen, bland annat till koldioxid.'
   - id: c
     text:
       sv: 'Hälften'
+    explanation:
+      sv: 'Fel. Katalysatorn tar inte bort någon koldioxid alls. Den omvandlar andra ämnen, bland annat till koldioxid.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

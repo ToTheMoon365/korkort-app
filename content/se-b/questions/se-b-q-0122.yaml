@@ -13,22 +13,39 @@ options:
     correct: true
     text:
       sv: 'Katalysatorer'
+    explanation:
+      sv: 'Rätt. Nya bensinbilar har katalysator för att klara avgaskraven. Den omvandlar kolmonoxid, kolväten och kväveoxider till mindre skadliga ämnen.'
   - id: b
     text:
       sv: 'Partikelfilter'
+    explanation:
+      sv: 'Fel. Partikelfilter finns främst på dieselbilar och på en del bensinbilar. Den utrustning som nya bensinbilar har för att klara avgaskraven är katalysatorn.'
   - id: c
     text:
       sv: 'Bullerreducerande däck'
+    explanation:
+      sv: 'Fel. Bullerreducerande däck är inget krav för nya bilar. Den utrustning som nya bensinbilar har för att klara avgaskraven är katalysatorn.'
   - id: d
     text:
       sv: 'Motorvärmare'
+    explanation:
+      sv: 'Fel. En motorvärmare minskar utsläppen vid kallstart, men den är inget krav. Den utrustning som nya bensinbilar har för att klara avgaskraven är katalysatorn.'
   - id: e
     text:
       sv: 'Färddator'
+    explanation:
+      sv: 'Fel. En färddator kan hjälpa dig att köra snålare, men den minskar inte utsläppen i sig och är inget krav.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Brister i förarens uppmärksamhet'
+    explanation:
+      sv: 'Rätt. De flesta risksituationer uppstår för att föraren inte uppmärksammar det som händer i tid, till exempel på grund av distraktion eller trötthet.'
   - id: b
     text:
       sv: 'Brister i trafikmiljön'
+    explanation:
+      sv: 'Fel. Trafikmiljön kan bidra, men den vanligaste orsaken är brister i förarens uppmärksamhet.'
   - id: c
     text:
       sv: 'Brister på fordonet.'
+    explanation:
+      sv: 'Fel. Fel på fordonet orsakar bara en liten del av risksituationerna. Den vanligaste orsaken är brister i förarens uppmärksamhet.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

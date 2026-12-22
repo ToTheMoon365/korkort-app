@@ -13,19 +13,34 @@ options:
     correct: true
     text:
       sv: '25 meter'
+    explanation:
+      sv: 'Rätt. 90 km/h är 90 000 meter på 3 600 sekunder, alltså 25 meter i sekunden. Ett enkelt sätt att räkna är att dela hastigheten med 3,6.'
   - id: b
     text:
       sv: '12 meter'
+    explanation:
+      sv: 'Fel. Dela hastigheten med 3,6 för att få meter per sekund: 90 ÷ 3,6 = 25 meter i sekunden.'
   - id: c
     text:
       sv: '9 meter'
+    explanation:
+      sv: 'Fel. Dela hastigheten med 3,6 för att få meter per sekund: 90 ÷ 3,6 = 25 meter i sekunden.'
   - id: d
     text:
       sv: '35 meter'
+    explanation:
+      sv: 'Fel. Dela hastigheten med 3,6 för att få meter per sekund: 90 ÷ 3,6 = 25 meter i sekunden.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

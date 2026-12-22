@@ -13,19 +13,34 @@ options:
     correct: true
     text:
       sv: 'När katalysatorn är varm'
+    explanation:
+      sv: 'Rätt. Katalysatorn renar avgaserna först när den har blivit tillräckligt varm. Därför är utsläppen störst de första minuterna efter en kallstart, särskilt på vintern.'
   - id: b
     text:
       sv: 'När motorn är varm'
+    explanation:
+      sv: 'Fel. Det är katalysatorns temperatur som avgör, inte motorns. Katalysatorn börjar arbeta när den själv har blivit tillräckligt varm.'
   - id: c
     text:
       sv: 'När motorn startar'
+    explanation:
+      sv: 'Fel. När motorn startar är katalysatorn kall och renar nästan ingenting. Den börjar arbeta när den har blivit tillräckligt varm.'
   - id: d
     text:
       sv: 'När jag kör under 3 000 varv/min'
+    explanation:
+      sv: 'Fel. Varvtalet avgör inte när katalysatorn börjar arbeta. Den börjar rena avgaserna när den har blivit tillräckligt varm.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Däcken slits mindre och det minskar spridningen av partiklar från däcken.'
+    explanation:
+      sv: 'Fel. Det är inte den viktigaste anledningen. När du motorbromsar drar bilen inget bränsle, och därför minskar avgasutsläppen.'
   - id: b
     text:
       sv: 'Motorn får högre arbetstemperatur när den arbetar med inbromsningen och det minskar avgasutsläppen.'
+    explanation:
+      sv: 'Fel. Motorn blir inte varmare av att motorbromsa. Den viktigaste anledningen är att bilen inte drar bränsle när motorn bromsar.'
   - id: c
     correct: true
     text:
       sv: 'Bensinförbrukningen minskar och därmed även avgasutsläppen.'
+    explanation:
+      sv: 'Rätt. När du släpper gasen och låter motorn bromsa stänger de flesta moderna bilar av bränsletillförseln. Bilen rullar då utan att dra bränsle, och utsläppen minskar.'
   - id: d
     text:
       sv: 'Bromsbeläggen slits inte och därmed sprids inga partiklar från dem till naturen.'
+    explanation:
+      sv: 'Fel. Bromsbeläggen slits mindre, men det är inte den viktigaste anledningen. När du motorbromsar drar bilen inget bränsle, och därför minskar avgasutsläppen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

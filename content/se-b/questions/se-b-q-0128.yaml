@@ -13,12 +13,18 @@ options:
     correct: true
     text:
       sv: 'Ja, en takbox ökar alltid bränsleförbrukningen.'
+    explanation:
+      sv: 'Rätt. En takbox ökar luftmotståndet, också när den är tom. Därför ökar bränsleförbrukningen, särskilt i högre hastigheter. Ta av den när du inte behöver den.'
   - id: b
     text:
       sv: 'Ja, den ökar men enbart om boxen är lastad.'
+    explanation:
+      sv: 'Fel. Takboxen ökar luftmotståndet även när den är tom, så förbrukningen ökar ändå.'
   - id: c
     text:
       sv: 'Nej, den påverkas inte'
+    explanation:
+      sv: 'Fel. Takboxen ökar luftmotståndet, och det ökar bränsleförbrukningen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

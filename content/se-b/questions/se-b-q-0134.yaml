@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Oerfarna förare har ett längre och bredare avsökningsområde'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Erfarna förare har ett längre och bredare avsökningsområde, medan oerfarna ofta tittar nära bilen.'
   - id: b
     correct: true
     text:
       sv: 'Oerfarna förare har blicken riktad närmare bilen'
+    explanation:
+      sv: 'Rätt. Oerfarna förare tittar ofta nära framför bilen och har ett smalare avsökningsområde. Erfarna förare ser längre fram och åt sidorna och upptäcker därför risker tidigare.'
   - id: c
     text:
       sv: 'Deras avsökningsbeteende skiljer sig inte åt'
+    explanation:
+      sv: 'Fel. Avsökningen skiljer sig åt. Oerfarna förare tittar ofta nära bilen, medan erfarna ser längre fram och åt sidorna.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z

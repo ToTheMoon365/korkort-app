@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Jämnåriga kamrater'
+    explanation:
+      sv: 'Fel. Jämnåriga kamrater kan tvärtom få framför allt unga förare att ta större risker, till exempel genom grupptryck.'
   - id: b
     text:
       sv: 'Barn'
+    explanation:
+      sv: 'Fel. Barn i bilen kan göra föraren mer försiktig, men det är föräldrar som har den mest positiva effekten i de flesta åldersgrupper.'
   - id: c
     correct: true
     text:
       sv: 'Föräldrar'
+    explanation:
+      sv: 'Rätt. De flesta förare kör lugnare och mer försiktigt när föräldrarna sitter i bilen. Föräldrar har den mest positiva effekten på körsättet i de flesta åldersgrupper.'
   - id: d
     text:
       sv: 'Kamrater som är äldre'
+    explanation:
+      sv: 'Fel. Äldre kamrater har inte samma positiva effekt. Det är föräldrar som har den mest positiva effekten på körsättet i de flesta åldersgrupper.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 5 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:39:09Z
