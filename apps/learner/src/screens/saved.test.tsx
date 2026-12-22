@@ -9,14 +9,14 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
   _layout: RootLayout,
   index: StartScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
 

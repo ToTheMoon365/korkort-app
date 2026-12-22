@@ -21,6 +21,8 @@ interface BookBarProps {
   onPress?: () => void;
   /** Whether the page has scrolled under the bar, which then gets a line under it. */
   scrolled: boolean;
+  /** What screen readers call the button, when it is not back or close, such as Avsluta in a practice session. */
+  label?: string;
   /** What stands beside the button: the tag of Boken, or the progress of a check. */
   children?: ReactNode;
 }
@@ -30,7 +32,7 @@ interface BookBarProps {
  * under the status bar, and beside it the tag of Boken or the progress of a
  * check. The page scrolls under it, and a line under it shows when it has.
  */
-export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
+export function BookBar({ kind, onPress, scrolled, label, children }: BookBarProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -59,7 +61,7 @@ export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={kind === 'back' ? t('common.back') : t('book.close')}
+        accessibilityLabel={label ?? (kind === 'back' ? t('common.back') : t('book.close'))}
         onPress={onPress ?? back}
         style={[styles.target, { width: minTouchSize * fit, height: minTouchSize * fit }]}
         testID={kind === 'back' ? 'back-button' : 'close-button'}
@@ -84,15 +86,40 @@ export function BookBar({ kind, onPress, scrolled, children }: BookBarProps) {
 /** The tag of Boken beside the back button, which names the part that the page belongs to. */
 export function BookTag() {
   const { t } = useTranslation();
+  return <PartTag label={t('book.title')} pill={bookColours.pill} ink={bookColours.ink} />;
+}
+
+/**
+ * The tag of a part beside the back button, in the part's colours, which
+ * names the part that the page belongs to, or a short fact of the page, such
+ * as the tally of a practice session.
+ */
+export function PartTag({
+  label,
+  pill,
+  ink,
+  testID,
+}: {
+  label: string;
+  pill: string;
+  ink: string;
+  testID?: string;
+}) {
   const fit = useFit();
   return (
     <View
       style={[
         styles.tag,
-        { height: 28 * fit, borderRadius: 14 * fit, paddingHorizontal: 12 * fit },
+        {
+          height: 28 * fit,
+          borderRadius: 14 * fit,
+          paddingHorizontal: 12 * fit,
+          backgroundColor: pill,
+        },
       ]}
+      testID={testID}
     >
-      <AppText style={styles.tagText}>{t('book.title')}</AppText>
+      <AppText style={[styles.tagText, { color: ink }]}>{label}</AppText>
     </View>
   );
 }
@@ -121,10 +148,8 @@ const styles = StyleSheet.create({
   },
   tag: {
     justifyContent: 'center',
-    backgroundColor: bookColours.pill,
   },
   tagText: {
-    color: bookColours.ink,
     fontSize: fontSizes.small,
     fontWeight: '600',
   },

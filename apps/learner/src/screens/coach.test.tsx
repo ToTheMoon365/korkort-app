@@ -27,7 +27,7 @@ import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
 import { ExamStartScreen } from './ExamStartScreen';
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { ProvisionScreen } from './ProvisionScreen';
@@ -42,7 +42,7 @@ const routes = {
   coach: CoachScreen,
   progress: ProgressScreen,
   'sign-in': SignInScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   'practice/provision': ProvisionScreen,
   'exam/index': ExamStartScreen,

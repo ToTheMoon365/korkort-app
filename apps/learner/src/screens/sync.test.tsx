@@ -32,7 +32,7 @@ import {
   setDeviceLanguage,
 } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { ReportScreen } from './ReportScreen';
@@ -45,7 +45,7 @@ const routes = {
   index: StartScreen,
   progress: ProgressScreen,
   settings: SettingsScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   report: ReportScreen,
   'result-report': ResultReportScreen,
@@ -209,7 +209,7 @@ function fromOtherDevice(questionId: string): StoredAnswer & { change: number } 
 
 /** Answers the first question of test area 2 in practice. */
 async function answerInPractice() {
-  await press('Testområde 2, 30 frågor');
+  await fireEvent.press(screen.getByTestId('practice-area-area-2'));
   await fireEvent.press(screen.getByTestId('option-b'));
   await press('Svara');
 }

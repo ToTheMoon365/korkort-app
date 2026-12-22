@@ -14,7 +14,7 @@ import { languageStore } from '../i18n/languageStore';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { ReportScreen } from './ReportScreen';
@@ -25,7 +25,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   progress: ProgressScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   report: ReportScreen,
   'result-report': ResultReportScreen,

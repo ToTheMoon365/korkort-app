@@ -13,7 +13,8 @@ import { colours, meaningColours } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { PracticeScopeScreen } from './PracticeScopeScreen';
+import { ExamStartScreen } from './ExamStartScreen';
+import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProvisionScreen } from './ProvisionScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -23,9 +24,10 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   settings: SettingsScreen,
-  'practice/index': PracticeScopeScreen,
+  'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   'practice/provision': ProvisionScreen,
+  'exam/index': ExamStartScreen,
 };
 
 async function press(name: string | RegExp, role: 'button' | 'link' | 'radio' = 'button') {
@@ -55,19 +57,142 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+let answers = 0;
+
+/** The test package's questions of a test area. */
+function questionsOf(testArea: string) {
+  return (testPackageOnly[0]?.questions ?? []).filter((question) => question.testArea === testArea);
+}
+
+/** Answers each question `times` times in practice, right or wrong, a minute apart, up to now. */
+function answer(questions: ReturnType<typeof questionsOf>, correct: boolean, times = 1) {
+  const all = Array.from({ length: times }, () => questions).flat();
+  all.forEach((question, index) => {
+    const option = question.options.find((candidate) => candidate.correct === correct);
+    if (option === undefined) throw new Error(`Question ${question.id} has no such option.`);
+    answers += 1;
+    recordAnswer(
+      openStore(),
+      { package: 'test', questionId: question.id, answer: option.id, sessionId: 'earlier' },
+      {
+        now: Date.now() - (all.length - index) * 60_000,
+        random: new Uint8Array(10).map((_, place) => (answers >> (8 * (place % 4))) & 255),
+      },
+    );
+  });
+}
+
+/** 40 answers: Testområde 1 and 3 right, and Testområde 2 wrong. */
+function answerForty() {
+  answer(questionsOf('area-1').slice(0, 15), true);
+  answer(questionsOf('area-3').slice(0, 15), true);
+  answer(questionsOf('area-2').slice(0, 10), false);
+}
+
+/** What screen readers hear for each test area of Dina områden, in the order of the page. */
+function areaRows(): string[] {
+  return screen
+    .getAllByTestId(/^practice-area-area-\d$/u)
+    .map((row) => String(row.props.accessibilityLabel));
+}
+
 describe('practice', () => {
-  it('offers all test areas, each test area and the mistakes, with their questions (SWR-APP-001)', async () => {
+  it('TC-APP-169 starts with questions from every test area before the 20th answer', async () => {
     await renderRouter(routes, { initialUrl: '/' });
     await press(/^Övning, /);
 
-    expect(screen.getByRole('header', { name: 'Öva' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Alla provområden, 90 frågor' })).toBeEnabled();
-    for (const area of ['1', '2', '3']) {
-      expect(screen.getByRole('button', { name: `Testområde ${area}, 30 frågor` })).toBeEnabled();
-    }
+    expect(screen.getByRole('header', { name: 'Öva inför provet' })).toBeOnTheScreen();
     expect(
-      screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
-    ).toBeDisabled();
+      screen.getByText('90 frågor i tre områden. Appen väljer nästa fråga efter dina svar.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('practice-card')).toHaveProp(
+      'accessibilityLabel',
+      'Börja här: Blandade frågor. 0 av 20 svar. Efter 20 svar ser du var du är stark och var du behöver öva.',
+    );
+    expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('0 av 20');
+
+    await press('Börja öva');
+    expect(screen.getByTestId(/^question-test-q-/)).toBeOnTheScreen();
+  });
+
+  it('TC-APP-169 counts the answers to the 20th on the card', async () => {
+    answer(questionsOf('area-1').slice(0, 12), true);
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('12 av 20');
+  });
+
+  it('TC-APP-169 names the weakest test area from the 20th answer, and Börja öva practises it', async () => {
+    answerForty();
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    const card = screen.getByTestId('practice-card');
+    expect(card.props.accessibilityLabel).toMatch(
+      /^Öva härnäst: Testområde 2\. \d+ % rätt\. Ditt svagaste område\. Gränsen för godkänt är 80 %\.$/u,
+    );
+    expect(within(card).getByTestId('practice-card-figure')).toHaveStyle({
+      color: meaningColours.gap.ink,
+    });
+
+    await press('Börja öva');
+    expect(screen.getByTestId(/^question-test-q-2-/)).toBeOnTheScreen();
+  });
+
+  it('TC-APP-169 TC-APP-170 offers a whole exam once every test area is at or over the pass mark', async () => {
+    const all = testPackageOnly[0]?.questions ?? [];
+    answer(all, true, 3);
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    expect(screen.getByTestId('practice-card').props.accessibilityLabel).toBe(
+      'Öva härnäst: Redo för ett helt prov?. 3 av 3 områden över gränsen. Alla områden är över gränsen. Ett helt prov är 12 frågor på 10 minuter.',
+    );
+    expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('3 av 3');
+    for (const area of ['area-1', 'area-2', 'area-3']) {
+      expect(
+        screen.getByTestId(`practice-area-bar-${area}-fill`, { includeHiddenElements: true }),
+      ).toHaveStyle({
+        backgroundColor: meaningColours.good.mark,
+      });
+    }
+
+    await press('Gör ett prov');
+    expect(screen).toHavePathname('/exam');
+  });
+
+  it('TC-APP-170 lists the test areas with their questions in the order of the package before the 20th answer', async () => {
+    answer(questionsOf('area-3').slice(0, 12), true);
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    expect(areaRows()).toEqual([
+      'Testområde 1, 30 frågor',
+      'Testområde 2, 30 frågor',
+      'Testområde 3, 30 frågor',
+    ]);
+    expect(screen.queryByText('Godkänt 80 %')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Blandade frågor, 90 frågor från alla områden' }),
+    ).toBeEnabled();
+  });
+
+  it('TC-APP-170 lists the test areas by their share against the pass mark, the lowest first', async () => {
+    answerForty();
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    const rows = areaRows();
+    expect(rows[0]).toMatch(/^Testområde 2: \d+ % rätt\. Gränsen är 80 %\.$/u);
+    expect(rows).toHaveLength(3);
+    expect(screen.getByText('Godkänt 80 %')).toBeOnTheScreen();
+    expect(
+      screen.getByTestId('practice-area-bar-area-2-fill', { includeHiddenElements: true }),
+    ).toHaveStyle({
+      backgroundColor: meaningColours.gap.mark,
+    });
+    expect(
+      screen.getByTestId('practice-area-bar-area-2-pass', { includeHiddenElements: true }),
+    ).toHaveStyle({ start: '80%' });
+
+    await fireEvent.press(screen.getByTestId('practice-area-area-3'));
+    expect(screen.getByTestId(/^question-test-q-3-/)).toBeOnTheScreen();
   });
 
   it('practises one test area: answer, feedback, explanation and the wording of the source', async () => {
@@ -147,16 +272,16 @@ describe('practice', () => {
     await renderRouter(routes, { initialUrl: '/practice' });
 
     const mistakes = screen.getByRole('button', { name: 'Mina fel, 14 frågor' });
-    expect(within(mistakes).getByTestId('scope-mistakes-flag')).toBeOnTheScreen();
+    expect(within(mistakes).getByTestId('practice-mistakes-flag')).toBeOnTheScreen();
     expect(within(mistakes).getByText('14 frågor')).toHaveStyle({
       color: meaningColours.wrong.ink,
       fontWeight: '600',
     });
     // The counts of the other choices say no state, so they keep the muted ink.
     expect(
-      within(screen.getByRole('button', { name: 'Alla provområden, 90 frågor' })).getByText(
-        '90 frågor',
-      ),
+      within(
+        screen.getByRole('button', { name: 'Blandade frågor, 90 frågor från alla områden' }),
+      ).getByText('90 frågor från alla områden'),
     ).toHaveStyle({ color: colours.mutedText });
 
     await press('Mina fel, 14 frågor');

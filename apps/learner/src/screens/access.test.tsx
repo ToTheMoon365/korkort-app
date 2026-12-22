@@ -185,7 +185,7 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     expect(offersStudy()).toBe(true);
     expect(screen.getByTestId('standing-open')).toBeOnTheScreen();
     await press(/^Övning, /);
-    expect(screen.getByRole('button', { name: /^Alla provområden/ })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Blandade frågor, / })).toBeOnTheScreen();
   });
 
   it.each(['/practice', '/exam', '/signs'])(
@@ -217,14 +217,14 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     api.online = false;
     signedIn();
     await renderRouter(appDirectory, { initialUrl: '/practice' });
-    expect(screen.getByRole('button', { name: /^Alla provområden/ })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Blandade frågor, / })).toBeOnTheScreen();
     await screen.unmount();
 
     jest.setSystemTime(new Date('2027-03-11T12:00:00Z'));
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     await wait(0);
     expect(screen.getByText(noAccess)).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: /^Alla provområden/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Blandade frågor, / })).toBeNull();
   });
 
   it("never gives the access in another account's store to the account that is signed in", async () => {
@@ -259,15 +259,17 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     expect(screen.getByRole('button', { name: locked('Vägmärken') })).toBeOnTheScreen();
 
     await press(/^Övning, /);
-    expect(screen.getByText('Du övar på gratisfrågorna.')).toBeOnTheScreen();
-    expect(
-      screen.getByRole('button', {
-        name: `Alla provområden, ${String(freeTier.practiceQuestions.length)} frågor`,
-      }),
-    ).toBeOnTheScreen();
+    const free = freeTier.practiceQuestions.length;
     const all = publishedQuestions(openStore(), 'test').length;
     expect(
-      screen.getByRole('button', { name: locked(`Hela paketet, ${String(all)} frågor`) }),
+      screen.getByRole('button', {
+        name: `Blandade frågor, ${String(free)} frågor från alla områden`,
+      }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', {
+        name: `Logga in för alla ${String(all)} frågor, ${String(free)} frågor är fria att öva på`,
+      }),
     ).toBeOnTheScreen();
   });
 
@@ -370,14 +372,15 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     const all = publishedQuestions(openStore(), 'test').length;
 
-    await press(locked(`Hela paketet, ${String(all)} frågor`));
+    await fireEvent.press(screen.getByTestId('practice-unlock'));
     await signInWithCode();
 
     expect(
-      await screen.findByRole('button', { name: `Alla provområden, ${String(all)} frågor` }),
+      await screen.findByRole('button', {
+        name: `Blandade frågor, ${String(all)} frågor från alla områden`,
+      }),
     ).toBeOnTheScreen();
-    expect(screen.queryByText('Du övar på gratisfrågorna.')).toBeNull();
-    expect(screen.queryByTestId('scope-locked')).toBeNull();
+    expect(screen.queryByTestId('practice-unlock')).toBeNull();
   });
 
   it('goes back to the exam after the sign-in from its lock, which then is the whole exam', async () => {
