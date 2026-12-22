@@ -8,7 +8,7 @@ import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours } from '../design/tokens';
 
-import { meaningLooks } from './Flag';
+import { Flag } from './Flag';
 
 /** A page of the plan: its name, what it holds, and what a tap does, if anything. */
 export interface PlanPage {
@@ -52,22 +52,11 @@ export function PlanPages({ pages }: { pages: readonly PlanPage[] }) {
 }
 
 function Tile({ page }: { page: PlanPage }) {
-  const fit = useFit();
   return (
     <>
       <AppText style={styles.name}>{page.name}</AppText>
       {page.wrong === true ? (
-        <View style={[styles.flag, { gap: 6 * fit }]}>
-          <View
-            style={{
-              width: 7 * fit,
-              height: 7 * fit,
-              borderRadius: 3.5 * fit,
-              backgroundColor: meaningLooks.wrong.mark,
-            }}
-          />
-          <AppText style={[styles.line, styles.wrong]}>{page.line}</AppText>
-        </View>
+        <Flag meaning="wrong" text={page.line} bare />
       ) : (
         <AppText style={styles.line}>{page.line}</AppText>
       )}
@@ -98,13 +87,5 @@ const styles = StyleSheet.create({
   line: {
     fontSize: 14,
     color: colours.mutedText,
-  },
-  flag: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  wrong: {
-    fontWeight: '600',
-    color: meaningLooks.wrong.ink,
   },
 });

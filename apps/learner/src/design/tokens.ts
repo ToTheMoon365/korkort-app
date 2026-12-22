@@ -39,7 +39,54 @@ export const colours = {
   warningBackground: '#fbf1e2',
   /** Dims the screen behind a notice, in the ink of the text. */
   overlay: 'rgba(30, 42, 59, 0.5)',
+  /** The range of the likely score on its track (C44), a soft orange beside the words of the range. */
+  scoreRange: '#f2d4a6',
 } as const;
+
+/** What a colour of meaning says (D-166): good, a gap, wrong, or quiet. */
+export type Meaning = 'good' | 'gap' | 'wrong' | 'quiet';
+
+/** The colours of one meaning. */
+interface MeaningColours {
+  /** Draws a dot, the symbol of a state or a bar, at 3 to 1 or more on white and on its head. */
+  mark: string;
+  /** Writes its words, at 4.5 to 1 or more on white, on the milk white, on its ground and on its head. */
+  ink: string;
+  /** The light tint behind a flag (C42). */
+  ground: string;
+  /** The soft tint behind the head of the dialog of a moment's state (C34, D-159). */
+  head: string;
+}
+
+/**
+ * The colours of meaning (D-166, SWR-APP-203), which the flags (C42), the
+ * states of a moment (C33) and the bars of the test areas against the pass
+ * mark (SWR-APP-212) share: green for what is right, understood, done or at
+ * the pass mark; orange for a gap, what to read again or what is under the
+ * pass mark; red only for what is wrong; and grey for what is not done or
+ * paused. A dot, a symbol, a mark or words always go with the colour.
+ */
+export const meaningColours: Readonly<Record<Meaning, MeaningColours>> = {
+  good: {
+    mark: '#16a34a',
+    ink: colours.correct,
+    ground: colours.correctBackground,
+    head: '#eef8f1',
+  },
+  gap: {
+    mark: '#d26a0c',
+    ink: colours.warning,
+    ground: colours.warningBackground,
+    head: '#fcebd8',
+  },
+  wrong: {
+    mark: '#c9372c',
+    ink: colours.incorrect,
+    ground: colours.incorrectBackground,
+    head: '#fbe3e0',
+  },
+  quiet: { mark: colours.border, ink: colours.mutedText, ground: '#eeebe5', head: '#eeebe5' },
+};
 
 /**
  * The brand (D-130, D-131): a white driving licence card with a green check,

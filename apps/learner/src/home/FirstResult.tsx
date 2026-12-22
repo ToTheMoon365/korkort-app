@@ -10,11 +10,7 @@ import { StyleSheet, View, type DimensionValue } from 'react-native';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
-import { colours, fontSizes, partSizes } from '../design/tokens';
-import { meaningLooks } from '../plan/Flag';
-
-/** The range of the likely score, in a soft orange, as the sheet draws it. */
-const rangeColour = '#f2d4a6';
+import { colours, fontSizes, meaningColours, partSizes } from '../design/tokens';
 
 interface FirstResultProps {
   open: boolean;
@@ -123,7 +119,7 @@ export function FirstResult({
       <View style={{ marginTop: 4 * fit }}>
         {areas.map((area) => {
           const percent = Math.round(area.share * 100);
-          const look = area.share >= pass ? meaningLooks.good : meaningLooks.gap;
+          const look = area.share >= pass ? meaningColours.good : meaningColours.gap;
           return (
             <View
               key={area.id}
@@ -230,7 +226,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    backgroundColor: rangeColour,
+    backgroundColor: colours.scoreRange,
   },
   dot: {
     position: 'absolute',

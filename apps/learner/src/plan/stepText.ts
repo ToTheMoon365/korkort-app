@@ -5,11 +5,12 @@ import type { MomentState, PlanStep } from '@kortklar/core';
 import { useTranslation } from 'react-i18next';
 
 import { useStateWord } from '../book/stateWords';
+import type { Meaning } from '../design/tokens';
 import type { Part } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 
-import { meaningOfState, type Meaning } from './Flag';
+import { meaningOfState } from './Flag';
 import type { DoneToday, PlanFacts } from './planFacts';
 import { examDayOf, partOfDone } from './planView';
 

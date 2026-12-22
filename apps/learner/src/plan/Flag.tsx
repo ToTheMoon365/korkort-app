@@ -7,43 +7,10 @@
 import type { MomentState } from '@kortklar/core';
 import { StyleSheet, View } from 'react-native';
 
-import { stateLooks } from '../book/bookColours';
 import { StateSymbol } from '../book/StateSymbol';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { colours } from '../design/tokens';
-
-/** What a flag means: done or understood, a gap, wrong, or not done or paused. */
-export type Meaning = 'good' | 'gap' | 'wrong' | 'quiet';
-
-/**
- * Each meaning's dot, its ink, at 4.5 to 1 or more on its ground, and its
- * ground: the colours of the states of a moment.
- */
-export const meaningLooks: Readonly<
-  Record<Meaning, { mark: string; ink: string; ground: string }>
-> = {
-  good: {
-    mark: stateLooks.understood.mark,
-    ink: colours.correct,
-    ground: colours.correctBackground,
-  },
-  gap: {
-    mark: stateLooks['partly understood'].mark,
-    ink: colours.warning,
-    ground: colours.warningBackground,
-  },
-  wrong: {
-    mark: stateLooks['not understood'].mark,
-    ink: colours.incorrect,
-    ground: colours.incorrectBackground,
-  },
-  quiet: {
-    mark: stateLooks['not done'].mark,
-    ink: colours.mutedText,
-    ground: stateLooks['not done'].head,
-  },
-};
+import { fontSizes, meaningColours, type Meaning } from '../design/tokens';
 
 /** The meaning of a moment's state, whose flag carries the state's own symbol. */
 export const meaningOfState: Readonly<Record<MomentState, Meaning>> = {
@@ -58,27 +25,34 @@ interface FlagProps {
   text: string;
   /** The larger flag, such as Paus under the title of Din plan. */
   large?: boolean;
+  /**
+   * On a tile or in a row of a list: the dot and the words without the
+   * ground, at the size of the line beside them (C42).
+   */
+  bare?: boolean;
   /** The state of a moment, whose symbol stands in place of the dot. */
   state?: MomentState;
   testID?: string;
 }
 
-export function Flag({ meaning, text, large = false, state, testID }: FlagProps) {
+export function Flag({ meaning, text, large = false, bare = false, state, testID }: FlagProps) {
   const fit = useFit();
-  const look = meaningLooks[meaning];
+  const look = meaningColours[meaning];
   const dot = (large ? 8 : 7) * fit;
   return (
     <View
       style={[
         styles.flag,
-        {
-          minHeight: (large ? 28 : 24) * fit,
-          borderRadius: (large ? 14 : 12) * fit,
-          paddingStart: (large ? 10 : 8) * fit,
-          paddingEnd: (large ? 11 : 9) * fit,
-          gap: 6 * fit,
-          backgroundColor: look.ground,
-        },
+        bare
+          ? { gap: 6 * fit }
+          : {
+              minHeight: (large ? 28 : 24) * fit,
+              borderRadius: (large ? 14 : 12) * fit,
+              paddingStart: (large ? 10 : 8) * fit,
+              paddingEnd: (large ? 11 : 9) * fit,
+              gap: 6 * fit,
+              backgroundColor: look.ground,
+            },
       ]}
       testID={testID}
     >
@@ -89,7 +63,12 @@ export function Flag({ meaning, text, large = false, state, testID }: FlagProps)
       ) : (
         <StateSymbol state={state} size={13} />
       )}
-      <AppText style={[styles.text, { color: look.ink, fontSize: large ? 14 : 13 }]}>
+      <AppText
+        style={[
+          styles.text,
+          { color: look.ink, fontSize: bare ? fontSizes.small : large ? 14 : 13 },
+        ]}
+      >
         {text}
       </AppText>
     </View>
