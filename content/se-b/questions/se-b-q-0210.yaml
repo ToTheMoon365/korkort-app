@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Jag ökar farten så att avståndet till bilen bakom mig blir längre.'
+    explanation:
+      sv: 'Fel. Att öka farten för att komma bort från bilen bakom minskar inte risken, och du kommer närmare bilen framför.'
   - id: b
     text:
       sv: 'Jag bromsar kraftigt så att föraren i bilen bakom mig förstår att han eller hon ska öka avståndet till min bil.'
+    explanation:
+      sv: 'Fel. En kraftig inbromsning kan leda till att bilen bakom kör på dig.'
   - id: c
     correct: true
     text:
       sv: 'Jag lättar på gasen och ökar avståndet till bilen framför mig.'
+    explanation:
+      sv: 'Rätt. Med längre avstånd till bilen framför kan du bromsa mjukare om den saktar in. Då hinner även föraren bakom dig reagera.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -26,15 +32,19 @@ sources:
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 2 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 8 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 12 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 13 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

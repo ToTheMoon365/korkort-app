@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Jag får lättare att upptäcka föremål som kommer från sidan'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Vid högre hastighet blir det svårare att upptäcka föremål som kommer från sidan.'
   - id: b
     text:
       sv: 'Det påverkar inte'
+    explanation:
+      sv: 'Fel. Hastigheten påverkar periferiseendet. Ju fortare du kör, desto svårare blir det att upptäcka det som kommer från sidan.'
   - id: c
     correct: true
     text:
       sv: 'Jag får svårare att upptäcka föremål som kommer från sidan'
+    explanation:
+      sv: 'Rätt. När hastigheten ökar riktas blicken längre fram, och synfältet smalnar av. Då blir det svårare att upptäcka föremål som kommer från sidan.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

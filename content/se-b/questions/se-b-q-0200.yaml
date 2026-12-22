@@ -13,19 +13,43 @@ options:
     correct: true
     text:
       sv: 'För kort avstånd mellan fordonen'
+    explanation:
+      sv: 'Rätt. De flesta påkörningar bakifrån sker för att avståndet är för kort. Avståndet till framförvarande fordon ska anpassas så att det inte finns risk för påkörning om det saktar in eller stannar.'
   - id: b
     text:
       sv: 'Onormalt lång reaktionstid hos föraren'
+    explanation:
+      sv: 'Fel. Alla behöver tid att reagera, och den tiden måste rymmas i avståndet. Den vanligaste orsaken är för kort avstånd mellan fordonen.'
   - id: c
     text:
       sv: 'Dåliga bromsar'
+    explanation:
+      sv: 'Fel. Dåliga bromsar kan bidra, men den vanligaste orsaken är för kort avstånd mellan fordonen.'
   - id: d
     text:
       sv: 'Dåliga däck eller fel typ av däck'
+    explanation:
+      sv: 'Fel. Däcken kan bidra, men den vanligaste orsaken är för kort avstånd mellan fordonen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

@@ -13,12 +13,18 @@ options:
     correct: true
     text:
       sv: 'Svårt att bedöma hur långt bort och hur fort mötande fordon kör.'
+    explanation:
+      sv: 'Rätt. Det är svårt att bedöma hur långt bort ett mötande fordon är och hur fort det kör, särskilt på långt avstånd. Omkörning får bara ske om körfältet är fritt från mötande trafik på en tillräckligt lång sträcka.'
   - id: b
     text:
       sv: 'Svårt att bedöma hur fort framförvarande fordon kör.'
+    explanation:
+      sv: 'Fel. Det framförvarande fordonet är nära, och dess hastighet är lättare att bedöma. Det svåra är att bedöma avståndet till och hastigheten hos mötande fordon.'
   - id: c
     text:
       sv: 'Svårt att bedöma den egna hastigheten.'
+    explanation:
+      sv: 'Fel. Din egen hastighet kan du se på hastighetsmätaren. Det svåra är att bedöma avståndet till och hastigheten hos mötande fordon.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -26,6 +32,28 @@ sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 36 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

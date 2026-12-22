@@ -13,37 +13,38 @@ options:
     correct: true
     text:
       sv: 'Nej'
+    explanation:
+      sv: 'Rätt. Där sikten är skymd vid ett backkrön får du i regel inte köra om på en väg med ett körfält i varje riktning. Det är bara tillåtet om du inte behöver använda körfältet för mötande trafik, eller om du kör om ett tvåhjuligt fordon utan sidvagn.'
   - id: b
     text:
       sv: 'Ja, om fordonet jag vill köra om ger tecken att det inte finns mötande trafik.'
+    explanation:
+      sv: 'Fel. Ett tecken från fordonet framför gör inte omkörningen tillåten. Där sikten är skymd vid ett backkrön får du i regel inte köra om.'
   - id: c
     text:
       sv: 'Ja, om fordonet jag vill köra om är en traktor med släp.'
+    explanation:
+      sv: 'Fel. Undantaget gäller bara tvåhjuliga fordon utan sidvagn. En traktor med släp får inte köras om där sikten är skymd vid ett backkrön, om du måste använda körfältet för mötande trafik.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 30 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 31 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 32 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 33 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 36 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 37 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 38 §
+    section: 3 kap. 39 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 39 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

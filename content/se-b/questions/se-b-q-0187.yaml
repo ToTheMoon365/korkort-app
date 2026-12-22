@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'När jag stannar på rött ljus.'
+    explanation:
+      sv: 'Fel. När du står still vid rött ljus byter du inte placering. Döda vinkeln är särskilt viktig att kontrollera när du byter placering i sidled, till exempel när du startar från vägkanten.'
   - id: b
     text:
       sv: 'När jag accelererar på en motorväg'
+    explanation:
+      sv: 'Fel. När du accelererar i ditt eget körfält byter du inte placering. Döda vinkeln är särskilt viktig att kontrollera när du byter placering i sidled, till exempel när du startar från vägkanten eller byter körfält.'
   - id: c
     correct: true
     text:
       sv: 'När jag startar från vägkanten och kör'
+    explanation:
+      sv: 'Rätt. När du startar från vägkanten kör du ut bland trafik som kommer bakifrån, och ett fordon kan finnas i den döda vinkeln där speglarna inte visar det. Vrid på huvudet och titta innan du kör ut.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

@@ -12,29 +12,58 @@ options:
   - id: a
     text:
       sv: 'Ja, på motortrafikled är det tillåtet att stanna.'
+    explanation:
+      sv: 'Fel. Förbudet mot att stanna gäller även på motortrafikled.'
   - id: b
     text:
       sv: 'Ja, på motortrafikled är det tillåtet att vända.'
+    explanation:
+      sv: 'Fel. Förbudet mot att vända gäller även på motortrafikled.'
   - id: c
     correct: true
     text:
       sv: 'Ja, på motortrafikled kan mötande trafik förekomma på samma körbana.'
+    explanation:
+      sv: 'Rätt. På en motorväg har färdriktningarna skilda körbanor med en skiljeremsa emellan. På en motortrafikled kan mötande trafik förekomma på samma körbana.'
   - id: d
     text:
       sv: 'Ja, på motortrafikled kan det finnas korsningar på samma plan.'
+    explanation:
+      sv: 'Fel. Även på en motortrafikled får fordon föras in endast vid vägens början eller på en påfartsväg och föras av endast på en avfartsväg eller vid vägens slut.'
   - id: e
     text:
       sv: 'Nej, det finns inga skillnader.'
+    explanation:
+      sv: 'Fel. Det finns skillnader. Till exempel kan mötande trafik förekomma på samma körbana på en motortrafikled.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 23 §
+    section: 9 kap. 1 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 9 kap. 1 §
+    section: 9 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 9 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 9 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

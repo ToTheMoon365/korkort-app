@@ -12,41 +12,71 @@ options:
   - id: a
     text:
       sv: 'Jag placerar mig tätt bakom lastbilen för att minska omkörningssträckan.'
+    explanation:
+      sv: 'Fel. Tätt bakom lastbilen ser du inte vägen framför den, och du kan inte bedöma om omkörningen kan ske utan fara.'
   - id: b
     correct: true
     text:
       sv: 'Jag placerar mig närmare mittlinjen och håller ett tillräckligt avstånd till lastbilen för att kunna se långt fram.'
+    explanation:
+      sv: 'Rätt. Med ett tillräckligt avstånd och en placering närmare mittlinjen ser du långt fram. Då kan du bedöma om körfältet är fritt från mötande trafik på en tillräckligt lång sträcka.'
   - id: c
     text:
       sv: 'Jag blinkar med helljuset för att varna mötande trafik.'
+    explanation:
+      sv: 'Fel. Om det finns mötande trafik ska du inte köra om. Omkörning får bara ske om körfältet är fritt från mötande trafik på en tillräckligt lång sträcka.'
   - id: d
     text:
       sv: 'Jag ger ljudsignal för att få lastbilen att gå ut på vägrenen.'
+    explanation:
+      sv: 'Fel. Ljudsignal ska bara ges när det behövs för att förebygga eller avvärja fara. Den som blir omkörd ska hålla så långt till höger som möjligt, men det finns ingen allmän skyldighet att köra ut på vägrenen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 30 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 31 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 3 kap. 32 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 33 §
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 36 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 37 §
+    section: 3 kap. 38 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 38 §
+    section: 3 kap. 64 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 36 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 38 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 64 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

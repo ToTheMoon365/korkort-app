@@ -12,26 +12,53 @@ options:
   - id: a
     text:
       sv: 'Ja, men enbart om båda bilarna har varningsblinkers påslagna.'
+    explanation:
+      sv: 'Fel. Varningsblinkers ändrar inte regeln. Vid bogsering får fordonen köras i högst 30 km/h, och då ska vägrenen användas om den är tillräckligt bred och lämplig att använda.'
   - id: b
     text:
       sv: 'Nej, det är enbart bärgningsbil som får använda vägrenen.'
+    explanation:
+      sv: 'Fel. Regeln gäller inte bara bärgningsbilar. Ett fordon som inte får köras fortare än 40 km/h, som vid bogsering, ska föras på vägrenen.'
   - id: c
     text:
       sv: 'Nej, jag får aldrig köra på vägrenen på motorväg.'
+    explanation:
+      sv: 'Fel. Vägrenen ska användas av fordon som inte får köras fortare än 40 km/h, även på motorväg. Vid bogsering får fordonen köras i högst 30 km/h.'
   - id: d
     correct: true
     text:
       sv: 'Ja, jag måste använda vägrenen.'
+    explanation:
+      sv: 'Rätt. Vid bogsering får fordonen köras i högst 30 km/h. Ett fordon som inte får köras fortare än 40 km/h ska föras på vägrenen, om den är tillräckligt bred och lämplig att använda.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 23 §
+    section: 3 kap. 12 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 9 kap. 1 §
+    section: 4 kap. 20 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 12 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 4 kap. 20 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

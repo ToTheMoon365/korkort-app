@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Jag kör fortare än vad jag är medveten om.'
+    explanation:
+      sv: 'Rätt. Efter en tids körning i hög hastighet vänjer du dig vid farten och upplever att du kör långsammare än du gör. Du kör alltså fortare än du är medveten om, till exempel när du kommer av en motorväg.'
   - id: b
     text:
       sv: 'Jag upplever att trafiken i min omgivning kör långsammare än vad jag själv gör.'
+    explanation:
+      sv: 'Fel. Fartblindhet handlar om din egen hastighet. Du upplever att du kör långsammare än du gör.'
   - id: c
     text:
       sv: 'Jag kör långsammare än vad jag är medveten om.'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Med fartblindhet kör du fortare än du är medveten om.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

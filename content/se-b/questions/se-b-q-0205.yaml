@@ -13,37 +13,47 @@ options:
     correct: true
     text:
       sv: 'Då en bakomvarande påbörjat en omkörning'
+    explanation:
+      sv: 'Rätt. Omkörning får inte ske om föraren av ett bakomvarande fordon har påbörjat en omkörning.'
   - id: b
     text:
       sv: 'Strax före en kurva'
+    explanation:
+      sv: 'Fel. På en motorväg finns inget körfält för mötande trafik på din körbana, så förbudet där sikten är skymd vid en kurva gäller inte. Du får köra om där, om det kan ske utan fara.'
   - id: c
     text:
       sv: 'Strax före backkrön'
+    explanation:
+      sv: 'Fel. På en motorväg finns inget körfält för mötande trafik på din körbana, så förbudet där sikten är skymd vid ett backkrön gäller inte. Du får köra om där, om det kan ske utan fara.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 30 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 31 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 3 kap. 32 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 33 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 36 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 37 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 38 §
+    section: 3 kap. 39 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 32 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 39 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

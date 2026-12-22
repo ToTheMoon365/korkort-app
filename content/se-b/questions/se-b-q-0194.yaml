@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Nej, hastigheten har inget samband med tunnelseende.'
+    explanation:
+      sv: 'Fel. Hastigheten har betydelse. Ju högre hastigheten är, desto mer smalnar synfältet av, så risken för tunnelseende ökar.'
   - id: b
     text:
       sv: 'Nej, tunnelseende beror på sjuklig förändring i ögat.'
+    explanation:
+      sv: 'Fel. Tunnelseende kan bero på sjukdom, men det kan också uppstå hos friska förare vid hög hastighet, när synfältet smalnar av.'
   - id: c
     correct: true
     text:
       sv: 'Ja, hög hastighet ökar risken för tunnelseende'
+    explanation:
+      sv: 'Rätt. Vid hög hastighet koncentreras blicken långt fram, och du uppfattar mindre av det som händer vid sidan. Risken för tunnelseende ökar.'
   - id: d
     text:
       sv: 'Ja, hög hastighet minskar risken för tunnelseende.'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Hög hastighet ökar risken för tunnelseende.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Vid körning av tyst bil.'
+    explanation:
+      sv: 'Rätt. I en tyst bil hör du mindre av motor, däck och vind, och det blir svårare att uppfatta hur fort du kör. Då ökar risken för fartblindhet.'
   - id: b
     text:
       sv: 'Vid körning på kvällstid'
+    explanation:
+      sv: 'Fel. Det är inte tiden på dygnet som ökar risken. Fartblindhet uppstår framför allt efter en längre tids körning i hög hastighet, särskilt i en tyst bil.'
   - id: c
     text:
       sv: 'Vid körning i tätort'
+    explanation:
+      sv: 'Fel. I tätort kör du i lägre hastighet och har mycket omkring dig att jämföra med, så risken är mindre. Fartblindhet uppstår framför allt efter en längre tids körning i hög hastighet.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z

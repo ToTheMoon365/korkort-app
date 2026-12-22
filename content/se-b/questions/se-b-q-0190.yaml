@@ -12,20 +12,44 @@ options:
   - id: a
     text:
       sv: 'Att det är halt väglag.'
+    explanation:
+      sv: 'Fel. Halt väglag kan bidra, men den vanligaste orsaken är att föraren inte anpassar körningen efter förhållandena, till exempel efter halkan.'
   - id: b
     text:
       sv: 'Det regnar eller snöar kraftigt.'
+    explanation:
+      sv: 'Fel. Regn och snö kan bidra, men den vanligaste orsaken är att föraren inte anpassar körningen efter förhållandena.'
   - id: c
     correct: true
     text:
       sv: 'Att föraren inte anpassar körningen efter förhållandena.'
+    explanation:
+      sv: 'Rätt. Den vanligaste orsaken till singelolyckor är att föraren inte anpassar hastigheten och körningen efter väg, väder och trafik. Hastigheten ska alltid anpassas till vad trafiksäkerheten kräver.'
   - id: d
     text:
       sv: 'Att däcken är slitna.'
+    explanation:
+      sv: 'Fel. Slitna däck kan bidra, men den vanligaste orsaken är att föraren inte anpassar körningen efter förhållandena.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 14 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:10:11Z
