@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.63
+version: 1.64
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1956,7 +1956,7 @@ status: approved
 
 ### TC-APP-159 Colours of meaning
 
-Render in Swedish, at 200 % text size and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and paused as in TC-APP-152; and Mina misstag on Din plan with 14 questions. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood and Mina misstag show in red; the moment partly understood and the checks of the moments behind Amina's wrong answers in orange; the right answer, the moment understood and Elin's step done in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
+Render in Swedish and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and paused as in TC-APP-152; Mina fel on Din plan with 14 questions; Övning's choice (S06) with 14 wrong answers in Mina fel; and Home with two moments to read again. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood, Mina fel on Din plan and Mina fel in Övning show in red; the moment partly understood, the checks of the moments behind Amina's wrong answers and the moments to read again on Teorikunskap's door in orange; the right answer, the moment understood and Elin's step done in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
 
 ```test
 id: TC-APP-159
@@ -2062,6 +2062,18 @@ level: system
 status: passed
 ```
 
+### TC-APP-168 Test areas against the pass mark
+
+Render in Swedish and with TalkBack Framsteg (S16) for a learner whose expected share of right answers is under the pass mark's share in one test area and over it in another, and the result of an exam simulation with 2 of 4 right answers in Testområde 1 and 4 of 4 in Testområde 2, with the pass mark 8 of 10. Expected: the bar of the area under the pass mark is orange and that of the area over it green, each bar marks the pass mark at 80 %, and TalkBack reads each area's share and the pass mark in words.
+
+```test
+id: TC-APP-168
+title: Test areas against the pass mark
+verifies: SWR-APP-212, SYS-028
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2130,3 +2142,4 @@ status: passed
 | 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |
 | 1.62 | 2026-12-22 | Change request for Home's next step and today's minutes (D-172): TC-APP-134 tests the reasons of the plan of D-167 on Home, TC-APP-141 the number of rules answered unevenly, and TC-APP-167 is new. |
 | 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
+| 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). |

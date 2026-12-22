@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.65
+version: 1.66
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1304,6 +1304,23 @@ parents: SYS-062, SYS-209, SYS-220
 sources: D-152, D-166, D-167
 verification: test
 rationale: The PO asked for the right colour where it is due, everywhere in the app, so that the learner sees at once what needs care (D-166). The colours are those of the moment's states (D-152), and the dot, the symbol and the words make the state clear without the colour (WCAG 2.2, 1.4.1). The plan's statuses other than the pause went with D-167.
+```
+
+### SWR-APP-212 Test areas against the pass mark
+
+The app shall show the share of right answers of each test area in Framsteg (S16) and in the result of an exam simulation on a bar that is orange under the pass mark's share of the scored questions and green at or over it, with the pass mark's share marked on the bar and said in words.
+
+```req
+id: SWR-APP-212
+title: Test areas against the pass mark
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-028, SYS-017, SYS-062
+sources: D-166, D-172, D-173
+verification: test
+rationale: The PO decided on 2026-12-22 that the areas of Framsteg and of an exam's result take the colours of Här står du (D-173), so that the learner sees at once which areas are under the pass mark. The mark on the bar and the words make it clear without the colour (WCAG 2.2, 1.4.1).
 ```
 
 ## 11. Offline use and sync
@@ -3654,3 +3671,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.63 | 2026-12-22 | Change request for Home's next step and today's minutes, as the PO approved the design (D-172): SWR-APP-170 gives the reasons of the plan of D-167, SWR-APP-182 the number of rules answered unevenly and what such a rule is, and SWR-APP-211 is new. |
 | 1.64 | 2026-12-22 | WP-136 builds Home's next step, today's minutes and Här står du (D-172). SWR-APP-170, SWR-APP-181 and SWR-APP-182 are verified, because TC-APP-134, TC-APP-167 and TC-APP-141 passed. |
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
+| 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. |

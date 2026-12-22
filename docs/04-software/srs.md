@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.17
+version: 1.18
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-211 | 211 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-212 | 212 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-459 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 455 in force, 316 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 115 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+460 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 456 in force, 317 are for the pilot, 118 for the public launch and 21 for later. 333 are must, 116 should and 7 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
 
 ## Change log
 
@@ -168,3 +168,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.15 | 2026-12-22 | Change request for D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap, under SYS-045. The document map and the summary count them. |
 | 1.16 | 2026-12-22 | SWR-APP-210 offers the pages of the plan on Din plan, under SYS-045. The document map and the summary count it. |
 | 1.17 | 2026-12-22 | SWR-APP-211 shows today's minutes on Din plan's door on Home, under SYS-220 (D-172). The document map and the summary count it. |
+| 1.18 | 2026-12-22 | SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, under SYS-028, SYS-017 and SYS-062 (D-173). The document map and the summary count it. |
