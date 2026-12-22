@@ -70,8 +70,11 @@ const segments = (k, total, track = '#ffffff') => `<div class="psegs">${Array.fr
 
 // The card on top, in Övning's turquoise: what Börja öva starts and why, its figure on a bar, and the drawing of
 // the part it opens. Every state keeps this shape, so that the card keeps its place as the learner goes on.
-const prHero = ({ label, title, meter, figure, figColour = 'var(--text)', line, art }) => `<div class="hcard prhero">
-    <div class="prtop"><div class="say"><div class="hl" style="color:${PC.ink}">${label}</div><div class="t">${title}</div></div><div class="prart">${art}</div></div>
+// Another part's colours give the card its light and shadows, as HeroCard's look does in the app (Teorikunskap, D-183).
+const inkShade = (ink, alpha) => `rgba(${rgbOf(ink).join(', ')}, ${alpha})`;
+const heroLook = look => look === PC ? '' : ` style="background:linear-gradient(155deg, ${mixHex(look.tint, '#ffffff', 0.4)} 0%, ${mixHex(look.tint, look.pill, 0.45)} 100%);box-shadow:inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px ${inkShade(look.ink, 0.09)}"`;
+const prHero = ({ label, title, meter, figure, figColour = 'var(--text)', line, art, look = PC }) => `<div class="hcard prhero"${heroLook(look)}>
+    <div class="prtop"><div class="say"><div class="hl" style="color:${look.ink}">${label}</div><div class="t">${title}</div></div><div class="prart"${look === PC ? '' : ` style="box-shadow:0 1px 2px rgba(30, 42, 59, .08), 0 4px 12px ${inkShade(look.ink, 0.14)}"`}>${art}</div></div>
     <div class="hmeter">${meter}<b class="fig" style="color:${figColour}">${figure}</b></div>
     <div class="hline">${line}</div></div>`;
 const NOAH_HERO = prHero({ label: 'Börja här', title: 'Blandade frågor', meter: progressBar(0), figure: '0 av 20',
