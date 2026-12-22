@@ -4,7 +4,8 @@
 // parts where the learner studied, each in its part's colour from light at
 // the top to deep at the foot, with a fine white gap between two parts and a
 // soft shadow; a day without study as a grey stub; today's minutes over its
-// bar; the lines of every 30 minutes and the daily goal; and then where the
+// bar, moved toward the start as far as it must to stay clear of the words at
+// the chart's end; the lines of every 30 minutes and the daily goal; and then where the
 // time went, as one bar split by part and each part in words with its
 // drawing and its minutes, the most first (SWR-APP-199). The arrows step 7
 // days back to the week of the first day of study, and forward to the last 7
@@ -13,7 +14,7 @@
 import type { StudyPart } from '@kortklar/core';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -389,6 +390,12 @@ function Plot({
   const near = (minutes: number) =>
     goal !== undefined && Math.abs((minutes - goal) * chart.scale) < 18 * textScale;
   const labelWidth = 34 * textScale * fit;
+  // The width of the bars together, from which today's bubble knows its room.
+  const [barsWidth, setBarsWidth] = useState(0);
+  // How far today's bubble may reach from the middle of its bar toward the end:
+  // half the bar's column and the gap before the words at the end, but 4 dp.
+  const bubbleRoom =
+    barsWidth === 0 ? undefined : barsWidth / Math.max(1, week.days.length) / 2 + 10 * fit;
 
   function barLabel(day: WeekDay): string {
     const name =
@@ -443,7 +450,14 @@ function Plot({
             </Tick>
           )}
         </View>
-        <View style={[styles.bars, { end: gutter, bottom: lift * fit }]}>
+        <View
+          style={[styles.bars, { end: gutter, bottom: lift * fit }]}
+          testID="plan-week-bars"
+          onLayout={(event) => {
+            const { width } = event.nativeEvent.layout;
+            setBarsWidth((known) => (known === width ? known : width));
+          }}
+        >
           {week.days.map((day, index) => {
             const bar = chart.bars[index] ?? chart.bars[0];
             const minutesToday = day.day === today ? Math.round(day.total) : 0;
@@ -462,7 +476,10 @@ function Plot({
                   ]}
                 />
                 {minutesToday > 0 ? (
-                  <Bubble text={t('plan.week.minutes', { minutes: minutesToday })} />
+                  <Bubble
+                    text={t('plan.week.minutes', { minutes: minutesToday })}
+                    room={bubbleRoom}
+                  />
                 ) : null}
                 {bar === undefined ? null : <Bar bar={bar} />}
               </View>
@@ -620,10 +637,18 @@ function Sheen() {
   );
 }
 
-/** Today's minutes in a dark bubble over its bar. */
-function Bubble({ text }: { text: string }) {
+/**
+ * Today's minutes in a dark bubble over its bar. The bubble stands in the
+ * middle over the bar, and moves toward the start as far as it must so that
+ * it reaches no further than `room` toward the end, where the minutes of the
+ * lines and the goal's word stand; its pointer stays over the bar.
+ */
+function Bubble({ text, room }: { text: string; room: number | undefined }) {
   const fit = useFit();
   const { fontScale } = useWindowDimensions();
+  const { direction } = useLanguage();
+  const [width, setWidth] = useState(0);
+  const shift = room === undefined ? 0 : Math.max(0, width / 2 - room);
   return (
     <Animated.View
       entering={FadeIn.duration(move.duration)}
@@ -637,8 +662,19 @@ function Bubble({ text }: { text: string }) {
       <View
         style={[
           styles.bubble,
-          { minHeight: 24 * fit, borderRadius: 12 * fit, paddingHorizontal: 9 * fit },
+          {
+            minHeight: 24 * fit,
+            borderRadius: 12 * fit,
+            paddingHorizontal: 9 * fit,
+            // Always a transform: React Native fails on one that turns undefined.
+            transform: [{ translateX: shift === 0 ? 0 : direction === 'rtl' ? shift : -shift }],
+          },
         ]}
+        onLayout={(event) => {
+          const next = event.nativeEvent.layout.width;
+          setWidth((known) => (known === next ? known : next));
+        }}
+        testID="plan-week-bubble"
       >
         <AppText style={styles.bubbleText} numberOfLines={1}>
           {text}

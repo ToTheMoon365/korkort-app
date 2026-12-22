@@ -19,10 +19,12 @@ import {
 } from '@kortklar/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { Dimensions } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { dateOf } from '../dates';
+import { fitOf } from '../design/fit';
 import { learnerAnswers } from '../newLearner/answers';
 import * as planFacts from '../plan/planFacts';
 import type { DoneToday } from '../plan/planFacts';
@@ -694,6 +696,29 @@ describe('Din vecka (SWR-APP-198 to SWR-APP-200)', () => {
     ]);
     expect(screen.getByTestId('plan-week-theory')).toHaveTextContent(/28 min/u);
     expectAccessible();
+  });
+
+  it("keeps today's minutes over its bar, and moves them toward the start only as far as they must to stay clear of the words at the chart's end", async () => {
+    studyTheWeek();
+    await openPlan();
+    const { width, height } = Dimensions.get('window');
+    const fit = fitOf(width, height);
+    const layout = (testID: string, size: number) =>
+      fireEvent(screen.getByTestId(testID), 'layout', {
+        nativeEvent: { layout: { x: 0, y: 0, width: size, height: 24 } },
+      });
+    // Seven columns of 34 dp: the bubble may reach 17 dp and the gap of 10 dp from the bar's middle.
+    await layout('plan-week-bars', 238);
+
+    await layout('plan-week-bubble', 50);
+    expect(screen.getByTestId('plan-week-bubble')).toHaveStyle({
+      transform: [{ translateX: 0 }],
+    });
+
+    await layout('plan-week-bubble', 100);
+    expect(screen.getByTestId('plan-week-bubble')).toHaveStyle({
+      transform: [{ translateX: -(50 - 17 - 10 * fit) }],
+    });
   });
 
   it('TC-APP-157 steps back to the 7 days of the first day of study, and forward again to the last 7 days', async () => {
