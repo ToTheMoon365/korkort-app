@@ -127,6 +127,8 @@
   const constraint = (side, at = 0.5) => ({ t: [at, 0], b: [at, 1], l: [0, at], r: [1, at] })[side];
 
   function route(e) {
+    // A level edge enters its target at the height at which it leaves its source, which is the smaller of the two.
+    if (e.level) { const src = anchor(N[e.from], e.fs, e.fa), to = N[e.to]; e.ta = (e.ts === 'l' || e.ts === 'r') ? (src.y - to.y) / to.h : (src.x - to.x) / to.w; }
     const B = anchor(N[e.to], e.ts, e.ta);
     // A straight edge leaves its source at the height of the target's anchor.
     if (e.straight) { const src = N[e.from]; e.fa = (e.fs === 'l' || e.fs === 'r') ? (B.y - src.y) / src.h : (B.x - src.x) / src.w; }
