@@ -30,6 +30,7 @@ import { SvgXml } from 'react-native-svg';
 import { useAccount } from '../account/AccountProvider';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
+import { askToNotify, notifyAnswered } from '../coach/answerNotification';
 import { askCoach, type CoachUpdate } from '../coach/client';
 import { CoachAnswer } from '../coach/CoachAnswer';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
@@ -461,6 +462,7 @@ function CoachConversation({
     const askedAt = Date.now();
     dispatch({ type: 'ask', question: text, preview, askedAt });
     sendHaptic();
+    void askToNotify(t('coach.notifyChannel'));
     setDraft('');
     const question = {
       packageId: subject.question.package,
@@ -490,6 +492,7 @@ function CoachConversation({
           });
         }
         coachAnsweredHaptic();
+        void notifyAnswered({ title: t('coach.notifyTitle'), body: t('coach.notifyBody') });
         AccessibilityInfo.announceForAccessibility(t('coach.answered'));
       }
       if (preview && update.type === 'end' && update.questionsLeft === 0) {
