@@ -33,15 +33,25 @@ import { StateDialog } from '../book/StateDialog';
 import { LockMark, StateSymbol } from '../book/StateSymbol';
 import { lastLesson } from '../book/lastLesson';
 import { useCountWord, useStateWord } from '../book/stateWords';
-import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
-import { colours, fontSizes, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
+import {
+  colours,
+  fontSizes,
+  meaningColours,
+  minTouchSize,
+  pageMargin,
+  partSizes,
+  spacing,
+} from '../design/tokens';
+import { PartDrawing } from '../home/PartDrawing';
+import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { HeroCard, ProgressMeter } from '../practice/HeroCard';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 
@@ -164,15 +174,13 @@ function Book({ release }: { release: InstalledRelease }) {
         </AppText>
         {next !== undefined && nextLesson !== undefined ? (
           <NextLesson
-            packageId={packageId}
             item={next}
             lesson={nextLesson}
             chapter={book.chapters.find((chapter) => chapter.id === next.moment.testArea)}
             started={book.started}
             free={withoutAccess}
-            onOpen={() => {
-              openLesson(next.moment.id);
-            }}
+            understood={book.chapters.reduce((sum, chapter) => sum + chapter.understood, 0)}
+            total={book.momentCount}
           />
         ) : null}
         {withoutAccess ? (
@@ -270,7 +278,6 @@ function Book({ release }: { release: InstalledRelease }) {
 }
 
 interface NextLessonProps {
-  packageId: string;
   item: BookMoment;
   lesson: StoredLesson;
   chapter: BookChapter | undefined;
@@ -278,74 +285,47 @@ interface NextLessonProps {
   started: boolean;
   /** Whether the learner reads without access, so that the card says that the lesson is free. */
   free: boolean;
-  onOpen: () => void;
+  /** How many of the package's moments the learner has understood, which the bar shows (SWR-APP-240). */
+  understood: number;
+  /** How many moments the package has. */
+  total: number;
 }
 
-/** The lesson to read next, on Boken's colour, with the first picture of the lesson. */
-function NextLesson({ packageId, item, lesson, chapter, started, free, onOpen }: NextLessonProps) {
+/**
+ * The lesson to read next, in the card on top of Övning in Teorikunskap's
+ * colours (D-183): its label, the moment, the part's drawing, the green bar
+ * of the moments understood out of all, full when every one is
+ * (SWR-APP-240), and the lesson's chapter and minutes. The button at the foot
+ * opens the lesson, as Börja öva does in Övning.
+ */
+function NextLesson({ item, lesson, chapter, started, free, understood, total }: NextLessonProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
   const name = textIn(item.moment.name, language);
   const minutes = readingMinutes(lesson);
-  const label = started ? t('book.readNext') : t('book.startHere');
+  const done = total > 0 && understood >= total;
+  const label = done ? t('book.readAgain') : started ? t('book.readNext') : t('book.startHere');
   const meta = free
     ? t('book.freeToRead', { minutes })
     : t('book.readIn', {
         chapter: chapter === undefined ? '' : textIn(chapter.name, language).text,
         minutes,
       });
-  const picture = lesson.blocks.find((block) => block.type === 'picture');
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${label}: ${name.text}. ${meta}`}
-      onPress={onOpen}
-      style={({ pressed }) => [
-        styles.hero,
-        {
-          minHeight: minTouchSize * fit,
-          marginTop: spacing.m * fit,
-          borderRadius: 20 * fit,
-          gap: 14 * fit,
-          paddingVertical: 14 * fit,
-          paddingStart: spacing.m * fit,
-          paddingEnd: 14 * fit,
-        },
-        pressed && styles.heroPressed,
-      ]}
+    <HeroCard
+      label={label}
+      title={name.text}
+      titleLanguage={name.language}
+      art={<PartDrawing part="book" size={56 * fit} />}
+      meter={<ProgressMeter share={total === 0 ? 0 : understood / total} testID="book-next-bar" />}
+      figure={t('book.understoodCount', { done: understood, total })}
+      figureColour={done ? meaningColours.good.ink : colours.text}
+      line={meta}
+      spoken={`${label}: ${name.text}. ${t('book.understoodSpoken', { done: understood, total })}. ${meta}`}
+      look={partColours.book}
       testID="book-next"
-    >
-      <View style={styles.rowText}>
-        <AppText style={styles.heroLabel}>{label}</AppText>
-        <ContentText language={name.language} style={[styles.heroTitle, { marginTop: 2 * fit }]}>
-          {name.text}
-        </ContentText>
-        <AppText variant="muted" style={{ marginTop: spacing.xs * fit }}>
-          {meta}
-        </AppText>
-      </View>
-      {picture?.type === 'picture' ? (
-        <View
-          style={[
-            styles.heroPicture,
-            {
-              width: 96 * fit,
-              height: 96 * fit,
-              borderRadius: 14 * fit,
-              padding: spacing.m * fit - spacing.xs * fit,
-            },
-          ]}
-        >
-          <ContentImage
-            packageId={packageId}
-            file={picture.file}
-            alt={undefined}
-            style={styles.fill}
-          />
-        </View>
-      ) : null}
-    </Pressable>
+    />
   );
 }
 
@@ -673,33 +653,6 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colours.mutedText,
-  },
-  hero: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: bookColours.tint,
-  },
-  heroPressed: {
-    backgroundColor: bookColours.pill,
-  },
-  heroLabel: {
-    color: bookColours.ink,
-    fontSize: fontSizes.small,
-    fontWeight: '600',
-  },
-  heroTitle: {
-    fontSize: fontSizes.question,
-    fontWeight: '600',
-  },
-  heroPicture: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colours.surface,
-    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.08), 0 4px 10px rgba(30, 42, 59, 0.08)',
-  },
-  fill: {
-    width: '100%',
-    height: '100%',
   },
   unlock: {
     flexDirection: 'row',

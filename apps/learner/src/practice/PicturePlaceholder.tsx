@@ -44,7 +44,7 @@ export function PicturePlaceholder({ testArea, look }: { testArea: string; look:
       style={[
         styles.frame,
         {
-          marginTop: 14 * fit,
+          marginTop: 8 * fit,
           height: 176 * fit,
           borderRadius: 20 * fit,
           backgroundColor: look.tint,

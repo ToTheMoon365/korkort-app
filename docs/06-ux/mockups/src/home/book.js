@@ -187,29 +187,41 @@ const chapter = (index, { states = {}, free = false, open = false, to = 99 } = {
       <span class="cchev" style="transform:rotate(${open ? 180 : 0}deg)">${icon('chevron-down', 22, 'var(--muted)', 2.2)}</span></div>${rows}</div>`;
 };
 // The lesson to read next, on top: the moment of now, or the lesson the learner last opened.
-const bookHero = ({ label, id, meta, picture }) => `<div class="hcard bookhero" style="background:${BK.tint}">
-    <div class="say"><div class="hl" style="color:${BK.ink}">${label}</div><div class="t">${momentOf(id).name}</div><div class="meta">${meta}</div></div>
-    <div class="bpic">${scene(...picture)}</div></div>`;
+// The card on top since D-183: Övning's card (prHero in practice.js) in Teorikunskap's colours, with the green bar
+// of the moments understood out of all, full when every one is. The views call it as they render, after
+// practice.js has loaded.
+const understoodOf = states => Object.values(states).filter(state => state === 'understood').length;
+const bookHero = ({ label, id, meta, understood }) => prHero({ label, title: momentOf(id).name,
+  meter: progressBar(understood / MOMENT_COUNT), figure: `${understood} av ${MOMENT_COUNT}`,
+  figColour: understood === MOMENT_COUNT ? FLAG.good.ink : 'var(--text)', line: meta, art: bookIcon2(56), look: BK });
 
 const BOOK_TITLE = heading('Teorin bakom svaren', `${MOMENT_COUNT} moment i fem kapitel. Läs eller lyssna, och visa sedan att du förstått.`);
-const ELIN_HERO = bookHero({ label: 'Läs härnäst', id: NOW, meta: 'Trafikregler · läs på 5 min', picture: ['crossroads', 96, 96, THUMB] });
+// Teorikunskap's tag and head as the app has them since D-163.
+const TK = { ...BK, name: 'Teorikunskap' };
+const TK_TITLE = heading('Teorin bakom svaren', `${MOMENT_COUNT} moment i fem kapitel. Läs lektionen och visa sedan att du förstått.`);
+const elinHero = () => bookHero({ label: 'Läs härnäst', id: NOW, meta: 'Trafikregler · läs på 5 min', understood: understoodOf(ELIN_STATES) });
 const chapters = (states, open = -1, extra = {}) => MOMENTS.map((_, i) => chapter(i, { states, open: i === open, ...extra })).join('');
-const bookPage = () => `${BOOK_TITLE}${ELIN_HERO}<div class="chapters">${chapters(ELIN_STATES)}</div>`;
+const bookPage = (title = BOOK_TITLE) => `${title}${elinHero()}<div class="chapters">${chapters(ELIN_STATES)}</div>`;
 // Further down, after a tap on the chapter of the rules: its moments open under its head.
 const BOOK_RULES_SCROLL = 330;
 const bookPageRules = () => bookPage().replace(chapters(ELIN_STATES), chapters(ELIN_STATES, 3, { to: 9 }));
-const bookPageFree = () => `${BOOK_TITLE}
-    ${bookHero({ label: 'Börja här', id: FREE[0], meta: 'Fri att läsa · 5 min', picture: ['crossroads', 96, 96, { ...THUMB, police: true }] })}
+// Every moment understood: the bar is full and its figure green, and the card offers the first moment of the
+// plan to read again (D-183).
+const ALL_UNDERSTOOD = Object.fromEntries(PLAN.map(m => [m.id, 'understood']));
+const bookPageDone = () => `${TK_TITLE}${bookHero({ label: 'Läs igen', id: PLAN[0].id,
+  meta: `${AREA[PLAN[0].area].name} · läs på 5 min`, understood: MOMENT_COUNT })}<div class="chapters">${chapters(ALL_UNDERSTOOD)}</div>`;
+const bookPageFree = (title = BOOK_TITLE) => `${title}
+    ${bookHero({ label: 'Börja här', id: FREE[0], meta: 'Fri att läsa · 5 min', understood: 0 })}
     <div class="prow signin"><span class="lockround" style="background:${BK.pill}">${icon('lock', 18, BK.ink, 2.2)}</span><div class="txt"><div class="name">Logga in för alla ${MOMENT_COUNT} moment</div>
       <div class="line">Tre moment är fria att prova</div></div>${chevron('var(--muted)')}</div>
     <div class="chapters">${chapter(0, { free: true, open: true, to: 4 })}</div>`;
 
 // A screen of Boken: the back button, the tag of Boken, the page and its button. `scroll` moves the page
 // under the bar of the back button, which gets a line when the page has scrolled.
-const bookScreen = ({ body, button, quiet = [], scroll = 0, extra = '', top = 92, foot }) => `<div class="phone">
+const bookScreen = ({ body, button, quiet = [], scroll = 0, extra = '', top = 92, foot, tag = BK }) => `<div class="phone">
     <div class="layer"><div class="part" style="top:${top - scroll}px">${body}</div></div>
     ${scroll > 0 ? '<div class="bar"></div>' : ''}<div class="footfade"></div>
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(BK)}</div>${extra}
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(tag)}</div>${extra}
     <div class="gb"></div>${foot ?? footer({ labels: [[button, 1]], quiet })}${statusBar}</div>`;
 
 // ---------------------------------------------------------------- S40 A lesson
@@ -240,8 +252,8 @@ const option = (text, kind) => kind === 'right' ? `<div class="opt right">${badg
   : `<div class="opt"><span class="radio"></span><span>${text}</span></div>`;
 const EXPLAIN = 'När du kör ut från en parkering släpper du fram alla på vägen, från båda hållen. Högerregeln gäller inte här.';
 const questionPage = chosen => `<div class="llabel" style="color:${BK.ink}">Fråga 2 av 4</div>
-    <div class="qtext">Du kör ut från en parkering, och en bil kommer från vänster. Vem ska släppa fram den andra?</div>
-    <div class="hcard qpic" style="background:${BK.tint}">${scene('parking', 353, 108)}</div>
+    <div class="hcard qpic first" style="background:${BK.tint}">${scene('parking', 353, 108)}</div>
+    <div class="qtext after">Du kör ut från en parkering, och en bil kommer från vänster. Vem ska släppa fram den andra?</div>
     <div class="opts">${OPTIONS.map((text, i) => option(text, i === 0 ? 'right' : i === chosen ? 'wrong' : '')).join('')}</div>`;
 // The feedback after each answer (SWR-APP-161): whether it was right, the explanation and its source, and
 // the next question where every screen has its button.
@@ -345,6 +357,10 @@ const BOOK = {
   book: () => bookScreen({ body: bookPage(), button: 'Läs lektionen' }),
   rules: () => bookScreen({ body: bookPageRules(), button: 'Läs lektionen', scroll: BOOK_RULES_SCROLL }),
   free: () => bookScreen({ body: bookPageFree(), button: 'Börja läsa' }),
+  // Teorikunskap with Övning's card on top (D-183): before the first check, a week in, and every moment understood.
+  cardFree: () => bookScreen({ body: bookPageFree(TK_TITLE), button: 'Börja läsa', tag: TK }),
+  card: () => bookScreen({ body: bookPage(TK_TITLE), button: 'Läs lektionen', tag: TK }),
+  cardDone: () => bookScreen({ body: bookPageDone(), button: 'Läs lektionen', tag: TK }),
   lesson: () => bookScreen({ body: lessonPage(), button: 'Gör kontrollen', quiet: [['centre', 1, 0, '<span class="today">4 frågor · ca 2 min</span>']],
     extra: listen() + readLine(0.32) }),
   right: () => checkScreen(0),

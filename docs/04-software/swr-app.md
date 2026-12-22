@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.69
+version: 1.75
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -946,6 +946,210 @@ parents: SYS-029
 sources: D-175, ADR-005
 verification: test
 rationale: The learner sees what the coach answers about, so that it is not taken for a general chat (SWR-AI-005, D-175).
+```
+
+### SWR-APP-228 Test coach in a development build
+
+A development build of the app without the API's address shall answer the learner's coach questions without sign-in with a test coach on the device, which waits 1.5 seconds and then writes, word by word, a fixed answer under the label Förhandsvisning that says that the AI coach is not set up yet.
+
+```req
+id: SWR-APP-228
+title: Test coach in a development build
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-177, D-137, D-116
+verification: test
+rationale: The PO can try the coach's conversation on a phone before the pilot's server runs, without any call to the AI model (D-042), and the label does not claim that AI wrote the fixed answer.
+```
+
+### SWR-APP-229 Test coach's questions of the day
+
+The test coach shall allow 3 questions per calendar day of the device, and the coach shall show how many of them are left from its opening.
+
+```req
+id: SWR-APP-229
+title: Test coach's questions of the day
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-037
+sources: D-177
+verification: test
+rationale: The PO sees the count of questions left go down and the limit close the field, as they will with the pilot's server (SWR-APP-041).
+```
+
+### SWR-APP-230 Coach typing indicator
+
+Until the first part of the coach's answer arrives, the app shall show in the coach's bubble three dots that rise in turn, which stand still when the phone asks for reduced motion.
+
+```req
+id: SWR-APP-230
+title: Coach typing indicator
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-036
+sources: D-177
+verification: test
+rationale: The learner sees at once that the coach is answering, during the seconds before its first words arrive (SYS-036).
+```
+
+### SWR-APP-231 Sheet when the free questions are used up
+
+When the answer to the test coach's last question of the day has arrived, the app shall say in a sheet that the free version's coach questions for today are used up and that the learner can ask again tomorrow.
+
+```req
+id: SWR-APP-231
+title: Sheet when the free questions are used up
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-037
+sources: D-177
+verification: test
+rationale: The learner learns why the coach stops answering at the moment that it happens, as the PO asked to see on 2026-12-22.
+```
+
+### SWR-APP-232 Coach haptics
+
+The app shall give a light haptic when the learner sends a coach question and a success haptic when the coach's answer has arrived in full, unless the learner has turned haptics off in the setting of SWR-APP-227.
+
+```req
+id: SWR-APP-232
+title: Coach haptics
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner feels that the question has gone and that the answer is complete, as Svara is felt in practice (SWR-APP-226).
+```
+
+### SWR-APP-233 Coach history
+
+The app shall keep each finished coach exchange on the device, and show the earlier exchanges of a question under the day on which they were asked when the coach opens for that question again.
+
+```req
+id: SWR-APP-233
+title: Coach history
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner can read an answer again without spending another question of the day, as the PO asked on 2026-12-22.
+```
+
+### SWR-APP-234 Notification of a coach answer
+
+When the coach's answer arrives in full while the app is in the background, the app shall show a notification that the coach has answered, without the question or the answer, if the learner allows notifications.
+
+```req
+id: SWR-APP-234
+title: Notification of a coach answer
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner can leave the app while the coach answers, and no text of the conversation shows on a locked screen.
+```
+
+### SWR-APP-235 Coach conversations
+
+The app shall show the coach exchanges of the studied package on a page of their own as one conversation for each practice question, the most recent conversation first under the day of its latest exchange, and open the coach with the whole history for a conversation that the learner chooses.
+
+```req
+id: SWR-APP-235
+title: Coach conversations
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180, D-179
+verification: test
+rationale: The learner finds an earlier answer without answering its question again, as the PO asked on 2026-12-22.
+```
+
+### SWR-APP-236 Search in the coach conversations
+
+The page of the coach conversations shall show only the conversations whose practice question, learner's questions or coach's answers contain the search text, regardless of capital letters.
+
+```req
+id: SWR-APP-236
+title: Search in the coach conversations
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The history grows quickly, as the PO said on 2026-12-22.
+```
+
+### SWR-APP-237 Choices of the coach conversations
+
+The page of the coach conversations shall offer the choices all, road signs and one for each test area of the package in the package's order, and show each choice other than all only when it has conversations.
+
+```req
+id: SWR-APP-237
+title: Choices of the coach conversations
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The learner narrows a long history by topic, and the page fills its choices from the questions without asking the learner for anything.
+```
+
+### SWR-APP-238 Coach conversations about road signs
+
+The app shall count a coach conversation as one about road signs when the picture of its practice question or of one of its options is a road sign of the package, or when the question cites a provision, by its name, number and section, that a road sign of the package cites.
+
+```req
+id: SWR-APP-238
+title: Coach conversations about road signs
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The questions need no field of their own, so the rule holds for every bank as it is imported.
+```
+
+### SWR-APP-239 Ways to the coach conversations
+
+The app shall lead to the page of the coach conversations from Övning, from the start of an exam when the package has coach conversations, and from the road sign library, with the choice road signs made, when the package has coach conversations about road signs.
+
+```req
+id: SWR-APP-239
+title: Ways to the coach conversations
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The way stands only where the questions come from, as the PO asked on 2026-12-22.
 ```
 
 ## 6. Study content
@@ -3445,6 +3649,23 @@ verification: test
 rationale: The long names of laws and regulations made a lesson dense, so a short name and one quiet line per source keep the text in front (D-160). The wording that a section opens shows the full name (SWR-APP-011).
 ```
 
+### SWR-APP-240 Moments understood in Teorikunskap
+
+Teorikunskap shall show in its card on top how many of the package's moments the learner has understood out of all its moments, as a figure and as a bar that is full when every moment is understood.
+
+```req
+id: SWR-APP-240
+title: Moments understood in Teorikunskap
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-209
+sources: D-183
+verification: test
+rationale: The bar grows with each moment the learner understands, as the card on top of Övning grows with the answers, so that Teorikunskap shows how far the learner has come, as the PO asked on 2026-12-22.
+```
+
 ## 21. Today's session and the plan follower
 
 Din plan gives the learner today's session and says every day whether the plan holds (D-165). Today's session and the plan follower are defined in the SyRS, section 5. The chart of the plan, in `docs/03-system/flowcharts/04-home`, shows how they work.
@@ -3931,3 +4152,9 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
 | 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |
 | 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |
+| 1.70 | 2026-12-22 | D-177 adds the test coach of a development build without the API's address: SWR-APP-228 its answer, SWR-APP-229 its 3 questions a day, SWR-APP-230 the typing dots of every coach answer and SWR-APP-231 the sheet when the free questions of the day are used up (WP-149). |
+| 1.71 | 2026-12-22 | D-179 adds the haptics of the coach (SWR-APP-232), its history on the device (SWR-APP-233) and a notification when its answer arrives in the background (SWR-APP-234) (WP-149). |
+| 1.72 | 2026-12-22 | D-180 adds the page of the coach conversations: SWR-APP-235 the conversations, SWR-APP-236 the search, SWR-APP-237 the choices, SWR-APP-238 the rule for a conversation about road signs and SWR-APP-239 the ways from Övning, the start of an exam and the road sign library (WP-151). |
+| 1.73 | 2026-12-22 | The PO accepted SWR-APP-228 to SWR-APP-239 on 2026-12-22 after testing them on the phone. They are verified, because TC-APP-185 to TC-APP-196 passed (WP-149, WP-151). |
+| 1.74 | 2026-12-22 | D-183 adds SWR-APP-240: Teorikunskap shows the moments understood out of all in its card on top, as a figure and a bar (WP-152). |
+| 1.75 | 2026-12-22 | The PO accepted SWR-APP-240 on the phone on 2026-12-22. It is verified, because TC-APP-197 passed (WP-152). |

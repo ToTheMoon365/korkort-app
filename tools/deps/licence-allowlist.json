@@ -21,6 +21,46 @@
       "name": "fast-sha256",
       "licence": "Unlicense",
       "decision": "D-120"
+    },
+    {
+      "name": "com.android.installreferrer:installreferrer",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.android.gms:play-services-base",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.android.gms:play-services-basement",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.android.gms:play-services-cloud-messaging",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.android.gms:play-services-stats",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.android.gms:play-services-tasks",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.firebase:firebase-iid-interop",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
+    },
+    {
+      "name": "com.google.firebase:firebase-measurement-connector",
+      "licence": "LicenseRef-Android-SDK-License",
+      "decision": "D-182"
     }
   ]
 }

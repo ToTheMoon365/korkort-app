@@ -1,10 +1,13 @@
 import { signChoiceCount } from '@kortklar/core';
-import { publishedRoadSigns, type StoredRoadSign } from '@kortklar/local-store';
-import { useRouter } from 'expo-router';
+import { publishedRoadSigns, type Database, type StoredRoadSign } from '@kortklar/local-store';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { CoachConversationsLink } from '../coach/CoachConversationsLink';
+import { readConversations } from '../coach/conversations';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -33,6 +36,12 @@ export function SignLibraryScreen() {
   );
 }
 
+/** The conversations about road signs of the package, or none without a package. */
+function countRoadSignConversations(db: Database, packageId: string | undefined): number {
+  if (packageId === undefined) return 0;
+  return readConversations(db, packageId).filter((one) => one.aboutRoadSigns).length;
+}
+
 function SignLibrary() {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -42,6 +51,15 @@ function SignLibrary() {
   const signs = release === undefined ? [] : publishedRoadSigns(db, release.package);
   const categories = release?.definition.roadSignCategories ?? [];
   const canPractise = signs.length >= signChoiceCount;
+  // The library leads to the conversations about road signs when there are any (SWR-APP-239).
+  const [roadSignConversations, setRoadSignConversations] = useState(() =>
+    countRoadSignConversations(db, release?.package),
+  );
+  useFocusEffect(
+    useCallback(() => {
+      setRoadSignConversations(countRoadSignConversations(db, release?.package));
+    }, [db, release?.package]),
+  );
 
   function practise(mode: 'sign-to-name' | 'name-to-sign') {
     router.push({ pathname: '/signs/practice', params: { mode } });
@@ -74,6 +92,9 @@ function SignLibrary() {
               }}
             />
             {!canPractise && <AppText variant="muted">{t('signs.tooFew')}</AppText>}
+            {roadSignConversations > 0 && (
+              <CoachConversationsLink part="signs" count={roadSignConversations} />
+            )}
             {categories.map((category) => {
               const inCategory = signs.filter((sign) => sign.category === category.id);
               if (inCategory.length === 0) return null;

@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.30
+version: 0.31
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -103,6 +103,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 |---|---|---|---|---|---|---|
 | PD-010 | A coach conversation (tables `coach_conversations` and `coach_turns`), linked to the account: the package and the practice question, the time of the last message, and each question of the learner with contact details replaced, with the coach's answer and the time. The number of questions that the learner asked today (table `coach_question_counts`), which the daily limit uses. | Answer follow-up questions in the same conversation, and apply the daily limit. | Contract | API database | Conversations: 90 days after the last message. Counts: until the day ends in Swedish time. A daily job deletes both (SWR-AI-024). | SWR-AI-002, SWR-AI-009, SWR-AI-023, SWR-AI-024 |
 | PD-011 | The text sent to the model: the question with contact details replaced, the earlier turns of the conversation, the practice question with its explanations, and the wording of the cited provisions. No account ID, name or contact details are sent. | Answer the coach question. | Contract | Amazon Bedrock in the EU (SVC-002) | Not stored. Bedrock's data retention is set to `none`, and invocation logging is off (ADR-005). | SWR-AI-002, SWR-AI-022, SWR-AI-023 |
+| PD-031 | The coach history on the device (table `coach_exchanges`): for each answered coach question, the package and the practice question, the learner's question as written, the coach's answer, the IDs of the provisions that it cites, whether the test coach of a development build gave it (D-177), and the time. The learner is asked not to write personal data in a question (SWR-APP-039). | Show the earlier questions and answers of a practice question when the coach opens for it again, so that the learner need not ask again (SWR-APP-233). | Contract. In the pilot it never leaves the device. | Device | Until the app is removed. | SWR-APP-233 |
 
 ### 4.4 Reports and measures
 
@@ -235,3 +236,4 @@ None yet.
 | 0.28 | 2026-12-21 | WP-140: PD-029 is the study time of each activity and day, which the plan of Din plan uses and which stays on the device in the pilot (SWR-APP-173, SWR-APP-197). The privacy notice 1.6 says it. |
 | 0.29 | 2026-12-21 | WP-125 (D-167, D-168): PD-030 is Din plan's plan of the day: the order and the daily goal that hold for the rest of the day, and the day since when the learner is kortklar. It stays on the device with the address of the account. The privacy notice 1.7 says it. |
 | 0.30 | 2026-12-22 | WP-136 (D-172): PD-030 also keeps whether the learner has seen the first result, Här står du, so that Home shows it only once for each account. The privacy notice 1.8 says it. |
+| 0.31 | 2026-12-22 | WP-149 (D-179): PD-031 is the coach history on the device. The notification of a coach answer is made on the phone and sends nothing. |

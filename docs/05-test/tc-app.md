@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.67
+version: 1.73
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1796,6 +1796,18 @@ level: component
 status: passed
 ```
 
+### TC-APP-197 Moments understood in Teorikunskap
+
+Open Teorikunskap before any check, then after a check that makes one moment understood, and then when every moment of the package is understood. Expected: the card on top shows 0 av 9 with an empty bar, then 1 av 9 with a bar of one ninth, and then 9 av 9 with a full bar and the figure in green. TalkBack reads the moments understood out of all with the card.
+
+```test
+id: TC-APP-197
+title: Moments understood in Teorikunskap
+verifies: SWR-APP-240
+level: component
+status: passed
+```
+
 ## 21. Today's session and the plan follower
 
 ### TC-APP-146 Plan simulation
@@ -2266,6 +2278,150 @@ level: component
 status: passed
 ```
 
+### TC-APP-185 Test coach
+
+In a development build without the API's address, open the coach from a practice answer, accept the AI notice and send "Varför?". Expected: the coach opens without sign-in, its bubble says that the coach is answering, and after 1.5 seconds the answer arrives word by word under the label Förhandsvisning, without the label Svar skapat av AI, and says that the AI coach is not set up yet. In a release build without the API's address, the coach says that it opens when the pilot's server runs.
+
+```test
+id: TC-APP-185
+title: Test coach
+verifies: SWR-APP-228
+level: component
+status: passed
+```
+
+### TC-APP-186 Test coach's questions of the day
+
+In a development build without the API's address, open the coach, ask three questions, leave and open it again, and then open it on the next day. Expected: the count shows 3 frågor kvar i dag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again.
+
+```test
+id: TC-APP-186
+title: Test coach's questions of the day
+verifies: SWR-APP-229
+level: component
+status: passed
+```
+
+### TC-APP-187 Coach typing indicator
+
+Send a coach question whose answer starts after a wait, first with reduced motion off and then with it on. Expected: until the first part arrives, the coach's bubble shows three dots that rise in turn, which the screen reader reads as Coachen svarar …, and the text takes their place when it arrives; with reduced motion the dots stand still.
+
+```test
+id: TC-APP-187
+title: Coach typing indicator
+verifies: SWR-APP-230
+level: component
+status: passed
+```
+
+### TC-APP-188 Sheet when the free questions are used up
+
+In a development build without the API's address, ask the test coach's three questions of the day. Expected: after the third answer has arrived, a sheet says that the free version's coach questions for today are used up and that the learner can ask again tomorrow; OK closes it, and the field stays closed.
+
+```test
+id: TC-APP-188
+title: Sheet when the free questions are used up
+verifies: SWR-APP-231
+level: component
+status: passed
+```
+
+### TC-APP-189 Coach haptics
+
+Send a coach question and wait for its whole answer, first with Vibrationer on and then with it off. Expected: Skicka gives a light haptic and the end of the answer a success haptic, and with Vibrationer off neither gives one.
+
+```test
+id: TC-APP-189
+title: Coach haptics
+verifies: SWR-APP-232
+level: component
+status: passed
+```
+
+### TC-APP-190 Coach history
+
+Ask the coach two questions about a practice question, leave the coach, and open it for the same question again that day and the next day. Expected: the earlier questions and answers show with their labels and cited provisions, under I dag that day and under I går the next day, and opening the coach does not change the count of questions left.
+
+```test
+id: TC-APP-190
+title: Coach history
+verifies: SWR-APP-233
+level: component
+status: passed
+```
+
+### TC-APP-191 Notification of a coach answer
+
+Send the first coach question and allow notifications; send another and put the app in the background before its answer has arrived; send a third and keep the app in the foreground. Expected: the app asks for leave to notify at the first question, a notification says Coachen har svarat with neither the question nor the answer when the second answer arrives, and the third gives no notification.
+
+```test
+id: TC-APP-191
+title: Notification of a coach answer
+verifies: SWR-APP-234
+level: component
+status: passed
+```
+
+### TC-APP-192 Coach conversations
+
+Ask the coach about one practice question yesterday and about another today, and open AI-coachen from Övning. Expected: today's conversation shows first under I dag and the other under I går, each with its practice question and the learner's latest question, and a tap on a conversation opens the coach for its question with its questions and answers.
+
+```test
+id: TC-APP-192
+title: Coach conversations
+verifies: SWR-APP-235
+level: component
+status: passed
+```
+
+### TC-APP-193 Search in the coach conversations
+
+With three conversations, search for a word of one answer, then for a word of another practice question written in capitals, then for a word in none. Expected: each search shows only the conversation that holds the word, and the last one says that no conversation holds it.
+
+```test
+id: TC-APP-193
+title: Search in the coach conversations
+verifies: SWR-APP-236
+level: component
+status: passed
+```
+
+### TC-APP-194 Choices of the coach conversations
+
+Have conversations about a question whose picture is a road sign and about questions of two test areas, and open AI-coachen from Övning. Expected: the choices are Alla, Vägmärken and the two test areas in the package's order, Alla is chosen, and each other choice shows only its conversations.
+
+```test
+id: TC-APP-194
+title: Choices of the coach conversations
+verifies: SWR-APP-237
+level: component
+status: passed
+```
+
+### TC-APP-195 Coach conversations about road signs
+
+Give the rule a question whose picture is a road sign of the package, one with a road sign as the picture of an option, one that cites the provision of a road sign, and one that does none of these. Expected: the first three are about road signs and the fourth is not.
+
+```test
+id: TC-APP-195
+title: Coach conversations about road signs
+verifies: SWR-APP-238
+level: unit
+status: passed
+```
+
+### TC-APP-196 Ways to the coach conversations
+
+Without coach conversations, open Övning, the start of an exam and the road sign library; then ask the coach about a question with a road sign, and open them again. Expected: without conversations, Övning shows AI-coachen grey and the other two show no way to it; afterwards all three show it with the number of conversations, and the library opens the page with Vägmärken chosen.
+
+```test
+id: TC-APP-196
+title: Ways to the coach conversations
+verifies: SWR-APP-239
+level: component
+status: passed
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2338,3 +2494,9 @@ status: passed
 | 1.65 | 2026-12-22 | D-175: TC-APP-169 to TC-APP-179 test Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons (SWR-APP-213 to SWR-APP-223, WP-137). |
 | 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |
 | 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |
+| 1.68 | 2026-12-22 | D-177: TC-APP-185 to TC-APP-188 test the test coach of a development build, its questions of the day, the typing dots and the sheet when the free questions of the day are used up (WP-149). |
+| 1.69 | 2026-12-22 | D-179: TC-APP-189 to TC-APP-191 test the haptics of the coach, its history on the device and the notification of an answer that arrives in the background (WP-149). |
+| 1.70 | 2026-12-22 | D-180: TC-APP-192 to TC-APP-196 test the page of the coach conversations, its search and choices, the rule for a conversation about road signs and the ways to the page (WP-151). |
+| 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
+| 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
+| 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |

@@ -70,8 +70,11 @@ const segments = (k, total, track = '#ffffff') => `<div class="psegs">${Array.fr
 
 // The card on top, in Övning's turquoise: what Börja öva starts and why, its figure on a bar, and the drawing of
 // the part it opens. Every state keeps this shape, so that the card keeps its place as the learner goes on.
-const prHero = ({ label, title, meter, figure, figColour = 'var(--text)', line, art }) => `<div class="hcard prhero">
-    <div class="prtop"><div class="say"><div class="hl" style="color:${PC.ink}">${label}</div><div class="t">${title}</div></div><div class="prart">${art}</div></div>
+// Another part's colours give the card its light and shadows, as HeroCard's look does in the app (Teorikunskap, D-183).
+const inkShade = (ink, alpha) => `rgba(${rgbOf(ink).join(', ')}, ${alpha})`;
+const heroLook = look => look === PC ? '' : ` style="background:linear-gradient(155deg, ${mixHex(look.tint, '#ffffff', 0.4)} 0%, ${mixHex(look.tint, look.pill, 0.45)} 100%);box-shadow:inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px ${inkShade(look.ink, 0.09)}"`;
+const prHero = ({ label, title, meter, figure, figColour = 'var(--text)', line, art, look = PC }) => `<div class="hcard prhero"${heroLook(look)}>
+    <div class="prtop"><div class="say"><div class="hl" style="color:${look.ink}">${label}</div><div class="t">${title}</div></div><div class="prart"${look === PC ? '' : ` style="box-shadow:0 1px 2px rgba(30, 42, 59, .08), 0 4px 12px ${inkShade(look.ink, 0.14)}"`}>${art}</div></div>
     <div class="hmeter">${meter}<b class="fig" style="color:${figColour}">${figure}</b></div>
     <div class="hline">${line}</div></div>`;
 const NOAH_HERO = prHero({ label: 'Börja här', title: 'Blandade frågor', meter: progressBar(0), figure: '0 av 20',
@@ -176,9 +179,10 @@ const placeholderOf = sign => `<div class="hcard qpic2 qplace" style="background
     </svg><span class="qsign">${icon(sign, 28, PC.ink)}</span></div>`;
 // The question: in a session of mixed questions its test area as a tag in Övning's colours, as the tags that
 // name what a page shows, and in a session of one area no tag, because the title names the area (D-176).
+// The picture comes first and the question under it, as in the real test (D-181).
 const questionBody = (state, tapOption = -1, { q = Q, tag = false } = {}) => `${tag ? `<span class="atag" style="background:${PC.pill};color:${PC.ink}">${q.area}</span>` : ''}
-    <div class="qtext${tag ? ' tagged' : ''}">${q.text}</div>
     ${q.sign ? placeholderOf(q.sign) : `<div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>`}
+    <div class="qtext">${q.text}</div>
     <div class="popts">${q.options.map((text, i) => optCard(text, kindOf(state, i, q), i === tapOption)).join('')}</div>`;
 // The feedback rises from the foot after Svara, as in Teorikunskap's check (SWR-APP-161): right or wrong, the
 // explanation, its source (S10), Fråga coachen (S17) and Rapportera fel (S20). Nästa fråga stands where the

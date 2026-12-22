@@ -121,6 +121,27 @@ describe('the licence of a native library', () => {
     );
   });
 
+  it("reads Google's licence of Play services by its name and address (D-182)", () => {
+    const android = 'LicenseRef-Android-SDK-License';
+    expect(
+      licenceOfModule(
+        module('com.google.android.gms', 'play-services-base', [
+          {
+            name: 'Android Software Development Kit License',
+            url: 'https://developer.android.com/studio/terms.html',
+          },
+        ]),
+      ),
+    ).toBe(android);
+    expect(
+      licenceOfModule(
+        module('g', 'a', [
+          { name: 'SDK terms', url: 'https://developer.android.com/studio/terms' },
+        ]),
+      ),
+    ).toBe(android);
+  });
+
   it('joins several licences with OR, as Maven lets the user choose', () => {
     expect(licenceOfModule(module('g', 'a', [apache, mit]))).toBe('Apache-2.0 OR MIT');
     expect(licenceOfModule(module('g', 'a', [apache, { name: 'Apache 2.0' }]))).toBe('Apache-2.0');
@@ -342,6 +363,36 @@ describe('the native notices', () => {
     expect(notices.texts['com.example:bundles-zlib']).toBe(
       'Apache License\n  Version 2.0\n\nzlib licence',
     );
+  });
+
+  it("lets one library of a group take its own text before the group's", () => {
+    const { notices, problems, unused } = buildNativeNotices(
+      [
+        module('androidx.datastore', 'datastore-core', [apache], '1.1.7'),
+        module('androidx.datastore', 'datastore-preferences-external-protobuf', [
+          { name: 'BSD-3-Clause' },
+        ]),
+      ],
+      [],
+      {
+        byLicence: sources.byLicence,
+        byGroup: {
+          'androidx.datastore:datastore-preferences-external-protobuf': {
+            fromFile: 'licence-texts/protobuf.txt',
+          },
+        },
+      },
+      {
+        ...read,
+        file: (file: string) => (file === 'licence-texts/protobuf.txt' ? 'BSD text' : apacheText),
+      },
+    );
+    expect(problems).toEqual([]);
+    expect(unused).toEqual([]);
+    expect(notices.libraries.map(({ name, licence, text }) => [name, licence, text])).toEqual([
+      ['androidx.datastore:datastore-core', 'Apache-2.0', 'Apache-2.0'],
+      ['androidx.datastore:datastore-preferences-external-protobuf', 'BSD-3-Clause', 'protobuf'],
+    ]);
   });
 
   it('needs a text of the group for a licence that names its copyright holders, such as MIT', () => {

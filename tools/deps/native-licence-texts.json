@@ -1,8 +1,12 @@
 {
   "byLicence": {
-    "Apache-2.0": "licence-texts/apache-2.0.txt"
+    "Apache-2.0": "licence-texts/apache-2.0.txt",
+    "LicenseRef-Android-SDK-License": "licence-texts/android-sdk-license.txt"
   },
   "byGroup": {
+    "androidx.datastore:datastore-preferences-external-protobuf": {
+      "fromFile": "licence-texts/protobuf.txt"
+    },
     "com.facebook.fresco": { "fromFile": "licence-texts/fresco.txt" },
     "com.facebook.hermes": { "fromFile": "licence-texts/hermes.txt" },
     "com.facebook.infer.annotation": { "fromFile": "licence-texts/infer.txt" },

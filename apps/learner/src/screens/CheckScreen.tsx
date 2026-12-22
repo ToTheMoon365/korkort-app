@@ -27,6 +27,7 @@ import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { RightMark, WrongMark } from '../design/AnswerMarks';
 import { ContentText } from '../design/ContentText';
+import { fullLines } from '../design/lineBreaks';
 import { Fit, useFit } from '../design/fit';
 import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
@@ -203,14 +204,24 @@ function Check({ release, open, fromLesson }: CheckProps) {
         <AppText style={styles.label}>
           {t('book.questionOf', { number: index + 1, total: questions.length })}
         </AppText>
+        {/* The picture comes first and the question under it, as in the real test (D-181). */}
+        <QuestionMedia packageId={release.package} question={question} language={language} />
         <ContentText
           language={text.language}
           accessibilityRole="header"
-          style={[styles.question, { marginTop: spacing.xs * fit }]}
+          {...fullLines}
+          style={[
+            styles.question,
+            {
+              marginTop:
+                (question.picture === undefined && question.scene === undefined
+                  ? spacing.xs
+                  : spacing.m) * fit,
+            },
+          ]}
         >
           {text.text}
         </ContentText>
-        <QuestionMedia packageId={release.package} question={question} language={language} />
         <View
           accessibilityRole="radiogroup"
           style={{ marginTop: spacing.m * fit - spacing.xs * fit, gap: spacing.s * fit }}

@@ -53,7 +53,8 @@
 // designed again for the plan and its follower (D-165) and drawn again for D-167: ?view=plan for three learners, and ?view=planstates
 // for the states of the follower, with ?view=planone&kind=elin for one phone at a time; ?view=next, Home's next step,
 // the minutes of today and the first result (WP-136); ?view=practice, S43 Övning (WP-137), and
-// ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time.
+// ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time;
+// ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183).
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -184,6 +185,31 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>The feedback</b> rises from the foot in 320 ms on the curve of the system's sheets, and Nästa fråga stands still where the button is.</li>
       <li><b>The questions</b> change with the tour's page motion, and the segments fill as they are answered.</li>
     </ul>`));
+} else if (VIEW === 'bookcard') {
+  const SIDE = X(4), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 300;
+  title = 'Teorikunskap: the card on top of Övning';
+  sub = `D-183, which the PO asked for and approved on the phone on 2026-12-22 (WP-152): Teorikunskap (S39) follows Övning (S43) and Din plan (S32). Its card on top is Övning's card in Teorikunskap's pistachio, with a green bar of the moments understood out of all. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [PRACTICE_VIEW.elin(), 'S43 Övning', 'the card it follows',
+      `Övning's card: what Börja öva starts, the part's drawing, a figure on a bar, and a line. Every state keeps this shape.`],
+    [BOOK.cardFree(), 'S39 Teorikunskap', 'before the first check',
+      `Börja här and the first moment of the plan. The bar is empty, 0 av ${MOMENT_COUNT}, and the line says that the lesson is free to read.`],
+    [BOOK.card(), 'S39 Teorikunskap', 'a week in',
+      `Läs härnäst and the moment of now. The green bar has grown with each moment understood, ${understoodOf(ELIN_STATES)} av ${MOMENT_COUNT}, and the line gives the chapter and the minutes. Läs lektionen at the foot opens it.`],
+    [BOOK.cardDone(), 'S39 Teorikunskap', 'every moment understood',
+      `The bar is full and its figure green. The card offers the first moment of the plan to read again.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>Övning's card (D-183).</b> The card on top of Teorikunskap takes the shape of Övning's card, in Teorikunskap's pistachio, so that the pages of the parts follow one pattern.</li>
+      <li><b>The moments understood.</b> A green bar of the package's moments understood out of all, with its figure, grows with each moment and is full when every one is (SWR-APP-240).</li>
+      <li><b>The lesson at the foot.</b> The lesson's picture leaves the card, and Läs lektionen at the foot opens the lesson, as Börja öva does in Övning.</li>
+    </ol>`));
 } else if (VIEW === 'states') {
   const SIDE = X(4), SIDE_W = 520;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 260;
@@ -680,7 +706,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const ROW2 = TOP + PH + 230, SIDE = X(7), SIDE_W = PW;
   SHEET_W = X(8) - GAP + M; SHEET_H = ROW2 + PH + 180;
   title = "Övning: the whole flow, from Home's door to every page under it";
-  sub = `WP-137 (#304), as the PO asked and approved on 2026-12-22, with the changes of the PO's test on the phone the same day (D-176): every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer, and a session of mixed questions. The questions are samples written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `WP-137 (#304), as the PO asked and approved on 2026-12-22, with the changes of the PO's test on the phone the same day (D-176): every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer, and a session of mixed questions. The questions are samples written from the law, each with its picture first and the question under it, as in the real test (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const row1 = [
     [PRACTICE_VIEW.home(), 'S01 Home', 'Elin taps Övning',
       `Övning's door, in turquoise, with her weakest area as its line.`],

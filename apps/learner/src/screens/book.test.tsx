@@ -6,14 +6,15 @@
 // cases TC-APP-143 and TC-APP-144 run here.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { formatSourceReference, parseRelease } from '@kortklar/content-schema';
-import { answerEvents, latestChecks } from '@kortklar/local-store';
+import { answerEvents, latestChecks, recordCheckAnswer } from '@kortklar/local-store';
 import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import * as releases from '../content/releases';
+import { colours, meaningColours } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 import { readLessonToEnd, scrollLesson } from '../test/lesson';
@@ -157,6 +158,73 @@ describe('Boken (SWR-APP-047, SWR-APP-164)', () => {
     await answer(opened.id, [true, true, true]);
     await press('Klar');
     expect(within(screen.getByTestId('book-next')).getByText(first.name.sv)).toBeOnTheScreen();
+  });
+});
+
+describe('the moments understood in Teorikunskap (SWR-APP-240)', () => {
+  /** Stores a whole check of a moment with every answer right, as the check does. */
+  function understand(moment: string, index: number) {
+    for (const [place, question] of lessonOf(moment).check.entries()) {
+      const right = question.options.find((option) => option.correct);
+      if (right === undefined) throw new Error('A question needs a right option.');
+      recordCheckAnswer(
+        openStore(),
+        {
+          package: 'test',
+          moment,
+          question: question.id,
+          answer: right.id,
+          checkId: `seed-${moment}`,
+        },
+        {
+          now: Date.now() + index * 10 + place,
+          random: Uint8Array.from({ length: 10 }, (_, byte) => index * 10 + place + byte),
+        },
+      );
+    }
+  }
+
+  function card() {
+    const next = screen.getByTestId('book-next');
+    const bar = screen.getByTestId('book-next-bar', { includeHiddenElements: true });
+    const figure = screen.getByTestId('book-next-figure', { includeHiddenElements: true });
+    return {
+      next,
+      bar: StyleSheet.flatten(bar.props.style as ViewStyle | undefined)?.width,
+      figure: String(figure.props.children),
+      colour: StyleSheet.flatten(figure.props.style as TextStyle | undefined)?.color,
+    };
+  }
+
+  it('TC-APP-197 grows the bar of the card on top with each moment understood, and fills it when all are', async () => {
+    await renderRouter(routes, { initialUrl: '/book' });
+    let shown = card();
+    expect(shown).toMatchObject({ bar: '0%', figure: '0 av 9', colour: colours.text });
+    expect(shown.next).toHaveAccessibleName(
+      `Börja här: ${first.name.sv}. 0 av 9 moment förstådda. Testområde 1 · läs på 1 min`,
+    );
+
+    // The check of the first moment makes it understood.
+    await press('Börja läsa');
+    await readLessonToEnd();
+    await press('Gör kontrollen');
+    await answer(first.id, [true, true, true]);
+    await press('Klar');
+    shown = card();
+    expect(shown).toMatchObject({ bar: '11%', figure: '1 av 9', colour: colours.text });
+    expect(within(shown.next).getByText('Läs härnäst')).toBeOnTheScreen();
+
+    // Every other moment understood, the bar is full and its figure green.
+    testRelease.moments
+      .filter((moment) => moment.id !== first.id)
+      .forEach((moment, index) => {
+        understand(moment.id, index + 1);
+      });
+    await press('Läs lektionen');
+    await press('Tillbaka');
+    shown = card();
+    expect(shown).toMatchObject({ bar: '100%', figure: '9 av 9', colour: meaningColours.good.ink });
+    expect(within(shown.next).getByText('Läs igen')).toBeOnTheScreen();
   });
 });
 

@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.23
+version: 1.25
 date: 2026-12-21
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -98,6 +98,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | react-native-gesture-handler | Adopt | built in | Gestures and touch feedback | Native gesture recognition, for example the pinch, pan and taps of the image zoom (ADR-011), swiping between questions in review and dragging to dismiss. Declared in the app with the Expo SDK's version, because the drawer in Expo Router needs it as a peer (process handbook, section 12). |
 | @shopify/react-native-skia | Adopt | built in | Custom graphics | Readiness gauge, progress charts and celebration particles, drawn on the GPU. |
 | expo-haptics | Adopt | built in | Haptic feedback | See the motion rules below. |
+| expo-notifications | Adopt | built in | Notifications on the phone | Only local notifications in the pilot, such as the coach's answer that arrives while the app is in the background (SWR-APP-234, D-179). Push from the server needs a development build (ADR-002). In the Android build it brings Google's Play services and Firebase libraries under the Android SDK License, which D-182 accepts. |
 | Native stack and form sheets | Adopt | built in | Screen transitions and bottom sheets | Expo Router's native transitions, and sheets with snap points, without an extra library. |
 | Lottie files played by Skia | Trial | built in | Designer-made animations | Skia can play Lottie files (Skottie). The lottie-react-native module is not confirmed in Expo Go. Exit: the first animation plays smoothly on the reference Android device. |
 | @gorhom/bottom-sheet | Assess | JS | Custom sheets | Only if native form sheets cannot meet a design. |
@@ -361,3 +362,5 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.21 | 2026-12-18 | WP-058 adds expo-haptics 58.0.8 to the learner app for the one haptic of a right and of a wrong code in the sign-in (S03). It is built into Expo Go. |
 | 1.22 | 2026-12-19 | WP-101 adds draw.io for the flowcharts of every subsystem (D-142). It runs on a developer computer or in the browser, and no package of the repository depends on it. |
 | 1.23 | 2026-12-21 | Dependabot's update of the shipped libraries (#294) moves Hono from 4.13 to 5.0, Better Auth to 1.7.30, `@anthropic-ai/bedrock-sdk` to 1.3.0, i18next to 27.2.12 and lucide-react-native to 1.91.0. The lint, the type check and every test pass without a change of code, and the open-source notices name the new versions. |
+| 1.24 | 2026-12-22 | WP-149 adds expo-notifications 58.1.11 to the learner app for the notification of a coach answer that arrives in the background (SWR-APP-234). It is built into Expo Go, which keeps local notifications; 58.1.12, which Expo recommends, is newer than the minimum release age of the workspace. |
+| 1.25 | 2026-12-22 | D-182: the Google libraries that expo-notifications brings to the Android build ship under the Android SDK License, as exceptions for those libraries only. |

@@ -222,6 +222,16 @@ jest.mock('react-native-reanimated', () => mockReanimated());
 jest.mock('react-native-reanimated/mock', () => mockReanimated());
 
 // The native splash screen, which the launch screen hides (SWR-APP-150).
+// The notifications on the phone, which no test may make unless it gives leave (SWR-APP-234).
+jest.mock('expo-notifications', () => ({
+  __esModule: true,
+  AndroidImportance: { DEFAULT: 3 },
+  getPermissionsAsync: jest.fn(() => Promise.resolve({ granted: false, canAskAgain: false })),
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ granted: false, canAskAgain: false })),
+  setNotificationChannelAsync: jest.fn(() => Promise.resolve(null)),
+  scheduleNotificationAsync: jest.fn(() => Promise.resolve('notification')),
+}));
+
 jest.mock('expo-splash-screen', () => ({
   __esModule: true,
   preventAutoHideAsync: jest.fn(() => Promise.resolve(true)),

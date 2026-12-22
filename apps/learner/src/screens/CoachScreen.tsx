@@ -1,5 +1,12 @@
+import type { CoachQuestion } from '@kortklar/coach/protocol';
 import type { AnswerOption, Provision } from '@kortklar/content-schema';
-import { installedRelease, storedQuestion, type StoredQuestion } from '@kortklar/local-store';
+import {
+  coachExchanges,
+  installedRelease,
+  saveCoachExchange,
+  storedQuestion,
+  type StoredQuestion,
+} from '@kortklar/local-store';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';
@@ -23,17 +30,25 @@ import { SvgXml } from 'react-native-svg';
 import { useAccount } from '../account/AccountProvider';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
-import { askCoach } from '../coach/client';
+import { askToNotify, notifyAnswered } from '../coach/answerNotification';
+import { askCoach, type CoachUpdate } from '../coach/client';
 import { CoachAnswer } from '../coach/CoachAnswer';
+import { coachPartNames, coachPartOf } from '../coach/coachPart';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
+import { DayLine } from '../coach/DayLine';
 import { acceptNotice, noticeAccepted } from '../coach/notice';
+import { askTestCoach, freeQuestions, testQuestionsLeft } from '../coach/testCoach';
+import { dateOf } from '../dates';
 import { RightMark } from '../design/AnswerMarks';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
+import { coachAnsweredHaptic, sendHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { fullLines } from '../design/lineBreaks';
 import { MessageScreen } from '../design/MessageScreen';
+import { Sheet } from '../design/Sheet';
 import {
   colours,
   fontFamily,
@@ -47,11 +62,17 @@ import { partColours, type PartColours } from '../home/parts';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { inDevelopment } from '../signIn/testServer';
 import { useStore } from '../store/StoreProvider';
 import { coachAvatar } from '../welcome/art';
 
 /** The longest question that the learner can write (SWR-APP-035). */
 const maxQuestion = 500;
+/** How long the last answer of the free questions stays in view before the sheet says so (SWR-APP-231). */
+const usedUpPause = 1200;
+
+/** Sends a question to the coach, and yields the updates of its answer as they arrive. */
+type AskCoach = (question: CoachQuestion, signal: AbortSignal) => AsyncIterable<CoachUpdate>;
 
 /** The text that tells the learner why a question got no answer (SWR-APP-041, SWR-APP-042). */
 const problemTexts = {
@@ -69,14 +90,6 @@ interface Subject {
   release: number;
   provisions: readonly Provision[];
 }
-
-/** The parts that open the coach, from a practice answer (S08) and the exam review (S15). */
-type CoachPart = 'practice' | 'exam';
-
-const partNames = {
-  practice: 'home.parts.practice',
-  exam: 'home.parts.exam',
-} as const satisfies Record<CoachPart, string>;
 
 /** Tells the screen whether its page has scrolled under the bar, which then gets its line. */
 type OnScrolled = (scrolled: boolean) => void;
@@ -98,7 +111,8 @@ function scrollTracker(onScrolled: OnScrolled) {
  * The coach answers in the content language in which the question shows
  * (SWR-APP-036). The question comes from the route:
  * `/coach?package=…&question=…&language=…&part=…`, where the part is
- * practice unless the exam review opens the coach.
+ * practice unless the exam review opens the coach, or AI-coachen from Prov
+ * or Vägmärken (S45, D-180).
  */
 export function CoachScreen() {
   const { t } = useTranslation();
@@ -123,7 +137,7 @@ export function CoachScreen() {
     languages.find((candidate) => candidate === params.language) ?? interfaceLanguage;
 
   if (subject === undefined) return <MessageScreen message={t('coach.missing')} />;
-  const part: CoachPart = params.part === 'exam' ? 'exam' : 'practice';
+  const part = coachPartOf(params.part);
   const look = partColours[part];
   return (
     <View style={[styles.screen, { direction }]} testID="coach">
@@ -135,7 +149,12 @@ export function CoachScreen() {
           else router.replace('/');
         }}
       >
-        <PartTag label={t(partNames[part])} pill={look.pill} ink={look.ink} testID="coach-part" />
+        <PartTag
+          label={t(coachPartNames[part])}
+          pill={look.pill}
+          ink={look.ink}
+          testID="coach-part"
+        />
       </BookBar>
       <Coach
         subject={subject}
@@ -158,7 +177,8 @@ interface CoachProps {
  * The coach for a signed-in learner once the AI notice is acknowledged, and
  * otherwise what keeps the learner from asking: the pilot's server that does
  * not run yet (D-116), no account, or the notice, whose button stands at the
- * foot where the field comes (D-162).
+ * foot where the field comes (D-162). A development build without the API's
+ * address has the test coach instead, which needs no account (D-177).
  */
 function Coach({ subject, shown, look, onScrolled }: CoachProps) {
   const { t } = useTranslation();
@@ -167,7 +187,17 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
   const [accepted, setAccepted] = useState(noticeAccepted);
 
   const header = <CoachHeader subject={subject} shown={shown} look={look} />;
-  if (account.apiUrl === undefined || account.state.status !== 'signed in') {
+  const preview = account.apiUrl === undefined && inDevelopment();
+  let ask: AskCoach;
+  if (preview) {
+    // The test coach answers in the content language, as the coach does (SWR-APP-036).
+    const answer = t('coach.previewAnswer', { lng: shown.language });
+    ask = (_question, signal) => askTestCoach(answer, signal);
+  } else if (account.apiUrl !== undefined && account.state.status === 'signed in') {
+    const { apiUrl } = account;
+    const { token } = account.state;
+    ask = (question, signal) => askCoach(streamingFetch, apiUrl, token, question, signal);
+  } else {
     const signedOut = account.apiUrl !== undefined && account.state.status === 'signed out';
     return (
       <>
@@ -215,8 +245,8 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
       subject={subject}
       language={shown.language}
       look={look}
-      apiUrl={account.apiUrl}
-      token={account.state.token}
+      ask={ask}
+      preview={preview}
       onScrolled={onScrolled}
     />
   );
@@ -290,7 +320,11 @@ function CoachHeader({ subject, shown, look }: Omit<CoachProps, 'onScrolled'>) {
         testID="coach-subject"
       >
         <AppText style={[styles.cardLabel, { color: look.ink }]}>{t('coach.subject')}</AppText>
-        <ContentText language={shown.language} style={[styles.subject, { marginTop: 2 * fit }]}>
+        <ContentText
+          language={shown.language}
+          {...fullLines}
+          style={[styles.subject, { marginTop: 2 * fit }]}
+        >
           {shown.text}
         </ContentText>
         {answer === undefined ? null : (
@@ -348,8 +382,9 @@ interface ConversationProps {
   subject: Subject;
   language: Language;
   look: PartColours;
-  apiUrl: string;
-  token: string;
+  ask: AskCoach;
+  /** Whether the test coach answers, with the free version's questions of the day (D-177). */
+  preview: boolean;
   onScrolled: OnScrolled;
 }
 
@@ -359,23 +394,33 @@ interface ConversationProps {
  * question, with a round send button inside it, and over it how many
  * questions are left today and, while the learner writes, how many of the 500
  * characters they have used (C24). Leaving the screen ends an answer that is
- * still arriving.
+ * still arriving. The test coach knows from the start how many questions are
+ * left today, and when the last of them has its answer, a sheet says that
+ * the free version's questions of the day are used up (SWR-APP-229,
+ * SWR-APP-231).
  */
 function CoachConversation({
   header,
   subject,
   language,
   look,
-  apiUrl,
-  token,
+  ask,
+  preview,
   onScrolled,
 }: ConversationProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const fit = useFit();
   const insets = useSafeAreaInsets();
-  const [conversation, dispatch] = useReducer(converse, newConversation);
+  const db = useStore();
+  const { package: packageId, id: questionId } = subject.question;
+  const [conversation, dispatch] = useReducer(converse, undefined, () => ({
+    ...newConversation,
+    answered: coachExchanges(db, packageId, questionId),
+    questionsLeft: preview ? testQuestionsLeft() : undefined,
+  }));
   const [draft, setDraft] = useState('');
+  const [usedUp, setUsedUp] = useState(false);
   const leaving = useRef<AbortController>(null);
   const scroll = useRef<ScrollViewInstance>(null);
 
@@ -396,7 +441,10 @@ function CoachConversation({
   async function send() {
     const signal = leaving.current?.signal;
     if (signal === undefined || text === '' || asking !== undefined) return;
-    dispatch({ type: 'ask', question: text });
+    const askedAt = Date.now();
+    dispatch({ type: 'ask', question: text, preview, askedAt });
+    sendHaptic();
+    void askToNotify(t('coach.notifyChannel'));
     setDraft('');
     const question = {
       packageId: subject.question.package,
@@ -405,10 +453,35 @@ function CoachConversation({
       language,
       text,
     };
-    for await (const update of askCoach(streamingFetch, apiUrl, token, question, signal)) {
+    // The answer as it arrives, which the history keeps once it is whole (SWR-APP-233).
+    let answer = '';
+    const sources: string[] = [];
+    for await (const update of ask(question, signal)) {
       if (signal.aborted) return;
       dispatch(update);
-      if (update.type === 'end') AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      if (update.type === 'text') answer += update.text;
+      if (update.type === 'source' && !sources.includes(update.provisionId)) {
+        sources.push(update.provisionId);
+      }
+      if (update.type === 'end') {
+        if (answer !== '') {
+          saveCoachExchange(db, packageId, questionId, {
+            question: text,
+            answer,
+            sources,
+            preview,
+            askedAt,
+          });
+        }
+        coachAnsweredHaptic();
+        void notifyAnswered({ title: t('coach.notifyTitle'), body: t('coach.notifyBody') });
+        AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      }
+      if (preview && update.type === 'end' && update.questionsLeft === 0) {
+        setTimeout(() => {
+          if (!signal.aborted) setUsedUp(true);
+        }, usedUpPause);
+      }
       const failed =
         update.type === 'error'
           ? update.error
@@ -443,27 +516,26 @@ function CoachConversation({
         }}
       >
         {header}
-        {conversation.answered.map((exchange, index) => (
-          <CoachAnswer
-            // The answers of a visit only grow, so their place identifies them.
-            key={index}
-            exchange={exchange}
-            language={language}
-            arriving={false}
-            provisions={subject.provisions}
-            look={look}
-            onOpenProvision={openProvision}
-          />
-        ))}
-        {asking !== undefined && (
-          <CoachAnswer
-            exchange={asking}
-            language={language}
-            arriving
-            provisions={subject.provisions}
-            look={look}
-            onOpenProvision={openProvision}
-          />
+        {[...conversation.answered, ...(asking === undefined ? [] : [asking])].map(
+          (exchange, index, exchanges) => {
+            const day = dateOf(new Date(exchange.askedAt));
+            const before = exchanges[index - 1];
+            const firstOfDay = before === undefined || dateOf(new Date(before.askedAt)) !== day;
+            return (
+              // The exchanges only grow, so their place identifies them.
+              <View key={index}>
+                {firstOfDay && <DayLine day={day} />}
+                <CoachAnswer
+                  exchange={exchange}
+                  language={language}
+                  arriving={exchange === asking}
+                  provisions={subject.provisions}
+                  look={look}
+                  onOpenProvision={openProvision}
+                />
+              </View>
+            );
+          },
         )}
         {shownProblem !== undefined && (
           <View
@@ -583,6 +655,30 @@ function CoachConversation({
           </Pressable>
         </View>
       </View>
+      <Sheet
+        open={usedUp}
+        onClose={() => {
+          setUsedUp(false);
+        }}
+        title={t('coach.freeUsedTitle')}
+        art={
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <SvgXml xml={coachAvatar} width={56 * fit} height={56 * fit} />
+          </View>
+        }
+        action={{
+          label: t('coach.freeUsedOk'),
+          onPress: () => {
+            setUsedUp(false);
+          },
+          testID: 'free-used-ok',
+        }}
+        testID="free-used"
+      >
+        <AppText style={{ marginTop: spacing.s * fit }}>
+          {t('coach.freeUsed', { limit: freeQuestions })}
+        </AppText>
+      </Sheet>
     </KeyboardAvoidingView>
   );
 }

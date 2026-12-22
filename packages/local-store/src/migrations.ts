@@ -259,6 +259,24 @@ export const steps: readonly string[] = [
 
   CREATE INDEX study_time_by_day ON study_time (package, day);
   `,
+  // 10: the coach's history on the device (WP-149, D-179): each answered
+  // coach question with the coach's answer and the provisions that it cites,
+  // so that the coach shows them when it opens for the practice question
+  // again (SWR-APP-233). It stays on the device in the pilot.
+  `
+  CREATE TABLE coach_exchanges (
+    id INTEGER PRIMARY KEY,
+    package TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    asked_at INTEGER NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    sources TEXT NOT NULL,
+    preview INTEGER NOT NULL
+  ) STRICT;
+
+  CREATE INDEX coach_exchanges_by_question ON coach_exchanges (package, question_id, asked_at);
+  `,
 ];
 
 /** The schema version that this code expects. */
