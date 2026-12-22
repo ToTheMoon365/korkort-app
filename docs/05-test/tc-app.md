@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.68
+version: 1.69
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2314,6 +2314,42 @@ level: component
 status: approved
 ```
 
+### TC-APP-189 Coach haptics
+
+Send a coach question and wait for its whole answer, first with Vibrationer on and then with it off. Expected: Skicka gives a light haptic and the end of the answer a success haptic, and with Vibrationer off neither gives one.
+
+```test
+id: TC-APP-189
+title: Coach haptics
+verifies: SWR-APP-232
+level: component
+status: approved
+```
+
+### TC-APP-190 Coach history
+
+Ask the coach two questions about a practice question, leave the coach, and open it for the same question again that day and the next day. Expected: the earlier questions and answers show with their labels and cited provisions, under I dag that day and under I går the next day, and opening the coach does not change the count of questions left.
+
+```test
+id: TC-APP-190
+title: Coach history
+verifies: SWR-APP-233
+level: component
+status: approved
+```
+
+### TC-APP-191 Notification of a coach answer
+
+Send the first coach question and allow notifications; send another and put the app in the background before its answer has arrived; send a third and keep the app in the foreground. Expected: the app asks for leave to notify at the first question, a notification says Coachen har svarat with neither the question nor the answer when the second answer arrives, and the third gives no notification.
+
+```test
+id: TC-APP-191
+title: Notification of a coach answer
+verifies: SWR-APP-234
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2387,3 +2423,4 @@ status: approved
 | 1.66 | 2026-12-22 | D-176: TC-APP-180 and TC-APP-181 test the place of a missing picture and the title of a practice session (SWR-APP-224, SWR-APP-225), and TC-APP-182 the legal basis in one link (SWR-APP-010, SWR-APP-011), with the rules before the course plan. TC-APP-183 and TC-APP-184 test the haptic of an answer and the setting of haptics (SWR-APP-226, SWR-APP-227, WP-137). |
 | 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |
 | 1.68 | 2026-12-22 | D-177: TC-APP-185 to TC-APP-188 test the test coach of a development build, its questions of the day, the typing dots and the sheet when the free questions of the day are used up (WP-149). |
+| 1.69 | 2026-12-22 | D-179: TC-APP-189 to TC-APP-191 test the haptics of the coach, its history on the device and the notification of an answer that arrives in the background (WP-149). |

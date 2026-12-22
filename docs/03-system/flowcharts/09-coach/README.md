@@ -5,9 +5,9 @@ The learner asks the coach a follow-up question about a practice question, and r
 | | |
 |---|---|
 | Screens | S17 Coach |
-| Design | S17 is designed with practice and approved by the PO on 2026-12-22 (D-175), in [the images of practice](../../../06-ux/mockups/05-practice/README.md): it says under its title that it answers only about the question and the theory for the licence. It is built so, with the tag and the colours of the part that opens it, Övning or Prov. The AI notice is still a plain version. The test coach, the typing dots and the sheet when the free questions of the day are used up are built as the PO asked on 2026-12-22 (D-177) |
-| Requirements | SWR-APP-035 to SWR-APP-042, SWR-APP-152, SWR-APP-222, SWR-APP-228 to SWR-APP-231, SWR-AI-009, SWR-AI-014, SWR-AI-026 |
-| Decisions | D-042, D-116, D-134, D-137, D-175, D-177, ADR-005 |
+| Design | S17 is designed with practice and approved by the PO on 2026-12-22 (D-175), in [the images of practice](../../../06-ux/mockups/05-practice/README.md): it says under its title that it answers only about the question and the theory for the licence. It is built so, with the tag and the colours of the part that opens it, Övning or Prov. The AI notice is still a plain version. The test coach, the typing dots and the sheet when the free questions of the day are used up are built as the PO asked on 2026-12-22 (D-177), and so are the history on the phone, the haptics and the notification of an answer that arrives in the background (D-179) |
+| Requirements | SWR-APP-035 to SWR-APP-042, SWR-APP-152, SWR-APP-222, SWR-APP-228 to SWR-APP-234, SWR-AI-009, SWR-AI-014, SWR-AI-026 |
+| Decisions | D-042, D-116, D-134, D-137, D-175, D-177, D-179, ADR-005 |
 
 ## The flowchart
 
