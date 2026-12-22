@@ -25,6 +25,8 @@ interface BookBarProps {
   label?: string;
   /** What stands beside the button: the tag of Boken, or the progress of a check. */
   children?: ReactNode;
+  /** Light on the milk white of the app, and dark over a picture on black, such as the picture in full screen (S09). */
+  tone?: 'light' | 'dark';
 }
 
 /**
@@ -32,7 +34,14 @@ interface BookBarProps {
  * under the status bar, and beside it the tag of Boken or the progress of a
  * check. The page scrolls under it, and a line under it shows when it has.
  */
-export function BookBar({ kind, onPress, scrolled, label, children }: BookBarProps) {
+export function BookBar({
+  kind,
+  onPress,
+  scrolled,
+  label,
+  children,
+  tone = 'light',
+}: BookBarProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -55,6 +64,7 @@ export function BookBar({ kind, onPress, scrolled, label, children }: BookBarPro
           paddingBottom: spacing.xs * fit,
           gap: spacing.s * fit,
         },
+        tone === 'dark' && styles.darkBar,
         scrolled && styles.scrolled,
       ]}
       testID="book-bar"
@@ -71,10 +81,15 @@ export function BookBar({ kind, onPress, scrolled, label, children }: BookBarPro
             style={[
               styles.round,
               { width: round, height: round, borderRadius: round / 2 },
-              pressed && styles.pressed,
+              tone === 'dark' && styles.darkRound,
+              pressed && (tone === 'dark' ? styles.darkPressed : styles.pressed),
             ]}
           >
-            <Icon icon={kind === 'back' ? ArrowLeft : X} directional={kind === 'back'} />
+            <Icon
+              icon={kind === 'back' ? ArrowLeft : X}
+              directional={kind === 'back'}
+              colour={tone === 'dark' ? colours.surface : colours.text}
+            />
           </View>
         )}
       </Pressable>
@@ -145,6 +160,15 @@ const styles = StyleSheet.create({
   },
   pressed: {
     backgroundColor: colours.pressed,
+  },
+  darkBar: {
+    backgroundColor: 'transparent',
+  },
+  darkRound: {
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+  },
+  darkPressed: {
+    backgroundColor: 'rgba(255, 255, 255, 0.24)',
   },
   tag: {
     justifyContent: 'center',
