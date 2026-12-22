@@ -9,6 +9,7 @@ import { parseRelease } from '@kortklar/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
+import { AppState, type AppStateStatus } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 
 import RootLayout from '../../app/_layout';
@@ -551,6 +552,77 @@ describe('the history of the coach (SWR-APP-233)', () => {
     expect(dayLines()).toEqual(['I går']);
     expect(screen.getAllByTestId('coach-answer')).toHaveLength(2);
     expect(calls).toHaveLength(2);
+  });
+});
+
+describe('the notification of a coach answer (SWR-APP-234)', () => {
+  const notifications = jest.requireMock<{
+    getPermissionsAsync: jest.Mock<() => Promise<{ granted: boolean; canAskAgain: boolean }>>;
+    requestPermissionsAsync: jest.Mock<() => Promise<{ granted: boolean; canAskAgain: boolean }>>;
+    scheduleNotificationAsync: jest.Mock;
+  }>('expo-notifications');
+  const denied = () => Promise.resolve({ granted: false, canAskAgain: false });
+  // The stand-in of React Native has no state of the app, so the tests set it.
+  const appState = AppState.currentState;
+  function setAppState(state: AppStateStatus) {
+    AppState.currentState = state;
+  }
+
+  afterEach(() => {
+    AppState.currentState = appState;
+    notifications.getPermissionsAsync.mockImplementation(denied);
+    notifications.requestPermissionsAsync.mockImplementation(denied);
+  });
+
+  it('TC-APP-191 asks for leave at the first question, and notifies without the text when an answer arrives in the background', async () => {
+    let granted = false;
+    notifications.getPermissionsAsync.mockImplementation(() =>
+      Promise.resolve({ granted, canAskAgain: !granted }),
+    );
+    notifications.requestPermissionsAsync.mockImplementation(() => {
+      granted = true;
+      return Promise.resolve({ granted, canAskAgain: true });
+    });
+    notifications.requestPermissionsAsync.mockClear();
+    notifications.scheduleNotificationAsync.mockClear();
+    for (const left of [19, 18, 17]) {
+      respond(200, [
+        {
+          data: eventLines([{ type: 'text', text: `Svar med ${String(left)} kvar.` }]),
+          pauseMs: 300,
+        },
+        { data: eventLines([{ type: 'end', questionsLeft: left }]) },
+      ]);
+    }
+    jest.useFakeTimers();
+    // The app is in the foreground, as the phone says when it shows the app.
+    setAppState('active');
+    await practiseOneQuestion();
+    await openCoach();
+
+    await ask('Varför?');
+    await wait(300);
+    expect(screen.getByText('Svar med 19 kvar.')).toBeOnTheScreen();
+    expect(notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+
+    // The learner leaves the app while the second answer arrives.
+    await ask('Och sedan?');
+    setAppState('background');
+    await wait(300);
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
+      content: { title: 'Coachen har svarat', body: 'Öppna appen för att läsa svaret.' },
+      trigger: { channelId: 'coach' },
+    });
+
+    // In the foreground the answer shows on the screen, and nothing is notified.
+    setAppState('active');
+    await ask('Något mer?');
+    await wait(300);
+    expect(screen.getByText('Svar med 17 kvar.')).toBeOnTheScreen();
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+    expect(notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
   });
 });
 
