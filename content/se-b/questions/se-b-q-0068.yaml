@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Kolväten'
+    explanation:
+      sv: 'Fel. Kolväten är oförbränt bränsle och skadar hälsan, men det är koldioxiden i avgaserna som bidrar mest till växthuseffekten.'
   - id: b
     text:
       sv: 'Kolmonoxid'
+    explanation:
+      sv: 'Fel. Kolmonoxid är giftig att andas in, men det är koldioxiden i avgaserna som bidrar mest till växthuseffekten.'
   - id: c
     correct: true
     text:
       sv: 'Koldioxid'
+    explanation:
+      sv: 'Rätt. Koldioxid bildas när bränslet förbränns och är det ämne i avgaserna som bidrar mest till växthuseffekten. Ju mer bränsle bilen drar, desto mer koldioxid släpper den ut.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

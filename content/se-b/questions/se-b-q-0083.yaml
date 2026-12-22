@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'Lite stress kan förbättra körförmågan'
+    explanation:
+      sv: 'Rätt. Lite stress kan göra dig mer alert och uppmärksam. Mycket stress gör däremot att du ser mindre av trafiken omkring dig och fattar sämre beslut.'
   - id: b
     text:
       sv: 'Stress påverkar inte körförmågan'
+    explanation:
+      sv: 'Fel. Stress påverkar körförmågan. Lite stress kan skärpa uppmärksamheten, men mycket stress försämrar den.'
   - id: c
     text:
       sv: 'All sorts stress försämrar körförmågan'
+    explanation:
+      sv: 'Fel. All stress är inte negativ. Lite stress kan skärpa uppmärksamheten, medan mycket stress försämrar körförmågan.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Genom att köra en bil med katalysator'
+    explanation:
+      sv: 'Fel. Katalysatorn minskar kolmonoxid, kolväten och kväveoxider, men inte koldioxid. Koldioxiden minskar bara när bilen drar mindre bränsle.'
   - id: b
     text:
       sv: 'Genom att köra på lågoctanig bensin'
+    explanation:
+      sv: 'Fel. Bensin med lägre oktantal än motorn är gjord för minskar inte koldioxiden och kan ge sämre förbränning. Koldioxiden minskar när bilen drar mindre bränsle.'
   - id: c
     text:
       sv: 'Genom att varmköra motorn till en tillräckligt varm temperatur före färd.'
+    explanation:
+      sv: 'Fel. När du varmkör motorn på stället drar den bränsle utan att bilen kommer någonstans. Motorn blir varm snabbast om du kör iväg lugnt direkt.'
   - id: d
     correct: true
     text:
       sv: 'Genom att köra med låga varvtal.'
+    explanation:
+      sv: 'Rätt. Utsläppen av koldioxid följer bränsleförbrukningen. Med låga varvtal och hög växel arbetar motorn effektivt och drar mindre bränsle.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

@@ -13,15 +13,23 @@ options:
     correct: true
     text:
       sv: 'De har mer erfarenhet'
+    explanation:
+      sv: 'Rätt. Med erfarenhet blir du bättre på att upptäcka risker och förutse vad som kan hända. Därför är unga och oerfarna förare inblandade i fler olyckor.'
   - id: b
     text:
       sv: 'De har mer prestigetänkande'
+    explanation:
+      sv: 'Fel. Prestigetänkande gör körningen farligare, inte säkrare. Det är erfarenheten som gör att äldre förare är inblandade i färre olyckor.'
   - id: c
     text:
       sv: 'De kör oftare på natten'
+    explanation:
+      sv: 'Fel. Nattkörning ökar risken för trötthet och olyckor, så den förklarar inte varför äldre förare är inblandade i färre olyckor.'
   - id: d
     text:
       sv: 'De kör mer offensivt'
+    explanation:
+      sv: 'Fel. En offensiv körstil ökar risken för olyckor. Det är erfarenheten som gör att äldre förare är inblandade i färre olyckor.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 5 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

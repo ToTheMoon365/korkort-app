@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'De kör alltid med låg hastighet.'
+    explanation:
+      sv: 'Fel. Låg hastighet kännetecknar inte impulsiv körning. En impulsiv förare gör plötsliga och oplanerade handlingar, som att svänga eller byta körfält utan förvarning.'
   - id: b
     correct: true
     text:
       sv: 'De kan plötsligt svänga eller byta körfält'
+    explanation:
+      sv: 'Rätt. En impulsiv förare handlar utan att tänka efter först, till exempel genom att plötsligt svänga eller byta körfält. Det kan överraska andra trafikanter.'
   - id: c
     text:
       sv: 'De kör med för hög hastighet'
+    explanation:
+      sv: 'Fel. Många förare kör för fort, men det som kännetecknar en impulsiv förare är plötsliga och oplanerade handlingar, som att svänga eller byta körfält utan förvarning.'
   - id: d
     text:
       sv: 'De har alltid dålig uppmärksamhet bakåt.'
+    explanation:
+      sv: 'Fel. Dålig uppmärksamhet bakåt kan förekomma hos alla förare. Det som kännetecknar en impulsiv förare är plötsliga och oplanerade handlingar.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 5 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

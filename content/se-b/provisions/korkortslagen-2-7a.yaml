@@ -1,0 +1,10 @@
+kind: provision
+id: korkortslagen-2-7a
+package: se-b
+name: Körkortslagen
+number: 1998:488
+section: 2 kap. 7 a §
+wording: |-
+  Om körkortshavaren har godkänts i ett särskilt körprov ger behörigheten B även rätt att framföra ett släpfordon vars totalvikt överstiger 750 kilogram och i kombination med dragfordonets totalvikt överstiger 3,5 men inte 4,25 ton (utökad behörighet B).
+source: https://data.riksdagen.se/dokument/sfs-1998-488.text
+retrieved: 2026-12-22

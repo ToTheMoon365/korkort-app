@@ -1,0 +1,11 @@
+kind: provision
+id: tsfs-2013-63-24-1
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+short: TSFS 2013:63
+number: TSFS 2013:63
+section: 24 kap. 1 §
+wording: |-
+  Bil ska ha minst en varningstriangel som ska medföras då fordonet brukas.
+source: https://transportstyrelsen.se/TSFS/TSFS%202013_63.pdf
+retrieved: 2026-12-22

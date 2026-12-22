@@ -1,0 +1,32 @@
+kind: provision
+id: lagen-om-vagtrafikdefinitioner-2
+package: se-b
+name: Lagen om vägtrafikdefinitioner
+short: SFS 2001:559
+number: 2001:559
+section: 2 §
+# The definitions of the section that the items cite.
+wording: |-
+  Beteckning – Betydelse
+
+  Bruttovikt på fordon – Den sammanlagda statiska vikt som samtliga hjul, band eller medar på ett fordon vid ett visst tillfälle för över till vägbanan.
+
+  Buss – En bil som är inrättad huvudsakligen för personbefordran och är försedd med fler än åtta sittplatser utöver förarplatsen. Bussar delas in i lätta och tunga bussar.
+
+  Lastbil – 1. En bil som är inrättad huvudsakligen för godsbefordran. 2. En annan bil som inte är att anse som en personbil eller en buss. Lastbilar delas in i lätta och tunga lastbilar.
+
+  Lätt lastbil – En lastbil med en totalvikt av högst 3,5 ton.
+
+  Lätt släpfordon – 1. Ett släpfordon med en totalvikt av högst 750 kilogram. 2. Ett släpfordon med en totalvikt över 750 kilogram under förutsättning att dragfordonets och släpfordonets sammanlagda totalvikt inte överstiger 3,5 ton.
+
+  Maximilast för ett motorfordon, en traktor, ett motorredskap, ett terrängmotorfordon, ett släpfordon eller en sidvagn – Skillnaden mellan fordonets totalvikt och tjänstevikt.
+
+  Sidvagn – Ett fordon som är inrättat för att kopplas vid sidan av en tvåhjulig motorcykel eller en cykel. En tillkopplad sidvagn anses dock inte som ett särskilt fordon.
+
+  Tjänstevikt för en bil, en traktor eller ett motorredskap – Den sammanlagda vikten av fordonet i normalt, fullt driftfärdigt skick med det tyngsta karosseri som hör till fordonet, verktyg och reservhjul som hör till fordonet, bränsle, smörjolja och vatten, samt föraren.
+
+  Totalvikt för en bil, en traktor, ett motorredskap eller en tung terrängvagn – Summan av fordonets tjänstevikt och den beräknade vikten av det största antal personer utom föraren och den största mängd gods som fordonet är inrättat för.
+
+  Tungt släpfordon – Ett annat släpfordon än ett lätt släpfordon.
+source: https://data.riksdagen.se/dokument/sfs-2001-559.text
+retrieved: 2026-12-22

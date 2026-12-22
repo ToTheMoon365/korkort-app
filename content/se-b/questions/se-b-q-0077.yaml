@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Föraren har en impulsiv körstil.'
+    explanation:
+      sv: 'Fel. En impulsiv körstil är motsatsen till moget beteende. Plötsliga och oplanerade handlingar kan överraska andra trafikanter.'
   - id: b
     text:
       sv: 'Föraren har en offensiv körstil.'
+    explanation:
+      sv: 'Fel. En offensiv körstil, till exempel med små marginaler och hög fart, ökar risken för olyckor. En mogen förare kör med goda säkerhetsmarginaler.'
   - id: c
     text:
       sv: 'Föraren reagerar starkt på medtrafikanternas felbeteende.'
+    explanation:
+      sv: 'Fel. En mogen förare låter inte andras misstag styra den egna körningen och reagerar lugnt i stället för starkt.'
   - id: d
     correct: true
     text:
       sv: 'Föraren har god självkännedom.'
+    explanation:
+      sv: 'Rätt. En förare med god självkännedom vet var de egna gränserna går, till exempel hur trötthet, stress och känslor påverkar körningen, och anpassar sig efter det.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

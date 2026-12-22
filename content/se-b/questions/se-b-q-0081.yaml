@@ -12,20 +12,44 @@ options:
   - id: a
     text:
       sv: 'Halkig väg'
+    explanation:
+      sv: 'Fel. Halka ökar risken, men olyckan sker oftast för att föraren inte har anpassat farten efter väglaget. Hastigheten ska alltid anpassas till väg-, väderleks- och siktförhållandena.'
   - id: b
     text:
       sv: 'Kraftigt regn eller snö.'
+    explanation:
+      sv: 'Fel. Regn och snö försämrar sikten och väglaget, men olyckan sker oftast för att föraren inte har anpassat körningen efter det.'
   - id: c
     correct: true
     text:
       sv: 'Föraren anpassar inte körningen efter trafikförhållanden'
+    explanation:
+      sv: 'Rätt. Halka, nederbörd och slitna däck gör körningen svårare, men det som oftast leder till en singelolycka är att föraren inte anpassar farten och körningen efter förhållandena.'
   - id: d
     text:
       sv: 'Slitna däck'
+    explanation:
+      sv: 'Fel. Slitna däck ger sämre grepp, men den vanligaste orsaken till singelolyckor är att föraren inte anpassar körningen efter förhållandena.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 14 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 14 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'De kan tillämpa gällande regler i varje trafiksituation.'
+    explanation:
+      sv: 'Fel. Att kunna använda reglerna är viktigt, men det är inte det som gör en förare mogen. Mognad visar sig i hur du beter dig mot andra, till exempel att du förstår deras misstag.'
   - id: b
     correct: true
     text:
       sv: 'De har förståelse för andra trafikanters misstag och svårigheter.'
+    explanation:
+      sv: 'Rätt. En mogen förare förstår att alla gör misstag och tar hänsyn till andra trafikanters svårigheter. Det gör samspelet i trafiken lugnare och säkrare.'
   - id: c
     text:
       sv: 'De kan förkorta bromssträckan när de kör i högre hastighet.'
+    explanation:
+      sv: 'Fel. Ingen förare kan förkorta bromssträckan i hög hastighet. Bromssträckan blir längre ju högre farten är, och den beror också på bland annat väglaget och bilen.'
   - id: d
     text:
       sv: 'De kan snabbt ta sig ur riskfyllda situationer genom att köra impulsivt.'
+    explanation:
+      sv: 'Fel. Impulsiv körning skapar risker i stället för att lösa dem. En mogen förare planerar körningen och undviker att hamna i riskfyllda situationer.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

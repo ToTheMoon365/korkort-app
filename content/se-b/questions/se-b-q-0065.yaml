@@ -13,19 +13,34 @@ options:
     correct: true
     text:
       sv: 'Kolmonoxid'
+    explanation:
+      sv: 'Rätt. Kolmonoxid har varken lukt eller smak, så du märker den inte. Den tar syrets plats i blodet, vilket belastar hjärtat och kärlen.'
   - id: b
     text:
       sv: 'Koldioxid'
+    explanation:
+      sv: 'Fel. Koldioxid bidrar främst till växthuseffekten. Den gas i avgaserna som tar syrets plats i blodet och påverkar hjärtat och kärlen är kolmonoxid.'
   - id: c
     text:
       sv: 'Kolväten'
+    explanation:
+      sv: 'Fel. Kolväten kommer från bränsle som inte har förbränts helt, och många av dem luktar. Vissa kolväten kan orsaka cancer.'
   - id: d
     text:
       sv: 'Kväveoxid'
+    explanation:
+      sv: 'Fel. Kväveoxider irriterar luftvägarna och bidrar till försurning och övergödning. Det är kolmonoxid som saknar lukt och smak och påverkar hjärtat och kärlen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z

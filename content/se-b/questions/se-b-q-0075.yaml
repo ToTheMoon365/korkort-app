@@ -13,22 +13,52 @@ options:
     correct: true
     text:
       sv: 'Varningstriangel'
+    explanation:
+      sv: 'Rätt. En bil ska ha minst en varningstriangel med sig när den används. Om bilen till exempel får motorfel och blir stående på vägen kan du behöva sätta ut triangeln för att varna andra förare i god tid.'
   - id: b
     text:
       sv: 'Bogserlina.'
+    explanation:
+      sv: 'Fel. Det finns inget allmänt krav på att ha en bogserlina i bilen. Av alternativen är det bara varningstriangeln som bilen ska ha med sig.'
   - id: c
     text:
       sv: 'Hjälpstartkablar.'
+    explanation:
+      sv: 'Fel. Det finns inget allmänt krav på att ha hjälpstartkablar i bilen. Av alternativen är det bara varningstriangeln som bilen ska ha med sig.'
   - id: d
     text:
       sv: 'Reservhjul.'
+    explanation:
+      sv: 'Fel. Det finns inget allmänt krav på att ha ett reservhjul i bilen. Av alternativen är det bara varningstriangeln som bilen ska ha med sig.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
-  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
-    number: TSFS 2011:20
-    section: 2 kap. 3 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
+    number: TSFS 2013:63
+    section: 24 kap. 1 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 57 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar (TSFS 2013:63) 24 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 57 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T17:27:18Z
