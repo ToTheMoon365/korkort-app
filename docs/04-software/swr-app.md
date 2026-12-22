@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.69
+version: 1.70
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -946,6 +946,74 @@ parents: SYS-029
 sources: D-175, ADR-005
 verification: test
 rationale: The learner sees what the coach answers about, so that it is not taken for a general chat (SWR-AI-005, D-175).
+```
+
+### SWR-APP-228 Test coach in a development build
+
+A development build of the app without the API's address shall answer the learner's coach questions without sign-in with a test coach on the device, which waits 1.5 seconds and then writes, word by word, a fixed answer under the label Förhandsvisning that says that the AI coach is not set up yet.
+
+```req
+id: SWR-APP-228
+title: Test coach in a development build
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-177, D-137, D-116
+verification: test
+rationale: The PO can try the coach's conversation on a phone before the pilot's server runs, without any call to the AI model (D-042), and the label does not claim that AI wrote the fixed answer.
+```
+
+### SWR-APP-229 Test coach's questions of the day
+
+The test coach shall allow 3 questions per calendar day of the device, and the coach shall show how many of them are left from its opening.
+
+```req
+id: SWR-APP-229
+title: Test coach's questions of the day
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-037
+sources: D-177
+verification: test
+rationale: The PO sees the count of questions left go down and the limit close the field, as they will with the pilot's server (SWR-APP-041).
+```
+
+### SWR-APP-230 Coach typing indicator
+
+Until the first part of the coach's answer arrives, the app shall show in the coach's bubble three dots that rise in turn, which stand still when the phone asks for reduced motion.
+
+```req
+id: SWR-APP-230
+title: Coach typing indicator
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-036
+sources: D-177
+verification: test
+rationale: The learner sees at once that the coach is answering, during the seconds before its first words arrive (SYS-036).
+```
+
+### SWR-APP-231 Sheet when the free questions are used up
+
+When the answer to the test coach's last question of the day has arrived, the app shall say in a sheet that the free version's coach questions for today are used up and that the learner can ask again tomorrow.
+
+```req
+id: SWR-APP-231
+title: Sheet when the free questions are used up
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-037
+sources: D-177
+verification: test
+rationale: The learner learns why the coach stops answering at the moment that it happens, as the PO asked to see on 2026-12-22.
 ```
 
 ## 6. Study content
@@ -3931,3 +3999,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.67 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, from the design that the PO approved on 2026-12-22 for WP-137. |
 | 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |
 | 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |
+| 1.70 | 2026-12-22 | D-177 adds the test coach of a development build without the API's address: SWR-APP-228 its answer, SWR-APP-229 its 3 questions a day, SWR-APP-230 the typing dots of every coach answer and SWR-APP-231 the sheet when the free questions of the day are used up (WP-149). |
