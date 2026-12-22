@@ -1,6 +1,12 @@
 import type { CoachQuestion } from '@kortklar/coach/protocol';
 import type { AnswerOption, Provision } from '@kortklar/content-schema';
-import { installedRelease, storedQuestion, type StoredQuestion } from '@kortklar/local-store';
+import {
+  coachExchanges,
+  installedRelease,
+  saveCoachExchange,
+  storedQuestion,
+  type StoredQuestion,
+} from '@kortklar/local-store';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';
@@ -29,11 +35,13 @@ import { CoachAnswer } from '../coach/CoachAnswer';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
 import { acceptNotice, noticeAccepted } from '../coach/notice';
 import { askTestCoach, freeQuestions, testQuestionsLeft } from '../coach/testCoach';
+import { dateOf, daysUntil, weekdayAndDate } from '../dates';
 import { RightMark } from '../design/AnswerMarks';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
+import { coachAnsweredHaptic, sendHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { Sheet } from '../design/Sheet';
@@ -363,6 +371,29 @@ function Notice() {
   );
 }
 
+/**
+ * The day over the first exchange of each day in the conversation, such as
+ * I dag, I går or Måndag 21 december (SWR-APP-233).
+ */
+function DayLine({ day }: { day: string }) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const fit = useFit();
+  const away = daysUntil(day);
+  const date = weekdayAndDate(day, language);
+  const text =
+    away === 0
+      ? t('coach.today')
+      : away === -1
+        ? t('coach.yesterday')
+        : date.charAt(0).toUpperCase() + date.slice(1);
+  return (
+    <AppText style={[styles.day, { marginTop: 22 * fit }]} testID="coach-day">
+      {text}
+    </AppText>
+  );
+}
+
 interface ConversationProps {
   header: ReactNode;
   subject: Subject;
@@ -398,11 +429,13 @@ function CoachConversation({
   const router = useRouter();
   const fit = useFit();
   const insets = useSafeAreaInsets();
-  const [conversation, dispatch] = useReducer(
-    converse,
-    preview ? testQuestionsLeft() : undefined,
-    (questionsLeft) => ({ ...newConversation, questionsLeft }),
-  );
+  const db = useStore();
+  const { package: packageId, id: questionId } = subject.question;
+  const [conversation, dispatch] = useReducer(converse, undefined, () => ({
+    ...newConversation,
+    answered: coachExchanges(db, packageId, questionId),
+    questionsLeft: preview ? testQuestionsLeft() : undefined,
+  }));
   const [draft, setDraft] = useState('');
   const [usedUp, setUsedUp] = useState(false);
   const leaving = useRef<AbortController>(null);
@@ -425,7 +458,9 @@ function CoachConversation({
   async function send() {
     const signal = leaving.current?.signal;
     if (signal === undefined || text === '' || asking !== undefined) return;
-    dispatch({ type: 'ask', question: text });
+    const askedAt = Date.now();
+    dispatch({ type: 'ask', question: text, preview, askedAt });
+    sendHaptic();
     setDraft('');
     const question = {
       packageId: subject.question.package,
@@ -434,10 +469,29 @@ function CoachConversation({
       language,
       text,
     };
+    // The answer as it arrives, which the history keeps once it is whole (SWR-APP-233).
+    let answer = '';
+    const sources: string[] = [];
     for await (const update of ask(question, signal)) {
       if (signal.aborted) return;
       dispatch(update);
-      if (update.type === 'end') AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      if (update.type === 'text') answer += update.text;
+      if (update.type === 'source' && !sources.includes(update.provisionId)) {
+        sources.push(update.provisionId);
+      }
+      if (update.type === 'end') {
+        if (answer !== '') {
+          saveCoachExchange(db, packageId, questionId, {
+            question: text,
+            answer,
+            sources,
+            preview,
+            askedAt,
+          });
+        }
+        coachAnsweredHaptic();
+        AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      }
       if (preview && update.type === 'end' && update.questionsLeft === 0) {
         setTimeout(() => {
           if (!signal.aborted) setUsedUp(true);
@@ -477,29 +531,26 @@ function CoachConversation({
         }}
       >
         {header}
-        {conversation.answered.map((exchange, index) => (
-          <CoachAnswer
-            // The answers of a visit only grow, so their place identifies them.
-            key={index}
-            exchange={exchange}
-            language={language}
-            arriving={false}
-            provisions={subject.provisions}
-            look={look}
-            onOpenProvision={openProvision}
-            preview={preview}
-          />
-        ))}
-        {asking !== undefined && (
-          <CoachAnswer
-            exchange={asking}
-            language={language}
-            arriving
-            provisions={subject.provisions}
-            look={look}
-            onOpenProvision={openProvision}
-            preview={preview}
-          />
+        {[...conversation.answered, ...(asking === undefined ? [] : [asking])].map(
+          (exchange, index, exchanges) => {
+            const day = dateOf(new Date(exchange.askedAt));
+            const before = exchanges[index - 1];
+            const firstOfDay = before === undefined || dateOf(new Date(before.askedAt)) !== day;
+            return (
+              // The exchanges only grow, so their place identifies them.
+              <View key={index}>
+                {firstOfDay && <DayLine day={day} />}
+                <CoachAnswer
+                  exchange={exchange}
+                  language={language}
+                  arriving={exchange === asking}
+                  provisions={subject.provisions}
+                  look={look}
+                  onOpenProvision={openProvision}
+                />
+              </View>
+            );
+          },
         )}
         {shownProblem !== undefined && (
           <View
@@ -711,6 +762,12 @@ const styles = StyleSheet.create({
   count: {
     color: colours.mutedText,
     fontSize: partSizes.source,
+  },
+  day: {
+    textAlign: 'center',
+    color: colours.mutedText,
+    fontSize: partSizes.source,
+    fontWeight: '600',
   },
   field: {
     flexDirection: 'row',

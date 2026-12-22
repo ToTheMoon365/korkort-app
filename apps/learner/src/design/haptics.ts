@@ -22,6 +22,11 @@ export function selectionHaptic(): void {
   if (readHaptics()) void Haptics.selectionAsync();
 }
 
+/** A light knock as a message leaves, such as a question to the coach (SWR-APP-232). */
+export function sendHaptic(): void {
+  if (readHaptics()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+}
+
 /** The haptic of a success or an error, such as a sign-in code that was right or wrong. */
 export function notificationHaptic(type: Haptics.NotificationFeedbackType): void {
   if (readHaptics()) void Haptics.notificationAsync(type);
@@ -37,4 +42,9 @@ export function answerHaptic(correct: boolean): void {
   notificationHaptic(
     correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning,
   );
+}
+
+/** The success haptic of Svara when the coach's answer has arrived in full (SWR-APP-232). */
+export function coachAnsweredHaptic(): void {
+  notificationHaptic(Haptics.NotificationFeedbackType.Success);
 }

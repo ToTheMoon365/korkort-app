@@ -14,6 +14,7 @@ import * as Reanimated from 'react-native-reanimated';
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import { thinkingTime, wordTime } from '../coach/testCoach';
+import { writeHaptics } from '../design/haptics';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import * as testServer from '../signIn/testServer';
@@ -39,6 +40,18 @@ import { SignInScreen } from './SignInScreen';
 import { StartScreen } from './StartScreen';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
+jest.mock('expo-haptics', () => ({
+  __esModule: true,
+  impactAsync: jest.fn(() => Promise.resolve()),
+  notificationAsync: jest.fn(() => Promise.resolve()),
+  selectionAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' },
+  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
+}));
+
+const haptics = jest.requireMock<{ impactAsync: jest.Mock; notificationAsync: jest.Mock }>(
+  'expo-haptics',
+);
 
 const routes = {
   _layout: RootLayout,
@@ -454,6 +467,90 @@ describe('the typing dots (SWR-APP-230)', () => {
     expect(dots()).toHaveLength(3);
     for (const dot of dots())
       expect(dot).toHaveStyle({ opacity: 0.7, transform: [{ translateY: -0 }] });
+  });
+});
+
+describe('the haptics of the coach (SWR-APP-232)', () => {
+  it('TC-APP-189 knocks lightly on Skicka and gives the success haptic when the answer is whole, unless Vibrationer is off', async () => {
+    for (let count = 0; count < 2; count += 1) {
+      respond(200, [
+        { data: eventLines([{ type: 'text', text: 'Högerregeln gäller.' }]), pauseMs: 300 },
+        { data: eventLines([{ type: 'end', questionsLeft: 19 }]) },
+      ]);
+    }
+    jest.useFakeTimers();
+    await practiseOneQuestion();
+    await openCoach();
+    haptics.impactAsync.mockClear();
+    haptics.notificationAsync.mockClear();
+
+    await ask('Varför?');
+    expect(haptics.impactAsync).toHaveBeenCalledTimes(1);
+    expect(haptics.impactAsync).toHaveBeenCalledWith('light');
+    expect(haptics.notificationAsync).not.toHaveBeenCalled();
+    await wait(300);
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('19 frågor kvar i dag');
+    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
+    expect(haptics.notificationAsync).toHaveBeenCalledWith('success');
+
+    writeHaptics(false);
+    await ask('Och sedan?');
+    await wait(300);
+    expect(screen.getAllByTestId('coach-answer')).toHaveLength(2);
+    expect(haptics.impactAsync).toHaveBeenCalledTimes(1);
+    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the history of the coach (SWR-APP-233)', () => {
+  /** The lines with the days in the conversation, from the top. */
+  function dayLines(): string[] {
+    return screen.getAllByTestId('coach-day').map((line) => String(line.props.children));
+  }
+
+  it('TC-APP-190 shows the earlier questions and answers of the question under their day, without asking again', async () => {
+    answerWith([
+      { type: 'text', text: 'Läs bestämmelsen.' },
+      { type: 'source', provisionId: 'testforordningen-1-1' },
+      { type: 'end', questionsLeft: 19 },
+    ]);
+    answerWith([
+      { type: 'text', text: 'Sedan gäller högerregeln.' },
+      { type: 'end', questionsLeft: 18 },
+    ]);
+    jest.useFakeTimers({ now: new Date(2026, 11, 22, 10, 0) });
+    await practiseOneQuestion();
+    await openCoach();
+    await ask('Vilken regel gäller?');
+    await wait(0);
+    await ask('Och sedan?');
+    await wait(0);
+    expect(dayLines()).toEqual(['I dag']);
+
+    // The coach opens again for the question, with the answers kept on the phone.
+    await press('Tillbaka');
+    await press('Fråga coachen');
+    const sent = screen.getAllByTestId('coach-sent');
+    expect(sent).toHaveLength(2);
+    expect(sent[0]).toHaveAccessibleName('Din fråga: Vilken regel gäller?');
+    expect(sent[1]).toHaveAccessibleName('Din fråga: Och sedan?');
+    const [first, second] = screen.getAllByTestId('coach-answer');
+    if (first === undefined || second === undefined) throw new Error('The answers are missing.');
+    expect(first).toHaveTextContent(/Svar skapat av AI.*Läs bestämmelsen\./);
+    expect(
+      within(first).getByRole('link', { name: 'Testförordningen (2026:1) 1 kap. 1 §' }),
+    ).toBeOnTheScreen();
+    expect(second).toHaveTextContent(/Svar skapat av AI.*Sedan gäller högerregeln\./);
+    expect(dayLines()).toEqual(['I dag']);
+    // Opening the coach asks nothing, so no question of the day is spent.
+    expect(calls).toHaveLength(2);
+
+    await press('Tillbaka');
+    jest.setSystemTime(new Date(2026, 11, 23, 9, 0));
+    await press('Fråga coachen');
+    expect(dayLines()).toEqual(['I går']);
+    expect(screen.getAllByTestId('coach-answer')).toHaveLength(2);
+    expect(calls).toHaveLength(2);
   });
 });
 

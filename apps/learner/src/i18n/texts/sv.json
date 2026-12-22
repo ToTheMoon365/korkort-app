@@ -294,6 +294,8 @@
     "aiLabel": "Svar skapat av AI",
     "previewLabel": "Förhandsvisning",
     "previewAnswer": "Jag är AI-coachen, men jag är inte igång än och kan därför inte svara på din fråga. När jag är igång svarar jag här, kort och med stöd i förklaringen och lagtexten.",
+    "today": "I dag",
+    "yesterday": "I går",
     "answering": "Coachen svarar …",
     "answered": "Coachen har svarat.",
     "left_one": "{{count}} fråga kvar i dag",
