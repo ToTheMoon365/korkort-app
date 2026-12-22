@@ -10,6 +10,7 @@ import {
 } from '@kortklar/core';
 import { render, screen, within } from '@testing-library/react-native';
 
+import { meaningColours } from '../design/tokens';
 import { LanguageProvider } from '../i18n/LanguageProvider';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
@@ -92,11 +93,32 @@ async function renderReadiness(events: AnswerEvent[]) {
 }
 
 async function renderProgress(events: AnswerEvent[]) {
+  const summary = progressSummary(inputFor(events));
   await render(
     <LanguageProvider>
-      <AreaProgressList areas={progressSummary(inputFor(events)).areas} testAreas={testAreas} />
+      <AreaProgressList areas={summary.areas} testAreas={testAreas} pass={summary.pass} />
     </LanguageProvider>,
   );
+}
+
+/** The bar of a test area's row and its parts, which screen readers skip. */
+function barOf(row: string) {
+  const bar = (testID: string) =>
+    within(screen.getByTestId(row)).getByTestId(testID, { includeHiddenElements: true });
+  return { bar: bar('area-bar'), fill: bar('area-bar-fill'), pass: bar('area-bar-pass') };
+}
+
+/** Expects the bar of a test area's row in the colour of its meaning, with the pass mark at 80 %. */
+function expectBar(row: string, meaning: 'good' | 'gap', percent: number) {
+  const { bar, fill, pass } = barOf(row);
+  expect(fill).toHaveStyle({
+    backgroundColor: meaningColours[meaning].mark,
+    width: `${String(percent)}%`,
+  });
+  expect(pass).toHaveStyle({ start: '80%' });
+  // Screen readers hear the share and the pass mark in words, and skip the bar.
+  expect(bar).toHaveProp('accessibilityElementsHidden', true);
+  expect(bar).toHaveProp('importantForAccessibility', 'no-hide-descendants');
 }
 
 beforeEach(() => {
@@ -172,6 +194,27 @@ describe('the readiness estimate (SWR-APP-032, SWR-APP-033)', () => {
     ]);
   });
 
+  it("TC-APP-168 colours each area's expected share against the pass mark, which it marks on the bar and says in words", async () => {
+    const events = answers(
+      { vehicle: 50, rules: 50, safety: 50 },
+      { vehicle: 1, rules: 0.6, safety: 0.2 },
+    );
+    const { areas } = estimateReadiness({ ...inputFor(events), examSessionIds: new Set() });
+    const percent = (area: AreaId) =>
+      percentOf(areas.find((candidate) => candidate.testArea === area)?.expectedShare ?? NaN);
+    // Fordonet is at or over the pass mark of 8 of 10, and Säkerhet under it.
+    expect(percent('vehicle')).toBeGreaterThanOrEqual(80);
+    expect(percent('safety')).toBeLessThan(80);
+
+    await renderReadiness(events);
+
+    expect(screen.getByTestId('pass-line-expected')).toHaveTextContent(
+      'Strecket visar gränsen för godkänt: 80 % rätt.',
+    );
+    expectBar('expected-vehicle', 'good', percent('vehicle'));
+    expectBar('expected-safety', 'gap', percent('safety'));
+  });
+
   it('counts the answers still needed with the plural forms of Arabic', async () => {
     setDeviceLanguage('ar', 'rtl');
     await renderReadiness(answers({ vehicle: 50, rules: 50, safety: 48 }));
@@ -213,6 +256,20 @@ describe('the progress per test area (SWR-APP-034)', () => {
     expect(
       within(screen.getByTestId('progress-safety')).getByText('Inga svar ännu'),
     ).toBeOnTheScreen();
+  });
+
+  it("TC-APP-168 colours each area's share right against the pass mark, which it marks on the bar and says in words", async () => {
+    await renderProgress([
+      { questionId: 'vehicle-0', correct: true, sessionId: 'practice', answeredAt: now - day },
+      { questionId: 'rules-0', correct: true, sessionId: 'practice', answeredAt: now - day },
+      { questionId: 'rules-1', correct: false, sessionId: 'practice', answeredAt: now - day },
+    ]);
+
+    expect(screen.getByTestId('pass-line-progress')).toHaveTextContent(
+      'Strecket visar gränsen för godkänt: 80 % rätt.',
+    );
+    expectBar('progress-vehicle', 'good', 100);
+    expectBar('progress-rules', 'gap', 50);
   });
 
   it('shows no change before the learner has answers from 30 days earlier, and says when the share is unchanged', async () => {
