@@ -1,3 +1,4 @@
+import type { CoachQuestion } from '@kortklar/coach/protocol';
 import type { AnswerOption, Provision } from '@kortklar/content-schema';
 import { installedRelease, storedQuestion, type StoredQuestion } from '@kortklar/local-store';
 import { fetch as streamingFetch } from 'expo/fetch';
@@ -23,10 +24,11 @@ import { SvgXml } from 'react-native-svg';
 import { useAccount } from '../account/AccountProvider';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
-import { askCoach } from '../coach/client';
+import { askCoach, type CoachUpdate } from '../coach/client';
 import { CoachAnswer } from '../coach/CoachAnswer';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
 import { acceptNotice, noticeAccepted } from '../coach/notice';
+import { askTestCoach, freeQuestions, testQuestionsLeft } from '../coach/testCoach';
 import { RightMark } from '../design/AnswerMarks';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
@@ -34,6 +36,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Sheet } from '../design/Sheet';
 import {
   colours,
   fontFamily,
@@ -47,11 +50,17 @@ import { partColours, type PartColours } from '../home/parts';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { inDevelopment } from '../signIn/testServer';
 import { useStore } from '../store/StoreProvider';
 import { coachAvatar } from '../welcome/art';
 
 /** The longest question that the learner can write (SWR-APP-035). */
 const maxQuestion = 500;
+/** How long the last answer of the free questions stays in view before the sheet says so (SWR-APP-231). */
+const usedUpPause = 1200;
+
+/** Sends a question to the coach, and yields the updates of its answer as they arrive. */
+type AskCoach = (question: CoachQuestion, signal: AbortSignal) => AsyncIterable<CoachUpdate>;
 
 /** The text that tells the learner why a question got no answer (SWR-APP-041, SWR-APP-042). */
 const problemTexts = {
@@ -158,7 +167,8 @@ interface CoachProps {
  * The coach for a signed-in learner once the AI notice is acknowledged, and
  * otherwise what keeps the learner from asking: the pilot's server that does
  * not run yet (D-116), no account, or the notice, whose button stands at the
- * foot where the field comes (D-162).
+ * foot where the field comes (D-162). A development build without the API's
+ * address has the test coach instead, which needs no account (D-177).
  */
 function Coach({ subject, shown, look, onScrolled }: CoachProps) {
   const { t } = useTranslation();
@@ -167,7 +177,17 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
   const [accepted, setAccepted] = useState(noticeAccepted);
 
   const header = <CoachHeader subject={subject} shown={shown} look={look} />;
-  if (account.apiUrl === undefined || account.state.status !== 'signed in') {
+  const preview = account.apiUrl === undefined && inDevelopment();
+  let ask: AskCoach;
+  if (preview) {
+    // The test coach answers in the content language, as the coach does (SWR-APP-036).
+    const answer = t('coach.previewAnswer', { lng: shown.language });
+    ask = (_question, signal) => askTestCoach(answer, signal);
+  } else if (account.apiUrl !== undefined && account.state.status === 'signed in') {
+    const { apiUrl } = account;
+    const { token } = account.state;
+    ask = (question, signal) => askCoach(streamingFetch, apiUrl, token, question, signal);
+  } else {
     const signedOut = account.apiUrl !== undefined && account.state.status === 'signed out';
     return (
       <>
@@ -215,8 +235,8 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
       subject={subject}
       language={shown.language}
       look={look}
-      apiUrl={account.apiUrl}
-      token={account.state.token}
+      ask={ask}
+      preview={preview}
       onScrolled={onScrolled}
     />
   );
@@ -348,8 +368,9 @@ interface ConversationProps {
   subject: Subject;
   language: Language;
   look: PartColours;
-  apiUrl: string;
-  token: string;
+  ask: AskCoach;
+  /** Whether the test coach answers, with the free version's questions of the day (D-177). */
+  preview: boolean;
   onScrolled: OnScrolled;
 }
 
@@ -359,23 +380,31 @@ interface ConversationProps {
  * question, with a round send button inside it, and over it how many
  * questions are left today and, while the learner writes, how many of the 500
  * characters they have used (C24). Leaving the screen ends an answer that is
- * still arriving.
+ * still arriving. The test coach knows from the start how many questions are
+ * left today, and when the last of them has its answer, a sheet says that
+ * the free version's questions of the day are used up (SWR-APP-229,
+ * SWR-APP-231).
  */
 function CoachConversation({
   header,
   subject,
   language,
   look,
-  apiUrl,
-  token,
+  ask,
+  preview,
   onScrolled,
 }: ConversationProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const fit = useFit();
   const insets = useSafeAreaInsets();
-  const [conversation, dispatch] = useReducer(converse, newConversation);
+  const [conversation, dispatch] = useReducer(
+    converse,
+    preview ? testQuestionsLeft() : undefined,
+    (questionsLeft) => ({ ...newConversation, questionsLeft }),
+  );
   const [draft, setDraft] = useState('');
+  const [usedUp, setUsedUp] = useState(false);
   const leaving = useRef<AbortController>(null);
   const scroll = useRef<ScrollViewInstance>(null);
 
@@ -405,10 +434,15 @@ function CoachConversation({
       language,
       text,
     };
-    for await (const update of askCoach(streamingFetch, apiUrl, token, question, signal)) {
+    for await (const update of ask(question, signal)) {
       if (signal.aborted) return;
       dispatch(update);
       if (update.type === 'end') AccessibilityInfo.announceForAccessibility(t('coach.answered'));
+      if (preview && update.type === 'end' && update.questionsLeft === 0) {
+        setTimeout(() => {
+          if (!signal.aborted) setUsedUp(true);
+        }, usedUpPause);
+      }
       const failed =
         update.type === 'error'
           ? update.error
@@ -453,6 +487,7 @@ function CoachConversation({
             provisions={subject.provisions}
             look={look}
             onOpenProvision={openProvision}
+            preview={preview}
           />
         ))}
         {asking !== undefined && (
@@ -463,6 +498,7 @@ function CoachConversation({
             provisions={subject.provisions}
             look={look}
             onOpenProvision={openProvision}
+            preview={preview}
           />
         )}
         {shownProblem !== undefined && (
@@ -583,6 +619,30 @@ function CoachConversation({
           </Pressable>
         </View>
       </View>
+      <Sheet
+        open={usedUp}
+        onClose={() => {
+          setUsedUp(false);
+        }}
+        title={t('coach.freeUsedTitle')}
+        art={
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <SvgXml xml={coachAvatar} width={56 * fit} height={56 * fit} />
+          </View>
+        }
+        action={{
+          label: t('coach.freeUsedOk'),
+          onPress: () => {
+            setUsedUp(false);
+          },
+          testID: 'free-used-ok',
+        }}
+        testID="free-used"
+      >
+        <AppText style={{ marginTop: spacing.s * fit }}>
+          {t('coach.freeUsed', { limit: freeQuestions })}
+        </AppText>
+      </Sheet>
     </KeyboardAvoidingView>
   );
 }

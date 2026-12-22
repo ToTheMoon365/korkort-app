@@ -2304,7 +2304,7 @@ status: approved
 
 ### TC-APP-188 Sheet when the free questions are used up
 
-In a development build without the API's address, ask the test coach's three questions of the day. Expected: after the third answer has arrived, a sheet says that the free version's coach questions for today are used up and that the learner can ask again tomorrow; Okej closes it, and the field stays closed.
+In a development build without the API's address, ask the test coach's three questions of the day. Expected: after the third answer has arrived, a sheet says that the free version's coach questions for today are used up and that the learner can ask again tomorrow; OK closes it, and the field stays closed.
 
 ```test
 id: TC-APP-188
