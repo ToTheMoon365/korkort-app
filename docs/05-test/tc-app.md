@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.62
+version: 1.63
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1661,7 +1661,7 @@ id: TC-APP-134
 title: Reason for the next step
 verifies: SWR-APP-170, SYS-212
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-135 Forecast of kortklar
@@ -1745,7 +1745,7 @@ id: TC-APP-141
 title: First result
 verifies: SWR-APP-182, SYS-217
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-142 Free moments
@@ -2059,7 +2059,7 @@ id: TC-APP-167
 title: Today's minutes on Home
 verifies: SWR-APP-211, SWR-APP-181
 level: system
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2129,3 +2129,4 @@ status: approved
 | 1.60 | 2026-12-22 | Change request for the road and the pages of Din plan (D-166): TC-APP-131 tests the road as the approved design of S32 draws it, on the test package, and a tap on a moment of it, and TC-APP-166 tests the pages of the plan (SWR-APP-210). The PO approved the change in chat for WP-125. |
 | 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |
 | 1.62 | 2026-12-22 | Change request for Home's next step and today's minutes (D-172): TC-APP-134 tests the reasons of the plan of D-167 on Home, TC-APP-141 the number of rules answered unevenly, and TC-APP-167 is new. |
+| 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
