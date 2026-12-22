@@ -13,22 +13,43 @@ options:
     correct: true
     text:
       sv: 'Rådjur'
+    explanation:
+      sv: 'Rätt. Har du kört på ett rådjur måste du snarast möjligt märka ut olycksplatsen och underrätta polisen. Det gäller också bland annat älg, hjort, vildsvin, björn, varg, lo, järv, utter, mufflonfår och örn.'
   - id: b
     text:
       sv: 'Hare'
+    explanation:
+      sv: 'Fel. Skyldigheten att underrätta polisen gäller inte hare. Den gäller bland annat rådjur, älg, hjort och vildsvin.'
   - id: c
     text:
       sv: 'Grävling'
+    explanation:
+      sv: 'Fel. Skyldigheten att underrätta polisen gäller inte grävling. Den gäller bland annat rådjur, älg, hjort och vildsvin.'
   - id: d
     text:
       sv: 'Räv'
+    explanation:
+      sv: 'Fel. Skyldigheten att underrätta polisen gäller inte räv. Den gäller bland annat rådjur, älg, hjort och vildsvin.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 2 kap. 8 §
+  - name: Jaktförordningen
+    number: 1987:905
+    section: 40 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Jaktförordningen (1987:905) 40 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

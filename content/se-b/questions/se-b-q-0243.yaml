@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Nej, alla säkerhetssystem är enbart positiva'
+    explanation:
+      sv: 'Fel. Säkerhetssystem gör bilen säkrare, men de kan också få förare att känna sig så trygga att de tar större risker.'
   - id: b
     correct: true
     text:
       sv: 'Ja, det kan medföra att förarna tar större risker'
+    explanation:
+      sv: 'Rätt. Förare som litar på säkerhetssystemen kan känna sig tryggare och därför köra fortare eller hålla kortare avstånd. Systemen hjälper, men de kan inte förhindra alla olyckor.'
   - id: c
     text:
       sv: 'Ja, bilen blir svårare att manövrera'
+    explanation:
+      sv: 'Fel. ABS och antisladdsystem gör snarare bilen lättare att styra i en nödsituation. Risken är i stället att förarna tar större risker.'
   - id: d
     text:
       sv: 'Nej, säkerhetssystem gör att förarna kan koncentrera sig mer på trafiken.'
+    explanation:
+      sv: 'Fel. Säkerhetssystemen kan tvärtom få förare att känna sig så trygga att de tar större risker eller blir mindre uppmärksamma.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 5 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

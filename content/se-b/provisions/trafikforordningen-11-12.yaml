@@ -1,0 +1,10 @@
+kind: provision
+id: trafikforordningen-11-12
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 11 kap. 12 §
+wording: |-
+  Föraren av ett utryckningsfordon får i trängande fall kräva fri väg för fordonet genom att ge signal med föreskrivna larmanordningar. Föraren är trots signalerna skyldig att ta hänsyn till andras säkerhet.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

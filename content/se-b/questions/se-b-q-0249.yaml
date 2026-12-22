@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Jag ska göra enbart bröstkompressioner.'
+    explanation:
+      sv: 'Fel. Hjärt-lungräddning består av både bröstkompressioner och inblåsningar, 30 kompressioner följda av 2 inblåsningar. Kan eller vill du inte göra inblåsningar är det ändå bättre att bara göra bröstkompressioner än att inte göra något.'
   - id: b
     text:
       sv: 'Jag ska göra enbart inblåsningar.'
+    explanation:
+      sv: 'Fel. Bröstkompressionerna är det viktigaste, eftersom de får blodet att cirkulera. Gör 30 bröstkompressioner följda av 2 inblåsningar.'
   - id: c
     text:
       sv: 'Jag ska göra dubbelt så många inblåsningar som bröstkompressioner.'
+    explanation:
+      sv: 'Fel. Det är tvärtom. Gör 30 bröstkompressioner följda av 2 inblåsningar.'
   - id: d
     correct: true
     text:
       sv: 'Jag ska göra många fler bröstkompressioner än inblåsningar.'
+    explanation:
+      sv: 'Rätt. Larma 112 och gör 30 bröstkompressioner följda av 2 inblåsningar, om och om igen, tills hjälp kommer eller personen börjar andas normalt.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 3 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

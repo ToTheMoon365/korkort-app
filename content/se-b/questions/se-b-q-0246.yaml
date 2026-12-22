@@ -13,16 +13,29 @@ options:
     correct: true
     text:
       sv: 'En bakhjulsdriven bil sladdar oftast med bakvagnen'
+    explanation:
+      sv: 'Rätt. På en bakhjulsdriven bil är det bakhjulen som driver. Om de börjar slira när du gasar på halt väglag får bakvagnen lätt sladd.'
   - id: b
     text:
       sv: 'En bakhjulsdriven bil sladdar oftast med framvagnen'
+    explanation:
+      sv: 'Fel. En bakhjulsdriven bil sladdar oftast med bakvagnen, eftersom det är bakhjulen som kan börja slira när du gasar.'
   - id: c
     text:
       sv: 'En bakhjulsdriven bil har oftast bättre väggrepp i motlut.'
+    explanation:
+      sv: 'Fel. Det finns ingen allmän regel om att en bakhjulsdriven bil har bättre väggrepp i motlut. Det viktiga att känna till är att den oftast sladdar med bakvagnen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

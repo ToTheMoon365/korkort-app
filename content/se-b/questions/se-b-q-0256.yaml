@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Både föraren och passagerarna är unga kvinnor.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
   - id: b
     text:
       sv: 'Föraren är en medelålders man och passagerarna är kvinnor.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
   - id: c
     text:
       sv: 'Föraren är en medelålders kvinna och passagerarna är män.'
+    explanation:
+      sv: 'Fel. Ett körsätt med hög fart och hårda accelerationer, som påverkar miljön mest, är vanligast när både föraren och passagerarna är unga män.'
   - id: d
     correct: true
     text:
       sv: 'Både föraren och passagerarna är unga män'
+    explanation:
+      sv: 'Rätt. Unga män kör oftare fort och ryckigt än andra, särskilt med andra unga män i bilen. Hög fart och hårda accelerationer ökar bränsleförbrukningen och utsläppen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 5 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

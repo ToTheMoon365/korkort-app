@@ -1,0 +1,12 @@
+kind: provision
+id: trafikforordningen-11-11
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 11 kap. 11 §
+wording: |-
+  Föraren av ett utryckningsfordon behöver i trängande fall inte följa föreskrifter som inte särskilt gäller honom eller henne. Detsamma gäller föraren av ett fordon som används i Polismyndighetens, Säkerhetspolisens, Tullverkets eller Kustbevakningens spaningsverksamhet, när det är absolut nödvändigt för att fullgöra spaningsuppdraget och det uppenbarligen kan ske utan fara för trafiksäkerheten. Föraren ska dock lyda anvisningar av en polisman eller någon annan person som en myndighet förordnat att övervaka trafiken eller ge anvisningar för denna.
+
+  Undantagen i första stycket gäller endast under förutsättning att särskild försiktighet iakttas.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Jag får aldrig flytta bilen när någon har blivit svårt skadad.'
+    explanation:
+      sv: 'Fel. Om någon har skadats svårt får bilen flyttas, men bara om den utgör en fara för annan trafik.'
   - id: b
     correct: true
     text:
       sv: 'Jag bör flytta bilen om det är möjligt, men enbart om den utgör en fara för andra trafikanter.'
+    explanation:
+      sv: 'Rätt. Om någon har dött eller skadats svårt får bilen flyttas endast om den utgör en fara för annan trafik. Annars ska den stå kvar, så att spår som kan vara viktiga för utredningen av olyckan inte förstörs.'
   - id: c
     text:
       sv: 'Jag bör flytta bilen om det är möjligt, även om den inte utgör en fara för andra trafikanter.'
+    explanation:
+      sv: 'Fel. Om någon har skadats svårt får bilen flyttas endast om den utgör en fara för annan trafik, inte bara för att den hindrar trafiken.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -26,6 +32,28 @@ sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 3 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 8 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 2 kap. 8 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

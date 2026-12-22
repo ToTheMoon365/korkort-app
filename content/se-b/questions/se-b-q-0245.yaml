@@ -13,12 +13,18 @@ options:
     correct: true
     text:
       sv: 'På en skuggad väg.'
+    explanation:
+      sv: 'Rätt. På en solig vinterdag kan solen smälta is och frost där vägen är solbelyst, medan halkan ligger kvar där vägen är skuggad. Därför är det ofta halast i skuggan.'
   - id: b
     text:
       sv: 'På ett backkrön.'
+    explanation:
+      sv: 'Fel. På en solig vinterdag är det skuggan som avgör. Där solen inte når smälter inte isen och frosten, så det är ofta halast där vägen är skuggad.'
   - id: c
     text:
       sv: 'I en kurva.'
+    explanation:
+      sv: 'Fel. I en kurva behöver bilen mer grepp, men på en solig vinterdag är det skuggan som avgör hur halt det är. Där solen inte når ligger isen och frosten kvar.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

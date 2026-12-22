@@ -13,19 +13,34 @@ options:
     correct: true
     text:
       sv: '90 meter.'
+    explanation:
+      sv: 'Rätt. 110 km/h är ungefär 30 meter per sekund, eftersom 110 delat med 3,6 är ungefär 30,6. På tre sekunder kör du alltså drygt 90 meter.'
   - id: b
     text:
       sv: '60 meter.'
+    explanation:
+      sv: 'Fel. 60 meter kör du på ungefär två sekunder i 110 km/h. På tre sekunder kör du drygt 90 meter.'
   - id: c
     text:
       sv: '130 meter.'
+    explanation:
+      sv: 'Fel. 130 meter kör du på drygt fyra sekunder i 110 km/h. På tre sekunder kör du drygt 90 meter.'
   - id: d
     text:
       sv: '150 meter'
+    explanation:
+      sv: 'Fel. 150 meter kör du på ungefär fem sekunder i 110 km/h. På tre sekunder kör du drygt 90 meter.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z

@@ -1,0 +1,12 @@
+kind: provision
+id: jaktforordningen-40
+package: se-b
+name: Jaktförordningen
+number: 1987:905
+section: 40 §
+# The part of the section that the items cite: the first paragraph, on the
+# driver's duties after a collision with game.
+wording: |-
+  Har ett djur av arterna björn, varg, järv, lo, älg, hjort, rådjur, utter, vildsvin, mufflonfår eller örn varit inblandat i en sammanstötning med ett motorfordon, är fordonets förare skyldig att snarast möjligt märka ut olycksplatsen och underrätta Polismyndigheten. Har ett sådant djur varit inblandat i en sammanstötning med ett spårbundet fordon, ska dock infrastrukturförvaltaren, i stället för att märka ut olycksplatsen, i samband med underrättelse till Polismyndigheten ange var olycksplatsen är belägen.
+source: https://data.riksdagen.se/dokument/sfs-1987-905.text
+retrieved: 2026-12-22

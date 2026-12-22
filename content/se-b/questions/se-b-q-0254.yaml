@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Onsdagar och torsdagar'
+    explanation:
+      sv: 'Fel. Flest unga omkommer i trafiken under helgen, alltså på fredagar, lördagar och söndagar.'
   - id: b
     correct: true
     text:
       sv: 'Fredagar, lördagar och söndagar'
+    explanation:
+      sv: 'Rätt. Många av de unga som omkommer i trafiken gör det under helgen, ofta på kvällar och nätter. Då kör många unga på fritiden, och trötthet, alkohol och passagerare som distraherar är vanligare.'
   - id: c
     text:
       sv: 'Måndagar och tisdagar'
+    explanation:
+      sv: 'Fel. Flest unga omkommer i trafiken under helgen, alltså på fredagar, lördagar och söndagar.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 5 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:32:25Z
