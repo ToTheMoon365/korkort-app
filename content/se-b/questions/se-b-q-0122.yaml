@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 64 (D-174).
+kind: question
+id: se-b-q-0122
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Nya bensindrivna bilar måste ha viss utrustning som minskar miljöpåverkan. Vilken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Katalysatorer'
+  - id: b
+    text:
+      sv: 'Partikelfilter'
+  - id: c
+    text:
+      sv: 'Bullerreducerande däck'
+  - id: d
+    text:
+      sv: 'Motorvärmare'
+  - id: e
+    text:
+      sv: 'Färddator'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 12 (D-174).
+kind: question
+id: se-b-q-0262
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checks-before-driving
+text:
+  sv: 'Vad ska du kontrollera för trafiksäkerheten efter du har tvättat din bil på biltvätt?'
+options:
+  - id: a
+    text:
+      sv: 'Elsystemet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Bromsarna.'
+  - id: c
+    text:
+      sv: 'Servosystemet.'
+  - id: d
+    text:
+      sv: 'Kylarvätskan.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

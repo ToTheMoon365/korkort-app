@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 26 (D-174).
+kind: question
+id: se-b-q-0085
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: ageing-and-driving
+text:
+  sv: 'Vilken typ av olyckor drabbar äldre förare oftare än andra förare?'
+options:
+  - id: a
+    text:
+      sv: 'Omkörningsolyckor'
+  - id: b
+    text:
+      sv: 'Singelolyckor'
+  - id: c
+    correct: true
+    text:
+      sv: 'Korsningsolyckor'
+  - id: d
+    text:
+      sv: 'Olyckor där föraren är alkoholpåverkad'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

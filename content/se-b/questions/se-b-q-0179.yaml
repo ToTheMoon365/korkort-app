@@ -1,0 +1,43 @@
+# The PO's own question bank, binder 4, question 41 (D-174).
+kind: question
+id: se-b-q-0179
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: no-stopping-before-pedestrian-crossings
+text:
+  sv: 'Vilket avstånd måste det minst vara före en vägkorsning när du ska parkera?'
+options:
+  - id: a
+    text:
+      sv: '8 meter'
+  - id: b
+    correct: true
+    text:
+      sv: '10 meter'
+  - id: c
+    text:
+      sv: '12 meter'
+  - id: d
+    text:
+      sv: '30 meter'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 50 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 52 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 53 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: false

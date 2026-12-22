@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 3 (D-174).
+kind: question
+id: se-b-q-0139
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: defects-that-forbid-driving
+text:
+  sv: 'Får du köra en bil där färdbromsen är ur funktion om parkeringsbromsen fungerar bra?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Nej jag måste anlita en bärgningsbil.'
+  - id: b
+    text:
+      sv: 'Ja, men endast i gångfart'
+  - id: c
+    text:
+      sv: 'Ja, men endast närmaste vägen till en verkstad.'
+  - id: d
+    text:
+      sv: 'Nej, jag måste bogsera bilen med en bogseringslina.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 51 (D-174).
+kind: question
+id: se-b-q-0110
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: attitudes-and-risk
+text:
+  sv: 'Hur uppträder förare som har ett moget trafikuppträdande?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'De visar hänsyn mot andra trafikanter'
+  - id: b
+    text:
+      sv: 'De tänker i första hand på sig själv'
+  - id: c
+    text:
+      sv: 'De håller alltid på sin rätt enligt trafikreglerna'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

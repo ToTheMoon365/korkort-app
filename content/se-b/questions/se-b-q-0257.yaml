@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 4 (D-174).
+kind: question
+id: se-b-q-0257
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: emergency-vehicles
+text:
+  sv: 'Får en ambulans med sirener och blåljus påslagna passera en trafiksignal som lyser rött?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja'
+  - id: b
+    text:
+      sv: 'Nej'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 5 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 7 §
+origin:
+  work: original
+  ai: false

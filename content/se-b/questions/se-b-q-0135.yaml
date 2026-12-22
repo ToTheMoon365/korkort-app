@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 2, question 33 (D-174).
+kind: question
+id: se-b-q-0135
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: distraction
+text:
+  sv: 'Vilken är den vanligaste orsaken till att risksituationer uppstår i trafiken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Brister i förarens uppmärksamhet'
+  - id: b
+    text:
+      sv: 'Brister i trafikmiljön'
+  - id: c
+    text:
+      sv: 'Brister på fordonet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

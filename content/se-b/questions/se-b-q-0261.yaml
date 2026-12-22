@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 10 (D-174).
+kind: question
+id: se-b-q-0261
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Vilken av dessa personer kan lättast påverkas av grupptryck vid bilkörning?'
+options:
+  - id: a
+    text:
+      sv: 'Den som har bra självförtroende'
+  - id: b
+    text:
+      sv: 'Den som har lång erfarenhet av bilkörning'
+  - id: c
+    correct: true
+    text:
+      sv: 'Den som har dåligt självförtroende'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

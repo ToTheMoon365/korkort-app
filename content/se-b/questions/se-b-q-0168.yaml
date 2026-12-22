@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 49 (D-174).
+kind: question
+id: se-b-q-0168
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: traffic-insurance
+text:
+  sv: 'Du tvingas väja från ett djur och kör i diket med din bil och bilen skadas. Vilken försäkring måste du ha för att ha ersättning ur din egen försäkring för reparationskostnader och bärgning?'
+options:
+  - id: a
+    text:
+      sv: 'Halvförsäkring'
+  - id: b
+    text:
+      sv: 'Trafikförsäkring'
+  - id: c
+    correct: true
+    text:
+      sv: 'Helförsäkring'
+  - id: d
+    text:
+      sv: 'Hemförsäkring'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

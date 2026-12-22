@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 59 (D-174).
+kind: question
+id: se-b-q-0176
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: brake-warning-signs
+text:
+  sv: 'Vad innebär det att en bil är utrustad med ett tvåkrets bromssystem?'
+options:
+  - id: a
+    text:
+      sv: 'Att bilen är utrustad med både färdbroms och parkeringsbroms'
+  - id: b
+    correct: true
+    text:
+      sv: 'Att bilen går att bromsa hjälpligt även om ett av bromsrören går sönder'
+  - id: c
+    text:
+      sv: 'Att bilens hjul aldrig låser sig vid hårda inbromsningar'
+  - id: d
+    text:
+      sv: 'Att bilen är utrustad med både färdbroms och bromsservo'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

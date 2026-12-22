@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 27 (D-174).
+kind: question
+id: se-b-q-0275
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: idling-rules
+text:
+  sv: 'Du stannar vid en järnvägskorsning där bommarna är på väg ner. Tåget som ska passera är ett mycket långt godståg. Hur bör du göra med tanke på miljön?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Stänga av motorn'
+  - id: b
+    text:
+      sv: 'Ha motorn på tomgång och ettans växel ilagd'
+  - id: c
+    text:
+      sv: 'Ha kopplingen i dragläge för att snabbt komma igång när tåget passerat.'
+  - id: d
+    text:
+      sv: 'Ha motorn på tomgång, växeln i friläge och parkeringsbromsen åtdragen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

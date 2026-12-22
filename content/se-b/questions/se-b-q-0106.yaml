@@ -1,0 +1,40 @@
+# The PO's own question bank, binder 1, question 47 (D-174).
+kind: question
+id: se-b-q-0106
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: child-restraints
+text:
+  sv: 'Vilket är det viktigaste skälet till att ha en bilbarnstol monterad bakåtvänd?'
+options:
+  - id: a
+    text:
+      sv: 'Barnet får den bekvämaste sittställningen'
+  - id: b
+    text:
+      sv: 'Barnen får bättre kontakt med övriga passagerare'
+  - id: c
+    correct: true
+    text:
+      sv: 'Barnets huvud och nacke får bäst skydd'
+  - id: d
+    text:
+      sv: 'Barnet klarar sig bättre från att bli illamående'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 6 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 10 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 4 kap. 10 e §
+origin:
+  work: original
+  ai: false

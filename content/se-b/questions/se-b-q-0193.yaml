@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 5, question 11 (D-174).
+kind: question
+id: se-b-q-0193
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: speed-and-field-of-vision
+text:
+  sv: 'Hur påverkas förmågan att utnyttja periferiseendet om du ökar hastigheten?'
+options:
+  - id: a
+    text:
+      sv: 'Jag får lättare att upptäcka föremål som kommer från sidan'
+  - id: b
+    text:
+      sv: 'Det påverkar inte'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag får svårare att upptäcka föremål som kommer från sidan'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

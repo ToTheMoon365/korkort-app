@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 59 (D-174).
+kind: question
+id: se-b-q-0117
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: vehicle-types
+text:
+  sv: 'En lätt lastbil väger högst 3,5 ton. Vilken vikt avses?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Totalvikt'
+  - id: b
+    text:
+      sv: 'Maxlast'
+  - id: c
+    text:
+      sv: 'Tjänstevikt'
+  - id: d
+    text:
+      sv: 'Bruttovikt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

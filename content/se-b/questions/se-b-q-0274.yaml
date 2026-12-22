@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 25 (D-174).
+kind: question
+id: se-b-q-0274
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Kamraterna till en ung man visar tydligt att de inte accepterar att han kör bil när han är onykter. Den unge mannen påverkas av deras åsikter och kör därför aldrig mer bil när han är berusad. Vad kallas detta?'
+options:
+  - id: a
+    text:
+      sv: 'Imitationsinlärning'
+  - id: b
+    text:
+      sv: 'Bortträngning'
+  - id: c
+    text:
+      sv: 'Sannolikhetsinlärning'
+  - id: d
+    correct: true
+    text:
+      sv: 'Grupptryck'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

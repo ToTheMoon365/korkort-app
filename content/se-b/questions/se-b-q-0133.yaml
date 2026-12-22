@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 2, question 31 (D-174).
+kind: question
+id: se-b-q-0133
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: driving-on-snow
+text:
+  sv: 'När är risken störst att en förare kan råka ut för feltolkningar och synvillor?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid körning i snöyra med helljuset tänt.'
+  - id: b
+    text:
+      sv: 'Vid körning på en motorväg en varm sommardag.'
+  - id: c
+    text:
+      sv: 'Vid körning på en rak grusväg en varm (torr) sommardag.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

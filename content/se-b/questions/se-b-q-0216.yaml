@@ -1,0 +1,49 @@
+# The PO's own question bank, binder 6, question 6 (D-174).
+kind: question
+id: se-b-q-0216
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: dipping-main-beam
+text:
+  sv: 'Vilken belysning får inte användas samtidigt vid färd av personbil?'
+options:
+  - id: a
+    text:
+      sv: 'Helljus och dimljus'
+  - id: b
+    correct: true
+    text:
+      sv: 'Halvljus och dimljus'
+  - id: c
+    text:
+      sv: 'Halvljus och parkeringsljus'
+  - id: d
+    text:
+      sv: 'Helljus och parkeringsljus'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 69 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 70 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 71 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 72 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 74 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 75 §
+origin:
+  work: original
+  ai: false

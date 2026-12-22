@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 24 (D-174).
+kind: question
+id: se-b-q-0153
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Din personbil är 180 cm bred. Hur mycket får lasten som mest skjuta ut utanför bilens ena sida vid färd på allmän väg?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Högst 20 cm'
+  - id: b
+    text:
+      sv: 'Högst 10 cm'
+  - id: c
+    text:
+      sv: 'Högst 30 cm'
+  - id: d
+    text:
+      sv: 'Högst 40 cm'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

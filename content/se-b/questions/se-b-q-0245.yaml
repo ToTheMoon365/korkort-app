@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 40 (D-174).
+kind: question
+id: se-b-q-0245
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: black-ice
+text:
+  sv: 'Det är en solig vinterdag. Var är väglaget halast?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'På en skuggad väg.'
+  - id: b
+    text:
+      sv: 'På ett backkrön.'
+  - id: c
+    text:
+      sv: 'I en kurva.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

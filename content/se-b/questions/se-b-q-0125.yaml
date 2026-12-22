@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 67 (D-174).
+kind: question
+id: se-b-q-0125
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Vad kan vara orsaken till att en förare får förlängd reaktionstid?'
+options:
+  - id: a
+    text:
+      sv: 'Att det är halt väglag'
+  - id: b
+    text:
+      sv: 'Att bilen är i dåligt skick'
+  - id: c
+    correct: true
+    text:
+      sv: 'Att föraren är sjuk eller trött.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,40 @@
+# The PO's own question bank, binder 4, question 43 (D-174).
+kind: question
+id: se-b-q-0181
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: stopping-on-the-right-side
+text:
+  sv: 'På vilken av följande platser får du inte stanna?'
+options:
+  - id: a
+    text:
+      sv: 'På huvudled utanför tätbebyggt område.'
+  - id: b
+    text:
+      sv: 'På vanlig väg.'
+  - id: c
+    correct: true
+    text:
+      sv: 'I vägport eller tunnel.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 50 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 52 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 53 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: false

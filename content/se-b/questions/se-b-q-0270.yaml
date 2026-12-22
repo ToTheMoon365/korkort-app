@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 21 (D-174).
+kind: question
+id: se-b-q-0270
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: head-restraints
+text:
+  sv: 'För att minska risken att få en pisksnärtsskada (whiplash) måste du ha huvudstödet (nackskyddet) rätt inställt. Vad krävs dessutom?'
+options:
+  - id: a
+    text:
+      sv: 'Att bilen är utrustad med krockkudde.'
+  - id: b
+    text:
+      sv: 'Att bilen har ABS-bromsar'
+  - id: c
+    correct: true
+    text:
+      sv: 'Att jag använder bilbälte på rätt sätt.'
+  - id: d
+    text:
+      sv: 'Att bilen har antisladdsystem.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

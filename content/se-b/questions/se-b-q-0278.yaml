@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 30 (D-174).
+kind: question
+id: se-b-q-0278
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: medicines-and-driving
+text:
+  sv: 'Vem är det som till sist avgör om du ska köra bil eller inte, när du använder ett läkemedel?'
+options:
+  - id: a
+    text:
+      sv: 'Apotekspersonal som lämnat ut läkemedlet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag själv som använder läkemedlet.'
+  - id: c
+    text:
+      sv: 'Läkaren som skrivit ut läkemedlet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

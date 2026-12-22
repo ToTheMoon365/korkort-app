@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 60 (D-174).
+kind: question
+id: se-b-q-0294
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: securing-the-scene
+text:
+  sv: 'Du kommer som första person fram till en trafikolycka. Vad är det första du bör göra?'
+options:
+  - id: a
+    text:
+      sv: 'Varna andra'
+  - id: b
+    correct: true
+    text:
+      sv: 'Överblicka situationen'
+  - id: c
+    text:
+      sv: 'Larma 112'
+  - id: d
+    text:
+      sv: 'Ge första hjälpen åt skadade'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

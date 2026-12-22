@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 2 (D-174).
+kind: question
+id: se-b-q-0255
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: three-second-rule
+text:
+  sv: 'Hur lång sträcka kör du i 3 sekunder när hastigheten är 110 km/h?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '90 meter.'
+  - id: b
+    text:
+      sv: '60 meter.'
+  - id: c
+    text:
+      sv: '130 meter.'
+  - id: d
+    text:
+      sv: '150 meter'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

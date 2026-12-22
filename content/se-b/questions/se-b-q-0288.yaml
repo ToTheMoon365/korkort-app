@@ -1,0 +1,49 @@
+# The PO's own question bank, binder 8, question 42 (D-174).
+kind: question
+id: se-b-q-0288
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: overtaking-on-the-right
+text:
+  sv: 'Hur ska du göra när du kör om ett väghållningsfordon som används vid ett vägarbete?'
+options:
+  - id: a
+    text:
+      sv: 'Jag ska alltid köra om till vänster'
+  - id: b
+    text:
+      sv: 'Jag ska alltid köra om till höger'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag får köra om antingen till vänster eller till höger beroende på situationen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 31 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 32 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 33 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 37 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 38 §
+origin:
+  work: original
+  ai: false

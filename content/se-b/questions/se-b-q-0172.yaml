@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 54 (D-174).
+kind: question
+id: se-b-q-0172
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: tread-depth
+text:
+  sv: 'Du bör ha de däck som har störst mönsterdjup på bakhjulen på bilen. Varför?'
+options:
+  - id: a
+    text:
+      sv: 'Bakhjulen belastas mest av last i bagageutrymmet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Köregenskaperna blir bättre om bakhjulen har bra grepp.'
+  - id: c
+    text:
+      sv: 'Vid kraftig inbromsning belastas bakhjulen mest.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

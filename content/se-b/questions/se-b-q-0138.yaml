@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 2, question 56 (D-174).
+kind: question
+id: se-b-q-0138
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: indicating-in-good-time
+text:
+  sv: 'Hur gör du för att visa de bakomvarande dina avsikter när du tänker stanna?'
+options:
+  - id: a
+    text:
+      sv: 'Jag använder mig av motorbromsen'
+  - id: b
+    text:
+      sv: 'Jag intar bromsberedskap'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag bromsar i god tid före situationen'
+  - id: d
+    text:
+      sv: 'Jag väntar med inbromsningen och gör ett markerat stopp'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 64 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 65 §
+origin:
+  work: original
+  ai: false

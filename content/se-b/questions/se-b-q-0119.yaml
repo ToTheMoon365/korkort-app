@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 61 (D-174).
+kind: question
+id: se-b-q-0119
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Du startar bilen en kall vintermorgon för att åka till jobbet. När börjar katalysatorn arbeta?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'När katalysatorn är varm'
+  - id: b
+    text:
+      sv: 'När motorn är varm'
+  - id: c
+    text:
+      sv: 'När motorn startar'
+  - id: d
+    text:
+      sv: 'När jag kör under 3 000 varv/min'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

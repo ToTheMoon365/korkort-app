@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 22 (D-174).
+kind: question
+id: se-b-q-0229
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: skids
+text:
+  sv: 'Du kör en bil utan ABS-bromsar. Hur bör du göra om du får sladd i halt väglag?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag frikopplar och styr mot vägens riktning'
+  - id: b
+    text:
+      sv: 'Jag bromsar hårt och styr mot vägens riktning'
+  - id: c
+    text:
+      sv: 'Jag bromsar mjukt och styr åt höger'
+  - id: d
+    text:
+      sv: 'Jag frikopplar och bromsar hårt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

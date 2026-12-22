@@ -1,0 +1,43 @@
+# The PO's own question bank, binder 5, question 38 (D-174).
+kind: question
+id: se-b-q-0204
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: using-the-hard-shoulder
+text:
+  sv: 'Vilken regel gäller när en förare ska köra in på körbanan från vägrenen?'
+options:
+  - id: a
+    text:
+      sv: 'Högerregeln ska tillämpas.'
+  - id: b
+    text:
+      sv: 'Kugghjulsprincipen ska tillämpas.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förare på vägrenen har väjningsplikt.'
+  - id: d
+    text:
+      sv: 'Förare på körbanan har väjningsplikt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 8 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 13 §
+origin:
+  work: original
+  ai: false

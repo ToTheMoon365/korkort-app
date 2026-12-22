@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 35 (D-174).
+kind: question
+id: se-b-q-0094
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: medicines-and-driving
+text:
+  sv: 'Hur kan du veta om ett läkemedel är olämpligt att använda i samband med körning?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag läser den bifogade informationen om medicinen'
+  - id: b
+    text:
+      sv: 'Jag läser innehållsförteckningen på förpackningen.'
+  - id: c
+    text:
+      sv: 'Jag kontrollerar om förpackningen är märkt med ett rött kryss.'
+  - id: d
+    text:
+      sv: 'Jag kontrollerar om förpackningen är märkt med en överkorsad bil.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

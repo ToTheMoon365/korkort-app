@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 6, question 49 (D-174).
+kind: question
+id: se-b-q-0252
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Du kör en bil som är fullastad. När du styr i en kurva känner du att bilen svänger mer än vad som motsvarar av rattens vridning. Vad kan du göra åt problemet?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag fördelar lasten så att bilen blir lättare baktill'
+  - id: b
+    text:
+      sv: 'Jag byter ut framhjulen till bättre hjul.'
+  - id: c
+    text:
+      sv: 'Jag ökar lufttrycket i framhjulen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

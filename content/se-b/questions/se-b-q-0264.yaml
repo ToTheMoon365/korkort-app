@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 8, question 15 (D-174).
+kind: question
+id: se-b-q-0264
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: choosing-the-mode-of-transport
+text:
+  sv: 'Du ska till kiosken som ligger 2 km längre bort. Hur ska du ta dig dit om du ska tänka på miljön?'
+options:
+  - id: a
+    text:
+      sv: 'Jag tar min bil som har haft motorvärmare'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag cyklar'
+  - id: c
+    text:
+      sv: 'Jag tar min eldrivna moped'
+  - id: d
+    text:
+      sv: 'Jag åker med min granne som också ska dit'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

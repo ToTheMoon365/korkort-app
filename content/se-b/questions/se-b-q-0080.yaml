@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 21 (D-174).
+kind: question
+id: se-b-q-0080
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Vad menas med grupptrycket?'
+options:
+  - id: a
+    text:
+      sv: 'Då du blir stressad när du ser en polisbil.'
+  - id: b
+    text:
+      sv: 'Då du blir irriterad av andra trafikanter'
+  - id: c
+    correct: true
+    text:
+      sv: 'Då man blir påverkad av sina kamrater i bilen, att man kör på ett sätt som man normalt inte gör.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

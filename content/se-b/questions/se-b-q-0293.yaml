@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 58 (D-174).
+kind: question
+id: se-b-q-0293
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-anticipation
+text:
+  sv: 'Hur bör du köra för att minska bilens avgasutsläpp?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag undviker onödiga stopp genom att planera körningen'
+  - id: b
+    text:
+      sv: 'Jag använder motorbromsning så lite som möjligt'
+  - id: c
+    text:
+      sv: 'Jag kör med kort avstånd till framförvarande'
+  - id: d
+    text:
+      sv: 'Jag accelererar snabbt och med full gas efter varje växling'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

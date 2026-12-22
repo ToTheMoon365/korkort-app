@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 44 (D-174).
+kind: question
+id: se-b-q-0164
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: brake-warning-signs
+text:
+  sv: 'Varningslampan för färdbromsen tänds under färd. Vad ska du göra?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kör till närmast verkstad'
+  - id: b
+    text:
+      sv: 'Jag åtgärdar felet vid nästa service'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag stannar omedelbart för att kontrollera bromsvätskenivån'
+  - id: d
+    text:
+      sv: 'Jag fyller på bromsvätska vid nästa tankning'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 36 (D-174).
+kind: question
+id: se-b-q-0161
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-trailer-weights
+text:
+  sv: 'En person med behörighet BE kör en bil vars registreringsbevis anger tjänstevikt 1 310 kg, maxlast 410 kg och totalvikt 1 720 kg. Bilen får inte dra ett släp med högre vikt (tjänstevikt + last) än 1 500 kg. Vilket av följande släp får han dra med bilen?'
+options:
+  - id: a
+    text:
+      sv: 'Ett släp med tjänstevikt 950 kg och last 750 kg'
+  - id: b
+    text:
+      sv: 'Ett släp med totalvikt 1 760 kg'
+  - id: c
+    text:
+      sv: 'Ett släp med bruttovikt 1 810 kg'
+  - id: d
+    correct: true
+    text:
+      sv: 'Ett släp med bruttovikt 1 500 kg'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 55 (D-174).
+kind: question
+id: se-b-q-0113
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-anticipation
+text:
+  sv: 'Det är viktigt för miljön om du använder motorbromsen istället för att bromsa med fotbromsen vid avfarter och korsningar. Vilken är den viktigaste anledningen till det?'
+options:
+  - id: a
+    text:
+      sv: 'Däcken slits mindre och det minskar spridningen av partiklar från däcken.'
+  - id: b
+    text:
+      sv: 'Motorn får högre arbetstemperatur när den arbetar med inbromsningen och det minskar avgasutsläppen.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bensinförbrukningen minskar och därmed även avgasutsläppen.'
+  - id: d
+    text:
+      sv: 'Bromsbeläggen slits inte och därmed sprids inga partiklar från dem till naturen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

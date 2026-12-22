@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 64 (D-174).
+kind: question
+id: se-b-q-0297
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Du kör i 50 km/h. Hur många meter rullar ditt fordon på en sekund?'
+options:
+  - id: a
+    text:
+      sv: 'Ca 5 m'
+  - id: b
+    text:
+      sv: 'Ca 9 m'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ca 14 m'
+  - id: d
+    text:
+      sv: 'Ca 24 m'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

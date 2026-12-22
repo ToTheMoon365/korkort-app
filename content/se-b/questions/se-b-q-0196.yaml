@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 5, question 21 (D-174).
+kind: question
+id: se-b-q-0196
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: rural-junctions
+text:
+  sv: 'Du närmar dig en korsning på landsväg och ska svänga vänster. Vilket mötande fordon är det svårast att bedöma hastigheten på?'
+options:
+  - id: a
+    text:
+      sv: 'Traktor'
+  - id: b
+    correct: true
+    text:
+      sv: 'Motorcykel'
+  - id: c
+    text:
+      sv: 'Lastbil'
+  - id: d
+    text:
+      sv: 'Personbil'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

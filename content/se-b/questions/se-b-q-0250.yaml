@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 46 (D-174).
+kind: question
+id: se-b-q-0250
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Vad kan hända om du lastar släpvagnen så att det medför ett för lågt kultryck?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Släpvagnen kan börja åla'
+  - id: b
+    text:
+      sv: 'Slitage på bilens bakdäck kan öka.'
+  - id: c
+    text:
+      sv: 'Släpvagnens bromsar fungerar sämre'
+  - id: d
+    text:
+      sv: 'Bilens halvljus kan bli bländande.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 38 (D-174).
+kind: question
+id: se-b-q-0243
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: attitudes-and-risk
+text:
+  sv: 'Bilar blir allt säkrare och utrustas med allt fler säkerhetssystem t.ex. ABS-bromsar och antisladdsystem. Kan det på något sätt vara negativt för säkerheten?'
+options:
+  - id: a
+    text:
+      sv: 'Nej, alla säkerhetssystem är enbart positiva'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, det kan medföra att förarna tar större risker'
+  - id: c
+    text:
+      sv: 'Ja, bilen blir svårare att manövrera'
+  - id: d
+    text:
+      sv: 'Nej, säkerhetssystem gör att förarna kan koncentrera sig mer på trafiken.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 25 (D-174).
+kind: question
+id: se-b-q-0231
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: securing-the-scene
+text:
+  sv: 'Du har fel på bilen på en landsväg. Var ska du sätta varningstriangeln för att varna andra trafikanter?'
+options:
+  - id: a
+    text:
+      sv: 'Över bilens tak så att detta syns bra'
+  - id: b
+    text:
+      sv: '5-10 meter före bilen'
+  - id: c
+    correct: true
+    text:
+      sv: 'Så att trafikanterna varnas i god tid'
+  - id: d
+    text:
+      sv: 'Direkt bakom bilen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

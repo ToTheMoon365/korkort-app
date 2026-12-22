@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 27 (D-174).
+kind: question
+id: se-b-q-0156
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: securing-the-load
+text:
+  sv: 'Du har last på bilen som skjuter ut 70 cm framför bilen. Måste lasten märkas ut?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, alltid'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, om det inte syns tydligt.'
+  - id: c
+    text:
+      sv: 'Nej'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 2, question 1 (D-174).
+kind: question
+id: se-b-q-0129
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: signals-before-signs
+text:
+  sv: 'Vilket alternativ anger rätt rangordning på trafikanvisningar?'
+options:
+  - id: a
+    text:
+      sv: 'Polismans tecken, trafikregler, trafiksignal, vägmärken.'
+  - id: b
+    text:
+      sv: 'Polismans tecken, trafiksignal, trafikregler, vägmärken.'
+  - id: c
+    text:
+      sv: 'Polismans tecken, vägmärken, trafiksignal, trafikregler'
+  - id: d
+    correct: true
+    text:
+      sv: 'Polismans tecken, trafiksignal, vägmärken, trafikregler'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

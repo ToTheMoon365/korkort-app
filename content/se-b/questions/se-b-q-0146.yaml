@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 11 (D-174).
+kind: question
+id: se-b-q-0146
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: winter-tyre-requirement
+text:
+  sv: 'Du kör en lätt lastbil i januari och det är halt väglag. Måste lastbilen ha vinterdäck?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja'
+  - id: b
+    text:
+      sv: 'Nej'
+  - id: c
+    text:
+      sv: 'Ja, enbart om lastbilen har tillkopplat släp.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

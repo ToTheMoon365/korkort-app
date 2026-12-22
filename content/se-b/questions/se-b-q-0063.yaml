@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 3 (D-174).
+kind: question
+id: se-b-q-0063
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: vehicle-types
+text:
+  sv: 'Vad innebär begreppet lätt lastbil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Lastbil som har totalvikt på högst 3,5 ton'
+  - id: b
+    text:
+      sv: 'Lastbil som har en maxlastvikt på högst 3,5 ton'
+  - id: c
+    text:
+      sv: 'Lastbil som har en bruttovikt på högst 3,5 ton'
+  - id: d
+    text:
+      sv: 'Lastbil som har en tjänstevikt på högst 3,5 ton'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 7 (D-174).
+kind: question
+id: se-b-q-0067
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: exhaust-pollutants
+text:
+  sv: 'Du kör en bil och har lastat en cykel i bagageutrymmet. Hur ska du göra för att undvika att få avgaser in i bilen?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Sätt på luftkonditionering och stäng fönstren.'
+  - id: b
+    text:
+      sv: 'Stäng av fläkten och veva ner fönstren en bit.'
+  - id: c
+    text:
+      sv: 'Stäng av luftkonditionering och stäng fönstren.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 5, question 48 (D-174).
+kind: question
+id: se-b-q-0208
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: who-may-use-motorways
+text:
+  sv: 'Vilka fordon får köra på motorväg?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Tung lastbil, bil och lätt motorcykel'
+  - id: b
+    text:
+      sv: 'Buss, bil och traktor'
+  - id: c
+    text:
+      sv: 'Tung motorcykel, bil och traktor'
+  - id: d
+    text:
+      sv: 'Bil, lastbil och moped'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 23 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 9 kap. 1 §
+origin:
+  work: original
+  ai: false

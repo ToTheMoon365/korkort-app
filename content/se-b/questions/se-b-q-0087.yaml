@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 28 (D-174).
+kind: question
+id: se-b-q-0087
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Vad är gränsen för grovt rattfylleri?'
+options:
+  - id: a
+    text:
+      sv: '0,2 promille i blodet eller 0,1 mg/liter utandningsluften.'
+  - id: b
+    correct: true
+    text:
+      sv: '1,0 promille i blodet eller 0,5 mg/liter utandningsluften.'
+  - id: c
+    text:
+      sv: '1,5 promille i blodet eller 0,75 mg/liter utandningsluften.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

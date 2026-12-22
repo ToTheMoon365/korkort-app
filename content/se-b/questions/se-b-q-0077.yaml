@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 18 (D-174).
+kind: question
+id: se-b-q-0077
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: judging-your-own-driving
+text:
+  sv: 'Vad är utmärkande för en förare med moget beteende?'
+options:
+  - id: a
+    text:
+      sv: 'Föraren har en impulsiv körstil.'
+  - id: b
+    text:
+      sv: 'Föraren har en offensiv körstil.'
+  - id: c
+    text:
+      sv: 'Föraren reagerar starkt på medtrafikanternas felbeteende.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Föraren har god självkännedom.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

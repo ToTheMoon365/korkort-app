@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 46 (D-174).
+kind: question
+id: se-b-q-0165
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: registration-certificate
+text:
+  sv: 'Du ändrar din bil så att den inte överensstämmer med registreringsbeviset. När måste du registreringsbesikta bilen?'
+options:
+  - id: a
+    text:
+      sv: 'Inom 1 vecka'
+  - id: b
+    correct: true
+    text:
+      sv: 'Inom 1 månad'
+  - id: c
+    text:
+      sv: 'Inom 3 veckor'
+  - id: d
+    text:
+      sv: 'Inom 3 månader'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

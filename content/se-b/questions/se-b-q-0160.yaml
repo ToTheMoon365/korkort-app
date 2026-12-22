@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 31 (D-174).
+kind: question
+id: se-b-q-0160
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-trailer-weights
+text:
+  sv: 'Vilket alternativ är riktigt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Tjänstevikt + maxlast = totalvikt'
+  - id: b
+    text:
+      sv: 'Tjänstevikt + totalvikt = maxlast'
+  - id: c
+    text:
+      sv: 'Tjänstevikt + totalvikt = bruttovikt'
+  - id: d
+    text:
+      sv: 'Totalvikt + maxlast = tjänstevikt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

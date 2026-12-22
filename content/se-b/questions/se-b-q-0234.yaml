@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 28 (D-174).
+kind: question
+id: se-b-q-0234
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: duties-after-an-accident
+text:
+  sv: 'Du har som förare blivit inblandad i en trafikolycka. Måste du uppge namn och adress om någon annan inblandad i samma olycka frågar efter det?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, men endast om mitt fordon blir skadat.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, alltid'
+  - id: c
+    text:
+      sv: 'Ja, men endast om jag avser att vittna om olyckan.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: false

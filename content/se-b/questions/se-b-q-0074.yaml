@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 14 (D-174).
+kind: question
+id: se-b-q-0074
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-gears
+text:
+  sv: 'Kan du spara bensin genom ditt val av växel?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja, genom att köra med så hög växel som möjligt.'
+  - id: b
+    text:
+      sv: 'Ja, genom att köra med så låg växel som möjligt.'
+  - id: c
+    text:
+      sv: 'Valet av växel har ingen betydelse för bensinåtgången.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

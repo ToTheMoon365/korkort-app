@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 9 (D-174).
+kind: question
+id: se-b-q-0069
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Du kör en personbil med katalysator. Vilket ämne i avgaserna minskas inte av katalysatorn?'
+options:
+  - id: a
+    text:
+      sv: 'Kolmonoxid (koloxid)'
+  - id: b
+    correct: true
+    text:
+      sv: 'Koldioxid'
+  - id: c
+    text:
+      sv: 'Kväveoxid'
+  - id: d
+    text:
+      sv: 'Kolväten'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

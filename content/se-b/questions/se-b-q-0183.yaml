@@ -1,0 +1,46 @@
+# The PO's own question bank, binder 4, question 49 (D-174).
+kind: question
+id: se-b-q-0183
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: parking-near-level-crossings
+text:
+  sv: 'Du tänker parkera nära en järnvägskorsning. Hur långt måste det minst vara till korsningen för att du ska få parkera?'
+options:
+  - id: a
+    text:
+      sv: '5 meter'
+  - id: b
+    text:
+      sv: '10 meter'
+  - id: c
+    correct: true
+    text:
+      sv: '30 meter'
+  - id: d
+    text:
+      sv: '50 meter'
+  - id: e
+    text:
+      sv: '100 meter'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 50 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 52 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 53 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: false

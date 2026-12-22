@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 2, question 29 (D-174).
+kind: question
+id: se-b-q-0131
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: scanning-routines
+text:
+  sv: 'Vilket påstående om vårt seende är riktigt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Direktseendet utgör en riktigt liten del av synfältet.'
+  - id: b
+    text:
+      sv: 'Direktseendet utgör en riktigt stor del av synfältet.'
+  - id: c
+    text:
+      sv: 'Med periferiseendet ser man skarpt i hela synfältet.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

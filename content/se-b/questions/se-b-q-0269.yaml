@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 20 (D-174).
+kind: question
+id: se-b-q-0269
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: peer-pressure
+text:
+  sv: 'Grupptrycket kan påverka hur du uppträder som förare. Är det bra eller dåligt?'
+options:
+  - id: a
+    text:
+      sv: 'Det är alltid dåligt med grupptryck'
+  - id: b
+    text:
+      sv: 'Det är alltid bra med grupptryck'
+  - id: c
+    correct: true
+    text:
+      sv: 'Gruppens värderingar avgör om det är bra eller dåligt med grupptryck'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

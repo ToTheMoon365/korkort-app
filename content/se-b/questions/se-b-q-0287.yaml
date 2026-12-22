@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 41 (D-174).
+kind: question
+id: se-b-q-0287
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: wildlife-collisions
+text:
+  sv: 'Varför är det stor risk att älgar finns nära vägarna under sommarmånaderna maj-juni?'
+options:
+  - id: a
+    text:
+      sv: 'Älgjakten börjar'
+  - id: b
+    correct: true
+    text:
+      sv: 'Förra årets älgkalvar stöts bort av älgkorna'
+  - id: c
+    text:
+      sv: 'Tillgången på mat ökar'
+  - id: d
+    text:
+      sv: 'Värmen gör att älgarna söker sig till öppna ytor'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

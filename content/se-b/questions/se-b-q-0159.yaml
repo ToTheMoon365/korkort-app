@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 30 (D-174).
+kind: question
+id: se-b-q-0159
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Du är ensam i personbilen och har lastat 200 kg bagage. Bilen har tjänstevikt 980 kg, maxlast 390 kg och totalvikt 1 370 kg. Hur stor är bruttovikten?'
+options:
+  - id: a
+    text:
+      sv: '1370 kg'
+  - id: b
+    text:
+      sv: '390 kg'
+  - id: c
+    correct: true
+    text:
+      sv: '1180 kg'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 32 (D-174).
+kind: question
+id: se-b-q-0280
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: airbags
+text:
+  sv: 'Hur lång bör en person minst vara för att sitta på en plats i framsätet där det finns krockkudde (airbag)'
+options:
+  - id: a
+    text:
+      sv: '100 cm'
+  - id: b
+    text:
+      sv: '120 cm'
+  - id: c
+    correct: true
+    text:
+      sv: '140 cm'
+  - id: d
+    text:
+      sv: '160 cm'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

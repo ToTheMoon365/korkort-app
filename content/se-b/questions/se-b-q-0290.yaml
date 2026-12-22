@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 8, question 46 (D-174).
+kind: question
+id: se-b-q-0290
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: choosing-the-mode-of-transport
+text:
+  sv: 'Vilket är det mest miljövänliga transportmedlet när du ska åka 30 mil?'
+options:
+  - id: a
+    text:
+      sv: 'Flyg'
+  - id: b
+    text:
+      sv: 'Motorcykel'
+  - id: c
+    text:
+      sv: 'Personbil'
+  - id: d
+    correct: true
+    text:
+      sv: 'Tåg'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

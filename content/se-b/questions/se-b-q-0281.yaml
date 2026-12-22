@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 33 (D-174).
+kind: question
+id: se-b-q-0281
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: seat-belt-protection
+text:
+  sv: 'Hur ska bilbältet sitta för att göra mest nytta?'
+options:
+  - id: a
+    text:
+      sv: 'Bältet ska sitta löst mot kroppen'
+  - id: b
+    text:
+      sv: 'På axeln ska bältet ligga så långt från halsen som möjligt'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bältet ska vara väl åtdraget mot kroppen'
+  - id: d
+    text:
+      sv: 'Jag ska helst ha en vadderad jacka mellan mig och bältet'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

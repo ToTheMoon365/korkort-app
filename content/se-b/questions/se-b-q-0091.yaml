@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 32 (D-174).
+kind: question
+id: se-b-q-0091
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Kan man göra någonting för att påskynda förbränningen av alkoholen i kroppen?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, man kan sova längre.'
+  - id: b
+    text:
+      sv: 'Ja, man kan bada bastu.'
+  - id: c
+    text:
+      sv: 'Ja, man kan ta en lång promenad'
+  - id: d
+    correct: true
+    text:
+      sv: 'Nej, man kan inte öka förbränningen'
+  - id: e
+    text:
+      sv: 'Ja, man kan dricka kaffe med mjölk'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

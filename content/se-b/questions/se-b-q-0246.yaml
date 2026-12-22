@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 6, question 41 (D-174).
+kind: question
+id: se-b-q-0246
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: front-and-rear-wheel-drive
+text:
+  sv: 'Du lånar en bakhjulsdriven bil istället för den framhjulsdrivna som du är van att köra. Vilken skillnad är viktig att känna till när du ska köra i halt väglag?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'En bakhjulsdriven bil sladdar oftast med bakvagnen'
+  - id: b
+    text:
+      sv: 'En bakhjulsdriven bil sladdar oftast med framvagnen'
+  - id: c
+    text:
+      sv: 'En bakhjulsdriven bil har oftast bättre väggrepp i motlut.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

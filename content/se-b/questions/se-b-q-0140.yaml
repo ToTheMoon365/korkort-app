@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 4 (D-174).
+kind: question
+id: se-b-q-0140
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: servicing
+text:
+  sv: 'Varför rekommenderas regelbundet byte av bromsvätskan?'
+options:
+  - id: a
+    text:
+      sv: 'Det är risk att den får paraffinutfällningar med tiden'
+  - id: b
+    text:
+      sv: 'Den drar till sig dammpartiklar'
+  - id: c
+    text:
+      sv: 'Den blir trögflytande med tiden'
+  - id: d
+    correct: true
+    text:
+      sv: 'Den drar till sig vatten vilket sänker kokpunkten'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

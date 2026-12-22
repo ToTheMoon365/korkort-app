@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 14 (D-174).
+kind: question
+id: se-b-q-0221
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: fog-and-heavy-rain
+text:
+  sv: 'Det är mörkt och dimmigt. Vilket ljus får du inte använda?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Helljus.'
+  - id: b
+    text:
+      sv: 'Halvljus'
+  - id: c
+    text:
+      sv: 'Dimljus'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

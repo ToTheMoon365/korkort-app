@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 20 (D-174).
+kind: question
+id: se-b-q-0227
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: grip-on-gravel-and-wet-roads
+text:
+  sv: 'Du kör i 70 km/h på en landsväg. Höger hjulpar har hamnat utanför asfalten. Hur bör du göra?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag släpper gasen och styr försiktigt upp på körbanan.'
+  - id: b
+    text:
+      sv: 'Jag bromsar mjukt och vrider kraftigt på ratten för att snabbt komma upp på körbanan.'
+  - id: c
+    text:
+      sv: 'Jag bromsar hårt och styr försiktigt upp på körbanan.'
+  - id: d
+    text:
+      sv: 'Jag behåller hastigheten och styr försiktigt upp på körbanan.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

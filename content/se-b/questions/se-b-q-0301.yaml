@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 68 (D-174).
+kind: question
+id: se-b-q-0301
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: overconfidence
+text:
+  sv: 'En person säger om sig själv att han aldrig gör misstag i trafiken. Vilket begrepp anger den förare som beskriver sig själv på detta sätt?'
+options:
+  - id: a
+    text:
+      sv: 'Mogen'
+  - id: b
+    text:
+      sv: 'Impulsiv'
+  - id: c
+    text:
+      sv: 'Defensiv'
+  - id: d
+    correct: true
+    text:
+      sv: 'Omogen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

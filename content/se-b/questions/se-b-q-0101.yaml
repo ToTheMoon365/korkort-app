@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 42 (D-174).
+kind: question
+id: se-b-q-0101
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: braking-distance
+text:
+  sv: 'Du kör i 30 km/h och det är torrt väglag. Bromssträckan är då ca 6 meter. Hur lång blir bromssträckan om du ökar hastigheten till 90 km/h?'
+options:
+  - id: a
+    text:
+      sv: 'Ca 18 meter'
+  - id: b
+    text:
+      sv: 'Ca 24 meter'
+  - id: c
+    text:
+      sv: 'Ca 36 meter'
+  - id: d
+    correct: true
+    text:
+      sv: 'Ca 54 meter'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,25 @@
+# The PO's own question bank, binder 8, question 22 (D-174).
+kind: question
+id: se-b-q-0271
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Kan man få körkortet återkallat om man upprepade gånger omhändertas av polisen för fylleri, även om man inte kört bil i berusat tillstånd?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja, körkortet kan återkallas.'
+  - id: b
+    text:
+      sv: 'Nej, körkortet kan enbart återkallas om man kör bil i berusat tillstånd.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

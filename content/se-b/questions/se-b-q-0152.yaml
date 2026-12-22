@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 23 (D-174).
+kind: question
+id: se-b-q-0152
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: vehicle-length-and-width
+text:
+  sv: 'Hur stor är den största tillåtna fordonsbredden med lasten inräknad?'
+options:
+  - id: a
+    text:
+      sv: '280 cm'
+  - id: b
+    text:
+      sv: '240 cm'
+  - id: c
+    correct: true
+    text:
+      sv: '260 cm'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

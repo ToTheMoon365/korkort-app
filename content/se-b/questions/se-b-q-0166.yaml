@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 47 (D-174).
+kind: question
+id: se-b-q-0166
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: registration-certificate
+text:
+  sv: 'I vilken av följande situationer måste fordonet inställas för en ny registreringsbesiktning?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Om fordonet försetts med draganordning'
+  - id: b
+    text:
+      sv: 'Om fordonet försetts med extra ljus'
+  - id: c
+    text:
+      sv: 'Om fordonet försetts med en barnstol'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

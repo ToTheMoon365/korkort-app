@@ -1,0 +1,43 @@
+# The PO's own question bank, binder 4, question 46 (D-174).
+kind: question
+id: se-b-q-0182
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: stopping-on-the-right-side
+text:
+  sv: 'Du har fått motorhaveri på din bil på en plats där det är förbjudet att stanna. Vilket påstående är riktigt?'
+options:
+  - id: a
+    text:
+      sv: 'Jag måste flytta bilen snarast möjligt om den står på en väg där högsta tillåtna hastigheten är 70 km/h eller högre.'
+  - id: b
+    text:
+      sv: 'Jag behöver inte flytta bilen om jag sätter ut en varningstriangel'
+  - id: c
+    text:
+      sv: 'Jag måste flytta bilen snarast möjligt om den står på en väg där högsta tillåtna hastigheten är 50 km/h eller lägre.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Jag måste flytta på bilen snarast möjligt oavsett vilken hastighet som gäller på vägen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 50 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 52 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 53 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: false

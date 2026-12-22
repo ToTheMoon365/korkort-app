@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 5, question 26 (D-174).
+kind: question
+id: se-b-q-0201
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: overtaking-risks-on-rural-roads
+text:
+  sv: 'Många farliga situationer uppstår när förare gör omkörning trots att det finns mötande trafik. Vad kan orsaken vara?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Svårt att bedöma hur långt bort och hur fort mötande fordon kör.'
+  - id: b
+    text:
+      sv: 'Svårt att bedöma hur fort framförvarande fordon kör.'
+  - id: c
+    text:
+      sv: 'Svårt att bedöma den egna hastigheten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

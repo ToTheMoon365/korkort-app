@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 2 (D-174).
+kind: question
+id: se-b-q-0062
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: probationary-period
+text:
+  sv: 'Du har körkort med prövotid. Vad gäller?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag måste göra om både kunskapsprovet och körprovet om körkortet återkallas under periodtiden.'
+  - id: b
+    text:
+      sv: 'Jag behöver enbart göra om körprovet om körkortet återkallas under periodtiden'
+  - id: c
+    text:
+      sv: 'Körkortet återkallas i två månader om man bötfälls för felparkering.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

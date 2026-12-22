@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 39 (D-174).
+kind: question
+id: se-b-q-0244
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: time-of-day-and-sleep
+text:
+  sv: 'Hur kan jag som förare minska risken för att trafikolyckor inträffar?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag ser till att vara utvilad när jag kör.'
+  - id: b
+    text:
+      sv: 'Jag ser till att bilen är i bra skick.'
+  - id: c
+    text:
+      sv: 'Jag väljer en väg där vägegenskaperna är bra.'
+  - id: d
+    text:
+      sv: 'Jag ser till att samtliga passagerare använder bilbälte.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

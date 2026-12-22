@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 48 (D-174).
+kind: question
+id: se-b-q-0167
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: traffic-insurance
+text:
+  sv: 'Vilken försäkring måste finnas för att en personbil ska få användas i trafik?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Trafikförsäkring'
+  - id: b
+    text:
+      sv: 'Halvförsäkring'
+  - id: c
+    text:
+      sv: 'Helförsäkring'
+  - id: d
+    text:
+      sv: 'Vagnskadeförsäkring'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 4, question 58 (D-174).
+kind: question
+id: se-b-q-0187
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: blind-spots
+text:
+  sv: 'När är det särskilt viktigt att du kollar döda vinkeln?'
+options:
+  - id: a
+    text:
+      sv: 'När jag stannar på rött ljus.'
+  - id: b
+    text:
+      sv: 'När jag accelererar på en motorväg'
+  - id: c
+    correct: true
+    text:
+      sv: 'När jag startar från vägkanten och kör'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

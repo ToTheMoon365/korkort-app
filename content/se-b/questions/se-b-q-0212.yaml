@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 2 (D-174).
+kind: question
+id: se-b-q-0212
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checking-lights-and-indicators
+text:
+  sv: 'Vilken belysning måste finnas framtill på en personbil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Helljus, halvljus, parkeringsljus och körriktningsvisare.'
+  - id: b
+    text:
+      sv: 'Helljus, halvljus, körriktningsvisare och dimljus'
+  - id: c
+    text:
+      sv: 'Helljus, varselljus, dimljus och körriktningsvisare.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

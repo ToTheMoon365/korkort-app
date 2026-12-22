@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 38 (D-174).
+kind: question
+id: se-b-q-0097
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Vilket av följande påverkar reaktionssträckans längd?'
+options:
+  - id: a
+    text:
+      sv: 'Väglaget'
+  - id: b
+    text:
+      sv: 'Fordonets skick'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förarens tillstånd'
+  - id: d
+    text:
+      sv: 'Väderleken'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

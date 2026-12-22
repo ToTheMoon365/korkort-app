@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 15 (D-174).
+kind: question
+id: se-b-q-0075
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checks-before-driving
+text:
+  sv: 'Vilken utrustning är du skyldig att medföra i bilen under körning?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Varningstriangel'
+  - id: b
+    text:
+      sv: 'Bogserlina.'
+  - id: c
+    text:
+      sv: 'Hjälpstartkablar.'
+  - id: d
+    text:
+      sv: 'Reservhjul.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

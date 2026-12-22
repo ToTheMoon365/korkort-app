@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 38 (D-174).
+kind: question
+id: se-b-q-0285
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: adapting-the-speed
+text:
+  sv: 'Vilken insats från oss förare skulle öka trafiksäkerheten mest?'
+options:
+  - id: a
+    text:
+      sv: 'Om alla körde nya bilar'
+  - id: b
+    correct: true
+    text:
+      sv: 'Om alla anpassade hastigheten till varje situation'
+  - id: c
+    text:
+      sv: 'Om alla gjorde säkerhetskontroll före varje körning.'
+  - id: d
+    text:
+      sv: 'Om alla fixerade blicken långt fram vid körning'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

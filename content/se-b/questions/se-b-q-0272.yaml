@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 23 (D-174).
+kind: question
+id: se-b-q-0272
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Många unga förare omkommer i trafiken på helgnätter under sommaren. Vilken är den vanligaste orsaken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Att de har druckit alkohol.'
+  - id: b
+    text:
+      sv: 'Att de omkommer i en omkörningsolycka.'
+  - id: c
+    text:
+      sv: 'Att de råkar ut för en viltolycka.'
+  - id: d
+    text:
+      sv: 'Att de är trötta.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

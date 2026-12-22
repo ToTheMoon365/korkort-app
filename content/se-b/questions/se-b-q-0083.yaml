@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 24 (D-174).
+kind: question
+id: se-b-q-0083
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: stress-and-emotions
+text:
+  sv: 'Hur påverkas körförmågan i allmänhet av stress?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Lite stress kan förbättra körförmågan'
+  - id: b
+    text:
+      sv: 'Stress påverkar inte körförmågan'
+  - id: c
+    text:
+      sv: 'All sorts stress försämrar körförmågan'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 70 (D-174).
+kind: question
+id: se-b-q-0128
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: air-resistance-and-load
+text:
+  sv: 'Du har en takbox på bilen. Påverkar det bränsleförbrukningen?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ja, en takbox ökar alltid bränsleförbrukningen.'
+  - id: b
+    text:
+      sv: 'Ja, den ökar men enbart om boxen är lastad.'
+  - id: c
+    text:
+      sv: 'Nej, den påverkas inte'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

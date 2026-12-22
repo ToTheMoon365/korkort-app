@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 5, question 9 (D-174).
+kind: question
+id: se-b-q-0191
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: speed-and-field-of-vision
+text:
+  sv: 'Risken för fartblindhet är bl.a beroende av miljön. Vilket av följande ökar risken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid körning av tyst bil.'
+  - id: b
+    text:
+      sv: 'Vid körning på kvällstid'
+  - id: c
+    text:
+      sv: 'Vid körning i tätort'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

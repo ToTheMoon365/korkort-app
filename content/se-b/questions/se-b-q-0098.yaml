@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 39 (D-174).
+kind: question
+id: se-b-q-0098
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Vad händer med reaktionssträckan om du fördubblar hastigheten?'
+options:
+  - id: a
+    text:
+      sv: 'Reaktionssträckan förändras inte'
+  - id: b
+    correct: true
+    text:
+      sv: 'Reaktionssträckan fördubblas'
+  - id: c
+    text:
+      sv: 'Reaktionssträckan blir 3 gånger längre'
+  - id: d
+    text:
+      sv: 'Reaktionssträckan blir 4 gånger längre'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

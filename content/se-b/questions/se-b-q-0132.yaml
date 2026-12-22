@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 2, question 30 (D-174).
+kind: question
+id: se-b-q-0132
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: scanning-routines
+text:
+  sv: 'Varför måste du ha en rörlig blick när du kör bil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Därför att jag endast i en liten del av mitt synfält kan upptäcka föremål som är i rörelse.'
+  - id: b
+    text:
+      sv: 'Därför att jag endast i en liten del av mitt synfält kan bedöma hastighet och avstånd.'
+  - id: c
+    text:
+      sv: 'Därför att jag endast i en liten del av mitt synfält kan se färger.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

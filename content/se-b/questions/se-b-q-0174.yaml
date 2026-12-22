@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 3, question 57 (D-174).
+kind: question
+id: se-b-q-0174
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checks-before-driving
+text:
+  sv: 'Hur kan du veta att bromsservosystemet fungerar?'
+options:
+  - id: a
+    text:
+      sv: 'Jag trycker på bromspedalen, startar motorn och förvissar mig om att bromspedalen inte sjunker.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag trycker på bromspedalen, startar motorn och förvissar mig om att bromspedalen sjunker.'
+  - id: c
+    text:
+      sv: 'Jag förvissar mig om att det finns tillräckligt med bromsvätska.'
+  - id: d
+    text:
+      sv: 'Jag bromsar och förvissar mig om att däcken låser sig.'
+  - id: e
+    text:
+      sv: 'Jag bromsar och förvissar mig om att däcken inte låser sig.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 34 (D-174).
+kind: question
+id: se-b-q-0240
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: signs-of-fatigue
+text:
+  sv: 'Hur kan du bl.a. märka att du börjar bli trött under en körning?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag känner mig frusen.'
+  - id: b
+    text:
+      sv: 'Jag känner mig hungrig.'
+  - id: c
+    text:
+      sv: 'Jag känner mig törstig.'
+  - id: d
+    text:
+      sv: 'Jag känner mig varm.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

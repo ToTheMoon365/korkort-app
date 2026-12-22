@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 28 (D-174).
+kind: question
+id: se-b-q-0276
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Hur stor andel av de förare som har dödats i singelolyckor har varit alkoholpåverkade?'
+options:
+  - id: a
+    text:
+      sv: 'Ca en fjärdedel'
+  - id: b
+    text:
+      sv: 'Ca en tredjedel'
+  - id: c
+    text:
+      sv: 'Ca två tredjedelar'
+  - id: d
+    correct: true
+    text:
+      sv: 'Ca hälften'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

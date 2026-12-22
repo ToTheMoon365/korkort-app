@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 66 (D-174).
+kind: question
+id: se-b-q-0299
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: communicating-with-others
+text:
+  sv: 'Vilken av de här förarna visar exempel på säkert samspel i trafiken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'En förare som saktar in för att visa att han har väjningsplikt'
+  - id: b
+    text:
+      sv: 'En förare som alltid håller på sin rätt enligt reglerna'
+  - id: c
+    text:
+      sv: 'En förare som överträder hastighetsgränsen för att följa trafikrytmen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

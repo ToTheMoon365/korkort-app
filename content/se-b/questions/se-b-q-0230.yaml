@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 6, question 23 (D-174).
+kind: question
+id: se-b-q-0230
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: tread-depth
+text:
+  sv: 'Du ska byta alla fyra hjul. Var ska du sätta de två bästa?'
+options:
+  - id: a
+    text:
+      sv: 'På framaxeln'
+  - id: b
+    text:
+      sv: 'Valfritt'
+  - id: c
+    correct: true
+    text:
+      sv: 'På bakaxeln'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

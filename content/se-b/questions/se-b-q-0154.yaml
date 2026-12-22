@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 25 (D-174).
+kind: question
+id: se-b-q-0154
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: roof-box-and-roof-rack
+text:
+  sv: 'Du ska transportera en säng på takräcket på din bil. Bilen är 160 cm bred och du ska köra på allmän väg. Hur bred får sängen maximalt vara?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '200 cm'
+  - id: b
+    text:
+      sv: '180 cm'
+  - id: c
+    text:
+      sv: '160 cm'
+  - id: d
+    text:
+      sv: '220 cm'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

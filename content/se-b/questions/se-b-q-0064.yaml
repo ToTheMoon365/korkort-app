@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 4 (D-174).
+kind: question
+id: se-b-q-0064
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-entitlements
+text:
+  sv: 'Vilket fordon får du köra med behörighet B?'
+options:
+  - id: a
+    text:
+      sv: 'Personbil med tillkopplat tungt släpfordon'
+  - id: b
+    text:
+      sv: 'Buss godkänd för 10 passagerare'
+  - id: c
+    text:
+      sv: 'Motorcykel med sidovagn'
+  - id: d
+    correct: true
+    text:
+      sv: 'Lastbil med totalvikt på 3.1 ton'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

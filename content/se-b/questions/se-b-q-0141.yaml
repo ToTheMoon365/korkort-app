@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 6 (D-174).
+kind: question
+id: se-b-q-0141
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: brake-warning-signs
+text:
+  sv: 'Din bil, som är utrustad med bromsservosystem ska bogseras med avstängd motor. Vilken effekt kan du förvänta dig?'
+options:
+  - id: a
+    text:
+      sv: 'Bromsen slutar fungera.'
+  - id: b
+    text:
+      sv: 'Det blir lätt att trycka ner bromspedalen'
+  - id: c
+    correct: true
+    text:
+      sv: 'Det blir hårdare att trycka ner bromspedalen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

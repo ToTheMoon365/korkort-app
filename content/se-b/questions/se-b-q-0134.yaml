@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 2, question 32 (D-174).
+kind: question
+id: se-b-q-0134
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: looking-far-ahead
+text:
+  sv: 'Vad är sant om oerfarna förares avsöknings-beteende i jämförelse med erfarna förare?'
+options:
+  - id: a
+    text:
+      sv: 'Oerfarna förare har ett längre och bredare avsökningsområde'
+  - id: b
+    correct: true
+    text:
+      sv: 'Oerfarna förare har blicken riktad närmare bilen'
+  - id: c
+    text:
+      sv: 'Deras avsökningsbeteende skiljer sig inte åt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

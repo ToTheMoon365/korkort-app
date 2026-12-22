@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 12 (D-174).
+kind: question
+id: se-b-q-0072
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-anticipation
+text:
+  sv: 'Hur kan du på bästa sätt minska bränsleförbrukningen?'
+options:
+  - id: a
+    text:
+      sv: 'Jag försöker hela tiden köra på höga motorvarv'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag släpper gasen i god tid för att undvika bromsning'
+  - id: c
+    text:
+      sv: 'Jag använder bilens farthållare'
+  - id: d
+    text:
+      sv: 'Jag växlar till en lägre växel i alla uppförsbackar.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

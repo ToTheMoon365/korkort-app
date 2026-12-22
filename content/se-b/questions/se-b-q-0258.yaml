@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 5 (D-174).
+kind: question
+id: se-b-q-0258
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: particles-and-road-dust
+text:
+  sv: 'Varför bör du ur miljösynpunkt inte tvätta bilen på en asfalterad garageuppfart som lutar ut mot gatan?'
+options:
+  - id: a
+    text:
+      sv: 'Gatubrunnar blir tilltäppta av feta oljerester från biltvätten.'
+  - id: b
+    text:
+      sv: 'Bilschampot skadar den kemiska processen i reningsverket när vattnet i gatubrunnarna kommer dit.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Smutsvatten och oljerester rinner ut i gatubrunnarna och vidare ut i vattendragen.'
+  - id: d
+    text:
+      sv: 'Asfalten löses upp av tvättmedlet'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

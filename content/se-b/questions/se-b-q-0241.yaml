@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 35 (D-174).
+kind: question
+id: se-b-q-0241
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: reporting-a-wildlife-collision
+text:
+  sv: 'Du har kört på och skadat ett rådjur så att det blir liggande på vägen. Vad måste du göra?'
+options:
+  - id: a
+    text:
+      sv: 'Kontakta polisen men enbart om en människa har skadats'
+  - id: b
+    text:
+      sv: 'Kontakta din försäkringsbolag'
+  - id: c
+    text:
+      sv: 'Låta djuret ligga kvar tills polis eller markägare kommer till platsen'
+  - id: d
+    correct: true
+    text:
+      sv: 'Varna andra trafikanter och om möjligt flytta djuret'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: false

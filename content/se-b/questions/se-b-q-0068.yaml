@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 8 (D-174).
+kind: question
+id: se-b-q-0068
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: carbon-dioxide-and-climate
+text:
+  sv: 'Vilket ämne i avgaserna bidrar mest till att öka växthuseffekten?'
+options:
+  - id: a
+    text:
+      sv: 'Kolväten'
+  - id: b
+    text:
+      sv: 'Kolmonoxid'
+  - id: c
+    correct: true
+    text:
+      sv: 'Koldioxid'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

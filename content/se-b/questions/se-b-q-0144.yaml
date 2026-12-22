@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 9 (D-174).
+kind: question
+id: se-b-q-0144
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: anti-lock-braking-system
+text:
+  sv: 'Hur kan du med hjälp av en kraftig inbromsning avgöra om ABS-bromsarna fungerar?'
+options:
+  - id: a
+    text:
+      sv: 'Jag hör att det tjuter om däcken'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag känner vibrationer i bromspedalen'
+  - id: c
+    text:
+      sv: 'Jag märker att hjulen låser sig'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

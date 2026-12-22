@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 41 (D-174).
+kind: question
+id: se-b-q-0162
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: periodic-vehicle-inspection
+text:
+  sv: 'Vid kontrollbesiktningen på bilprovningen har din bil ett fel som måste åtgärdas. Bilen blir underkänd men du behöver inte återkomma för ny besiktning om du åtgärdar felet snarast. Vad kan följden bli om du inte rättar till felet och du blir stoppad i en poliskontroll.'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Polisen kan ålägga mig att låta bilprovningen göra en ny kontrollbesiktning.'
+  - id: b
+    text:
+      sv: 'Bilen får körförbud.'
+  - id: c
+    text:
+      sv: 'Polisen kan ålägga mig att åtgärda felet inom tre dagar och därefter kontakta polisen för kontroll.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 16 (D-174).
+kind: question
+id: se-b-q-0223
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: understeer-and-oversteer
+text:
+  sv: 'När du styr i en kurva känner du att bilen svänger mer än vad rattens vridning motsvarar. Vad kan orsaken vara?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Bilen är baktung'
+  - id: b
+    text:
+      sv: 'Bilen är framtung'
+  - id: c
+    text:
+      sv: 'Bilens styrservo fungerar inte'
+  - id: d
+    text:
+      sv: 'Bilens framdäck är i betydligt sämre skick än bakdäcken'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

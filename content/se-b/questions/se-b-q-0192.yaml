@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 5, question 10 (D-174).
+kind: question
+id: se-b-q-0192
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: speed-and-field-of-vision
+text:
+  sv: 'Hur påverkas du av fartblindhet?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag kör fortare än vad jag är medveten om.'
+  - id: b
+    text:
+      sv: 'Jag upplever att trafiken i min omgivning kör långsammare än vad jag själv gör.'
+  - id: c
+    text:
+      sv: 'Jag kör långsammare än vad jag är medveten om.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

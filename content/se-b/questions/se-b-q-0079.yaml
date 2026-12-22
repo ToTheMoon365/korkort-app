@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 20 (D-174).
+kind: question
+id: se-b-q-0079
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: new-drivers-and-risk
+text:
+  sv: 'Hur påverkas reaktionssträckan av förarens ålder och erfarenhet?'
+options:
+  - id: a
+    text:
+      sv: 'En 18-åring har vanligtvis kortare reaktionssträcka än en 45-årig erfaren förare, eftersom yngre förare har bättre reaktionsförmåga.'
+  - id: b
+    correct: true
+    text:
+      sv: 'En 45-årig erfaren förare har vanligtvis kortare reaktionssträcka än en 18-åring, eftersom den erfarne föraren har lärt sig att förutse faror.'
+  - id: c
+    text:
+      sv: 'Reaktionssträckan påverkas inte av förarens ålder eller erfarenhet utan beror bara på hastigheten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

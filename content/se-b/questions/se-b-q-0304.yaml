@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 72 (D-174).
+kind: question
+id: se-b-q-0304
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Var går minsta gränsen för rattfylleri om polisen skall straffa dig?'
+options:
+  - id: a
+    text:
+      sv: '0,2 promille'
+  - id: b
+    text:
+      sv: '0,5 promille'
+  - id: c
+    correct: true
+    text:
+      sv: 'Oavsett hur mycket alkohol du har i blodet så kan polisen straffa dig om du kör på ett sätt som innebär risk för andra trafikanter.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

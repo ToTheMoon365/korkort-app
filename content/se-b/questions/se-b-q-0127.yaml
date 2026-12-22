@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 69 (D-174).
+kind: question
+id: se-b-q-0127
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: braking-distance
+text:
+  sv: 'Vad kallas hela sträckan från att du upptäcker ett hinder tills bilen står stilla?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Stoppsträcka'
+  - id: b
+    text:
+      sv: 'Reaktionssträcka'
+  - id: c
+    text:
+      sv: 'Bromssträcka'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

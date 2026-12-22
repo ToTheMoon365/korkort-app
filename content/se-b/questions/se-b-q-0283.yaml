@@ -1,0 +1,49 @@
+# The PO's own question bank, binder 8, question 35 (D-174).
+kind: question
+id: se-b-q-0283
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: being-overtaken
+text:
+  sv: 'Du kör bil på en väg med heldragen kantlinje. Du upptäcker att bilen bakom försöker köra om dig på en plats där det är förbjudet att köra om. Vad ska du göra för att minska faran?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag placerar bilen nära kantlinjen för att underlätta omkörningen.'
+  - id: b
+    text:
+      sv: 'Jag placerar bilen nära mittlinjen för att visa att omkörningen inte är lämplig.'
+  - id: c
+    text:
+      sv: 'Jag ökar farten för att förhindra omkörningen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 31 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 32 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 33 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 37 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 38 §
+origin:
+  work: original
+  ai: false

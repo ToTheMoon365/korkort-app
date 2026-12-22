@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 2, question 34 (D-174).
+kind: question
+id: se-b-q-0136
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: eyesight-requirements
+text:
+  sv: 'Du har villkor om glasögon på körkortet. Vad gäller när du ska köra bil?'
+options:
+  - id: a
+    text:
+      sv: 'Jag måste ha glasögon med mig i bilen men använder de enbart vid behov, t.ex. i mörker.'
+  - id: b
+    text:
+      sv: 'Jag behöver använda glasögon eller linser.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag måste använda glasögon eller linser.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

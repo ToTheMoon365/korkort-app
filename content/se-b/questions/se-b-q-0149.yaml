@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 19 (D-174).
+kind: question
+id: se-b-q-0149
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: tyre-pressure
+text:
+  sv: 'Vilken begränsning har ett så kallat nödhjul (Temporary spare)?'
+options:
+  - id: a
+    text:
+      sv: 'Däcket får aldrig monteras på bilen om övriga däck är dubbade.'
+  - id: b
+    text:
+      sv: 'Däcket åldras snabbare än vanliga däck.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Däcket får aldrig köras i högre hastighet än vad som anges på däcket.'
+  - id: d
+    text:
+      sv: 'Däcket får endast användas på torr vägbana.'
+  - id: e
+    text:
+      sv: 'Däcket får aldrig köras i högre hastighet än 30 km/h.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

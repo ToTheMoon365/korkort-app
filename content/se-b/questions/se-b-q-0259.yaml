@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 6 (D-174).
+kind: question
+id: se-b-q-0259
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: new-drivers-and-risk
+text:
+  sv: 'Vilken av de här förarna löper störst risk att dödas i trafiken?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'En 18-årig kvinna'
+  - id: b
+    text:
+      sv: 'En 30-årig kvinna'
+  - id: c
+    text:
+      sv: 'En 45-årig kvinna'
+  - id: d
+    text:
+      sv: 'En 60-årig kvinna'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

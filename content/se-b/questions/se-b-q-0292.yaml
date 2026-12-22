@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 57 (D-174).
+kind: question
+id: se-b-q-0292
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: thrill-seeking
+text:
+  sv: 'En del personer söker efter äventyr och spänning i livet. Hur brukar sådana personer bete sig när de kör bil?'
+options:
+  - id: a
+    text:
+      sv: 'De samspelar tydligt med sina medtrafikanter.'
+  - id: b
+    text:
+      sv: 'De följer alltid trafikreglerna korrekt.'
+  - id: c
+    text:
+      sv: 'De planerar sin körning för att undvika kraftiga inbromsningar.'
+  - id: d
+    correct: true
+    text:
+      sv: 'De tar större risker och visar mindre hänsyn än andra.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

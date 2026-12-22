@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 13 (D-174).
+kind: question
+id: se-b-q-0073
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: engine-heater
+text:
+  sv: 'På vilket sätt kan du påverka bränsleförbrukningen i din bil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Bränsleförbrukningen blir lägre om jag använder motorvärmare på vintern.'
+  - id: b
+    text:
+      sv: 'Bränsleförbrukningen blir lägre om jag kör på låga växlar.'
+  - id: c
+    text:
+      sv: 'Bränsleförbrukningen blir högre om bilen får regelbunden service.'
+  - id: d
+    text:
+      sv: 'Bränsleförbrukningen blir högre om jag har högt lufttryck i däcken.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

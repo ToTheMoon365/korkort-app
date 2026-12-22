@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 43 (D-174).
+kind: question
+id: se-b-q-0163
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: periodic-vehicle-inspection
+text:
+  sv: 'Du har inte låtit besikta din personbil inom den tidsperiod som gäller. Vad händer?'
+options:
+  - id: a
+    text:
+      sv: 'Jag får använda bilen tills jag får besked om körförbud från vägverket.'
+  - id: b
+    text:
+      sv: 'Jag får använda bilen tills jag får besked om körförbud från polisen'
+  - id: c
+    correct: true
+    text:
+      sv: 'Bilen får automatiskt körförbud när perioden är slut.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

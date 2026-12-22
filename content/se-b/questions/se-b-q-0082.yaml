@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 23 (D-174).
+kind: question
+id: se-b-q-0082
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: impulsive-actions
+text:
+  sv: 'Vad kännetecknar förare som kör impulsivt?'
+options:
+  - id: a
+    text:
+      sv: 'De kör alltid med låg hastighet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'De kan plötsligt svänga eller byta körfält'
+  - id: c
+    text:
+      sv: 'De kör med för hög hastighet'
+  - id: d
+    text:
+      sv: 'De har alltid dålig uppmärksamhet bakåt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

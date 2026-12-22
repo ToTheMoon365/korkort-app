@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 28 (D-174).
+kind: question
+id: se-b-q-0157
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Du kör en bil som har maxlast 360 kg. Du har passagerare som väger ungefär 280 kg. Hur mycket mer får du lasta som mest?'
+options:
+  - id: a
+    text:
+      sv: '30 kg'
+  - id: b
+    correct: true
+    text:
+      sv: '80 kg'
+  - id: c
+    text:
+      sv: '150 kg'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

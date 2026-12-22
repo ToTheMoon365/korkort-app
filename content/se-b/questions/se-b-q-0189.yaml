@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 5, question 6 (D-174).
+kind: question
+id: se-b-q-0189
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: adapting-the-speed
+text:
+  sv: 'Vad menas med situationsanpassad hastighet?'
+options:
+  - id: a
+    text:
+      sv: 'Att köra sakta genom alla korsningar'
+  - id: b
+    text:
+      sv: 'Att anpassa hastigheten till bakomvarande trafik, även om jag då överträder hastighetsbegränsningen.'
+  - id: c
+    text:
+      sv: 'Att alltid köra i högsta tillåtna hastighet.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Att köra i den hastighet som trafiksäkerheten kräver, utan att överträda gällande hastighetsbegränsning.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

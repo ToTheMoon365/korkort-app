@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 30 (D-174).
+kind: question
+id: se-b-q-0089
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'En frisk man konsumerar 40-procentig sprit. Hur många cl alkohol förbränner han på en timme?'
+options:
+  - id: a
+    text:
+      sv: '1 cl'
+  - id: b
+    correct: true
+    text:
+      sv: '2 cl'
+  - id: c
+    text:
+      sv: '3 cl'
+  - id: d
+    text:
+      sv: '4 cl'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 26 (D-174).
+kind: question
+id: se-b-q-0232
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: securing-the-scene
+text:
+  sv: 'Du har blivit tvungen att stanna på en väg eller vägren. I vilken situation måste du ställa ut en godkänd varningstriangel?'
+options:
+  - id: a
+    text:
+      sv: 'Där den tillåtna hastigheten är 50 km/h'
+  - id: b
+    correct: true
+    text:
+      sv: 'Där den tillåtna hastigheten är mer än 50 km/h'
+  - id: c
+    text:
+      sv: 'Där den tillåtna hastigheten är 30 km/h'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 1, question 58 (D-174).
+kind: question
+id: se-b-q-0116
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: fewer-car-journeys
+text:
+  sv: 'Kortare bilresor medför större utsläpp av avgaser per km än längre bilresor. Hur stor andel av samtliga bilresor i Sverige är kortare än 5 km?'
+options:
+  - id: a
+    text:
+      sv: 'Ca 15 procent'
+  - id: b
+    text:
+      sv: 'Ca 30 procent'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ca 45 procent'
+  - id: d
+    text:
+      sv: 'Ca 60 procent'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 3 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: false

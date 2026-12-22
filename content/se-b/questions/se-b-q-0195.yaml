@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 5, question 14 (D-174).
+kind: question
+id: se-b-q-0195
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: rural-junctions
+text:
+  sv: 'Vilket alternativ beskriver bäst hur du ska uppträda när du svängt in på en huvudled där högsta tillåtna hastigheten är 90 km/h?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag är särskilt uppmärksam bakåt och accelererar.'
+  - id: b
+    text:
+      sv: 'Jag accelererar försiktigt för att inte skada miljön oavsett hur trafiksituationen ser ut.'
+  - id: c
+    text:
+      sv: 'Jag använder alltid vägrenen som accelerationsfält.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

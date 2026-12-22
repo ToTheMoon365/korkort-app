@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 65 (D-174).
+kind: question
+id: se-b-q-0298
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: exhaust-pollutants
+text:
+  sv: 'Nästan hälften av alla bilresor i Sverige är kortare än 5 kilometer. Påverkar resans längd mängden avgasutsläpp per kilometer?'
+options:
+  - id: a
+    text:
+      sv: 'Nej, resans längd gör ingen skillnad på mängden avgasutsläpp per kilometer'
+  - id: b
+    correct: true
+    text:
+      sv: 'Ja, en kort bilresa medför större mängd avgasutsläpp per kilometer än en lång bilresa'
+  - id: c
+    text:
+      sv: 'Ja, en lång bilresa medför större mängd avgasutsläpp per kilometer än en kort bilresa'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

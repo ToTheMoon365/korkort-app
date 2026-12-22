@@ -1,0 +1,40 @@
+# The PO's own question bank, binder 8, question 14 (D-174).
+kind: question
+id: se-b-q-0263
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: following-distance
+text:
+  sv: 'Hur kan ditt avstånd till framförvarande fordon öka trafiksäkerheten?'
+options:
+  - id: a
+    text:
+      sv: 'Ett kort avstånd ökar säkerheten när jag ska göra en omkörning'
+  - id: b
+    correct: true
+    text:
+      sv: 'Långt avstånd underlättar omkörning för trafik bakom mig'
+  - id: c
+    text:
+      sv: 'Ett kort avstånd hindrar farliga omkörningar'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 8 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 13 §
+origin:
+  work: original
+  ai: false

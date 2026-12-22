@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 8 (D-174).
+kind: question
+id: se-b-q-0143
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: anti-lock-braking-system
+text:
+  sv: 'Vad är fördelen med ABS-bromsar?'
+options:
+  - id: a
+    text:
+      sv: 'Att förslitningen på bromsarna minskar.'
+  - id: b
+    text:
+      sv: 'Att man inte behöver trycka så hårt på bromspedalen.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Att bilen går att styra även vid maximal inbromsning.'
+  - id: d
+    text:
+      sv: 'Att bromsarna låser sig vid kraftiga inbromsningar och därmed ger kortare bromssträcka.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

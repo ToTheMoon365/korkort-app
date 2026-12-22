@@ -1,0 +1,37 @@
+# The PO's own question bank, binder 8, question 39 (D-174).
+kind: question
+id: se-b-q-0286
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checking-fluid-levels
+text:
+  sv: 'Vad ska du fylla på i bilbatteriet om nivån är för låg i någon av cellerna?'
+options:
+  - id: a
+    text:
+      sv: 'Svavelsyra.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Destillerat vatten.'
+  - id: c
+    text:
+      sv: 'T-sprit'
+  - id: d
+    text:
+      sv: 'K-sprit'
+  - id: e
+    text:
+      sv: 'Glykol.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 10 (D-174).
+kind: question
+id: se-b-q-0145
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: winter-tyre-requirement
+text:
+  sv: 'När måste du ha vinterdäck på din personbil?'
+options:
+  - id: a
+    text:
+      sv: '1 december till 31 mars även när det inte är vinterväglag.'
+  - id: b
+    text:
+      sv: '1 november till 31 mars även när det inte är vinterväglag'
+  - id: c
+    text:
+      sv: '1 oktober till 30 april när det är vinterväglag.'
+  - id: d
+    correct: true
+    text:
+      sv: '1 december till 31 mars när det är vinterväglag'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

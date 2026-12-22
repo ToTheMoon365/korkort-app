@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 3, question 29 (D-174).
+kind: question
+id: se-b-q-0158
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: b-licence-trailer-weights
+text:
+  sv: 'Registreringsbeviset för din bil anger tjänstevikt 1 050 kg, maxlast 320 kg och totalvikt 1 370 kg. Hur mycket väger bilen med full last?'
+options:
+  - id: a
+    text:
+      sv: '1 050 kg'
+  - id: b
+    correct: true
+    text:
+      sv: '1 370 kg'
+  - id: c
+    text:
+      sv: '1 400 kg'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

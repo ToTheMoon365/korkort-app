@@ -1,0 +1,52 @@
+# The PO's own question bank, binder 5, question 22 (D-174).
+kind: question
+id: se-b-q-0197
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: space-for-overtaking
+text:
+  sv: 'Du kör på en landsväg och tänker köra om en lastbil. Vilket påstående beskriver bäst hur du ska förbereda omkörningen?'
+options:
+  - id: a
+    text:
+      sv: 'Jag placerar mig tätt bakom lastbilen för att minska omkörningssträckan.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag placerar mig närmare mittlinjen och håller ett tillräckligt avstånd till lastbilen för att kunna se långt fram.'
+  - id: c
+    text:
+      sv: 'Jag blinkar med helljuset för att varna mötande trafik.'
+  - id: d
+    text:
+      sv: 'Jag ger ljudsignal för att få lastbilen att gå ut på vägrenen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 31 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 32 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 33 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 37 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 38 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,43 @@
+# The PO's own question bank, binder 5, question 23 (D-174).
+kind: question
+id: se-b-q-0198
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: using-the-hard-shoulder
+text:
+  sv: 'Vilket påstående om vägrenen är riktigt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vägrenen är avsedd för bl.a. oskyddade trafikanter.'
+  - id: b
+    text:
+      sv: 'Vägrenen är ett körfält.'
+  - id: c
+    text:
+      sv: 'Samtliga trafikanter får använda vägrenen men ingen har skyldighet att göra det.'
+  - id: d
+    text:
+      sv: 'Jag är alltid skyldig att använda vägrenen om jag blir omkörd.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 8 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 13 §
+origin:
+  work: original
+  ai: false

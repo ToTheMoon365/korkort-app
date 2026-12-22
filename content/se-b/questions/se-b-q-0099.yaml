@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 40 (D-174).
+kind: question
+id: se-b-q-0099
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: braking-distance
+text:
+  sv: 'Du förutser en fara och minskar farten från 100 km/h till 50 km/h. Hur påverkas bromssträckan?'
+options:
+  - id: a
+    text:
+      sv: 'Den minskas till en femtedel.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Den minskas till en fjärdedel.'
+  - id: c
+    text:
+      sv: 'Den minskas till hälften.'
+  - id: d
+    text:
+      sv: 'Den minskas till en tredjedel.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

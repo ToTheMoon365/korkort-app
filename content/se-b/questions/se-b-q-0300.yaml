@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 67 (D-174).
+kind: question
+id: se-b-q-0300
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-gears
+text:
+  sv: 'Vilken av dessa åtgärder är den bästa om du vill minska utsläppen av koldioxid från din bil?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kör på lägsta möjliga växel'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag kör på högsta möjliga växel'
+  - id: c
+    text:
+      sv: 'Jag kör med lågoktanig bensin'
+  - id: d
+    text:
+      sv: 'Jag kör med högoktanig bensin'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

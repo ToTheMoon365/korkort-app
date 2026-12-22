@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 5, question 12 (D-174).
+kind: question
+id: se-b-q-0194
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: speed-and-field-of-vision
+text:
+  sv: 'Kan risken för tunnelseende påverkas av hastigheten?'
+options:
+  - id: a
+    text:
+      sv: 'Nej, hastigheten har inget samband med tunnelseende.'
+  - id: b
+    text:
+      sv: 'Nej, tunnelseende beror på sjuklig förändring i ögat.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Ja, hög hastighet ökar risken för tunnelseende'
+  - id: d
+    text:
+      sv: 'Ja, hög hastighet minskar risken för tunnelseende.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

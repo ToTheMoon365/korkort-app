@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 5, question 4 (D-174).
+kind: question
+id: se-b-q-0188
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: speeds-of-vehicle-types
+text:
+  sv: 'Du kopplar en lätt släpvagn som är försedd med bromsar till din personbil. Vilken är högsta tillåtna hastighet?'
+options:
+  - id: a
+    text:
+      sv: '30 km/h'
+  - id: b
+    correct: true
+    text:
+      sv: '80 km/h'
+  - id: c
+    text:
+      sv: '90 km/h'
+  - id: d
+    text:
+      sv: '110 km/h'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

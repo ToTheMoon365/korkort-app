@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 70 (D-174).
+kind: question
+id: se-b-q-0303
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: engine-heater
+text:
+  sv: 'Hur länge bör du använda motorvärmare innan du startar bilen när temperaturen är 0 °C?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Ca 1 timme'
+  - id: b
+    text:
+      sv: 'Ca 3 timmar'
+  - id: c
+    text:
+      sv: 'Ca 5 timmar'
+  - id: d
+    text:
+      sv: 'Ca 10 timmar'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

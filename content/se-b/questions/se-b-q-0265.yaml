@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 16 (D-174).
+kind: question
+id: se-b-q-0265
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Vad är riktigt om katalysatorn i en bensindriven bil?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Den renar inte avgaserna från koldioxid'
+  - id: b
+    text:
+      sv: 'Den renar avgaserna effektivast när motorn är kall'
+  - id: c
+    text:
+      sv: 'Den renar avgaserna från alla skadliga ämnen'
+  - id: d
+    text:
+      sv: 'Den gör att bränslet används effektivare.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

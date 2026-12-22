@@ -1,0 +1,49 @@
+# The PO's own question bank, binder 5, question 34 (D-174).
+kind: question
+id: se-b-q-0203
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: being-overtaken
+text:
+  sv: 'Hur ska du uppträda när du blir omkörd?'
+options:
+  - id: a
+    text:
+      sv: 'Jag är skyldig att försöka hindra omkörningen eftersom den som kör om uppträder omdömeslöst och bryter mot trafikreglerna'
+  - id: b
+    text:
+      sv: 'Jag är skyldig att köra ut på vägrenen om jag blir omkörd'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag är skyldig att underlätta omkörningen även om han som kör om uppträder omdömeslöst och bryter mot trafikreglerna'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 31 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 32 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 33 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 36 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 37 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 38 §
+origin:
+  work: original
+  ai: false

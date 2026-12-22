@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 6, question 15 (D-174).
+kind: question
+id: se-b-q-0222
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: understeer-and-oversteer
+text:
+  sv: 'Hur reagerar bilen om du lastar den tungt i bagageutrymmet?'
+options:
+  - id: a
+    text:
+      sv: 'Om bilen är överstyrd kan den bli understyrd'
+  - id: b
+    text:
+      sv: 'Om bilen är understyrd kan den bli normalstyrd'
+  - id: c
+    correct: true
+    text:
+      sv: 'Om bilen är normalstyrd kan den bli överstyrd'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

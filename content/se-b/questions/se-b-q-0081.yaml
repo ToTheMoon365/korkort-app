@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 22 (D-174).
+kind: question
+id: se-b-q-0081
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: adapting-the-speed
+text:
+  sv: 'Vilket av följande alternativ är den vanligaste anledningen till singelolyckor?'
+options:
+  - id: a
+    text:
+      sv: 'Halkig väg'
+  - id: b
+    text:
+      sv: 'Kraftigt regn eller snö.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Föraren anpassar inte körningen efter trafikförhållanden'
+  - id: d
+    text:
+      sv: 'Slitna däck'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 16 (D-174).
+kind: question
+id: se-b-q-0076
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: judging-your-own-driving
+text:
+  sv: 'Vilket alternativ beskriver bäst mogna personers egenskaper som förare?'
+options:
+  - id: a
+    text:
+      sv: 'De kan tillämpa gällande regler i varje trafiksituation.'
+  - id: b
+    correct: true
+    text:
+      sv: 'De har förståelse för andra trafikanters misstag och svårigheter.'
+  - id: c
+    text:
+      sv: 'De kan förkorta bromssträckan när de kör i högre hastighet.'
+  - id: d
+    text:
+      sv: 'De kan snabbt ta sig ur riskfyllda situationer genom att köra impulsivt.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

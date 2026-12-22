@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 44 (D-174).
+kind: question
+id: se-b-q-0289
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: air-resistance-and-load
+text:
+  sv: 'Hur kan du minska bränsleförbrukningen på din bil?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kör med lågt lufttryck i däcken'
+  - id: b
+    text:
+      sv: 'Jag blandar karburatorsprit i bensinen vintertid'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag stänger av luftkonditioneringen när den inte behövs'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

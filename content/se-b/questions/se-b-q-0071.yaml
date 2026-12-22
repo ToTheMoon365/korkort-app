@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 1, question 11 (D-174).
+kind: question
+id: se-b-q-0071
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: eco-driving-gears
+text:
+  sv: 'Hur kan du på bästa sätt minska utsläppen av koldioxid?'
+options:
+  - id: a
+    text:
+      sv: 'Genom att köra en bil med katalysator'
+  - id: b
+    text:
+      sv: 'Genom att köra på lågoctanig bensin'
+  - id: c
+    text:
+      sv: 'Genom att varmköra motorn till en tillräckligt varm temperatur före färd.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Genom att köra med låga varvtal.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

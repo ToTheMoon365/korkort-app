@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 65 (D-174).
+kind: question
+id: se-b-q-0123
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: reaction-distance
+text:
+  sv: 'Hur lång sträcka kör du på 1 sekund när du kör i 90 km/h?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '25 meter'
+  - id: b
+    text:
+      sv: '12 meter'
+  - id: c
+    text:
+      sv: '9 meter'
+  - id: d
+    text:
+      sv: '35 meter'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

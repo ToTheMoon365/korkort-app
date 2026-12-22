@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 10 (D-174).
+kind: question
+id: se-b-q-0070
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: exhaust-pollutants
+text:
+  sv: 'Vilket ämne i avgaserna bidrar till försurningen i våra skogar och sjöar?'
+options:
+  - id: a
+    text:
+      sv: 'Kolväten'
+  - id: b
+    correct: true
+    text:
+      sv: 'Kväveoxider'
+  - id: c
+    text:
+      sv: 'Kolmonoxid'
+  - id: d
+    text:
+      sv: 'Koldioxid'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

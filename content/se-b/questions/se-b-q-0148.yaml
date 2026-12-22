@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 3, question 18 (D-174).
+kind: question
+id: se-b-q-0148
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: tread-depth
+text:
+  sv: 'Vilket är minsta tillåtna mönsterdjup på ett personbilsdäck som används på sommartid?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: '1,6 mm'
+  - id: b
+    text:
+      sv: '1,0 mm'
+  - id: c
+    text:
+      sv: '0,6 mm'
+  - id: d
+    text:
+      sv: '2,0 mm'
+  - id: e
+    text:
+      sv: '3,0 mm'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

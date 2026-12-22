@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 2, question 7 (D-174).
+kind: question
+id: se-b-q-0130
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: reading-the-traffic
+text:
+  sv: 'Vilket påstående är rätt om ett defensivt körsätt?'
+options:
+  - id: a
+    text:
+      sv: 'Jag lämnar alltid företräde till all korsande trafik.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag är alltid beredd att anpassa mig till situationer som uppstår.'
+  - id: c
+    text:
+      sv: 'Jag kör med låg hastighet i alla situationer'
+  - id: d
+    text:
+      sv: 'Jag kör offensivt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+origin:
+  work: original
+  ai: false

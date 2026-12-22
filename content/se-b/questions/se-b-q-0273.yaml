@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 24 (D-174).
+kind: question
+id: se-b-q-0273
+package: se-b
+version: 1
+state: draft
+testArea: environment
+knowledgePoint: catalytic-converter
+text:
+  sv: 'Vilket påstående är sant om katalysatorn i en bensindriven bil?'
+options:
+  - id: a
+    text:
+      sv: 'Katalysatorn renar avgaserna effektivast när motorn är kall.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Katalysatorns höga arbetstemperatur gör att lättantändliga föremål i närheten kan börja brinna'
+  - id: c
+    text:
+      sv: 'Katalysatorn gör att bränslet används effektivare.'
+  - id: d
+    text:
+      sv: 'Katalysatorn kan lätt överhettas om motorns tomgångsvarvtal är felinställt'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

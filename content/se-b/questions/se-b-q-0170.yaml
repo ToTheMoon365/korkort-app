@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 52 (D-174).
+kind: question
+id: se-b-q-0170
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: studded-tyres
+text:
+  sv: 'Det är vinterväglag och du kör en personbil med dubbdäck och du ska koppla en släpvagn till din bil. Vilka däck måste du ha på släpvagnen?'
+options:
+  - id: a
+    text:
+      sv: 'Sommardäck'
+  - id: b
+    correct: true
+    text:
+      sv: 'Dubbdäck'
+  - id: c
+    text:
+      sv: 'Vinterdäck'
+  - id: d
+    text:
+      sv: 'Friktionsdäck'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

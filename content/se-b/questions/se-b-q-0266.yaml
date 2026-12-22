@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 17 (D-174).
+kind: question
+id: se-b-q-0266
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: eyes-in-the-dark
+text:
+  sv: 'Många gående skadas på övergångsställe i tätort under mörker. Vad kan orsaken vara?'
+options:
+  - id: a
+    text:
+      sv: 'Gående har svårt att upptäcka bilar under mörker'
+  - id: b
+    text:
+      sv: 'Förare har svårt att bedöma avstånd under mörker'
+  - id: c
+    correct: true
+    text:
+      sv: 'Förarna tror att de ser alla gående och är därför inte uppmärksamma.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

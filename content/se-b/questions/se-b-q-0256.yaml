@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 8, question 3 (D-174).
+kind: question
+id: se-b-q-0256
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: passengers-influence
+text:
+  sv: 'Olika körsätt innebär att körningen påverkar miljön olika mycket. Körsättet varierar också med kombinationen av förare och passagerare. Med vilken av dessa kombinationer är det troligt att körsättet påverkar miljön mest negativt?'
+options:
+  - id: a
+    text:
+      sv: 'Både föraren och passagerarna är unga kvinnor.'
+  - id: b
+    text:
+      sv: 'Föraren är en medelålders man och passagerarna är kvinnor.'
+  - id: c
+    text:
+      sv: 'Föraren är en medelålders kvinna och passagerarna är män.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Både föraren och passagerarna är unga män'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 5 kap. 3 §
+origin:
+  work: original
+  ai: false

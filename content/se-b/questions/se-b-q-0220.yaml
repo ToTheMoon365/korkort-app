@@ -1,0 +1,49 @@
+# The PO's own question bank, binder 6, question 11 (D-174).
+kind: question
+id: se-b-q-0220
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: fog-rear-light
+text:
+  sv: 'I vilken situation får du inte ha dimbakljuset tänt?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid lätt duggregn i mörker'
+  - id: b
+    text:
+      sv: 'Vid dimma i dagsljus'
+  - id: c
+    text:
+      sv: 'Vid dimma i mörker'
+  - id: d
+    text:
+      sv: 'Vid kraftig snörök i dagsljuset'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 69 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 70 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 71 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 72 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 74 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 75 §
+origin:
+  work: original
+  ai: false

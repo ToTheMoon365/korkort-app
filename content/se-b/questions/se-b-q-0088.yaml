@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 29 (D-174).
+kind: question
+id: se-b-q-0088
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: alcohol-and-driving-ability
+text:
+  sv: 'Hur påverkas synen om du är alkoholpåverkad?'
+options:
+  - id: a
+    text:
+      sv: 'Synskärpan minskar och synfältet blir bredare'
+  - id: b
+    text:
+      sv: 'Synskärpan ökar och synfältet blir bredare'
+  - id: c
+    text:
+      sv: 'Synskärpan ökar och synen blir lättare att använda'
+  - id: d
+    correct: true
+    text:
+      sv: 'Synskärpan minskar och synfältet blir smalare'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

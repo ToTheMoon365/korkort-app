@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 1, question 36 (D-174).
+kind: question
+id: se-b-q-0095
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: kinetic-energy
+text:
+  sv: 'På vilket sätt ändras rörelseenergin om hastigheten höjs från 30 km/h till 90 km/h?'
+options:
+  - id: a
+    text:
+      sv: 'Rörelseenergin blir tre gånger större'
+  - id: b
+    text:
+      sv: 'Rörelseenergin blir sex gånger större'
+  - id: c
+    correct: true
+    text:
+      sv: 'Rörelseenergin blir nio gånger större'
+  - id: d
+    text:
+      sv: 'Rörelseenergin blir tolv gånger större'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

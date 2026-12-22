@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 8, question 62 (D-174).
+kind: question
+id: se-b-q-0295
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: drug-driving
+text:
+  sv: 'Vilken är den vanligaste påföljden för den som kör bil och har något narkotiskt ämne i blodet?'
+options:
+  - id: a
+    text:
+      sv: 'Prövotiden på körkortet förlängs med ett år'
+  - id: b
+    correct: true
+    text:
+      sv: 'Böter eller fängelse och återkallat körkort'
+  - id: c
+    text:
+      sv: 'Återkallat körkort i högst en månad'
+  - id: d
+    text:
+      sv: 'Varning i körkortsregistret'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

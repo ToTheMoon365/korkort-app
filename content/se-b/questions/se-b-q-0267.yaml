@@ -1,0 +1,40 @@
+# The PO's own question bank, binder 8, question 18 (D-174).
+kind: question
+id: se-b-q-0267
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: unguarded-pedestrian-crossings
+text:
+  sv: 'Du kommer till ett obevakat övergångsställe där en grupp dagisbarn just skall gå över. Hur ska du uppträda?'
+options:
+  - id: a
+    text:
+      sv: 'Om det finns en lucka mellan barnen, så får jag passera med stor försiktighet.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Jag har väjningsplikt och stannar och väntar tills alla barn passerat.'
+  - id: c
+    text:
+      sv: 'Jag stannar och vinkar fram barnen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 60 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 61 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 61 a §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 62 §
+origin:
+  work: original
+  ai: false

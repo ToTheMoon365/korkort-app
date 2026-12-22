@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 7 (D-174).
+kind: question
+id: se-b-q-0142
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: anti-lock-braking-system
+text:
+  sv: 'Vilken fördel har ABS-bromsar jämfört med bromsar utan ABS?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid hård bromsning är risken för sladd mindre med ABS'
+  - id: b
+    text:
+      sv: 'Bromssträckan blir alltid kortare med ABS'
+  - id: c
+    text:
+      sv: 'Bromssystemet är underhållsfritt eftersom ABS-systemet är slutet'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

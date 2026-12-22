@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 31 (D-174).
+kind: question
+id: se-b-q-0237
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: l-abc
+text:
+  sv: 'Du har kommit till en trafikolycka där en man som är inblandad i trafikolyckan är chockad. Hur hjälper du honom bäst?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Jag lägger honom med huvudet lågt och benen högt, talar lugnt med honom och lägger varma kläder under och över honom.'
+  - id: b
+    text:
+      sv: 'Jag låter honom arbeta på olycksplatsen så att han får annat att tänka på.'
+  - id: c
+    text:
+      sv: 'Jag sätter ner honom vänd bort från olycksplatsen.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 3 §
+origin:
+  work: original
+  ai: false

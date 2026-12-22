@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 20 (D-174).
+kind: question
+id: se-b-q-0150
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: load-and-handling
+text:
+  sv: 'Vad är viktigt att tänka på när din bil blir bogserad med motorn avslagen?'
+options:
+  - id: a
+    text:
+      sv: 'Jag ska låta en låg växel ligga i.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Det kan bli svårare att styra.'
+  - id: c
+    text:
+      sv: 'Belysningen fungerar inte.'
+  - id: d
+    text:
+      sv: 'Bromsarna kan bli helt slut att fungera.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

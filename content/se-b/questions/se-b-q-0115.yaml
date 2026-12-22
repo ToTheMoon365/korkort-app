@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 1, question 57 (D-174).
+kind: question
+id: se-b-q-0115
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: blood-alcohol-limits
+text:
+  sv: 'Vilken påföljd är vanligast att en förare får vid grovt rattfylleri?'
+options:
+  - id: a
+    text:
+      sv: 'Enbart körkortsåterkallelse'
+  - id: b
+    correct: true
+    text:
+      sv: 'Körkortsåterkallelse och fängelse'
+  - id: c
+    text:
+      sv: 'Enbart fängelse'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 18 (D-174).
+kind: question
+id: se-b-q-0225
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: aquaplaning
+text:
+  sv: 'Vad ska du göra om du råkar ut för vattenplaning?'
+options:
+  - id: a
+    text:
+      sv: 'Bromsa hårt och styra ut mot högerkanten.'
+  - id: b
+    correct: true
+    text:
+      sv: 'Släppa gasen så att farten sjunker och undvika stora rattrörelser.'
+  - id: c
+    text:
+      sv: 'Öka farten snabbt och styra över åt det håll där det är minst vatten.'
+  - id: d
+    text:
+      sv: 'Bromsa hårt och hålla ratten stilla.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

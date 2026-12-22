@@ -1,0 +1,34 @@
+# The PO's own question bank, binder 6, question 37 (D-174).
+kind: question
+id: se-b-q-0242
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: dazzle
+text:
+  sv: 'Du möter en bil när du kör på en landsväg. Det är mörkt och vägen saknar belysning. Vart ska du rikta blicken för att inte bli bländad och för att göra mötet säkert?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Långt fram utmed höger vägkant'
+  - id: b
+    text:
+      sv: 'I backspegeln'
+  - id: c
+    text:
+      sv: 'Till vänster om strålkastarna på den mötande bilen'
+  - id: d
+    text:
+      sv: 'Mitt emellan strålkastarna på den mötande bilen'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

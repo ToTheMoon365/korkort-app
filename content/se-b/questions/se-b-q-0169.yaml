@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 50 (D-174).
+kind: question
+id: se-b-q-0169
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: checking-fluid-levels
+text:
+  sv: 'Vilken vätska fyller man på i kylaren om motortemperaturen blir för hög?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Glykol och vatten.'
+  - id: b
+    text:
+      sv: 'Olja och vatten.'
+  - id: c
+    text:
+      sv: 'Destillerat vatten.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 3 §
+origin:
+  work: original
+  ai: false

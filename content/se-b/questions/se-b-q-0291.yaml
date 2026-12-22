@@ -1,0 +1,28 @@
+# The PO's own question bank, binder 8, question 52 (D-174).
+kind: question
+id: se-b-q-0291
+package: se-b
+version: 1
+state: draft
+testArea: personal-conditions
+knowledgePoint: stress-and-emotions
+text:
+  sv: 'Varför är det viktigt att du som bilförare har bra självkontroll?'
+options:
+  - id: a
+    text:
+      sv: 'Jag kan förutse andras misstag och därmed undvika olyckor.'
+  - id: b
+    text:
+      sv: 'Jag kan reagera snabbt med bromsen när det är nödvändigt.'
+  - id: c
+    correct: true
+    text:
+      sv: 'Jag kan bevara mitt lugn även i stressiga trafiksituationer.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

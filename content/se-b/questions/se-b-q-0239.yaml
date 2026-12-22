@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 6, question 33 (D-174).
+kind: question
+id: se-b-q-0239
+package: se-b
+version: 1
+state: draft
+testArea: traffic-safety
+knowledgePoint: wildlife-collisions
+text:
+  sv: 'Vid vilken tid på dygnet är det farligast att passera ett viltstråk?'
+options:
+  - id: a
+    correct: true
+    text:
+      sv: 'Vid gryning och skymning då djuren förflyttar sig mest.'
+  - id: b
+    text:
+      sv: 'Nattetid eftersom djuren söker efter föda då.'
+  - id: c
+    text:
+      sv: 'Mitt på dagen eftersom djuren är mest aktiva då.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 4 kap. 2 §
+origin:
+  work: original
+  ai: false

@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 4, question 37 (D-174).
+kind: question
+id: se-b-q-0177
+package: se-b
+version: 1
+state: draft
+testArea: traffic-rules
+knowledgePoint: parking-signs
+text:
+  sv: 'Vilka får parkera på en parkeringsplats för rörelsehindrade?'
+options:
+  - id: a
+    text:
+      sv: 'De som är rullstolsbundna'
+  - id: b
+    correct: true
+    text:
+      sv: 'Rörelsehindrade med särskilt tillstånd'
+  - id: c
+    text:
+      sv: 'Alla som är rörelsehindrade'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 3 kap. 2 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false

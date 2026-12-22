@@ -1,0 +1,31 @@
+# The PO's own question bank, binder 3, question 15 (D-174).
+kind: question
+id: se-b-q-0147
+package: se-b
+version: 1
+state: draft
+testArea: vehicle-and-manoeuvring
+knowledgePoint: studded-tyres
+text:
+  sv: 'Det är september månad och det snöar kraftigt. Det är minus grader och snön ligger kvar på vägen. Får du ha dubbdäck på bilen när du kör?'
+options:
+  - id: a
+    text:
+      sv: 'Ja, efter tillstånd av vägverket.'
+  - id: b
+    text:
+      sv: 'Ja, efter tillstånd av polisen.'
+  - id: c
+    text:
+      sv: 'Nej, inte förrän den första oktober.'
+  - id: d
+    correct: true
+    text:
+      sv: 'Ja, eftersom det är vinterväglag.'
+sources:
+  - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
+    number: TSFS 2011:20
+    section: 2 kap. 2 §
+origin:
+  work: original
+  ai: false
