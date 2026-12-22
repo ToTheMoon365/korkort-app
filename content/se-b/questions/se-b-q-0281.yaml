@@ -12,20 +12,35 @@ options:
   - id: a
     text:
       sv: 'Bältet ska sitta löst mot kroppen'
+    explanation:
+      sv: 'Fel. Ett löst bälte låter kroppen röra sig framåt innan bältet tar emot, och då ökar risken för skador. Bältet ska vara väl åtdraget.'
   - id: b
     text:
       sv: 'På axeln ska bältet ligga så långt från halsen som möjligt'
+    explanation:
+      sv: 'Fel. Diagonalbandet ska gå mitt över axeln, inte så långt från halsen som möjligt. Ligger det för långt ut kan det glida av axeln vid en krock.'
   - id: c
     correct: true
     text:
       sv: 'Bältet ska vara väl åtdraget mot kroppen'
+    explanation:
+      sv: 'Rätt. Ett väl åtdraget bälte håller kroppen på plats i sätet från första stund vid en krock. Höftbandet ska sitta lågt över höfterna och diagonalbandet mitt över axeln.'
   - id: d
     text:
       sv: 'Jag ska helst ha en vadderad jacka mellan mig och bältet'
+    explanation:
+      sv: 'Fel. En tjock jacka gör att bältet sitter löst mot kroppen, så att kroppen kan röra sig framåt innan bältet tar emot. Ta helst av dig tjocka jackor.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

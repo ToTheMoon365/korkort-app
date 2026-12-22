@@ -1,0 +1,12 @@
+kind: provision
+id: tsfs-2014-52-8
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av bilbälten och av särskilda skyddsanordningar för barn
+short: TSFS 2014:52
+number: TSFS 2014:52
+section: 8 §
+# The consolidated text, with the changes up to TSFS 2025:76.
+wording: |-
+  Ett barn får inte färdas i en bakåtvänd skyddsanordning i ett passagerarsäte på en plats med krockkudde framför passagerarsätet, om inte krockkudden har satts ur funktion.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202014_52k.pdf
+retrieved: 2026-12-22

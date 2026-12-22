@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Den som har bra självförtroende'
+    explanation:
+      sv: 'Fel. Den som har bra självförtroende har oftast lättare att stå emot grupptryck och säga nej.'
   - id: b
     text:
       sv: 'Den som har lång erfarenhet av bilkörning'
+    explanation:
+      sv: 'Fel. Lång erfarenhet av bilkörning skyddar inte i sig mot grupptryck. Den som har dåligt självförtroende är lättare att påverka.'
   - id: c
     correct: true
     text:
       sv: 'Den som har dåligt självförtroende'
+    explanation:
+      sv: 'Rätt. Den som har dåligt självförtroende har oftare svårt att säga nej och vill gärna passa in i gruppen. Därför är det lättare att låta sig påverkas, till exempel att köra fortare än man själv vill.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 5 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Jag väljer en väg där jag ofta måste köra med låga växlar.'
+    explanation:
+      sv: 'Fel. Låga växlar ger höga varvtal och högre bränsleförbrukning. Välj en väg där du kan hålla jämn fart och behöver stanna få gånger.'
   - id: b
     text:
       sv: 'Jag väljer en väg där jag får stanna ofta så att motorn får gå på mycket tomgång.'
+    explanation:
+      sv: 'Fel. Tomgång och många stopp ökar bränsleförbrukningen och utsläppen. Välj en väg där du kan hålla jämn fart och behöver stanna få gånger.'
   - id: c
     text:
       sv: 'Jag väljer en väg där jag måste växla mycket'
+    explanation:
+      sv: 'Fel. Mycket växlande hänger ihop med ojämn fart, och det ökar bränsleförbrukningen. Välj en väg där du kan hålla jämn fart och behöver stanna få gånger.'
   - id: d
     correct: true
     text:
       sv: 'Jag väljer en väg där jag kan hålla jämn fart och där jag behöver stanna få gånger.'
+    explanation:
+      sv: 'Rätt. Jämn fart och få stopp ger lägre bränsleförbrukning och mindre utsläpp, eftersom varje inbromsning och acceleration kostar energi.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -34,4 +42,23 @@ sources:
     section: 5 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

@@ -13,19 +13,34 @@ options:
     correct: true
     text:
       sv: 'Känsligare för bländning'
+    explanation:
+      sv: 'Rätt. Redan små mängder alkohol kan göra dig känsligare för bländning och försämra mörkerseendet. Det tar också längre tid för ögonen att återhämta sig efter att du har blivit bländad.'
   - id: b
     text:
       sv: 'Synfältet ökar'
+    explanation:
+      sv: 'Fel. Alkohol gör snarare att synfältet minskar.'
   - id: c
     text:
       sv: 'Mörkerseendet förbättras'
+    explanation:
+      sv: 'Fel. Alkohol försämrar mörkerseendet.'
   - id: d
     text:
       sv: 'Synskärpan ökar'
+    explanation:
+      sv: 'Fel. Alkohol ökar inte synskärpan, utan kan försämra den.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

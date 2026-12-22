@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Ett kort avstånd ökar säkerheten när jag ska göra en omkörning'
+    explanation:
+      sv: 'Fel. Ett kort avstånd gör det svårare att se förbi fordonet framför och att bedöma om det går att köra om. Det ökar inte säkerheten.'
   - id: b
     correct: true
     text:
       sv: 'Långt avstånd underlättar omkörning för trafik bakom mig'
+    explanation:
+      sv: 'Rätt. Avståndet till fordonet framför ska anpassas så att andra trafikanters omkörning underlättas. Med en lucka framför dig kan den som kör om dig köra in där i stället för att behöva köra om flera fordon i taget.'
   - id: c
     text:
       sv: 'Ett kort avstånd hindrar farliga omkörningar'
+    explanation:
+      sv: 'Fel. Avståndet ska tvärtom anpassas så att andra trafikanters omkörning underlättas. Ett kort avstånd ökar dessutom risken att du kör på fordonet framför om det saktar in eller stannar.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -26,15 +32,19 @@ sources:
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 2 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 8 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 12 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 13 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z

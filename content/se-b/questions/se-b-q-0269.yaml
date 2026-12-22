@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Det är alltid dåligt med grupptryck'
+    explanation:
+      sv: 'Fel. Grupptryck kan också vara bra, till exempel när kamraterna inte accepterar att någon kör onykter. Det beror på gruppens värderingar.'
   - id: b
     text:
       sv: 'Det är alltid bra med grupptryck'
+    explanation:
+      sv: 'Fel. Grupptryck kan också vara dåligt, till exempel när kamraterna vill att du ska köra fort. Det beror på gruppens värderingar.'
   - id: c
     correct: true
     text:
       sv: 'Gruppens värderingar avgör om det är bra eller dåligt med grupptryck'
+    explanation:
+      sv: 'Rätt. Om gruppen tycker att det är viktigt att köra säkert påverkar grupptrycket dig i rätt riktning. Om gruppen uppmuntrar till exempel fortkörning påverkar det dig i fel riktning.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 5 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 5 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:38:05Z
