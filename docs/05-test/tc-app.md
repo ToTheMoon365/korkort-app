@@ -1992,7 +1992,7 @@ status: approved
 
 ### TC-APP-162 Sheet of a step
 
-Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner whose session holds two moments, the first of them the step of now. Tap the second moment, tap Inte nu, tap the second moment again and tap Börja. Expected: TalkBack reads each step as a button with its name, what it holds and its minutes. The sheet shows the drawing of Teorikunskap, the moment's name, Kontroll och 10 frågor, its minutes and its reason, with Börja and Inte nu. Inte nu closes it, and nothing starts. Börja starts the second moment's check, not the first moment's.
+Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner whose session holds two steps, the questions from all test areas as the step of now and then a moment. Tap the moment, tap Inte nu, tap the moment again and tap Börja. Expected: TalkBack reads each step as a button with its name, what it holds and its minutes. The sheet shows the drawing of Teorikunskap, the moment's name, its state Inte gjort, its minutes and its reason, which ends with the check and the 10 questions, with Börja and Inte nu and a note that names the step of now. Inte nu closes it, and nothing starts. Börja starts the moment's check, not the step of now.
 
 ```test
 id: TC-APP-162
@@ -2016,7 +2016,7 @@ status: approved
 
 ### TC-APP-164 Facts of a step
 
-Render Din plan in Swedish for a learner whose session is an exam simulation of a package whose exam has 12 questions, 10 of them scored, 15 minutes and a pass mark of 8, and tap it. Then render it for a learner whose session is the practice of 5 mistakes of yesterday's exam, 3 in Trafikregler and 2 in Miljö, tap it and tap the link to the questions. Expected: the exam's sheet shows 12 frågor, 10 of them counted, 15 minutes and 8 right to pass. The sheet of the mistakes shows Trafikregler 3 fel over Miljö 2 fel, and the link Se de 5 frågorna opens the review of that exam with those 5 questions only.
+Render Din plan in Swedish for a learner whose session is an exam simulation of a package whose exam has 12 questions, 10 of them scored, 10 minutes and a pass mark of 8, and tap it. Then render it for a learner whose session is the practice of 5 mistakes of yesterday's exam, 3 in one test area and 2 in another, tap it and tap the link to the questions. Expected: the exam's sheet shows 12 frågor, 10 of them counted, 10 minutes and 8 right to pass. The sheet of the mistakes shows the area with 3 fel over the area with 2 fel, and the link Se de 5 frågorna opens the review of that exam with those 5 questions only.
 
 ```test
 id: TC-APP-164
@@ -2028,7 +2028,7 @@ status: approved
 
 ### TC-APP-165 Steps done today opened
 
-Render Din plan in Swedish for a learner who has done the check of a moment today, which gave Delvis with one question wrong, and has submitted an exam simulation today. Tap the moment, close the dialog, and tap the exam. Expected: the moment opens the dialog of its state as in Boken, with Delvis förstått, 3 av 4 rätt and the question answered wrong without its answer. The exam opens its review.
+Render Din plan in Swedish for a learner who has done the check of a moment today, which gave Delvis with one question of three wrong, and has submitted an exam simulation and done a practice today. Tap the moment, and tap the exam and the practice. Expected: the moment opens the dialog of its state as in Boken, with Delvis förstått and 2 av 3 rätt, and its button opens the lesson. The exam opens its review, and the practice opens nothing.
 
 ```test
 id: TC-APP-165
