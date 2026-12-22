@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.61
+version: 1.62
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1654,7 +1654,7 @@ status: passed
 
 ### TC-APP-134 Reason for the next step
 
-Render the next step for each case of SWR-APP-169 and for each reason of the moment of now: the first moment of the plan, the next moment of the plan, the weakest test area, a rule of the moment answered unevenly, a check that showed a gap, and the lowest mastery, and for kortklar with and without a planned test date. Expected: each shows its own reason as the UX specification gives it, a rule answered unevenly shows Du kan svaret, men inte regeln än., and kortklar without a test date says that it is time to book the test.
+Render Home's next step in Swedish for each case of SWR-APP-169 and for each reason of the moment of now: the first moment of the plan, the plan's order before the 20th answer, the weakest test area, and the order of the test areas, and for kortklar with and without a planned test date. Expected: each shows its own reason as the UX specification gives it, the weakest test area names the area, such as Testområde 1 är ditt svagaste område., the first moment of a day that a check showed not understood says Kontrollen visade en lucka. Läs igen., and kortklar without a test date says that it is time to book the test. Home's Börja starts the same step as Din plan's.
 
 ```test
 id: TC-APP-134
@@ -1738,7 +1738,7 @@ status: approved
 
 ### TC-APP-141 First result
 
-As a new learner who gave the level Jag har pluggat en del, answer the 20 questions of the first step, then answer 20 more. Expected: after the 20th answer, the app shows Här står du once: the likely score with its range against the pass mark, the expected share of correct answers of each test area, the rules answered unevenly and the daily goal, and its button leads to Home with the plan's next step. It does not show again after the 40th answer.
+As a new learner who gave the level Jag har pluggat en del, answer the 20 questions of the first step, then answer 20 more. Expected: after the 20th answer, the app shows Här står du once: the likely score with its range against the pass mark, the expected share of correct answers of each test area, the rules answered unevenly and the daily goal, and its button leads to Home with the plan's next step. The rules answered unevenly show as their number. It does not show again after the 40th answer.
 
 ```test
 id: TC-APP-141
@@ -2050,6 +2050,18 @@ level: component
 status: passed
 ```
 
+### TC-APP-167 Today's minutes on Home
+
+Render Home in Swedish for a learner with a daily goal of 15 minutes who has studied 7 minutes today, then 16 minutes, and then on the planned test day. Expected: Din plan's door says Idag 7 av 15 min, then Klart för idag · 16 min, while the foot's label says Mer idag? over the next step, and on the test day Provet idag, with what to bring under the warm-up.
+
+```test
+id: TC-APP-167
+title: Today's minutes on Home
+verifies: SWR-APP-211, SWR-APP-181
+level: system
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2116,3 +2128,4 @@ status: passed
 | 1.59 | 2026-12-22 | D-170: TC-APP-162 to TC-APP-165 for a tap on a step of today's session: the sheet of a step, the reasons, the facts of an exam and of an exam's mistakes, and the steps done today opened. |
 | 1.60 | 2026-12-22 | Change request for the road and the pages of Din plan (D-166): TC-APP-131 tests the road as the approved design of S32 draws it, on the test package, and a tap on a moment of it, and TC-APP-166 tests the pages of the plan (SWR-APP-210). The PO approved the change in chat for WP-125. |
 | 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |
+| 1.62 | 2026-12-22 | Change request for Home's next step and today's minutes (D-172): TC-APP-134 tests the reasons of the plan of D-167 on Home, TC-APP-141 the number of rules answered unevenly, and TC-APP-167 is new. |
