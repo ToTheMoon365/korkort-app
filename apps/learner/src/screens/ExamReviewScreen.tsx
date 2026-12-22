@@ -123,7 +123,7 @@ export function ExamReviewScreen() {
                 router.push({ pathname: '/practice/provision', params: { id: provisionId } });
               }}
             />
-            <CoachButton question={question} language={shown.language} />
+            <CoachButton question={question} language={shown.language} part="exam" />
             <ReportButton question={question} language={shown.language} />
             <ReadAloudButton
               key={`${question.id}-${shown.language}`}

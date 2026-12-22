@@ -301,12 +301,12 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
 
     await press('Jag förstår');
     expectAccessible();
-    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Varför?');
+    await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Varför?');
     await press('Skicka');
     await screen.findByText('Regeln gäller här, eftersom vägen saknar skyltar.');
     expectAccessible();
 
-    await fireEvent.changeText(screen.getByLabelText('Din fråga till coachen'), 'Och nu?');
+    await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Och nu?');
     await press('Skicka');
     await screen.findByText(/dagens alla frågor/);
     expectAccessible();

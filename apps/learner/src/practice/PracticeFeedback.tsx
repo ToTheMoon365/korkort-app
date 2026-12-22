@@ -77,7 +77,7 @@ export function PracticeFeedback({
       )}
       <LawLink question={question} provisions={provisions} ink={look.ink} onOpen={onOpenLaw} />
       <View style={[styles.actions, { marginTop: 14 * fit, gap: 12 * fit }]}>
-        <CoachButton question={question} language={language} ink={look.ink} />
+        <CoachButton question={question} language={language} ink={look.ink} part="practice" />
         {reported ? (
           <AppText
             accessibilityLiveRegion="polite"

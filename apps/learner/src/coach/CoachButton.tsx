@@ -19,6 +19,8 @@ interface CoachButtonProps {
   language: Language;
   /** The ink of a part, in which the button stands as a white pill in the answer of a practice question (D-175). */
   ink?: string;
+  /** The part that the coach opens from, whose tag and colours it takes: practice unless it is the exam. */
+  part?: 'practice' | 'exam';
 }
 
 /**
@@ -27,12 +29,17 @@ interface CoachButtonProps {
  * package (D-134), so without one it shows locked, and the sign-in then
  * opens the coach about the question (SWR-APP-152).
  */
-export function CoachButton({ question, language, ink }: CoachButtonProps) {
+export function CoachButton({ question, language, ink, part }: CoachButtonProps) {
   const fit = useFit();
   const { t } = useTranslation();
   const router = useRouter();
   const lock = studyLock(useAccess());
-  const params = { package: question.package, question: question.id, language };
+  const params = {
+    package: question.package,
+    question: question.id,
+    language,
+    ...(part === undefined ? {} : { part }),
+  };
   if (lock === 'hidden') return null;
   if (lock === 'locked') {
     return (

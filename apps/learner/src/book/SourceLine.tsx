@@ -65,6 +65,8 @@ interface SourceLineProps {
   onOpen: (provisionId: string) => void;
   /** The ink of the part, in which the scale and the sections stand: Boken's unless the page says otherwise. */
   ink?: string;
+  /** The pill of the part, which a section shows while it is pressed: Boken's unless the page says otherwise. */
+  pill?: string;
   testID?: string;
 }
 
@@ -81,6 +83,7 @@ export function SourceLine({
   provisions,
   onOpen,
   ink = bookColours.ink,
+  pill = bookColours.pill,
   testID,
 }: SourceLineProps) {
   const { t } = useTranslation();
@@ -150,7 +153,7 @@ export function SourceLine({
                           minWidth: (minTouchSize - 12) * fit,
                           borderRadius: 4 * fit,
                         },
-                        pressed && styles.pressed,
+                        pressed && { backgroundColor: pill },
                       ]}
                       testID={`source-${provision.id}`}
                     >
@@ -193,8 +196,5 @@ const styles = StyleSheet.create({
   },
   dot: {
     color: bookColours.sourceDot,
-  },
-  pressed: {
-    backgroundColor: bookColours.pill,
   },
 });
