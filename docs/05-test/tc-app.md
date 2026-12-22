@@ -1963,7 +1963,7 @@ id: TC-APP-159
 title: Colours of meaning
 verifies: SWR-APP-203, SYS-062
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-160 Weak questions
@@ -2071,7 +2071,7 @@ id: TC-APP-168
 title: Test areas against the pass mark
 verifies: SWR-APP-212, SYS-028
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2142,4 +2142,4 @@ status: approved
 | 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |
 | 1.62 | 2026-12-22 | Change request for Home's next step and today's minutes (D-172): TC-APP-134 tests the reasons of the plan of D-167 on Home, TC-APP-141 the number of rules answered unevenly, and TC-APP-167 is new. |
 | 1.63 | 2026-12-22 | TC-APP-134, TC-APP-141 and TC-APP-167 passed: the automated tests in `apps/learner/src/screens/StartScreen.test.tsx` render Home in Swedish with the reasons of the plan, today's minutes, the test day and Här står du, and `packages/core/test/progress.test.ts` counts the rules answered unevenly (WP-136). TC-APP-140 waits for the reason after a break (S23). |
-| 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). |
+| 1.64 | 2026-12-22 | D-173: TC-APP-159 no longer asks for 200 % text size, which the PO waived, names Din plan's tile Mina fel as the app does, and adds Mina fel in Övning and the moments to read again on Teorikunskap's door on Home. The new TC-APP-168 tests the test areas against the pass mark (SWR-APP-212). TC-APP-159 and TC-APP-168 passed: `apps/learner/src/plan/Flag.test.tsx` and the tests named after them in the tests of Home, Din plan, Övning, Framsteg and the exam render each flag and bar and check its colours and the words that TalkBack reads (WP-141). |

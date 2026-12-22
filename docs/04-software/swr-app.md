@@ -1297,7 +1297,7 @@ Wherever the app flags the state of an answer, a moment, a step or the plan, it 
 id: SWR-APP-203
 title: Colours of meaning
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-062, SYS-209, SYS-220
@@ -1314,7 +1314,7 @@ The app shall show the share of right answers of each test area in Framsteg (S16
 id: SWR-APP-212
 title: Test areas against the pass mark
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028, SYS-017, SYS-062
@@ -3671,4 +3671,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.63 | 2026-12-22 | Change request for Home's next step and today's minutes, as the PO approved the design (D-172): SWR-APP-170 gives the reasons of the plan of D-167, SWR-APP-182 the number of rules answered unevenly and what such a rule is, and SWR-APP-211 is new. |
 | 1.64 | 2026-12-22 | WP-136 builds Home's next step, today's minutes and Här står du (D-172). SWR-APP-170, SWR-APP-181 and SWR-APP-182 are verified, because TC-APP-134, TC-APP-167 and TC-APP-141 passed. |
 | 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
-| 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. |
+| 1.66 | 2026-12-22 | D-173: the new SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, as the PO decided in chat on 2026-12-22 for WP-141. SWR-APP-203 and SWR-APP-212 are verified by TC-APP-159 and TC-APP-168 (WP-141). |
