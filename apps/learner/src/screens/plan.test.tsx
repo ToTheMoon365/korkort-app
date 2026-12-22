@@ -25,6 +25,7 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { dateOf } from '../dates';
 import { fitOf } from '../design/fit';
+import { meaningColours } from '../design/tokens';
 import { learnerAnswers } from '../newLearner/answers';
 import * as planFacts from '../plan/planFacts';
 import type { DoneToday } from '../plan/planFacts';
@@ -770,5 +771,53 @@ describe('Din vecka (SWR-APP-198 to SWR-APP-200)', () => {
     expect(screen.getByText('90', hidden)).toBeOnTheScreen();
     expect(screen.queryByTestId('plan-week-goal', hidden)).not.toBeOnTheScreen();
     expect(screen.queryByText('Mål', hidden)).not.toBeOnTheScreen();
+  });
+});
+
+describe('TC-APP-159 the colours of meaning on Din plan (SWR-APP-203, D-166)', () => {
+  it("flags Amina's 21 wrong answers in red, the checks of the 6 moments behind them in orange, and the 14 questions of Mina fel in red", async () => {
+    answer(14, 14);
+    sessionOfSteps([
+      { kind: 'mistakes', questions: testRelease.questions.slice(0, 21).map(({ id }) => id) },
+      { kind: 'checks', moments: testRelease.moments.slice(0, 6).map(({ id }) => id) },
+    ]);
+    await openPlan();
+
+    expect(within(screen.getByTestId('plan-step-0')).getByText('21 fel')).toHaveStyle({
+      color: meaningColours.wrong.ink,
+    });
+    expect(within(screen.getByTestId('plan-step-1')).getByText('6 med luckor')).toHaveStyle({
+      color: meaningColours.gap.ink,
+    });
+    expect(within(screen.getByTestId('plan-page-mistakes')).getByText('14 frågor')).toHaveStyle({
+      color: meaningColours.wrong.ink,
+    });
+  });
+
+  it("flags Elin's step done in green", async () => {
+    doneToday(() => [{ kind: 'activity', activity: 'practice', id: 'practice', questions: 20 }]);
+    await openPlan();
+
+    expect(within(screen.getByTestId('plan-step-0')).getByText('Klart')).toHaveStyle({
+      color: meaningColours.good.ink,
+    });
+  });
+
+  it('flags a check done in the colour of the state that it gave', async () => {
+    doneToday(([first = '']) => [{ kind: 'check', moment: first, state: 'not understood' }]);
+    await openPlan();
+
+    expect(within(screen.getByTestId('plan-step-0')).getByText('Inte förstått')).toHaveStyle({
+      color: meaningColours.wrong.ink,
+    });
+  });
+
+  it('flags Paus in grey', async () => {
+    study('practice', 20, 5);
+    await openPlan();
+
+    expect(within(screen.getByTestId('plan-pause')).getByText('Paus')).toHaveStyle({
+      color: meaningColours.quiet.ink,
+    });
   });
 });

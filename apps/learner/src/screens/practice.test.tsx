@@ -4,11 +4,12 @@
 // check the same on a device.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
-import { answerEvents } from '@kortklar/local-store';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { answerEvents, recordAnswer } from '@kortklar/local-store';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
+import { colours, meaningColours } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
@@ -129,6 +130,54 @@ describe('practice', () => {
     expect(
       screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
     ).toBeDisabled();
+  });
+
+  it('TC-APP-159 flags the 14 wrong answers of Mina fel in red, and shows a wrong answer in red and a right answer in green', async () => {
+    // 14 questions answered wrongly in practice yesterday.
+    const [release] = testPackageOnly;
+    release?.questions.slice(0, 14).forEach((question, index) => {
+      const wrong = question.options.find((option) => !option.correct);
+      if (wrong === undefined) throw new Error(`Question ${question.id} has no wrong option.`);
+      recordAnswer(
+        openStore(),
+        { package: 'test', questionId: question.id, answer: wrong.id, sessionId: 'practice' },
+        { now: Date.now() - (14 - index) * 60_000, random: new Uint8Array(10).fill(index + 1) },
+      );
+    });
+    await renderRouter(routes, { initialUrl: '/practice' });
+
+    const mistakes = screen.getByRole('button', { name: 'Mina fel, 14 frågor' });
+    expect(within(mistakes).getByTestId('scope-mistakes-flag')).toBeOnTheScreen();
+    expect(within(mistakes).getByText('14 frågor')).toHaveStyle({
+      color: meaningColours.wrong.ink,
+      fontWeight: '600',
+    });
+    // The counts of the other choices say no state, so they keep the muted ink.
+    expect(
+      within(screen.getByRole('button', { name: 'Alla provområden, 90 frågor' })).getByText(
+        '90 frågor',
+      ),
+    ).toHaveStyle({ color: colours.mutedText });
+
+    await press('Mina fel, 14 frågor');
+    const options = (id: string) =>
+      release?.questions.find((question) => question.id === id)?.options ?? [];
+    const shown = () =>
+      String(screen.getByTestId(/^question-test-q-/).props.testID).replace('question-', '');
+    const choose = async (correct: boolean) => {
+      const option = options(shown()).find((candidate) => candidate.correct === correct);
+      await fireEvent.press(screen.getByTestId(`option-${option?.id ?? ''}`));
+      await press('Svara');
+    };
+    await choose(false);
+    expect(screen.getByRole('header', { name: 'Fel' })).toHaveStyle({
+      color: meaningColours.wrong.ink,
+    });
+    await press('Nästa fråga');
+    await choose(true);
+    expect(screen.getByRole('header', { name: 'Rätt!' })).toHaveStyle({
+      color: meaningColours.good.ink,
+    });
   });
 
   it('shows the questions and the explanations in Arabic, right to left', async () => {

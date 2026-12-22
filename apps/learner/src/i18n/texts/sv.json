@@ -38,10 +38,6 @@
       "planProgress_other": "{{understood}} av {{count}} moment förstådda",
       "bookUnderstood_one": "{{count}} förstådd",
       "bookUnderstood_other": "{{count}} förstådda",
-      "bookAgain_one": "{{understood}} förstådda, {{count}} att läsa igen",
-      "bookAgain_other": "{{understood}} förstådda, {{count}} att läsa igen",
-      "bookAgainOnly_one": "{{count}} att läsa igen",
-      "bookAgainOnly_other": "{{count}} att läsa igen",
       "practiceWeakest": "Svagast just nu: {{area}}",
       "practiceStart": "Hitta dina starka och svaga sidor",
       "exam": "{{questions}} frågor på {{minutes}} minuter",
@@ -50,7 +46,9 @@
       "drive": "Inför nästa körlektion",
       "planToday": "Idag {{studied}} av {{goal}} min",
       "planDone": "Klart för idag · {{minutes}} min",
-      "planTestDay": "Provet idag"
+      "planTestDay": "Provet idag",
+      "bookReadAgain_one": "{{count}} att läsa igen",
+      "bookReadAgain_other": "{{count}} att läsa igen"
     },
     "next": {
       "label": "Nästa steg",
@@ -128,7 +126,8 @@
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen."
   },
   "common": {
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "passLine": "Strecket visar gränsen för godkänt: {{percent}} % rätt."
   },
   "settings": {
     "title": "Inställningar",

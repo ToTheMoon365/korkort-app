@@ -1,8 +1,9 @@
 // The doors of the parts on Home (C37, D-163), as rowsCardC in doors2.js
 // draws them: one white card with a row for each part, in the order that the
 // learner uses them, each with its drawing on a tile in the part's colour,
-// its name, a line made for the learner and a chevron in the part's ink, or a
-// lock when the part needs an account or access. A hairline parts the rows.
+// its name, a line made for the learner, with a flag in the colour of its
+// meaning where the line has one (D-173), and a chevron in the part's ink, or
+// a lock when the part needs an account or access. A hairline parts the rows.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Lock from 'lucide-react-native/icons/lock';
 import { Fragment } from 'react';
@@ -11,7 +12,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes, partSizes } from '../design/tokens';
+import { colours, fontSizes, partSizes, type Meaning } from '../design/tokens';
+import { Flag } from '../plan/Flag';
 
 import { PartDrawing } from './PartDrawing';
 import { partColours, type Part } from './parts';
@@ -23,6 +25,11 @@ export interface PartRow {
   name: string;
   /** A line made for the learner, such as how many moments they have understood. */
   line: string;
+  /**
+   * A flag after the line in the colour of its meaning (C42), such as the
+   * moments to read again on Teorikunskap's door (D-173).
+   */
+  flag?: { meaning: Meaning; text: string };
   locked: boolean;
   /** What TalkBack reads, which for a locked part says where its lock leads. */
   label: string;
@@ -73,9 +80,21 @@ export function PartRows({ rows }: { rows: readonly PartRow[] }) {
                 </View>
                 <View style={styles.words}>
                   <AppText style={styles.name}>{row.name}</AppText>
-                  <AppText style={styles.line} testID={`door-${row.part}-line`}>
-                    {row.line}
-                  </AppText>
+                  <View style={[styles.lines, { columnGap: 10 * fit }]}>
+                    {row.line === '' ? null : (
+                      <AppText style={styles.line} testID={`door-${row.part}-line`}>
+                        {row.line}
+                      </AppText>
+                    )}
+                    {row.flag === undefined ? null : (
+                      <Flag
+                        meaning={row.flag.meaning}
+                        text={row.flag.text}
+                        bare
+                        testID={`door-${row.part}-flag`}
+                      />
+                    )}
+                  </View>
                 </View>
                 <Icon
                   icon={row.locked ? Lock : ChevronRight}
@@ -119,6 +138,11 @@ const styles = StyleSheet.create({
   },
   words: {
     flex: 1,
+  },
+  lines: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
   },
   name: {
     fontSize: partSizes.lesson,
