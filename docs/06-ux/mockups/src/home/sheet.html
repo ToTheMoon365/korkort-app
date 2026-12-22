@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="heads.css">
 <link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="next.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -38,6 +39,7 @@
 <script src="heads.js"></script>
 <script src="doors2.js"></script>
 <script src="plan.js"></script>
+<script src="next.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -47,7 +49,8 @@
 // Home's head and doors of 2026-12-21: ?view=heads, ?view=arc, ?view=icons, ?view=doors, ?view=bc, and
 // ?view=c, the way that the PO chose, with ?view=bkept, the way kept in case of a change; and S32 Din plan
 // designed again for the plan and its follower (D-165) and drawn again for D-167: ?view=plan for three learners, and ?view=planstates
-// for the states of the follower, with ?view=planone&kind=elin for one phone at a time.
+// for the states of the follower, with ?view=planone&kind=elin for one phone at a time; ?view=next, Home's next step,
+// the minutes of today and the first result (WP-136).
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -603,6 +606,36 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
   title = 'Din plan'; sub = '';
   framed(PLAN_VIEW[kind](), M, TOP);
+} else if (VIEW === 'next') {
+  const SIDE = X(5), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 250;
+  title = "Home: the next step, today's minutes and the first result";
+  sub = `S01 for WP-136 (#302), as the PO approved it on 2026-12-22 (D-172). Home's Börja starts the same step as Din plan's Börja: the step of now of today's session, with the reason that the plan gives it (D-167, SWR-APP-169, SWR-APP-170). Today's minutes stand against the daily goal on Din plan's card, the test day shows what to bring, and after the 20th answer Här står du shows the first result once. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [NEXT_VIEW.elin(), 'Elin', 'a week in',
+      `Her step of now is a moment of her weakest area, as on Din plan. Din plan's card says how far today has come: 7 of her 30 minutes.`],
+    [NEXT_VIEW.elinDone(), 'Elin', 'the goal reached',
+      `Klart för idag in green on Din plan's card. The foot asks Mer idag? with the step that comes next, for a learner who wants more.`],
+    [NEXT_VIEW.amina(), 'Amina', 'on the test day',
+      `The warm-up of questions she knows, and what to bring to the test (SWR-APP-181). The test day has no goal, so the card says Provet idag.`],
+    [NEXT_VIEW.noah(), 'Noah', 'after his 20th answer',
+      `Här står du, once: the likely score with its range and the pass mark, the share of right answers in each area, the rules he answers unevenly and his daily goal. Fortsätt closes it.`],
+    [NEXT_VIEW.elinUnder(), 'Alternative', "today's minutes under Börja",
+      `The issue placed the minutes under Börja. The foot grows by a line and says two things at once, so the PO chose Din plan's card. Kept for reference.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>What the PO approved</h2>
+    <ol>
+      <li><b>One next step.</b> Home's Börja starts the step of now of today's session, as Din plan's does, with the plan's reason: the weakest area, the mistakes of the latest exam, the warm-up, and so on (D-167).</li>
+      <li><b>Today's minutes on Din plan's card</b>, the plan's own door: Idag 7 av 30 min on a thin track in the plan's green, and Klart för idag in green once the goal is reached. The foot stays quiet: the next step and Börja.</li>
+      <li><b>Mer idag?</b> once the goal is reached, with the step that comes next, as Din plan says it.</li>
+      <li><b>The test day</b> shows what to bring with the warm-up.</li>
+      <li><b>Här står du</b> once, after the 20th answer, as a sheet over Home: where he stands now, with no forecast (D-167).</li>
+      <li><b>TalkBack</b> reads the card as Din plan, Idag 7 av 30 minuter, and the sheet as a dialog with its header.</li>
+    </ol>`));
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
