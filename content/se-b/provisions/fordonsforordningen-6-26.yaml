@@ -1,0 +1,10 @@
+kind: provision
+id: fordonsforordningen-6-26
+package: se-b
+name: Fordonsförordningen
+number: 2009:211
+section: 6 kap. 26 §
+wording: |-
+  Om bristerna hos ett inspekterat fordon är så stora att fordonet inte kan användas utan uppenbar fara för trafiksäkerheten, ska förrättningsmannen meddela körförbud för det.
+source: https://data.riksdagen.se/dokument/sfs-2009-211.text
+retrieved: 2026-12-22

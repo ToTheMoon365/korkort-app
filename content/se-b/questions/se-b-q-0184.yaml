@@ -12,29 +12,66 @@ options:
   - id: a
     text:
       sv: 'Du får parkera bredvid ett fordon som har stannat.'
+    explanation:
+      sv: 'Fel. Om inget annat anges får ett fordon inte parkeras på en körbana bredvid ett annat fordon som har stannats eller parkerats längs körbanans kant.'
   - id: b
     correct: true
     text:
       sv: 'Du får stanna bredvid ett parkerat fordon för att släppa av passagerare.'
+    explanation:
+      sv: 'Rätt. Förbudet mot att ställa sig bredvid ett fordon längs körbanans kant gäller parkering, inte stannande. Om inget annat anges får du alltså stanna för att släppa av passagerare, om det inte uppstår fara eller trafiken onödigtvis hindras eller störs.'
   - id: c
     text:
       sv: 'Du får stanna så att du skymmer ett vägmärke eller en trafiksignal'
+    explanation:
+      sv: 'Fel. Ett fordon får inte stannas eller parkeras på ett sådant sätt att vägmärken eller trafiksignaler skyms.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 50 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 52 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 53 §
+    section: 3 kap. 47 §
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 55 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 10 kap. 1 §
+  - name: Förordningen om vägtrafikdefinitioner
+    number: 2001:651
+    section: 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 47 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 55 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 10 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Förordningen om vägtrafikdefinitioner (2001:651) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

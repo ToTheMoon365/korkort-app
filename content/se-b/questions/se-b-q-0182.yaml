@@ -12,32 +12,44 @@ options:
   - id: a
     text:
       sv: 'Jag måste flytta bilen snarast möjligt om den står på en väg där högsta tillåtna hastigheten är 70 km/h eller högre.'
+    explanation:
+      sv: 'Fel. Skyldigheten att flytta bilen gäller oavsett vilken hastighet som gäller på vägen. Föraren ska se till att bilen snarast flyttas till en lämplig plats.'
   - id: b
     text:
       sv: 'Jag behöver inte flytta bilen om jag sätter ut en varningstriangel'
+    explanation:
+      sv: 'Fel. En varningstriangel tar inte bort skyldigheten att flytta bilen. Föraren ska se till att bilen snarast flyttas till en lämplig plats.'
   - id: c
     text:
       sv: 'Jag måste flytta bilen snarast möjligt om den står på en väg där högsta tillåtna hastigheten är 50 km/h eller lägre.'
+    explanation:
+      sv: 'Fel. Skyldigheten att flytta bilen gäller oavsett vilken hastighet som gäller på vägen. Föraren ska se till att bilen snarast flyttas till en lämplig plats.'
   - id: d
     correct: true
     text:
       sv: 'Jag måste flytta på bilen snarast möjligt oavsett vilken hastighet som gäller på vägen.'
+    explanation:
+      sv: 'Rätt. När en bil på grund av motorfel har blivit stående där det är förbjudet att stanna eller parkera, ska föraren se till att den snarast flyttas till en lämplig plats. Det gäller oavsett hastighetsgräns.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 50 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 52 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 53 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 55 §
+    section: 3 kap. 51 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 51 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

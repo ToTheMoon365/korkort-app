@@ -12,35 +12,58 @@ options:
   - id: a
     text:
       sv: '5 meter'
+    explanation:
+      sv: 'Fel. Det är för nära. Ett fordon får inte parkeras på en väg inom trettio meter från en plankorsning.'
   - id: b
     text:
       sv: '10 meter'
+    explanation:
+      sv: 'Fel. Det är för nära. Ett fordon får inte parkeras på en väg inom trettio meter från en plankorsning.'
   - id: c
     correct: true
     text:
       sv: '30 meter'
+    explanation:
+      sv: 'Rätt. Ett fordon får inte parkeras på en väg inom trettio meter från en plankorsning, alltså en korsning i samma plan mellan en väg och en järnväg eller spårväg på en särskild banvall.'
   - id: d
     text:
       sv: '50 meter'
+    explanation:
+      sv: 'Fel. Avståndet behöver inte vara så stort. Gränsen är trettio meter från plankorsningen.'
   - id: e
     text:
       sv: '100 meter'
+    explanation:
+      sv: 'Fel. Avståndet behöver inte vara så stort. Gränsen är trettio meter från plankorsningen.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 50 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 52 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 53 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 3 kap. 55 §
+  - name: Förordningen om vägtrafikdefinitioner
+    number: 2001:651
+    section: 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 55 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Förordningen om vägtrafikdefinitioner (2001:651) 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Bakhjulen belastas mest av last i bagageutrymmet.'
+    explanation:
+      sv: 'Fel. Det är inte skälet. Däcken med störst mönsterdjup sätts bak för att bakhjulen ska ha bra grepp, så att bakvagnen inte får sladd.'
   - id: b
     correct: true
     text:
       sv: 'Köregenskaperna blir bättre om bakhjulen har bra grepp.'
+    explanation:
+      sv: 'Rätt. Om bakhjulen har sämre grepp än framhjulen kan bakvagnen få sladd, till exempel i en kurva på våt väg. En sladd med bakvagnen är svårare att hantera än en med framvagnen.'
   - id: c
     text:
       sv: 'Vid kraftig inbromsning belastas bakhjulen mest.'
+    explanation:
+      sv: 'Fel. Vid kraftig inbromsning förs vikten framåt, så det är framhjulen som belastas mest.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

@@ -1,0 +1,14 @@
+kind: provision
+id: tsfs-2009-19-11
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om användning av däck m.m. avsedda för bilar och släpvagnar som dras av bilar
+short: TSFS 2009:19
+number: TSFS 2009:19
+section: 11 §
+# The consolidated text, which includes the changes up to TSFS 2025:68.
+wording: |-
+  Om släpvagn dras av bil som har en totalvikt av högst 3 500 kg och bilen har dubbade däck ska, då vinterväglag råder, även däcken på släpvagnen vara dubbade.
+
+  Första stycket gäller inte när släpvagn brukas med stöd av saluvagnslicens eller för färd kortaste lämpliga väg till och från reparationsverkstad för reparation eller besiktningsorgan enligt 4 kap. 2 § fordonslagen (2002:574).
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf
+retrieved: 2026-12-22

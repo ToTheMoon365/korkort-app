@@ -12,19 +12,29 @@ options:
   - id: a
     text:
       sv: 'Jag trycker på bromspedalen, startar motorn och förvissar mig om att bromspedalen inte sjunker.'
+    explanation:
+      sv: 'Fel. Om pedalen inte sjunker när motorn startar, hjälper bromsservon inte till. Då kan servon vara trasig.'
   - id: b
     correct: true
     text:
       sv: 'Jag trycker på bromspedalen, startar motorn och förvissar mig om att bromspedalen sjunker.'
+    explanation:
+      sv: 'Rätt. Tryck ner bromspedalen när motorn är avstängd och starta sedan motorn. När servon börjar arbeta sjunker pedalen en bit, och då vet du att servon fungerar.'
   - id: c
     text:
       sv: 'Jag förvissar mig om att det finns tillräckligt med bromsvätska.'
+    explanation:
+      sv: 'Fel. Nivån på bromsvätskan säger inget om bromsservon. Den kontrollerar du genom att trycka ner pedalen och starta motorn. Pedalen ska då sjunka.'
   - id: d
     text:
       sv: 'Jag bromsar och förvissar mig om att däcken låser sig.'
+    explanation:
+      sv: 'Fel. Hjul som låser sig visar inte att servon fungerar. Servon kontrollerar du genom att trycka ner pedalen och starta motorn. Pedalen ska då sjunka.'
   - id: e
     text:
       sv: 'Jag bromsar och förvissar mig om att däcken inte låser sig.'
+    explanation:
+      sv: 'Fel. Att hjulen inte låser sig kan bero på ABS och säger inget om servon. Servon kontrollerar du genom att trycka ner pedalen och starta motorn.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -34,4 +44,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

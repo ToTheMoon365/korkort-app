@@ -12,32 +12,62 @@ options:
   - id: a
     text:
       sv: '8 meter'
+    explanation:
+      sv: 'Fel. Avståndet är tio meter, inte åtta. Det räknas från en korsande körbanas närmaste ytterkant.'
   - id: b
     correct: true
     text:
       sv: '10 meter'
+    explanation:
+      sv: 'Rätt. Om inget annat anges får ett fordon inte stannas eller parkeras i en vägkorsning eller inom tio meter från en korsande körbanas närmaste ytterkant.'
   - id: c
     text:
       sv: '12 meter'
+    explanation:
+      sv: 'Fel. Avståndet är tio meter, inte tolv. Det räknas från en korsande körbanas närmaste ytterkant.'
   - id: d
     text:
       sv: '30 meter'
+    explanation:
+      sv: 'Fel. Avståndet är tio meter. 30 meter gäller parkering nära en plankorsning med järnväg eller spårväg.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 50 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 52 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 3 kap. 53 §
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 55 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 10 kap. 1 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 53 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 55 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 10 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

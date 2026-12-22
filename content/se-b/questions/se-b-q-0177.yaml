@@ -12,20 +12,48 @@ options:
   - id: a
     text:
       sv: 'De som är rullstolsbundna'
+    explanation:
+      sv: 'Fel. Det räcker inte att använda rullstol. Bara den som har ett särskilt parkeringstillstånd för rörelsehindrade får parkera där.'
   - id: b
     correct: true
     text:
       sv: 'Rörelsehindrade med särskilt tillstånd'
+    explanation:
+      sv: 'Rätt. Platsen är reserverad för rörelsehindrade med parkeringstillstånd. Andra fordon får inte parkeras eller stannas där annat än för på- eller avstigning.'
   - id: c
     text:
       sv: 'Alla som är rörelsehindrade'
+    explanation:
+      sv: 'Fel. Det räcker inte att vara rörelsehindrad. Den som ska parkera där behöver ett särskilt parkeringstillstånd för rörelsehindrade.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 2 kap. 2 §
+    section: 13 kap. 8 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 54 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 13 kap. 8 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 54 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:04:24Z

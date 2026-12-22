@@ -1,0 +1,10 @@
+kind: provision
+id: fordonsforordningen-6-15
+package: se-b
+name: Fordonsförordningen
+number: 2009:211
+section: 6 kap. 15 §
+wording: |-
+  Om ett fordon inte har genomgått en periodisk kontrollbesiktning inom den tid som anges i 3, 5-7 och 9 §§, inträder körförbud för det från och med kalendermånaden efter den månad då det senast skulle ha genomgått en sådan besiktning.
+source: https://data.riksdagen.se/dokument/sfs-2009-211.text
+retrieved: 2026-12-22
