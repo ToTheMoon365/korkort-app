@@ -3,6 +3,8 @@
 // begins at the start side, under the words, up to the finish flag at the end
 // side. The road ahead of the learner's car is a light black, and the road
 // the learner has driven is green, with a white centre line along all of it.
+// Its line is today's minutes against the daily goal, beside a thin track in
+// the plan's green that turns green for done once the goal is reached (D-172).
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Lock from 'lucide-react-native/icons/lock';
 import { useState } from 'react';
@@ -14,6 +16,7 @@ import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { colours, fontSizes, partSizes } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { meaningLooks } from '../plan/Flag';
 
 import { Car, sky } from './PartDrawing';
 import type { PartColours } from './parts';
@@ -32,8 +35,13 @@ const drawnHeight = 116;
 interface PlanCardProps {
   /** Din plan. */
   name: string;
-  /** How far the plan has come, in words. */
+  /** Today's minutes against the daily goal, or the test day, in words (SWR-APP-211). */
   line: string;
+  /**
+   * How far today has come against the daily goal, from 0 to 1, and whether
+   * the goal is reached, for the track beside the line; none on the test day.
+   */
+  today?: { share: number; done: boolean } | undefined;
   /** How far the plan has come, from 0 to 1, where the learner's car stands. */
   share: number;
   /** Din plan's green, in which the handle stands. */
@@ -45,7 +53,16 @@ interface PlanCardProps {
 }
 
 /** The door of Din plan, the first and widest door of Home. */
-export function PlanCard({ name, line, share, green, locked, label, onPress }: PlanCardProps) {
+export function PlanCard({
+  name,
+  line,
+  today,
+  share,
+  green,
+  locked,
+  label,
+  onPress,
+}: PlanCardProps) {
   const fit = useFit();
   const { direction } = useLanguage();
   const [width, setWidth] = useState(0);
@@ -70,9 +87,32 @@ export function PlanCard({ name, line, share, green, locked, label, onPress }: P
         ) : null}
         <View style={{ paddingTop: 14 * fit, paddingStart: 16 * fit, paddingEnd: 56 * fit }}>
           <AppText style={styles.name}>{name}</AppText>
-          <AppText style={styles.line} testID="door-plan-line">
-            {line}
-          </AppText>
+          <View style={[styles.today, { gap: 10 * fit }]}>
+            <AppText
+              style={[
+                styles.line,
+                today?.done === true && { color: meaningLooks.good.ink, fontWeight: '600' },
+              ]}
+              testID="door-plan-line"
+            >
+              {line}
+            </AppText>
+            {today === undefined ? null : (
+              <View
+                style={[styles.track, { width: 72 * fit, height: 6 * fit, borderRadius: 3 * fit }]}
+                testID="door-plan-track"
+              >
+                <View
+                  style={{
+                    width: `${String(Math.round(Math.min(1, today.share) * 100))}%`,
+                    height: '100%',
+                    borderRadius: 3 * fit,
+                    backgroundColor: today.done ? meaningLooks.good.mark : green.ink,
+                  }}
+                />
+              </View>
+            )}
+          </View>
         </View>
         {/* The road's room under the words, so that a larger text never runs onto the road. */}
         <View style={{ height: 45 * fit }} />
@@ -185,8 +225,18 @@ const styles = StyleSheet.create({
     color: colours.text,
   },
   line: {
+    flexShrink: 1,
     fontSize: fontSizes.small,
     color: colours.mutedText,
+  },
+  today: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+  },
+  track: {
+    overflow: 'hidden',
+    backgroundColor: colours.divider,
   },
   handle: {
     position: 'absolute',

@@ -9,7 +9,7 @@ import { daysUntil } from '../dates';
 import type { Level } from '../newLearner/answers';
 
 /** The answers after which Home shows the likely score (SWR-APP-175). */
-const likelyScoreFrom = 20;
+export const likelyScoreFrom = 20;
 
 /** Where the learner stands, on the card on top of Home. */
 export type Standing =

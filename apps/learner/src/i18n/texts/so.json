@@ -47,7 +47,10 @@
       "exam": "{{questions}} su'aalood {{minutes}} daqiiqo gudahood",
       "sim": "Xaalado taraafik oo aad xalliso",
       "signs": "Calaamad kasta iyo macnaheeda",
-      "drive": "Ka hor casharka wadista ee xiga"
+      "drive": "Ka hor casharka wadista ee xiga",
+      "planToday": "Maanta {{studied}} ka mid ah {{goal}} daqiiqo",
+      "planDone": "Maanta waad dhammaysay · {{minutes}} daqiiqo",
+      "planTestDay": "Imtixaanku waa maanta"
     },
     "next": {
       "label": "Tallaabada xigta",
@@ -63,12 +66,40 @@
       "examTitle": "Imtixaan dhan",
       "examMeta_one": "{{count}} su'aal · {{minutes}} daqiiqo",
       "examMeta_other": "{{count}} su'aalood · {{minutes}} daqiiqo",
-      "exam": "Imtixaankaagu waa dhow yahay. Eeg halka aad taagan tahay."
+      "exam": "Imtixaankaagu waa dhow yahay. Eeg halka aad taagan tahay.",
+      "more": "Haddii aad rabto inaad maanta wax dheeraad ah samayso.",
+      "weakest": "{{area}} waa qaybtaada ugu daciifsan.",
+      "areaOrder": "Qorshuhu wuxuu marka hore qaadanayaa qaybahaaga ugu daciifsan.",
+      "mistakesToday": "Inta badan {{area}}, laga soo qaaday imtixaanka maanta.",
+      "mistakesYesterday": "Inta badan {{area}}, laga soo qaaday imtixaankii shalay.",
+      "mistakesEarlier": "Inta badan {{area}}, laga soo qaaday imtixaankaagii ugu dambeeyay.",
+      "mistakes": "Su'aalaha aad ku khaldantay imtixaanka.",
+      "checks": "Mawduucyada ka dambeeya khaladaadka imtixaanka.",
+      "examTraining": "Hadda waxaad ku tababaranaysaa imtixaanno dhan.",
+      "examOngoing": "Imtixaanka aad bilowday.",
+      "warmUpTestDay": "Nasiib wanaagsan maanta. Kaliya su'aalo aad taqaanno.",
+      "warmUpBack": "Ku soo dhowow mar kale. Waxaan ku bilaabaynaa wixii aad taqaannay.",
+      "repetition": "Diyaar baad u tahay imtixaanka. Aqoontaada ha sii noolaato.",
+      "book": "Diyaar baad u tahay imtixaanka. Waa waqtigii aad ballansan lahayd imtixaanka.",
+      "weak": "Su'aalo aad si khaldan uga jawaabtay ama aadan hubin."
     },
     "soon": {
       "title": "Waa la horumarinayaa",
       "sim": "Halkan waxaa iman doona xaalado taraafik oo aad adigu xalliso, oo aad aragto waxa dhaca.",
       "drive": "Halkan waxaa iman doona tababarradaada wadista iyo waxa aad ku tababaran karto ka hor casharka wadista ee xiga."
+    },
+    "first": {
+      "title": "Halkan ayaad taagan tahay",
+      "intro": "Ka dib {{answers}}-ka su'aalood ee ugu horreeya. Sawirku wuu sii caddaanayaa su'aal kasta oo aad ka jawaabto.",
+      "range": "Dhibcaha la filayo {{low}}–{{high}}",
+      "passMark": "Xadka {{passMark}}",
+      "areas": "Jawaabaha saxda ah ee qayb kasta",
+      "percent": "{{percent}}%",
+      "areaSpoken": "{{area}}: {{percent}}% sax. Xadku waa {{pass}}%.",
+      "uneven": "Xeerarka aad si aan siman uga jawaabto",
+      "goal": "Hadafkaaga",
+      "goalValue": "{{minutes}} daqiiqo maalintii",
+      "continue": "Sii wad"
     }
   },
   "launch": {
