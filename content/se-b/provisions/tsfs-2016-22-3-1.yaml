@@ -1,0 +1,13 @@
+kind: provision
+id: tsfs-2016-22-3-1
+package: se-b
+name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar och som tas i bruk den 1 juli 2010 eller senare
+short: TSFS 2016:22
+number: TSFS 2016:22
+section: 3 kap. 1 §
+# The consolidated text, with the changes up to TSFS 2025:8. The regulation
+# applies to cars taken into use on 1 July 2010 or later (1 kap. 1 §).
+wording: |-
+  Vid användning av bil ska bilen vara utrustad med varningstriangel som är typgodkänd enligt ECE-reglemente 27.
+source: https://www.transportstyrelsen.se/TSFS/TSFS%202016_22k.pdf
+retrieved: 2026-12-22

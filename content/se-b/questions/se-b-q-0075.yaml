@@ -37,6 +37,9 @@ sources:
   - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar
     number: TSFS 2013:63
     section: 24 kap. 1 §
+  - name: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar och som tas i bruk den 1 juli 2010 eller senare
+    number: TSFS 2016:22
+    section: 3 kap. 1 §
   - name: Trafikförordningen
     number: 1998:1276
     section: 3 kap. 57 §
@@ -56,6 +59,12 @@ verifications:
     result: passed
     verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
     at: 2026-12-22T17:27:18Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter och allmänna råd om bilar och släpvagnar som dras av bilar och som tas i bruk den 1 juli 2010 eller senare (TSFS 2016:22) 3 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:42:08Z
   - version: 1
     language: sv
     against: Trafikförordningen (1998:1276) 3 kap. 57 §
