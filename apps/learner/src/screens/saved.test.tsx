@@ -74,7 +74,6 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     const first = shownQuestion();
     await toggleSave();
     expect(isSavedOnScreen()).toBe(true);
-    expect(screen.getByText('Sparad')).toBeOnTheScreen();
     await answerShownQuestion();
     await press('Nästa fråga');
     const second = shownQuestion();
@@ -93,6 +92,7 @@ describe('saved questions (SWR-APP-006, SWR-APP-007)', () => {
     expect(isSavedOnScreen()).toBe(false);
 
     await press('Avsluta');
+    await press('Klar');
     await press('Sparade frågor, 2 frågor');
 
     const shown = new Set<string>();

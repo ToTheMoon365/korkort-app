@@ -8,6 +8,7 @@ import { LockedButton } from '../access/LockedButton';
 import { studyLock } from '../access/locks';
 import { useAccess } from '../access/useAccess';
 import { AppText } from '../design/AppText';
+import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import type { Language } from '../i18n/languages';
@@ -16,6 +17,8 @@ interface CoachButtonProps {
   question: StoredQuestion;
   /** The content language in which the question shows, in which the coach answers (SWR-APP-036). */
   language: Language;
+  /** The ink of a part, in which the button stands as a white pill in the answer of a practice question (D-175). */
+  ink?: string;
 }
 
 /**
@@ -24,7 +27,8 @@ interface CoachButtonProps {
  * package (D-134), so without one it shows locked, and the sign-in then
  * opens the coach about the question (SWR-APP-152).
  */
-export function CoachButton({ question, language }: CoachButtonProps) {
+export function CoachButton({ question, language, ink }: CoachButtonProps) {
+  const fit = useFit();
   const { t } = useTranslation();
   const router = useRouter();
   const lock = studyLock(useAccess());
@@ -45,11 +49,32 @@ export function CoachButton({ question, language }: CoachButtonProps) {
       onPress={() => {
         router.push({ pathname: '/coach', params });
       }}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.button,
+        ink !== undefined && [
+          styles.pill,
+          {
+            minHeight: 40 * fit,
+            minWidth: minTouchSize * fit,
+            borderRadius: 20 * fit,
+            paddingStart: 12 * fit,
+            paddingEnd: 16 * fit,
+            gap: spacing.s * fit,
+          },
+        ],
+        pressed && styles.pressed,
+      ]}
+      hitSlop={ink === undefined ? undefined : 4 * fit}
       testID="ask-coach"
     >
-      <Icon icon={MessageCircleQuestion} colour={colours.accent} />
-      <AppText style={styles.label}>{t('coach.open')}</AppText>
+      <Icon
+        icon={MessageCircleQuestion}
+        colour={ink ?? colours.accent}
+        size={ink === undefined ? undefined : 18}
+      />
+      <AppText style={[styles.label, ink !== undefined && { color: ink, fontSize: 15 }]}>
+        {t('coach.open')}
+      </AppText>
     </Pressable>
   );
 }
@@ -64,6 +89,11 @@ const styles = StyleSheet.create({
     minWidth: minTouchSize,
     paddingHorizontal: spacing.s,
     borderRadius: radius,
+  },
+  pill: {
+    minWidth: 0,
+    backgroundColor: colours.surface,
+    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.06), 0 4px 12px rgba(30, 42, 59, 0.06)',
   },
   pressed: {
     backgroundColor: colours.pressed,

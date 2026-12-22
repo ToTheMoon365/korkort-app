@@ -89,6 +89,16 @@ function answerForty() {
   answer(questionsOf('area-2').slice(0, 10), false);
 }
 
+/** Answers the question on the screen, right or wrong. */
+async function chooseShown(correct: boolean) {
+  const id = String(screen.getByTestId(/^question-test-q-/).props.testID).replace('question-', '');
+  const option = testPackageOnly[0]?.questions
+    .find((question) => question.id === id)
+    ?.options.find((candidate) => candidate.correct === correct);
+  await fireEvent.press(screen.getByTestId(`option-${option?.id ?? ''}`));
+  await press('Svara');
+}
+
 /** What screen readers hear for each test area of Dina områden, in the order of the page. */
 function areaRows(): string[] {
   return screen
@@ -195,7 +205,7 @@ describe('practice', () => {
     expect(screen.getByTestId(/^question-test-q-3-/)).toBeOnTheScreen();
   });
 
-  it('practises one test area: answer, feedback, explanation and the wording of the source', async () => {
+  it('TC-APP-171 TC-APP-177 practises one test area: answer, feedback, the tally, and the wording of the source in a sheet', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
 
@@ -209,15 +219,16 @@ describe('practice', () => {
     expect(answerEvents(openStore(), 'test')).toEqual([
       expect.objectContaining({ questionId: 'test-q-2-01', answer: 'b', correct: false }),
     ]);
-    expect(screen.getByRole('header', { name: 'Fel' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Inte riktigt' })).toBeOnTheScreen();
     expect(screen.getByText('Svar B är fel enligt testregel 2.1.')).toBeOnTheScreen();
-    expect(screen.getByTestId('session-counts')).toHaveTextContent('Besvarade: 1 · Rätt: 0');
+    // The tally shows from the first answer (SWR-APP-215).
+    expect(screen.getByTestId('session-tally')).toHaveTextContent('0 av 1 rätt');
 
+    // The wording opens in a sheet over the answer (SWR-APP-221).
     await press('Testförordningen (2026:1) 2 kap. 1 §', 'link');
 
-    expect(
-      screen.getByRole('header', { name: 'Testförordningen (2026:1) 2 kap. 1 §' }),
-    ).toBeOnTheScreen();
+    const sheet = screen.getByTestId('provision-sheet');
+    expect(within(sheet).getByText('2 kap. 1 §')).toBeOnTheScreen();
     expect(
       screen.getByText(
         'Detta är den påhittade lydelsen av 2 kap. 1 § i Testförordningen (2026:1). Den finns bara för att testa appen.',
@@ -225,33 +236,40 @@ describe('practice', () => {
     ).toBeOnTheScreen();
     expect(screen.getByText('Hämtad den 2026-12-01 från example.com.')).toBeOnTheScreen();
 
-    await press('Tillbaka');
+    await press('Tillbaka till frågan');
+    expect(screen.queryByTestId('provision-sheet')).toBeNull();
+    expect(screen.getByRole('header', { name: 'Inte riktigt' })).toBeOnTheScreen();
     await press('Nästa fråga');
 
     const next = screen.getByTestId(/^question-test-q-2-/);
     expect(next.props.testID).not.toBe('question-test-q-2-01');
   });
 
-  it('practises the mistakes until each has been answered right (SWR-APP-008)', async () => {
+  it('TC-APP-175 TC-APP-176 practises the mistakes until each has been answered right (SWR-APP-008)', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
     await fireEvent.press(screen.getByTestId('option-b'));
     await press('Svara');
     await press('Avsluta');
 
-    await press('Mina fel, 1 fråga');
+    // The end leads to Mina fel, with the mistake that the session added (SWR-APP-219).
+    await press('Mina fel, 1 fråga, 1 ny');
 
     expect(screen.getByTestId('question-test-q-2-01')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('option-a'));
     await press('Svara');
-    expect(screen.getByRole('header', { name: 'Rätt!' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Rätt' })).toBeOnTheScreen();
 
     await press('Nästa fråga');
 
+    // No mistake is left (SWR-APP-220).
+    expect(screen.getByRole('header', { name: 'Inga fel kvar' })).toBeOnTheScreen();
+    expect(screen.getByText('Bra jobbat! Du har svarat rätt på alla dina fel.')).toBeOnTheScreen();
     expect(
-      screen.getByRole('header', { name: 'Bra jobbat! Du har svarat rätt på alla dina fel.' }),
-    ).toBeOnTheScreen();
-    await press('Tillbaka');
+      screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
+    ).toBeDisabled();
+    await press('Klar');
+    expect(screen).toHavePathname('/practice');
     expect(
       screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
     ).toBeDisabled();
@@ -295,14 +313,75 @@ describe('practice', () => {
       await press('Svara');
     };
     await choose(false);
-    expect(screen.getByRole('header', { name: 'Fel' })).toHaveStyle({
+    expect(screen.getByRole('header', { name: 'Inte riktigt' })).toHaveStyle({
       color: meaningColours.wrong.ink,
     });
     await press('Nästa fråga');
     await choose(true);
-    expect(screen.getByRole('header', { name: 'Rätt!' })).toHaveStyle({
+    expect(screen.getByRole('header', { name: 'Rätt' })).toHaveStyle({
       color: meaningColours.good.ink,
     });
+  });
+
+  it('TC-APP-173 ends a session with its answers in the order they came, its minutes and where its mistakes went', async () => {
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await chooseShown(false);
+    await press('Nästa fråga');
+    await chooseShown(true);
+    await press('Avsluta');
+
+    expect(screen.getByRole('header', { name: 'Passet är klart' })).toBeOnTheScreen();
+    expect(screen.getByTestId('practice-end-sub')).toHaveTextContent(
+      '2 frågor i Testområde 2 på 1 minut.',
+    );
+    expect(screen.getByTestId('practice-end-card')).toHaveProp(
+      'accessibilityLabel',
+      'Dina svar: 1 av 2 rätt. Felet ligger nu i Mina fel.',
+    );
+    expect(
+      screen
+        .getAllByTestId(/^answer-strip-(right|wrong)$/u, { includeHiddenElements: true })
+        .map((bar) => String(bar.props.testID)),
+    ).toEqual(['answer-strip-wrong', 'answer-strip-right']);
+    // Before the 20th answer the end shows no gain (SWR-APP-218).
+    expect(screen.queryByTestId('practice-end-gain')).toBeNull();
+
+    await press('Klar');
+    expect(screen).toHavePathname('/practice');
+  });
+
+  it('TC-APP-174 shows the share of the test area before and after a session from the 20th answer', async () => {
+    answerForty();
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Börja öva');
+    await chooseShown(true);
+    await press('Nästa fråga');
+    await chooseShown(true);
+    await press('Avsluta');
+
+    const spoken = String(screen.getByTestId('practice-end-gain').props.accessibilityLabel);
+    const shares = /^Testområde 2: från (\d+) % till (\d+) % rätt\. Gränsen är 80 %\.$/u.exec(
+      spoken,
+    );
+    const before = Number(shares?.[1]);
+    const after = Number(shares?.[2]);
+    expect(after).toBeGreaterThan(before);
+    expect(screen.getByTestId('practice-end-gain-line')).toHaveTextContent(
+      `${String(before)} % till ${String(after)} % rätt`,
+    );
+    expect(screen.getByTestId('practice-end-gain-points')).toHaveTextContent(
+      `+${String(after - before)}`,
+    );
+  });
+
+  it('TC-APP-173 goes back without an end when the learner closes a session without answers', async () => {
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Testområde 2, 30 frågor');
+    await press('Avsluta');
+
+    expect(screen.queryByTestId('practice-end')).toBeNull();
+    expect(screen).toHavePathname('/practice');
   });
 
   it('shows the questions and the explanations in Arabic, right to left', async () => {
@@ -313,7 +392,7 @@ describe('practice', () => {
     await fireEvent.press(screen.getByTestId('option-b'));
     await press('أجب');
 
-    expect(screen.getByRole('header', { name: 'إجابة خاطئة' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'ليس تمامًا' })).toBeOnTheScreen();
     expect(screen.getByText('الإجابة B خاطئة وفق قاعدة الاختبار 2.1.')).toHaveStyle({
       writingDirection: 'rtl',
     });

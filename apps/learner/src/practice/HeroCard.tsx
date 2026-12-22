@@ -22,6 +22,7 @@ interface HeroCardProps {
   titleLanguage?: Language;
   art: ReactNode;
   meter: ReactNode;
+  /** The figure at the end of the meter, or empty when the meter says it, as the answers at the end of a session do. */
   figure: string;
   figureColour?: string;
   line: string;
@@ -111,12 +112,14 @@ export function HeroCard({
       </View>
       <View style={[styles.meter, { gap: 14 * fit, minHeight: 32 * fit, marginTop: 12 * fit }]}>
         <View style={styles.meterBar}>{meter}</View>
-        <AppText
-          style={[styles.figure, { minWidth: 64 * fit, color: figureColour }]}
-          testID={`${testID}-figure`}
-        >
-          {figure}
-        </AppText>
+        {figure === '' ? null : (
+          <AppText
+            style={[styles.figure, { minWidth: 64 * fit, color: figureColour }]}
+            testID={`${testID}-figure`}
+          >
+            {figure}
+          </AppText>
+        )}
       </View>
       <AppText style={[styles.line, { marginTop: 6 * fit }]}>{line}</AppText>
     </View>

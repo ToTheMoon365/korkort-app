@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import { waitingReports } from '@kortklar/local-store';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
@@ -67,17 +67,20 @@ afterEach(() => {
 });
 
 describe('error report (SWR-APP-053, SWR-APP-054)', () => {
-  it('TC-APP-041 keeps a report with the category, the comment and the content language shown', async () => {
+  it('TC-APP-041 TC-APP-177 keeps a report with the category, the comment and the content language shown, from a sheet over the answer', async () => {
     languageStore.writeSecondary('so');
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
     await fireEvent.press(screen.getByTestId('question-language-so'));
+    await fireEvent.press(screen.getByTestId('option-b'));
+    await press('Svara');
     await press('Rapportera fel');
 
     expect(screen.getByRole('header', { name: 'Rapportera ett fel' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Skicka' })).toBeDisabled();
-    expect(screen.getAllByRole('radio')).toHaveLength(5);
-    await fireEvent.press(screen.getByRole('radio', { name: 'Rätt svar är fel' }));
+    const sheet = screen.getByTestId('report-sheet');
+    expect(within(sheet).getAllByRole('radio')).toHaveLength(5);
+    await fireEvent.press(within(sheet).getByRole('radio', { name: 'Rätt svar är fel' }));
     const comment = screen.getByLabelText('Kommentar (valfri)');
     expect(comment).toHaveProp('maxLength', 500);
     await fireEvent.changeText(comment, 'x'.repeat(500));
@@ -85,7 +88,10 @@ describe('error report (SWR-APP-053, SWR-APP-054)', () => {
     await fireEvent.changeText(comment, '  Alternativ b borde vara rätt.  ');
     await press('Skicka');
 
-    expect(screen.getByText('Tack! Rapporten skickas när appen är ansluten.')).toBeOnTheScreen();
+    expect(screen.queryByTestId('report-sheet')).toBeNull();
+    expect(screen.getByTestId('report-sent')).toHaveTextContent(
+      'Tack! Rapporten skickas när appen är ansluten.',
+    );
     const question = testRelease.questions.find((candidate) => candidate.id === 'test-q-2-01');
     expect(learnerReports()).toEqual([
       expect.objectContaining({

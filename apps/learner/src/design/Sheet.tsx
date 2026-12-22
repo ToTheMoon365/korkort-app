@@ -90,7 +90,7 @@ export function Sheet({
   /** A drawing above the title. */
   art?: ReactNode;
   /** The sheet's main button. */
-  action: { label: string; onPress: () => void; testID?: string };
+  action: { label: string; onPress: () => void; disabled?: boolean; testID?: string };
   /**
    * A quiet link under the button, where the screen below has its own: in the
    * middle in the accent, or at the start in the muted text as a skip.
@@ -185,7 +185,12 @@ export function Sheet({
               paddingBottom: insets.bottom + spacing.s * fit,
             }}
           >
-            <Button label={action.label} onPress={action.onPress} testID={action.testID} />
+            <Button
+              label={action.label}
+              onPress={action.onPress}
+              disabled={action.disabled}
+              testID={action.testID}
+            />
             <View
               style={[
                 styles.quiet,

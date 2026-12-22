@@ -63,6 +63,8 @@ interface SourceLineProps {
   sources: readonly SourceReference[];
   provisions: readonly Provision[];
   onOpen: (provisionId: string) => void;
+  /** The ink of the part, in which the scale and the sections stand: Boken's unless the page says otherwise. */
+  ink?: string;
   testID?: string;
 }
 
@@ -74,7 +76,13 @@ interface SourceLineProps {
  * section with the full reference. References are Swedish law, so they are
  * written in Swedish in every language.
  */
-export function SourceLine({ sources, provisions, onOpen, testID }: SourceLineProps) {
+export function SourceLine({
+  sources,
+  provisions,
+  onOpen,
+  ink = bookColours.ink,
+  testID,
+}: SourceLineProps) {
   const { t } = useTranslation();
   const fit = useFit();
   // The scale stands in the middle of the first line, which grows with the phone's text size.
@@ -99,7 +107,7 @@ export function SourceLine({ sources, provisions, onOpen, testID }: SourceLinePr
   return (
     <View style={[styles.line, { gap: 6 * fit, marginTop: 6 * fit }]} testID={testID}>
       <View style={[styles.mark, { height: lineHeight * fit * fontScale }]}>
-        <Icon icon={Scale} colour={bookColours.ink} size={14} />
+        <Icon icon={Scale} colour={ink} size={14} />
       </View>
       <View style={styles.flow}>
         {sourceGroups(sources, provisions).map((group, index) => (
@@ -116,7 +124,7 @@ export function SourceLine({ sources, provisions, onOpen, testID }: SourceLinePr
             {group.sections.map(({ source, provision }, place) => {
               const reference = formatSourceReference(source);
               const section = (
-                <ContentText language="sv" style={[styles.small, styles.section]}>
+                <ContentText language="sv" style={[styles.small, styles.section, { color: ink }]}>
                   {source.section}
                 </ContentText>
               );

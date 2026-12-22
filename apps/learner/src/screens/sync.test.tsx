@@ -16,7 +16,7 @@ import {
   type SyncRequestBody,
   type SyncResponseBody,
 } from '@kortklar/local-store';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import RootLayout from '../../app/_layout';
@@ -405,8 +405,12 @@ describe('the reports made offline (SWR-APP-054, SWR-APP-056)', () => {
     signedIn();
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
+    await fireEvent.press(screen.getByTestId('option-b'));
+    await press('Svara');
     await press('Rapportera fel');
-    await fireEvent.press(screen.getByRole('radio', { name: 'Rätt svar är fel' }));
+    await fireEvent.press(
+      within(screen.getByTestId('report-sheet')).getByRole('radio', { name: 'Rätt svar är fel' }),
+    );
     await fireEvent.changeText(
       screen.getByLabelText('Kommentar (valfri)'),
       'Alternativ b borde vara rätt.',

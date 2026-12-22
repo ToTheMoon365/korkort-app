@@ -1,44 +1,54 @@
-import type { Provision } from '@kortklar/content-schema';
+import type { InstalledRelease } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import PartyPopper from 'lucide-react-native/icons/party-popper';
-import X from 'lucide-react-native/icons/x';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
-  Pressable,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
   type ScrollViewInstance,
 } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
-import { CoachButton } from '../coach/CoachButton';
+import { BookBar, PartTag } from '../book/BookBar';
+import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
-import { Icon } from '../design/Icon';
-import { Screen } from '../design/Screen';
-import { colours, minTouchSize, spacing } from '../design/tokens';
-import { Feedback } from '../practice/Feedback';
-import { QuestionCard } from '../practice/QuestionCard';
-import { QuestionLanguageSwitch, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { useFit } from '../design/fit';
+import { RisingFeedback } from '../design/RisingFeedback';
+import { colours, fontSizes, pageMargin, spacing } from '../design/tokens';
+import { partColours } from '../home/parts';
+import { textIn } from '../i18n/contentText';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { ProvisionSheet, ReportSheet } from '../practice/AnswerSheets';
+import { EndOfSession } from '../practice/EndOfSession';
+import { PartQuestion } from '../practice/PartQuestion';
+import { PracticeFeedback } from '../practice/PracticeFeedback';
+import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { SaveToggle } from '../practice/SaveToggle';
-import { ReportButton } from '../report/ReportButton';
-import { ReadAloudButton } from '../readAloud/ReadAloudButton';
-import { readAloudTexts } from '../readAloud/texts';
-import { scopeFromParams, studyActivityOf, type PracticeScope } from '../practice/session';
+import {
+  scopeFromParams,
+  scopeParams,
+  studyActivityOf,
+  type PracticeScope,
+} from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { ReadAloudButton } from '../readAloud/ReadAloudButton';
+import { readAloudTexts } from '../readAloud/texts';
 import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
+const look = partColours.practice;
+
 /**
- * A practice session: one question at a time, with feedback, the
- * explanation and the legal basis after each answer (WP-007). The learner
- * selects an option and answers with the main button, so a slip of the
- * finger is not an answer, and ends the session whenever they like. Without
- * access to the package, it practises the free tier's questions, also when
- * a link opens it (SWR-APP-096).
+ * A practice session in Övning's turquoise (S07, S08, D-175): one question at
+ * a time, and after each answer the feedback rises from the foot with the
+ * explanation, the sources, the coach and the report of an error. The learner
+ * selects an option and answers with the main button, so a slip of the finger
+ * is not an answer, and ends the session whenever they like, which shows what
+ * the session gave (S44). Without access to the package, it practises the
+ * free tier's questions, also when a link opens it (SWR-APP-096).
  */
 export function PracticeSessionScreen() {
   return (
@@ -48,222 +58,323 @@ export function PracticeSessionScreen() {
   );
 }
 
+/** Leaves the session for the page it came from, or for Övning when a link opened it. */
+function useLeave() {
+  const router = useRouter();
+  return () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/practice');
+  };
+}
+
 function PracticeSessionOfPackage() {
   const { t } = useTranslation();
+  const { direction } = useLanguage();
+  const fit = useFit();
+  const leave = useLeave();
   const release = useStudyPackage();
   const scope = scopeFromParams(useLocalSearchParams());
 
   if (release === undefined) {
     return (
-      <Screen>
-        <SessionBar answered={0} correct={0} />
-        <AppText style={styles.message}>{t('start.noContent')}</AppText>
-      </Screen>
+      <View style={[styles.screen, { direction }]}>
+        <BookBar kind="close" label={t('practice.end')} onPress={leave} scrolled={false} />
+        <AppText style={[styles.message, { paddingHorizontal: pageMargin * fit }]}>
+          {t('start.noContent')}
+        </AppText>
+      </View>
     );
   }
-  return <Session packageId={release.package} provisions={release.provisions} scope={scope} />;
+  return <Session release={release} scope={scope} />;
 }
 
-interface SessionProps {
-  packageId: string;
-  provisions: readonly Provision[];
-  scope: PracticeScope;
-}
-
-function Session({ packageId, provisions, scope }: SessionProps) {
+function Session({ release, scope }: { release: InstalledRelease; scope: PracticeScope }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const session = usePracticeSession(packageId, scope);
-  useStudyActivity({
-    package: packageId,
-    activity: studyActivityOf(scope),
-    id: session.sessionId,
-    questions: session.answered,
-  });
-  const scroll = useRef<ScrollViewInstance>(null);
+  const { direction } = useLanguage();
+  const fit = useFit();
+  const window = useWindowDimensions();
+  const leave = useLeave();
+  const session = usePracticeSession(release.package, scope);
+  const [ended, setEnded] = useState(false);
   const { question, answer } = session;
+  // The end shows once the learner closes a session with answers, or when a
+  // session of mistakes or a step of Din plan has no question left.
+  const showsEnd = session.answered > 0 && (ended || question === undefined);
+  // The session's study time is kept as the end shows, so that the end can
+  // say its minutes.
+  useStudyActivity(
+    showsEnd
+      ? undefined
+      : {
+          package: release.package,
+          activity: studyActivityOf(scope),
+          id: session.sessionId,
+          questions: session.answered,
+        },
+  );
+  const scroll = useRef<ScrollViewInstance>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [footerHeight, setFooterHeight] = useState(0);
+  const [feedbackHeight, setFeedbackHeight] = useState(0);
+  const [notice, setNotice] = useState<string>();
+  const [provisionId, setProvisionId] = useState<string>();
+  const [reporting, setReporting] = useState(false);
+  const [reported, setReported] = useState(false);
   const shown = useQuestionLanguage(question);
+
+  function close() {
+    if (session.answered > 0) setEnded(true);
+    else leave();
+  }
 
   function submit() {
     const event = session.submit();
     if (event === undefined) return;
     AccessibilityInfo.announceForAccessibility(
-      event.correct ? t('practice.correct') : t('practice.incorrect'),
+      event.correct ? t('book.right') : t('book.notQuite'),
     );
   }
 
   function next() {
     session.next();
+    setNotice(undefined);
+    setReported(false);
     scroll.current?.scrollTo({ y: 0, animated: false });
   }
 
-  if (question === undefined) {
-    // A session of mistakes ends when each mistake is right, and a step of
-    // Din plan when each of its questions is answered.
-    const finished = (scope.kind === 'mistakes' || scope.kind === 'step') && session.size > 0;
+  if (showsEnd) {
     return (
-      <Screen>
-        <SessionBar answered={session.answered} correct={session.correct} />
-        <ScrollView contentContainerStyle={styles.end}>
-          {finished && scope.kind === 'mistakes' && (
-            <Icon icon={PartyPopper} colour={colours.correct} />
-          )}
-          <AppText variant="title" accessibilityRole="header" style={styles.centred}>
-            {finished
-              ? t(scope.kind === 'step' ? 'practice.stepDone' : 'practice.mistakesDone')
-              : t('practice.noQuestions')}
-          </AppText>
-          <Button
-            label={t('common.back')}
-            onPress={() => {
-              router.back();
-            }}
-          />
-        </ScrollView>
-      </Screen>
+      <EndOfSession
+        release={release}
+        scope={scope}
+        sessionId={session.sessionId}
+        questions={session.questions}
+        onDone={() => {
+          router.dismissTo('/practice');
+        }}
+        onGoOn={() => {
+          // A new session of the same kind, or of mixed questions after a
+          // step or once no mistake is left.
+          const again =
+            scope.kind === 'step' || scope.kind === 'mistakes' ? { kind: 'all' as const } : scope;
+          router.replace({ pathname: '/practice/session', params: scopeParams(again) });
+        }}
+        onMistakes={() => {
+          router.replace({ pathname: '/practice/session', params: { scope: 'mistakes' } });
+        }}
+        onPlan={() => {
+          router.dismissTo('/plan');
+        }}
+      />
     );
   }
 
+  if (question === undefined) {
+    return (
+      <View style={[styles.screen, { direction }]} testID="practice-session">
+        <BookBar kind="close" label={t('practice.end')} onPress={leave} scrolled={false} />
+        <AppText
+          accessibilityRole="header"
+          style={[styles.message, { paddingHorizontal: pageMargin * fit }]}
+        >
+          {t('practice.noQuestions')}
+        </AppText>
+      </View>
+    );
+  }
+
+  const area = release.definition.testAreas.find((candidate) => candidate.id === question.testArea);
+  const shownFeedback = answer === undefined ? 0 : feedbackHeight - footerHeight;
   return (
-    <Screen>
-      <SessionBar answered={session.answered} correct={session.correct} />
-      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
-        <QuestionLanguageSwitch question={shown} />
-        <QuestionCard
+    <View style={[styles.screen, { direction }]} testID="practice-session">
+      <BookBar
+        kind="close"
+        label={t('practice.end')}
+        onPress={close}
+        scrolled={scrolled || answer !== undefined}
+      >
+        <View style={[styles.top, { gap: spacing.s * fit }]}>
+          {session.answered === 0 ? null : (
+            <PartTag
+              label={t('practice.tally', { right: session.correct, total: session.answered })}
+              pill={look.pill}
+              ink={look.ink}
+              testID="session-tally"
+            />
+          )}
+          <View style={[styles.tools, { gap: spacing.s * fit }]}>
+            <LanguageButton question={shown} />
+            <SaveToggle
+              key={question.id}
+              packageId={release.package}
+              questionId={question.id}
+              roundInk={look.ink}
+            />
+            <ReadAloudButton
+              key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
+              {...readAloudTexts(question, shown.language, answer?.answer)}
+              round={{ onNotice: setNotice }}
+            />
+          </View>
+        </View>
+      </BookBar>
+      <ScrollView
+        ref={scroll}
+        onScroll={(event) => {
+          setScrolled(event.nativeEvent.contentOffset.y > 0);
+        }}
+        scrollEventThrottle={32}
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingTop: spacing.m * fit,
+          paddingBottom: spacing.l * fit + Math.max(0, shownFeedback),
+        }}
+      >
+        {area === undefined ? null : (
+          <AppText style={styles.label} testID="question-area">
+            {textIn(area.name, shown.language).text}
+          </AppText>
+        )}
+        {notice === undefined ? null : (
+          <AppText
+            accessibilityLiveRegion="polite"
+            style={[styles.notice, { marginTop: spacing.xs * fit }]}
+            testID="read-aloud-notice"
+          >
+            {notice}
+          </AppText>
+        )}
+        <PartQuestion
           question={question}
           language={shown.language}
+          look={look}
           selected={session.selected}
           answered={answer?.answer}
+          onSelect={session.select}
           onOpenImage={() => {
             router.push({
               pathname: '/image',
               params: { package: question.package, question: question.id },
             });
           }}
-          onSelect={session.select}
         />
-        {answer !== undefined && (
-          <View
-            style={styles.feedback}
-            onLayout={(event) => {
-              // Brings the feedback into view once, when it appears.
-              scroll.current?.scrollTo({
-                y: event.nativeEvent.layout.y - spacing.l,
-                animated: true,
-              });
+      </ScrollView>
+      {answer === undefined ? null : (
+        <RisingFeedback
+          key={`feedback-${question.id}-${String(session.answered)}`}
+          onHeight={setFeedbackHeight}
+          style={[
+            styles.feedback,
+            answer.correct ? styles.feedbackRight : styles.feedbackWrong,
+            {
+              paddingBottom: footerHeight,
+              borderTopStartRadius: spacing.l * fit,
+              borderTopEndRadius: spacing.l * fit,
+            },
+          ]}
+          testID="practice-feedback"
+        >
+          {/* With a large text size, the feedback scrolls in at most half the screen. */}
+          <ScrollView
+            style={{ maxHeight: window.height / 2 }}
+            contentContainerStyle={{
+              paddingTop: spacing.l * fit - spacing.xs * fit,
+              paddingHorizontal: pageMargin * fit,
             }}
           >
-            <Feedback
+            <PracticeFeedback
               question={question}
               answer={answer}
               language={shown.language}
-              provisions={provisions}
-              onOpenProvision={(id) => {
-                router.push({ pathname: '/practice/provision', params: { id } });
+              provisions={release.provisions}
+              look={look}
+              onOpenProvision={setProvisionId}
+              onReport={() => {
+                setReporting(true);
               }}
+              reported={reported}
             />
-            <CoachButton question={question} language={shown.language} />
-          </View>
-        )}
-      </ScrollView>
-      <View style={styles.actions} testID="action-bar">
-        <View style={styles.tools}>
-          <SaveToggle key={question.id} packageId={packageId} questionId={question.id} />
-          <ReportButton question={question} language={shown.language} />
-          <ReadAloudButton
-            key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
-            {...readAloudTexts(question, shown.language, answer?.answer)}
-          />
-        </View>
+          </ScrollView>
+        </RisingFeedback>
+      )}
+      <View
+        onLayout={(event) => {
+          setFooterHeight(event.nativeEvent.layout.height);
+        }}
+      >
         {answer === undefined ? (
-          <Button
+          <BookFooter
             label={t('practice.answer')}
             disabled={session.selected === undefined}
             onPress={submit}
             testID="answer"
           />
         ) : (
-          <Button label={t('practice.next')} onPress={next} testID="next" />
+          <BookFooter label={t('practice.next')} onPress={next} onFeedback testID="next" />
         )}
       </View>
-    </Screen>
-  );
-}
-
-/** The top of the session: a way out, and the session's answers so far. */
-function SessionBar({ answered, correct }: { answered: number; correct: number }) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  return (
-    <View style={styles.bar} testID="session-bar">
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => {
-          if (router.canGoBack()) router.back();
-          else router.replace('/');
+      <ProvisionSheet
+        provision={release.provisions.find((provision) => provision.id === provisionId)}
+        look={look}
+        onClose={() => {
+          setProvisionId(undefined);
         }}
-        style={({ pressed }) => [styles.close, pressed && styles.pressed]}
-        testID="end-session"
-      >
-        <Icon icon={X} />
-        <AppText>{t('practice.end')}</AppText>
-      </Pressable>
-      <AppText variant="muted" testID="session-counts">
-        {t('practice.counts', { answered, correct })}
-      </AppText>
+      />
+      <ReportSheet
+        question={question}
+        language={shown.language}
+        look={look}
+        open={reporting}
+        onClose={() => {
+          setReporting(false);
+        }}
+        onSent={() => {
+          setReporting(false);
+          setReported(true);
+        }}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  /** At a large text size, the parts of the bar wrap to a second line. */
-  bar: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.m,
-    marginTop: spacing.s,
+  screen: {
+    flex: 1,
+    backgroundColor: colours.background,
   },
-  close: {
+  top: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.s,
-    minHeight: minTouchSize,
-    minWidth: minTouchSize,
-    paddingEnd: spacing.m,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
-  content: {
-    gap: spacing.l,
-    paddingTop: spacing.m,
-    paddingBottom: spacing.l,
-  },
-  feedback: {
-    gap: spacing.m,
   },
   tools: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s,
+    alignItems: 'center',
+    marginStart: 'auto',
   },
-  actions: {
-    paddingVertical: spacing.m,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colours.divider,
+  label: {
+    color: look.ink,
+    fontSize: fontSizes.small,
+    fontWeight: '600',
+  },
+  notice: {
+    color: colours.mutedText,
   },
   message: {
     marginTop: spacing.l,
   },
-  end: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.l,
+  feedback: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
+    bottom: 0,
+    boxShadow: '0 -6px 18px rgba(30, 42, 59, 0.08)',
   },
-  centred: {
-    textAlign: 'center',
+  feedbackRight: {
+    backgroundColor: colours.correctBackground,
+  },
+  feedbackWrong: {
+    backgroundColor: colours.incorrectBackground,
   },
 });

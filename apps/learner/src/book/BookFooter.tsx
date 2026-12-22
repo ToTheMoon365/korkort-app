@@ -7,7 +7,14 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, lineHeightFor, pageMargin, partSizes, spacing } from '../design/tokens';
+import {
+  colours,
+  lineHeightFor,
+  minTouchSize,
+  pageMargin,
+  partSizes,
+  spacing,
+} from '../design/tokens';
 
 import { bookColours } from './bookColours';
 
@@ -26,6 +33,8 @@ interface BookFooterProps {
   disabled?: boolean;
   /** A quiet line under the button, such as how long the check takes. */
   quiet?: string;
+  /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
+  link?: { label: string; onPress: () => void; testID: string };
   /** Whether the feedback of a check stands behind the foot, whose colour then shows through. */
   onFeedback?: boolean;
   /** Whether the button waits for the end of a lesson. */
@@ -47,6 +56,7 @@ export function BookFooter({
   onPress,
   disabled = false,
   quiet,
+  link,
   onFeedback = false,
   gate,
   testID,
@@ -79,6 +89,28 @@ export function BookFooter({
             <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
           </View>
           <AppText style={styles.hintText}>{gate.hint}</AppText>
+        </View>
+      ) : link !== undefined ? (
+        <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={link.onPress}
+            style={({ pressed }) => [
+              styles.link,
+              {
+                minHeight: minTouchSize * fit,
+                minWidth: minTouchSize * fit,
+                paddingHorizontal: spacing.m * fit,
+                borderRadius: 12 * fit,
+              },
+              pressed && styles.pressed,
+            ]}
+            testID={link.testID}
+          >
+            <AppText variant="label" style={styles.linkText}>
+              {link.label}
+            </AppText>
+          </Pressable>
         </View>
       ) : quiet === undefined ? null : (
         <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
@@ -121,6 +153,16 @@ const styles = StyleSheet.create({
   quiet: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  link: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  linkText: {
+    color: colours.accent,
+  },
+  pressed: {
+    backgroundColor: colours.pressed,
   },
   quietText: {
     color: colours.mutedText,

@@ -64,7 +64,7 @@ afterEach(() => {
 });
 
 describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
-  it('TC-APP-111 offers one secondary language other than the primary one, or none', async () => {
+  it('TC-APP-111 TC-APP-172 offers one secondary language other than the primary one, or none, with one button that names the other language', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
 
     expect(isChecked('Inget')).toBe(true);
@@ -76,7 +76,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await practiseFromSettings();
     expect(screen.getByTestId(/^question-test-q-1-/)).toBeOnTheScreen();
-    expect(screen.queryByTestId('question-language')).not.toBeOnTheScreen();
+    expect(screen.queryByTestId(/^question-language-/)).not.toBeOnTheScreen();
 
     await press('Avsluta');
     await press('Tillbaka');
@@ -89,10 +89,14 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
     expect(isChecked('Inget')).toBe(false);
 
     await practiseFromSettings();
-    const languageSwitch = within(screen.getByTestId('question-language'));
-    expect(languageSwitch.getAllByRole('radio').map((radio) => String(radio.props.testID))).toEqual(
-      ['question-language-sv', 'question-language-ar'],
+    // One round button names the other language: AR while the question shows in Swedish (SWR-APP-216).
+    expect(screen.getByRole('button', { name: 'العربية' })).toHaveProp(
+      'testID',
+      'question-language-ar',
     );
+    expect(screen.queryByTestId('question-language-sv')).not.toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    expect(screen.getByTestId('question-language-sv')).toBeOnTheScreen();
   });
 
   it('TC-APP-047 switches the question and its explanation to Somali and back, keeping the answer', async () => {
@@ -113,7 +117,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
     await fireEvent.press(screen.getByTestId('option-b'));
     await press('Svara');
     const answered = () =>
-      screen.getAllByTestId(/^option-b-(correct|incorrect)$/, { includeHiddenElements: true });
+      screen.getAllByTestId(/^option-b-(right|wrong)$/, { includeHiddenElements: true });
     expect(answered()).toHaveLength(1);
 
     await fireEvent.press(screen.getByTestId('question-language-so'));

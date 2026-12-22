@@ -25,6 +25,8 @@ export interface PracticeSession {
   sessionId: string;
   /** The number of questions that the session practises. */
   size: number;
+  /** The questions that the session practises, as it chose them at its start. */
+  questions: readonly string[];
   /** The question on the screen, or undefined when no question is left. */
   question: StoredQuestion | undefined;
   /** The option that the learner has selected and not yet answered with. */
@@ -116,6 +118,7 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   return {
     sessionId: start.sessionId,
     size: start.questions.length,
+    questions: start.questions,
     question,
     selected,
     answer,

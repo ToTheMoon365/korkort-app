@@ -395,9 +395,10 @@ describe('the coach unavailable (SWR-APP-042)', () => {
     await press('Nästa fråga');
     await fireEvent.press(screen.getByTestId('option-a'));
     await press('Svara');
-    expect(screen.getByTestId('session-counts')).toHaveTextContent(/^Besvarade: 2 · /);
+    expect(screen.getByTestId('session-tally')).toHaveTextContent(/ av 2 rätt$/u);
     // Progress and the exam open.
-    await fireEvent.press(screen.getByTestId('end-session'));
+    await press('Avsluta');
+    await press('Klar');
     await press('Tillbaka');
     await press(/^Hej/);
     expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();

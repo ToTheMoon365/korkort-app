@@ -9,7 +9,7 @@ import { likelyScoreFrom } from '../home/home';
 import type { PracticeScope } from './session';
 
 /** What the card on top of Övning names, which the page's button starts (SWR-APP-213). */
-export type PracticeCard =
+type PracticeCard =
   /** Before the 20th answer: questions from every test area, and the answers so far of the 20. */
   | { kind: 'first'; answered: number; of: number }
   /**
