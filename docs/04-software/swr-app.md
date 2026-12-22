@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.73
+version: 1.74
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3649,6 +3649,23 @@ verification: test
 rationale: The long names of laws and regulations made a lesson dense, so a short name and one quiet line per source keep the text in front (D-160). The wording that a section opens shows the full name (SWR-APP-011).
 ```
 
+### SWR-APP-240 Moments understood in Teorikunskap
+
+Teorikunskap shall show in its card on top how many of the package's moments the learner has understood out of all its moments, as a figure and as a bar that is full when every moment is understood.
+
+```req
+id: SWR-APP-240
+title: Moments understood in Teorikunskap
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-209
+sources: D-183
+verification: test
+rationale: The bar grows with each moment the learner understands, as the card on top of Övning grows with the answers, so that Teorikunskap shows how far the learner has come, as the PO asked on 2026-12-22.
+```
+
 ## 21. Today's session and the plan follower
 
 Din plan gives the learner today's session and says every day whether the plan holds (D-165). Today's session and the plan follower are defined in the SyRS, section 5. The chart of the plan, in `docs/03-system/flowcharts/04-home`, shows how they work.
@@ -4139,3 +4156,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.71 | 2026-12-22 | D-179 adds the haptics of the coach (SWR-APP-232), its history on the device (SWR-APP-233) and a notification when its answer arrives in the background (SWR-APP-234) (WP-149). |
 | 1.72 | 2026-12-22 | D-180 adds the page of the coach conversations: SWR-APP-235 the conversations, SWR-APP-236 the search, SWR-APP-237 the choices, SWR-APP-238 the rule for a conversation about road signs and SWR-APP-239 the ways from Övning, the start of an exam and the road sign library (WP-151). |
 | 1.73 | 2026-12-22 | The PO accepted SWR-APP-228 to SWR-APP-239 on 2026-12-22 after testing them on the phone. They are verified, because TC-APP-185 to TC-APP-196 passed (WP-149, WP-151). |
+| 1.74 | 2026-12-22 | D-183 adds SWR-APP-240: Teorikunskap shows the moments understood out of all in its card on top, as a figure and a bar (WP-152). |

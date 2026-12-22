@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.71
+version: 1.72
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1796,6 +1796,18 @@ level: component
 status: passed
 ```
 
+### TC-APP-197 Moments understood in Teorikunskap
+
+Open Teorikunskap before any check, then after a check that makes one moment understood, and then when every moment of the package is understood. Expected: the card on top shows 0 av 9 with an empty bar, then 1 av 9 with a bar of one ninth, and then 9 av 9 with a full bar and the figure in green. TalkBack reads the moments understood out of all with the card.
+
+```test
+id: TC-APP-197
+title: Moments understood in Teorikunskap
+verifies: SWR-APP-240
+level: component
+status: approved
+```
+
 ## 21. Today's session and the plan follower
 
 ### TC-APP-146 Plan simulation
@@ -2486,3 +2498,4 @@ status: passed
 | 1.69 | 2026-12-22 | D-179: TC-APP-189 to TC-APP-191 test the haptics of the coach, its history on the device and the notification of an answer that arrives in the background (WP-149). |
 | 1.70 | 2026-12-22 | D-180: TC-APP-192 to TC-APP-196 test the page of the coach conversations, its search and choices, the rule for a conversation about road signs and the ways to the page (WP-151). |
 | 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
+| 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
