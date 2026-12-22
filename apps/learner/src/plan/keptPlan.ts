@@ -2,7 +2,9 @@
 // (D-167): the order and the daily goal that the plan set at the first start
 // of the day, which hold for the rest of the day (SWR-APP-050,
 // SWR-APP-166), and the day since when the learner is kortklar, which the
-// head of Din plan shows (SWR-APP-194, D-168). They are kept in the SQLite
+// head of Din plan shows (SWR-APP-194, D-168), and whether the learner has
+// seen the first result, which Home shows once (SWR-APP-182, D-172). They are
+// kept in the SQLite
 // key-value store, as the answers of S31 are, and belong to the account that
 // gave those answers, so that one learner's plan never shows for another on
 // the same phone (PD-027).
@@ -18,13 +20,21 @@ export interface KeptPlan {
   goal: KeptGoal | undefined;
   /** The day since when the learner is kortklar, such as 2026-12-27, or an empty string while the learner is not. */
   kortklarSince: string;
+  /** Whether the learner has seen the first result, Här står du (SWR-APP-182). */
+  firstResult: boolean;
 }
 
 const key = 'plan';
 
 /** The plan that the device keeps for `account`, or an empty one. */
 export function readKeptPlan(account: string): KeptPlan {
-  const empty: KeptPlan = { account, order: undefined, goal: undefined, kortklarSince: '' };
+  const empty: KeptPlan = {
+    account,
+    order: undefined,
+    goal: undefined,
+    kortklarSince: '',
+    firstResult: false,
+  };
   const stored = Storage.getItemSync(key);
   if (stored === null) return empty;
   try {
@@ -38,6 +48,7 @@ export function readKeptPlan(account: string): KeptPlan {
         typeof data.kortklarSince === 'string' && dayPattern.test(data.kortklarSince)
           ? data.kortklarSince
           : '',
+      firstResult: data.firstResult === true,
     };
   } catch {
     return empty;
@@ -48,6 +59,11 @@ export function readKeptPlan(account: string): KeptPlan {
 export function keepPlan(plan: KeptPlan): void {
   const text = JSON.stringify(plan);
   if (Storage.getItemSync(key) !== text) Storage.setItemSync(key, text);
+}
+
+/** Keeps that the learner of `account` has seen the first result, so that Home shows it only once. */
+export function keepFirstResultSeen(account: string): void {
+  keepPlan({ ...readKeptPlan(account), firstResult: true });
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

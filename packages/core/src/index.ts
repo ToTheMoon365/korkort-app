@@ -29,6 +29,7 @@ export {
   readinessData,
   readinessMinimumAnswered,
   readinessMinimumPerArea,
+  unevenRules,
   type AreaProgress,
   type AreaReadiness,
   type LikelyScore,

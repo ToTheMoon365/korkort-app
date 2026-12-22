@@ -47,7 +47,10 @@
       "exam": "{{questions}} frågor på {{minutes}} minuter",
       "sim": "Trafiksituationer att lösa",
       "signs": "Alla skyltar och vad de betyder",
-      "drive": "Inför nästa körlektion"
+      "drive": "Inför nästa körlektion",
+      "planToday": "Idag {{studied}} av {{goal}} min",
+      "planDone": "Klart för idag · {{minutes}} min",
+      "planTestDay": "Provet idag"
     },
     "next": {
       "label": "Nästa steg",
@@ -63,12 +66,40 @@
       "examTitle": "Ett helt prov",
       "examMeta_one": "{{count}} fråga · {{minutes}} min",
       "examMeta_other": "{{count}} frågor · {{minutes}} min",
-      "exam": "Provet är snart. Se var du står."
+      "exam": "Provet är snart. Se var du står.",
+      "more": "Om du vill göra mer idag.",
+      "weakest": "{{area}} är ditt svagaste område.",
+      "areaOrder": "Planen tar dina svagaste områden först.",
+      "mistakesToday": "Mest {{area}}, från dagens prov.",
+      "mistakesYesterday": "Mest {{area}}, från gårdagens prov.",
+      "mistakesEarlier": "Mest {{area}}, från ditt senaste prov.",
+      "mistakes": "Frågorna du svarade fel på i provet.",
+      "checks": "Momenten bakom felen i provet.",
+      "examTraining": "Nu övar du på hela prov.",
+      "examOngoing": "Provet som du har börjat på.",
+      "warmUpTestDay": "Lycka till idag. Bara frågor du kan.",
+      "warmUpBack": "Välkommen tillbaka. Vi börjar med det du kunde.",
+      "repetition": "Du är kortklar. Håll kunskapen varm.",
+      "book": "Du är kortklar. Dags att boka provet.",
+      "weak": "Frågor du har svarat fel på eller är osäker på."
     },
     "soon": {
       "title": "Under utveckling",
       "sim": "Här kommer trafiksituationer som du löser själv, och du ser vad som händer.",
       "drive": "Här kommer dina övningskörningar och det du kan öva inför nästa körlektion."
+    },
+    "first": {
+      "title": "Här står du",
+      "intro": "Efter dina första {{answers}} frågor. Bilden blir skarpare för varje fråga du svarar på.",
+      "range": "Trolig poäng {{low}}–{{high}}",
+      "passMark": "Gräns {{passMark}}",
+      "areas": "Rätt svar i varje område",
+      "percent": "{{percent}} %",
+      "areaSpoken": "{{area}}: {{percent}} % rätt. Gränsen är {{pass}} %.",
+      "uneven": "Regler du svarar ojämnt på",
+      "goal": "Ditt mål",
+      "goalValue": "{{minutes}} min om dagen",
+      "continue": "Fortsätt"
     }
   },
   "launch": {

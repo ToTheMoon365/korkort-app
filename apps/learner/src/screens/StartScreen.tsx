@@ -1,4 +1,4 @@
-import { estimateLikelyScore, examShortfalls, readinessData } from '@kortklar/core';
+import { estimateLikelyScore, examShortfalls, readinessData, unevenRules } from '@kortklar/core';
 import {
   answerEvents,
   latestChecks,
@@ -12,7 +12,7 @@ import {
   type InstalledRelease,
 } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
-import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useIsFocused, useRouter, type Href } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,9 @@ import { Fit, useFit } from '../design/fit';
 import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
 import { colours, pageMargin, spacing } from '../design/tokens';
+import { FirstResult } from '../home/FirstResult';
 import {
+  likelyScoreFrom,
   nextStepOf,
   planShare,
   ringShare,
@@ -51,9 +53,14 @@ import { NextStep } from '../home/NextStep';
 import { doorTarget, parts, planColours, type Part } from '../home/parts';
 import { PartRows, type PartRow } from '../home/PartRows';
 import { PlanCard } from '../home/PlanCard';
+import { usePlanNext, usePlanToday } from '../home/planNext';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { learnerAnswers } from '../newLearner/answers';
+import { learnerAnswers, type LearnerAnswers } from '../newLearner/answers';
+import { keepFirstResultSeen, readKeptPlan } from '../plan/keptPlan';
+import { planOfToday } from '../plan/planFacts';
+import { sessionOf } from '../plan/planView';
+import { useStartStep } from '../plan/startStep';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
@@ -111,7 +118,11 @@ export function StartScreen() {
 }
 
 /** What Home reads from the device, again each time it comes into view. */
-function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease) {
+function readFacts(
+  db: ReturnType<typeof useStore>,
+  release: InstalledRelease,
+  answers: LearnerAnswers,
+) {
   const packageId = release.package;
   const questions = publishedQuestions(db, packageId);
   const events = answerEvents(db, packageId);
@@ -120,18 +131,24 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease) {
   const request = { questions, events, examSessionIds, format, now: Date.now() };
   const { answered } = readinessData(request);
   const checks = latestChecks(db, packageId);
+  // The plan of today, whose step of now Börja starts, as Din plan's does (D-172).
+  const plan = planOfToday(db, release, answers, new Date(Date.now()));
+  // The likely score stands for an exam that the package can assemble (SWR-APP-174).
+  const standing = standingOf(
+    answered,
+    examShortfalls(questions, format).length === 0 ? () => estimateLikelyScore(request) : undefined,
+    format,
+  );
+  // The first result comes once, from the 20th answer (SWR-APP-182).
+  const firstDue =
+    standing.kind === 'score' && plan !== undefined && !readKeptPlan(answers.account).firstResult;
   return {
     answered,
     started: events.length > 0 || checks.size > 0,
     checks,
-    // The likely score stands for an exam that the package can assemble (SWR-APP-174).
-    standing: standingOf(
-      answered,
-      examShortfalls(questions, format).length === 0
-        ? () => estimateLikelyScore(request)
-        : undefined,
-      format,
-    ),
+    plan,
+    standing,
+    firstResult: firstDue ? { uneven: unevenRules(questions, events) } : undefined,
   };
 }
 
@@ -163,11 +180,11 @@ function Hub({ release }: { release: InstalledRelease }) {
   // reads it again each time it comes into view, in state and effects, not
   // while rendering, because the React Compiler may reuse a value computed
   // while rendering.
-  const [facts, setFacts] = useState(() => readFacts(db, release));
+  const [facts, setFacts] = useState(() => readFacts(db, release, answers));
   useFocusEffect(
     useCallback(() => {
-      setFacts(readFacts(db, release));
-    }, [db, release]),
+      setFacts(readFacts(db, release, answers));
+    }, [db, release, answers]),
   );
 
   const book = bookOf({
@@ -182,6 +199,14 @@ function Hub({ release }: { release: InstalledRelease }) {
   // The plan's green deepens with how far the plan has come and how ready the learner is (home.js).
   const green = planColours((share + ring) / 2);
   const next = nextStepOf({ level: answers.level, started: facts.started, book });
+  // The step of now of today's session, its reason and today's minutes (D-172).
+  const session = facts.plan === undefined ? undefined : sessionOf(facts.plan);
+  const planNext = usePlanNext(release, facts.plan, session, facts.started);
+  const planToday = usePlanToday(session);
+  const startStep = useStartStep(release, facts.plan?.examInProgress);
+  // Här står du shows while Home is in view, until the learner closes it (C44).
+  const focused = useIsFocused();
+  const [firstClosed, setFirstClosed] = useState(false);
   const examFormat =
     offer === 'free tier'
       ? (release.definition.freeTier?.examFormat ?? release.definition.examFormat)
@@ -243,13 +268,21 @@ function Hub({ release }: { release: InstalledRelease }) {
     }
   }
 
-  const step = stepView(next);
-  function stepView(step: Step): {
-    title: string;
-    meta?: string;
-    why: string;
-    start: () => void;
-  } {
+  // Without a plan, such as in the preview of the drafts, Home keeps the step of the book.
+  const step: StepView =
+    planNext === undefined
+      ? stepView(next)
+      : {
+          label: planNext.label,
+          title: planNext.title,
+          meta: planNext.meta,
+          why: planNext.why,
+          bring: planNext.bring,
+          start: () => {
+            startStep(planNext.step);
+          },
+        };
+  function stepView(step: Step): StepView {
     switch (step.kind) {
       case 'lesson': {
         const { moment } = step.moment;
@@ -340,11 +373,12 @@ function Hub({ release }: { release: InstalledRelease }) {
           {shown.includes('plan') ? (
             <PlanCard
               name={t('home.parts.plan')}
-              line={lineOf('plan')}
+              line={planToday?.line ?? lineOf('plan')}
+              today={planToday?.today}
               share={share}
               green={green}
               locked={locks.plan === 'locked'}
-              label={labelOf('plan', t('home.parts.plan'), lineOf('plan'))}
+              label={labelOf('plan', t('home.parts.plan'), planToday?.line ?? lineOf('plan'))}
               onPress={() => {
                 open(doorTarget('plan'), locks.plan);
               }}
@@ -375,6 +409,29 @@ function Hub({ release }: { release: InstalledRelease }) {
           router.push('/settings');
         }}
       />
+      {facts.firstResult !== undefined &&
+      facts.standing.kind === 'score' &&
+      facts.plan !== undefined ? (
+        <FirstResult
+          open={focused && !firstClosed}
+          onClose={() => {
+            keepFirstResultSeen(answers.account);
+            setFirstClosed(true);
+          }}
+          answers={likelyScoreFrom}
+          score={facts.standing}
+          areas={facts.plan.plan.likely.areas.map((area) => {
+            const named = release.definition.testAreas.find(({ id }) => id === area.testArea);
+            return {
+              id: area.testArea,
+              name: named === undefined ? area.testArea : textIn(named.name, language).text,
+              share: area.expectedShare,
+            };
+          })}
+          uneven={facts.firstResult.uneven}
+          goal={facts.plan.plan.goal.minutes}
+        />
+      ) : null}
       {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
       <View
         style={[
@@ -397,7 +454,14 @@ function Hub({ release }: { release: InstalledRelease }) {
         ) : (
           // The next step and Börja stand at the foot, with Börja at the bottom (D-162).
           <>
-            <NextStep title={step.title} meta={step.meta} why={step.why} ink={green.ink} />
+            <NextStep
+              label={step.label}
+              title={step.title}
+              meta={step.meta}
+              why={step.why}
+              ink={green.ink}
+              bring={step.bring}
+            />
             <View style={{ marginTop: 14 * fit }}>
               <Button label={t('home.start')} onPress={step.start} testID="start" />
             </View>
@@ -406,6 +470,16 @@ function Hub({ release }: { release: InstalledRelease }) {
       </View>
     </View>
   );
+}
+
+/** The next step in the foot of Home, with the function that Börja calls. */
+interface StepView {
+  label?: string;
+  title: string;
+  meta?: string;
+  why: string;
+  bring?: string | undefined;
+  start: () => void;
 }
 
 /**

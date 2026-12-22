@@ -4,15 +4,22 @@
 // with the pass mark 8.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
-import { recordAnswer } from '@kortklar/local-store';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import type { MomentState, PlanStep, StudyActivity } from '@kortklar/core';
+import { addStudyTime, recordAnswer } from '@kortklar/local-store';
+import { router } from 'expo-router';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
+import { dateOf } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
+import * as planFacts from '../plan/planFacts';
+import type { PlanFacts } from '../plan/planFacts';
 import { openStore } from '../store/StoreProvider';
+import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
+import { CheckScreen } from './CheckScreen';
 import { PartUnderDevelopmentScreen } from './PartUnderDevelopmentScreen';
 import { PlanScreen } from './PlanScreen';
 import { PracticeScopeScreen } from './PracticeScopeScreen';
@@ -24,6 +31,7 @@ const routes = {
   soon: PartUnderDevelopmentScreen,
   plan: PlanScreen,
   'practice/index': PracticeScopeScreen,
+  'book/check': CheckScreen,
 };
 
 const minute = 60_000;
@@ -35,10 +43,10 @@ const [testRelease] = releases
   .filter((release) => release.package.id === 'test');
 if (testRelease === undefined) throw new Error('The development build has no test package.');
 
-/** Answers `count` questions of the package in practice, each rightly. */
-function answer(count: number) {
+/** Answers the first `count` questions of the package in practice, the first `wrong` of them wrongly. */
+function answer(count: number, wrong = 0) {
   testRelease?.questions.slice(0, count).forEach((question, index) => {
-    const option = question.options.find((candidate) => candidate.correct);
+    const option = question.options.find((candidate) => candidate.correct === index >= wrong);
     if (option === undefined) throw new Error(`Question ${question.id} has no correct option.`);
     recordAnswer(
       openStore(),
@@ -51,6 +59,53 @@ function answer(count: number) {
 async function openHome() {
   await renderRouter(routes, { initialUrl: '/' });
 }
+
+/** Adds `minutes` of study time to an activity today, from the start of the test. */
+function study(activity: StudyActivity, minutes: number) {
+  addStudyTime(openStore(), {
+    package: 'test',
+    activityId: `${activity}-today`,
+    activity,
+    day: dateOf(new Date(start)),
+    from: start,
+    to: start + minutes * minute,
+  });
+}
+
+/** The plan of today as `change` makes it from the one that the store gives. */
+function planWith(change: (facts: PlanFacts) => PlanFacts) {
+  const actual = planFacts.planOfToday;
+  jest.spyOn(planFacts, 'planOfToday').mockImplementation((...request) => {
+    const facts = actual(...request);
+    return facts && change(facts);
+  });
+}
+
+/** Today's session as the given steps, in place of those that the plan gives. */
+function sessionOfSteps(steps: PlanStep[], change: (facts: PlanFacts) => PlanFacts = (f) => f) {
+  planWith((facts) => change({ ...facts, plan: { ...facts.plan, session: steps } }));
+}
+
+/** The plan ranking its moments by the test areas, with these expected shares, and today's session. */
+function byAreas(shares: readonly (readonly [string, number])[], steps: PlanStep[]) {
+  sessionOfSteps(steps, (facts) => ({
+    ...facts,
+    plan: {
+      ...facts.plan,
+      order: { ...facts.plan.order, byArea: true },
+      likely: {
+        ...facts.plan.likely,
+        areas: shares.map(([testArea, expectedShare]) => ({ testArea, expectedShare })),
+      },
+    },
+  }));
+}
+
+const shares = [
+  ['area-1', 0.4],
+  ['area-2', 0.7],
+  ['area-3', 0.8],
+] as const;
 
 beforeEach(() => {
   jest.useFakeTimers({ now: start });
@@ -85,9 +140,7 @@ describe('Home as a hub (D-148, D-161, D-163)', () => {
       'door-sim',
       'door-drive',
     ]);
-    expect(
-      screen.getByRole('button', { name: 'Din plan, 9 moment, ett i taget' }),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Din plan, Idag 0 av 20 min' })).toBeOnTheScreen();
     expect(
       screen.getByRole('button', { name: 'Teorikunskap, Teorin bakom svaren' }),
     ).toBeOnTheScreen();
@@ -191,12 +244,258 @@ describe('TC-APP-124 the first step from the level (SWR-APP-158)', () => {
     expect(screen.getByTestId('next-step-title')).toHaveTextContent('Ett helt prov');
   });
 
-  it('offers the plan’s next moment once the learner has answered', async () => {
+  it('TC-APP-134 offers the plan’s next moment once the learner has answered, in the plan’s order', async () => {
     learnerAnswers.set({ level: 'some' });
     answer(1);
     await openHome();
 
     expect(screen.getByTestId('next-step-title')).toHaveTextContent('Testmoment 1 i testområde 1');
-    expect(screen.getByTestId('next-step-why')).toHaveTextContent('Här börjar planen.');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent('Nästa moment i planen.');
+  });
+});
+
+describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
+  it('TC-APP-134 names the weakest test area for the moment of now, with what it holds and its minutes', async () => {
+    answer(1);
+    byAreas(shares, [{ kind: 'moment', moment: 'test-moment-1-1', lesson: false }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step')).toHaveProp(
+      'accessibilityLabel',
+      'Nästa steg. Testmoment 1 i testområde 1. Kontroll och 10 frågor · 7 min. Testområde 1 är ditt svagaste område.',
+    );
+    expect(screen.queryByTestId('next-step-bring')).not.toBeOnTheScreen();
+  });
+
+  it('TC-APP-134 says that the plan takes the weakest areas first for a moment of another area', async () => {
+    answer(1);
+    byAreas(shares, [{ kind: 'moment', moment: 'test-moment-2-1', lesson: false }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Testmoment 1 i testområde 2');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Planen tar dina svagaste områden först.',
+    );
+  });
+
+  it('TC-APP-134 says that the check showed a gap for a moment not understood, with its lesson', async () => {
+    answer(1);
+    sessionOfSteps([{ kind: 'moment', moment: 'test-moment-1-1', lesson: true }], (facts) => ({
+      ...facts,
+      states: new Map<string, MomentState>([['test-moment-1-1', 'not understood']]),
+    }));
+    await openHome();
+
+    expect(screen.getByTestId('next-step')).toHaveProp(
+      'accessibilityLabel',
+      'Nästa steg. Testmoment 1 i testområde 1. Lektion, kontroll och 10 frågor · 13 min. Kontrollen visade en lucka. Läs igen.',
+    );
+  });
+
+  it('TC-APP-134 names the test area of most mistakes of the latest exam', async () => {
+    answer(1);
+    sessionOfSteps(
+      [
+        {
+          kind: 'mistakes',
+          questions: ['test-q-1-01', 'test-q-2-01', 'test-q-2-02', 'test-q-2-03', 'test-q-1-02'],
+        },
+      ],
+      (facts) => ({ ...facts, latestExamDay: facts.today - 1 }),
+    );
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Felen från provet igår');
+    expect(screen.getByTestId('next-step')).toHaveProp(
+      'accessibilityLabel',
+      expect.stringMatching(/\. 5 fel · \d+ min\. Mest Testområde 2, från gårdagens prov\.$/u),
+    );
+  });
+
+  it('TC-APP-134 says that the checks are of the moments behind the mistakes of the exam', async () => {
+    answer(1);
+    sessionOfSteps(
+      [{ kind: 'checks', moments: ['test-moment-1-1', 'test-moment-2-1'] }],
+      (facts) => ({ ...facts, latestExamDay: facts.today - 1 }),
+    );
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Momenten bakom felen');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent('Momenten bakom felen i provet.');
+  });
+
+  it('TC-APP-134 says that the learner now practises with whole exams', async () => {
+    answer(1);
+    sessionOfSteps([{ kind: 'exam' }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Ett helt prov');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent('Nu övar du på hela prov.');
+  });
+
+  it('TC-APP-134 says that it is time to book the test to a kortklar learner without a test date', async () => {
+    answer(1);
+    sessionOfSteps([{ kind: 'repetition', questions: 10 }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Repetition');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Du är kortklar. Dags att boka provet.',
+    );
+  });
+
+  it('TC-APP-134 keeps the knowledge of a kortklar learner with a test date warm', async () => {
+    learnerAnswers.set({ test: '2027-01-17' });
+    answer(1);
+    sessionOfSteps([{ kind: 'repetition', questions: 10 }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Du är kortklar. Håll kunskapen varm.',
+    );
+  });
+
+  it('TC-APP-134 welcomes the learner back with a warm-up, without what to bring', async () => {
+    answer(1);
+    sessionOfSteps([{ kind: 'warm-up', questions: 10 }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Uppvärmning');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Välkommen tillbaka. Vi börjar med det du kunde.',
+    );
+    expect(screen.queryByTestId('next-step-bring')).not.toBeOnTheScreen();
+  });
+
+  it('TC-APP-134 gives the weak questions their reason', async () => {
+    answer(1);
+    const weak = testRelease.questions.slice(0, 10).map((question) => question.id);
+    sessionOfSteps([{ kind: 'weak', questions: weak }]);
+    await openHome();
+
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Dina svaga frågor');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Frågor du har svarat fel på eller är osäker på.',
+    );
+  });
+
+  it('TC-APP-134 starts with Börja the same step as Din plan’s Börja', async () => {
+    learnerAnswers.set({ level: 'some' });
+    answer(1);
+    await openHome();
+
+    const title = 'Testmoment 1 i testområde 1';
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent(title);
+    await fireEvent.press(screen.getByTestId('door-plan'));
+    expect(within(screen.getByTestId('plan-step-0')).getByText(title)).toBeOnTheScreen();
+
+    await act(() => {
+      router.back();
+    });
+    await fireEvent.press(screen.getByTestId('start'));
+    expect(screen.getByTestId('check')).toBeOnTheScreen();
+  });
+});
+
+describe('TC-APP-167 today’s minutes on Home (SWR-APP-211, SWR-APP-181)', () => {
+  it('TC-APP-167 shows the minutes of today against the daily goal on Din plan’s door', async () => {
+    answer(1);
+    study('practice', 7);
+    await openHome();
+
+    expect(screen.getByTestId('door-plan-line')).toHaveTextContent('Idag 7 av 15 min');
+    expect(screen.getByTestId('door-plan-track')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Din plan, Idag 7 av 15 min' })).toBeOnTheScreen();
+    expect(screen.getByTestId('next-step-label')).toHaveTextContent('Nästa steg');
+  });
+
+  it('TC-APP-167 says that the day is done once the goal is reached, and asks Mer idag?', async () => {
+    answer(1);
+    study('practice', 16);
+    await openHome();
+
+    expect(screen.getByTestId('door-plan-line')).toHaveTextContent('Klart för idag · 16 min');
+    expect(screen.getByTestId('next-step-label')).toHaveTextContent('Mer idag?');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent('Om du vill göra mer idag.');
+  });
+
+  it('TC-APP-167 says that the test is today, with a warm-up and what to bring', async () => {
+    learnerAnswers.set({ test: '2026-12-11' });
+    answer(1);
+    await openHome();
+
+    expect(screen.getByTestId('door-plan-line')).toHaveTextContent('Provet idag');
+    expect(screen.queryByTestId('door-plan-track')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('next-step-title')).toHaveTextContent('Uppvärmning');
+    expect(screen.getByTestId('next-step-why')).toHaveTextContent(
+      'Lycka till idag. Bara frågor du kan.',
+    );
+    expect(screen.getByTestId('next-step-bring')).toHaveTextContent(
+      'Ta med giltig legitimation till provet.',
+    );
+    expectAccessible();
+  });
+});
+
+/** Opens Din plan from Home and goes back, so that Home reads the device again as it comes into view. */
+async function awayAndBack() {
+  await fireEvent.press(screen.getByTestId('door-plan'));
+  await act(() => {
+    router.back();
+  });
+}
+
+describe('TC-APP-141 the first result (SWR-APP-182, D-172)', () => {
+  it('TC-APP-141 shows Här står du once after the 20th answer, and not again after the 40th', async () => {
+    learnerAnswers.set({ level: 'some' });
+    answer(19, 3);
+    await openHome();
+    expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
+
+    answer(20, 3);
+    await awayAndBack();
+
+    const sheet = screen.getByTestId('first-result');
+    expect(within(sheet).getByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
+    expect(
+      within(sheet).getByText(
+        'Efter dina första 20 frågor. Bilden blir skarpare för varje fråga du svarar på.',
+      ),
+    ).toBeOnTheScreen();
+    expect(within(sheet).getByTestId('first-result-score')).toHaveProp(
+      'accessibilityLabel',
+      expect.stringMatching(
+        /^Trolig poäng \d+ av 10, troligen mellan \d+ och \d+\. Gränsen är 8\.$/u,
+      ),
+    );
+    for (const area of ['1', '2', '3']) {
+      expect(within(sheet).getByTestId(`first-result-area-area-${area}`)).toHaveProp(
+        'accessibilityLabel',
+        expect.stringMatching(
+          new RegExp(`^Testområde ${area}: \\d+ % rätt\\. Gränsen är 80 %\\.$`, 'u'),
+        ),
+      );
+    }
+    // Of the first 20 questions, two to each rule, the first three are wrong: one rule is uneven.
+    expect(within(sheet).getByTestId('first-result-uneven')).toHaveProp(
+      'accessibilityLabel',
+      'Regler du svarar ojämnt på, 1',
+    );
+    expect(within(sheet).getByTestId('first-result-goal')).toHaveProp(
+      'accessibilityLabel',
+      'Ditt mål, 15 min om dagen',
+    );
+    expectAccessible();
+
+    await fireEvent.press(within(sheet).getByRole('button', { name: 'Fortsätt' }));
+    expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('next-step')).toBeOnTheScreen();
+
+    await awayAndBack();
+    expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
+
+    answer(40, 3);
+    await awayAndBack();
+    expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
   });
 });

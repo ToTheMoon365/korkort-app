@@ -1,0 +1,25 @@
+/* Home's next step, the minutes of today and the first result (next.js, WP-136). */
+.tline { position: relative; display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ttrack { display: block; width: 72px; height: 6px; border-radius: 3px; background: #e9e3d8; overflow: hidden; }
+.ttrack i { display: block; height: 100%; border-radius: 3px; }
+.fsheet .bring { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f5f1ea;
+  font-size: 15px; line-height: 22px; color: var(--ink); }
+.fsheet .under { margin-top: 8px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.first1 { padding-top: 22px; }
+.first1 h3 { margin-top: 0; }
+.fscore { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+.fscore b { font-weight: 600; font-size: 44px; line-height: 50px; }
+.fscore span { font-size: 18px; color: var(--muted); }
+.frange { position: relative; height: 10px; margin-top: 10px; border-radius: 5px; background: #ebe5da; }
+.frange .fband { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: #f2d4a6; }
+.frange .fdot { position: absolute; top: -3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 8px; background: var(--text); box-shadow: 0 0 0 3px #fff; }
+.frange .fmark { position: absolute; top: -5px; width: 3px; height: 20px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.flegend { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.fhead { margin-top: 18px; font-weight: 600; font-size: 15px; line-height: 22px; }
+.fareas { margin-top: 4px; }
+.farea { margin-top: 8px; }
+.fname { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.fname b { font-weight: 600; color: var(--text); }
+.fbar { position: relative; display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: #ebe5da; }
+.fbar > i:first-child { display: block; height: 100%; border-radius: 3px; }
+.fbar .fpass { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; background: var(--text); opacity: .55; }

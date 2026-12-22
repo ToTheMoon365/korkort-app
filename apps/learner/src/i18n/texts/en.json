@@ -47,7 +47,10 @@
       "exam": "{{questions}} questions in {{minutes}} minutes",
       "sim": "Traffic situations to solve",
       "signs": "Every sign and what it means",
-      "drive": "Before your next driving lesson"
+      "drive": "Before your next driving lesson",
+      "planToday": "Today {{studied}} of {{goal}} min",
+      "planDone": "Done for today · {{minutes}} min",
+      "planTestDay": "The test is today"
     },
     "next": {
       "label": "Next step",
@@ -63,12 +66,40 @@
       "examTitle": "A whole exam",
       "examMeta_one": "{{count}} question · {{minutes}} min",
       "examMeta_other": "{{count}} questions · {{minutes}} min",
-      "exam": "Your test is soon. See where you stand."
+      "exam": "Your test is soon. See where you stand.",
+      "more": "If you want to do more today.",
+      "weakest": "{{area}} is your weakest area.",
+      "areaOrder": "The plan takes your weakest areas first.",
+      "mistakesToday": "Mostly {{area}}, from today's exam.",
+      "mistakesYesterday": "Mostly {{area}}, from yesterday's exam.",
+      "mistakesEarlier": "Mostly {{area}}, from your latest exam.",
+      "mistakes": "The questions you got wrong in the exam.",
+      "checks": "The moments behind the mistakes in the exam.",
+      "examTraining": "Now you practise with whole exams.",
+      "examOngoing": "The exam that you have started.",
+      "warmUpTestDay": "Good luck today. Only questions you know.",
+      "warmUpBack": "Welcome back. We start with what you knew.",
+      "repetition": "You are test-ready. Keep your knowledge fresh.",
+      "book": "You are test-ready. Time to book the test.",
+      "weak": "Questions you have answered wrong or are unsure of."
     },
     "soon": {
       "title": "Under development",
       "sim": "Here come traffic situations that you solve yourself, and you see what happens.",
       "drive": "Here come your practice drives and what to practise before your next driving lesson."
+    },
+    "first": {
+      "title": "Where you stand",
+      "intro": "After your first {{answers}} questions. The picture gets sharper with every question you answer.",
+      "range": "Likely score {{low}}–{{high}}",
+      "passMark": "Pass mark {{passMark}}",
+      "areas": "Correct answers in each area",
+      "percent": "{{percent}}%",
+      "areaSpoken": "{{area}}: {{percent}}% correct. The pass mark is {{pass}}%.",
+      "uneven": "Rules you answer unevenly",
+      "goal": "Your goal",
+      "goalValue": "{{minutes}} min a day",
+      "continue": "Continue"
     }
   },
   "launch": {

@@ -184,7 +184,13 @@ export function planOfToday(
 
   const since = kept.kortklarSince === '' ? todayText : kept.kortklarSince;
   const kortklarSince = plan.kortklar ? since : '';
-  keepPlan({ account: answers.account, order: plan.order, goal: plan.keptGoal, kortklarSince });
+  keepPlan({
+    account: answers.account,
+    order: plan.order,
+    goal: plan.keptGoal,
+    kortklarSince,
+    firstResult: kept.firstResult,
+  });
 
   let lastStudyDay: number | undefined;
   for (const [day, minutes] of minutesByDay) {

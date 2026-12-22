@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.62
+version: 1.65
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2885,19 +2885,19 @@ rationale: Home shows the next step with Börja (D-148). The plan reads all of t
 
 ### SWR-APP-170 Reason for the next step
 
-The app shall show with the next step the reason for the case of SWR-APP-169 that chose it, and for the moment of now the reason why it is the moment of now: the first moment of the plan, the next moment of the plan, the weakest test area, a rule of the moment answered unevenly, a check that showed a gap, or the lowest mastery.
+The app shall show with the next step on Home the reason for the case of SWR-APP-169 that chose it, and for the moment of now the reason why it is the moment of now: the first moment of the plan, the plan's order before the learner's 20th answer, the weakest test area, or the order of the test areas by their expected share of correct answers (SWR-APP-166).
 
 ```req
 id: SWR-APP-170
 title: Reason for the next step
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-212
-sources: D-155
+sources: D-155, D-167, D-172
 verification: test
-rationale: Each reason has a text of its own in the UX specification, such as "Du kan svaret, men inte regeln än." for a rule answered unevenly (D-155).
+rationale: Home's Börja starts the step of now of today's session, so Home gives the reasons that the plan has for its steps (D-167, D-170), each in a short text of its own in the UX specification, such as "Trafikregler är ditt svagaste område." (D-172). A rule answered unevenly and the lowest mastery no longer choose the moment of now since D-167.
 ```
 
 ### SWR-APP-171 Kortklar
@@ -3078,7 +3078,7 @@ On the planned test day, the app shall show with the warm-up what the learner mu
 id: SWR-APP-181
 title: What to bring on the test day
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-218
@@ -3089,19 +3089,19 @@ rationale: Nobody takes the test without what Trafikverket asks for, such as a v
 
 ### SWR-APP-182 First result
 
-When the learner has answered 20 questions of the package for the first time, the app shall show where the learner stands: the likely score with its range against the pass mark, the expected share of correct answers of each test area, the rules answered unevenly, and the daily goal.
+When the learner has answered 20 questions of the package for the first time, the app shall show where the learner stands: the likely score with its range against the pass mark, the expected share of correct answers of each test area against the pass mark, the number of rules that the learner has answered unevenly, and the daily goal. A rule is answered unevenly when the latest answers to the questions of its knowledge point are both right and wrong.
 
 ```req
 id: SWR-APP-182
 title: First result
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-217
-sources: D-153, D-155
+sources: D-153, D-155, D-172
 verification: test
-rationale: "Här står du" is the first picture of where the learner stands, free for every learner, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145).
+rationale: "Här står du" is the first picture of where the learner stands, free for every learner, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145). The content names no rule apart from its moment, so the sheet gives their number (D-172).
 ```
 
 ### SWR-APP-183 Free moments
@@ -3344,6 +3344,23 @@ parents: SYS-045
 sources: D-166
 verification: test
 rationale: The plan leads to the pages that it draws on, as the approved design of S32 shows them (D-166): every moment in Teorikunskap, the progress, the mistakes and the saved questions, each with the number that says whether it is worth a visit.
+```
+
+### SWR-APP-211 Today's minutes on Home
+
+The app shall show on Din plan's door on Home the study time of the day against the daily goal (SWR-APP-050, SWR-APP-173), that the day is done once the study time of the day reaches the goal, and that the test is that day on the planned test day.
+
+```req
+id: SWR-APP-211
+title: Today's minutes on Home
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-220
+sources: D-165, D-172
+verification: test
+rationale: The learner sees from Home how far the day has come, on the plan's own door, so that the foot keeps only the next step and Börja, as the PO approved it (D-172). The test day has no daily goal (D-165).
 ```
 
 ### SWR-APP-191 Phase
@@ -3634,3 +3651,6 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
 | 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. The PO approved the change in chat for WP-125. |
 | 1.62 | 2026-12-22 | WP-125 builds S32 Din plan with its design (D-166 to D-171). SWR-APP-165, SWR-APP-196 and SWR-APP-206 to SWR-APP-210 are verified, because TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. SWR-APP-168, SWR-APP-190, SWR-APP-192, SWR-APP-194, SWR-APP-198 to SWR-APP-200 and SWR-APP-205 are implemented: their test cases also ask for a phone at 200 % text size or with TalkBack, which WP-145 (#317) does, or for the row of Boken and Din plan that starts a check without its lesson, which WP-132 (#285) builds. |
+| 1.63 | 2026-12-22 | Change request for Home's next step and today's minutes, as the PO approved the design (D-172): SWR-APP-170 gives the reasons of the plan of D-167, SWR-APP-182 the number of rules answered unevenly and what such a rule is, and SWR-APP-211 is new. |
+| 1.64 | 2026-12-22 | WP-136 builds Home's next step, today's minutes and Här står du (D-172). SWR-APP-170, SWR-APP-181 and SWR-APP-182 are verified, because TC-APP-134, TC-APP-167 and TC-APP-141 passed. |
+| 1.65 | 2026-12-22 | The PO accepted the changes to SWR-APP-170 and SWR-APP-182 and the new SWR-APP-211 on 2026-12-22. SWR-APP-211 is verified, because TC-APP-167 passed. |
