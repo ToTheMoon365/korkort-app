@@ -3337,7 +3337,7 @@ The app shall offer on Din plan four pages, each with what it holds: Alla moment
 id: SWR-APP-210
 title: Pages of the plan
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: SYS-045
@@ -3632,4 +3632,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
 | 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |
 | 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
-| 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. |
+| 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. The PO approved the change in chat for WP-125. |
