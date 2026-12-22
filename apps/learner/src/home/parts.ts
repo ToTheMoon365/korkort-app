@@ -14,7 +14,7 @@ export const parts = ['plan', 'book', 'signs', 'practice', 'exam', 'sim', 'drive
 export type Part = (typeof parts)[number];
 
 /** The parts whose pages the app does not have yet, whose doors open S42 (D-161, D-163). */
-const partsUnderDevelopment = ['plan', 'sim', 'drive'] as const;
+const partsUnderDevelopment = ['sim', 'drive'] as const;
 export type PartUnderDevelopment = (typeof partsUnderDevelopment)[number];
 
 export function isUnderDevelopment(part: string): part is PartUnderDevelopment {
@@ -78,14 +78,16 @@ export function coloursOf(part: Part, share = 0): PartColours {
 }
 
 /**
- * Where a door leads (D-161, D-163): Teorikunskap to S39, and Övning to the
- * choice of what to practise (S06), Prov to the start of an exam (S11) and
- * Vägmärken to the road signs (S18) as the app has them, until S43, S33 and
- * the designed S18 are built, and the parts whose pages the app does not have
- * yet to S42.
+ * Where a door leads (D-161, D-163): Din plan to S32, Teorikunskap to S39,
+ * and Övning to the choice of what to practise (S06), Prov to the start of an
+ * exam (S11) and Vägmärken to the road signs (S18) as the app has them, until
+ * S43, S33 and the designed S18 are built, and the parts whose pages the app
+ * does not have yet to S42.
  */
 export function doorTarget(part: Part): Href {
   switch (part) {
+    case 'plan':
+      return '/plan';
     case 'practice':
       return '/practice';
     case 'book':

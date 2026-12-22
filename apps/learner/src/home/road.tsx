@@ -6,7 +6,7 @@
 import { ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 /** The colours of the road: its edge and asphalt ahead, the green behind the car, and the flag. */
-const roadColours = {
+export const roadColours = {
   edge: '#43484f',
   asphalt: '#565b62',
   greenStart: '#46b06d',

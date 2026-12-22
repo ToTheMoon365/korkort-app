@@ -614,6 +614,20 @@ export interface SessionRequest extends StepRequest {
   times: StepTimes;
 }
 
+/** Today's session, and the step that would follow it. */
+export interface SessionPlan {
+  steps: PlanStep[];
+  /**
+   * The step that would follow the planned steps once they are done and went
+   * well, which the session leaves out because it would take the day more
+   * than 5 minutes over the goal or past 4 steps (SWR-APP-190): the exam that
+   * comes the next day, or once the session is done the next step for a
+   * learner who wants more. Undefined when no step would follow, on the test
+   * day, and after an exam simulation, whose mistakes are not known before it.
+   */
+  following: PlanStep | undefined;
+}
+
 /**
  * Today's session (SWR-APP-187): at most 4 steps, each the step that
  * `nextStep` proposes once the steps before it are done and their checks and
@@ -623,27 +637,39 @@ export interface SessionRequest extends StepRequest {
  * An exam simulation ends the planning, since its mistakes are not known
  * before it. Today's session is done when it is empty.
  */
-export function todaysSession(request: SessionRequest): PlanStep[] {
+export function sessionPlan(request: SessionRequest): SessionPlan {
   const { goal, studiedToday, times } = request;
-  if (request.examInProgress) return [];
+  if (request.examInProgress) return { steps: [], following: undefined };
   if (request.testDay === request.today && request.firstStepTaken) {
-    return request.warmedUpToday ? [] : [{ kind: 'warm-up', questions: planRules.warmUpQuestions }];
+    return {
+      steps: request.warmedUpToday
+        ? []
+        : [{ kind: 'warm-up', questions: planRules.warmUpQuestions }],
+      following: undefined,
+    };
   }
   const steps: PlanStep[] = [];
   let state: StepRequest = request;
   let minutes = studiedToday;
-  while (steps.length < planRules.sessionSteps) {
+  for (;;) {
     const step = nextStep(state);
-    if (step === undefined) break;
+    if (step === undefined) return { steps, following: undefined };
     const length = stepMinutes(step, times);
     const first = steps.length === 0 && studiedToday === 0;
-    if (!first && !(minutes < goal && minutes + length <= goal + planRules.sessionOverGoal)) break;
+    const fits = minutes < goal && minutes + length <= goal + planRules.sessionOverGoal;
+    if (steps.length === planRules.sessionSteps || (!first && !fits)) {
+      return { steps, following: step };
+    }
     steps.push(step);
     minutes += length;
-    if (step.kind === 'exam') break;
+    if (step.kind === 'exam') return { steps, following: undefined };
     state = afterStep(state, step);
   }
-  return steps;
+}
+
+/** The steps of today's session (`sessionPlan`). */
+export function todaysSession(request: SessionRequest): PlanStep[] {
+  return sessionPlan(request).steps;
 }
 
 /** The learner as the plan sees them once the step is done and went well. */
@@ -716,9 +742,13 @@ export function weakQuestions(request: FillRequest): string[] {
 
 /**
  * The questions of a warm-up (SWR-APP-180): 10 whose latest answer was right,
- * those due for repetition first, at random within each group.
+ * or `count`, those due for repetition first, at random within each group.
  */
-export function warmUpQuestions(request: FillRequest, random: Random): string[] {
+export function warmUpQuestions(
+  request: FillRequest,
+  random: Random,
+  count: number = planRules.warmUpQuestions,
+): string[] {
   const records = questionRecords(request.events);
   const due: string[] = [];
   const other: string[] = [];
@@ -728,18 +758,52 @@ export function warmUpQuestions(request: FillRequest, random: Random): string[] 
     const isDue = request.now >= record.last.answeredAt + record.intervalDays * dayMs;
     (isDue ? due : other).push(id);
   }
-  return [...shuffled(due, random), ...shuffled(other, random)].slice(0, planRules.warmUpQuestions);
+  return [...shuffled(due, random), ...shuffled(other, random)].slice(0, count);
 }
 
 /**
- * The 10 questions of a step when kortklar (SWR-APP-169): those due for
+ * The 10 questions of a step when kortklar (SWR-APP-169), or `count` for
+ * the steps of repetition that Din plan shows as one (D-168): those due for
  * repetition first, then as adaptive practice orders them (SWR-APP-025).
  */
-export function repetitionQuestions(request: FillRequest, random: Random): string[] {
+export function repetitionQuestions(
+  request: FillRequest,
+  random: Random,
+  count: number = planRules.repetitionQuestions,
+): string[] {
   const groups = adaptiveGroups({ ...request, sessionId: '' });
   return [groups.due, groups.weak, groups.unanswered, groups.mastered]
     .flatMap((group) => shuffled(group, random))
-    .slice(0, planRules.repetitionQuestions);
+    .slice(0, count);
+}
+
+/**
+ * The questions of the first step of a learner who has studied some
+ * (SWR-APP-158): 20 from all test areas, or `count`, taken from each area in
+ * turn, so that the areas are as even as their questions allow, at random
+ * within each area.
+ */
+export function questionsFromAllAreas(
+  questions: readonly { id: string; testArea: string }[],
+  random: Random,
+  count: number = planRules.firstStepQuestions,
+): string[] {
+  const byArea = new Map<string, string[]>();
+  for (const question of questions) {
+    const ids = byArea.get(question.testArea) ?? [];
+    ids.push(question.id);
+    byArea.set(question.testArea, ids);
+  }
+  const queues = [...byArea.values()].map((ids) => shuffled(ids, random));
+  const longest = Math.max(0, ...queues.map((queue) => queue.length));
+  const picked: string[] = [];
+  for (let round = 0; round < longest; round += 1) {
+    for (const queue of queues) {
+      const id = queue[round];
+      if (id !== undefined && picked.length < count) picked.push(id);
+    }
+  }
+  return picked;
 }
 
 // ---------------------------------------------------------------------------
@@ -801,6 +865,8 @@ export interface Plan {
   studiedToday: number;
   next: PlanStep | undefined;
   session: PlanStep[];
+  /** The step that would follow today's session (`sessionPlan`). */
+  following: PlanStep | undefined;
 }
 
 /**
@@ -893,6 +959,15 @@ export function planOfTheDay(request: PlanRequest): Plan {
     firstOfDay: (minutesByDay.get(today) ?? 0) === 0,
   };
   const studiedToday = minutesByDay.get(today) ?? 0;
+  const session = sessionPlan({
+    ...stepRequest,
+    goal: keptGoal.goal.minutes,
+    studiedToday,
+    warmedUpToday: request.activities.some(
+      (activity) => activity.activity === 'warm-up' && activity.day === today,
+    ),
+    times,
+  });
   return {
     order,
     momentOfNow: momentOfNow(stepRequest),
@@ -909,15 +984,8 @@ export function planOfTheDay(request: PlanRequest): Plan {
     keptGoal,
     studiedToday,
     next: nextStep(stepRequest),
-    session: todaysSession({
-      ...stepRequest,
-      goal: keptGoal.goal.minutes,
-      studiedToday,
-      warmedUpToday: request.activities.some(
-        (activity) => activity.activity === 'warm-up' && activity.day === today,
-      ),
-      times,
-    }),
+    session: session.steps,
+    following: session.following,
   };
 }
 

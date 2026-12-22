@@ -1,18 +1,20 @@
-// S32 Din plan, designed again for the plan and its follower (D-165), a proposal for WP-125 (#278), as the PO
-// asked on 2026-12-21. The page answers four questions in the order a learner asks them: does my plan hold,
-// what do I do today, what did I do this week, and how far is the way to the test. Sizes are dp on an iPhone
-// 15 (393 × 852), and the texts are the design's Swedish texts. Loads after home.js, book.js, icons2.js,
+// S32 Din plan, designed again for the plan and its follower (D-165), which the PO approved on 2026-12-21
+// (D-166), and drawn again for D-167 for WP-125 (#278): the title says what holds now and never forecasts,
+// Paus is the follower's only status, and the suggestion to book the test comes once the learner is
+// kortklar. The page answers four questions in the order a learner asks them: where do I stand, what do I do
+// today, what did I do this week, and how far is the way to the test. Sizes are dp on an iPhone 15
+// (393 × 852), and the texts are the design's Swedish texts. Loads after home.js, book.js, icons2.js,
 // heads.js and doors2.js, and uses their pieces: the part's page, the tag, the colours of the parts, their
 // drawings, the states of a moment (C33), the car and the road of Home's Din plan.
 
 // ---------------------------------------------------------------- the colours that mean something
 
 // What a thing is takes the colour of the states of a moment (C33), wherever it shows, so that the learner
-// sees at once what needs care (the PO, 2026-12-21): red for wrong answers, a moment not understood and a
-// test out of reach; orange for a moment partly understood, what to read again and a plan behind; green for
-// what is understood, done or on track; grey for what is not done or paused. Each flag has a dot as well as
-// its words, so that the colour is never the only sign. The plan's green stays the colour of progress and of
-// the part, and the app's blue marks the step that Börja starts.
+// sees at once what needs care (the PO, 2026-12-21, SWR-APP-203): red for wrong answers and a moment not
+// understood; orange for a moment partly understood and what to read again; green for what is understood or
+// done; grey for what is not done or paused. Each flag has a dot as well as its words, so that the colour is
+// never the only sign. The plan's green stays the colour of progress and of the part, and the app's blue
+// marks the step that Börja starts.
 const FLAG = {
   good: { mark: MSTATE.understood.mark, ink: MSTATE.understood.ink, bg: '#eaf6ee' },
   gap: { mark: MSTATE.partly.mark, ink: MSTATE.partly.ink, bg: '#fbf1e2' },
@@ -25,14 +27,8 @@ const chip = (flag, text, big = false) => `<span class="fchip${big ? ' lg' : ''}
 const STATE_FLAG = { understood: 'good', partly: 'gap', not: 'wrong', none: 'quiet' };
 const stateChip = (state, text = MSTATE[state].word) => `<span class="fchip" style="background:${FLAG[STATE_FLAG[state]].bg};color:${FLAG[STATE_FLAG[state]].ink}">${stateMark(state, 13)}${text}</span>`;
 
-// The plan's statuses (SWR-APP-193), each with its flag.
-const PLAN_STATUS = {
-  ahead: { name: 'Före', flag: 'good' },
-  onTrack: { name: 'I fas', flag: 'good' },
-  behind: { name: 'Efter', flag: 'gap' },
-  out: { name: 'Hinner inte', flag: 'wrong' },
-  paused: { name: 'Paus', flag: 'quiet' },
-};
+// The plan's only status (SWR-APP-193): Paus, in grey (D-167).
+const PAUSE = { name: 'Paus', flag: 'quiet' };
 // The five phases (SWR-APP-191), in the order a learner meets them, each with what the learner does in it.
 const PHASES = [
   ['Kom igång', 'De första passen visar var du står.'],
@@ -52,17 +48,15 @@ const bigMinutes = m => m < 60 ? `<b>${m}</b><span>min</span>`
   : `<b>${Math.floor(m / 60)}</b><span>h</span>${m % 60 ? ` <b>${m % 60}</b><span>min</span>` : ''}`;
 const sumOf = parts => Object.values(parts).reduce((s, v) => s + v, 0);
 
-// ---------------------------------------------------------------- the top: the forecast, the status, the phase
+// ---------------------------------------------------------------- the top: what holds now, the pause, the phase
 
-// The status under the title: its name in a flag and the facts beside it (SWR-APP-194). The title already
-// gives the forecast, so the lines give the room to the test and the minutes a day that it needs. Hinner inte
-// has its own action, Flytta provet; every other status has Börja at the foot.
-const statusRow = (P) => {
-  if (!P.status) return P.line ? `<div class="psub">${P.line}</div>` : '';
-  const s = PLAN_STATUS[P.status.kind];
-  return `<div class="pstatus">${chip(s.flag, s.name, true)}<div class="stext">${P.status.text.replace('\n', '<br>')}</div></div>
-    ${P.status.act ? `<div class="actbtn">${P.status.act}</div>` : ''}`;
-};
+// Under the title, which says what holds now (SWR-APP-194), one line of facts: the days to the test, since
+// when a learner who is kortklar is so, or that the plan says when the learner is kortklar. The title stays
+// on one line on every phone, so the day since when the learner is kortklar stands in the line. When the plan
+// is paused, Paus follows in its grey flag, with the last day of study and the minutes of today's session
+// beside it (C40). Nothing forecasts, and nothing judges whether the learner will make the test (D-167).
+const headRow = (P) => `${P.line ? `<div class="psub">${P.line}</div>` : ''}${P.pause
+  ? `<div class="pstatus">${chip(PAUSE.flag, PAUSE.name, true)}<div class="stext">${P.pause.replace('\n', '<br>')}</div></div>` : ''}`;
 
 // The phase on the plan's green, with the wave's contour lines of the sign-in behind it: which of the five,
 // what the learner does in it, and the way through the five, the phases done in the plan's green and the
@@ -111,6 +105,26 @@ const stepRow = st => `<div class="sstep${st.state === 'done' ? ' fin' : st.stat
     <div class="art">${STEP_ART[st.part](40)}</div>
     <div class="txt"><div class="nm">${st.name}</div><div class="kd">${stepKind(st)}</div></div>
     ${st.state === 'done' ? '' : `<span class="smeta">${st.state === 'now' ? '<b>Nu</b>' : ''}<span class="mins">${st.mins} min</span></span>`}</div>`;
+// A long day folds (D-169, SWR-APP-205): from the second step done in a day, the steps done fold into one row,
+// Gjort idag, with how many there are and how many checks gave each state as flags (C42). The drawings of the
+// latest two parts stand as a stack, the latest in front. A tap opens the steps done, each as before, and a tap
+// closes them again. A day without a check has no flags.
+const COUNT_WORD = { understood: ['förstått', 'förstådda'], partly: ['delvis', 'delvis'], not: ['inte förstått', 'inte förstådda'] };
+const foldArt = done => {
+  const parts = [...new Set(done.map(st => st.part).reverse())];
+  return `<div class="art stack"><span class="under">${STEP_ART[parts[1] ?? parts[0]](32)}</span><span class="over">${STEP_ART[parts[0]](32)}</span></div>`;
+};
+const foldRow = (done, open) => {
+  const counts = ['understood', 'partly', 'not'].map(s => [s, done.filter(st => st.result === s).length]).filter(([, c]) => c);
+  return `<div class="sstep fin fold">${foldArt(done)}
+    <div class="txt"><div class="nm">Gjort idag <span class="cnt">· ${done.length} steg</span></div>${counts.length ? `<div class="kd">${counts.map(([s, c]) => stateChip(s, `${c} ${COUNT_WORD[s][c === 1 ? 0 : 1]}`)).join('')}</div>` : ''}</div>
+    <span class="smeta" style="transform:rotate(${open ? 180 : 0}deg)">${icon('chevron-down', 20, 'var(--muted)', 2.2)}</span></div>`;
+};
+const stepsOf = S => {
+  const done = S.steps.filter(st => st.state === 'done'), rest = S.steps.filter(st => st.state !== 'done');
+  if (!S.fold || done.length < 2) return S.steps.map(stepRow).join('');
+  return foldRow(done, S.fold === 'open') + (S.fold === 'open' ? done.map(stepRow).join('') : '') + rest.map(stepRow).join('');
+};
 // Today's session (C41, SWR-APP-190): the study time of the day against the daily goal, as a number and as a
 // line in the plan's green, and the steps. Once it is done it says so, and names the next step for a learner
 // who wants more, which the button at the foot starts. On the test day it holds the warm-up alone, without
@@ -121,7 +135,7 @@ const sessionCard = (P, g) => {
     <div class="dhead"><b>${S.finished ? 'Klart för idag' : 'Dagens pass'}</b>${S.calm ? `<span>${S.steps.reduce((m, st) => m + st.mins, 0)} min</span>`
       : `<span><b>${S.done}</b> av ${S.goal} min</span>`}</div>
     ${S.calm ? '' : `<div class="sbar">${share ? `<i style="width:${n(share * 100)}%;background:linear-gradient(90deg, ${ROAD_START}, ${g.road})"></i>` : ''}</div>`}
-    <div class="steps2">${S.steps.map(stepRow).join('')}</div>
+    <div class="steps2">${stepsOf(S)}</div>
     ${S.more ? `<div class="smore"><span class="mlabel">Mer idag?</span><span class="mtext"><b>${S.more.name}</b> · ${S.more.mins} min</span></div>` : ''}
     ${S.note ? `<div class="cnote">${S.note}</div>` : ''}</div>`;
 };
@@ -160,6 +174,8 @@ const weekCard = (W, g) => {
   const grid = total ? Array.from({ length: top / 30 }, (_, j) => (j + 1) * 30) : [];
   const near = v => W.goal && Math.abs((v - W.goal) * k) < 18;
   const today = sumOf(W.days[6][1]);
+  // Today's bubble stands next to the lines' minutes, so a line's minutes stay off where the bubble would touch them.
+  const bubbleTop = base - Math.max(8, today * k) - 30, touches = v => today && y(v) + 9 > bubbleTop && y(v) - 9 < bubbleTop + 28;
   const byPart = WEEK_PARTS.map(([key, c, art]) => [key, c, art, W.days.reduce((s, [, p]) => s + (p[key] || 0), 0)]).filter(([, , , m]) => m > 0)
     .sort((a, b) => b[3] - a[3]);
   return `<div class="hcard white week">
@@ -175,9 +191,9 @@ const weekCard = (W, g) => {
         <line x1="0" x2="${PLOT_W}" y1="${base + 0.5}" y2="${base + 0.5}" stroke="#e3dccf" stroke-width="1"/>
         ${W.goal ? `<line x1="0" x2="${PLOT_W + 6}" y1="${y(W.goal)}" y2="${y(W.goal)}" stroke="${g.ink}" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}
         ${bars}</svg>
-      ${grid.filter(v => !near(v)).map(v => `<span class="tick" style="top:${n(y(v) - 9)}px">${v}</span>`).join('')}
+      ${grid.filter(v => !near(v) && !touches(v)).map(v => `<span class="tick" style="top:${n(y(v) - 9)}px">${v}</span>`).join('')}
       ${W.goal ? `<span class="tick goal" style="top:${n(y(W.goal) - 9)}px;color:${g.ink}">Mål</span>` : ''}
-      ${today ? `<span class="bubble" style="left:${n(cx(6))}px;top:${n(base - Math.max(8, today * k) - 30)}px">${today} min</span>` : ''}
+      ${today ? `<span class="bubble" style="left:${n(cx(6))}px;top:${n(bubbleTop)}px">${today} min</span>` : ''}
     </div>
     <div class="days2">${W.days.map(([label], i) => `<span class="${i === 6 ? 'now' : ''}" style="left:${n(cx(i))}px">${label}</span>`).join('')}</div>
     ${byPart.length ? `<div class="split">${byPart.map(([, c, , m]) => `<i style="flex:${m};background:linear-gradient(${barTop(c)}, ${barFoot(c)})"></i>`).join('')}</div>
@@ -245,7 +261,7 @@ const planTiles = P => `<div class="tiles">${P.tiles.map(([name, line, flag]) =>
 
 // ---------------------------------------------------------------- the page
 
-const planBody = (P, g) => `<div class="ptitle">${P.title}</div>${statusRow(P)}
+const planBody = (P, g) => `<div class="ptitle">${P.title}</div>${headRow(P)}
     ${P.suggest ? suggestCard(P.suggest, g) : ''}${phaseCard(P, g)}${sessionCard(P, g)}${weekCard(P.week, g)}${roadCard(P, g)}${planTiles(P)}`;
 // The screen: the back button and the tag of Din plan, the page, and Börja at the foot, which starts the step
 // of now. `to` scrolls the page so that a card stands under the bar of the back button, or to its end.
@@ -285,16 +301,29 @@ const planSheet = ({ art, title, text, facts = [], yes, no, note = '' }) => `<di
     ${facts.length ? `<div class="facts">${facts.map(([k, v, flag]) => `<div><span>${k}</span><b${flag ? ` style="color:${FLAG[flag].ink}"` : ''}>${v}</b></div>`).join('')}</div>` : ''}
     <div class="btn2">${yes}</div><div class="quiet2">${no}</div>${note ? `<div class="note2">${note}</div>` : ''}<div class="pad2"></div></div>`;
 
+// ---------------------------------------------------------------- a step's sheet (D-170)
+
+// The PO tapped "Ett helt prov" in today's session on 2026-12-22, and nothing happened: the rows only showed
+// what the session holds. Approved the same day (D-170): a tap on a step to come opens its sheet (C31), with the drawing of its
+// part, its name, what it holds, why the plan has it today, and Börja for that step. A sheet rather than a
+// start, so that a tap by mistake never starts a whole exam. The facts can end in a link, such as to the
+// questions that an exam's mistakes are made of.
+const stepSheet = ({ part, name, kind, text, facts = [], link = '', yes = 'Börja', no = 'Inte nu', note = '' }) => `<div class="dim"></div><div class="bsheet">
+    <div class="grab"></div><div class="bart">${STEP_ART[part](56)}</div><h3>${name}</h3><div class="kd2">${kind}</div><p>${text}</p>
+    ${facts.length || link ? `<div class="facts">${facts.map(([k, v, flag]) => `<div><span>${k}</span><b${flag ? ` style="color:${FLAG[flag].ink}"` : ''}>${v}</b></div>`).join('')}${link
+      ? `<div class="flink"><span>${link}</span>${icon('chevron-right', 20, 'var(--accent)', 2.4)}</div>` : ''}</div>` : ''}
+    <div class="btn2">${yes}</div><div class="quiet2">${no}</div>${note ? `<div class="note2">${note}</div>` : ''}<div class="pad2"></div></div>`;
+
 // ---------------------------------------------------------------- three learners (D-165)
 
 const moment = id => [momentOf(id).name, momentOf(id).area];
 const CHECK = 'Kontroll och 10 frågor';
 const LESSON = 'Lektion, kontroll och 10 frågor';
-// Noah has just begun and has not booked the test: his first start. No status before a test date, and no
-// forecast before his third day, so the title says that the plan begins. His session is the plan's first
-// moment, with its lesson, because he gave the level "just begun" (SWR-APP-168).
+// Noah has just begun and has not booked the test: his first start. The title says that he has no test date,
+// and the line that the plan tells him when he is kortklar. His session is the plan's first moment, with its
+// lesson, because he gave the level "just begun" (SWR-APP-168).
 const PLAN_NOAH = {
-  share: 0, title: 'Här börjar din plan', line: 'Inget provdatum än. Planen föreslår ett när den har sett din takt.',
+  share: 0, title: 'Inget provdatum än', line: 'Planen säger till när du är kortklar.',
   phase: 0, phaseShare: 0,
   session: { done: 0, goal: 15, steps: [{ part: 'book', name: PLAN[0].name, what: LESSON, mins: 13, state: 'now' }] },
   week: { range: '14–20 december', goal: 15, days: [['mån', {}], ['tis', {}], ['ons', {}], ['tor', {}], ['fre', {}], ['lör', {}], ['Idag', {}]],
@@ -303,14 +332,13 @@ const PLAN_NOAH = {
     flag: 'Provet', flagSub: 'Inget datum än' },
   tiles: [['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', 'Efter 20 frågor'], ['Mina misstag', 'Inga än'], ['Sparade frågor', 'Inga än']],
 };
-// Elin has studied some, a week in, on Sunday 20 December with her test on 5 February. Her forecast is 16 days
-// before the test, so the plan is ahead, and 20 minutes a day are enough. Trafikregler is her weakest area,
-// so her moments come from it, each started with its check. She has done the first step of today.
+// Elin has studied some, a week in, on Sunday 20 December with her test on 5 February, 47 days ahead, and a
+// daily goal of 20 minutes. Trafikregler is her weakest area, so her moments come from it, each started with
+// its check. She has done the first step of today.
 const ELIN_WEEK = [['mån', { book: 15, practice: 10 }], ['tis', { book: 12, practice: 13, signs: 5 }], ['ons', {}],
   ['tor', { book: 14, practice: 15, signs: 3, sim: 3 }], ['fre', { book: 8, practice: 12 }], ['lör', { exam: 50 }], ['Idag', { book: 2, practice: 5 }]];
 const PLAN_ELIN = {
-  share: ELIN.share, title: 'Kortklar runt 20 januari',
-  status: { kind: 'ahead', text: '16 dagar före provet 5 februari.\n20 minuter om dagen räcker.' },
+  share: ELIN.share, title: 'Provet 5 februari', line: 'Om 47 dagar.',
   phase: 1, phaseShare: 16 / MOMENT_COUNT,
   session: { done: 7, goal: 20, steps: [
     { part: 'book', name: momentOf('give-way').name, what: CHECK, mins: 7, state: 'done', result: 'understood' },
@@ -323,12 +351,11 @@ const PLAN_ELIN = {
   tiles: [['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', 'Trolig poäng 46 av 65'], ['Mina misstag', '14 frågor', 'wrong'], ['Sparade frågor', '6 frågor']],
 };
 // Amina knew a lot and has 10 days: on Sunday 20 December, the day after her second exam simulation. She is
-// in exam training, on track, with a goal of 35 minutes. Her session is the practice of yesterday's wrong
-// answers, flagged in red, and then the checks of their moments, flagged in orange, as one step; the next
-// exam would take the day far over the goal, so it comes tomorrow.
+// in exam training, with a goal of 35 minutes. Her session is the practice of yesterday's wrong answers,
+// flagged in red, and then the checks of their moments, flagged in orange, as one step; the next exam would
+// take the day far over the goal, so it comes tomorrow.
 const PLAN_AMINA = {
-  share: AMINA.share, title: 'Kortklar runt 27 december',
-  status: { kind: 'onTrack', text: '3 dagar före provet 30 december.\n35 minuter om dagen räcker.' },
+  share: AMINA.share, title: 'Provet 30 december', line: 'Om 10 dagar.',
   phase: 2, phaseShare: 4 / 14,
   session: { done: 0, goal: 35, note: 'Imorgon väntar ett helt prov, 50 min.', steps: [
     { part: 'practice', name: 'Felen från provet igår', flag: ['wrong', '21 fel'], what: '', mins: 11, state: 'now' },
@@ -353,65 +380,110 @@ const ELIN_DONE = { ...PLAN_ELIN,
 const REMINDER = planSheet({ art: bellArt(greenAt(ELIN.share)), title: 'En påminnelse varje dag?',
   text: 'Du började plugga kl. 19.08 idag. Vill du få en påminnelse kl. 19.15 varje dag?', yes: 'Ja tack', no: 'Inte nu',
   note: 'Du ändrar det när du vill under Inställningar.' });
-// Efter: Elin after two slower weeks, on 5 January. In her pace she is kortklar after the test, and 30 minutes
-// a day would catch up.
-const ELIN_BEHIND = { ...PLAN_ELIN, share: 24 / MOMENT_COUNT, title: 'Kortklar runt 18 februari', phaseShare: 24 / MOMENT_COUNT,
-  status: { kind: 'behind', text: '13 dagar efter provet 5 februari.\nMed 30 minuter om dagen hinner du.' },
-  session: { done: 0, goal: 30, steps: [
-    { part: 'book', name: momentOf('in-the-car').name, what: CHECK, mins: 7, state: 'now' },
-    { part: 'book', name: momentOf('lights').name, what: CHECK, mins: 7 },
-    { part: 'book', name: momentOf('direction-signs').name, what: CHECK, mins: 7 },
-    { part: 'book', name: momentOf('motorways').name, what: CHECK, mins: 7 }] },
-  week: { range: '30 december – 5 januari', back: true, goal: 30, days: [['ons', { book: 8, practice: 6 }], ['tor', {}], ['fre', { practice: 10 }],
-    ['lör', {}], ['sön', { book: 9, practice: 12 }], ['mån', {}], ['Idag', {}]] } };
-// Hinner inte: Elin on 25 January, 11 days before her test, if she had studied little since. The test would
-// need more than 120 minutes a day, so the status has its action, and the sheet suggests moving the test once
-// for this date (SWR-APP-195).
-const ELIN_OUT = { ...PLAN_ELIN, share: 26 / MOMENT_COUNT, title: 'Kortklar runt 30 mars', phase: 2, phaseShare: 3 / 14,
-  status: { kind: 'out', text: 'Provet 5 februari skulle kräva mer än 120 minuter om dagen.', act: 'Flytta provet' },
-  session: { done: 0, goal: 120, steps: [{ part: 'exam', name: 'Ett helt prov', what: '70 frågor', mins: 50, state: 'now' }] } };
-const MOVE = planSheet({ art: calendarArt(greenAt(26 / MOMENT_COUNT), 56), title: 'Flytta provet?',
-  text: 'I din takt är du kortklar runt 30 mars. Det ger dig tid att lära dig allt utan att stressa.',
-  facts: [['Kortklar i din takt', '30 mars'], ['Provet nu', '5 februari'], ['Till dess krävs', 'över 120 min om dagen', 'wrong']],
-  yes: 'Välj ett nytt datum', no: 'Behåll 5 februari', note: 'Har du bokat provet flyttar du det hos Trafikverket.' });
-// Noah two weeks in, on 3 January, still without a test date. His forecasts have stayed within a week of each
-// other for 7 days, so the plan suggests booking the test (SWR-APP-196). Without a status, the title gives the
-// forecast alone.
-const NOAH_BOOK = { ...PLAN_NOAH, share: 9 / MOMENT_COUNT, title: 'Kortklar runt 20 mars', line: 'Inget provdatum än.', phase: 1, phaseShare: 9 / MOMENT_COUNT,
-  suggest: { title: 'Dags att boka provet?', text: 'I din takt är du kortklar runt 20 mars. Välj den dagen eller senare, så följer planen dig dit.',
-    button: 'Lägg in provdatum' },
-  session: { done: 0, goal: 15, steps: [{ part: 'book', name: momentOf('speed-rules').name, what: LESSON, mins: 13, state: 'now' }] },
-  week: { range: '28 december – 3 januari', back: true, goal: 15, days: [['mån', { book: 9, practice: 6 }], ['tis', { book: 13 }], ['ons', {}],
-    ['tor', { book: 10, practice: 6 }], ['fre', { book: 8, practice: 4, signs: 2 }], ['lör', { book: 12, practice: 8 }], ['Idag', {}]] } };
-// Paus: Elin on Sunday 27 December, after four days without study. The status says when she studied last, and
-// today's session is as any day's.
-const ELIN_PAUSE = { ...PLAN_ELIN, title: 'Kortklar runt 24 januari',
-  status: { kind: 'paused', text: 'Du pluggade senast i onsdags.\nDagens pass är 20 minuter.' },
+// Paus: Elin on Sunday 27 December, after four days without study, 40 days before her test. Under the days to
+// the test, Paus says when she studied last and how long today's session takes (C40), and today's session is
+// as any day's: the plan waits for her.
+const ELIN_PAUSE = { ...PLAN_ELIN, line: 'Om 40 dagar.', pause: 'Du pluggade senast i onsdags.\nDagens pass är 20 minuter.',
   session: { done: 0, goal: 20, steps: [
     { part: 'book', name: momentOf('meeting-and-overtaking').name, what: CHECK, mins: 7, state: 'now' },
     { part: 'book', name: momentOf('no-overtaking').name, what: CHECK, mins: 7 },
     { part: 'book', name: momentOf('stopping-and-parking').name, what: CHECK, mins: 7 }] },
   week: { range: '21–27 december', back: true, goal: 20, days: [['mån', { book: 12, practice: 13 }], ['tis', { book: 8, practice: 9, signs: 3 }],
     ['ons', { book: 10, practice: 8 }], ['tor', {}], ['fre', {}], ['lör', {}], ['Idag', {}]] } };
-// Provdagen: Amina on the morning of 30 December, kortklar. The day's session is the warm-up: 10 questions that
-// she knows, to start the day calm (SWR-APP-169, SWR-APP-180), with what to bring (SWR-APP-181).
-const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', phase: 4, phaseShare: 1,
-  status: { kind: 'ahead', text: 'Du är kortklar sedan 27 december.' },
+// A learner who is kortklar keeps the knowledge warm: the plan's repetition, questions due for repetition
+// first, in the 10 minutes of the goal of a learner who is kortklar. The two steps of 10 questions that fill
+// those minutes show as one step.
+const KEEP_WARM = { done: 0, goal: 10, steps: [{ part: 'practice', name: 'Repetition', what: '20 frågor', mins: 10, state: 'now' }] };
+const KORTKLAR_ROAD = { done: 56, gaps: [['partly', '3 delvis'], ['not', '1 inte förstått']], now: { name: momentOf('winter-and-weather').name, area: 'safety', mins: 7 },
+  ahead: ['anticipation', 'rural-roads'].map(moment), more: 0 };
+// Kortklar with a test date: Amina on Monday 28 December, kortklar since yesterday and two days before her
+// test. The title says that she is kortklar, and the line since when and the days to the test. The phase
+// Håll formen is full.
+const AMINA_KORTKLAR = { ...PLAN_AMINA, share: 0.9, title: 'Kortklar', line: 'Sedan 27 december. Provet om 2 dagar.',
+  phase: 3, phaseShare: 1, session: KEEP_WARM,
+  week: { range: '22–28 december', back: true, goal: 10, days: [['tis', { book: 20, practice: 15 }], ['ons', { exam: 62 }],
+    ['tor', { book: 10, practice: 25 }], ['fre', { exam: 62 }], ['lör', { practice: 20, signs: 6 }], ['sön', { exam: 62, practice: 10 }], ['Idag', {}]] },
+  road: { ...KORTKLAR_ROAD, flag: 'Provet 30 december', flagSub: '2 dagar kvar' } };
+// Kortklar without a test date: Noah on Sunday 24 January, kortklar since Friday. The title says that he is
+// kortklar, and the line since when and that he has no test date. Over the phase the plan suggests booking the test (SWR-APP-196): the fact that he is kortklar, what it
+// means, and a day that suits him. It names no day of its own.
+const NOAH_BOOK = { ...PLAN_NOAH, share: 0.9, title: 'Kortklar', line: 'Sedan 22 januari. Inget provdatum än.', phase: 3, phaseShare: 1,
+  suggest: { title: 'Dags att boka provet?', text: 'Du är kortklar: du skulle klara provet 9 gånger av 10. Välj en dag som passar dig, så följer planen dig dit.',
+    button: 'Lägg in provdatum' },
+  session: KEEP_WARM,
+  week: { range: '18–24 januari', back: true, goal: 10, days: [['mån', { book: 9, practice: 6 }], ['tis', { book: 13, practice: 4 }], ['ons', {}],
+    ['tor', { book: 10, practice: 6 }], ['fre', { exam: 50 }], ['lör', { practice: 8, signs: 4 }], ['Idag', {}]] },
+  road: { ...KORTKLAR_ROAD, flag: 'Provet', flagSub: 'Inget datum än' },
+  tiles: [['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', 'Trolig poäng 60 av 65'], ['Mina misstag', '3 frågor', 'wrong'], ['Sparade frågor', 'Inga än']] };
+// Provdagen: Amina on the morning of 30 December. The title wishes her good luck, and the line says since when
+// she is kortklar. The day's session is the warm-up: 10 questions that she knows, to start the day calm
+// (SWR-APP-169, SWR-APP-180), with what to bring (SWR-APP-181).
+const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', line: 'Du är kortklar sedan 27 december.', phase: 4, phaseShare: 1,
   session: { done: 0, goal: 10, calm: true, note: 'Ta med giltig legitimation till provet.',
     steps: [{ part: 'practice', name: 'Uppvärmning', flag: ['good', '10 frågor du kan'], what: '', mins: 5, state: 'now' }] },
   week: { range: '24–30 december', back: true, goal: 0, days: [['tor', {}], ['fre', { book: 12, practice: 20 }], ['lör', { exam: 62 }],
     ['sön', { book: 10, practice: 25 }], ['mån', { practice: 30, signs: 6 }], ['tis', { practice: 15 }], ['Idag', {}]] } };
 
+// A long day: Elin has done seven steps, far more than her 20 minutes: three moments with their checks, Övning,
+// a whole exam and its mistakes, and one moment more. As built, the steps stood under each other; now they fold.
+const MANY_STEPS = [
+  { part: 'book', name: momentOf('give-way').name, mins: 7, state: 'done', result: 'understood' },
+  { part: 'book', name: momentOf('information-signs').name, mins: 7, state: 'done', result: 'understood' },
+  { part: 'book', name: momentOf('roundabouts').name, mins: 7, state: 'done', result: 'partly' },
+  { part: 'practice', name: 'Övning', mins: 10, state: 'done' },
+  { part: 'exam', name: 'Ett helt prov', mins: 50, state: 'done' },
+  { part: 'practice', name: 'Mina fel', mins: 9, state: 'done' },
+  { part: 'book', name: momentOf('meeting-and-overtaking').name, mins: 7, state: 'done', result: 'understood' }];
+const ELIN_MANY = { ...PLAN_ELIN, session: { done: 97, goal: 20, finished: true, more: { name: momentOf('no-overtaking').name, mins: 7 }, steps: MANY_STEPS },
+  week: { ...PLAN_ELIN.week, days: ELIN_WEEK.map(([d, p], i) => [d, i === 6 ? { book: 28, practice: 19, exam: 50 } : p]) } };
+const folded = fold => ({ ...ELIN_MANY, session: { ...ELIN_MANY.session, fold } });
+// Amina's day without a check: a whole exam and Övning, and the mistakes of the exam next.
+const AMINA_FOLD = { ...PLAN_AMINA, session: { done: 60, goal: 35, fold: 'closed', steps: [
+  { part: 'exam', name: 'Ett helt prov', mins: 50, state: 'done' },
+  { part: 'practice', name: 'Övning', mins: 10, state: 'done' },
+  { part: 'practice', name: 'Felen från provet idag', flag: ['wrong', '21 fel'], what: '', mins: 11, state: 'now' },
+  { part: 'book', name: 'Momenten bakom felen', flag: ['gap', '6 med luckor'], what: '', mins: 12 }] },
+  week: { ...PLAN_AMINA.week, days: PLAN_AMINA.week.days.map(([d, p], i) => [d, i === 6 ? { exam: 50, practice: 10 } : p]) } };
+// The steps' sheets. Amina on Monday 21 December, nine days before her test: the whole exam that the plan
+// moved to today, as the PO met it in the app.
+const AMINA_EXAM = { ...PLAN_AMINA, line: 'Om 9 dagar.', phaseShare: 5 / 14,
+  session: { done: 0, goal: 35, steps: [{ part: 'exam', name: 'Ett helt prov', what: '70 frågor', mins: 50, state: 'now' }] },
+  week: { range: '15–21 december', back: true, goal: 35, days: [['tis', {}], ['ons', { exam: 62 }], ['tor', { book: 30, practice: 18 }],
+    ['fre', { book: 22, practice: 15, signs: 8 }], ['lör', { exam: 62, practice: 8 }], ['sön', { practice: 11, book: 12 }], ['Idag', {}]] } };
+const EXAM_SHEET = stepSheet({ part: 'exam', name: 'Ett helt prov', kind: '<span>70 frågor · 50 min</span>',
+  text: 'Som det riktiga provet, med frågor från alla fem områden. Felen du gör blir ditt nästa steg i planen.',
+  facts: [['Frågor', '70, varav 65 räknas'], ['Tid', '50 minuter'], ['För godkänt', '52 rätt']], yes: 'Börja provet' });
+// Amina on Sunday 20 December: yesterday's mistakes, and which areas they came from, the most first.
+const MISTAKES_SHEET = stepSheet({ part: 'practice', name: 'Felen från provet igår', kind: `${chip('wrong', '21 fel')}<span>11 min</span>`,
+  text: 'Frågorna du svarade fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.',
+  facts: [[AREA.rules.name, '8 fel'], [AREA.safety.name, '6 fel'], [AREA.vehicle.name, '4 fel'], [AREA.environment.name, '3 fel']],
+  link: 'Se de 21 frågorna' });
+// Elin: a moment after the step of now. Börja starts it before the step of now, which stays for later.
+const LATER_SHEET = stepSheet({ part: 'book', name: momentOf('roundabouts').name, kind: `${stateChip('none')}<span>7 min</span>`,
+  text: `Ett moment i ${AREA.rules.name}, ditt svagaste område. Du gör kontrollen och sedan 10 frågor om momentet.`,
+  note: `${momentOf('information-signs').name} står före i planen, men du väljer själv.` });
+// Elin at the end of her day: a moment done opens what its state means (C34), as Teorikunskap shows it.
+const ELIN_DAY_OPEN = { ...ELIN_DONE, session: { ...ELIN_DONE.session, fold: 'open' } };
+const DONE_DIALOG = stateDialog({ state: 'partly', moment: momentOf('information-signs').name, result: '3 av 4 rätt på senaste kontrollen.',
+  meaning: 'Du kan det mesta. Läs om det du missade, och gör sedan om kontrollen.',
+  practise: ['Vad betyder skylten Enkelriktad trafik?'], button: 'Läs lektionen', link: 'Gör om kontrollen' });
 const PLAN_VIEW = {
+  stepExam: () => planScreen(AMINA_EXAM, { to: 'session', button: 'Börja', sheet: EXAM_SHEET }),
+  stepMistakes: () => planScreen(PLAN_AMINA, { to: 'session', sheet: MISTAKES_SHEET }),
+  stepLater: () => planScreen(PLAN_ELIN, { to: 'session', sheet: LATER_SHEET }),
+  stepDone: () => withDialog(planScreen(ELIN_DAY_OPEN, { to: 'session', button: 'Ett steg till' }), DONE_DIALOG),
+  many: () => planScreen(ELIN_MANY, { to: 'session', button: 'Ett steg till' }),
+  foldClosed: () => planScreen(folded('closed'), { to: 'session', button: 'Ett steg till' }),
+  foldOpen: () => planScreen(folded('open'), { to: 'session', button: 'Ett steg till' }),
+  foldNoChecks: () => planScreen(AMINA_FOLD, { to: 'session' }),
   noah: () => planScreen(PLAN_NOAH),
   elin: () => planScreen(PLAN_ELIN),
   elinWeek: () => planScreen(PLAN_ELIN, { to: 'week' }),
   elinEnd: () => planScreen(PLAN_ELIN, { to: 'end' }),
   amina: () => planScreen(PLAN_AMINA),
   done: () => planScreen(ELIN_DONE, { button: 'Ett steg till', sheet: REMINDER, time: '19:31' }),
-  behind: () => planScreen(ELIN_BEHIND),
-  out: () => planScreen(ELIN_OUT, { sheet: MOVE }),
-  book: () => planScreen(NOAH_BOOK),
   pause: () => planScreen(ELIN_PAUSE),
+  kortklar: () => planScreen(AMINA_KORTKLAR),
+  book: () => planScreen(NOAH_BOOK),
   day: () => planScreen(AMINA_DAY),
 };

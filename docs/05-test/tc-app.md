@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.56
-date: 2026-12-21
+version: 1.61
+date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1618,14 +1618,14 @@ status: approved
 
 ### TC-APP-131 Din plan's road
 
-Render Din plan for a plan of 40 moments and a learner with the same expected share of correct answers in every test area, who has done moments 1 to 10, with moments 1 to 9 understood and moment 10 partly understood. Expected: Din plan says that 9 moments are understood, shows each moment with its test area and its state in the order of the plan, and shows moment 11 as the moment of now.
+Render Din plan in Swedish for the test package of 9 moments in 3 test areas and a learner without a test date who has done the checks of the first three moments of the plan, the first two understood and the third partly understood. Then tap the moment after the moment of now. Expected: the road says that 2 of 9 moments are understood and counts the partly understood one with its flag. It shows the plan's fourth moment as the moment of now with its test area and its minutes, the next four moments with their test areas, "och 1 moment till", and the test without a date. The moment opens its sheet (SWR-APP-206).
 
 ```test
 id: TC-APP-131
 title: Din plan's road
-verifies: SWR-APP-165, SYS-207
+verifies: SWR-APP-165, SWR-APP-206, SYS-207
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-132 Order of the plan and moment of now
@@ -1884,7 +1884,7 @@ status: passed
 
 ### TC-APP-153 Head of Din plan
 
-Render Din plan in Swedish and Arabic, with TalkBack, for a learner on the test day, a learner who is kortklar, a learner with a planned test date, a learner without one, and the first case of TC-APP-152. Expected: the title is the wish of good luck, the day since when the learner is kortklar, the test date and that the learner has no test date, as the UX specification gives them. The paused learner sees Paus in grey with a dot under the title, with at most two short sentences that state the last day of study and the minutes of today's session, and Börja starts today's session. No case shows a forecast of when the learner will be kortklar, any of Före, I fas, Efter or Hinner inte, or a suggestion to move the test.
+Render Din plan in Swedish and Arabic, with TalkBack, for a learner on the test day, a learner who is kortklar, a learner with a planned test date, a learner without one, and the first case of TC-APP-152. Expected: the title is the wish of good luck, that the learner is kortklar with the day since when under it, the test date and that the learner has no test date, as the UX specification gives them, each on one line. The paused learner sees Paus in grey with a dot under the title, with at most two short sentences that state the last day of study and the minutes of today's session, and Börja starts today's session. No case shows a forecast of when the learner will be kortklar, any of Före, I fas, Efter or Hinner inte, or a suggestion to move the test.
 
 ```test
 id: TC-APP-153
@@ -1915,7 +1915,7 @@ id: TC-APP-155
 title: Suggest a test date
 verifies: SWR-APP-196, SYS-222
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-156 Study time by part
@@ -1975,6 +1975,78 @@ id: TC-APP-160
 title: Weak questions
 verifies: SWR-APP-204, SYS-220
 level: unit
+status: passed
+```
+
+### TC-APP-161 Steps done today folded
+
+Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner who has done one check today, which gave Förstått. Then let the learner do two more checks, which give Förstått and Delvis, and an exam simulation, open Din plan, tap the row of the steps done, tap it again, open it once more, leave Din plan and come back. Repeat with a learner whose steps done today are an exam simulation and Övning. Expected: with one step done, the step stands as a row of its own with Förstått. With four steps done, one row says Gjort idag · 4 steg with the flags 2 förstådda and 1 delvis, and the steps done are hidden. A tap shows the four steps, each with its flag or Klart, and TalkBack says that the row is open; a second tap hides them. Back on Din plan, the row is closed. The second learner's row says Gjort idag · 2 steg, without flags.
+
+```test
+id: TC-APP-161
+title: Steps done today folded
+verifies: SWR-APP-205
+level: component
+status: approved
+```
+
+### TC-APP-162 Sheet of a step
+
+Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner whose session holds two steps, the questions from all test areas as the step of now and then a moment. Tap the moment, tap Inte nu, tap the moment again and tap Börja. Expected: TalkBack reads each step as a button with its name, what it holds and its minutes. The sheet shows the drawing of Teorikunskap, the moment's name, its state Inte gjort, its minutes and its reason, which ends with the check and the 10 questions, with Börja and Inte nu and a note that names the step of now. Inte nu closes it, and nothing starts. Börja starts the moment's check, not the step of now.
+
+```test
+id: TC-APP-162
+title: Sheet of a step
+verifies: SWR-APP-206
+level: component
+status: approved
+```
+
+### TC-APP-163 Reasons of the steps
+
+Give the plan's rules a moment not done while the plan ranks by test area and before it does, a moment partly understood, a moment not understood, the practice of the mistakes of an exam taken today and of one taken yesterday, the checks of their moments, an exam simulation, the questions from all test areas, the warm-up on the test day and after a pause, the repetition and the weak questions. Expected: the moment not done gets its test area as the weakest once the plan ranks by test area, and the plan's order before; the moments partly and not understood get what their checks showed; the mistakes and the checks get today or yesterday; and each other step gets the reason of its kind.
+
+```test
+id: TC-APP-163
+title: Reasons of the steps
+verifies: SWR-APP-207
+level: unit
+status: passed
+```
+
+### TC-APP-164 Facts of a step
+
+Render Din plan in Swedish for a learner whose session is an exam simulation of a package whose exam has 12 questions, 10 of them scored, 10 minutes and a pass mark of 8, and tap it. Then render it for a learner whose session is the practice of 5 mistakes of yesterday's exam, 3 in one test area and 2 in another, tap it and tap the link to the questions. Expected: the exam's sheet shows 12 frågor, 10 of them counted, 10 minutes and 8 right to pass. The sheet of the mistakes shows the area with 3 fel over the area with 2 fel, and the link Se de 5 frågorna opens the review of that exam with those 5 questions only.
+
+```test
+id: TC-APP-164
+title: Facts of a step
+verifies: SWR-APP-208
+level: component
+status: passed
+```
+
+### TC-APP-165 Steps done today opened
+
+Render Din plan in Swedish for a learner who has done the check of a moment today, which gave Delvis with one question of three wrong, and has submitted an exam simulation and done a practice today. Tap the moment, and tap the exam and the practice. Expected: the moment opens the dialog of its state as in Boken, with Delvis förstått and 2 av 3 rätt, and its button opens the lesson. The exam opens its review, and the practice opens nothing.
+
+```test
+id: TC-APP-165
+title: Steps done today opened
+verifies: SWR-APP-209
+level: component
+status: passed
+```
+
+### TC-APP-166 Pages of the plan
+
+Render Din plan in Swedish for the test package and a learner who has answered 10 questions in practice, 2 of them wrongly, and has saved none. Tap Mina fel. Then render it for a learner who has answered 20 questions and saved 1, and tap each page. Expected: Alla moment says 9 i 3 områden, Framsteg Efter 10 frågor till, Mina fel 2 frågor in red, and Sparade frågor Inga än, which does not open. Mina fel opens the practice of the 2 questions. After 20 answers Framsteg gives the likely score out of 10, and Alla moment opens Teorikunskap, Framsteg the progress and Sparade frågor the practice of the saved question.
+
+```test
+id: TC-APP-166
+title: Pages of the plan
+verifies: SWR-APP-210
+level: component
 status: passed
 ```
 
@@ -2039,3 +2111,8 @@ status: passed
 | 1.54 | 2026-12-21 | Change request for the design of S32 (D-166): TC-APP-148 adds Noah after his first step, when no step fits and today's session is done, and Amina on her test day, with the warm-up alone. TC-APP-151 adds the state of a step done, Noah after his first step, the exam simulation of Amina's next day and the test day. TC-APP-153 checks each status in its colour, with at most two short sentences that leave out the forecast. TC-APP-158 offers the reminders the first time that today's session is done. TC-APP-159 verifies the colours of meaning in the whole app (SWR-APP-203). |
 | 1.55 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. TC-APP-135, TC-APP-147 and TC-APP-154 are not run, because SWR-APP-172, SYS-225 and SWR-APP-195 are deprecated, and they stay for traceability. TC-APP-038 sets the daily goal from the minutes left alone. TC-APP-133 puts the mistakes of an exam simulation first also 40 days before the test, and starts a day with a moment not understood or 10 weak questions. TC-APP-146 sets its target for the learners whose test is 21 days or more ahead. TC-APP-149 counts the gaps and the weak questions in the exam training, TC-APP-150 adds every moment checked, TC-APP-152 keeps only the pause, TC-APP-153 tests the head of Din plan without a forecast, TC-APP-155 suggests booking once the learner is kortklar, and TC-APP-159 drops the colours of the statuses that went. TC-APP-160 tests the weak questions. |
 | 1.56 | 2026-12-21 | WP-140: TC-APP-038, TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass in the automated tests of the core, the store and the app. TC-APP-146 passes in the analysis of 1,000 learners at each level, which `pnpm simulate:plan` runs: of the learners whose test is 21 days or more ahead, 95.1 % who had just begun, 98.6 % who had studied some and 97.8 % whose test was soon are kortklar on the test day. The tests run its first 100 learners at each level against the same target. TC-APP-160 gives answers that give its mastery estimates of 0.79, 0.58 and 0.91, because the answers of 1.55 could not give 0.7, 0.6 and 0.9, and the expected order stays the same. |
+| 1.57 | 2026-12-21 | D-168: TC-APP-153 expects the title Kortklar with the day since when under it, and each title on one line. |
+| 1.58 | 2026-12-22 | D-169: TC-APP-161 for the steps done today, folded into one row from the second. |
+| 1.59 | 2026-12-22 | D-170: TC-APP-162 to TC-APP-165 for a tap on a step of today's session: the sheet of a step, the reasons, the facts of an exam and of an exam's mistakes, and the steps done today opened. |
+| 1.60 | 2026-12-22 | Change request for the road and the pages of Din plan (D-166): TC-APP-131 tests the road as the approved design of S32 draws it, on the test package, and a tap on a moment of it, and TC-APP-166 tests the pages of the plan (SWR-APP-210). The PO approved the change in chat for WP-125. |
+| 1.61 | 2026-12-22 | WP-125: TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. |

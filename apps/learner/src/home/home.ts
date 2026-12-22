@@ -63,7 +63,7 @@ export function standingOf(
 }
 
 /** The test area with the lowest expected share, the first of them when two are as low. */
-function weakestOf(areas: readonly AreaReadiness[]): string | undefined {
+export function weakestOf(areas: readonly AreaReadiness[]): string | undefined {
   let weakest: AreaReadiness | undefined;
   for (const area of areas) {
     if (weakest === undefined || area.expectedShare < weakest.expectedShare) weakest = area;

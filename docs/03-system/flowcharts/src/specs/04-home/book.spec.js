@@ -19,7 +19,7 @@ window.SPEC = {
     { id: 'buy', kind: 'connector', x: LX, below: 'signIn', gap: 60, w: 330, title: 'Without a pass, from the launch: the passes (S28)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
 
     { id: 'lesson', kind: 'screen', cx: MC, below: 'book', gap: 120, w: 640, title: 'S40 A lesson', items: ['The moment\'s name and its test area', 'The text in short paragraphs, with pictures. Each scene shows its description until the scenes play, and with reduced motion it will stand still (WP-110)', 'Under each paragraph a quiet line of its sources, by a short name for a long one, where a section opens its wording, and 22 dp between the paragraphs (D-160)', 'At the end, "Gör kontrollen", which opens when the learner has read to the end and fills in Teorikunskap\'s colour until then, with the hint "Läs till slutet, så öppnas kontrollen" (D-160)', 'Approved and not built yet: "Lyssna" reads the lesson aloud'], ux: 'designed', ids: 'SWR-APP-159, SWR-APP-160, SWR-APP-185, SWR-APP-186' },
-    { id: 'fromPlan', kind: 'connector', x: LX, alignMid: 'lesson', w: LW, title: 'Din plan (S32): a moment. Approved, not built yet (WP-125)', link: 'next-step.drawio.svg' },
+    { id: 'fromPlan', kind: 'connector', x: LX, alignMid: 'lesson', w: LW, title: 'Din plan (S32): a moment (WP-125)', link: 'next-step.drawio.svg' },
     { id: 'fromExpl', kind: 'connector', x: RX, alignTop: 'lesson', dy: 24, w: RW, title: 'An explanation (S08): "Läs om regeln". Approved, not built yet (SWR-APP-048)', link: '../05-practice/flowchart.drawio.svg' },
     { id: 'law', kind: 'connector', x: RX, below: 'fromExpl', gap: 56, w: RW, title: 'The wording of a provision (S10)', link: '../05-practice/flowchart.drawio.svg' },
 
@@ -34,7 +34,7 @@ window.SPEC = {
     { id: 'nPlan', kind: 'note', x: 866, alignTop: 'nFree', w: 740, text: ['Din plan opens the same lessons and checks, so a moment has the same state in Teorikunskap and in Din plan. A moment\'s row in both starts its check without the lesson (SWR-APP-162). When the learner starts the moment of now, the app opens its check first for the levels "Jag har pluggat en del" and "Jag gör provet snart", and its lesson otherwise (SWR-APP-168).'] },
     { id: 'nState', kind: 'note', x: LX, below: ['nFree', 'nPlan'], gap: 26, w: 740, text: ['The latest check sets the state (SWR-APP-163). A moment without a check is "Inte gjort". The practice after a check uses the questions of the moment\'s knowledge points (SWR-APP-176).'] },
     { id: 'nEvents', kind: 'note', x: 866, alignTop: 'nState', w: 740, text: ['The answers of a check are answer events marked as check answers, and stay out of the likely score, the readiness and the progress per test area (SWR-APP-178, SWR-APP-179). Approved and not built yet: they reach the learner\'s other devices like the other answers (SWR-API-109).'] },
-    { id: 'nBack', kind: 'note', x: LX, below: ['nState', 'nEvents'], gap: 26, w: 740, text: ['Back goes one step up: from a lesson or a check to where it was opened, which is Teorikunskap, and later Din plan or the explanation. Teorikunskap is one step from Home, and a lesson two.'] },
+    { id: 'nBack', kind: 'note', x: LX, below: ['nState', 'nEvents'], gap: 26, w: 740, text: ['Back goes one step up: from a lesson or a check to where it was opened, which is Teorikunskap or Din plan, and later the explanation. Teorikunskap is one step from Home, and a lesson two.'] },
   ],
   edges: [
     { from: 'home', fs: 'b', to: 'book', ts: 't' },

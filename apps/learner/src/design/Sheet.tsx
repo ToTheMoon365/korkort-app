@@ -68,14 +68,18 @@ function sheetMotion(open: boolean, closed: () => void): number {
  * stays. A tap on the dimmed screen, the phone's Back
  * and the screen reader's escape gesture close it, as the main button does.
  * Its content scrolls when it is taller than the screen, as at a large text
- * size. With reduced motion, it only fades.
+ * size. A drawing may stand above the title, and a note under the link, as
+ * in the sheet of a step of Din plan (C43). With reduced motion, it only
+ * fades.
  */
 export function Sheet({
   open,
   onClose,
   title,
+  art,
   action,
   quiet,
+  note,
   children,
   testID,
 }: {
@@ -83,6 +87,8 @@ export function Sheet({
   /** Closes the sheet: after a tap on the dimmed screen or the phone's Back. */
   onClose: () => void;
   title: string;
+  /** A drawing above the title. */
+  art?: ReactNode;
   /** The sheet's main button. */
   action: { label: string; onPress: () => void; testID?: string };
   /**
@@ -90,6 +96,8 @@ export function Sheet({
    * middle in the accent, or at the start in the muted text as a skip.
    */
   quiet?: { label: string; onPress: () => void; testID?: string; at?: 'middle' | 'start' };
+  /** A short note under the link, in the middle. */
+  note?: string;
   children: ReactNode;
   testID?: string;
 }) {
@@ -165,6 +173,7 @@ export function Sheet({
             alwaysBounceVertical={false}
             overScrollMode="never"
           >
+            {art === undefined ? null : <View style={{ marginBottom: 14 * fit }}>{art}</View>}
             <AppText variant="title" accessibilityRole="header">
               {title}
             </AppText>
@@ -207,6 +216,11 @@ export function Sheet({
                 </Pressable>
               )}
             </View>
+            {note === undefined ? null : (
+              <AppText style={[styles.note, { marginTop: 2 * fit }]} testID="sheet-note">
+                {note}
+              </AppText>
+            )}
           </View>
         </Animated.View>
       </View>
@@ -252,5 +266,11 @@ const styles = StyleSheet.create({
   },
   muted: {
     color: colours.mutedText,
+  },
+  note: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: colours.mutedText,
+    textAlign: 'center',
   },
 });

@@ -67,7 +67,6 @@
     },
     "soon": {
       "title": "Under utveckling",
-      "plan": "Här kommer din plan: vad du pluggar härnäst, med det du behöver mest först.",
       "sim": "Här kommer trafiksituationer som du löser själv, och du ser vad som händer.",
       "drive": "Här kommer dina övningskörningar och det du kan öva inför nästa körlektion."
     }
@@ -163,7 +162,8 @@
     "video": "Film",
     "videoLater": "Filmen visas i en senare version av appen.",
     "mistakesDone": "Bra jobbat! Du har svarat rätt på alla dina fel.",
-    "noQuestions": "Det finns inga frågor att öva på här."
+    "noQuestions": "Det finns inga frågor att öva på här.",
+    "stepDone": "Steget är klart."
   },
   "provision": {
     "swedishOnly": "Lagtexten finns bara på svenska.",
@@ -598,6 +598,209 @@
       "not": "Läs lektionen igen med de här frågorna i tankarna, och gör sedan om kontrollen.",
       "none": "Läs lektionen och gör sedan kontrollen, så ser du vad du har förstått och vad du behöver öva på.",
       "practise": "Det här behöver du öva på"
+    }
+  },
+  "plan": {
+    "title": {
+      "testDay": "Lycka till idag",
+      "kortklar": "Kortklar",
+      "date": "Provet {{date}}",
+      "none": "Inget provdatum än"
+    },
+    "line": {
+      "none": "Planen säger till när du är kortklar.",
+      "days_one": "Om {{count}} dag.",
+      "days_other": "Om {{count}} dagar.",
+      "sinceDays_one": "Sedan {{date}}. Provet om {{count}} dag.",
+      "sinceDays_other": "Sedan {{date}}. Provet om {{count}} dagar.",
+      "sinceNoDate": "Sedan {{date}}. Inget provdatum än.",
+      "sinceTestDay": "Du är kortklar sedan {{date}}."
+    },
+    "pause": {
+      "name": "Paus",
+      "weekday0": "Du pluggade senast i söndags.",
+      "weekday1": "Du pluggade senast i måndags.",
+      "weekday2": "Du pluggade senast i tisdags.",
+      "weekday3": "Du pluggade senast i onsdags.",
+      "weekday4": "Du pluggade senast i torsdags.",
+      "weekday5": "Du pluggade senast i fredags.",
+      "weekday6": "Du pluggade senast i lördags.",
+      "date": "Du pluggade senast den {{date}}.",
+      "session": "Dagens pass är {{minutes}} minuter."
+    },
+    "phase": {
+      "count": "Fas {{number}} av {{total}}"
+    },
+    "phases": {
+      "start": {
+        "name": "Kom igång",
+        "what": "De första passen visar var du står."
+      },
+      "moments": {
+        "name": "Momenten",
+        "what": "Ett moment i taget, ditt svagaste område först."
+      },
+      "training": {
+        "name": "Provträning",
+        "what": "Hela prov, och felen från dem."
+      },
+      "form": {
+        "name": "Håll formen",
+        "what": "Du är kortklar. Håll kunskapen varm."
+      },
+      "day": {
+        "name": "Provdagen",
+        "what": "Lycka till. Bara frågor du kan."
+      }
+    },
+    "book": {
+      "title": "Dags att boka provet?",
+      "text": "Du är kortklar: du skulle klara provet {{times}} gånger av {{of}}. Välj en dag som passar dig, så följer planen dig dit.",
+      "button": "Lägg in provdatum"
+    },
+    "session": {
+      "title": "Dagens pass",
+      "done": "Klart för idag",
+      "ofGoal": "av {{goal}} min",
+      "minutes": "{{minutes}} min",
+      "now": "Nu",
+      "more": "Mer idag?",
+      "examTomorrow": "Imorgon väntar ett helt prov, {{minutes}} min.",
+      "bring": "Ta med giltig legitimation till provet.",
+      "finished": "Klart",
+      "lesson": "Lektion, kontroll och {{questions}} frågor",
+      "check": "Kontroll och {{questions}} frågor",
+      "questions_one": "{{count}} fråga",
+      "questions_other": "{{count}} frågor",
+      "doneToday": "Gjort idag",
+      "steps_one": "{{count}} steg",
+      "steps_other": "{{count}} steg",
+      "understoodCount_one": "{{count}} förstått",
+      "understoodCount_other": "{{count}} förstådda",
+      "partlyCount_one": "{{count}} delvis",
+      "partlyCount_other": "{{count}} delvis",
+      "notCount_one": "{{count}} inte förstått",
+      "notCount_other": "{{count}} inte förstådda"
+    },
+    "steps": {
+      "mistakesToday": "Felen från provet idag",
+      "mistakesYesterday": "Felen från provet igår",
+      "mistakesEarlier": "Felen från ditt senaste prov",
+      "mistakesFlag_one": "{{count}} fel",
+      "mistakesFlag_other": "{{count}} fel",
+      "checks": "Momenten bakom felen",
+      "checksFlag_one": "{{count}} med luckor",
+      "checksFlag_other": "{{count}} med luckor",
+      "weak": "Dina svaga frågor",
+      "weakWhat": "Frågor du har svarat fel på eller är osäker på",
+      "warmUp": "Uppvärmning",
+      "warmUpFlag_one": "{{count}} fråga du kan",
+      "warmUpFlag_other": "{{count}} frågor du kan",
+      "repetition": "Repetition"
+    },
+    "oneMore": "Ett steg till",
+    "empty": "Din plan kommer när paketet har frågor i alla områden.",
+    "week": {
+      "title": "Din vecka",
+      "back": "Veckan före",
+      "forward": "Veckan efter",
+      "datesInMonth": "{{from}}–{{to}}",
+      "dates": "{{from}} – {{to}}",
+      "mean": "snitt {{minutes}} min om dagen",
+      "meanSpoken": "snitt {{time}} om dagen",
+      "empty": "Här ser du hur länge du pluggar varje dag, och i vilka delar av appen.",
+      "goal": "Mål",
+      "today": "Idag",
+      "day0": "sön",
+      "day1": "mån",
+      "day2": "tis",
+      "day3": "ons",
+      "day4": "tor",
+      "day5": "fre",
+      "day6": "lör",
+      "hourUnit": "h",
+      "minuteUnit": "min",
+      "minutes": "{{minutes}} min",
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "spokenMinutes_one": "{{count}} minut",
+      "spokenMinutes_other": "{{count}} minuter",
+      "spokenHours_one": "{{count}} timme",
+      "spokenHours_other": "{{count}} timmar",
+      "spokenBoth": "{{hours}} och {{minutes}}",
+      "bar": "{{day}}: {{time}}",
+      "barParts": "{{day}}: {{time}}. {{parts}}",
+      "part": "{{part}} {{time}}",
+      "separator": ", "
+    },
+    "sheet": {
+      "notNow": "Inte nu",
+      "startExam": "Börja provet",
+      "continueExam": "Fortsätt provet",
+      "hintStep": "Visar steget",
+      "hintCheck": "Visar vad kontrollen gav",
+      "hintExam": "Öppnar genomgången av provet",
+      "later": "{{now}} står före i planen, men du väljer själv.",
+      "reason": {
+        "weakestArea": "Ett moment i {{area}}, ditt svagaste område.",
+        "areaOrder": "Ett moment i {{area}}. Planen tar dina svagaste områden först.",
+        "planOrder": "Planen tar momenten i tur och ordning tills den vet var du står.",
+        "partly": "Din senaste kontroll visade att du kan det mesta här.",
+        "not": "Din senaste kontroll visade att du inte har förstått momentet än.",
+        "understood": "Alla moment är förstådda. Här sitter svaren minst säkert just nu.",
+        "lessonWhat": "Du läser lektionen, gör kontrollen och svarar sedan på {{questions}} frågor om momentet.",
+        "checkWhat": "Du gör kontrollen och sedan {{questions}} frågor om momentet.",
+        "mistakesToday": "Frågorna du svarade fel på i provet idag. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "mistakesYesterday": "Frågorna du svarade fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "mistakesEarlier": "Frågorna du svarade fel på i ditt senaste prov. Du svarar på dem igen och ser förklaringen efter varje svar.",
+        "checksToday": "Momenten bakom felen i provet idag, som du inte har förstått än. Du gör om deras kontroller.",
+        "checksYesterday": "Momenten bakom felen i provet igår, som du inte har förstått än. Du gör om deras kontroller.",
+        "checksEarlier": "Momenten bakom felen i ditt senaste prov, som du inte har förstått än. Du gör om deras kontroller.",
+        "exam": "Som det riktiga provet, med frågor från alla områden. Felen du gör blir ditt nästa steg i planen.",
+        "examOngoing": "Provet som du har börjat på. Du fortsätter där du slutade.",
+        "questions": "Frågor från alla områden, så att planen ser var du står.",
+        "warmUpTestDay": "Frågor som du kan, så att du börjar provdagen lugnt.",
+        "warmUpBack": "Frågor som du kan, så att du kommer igång lugnt efter uppehållet.",
+        "repetition": "Frågor som du har svarat rätt på förut, de som är dags att repetera först, så att kunskapen sitter kvar till provet.",
+        "weak": "Dagen börjar med dina svagaste frågor: de du har svarat fel på eller är osäker på."
+      },
+      "questions": "Frågor",
+      "questionsValue": "{{questions}}, varav {{scored}} räknas",
+      "time": "Tid",
+      "pass": "För godkänt",
+      "passValue": "{{passMark}} rätt",
+      "seeQuestions_one": "Se frågan",
+      "seeQuestions_other": "Se de {{count}} frågorna"
+    },
+    "road": {
+      "title": "Vägen till provet",
+      "understood_one": "{{count}} av {{total}} moment förstått",
+      "understood_other": "{{count}} av {{total}} moment förstådda",
+      "behind_one": "{{count}} moment förstått",
+      "behind_other": "{{count}} moment förstådda",
+      "more_one": "och {{count}} moment till",
+      "more_other": "och {{count}} moment till",
+      "test": "Provet",
+      "noDate": "Inget datum än",
+      "today": "Idag",
+      "trainingFrom": "Provträning från {{date}}",
+      "daysLeft_one": "{{count}} dag kvar",
+      "daysLeft_other": "{{count}} dagar kvar"
+    },
+    "tiles": {
+      "moments": "Alla moment",
+      "momentsLine_one": "{{moments}} i {{count}} område",
+      "momentsLine_other": "{{moments}} i {{count}} områden",
+      "progress": "Framsteg",
+      "first_one": "Efter {{count}} fråga",
+      "first_other": "Efter {{count}} frågor",
+      "firstLeft_one": "Efter {{count}} fråga till",
+      "firstLeft_other": "Efter {{count}} frågor till",
+      "score": "Trolig poäng {{expected}} av {{scored}}",
+      "noScore": "Ingen bild än",
+      "mistakes": "Mina fel",
+      "saved": "Sparade frågor",
+      "none": "Inga än"
     }
   }
 }

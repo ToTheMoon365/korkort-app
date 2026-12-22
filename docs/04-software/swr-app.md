@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.57
-date: 2026-12-21
+version: 1.62
+date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -2800,19 +2800,19 @@ rationale: The PO chose the colours (D-152), and asked that symbols replace long
 
 ### SWR-APP-165 Din plan's road
 
-The app shall show on Din plan the moments in the order of SWR-APP-166 with their test areas and their states, the number of moments understood, and the moment of now.
+The app shall show on Din plan the road of the plan: the number of moments understood, partly understood and not understood, the moment of now with its test area and its minutes, the next four moments that are not done in the order of SWR-APP-166 with their test areas, the number of moments after them, and the test day.
 
 ```req
 id: SWR-APP-165
 title: Din plan's road
 type: functional
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-207
-sources: D-148, D-155
+sources: D-148, D-155, D-166
 verification: test
-rationale: The road shows how far the learner has come and what comes next, as the approved design of S32 shows it (D-153).
+rationale: The road shows how far the learner has come and what comes next, as the approved design of S32 shows it (D-166): the moments behind the car counted by their states, the car at the moment of now, the next moments by name, and the rest counted, so that the road fits a phone. Alla moment shows every moment with its state.
 ```
 
 ### SWR-APP-166 Order of the plan
@@ -2857,7 +2857,7 @@ When the learner starts the moment of now, the app shall open its check if the l
 id: SWR-APP-168
 title: Starting the moment of now
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-210, SYS-211, SYS-179
@@ -3235,13 +3235,115 @@ The app shall show today's session on Din plan, with each step's name, what it h
 id: SWR-APP-190
 title: Today's session shown
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-045
 sources: D-165, D-166
 verification: test
 rationale: The learner sees the whole day at once and starts it with one button at the bottom, where every page has it (D-162, D-165). A step done shows what its check gave, so that the learner sees at once what needs care, and an exam simulation, the longest step, is told a day ahead (D-166). A learner who wants more may go on, as the chart of the next step says (D-153). On the test day only a calm start counts, not the minutes.
+```
+
+### SWR-APP-205 Steps done today folded
+
+When two or more steps are done today, the app shall show them in today's session as one row that gives their number and how many checks gave each state, and that shows the steps done, each as SWR-APP-190 shows it, while the learner has opened it with a tap. The row shall be closed each time Din plan comes into view.
+
+```req
+id: SWR-APP-205
+title: Steps done today folded
+type: functional
+status: implemented
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-169
+verification: test
+rationale: On a long day the steps done would fill the card, so that what comes next falls out of sight (D-169). One row keeps the card short and still says what the day gave, and the steps stay one tap away.
+```
+
+### SWR-APP-206 Sheet of a step
+
+When the learner taps a planned step of today's session or a moment on Din plan's road that is not understood, the app shall show a sheet with the drawing of the part where the step is done, the step's name, what it holds, its minutes and its reason (SWR-APP-207), with a button that starts that step and a button that closes the sheet.
+
+```req
+id: SWR-APP-206
+title: Sheet of a step
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-170
+verification: test
+rationale: A learner who taps a step wants to know what it is and why it comes today (D-170). The sheet answers both, and its button starts the step that the learner chose, also before the step of now, since the plan guides and the learner chooses. A sheet rather than a start keeps a tap by mistake from starting a whole exam.
+```
+
+### SWR-APP-207 Reason of a step
+
+The app shall give each planned step of today's session the reason that the plan has it: for a moment, its test area as the learner's weakest while the plan ranks the moments by test area, the plan's order before that, and what its latest check showed once it has one; for the practice of an exam's mistakes and for the checks of their moments, the day of that exam; for an exam simulation, that it is like the test and that its mistakes become the next step; and for the questions from all test areas, the warm-up, the repetition and the weak questions, what each step is for.
+
+```req
+id: SWR-APP-207
+title: Reason of a step
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-167, D-170
+verification: test
+rationale: The plan follows the learner's data (D-167), and the reason says which data put the step in today's session, so that the plan reads as made for the learner. Each reason states facts and never forecasts.
+```
+
+### SWR-APP-208 Facts of a step
+
+The sheet of an exam simulation shall show the number of questions of the package's exam, how many of them are scored, its time limit and its pass mark. The sheet of the practice of an exam's mistakes shall show how many of its questions belong to each test area, the most first, and a link that opens those questions in the review of that exam (SWR-APP-021).
+
+```req
+id: SWR-APP-208
+title: Facts of a step
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-170
+verification: test
+rationale: A whole exam is the longest step, so the learner sees what it takes before it starts. The mistakes of an exam are numbers until the learner sees where they came from and which questions they are, which the PO asked for on 2026-12-22 (D-170).
+```
+
+### SWR-APP-209 Steps done today opened
+
+When the learner taps a moment whose check was done today in today's session, the app shall show what its state means as SWR-APP-184 describes it. When the learner taps an exam simulation submitted today, the app shall open its review (SWR-APP-021).
+
+```req
+id: SWR-APP-209
+title: Steps done today opened
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-159, D-170
+verification: test
+rationale: A step done answers a tap with what it gave, in the place that already shows it: the meaning of a moment's state, with the questions missed, as in Teorikunskap (D-159), and the review of an exam, as in Prov (D-170).
+```
+
+### SWR-APP-210 Pages of the plan
+
+The app shall offer on Din plan four pages, each with what it holds: Alla moment with the number of moments and test areas, Framsteg with the likely score or the answers left before it, Mina fel with the number of questions whose latest answer was wrong, and Sparade frågor with the number of saved questions. A page without questions shall not open.
+
+```req
+id: SWR-APP-210
+title: Pages of the plan
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-166
+verification: test
+rationale: The plan leads to the pages that it draws on, as the approved design of S32 shows them (D-166): every moment in Teorikunskap, the progress, the mistakes and the saved questions, each with the number that says whether it is worth a visit.
 ```
 
 ### SWR-APP-191 Phase
@@ -3269,7 +3371,7 @@ The app shall show on Din plan the name of the learner's phase, what the learner
 id: SWR-APP-192
 title: Phase shown
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-207
@@ -3297,17 +3399,17 @@ rationale: The plan says what holds now and never forecasts, so of the statuses 
 
 ### SWR-APP-194 Head of Din plan
 
-The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; the day since when the learner is kortklar; the planned test date; and that the learner has no test date. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
+The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; that the learner is kortklar; the planned test date; and that the learner has no test date. Under the title that the learner is kortklar, it shall show the day since when. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
 
 ```req
 id: SWR-APP-194
 title: Head of Din plan
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-220
-sources: D-165, D-166, D-167
+sources: D-165, D-166, D-167, D-168
 verification: test
 rationale: The head says what holds now, in facts and never as pressure (D-165). It never forecasts and never advises the learner against taking the test, because whether to take it is up to the learner (D-167). Two short sentences read at a glance (D-166).
 ```
@@ -3337,7 +3439,7 @@ Without a planned test date, when the learner is kortklar (SWR-APP-171), the app
 id: SWR-APP-196
 title: Suggest a test date
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-222
@@ -3371,7 +3473,7 @@ The app shall show on Din plan, as "Din vecka", the study time of each of the la
 id: SWR-APP-198
 title: Din vecka
 type: functional
-status: approved
+status: implemented
 priority: should
 phase: pilot
 parents: SYS-223
@@ -3388,7 +3490,7 @@ The app shall give under Din vecka the study time of the 7 days in each part in 
 id: SWR-APP-199
 title: Din vecka in words
 type: functional
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-223, SYS-062
@@ -3405,7 +3507,7 @@ The app shall let the learner step Din vecka back 7 days at a time to the 7 days
 id: SWR-APP-200
 title: Earlier weeks
 type: functional
-status: approved
+status: implemented
 priority: could
 phase: pilot
 parents: SYS-223
@@ -3527,3 +3629,8 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.55 | 2026-12-21 | Change request for the design of S32 (D-166), which the PO approved with five changes. SWR-APP-187 never cuts the first step of a day, plans a later step only when it fits, so that today's session is done when no step fits, and plans the warm-up alone on the test day. SWR-APP-190 shows what each step holds, the state that a moment's check gave, the exam simulation of the next day and the test day without the daily goal. SWR-APP-194 gives the status in its colour with at most two short sentences that leave out the forecast, which is the title. SWR-APP-201 offers the reminders the first time that today's session is done, instead of the first time that the daily goal is reached. SWR-APP-203 shows the state of what the app flags in the colour of its meaning, in the whole app. |
 | 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
 | 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |
+| 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
+| 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |
+| 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
+| 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. The PO approved the change in chat for WP-125. |
+| 1.62 | 2026-12-22 | WP-125 builds S32 Din plan with its design (D-166 to D-171). SWR-APP-165, SWR-APP-196 and SWR-APP-206 to SWR-APP-210 are verified, because TC-APP-131, TC-APP-155 and TC-APP-163 to TC-APP-166 pass in the automated tests of the app. SWR-APP-168, SWR-APP-190, SWR-APP-192, SWR-APP-194, SWR-APP-198 to SWR-APP-200 and SWR-APP-205 are implemented: their test cases also ask for a phone at 200 % text size or with TalkBack, which WP-145 (#317) does, or for the row of Boken and Din plan that starts a check without its lesson, which WP-132 (#285) builds. |

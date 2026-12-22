@@ -67,7 +67,6 @@
     },
     "soon": {
       "title": "Waa la horumarinayaa",
-      "plan": "Halkan waxaa iman doona qorshahaaga: waxa aad xigta baranayso, iyadoo waxa aad ugu baahan tahay ay horreeyaan.",
       "sim": "Halkan waxaa iman doona xaalado taraafik oo aad adigu xalliso, oo aad aragto waxa dhaca.",
       "drive": "Halkan waxaa iman doona tababarradaada wadista iyo waxa aad ku tababaran karto ka hor casharka wadista ee xiga."
     }
@@ -163,7 +162,8 @@
     "video": "Fiidiyow",
     "videoLater": "Fiidiyowga waxaa lagu muujin doonaa nooc dambe oo abka ah.",
     "mistakesDone": "Si fiican! Dhammaan khaladaadkaagii si sax ah ayaad uga jawaabtay.",
-    "noQuestions": "Halkan ma jiraan su’aalo lagu tababaro."
+    "noQuestions": "Halkan ma jiraan su’aalo lagu tababaro.",
+    "stepDone": "Tallaabadii way dhammaatay."
   },
   "provision": {
     "swedishOnly": "Qoraalka sharciga waxa uu ku qoran yahay oo keliya af-Iswiidhish.",
@@ -598,6 +598,209 @@
       "not": "Dib u akhri casharka adoo su'aalahan maskaxda ku haya, kadibna mar kale samee hubinta.",
       "none": "Akhri casharka, kadibna samee hubinta, si aad u aragto waxaad fahantay iyo waxaad u baahan tahay inaad ku celceliso.",
       "practise": "Waxaad u baahan tahay inaad ku celceliso"
+    }
+  },
+  "plan": {
+    "title": {
+      "testDay": "Nasiib wacan maanta",
+      "kortklar": "Diyaar u ah imtixaanka",
+      "date": "Imtixaanka {{date}}",
+      "none": "Weli taariikh imtixaan ma jirto"
+    },
+    "line": {
+      "none": "Qorshuhu wuu ku ogeysiinayaa marka aad diyaar u noqoto imtixaanka.",
+      "days_one": "{{count}} maalin kadib.",
+      "days_other": "{{count}} maalmood kadib.",
+      "sinceDays_one": "Laga bilaabo {{date}}. Imtixaanku waa {{count}} maalin kadib.",
+      "sinceDays_other": "Laga bilaabo {{date}}. Imtixaanku waa {{count}} maalmood kadib.",
+      "sinceNoDate": "Laga bilaabo {{date}}. Weli taariikh imtixaan ma jirto.",
+      "sinceTestDay": "Waxaad diyaar u ahayd imtixaanka laga bilaabo {{date}}."
+    },
+    "pause": {
+      "name": "Nasasho",
+      "weekday0": "Waxaad wax baratay ugu dambeysay Axaddii.",
+      "weekday1": "Waxaad wax baratay ugu dambeysay Isniintii.",
+      "weekday2": "Waxaad wax baratay ugu dambeysay Talaadadii.",
+      "weekday3": "Waxaad wax baratay ugu dambeysay Arbacadii.",
+      "weekday4": "Waxaad wax baratay ugu dambeysay Khamiistii.",
+      "weekday5": "Waxaad wax baratay ugu dambeysay Jimcihii.",
+      "weekday6": "Waxaad wax baratay ugu dambeysay Sabtidii.",
+      "date": "Waxaad wax baratay ugu dambeysay {{date}}.",
+      "session": "Casharka maanta waa {{minutes}} daqiiqo."
+    },
+    "phase": {
+      "count": "Wejiga {{number}} ee {{total}}"
+    },
+    "phases": {
+      "start": {
+        "name": "Bilow",
+        "what": "Casharrada ugu horreeya ayaa muujinaya halka aad taagan tahay."
+      },
+      "moments": {
+        "name": "Mawduucyada",
+        "what": "Hal mawduuc markiiba, qaybtaada ugu daciifsan marka hore."
+      },
+      "training": {
+        "name": "Tababarka imtixaanka",
+        "what": "Imtixaanno dhan, iyo khaladaadka ka yimaada."
+      },
+      "form": {
+        "name": "Ku sii jir heerkaaga",
+        "what": "Diyaar baad u tahay imtixaanka. Aqoontaada ha sii noolaato."
+      },
+      "day": {
+        "name": "Maalinta imtixaanka",
+        "what": "Nasiib wacan. Su'aalo aad taqaanno oo keliya."
+      }
+    },
+    "book": {
+      "title": "Ma waqtigii la ballansan lahaa imtixaanka?",
+      "text": "Diyaar baad u tahay imtixaanka: {{of}} jeer {{times}} ka mid ah ayaad ku guuleysan lahayd. Dooro maalin kugu habboon, qorshuhuna wuu kuu horseedi doonaa.",
+      "button": "Ku dar taariikhda imtixaanka"
+    },
+    "session": {
+      "title": "Casharka maanta",
+      "done": "Maanta waad dhammaysay",
+      "ofGoal": "ee {{goal}} daqiiqo",
+      "minutes": "{{minutes}} daqiiqo",
+      "now": "Hadda",
+      "more": "Wax dheeraad ah maanta?",
+      "examTomorrow": "Berri waxaa ku sugaya imtixaan dhan, {{minutes}} daqiiqo.",
+      "bring": "Keen aqoonsi ansax ah marka aad imtixaanka u imanayso.",
+      "finished": "Dhammaaday",
+      "lesson": "Cashar, hubin iyo {{questions}} su'aalood",
+      "check": "Hubin iyo {{questions}} su'aalood",
+      "questions_one": "{{count}} su'aal",
+      "questions_other": "{{count}} su'aalood",
+      "doneToday": "Maanta la sameeyay",
+      "steps_one": "{{count}} tallaabo",
+      "steps_other": "{{count}} tallaabo",
+      "understoodCount_one": "{{count}} la fahmay",
+      "understoodCount_other": "{{count}} la fahmay",
+      "partlyCount_one": "{{count}} qayb ahaan",
+      "partlyCount_other": "{{count}} qayb ahaan",
+      "notCount_one": "{{count}} lama fahmin",
+      "notCount_other": "{{count}} lama fahmin"
+    },
+    "steps": {
+      "mistakesToday": "Khaladaadka imtixaanka maanta",
+      "mistakesYesterday": "Khaladaadka imtixaankii shalay",
+      "mistakesEarlier": "Khaladaadka imtixaankaagii ugu dambeeyay",
+      "mistakesFlag_one": "{{count}} khalad",
+      "mistakesFlag_other": "{{count}} khalad",
+      "checks": "Mawduucyada ka dambeeya khaladaadka",
+      "checksFlag_one": "{{count}} leh daldaloolo",
+      "checksFlag_other": "{{count}} leh daldaloolo",
+      "weak": "Su'aalahaaga daciifka ah",
+      "weakWhat": "Su'aalo aad si khaldan uga jawaabtay ama aadan hubin",
+      "warmUp": "Diyaargarow",
+      "warmUpFlag_one": "{{count}} su'aal oo aad taqaanno",
+      "warmUpFlag_other": "{{count}} su'aalood oo aad taqaanno",
+      "repetition": "Dib u eegis"
+    },
+    "oneMore": "Tallaabo kale",
+    "empty": "Qorshahaagu wuxuu iman doonaa marka xirmadu ay su'aalo ku yeelato qayb kasta.",
+    "week": {
+      "title": "Toddobaadkaaga",
+      "back": "Toddobaadkii ka horreeyay",
+      "forward": "Toddobaadka ku xiga",
+      "datesInMonth": "{{from}}–{{to}}",
+      "dates": "{{from}} – {{to}}",
+      "mean": "celcelis {{minutes}} daq maalintii",
+      "meanSpoken": "celcelis {{time}} maalintii",
+      "empty": "Halkan waxaad ku aragtaa inta aad wax barato maalin kasta, iyo qaybaha app-ka aad ku barato.",
+      "goal": "Hadaf",
+      "today": "Maanta",
+      "day0": "Axd",
+      "day1": "Isn",
+      "day2": "Tal",
+      "day3": "Arb",
+      "day4": "Kha",
+      "day5": "Jim",
+      "day6": "Sab",
+      "hourUnit": "saac",
+      "minuteUnit": "daq",
+      "minutes": "{{minutes}} daq",
+      "hours": "{{hours}} saac",
+      "hoursMinutes": "{{hours}} saac {{minutes}} daq",
+      "spokenMinutes_one": "{{count}} daqiiqo",
+      "spokenMinutes_other": "{{count}} daqiiqo",
+      "spokenHours_one": "{{count}} saac",
+      "spokenHours_other": "{{count}} saacadood",
+      "spokenBoth": "{{hours}} iyo {{minutes}}",
+      "bar": "{{day}}: {{time}}",
+      "barParts": "{{day}}: {{time}}. {{parts}}",
+      "part": "{{part}} {{time}}",
+      "separator": ", "
+    },
+    "sheet": {
+      "notNow": "Hadda maya",
+      "startExam": "Bilow imtixaanka",
+      "continueExam": "Sii wad imtixaanka",
+      "hintStep": "Waxay tusaysaa tallaabada",
+      "hintCheck": "Waxay tusaysaa waxa hubintu keentay",
+      "hintExam": "Waxay furaysaa dib-u-eegista imtixaanka",
+      "later": "{{now}} ayaa hore ugu jira qorshaha, laakiin adigaa doorta.",
+      "reason": {
+        "weakestArea": "Mawduuc ku jira {{area}}, qaybtaada ugu daciifsan.",
+        "areaOrder": "Mawduuc ku jira {{area}}. Qorshuhu wuxuu marka hore qaataa qaybahaaga ugu daciifsan.",
+        "planOrder": "Qorshuhu wuxuu mawduucyada u qaataa si isku xigta ilaa uu ogaado halka aad taagan tahay.",
+        "partly": "Hubintaadii ugu dambeysay waxay muujisay inaad taqaanno inta badan.",
+        "not": "Hubintaadii ugu dambeysay waxay muujisay inaadan weli fahmin mawduuca.",
+        "understood": "Dhammaan mawduucyada waa la fahmay. Halkan ayay jawaabahaagu ugu hubsiimo yar yihiin hadda.",
+        "lessonWhat": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna ka jawaabaysaa {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "checkWhat": "Waxaad samaynaysaa hubinta kadibna {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "mistakesToday": "Su'aalaha aad ku khaladday imtixaanka maanta. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "mistakesYesterday": "Su'aalaha aad ku khaladday imtixaankii shalay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "mistakesEarlier": "Su'aalaha aad ku khaladday imtixaankaagii ugu dambeeyay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
+        "checksToday": "Mawduucyada ka dambeeya khaladaadka imtixaanka maanta ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "checksYesterday": "Mawduucyada ka dambeeya khaladaadka imtixaankii shalay ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "checksEarlier": "Mawduucyada ka dambeeya khaladaadka imtixaankaagii ugu dambeeyay ee aadan weli fahmin. Hubintooda ayaad mar kale samaynaysaa.",
+        "exam": "Sida imtixaanka dhabta ah, su'aalo ka yimid qayb kasta. Khaladaadka aad samayso ayaa noqda tallaabadaada xigta ee qorshaha.",
+        "examOngoing": "Imtixaanka aad bilowday. Waxaad ka sii wadaysaa meeshii aad joojisay.",
+        "questions": "Su'aalo ka yimid qayb kasta, si qorshuhu u arko halka aad taagan tahay.",
+        "warmUpTestDay": "Su'aalo aad taqaanno, si aad maalinta imtixaanka si deggan ugu bilowdo.",
+        "warmUpBack": "Su'aalo aad taqaanno, si aad si deggan ugu soo laabato nasashada kadib.",
+        "repetition": "Su'aalo aad hore si sax ah uga jawaabtay, kuwa waqtigoodu yimid marka hore, si aqoontu u sii jirto ilaa imtixaanka.",
+        "weak": "Maalintu waxay ku bilaabataa su'aalahaaga ugu daciifsan: kuwa aad ku khaladday ama aadan hubin."
+      },
+      "questions": "Su'aalaha",
+      "questionsValue": "{{questions}}, oo {{scored}} ka mid ah la tiriyo",
+      "time": "Waqtiga",
+      "pass": "Si aad u gudubto",
+      "passValue": "{{passMark}} sax ah",
+      "seeQuestions_one": "Arag su'aasha",
+      "seeQuestions_other": "Arag {{count}}-da su'aalood"
+    },
+    "road": {
+      "title": "Waddada imtixaanka",
+      "understood_one": "{{count}} ka mid ah {{total}} mawduuc ayaa la fahmay",
+      "understood_other": "{{count}} ka mid ah {{total}} mawduuc ayaa la fahmay",
+      "behind_one": "{{count}} mawduuc ayaa la fahmay",
+      "behind_other": "{{count}} mawduuc ayaa la fahmay",
+      "more_one": "iyo {{count}} mawduuc oo kale",
+      "more_other": "iyo {{count}} mawduuc oo kale",
+      "test": "Imtixaanka",
+      "noDate": "Weli taariikh ma jirto",
+      "today": "Maanta",
+      "trainingFrom": "Tababarka imtixaanka laga bilaabo {{date}}",
+      "daysLeft_one": "{{count}} maalin ayaa harsan",
+      "daysLeft_other": "{{count}} maalmood ayaa harsan"
+    },
+    "tiles": {
+      "moments": "Dhammaan mawduucyada",
+      "momentsLine_one": "{{moments}} oo ku jira {{count}} qaybood",
+      "momentsLine_other": "{{moments}} oo ku jira {{count}} qaybood",
+      "progress": "Horumarka",
+      "first_one": "Kadib {{count}} su'aal",
+      "first_other": "Kadib {{count}} su'aalood",
+      "firstLeft_one": "Kadib {{count}} su'aal oo kale",
+      "firstLeft_other": "Kadib {{count}} su'aalood oo kale",
+      "score": "Dhibcaha la filayo {{expected}} ee {{scored}}",
+      "noScore": "Weli sawir ma jiro",
+      "mistakes": "Khaladaadkayga",
+      "saved": "Su'aalaha la keydiyay",
+      "none": "Weli midna"
     }
   }
 }
