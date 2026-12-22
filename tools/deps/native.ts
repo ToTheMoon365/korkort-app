@@ -143,6 +143,13 @@ const knownLicences: readonly { id: string; name: RegExp; url: RegExp }[] = [
     name: /^(?:the )?(?:bsd[- ]2[- ]clause|simplified bsd|2-clause bsd)(?: licen[cs]e)?$/i,
     url: /opensource\.org\/licenses\/bsd-2-clause/i,
   },
+  {
+    // Google's licence of Play services and of some Firebase libraries. It is
+    // not open source, so it ships only by a PO decision (D-182).
+    id: 'LicenseRef-Android-SDK-License',
+    name: /^android software development kit licen[cs]e$/i,
+    url: /developer\.android\.com\/studio\/terms/i,
+  },
 ];
 
 /**
@@ -269,8 +276,10 @@ export function buildNativeNotices(
   for (const module of sorted) {
     const name = `${module.group}:${module.name}`;
     const id = `${name}:${module.version}`;
-    const group = sources.byGroup[module.group];
-    if (group !== undefined) usedGroups.add(module.group);
+    // An entry for the library alone, as group:name, goes before its group's.
+    const key = sources.byGroup[name] === undefined ? module.group : name;
+    const group = sources.byGroup[key];
+    if (group !== undefined) usedGroups.add(key);
     const licence = group?.licence ?? licenceOfModule(module);
     const standardFile = sources.byLicence[licence];
     const standard = standardFile === undefined ? undefined : read.file(standardFile);
