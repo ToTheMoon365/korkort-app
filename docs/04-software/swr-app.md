@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.70
+version: 1.71
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1014,6 +1014,57 @@ parents: SYS-037
 sources: D-177
 verification: test
 rationale: The learner learns why the coach stops answering at the moment that it happens, as the PO asked to see on 2026-12-22.
+```
+
+### SWR-APP-232 Coach haptics
+
+The app shall give a light haptic when the learner sends a coach question and a success haptic when the coach's answer has arrived in full, unless the learner has turned haptics off in the setting of SWR-APP-227.
+
+```req
+id: SWR-APP-232
+title: Coach haptics
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner feels that the question has gone and that the answer is complete, as Svara is felt in practice (SWR-APP-226).
+```
+
+### SWR-APP-233 Coach history
+
+The app shall keep each finished coach exchange on the device, and show the earlier exchanges of a question under the day on which they were asked when the coach opens for that question again.
+
+```req
+id: SWR-APP-233
+title: Coach history
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner can read an answer again without spending another question of the day, as the PO asked on 2026-12-22.
+```
+
+### SWR-APP-234 Notification of a coach answer
+
+When the coach's answer arrives in full while the app is in the background, the app shall show a notification that the coach has answered, without the question or the answer, if the learner allows notifications.
+
+```req
+id: SWR-APP-234
+title: Notification of a coach answer
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-179
+verification: test
+rationale: The learner can leave the app while the coach answers, and no text of the conversation shows on a locked screen.
 ```
 
 ## 6. Study content
@@ -4000,3 +4051,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.68 | 2026-12-22 | D-176: the new SWR-APP-224 holds the place of a question's missing picture with a drawing, and SWR-APP-225 gives a practice session a title beside its close button that names what it practises, as the PO asked when testing WP-137 on the phone. SWR-APP-010 changes from every source reference with the explanation to at least the first, with how many more, and all of them in full at most one tap away, because the PO found a link for each section too many; it goes back to review for the PO's acceptance. The new SWR-APP-226 gives Svara a haptic for right and wrong, and SWR-APP-227 a setting that turns the app's haptics off. |
 | 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |
 | 1.70 | 2026-12-22 | D-177 adds the test coach of a development build without the API's address: SWR-APP-228 its answer, SWR-APP-229 its 3 questions a day, SWR-APP-230 the typing dots of every coach answer and SWR-APP-231 the sheet when the free questions of the day are used up (WP-149). |
+| 1.71 | 2026-12-22 | D-179 adds the haptics of the coach (SWR-APP-232), its history on the device (SWR-APP-233) and a notification when its answer arrives in the background (SWR-APP-234) (WP-149). |
