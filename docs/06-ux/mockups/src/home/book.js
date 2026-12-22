@@ -240,8 +240,8 @@ const option = (text, kind) => kind === 'right' ? `<div class="opt right">${badg
   : `<div class="opt"><span class="radio"></span><span>${text}</span></div>`;
 const EXPLAIN = 'När du kör ut från en parkering släpper du fram alla på vägen, från båda hållen. Högerregeln gäller inte här.';
 const questionPage = chosen => `<div class="llabel" style="color:${BK.ink}">Fråga 2 av 4</div>
-    <div class="qtext">Du kör ut från en parkering, och en bil kommer från vänster. Vem ska släppa fram den andra?</div>
-    <div class="hcard qpic" style="background:${BK.tint}">${scene('parking', 353, 108)}</div>
+    <div class="hcard qpic first" style="background:${BK.tint}">${scene('parking', 353, 108)}</div>
+    <div class="qtext after">Du kör ut från en parkering, och en bil kommer från vänster. Vem ska släppa fram den andra?</div>
     <div class="opts">${OPTIONS.map((text, i) => option(text, i === 0 ? 'right' : i === chosen ? 'wrong' : '')).join('')}</div>`;
 // The feedback after each answer (SWR-APP-161): whether it was right, the explanation and its source, and
 // the next question where every screen has its button.

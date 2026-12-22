@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.50
+version: 0.51
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -323,7 +323,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows** (D-175), in Övning's turquoise:
   - at the top, the close button and after it, in small type, a title of one line that names what the session practises: Blandade frågor, the name of the test area, Mina fel, Sparade frågor or Dagens pass (D-176), with the tally of the session under it from the first answer, such as "7 av 9 rätt"; and round tools at the right: only when the learner has a secondary language, one button that names the other language, AR while the question shows in Swedish and SV while it shows in Arabic (C12, D-117); then Spara (C14) and Lyssna (C13), which keep their places without it;
   - the test area of the question as a tag in Övning's colours, with room before the question; a session of one test area leaves the tag out, because its title names the area;
-  - the question text, and the question image (C08), with a button that opens it in full screen (S09). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
+  - the question image (C08), with a button that opens it in full screen (S09), and under it the question text, as in the real test (D-181). Every question shall have a picture (D-176): until it has one, a drawing in Övning's colours holds the picture's frame, a road to the horizon with the sign of the question's test area, which screen readers skip;
   - the answer options, of which the learner selects exactly one (C07). The car B questions so far have three, and an option can be a text or an image. The selected option takes Övning's turquoise.
 - **Actions:**
   - select an option and answer with Svara, which gives a haptic of its own, one for right and a softer one for wrong, unless Vibrationer is off (D-176);
@@ -385,7 +385,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:**
   - the remaining time in minutes and seconds, on every screen of the exam (C16);
   - the number of the question, such as "Question 12 of 70" (C17);
-  - the question, its image and its options;
+  - the image, the question under it, as in the real test (D-181), and its options;
   - previous, next and the overview.
 - **Actions:** select or change an option, go to the previous or next question, open the overview, read aloud, switch the content language.
 - **States:** not answered; answered. The exam shows no right or wrong, anywhere (SWR-APP-015).
@@ -411,7 +411,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S15 Exam review
 
 - **Purpose:** learn from the exam.
-- **Shows:** every question with the learner's answer, the correct answer and the explanation. A question that was not answered says so.
+- **Shows:** every question, with its image first as in S12 (D-181), the learner's answer, the correct answer and the explanation. A question that was not answered says so.
 - **Actions:** go through the questions, open the law, ask the coach, report an error.
 - **Requirements:** SWR-APP-021, SWR-APP-035, SWR-APP-053.
 
@@ -661,7 +661,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S41 The check of a moment
 
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
-- **Shows:** one question at a time as in practice (S07), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
+- **Shows:** one question at a time as in practice (S07), with its picture or scene first and the question under it (D-181), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
@@ -714,7 +714,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the title "AI-coachen", and under it "Läs coachens svar igen utan att fråga på nytt.";
   - a search field (C45), "Sök i frågor och svar";
   - a row of choices (C46): "Alla", "Vägmärken" when a conversation is about road signs, and each test area with conversations, in the package's order. From S18, "Vägmärken" is chosen, and otherwise "Alla";
-  - the conversations, one for each practice question, the newest first under a line with the day of its latest exchange, as in S17: "I dag", "I går" or "Måndag 21 december". Each is a white card with the practice question in up to two lines, and under it the learner's latest question in one muted line after "Du:".
+  - the conversations, one for each practice question, the newest first under a line with the day of its latest exchange, as in S17: "I dag", "I går" or "Måndag 21 december". Each is a white card with the whole practice question, and under it the learner's latest question in up to two muted lines after "Du:".
 - **Actions:** search, make a choice, and open a conversation, which opens the coach (S17) for its question with all its questions and answers, in the same part's colours. Back goes to the part.
 - **States:**
   - conversations;
@@ -798,7 +798,7 @@ These are the building blocks that the designer specifies with all their variant
 | C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
 | C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
 | C07 | Answer option | S07, S08, S12, S15, S19 | Text or image option. States: not selected, pressed, selected, chosen and right, chosen and wrong, right but not chosen, after the answer, and in the exam | SWR-APP-003, SWR-APP-005, SWR-APP-015, SWR-APP-072 |
-| C08 | Question with image | S07, S12, S15 | Without an image, which in practice shows the drawing that holds its place (D-176), with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004, SWR-APP-224 |
+| C08 | Question with image | S07, S12, S15, S41 | The image first and the question under it, whose text fills each line before it breaks (D-181). Without an image, which in practice shows the drawing that holds its place (D-176), with an image, and with an image that is loading | SWR-APP-003, SWR-APP-004, SWR-APP-224 |
 | C09 | Result of an answer | S08 | Right and wrong, each with an icon and a word | SWR-APP-005 |
 | C10 | Explanation | S08, S15 | The explanation text, the sources, and its actions | SWR-APP-009, SWR-APP-010 |
 | C11 | Legal source | S08, S15, S17 | A link with the name, number and section | SWR-APP-010, SWR-APP-011, SWR-APP-038 |
@@ -955,3 +955,4 @@ Practical notes:
 | 0.48 | 2026-12-22 | D-177: S17 shows three dots that rise in turn until the answer arrives (C29), and in a development build without the API's address a test coach answers, with 3 questions a day and a sheet (C31) when they are used up (WP-149). |
 | 0.49 | 2026-12-22 | D-179: S17 shows the earlier questions and answers of the question under the day, gives haptics on Skicka and on a finished answer, and a notification when an answer finishes in the background (WP-149). |
 | 0.50 | 2026-12-22 | D-180: S45 AI-coachen lists the coach's conversations with a search (C45) and choices (C46), all, road signs and each test area; Övning (S43), the start of an exam (S11) and the road sign library (S18) lead to it, and its conversations open S17 in the part's colours (WP-151). The table of screens says that S43 and S44 are built (WP-137, #324). |
+| 0.51 | 2026-12-22 | D-181: the picture comes first and the question under it in S07, S12, S15 and S41 (C08), as in the real test, and a question's text fills each line before it breaks; S45 shows the whole question. |

@@ -61,6 +61,8 @@
 .checkbar span { flex: 1; height: 6px; border-radius: 3px; }
 .qtext { margin-top: 4px; font-weight: 600; font-size: 20px; line-height: 28px; text-wrap: pretty; }
 .qpic { margin-top: 12px; height: 108px; }
+.qpic.first { margin-top: 8px; }
+.qtext.after { margin-top: 14px; }
 .opts { margin-top: 12px; }
 .opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 14px; background: var(--surface);
   border: 1px solid #d6cfc3; }

@@ -176,9 +176,10 @@ const placeholderOf = sign => `<div class="hcard qpic2 qplace" style="background
     </svg><span class="qsign">${icon(sign, 28, PC.ink)}</span></div>`;
 // The question: in a session of mixed questions its test area as a tag in Övning's colours, as the tags that
 // name what a page shows, and in a session of one area no tag, because the title names the area (D-176).
+// The picture comes first and the question under it, as in the real test (D-181).
 const questionBody = (state, tapOption = -1, { q = Q, tag = false } = {}) => `${tag ? `<span class="atag" style="background:${PC.pill};color:${PC.ink}">${q.area}</span>` : ''}
-    <div class="qtext${tag ? ' tagged' : ''}">${q.text}</div>
     ${q.sign ? placeholderOf(q.sign) : `<div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>`}
+    <div class="qtext">${q.text}</div>
     <div class="popts">${q.options.map((text, i) => optCard(text, kindOf(state, i, q), i === tapOption)).join('')}</div>`;
 // The feedback rises from the foot after Svara, as in Teorikunskap's check (SWR-APP-161): right or wrong, the
 // explanation, its source (S10), Fråga coachen (S17) and Rapportera fel (S20). Nästa fråga stands where the

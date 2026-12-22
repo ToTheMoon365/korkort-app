@@ -23,7 +23,7 @@ window.SPEC = {
     { id: 'fromExpl', kind: 'connector', x: RX, alignTop: 'lesson', dy: 24, w: RW, title: 'An explanation (S08): "Läs om regeln". Approved, not built yet (SWR-APP-048)', link: '../05-practice/flowchart.drawio.svg' },
     { id: 'law', kind: 'connector', x: RX, below: 'fromExpl', gap: 56, w: RW, title: 'The wording of a provision (S10)', link: '../05-practice/flowchart.drawio.svg' },
 
-    { id: 'check', kind: 'screen', cx: MC, below: 'lesson', gap: 120, w: 640, title: 'S41 The check of a moment', items: ['Three to five questions, one at a time, as in practice (S07)', 'After each answer, right or wrong, with the explanation of the right answer', 'At the end, the moment\'s new state', 'The cross closes the check, and the answers given so far set no state'], ux: 'designed', ids: 'SWR-APP-161, SWR-APP-162, SWR-APP-163' },
+    { id: 'check', kind: 'screen', cx: MC, below: 'lesson', gap: 120, w: 640, title: 'S41 The check of a moment', items: ['Three to five questions, one at a time, as in practice (S07), each with its picture first (D-181)', 'After each answer, right or wrong, with the explanation of the right answer', 'At the end, the moment\'s new state', 'The cross closes the check, and the answers given so far set no state'], ux: 'designed', ids: 'SWR-APP-161, SWR-APP-162, SWR-APP-163' },
 
     { id: 'dRight', kind: 'decision', cx: MC, below: 'check', gap: 56, w: 300, h: 120, html: 'Every answer<br>right?' },
     { id: 'gap', kind: 'step', x: 250, below: 'dRight', gap: 80, w: 470, title: '"Delvis" or "Inte förstått"', text: ['At least half right is "Delvis", in orange, and fewer is "Inte förstått", in red (SWR-APP-163).', '"Läs igen" opens the lesson, and "Gör om kontrollen" starts the check again (SWR-APP-177).'] },
