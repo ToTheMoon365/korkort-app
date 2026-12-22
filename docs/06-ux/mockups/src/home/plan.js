@@ -301,10 +301,10 @@ const planSheet = ({ art, title, text, facts = [], yes, no, note = '' }) => `<di
     ${facts.length ? `<div class="facts">${facts.map(([k, v, flag]) => `<div><span>${k}</span><b${flag ? ` style="color:${FLAG[flag].ink}"` : ''}>${v}</b></div>`).join('')}</div>` : ''}
     <div class="btn2">${yes}</div><div class="quiet2">${no}</div>${note ? `<div class="note2">${note}</div>` : ''}<div class="pad2"></div></div>`;
 
-// ---------------------------------------------------------------- a step's sheet (proposed, 2026-12-22)
+// ---------------------------------------------------------------- a step's sheet (D-170)
 
 // The PO tapped "Ett helt prov" in today's session on 2026-12-22, and nothing happened: the rows only showed
-// what the session holds. Proposed: a tap on a step to come opens its sheet (C31), with the drawing of its
+// what the session holds. Approved the same day (D-170): a tap on a step to come opens its sheet (C31), with the drawing of its
 // part, its name, what it holds, why the plan has it today, and Börja for that step. A sheet rather than a
 // start, so that a tap by mistake never starts a whole exam. The facts can end in a link, such as to the
 // questions that an exam's mistakes are made of.
