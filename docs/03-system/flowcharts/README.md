@@ -19,7 +19,7 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [06 Exam](06-exam/README.md) | The exam start with its format and time limit, the questions under time pressure, the overview and the submission, the result and the review. | S11 to S15 | Test version |
 | [07 Road signs](07-road-signs/README.md) | The library of the package's road signs, and the two kinds of sign practice to their end. | S18, S19 | Test version |
 | [08 Progress](08-progress/README.md) | The progress before and with the readiness estimate, the progress in each test area, and the report of an official result. | S16, S21 | Test version |
-| [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. | S17 | Designed, apart from the AI notice |
+| [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; S45 proposed |
 | [10 Access and purchase](10-access-and-purchase/README.md) | Where a locked function leads, and S28, which shows the learner's access and starts a purchase that the API refuses while payments are off. | S28 | Test version |
 | [11 Settings](11-settings/README.md) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices. | S24 to S27 | Test version |
 

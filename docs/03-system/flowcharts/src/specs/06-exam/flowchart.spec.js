@@ -15,7 +15,7 @@ window.SPEC = {
     { id: 'toAccess', kind: 'connector', cx: RC, below: 'gate', gap: 44, w: 430, title: 'Access and purchase: the sign-in or S28', link: '../10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'dEnough', kind: 'decision', cx: MC, below: 'dGate', gap: 64, w: 300, h: 124, html: 'Enough questions<br>for an exam?' },
     { id: 'few', kind: 'state', x: LX, alignMid: 'dEnough', w: LW, title: '"Paketet har ännu inte tillräckligt många frågor för ett prov."', text: ['S11 shows no start, while the content grows.'] },
-    { id: 's11', kind: 'screen', x: MX, below: 'dEnough', gap: 64, w: MW, title: 'S11 "Prov"', items: ['The format: "Frågor: 70", "Frågor som räknas: 65", "Rätt svar som krävs för godkänt: 52" and "Provtid: 50 minuter"', 'The rules: no answers until the exam is submitted, and the time runs on when the learner leaves the app', '"Provtid": "50 minuter, ordinarie provtid", or an extended limit of the format, such as 75 minutes', 'With the free tier: "Gratisprovet är kortare än det riktiga provet.", and "Hela provet" locked'], ux: 'plain', ids: 'SWR-APP-012, SWR-APP-013, SWR-APP-022, SWR-APP-096' },
+    { id: 's11', kind: 'screen', x: MX, below: 'dEnough', gap: 64, w: MW, title: 'S11 "Prov"', items: ['The format: "Frågor: 70", "Frågor som räknas: 65", "Rätt svar som krävs för godkänt: 52" and "Provtid: 50 minuter"', 'The rules: no answers until the exam is submitted, and the time runs on when the learner leaves the app', '"Provtid": "50 minuter, ordinarie provtid", or an extended limit of the format, such as 75 minutes', 'With the free tier: "Gratisprovet är kortare än det riktiga provet.", and "Hela provet" locked', 'With coach conversations in the package: "AI-coachen" with their number (D-180)'], ux: 'plain', ids: 'SWR-APP-012, SWR-APP-013, SWR-APP-022, SWR-APP-096, SWR-APP-239' },
     { id: 'assemble', kind: 'step', x: MX, below: 's11', gap: 64, w: MW, text: ['The app assembles the exam by the format from the release on the phone, and stores it with its end time, so it survives a restart (SWR-APP-012, SWR-APP-018).'] },
     { id: 's12', kind: 'screen', x: MX, below: 'assemble', gap: 56, w: MW, title: 'S12 "Fråga 12 av 70"', text: ['The time left on every screen of the exam, "49 minuter och 12 sekunder kvar". The question, its image and its options, with no right or wrong anywhere (SWR-APP-015). "Föregående" and "Nästa", and on the last question "Översikt".', '"Frågans språk" and read-aloud as in practice. Each answer is stored at once.'], ux: 'plain', ids: 'SWR-APP-015, SWR-APP-016, SWR-APP-018, SWR-APP-062, SWR-APP-064' },
     { id: 's13', kind: 'screen', x: MX, below: 's12', gap: 72, w: MW, title: 'S13 "Översikt"', text: ['"Besvarade: 64 av 70", each question as "besvarad" or "inte besvarad", and the time left. A tap opens a question.', '"Lämna in provet" asks "Vill du lämna in provet?" with "Obesvarade frågor: 6" or "Du har svarat på alla frågor.", and "Lämna in" or "Fortsätt provet".'], ux: 'plain', ids: 'SWR-APP-016, SWR-APP-019' },
@@ -30,6 +30,7 @@ window.SPEC = {
     { id: 'toCoach', kind: 'connector', cx: RC + 15, below: 'toPractice', gap: 28, w: 430, title: 'Coach (S17), about this question', link: '../09-coach/flowchart.drawio.svg' },
 
     { id: 'nFree', kind: 'note', x: LX, alignTop: 's11', dy: 6, w: LW, text: ['The free exam of the free tier: shorter, with its own format and questions, and "Hela provet" locked (SWR-APP-096, D-134, WP-087).'] },
+    { id: 'toConversations', kind: 'connector', cx: LX + LW / 2, alignMid: 's11', w: 300, title: 'Coach: AI-coachen (S45)', link: '../09-coach/conversations.drawio.svg' },
     { id: 'nBack', kind: 'note', x: LX, alignTop: 's12', dy: 30, w: LW, text: ['The phone\'s Back goes between the question and the overview, so an exam is never left by mistake. The learner leaves it only by submitting it, or when its time runs out.'] },
   ],
   edges: [
@@ -40,6 +41,7 @@ window.SPEC = {
     { from: 'dEnough', fs: 'l', to: 'few', ts: 'r', label: { text: 'No' } },
     { from: 'dEnough', fs: 'b', to: 's11', ts: 't', label: { text: 'Yes' } },
     { from: 's11', fs: 'r', fa: 0.9, to: 'toAccess', ts: 'b', label: { text: '"Hela provet", locked', kind: 'link', seg: 0, t: 0.42 } },
+    { from: 's11', fs: 'l', to: 'toConversations', ts: 'r', straight: true, label: { text: 'AI-coachen', kind: 'link' } },
     { from: 's11', fs: 'b', to: 'assemble', ts: 't', label: { text: 'Starta provet', kind: 'button' } },
     { from: 'assemble', fs: 'b', to: 's12', ts: 't' },
     { from: 's12', fs: 'b', to: 's13', ts: 't', label: { text: 'Översikt', kind: 'button' } },

@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.69
+version: 1.70
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2350,6 +2350,66 @@ level: component
 status: approved
 ```
 
+### TC-APP-192 Coach conversations
+
+Ask the coach about one practice question yesterday and about another today, and open AI-coachen from Övning. Expected: today's conversation shows first under I dag and the other under I går, each with its practice question and the learner's latest question, and a tap on a conversation opens the coach for its question with its questions and answers.
+
+```test
+id: TC-APP-192
+title: Coach conversations
+verifies: SWR-APP-235
+level: component
+status: approved
+```
+
+### TC-APP-193 Search in the coach conversations
+
+With three conversations, search for a word of one answer, then for a word of another practice question written in capitals, then for a word in none. Expected: each search shows only the conversation that holds the word, and the last one says that no conversation holds it.
+
+```test
+id: TC-APP-193
+title: Search in the coach conversations
+verifies: SWR-APP-236
+level: component
+status: approved
+```
+
+### TC-APP-194 Choices of the coach conversations
+
+Have conversations about a question whose picture is a road sign and about questions of two test areas, and open AI-coachen from Övning. Expected: the choices are Alla, Vägmärken and the two test areas in the package's order, Alla is chosen, and each other choice shows only its conversations.
+
+```test
+id: TC-APP-194
+title: Choices of the coach conversations
+verifies: SWR-APP-237
+level: component
+status: approved
+```
+
+### TC-APP-195 Coach conversations about road signs
+
+Give the rule a question whose picture is a road sign of the package, one with a road sign as the picture of an option, one that cites the provision of a road sign, and one that does none of these. Expected: the first three are about road signs and the fourth is not.
+
+```test
+id: TC-APP-195
+title: Coach conversations about road signs
+verifies: SWR-APP-238
+level: unit
+status: approved
+```
+
+### TC-APP-196 Ways to the coach conversations
+
+Without coach conversations, open Övning, the start of an exam and the road sign library; then ask the coach about a question with a road sign, and open them again. Expected: without conversations, Övning shows AI-coachen grey and the other two show no way to it; afterwards all three show it with the number of conversations, and the library opens the page with Vägmärken chosen.
+
+```test
+id: TC-APP-196
+title: Ways to the coach conversations
+verifies: SWR-APP-239
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2424,3 +2484,4 @@ status: approved
 | 1.67 | 2026-12-22 | TC-APP-169 to TC-APP-184 passed: the tests named after them in `apps/learner/src/screens/practice.test.tsx`, `secondary.test.tsx`, `report.test.tsx`, `coach.test.tsx`, `image.test.tsx` and `haptics.test.tsx`, and in `apps/learner/src/practice/sessionEnd.test.ts` and `legalBasis.test.ts` (WP-137). |
 | 1.68 | 2026-12-22 | D-177: TC-APP-185 to TC-APP-188 test the test coach of a development build, its questions of the day, the typing dots and the sheet when the free questions of the day are used up (WP-149). |
 | 1.69 | 2026-12-22 | D-179: TC-APP-189 to TC-APP-191 test the haptics of the coach, its history on the device and the notification of an answer that arrives in the background (WP-149). |
+| 1.70 | 2026-12-22 | D-180: TC-APP-192 to TC-APP-196 test the page of the coach conversations, its search and choices, the rule for a conversation about road signs and the ways to the page (WP-151). |

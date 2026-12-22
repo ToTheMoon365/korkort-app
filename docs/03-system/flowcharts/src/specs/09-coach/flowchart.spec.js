@@ -7,9 +7,9 @@ window.SPEC = {
   id: 'coach',
   name: 'Coach',
   title: 'The coach (S17)',
-  subtitle: 'The learner asks the coach a follow-up question about a practice question, and reads the answer as it arrives. Drawn from the learner app (CoachScreen.tsx and coach/) and the API (coach.ts and bedrock.ts) as they are today, with the screen ID of the UX specification. S17 is built as the PO approved it in WP-137 (D-175), with the tag and the colours of the part that opens it, Övning or Prov; the AI notice is still a plain version. A development build without the API\'s address has a test coach on the phone, so that the coach can be tried before the pilot\'s server runs (D-177, WP-149).',
+  subtitle: 'The learner asks the coach a follow-up question about a practice question, and reads the answer as it arrives. Drawn from the learner app (CoachScreen.tsx and coach/) and the API (coach.ts and bedrock.ts) as they are today, with the screen ID of the UX specification. S17 is built as the PO approved it in WP-137 (D-175), with the tag and the colours of the part that opens it, Övning or Prov, or Vägmärken through a conversation of AI-coachen (S45, D-180); the AI notice is still a plain version. A development build without the API\'s address has a test coach on the phone, so that the coach can be tried before the pilot\'s server runs (D-177, WP-149).',
   nodes: [
-    { id: 'in', kind: 'connector', cx: MC, y: 0, w: 460, title: 'Practice S08, or the exam review S15: "Fråga coachen"', link: '../05-practice/flowchart.drawio.svg' },
+    { id: 'in', kind: 'connector', cx: MC, y: 0, w: 560, title: 'Practice S08, the exam review S15 or a conversation of S45', link: '../05-practice/flowchart.drawio.svg' },
     { id: 'dLock', kind: 'decision', cx: MC, below: 'in', gap: 56, w: 300, h: 124, html: 'Access to<br>the package?' },
     { id: 'locked', kind: 'state', x: RX, alignMid: 'dLock', w: RW, title: '"Fråga coachen" shows locked', text: ['The sign-in then opens the coach about the question (SWR-APP-152), or S28 when the account has no access (D-134).'] },
     { id: 'toAccess', kind: 'connector', cx: RC, below: 'locked', gap: 44, w: 420, title: 'Access and purchase: the sign-in or S28', link: '../10-access-and-purchase/flowchart.drawio.svg' },

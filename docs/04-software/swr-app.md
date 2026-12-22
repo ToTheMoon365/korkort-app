@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.71
+version: 1.72
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1065,6 +1065,91 @@ parents: SYS-029
 sources: D-179
 verification: test
 rationale: The learner can leave the app while the coach answers, and no text of the conversation shows on a locked screen.
+```
+
+### SWR-APP-235 Coach conversations
+
+The app shall show the coach exchanges of the studied package on a page of their own as one conversation for each practice question, the most recent conversation first under the day of its latest exchange, and open the coach with the whole history for a conversation that the learner chooses.
+
+```req
+id: SWR-APP-235
+title: Coach conversations
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180, D-179
+verification: test
+rationale: The learner finds an earlier answer without answering its question again, as the PO asked on 2026-12-22.
+```
+
+### SWR-APP-236 Search in the coach conversations
+
+The page of the coach conversations shall show only the conversations whose practice question, learner's questions or coach's answers contain the search text, regardless of capital letters.
+
+```req
+id: SWR-APP-236
+title: Search in the coach conversations
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The history grows quickly, as the PO said on 2026-12-22.
+```
+
+### SWR-APP-237 Choices of the coach conversations
+
+The page of the coach conversations shall offer the choices all, road signs and one for each test area of the package in the package's order, and show each choice other than all only when it has conversations.
+
+```req
+id: SWR-APP-237
+title: Choices of the coach conversations
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The learner narrows a long history by topic, and the page fills its choices from the questions without asking the learner for anything.
+```
+
+### SWR-APP-238 Coach conversations about road signs
+
+The app shall count a coach conversation as one about road signs when the picture of its practice question or of one of its options is a road sign of the package, or when the question cites a provision, by its name, number and section, that a road sign of the package cites.
+
+```req
+id: SWR-APP-238
+title: Coach conversations about road signs
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The questions need no field of their own, so the rule holds for every bank as it is imported.
+```
+
+### SWR-APP-239 Ways to the coach conversations
+
+The app shall lead to the page of the coach conversations from Övning, from the start of an exam when the package has coach conversations, and from the road sign library, with the choice road signs made, when the package has coach conversations about road signs.
+
+```req
+id: SWR-APP-239
+title: Ways to the coach conversations
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-029
+sources: D-180
+verification: test
+rationale: The way stands only where the questions come from, as the PO asked on 2026-12-22.
 ```
 
 ## 6. Study content
@@ -4052,3 +4137,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.69 | 2026-12-22 | The PO accepted SWR-APP-213 to SWR-APP-227 and the change to SWR-APP-010 on 2026-12-22. They are verified, because TC-APP-169 to TC-APP-184 passed (WP-137). |
 | 1.70 | 2026-12-22 | D-177 adds the test coach of a development build without the API's address: SWR-APP-228 its answer, SWR-APP-229 its 3 questions a day, SWR-APP-230 the typing dots of every coach answer and SWR-APP-231 the sheet when the free questions of the day are used up (WP-149). |
 | 1.71 | 2026-12-22 | D-179 adds the haptics of the coach (SWR-APP-232), its history on the device (SWR-APP-233) and a notification when its answer arrives in the background (SWR-APP-234) (WP-149). |
+| 1.72 | 2026-12-22 | D-180 adds the page of the coach conversations: SWR-APP-235 the conversations, SWR-APP-236 the search, SWR-APP-237 the choices, SWR-APP-238 the rule for a conversation about road signs and SWR-APP-239 the ways from Övning, the start of an exam and the road sign library (WP-151). |
