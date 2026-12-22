@@ -276,7 +276,7 @@ const planScreen = (P, { to = '', gap = 12, button = 'Börja', sheet = '', time 
 // After the sheet is drawn and the font is in, each scrolled page moves so that its card stands 84 + `gap` dp
 // from the top, under the bar, or so that its end stands 20 dp over the fade of the foot.
 const scrollFrames = () => document.querySelectorAll('[data-to]').forEach(part => {
-  if (part.dataset.to === 'end') { part.style.top = `${n(672 - part.offsetHeight)}px`; return; }
+  if (part.dataset.to === 'end') { part.style.top = `${n(+(part.dataset.end ?? 672) - part.offsetHeight)}px`; return; }
   const card = part.querySelector(`.${part.dataset.to}`);
   if (card) part.style.top = `${n(84 + +part.dataset.gap - card.offsetTop)}px`;
 });

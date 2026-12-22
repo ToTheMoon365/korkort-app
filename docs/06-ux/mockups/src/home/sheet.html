@@ -680,14 +680,14 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const ROW2 = TOP + PH + 230, SIDE = X(6), SIDE_W = PW;
   SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 180;
   title = "Övning: the whole flow, from Home's door to every page under it";
-  sub = `WP-137 (#304), as the PO asked on 2026-12-22: every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer. The question is a sample written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `WP-137 (#304), as the PO asked and approved on 2026-12-22: every screen from the tap on Övning's door, with a premium feel, in Övning's turquoise, which comes from its door on Home. The top row is the way through a session, and a ring marks where the learner taps. The bottom row holds the sheets and pages that open from a question and its answer. The question is a sample written from the law. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const row1 = [
     [PRACTICE_VIEW.home(), 'S01 Home', 'Elin taps Övning',
       `Övning's door, in turquoise, with her weakest area as its line.`],
     [PRACTICE_VIEW.start(), 'S43 Övning', 'Börja öva',
       `Öva härnäst is her weakest area, and Börja öva starts it. A tap on an area or on a way to practise starts that instead.`],
     [PRACTICE_VIEW.question(), 'S07 The question', 'one at a time',
-      `The tally of the session in Övning's tag, Spara and Lyssna at the top, the question, its picture and three answers. Svara waits in grey until she chooses.`],
+      `The tally of the session, Spara and Lyssna at the top. Elin has Arabic as her second language, so AR over the question shows it, its answers and its explanation in Arabic, and then SV shows them in Swedish again (D-117). Svara waits in grey.`],
     [PRACTICE_VIEW.chosen(), 'S07 An answer chosen', 'Svara',
       `The chosen answer takes Övning's turquoise, and Svara turns blue.`],
     [PRACTICE_VIEW.wrong(), 'S08 The answer', 'wrong',
@@ -730,15 +730,17 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <h2>Övning's theme</h2>
     <ul>
       <li><b>Turquoise from Övning's door</b> on every page and sheet below it. Green, orange and red keep their meaning, and the button keeps the app's blue.</li>
+      <li><b>The button at the foot</b> stands where Home has Börja and Teorikunskap has its button, and a quiet link stands over it (D-162).</li>
     </ul>
     <div class="gap"></div>
-    <h2>For the PO's yes or no</h2>
+    <h2>Approved by the PO on 2026-12-22</h2>
     <ul>
       <li><b>S44, new</b>: a summary at the end of a session and of Mina fel.</li>
       <li><b>S10 and S20 as sheets</b> over the answer, so that the learner keeps their place.</li>
       <li><b>Rätt and Inte riktigt</b>, as in Teorikunskap's check, in place of Rätt! and Fel.</li>
       <li><b>Blandade frågor</b> in place of Blandat från alla områden.</li>
       <li><b>The coach's scope</b> under its title, and <b>Vad undrar du om frågan?</b> in place of Din fråga till coachen.</li>
+      <li><b>One language button</b>, only with a second language: AR on a Swedish question and SV on an Arabic one, in place of two buttons.</li>
     </ul></div>`);
 } else if (VIEW === 'practiceone') {
   const kind = new URLSearchParams(location.search).get('kind') || 'elin';

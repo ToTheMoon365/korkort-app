@@ -106,13 +106,17 @@ const SIGN_IN_ROW = `<div class="prow signin"><span class="lockround" style="bac
 const PR_TITLE = heading('Öva inför provet', `${BANK} frågor i fem områden. Appen väljer nästa fråga efter dina svar.`);
 // The page's button where every screen has it, in the app's blue. `off` greys it while it waits, `tap` marks
 // it as the place the learner taps next in the sheets of the flow, and `quiet` adds a link under it.
-const footOf = (label, { off = false, tap = false, quiet: link = '' } = {}) => footer({ labels: [[label, 1]], quiet: link ? [['centre', 1, 0, link]] : [] })
-  .replace('class="btn"', `class="btn${off ? ' off' : ''}${tap ? ' tap" data-tx=".78' : ''}"`);
+// The foot: the page's button where Home has Börja and Teorikunskap has its button, 50 dp over the bottom
+// edge, and a quiet link over it when the page has one (D-162).
+const BUTTON_TOP = 754;
+const footOf = (label, { off = false, tap = false, quiet: link = '' } = {}) => `<div class="foot" style="top:${BUTTON_TOP - (link ? 56 : 0)}px">
+    ${link ? `<div class="quiet overbtn"><div class="centre">${link}</div></div>` : ''}
+    <div class="btn${off ? ' off' : ''}${tap ? ' tap" data-tx=".78' : ''}"><span>${label}</span></div></div>`;
 // The back button and the tag of Övning, the page, and the page's button at the foot. `to` scrolls the page
 // to its end, under the bar of the back button.
 const practiceScreen = (body, { button = 'Börja öva', to = '', tap = false } = {}) => `<div class="phone">
-    <div class="layer"><div class="part prpage"${to ? ` data-to="${to}" data-gap="12"` : ''}>${PR_TITLE}${body}</div></div>
-    ${to ? '<div class="bar"></div>' : ''}<div class="footfade"></div>
+    <div class="layer"><div class="part prpage"${to ? ` data-to="${to}" data-gap="12" data-end="${BUTTON_TOP - 16}"` : ''}>${PR_TITLE}${body}</div></div>
+    ${to ? '<div class="bar"></div>' : ''}<div class="footfade low"></div>
     <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${partPill(PC)}</div>
     <div class="gb"></div>${footOf(button, { tap })}${statusBar}</div>`;
 const ELIN_PAGE = `${weakestHero(ELIN_SHARES)}${areasByShare(ELIN_SHARES)}${moreWays({ mistakes: 14, saved: 6 })}`;
@@ -148,7 +152,10 @@ const kindOf = (state, i) => {
   if (state === 'right') return i === Q.right ? 'right' : '';
   return '';
 };
-const questionBody = (state, tapOption = -1) => `<div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
+// With a second language (D-117), one button over the question names the other language: AR while the
+// question shows in Swedish, and SV while it shows in Arabic. Without one, the button is not there.
+const questionBody = (state, tapOption = -1, other = 'AR') => `<div class="qhead"><div class="qlabel" style="color:${PC.ink}">${Q.area}</div>
+      ${other ? `<span class="qlang" style="color:${PC.ink};background:${PC.pill}">${icon('languages', 18, PC.ink, 2)}<b>${other}</b></span>` : ''}</div>
     <div class="qtext">${Q.text}</div>
     <div class="hcard qpic2" style="background:${PC.tint}">${prScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
     <div class="popts">${Q.options.map((text, i) => optCard(text, kindOf(state, i), i === tapOption)).join('')}</div>`;
@@ -166,7 +173,7 @@ const feedbackSheet = right => `<div class="prfeed ${right ? 'ok' : 'bad'}">
 // over it, and the bar gets its line.
 const sessionScreen = ({ state, tally, button, off = false, saved = false, feedback = '', sheet = '', tap = '', tapOption = -1 }) => `<div class="phone">
     <div class="layer"><div class="part qpart"${feedback ? ' data-feed="1"' : ''}>${questionBody(state, tapOption)}</div></div>
-    ${feedback ? '<div class="bar"></div>' : '<div class="footfade"></div>'}${feedback}
+    ${feedback ? '<div class="bar"></div>' : '<div class="footfade low"></div>'}${feedback}
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
     <span class="tally" style="background:${PC.pill};color:${PC.ink}">${tally[0]} av ${tally[1]} rätt</span>
     <div class="qtools"><span class="qround">${icon(saved ? 'bookmark-check' : 'bookmark', 20, saved ? PC.ink : 'var(--text)', 2)}</span>
@@ -189,7 +196,7 @@ const endScreen = ({ title, sub, figure, strip, line, middle = '', rows, tap = t
       <div class="hcard prhero"><div class="prtop"><div class="say"><div class="hl" style="color:${PC.ink}">Dina svar</div><div class="t">${figure}</div></div><div class="prart">${practiceIcon2(56)}</div></div>
         <div class="hmeter"><div class="strip">${strip.map(right => `<i style="background:${fillOf(right ? FLAG.good : FLAG.wrong)}"></i>`).join('')}</div></div>
         <div class="hline">${line}</div></div>${middle}${rows}</div></div>
-    <div class="footfade"></div>
+    <div class="footfade over"></div>
     <div class="round">${icon('x', 24, 'var(--text)')}</div><div class="crumb">${partPill(PC)}</div>
     <div class="gb"></div>${footOf('Klar', { tap, quiet: 'Öva vidare' })}${statusBar}</div>`;
 const planRow = minutes => moreRow(planIcon(ELIN.share), 'Din plan', quiet(`Idag ${minutes} av 30 minuter`));
