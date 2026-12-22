@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.70
+version: 1.71
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2275,7 +2275,7 @@ id: TC-APP-185
 title: Test coach
 verifies: SWR-APP-228
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-186 Test coach's questions of the day
@@ -2287,7 +2287,7 @@ id: TC-APP-186
 title: Test coach's questions of the day
 verifies: SWR-APP-229
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-187 Coach typing indicator
@@ -2299,7 +2299,7 @@ id: TC-APP-187
 title: Coach typing indicator
 verifies: SWR-APP-230
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-188 Sheet when the free questions are used up
@@ -2311,7 +2311,7 @@ id: TC-APP-188
 title: Sheet when the free questions are used up
 verifies: SWR-APP-231
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-189 Coach haptics
@@ -2323,7 +2323,7 @@ id: TC-APP-189
 title: Coach haptics
 verifies: SWR-APP-232
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-190 Coach history
@@ -2335,7 +2335,7 @@ id: TC-APP-190
 title: Coach history
 verifies: SWR-APP-233
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-191 Notification of a coach answer
@@ -2347,7 +2347,7 @@ id: TC-APP-191
 title: Notification of a coach answer
 verifies: SWR-APP-234
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-192 Coach conversations
@@ -2359,7 +2359,7 @@ id: TC-APP-192
 title: Coach conversations
 verifies: SWR-APP-235
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-193 Search in the coach conversations
@@ -2371,7 +2371,7 @@ id: TC-APP-193
 title: Search in the coach conversations
 verifies: SWR-APP-236
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-194 Choices of the coach conversations
@@ -2383,7 +2383,7 @@ id: TC-APP-194
 title: Choices of the coach conversations
 verifies: SWR-APP-237
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-195 Coach conversations about road signs
@@ -2395,7 +2395,7 @@ id: TC-APP-195
 title: Coach conversations about road signs
 verifies: SWR-APP-238
 level: unit
-status: approved
+status: passed
 ```
 
 ### TC-APP-196 Ways to the coach conversations
@@ -2407,7 +2407,7 @@ id: TC-APP-196
 title: Ways to the coach conversations
 verifies: SWR-APP-239
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -2485,3 +2485,4 @@ status: approved
 | 1.68 | 2026-12-22 | D-177: TC-APP-185 to TC-APP-188 test the test coach of a development build, its questions of the day, the typing dots and the sheet when the free questions of the day are used up (WP-149). |
 | 1.69 | 2026-12-22 | D-179: TC-APP-189 to TC-APP-191 test the haptics of the coach, its history on the device and the notification of an answer that arrives in the background (WP-149). |
 | 1.70 | 2026-12-22 | D-180: TC-APP-192 to TC-APP-196 test the page of the coach conversations, its search and choices, the rule for a conversation about road signs and the ways to the page (WP-151). |
+| 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |

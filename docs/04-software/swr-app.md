@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.72
+version: 1.73
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -956,7 +956,7 @@ A development build of the app without the API's address shall answer the learne
 id: SWR-APP-228
 title: Test coach in a development build
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -973,7 +973,7 @@ The test coach shall allow 3 questions per calendar day of the device, and the c
 id: SWR-APP-229
 title: Test coach's questions of the day
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-037
@@ -990,7 +990,7 @@ Until the first part of the coach's answer arrives, the app shall show in the co
 id: SWR-APP-230
 title: Coach typing indicator
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-036
@@ -1007,7 +1007,7 @@ When the answer to the test coach's last question of the day has arrived, the ap
 id: SWR-APP-231
 title: Sheet when the free questions are used up
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-037
@@ -1024,7 +1024,7 @@ The app shall give a light haptic when the learner sends a coach question and a 
 id: SWR-APP-232
 title: Coach haptics
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1041,7 +1041,7 @@ The app shall keep each finished coach exchange on the device, and show the earl
 id: SWR-APP-233
 title: Coach history
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1058,7 +1058,7 @@ When the coach's answer arrives in full while the app is in the background, the 
 id: SWR-APP-234
 title: Notification of a coach answer
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1075,7 +1075,7 @@ The app shall show the coach exchanges of the studied package on a page of their
 id: SWR-APP-235
 title: Coach conversations
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1092,7 +1092,7 @@ The page of the coach conversations shall show only the conversations whose prac
 id: SWR-APP-236
 title: Search in the coach conversations
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1109,7 +1109,7 @@ The page of the coach conversations shall offer the choices all, road signs and 
 id: SWR-APP-237
 title: Choices of the coach conversations
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1126,7 +1126,7 @@ The app shall count a coach conversation as one about road signs when the pictur
 id: SWR-APP-238
 title: Coach conversations about road signs
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1143,7 +1143,7 @@ The app shall lead to the page of the coach conversations from Övning, from the
 id: SWR-APP-239
 title: Ways to the coach conversations
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -4138,3 +4138,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.70 | 2026-12-22 | D-177 adds the test coach of a development build without the API's address: SWR-APP-228 its answer, SWR-APP-229 its 3 questions a day, SWR-APP-230 the typing dots of every coach answer and SWR-APP-231 the sheet when the free questions of the day are used up (WP-149). |
 | 1.71 | 2026-12-22 | D-179 adds the haptics of the coach (SWR-APP-232), its history on the device (SWR-APP-233) and a notification when its answer arrives in the background (SWR-APP-234) (WP-149). |
 | 1.72 | 2026-12-22 | D-180 adds the page of the coach conversations: SWR-APP-235 the conversations, SWR-APP-236 the search, SWR-APP-237 the choices, SWR-APP-238 the rule for a conversation about road signs and SWR-APP-239 the ways from Övning, the start of an exam and the road sign library (WP-151). |
+| 1.73 | 2026-12-22 | The PO accepted SWR-APP-228 to SWR-APP-239 on 2026-12-22 after testing them on the phone. They are verified, because TC-APP-185 to TC-APP-196 passed (WP-149, WP-151). |
