@@ -12,19 +12,29 @@ options:
   - id: a
     text:
       sv: 'Svavelsyra.'
+    explanation:
+      sv: 'Fel. Svavelsyran finns redan i batteriet. Det som försvinner när batteriet laddas är vatten, så det är destillerat vatten du ska fylla på.'
   - id: b
     correct: true
     text:
       sv: 'Destillerat vatten.'
+    explanation:
+      sv: 'Rätt. När batteriet laddas försvinner vatten ur batterivätskan, medan svavelsyran blir kvar. Fyll därför på destillerat vatten, som inte innehåller ämnen som kan skada batteriet. Många moderna batterier är underhållsfria och kan inte fyllas på.'
   - id: c
     text:
       sv: 'T-sprit'
+    explanation:
+      sv: 'Fel. T-sprit hör inte hemma i ett bilbatteri. Fyll på destillerat vatten.'
   - id: d
     text:
       sv: 'K-sprit'
+    explanation:
+      sv: 'Fel. K-sprit hör inte hemma i ett bilbatteri. Fyll på destillerat vatten.'
   - id: e
     text:
       sv: 'Glykol.'
+    explanation:
+      sv: 'Fel. Glykol används i kylarvätskan, inte i batteriet. Fyll på destillerat vatten.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -34,4 +44,17 @@ sources:
     section: 2 kap. 3 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 3 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

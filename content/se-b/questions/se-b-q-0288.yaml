@@ -12,38 +12,48 @@ options:
   - id: a
     text:
       sv: 'Jag ska alltid köra om till vänster'
+    explanation:
+      sv: 'Fel. Ett fordon som används vid väghållningsarbete får köras om till höger, om omständigheterna kräver det och du är särskilt försiktig. Det beror alltså på situationen.'
   - id: b
     text:
       sv: 'Jag ska alltid köra om till höger'
+    explanation:
+      sv: 'Fel. Du får köra om till höger om omständigheterna kräver det och du är särskilt försiktig, men annars kör du om till vänster som vanligt. Det beror alltså på situationen.'
   - id: c
     correct: true
     text:
       sv: 'Jag får köra om antingen till vänster eller till höger beroende på situationen'
+    explanation:
+      sv: 'Rätt. Vid väghållningsarbete får omkörning av fordon som används i arbetet ske till höger, om omständigheterna kräver det och särskild försiktighet iakttas. Annars kör du om till vänster som vanligt.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 3 kap. 2 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 30 §
-  - name: Trafikförordningen
-    number: 1998:1276
     section: 3 kap. 31 §
   - name: Trafikförordningen
     number: 1998:1276
-    section: 3 kap. 32 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 33 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 36 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 37 §
-  - name: Trafikförordningen
-    number: 1998:1276
-    section: 3 kap. 38 §
+    section: 12 kap. 1 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 31 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 12 kap. 1 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

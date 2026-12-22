@@ -12,13 +12,19 @@ options:
   - id: a
     text:
       sv: 'Jag kör med lågt lufttryck i däcken'
+    explanation:
+      sv: 'Fel. Lågt lufttryck ökar rullmotståndet, och då ökar bränsleförbrukningen. Bilen blir också sämre att styra.'
   - id: b
     text:
       sv: 'Jag blandar karburatorsprit i bensinen vintertid'
+    explanation:
+      sv: 'Fel. Karburatorsprit minskar inte bränsleförbrukningen. Den används för att förhindra isbildning i bränslesystemet.'
   - id: c
     correct: true
     text:
       sv: 'Jag stänger av luftkonditioneringen när den inte behövs'
+    explanation:
+      sv: 'Rätt. Luftkonditioneringen drivs av motorn och ökar bränsleförbrukningen. Stäng av den när den inte behövs.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -28,4 +34,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

@@ -13,15 +13,23 @@ options:
     correct: true
     text:
       sv: 'Ca 1 timme'
+    explanation:
+      sv: 'Rätt. Vid 0 °C räcker ungefär en timme för att motorn ska bli tillräckligt varm. Längre tid ger knappt någon ytterligare effekt och förbrukar bara mer el. Ju kallare det är, desto längre tid behövs.'
   - id: b
     text:
       sv: 'Ca 3 timmar'
+    explanation:
+      sv: 'Fel. Vid 0 °C räcker ungefär en timme. Längre tid ger knappt någon ytterligare effekt och förbrukar bara mer el.'
   - id: c
     text:
       sv: 'Ca 5 timmar'
+    explanation:
+      sv: 'Fel. Vid 0 °C räcker ungefär en timme. Längre tid ger knappt någon ytterligare effekt och förbrukar bara mer el.'
   - id: d
     text:
       sv: 'Ca 10 timmar'
+    explanation:
+      sv: 'Fel. Vid 0 °C räcker ungefär en timme. Längre tid ger knappt någon ytterligare effekt och förbrukar bara mer el.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

@@ -12,16 +12,24 @@ options:
   - id: a
     text:
       sv: 'Mötande fordon'
+    explanation:
+      sv: 'Fel. Mötande fordon är en risk, men på landsväg är det störst risk att du krockar med fordon bakifrån, som kör på dig eller försöker köra om när du saktar in för att svänga.'
   - id: b
     text:
       sv: 'Fordon från vänster'
+    explanation:
+      sv: 'Fel. Fordon från vänster är en risk, men på landsväg är det störst risk att du krockar med fordon bakifrån, som kör på dig eller försöker köra om när du saktar in för att svänga.'
   - id: c
     correct: true
     text:
       sv: 'Fordon bakifrån'
+    explanation:
+      sv: 'Rätt. När du saktar in eller stannar för att svänga vänster på en landsväg kan förare bakom dig missa det eller försöka köra om dig. Visa i god tid att du ska svänga, och håll koll i backspegeln.'
   - id: d
     text:
       sv: 'Fordon från höger'
+    explanation:
+      sv: 'Fel. Fordon från höger är en risk, men på landsväg är det störst risk att du krockar med fordon bakifrån, som kör på dig eller försöker köra om när du saktar in för att svänga.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 4 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

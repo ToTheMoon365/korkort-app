@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Nej, resans längd gör ingen skillnad på mängden avgasutsläpp per kilometer'
+    explanation:
+      sv: 'Fel. En kall motor och en kall katalysator ger mycket större utsläpp, och på en kort resa hinner de inte bli varma. Därför ger korta resor mer avgaser per kilometer.'
   - id: b
     correct: true
     text:
       sv: 'Ja, en kort bilresa medför större mängd avgasutsläpp per kilometer än en lång bilresa'
+    explanation:
+      sv: 'Rätt. Motorn och katalysatorn behöver bli varma för att fungera bra. På en kort resa hinner de inte det, och då blir utsläppen per kilometer mycket större än på en lång resa.'
   - id: c
     text:
       sv: 'Ja, en lång bilresa medför större mängd avgasutsläpp per kilometer än en kort bilresa'
+    explanation:
+      sv: 'Fel. Det är tvärtom. På en kort resa hinner motorn och katalysatorn inte bli varma, och då blir utsläppen per kilometer större.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 2 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

@@ -12,17 +12,30 @@ options:
   - id: a
     text:
       sv: 'Jag kan förutse andras misstag och därmed undvika olyckor.'
+    explanation:
+      sv: 'Fel. Att förutse andras misstag handlar om uppmärksamhet och erfarenhet. Självkontroll gör att du kan behålla lugnet i stressiga situationer.'
   - id: b
     text:
       sv: 'Jag kan reagera snabbt med bromsen när det är nödvändigt.'
+    explanation:
+      sv: 'Fel. Att reagera snabbt handlar om reaktionsförmåga. Självkontroll gör att du kan behålla lugnet i stressiga situationer.'
   - id: c
     correct: true
     text:
       sv: 'Jag kan bevara mitt lugn även i stressiga trafiksituationer.'
+    explanation:
+      sv: 'Rätt. Med bra självkontroll kan du behålla lugnet när det blir stressigt, till exempel när någon annan gör ett misstag eller trafiken står still. Då fortsätter du att fatta säkra beslut i stället för att reagera med ilska.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
     section: 4 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 4 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z

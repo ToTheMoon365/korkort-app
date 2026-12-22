@@ -13,15 +13,23 @@ options:
     correct: true
     text:
       sv: 'Jag undviker onödiga stopp genom att planera körningen'
+    explanation:
+      sv: 'Rätt. Varje stopp och ny acceleration kostar bränsle. Om du planerar körningen och ser långt fram kan du ofta rulla in mot ett rödljus eller en kö i stället för att stanna helt.'
   - id: b
     text:
       sv: 'Jag använder motorbromsning så lite som möjligt'
+    explanation:
+      sv: 'Fel. Motorbromsning är bra för miljön. När du släpper gasen med växeln i stänger moderna motorer av bränsletillförseln.'
   - id: c
     text:
       sv: 'Jag kör med kort avstånd till framförvarande'
+    explanation:
+      sv: 'Fel. Ett kort avstånd gör att du måste bromsa och accelerera oftare, och det ökar utsläppen. Det ökar också risken att du kör på bilen framför.'
   - id: d
     text:
       sv: 'Jag accelererar snabbt och med full gas efter varje växling'
+    explanation:
+      sv: 'Fel. Snabba accelerationer med full gas ökar bränsleförbrukningen och utsläppen. Accelerera i stället med måttlig gas och växla upp tidigt.'
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -31,4 +39,17 @@ sources:
     section: 3 kap. 2 §
 origin:
   work: original
-  ai: false
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 2 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
+  - version: 1
+    language: sv
+    against: Transportstyrelsens föreskrifter om kursplan, behörighet B (TSFS 2011:20) 3 kap. 2 §
+    result: passed
+    verifier: { kind: agent, name: claude-code, model: claude-opus-5-5 }
+    at: 2026-12-22T18:40:48Z
