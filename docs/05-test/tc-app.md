@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.58
+version: 1.59
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1990,6 +1990,54 @@ level: component
 status: approved
 ```
 
+### TC-APP-162 Sheet of a step
+
+Render Din plan in Swedish, at 200 % text size and with TalkBack, for a learner whose session holds two moments, the first of them the step of now. Tap the second moment, tap Inte nu, tap the second moment again and tap Börja. Expected: TalkBack reads each step as a button with its name, what it holds and its minutes. The sheet shows the drawing of Teorikunskap, the moment's name, Kontroll och 10 frågor, its minutes and its reason, with Börja and Inte nu. Inte nu closes it, and nothing starts. Börja starts the second moment's check, not the first moment's.
+
+```test
+id: TC-APP-162
+title: Sheet of a step
+verifies: SWR-APP-206
+level: component
+status: approved
+```
+
+### TC-APP-163 Reasons of the steps
+
+Give the plan's rules a moment not done while the plan ranks by test area and before it does, a moment partly understood, a moment not understood, the practice of the mistakes of an exam taken today and of one taken yesterday, the checks of their moments, an exam simulation, the questions from all test areas, the warm-up on the test day and after a pause, the repetition and the weak questions. Expected: the moment not done gets its test area as the weakest once the plan ranks by test area, and the plan's order before; the moments partly and not understood get what their checks showed; the mistakes and the checks get today or yesterday; and each other step gets the reason of its kind.
+
+```test
+id: TC-APP-163
+title: Reasons of the steps
+verifies: SWR-APP-207
+level: unit
+status: approved
+```
+
+### TC-APP-164 Facts of a step
+
+Render Din plan in Swedish for a learner whose session is an exam simulation of a package whose exam has 12 questions, 10 of them scored, 15 minutes and a pass mark of 8, and tap it. Then render it for a learner whose session is the practice of 5 mistakes of yesterday's exam, 3 in Trafikregler and 2 in Miljö, tap it and tap the link to the questions. Expected: the exam's sheet shows 12 frågor, 10 of them counted, 15 minutes and 8 right to pass. The sheet of the mistakes shows Trafikregler 3 fel over Miljö 2 fel, and the link Se de 5 frågorna opens the review of that exam with those 5 questions only.
+
+```test
+id: TC-APP-164
+title: Facts of a step
+verifies: SWR-APP-208
+level: component
+status: approved
+```
+
+### TC-APP-165 Steps done today opened
+
+Render Din plan in Swedish for a learner who has done the check of a moment today, which gave Delvis with one question wrong, and has submitted an exam simulation today. Tap the moment, close the dialog, and tap the exam. Expected: the moment opens the dialog of its state as in Boken, with Delvis förstått, 3 av 4 rätt and the question answered wrong without its answer. The exam opens its review.
+
+```test
+id: TC-APP-165
+title: Steps done today opened
+verifies: SWR-APP-209
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -2053,3 +2101,4 @@ status: approved
 | 1.56 | 2026-12-21 | WP-140: TC-APP-038, TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass in the automated tests of the core, the store and the app. TC-APP-146 passes in the analysis of 1,000 learners at each level, which `pnpm simulate:plan` runs: of the learners whose test is 21 days or more ahead, 95.1 % who had just begun, 98.6 % who had studied some and 97.8 % whose test was soon are kortklar on the test day. The tests run its first 100 learners at each level against the same target. TC-APP-160 gives answers that give its mastery estimates of 0.79, 0.58 and 0.91, because the answers of 1.55 could not give 0.7, 0.6 and 0.9, and the expected order stays the same. |
 | 1.57 | 2026-12-21 | D-168: TC-APP-153 expects the title Kortklar with the day since when under it, and each title on one line. |
 | 1.58 | 2026-12-22 | D-169: TC-APP-161 for the steps done today, folded into one row from the second. |
+| 1.59 | 2026-12-22 | D-170: TC-APP-162 to TC-APP-165 for a tap on a step of today's session: the sheet of a step, the reasons, the facts of an exam and of an exam's mistakes, and the steps done today opened. |

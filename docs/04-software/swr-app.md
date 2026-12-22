@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.59
+version: 1.60
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3261,6 +3261,74 @@ verification: test
 rationale: On a long day the steps done would fill the card, so that what comes next falls out of sight (D-169). One row keeps the card short and still says what the day gave, and the steps stay one tap away.
 ```
 
+### SWR-APP-206 Sheet of a step
+
+When the learner taps a planned step of today's session, the app shall show a sheet with the drawing of the part where the step is done, the step's name, what it holds, its minutes and its reason (SWR-APP-207), with a button that starts that step and a button that closes the sheet.
+
+```req
+id: SWR-APP-206
+title: Sheet of a step
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-170
+verification: test
+rationale: A learner who taps a step wants to know what it is and why it comes today (D-170). The sheet answers both, and its button starts the step that the learner chose, also before the step of now, since the plan guides and the learner chooses. A sheet rather than a start keeps a tap by mistake from starting a whole exam.
+```
+
+### SWR-APP-207 Reason of a step
+
+The app shall give each planned step of today's session the reason that the plan has it: for a moment, its test area as the learner's weakest while the plan ranks the moments by test area, the plan's order before that, and what its latest check showed once it has one; for the practice of an exam's mistakes and for the checks of their moments, the day of that exam; for an exam simulation, that it is like the test and that its mistakes become the next step; and for the questions from all test areas, the warm-up, the repetition and the weak questions, what each step is for.
+
+```req
+id: SWR-APP-207
+title: Reason of a step
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-167, D-170
+verification: test
+rationale: The plan follows the learner's data (D-167), and the reason says which data put the step in today's session, so that the plan reads as made for the learner. Each reason states facts and never forecasts.
+```
+
+### SWR-APP-208 Facts of a step
+
+The sheet of an exam simulation shall show the number of questions of the package's exam, how many of them are scored, its time limit and its pass mark. The sheet of the practice of an exam's mistakes shall show how many of its questions belong to each test area, the most first, and a link that opens those questions in the review of that exam (SWR-APP-021).
+
+```req
+id: SWR-APP-208
+title: Facts of a step
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-170
+verification: test
+rationale: A whole exam is the longest step, so the learner sees what it takes before it starts. The mistakes of an exam are numbers until the learner sees where they came from and which questions they are, which the PO asked for on 2026-12-22 (D-170).
+```
+
+### SWR-APP-209 Steps done today opened
+
+When the learner taps a moment whose check was done today in today's session, the app shall show what its state means as SWR-APP-184 describes it. When the learner taps an exam simulation submitted today, the app shall open its review (SWR-APP-021).
+
+```req
+id: SWR-APP-209
+title: Steps done today opened
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-159, D-170
+verification: test
+rationale: A step done answers a tap with what it gave, in the place that already shows it: the meaning of a moment's state, with the questions missed, as in Teorikunskap (D-159), and the review of an exam, as in Prov (D-170).
+```
+
 ### SWR-APP-191 Phase
 
 The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is kortklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
@@ -3546,3 +3614,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |
 | 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
 | 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |
+| 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
