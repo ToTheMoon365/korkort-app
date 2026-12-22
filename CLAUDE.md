@@ -38,6 +38,42 @@ Claude's local memory may be missing or out of date, for example on a new machin
 
 The skills in `.claude/skills/` apply the process: `requirements-process`, `development-process` and `git-process`.
 
+## Where the code is
+
+The repository is a pnpm workspace with one app, one service, the shared packages and the tools. Look here before you search.
+
+| What | Where |
+|---|---|
+| The domain rules without a user interface: the exam's assembly, mastery, spaced repetition, readiness, study time and the plan's engine (`plan.ts`: `nextStep`, `sessionPlan` and `dailyGoal`) | `packages/core/src/` |
+| The store on the device in SQLite: the content releases, the answers, the checks, the exams, the study time, the saved questions and the outbox of the sync | `packages/local-store/src/` |
+| The content schema and its checks, for the content build, the API and the app | `packages/content-schema/src/` |
+| The AI coach's gateway: the question check, the grounded request, the limits and the cost cap | `packages/coach/src/` |
+| The synthetic test package: 90 questions and 9 moments in 3 test areas | `packages/test-package/`, in the app's development build as `apps/learner/src/dev/test-release.json` |
+| The API: accounts, entitlements, the sync, the content releases, the payments and the AI gateway | `services/api/src/` |
+| The content of car B in Sweden | `content/se-b/` |
+| The tools behind the `pnpm` scripts: the trace, the git checks, the texts, the licences and trackers, the content build, the admin commands and the AI evaluation | `tools/` |
+| The sources of the mockups by part, which headless Chrome renders | `docs/06-ux/mockups/src/`, with the command in `docs/06-ux/mockups/README.md` |
+| The specs of the flowcharts, which `docs/03-system/flowcharts/src/build.sh` draws | `docs/03-system/flowcharts/src/specs/` |
+
+The learner app, `apps/learner`, runs on Expo Router:
+
+| What | Where |
+|---|---|
+| The routes. Each route file only exports its screen, and `app/_layout.tsx` holds the providers | `app/` |
+| The screens | `src/screens/<Name>Screen.tsx` |
+| The tests of the screens, through the app's router and store with the test package, and their helpers | `src/screens/*.test.tsx` and `src/test/` |
+| The design tokens and the shared components, such as `AppText`, `Button`, `Sheet` (C31), `Icon` and `fit` | `src/design/` |
+| The interface texts in Swedish, English, Arabic and Somali. `pnpm check:texts` needs every key and plural form in all four | `src/i18n/texts/` |
+| Home: the head, the doors and the road | `src/home/` |
+| Din plan (S32): the facts from the store, what the page shows, and its cards and sheets | `src/plan/`, with `planFacts.ts` and `planView.ts` |
+| Teorikunskap: the chapters, the lessons, the checks and the states of the moments | `src/book/`, and the screens `BookScreen`, `LessonScreen` and `CheckScreen` |
+| Practice, the exam and the progress | `src/practice/`, `src/exam/` and `src/progress/` |
+| The locks and the offer | `src/access/` |
+| The new learner's questions and the welcome tour | `src/newLearner/` and `src/welcome/` |
+| The account, the sign-in and the sync | `src/account/`, `src/signIn/` and `src/sync/` |
+
+The app's tests run on Jest: `pnpm exec jest <file>` in `apps/learner`. The packages, the API and the tools test with Vitest: `pnpm exec vitest run <file>` at the root.
+
 ## How a work package flows
 
 1. Take the top work package in Ready and check the Definition of Ready (handbook, section 7). The flowchart of the subsystem comes first, then the UX, then the code (D-142).
