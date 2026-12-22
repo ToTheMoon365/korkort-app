@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.74
+version: 1.75
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3657,7 +3657,7 @@ Teorikunskap shall show in its card on top how many of the package's moments the
 id: SWR-APP-240
 title: Moments understood in Teorikunskap
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-209
@@ -4157,3 +4157,4 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.72 | 2026-12-22 | D-180 adds the page of the coach conversations: SWR-APP-235 the conversations, SWR-APP-236 the search, SWR-APP-237 the choices, SWR-APP-238 the rule for a conversation about road signs and SWR-APP-239 the ways from Övning, the start of an exam and the road sign library (WP-151). |
 | 1.73 | 2026-12-22 | The PO accepted SWR-APP-228 to SWR-APP-239 on 2026-12-22 after testing them on the phone. They are verified, because TC-APP-185 to TC-APP-196 passed (WP-149, WP-151). |
 | 1.74 | 2026-12-22 | D-183 adds SWR-APP-240: Teorikunskap shows the moments understood out of all in its card on top, as a figure and a bar (WP-152). |
+| 1.75 | 2026-12-22 | The PO accepted SWR-APP-240 on the phone on 2026-12-22. It is verified, because TC-APP-197 passed (WP-152). |

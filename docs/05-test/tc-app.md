@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.72
+version: 1.73
 date: 2026-12-22
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1805,7 +1805,7 @@ id: TC-APP-197
 title: Moments understood in Teorikunskap
 verifies: SWR-APP-240
 level: component
-status: approved
+status: passed
 ```
 
 ## 21. Today's session and the plan follower
@@ -2499,3 +2499,4 @@ status: passed
 | 1.70 | 2026-12-22 | D-180: TC-APP-192 to TC-APP-196 test the page of the coach conversations, its search and choices, the rule for a conversation about road signs and the ways to the page (WP-151). |
 | 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
 | 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
+| 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |
