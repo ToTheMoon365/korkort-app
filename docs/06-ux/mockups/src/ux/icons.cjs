@@ -13,7 +13,8 @@ const want = ['settings', 'chevron-right', 'chevron-left', 'chevron-down', 'arro
   'refresh-cw', 'circle-alert', 'message-circle-question', 'scale', 'list-checks', 'play', 'lock',
   'download', 'circle-help', 'route', 'square-check', 'square', 'trending-up', 'rotate-ccw',
   'message-circle-question-mark', 'sparkles', 'send-horizontal', 'arrow-up', 'moon', 'car-front',
-  'bike', 'bus-front', 'truck', 'car-taxi-front', 'user-round', 'wifi-off', 'calendar'];
+  'bike', 'bus-front', 'truck', 'car-taxi-front', 'user-round', 'wifi-off', 'calendar', 'maximize-2', 'copy',
+  'minus', 'plus', 'shuffle', 'bookmark-check', 'message-circle'];
 
 const out = {};
 for (const name of want) {

@@ -1,0 +1,159 @@
+/* Övning for WP-137 (#304): S43, and the flow from Home's door to every page and sheet under it. What it adds
+   to home.css, book.css, heads.css and plan.css. Sizes are dp on an iPhone 15 (393 × 852). */
+
+.prpage, .qpart { font-variant-numeric: tabular-nums; }
+
+/* The card on top, in Övning's turquoise, with a soft light from the top left: what Börja öva starts, its
+   figure on a bar, and the drawing of the part it opens. */
+.prhero { margin-top: 16px; padding: 16px 16px 18px; border-radius: 24px; background: linear-gradient(155deg, #eaf8f9 0%, #d2eef1 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(22, 92, 102, .09); }
+.prtop { display: flex; align-items: flex-start; gap: 12px; }
+.prtop .say { flex: 1; min-width: 0; padding-top: 2px; }
+.prhero .t { margin-top: 2px; font-weight: 600; font-size: 22px; line-height: 28px; text-wrap: balance; }
+.prart { flex: none; width: 56px; height: 56px; border-radius: 15px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 12px rgba(22, 92, 102, .14); }
+.hmeter { display: flex; align-items: center; gap: 14px; height: 32px; margin-top: 12px; }
+.hmeter .fig { flex: none; min-width: 64px; text-align: right; font-weight: 600; font-size: 24px; line-height: 32px; letter-spacing: -.2px; white-space: nowrap; }
+.hline { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--ink); text-wrap: balance; }
+.prpage .psub { text-wrap: balance; }
+
+/* A bar: a soft track, the fill in its colour of meaning, and the tick at the pass mark. */
+.pbar { position: relative; flex: 1; height: 10px; border-radius: 6px; box-shadow: inset 0 1px 2px rgba(30, 42, 59, .08); }
+.pbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.pbar s { position: absolute; width: 2px; border-radius: 1px; background: var(--text); opacity: .6; }
+.psegs, .strip { flex: 1; display: flex; gap: 6px; }
+.psegs i { flex: 1; height: 10px; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(30, 42, 59, .06); }
+.strip { gap: 4px; }
+.strip i { flex: 1; height: 14px; border-radius: 5px; }
+
+/* The white cards, each with its head inside: the areas on their bars, and the other ways to practise. */
+.prchart, .prmore { margin-top: 12px; border-radius: 24px; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.prchart { padding: 2px 16px 10px; }
+.prmore { padding: 2px 0 6px; }
+.prmore .chead2 { padding: 0 16px; }
+.chead2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; font-weight: 600; font-size: 17px; line-height: 22px; }
+.legend { display: flex; align-items: center; gap: 7px; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.legend s { width: 2px; height: 14px; border-radius: 1px; background: var(--text); opacity: .6; }
+.srow { padding: 7px 0 9px; }
+.sline { display: flex; align-items: center; gap: 8px; }
+.sn { flex: 1; min-width: 0; font-weight: 600; font-size: 16px; line-height: 22px; }
+.smeter { display: flex; align-items: center; gap: 12px; height: 20px; margin-top: 7px; }
+.smeter b { flex: none; min-width: 42px; text-align: right; font-weight: 600; font-size: 15px; line-height: 20px; }
+.sc { font-size: 14px; line-height: 20px; color: var(--muted); }
+.mrow2 { display: flex; align-items: center; gap: 14px; height: 66px; padding: 0 14px 0 12px; }
+.mart { flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; }
+.mart svg { width: 100%; height: 100%; }
+.mrow2 .txt { flex: 1; min-width: 0; }
+.mrow2 .name { font-weight: 600; font-size: 16px; line-height: 22px; }
+.mrow2 .line { font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mrow2.off .name { color: var(--muted); }
+.hair2 { height: 1px; margin: 0 14px 0 70px; background: #f0ebe3; }
+.acount { font-size: 14px; line-height: 20px; color: var(--muted); }
+.aflag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.aflag i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+
+/* S07: the tally of the session next to the close button, Spara and Lyssna at the top, the question, its
+   picture and the answers. */
+.tally { position: absolute; left: 68px; top: 40px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px;
+  font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.qtools { position: absolute; right: 16px; top: 34px; display: flex; gap: 8px; }
+.qround, .qlisten { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 20px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 4px 12px rgba(30, 42, 59, .06); }
+.qround { width: 40px; }
+.qlang b { font-weight: 700; font-size: 14px; letter-spacing: .6px; color: var(--text); }
+.qlisten { gap: 6px; padding: 0 14px 0 11px; font-weight: 600; font-size: 15px; }
+.qlabel { font-weight: 600; font-size: 14px; line-height: 20px; }
+.qpic2 { margin-top: 14px; height: 176px; border-radius: 20px; }
+.zoom { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 18px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(30, 42, 59, .1), 0 3px 8px rgba(30, 42, 59, .1); }
+.popts { margin-top: 14px; }
+.popt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; box-sizing: border-box; border-radius: 16px;
+  background: var(--surface); border: 1.5px solid #e3ddd3; box-shadow: 0 1px 2px rgba(30, 42, 59, .04); }
+.popt + .popt { margin-top: 10px; }
+.popt span:not(.pradio) { flex: 1; font-size: 16px; line-height: 22px; }
+.popt b { flex: none; font-weight: 600; font-size: 13px; line-height: 18px; }
+.popt.chosen, .popt.right, .popt.wrong { border-width: 2px; padding: 8px 13.5px; }
+.popt.right { border-color: var(--correct); background: var(--correct-bg); }
+.popt.right b { color: var(--correct); }
+.popt.wrong { border-color: var(--incorrect); background: var(--incorrect-bg); }
+.popt.wrong b { color: var(--incorrect); }
+.pradio { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #b9b2a6; box-sizing: border-box; background: var(--surface); }
+.pradio.on { border-width: 6.5px; }
+.btn.off { background: #e6dfd3; color: #7d8799; }
+
+/* S08: the feedback rises from the foot, in the colour of right or wrong. */
+.prfeed { position: absolute; left: 0; right: 0; top: 508px; bottom: 0; padding: 20px 20px 0; border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 24px rgba(30, 42, 59, .10); }
+.prfeed.ok { background: var(--correct-bg); }
+.prfeed.bad { background: var(--incorrect-bg); }
+.prfeed .fhead { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; line-height: 26px; }
+.prfeed.ok .fhead { color: var(--correct); }
+.prfeed.bad .fhead { color: var(--incorrect); }
+.prfeed p { margin-top: 8px; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.prfeed .srcline { margin-top: 8px; }
+.factions { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.coachbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 20px; font-weight: 600; font-size: 15px;
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 4px 12px rgba(30, 42, 59, .06); }
+.reportlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--muted); }
+
+/* S44: the gain of the area in the session. */
+.sline.gain { margin-top: 2px; }
+.sline.gain .sn { font-size: 16px; }
+.sline.gain i { font-style: normal; font-weight: 400; color: var(--muted); }
+.up { flex: none; font-weight: 600; font-size: 16px; }
+
+/* S09: the picture in full screen, on black. */
+.phone.dark { background: #0f141a; }
+.phone.dark .sb { color: #ffffff; }
+.imgfull { position: absolute; left: 0; top: 196px; width: 393px; height: 420px; }
+.round.dark { background: rgba(255, 255, 255, .14); box-shadow: none; }
+.zhint { position: absolute; left: 36px; right: 36px; top: 636px; text-align: center; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, .72); }
+.zbar { position: absolute; left: 50%; top: 716px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 6px;
+  border-radius: 26px; background: rgba(255, 255, 255, .13); }
+.zbar span { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+.zbar b { min-width: 64px; text-align: center; color: #ffffff; font-weight: 600; font-size: 16px; }
+.gb.light { background: #d8dde3; }
+
+/* S10 and S20 as sheets over the answer. */
+.lawno { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.law { margin-top: 14px; padding: 2px 0 2px 14px; border-left: 3px solid; font-size: 17px; line-height: 26px; color: var(--text); text-wrap: pretty; }
+.lawnote { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.bsheet .quiet2 { gap: 8px; }
+.rchoices { margin-top: 12px; }
+.rch { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; box-sizing: border-box; border-radius: 14px;
+  border: 1.5px solid #e3ddd3; font-size: 16px; line-height: 22px; }
+.rch + .rch { margin-top: 8px; }
+.rch.on { border-width: 2px; padding: 0 13.5px; }
+.rfield { margin-top: 12px; height: 84px; padding: 12px 14px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #c9c2b6;
+  font-size: 16px; line-height: 22px; color: var(--muted); }
+.rcount { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); text-align: right; }
+
+/* S17: the coach, about this question. */
+.qctx { margin-top: 16px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.qc { margin-top: 2px; font-size: 15px; line-height: 22px; text-wrap: pretty; }
+.qa { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--correct); }
+.qa b { font-weight: 600; }
+.me { width: fit-content; max-width: 280px; margin: 18px 0 0 auto; padding: 12px 14px; border-radius: 20px 20px 6px 20px;
+  font-size: 16px; line-height: 23px; color: var(--text); }
+.coachrow { display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; }
+.cbub { flex: 1; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.cbub .ai { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .2px; color: var(--muted); }
+.cbub p { margin-top: 4px; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.cbub .srcline { margin-top: 6px; }
+.cinput { position: absolute; left: 16px; right: 16px; top: 720px; }
+.cleft { margin: 0 0 8px 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.field2 { display: flex; align-items: center; height: 52px; padding: 0 6px 0 18px; box-sizing: border-box; border-radius: 26px; background: var(--surface);
+  border: 1.5px solid #d6cfc3; font-size: 16px; color: var(--muted); }
+.field2 span:first-child { flex: 1; }
+.send { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px; background: var(--accent); }
+
+/* The foot (D-162): the button 50 dp over the bottom edge, where Home has Börja, and a quiet link over it. */
+.footfade.low { top: 730px; }
+.footfade.over { top: 674px; }
+.quiet.overbtn { margin: 0 0 8px; }
+
+/* The flow's sheets: a ring where the learner taps, and the arrows between the phones. */
+.touch { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255, 255, 255, .34);
+  border: 2.5px solid #ffffff; box-shadow: 0 0 0 1.5px rgba(41, 88, 142, .55), 0 2px 10px rgba(30, 42, 59, .28); pointer-events: none; }
+.alabel { position: absolute; text-align: center; font-weight: 600; font-size: 14px; line-height: 19px; color: var(--ink); }
