@@ -30,23 +30,29 @@ const fillOf = m => `linear-gradient(90deg, ${mixHex(m.mark, '#ffffff', 0.3)}, $
 // ---------------------------------------------------------------- the drawings of the choices
 
 // Each way to practise has a drawing of its own in Övning's turquoise, made from the question card of Övning's
-// drawing: the mistakes with a red mark, the saved questions with a ribbon, the mixed questions as a shuffled
-// pair. Light from the top left, a soft shadow under each card.
+// drawing, with its mark on the tile's top left corner, half over its edge on a white ring, where it shows best
+// (the PO, 2026-12-22): the mistakes a red cross, the saved questions a bookmark, the mixed questions a shuffled
+// pair with the shuffle. Light from the top left, a soft shadow under each card.
 const cardDefs = id => `<defs><linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${lighter(PC.tint, 0.35)}"/></linearGradient></defs>`;
 const qCard = id => `<rect x="14.2" y="10.8" width="21" height="29" rx="3.6" fill="#1e2a3b" opacity=".1"/>
     <rect x="13.4" y="9.4" width="21" height="29" rx="3.6" fill="url(#${id}p)" stroke="${PC.pill}" stroke-width="1"/>
     <path d="M20.3 18.3C20.3 15.8 22 14.3 24 14.3C26 14.3 27.6 15.7 27.6 17.6C27.6 19.5 26.2 20.3 25.2 21.1C24.4 21.8 24 22.5 24 23.8" fill="none" stroke="${PC.ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="24" cy="27.3" r="1.45" fill="${PC.ink}"/><rect x="18.5" y="31.4" width="11" height="1.9" rx=".95" fill="${PC.line}"/>`;
-const markOn = (fill, body) => `<circle cx="34.6" cy="13" r="6.9" fill="#ffffff"/><circle cx="34.6" cy="13" r="5.7" fill="${fill}"/>${body}`;
+// The mark on the corner: its ring takes 46 % of the tile, and its centre stands on the curve of the corner.
+const cornerMark = (fill, body, size = 44) => { const d = 0.46 * size, at = (12 / 44) * size * (1 - Math.SQRT1_2) - d / 2;
+  return `<i class="cmark" style="width:${n(d)}px;height:${n(d)}px;top:${n(at)}px;left:${n(at)}px"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="#ffffff"/><circle cx="12" cy="12" r="10" fill="${fill}"/>${body}</svg></i>`; };
 const mistakesArt = (size = 44, done = false) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="12.4" ry="2" fill="${shadow}"/>
-    <g transform="rotate(-6 24 25)">${qCard(id)}</g>${markOn(done ? FLAG.good.mark : FLAG.wrong.mark, done
-      ? '<path d="M32.2 13.1l1.7 1.7 3.1-3.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
-      : '<path d="M32.7 11.1l3.8 3.8M36.5 11.1l-3.8 3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>')}`, size, true);
+    <g transform="rotate(-6 24 25)">${qCard(id)}</g>`, size, true) + cornerMark(done ? FLAG.good.mark : FLAG.wrong.mark, done
+      ? '<path d="M7.6 12.3l3 3 5.8-6.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>', size);
 const savedArt = (size = 44) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="12.4" ry="2" fill="${shadow}"/>
-    <g transform="rotate(5 24 25)">${qCard(id)}<path d="M28.8 7.6h5.4v11l-2.7-2-2.7 2z" fill="${PC.ink}"/></g>`, size, true);
+    <g transform="rotate(5 24 25)">${qCard(id)}</g>`, size, true)
+  + cornerMark(PC.ink, '<path d="M9.2 6.9h5.6a.8.8 0 0 1 .8.8v9.6l-3.6-2.6-3.6 2.6V7.7a.8.8 0 0 1 .8-.8z" fill="#fff"/>', size);
 const mixedArt = (size = 44) => tile2(PC, (shadow, id) => `${cardDefs(id)}<ellipse cx="24.4" cy="43" rx="13.4" ry="2" fill="${shadow}"/>
     <g transform="rotate(-15 20 40)"><rect x="12.4" y="9.4" width="21" height="29" rx="3.6" fill="${PC.line}"/></g>
-    <g transform="rotate(8 26 40)">${qCard(id)}</g>${markOn(PC.ink, `<g transform="translate(31.1 9.5) scale(.29)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.shuffle}</g>`)}`, size, true);
+    <g transform="rotate(8 26 40)">${qCard(id)}</g>`, size, true)
+  + cornerMark(PC.ink, `<g transform="translate(6.96 6.96) scale(.42)" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.shuffle}</g>`, size);
 // The drawing of a sheet: a symbol of Lucide on a tile in Övning's colours.
 const iconTile = (name, size = 56) => tile2(PC, shadow => `<ellipse cx="24.4" cy="41.6" rx="11.4" ry="1.9" fill="${shadow}"/>
     <g transform="translate(12 10.4)" fill="none" stroke="${PC.ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g>`, size, true);

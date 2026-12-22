@@ -571,7 +571,7 @@ function AreaRow({
   );
 }
 
-/** A way to practise of Fler sätt att öva, with its drawing. One without questions is grey and cannot be chosen. */
+/** A way to practise of Fler sätt att öva, with its drawing, which rounds its own corners for its mark. One without questions is grey and cannot be chosen. */
 function WayRow({
   art,
   name,
@@ -605,9 +605,7 @@ function WayRow({
       ]}
       testID={testID}
     >
-      <View style={[styles.wayArt, { width: 44 * fit, height: 44 * fit, borderRadius: 12 * fit }]}>
-        {art}
-      </View>
+      {art}
       <View style={styles.rowText}>
         <AppText style={[styles.wayName, !open && styles.muted]}>{name}</AppText>
         {typeof line === 'string' ? (
@@ -730,9 +728,6 @@ const styles = StyleSheet.create({
   way: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  wayArt: {
-    overflow: 'hidden',
   },
   wayName: {
     fontSize: fontSizes.body,
