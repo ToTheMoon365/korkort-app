@@ -118,7 +118,7 @@ status: approved
 
 ### TC-APP-008 Source references
 
-Render the explanation of a question with two source references. Expected: both references are shown with the name of the statute or regulation, its number and the section, for example "Trafikförordningen (1998:1276) 3 kap. 18 §".
+Render the explanation of a question with two source references. Expected: its one link names the first reference and that there is one more, TalkBack reads both references in it with the name of the statute or regulation, its number and the section, for example "Trafikförordningen (1998:1276) 3 kap. 18 §", and a tap opens their wording.
 
 ```test
 id: TC-APP-008
@@ -240,7 +240,7 @@ status: approved
 
 ### TC-APP-018 Extended time
 
-Start an exam in the test package and choose the first extended time limit. Expected: the choice offers the normal and both extended limits of the test format, the exam is submitted when the chosen limit is reached, and the next exam starts from the same choice.
+Start an exam in the test package and choose the first extended time limit. Expected: the choice offers the normal and both extended limits of the test format, the exam is submitted when the chosen limit is reached, and the next exam starts from the same choice, but with the normal limit for another account on the phone.
 
 ```test
 id: TC-APP-018
@@ -2670,4 +2670,4 @@ status: passed
 | 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
 | 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
 | 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |
-| 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-133 and TC-APP-201 expect a question without an answer among the mistakes in the plan too. TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |
+| 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-133 and TC-APP-201 expect a question without an answer among the mistakes in the plan too. TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-008 expects one link that names the first source reference and reads them all, as the PO approved it in D-176. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |

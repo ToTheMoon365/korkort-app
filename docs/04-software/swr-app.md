@@ -588,7 +588,7 @@ rationale: Learners learn most from the questions they got wrong.
 
 ### SWR-APP-022 Extended time
 
-Before an exam simulation in a package whose exam format lists extended time limits, the app shall let the learner choose the normal time limit or one of the extended limits, shall run the exam with the chosen limit, and shall keep the choice on the device for the next exam simulation.
+Before an exam simulation in a package whose exam format lists extended time limits, the app shall let the learner choose the normal time limit or one of the extended limits, shall run the exam with the chosen limit, and shall keep the choice on the device for the next exam simulation of the same learner.
 
 ```req
 id: SWR-APP-022

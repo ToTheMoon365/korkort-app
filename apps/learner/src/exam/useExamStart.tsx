@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 
 import { useOffer, useWithoutAccount } from '../access/useAccess';
+import { learnerAnswers } from '../newLearner/answers';
 import { useStore } from '../store/StoreProvider';
 
 import { examOfferOf, examQuestionsOf, timeLimitsOf, type ExamOffer } from './examOffer';
@@ -58,7 +59,7 @@ export function useExamStart(release: InstalledRelease): {
       return;
     }
     const exam = examOfferOf(release, offer);
-    setTime(readExamTime(timeLimitsOf(exam).length));
+    setTime(readExamTime(learnerAnswers.get().account, timeLimitsOf(exam).length));
     setShown({
       ...from,
       exam,
@@ -98,7 +99,7 @@ export function useExamStart(release: InstalledRelease): {
           time={time}
           onTime={(place) => {
             setTime(place);
-            writeExamTime(place);
+            writeExamTime(learnerAnswers.get().account, place);
           }}
           onStart={() => {
             start(shown);
