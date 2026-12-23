@@ -91,19 +91,19 @@ describe('the SVG of a road sign from its EPS and PNG files (D-152, ADR-011)', (
   it("draws the paths of the drawing layer, flipped to the SVG's axes, in the PNG's own colours", () => {
     const svg = signSvg(eps, signPng);
     expect(svg).toBe(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.00 200.00">' +
-        '<path d="M0.00 200.00 L200.00 200.00 L100.00 0.00 Z" fill="#ee3a42"/>' +
-        '<path d="M50.00 150.00 L150.00 150.00 C100.00 100.00 150.00 50.00 100.00 50.00 Z" fill="#ffd204"/>' +
-        '<path d="M80.00 120.00 L120.00 120.00" fill="none" stroke="#000000" stroke-width="3"/>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+        '<path d="M0 200h200l-100-200z" fill="#ee3a42"/>' +
+        '<path d="M50 150h100c-50-50 0-100-50-100z" fill="#ffd204"/>' +
+        '<path d="M80 120h40" fill="none" stroke="#000000" stroke-width="3" stroke-miterlimit="10"/>' +
         '</svg>\n',
     );
     expect(svgProblem(svg)).toBeUndefined();
   });
 
   it('refuses a file of another program and a drawing that it cannot draw', () => {
-    expect(() => signSvg(eps.replace('Illustrator(R) 8.0', 'Illustrator(R) 12'), signPng)).toThrow(
-      'is not an EPS file of Adobe Illustrator 8',
-    );
+    expect(() =>
+      signSvg(eps.replace('Adobe Illustrator(R) 8.0', 'Another program'), signPng),
+    ).toThrow('is not an EPS file of Adobe Illustrator');
     expect(() => signSvg(eps.replace('\rf\r', '\r*u\rf\r'), signPng)).toThrow(
       'uses the operator *u',
     );
