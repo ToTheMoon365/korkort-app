@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.20
+version: 1.21
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-256 | 256 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-257 | 257 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-504 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 500 in force, 361 are for the pilot, 118 for the public launch and 21 for later. 336 are must, 154 should and 10 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+505 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 501 in force, 362 are for the pilot, 118 for the public launch and 21 for later. 336 are must, 154 should and 11 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
 
 ## Change log
 
@@ -171,3 +171,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.18 | 2026-12-22 | SWR-APP-212 colours the test areas of Framsteg and of an exam's result against the pass mark, under SYS-028, SYS-017 and SYS-062 (D-173). The document map and the summary count it. |
 | 1.19 | 2026-12-22 | D-175: SWR-APP-213 to SWR-APP-223 build Övning (S43), the session's tally and language button, the end of a session (S44), the sheets over the answer, the coach's scope and the zoom buttons, under SYS-001, SYS-003, SYS-006, SYS-011, SYS-020, SYS-021, SYS-028, SYS-029, SYS-048, SYS-056, SYS-062 and SYS-220. The document map and the summary count them. |
 | 1.20 | 2026-12-23 | D-184 and D-185: SWR-APP-241 to SWR-APP-256 build Prov (S33), a whole exam from its start to its review, the stretch up to the pass mark and the test day on Din plan, under SYS-006, SYS-012, SYS-014 to SYS-017, SYS-028, SYS-045, SYS-051, SYS-062 and SYS-209. The document map and the summary count every requirement up to SWR-APP-256. |
+| 1.21 | 2026-12-23 | D-186: SWR-APP-257 gives an exam haptics that do not tell the answer, under SYS-014. The document map and the summary count it. |

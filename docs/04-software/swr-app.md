@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.76
+version: 1.77
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 256 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 253 in force, 214 are for the pilot, 35 for the launch and 4 for later.
+This file has 257 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 254 in force, 215 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -250,7 +250,7 @@ phase: pilot
 parents: SYS-001
 sources: D-176
 verification: test
-rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation gives none, because it must not tell the answer.
+rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation has haptics of its own, which do not tell the answer (SWR-APP-257).
 ```
 
 ### SWR-APP-227 Setting of haptics
@@ -4355,6 +4355,23 @@ verification: test
 rationale: The plan's title names the day, so the learner changes the day where they read it (D-185, SWR-APP-049).
 ```
 
+### SWR-APP-257 Haptics of an exam
+
+In an exam simulation, the app shall give a haptic when the learner chooses an option, the same for every option, and another haptic when the learner leaves a question with Hoppa över, unless the learner has turned haptics off.
+
+```req
+id: SWR-APP-257
+title: Haptics of an exam
+type: functional
+status: review
+priority: could
+phase: pilot
+parents: SYS-014
+sources: D-186
+verification: test
+rationale: The learner feels each step of the exam, and the haptics do not tell whether an answer is right (D-186, SWR-APP-015).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -4436,3 +4453,4 @@ rationale: The plan's title names the day, so the learner changes the day where 
 | 1.74 | 2026-12-22 | D-183 adds SWR-APP-240: Teorikunskap shows the moments understood out of all in its card on top, as a figure and a bar (WP-152). |
 | 1.75 | 2026-12-22 | The PO accepted SWR-APP-240 on the phone on 2026-12-22. It is verified, because TC-APP-197 passed (WP-152). |
 | 1.76 | 2026-12-23 | Change request for Prov and a whole exam (D-184) and for the pages already built (D-185), whose design the PO approved on 2026-12-23 in WP-126. SWR-APP-241 to SWR-APP-254 are new: the latest exam, Dina prov, how an exam goes, the real test and the practice of the missed questions on Prov (S33), one start for every exam, the mark on a question, the next step of the overview, the end of an exam without a result, the last five minutes, and the result with its one word, its gain, the moments behind the mistakes and the two ways through the review. SWR-APP-255 shows the stretch up to the pass mark, and SWR-APP-256 the test day on Din plan. SWR-APP-022 keeps the chosen time limit for the next exam. SWR-APP-053 reports an error from the explanation in practice and in the review, and no longer from the questions of an exam. SWR-APP-006 saves a question in the review too. SWR-APP-239 leads to the coach conversations from Prov in place of the start of an exam. SWR-APP-169 counts a question that the learner left without an answer among the exam's mistakes in the plan too, as its result does, so that Din plan and Prov give the same number. These five go back to review for the PO's acceptance. SWR-APP-210, SWR-APP-217, SWR-APP-219 and SWR-APP-225 name Dina fel in place of Mina fel, and the rationale of SWR-APP-049 names Prov and Din plan. |
+| 1.77 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: SWR-APP-257 gives an exam a haptic for each choice, the same for every option, and another for Hoppa över. The rationale of SWR-APP-226 names it in place of saying that an exam gives none; its statement stands. |
