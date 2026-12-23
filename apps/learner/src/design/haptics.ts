@@ -67,7 +67,7 @@ export function examAnswerHaptic(): void {
  * The haptic of every button of an exam simulation and of its review: one
  * deep, soft thud, unlike the click of an answer, and the same for each of
  * them, from Hoppa över to the round tools at the top, as the PO chose on the
- * phone (D-187).
+ * phone (D-187, D-188).
  */
 export function examStepHaptic(): void {
   beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
