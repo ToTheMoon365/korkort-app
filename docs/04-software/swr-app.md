@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.85
+version: 1.86
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -159,7 +159,7 @@ The app shall show on top of Övning (S43) the practice that the page's main but
 id: SWR-APP-213
 title: Card on top of Övning
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
@@ -176,7 +176,7 @@ The app shall list each test area of the package on Övning (S43): in the packag
 id: SWR-APP-214
 title: Test areas on Övning
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028, SYS-001
@@ -782,7 +782,7 @@ The app shall change the colours of the remaining time of an exam simulation ste
 id: SWR-APP-250
 title: Time that runs out
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-062
@@ -1032,7 +1032,7 @@ The app shall show the readiness estimate only when the learner has answered at 
 id: SWR-APP-033
 title: Minimum data for readiness
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-026
@@ -1216,7 +1216,7 @@ A development build of the app without the API's address shall answer the coach 
 id: SWR-APP-228
 title: Test coach in a development build
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1233,7 +1233,7 @@ The test coach shall allow 3 questions per calendar day of the device in the fre
 id: SWR-APP-229
 title: Test coach's questions of the day
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-037
@@ -1267,7 +1267,7 @@ When the answer to the test coach's last question of the day has arrived, the ap
 id: SWR-APP-231
 title: Popup when the coach questions are used up
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-037
@@ -1284,7 +1284,7 @@ The app shall give the haptic of its buttons (SWR-APP-261) when the learner send
 id: SWR-APP-232
 title: Coach haptics
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1486,7 +1486,7 @@ The core shall count a road sign as new before the learner's first answer about 
 id: SWR-APP-270
 title: State of a road sign
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1503,7 +1503,7 @@ The core shall make a known road sign due for repetition after 1 day, and make t
 id: SWR-APP-271
 title: Repetition of a known road sign
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042, SYS-022
@@ -1520,7 +1520,7 @@ A round of road sign practice shall ask about ten signs, or about every sign tha
 id: SWR-APP-272
 title: Signs of a round
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1537,7 +1537,7 @@ The core shall ask about a road sign from sign to name until the learner's lates
 id: SWR-APP-273
 title: Direction of a question about a road sign
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1554,7 +1554,7 @@ The core shall take the wrong choices of a question about a road sign first from
 id: SWR-APP-274
 title: Wrong choices of a question about a road sign
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1571,7 +1571,7 @@ After a wrong answer about a road sign, the core shall ask about the sign again 
 id: SWR-APP-275
 title: Missed sign in the same round
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042, SYS-022
@@ -1588,7 +1588,7 @@ The app shall store each answer about a road sign on the device before it shows 
 id: SWR-APP-276
 title: Answers about road signs on the device
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1605,7 +1605,7 @@ The page of the road signs shall show on a card which signs the next round begin
 id: SWR-APP-277
 title: Card of the road signs
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041, SYS-042
@@ -1622,7 +1622,7 @@ The page of the road signs shall show the sign categories of the package in the 
 id: SWR-APP-278
 title: Sign categories with their progress
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041
@@ -1639,7 +1639,7 @@ The app shall find a road sign on the device by the beginning of its code, or by
 id: SWR-APP-279
 title: Search of the road signs
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041
@@ -1656,7 +1656,7 @@ The app shall show a sign category on a page of its own: how to know its signs o
 id: SWR-APP-280
 title: Page of a sign category
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041
@@ -1673,7 +1673,7 @@ The app shall open a road sign in a sheet with its picture, code, state, name, m
 id: SWR-APP-281
 title: Sheet of a road sign
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041
@@ -1690,7 +1690,7 @@ The app shall show two road signs side by side, each with its picture, name and 
 id: SWR-APP-282
 title: Two road signs side by side
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-041, SYS-042
@@ -1707,7 +1707,7 @@ When a round of road sign practice ends, or the learner closes one with answers,
 id: SWR-APP-283
 title: End of a round of road signs
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1724,7 +1724,7 @@ Once the learner has answered about a road sign, the door of the road signs on H
 id: SWR-APP-284
 title: Road signs on Home
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -1741,7 +1741,7 @@ At the end of the check of a moment that a sign category names (SWR-CMS-064), th
 id: SWR-APP-285
 title: Road signs of a moment
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042, SYS-216
@@ -2659,7 +2659,7 @@ Without a valid entitlement to a package, the app shall offer only the package's
 id: SWR-APP-096
 title: Free tier contents
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -2676,7 +2676,7 @@ When the first account signs in on a device, the app shall upload the answer eve
 id: SWR-APP-097
 title: Free progress kept
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-096
@@ -2693,7 +2693,7 @@ From the popup of a lock (SWR-APP-262), the app shall open the sign-in for a lea
 id: SWR-APP-152
 title: Way through the sign-in to a locked function
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -2727,7 +2727,7 @@ The app shall keep the study of each account that signs in on a device apart fro
 id: SWR-APP-268
 title: A study of its own for each account
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-096, SYS-067
@@ -2744,7 +2744,7 @@ The test server of a development build without the API's address shall give the 
 id: SWR-APP-269
 title: Accounts of the test server
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-095, SYS-159
@@ -2899,7 +2899,7 @@ The app shall decide access to a package only from the entitlements that the API
 id: SWR-APP-100
 title: Access from entitlements only
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-090, SYS-159
@@ -2916,7 +2916,7 @@ When the learner chooses something that is locked, the app shall say in a popup 
 id: SWR-APP-262
 title: Lock explained
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -2933,7 +2933,7 @@ The popup of a lock that access to the package opens, and access and purchase (S
 id: SWR-APP-263
 title: Free version and premium in numbers
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -2950,7 +2950,7 @@ A practice session of the free questions shall ask those that have no answer yet
 id: SWR-APP-264
 title: Free version used up
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -2967,7 +2967,7 @@ When Home shows to a learner without access to the package, the app shall say on
 id: SWR-APP-265
 title: What the free version holds
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-080, SYS-095
@@ -2984,7 +2984,7 @@ In the free version, today's session on Din plan and the next step on Home shall
 id: SWR-APP-266
 title: Plan in the free version
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-207, SYS-211
@@ -3001,7 +3001,7 @@ Without a valid entitlement to a package, the app shall open the road signs of t
 id: SWR-APP-267
 title: Free road signs
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-226
@@ -4122,7 +4122,7 @@ The app shall show the likely score with its range once the learner has answered
 id: SWR-APP-175
 title: Likely score shown
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214
@@ -4823,7 +4823,7 @@ The app shall open a window that comes by itself only when no window has been op
 id: SWR-APP-260
 title: One window at a time
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-120, SYS-121, SYS-174
@@ -4840,7 +4840,7 @@ The app shall give one haptic, the same on every page, when the learner presses 
 id: SWR-APP-261
 title: Haptics of buttons and choices
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-001
@@ -4939,3 +4939,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.83 | 2026-12-23 | D-191 to D-194, as the PO asked in chat: SWR-APP-262 to SWR-APP-267 explain a lock in a popup, compare the free version with premium, say what is used up and what the free version holds, lead the plan through what is free, and open the first group of road signs. SWR-APP-268 gives each account a study of its own on a phone, and SWR-APP-269 gives the test server its three accounts with premium. SWR-APP-100 holds in every build, SWR-APP-152 comes after the popup of a lock, SWR-APP-096, SWR-APP-097, SWR-APP-033, SWR-APP-175, SWR-APP-213, SWR-APP-214 and SWR-APP-260 follow the free version, SWR-APP-228, SWR-APP-229 and SWR-APP-231 the coach's two limits, and SWR-APP-250 takes the clock from black straight to red. They are in review until the PO has tested them on the phone (WP-156). |
 | 1.84 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign, when a known sign comes back, which ten signs a round asks about, in which direction and with which wrong choices, how a missed sign comes back, and that the answers are stored on the device. They are in review until the PO has tried the practice on the phone. The summary counts them, and SWR-APP-261 to SWR-APP-269, which it had left out. |
 | 1.85 | 2026-12-23 | WP-074, WP-075, D-196: SWR-APP-277 to SWR-APP-285 describe the page of the road signs, its groups and its search, the page of a group, the sheet of a sign, two signs side by side, the end of a round, the road signs on Home, and the round after a moment about signs. The PO approved the design in chat. They are in review until the PO has tried the pages on the phone. |
+| 1.86 | 2026-12-23 | The PO accepted SWR-APP-261 to SWR-APP-285 and the changes to SWR-APP-033, SWR-APP-096, SWR-APP-097, SWR-APP-100, SWR-APP-152, SWR-APP-175, SWR-APP-213, SWR-APP-214, SWR-APP-228, SWR-APP-229, SWR-APP-231, SWR-APP-232, SWR-APP-250 and SWR-APP-260 on 2026-12-23, after the test on the phone (D-189 to D-196). They are verified, because TC-APP-073, TC-APP-217 to TC-APP-236 and the other test cases that verify them passed. TC-APP-035 and TC-APP-142 also wait for their run on the reference devices (WP-074, WP-075, WP-155, WP-156). |

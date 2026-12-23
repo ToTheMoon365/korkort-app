@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.82
+version: 1.83
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -795,7 +795,7 @@ id: TC-APP-234
 title: Group and sign
 verifies: SWR-APP-280, SWR-APP-281, SWR-APP-282, SYS-041
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-235 Round of road signs and its end
@@ -1371,7 +1371,7 @@ id: TC-APP-073
 title: Free tier without an account
 verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-APP-152
 level: system
-status: approved
+status: passed
 ```
 
 ### TC-APP-074 Free progress kept
@@ -2979,3 +2979,4 @@ status: passed
 | 1.80 | 2026-12-23 | D-191 to D-194: TC-APP-218 to TC-APP-226 test each account's own study, every page to the three kinds of learner, the popups of the locks, of the free version and of what is used up, the numbers of both versions, the plan and the road signs of the free version, and the accounts of the test server (SWR-APP-262 to SWR-APP-269, SYS-226). TC-APP-115, TC-APP-118, TC-APP-142, TC-APP-185, TC-APP-186 and TC-APP-188 go through the popups, and TC-APP-206 follows the clock from black to red. The tests named after them passed, in `freeVersion.test.tsx`, `everyPage.test.tsx`, `access.test.tsx`, `purchase.test.tsx`, `coach.test.tsx` and `book.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/store/stores.test.ts`, `apps/learner/src/account/testServer.test.ts`, `apps/learner/src/exam/timeLook.test.ts` and `apps/learner/src/plan/planView.test.ts`, and in `packages/core/test/signs.test.ts`. The system tests TC-APP-073 and TC-APP-142 wait for a run on a phone (WP-156). |
 | 1.81 | 2026-12-23 | WP-075, D-189: TC-APP-227 to TC-APP-231 test the state and the repetition of a road sign, the signs, the directions and the choices of a round, and the stored answers (SWR-APP-270 to SWR-APP-276). They passed: the tests named after them in `packages/core/test/sign-rounds.test.ts` and `packages/local-store/test/signs.test.ts`. |
 | 1.82 | 2026-12-23 | WP-074, WP-075, D-196: TC-APP-232 to TC-APP-236 test the page of the road signs, the search, a group and a sign, the end of a round, and the road signs on Home, in Din plan and after a check (SWR-APP-277 to SWR-APP-285). TC-APP-034 and TC-APP-035 follow the new pages. The new ones passed in the automated tests of the app, apart from TC-APP-234, whose swipe through the signs needs a phone. |
+| 1.83 | 2026-12-23 | TC-APP-073 and TC-APP-234 passed: the tests named after them passed, and the PO approved the free version without an account and the pages of the road signs, with the swipe through the signs, after the test on the phone (WP-074, WP-156). |
