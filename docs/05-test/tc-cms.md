@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.13
-date: 2026-12-21
+version: 1.14
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the content schema, the content checks and the content build. Unit tests run with Vitest on the test package and on fixtures that each contain one deliberate fault. The [test plan](test-plan.md) describes the test package and the environments.
 
-This file has 37 test cases: 23 unit, 7 integration, 1 system, 6 review.
+This file has 39 test cases: 25 unit, 7 integration, 1 system, 6 review.
 
 ## 1. Questions, explanations and sources
 
@@ -114,6 +114,30 @@ Validate a complete road sign and copies that each lack one field of the model. 
 id: TC-CMS-028
 title: Road sign model and categories
 verifies: SWR-CMS-049, SYS-041, SWR-CMS-050, SWR-CMS-051
+level: unit
+status: passed
+```
+
+### TC-CMS-038 Easily confused signs
+
+Validate a road sign that names two other signs, one that names none, one that names itself and one that names the same sign twice. Then build a release of the test package in which a road sign names a sign that the release does not contain. Expected: the first two pass, the next two are rejected with the reason, and the release is rejected with the sign named.
+
+```test
+id: TC-CMS-038
+title: Easily confused signs
+verifies: SWR-CMS-062, SWR-CMS-065
+level: unit
+status: passed
+```
+
+### TC-CMS-039 Description, moment and typical sign of a sign category
+
+Validate a package definition whose road sign categories have a description in every content language and a typical sign, one of them with a moment and one without. Then remove a description, the Somali text of a description, and a typical sign. Last, build a release of the test package in which one category names a moment that the release does not contain and another names a sign of the first category. Expected: the first definition passes, the three others are rejected with the category named, and the release is rejected with the moment and the sign named.
+
+```test
+id: TC-CMS-039
+title: Description, moment and typical sign of a sign category
+verifies: SWR-CMS-063, SWR-CMS-064, SWR-CMS-065, SWR-CMS-066
 level: unit
 status: passed
 ```
@@ -494,3 +518,4 @@ status: approved
 | 1.11 | 2026-12-21 | TC-CMS-034 and TC-CMS-035 passed (WP-129): Vitest tests in packages/content-schema, packages/test-package and tools/content that carry their IDs validate lessons with two, three, five and six check questions, a paragraph without a source and a source that the lesson does not list, and build a release of the test package with a lesson for each moment and no check question in its question bank. TC-CMS-007 has tests for the lessons, and stays approved until the explanation with a video block is tested. |
 | 1.12 | 2026-12-21 | D-160: TC-CMS-037 checks the short name of a source. |
 | 1.13 | 2026-12-21 | TC-CMS-037 passes in the Vitest tests of packages/content-schema (WP-132). |
+| 1.14 | 2026-12-23 | WP-154, D-189: TC-CMS-038 checks the signs that a learner easily takes a sign for, and TC-CMS-039 the description, the moment and the typical sign of a road sign category. Both pass in the Vitest tests of packages/content-schema, packages/test-package and tools/content. |
