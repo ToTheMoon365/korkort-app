@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.54
+version: 0.55
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -144,7 +144,8 @@ The questions are long, and the screens must never cut a question, an option or 
 ### 5.6 Feedback, sound and vibration
 
 - **In practice**, the app marks the chosen option as right or wrong, and highlights the correct option, within 300 ms of the answer (SWR-APP-005).
-- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). If selecting an option vibrates, every option vibrates the same way.
+- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). Choosing an option gives a short click, the same for every option, and Hoppa över a deeper, softer thud. Nästa gives none (SWR-APP-257, D-186).
+- **A press** has the shape of what the learner presses (D-186). A control with a shape of its own, such as a button, a pill or a card, changes its fill. A row or a link has no shape, so it gets a soft rounded ground behind its words (C49). No square corner sticks out past the round corners of a card, on any page.
 - **Proposal:** no sound effects in the pilot.
 
 ### 5.7 Interface texts
@@ -389,9 +390,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - Föregående and Översikt as quiet ways over the button, and the button: Hoppa över in white until the question has an answer, then Nästa, and Till översikten on the last question.
 - **Actions:** select or change an option, mark the question or take the mark away, go to the previous or next question, open the overview, read aloud, switch the content language, leave the exam.
 - **States:** not answered; answered; marked, with the note "Markerad, finns i översikten" for a moment; the last five minutes, with the time in orange beside a clock. The exam shows no right or wrong, anywhere (SWR-APP-015).
+- **Haptics:** a short click when the learner chooses an option, and a deeper, softer thud for Hoppa över, the same whether the answer is right or wrong, unless Vibrationer is off (D-186).
 - **Leaving:** the close button opens a sheet (C31): "Vill du avsluta provet?", "Du får inget resultat.", "Dina svar räknas som övning." and "Felen hamnar i Dina fel.", with Fortsätt provet and, quiet under it, Avsluta utan resultat, which goes back to where the exam began.
 - **Notes:** every answer and mark is stored at once, so the exam survives a restart of the app (SWR-APP-018, SWR-APP-247). When the time runs out, the app submits the exam with the answers given (SWR-APP-017). The phone's Back goes between the question and the overview, so that an exam is never left by mistake. A question changes at once, without motion.
-- **Requirements:** SWR-APP-015 to SWR-APP-019, SWR-APP-062, SWR-APP-064, SWR-APP-247, SWR-APP-249, SWR-APP-250.
+- **Requirements:** SWR-APP-015 to SWR-APP-019, SWR-APP-062, SWR-APP-064, SWR-APP-247, SWR-APP-249, SWR-APP-250, SWR-APP-257.
 
 ### S13 Exam overview and submission
 
@@ -866,6 +868,7 @@ These are the building blocks that the designer specifies with all their variant
 | C46 | Choices | S45 | A row of rounded choices that scrolls sideways when it is wider than the screen: the chosen one in the part's ink with white text, the others white with a line in the part's colour; pressed. A screen reader hears each as a button that is selected or not | SWR-APP-237 |
 | C47 | Markera | S12 | A round tool with a flag. Marked, the round fills in Prov's ink with a white flag, and a note under the bar says "Markerad, finns i översikten" for a moment, as Spara does in practice (C14, D-184) | SWR-APP-247 |
 | C48 | Day on a leaf | S32, S33 | The leaf of a calendar with the learner's own test day, in the part's colours. Without a day, the calendar without a number (D-184, D-185) | SWR-APP-244, SWR-APP-256 |
+| C49 | Ground of a press (PressGround) | All | The soft rounded ground behind a row or a link while the learner presses it, under its words, which stand still. In a card it keeps 8 dp from the card's sides, as the step of now does in Din plan, with corners of 16 dp in a card of 24 dp, and 3 dp clear of the lines between the rows. Behind a link it reaches past the words by 10 to 16 dp. It has the warm grey of a pressed button on white and on milk white, and on a ground with a colour of its own, such as the green of a right answer, it deepens that colour. Every text keeps 4.5 to 1 on it (D-186) | SWR-APP-075 |
 
 ## 11. The web pages of the pilot
 
@@ -988,3 +991,4 @@ Practical notes:
 | 0.52 | 2026-12-22 | S45 AI-coachen is built in WP-151, and the PO approved it on the phone on 2026-12-22. Its pictures come with WP-153 (#330). |
 | 0.53 | 2026-12-22 | D-183: the card on top of S39 Teorikunskap takes the shape of Övning's card, with a green bar of the moments understood out of all (WP-152). | The PO approved it on the phone the same day, and `s39-book-card.png` shows it.
 | 0.54 | 2026-12-23 | D-184: the design of Prov and of a whole exam, as the PO approved it: S33 is new, S11 is one sheet wherever an exam starts, S12 has Markera (C47) and an end without a result, S13 and S15 share the answer sheet (C18), S14 says Godkänd or Underkänd and leads to the moments behind the mistakes and to their practice, and S15 goes through the missed questions or all of them. D-185: each sentence of a head or a card on a row of its own, the stretch up to the pass mark in a pale tone, godkänt as the one name of the pass mark, buttons that name what they start (S43), Dina fel in place of Mina fel, idag and igår in one word, the test day on a leaf (C48) beside Din plan's title, and a speech bubble for Rapportera fel (C15). |
+| 0.55 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: a press has the shape of what the learner presses, with the ground of a press (C49) behind a row or a link, and S12 gives a click for each choice and a softer thud for Hoppa över, which do not tell the answer. |
