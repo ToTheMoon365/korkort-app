@@ -12,7 +12,7 @@ import {
   type ContentProblem,
   type ContentRelease,
   type PackageContent,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 
 import type { NextDevelopmentRelease } from './development.ts';
 import { readPackageFolder } from './folder.ts';

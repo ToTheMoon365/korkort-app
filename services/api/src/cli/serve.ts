@@ -2,7 +2,7 @@
 // settings in its environment, which the README lists, after the deployment
 // has run the migrations (`db:migrate`):
 //
-//   pnpm --filter @kortklar/api start
+//   pnpm --filter @teoriproffs/api start
 //
 // The coach stays off until it has passed the quality gate (ADR-005,
 // section 3), so the service gives the app no `coach` option.

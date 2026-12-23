@@ -3,8 +3,8 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.10
-date: 2026-12-20
+version: 1.11
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, INC-001, INC-002, INC-004
@@ -14,9 +14,9 @@ sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-15
 
 ## 1. Purpose and scope
 
-This specification states the business goals (BG) and the stakeholder requirements (STK) for Kortklar (working name), following ISO/IEC/IEEE 29148. It is the parent of the system requirements (SyRS) in `docs/03-system/`.
+This specification states the business goals (BG) and the stakeholder requirements (STK) for Teoriproffs, following ISO/IEC/IEEE 29148. It is the parent of the system requirements (SyRS) in `docs/03-system/`.
 
-Kortklar is a theory practice product for driving licences and other licences with theory tests. Learners buy one, several or all packages and log in on iOS and Android. It starts with a closed pilot for car B in Sweden, then a public launch in Sweden, then Norway, Denmark and Finland. In the long term, it adds a business system for driving schools.
+Teoriproffs is a theory practice product for driving licences and other licences with theory tests. Learners buy one, several or all packages and log in on iOS and Android. It starts with a closed pilot for car B in Sweden, then a public launch in Sweden, then Norway, Denmark and Finland. In the long term, it adds a business system for driving schools.
 
 The requirements are derived from the PO's decisions in [decision-log.md](../decisions/decision-log.md), the [market analysis](../00-inception/market-analysis.md) and the [Teoricentralen review](../00-inception/competitor-teoricentralen.md).
 
@@ -63,17 +63,17 @@ A requirement with a later phase can still constrain the design from the start. 
 
 **S-4 Content update.** Transportstyrelsen changes a rule. The content editor updates the affected questions and their sources, the change is verified and approved, and learners get the new content without updating the app.
 
-**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The pilot takes no payments, because the PO decides how Kortklar is sold when all its functions work well (D-145). The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
+**S-5 Pilot.** The PO invites 30 testers. They install the pilot without store accounts, sign in with a one-time code sent by email and get the car B package through their invitation. The pilot takes no payments, because the PO decides how Teoriproffs is sold when all its functions work well (D-145). The PO follows activity and reasons for stopping, and decides after the pilot whether to form the company and launch.
 
 **S-6 Private learner in the traffic simulator.** Noah, 18, studies without a driving school. At a crossroads without signs, he taps the cars in the order in which he thinks they may drive. The app plays his order, and the scene stops just before a car from his right reaches his own. He sees why the right-hand rule gave that car priority and which provision says so, and then solves the same crossroads mirrored and with a cyclist. In the stopping-distance exercise, he sees that on a wet road at night his car does not stop within the reach of its dipped headlights at his speed, and how much slower he must drive.
 
-**S-7 Private learner who follows Din plan.** Elin, 17, has her test in 47 days. Home says that she will be kortklar around 20 January, and that her next step is Väjningsplikt, because she knows some of its answers but not the rule yet. She reads the lesson with its animated pictures and has a paragraph read aloud. She answers three of the four questions of the check right, so the moment turns orange, and the plan goes on and comes back to it when every moment is done. Before her next driving lesson, she opens Boken and reads about roundabouts.
+**S-7 Private learner who follows Din plan.** Elin, 17, has her test in 47 days. Home says that she will be provklar around 20 January, and that her next step is Väjningsplikt, because she knows some of its answers but not the rule yet. She reads the lesson with its animated pictures and has a paragraph read aloud. She answers three of the four questions of the check right, so the moment turns orange, and the plan goes on and comes back to it when every moment is done. Before her next driving lesson, she opens Boken and reads about roundabouts.
 
 ## 4. Business goals
 
 ### BG-001 Validated product in a closed pilot
 
-Kortklar shall be validated with invited testers in a closed pilot for car B before the public launch, so that the PO can decide on launch, company formation and costs based on evidence.
+Teoriproffs shall be validated with invited testers in a closed pilot for car B before the public launch, so that the PO can decide on launch, company formation and costs based on evidence.
 
 ```req
 id: BG-001
@@ -86,7 +86,7 @@ sources: D-001, D-003, D-036, D-038, D-039, D-040
 
 ### BG-002 Paying learners
 
-Kortklar shall gain paying learners in Sweden during the first 12 months after the public launch.
+Teoriproffs shall gain paying learners in Sweden during the first 12 months after the public launch.
 
 ```req
 id: BG-002
@@ -99,7 +99,7 @@ sources: D-002, D-016, D-041
 
 ### BG-003 Learners pass the official test
 
-Learners who use Kortklar shall pass the official theory test at the first attempt more often than the national average.
+Learners who use Teoriproffs shall pass the official theory test at the first attempt more often than the national average.
 
 ```req
 id: BG-003
@@ -112,7 +112,7 @@ sources: D-002, D-009, D-041
 
 ### BG-004 Highly rated product
 
-Kortklar shall be among the highest-rated theory apps in the stores of the countries where it is sold.
+Teoriproffs shall be among the highest-rated theory apps in the stores of the countries where it is sold.
 
 ```req
 id: BG-004
@@ -125,7 +125,7 @@ sources: D-002, D-041
 
 ### BG-005 Reach through the free tier
 
-Kortklar shall attract learners through a free tier and convert them to paying learners.
+Teoriproffs shall attract learners through a free tier and convert them to paying learners.
 
 ```req
 id: BG-005
@@ -138,7 +138,7 @@ sources: D-002, D-017, D-041
 
 ### BG-006 Nordic expansion
 
-Kortklar shall be sold in Norway, Denmark and Finland after Sweden, in that order, with country-specific packages.
+Teoriproffs shall be sold in Norway, Denmark and Finland after Sweden, in that order, with country-specific packages.
 
 ```req
 id: BG-006
@@ -151,7 +151,7 @@ sources: D-006, D-041
 
 ### BG-007 Driving school channel
 
-Kortklar shall win driving schools as customers, so that schools choose Kortklar over Teoricentralen in the long term.
+Teoriproffs shall win driving schools as customers, so that schools choose Teoriproffs over Teoricentralen in the long term.
 
 ```req
 id: BG-007
@@ -339,7 +339,7 @@ priority: must
 phase: pilot
 parents: BG-003
 sources: D-011, D-146, D-152, D-154
-rationale: Learners need theory to understand the questions, and driving schools expect a theory book. Animated scenes from the traffic simulator show what the text says, cost little to make and change with a content release, so they take the place of video lessons for now (D-146). The pilot has the lessons too, in Kortklar's own words, one for each moment of the theory, as a book with a door of its own on Home (D-152, D-154).
+rationale: Learners need theory to understand the questions, and driving schools expect a theory book. Animated scenes from the traffic simulator show what the text says, cost little to make and change with a content release, so they take the place of video lessons for now (D-146). The pilot has the lessons too, in Teoriproffs' own words, one for each moment of the theory, as a book with a door of its own on Home (D-152, D-154).
 ```
 
 ### STK-012 Study plan
@@ -435,7 +435,7 @@ priority: must
 phase: pilot
 parents: BG-003, BG-002
 sources: D-144
-rationale: A learner understands a rule better after acting in a situation and seeing what the choice leads to than after only reading about it. No app in the market analysis lets the learner act in a traffic situation and see the consequence, so the situations are what makes Kortklar groundbreaking and worth paying for (D-144).
+rationale: A learner understands a rule better after acting in a situation and seeing what the choice leads to than after only reading about it. No app in the market analysis lets the learner act in a traffic situation and see the consequence, so the situations are what makes Teoriproffs groundbreaking and worth paying for (D-144).
 ```
 
 ### STK-066 Hazard perception
@@ -663,7 +663,7 @@ priority: must
 phase: launch
 parents: BG-005
 sources: D-017, D-146
-rationale: A free sample lets learners judge the quality before buying (D-017). The traffic situations are part of the sample, because they are what makes Kortklar different (D-146).
+rationale: A free sample lets learners judge the quality before buying (D-017). The traffic situations are part of the sample, because they are what makes Teoriproffs different (D-146).
 ```
 
 ### STK-026 Time-limited packages
@@ -679,7 +679,7 @@ priority: must
 phase: launch
 parents: BG-002
 sources: D-016, D-039, D-145, OPP-10
-rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. Payments wait until all functions work well, so the pilot takes no payments, and the PO evaluates how Kortklar is sold before the launch (D-145).
+rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. Payments wait until all functions work well, so the pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
 ```
 
 ### STK-027 Swish and card payment
@@ -1308,3 +1308,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.8 | 2026-12-18 | Change request for D-140: STK-064 lets a learner whose account is new tell the product what to call them, their picture, their licence, how far they have come and when their test is. |
 | 1.9 | 2026-12-20 | Change request for D-144 to D-147: STK-065 lets the learner act in traffic situations and see the consequence, STK-066 trains hazard perception from the launch, and STK-067 names the misunderstandings that wrong answers show. STK-011 makes the theory lessons with animated scenes, STK-018 reads them aloud, and STK-025 puts traffic situations in the free tier. STK-026 and STK-027 move from the pilot to the launch, because payments wait until all functions work well (D-145). Scenario S-5 takes no payments, scenario S-6 shows the simulator, and the scope leaves out what D-147 says no to. |
 | 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): STK-068 lets the learner find out which moments of the theory they have understood, and STK-069 lets them study every goal of the authority's course plan. STK-011, the theory lessons, and STK-012, the study plan, move from the launch to the pilot, because Din plan and the book are part of the pilot's Home (D-148, D-154). Scenario S-7 follows a learner through Din plan and the book. |
+| 1.11 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |

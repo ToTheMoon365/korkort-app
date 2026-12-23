@@ -1,5 +1,5 @@
 // Picks the content language version of a content text (D-007).
-import type { LocalizedText } from '@kortklar/content-schema';
+import type { LocalizedText } from '@teoriproffs/content-schema';
 
 import type { Language } from './languages';
 

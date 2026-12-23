@@ -1,8 +1,8 @@
 // The development build's reset (the PO, 2026-12-22): it deletes the
 // learner's data on the device and starts the app again from the first start.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { answerEvents, recordAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
 import Storage from 'expo-sqlite/kv-store';
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { DevSettings } from 'react-native';

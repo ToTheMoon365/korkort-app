@@ -22,6 +22,6 @@ process.exitCode = await runAdmin(process.argv.slice(2), {
   print(line) {
     console.log(line);
   },
-  sessionFile: path.join(configHome, 'kortklar', 'admin-session.json'),
-  apiUrl: process.env.KORTKLAR_API_URL,
+  sessionFile: path.join(configHome, 'teoriproffs', 'admin-session.json'),
+  apiUrl: process.env.TEORIPROFFS_API_URL,
 });

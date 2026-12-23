@@ -6,8 +6,8 @@
 // device's clock is simulated. The system test cases TC-APP-091 and
 // TC-APP-092 check the same on emulators against the pilot's server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { DeviceSurvey, SyncRequestBody, SyncResponseBody } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import type { DeviceSurvey, SyncRequestBody, SyncResponseBody } from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
@@ -24,7 +24,7 @@ import { StartScreen } from './StartScreen';
 
 const routes = { _layout: RootLayout, index: StartScreen, settings: SettingsScreen };
 
-const apiUrl = 'https://api.kortklar.test';
+const apiUrl = 'https://api.teoriproffs.test';
 const start = new Date('2027-03-10T09:00:00Z').getTime();
 const day = 24 * 60 * 60 * 1000;
 

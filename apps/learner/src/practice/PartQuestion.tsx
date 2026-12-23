@@ -6,8 +6,8 @@
 // takes the part's colour; after the answer, the right option shows in green
 // with Rätt svar and a wrong answer in red with Ditt svar, each with a symbol
 // (SWR-APP-005).
-import type { AnswerOption, QuestionMedia } from '@kortklar/content-schema';
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { AnswerOption, QuestionMedia } from '@teoriproffs/content-schema';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 import Maximize2 from 'lucide-react-native/icons/maximize-2';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

@@ -2,7 +2,7 @@
 // the card on top names and the page's button starts, and the test areas of
 // Dina områden. The screen holds no rules of its own, so the unit tests check
 // these.
-import type { AreaReadiness } from '@kortklar/core';
+import type { AreaReadiness } from '@teoriproffs/core';
 
 import { likelyScoreFrom } from '../home/home';
 

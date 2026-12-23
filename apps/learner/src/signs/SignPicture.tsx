@@ -1,7 +1,7 @@
 // A road sign on its ground, on every page of Vägmärken (D-196): as large as
 // its place lets it be, whatever its shape, from a direction sign that is
 // four times as wide as high to a police sign that is far higher than wide.
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 

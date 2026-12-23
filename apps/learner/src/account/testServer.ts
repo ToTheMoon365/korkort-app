@@ -39,7 +39,7 @@ export function sharedTestServer(): { url: string; fetch: Fetch } {
 }
 
 /** The address that stands for the test server. It names no real host. */
-export const testServerUrl = 'https://test.kortklar.invalid';
+export const testServerUrl = 'https://test.teoriproffs.invalid';
 
 /** The codes that the test server knows, by what they do. */
 export const testCodes = { right: '123456', blocked: '000000', offline: '111111' } as const;

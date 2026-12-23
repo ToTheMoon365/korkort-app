@@ -43,7 +43,7 @@ export {
   allChecked,
   dailyGoal,
   inExamTraining,
-  isKortklar,
+  isProvklar,
   isPaused,
   latestExam,
   likelyAtPassMark,

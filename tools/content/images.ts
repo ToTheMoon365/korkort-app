@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import type { ContentRelease } from '@kortklar/content-schema';
+import type { ContentRelease } from '@teoriproffs/content-schema';
 
 import { mediaFiles } from './folder.ts';
 

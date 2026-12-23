@@ -1,5 +1,5 @@
 {
-  "name": "@kortklar/coach",
+  "name": "@teoriproffs/coach",
   "version": "0.0.0",
   "private": true,
   "description": "The core of the AI gateway: the coach question check, the grounded model request, the answer events, the daily limit and the cost cap (ADR-005). The API and the evaluation runner run the same code.",
@@ -13,12 +13,12 @@
     "typecheck": "tsc --noEmit && tsc --noEmit --project test"
   },
   "dependencies": {
-    "@kortklar/content-schema": "workspace:*",
+    "@teoriproffs/content-schema": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
-    "@kortklar/test-package": "workspace:*",
+    "@teoriproffs/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

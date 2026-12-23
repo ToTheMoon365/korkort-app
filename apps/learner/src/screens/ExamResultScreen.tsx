@@ -1,4 +1,4 @@
-import type { LocalizedText } from '@kortklar/content-schema';
+import type { LocalizedText } from '@teoriproffs/content-schema';
 import {
   examOutcome,
   installedRelease,
@@ -9,7 +9,7 @@ import {
   storedExam,
   storedQuestion,
   type AreaOutcome,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

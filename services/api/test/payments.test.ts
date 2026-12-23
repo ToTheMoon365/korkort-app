@@ -30,9 +30,9 @@ import {
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
 const minute = 60 * 1000;
-const webhookUrl = 'https://api.kortklar.example/api/payments/webhook';
-const resultUrl = 'https://kortklar.example/kop/resultat';
-const checkoutUrl = 'https://kortklar.example/kop';
+const webhookUrl = 'https://api.teoriproffs.example/api/payments/webhook';
+const resultUrl = 'https://teoriproffs.example/kop/resultat';
+const checkoutUrl = 'https://teoriproffs.example/kop';
 const catalogue = [
   { id: 'se-b', country: 'SE', licenceCategory: 'B' },
   { id: 'se-am', country: 'SE', licenceCategory: 'AM' },
@@ -443,7 +443,7 @@ describe('test mode in the pilot (SWR-API-039)', () => {
       db: api.db,
       auth: api.auth,
       mailer: { send: () => Promise.resolve() },
-      appUrl: 'https://kortklar.example/app',
+      appUrl: 'https://teoriproffs.example/app',
     };
     const payments = (apiKey: string) => ({
       provider: mollie({ apiKey, fetch: stand.fetch }),
@@ -451,19 +451,21 @@ describe('test mode in the pilot (SWR-API-039)', () => {
       resultUrl,
       checkoutUrl,
     });
-    expect(() => createApp({ ...options, payments: payments('live_kortklarLiveKey0001') })).toThrow(
+    expect(() =>
+      createApp({ ...options, payments: payments('live_teoriproffsLiveKey0001') }),
+    ).toThrow(
       "The pilot moves no real money: give Mollie's test key, which starts with test_ (SWR-API-039, D-039).",
     );
     expect(() =>
-      createApp({ ...options, phase: 'pilot', payments: payments('live_kortklarLiveKey0001') }),
+      createApp({ ...options, phase: 'pilot', payments: payments('live_teoriproffsLiveKey0001') }),
     ).toThrow(/test_/);
     expect(() =>
-      createApp({ ...options, payments: payments('test_kortklarTestKey0001') }),
+      createApp({ ...options, payments: payments('test_teoriproffsTestKey0001') }),
     ).not.toThrow();
     expect(() =>
-      createApp({ ...options, phase: 'launch', payments: payments('live_kortklarLiveKey0001') }),
+      createApp({ ...options, phase: 'launch', payments: payments('live_teoriproffsLiveKey0001') }),
     ).not.toThrow();
-    expect(() => mollie({ apiKey: 'sk_kortklar' })).toThrow(
+    expect(() => mollie({ apiKey: 'sk_teoriproffs' })).toThrow(
       'A Mollie API key starts with test_ or live_.',
     );
   });

@@ -1,4 +1,4 @@
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 import { useRouter } from 'expo-router';
 import Lock from 'lucide-react-native/icons/lock';
 import MessageCircleQuestion from 'lucide-react-native/icons/message-circle-question';

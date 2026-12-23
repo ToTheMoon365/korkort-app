@@ -3,7 +3,7 @@ import type {
   MessageCreateParamsStreaming,
   MessageParam,
 } from '@anthropic-ai/sdk/resources/messages';
-import type { ContentRelease, Question } from '@kortklar/content-schema';
+import type { ContentRelease, Question } from '@teoriproffs/content-schema';
 
 import { grounding, type DocumentSource } from './grounding.ts';
 import { coachInstructions } from './instructions.ts';

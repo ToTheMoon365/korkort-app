@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.19
-date: 2026-12-21
+version: 0.20
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D-142, ADR-002
@@ -12,7 +12,7 @@ sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D
 
 # Process Handbook
 
-This handbook defines how Kortklar (working name) is specified, built, verified and released. It binds the PO, Claude and every AI agent. The process skills in `.claude/skills/` guide the work locally, and CI enforces the rules on GitHub.
+This handbook defines how Teoriproffs is specified, built, verified and released. It binds the PO, Claude and every AI agent. The process skills in `.claude/skills/` guide the work locally, and CI enforces the rules on GitHub.
 
 ## 1. Roles
 
@@ -343,3 +343,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.17 | 2026-12-20 | Section 7: every work package and epic carries a label for its horizon: now, later, maybe or maybe not (D-147). |
 | 0.18 | 2026-12-20 | Sections 7 and 8: every pull request is on the board too, beside the issue of its work (D-150). |
 | 0.19 | 2026-12-21 | Section 12: an advisory that does not affect the project is ignored under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, where pnpm 12 keeps the exceptions, instead of with `--ignore` in the script. |
+| 0.20 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. (WP-159) |

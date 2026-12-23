@@ -57,7 +57,7 @@ function update(
   const bundle = file(options.bundle ?? `bundle of ${createdAt.toISOString()}`);
   const image = file('the bytes of an image');
   const url = (each: { key: string }) =>
-    `https://api.kortklar.example/api/updates/assets/${each.key}`;
+    `https://api.teoriproffs.example/api/updates/assets/${each.key}`;
   const manifest = JSON.stringify({
     id: options.id ?? randomUUID(),
     createdAt: createdAt.toISOString(),

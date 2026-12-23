@@ -1,5 +1,5 @@
-import { buildRelease, type ContentRelease } from '@kortklar/content-schema';
-import { loadTestPackage } from '@kortklar/test-package';
+import { buildRelease, type ContentRelease } from '@teoriproffs/content-schema';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

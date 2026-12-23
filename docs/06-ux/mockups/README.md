@@ -23,7 +23,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 |---|---|---|
 | `design-language-board.png` | The design language: the colour roles, the type scale in Readex Pro, spacing, radii and the shared components (UXS-002, WP-054). Only this page of the board was approved. The page with the journeys was rejected. | 2026-12-15 |
 
-Every picture is drawn for Kortklar, and none is taken from a third party.
+Every picture is drawn for Teoriproffs, and none is taken from a third party.
 
 ## Sources
 

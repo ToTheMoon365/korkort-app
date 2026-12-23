@@ -1,11 +1,11 @@
-# @kortklar/content-schema
+# @teoriproffs/content-schema
 
 The content schema, the content checks and the release build (ADR-002, decision 8). The content build, the API and the learner app share it.
 
 | Import                           | Gives                                                                                                                                  |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `@kortklar/content-schema`       | The Zod schemas, their types, `validateContent`, the checks, `buildRelease` and `parseRelease`. It has no YAML, so the app can use it. |
-| `@kortklar/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it.                                     |
+| `@teoriproffs/content-schema`       | The Zod schemas, their types, `validateContent`, the checks, `buildRelease` and `parseRelease`. It has no YAML, so the app can use it. |
+| `@teoriproffs/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it.                                     |
 
 ## Content files
 
@@ -143,7 +143,7 @@ sources:
 - `knowledgePoints` lists at least one knowledge point, and `goals` the goals of the course plan that the moment covers (SWR-CMS-056). Neither lists an ID twice.
 - From the state `verified` on, the name needs every content language of the package (SWR-CMS-013).
 
-A lesson is Kortklar's own theory of one moment, and ends with the check of three to five questions that sets the moment's state (SWR-CMS-010, SWR-CMS-058, D-152). It has the item fields of a question and this shape:
+A lesson is Teoriproffs' own theory of one moment, and ends with the check of three to five questions that sets the moment's state (SWR-CMS-010, SWR-CMS-058, D-152). It has the item fields of a question and this shape:
 
 ```yaml
 kind: lesson

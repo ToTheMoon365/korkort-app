@@ -3,9 +3,9 @@
 // the release of the test package: a lesson read in Boken and a practice
 // session left alone.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { minutesByPart } from '@kortklar/core';
-import { studiedActivities, studyTimeByDay } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { minutesByPart } from '@teoriproffs/core';
+import { studiedActivities, studyTimeByDay } from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 

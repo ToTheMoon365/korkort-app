@@ -1,6 +1,6 @@
 // Releases of the test package for the tests.
-import { buildRelease, formatProblem, type ContentRelease } from '@kortklar/content-schema';
-import { loadTestPackage } from '@kortklar/test-package';
+import { buildRelease, formatProblem, type ContentRelease } from '@teoriproffs/content-schema';
+import { loadTestPackage } from '@teoriproffs/test-package';
 
 const testPackage = loadTestPackage();
 

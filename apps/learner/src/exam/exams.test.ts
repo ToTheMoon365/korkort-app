@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import type { AnswerEvent } from '@kortklar/core';
-import type { QuestionOutcome } from '@kortklar/local-store';
+import type { AnswerEvent } from '@teoriproffs/core';
+import type { QuestionOutcome } from '@teoriproffs/local-store';
 
 import {
   areaShare,

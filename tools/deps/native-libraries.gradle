@@ -9,8 +9,8 @@
 // so are BOMs, which add no files.
 //
 // write-native-notices.ts runs it after `expo prebuild`, as
-//   ./gradlew --init-script native-libraries.gradle :app:kortklarNativeLibraries
-// with the output file in KORTKLAR_NATIVE_LIBRARIES.
+//   ./gradlew --init-script native-libraries.gradle :app:teoriproffsNativeLibraries
+// with the output file in TEORIPROFFS_NATIVE_LIBRARIES.
 import groovy.json.JsonOutput
 import groovy.xml.XmlSlurper
 import java.nio.charset.StandardCharsets
@@ -23,10 +23,10 @@ import org.gradle.maven.MavenPomArtifact
 allprojects { project ->
   project.afterEvaluate {
     if (project.path != ':app') return
-    project.tasks.register('kortklarNativeLibraries') {
+    project.tasks.register('teoriproffsNativeLibraries') {
       doLast {
-        def output = System.getenv('KORTKLAR_NATIVE_LIBRARIES')
-        if (!output) throw new GradleException('KORTKLAR_NATIVE_LIBRARIES names no output file')
+        def output = System.getenv('TEORIPROFFS_NATIVE_LIBRARIES')
+        if (!output) throw new GradleException('TEORIPROFFS_NATIVE_LIBRARIES names no output file')
 
         // The POM of a module, or null when the repositories have none.
         def pomOf = { String group, String name, String version ->

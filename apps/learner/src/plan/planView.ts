@@ -15,7 +15,7 @@ import {
   type PlanPhase,
   type PlanStep,
   type Random,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 
 import { weakestOf } from '../home/home';
 import type { Part } from '../home/parts';
@@ -35,17 +35,17 @@ export const phases = [
 
 /**
  * The title of Din plan, the first that applies (SWR-APP-194, D-167): the
- * wish of good luck on the test day, that the learner is kortklar, the test
+ * wish of good luck on the test day, that the learner is provklar, the test
  * date, and that the learner has no test date.
  */
-type Title = 'test day' | 'kortklar' | 'date' | 'none';
+type Title = 'test day' | 'provklar' | 'date' | 'none';
 
 export interface Head {
   title: Title;
   /** The days to the test, while there is a test date. */
   daysLeft: number | undefined;
-  /** The day since when the learner is kortklar, while the learner is. */
-  kortklarSince: number | undefined;
+  /** The day since when the learner is provklar, while the learner is. */
+  provklarSince: number | undefined;
   /**
    * The pause (C40, SWR-APP-193): the last day of study, how many days ago
    * it was, and the minutes of today's session.
@@ -55,19 +55,19 @@ export interface Head {
 
 /** The head of Din plan. It says what holds now and never forecasts (D-167). */
 export function headOf(facts: PlanFacts): Head {
-  const { plan, today, testDay, kortklarSince, lastStudyDay } = facts;
+  const { plan, today, testDay, provklarSince, lastStudyDay } = facts;
   const title: Title =
     testDay === today
       ? 'test day'
-      : plan.kortklar
-        ? 'kortklar'
+      : plan.provklar
+        ? 'provklar'
         : testDay === undefined
           ? 'none'
           : 'date';
   return {
     title,
     daysLeft: testDay === undefined ? undefined : testDay - today,
-    kortklarSince,
+    provklarSince,
     pause:
       plan.paused && lastStudyDay !== undefined
         ? { lastStudyDay, daysAgo: today - lastStudyDay, minutes: sessionMinutes(facts) }
@@ -210,7 +210,7 @@ export function foldOf(done: readonly DoneToday[]): DoneFold | undefined {
 /**
  * Today's session as Din plan shows it (C41, SWR-APP-190): the steps done
  * today, which fold into one row from the second (D-169), then the planned
- * steps, with the steps of repetition of a learner who is kortklar as one
+ * steps, with the steps of repetition of a learner who is provklar as one
  * step (D-168). The free version has the steps that it holds first, and those
  * that come with premium last (SWR-APP-266). While an exam simulation is in
  * progress, the session is that exam, which the button continues.

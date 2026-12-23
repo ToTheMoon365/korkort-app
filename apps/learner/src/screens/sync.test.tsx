@@ -6,7 +6,7 @@
 // TC-APP-043, TC-APP-066 and TC-APP-067 check the same on emulators against
 // the pilot's server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import {
   answerEvents,
   recordAnswer,
@@ -15,7 +15,7 @@ import {
   type StoredAnswer,
   type SyncRequestBody,
   type SyncResponseBody,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';
 
@@ -50,7 +50,7 @@ const routes = {
   'result-report': ResultReportScreen,
 };
 
-const apiUrl = 'https://api.kortklar.test';
+const apiUrl = 'https://api.teoriproffs.test';
 const start = new Date('2027-03-10T09:00:00Z').getTime();
 
 const testPackageOnly = releases

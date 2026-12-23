@@ -3,7 +3,7 @@
 // but no Arabic one (src/test/setup.ts). The system test case TC-APP-049
 // checks the same with the voices of a real device (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import * as Speech from 'expo-speech';
 

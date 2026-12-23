@@ -4,7 +4,7 @@ import {
   queueReport,
   submittedExamIds,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import Minus from 'lucide-react-native/icons/minus';
 import Plus from 'lucide-react-native/icons/plus';

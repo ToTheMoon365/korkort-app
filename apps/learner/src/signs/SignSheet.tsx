@@ -7,8 +7,8 @@
 // learner easily takes it for. One of them opens beside the sign, and the
 // law too: the sign moves aside, the sheet takes the height that they need,
 // and Klar brings the sign back (SWR-APP-282).
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { Fragment, useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 
 import { PGlite } from '@electric-sql/pglite';
-import type { ContentRelease } from '@kortklar/content-schema';
+import type { ContentRelease } from '@teoriproffs/content-schema';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
@@ -29,7 +29,7 @@ export type TestApi = Awaited<ReturnType<typeof testApi>>;
 const day = 24 * 60 * 60 * 1000;
 
 /** The download page that the test API's invitations link to. */
-export const testAppUrl = 'https://kortklar.example/app';
+export const testAppUrl = 'https://teoriproffs.example/app';
 
 /**
  * A test API on a new database. `undeliverable` lists addresses to which the

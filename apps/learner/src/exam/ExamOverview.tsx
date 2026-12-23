@@ -1,4 +1,4 @@
-import type { StoredExam } from '@kortklar/local-store';
+import type { StoredExam } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 

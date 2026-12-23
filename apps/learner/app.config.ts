@@ -15,7 +15,7 @@ export const codeSigningCertificate = './certs/code-signing-certificate.pem';
 /** The environment variables that the configuration reads. */
 export interface ConfigEnvironment {
   /** The address of the API, such as https://api.example.org. */
-  KORTKLAR_API_URL?: string;
+  TEORIPROFFS_API_URL?: string;
   /** The name of EAS Build's profile, which EAS sets while it builds. */
   EAS_BUILD_PROFILE?: string;
   EXPO_PUBLIC_CONTROLLER_NAME?: string;
@@ -47,10 +47,12 @@ function origin(value: string | undefined): string | undefined {
  * notice.
  */
 export function appConfig(config: ExpoConfig, env: ConfigEnvironment): ExpoConfig {
-  const apiUrl = origin(env.KORTKLAR_API_URL);
+  const apiUrl = origin(env.TEORIPROFFS_API_URL);
   const secure = apiUrl !== undefined && /^https:\/\/[^\s/?#]+/i.test(apiUrl);
   if (env.EAS_BUILD_PROFILE !== undefined && !secure) {
-    throw new Error('A build with EAS needs KORTKLAR_API_URL with the https address of the API.');
+    throw new Error(
+      'A build with EAS needs TEORIPROFFS_API_URL with the https address of the API.',
+    );
   }
   if (
     secure &&
@@ -89,9 +91,9 @@ export default function configure({ config }: ConfigContext): ExpoConfig {
     return typeof value === 'string' ? value : undefined;
   };
   return appConfig(
-    { name: 'Teoriproffs', slug: 'kortklar', ...config },
+    { name: 'Teoriproffs', slug: 'teoriproffs', ...config },
     {
-      KORTKLAR_API_URL: read('KORTKLAR_API_URL'),
+      TEORIPROFFS_API_URL: read('TEORIPROFFS_API_URL'),
       EAS_BUILD_PROFILE: read('EAS_BUILD_PROFILE'),
       EXPO_PUBLIC_CONTROLLER_NAME: read('EXPO_PUBLIC_CONTROLLER_NAME'),
       EXPO_PUBLIC_CONTROLLER_EMAIL: read('EXPO_PUBLIC_CONTROLLER_EMAIL'),

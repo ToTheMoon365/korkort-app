@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import type { NewStudyTime } from '@kortklar/local-store';
+import type { NewStudyTime } from '@teoriproffs/local-store';
 
 import { createStudyClock, spansByDay, type ShownActivity } from './studyClock';
 

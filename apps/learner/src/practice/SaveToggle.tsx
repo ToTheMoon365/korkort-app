@@ -1,4 +1,4 @@
-import { isSaved, toggleSaved } from '@kortklar/local-store';
+import { isSaved, toggleSaved } from '@teoriproffs/local-store';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
 import { useState } from 'react';

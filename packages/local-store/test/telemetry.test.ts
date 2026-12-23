@@ -1,7 +1,7 @@
 // The app's session starts and crash reports on the device (WP-034), and
 // TC-APP-100 against the API's routes on PGlite.
-import { crashFreeWeek, schema } from '@kortklar/api';
-import { invite, signedIn, testApi, type TestApi } from '@kortklar/api/testing';
+import { crashFreeWeek, schema } from '@teoriproffs/api';
+import { invite, signedIn, testApi, type TestApi } from '@teoriproffs/api/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,5 +1,5 @@
-import type { Provision } from '@kortklar/content-schema';
-import type { InstalledRelease, StoredLesson } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { InstalledRelease, StoredLesson } from '@teoriproffs/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
 import { useEffect, useState } from 'react';

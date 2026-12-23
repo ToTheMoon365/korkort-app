@@ -15,7 +15,7 @@
 // them use any open-source licence.
 import { existsSync, readFileSync } from 'node:fs';
 
-import { loadTestPackage } from '@kortklar/test-package';
+import { loadTestPackage } from '@teoriproffs/test-package';
 
 import { readDevelopmentRelease } from '../content/development.ts';
 import { previewReleaseFile } from '../content/preview.ts';

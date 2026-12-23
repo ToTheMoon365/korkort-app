@@ -2,7 +2,7 @@
 // old (SWR-AI-024), and the counts of coach questions of earlier days. The
 // hosting runs it once a day where the service's database can be reached:
 //
-//   DATABASE_URL=postgres://... pnpm --filter @kortklar/api coach:retention
+//   DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api coach:retention
 import { deleteOldConversations, deleteOldQuestionCounts } from '../coach.ts';
 import { connect } from '../db/connect.ts';
 import { jsonLogger } from '../log.ts';
@@ -10,7 +10,7 @@ import { jsonLogger } from '../log.ts';
 async function main(): Promise<number> {
   const url = process.env.DATABASE_URL;
   if (url === undefined || process.argv.length > 2) {
-    console.error('Usage: DATABASE_URL=<url> pnpm --filter @kortklar/api coach:retention');
+    console.error('Usage: DATABASE_URL=<url> pnpm --filter @teoriproffs/api coach:retention');
     return 2;
   }
   const { db, close } = connect(url);

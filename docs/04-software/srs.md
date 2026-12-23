@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.27
-date: 2026-12-23
+version: 1.28
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.14, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166
@@ -14,7 +14,7 @@ sources: SYRS-001 v1.14, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166
 
 ## 1. Purpose and scope
 
-This specification states the software requirements (SWR) for Kortklar (working name), following ISO/IEC/IEEE 29148. Every software requirement traces to one or more system requirements in the [SyRS](../03-system/syrs.md) and belongs to one subsystem from ADR-001. Test cases in `docs/05-test/` verify the software requirements.
+This specification states the software requirements (SWR) for Teoriproffs, following ISO/IEC/IEEE 29148. Every software requirement traces to one or more system requirements in the [SyRS](../03-system/syrs.md) and belongs to one subsystem from ADR-001. Test cases in `docs/05-test/` verify the software requirements.
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
@@ -178,3 +178,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.25 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 to SWR-CMS-066 store the signs that a learner easily takes a sign for, and the description, the moment and the typical sign of a road sign category, under SYS-041 and SYS-042. The document map and the summary count them. |
 | 1.26 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign and how a round of practice is made, under SYS-042 and SYS-022. The document map and the summary count them. |
 | 1.27 | 2026-12-23 | WP-074, D-196: SWR-APP-277 to SWR-APP-285 describe the pages of the road signs, under SYS-041, SYS-042 and SYS-216. The document map and the summary count them. |
+| 1.28 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |

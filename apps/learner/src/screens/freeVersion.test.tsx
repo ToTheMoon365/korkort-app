@@ -4,8 +4,8 @@
 // (D-192). The app runs through its real layout, router and store, as a
 // development build without the API's address, which has the test server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { lessonOf, recordAnswer, recordCheckAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';

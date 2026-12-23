@@ -10,8 +10,8 @@ import type {
   CoursePlan,
   PackageContent,
   Provision,
-} from '@kortklar/content-schema';
-import { readContentFile } from '@kortklar/content-schema/files';
+} from '@teoriproffs/content-schema';
+import { readContentFile } from '@teoriproffs/content-schema/files';
 
 export interface FolderResult {
   /** Undefined when the folder has no valid package definition. */

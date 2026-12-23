@@ -1,8 +1,8 @@
-# @kortklar/api
+# @teoriproffs/api
 
 The backend (ADR-003). WP-010 adds sign-in for the pilot's invited testers: one-time codes by email, the invitation that lets a tester create an account, the tester's entitlement to car B, and device sessions. It also adds the admin functions that invite testers and end their access, which the business owner uses through the scripts in [tools/admin](../../tools/admin/README.md).
 
-The API runs on Node.js 26 with Hono, Better Auth and Drizzle on PostgreSQL. The tests call the API's routes in the test process against PGlite, PostgreSQL built for WebAssembly, so they need no database server. Other packages' tests use the same test API through `@kortklar/api/testing`, as the tests of the admin scripts do.
+The API runs on Node.js 26 with Hono, Better Auth and Drizzle on PostgreSQL. The tests call the API's routes in the test process against PGlite, PostgreSQL built for WebAssembly, so they need no database server. Other packages' tests use the same test API through `@teoriproffs/api/testing`, as the tests of the admin scripts do.
 
 ## Sign-in
 
@@ -52,7 +52,7 @@ Ending access sets the entitlement's `ended_at` to the time of ending (SWR-API-1
 The table `staff` lists the accounts that may use the admin functions. Only someone who can reach the service's database adds one, so the first staff account comes from the operator:
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.org
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api staff:add owner@example.org
 ```
 
 The command creates the account when the address has none. The staff member then signs in with a code by email, as a tester does.
@@ -75,7 +75,7 @@ A device syncs with `POST /api/sync` and its session as a bearer token:
 { "cursor": 1234, "events": [ ... ], "settings": { "values": { ... }, "changedAt": 1781000000000 }, "profile": { "values": { ... }, "changedAt": 1781000000000 } }
 ```
 
-- `events` are the device's new answer events, as `@kortklar/local-store` stores them, at most 1000 at a time. The API stores each one once, by the ID that the device made, with its content version, and confirms every ID that it has, also one that came before (SWR-API-006, SWR-API-064).
+- `events` are the device's new answer events, as `@teoriproffs/local-store` stores them, at most 1000 at a time. The API stores each one once, by the ID that the device made, with its content version, and confirms every ID that it has, also one that came before (SWR-API-006, SWR-API-064).
 - An answer that the device made without an account, before it signed in, carries `"withoutAccount": true` (SWR-APP-097). It joins the account only when its question is in the free tier of its own release (SWR-API-063, SWR-API-105). The others come back in `refused` and never join, so the device need not send them again. One from a release that the API does not hold is neither confirmed nor refused, so the device sends it again later.
 - `settings` are the learner's settings with the time of their change: the interface language, the secondary language (D-117), the read-aloud speed, the reminder times and the appearance. The newest change wins (SWR-API-068).
 - `profile` holds the answers of a new learner's first questions (S31, D-140) with the time of their change: `name`, at most 40 characters; `picture`, the name of one of the app's eight drawings, such as `scarf`; `licence`, `B`; `level`, `begun`, `some` or `soon`; and `testDate`, such as `2027-03-14`. Each is `null` when the learner has not given it. The newest change wins, and a value outside these is refused with 400 (SWR-API-106). The table `profiles` keeps them, and the deletion of the account deletes them.
@@ -141,7 +141,7 @@ The IDs are UUIDs from the device, and the times are milliseconds since 1970. Bo
 A daily job deletes the crash reports that are more than 90 days old (PD-014):
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api crash:retention
 ```
 
 ## Product metrics
@@ -149,8 +149,8 @@ DATABASE_URL=postgres://... pnpm --filter @kortklar/api crash:retention
 A daily job counts the product metrics of each day in Swedish time (SWR-API-069): the accounts opened, the daily, weekly and monthly active accounts, the active accounts without access, the purchases, the accounts with paid access, and the share of the free accounts that bought within 30 days (D-041). The hosting runs it once a day after midnight in Sweden. It counts the day before, and the days that it missed since the last day it counted, at most 31 days. With a date, it counts that day again:
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily 2027-02-10
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api metrics:daily
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api metrics:daily 2027-02-10
 ```
 
 The job reads the accounts, the app sessions and the entitlements, and stores only the counts in `daily_metrics`, with no account or analytics ID (SWR-API-070). The active accounts are counted by the analytics ID of their app sessions. A purchase is an entitlement from a paid source (SWR-API-041): a web, store or guardian purchase, or a gift code; the entitlements that one purchase gives at the same time count once. The cohort of a day is the accounts opened 30 days before it that no invitation, school licence or free access code gave access to before the end of the day, and they converted when they bought within 720 hours of opening.
@@ -192,7 +192,7 @@ The API sells the packages and each country's bundle for 3, 6 or 12 months, with
 
 A paid order gives an entitlement to each of its packages with the source `web-purchase`, from the time of payment (SWR-API-037). However often Mollie calls, an order gives each package once (SWR-API-036). The access holds until the end of the Swedish day on which its period ends, so it never ends before the period has passed: a payment on 10 February gives 6 months until 10 August. A day that the end month lacks becomes the month's last day. Nothing renews it. The API gives no access for a payment of another amount than the order's, nor to an account deleted since the order.
 
-Mollie receives the amount, the currency, a description such as "Kortklar, behörighet B, 6 månader", the order ID and the two addresses, and no personal data (PD-025). The buyer enters card details only on Mollie's page (SWR-API-040). The tests never call Mollie: `fakeMollie()` in `@kortklar/api/testing` answers with the shapes of Mollie's API reference.
+Mollie receives the amount, the currency, a description such as "Teoriproffs, behörighet B, 6 månader", the order ID and the two addresses, and no personal data (PD-025). The buyer enters card details only on Mollie's page (SWR-API-040). The tests never call Mollie: `fakeMollie()` in `@teoriproffs/api/testing` answers with the shapes of Mollie's API reference.
 
 | Route | Does |
 |---|---|
@@ -201,7 +201,7 @@ Mollie receives the amount, the currency, a description such as "Kortklar, behö
 
 ## The coach
 
-The AI gateway is a module of the API (ADR-005). It runs the core of `@kortklar/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.
+The AI gateway is a module of the API (ADR-005). It runs the core of `@teoriproffs/coach`, which checks the question, builds the grounded request, reads the model's answer and applies the daily limit and the monthly cap. The API adds the route, the storage, the model and the admin functions.
 
 A learner asks with `POST /api/coach` and the session as a bearer token:
 
@@ -234,26 +234,26 @@ The defaults are 20 questions a day and the cap of 36 dollars. When the month's 
 A daily job deletes the conversations whose last message is more than 90 days old (SWR-AI-024), and the counts of questions of earlier days:
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api coach:retention
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api coach:retention
 ```
 
 The API logs JSON lines with token counts, costs, refusal reasons and error names, and never a sign-in code, a session token or the text of a question or an answer (SWR-API-091, SWR-AI-025). `services/api/test/logs.test.ts` searches the log of a test run for them.
 
 ## Database
 
-`src/db/schema.ts` defines the tables. After a change to it, `pnpm --filter @kortklar/api db:generate` writes a new migration to `drizzle/`. A released migration never changes. The tests run every migration on a new database.
+`src/db/schema.ts` defines the tables. After a change to it, `pnpm --filter @teoriproffs/api db:generate` writes a new migration to `drizzle/`. A released migration never changes. The tests run every migration on a new database.
 
 The deployment brings the service's database up to date before it starts a new version of the API, so that two containers never migrate at the same time:
 
 ```sh
-DATABASE_URL=postgres://... pnpm --filter @kortklar/api db:migrate
+DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api db:migrate
 ```
 
 The database records the migrations that it has, so a second run changes nothing.
 
 ## Email
 
-The API sends email through the `Mailer` interface, and the tests keep the emails in memory. The service sends through Scaleway's Transactional Email in Paris (`src/scaleway.ts`, SWR-API-080). Each email has the text and the same text as HTML, with the sender name Kortklar and the address in `MAIL_FROM`. Scaleway takes the email and delivers it later, so the API sees only a refusal: an error named `EmailRefused` with the status and Scaleway's reason, never the text of the email.
+The API sends email through the `Mailer` interface, and the tests keep the emails in memory. The service sends through Scaleway's Transactional Email in Paris (`src/scaleway.ts`, SWR-API-080). Each email has the text and the same text as HTML, with the sender name Teoriproffs and the address in `MAIL_FROM`. Scaleway takes the email and delivers it later, so the API sees only a refusal: an error named `EmailRefused` with the status and Scaleway's reason, never the text of the email.
 
 Scaleway needs our own sending domain with SPF, DKIM and DMARC records (ADR-003). Until the domain exists and the pilot's server runs (D-116), SWR-API-009 stays approved: the code is made and handed to the mailer, but no email has left the API.
 
@@ -261,12 +261,12 @@ The sign-in email is in Swedish and then in English.
 
 ## Running the service
 
-The container runs the API with `pnpm --filter @kortklar/api start` (ADR-003). It serves HTTP on its port, and Scaleway's platform in front of it takes the HTTPS connections. It reads its settings from the environment. The secrets come from Scaleway's secret environment variables, never from the repository.
+The container runs the API with `pnpm --filter @teoriproffs/api start` (ADR-003). It serves HTTP on its port, and Scaleway's platform in front of it takes the HTTPS connections. It reads its settings from the environment. The secrets come from Scaleway's secret environment variables, never from the repository.
 
 | Variable | Holds | Secret |
 |---|---|---|
 | `PORT` | The port, 8080 by default. Scaleway's containers set it. | No |
-| `DATABASE_URL` | The address of the PostgreSQL database, such as `postgres://user:password@host:5432/kortklar` | Yes |
+| `DATABASE_URL` | The address of the PostgreSQL database, such as `postgres://user:password@host:5432/teoriproffs` | Yes |
 | `AUTH_SECRET` | At least 32 random characters that Better Auth signs with | Yes |
 | `PUBLIC_URL` | The public address of the API | No |
 | `APP_URL` | The web page where testers download the app, which the invitations link to | No |

@@ -14,8 +14,8 @@ import {
   type Question,
   type RoadSign,
   type TheorySection,
-} from '@kortklar/content-schema';
-import { readContentFile } from '@kortklar/content-schema/files';
+} from '@teoriproffs/content-schema';
+import { readContentFile } from '@teoriproffs/content-schema/files';
 
 /** The folder with the files of the test package, laid out as a content folder. */
 export const testPackageFolder = path.join(import.meta.dirname, '..', 'content');

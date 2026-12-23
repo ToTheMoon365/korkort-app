@@ -2,7 +2,7 @@
 // (SWR-APP-221) and in the sheet of a road sign (S47, D-196): each section
 // under the name of its statute, in the official Swedish wording, which the
 // learner can select and copy, on a line in the part's colour.
-import type { Provision } from '@kortklar/content-schema';
+import type { Provision } from '@teoriproffs/content-schema';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 

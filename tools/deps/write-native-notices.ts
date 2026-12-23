@@ -75,7 +75,7 @@ function listModules(): unknown {
   const appJson = path.join(appRoot, 'app.json');
   const packageJson = path.join(appRoot, 'package.json');
   const saved = [appJson, packageJson].map((file) => [file, readFileSync(file, 'utf8')] as const);
-  const outputFolder = mkdtempSync(path.join(tmpdir(), 'kortklar-native-'));
+  const outputFolder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-native-'));
   const output = path.join(outputFolder, 'native-libraries.json');
   try {
     // Prebuild needs an Android package name. The name does not change the
@@ -83,7 +83,7 @@ function listModules(): unknown {
     const app: unknown = JSON.parse(saved[0]?.[1] ?? '');
     if (!isRecord(app) || !isRecord(app.expo)) throw new Error('app.json has no "expo" object');
     const android = isRecord(app.expo.android) ? app.expo.android : {};
-    app.expo.android = { ...android, package: 'se.kortklar.notices' };
+    app.expo.android = { ...android, package: 'se.teoriproffs.notices' };
     writeFileSync(appJson, `${JSON.stringify(app, null, 2)}\n`);
 
     execFileSync(
@@ -109,11 +109,11 @@ function listModules(): unknown {
         '--quiet',
         '--init-script',
         path.join(depsFolder, 'native-libraries.gradle'),
-        ':app:kortklarNativeLibraries',
+        ':app:teoriproffsNativeLibraries',
       ],
       {
         cwd: androidFolder,
-        env: { ...env, KORTKLAR_NATIVE_LIBRARIES: output },
+        env: { ...env, TEORIPROFFS_NATIVE_LIBRARIES: output },
         stdio: 'inherit',
         shell: process.platform === 'win32',
       },

@@ -4,7 +4,7 @@
 // the release on the device (SWR-APP-112), so it works without a connection
 // from the first start, and the app asks the API for nothing before the
 // sign-in.
-import type { FreeTier } from '@kortklar/content-schema';
+import type { FreeTier } from '@teoriproffs/content-schema';
 
 import { mayStudy, type Access } from './access';
 

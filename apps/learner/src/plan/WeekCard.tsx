@@ -11,7 +11,7 @@
 // days back to the week of the first day of study, and forward to the last 7
 // days (SWR-APP-200); the bars, the lines and the goal move to the new week
 // together, and stand still when the system reduces motion.
-import type { StudyPart } from '@kortklar/core';
+import type { StudyPart } from '@teoriproffs/core';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useEffect, useId, useState, type ReactNode } from 'react';

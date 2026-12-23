@@ -245,16 +245,16 @@ importers:
       '@expo-google-fonts/readex-pro':
         specifier: ^0.4.1
         version: 0.4.1
-      '@kortklar/coach':
+      '@teoriproffs/coach':
         specifier: workspace:*
         version: link:../../packages/coach
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema
-      '@kortklar/core':
+      '@teoriproffs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@kortklar/local-store':
+      '@teoriproffs/local-store':
         specifier: workspace:*
         version: link:../../packages/local-store
       expo:
@@ -366,7 +366,7 @@ importers:
 
   packages/coach:
     dependencies:
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../content-schema
       zod:
@@ -376,7 +376,7 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^1.20.0
         version: 1.20.0(zod@4.6.7)
-      '@kortklar/test-package':
+      '@teoriproffs/test-package':
         specifier: workspace:*
         version: link:../test-package
       '@types/node':
@@ -407,7 +407,7 @@ importers:
 
   packages/core:
     devDependencies:
-      '@kortklar/test-package':
+      '@teoriproffs/test-package':
         specifier: workspace:*
         version: link:../test-package
       '@types/node':
@@ -422,17 +422,17 @@ importers:
 
   packages/local-store:
     dependencies:
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../content-schema
-      '@kortklar/core':
+      '@teoriproffs/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@kortklar/api':
+      '@teoriproffs/api':
         specifier: workspace:*
         version: link:../../services/api
-      '@kortklar/test-package':
+      '@teoriproffs/test-package':
         specifier: workspace:*
         version: link:../test-package
       '@types/node':
@@ -447,7 +447,7 @@ importers:
 
   packages/test-package:
     dependencies:
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../content-schema
       yaml:
@@ -472,10 +472,10 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@5.0.2)
-      '@kortklar/coach':
+      '@teoriproffs/coach':
         specifier: workspace:*
         version: link:../../packages/coach
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema
       better-auth:
@@ -515,19 +515,19 @@ importers:
 
   tools:
     dependencies:
-      '@kortklar/coach':
+      '@teoriproffs/coach':
         specifier: workspace:*
         version: link:../packages/coach
-      '@kortklar/content-schema':
+      '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../packages/content-schema
-      '@kortklar/core':
+      '@teoriproffs/core':
         specifier: workspace:*
         version: link:../packages/core
-      '@kortklar/local-store':
+      '@teoriproffs/local-store':
         specifier: workspace:*
         version: link:../packages/local-store
-      '@kortklar/test-package':
+      '@teoriproffs/test-package':
         specifier: workspace:*
         version: link:../packages/test-package
       yaml:
@@ -537,7 +537,7 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@kortklar/api':
+      '@teoriproffs/api':
         specifier: workspace:*
         version: link:../services/api
       '@types/node':

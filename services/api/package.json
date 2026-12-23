@@ -1,5 +1,5 @@
 {
-  "name": "@kortklar/api",
+  "name": "@teoriproffs/api",
   "version": "0.0.0",
   "private": true,
   "description": "The backend: accounts, entitlements, sync, content releases and the AI gateway (ADR-001, ADR-003, ADR-005).",
@@ -29,8 +29,8 @@
   "dependencies": {
     "@anthropic-ai/bedrock-sdk": "^1.3.0",
     "@hono/node-server": "^2.1.11",
-    "@kortklar/coach": "workspace:*",
-    "@kortklar/content-schema": "workspace:*",
+    "@teoriproffs/coach": "workspace:*",
+    "@teoriproffs/content-schema": "workspace:*",
     "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.4",
     "hono": "^5.0.2",

@@ -1,8 +1,8 @@
 // What the end of a round of road signs shows (S44, SWR-APP-283): the first
 // answer to each of its signs, the signs with their new states, and how the
 // round changed what the learner knows.
-import { signCounts, signRecords, type SignState } from '@kortklar/core';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import { signCounts, signRecords, type SignState } from '@teoriproffs/core';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 
 import type { SignFacts } from './signFacts';
 

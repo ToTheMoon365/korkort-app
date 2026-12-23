@@ -3,8 +3,8 @@
 // areas, a lesson for every moment, and an exam of 12 questions, 10 scored,
 // with the pass mark 8. Today is Friday 11 December 2026.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { assembleExam, seededRandom, type PlanStep, type StudyActivity } from '@kortklar/core';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { assembleExam, seededRandom, type PlanStep, type StudyActivity } from '@teoriproffs/core';
 import {
   addStudyTime,
   answerExamQuestion,
@@ -16,7 +16,7 @@ import {
   startExam,
   submitExam,
   toggleSaved,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
@@ -240,7 +240,7 @@ afterEach(() => {
 });
 
 describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => {
-  it('TC-APP-153 TC-APP-155 says that the learner has no test date, and suggests no booking before kortklar', async () => {
+  it('TC-APP-153 TC-APP-155 says that the learner has no test date, and suggests no booking before provklar', async () => {
     await openPlan();
 
     expect(screen.getByTestId('part-tag')).toHaveTextContent('Din plan');
@@ -313,14 +313,14 @@ describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => 
     expect(screen.getByTestId('plan-pause')).toHaveTextContent(/Dagens pass är 15 minuter\./u);
   });
 
-  it('TC-APP-153 TC-APP-155 says since when the learner is kortklar, and suggests booking the test', async () => {
-    // Kortklar needs 150 answered questions (SWR-APP-033), and the test
-    // package has 90, so the plan of this learner is made kortklar.
+  it('TC-APP-153 TC-APP-155 says since when the learner is provklar, and suggests booking the test', async () => {
+    // Provklar needs 150 answered questions (SWR-APP-033), and the test
+    // package has 90, so the plan of this learner is made provklar.
     const actual = planFacts.planOfToday;
     jest.spyOn(planFacts, 'planOfToday').mockImplementation((...request) => {
       const facts = actual(...request);
       return (
-        facts && { ...facts, plan: { ...facts.plan, kortklar: true }, kortklarSince: facts.today }
+        facts && { ...facts, plan: { ...facts.plan, provklar: true }, provklarSince: facts.today }
       );
     });
     answer(40);

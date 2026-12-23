@@ -1,12 +1,12 @@
-import type { LocalizedText } from '@kortklar/content-schema';
-import { freeMoments } from '@kortklar/core';
+import type { LocalizedText } from '@teoriproffs/content-schema';
+import { freeMoments } from '@teoriproffs/core';
 import {
   lessonOf,
   publishedMoments,
   type InstalledRelease,
   type StoredLesson,
   type StoredMoment,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

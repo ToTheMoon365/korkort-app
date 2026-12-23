@@ -1,8 +1,8 @@
-# @kortklar/test-package
+# @teoriproffs/test-package
 
 The synthetic test package of the [test plan](../../docs/05-test/test-plan.md), section 5, for the tests of every subsystem. It is written only for testing and never shipped.
 
-- `content/` is a content folder in the format of [@kortklar/content-schema](../content-schema/README.md). It has 3 test areas, each with 30 questions, 15 knowledge points and 2 theory sections, and 12 road signs in 3 road sign categories of 6, 4 and 2 signs. The last category has too few signs for road sign practice to take all three wrong choices from it. Every item is approved and has all four languages.
+- `content/` is a content folder in the format of [@teoriproffs/content-schema](../content-schema/README.md). It has 3 test areas, each with 30 questions, 15 knowledge points and 2 theory sections, and 12 road signs in 3 road sign categories of 6, 4 and 2 signs. The last category has too few signs for road sign practice to take all three wrong choices from it. Every item is approved and has all four languages.
 - The questions cover 2 to 5 options, an image that is needed to answer, image options and one video.
 - The exam format has 12 questions, 4 per test area, of which 10 are scored. The pass mark is 8, the time limit 10 minutes and the extended limits 15 and 18 minutes.
 - The free tier (WP-085) has 5 practice questions and a fixed exam of 10 other questions, 4, 3 and 3 from the three test areas, with the numbers of the car B free exam: a pass mark of 8, a time limit of 7 minutes and extended limits of 11 and 13 minutes. The questions were drawn at random, with the two road sign questions in the mix: question 2 of test area 2 is a practice question, and question 1 is in the exam.
@@ -10,7 +10,7 @@ The synthetic test package of the [test plan](../../docs/05-test/test-plan.md), 
 - The texts are synthetic and cite a fictional statute, Testförordningen (2026:1). The 57 sections that the items cite each have a provision file with a synthetic wording, so the test package builds a complete release.
 
 ```ts
-import { loadTestPackage } from '@kortklar/test-package';
+import { loadTestPackage } from '@teoriproffs/test-package';
 
 const { definition, questions, roadSigns, theorySections, provisions } = loadTestPackage();
 ```
@@ -22,7 +22,7 @@ const { definition, questions, roadSigns, theorySections, provisions } = loadTes
 The files come from [src/content.ts](src/content.ts). Change the generator, not the files, and run:
 
 ```sh
-pnpm --filter @kortklar/test-package generate
+pnpm --filter @teoriproffs/test-package generate
 ```
 
 A test fails when the files differ from what the generator writes.

@@ -6,7 +6,7 @@
 // address, as it is tried on a phone, whose test server knows the premium
 // accounts (D-191).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';

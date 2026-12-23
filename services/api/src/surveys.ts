@@ -4,7 +4,7 @@
 // stores the answers (SWR-API-073) and the reasons for stopping
 // (SWR-API-074) under the analytics ID only, apart from the account data.
 // The admin shows the results (SWR-ADM-014, SWR-ADM-015).
-import { removeContactDetails } from '@kortklar/coach';
+import { removeContactDetails } from '@teoriproffs/coach';
 import { and, asc, desc, eq, gte, isNotNull, isNull, lte, notExists, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 

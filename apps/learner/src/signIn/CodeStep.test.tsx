@@ -33,9 +33,9 @@ beforeEach(() => {
   setDeviceLanguage('sv');
   calls = [];
   codeAnswers = [];
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn((url: string) => {
-    const route = url.replace('https://api.kortklar.test', '');
+    const route = url.replace('https://api.teoriproffs.test', '');
     calls.push(route);
     if (route === signInRoute) {
       const status = codeAnswers.shift() ?? 400;

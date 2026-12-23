@@ -3,7 +3,7 @@
 // their level and rises with each lesson, check and answer, at a speed that
 // differs between learners. Every day the learner takes the steps of today's
 // session in order, as the plan plans them again after each step, and on the
-// planned test day the plan says whether they are kortklar.
+// planned test day the plan says whether they are provklar.
 
 import {
   assembleExam,
@@ -114,14 +114,14 @@ export function planLearnerSettings(level: PlanLevel, learners = 1000): PlanLear
 /** What happened to one simulated learner. */
 export interface PlanLearnerResult {
   testDay: number;
-  /** Whether the plan counted the learner kortklar at the first start of the test day. */
-  kortklarOnTestDay: boolean;
+  /** Whether the plan counted the learner provklar at the first start of the test day. */
+  provklarOnTestDay: boolean;
   /** The true chance to pass on the test day. */
   truePassChance: number;
   /** The readiness estimate at the first start of the test day. */
   estimateOnTestDay: number;
-  /** The first day on whose first start the learner was kortklar. */
-  kortklarDay: number | undefined;
+  /** The first day on whose first start the learner was provklar. */
+  provklarDay: number | undefined;
   /** The study minutes of each day. */
   minutes: number[];
   /** The daily goal of each day. */
@@ -301,10 +301,10 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
 
   const result: PlanLearnerResult = {
     testDay,
-    kortklarOnTestDay: false,
+    provklarOnTestDay: false,
     truePassChance: 0,
     estimateOnTestDay: 0,
-    kortklarDay: undefined,
+    provklarDay: undefined,
     minutes: [],
     goals: [],
   };
@@ -338,9 +338,9 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
     keptGoal = today.keptGoal;
     result.goals.push(today.goal.minutes);
     settings.onDay?.(day, today, minutesByDay.get(day - 1) ?? 0);
-    if (today.kortklar && result.kortklarDay === undefined) result.kortklarDay = day;
+    if (today.provklar && result.provklarDay === undefined) result.provklarDay = day;
     if (day === testDay) {
-      result.kortklarOnTestDay = today.kortklar;
+      result.provklarOnTestDay = today.provklar;
       result.estimateOnTestDay = today.likely.probability;
       break;
     }
@@ -388,8 +388,8 @@ function shuffle<T>(items: readonly T[], random: Random): T[] {
   return copy;
 }
 
-/** How many of the learners in a group are kortklar on their test day. */
-interface KortklarShare {
+/** How many of the learners in a group are provklar on their test day. */
+interface ProvklarShare {
   learners: number;
   share: number;
 }
@@ -398,12 +398,12 @@ interface KortklarShare {
 export interface PlanSimulationReport {
   level: PlanLevel;
   learners: number;
-  /** Kortklar on the test day, by the days from the start to the test day. */
-  days10to20: KortklarShare;
-  days21to41: KortklarShare;
-  days42to90: KortklarShare;
+  /** Provklar on the test day, by the days from the start to the test day. */
+  days10to20: ProvklarShare;
+  days21to41: ProvklarShare;
+  days42to90: ProvklarShare;
   /** The target group: the learners whose test day is 21 days or more ahead. */
-  target: KortklarShare;
+  target: ProvklarShare;
   meanGoal: number;
   highestGoal: number;
   meanMinutes: number;
@@ -413,10 +413,10 @@ export interface PlanSimulationReport {
   trueChanceAtNine: number;
 }
 
-function kortklarShare(results: readonly PlanLearnerResult[], from: number, to: number) {
+function provklarShare(results: readonly PlanLearnerResult[], from: number, to: number) {
   const group = results.filter((result) => result.testDay >= from && result.testDay <= to);
-  const kortklar = group.filter((result) => result.kortklarOnTestDay).length;
-  return { learners: group.length, share: kortklar / Math.max(1, group.length) };
+  const provklar = group.filter((result) => result.provklarOnTestDay).length;
+  return { learners: group.length, share: provklar / Math.max(1, group.length) };
 }
 
 function mean(values: readonly number[]): number {
@@ -431,10 +431,10 @@ export function simulationReport(
   return {
     level,
     learners: results.length,
-    days10to20: kortklarShare(results, 10, 20),
-    days21to41: kortklarShare(results, 21, 41),
-    days42to90: kortklarShare(results, 42, 90),
-    target: kortklarShare(results, 21, Infinity),
+    days10to20: provklarShare(results, 10, 20),
+    days21to41: provklarShare(results, 21, 41),
+    days42to90: provklarShare(results, 42, 90),
+    target: provklarShare(results, 21, Infinity),
     meanGoal: mean(goals),
     highestGoal: Math.max(...goals),
     meanMinutes: mean(results.flatMap((result) => result.minutes)),
@@ -447,7 +447,7 @@ export function simulationReport(
 /** The reports as a Markdown table, for the record of the analysis. */
 export function reportTable(reports: readonly PlanSimulationReport[]): string {
   const percent = (value: number) => `${(100 * value).toFixed(1)} %`;
-  const share = ({ share: value, learners }: KortklarShare) =>
+  const share = ({ share: value, learners }: ProvklarShare) =>
     `${percent(value)} of ${String(learners)}`;
   return [
     '| Level | Learners | Test 10 to 20 days ahead | 21 to 41 days | 42 to 90 days | 21 days or more (target 90 %) | Daily goal, mean and highest | Minutes a day, mean | True chance to pass, mean | True chance 9 in 10 or more |',

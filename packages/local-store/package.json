@@ -1,5 +1,5 @@
 {
-  "name": "@kortklar/local-store",
+  "name": "@teoriproffs/local-store",
   "version": "0.0.0",
   "private": true,
   "description": "The learner's local store on the device: the installed content releases and the answer events in SQLite (SWR-APP-002, SWR-APP-077). The app runs it on expo-sqlite, and the tests on the SQLite built into Node.js.",
@@ -11,12 +11,12 @@
     "typecheck": "tsc --noEmit && tsc --noEmit --project test"
   },
   "dependencies": {
-    "@kortklar/content-schema": "workspace:*",
-    "@kortklar/core": "workspace:*"
+    "@teoriproffs/content-schema": "workspace:*",
+    "@teoriproffs/core": "workspace:*"
   },
   "devDependencies": {
-    "@kortklar/api": "workspace:*",
-    "@kortklar/test-package": "workspace:*",
+    "@teoriproffs/api": "workspace:*",
+    "@teoriproffs/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

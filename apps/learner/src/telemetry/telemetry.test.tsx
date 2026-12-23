@@ -2,7 +2,7 @@
 // and local store (WP-034). The store's side and TC-APP-100 against the API
 // are in packages/local-store/test/telemetry.test.ts.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { waitingReports, type WaitingReport } from '@kortklar/local-store';
+import { waitingReports, type WaitingReport } from '@teoriproffs/local-store';
 import { act, renderRouter } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';
 

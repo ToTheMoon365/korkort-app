@@ -57,7 +57,7 @@ afterEach(() => {
 });
 
 function writeFolder(texts: Partial<Texts>): string {
-  const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-texts-'));
+  const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-texts-'));
   folders.push(folder);
   for (const [language, content] of Object.entries(texts)) {
     writeFileSync(path.join(folder, `${language}.json`), JSON.stringify(content, null, 2));

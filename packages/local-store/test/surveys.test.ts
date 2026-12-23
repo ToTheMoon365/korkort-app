@@ -1,8 +1,8 @@
 // The pilot's surveys and the reason after a break on the device (WP-035):
 // what a sync brings, what the app shows once, and what the replies send,
 // first with a fake API and then against the API on PGlite.
-import { schema } from '@kortklar/api';
-import { adminRequest, invite, signedIn, staffSignedIn, testApi } from '@kortklar/api/testing';
+import { schema } from '@teoriproffs/api';
+import { adminRequest, invite, signedIn, staffSignedIn, testApi } from '@teoriproffs/api/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

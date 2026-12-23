@@ -1,4 +1,4 @@
-import { maxFreeTextLength, type DeviceSurvey, type SurveyAnswer } from '@kortklar/local-store';
+import { maxFreeTextLength, type DeviceSurvey, type SurveyAnswer } from '@teoriproffs/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';

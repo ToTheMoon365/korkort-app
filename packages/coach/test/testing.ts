@@ -1,6 +1,6 @@
 // The recorded model answers and the test release of the gateway's tests.
 // The evaluation runner in tools/eval runs the same core and replays the
-// same kind of recordings: `@kortklar/coach/testing`.
+// same kind of recordings: `@teoriproffs/coach/testing`.
 export {
   blockStop,
   citation,

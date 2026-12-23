@@ -1,5 +1,5 @@
-import type { LocalizedText } from '@kortklar/content-schema';
-import type { MomentState } from '@kortklar/core';
+import type { LocalizedText } from '@teoriproffs/content-schema';
+import type { MomentState } from '@teoriproffs/core';
 import X from 'lucide-react-native/icons/x';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

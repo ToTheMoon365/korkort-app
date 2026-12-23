@@ -2,7 +2,7 @@
 // price with VAT of each package and of each country's bundle for 3, 6 and
 // 12 months. The API's orders take their amount only from this table
 // (SWR-API-034).
-import type { PriceView } from '@kortklar/api';
+import type { PriceView } from '@teoriproffs/api';
 
 import type { AdminIo } from './admin.ts';
 import type { AdminClient } from './client.ts';

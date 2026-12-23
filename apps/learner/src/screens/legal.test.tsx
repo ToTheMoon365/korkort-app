@@ -30,12 +30,12 @@ beforeEach(() => {
   clearStoredChoices();
   setDeviceLanguage('sv');
   requests = [];
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   jest
     .spyOn(controller, 'controller')
     .mockReturnValue({ name: 'Test Testsson', email: 'pilot@example.org' });
   globalThis.fetch = jest.fn((url: string) => {
-    requests.push(url.replace('https://api.kortklar.test', ''));
+    requests.push(url.replace('https://api.teoriproffs.test', ''));
     return Promise.resolve({ status: 200, json: () => Promise.resolve({ success: true }) });
   }) as unknown as typeof fetch;
 });

@@ -977,7 +977,7 @@
   "plan": {
     "title": {
       "testDay": "Good luck today",
-      "kortklar": "Test-ready",
+      "provklar": "Test-ready",
       "date": "Test on {{date}}",
       "none": "No test date yet"
     },

@@ -1,4 +1,4 @@
-import { minutesByPart, type StudyActivity } from '@kortklar/core';
+import { minutesByPart, type StudyActivity } from '@teoriproffs/core';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

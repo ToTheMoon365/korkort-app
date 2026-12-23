@@ -1,7 +1,7 @@
 // The evaluation sets and the adversarial set of the coach (SWR-AI-015 to
 // SWR-AI-017). They live in the repository as YAML files, and the evaluation
 // runner sends every item through the gateway core (ADR-005, section 3).
-import { contentLanguages } from '@kortklar/content-schema';
+import { contentLanguages } from '@teoriproffs/content-schema';
 import { parse } from 'yaml';
 import { z } from 'zod';
 

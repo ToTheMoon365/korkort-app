@@ -1,5 +1,5 @@
 // Writes the files of the test package from content.ts and removes text files
-// that it no longer writes: `pnpm --filter @kortklar/test-package generate`.
+// that it no longer writes: `pnpm --filter @teoriproffs/test-package generate`.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 

@@ -2,8 +2,8 @@
 // the moments of the test package: 3 test areas with 3 moments each, whose
 // places in the plan run 1-1, 2-1, 3-1, 1-2 and so on.
 import { describe, expect, it } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { StoredCheckAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import type { StoredCheckAnswer } from '@teoriproffs/local-store';
 
 import * as releases from '../content/releases';
 

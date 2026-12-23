@@ -1,5 +1,5 @@
 {
-  "name": "@kortklar/core",
+  "name": "@teoriproffs/core",
   "version": "0.0.0",
   "private": true,
   "description": "The shared domain core: exam assembly, mastery, spaced repetition and readiness, without user interface or platform code (ADR-001, principle 7).",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit --project test"
   },
   "devDependencies": {
-    "@kortklar/test-package": "workspace:*",
+    "@teoriproffs/test-package": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

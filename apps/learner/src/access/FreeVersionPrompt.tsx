@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { InstalledRelease } from '@kortklar/local-store';
+import type { InstalledRelease } from '@teoriproffs/local-store';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';

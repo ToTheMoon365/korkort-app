@@ -4,13 +4,13 @@
 // (SWR-APP-280). A sign opens in its sheet (S47), and the button starts a
 // round with the signs of the group. A group that comes with premium says so
 // in the free version (SWR-APP-262).
-import { freeMoments } from '@kortklar/core';
+import { freeMoments } from '@teoriproffs/core';
 import {
   lessonOf,
   publishedMoments,
   type Database,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

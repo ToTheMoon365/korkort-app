@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.9
-date: 2026-12-23
+version: 1.10
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -305,7 +305,7 @@ phase: launch
 parents: STK-026
 sources: D-016, D-145
 verification: test
-rationale: This is the pricing model in D-016. Prices are a business setting. The pilot takes no payments, and the PO evaluates how Kortklar is sold before the launch (D-145).
+rationale: This is the pricing model in D-016. Prices are a business setting. The pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
 ```
 
 ### SYS-085 Access period
@@ -539,7 +539,7 @@ phase: pilot
 parents: STK-025, STK-065
 sources: D-146
 verification: test
-rationale: The situations are what makes Kortklar different, so a learner who tries it for free meets one of each kind of the pilot (D-146). They are marked as free in the content, as the free questions are (SYS-095).
+rationale: The situations are what makes Teoriproffs different, so a learner who tries it for free meets one of each kind of the pilot (D-146). They are marked as free in the content, as the free questions are (SYS-095).
 ```
 
 ### SYS-219 Free moments
@@ -816,3 +816,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.7 | 2026-12-20 | Change request for D-145 and D-146: SYS-084, SYS-085 and SYS-088 move from the pilot to the launch, because payments wait until all functions work well. SYS-203 puts three traffic situations in the free tier of each package. |
 | 1.8 | 2026-12-21 | Change request for D-156: SYS-219 gives the free tier the lessons and checks of the first three moments of the plan. |
 | 1.9 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 gives the free tier the road signs of the first sign category, so that it has a taste of every part. |
+| 1.10 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |

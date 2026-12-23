@@ -1,4 +1,4 @@
-import type { StudyActivity } from '@kortklar/core';
+import type { StudyActivity } from '@teoriproffs/core';
 
 import type { Database } from './database.ts';
 

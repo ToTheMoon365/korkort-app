@@ -8,7 +8,7 @@ import {
   type Released,
   type RoadSign,
   type TheorySection,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 
 import type { Database } from './database.ts';
 

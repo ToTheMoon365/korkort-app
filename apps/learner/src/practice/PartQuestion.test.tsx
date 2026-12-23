@@ -1,7 +1,7 @@
 // A question in the colours of its part, in practice (S07), in an exam (S12)
 // and in its review (S15).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 

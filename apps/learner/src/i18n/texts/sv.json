@@ -977,7 +977,7 @@
   "plan": {
     "title": {
       "testDay": "Lycka till idag",
-      "kortklar": "Provklar",
+      "provklar": "Provklar",
       "date": "Provet {{date}}",
       "none": "Inget provdatum än"
     },

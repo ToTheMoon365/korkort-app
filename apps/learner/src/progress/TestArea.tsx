@@ -1,4 +1,4 @@
-import type { ContentPackage } from '@kortklar/content-schema';
+import type { ContentPackage } from '@teoriproffs/content-schema';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 

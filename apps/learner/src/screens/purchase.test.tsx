@@ -4,8 +4,8 @@
 // stand-in that records the address it gets. The system test case
 // TC-APP-076 buys with Mollie's test card against the pilot's server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { SyncResponseBody } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import type { SyncResponseBody } from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Linking } from 'react-native';
 
@@ -16,10 +16,10 @@ import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from 
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';
-const apiUrl = 'https://api.kortklar.test';
+const apiUrl = 'https://api.teoriproffs.test';
 /** The checkout token of the tests, which is no secret. */
 const token = 'test-token';
-const checkout = `https://kortklar.test/kop#token=${token}`;
+const checkout = `https://teoriproffs.test/kop#token=${token}`;
 
 const testPackageOnly = releases
   .bundledReleases()
@@ -222,7 +222,7 @@ describe('the pilot checkout (SWR-APP-099)', () => {
 
   it('opens no address but the web checkout over https with a token', async () => {
     signedIn();
-    api.checkout = { status: 201, url: 'http://kortklar.test/kop#token=abc' };
+    api.checkout = { status: 201, url: 'http://teoriproffs.test/kop#token=abc' };
     await openPurchase();
     await press('Skaffa premium');
     await wait(0);
@@ -231,8 +231,8 @@ describe('the pilot checkout (SWR-APP-099)', () => {
     for (const url of [
       'javascript:alert(1)//#token=abc',
       'intent://kop#token=abc',
-      'https://kortklar.test/kop?token=abc',
-      'https://kortklar.test/kop#token=abc&next=x',
+      'https://teoriproffs.test/kop?token=abc',
+      'https://teoriproffs.test/kop#token=abc&next=x',
     ]) {
       expect(isCheckoutAddress(url)).toBe(false);
     }

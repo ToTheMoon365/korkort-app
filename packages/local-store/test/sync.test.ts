@@ -1,7 +1,7 @@
 // The device's side of the sync, against the API's sync on PGlite (WP-026).
 // Two device stores stand for a learner's phone and tablet.
-import { buildRelease, type ContentRelease } from '@kortklar/content-schema';
-import { schema } from '@kortklar/api';
+import { buildRelease, type ContentRelease } from '@teoriproffs/content-schema';
+import { schema } from '@teoriproffs/api';
 import {
   invite,
   signedIn,
@@ -9,8 +9,8 @@ import {
   adminRequest,
   testApi,
   type TestApi,
-} from '@kortklar/api/testing';
-import { loadTestPackage } from '@kortklar/test-package';
+} from '@teoriproffs/api/testing';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

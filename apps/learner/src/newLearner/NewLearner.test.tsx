@@ -38,9 +38,9 @@ beforeEach(() => {
   setDeviceLanguage('sv');
   newAccount = true;
   chosenName = null;
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn((url: string) => {
-    const route = url.replace('https://api.kortklar.test', '');
+    const route = url.replace('https://api.teoriproffs.test', '');
     const body =
       route === '/api/auth/sign-in/email-otp'
         ? { token: 'session-token', newAccount, chosenName, user: {} }

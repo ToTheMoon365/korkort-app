@@ -13,8 +13,8 @@ import {
   releaseFormat,
   type ContentProblem,
   type ContentRelease,
-} from '@kortklar/content-schema';
-import { testPackageFolder } from '@kortklar/test-package';
+} from '@teoriproffs/content-schema';
+import { testPackageFolder } from '@teoriproffs/test-package';
 
 import { readPackageFolder } from './folder.ts';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { seededRandom, type AnswerEvent } from '@kortklar/core';
+import { seededRandom, type AnswerEvent } from '@teoriproffs/core';
 
 import {
   bringsNew,

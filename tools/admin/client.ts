@@ -12,7 +12,7 @@ import type {
   SurveyResults,
   SurveySummary,
   UpdateSummary,
-} from '@kortklar/api';
+} from '@teoriproffs/api';
 
 /** The part of `fetch` that the client uses, so that the tests can pass the API itself. */
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -42,7 +42,7 @@ export interface InvitationResult {
 }
 
 export interface AdminClientOptions {
-  /** The address of the API, such as https://api.kortklar.se. */
+  /** The address of the API, such as https://api.teoriproffs.se. */
   apiUrl: string;
   /** The session token of the staff account. */
   token?: string;

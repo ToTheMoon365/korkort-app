@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 import { runPnpm } from './run.ts';
 import { findTrackers, parseDenylist, type ProjectNode } from './trackers.ts';
 
-const appPackage = '@kortklar/learner';
+const appPackage = '@teoriproffs/learner';
 const denylistFile = new URL('tracker-denylist.json', import.meta.url);
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 

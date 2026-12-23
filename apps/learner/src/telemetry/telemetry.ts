@@ -7,7 +7,7 @@ import {
   startAppSession,
   type Database,
   type DeviceInfo,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import Constants from 'expo-constants';
 import { getRandomBytes } from 'expo-crypto';
 import { Platform } from 'react-native';

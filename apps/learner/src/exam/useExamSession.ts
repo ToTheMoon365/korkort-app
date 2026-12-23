@@ -4,7 +4,7 @@ import {
   markExamQuestion,
   submitExam,
   type StoredExam,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 

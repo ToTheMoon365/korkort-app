@@ -1,6 +1,6 @@
 # Flowcharts
 
-These charts show how Kortklar flows as the app is today: one chart of the whole system, and one chart for each part of the learner app (D-142, D-143). A part's chart shows every case, where each choice leads, and where the flow goes on in another chart. Each chart is drawn from the code, with the screen IDs of the [UX specification](../../06-ux/ux-specification.md). What the app does not have yet is not in the charts, but in the list [Not in the app yet](#not-in-the-app-yet).
+These charts show how Teoriproffs flows as the app is today: one chart of the whole system, and one chart for each part of the learner app (D-142, D-143). A part's chart shows every case, where each choice leads, and where the flow goes on in another chart. Each chart is drawn from the code, with the screen IDs of the [UX specification](../../06-ux/ux-specification.md). What the app does not have yet is not in the charts, but in the list [Not in the app yet](#not-in-the-app-yet).
 
 The work on a part goes in this order: the PO approves its flow, then its UX, and only then is it built ([process handbook](../../01-process/process-handbook.md), section 7). The flow and the UX of a change are drawn on the branch of its work package, and they reach `main` with the code, so that the charts on `main` always show the app as it is (D-143). A pull request that changes a flow, or builds or designs a screen, updates the charts that show it.
 
@@ -68,7 +68,7 @@ Each chart has a legend at its bottom. The shapes are the same in every chart:
 - A grey box is what the app or a server does, a red box is a message or a problem, and a green box is a success.
 - A yellow diamond is a choice. The labels on its arrows say which way each answer goes.
 - A light blue pill is another chart. In a browser, a click on it opens that chart.
-- In the chart of the whole system, a white box is a part of the app with a chart of its own, which a click opens. A grey dashed box is a service outside Kortklar, and a dotted blue arrow carries data between two parts.
+- In the chart of the whole system, a white box is a part of the app with a chart of its own, which a click opens. A grey dashed box is a service outside Teoriproffs, and a dotted blue arrow carries data between two parts.
 - A blue line on the left marks a note.
 - A blue label on an arrow is a button, and blue text a link, with the app's Swedish text. The app's other Swedish texts stand in quotes.
 - In a screen flow, the screens are the approved screenshots of the app, a blue frame on a screen marks where the learner taps, and a grey area holds the pages of one screen with its IDs. In a browser, a click on a screen opens its picture.

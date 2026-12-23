@@ -1,4 +1,4 @@
-import type { AreaProgress } from '@kortklar/core';
+import type { AreaProgress } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 

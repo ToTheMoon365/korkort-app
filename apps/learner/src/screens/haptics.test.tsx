@@ -3,7 +3,7 @@
 // setting that turns them off, through the app's router and store with the
 // test package.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import Storage from 'expo-sqlite/kv-store';
 import { Platform } from 'react-native';

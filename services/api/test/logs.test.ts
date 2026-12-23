@@ -3,8 +3,8 @@
 // (WP-028) join this test with the functions that handle them.
 import { inspect } from 'node:util';
 
-import type { CoachModel } from '@kortklar/coach';
-import { citedAnswer } from '@kortklar/coach/testing';
+import type { CoachModel } from '@teoriproffs/coach';
+import { citedAnswer } from '@teoriproffs/coach/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ask, learner, replay, testCoach } from './coach-helpers.ts';
@@ -47,7 +47,7 @@ describe('logs without sensitive data (SWR-API-091, SWR-AI-025)', () => {
       },
     };
     api = await testApi({ coach: testCoach(model) });
-    const email = 'learner@kortklar.example';
+    const email = 'learner@teoriproffs.example';
     const { token } = await learner(api, email);
     // A wrong code and a second code, as a learner may send them.
     await requestCode(api, email);

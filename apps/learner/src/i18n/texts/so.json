@@ -977,7 +977,7 @@
   "plan": {
     "title": {
       "testDay": "Nasiib wacan maanta",
-      "kortklar": "Diyaar u ah imtixaanka",
+      "provklar": "Diyaar u ah imtixaanka",
       "date": "Imtixaanka {{date}}",
       "none": "Weli taariikh imtixaan ma jirto"
     },

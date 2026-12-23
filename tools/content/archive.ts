@@ -18,7 +18,7 @@ import {
   type ContentProblem,
   type ContentRelease,
   type ExamFormat,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 
 import { mediaFiles, readPackageFolder } from './folder.ts';
 import { drawReviewSample } from './sample.ts';

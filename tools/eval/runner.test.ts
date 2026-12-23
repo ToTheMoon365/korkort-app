@@ -3,7 +3,7 @@ import {
   type CoachLogEntry,
   type CoachModel,
   type PriceTable,
-} from '@kortklar/coach';
+} from '@teoriproffs/coach';
 import {
   blockStop,
   citation,
@@ -13,9 +13,9 @@ import {
   testRelease,
   textDelta,
   textStart,
-} from '@kortklar/coach/testing';
-import { coachCostTotal, type CoachCostView, type Email } from '@kortklar/api';
-import { adminRequest, staffSignedIn, testApi } from '@kortklar/api/testing';
+} from '@teoriproffs/coach/testing';
+import { coachCostTotal, type CoachCostView, type Email } from '@teoriproffs/api';
+import { adminRequest, staffSignedIn, testApi } from '@teoriproffs/api/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { runEvaluation, type CostTotal, type EvaluationOptions } from './runner.ts';

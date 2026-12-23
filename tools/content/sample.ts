@@ -1,6 +1,6 @@
 // The review sample of SWR-CMS-031: the approver checks a random part of the
 // new and changed items of each release before approving it.
-import { seededRandom } from '@kortklar/core';
+import { seededRandom } from '@teoriproffs/core';
 
 /** 10 % of the items, rounded up, but at least 20, or all of them when there are fewer. */
 export function reviewSampleSize(count: number): number {

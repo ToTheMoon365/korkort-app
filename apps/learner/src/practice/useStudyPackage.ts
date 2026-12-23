@@ -1,4 +1,4 @@
-import { installedRelease, type InstalledRelease } from '@kortklar/local-store';
+import { installedRelease, type InstalledRelease } from '@teoriproffs/local-store';
 
 import { useStore } from '../store/StoreProvider';
 

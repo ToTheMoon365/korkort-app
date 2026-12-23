@@ -1,4 +1,4 @@
-import type { MomentState } from '@kortklar/core';
+import type { MomentState } from '@teoriproffs/core';
 import Lock from 'lucide-react-native/icons/lock';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';

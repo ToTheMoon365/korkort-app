@@ -5,7 +5,7 @@
 // questions of the PO's bank cite the course plan first, and the link then
 // opened the same section of it after every answer (the PO, 2026-12-22).
 
-import type { Provision, SourceReference } from '@kortklar/content-schema';
+import type { Provision, SourceReference } from '@teoriproffs/content-schema';
 
 /** The provision that a source reference cites, matched by its name, number and section. */
 export function provisionOf(

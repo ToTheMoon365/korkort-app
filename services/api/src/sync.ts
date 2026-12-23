@@ -27,7 +27,7 @@ const slug = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const language = z.enum(['sv', 'en', 'ar', 'so']);
 
-/** An answer event as the device made it (StoredAnswer in @kortklar/local-store). */
+/** An answer event as the device made it (StoredAnswer in @teoriproffs/local-store). */
 const answerEvent = z.object({
   id: z.uuid(),
   package: slug,

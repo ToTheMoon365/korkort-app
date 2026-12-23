@@ -12,8 +12,8 @@ import {
   type CoachStore,
   type ModelSettings,
   type PriceTable,
-} from '@kortklar/coach';
-import type { ContentLanguage, ContentRelease } from '@kortklar/content-schema';
+} from '@teoriproffs/coach';
+import type { ContentLanguage, ContentRelease } from '@teoriproffs/content-schema';
 
 import { checkAnswer, type AnswerFailure } from './checks.ts';
 import type { AdversarialSet, EvaluationItem, EvaluationSet } from './sets.ts';

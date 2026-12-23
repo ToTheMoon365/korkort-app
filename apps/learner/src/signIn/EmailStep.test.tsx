@@ -41,9 +41,9 @@ beforeEach(() => {
   setDeviceLanguage('sv');
   requests = [];
   answer = 200;
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn((url: string) => {
-    requests.push(url.replace('https://api.kortklar.test', ''));
+    requests.push(url.replace('https://api.teoriproffs.test', ''));
     if (answer === 'never') return new Promise(() => undefined);
     if (answer === 'no connection') return Promise.reject(new Error('No connection.'));
     return Promise.resolve({ status: answer, json: () => Promise.resolve({ success: true }) });

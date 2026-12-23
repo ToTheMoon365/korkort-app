@@ -1,7 +1,7 @@
 // Keeps the car B package in content/se-b valid while it grows (WP-019).
 import path from 'node:path';
 
-import { formatProblem, formatSourceReference } from '@kortklar/content-schema';
+import { formatProblem, formatSourceReference } from '@teoriproffs/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import { readPackageFolder } from './folder.ts';

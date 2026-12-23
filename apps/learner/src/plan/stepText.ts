@@ -1,7 +1,7 @@
 // What a step of today's session says (C41): its part, its name, its flag
 // and what it holds, for the rows of Din plan and for the sheet of a step
 // (C43, D-170), so that both say the same.
-import type { MomentState, PlanStep } from '@kortklar/core';
+import type { MomentState, PlanStep } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 
 import { useStateWord } from '../book/stateWords';

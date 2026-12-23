@@ -1,4 +1,4 @@
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, StyleSheet } from 'react-native';

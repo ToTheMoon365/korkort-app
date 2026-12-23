@@ -1,4 +1,4 @@
-import type { AnswerEvent } from '@kortklar/core';
+import type { AnswerEvent } from '@teoriproffs/core';
 
 import { installedRelease, storedQuestion } from './content.ts';
 import type { Database } from './database.ts';

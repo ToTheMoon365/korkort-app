@@ -1,4 +1,4 @@
-import type { ContentLanguage, ContentPackage } from '@kortklar/content-schema';
+import type { ContentLanguage, ContentPackage } from '@teoriproffs/content-schema';
 
 import { removedDetail } from './privacy.ts';
 

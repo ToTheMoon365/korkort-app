@@ -1,6 +1,6 @@
 ---
 name: requirements-process
-description: Use whenever you create, edit, review or baseline requirements (BG, STK, SYS, SWR) or test cases (TC) in the Kortklar repo, or when asked whether requirements are good, complete or traceable. Enforces the ISO/IEC/IEEE 29148 writing rules, the ID scheme and the traceability chain in docs/01-process/process-handbook.md.
+description: Use whenever you create, edit, review or baseline requirements (BG, STK, SYS, SWR) or test cases (TC) in the Teoriproffs repo, or when asked whether requirements are good, complete or traceable. Enforces the ISO/IEC/IEEE 29148 writing rules, the ID scheme and the traceability chain in docs/01-process/process-handbook.md.
 ---
 
 # Requirements process

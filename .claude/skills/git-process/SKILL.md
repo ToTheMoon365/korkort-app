@@ -1,6 +1,6 @@
 ---
 name: git-process
-description: Use for every git operation in the Kortklar repo, including creating branches, committing, opening or updating pull requests, cutting release branches (release/RBnnn), tagging, merging, and explaining how to check out and demo a release. Enforces branch naming, Conventional Commits with requirement references, protected main and the release-branch rules in docs/01-process/process-handbook.md.
+description: Use for every git operation in the Teoriproffs repo, including creating branches, committing, opening or updating pull requests, cutting release branches (release/RBnnn), tagging, merging, and explaining how to check out and demo a release. Enforces branch naming, Conventional Commits with requirement references, protected main and the release-branch rules in docs/01-process/process-handbook.md.
 ---
 
 # Git process

@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { loadTestPackage } from '@kortklar/test-package';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { describe, expect, it } from 'vitest';
 
 import { developmentReleaseFile, readDevelopmentRelease } from '../content/development.ts';
@@ -44,8 +44,8 @@ describe('test content in the bundles', () => {
       release,
       preview,
       'packages/test-package/src/index.ts',
-      'node_modules/.pnpm/node_modules/@kortklar/test-package/src/index.ts',
-      'C:\\work\\korkort-app\\apps\\learner\\src\\dev\\media.ts',
+      'node_modules/.pnpm/node_modules/@teoriproffs/test-package/src/index.ts',
+      'C:\\work\\teoriproffs\\apps\\learner\\src\\dev\\media.ts',
     ];
     const appFiles = [
       'apps/learner/app/_layout.tsx',

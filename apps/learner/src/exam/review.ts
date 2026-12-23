@@ -1,7 +1,7 @@
 // What the review of a submitted exam shows (S15, SWR-APP-021, SWR-APP-254):
 // every question in the order of the exam with the learner's answer, those
 // that they missed, and how each stands on the corrected answer sheet (C18).
-import type { Provision } from '@kortklar/content-schema';
+import type { Provision } from '@teoriproffs/content-schema';
 import {
   examOutcome,
   installedRelease,
@@ -11,7 +11,7 @@ import {
   type Database,
   type StoredAnswer,
   type StoredQuestion,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 /** A question of the exam with the learner's answer. */
 export interface ReviewItem {

@@ -2,8 +2,8 @@
 // and the practice of a step, from facts made by hand, so that each rule is
 // checked apart from the store and the texts.
 import { describe, expect, it } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { seededRandom, type Plan } from '@kortklar/core';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { seededRandom, type Plan } from '@teoriproffs/core';
 
 import { bundledReleases } from '../content/releases';
 import type { PlanFacts } from './planFacts';
@@ -30,7 +30,7 @@ function factsOf(
     momentOfNow: undefined,
     answered: 0,
     likely: { expected: 0, low: 0, high: 0, probability: 0, areas: [] },
-    kortklar: false,
+    provklar: false,
     likelyAtPass: false,
     phase: 'getting started',
     paused: false,
@@ -53,7 +53,7 @@ function factsOf(
     states: new Map(),
     doneToday: [],
     lastStudyDay: undefined,
-    kortklarSince: undefined,
+    provklarSince: undefined,
     share: 0,
     examInProgress: undefined,
     latestExamDay: undefined,
@@ -66,19 +66,19 @@ function factsOf(
 }
 
 describe('the head of Din plan (SWR-APP-194, D-167, D-168)', () => {
-  it('TC-APP-153 says what holds now: the test day, kortklar, the test date, or no test date', () => {
+  it('TC-APP-153 says what holds now: the test day, provklar, the test date, or no test date', () => {
     expect(headOf(factsOf()).title).toBe('none');
     expect(headOf(factsOf({ testDay: today + 47 }))).toMatchObject({
       title: 'date',
       daysLeft: 47,
     });
-    const kortklar = { plan: { kortklar: true }, kortklarSince: today - 1 };
-    expect(headOf(factsOf({ ...kortklar, testDay: today + 2 }))).toMatchObject({
-      title: 'kortklar',
+    const provklar = { plan: { provklar: true }, provklarSince: today - 1 };
+    expect(headOf(factsOf({ ...provklar, testDay: today + 2 }))).toMatchObject({
+      title: 'provklar',
       daysLeft: 2,
-      kortklarSince: today - 1,
+      provklarSince: today - 1,
     });
-    expect(headOf(factsOf({ ...kortklar, testDay: today })).title).toBe('test day');
+    expect(headOf(factsOf({ ...provklar, testDay: today })).title).toBe('test day');
   });
 
   it('TC-APP-153 states the last day of study and the minutes of today when the plan is paused', () => {
@@ -158,10 +158,10 @@ describe("today's session shown (SWR-APP-190, D-168)", () => {
     expect(session.start).toEqual({ kind: 'moment', moment: 'm2', lesson: false });
   });
 
-  it('TC-APP-151 shows the steps of repetition of a learner who is kortklar as one step (D-168)', () => {
+  it('TC-APP-151 shows the steps of repetition of a learner who is provklar as one step (D-168)', () => {
     const repetition = { kind: 'repetition' as const, questions: 10 };
     const session = sessionOf(
-      factsOf({ plan: { kortklar: true, session: [repetition, repetition] } }),
+      factsOf({ plan: { provklar: true, session: [repetition, repetition] } }),
     );
     expect(session.rows).toEqual([
       {

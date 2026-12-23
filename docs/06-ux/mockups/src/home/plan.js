@@ -1,7 +1,7 @@
 // S32 Din plan, designed again for the plan and its follower (D-165), which the PO approved on 2026-12-21
 // (D-166), and drawn again for D-167 for WP-125 (#278): the title says what holds now and never forecasts,
 // Paus is the follower's only status, and the suggestion to book the test comes once the learner is
-// kortklar. The page answers four questions in the order a learner asks them: where do I stand, what do I do
+// provklar. The page answers four questions in the order a learner asks them: where do I stand, what do I do
 // today, what did I do this week, and how far is the way to the test. Sizes are dp on an iPhone 15
 // (393 × 852), and the texts are the design's Swedish texts. Loads after home.js, book.js, icons2.js,
 // heads.js and doors2.js, and uses their pieces: the part's page, the tag, the colours of the parts, their
@@ -34,7 +34,7 @@ const PHASES = [
   ['Kom igång', 'De första passen visar var du står.'],
   ['Momenten', 'Ett moment i taget, ditt svagaste område först.'],
   ['Provträning', 'Hela prov, och felen från dem.'],
-  ['Håll formen', 'Du är kortklar. Håll kunskapen varm.'],
+  ['Håll formen', 'Du är provklar. Håll kunskapen varm.'],
   ['Provdagen', 'Lycka till. Bara frågor du kan.'],
 ];
 // The parts in which the learner studies (SWR-APP-197), in the order of Home's doors. Each keeps its colour
@@ -51,8 +51,8 @@ const sumOf = parts => Object.values(parts).reduce((s, v) => s + v, 0);
 // ---------------------------------------------------------------- the top: what holds now, the pause, the phase
 
 // Under the title, which says what holds now (SWR-APP-194), one line of facts: the days to the test, since
-// when a learner who is kortklar is so, or that the plan says when the learner is kortklar. The title stays
-// on one line on every phone, so the day since when the learner is kortklar stands in the line. When the plan
+// when a learner who is provklar is so, or that the plan says when the learner is provklar. The title stays
+// on one line on every phone, so the day since when the learner is provklar stands in the line. When the plan
 // is paused, Paus follows in its grey flag, with the last day of study and the minutes of today's session
 // beside it (C40). Nothing forecasts, and nothing judges whether the learner will make the test (D-167).
 const headRow = (P) => `${P.line ? `<div class="psub">${P.line}</div>` : ''}${P.pause
@@ -320,10 +320,10 @@ const moment = id => [momentOf(id).name, momentOf(id).area];
 const CHECK = 'Kontroll och 10 frågor';
 const LESSON = 'Lektion, kontroll och 10 frågor';
 // Noah has just begun and has not booked the test: his first start. The title says that he has no test date,
-// and the line that the plan tells him when he is kortklar. His session is the plan's first moment, with its
+// and the line that the plan tells him when he is provklar. His session is the plan's first moment, with its
 // lesson, because he gave the level "just begun" (SWR-APP-168).
 const PLAN_NOAH = {
-  share: 0, title: 'Inget provdatum än', line: 'Planen säger till när du är kortklar.',
+  share: 0, title: 'Inget provdatum än', line: 'Planen säger till när du är provklar.',
   phase: 0, phaseShare: 0,
   session: { done: 0, goal: 15, steps: [{ part: 'book', name: PLAN[0].name, what: LESSON, mins: 13, state: 'now' }] },
   week: { range: '14–20 december', goal: 15, days: [['mån', {}], ['tis', {}], ['ons', {}], ['tor', {}], ['fre', {}], ['lör', {}], ['Idag', {}]],
@@ -390,35 +390,35 @@ const ELIN_PAUSE = { ...PLAN_ELIN, line: 'Om 40 dagar.', pause: 'Du pluggade sen
     { part: 'book', name: momentOf('stopping-and-parking').name, what: CHECK, mins: 7 }] },
   week: { range: '21–27 december', back: true, goal: 20, days: [['mån', { book: 12, practice: 13 }], ['tis', { book: 8, practice: 9, signs: 3 }],
     ['ons', { book: 10, practice: 8 }], ['tor', {}], ['fre', {}], ['lör', {}], ['Idag', {}]] } };
-// A learner who is kortklar keeps the knowledge warm: the plan's repetition, questions due for repetition
-// first, in the 10 minutes of the goal of a learner who is kortklar. The two steps of 10 questions that fill
+// A learner who is provklar keeps the knowledge warm: the plan's repetition, questions due for repetition
+// first, in the 10 minutes of the goal of a learner who is provklar. The two steps of 10 questions that fill
 // those minutes show as one step.
 const KEEP_WARM = { done: 0, goal: 10, steps: [{ part: 'practice', name: 'Repetition', what: '20 frågor', mins: 10, state: 'now' }] };
-const KORTKLAR_ROAD = { done: 56, gaps: [['partly', '3 delvis'], ['not', '1 inte förstått']], now: { name: momentOf('winter-and-weather').name, area: 'safety', mins: 7 },
+const PROVKLAR_ROAD = { done: 56, gaps: [['partly', '3 delvis'], ['not', '1 inte förstått']], now: { name: momentOf('winter-and-weather').name, area: 'safety', mins: 7 },
   ahead: ['anticipation', 'rural-roads'].map(moment), more: 0 };
-// Kortklar with a test date: Amina on Monday 28 December, kortklar since yesterday and two days before her
-// test. The title says that she is kortklar, and the line since when and the days to the test. The phase
+// Provklar with a test date: Amina on Monday 28 December, provklar since yesterday and two days before her
+// test. The title says that she is provklar, and the line since when and the days to the test. The phase
 // Håll formen is full.
-const AMINA_KORTKLAR = { ...PLAN_AMINA, share: 0.9, title: 'Kortklar', line: 'Sedan 27 december. Provet om 2 dagar.',
+const AMINA_PROVKLAR = { ...PLAN_AMINA, share: 0.9, title: 'Provklar', line: 'Sedan 27 december. Provet om 2 dagar.',
   phase: 3, phaseShare: 1, session: KEEP_WARM,
   week: { range: '22–28 december', back: true, goal: 10, days: [['tis', { book: 20, practice: 15 }], ['ons', { exam: 62 }],
     ['tor', { book: 10, practice: 25 }], ['fre', { exam: 62 }], ['lör', { practice: 20, signs: 6 }], ['sön', { exam: 62, practice: 10 }], ['Idag', {}]] },
-  road: { ...KORTKLAR_ROAD, flag: 'Provet 30 december', flagSub: '2 dagar kvar' } };
-// Kortklar without a test date: Noah on Sunday 24 January, kortklar since Friday. The title says that he is
-// kortklar, and the line since when and that he has no test date. Over the phase the plan suggests booking the test (SWR-APP-196): the fact that he is kortklar, what it
+  road: { ...PROVKLAR_ROAD, flag: 'Provet 30 december', flagSub: '2 dagar kvar' } };
+// Provklar without a test date: Noah on Sunday 24 January, provklar since Friday. The title says that he is
+// provklar, and the line since when and that he has no test date. Over the phase the plan suggests booking the test (SWR-APP-196): the fact that he is provklar, what it
 // means, and a day that suits him. It names no day of its own.
-const NOAH_BOOK = { ...PLAN_NOAH, share: 0.9, title: 'Kortklar', line: 'Sedan 22 januari. Inget provdatum än.', phase: 3, phaseShare: 1,
-  suggest: { title: 'Dags att boka provet?', text: 'Du är kortklar: du skulle klara provet 9 gånger av 10. Välj en dag som passar dig, så följer planen dig dit.',
+const NOAH_BOOK = { ...PLAN_NOAH, share: 0.9, title: 'Provklar', line: 'Sedan 22 januari. Inget provdatum än.', phase: 3, phaseShare: 1,
+  suggest: { title: 'Dags att boka provet?', text: 'Du är provklar: du skulle klara provet 9 gånger av 10. Välj en dag som passar dig, så följer planen dig dit.',
     button: 'Lägg in provdatum' },
   session: KEEP_WARM,
   week: { range: '18–24 januari', back: true, goal: 10, days: [['mån', { book: 9, practice: 6 }], ['tis', { book: 13, practice: 4 }], ['ons', {}],
     ['tor', { book: 10, practice: 6 }], ['fre', { exam: 50 }], ['lör', { practice: 8, signs: 4 }], ['Idag', {}]] },
-  road: { ...KORTKLAR_ROAD, flag: 'Provet', flagSub: 'Inget datum än' },
+  road: { ...PROVKLAR_ROAD, flag: 'Provet', flagSub: 'Inget datum än' },
   tiles: [['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', 'Trolig poäng 60 av 65'], ['Mina misstag', '3 frågor', 'wrong'], ['Sparade frågor', 'Inga än']] };
 // Provdagen: Amina on the morning of 30 December. The title wishes her good luck, and the line says since when
-// she is kortklar. The day's session is the warm-up: 10 questions that she knows, to start the day calm
+// she is provklar. The day's session is the warm-up: 10 questions that she knows, to start the day calm
 // (SWR-APP-169, SWR-APP-180), with what to bring (SWR-APP-181).
-const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', line: 'Du är kortklar sedan 27 december.', phase: 4, phaseShare: 1,
+const AMINA_DAY = { ...PLAN_AMINA, share: 0.95, title: 'Lycka till idag', line: 'Du är provklar sedan 27 december.', phase: 4, phaseShare: 1,
   session: { done: 0, goal: 10, calm: true, note: 'Ta med giltig legitimation till provet.',
     steps: [{ part: 'practice', name: 'Uppvärmning', flag: ['good', '10 frågor du kan'], what: '', mins: 5, state: 'now' }] },
   week: { range: '24–30 december', back: true, goal: 0, days: [['tor', {}], ['fre', { book: 12, practice: 20 }], ['lör', { exam: 62 }],
@@ -483,7 +483,7 @@ const PLAN_VIEW = {
   amina: () => planScreen(PLAN_AMINA),
   done: () => planScreen(ELIN_DONE, { button: 'Ett steg till', sheet: REMINDER, time: '19:31' }),
   pause: () => planScreen(ELIN_PAUSE),
-  kortklar: () => planScreen(AMINA_KORTKLAR),
+  provklar: () => planScreen(AMINA_PROVKLAR),
   book: () => planScreen(NOAH_BOOK),
   day: () => planScreen(AMINA_DAY),
 };

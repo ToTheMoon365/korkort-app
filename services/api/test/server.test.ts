@@ -32,7 +32,7 @@ async function health(app: Hono): Promise<{ status: number; body: unknown }> {
 
 describe('the health check (SWR-API-097)', () => {
   it('TC-API-053: reports a database that has stopped, and reports healthy when it is back', async () => {
-    const directory = await mkdtemp(path.join(tmpdir(), 'kortklar-health-'));
+    const directory = await mkdtemp(path.join(tmpdir(), 'teoriproffs-health-'));
     let database = new PGlite(directory);
     // Drizzle uses the database that runs at the moment, so the test can
     // stop it and start it again on the same files.
@@ -189,7 +189,7 @@ function entriesOf(output: string): LogEntry[] {
 const settings = {
   PORT: '0',
   // Nothing listens on port 1, so the database cannot be reached.
-  DATABASE_URL: 'postgres://kortklar@127.0.0.1:1/kortklar',
+  DATABASE_URL: 'postgres://teoriproffs@127.0.0.1:1/teoriproffs',
   AUTH_SECRET: randomBytes(32).toString('hex'),
   PUBLIC_URL: 'http://localhost:8080',
   APP_URL: 'https://example.org/app',
@@ -243,7 +243,7 @@ describe('the scripts of the service (ADR-003)', () => {
 
     expect(await migrate.exited).toBe(2);
     expect(migrate.stderr()).toContain(
-      'Usage: DATABASE_URL=<url> pnpm --filter @kortklar/api db:migrate',
+      'Usage: DATABASE_URL=<url> pnpm --filter @teoriproffs/api db:migrate',
     );
   });
 });

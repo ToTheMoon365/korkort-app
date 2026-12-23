@@ -1,6 +1,6 @@
 // The synthetic test package of the test plan, section 5. Every text file in
 // content/ comes from here: change this file and run
-// `pnpm --filter @kortklar/test-package generate`, never the files.
+// `pnpm --filter @teoriproffs/test-package generate`, never the files.
 //
 // The texts are synthetic. They cite a fictional statute, Testförordningen
 // (2026:1), so that nobody mistakes them for real rules.
@@ -11,7 +11,7 @@ import {
   originalLanguage,
   type ContentFileInput,
   type ContentLanguage,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 import { Document, isMap, isScalar, visit } from 'yaml';
 
 type Texts = Record<ContentLanguage, string>;

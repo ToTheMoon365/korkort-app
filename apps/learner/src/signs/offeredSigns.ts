@@ -1,4 +1,4 @@
-import { freeSignCategory } from '@kortklar/core';
+import { freeSignCategory } from '@teoriproffs/core';
 
 import type { Offer } from '../access/offer';
 

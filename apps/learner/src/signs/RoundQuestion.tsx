@@ -4,8 +4,8 @@
 // pictures (SWR-APP-045), two in a row, each a tile to press. After the
 // answer, the right one stands in green and a wrong choice in red, each with
 // its symbol (SWR-APP-046).
-import type { SignQuestion } from '@kortklar/core';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { SignQuestion } from '@teoriproffs/core';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 

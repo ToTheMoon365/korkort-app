@@ -20,7 +20,7 @@ const tile2 = (c, body, size = 52, solid = false) => {
 const lighter = (hex, k) => mixHex(hex, '#ffffff', k);
 const darker = (hex, k) => mixHex(hex, '#000000', k);
 
-// Din plan: the road to kortklar, which sweeps up to the finish flag. The stretch driven is green, light where
+// Din plan: the road to provklar, which sweeps up to the finish flag. The stretch driven is green, light where
 // the plan begins and deeper up to the learner's car; the road ahead is white with dashes in the plan's
 // green. The road has an edge and a shadow, so it lies on the ground, and the flag waves.
 const PLAN2_ROAD = [[-2, 45], [22, 47.4], [11.6, 20.4], [31.4, 16.6]];

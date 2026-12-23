@@ -2,15 +2,15 @@
 // in the local store with the release of the test package that the
 // development build installs.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease, type ContentRelease } from '@kortklar/content-schema';
-import { assembleExam } from '@kortklar/core';
+import { parseRelease, type ContentRelease } from '@teoriproffs/content-schema';
+import { assembleExam } from '@teoriproffs/core';
 import {
   answerEvents,
   installRelease,
   publishedQuestions,
   recordAnswer,
   submittedExamIds,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { bundledReleases } from '../content/releases';
 import { openStore } from '../store/StoreProvider';

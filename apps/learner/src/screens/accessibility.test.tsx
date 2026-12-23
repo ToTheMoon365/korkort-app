@@ -6,7 +6,7 @@
 // The system test cases with TalkBack and a text size of 200 % run on the
 // emulator (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
@@ -93,7 +93,7 @@ function optionsOfShown(): { right: string; wrong: string } {
 
 /** A fake API that answers every request with success, as the sign-in tests do. */
 function fakeApi() {
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn((url: string) => {
     const body = url.endsWith('/api/auth/sign-in/email-otp') ? { token: 'token', user: {} } : {};
     if (url.endsWith('/api/sync')) return Promise.reject(new TypeError('Network request failed'));

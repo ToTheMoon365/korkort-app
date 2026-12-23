@@ -33,7 +33,7 @@ const PART = {
   // between the yellow of Vägmärken and the lilac of Prov in the order of the doors.
   practice: { name: 'Övning', tint: '#ddf2f4', pill: '#c4e8ec', line: '#5cb8c4', ink: '#165c66' },
 };
-// Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar,
+// Din plan is green, the colour of progress, and its green deepens as the learner comes closer to provklar,
 // as the PO asked: light at the start, and with more contrast the further the learner has come. The card
 // of where the learner stands belongs to the plan, and takes the same green.
 const GREEN_START = { tint: '#eff8f1', pill: '#ddf0e3', line: '#a9d9b6', ink: '#1f5e34' };
@@ -84,7 +84,7 @@ const chevron = colour => `<span class="chev">${icon('chevron-right', 20, colour
 // ---------------------------------------------------------------- the drawings
 
 // The ring round the learner's card, as S31's ring, at `size`: it fills in the green of the check towards
-// kortklar, and is full when the chance to pass reaches 9 in 10.
+// provklar, and is full when the chance to pass reaches 9 in 10.
 function ring(card, size, done = 0, track = '#c9dbf0') {
   const c = size / 2, r = c - RING_LINE / 2 - 1, disc = r - RING_LINE / 2 - 3, len = 2 * Math.PI * r;
   const scale = (disc - 1) / CARD_REACH, w = CARD_MIDDLE[2] * scale, h = CARD_MIDDLE[3] * scale;
@@ -153,7 +153,7 @@ const partTile = (c, body, size = 48, solid = false) => {
 const bend = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
 const angleAlong = (p, t) => { const [x, y] = bend(p, t), [x2, y2] = bend(p, t + 0.01); return Math.atan2(x - x2, y2 - y) * 180 / Math.PI; };
 
-// Din plan: the road to kortklar, which sweeps up to the finish flag. The stretch driven is green, light
+// Din plan: the road to provklar, which sweeps up to the finish flag. The stretch driven is green, light
 // where it begins and deeper up to the learner's car, which stands where the learner is.
 const PLAN_ROAD = [[0, 44], [22, 46], [13, 19], [32.4, 16]];
 const planIcon = share => { const g = greenAt(share), id = `pr${iconIds++}`; return partTile(g, shadow => {
@@ -307,7 +307,7 @@ const nextCard = ({ title, meta, why }, g) => `<div class="nextwrap"><div class=
     <div class="nt">${title}</div><div class="nwhy">${why}</div></div></div>`;
 
 // The plan's green on Home deepens with how far the learner has come and how ready they are for the test
-// (the PO, 2026-12-21): the mean of the plan's share done and the ring's share towards kortklar.
+// (the PO, 2026-12-21): the mean of the plan's share done and the ring's share towards provklar.
 const greenOf = L => greenAt((L.share + L.score.ring) / 2);
 // The top of Home: one card in the plan's green, under the status bar and within the margins, with the
 // greeting, the days to the test, the likely score, the learner's card in its ring, the wave's contour
@@ -340,7 +340,7 @@ const ELIN_READY = 18;
 const ELIN = {
   who: LEARNERS.elin, sub: '47 dagar till provet', share: ELIN_READY / MOMENT_COUNT,
   score: { ring: 0.72, big: '47 av 65', small: 'Trolig poäng · gräns 52' },
-  doors: { plan: 'Kortklar runt 20 januari', book: '15 förstådda, 3 att läsa igen', exam: 'Senast 44 av 65 · nästa 8 jan', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
+  doors: { plan: 'Provklar runt 20 januari', book: '15 förstådda, 3 att läsa igen', exam: 'Senast 44 av 65 · nästa 8 jan', sim: 'Dagens: Vem kör först?', scene: 'crossroads',
     signs: '12 skyltar att öva igen', drive: 'Öva på gårdagens rutt' },
   next: { title: 'Väjningsplikt och högerregeln', meta: '4 frågor · ca 6 min', why: 'Du kan svaret, men inte regeln än.' },
   today: 'Idag 0 av 15 min',
@@ -348,7 +348,7 @@ const ELIN = {
 const AMINA = {
   who: LEARNERS.amina, sub: '10 dagar till provet', share: 50 / MOMENT_COUNT,
   score: { ring: 0.92, big: '7 av 10', small: 'Chans att klara provet' },
-  doors: { plan: 'Kortklar runt 27 december', book: 'Läs igen: Mörkerkörning', exam: 'Nästa prov imorgon', sim: 'Dagens: Hinner du stanna?', scene: 'crossing',
+  doors: { plan: 'Provklar runt 27 december', book: 'Läs igen: Mörkerkörning', exam: 'Nästa prov imorgon', sim: 'Dagens: Hinner du stanna?', scene: 'crossing',
     signs: 'Alla skyltar och vad de betyder', drive: 'Inför lektionen: Mörker' },
   next: { title: 'Det du missade i provet', meta: '10 frågor · ca 8 min', why: 'Mest Fordonskännedom, från dagens prov.' },
   today: 'Idag 50 av 60 min',
@@ -384,7 +384,7 @@ const prow = ({ art = '', name, line }) => `<div class="prow${art ? ' with-art' 
 // behind in the strong green of progress, the car stands at the moment of now, and the next moments come
 // with the names of their areas.
 const PLAN_AHEAD = ['information-signs', 'roundabouts', 'vehicle-checks', 'alcohol-and-drugs', 'eco-driving'].map(id => [momentOf(id).area, momentOf(id).name]);
-const planPage = (g = greenAt(ELIN.share)) => `${heading('Kortklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
+const planPage = (g = greenAt(ELIN.share)) => `${heading('Provklar runt 20 januari', `${ELIN_READY} av ${MOMENT_COUNT} moment är klara.`)}
     <div class="tiles">${[['Alla moment', `${MOMENT_COUNT} i fem områden`], ['Framsteg', '47 av 65 idag'], ['Mina misstag', '14 frågor'], ['Sparade frågor', '6 frågor']]
       .map(([name, line]) => `<div class="tile"><b>${name}</b><span>${line}</span></div>`).join('')}</div>
     <div class="hcard planfield" style="background:${g.tint}"><div class="plroad" style="--dash:${g.line}"><div class="band"></div>

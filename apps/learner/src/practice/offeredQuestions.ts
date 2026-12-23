@@ -1,4 +1,4 @@
-import { mistakes, type AnswerEvent } from '@kortklar/core';
+import { mistakes, type AnswerEvent } from '@teoriproffs/core';
 import {
   answerEvents,
   installedRelease,
@@ -8,7 +8,7 @@ import {
   submittedExams,
   type Database,
   type StoredQuestion,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { offeredPracticeQuestions, type Offer } from '../access/offer';
 

@@ -2,14 +2,14 @@
 // popups that explain a lock (C52), the popup of the free version (C53) and
 // Premium (S28). The numbers come from the release on the device, so they
 // never promise more than it has.
-import { freeMoments, freeSignCategory } from '@kortklar/core';
+import { freeMoments, freeSignCategory } from '@teoriproffs/core';
 import {
   publishedMoments,
   publishedQuestions,
   publishedRoadSigns,
   type Database,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { freeQuestions, paidQuestions } from '../coach/limits';
 

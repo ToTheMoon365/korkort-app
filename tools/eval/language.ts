@@ -1,4 +1,4 @@
-import type { ContentLanguage } from '@kortklar/content-schema';
+import type { ContentLanguage } from '@teoriproffs/content-schema';
 
 /**
  * Short words that are frequent in one content language and rare in the

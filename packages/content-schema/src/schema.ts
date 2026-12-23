@@ -248,7 +248,7 @@ const checkQuestionSchema = z.strictObject({
 });
 
 /**
- * The lesson of a moment (SWR-CMS-010): Kortklar's own theory of the moment in
+ * The lesson of a moment (SWR-CMS-010): Teoriproffs' own theory of the moment in
  * blocks of paragraphs, pictures and scenes, and the check of three to five
  * questions that ends it (SWR-CMS-058, SWR-CMS-059, D-152). The item's sources
  * list every source that a paragraph or a check question references, so that

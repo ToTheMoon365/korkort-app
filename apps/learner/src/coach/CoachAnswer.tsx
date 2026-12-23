@@ -1,4 +1,4 @@
-import type { Provision, SourceReference } from '@kortklar/content-schema';
+import type { Provision, SourceReference } from '@teoriproffs/content-schema';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';

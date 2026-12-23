@@ -2,7 +2,7 @@
 // D-196), so that the learner sees the difference: from the sheet of a sign
 // that is easy to mix up with another (S47), and after a wrong choice in a
 // round, where they are Du valde and Rätt svar (S19, SWR-APP-046).
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';

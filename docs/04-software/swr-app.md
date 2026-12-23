@@ -1803,7 +1803,7 @@ rationale: The study plan and the result prompt depend on the date. A new learne
 
 ### SWR-APP-050 Daily goal
 
-The core shall set the learner's daily goal in minutes as the minutes left in the plan (SWR-APP-189) divided by the days left before the planned test day, at least 1, rounded up to a multiple of 5 and kept between 10 and 120 minutes; at 10 minutes when the learner is kortklar (SWR-APP-171); and at 15 minutes without a planned test date. The app shall recompute it at the first start of each day and when the learner changes the test date.
+The core shall set the learner's daily goal in minutes as the minutes left in the plan (SWR-APP-189) divided by the days left before the planned test day, at least 1, rounded up to a multiple of 5 and kept between 10 and 120 minutes; at 10 minutes when the learner is provklar (SWR-APP-171); and at 15 minutes without a planned test date. The app shall recompute it at the first start of each day and when the learner changes the test date.
 
 ```req
 id: SWR-APP-050
@@ -1815,7 +1815,7 @@ phase: pilot
 parents: SYS-045
 sources: D-153, D-155, D-165, D-167
 verification: test
-rationale: The goal is the work that the learner's data shows is left, spread over the days to the test, and Home shows it as "Idag 0 av 15 min" (D-153). It grows when the data shows more gaps and shrinks as the learner mends them, and it never comes from a forecast (D-167). It holds for the day, so that it does not move while the learner studies. A learner who is kortklar keeps the knowledge warm with 10 minutes a day.
+rationale: The goal is the work that the learner's data shows is left, spread over the days to the test, and Home shows it as "Idag 0 av 15 min" (D-153). It grows when the data shows more gaps and shrinks as the learner mends them, and it never comes from a forecast (D-167). It holds for the day, so that it does not move while the learner studies. A learner who is provklar keeps the knowledge warm with 10 minutes a day.
 ```
 
 ### SWR-APP-051 Study reminders
@@ -3840,7 +3840,7 @@ rationale: The licence texts carry the copyright notices that the licences requi
 
 ## 20. Moments, checks and the plan
 
-The book shows the moments by test area (SWR-APP-047), and Din plan shows them in the plan's order. A moment opens its lesson, and the lesson ends with its check. Kortklar, the moment, the lesson, the check, the plan and the likely score are defined in the SyRS, section 5. The approved chart of the next step, in `docs/03-system/flowcharts/04-home`, shows how the plan chooses (D-153, D-155).
+The book shows the moments by test area (SWR-APP-047), and Din plan shows them in the plan's order. A moment opens its lesson, and the lesson ends with its check. Provklar, the moment, the lesson, the check, the plan and the likely score are defined in the SyRS, section 5. The approved chart of the next step, in `docs/03-system/flowcharts/04-home`, shows how the plan chooses (D-153, D-155).
 
 ### SWR-APP-159 The lesson
 
@@ -3856,7 +3856,7 @@ phase: pilot
 parents: SYS-043, SYS-215
 sources: D-146, D-152
 verification: test
-rationale: The lesson explains the moment in Kortklar's own words, and each paragraph shows where its facts come from. A cited provision opens its wording, as in an explanation (SWR-APP-011).
+rationale: The lesson explains the moment in Teoriproffs' own words, and each paragraph shows where its facts come from. A cited provision opens its wording, as in an explanation (SWR-APP-011).
 ```
 
 ### SWR-APP-160 Lesson read aloud
@@ -4014,7 +4014,7 @@ rationale: A learner who has studied shows first what they know, and reads the l
 
 ### SWR-APP-169 Next step
 
-When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the missed questions of the latest exam simulation, answered wrong or left without an answer, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those questions whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is kortklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
+When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the missed questions of the latest exam simulation, answered wrong or left without an answer, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those questions whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is provklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
 
 ```req
 id: SWR-APP-169
@@ -4046,13 +4046,13 @@ verification: test
 rationale: Home's Börja starts the step of now of today's session, so Home gives the reasons that the plan has for its steps (D-167, D-170), each in a short text of its own in the UX specification, such as "Trafikregler är ditt svagaste område." (D-172). A rule answered unevenly and the lowest mastery no longer choose the moment of now since D-167.
 ```
 
-### SWR-APP-171 Kortklar
+### SWR-APP-171 Provklar
 
-The core shall count the learner as kortklar when the learner has the answers that SWR-APP-033 requires for the readiness estimate and the readiness estimate is at least 0.9.
+The core shall count the learner as provklar when the learner has the answers that SWR-APP-033 requires for the readiness estimate and the readiness estimate is at least 0.9.
 
 ```req
 id: SWR-APP-171
-title: Kortklar
+title: Provklar
 type: functional
 status: verified
 priority: should
@@ -4060,16 +4060,16 @@ phase: pilot
 parents: SYS-211, SYS-222
 sources: D-153, D-155
 verification: test
-rationale: Kortklar means that the learner would pass the test 9 times in 10, with the answers that the estimate needs, as the approved chart of the next step says (D-153).
+rationale: Provklar means that the learner would pass the test 9 times in 10, with the answers that the estimate needs, as the approved chart of the next step says (D-153).
 ```
 
-### SWR-APP-172 Forecast of kortklar
+### SWR-APP-172 Forecast of provklar
 
-From the learner's third day of study, the core shall forecast the day on which the learner will be kortklar as the day on which the lower end of the likely score's range reaches the pass mark if it goes on rising as it rose over the last 14 days, and it shall give no forecast while that end has not risen over the last 14 days.
+From the learner's third day of study, the core shall forecast the day on which the learner will be provklar as the day on which the lower end of the likely score's range reaches the pass mark if it goes on rising as it rose over the last 14 days, and it shall give no forecast while that end has not risen over the last 14 days.
 
 ```req
 id: SWR-APP-172
-title: Forecast of kortklar
+title: Forecast of provklar
 type: functional
 status: deprecated
 priority: should
@@ -4528,7 +4528,7 @@ rationale: The learner sees from Home how far the day has come, on the plan's ow
 
 ### SWR-APP-191 Phase
 
-The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is kortklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
+The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is provklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
 
 ```req
 id: SWR-APP-191
@@ -4579,7 +4579,7 @@ rationale: The plan says what holds now and never forecasts, so of the statuses 
 
 ### SWR-APP-194 Head of Din plan
 
-The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; that the learner is kortklar; the planned test date; and that the learner has no test date. Under the title that the learner is kortklar, it shall show the day since when. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be kortklar and no judgement of whether the learner will make the test.
+The app shall show as the title of Din plan the first of these that applies: a wish of good luck on the planned test day; that the learner is provklar; the planned test date; and that the learner has no test date. Under the title that the learner is provklar, it shall show the day since when. When the plan is paused, it shall show under the title the status Paus in the colour of its meaning (SWR-APP-203), with at most two short sentences that state the last day of study and the minutes of today's session. It shall show no forecast of when the learner will be provklar and no judgement of whether the learner will make the test.
 
 ```req
 id: SWR-APP-194
@@ -4596,7 +4596,7 @@ rationale: The head says what holds now, in facts and never as pressure (D-165).
 
 ### SWR-APP-195 Suggest moving the test
 
-When the plan's status becomes out of reach, the app shall suggest once for each planned test date moving the test to the day of the forecast of kortklar or later, with the forecast and the minutes a day that the planned test date needs, and shall open the change of the test date (SWR-APP-049) when the learner accepts.
+When the plan's status becomes out of reach, the app shall suggest once for each planned test date moving the test to the day of the forecast of provklar or later, with the forecast and the minutes a day that the planned test date needs, and shall open the change of the test date (SWR-APP-049) when the learner accepts.
 
 ```req
 id: SWR-APP-195
@@ -4613,7 +4613,7 @@ rationale: Once is enough: the status kept the action to move the test, and the 
 
 ### SWR-APP-196 Suggest a test date
 
-Without a planned test date, when the learner is kortklar (SWR-APP-171), the app shall suggest on Din plan booking the test, and shall open the setting of the test date (SWR-APP-049) when the learner accepts.
+Without a planned test date, when the learner is provklar (SWR-APP-171), the app shall suggest on Din plan booking the test, and shall open the setting of the test date (SWR-APP-049) when the learner accepts.
 
 ```req
 id: SWR-APP-196
@@ -4625,7 +4625,7 @@ phase: pilot
 parents: SYS-222
 sources: D-165, D-167
 verification: test
-rationale: A learner who is kortklar would pass the test 9 times in 10, so it is time to book, and the plan says so without a forecast (D-167).
+rationale: A learner who is provklar would pass the test 9 times in 10, so it is time to book, and the plan says so without a forecast (D-167).
 ```
 
 ### SWR-APP-197 Study time by part
@@ -4744,7 +4744,7 @@ phase: pilot
 parents: SYS-220
 sources: D-167
 verification: test
-rationale: The plan goes to the weak spots first (D-167). A wrong answer is a weak spot until the learner answers the question right, and a question answered right whose mastery is still low is one too. A question answered right that is only due for repetition is not: the warm-up and the steps of a learner who is kortklar repeat those (SWR-APP-169, SWR-APP-180).
+rationale: The plan goes to the weak spots first (D-167). A wrong answer is a weak spot until the learner answers the question right, and a question answered right whose mastery is still low is one too. A question answered right that is only due for repetition is not: the warm-up and the steps of a learner who is provklar repeat those (SWR-APP-169, SWR-APP-180).
 ```
 
 ### SWR-APP-256 The test day on Din plan
@@ -4888,7 +4888,7 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.32 | 2026-12-13 | WP-034: SWR-APP-129 is met by the images in the app's bundle (ADR-011). The app holds the SVG text of every image of its releases from its start, so the images of the next questions are loaded before they are shown, and a question draws them in its first render, without a stand-in. `apps/learner/src/content/images.test.tsx` checks both, and TC-APP-098 measures the time to the next question on the reference device. A preloader is needed once the app shows images that it downloads, which ADR-011 reviews at the launch. SWR-APP-129 is implemented. |
 | 1.33 | 2026-12-13 | WP-011: the API creates an account when it first takes a sign-in code, so the app asks for a code only after the person has accepted the terms of use, with the privacy notice and the terms one tap away on the sign-in screen (SWR-APP-082). The settings show the current privacy notice and terms of use with their version and date (SWR-APP-083). During the pilot, both are in Swedish, and the build takes the controller's name and address from its environment (G-6, D-123). SWR-APP-082 and SWR-APP-083 are implemented. |
 | 1.34 | 2026-12-13 | WP-012: the installation guide for testers, in Swedish, is `docs/07-pilot/installation.md`. It takes the tester from the link in the invitation through the download of the APK, the permission to install it and Play Protect, to the sign-in with the acceptance of the terms and the code, with what to do when a step fails. SWR-APP-137 is implemented, and TC-APP-103 follows the guide with the pilot's build. |
-| 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `KORTKLAR_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
+| 1.35 | 2026-12-13 | Change request for D-125 and WP-012. A build of the app with the https address of the API in `TEORIPROFFS_API_URL` checks for and downloads its updates only from the API's update server (SWR-APP-136), and with them the content releases in the bundle (SWR-APP-112). It applies only updates whose signature verifies against the certificate in `apps/learner/certs/`, whose key stays outside the repository (SWR-APP-143). The app changes only with the learner's consent: the settings offer asking before each update, the default, or automatic updates (SWR-APP-146). Without automatic updates, the start screen offers another version at each launch (SWR-APP-147), and the app downloads it and restarts only when the learner accepts (SWR-APP-148). With automatic updates, it downloads the version in the background and runs it from the next launch (SWR-APP-149). The runtime version is the fingerprint of the app's native parts, and a build with EAS refuses to start without an https address. SWR-APP-112, SWR-APP-136 and SWR-APP-143 are implemented, and TC-APP-084, TC-APP-103 and TC-APP-110 run on the first APK, which is built after the visual design (D-124). SWR-APP-146 to SWR-APP-149 are new and verified, because TC-APP-112 to TC-APP-114 pass. |
 | 1.36 | 2026-12-13 | WP-030: SWR-APP-099 is verified, because TC-APP-115 passes. The screen Access and purchase (S28) shows the access to the package, and opens the web checkout in the browser at the address that the API returns, with the checkout token in its fragment (D-126). The statement is unchanged. TC-APP-076 runs the whole checkout with Mollie's test card once the web checkout exists. |
 | 1.37 | 2026-12-14 | WP-013: SWR-APP-142 is implemented. The open-source notices now also list the 144 native libraries that Gradle adds to the Android build, such as React Native, Hermes, Fresco, AndroidX and Kotlin, with the licence text of each and the notices of its NOTICE files, which Apache-2.0 asks every copy to show. `pnpm notices:native` lists them from the build on a computer with the Android SDK, and `pnpm check:licences` fails when the npm packages with native code change without a new list. The statement is unchanged. TC-APP-108 runs on the first APK, which is built after the visual design (D-124). |
 | 1.38 | 2026-12-14 | WP-053: SWR-APP-150 is new and implemented. From the first frame of a cold start, the app shows the launch screen (S29), where the brand mark of D-130 builds itself up below the blue wave of D-131 on the milk white background, and hands over to the first screen at most 5.5 seconds after its first render, or at once at a tap (D-132). TC-APP-116 checks the frames of a start on the first APK (D-124). Change request for D-132: SWR-APP-126 counts a cold start until the home screen has rendered, even when the launch screen still covers it. The count of requirements in the introduction now includes SWR-APP-143 to SWR-APP-150. |
@@ -4901,7 +4901,7 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.45 | 2026-12-18 | Change request for D-140: the app gets to know a new learner once after the first sign-in. SWR-APP-154 asks five optional questions, SWR-APP-155 gives the defaults, SWR-APP-156 greets an existing learner by the chosen name, SWR-APP-157 lets the settings change the answers, and SWR-APP-158 starts practice from the level. SWR-APP-049 moves from the launch to the pilot, because a new learner gives the planned test date among the questions. |
 | 1.46 | 2026-12-20 | WP-101, D-143: the rationale of SWR-APP-154 points to the screenshots of S31 in `docs/06-ux/mockups/03-new-learner`, in place of the drawing, which leaves the mockups. The statement is unchanged. |
 | 1.47 | 2026-12-20 | Change request for D-145: the rationale of SWR-APP-099 says that the API takes no payments in the pilot, so the app says that purchases are not open yet. The statement is unchanged. The introduction counts every requirement. |
-| 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and kortklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |
+| 1.48 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 20 adds the lesson and its read-aloud (SWR-APP-159, SWR-APP-160), the check, its end and its answers (SWR-APP-161, SWR-APP-162, SWR-APP-177 to SWR-APP-179), the state of a moment (SWR-APP-163, SWR-APP-164), Din plan's road, its order and the moment of now (SWR-APP-165 to SWR-APP-168), the next step, its reason and provklar (SWR-APP-169 to SWR-APP-171), the forecast and the study time (SWR-APP-172, SWR-APP-173), the likely score (SWR-APP-174, SWR-APP-175), the practice of a moment (SWR-APP-176), the warm-up (SWR-APP-180, SWR-APP-181) and the first result (SWR-APP-182), as the approved chart of the next step has them. SWR-APP-047 becomes the book, SWR-APP-048 opens the lesson of the question's moment and SWR-APP-050 becomes the daily goal in minutes, and with SWR-APP-057, the result prompt, they move from the launch to the pilot. SWR-APP-158 starts a beginner with the plan's first moment. |
 | 1.49 | 2026-12-21 | Change request for D-156 and D-157: SWR-APP-164 shows the state of a moment as a symbol whose shape tells it, and gives the screen reader its word. SWR-APP-183 opens the first three moments of the plan without an entitlement, and SWR-APP-096 counts them in the free tier, so it goes back to approved. SWR-APP-184 explains the symbols at the end of Boken. |
 | 1.50 | 2026-12-21 | WP-132 builds Boken, a lesson and its check. SWR-APP-047, SWR-APP-161, SWR-APP-164, SWR-APP-177, SWR-APP-179 and SWR-APP-183 are implemented. SWR-APP-163 and SWR-APP-184 are verified, because TC-APP-128 and TC-APP-143 pass. SWR-APP-159 stays approved until the lessons play their scenes (WP-110), SWR-APP-162 until Din plan starts a check too, and SWR-APP-178 until the app uploads the check answers. The introduction counts SWR-APP-183 and SWR-APP-184. |
 | 1.51 | 2026-12-21 | Change request for D-159 and D-160. SWR-APP-184 no longer explains the states at the end of Boken: a tap on a moment's state symbol opens a dialog with the meaning of the state, the result of the latest check and the questions answered wrong, and it goes back from verified to approved. SWR-APP-185 enables the check at the end of a lesson only when the learner has read to the end, and SWR-APP-186 names the sources of a paragraph in one line each, by a short name where the content gives one. |
@@ -4909,9 +4909,9 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.53 | 2026-12-21 | WP-060 builds Home with its design (D-162 to D-164). SWR-APP-158, SWR-APP-174 and SWR-APP-175 are verified, because TC-APP-124, TC-APP-137 and TC-APP-138 pass in the automated tests of the core and of Home. |
 | 1.54 | 2026-12-21 | Change request for the plan follower (D-165). Section 21 adds today's session (SWR-APP-187 to SWR-APP-190), the phases (SWR-APP-191, SWR-APP-192), the plan's status (SWR-APP-193, SWR-APP-194), the suggestions to move the test and to book it (SWR-APP-195, SWR-APP-196), Din vecka (SWR-APP-197 to SWR-APP-200) and the offer and setting of the reminders (SWR-APP-201, SWR-APP-202). SWR-APP-050 sets the daily goal from the work left in the plan when there is no forecast, instead of 15 minutes. SWR-APP-169 puts the checks of the moments behind an exam's mistakes after their practice, as one step. SWR-APP-173 counts a road sign practice and the review of an exam simulation as study time. SWR-APP-051 moves from the launch to the pilot and from could to should. SWR-APP-172 traces also to SYS-225, the accuracy of its forecast. |
 | 1.55 | 2026-12-21 | Change request for the design of S32 (D-166), which the PO approved with five changes. SWR-APP-187 never cuts the first step of a day, plans a later step only when it fits, so that today's session is done when no step fits, and plans the warm-up alone on the test day. SWR-APP-190 shows what each step holds, the state that a moment's check gave, the exam simulation of the next day and the test day without the daily goal. SWR-APP-194 gives the status in its colour with at most two short sentences that leave out the forecast, which is the title. SWR-APP-201 offers the reminders the first time that today's session is done, instead of the first time that the daily goal is reached. SWR-APP-203 shows the state of what the app flags in the colour of its meaning, in the whole app. |
-| 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of kortklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is kortklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
+| 1.56 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SWR-APP-172, the forecast of provklar, and SWR-APP-195, the suggestion to move the test, are deprecated. SWR-APP-169 puts the mistakes of the latest exam simulation and the checks behind them first in every phase, starts a day with a moment not understood or 10 weak questions, and begins the exam training also once every moment has been checked, as SWR-APP-191 does. SWR-APP-204 says which questions are weak. SWR-APP-050 sets the daily goal from the minutes left alone, and SWR-APP-189 counts in them the gaps and the weak questions also in the exam training. SWR-APP-193 keeps only the pause, SWR-APP-194, now Head of Din plan, gives the title without a forecast, SWR-APP-196 suggests booking the test once the learner is provklar, and SWR-APP-203 drops the colours of the statuses that went. SWR-APP-187 plans a step as if the steps before it went well. SWR-APP-171 and SWR-APP-173 trace to SYS-222 and SYS-223 in place of SYS-213. |
 | 1.57 | 2026-12-21 | WP-140 builds the engine of the plan in the core and keeps the study time on the phone. SWR-APP-166, SWR-APP-167, SWR-APP-169, SWR-APP-171, SWR-APP-173, SWR-APP-187 to SWR-APP-189, SWR-APP-191, SWR-APP-193, SWR-APP-197 and SWR-APP-204 are verified, because TC-APP-132, TC-APP-133, TC-APP-136, TC-APP-146, TC-APP-148 to TC-APP-150, TC-APP-152, TC-APP-156 and TC-APP-160 pass. SWR-APP-180 is implemented, and TC-APP-140 verifies it with Home (WP-136). SWR-APP-050 stays approved until the app sets the goal at the first start of each day and when the test date changes (WP-125, WP-136). |
-| 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is kortklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
+| 1.58 | 2026-12-21 | D-168: SWR-APP-194 shows the title that the learner is provklar, with the day since when under it, so that the title of Din plan stays on one line on every phone. The PO approved the change in chat for WP-125. |
 | 1.59 | 2026-12-22 | D-169: SWR-APP-205 shows the steps done today as one row from the second, with their number and how many checks gave each state, which opens on a tap and is closed each time Din plan comes into view. The PO approved the change in chat for WP-125. |
 | 1.60 | 2026-12-22 | D-170: SWR-APP-206 to SWR-APP-209 open a step of today's session with a tap: a step to come in a sheet with its reason and Börja for that step, the facts of an exam and of an exam's mistakes, a moment done in what its state means, and an exam done in its review. The PO approved the change in chat for WP-125. |
 | 1.61 | 2026-12-22 | Change request for the road and the pages of Din plan, as the approved design of S32 shows them (D-166): SWR-APP-165 counts the moments behind the car by their states and names the moment of now and the next four moments, SWR-APP-206 also opens a moment of the road in its sheet, and SWR-APP-210 is new. The PO approved the change in chat for WP-125. |
@@ -4940,4 +4940,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.84 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign, when a known sign comes back, which ten signs a round asks about, in which direction and with which wrong choices, how a missed sign comes back, and that the answers are stored on the device. They are in review until the PO has tried the practice on the phone. The summary counts them, and SWR-APP-261 to SWR-APP-269, which it had left out. |
 | 1.85 | 2026-12-23 | WP-074, WP-075, D-196: SWR-APP-277 to SWR-APP-285 describe the page of the road signs, its groups and its search, the page of a group, the sheet of a sign, two signs side by side, the end of a round, the road signs on Home, and the round after a moment about signs. The PO approved the design in chat. They are in review until the PO has tried the pages on the phone. |
 | 1.86 | 2026-12-23 | The PO accepted SWR-APP-261 to SWR-APP-285 and the changes to SWR-APP-033, SWR-APP-096, SWR-APP-097, SWR-APP-100, SWR-APP-152, SWR-APP-175, SWR-APP-213, SWR-APP-214, SWR-APP-228, SWR-APP-229, SWR-APP-231, SWR-APP-232, SWR-APP-250 and SWR-APP-260 on 2026-12-23, after the test on the phone (D-189 to D-196). They are verified, because TC-APP-073, TC-APP-217 to TC-APP-236 and the other test cases that verify them passed. TC-APP-035 and TC-APP-142 also wait for their run on the reference devices (WP-074, WP-075, WP-155, WP-156). |
-| 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). |
+| 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). The name is Teoriproffs in place of the working name, and the state of a learner who would pass the test is named provklar (WP-159). |

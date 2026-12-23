@@ -1,14 +1,14 @@
 // What Din plan keeps on the device from one reading of the plan to the next
 // (D-167): the order and the daily goal that the plan set at the first start
 // of the day, which hold for the rest of the day (SWR-APP-050,
-// SWR-APP-166), and the day since when the learner is kortklar, which the
+// SWR-APP-166), and the day since when the learner is provklar, which the
 // head of Din plan shows (SWR-APP-194, D-168), and whether the learner has
 // seen the first result, which Home shows once (SWR-APP-182, D-172). They are
 // kept in the SQLite
 // key-value store, as the answers of S31 are, and belong to the account that
 // gave those answers, so that one learner's plan never shows for another on
 // the same phone (PD-027).
-import type { DailyGoal, DayOrder, KeptGoal } from '@kortklar/core';
+import type { DailyGoal, DayOrder, KeptGoal } from '@teoriproffs/core';
 
 import { dayPattern } from '../newLearner/answers';
 import { learnerStorage } from '../store/learnerStorage';
@@ -18,8 +18,8 @@ export interface KeptPlan {
   account: string;
   order: DayOrder | undefined;
   goal: KeptGoal | undefined;
-  /** The day since when the learner is kortklar, such as 2026-12-27, or an empty string while the learner is not. */
-  kortklarSince: string;
+  /** The day since when the learner is provklar, such as 2026-12-27, or an empty string while the learner is not. */
+  provklarSince: string;
   /** Whether the learner has seen the first result, Här står du (SWR-APP-182). */
   firstResult: boolean;
 }
@@ -32,7 +32,7 @@ export function readKeptPlan(account: string): KeptPlan {
     account,
     order: undefined,
     goal: undefined,
-    kortklarSince: '',
+    provklarSince: '',
     firstResult: false,
   };
   const stored = learnerStorage.getItemSync(key);
@@ -44,9 +44,9 @@ export function readKeptPlan(account: string): KeptPlan {
       account,
       order: orderOf(data.order),
       goal: goalOf(data.goal),
-      kortklarSince:
-        typeof data.kortklarSince === 'string' && dayPattern.test(data.kortklarSince)
-          ? data.kortklarSince
+      provklarSince:
+        typeof data.provklarSince === 'string' && dayPattern.test(data.provklarSince)
+          ? data.provklarSince
           : '',
       firstResult: data.firstResult === true,
     };

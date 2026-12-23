@@ -1,7 +1,7 @@
 // Questions written for the component tests, so that a test states exactly
 // what it renders. The flow tests use the test package instead.
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredAnswer, StoredQuestion } from '@teoriproffs/local-store';
 
 const published = '2026-12-10T08:00:00.000Z';
 

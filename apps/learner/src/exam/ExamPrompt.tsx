@@ -4,7 +4,7 @@
 // When the time runs out while the learner does something else, or has run
 // out while the app was closed, it submits the exam and offers the result
 // (SWR-APP-259). It says nothing while the exam's own page is open.
-import { ongoingExam, submitExam, type Database, type StoredExam } from '@kortklar/local-store';
+import { ongoingExam, submitExam, type Database, type StoredExam } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';

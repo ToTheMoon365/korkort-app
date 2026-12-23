@@ -4,8 +4,8 @@
 // The system test cases check the same against the gateway with recorded
 // model responses (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import type { CoachEvent } from '@kortklar/coach/protocol';
-import { parseRelease } from '@kortklar/content-schema';
+import type { CoachEvent } from '@teoriproffs/coach/protocol';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
@@ -91,7 +91,7 @@ beforeEach(() => {
   deleteStore();
   setDeviceLanguage('sv');
   jest.spyOn(Math, 'random').mockReturnValue(0);
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   secureItems().set('session.token', 'session-token');
   secureItems().set('session.email', 'learner@example.org');
   grantAccess();
@@ -226,7 +226,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     expect(await screen.findByText('لأن القاعدة تنطبق هنا.')).toBeOnTheScreen();
     expect(calls).toEqual([
       {
-        url: 'https://api.kortklar.test/api/coach',
+        url: 'https://api.teoriproffs.test/api/coach',
         authorization: 'Bearer session-token',
         body: {
           packageId: 'test',

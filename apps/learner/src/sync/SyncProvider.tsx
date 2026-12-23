@@ -1,6 +1,6 @@
 // Starts the sync with the API while the learner is signed in (WP-026). The
 // sync itself, the upload, the changes from other devices and the reports,
-// is the store's syncWithApi (@kortklar/local-store). Study never waits for
+// is the store's syncWithApi (@teoriproffs/local-store). Study never waits for
 // it, so the app works the same without a connection (SWR-APP-130).
 import {
   deviceEntitlements,
@@ -9,7 +9,7 @@ import {
   type Database,
   type DeviceEntitlement,
   type SettingsPort,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useRouter } from 'expo-router';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

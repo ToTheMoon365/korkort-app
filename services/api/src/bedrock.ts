@@ -2,7 +2,7 @@
 // EU inference profile (ADR-005, section 1), with Anthropic's SDK for
 // Bedrock. The gateway's core sees only the CoachModel interface.
 import { AnthropicBedrock } from '@anthropic-ai/bedrock-sdk';
-import type { CoachModel } from '@kortklar/coach';
+import type { CoachModel } from '@teoriproffs/coach';
 
 /** The source region of the calls: Paris, close to the API on Scaleway (ADR-005, section 1). */
 export const bedrockRegion = 'eu-west-3';

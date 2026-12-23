@@ -41,10 +41,10 @@ beforeEach(() => {
   setDeviceLanguage('sv');
   calls = [];
   answers = {};
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn(
     (url: string, init: { headers: Record<string, string>; body: string }) => {
-      const route = url.replace('https://api.kortklar.test', '');
+      const route = url.replace('https://api.teoriproffs.test', '');
       calls.push({
         url: route,
         body: JSON.parse(init.body) as unknown,

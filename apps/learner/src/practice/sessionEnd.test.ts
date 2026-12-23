@@ -1,7 +1,7 @@
 // The rules of the end of a practice session (S44, D-175), which the screen
 // only shows.
 import { describe, expect, it } from '@jest/globals';
-import type { AnswerEvent } from '@kortklar/core';
+import type { AnswerEvent } from '@teoriproffs/core';
 
 import { eventsBefore, sessionEndOf } from './sessionEnd';
 

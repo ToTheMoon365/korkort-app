@@ -3,7 +3,7 @@
 // minutes that one took, the rows over and under the fold of a list, the
 // gain since the exam before, the missed questions that are left to practise
 // and the moments behind them.
-import type { AnswerEvent } from '@kortklar/core';
+import type { AnswerEvent } from '@teoriproffs/core';
 import {
   answerEvents,
   questionOutcomes,
@@ -12,7 +12,7 @@ import {
   type Database,
   type QuestionOutcome,
   type SubmittedExam,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import type { Offer } from '../access/offer';
 import { openQuestionsOf } from '../practice/offeredQuestions';

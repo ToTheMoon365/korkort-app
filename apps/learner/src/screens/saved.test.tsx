@@ -2,7 +2,7 @@
 // the release of the test package (SWR-APP-006, SWR-APP-007). The system test
 // case TC-APP-005 checks the same on a device (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';

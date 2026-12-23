@@ -9,7 +9,7 @@ import * as SecureStore from 'expo-secure-store';
 import Storage from 'expo-sqlite/kv-store';
 
 /** The store of a new install. It holds the study without an account, until the first account takes it over. */
-export const firstStore = 'kortklar.db';
+export const firstStore = 'teoriproffs.db';
 
 const shownKey = 'store';
 const ownersKey = 'store.owners';
@@ -48,7 +48,9 @@ export async function storeOf(email: string): Promise<string> {
   if (own !== undefined) return own;
   const shown = shownStore();
   const name =
-    owners[shown] === undefined ? shown : `kortklar-${String(Object.keys(owners).length + 1)}.db`;
+    owners[shown] === undefined
+      ? shown
+      : `teoriproffs-${String(Object.keys(owners).length + 1)}.db`;
   await writeOwners({ ...owners, [name]: email });
   return name;
 }

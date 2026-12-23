@@ -1,12 +1,12 @@
-import type { CoachQuestion } from '@kortklar/coach/protocol';
-import type { AnswerOption, Provision } from '@kortklar/content-schema';
+import type { CoachQuestion } from '@teoriproffs/coach/protocol';
+import type { AnswerOption, Provision } from '@teoriproffs/content-schema';
 import {
   coachExchanges,
   installedRelease,
   saveCoachExchange,
   storedQuestion,
   type StoredQuestion,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';

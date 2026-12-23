@@ -7,12 +7,12 @@ import {
   type AnswerEvent,
   type Random,
   type StudyActivity,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 
 /**
  * The steps of Din plan that practise questions (SWR-APP-187): the first
  * step of a learner who has studied some, the warm-up, the repetition of a
- * learner who is kortklar, the weak questions and the wrong answers of the
+ * learner who is provklar, the weak questions and the wrong answers of the
  * latest exam simulation.
  */
 const practiceSteps = ['questions', 'warm-up', 'repetition', 'weak', 'mistakes'] as const;

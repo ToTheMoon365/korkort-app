@@ -5,8 +5,8 @@
 // on the test day it says what to bring (SWR-APP-181). Din plan's door shows
 // the minutes of today against the daily goal (SWR-APP-211).
 
-import { planRules, stepMinutes, type PlanStep } from '@kortklar/core';
-import { storedQuestion, type InstalledRelease } from '@kortklar/local-store';
+import { planRules, stepMinutes, type PlanStep } from '@teoriproffs/core';
+import { storedQuestion, type InstalledRelease } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 
 import { textIn } from '../i18n/contentText';

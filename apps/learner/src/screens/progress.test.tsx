@@ -1,8 +1,8 @@
 // The progress screen through the app's real layout, router and local store,
 // with the release of the test package: 90 questions in 3 test areas.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { recordAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { recordAnswer } from '@teoriproffs/local-store';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';

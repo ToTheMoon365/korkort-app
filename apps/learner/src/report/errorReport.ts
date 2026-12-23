@@ -1,6 +1,6 @@
 // The error report of a question (SWR-APP-053, D-118), which the report screen
 // and the report sheet of a practice session (S20) share.
-import { queueReport, type Database, type StoredQuestion } from '@kortklar/local-store';
+import { queueReport, type Database, type StoredQuestion } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 
 import type { Language } from '../i18n/languages';

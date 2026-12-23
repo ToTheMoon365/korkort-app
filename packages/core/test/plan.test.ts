@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   dailyGoal,
-  isKortklar,
+  isProvklar,
   isPaused,
   latestExam,
   minutesLeft,
@@ -186,7 +186,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     firstStepTaken: true,
     examInProgress: false,
     lastStudyDay: today - 1,
-    kortklar: false,
+    provklar: false,
     likelyAtPass: false,
     latestExam: undefined,
     checkedAt: new Map<string, number>(),
@@ -199,7 +199,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
       kind: 'warm-up',
       questions: 10,
     });
-    expect(nextStep({ ...base, kortklar: true })).toEqual({ kind: 'repetition', questions: 10 });
+    expect(nextStep({ ...base, provklar: true })).toEqual({ kind: 'repetition', questions: 10 });
 
     const exams = new Set(['exam-1']);
     const unpractised = latestExam(questions, six, exam, exams, new Map());
@@ -278,7 +278,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     });
   });
 
-  it('TC-APP-133 counts the learner as kortklar only with the answers that the estimate needs', () => {
+  it('TC-APP-133 counts the learner as provklar only with the answers that the estimate needs', () => {
     const answer = (ids: readonly string[]): AnswerEvent[] =>
       ids.map((questionId, index) => ({
         questionId,
@@ -300,9 +300,9 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
       format: simulatedFormat,
     });
     expect(short).toHaveLength(149);
-    expect(isKortklar(readinessData(request(short)).needed, 0.92)).toBe(false);
-    expect(isKortklar(readinessData(request(enough)).needed, 0.92)).toBe(true);
-    expect(isKortklar(readinessData(request(enough)).needed, 0.89)).toBe(false);
+    expect(isProvklar(readinessData(request(short)).needed, 0.92)).toBe(false);
+    expect(isProvklar(readinessData(request(enough)).needed, 0.92)).toBe(true);
+    expect(isProvklar(readinessData(request(enough)).needed, 0.89)).toBe(false);
   });
 
   it('TC-APP-133 gives the first step that the level gives before it is taken', () => {
@@ -319,8 +319,8 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
 
 describe('the daily goal (SWR-APP-050)', () => {
   it('TC-APP-038 divides the minutes left by the days left', () => {
-    const goal = (testDay: number | undefined, left: number, kortklar = false) =>
-      dailyGoal({ today: 0, testDay, minutesLeft: left, kortklar }).minutes;
+    const goal = (testDay: number | undefined, left: number, provklar = false) =>
+      dailyGoal({ today: 0, testDay, minutesLeft: left, provklar }).minutes;
     expect(goal(40, 910)).toBe(25);
     expect(goal(40, 800)).toBe(20);
     expect(goal(10, 0)).toBe(10);
@@ -485,7 +485,7 @@ describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP
       examTraining: testDay <= 14,
     });
   const goal = (testDay: number, minutes: number) =>
-    dailyGoal({ today: 0, testDay, minutesLeft: minutes, kortklar: false });
+    dailyGoal({ today: 0, testDay, minutesLeft: minutes, provklar: false });
 
   it('TC-APP-149 gives Elin, Amina and Noah a goal from the first day', () => {
     expect(left('some', 35)).toBe(910);
@@ -503,7 +503,7 @@ describe('the minutes left and the goal from the first day (SWR-APP-050, SWR-APP
 
     expect(left('begun', 90)).toBe(1270);
     expect(goal(90, 1270).minutes).toBe(15);
-    expect(dailyGoal({ today: 0, testDay: undefined, minutesLeft: 0, kortklar: false })).toEqual({
+    expect(dailyGoal({ today: 0, testDay: undefined, minutesLeft: 0, provklar: false })).toEqual({
       minutes: 15,
     });
   });
@@ -524,7 +524,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
     firstStepTaken: true,
     examInProgress: false,
     lastStudyDay: today,
-    kortklar: false,
+    provklar: false,
     likelyAtPass: false,
     latestExam: undefined,
     checkedAt: new Map(),
@@ -674,25 +674,25 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
 });
 
 describe('the phase (SWR-APP-191)', () => {
-  it('TC-APP-150 follows the test day, the answers, kortklar and the likely score', () => {
+  it('TC-APP-150 follows the test day, the answers, provklar and the likely score', () => {
     const phase = (request: Partial<Parameters<typeof planPhase>[0]>) =>
       planPhase({
         today: 0,
         testDay: 30,
         answered: 200,
-        kortklar: false,
+        provklar: false,
         likelyAtPass: false,
         allMomentsDone: false,
         ...request,
       });
     expect(phase({ testDay: 0 })).toBe('test day');
     expect(phase({ answered: 19 })).toBe('getting started');
-    expect(phase({ kortklar: true })).toBe('keeping in form');
+    expect(phase({ provklar: true })).toBe('keeping in form');
     expect(phase({ testDay: 14 })).toBe('exam training');
     expect(phase({ likelyAtPass: true })).toBe('exam training');
     expect(phase({ allMomentsDone: true })).toBe('exam training');
     expect(phase({})).toBe('moments');
-    expect(phase({ testDay: undefined, kortklar: true })).toBe('keeping in form');
+    expect(phase({ testDay: undefined, provklar: true })).toBe('keeping in form');
   });
 });
 

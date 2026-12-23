@@ -2,7 +2,7 @@
 // once the learner has answered, the explanation that the screen shows, all in
 // the content language shown. An image option is read from its text
 // alternative (ADR-006).
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 
 import { textIn, type ShownText } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';

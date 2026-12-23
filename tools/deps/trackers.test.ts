@@ -9,7 +9,7 @@ import { findTrackers, matchEntry, parseDenylist, type ProjectNode } from './tra
 const denylist = parseDenylist(
   JSON.parse(readFileSync(new URL('tracker-denylist.json', import.meta.url), 'utf8')),
 );
-const app = '@kortklar/learner';
+const app = '@teoriproffs/learner';
 
 describe('deny list of advertising and tracking libraries', () => {
   it('TC-APP-106 finds a listed package that arrives as a transitive dependency', () => {

@@ -1,10 +1,10 @@
-import { estimateLikelyScore, examShortfalls, readinessData } from '@kortklar/core';
+import { estimateLikelyScore, examShortfalls, readinessData } from '@teoriproffs/core';
 import {
   answerEvents,
   publishedQuestions,
   submittedExamIds,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

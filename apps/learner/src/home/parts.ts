@@ -58,7 +58,7 @@ const greenEnd: PartColours = { tint: '#cbe9d4', pill: '#aedcbc', line: '#4caa68
 
 /**
  * Din plan's green, the colour of progress, which deepens as the learner
- * comes closer to kortklar: light at the start, and with more contrast the
+ * comes closer to provklar: light at the start, and with more contrast the
  * further the learner has come (`share`, from 0 to 1). The road of the plan
  * has colours of its own (`roadColours`, D-163).
  */

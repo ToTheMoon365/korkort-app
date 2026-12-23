@@ -4,7 +4,7 @@
 // with their new states, the missed ones first, and Din plan with the
 // minutes of today. A sign opens in its sheet (S47). Klar goes back to where
 // the round began, and Öva 10 till starts the next one.
-import { studiedActivities, type Database, type InstalledRelease } from '@kortklar/local-store';
+import { studiedActivities, type Database, type InstalledRelease } from '@teoriproffs/local-store';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

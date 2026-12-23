@@ -3,8 +3,8 @@ import {
   stoppedStudyClock,
   type StudyActivity,
   type StudySignal,
-} from '@kortklar/core';
-import type { NewStudyTime } from '@kortklar/local-store';
+} from '@teoriproffs/core';
+import type { NewStudyTime } from '@teoriproffs/local-store';
 
 import { dateOf } from '../dates';
 

@@ -2,7 +2,7 @@
 // end of a session. The free version has a few questions, so once the learner
 // has answered them all, a popup says so first, with the way to the others
 // and to the same ones again (SWR-APP-264).
-import { answerEvents, savedQuestionIds } from '@kortklar/local-store';
+import { answerEvents, savedQuestionIds } from '@teoriproffs/local-store';
 import { useRouter } from 'expo-router';
 
 import { useExplainLock } from '../access/LockProvider';

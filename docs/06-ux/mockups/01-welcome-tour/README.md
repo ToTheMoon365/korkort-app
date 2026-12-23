@@ -4,7 +4,7 @@ The launch screen (S29) and the welcome tour (S30), as the app shows them. Both 
 
 | File | What it shows | Reviewed by the PO |
 |---|---|---|
-| `s29-launch-screen.png` | The launch screen when its logo is finished: the check with its road over the name Teoriproffs, on one colour, with the line about the app (WP-158, D-198). | Not yet |
+| `s29-launch-screen.png` | The launch screen when its logo is finished: the check with its road over the name Teoriproffs, on one colour, with the line about the app (WP-158, D-198). | 2026-12-24 |
 | `s30-tour-all-pages.png` | The welcome tour after the launch screen, with all four pages side by side (WP-055, D-133). Each page has a label that names what it shows (WP-057). | 2026-12-18 |
 | `s30-tour-1-crossroads.png` | Page 1: a crossroads where every kind of vehicle meets, under the label Körkortsteori. | 2026-12-18 |
 | `s30-tour-2-question.png` | Page 2: a question, its right answer and the law behind it (se-b-q-0007, Trafikförordningen 3 kap. 14 §), with the label Scenariofrågor. | 2026-12-18 |

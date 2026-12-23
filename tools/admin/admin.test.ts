@@ -3,8 +3,8 @@ import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { addStaff, schema } from '@kortklar/api';
-import { lastCode, sessionOf, signedIn, testApi, type TestApi } from '@kortklar/api/testing';
+import { addStaff, schema } from '@teoriproffs/api';
+import { lastCode, sessionOf, signedIn, testApi, type TestApi } from '@teoriproffs/api/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { addressesIn, runAdmin, usage, type AdminIo } from './admin.ts';
@@ -16,7 +16,7 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
 const day = 24 * 60 * 60 * 1000;
-const apiUrl = 'https://api.kortklar.example';
+const apiUrl = 'https://api.teoriproffs.example';
 let api: TestApi;
 let folder: string;
 let printed: string[];
@@ -26,7 +26,7 @@ beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now });
   api = await testApi();
   await addStaff(api.db, 'owner@example.org', now);
-  folder = await mkdtemp(path.join(tmpdir(), 'kortklar-admin-'));
+  folder = await mkdtemp(path.join(tmpdir(), 'teoriproffs-admin-'));
   printed = [];
   io = {
     fetch: (url, init) => Promise.resolve(api.app.request(url, init)),
@@ -35,7 +35,7 @@ beforeEach(async () => {
     print: (line) => {
       printed.push(line);
     },
-    sessionFile: path.join(folder, 'kortklar', 'admin-session.json'),
+    sessionFile: path.join(folder, 'teoriproffs', 'admin-session.json'),
     apiUrl,
   };
 });
@@ -160,7 +160,7 @@ describe('signing in to the admin scripts', () => {
     io.apiUrl = undefined;
     expect(await admin('sign-in', 'owner@example.org')).toEqual({
       code: 2,
-      output: 'Usage: pnpm admin sign-in <email> --api <url>, or set KORTKLAR_API_URL.',
+      output: 'Usage: pnpm admin sign-in <email> --api <url>, or set TEORIPROFFS_API_URL.',
     });
     expect((await admin('sign-in', 'owner@example.org', '--api', apiUrl)).code).toBe(0);
   });

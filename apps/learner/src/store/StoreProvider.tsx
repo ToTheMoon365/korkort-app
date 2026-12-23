@@ -3,7 +3,7 @@
 // Study reads only from this store, so it works without a network connection
 // (SWR-APP-002, SWR-APP-076). Each account that signs in on the device has a
 // store of its own (stores.ts, D-192).
-import { installRelease, migrate, type Database } from '@kortklar/local-store';
+import { installRelease, migrate, type Database } from '@teoriproffs/local-store';
 import { deleteDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { createContext, use, useCallback, useState, type ReactNode } from 'react';
 
