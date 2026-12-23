@@ -9,7 +9,7 @@ import {
 import { Redirect, useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import {
   momentLock,
@@ -27,6 +27,7 @@ import { StateDialog } from '../book/StateDialog';
 import { dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
 import { useExamStart } from '../exam/useExamStart';
 import { standingOf } from '../home/home';

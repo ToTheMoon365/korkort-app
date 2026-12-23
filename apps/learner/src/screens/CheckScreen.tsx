@@ -12,7 +12,7 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useWithoutAccount } from '../access/useAccess';
 import { checkMinutes } from '../book/book';
@@ -32,6 +32,7 @@ import { Fit, useFit } from '../design/fit';
 import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { RisingFeedback } from '../design/RisingFeedback';
 import { colours, fontSizes, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
@@ -309,6 +310,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
           <BookFooter
             label={t('practice.answer')}
             disabled={selected === undefined}
+            feel="none"
             onPress={submit}
             testID="check-answer"
           />

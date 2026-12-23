@@ -10,7 +10,7 @@ import type { AnswerOption, QuestionMedia } from '@kortklar/content-schema';
 import type { StoredQuestion } from '@kortklar/local-store';
 import Maximize2 from 'lucide-react-native/icons/maximize-2';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ContentImage } from '../content/ContentImage';
 import { RightMark, WrongMark } from '../design/AnswerMarks';
@@ -19,6 +19,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { fullLines } from '../design/lineBreaks';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, minTouchSize } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';

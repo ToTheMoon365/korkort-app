@@ -2,10 +2,11 @@
 // Framsteg, Dina fel and Sparade frågor as white tiles, two in a row, each
 // with what it holds. Dina fel flags its questions in the red of the wrong
 // answers. A tile without questions says so and does not open.
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { Pressable } from '../design/Pressable';
 import { colours } from '../design/tokens';
 
 import { Flag } from './Flag';

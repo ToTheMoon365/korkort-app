@@ -2,14 +2,15 @@ import { useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
-import { readHaptics, selectionHaptic, writeHaptics } from '../design/haptics';
+import { choiceHaptic, readHaptics, writeHaptics } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { Pressable, type Feel } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { Screen } from '../design/Screen';
 import { Sheet } from '../design/Sheet';
@@ -162,10 +163,12 @@ export function SettingsScreen() {
               <OptionRow
                 key={String(option)}
                 checked={option === haptics}
+                // The click follows the choice: it comes as the haptics go on, and not as they go off.
+                feel="none"
                 onPress={() => {
                   writeHaptics(option);
                   setHaptics(option);
-                  selectionHaptic();
+                  choiceHaptic();
                 }}
                 testID={option ? 'haptics-on' : 'haptics-off'}
               >
@@ -338,6 +341,8 @@ function LanguageOption({ language, selected, onSelect, testID }: LanguageOption
 interface OptionRowProps {
   checked: boolean;
   onPress: () => void;
+  /** The haptic of the press, unless it is that of a choice. */
+  feel?: Feel;
   testID?: string;
   /** The test ID of the check mark. */
   checkID?: string;
@@ -346,11 +351,12 @@ interface OptionRowProps {
 }
 
 /** One option of a choice: its name, a check mark when it is chosen, and the ground of a press behind them. */
-function OptionRow({ checked, onPress, testID, checkID, children }: OptionRowProps) {
+function OptionRow({ checked, onPress, feel, testID, checkID, children }: OptionRowProps) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked }}
+      feel={feel}
       onPress={onPress}
       style={styles.option}
       testID={testID}

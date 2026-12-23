@@ -3,7 +3,7 @@ import { publishedRoadSigns, type StoredRoadSign } from '@kortklar/local-store';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
 import { ContentImage } from '../content/ContentImage';
@@ -12,6 +12,7 @@ import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { Screen } from '../design/Screen';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';

@@ -1,18 +1,12 @@
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import { useTranslation } from 'react-i18next';
-import {
-  Keyboard,
-  Pressable,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Keyboard, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 
 import { roundSize, roundTop } from './stepLayout';

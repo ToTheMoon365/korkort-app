@@ -2,7 +2,9 @@
 // PO asked on 2026-12-22 (D-176). The choice is kept between app starts in
 // the SQLite key-value store, as the read-aloud speed is, and stays on this
 // phone. Every haptic of the app goes through here, so that the choice holds
-// for all of them.
+// for all of them. The app has one rule for all its pages (D-190): a choice
+// clicks, every other press gives one soft thud, and what a press leads to,
+// such as a right answer or a wrong code, has a haptic of its own.
 import * as Haptics from 'expo-haptics';
 import Storage from 'expo-sqlite/kv-store';
 import { Platform } from 'react-native';
@@ -18,16 +20,6 @@ export function writeHaptics(on: boolean): void {
   Storage.setItemSync(key, on ? 'on' : 'off');
 }
 
-/** A light tick for a choice, such as saving a question or picking a day. */
-export function selectionHaptic(): void {
-  if (readHaptics()) void Haptics.selectionAsync();
-}
-
-/** A light knock as a message leaves, such as a question to the coach (SWR-APP-232). */
-export function sendHaptic(): void {
-  if (readHaptics()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-}
-
 /** The haptic of a success or an error, such as a sign-in code that was right or wrong. */
 export function notificationHaptic(type: Haptics.NotificationFeedbackType): void {
   if (readHaptics()) void Haptics.notificationAsync(type);
@@ -36,8 +28,8 @@ export function notificationHaptic(type: Haptics.NotificationFeedbackType): void
 /**
  * The haptic of Svara where the answer shows at once, as in practice and in
  * a check: its own feel for a right answer and a softer one for a wrong
- * answer, which is part of learning and not an error. An exam simulation
- * has haptics of its own, which never tell the answer.
+ * answer, which is part of learning and not an error. It comes in place of
+ * the button's thud. An exam simulation never tells the answer.
  */
 export function answerHaptic(correct: boolean): void {
   notificationHaptic(
@@ -54,31 +46,24 @@ function beat(android: Haptics.AndroidHaptics, iphone: Haptics.ImpactFeedbackSty
 }
 
 /**
- * The haptic of an answer in an exam simulation (SWR-APP-257, D-186): one
- * short, crisp click, the same for every option, so that it never tells
- * whether the answer is right (SWR-APP-015). Right and wrong answers in
- * practice have two beats, so this one is not mistaken for either.
+ * The haptic of a choice among options, such as an answer, a language or a
+ * day (SWR-APP-261): one short, crisp click, the same for every option, so
+ * that it never tells in an exam whether the answer is right (SWR-APP-015,
+ * D-186). Right and wrong answers in practice have two beats, so this one is
+ * not mistaken for either.
  */
-export function examAnswerHaptic(): void {
+export function choiceHaptic(): void {
   beat(Haptics.AndroidHaptics.Keyboard_Tap, Haptics.ImpactFeedbackStyle.Rigid);
 }
 
 /**
- * The haptic of every button of an exam simulation and of its review: one
- * deep, soft thud, unlike the click of an answer, and the same for each of
- * them, from Hoppa över to the round tools at the top, as the PO chose on the
- * phone (D-187, D-188).
+ * The haptic of every button, icon, row and link of the app (SWR-APP-261):
+ * one deep, soft thud, unlike the click of a choice, and the same on every
+ * page. The PO chose it on the phone for the exam's buttons, and then for
+ * the whole app (D-187, D-188, D-190).
  */
-export function examStepHaptic(): void {
+export function pressHaptic(): void {
   beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
-}
-
-/** What a button of an exam or of its review does, after its haptic. */
-export function examPress(press: () => void): () => void {
-  return () => {
-    examStepHaptic();
-    press();
-  };
 }
 
 /** The success haptic of Svara when the coach's answer has arrived in full (SWR-APP-232). */

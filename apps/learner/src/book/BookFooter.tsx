@@ -1,5 +1,5 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,6 +7,7 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable, type Feel } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import {
   colours,
@@ -47,6 +48,8 @@ interface FooterLink {
 interface BookFooterProps {
   label: string;
   onPress: () => void;
+  /** The haptic of the button, which is `none` for Svara, whose answer has its own. */
+  feel?: Feel;
   disabled?: boolean;
   /** Whether the button stands in white, as Hoppa över does until an exam's question has an answer. */
   white?: boolean;
@@ -73,6 +76,7 @@ interface BookFooterProps {
 export function BookFooter({
   label,
   onPress,
+  feel,
   disabled = false,
   white = false,
   quiet,
@@ -134,6 +138,7 @@ export function BookFooter({
         <Button
           label={label}
           variant={white ? 'white' : 'primary'}
+          feel={feel}
           onPress={onPress}
           disabled={disabled}
           testID={testID}

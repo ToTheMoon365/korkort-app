@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
   useWindowDimensions,
@@ -24,6 +23,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { useFit } from './fit';
+import { Pressable } from './Pressable';
 import { PressGround } from './PressGround';
 import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
 import { useOpenWindow } from './windowTurn';

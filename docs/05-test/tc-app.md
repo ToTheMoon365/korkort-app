@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.78
+version: 1.79
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -422,7 +422,7 @@ status: passed
 
 ### TC-APP-212 Haptics of an exam
 
-Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, go back with Föregående, and leave a question with Hoppa över. Tap every other button of the exam: the close button and the buttons of its sheet, the tools at the top, a question and the buttons of the overview, and the buttons of the sheet that submits it. Submit the exam, and tap every button at the top and at the bottom of its review. Leave another exam, and tap Senare and Fortsätt provet in its popup. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, and the same option again gives none. Every button gives another one, the same as Hoppa över, after a right and a wrong answer. Neither is a haptic of practice, where the round tools give a light tick. With Vibrationer off, nothing gives a haptic.
+Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, go back with Föregående, and leave a question with Hoppa över. Tap every other button of the exam: the close button and the buttons of its sheet, the tools at the top, a question and the buttons of the overview, and the buttons of the sheet that submits it. Submit the exam, and tap every button at the top and at the bottom of its review. Leave another exam, and tap Senare and Fortsätt provet in its popup. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, and the same option again gives none. Every button gives another one, the same as Hoppa över, after a right and a wrong answer. Neither is the haptic of a right or of a wrong answer in practice. With Vibrationer off, nothing gives a haptic.
 
 ```test
 id: TC-APP-212
@@ -476,6 +476,18 @@ Let two windows that come by themselves be due at once, one of them about an exa
 id: TC-APP-216
 title: One window at a time
 verifies: SWR-APP-260, SWR-APP-120
+level: component
+status: passed
+```
+
+### TC-APP-217 Haptics of buttons and choices
+
+On an iPhone and on an Android phone, tap the buttons, icons, rows and links of Home, Din plan, Teorikunskap, Övning, Prov, the coach and Inställningar, also the close and back buttons and the area outside a sheet. Choose an answer in Övning and in a check, the same one again and then another, a language, a day in the calendar and a checkbox. Repeat with Vibrationer off. Expected: every button, icon, row and link gives the same soft thud, and every choice the same short click, as in an exam. The option that is chosen already and a button that waits give none. Svara in Övning and in a check gives only the haptic of the answer. With Vibrationer off, nothing gives a haptic.
+
+```test
+id: TC-APP-217
+title: Haptics of buttons and choices
+verifies: SWR-APP-261
 level: component
 status: passed
 ```
@@ -2558,7 +2570,7 @@ status: passed
 
 ### TC-APP-189 Coach haptics
 
-Send a coach question and wait for its whole answer, first with Vibrationer on and then with it off. Expected: Skicka gives a light haptic and the end of the answer a success haptic, and with Vibrationer off neither gives one.
+Send a coach question and wait for its whole answer, first with Vibrationer on and then with it off. Expected: Skicka gives the haptic of a button and the end of the answer a success haptic, and with Vibrationer off neither gives one.
 
 ```test
 id: TC-APP-189
@@ -2735,3 +2747,4 @@ status: passed
 | 1.76 | 2026-12-23 | D-186: TC-APP-212 tests the haptics of an exam (SWR-APP-257). It passed: the tests named after it in `apps/learner/src/screens/haptics.test.tsx` (WP-126). |
 | 1.77 | 2026-12-23 | D-187: TC-APP-206, before called The last five minutes, follows the colours of the time left from the start of an exam to its end, TC-APP-212 also tests the haptic of Nästa and Föregående, TC-APP-172 tests the language button in an exam and in its review as in practice, and TC-APP-213 tests the ways between a question and the overview (SWR-APP-250, SWR-APP-257, SWR-APP-216, SWR-APP-019). They passed: the tests named after them in `exam.test.tsx`, `haptics.test.tsx` and `secondary.test.tsx` in `apps/learner/src/screens/`, and in `timeLook.test.ts` and `levels.test.tsx` in `apps/learner/src/exam/` (WP-126). |
 | 1.78 | 2026-12-23 | D-188: TC-APP-214 to TC-APP-216 test the popups of an exam that the learner left and the turns of the windows (SWR-APP-258 to SWR-APP-260, SWR-APP-120). TC-APP-212 presses every button of an exam and of its review (SWR-APP-257), and TC-APP-014 and TC-APP-015 go through the popup, TC-APP-014 also with a picture open. TC-APP-212 and TC-APP-214 to TC-APP-216 passed: the tests named after them in `haptics.test.tsx`, `examPrompt.test.tsx` and `prompts.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/windowTurn.test.tsx` (WP-126). |
+| 1.79 | 2026-12-23 | D-190: TC-APP-217 tests the haptic of every button and of every choice (SWR-APP-261), TC-APP-189 gives Skicka the haptic of a button (SWR-APP-232), and TC-APP-212 no longer names the light tick of practice. They passed: the tests named after them in `haptics.test.tsx` and `coach.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/Pressable.test.tsx` (WP-155). |

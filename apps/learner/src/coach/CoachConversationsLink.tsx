@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { CoachDrawing } from '../practice/PracticeDrawings';

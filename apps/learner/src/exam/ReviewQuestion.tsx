@@ -14,7 +14,6 @@ import {
 import { BookBar } from '../book/BookBar';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { examPress, examStepHaptic } from '../design/haptics';
 import { ShortNote, useShortNote } from '../design/ShortNote';
 import { colours, pageMargin, spacing } from '../design/tokens';
 import { AnswerPanel } from '../practice/AnswerPanel';
@@ -119,7 +118,7 @@ export function ReviewQuestion({
           setBarHeight(event.nativeEvent.layout.height);
         }}
       >
-        <BookBar kind="back" onPress={examPress(onBack)} scrolled={scrolled && place.shown} clear>
+        <BookBar kind="back" onPress={onBack} scrolled={scrolled && place.shown} clear>
           <LevelHeading place={place}>
             <QuestionTop
               heading={
@@ -135,13 +134,12 @@ export function ReviewQuestion({
                   {whole ? null : <OverviewButton onPress={onOverview} />}
                   {question === undefined ? null : (
                     <>
-                      <LanguageButton question={shown} haptic={examStepHaptic} onMissing={tell} />
+                      <LanguageButton question={shown} onMissing={tell} />
                       <SaveToggle
                         key={question.id}
                         packageId={review.package}
                         questionId={question.id}
                         ink={examLook.ink}
-                        haptic={examStepHaptic}
                         onChange={(saved) => {
                           const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
                           AccessibilityInfo.announceForAccessibility(text);
@@ -155,7 +153,6 @@ export function ReviewQuestion({
                           shown.language,
                           explanationOf(question, answer?.answer, shown.language),
                         )}
-                        haptic={examStepHaptic}
                         onNotice={tell}
                       />
                     </>

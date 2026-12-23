@@ -13,7 +13,7 @@ import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
 import Lock from 'lucide-react-native/icons/lock';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
@@ -38,6 +38,7 @@ import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import {
   colours,

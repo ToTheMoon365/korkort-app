@@ -7,7 +7,6 @@ import { BookFooter } from '../book/BookFooter';
 import { dateOf, dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { examPress } from '../design/haptics';
 import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { QuestionTop, topType } from '../practice/QuestionTop';
@@ -63,7 +62,7 @@ export function CorrectedSheet({
           : t('exam.answers.both', { wrong: wrongText, open: openText });
   return (
     <>
-      <BookBar kind="back" onPress={examPress(onBack)} scrolled={scrolled && place.shown} clear>
+      <BookBar kind="back" onPress={onBack} scrolled={scrolled && place.shown} clear>
         <LevelHeading place={place}>
           <QuestionTop
             heading={
@@ -140,11 +139,11 @@ export function CorrectedSheet({
             />
           </ScrollView>
           {missed.length === 0 ? (
-            <BookFooter label={t('exam.done')} onPress={examPress(onBack)} testID="review-done" />
+            <BookFooter label={t('exam.done')} onPress={onBack} testID="review-done" />
           ) : (
             <BookFooter
               label={t('exam.answers.goThrough', { count: missed.length })}
-              onPress={examPress(onMissed)}
+              onPress={onMissed}
               testID="review-missed"
             />
           )}

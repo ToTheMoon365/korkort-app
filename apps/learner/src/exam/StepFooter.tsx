@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { footRoom } from '../book/BookFooter';
 import { Button } from '../design/Button';
 import { useFit } from '../design/fit';
-import { examPress } from '../design/haptics';
 import { colours } from '../design/tokens';
 
 /** The room between the two buttons, in dp at a fit of 1: that between two answers. */
@@ -48,7 +47,7 @@ export function StepFooter({ onPrevious, next, onFeedback = false }: StepFooterP
         half
         variant="white"
         label={t('exam.previous')}
-        onPress={examPress(() => onPrevious?.())}
+        onPress={onPrevious}
         disabled={onPrevious === undefined}
         testID="previous"
       />
@@ -56,7 +55,7 @@ export function StepFooter({ onPrevious, next, onFeedback = false }: StepFooterP
         half
         variant={next.skips === true ? 'white' : 'primary'}
         label={next.label}
-        onPress={examPress(next.onPress)}
+        onPress={next.onPress}
         testID={next.testID}
       />
     </View>

@@ -27,6 +27,7 @@ import {
   secureItems,
   setDeviceLanguage,
 } from '../test/device';
+import { takeHaptics } from '../test/haptics';
 
 import { CoachScreen } from './CoachScreen';
 import { ExamResultScreen } from './ExamResultScreen';
@@ -41,19 +42,6 @@ import { SignInScreen } from './SignInScreen';
 import { StartScreen } from './StartScreen';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
-jest.mock('expo-haptics', () => ({
-  __esModule: true,
-  impactAsync: jest.fn(() => Promise.resolve()),
-  notificationAsync: jest.fn(() => Promise.resolve()),
-  selectionAsync: jest.fn(() => Promise.resolve()),
-  ImpactFeedbackStyle: { Light: 'light', Soft: 'soft' },
-  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
-  AndroidHaptics: { Long_Press: 'long-press' },
-}));
-
-const haptics = jest.requireMock<{ impactAsync: jest.Mock; notificationAsync: jest.Mock }>(
-  'expo-haptics',
-);
 
 const routes = {
   _layout: RootLayout,
@@ -475,7 +463,7 @@ describe('the typing dots (SWR-APP-230)', () => {
 });
 
 describe('the haptics of the coach (SWR-APP-232)', () => {
-  it('TC-APP-189 knocks lightly on Skicka and gives the success haptic when the answer is whole, unless Vibrationer is off', async () => {
+  it('TC-APP-189 gives Skicka the haptic of a button and a whole answer the success haptic, unless Vibrationer is off', async () => {
     for (let count = 0; count < 2; count += 1) {
       respond(200, [
         { data: eventLines([{ type: 'text', text: 'Högerregeln gäller.' }]), pauseMs: 300 },
@@ -485,24 +473,19 @@ describe('the haptics of the coach (SWR-APP-232)', () => {
     jest.useFakeTimers();
     await practiseOneQuestion();
     await openCoach();
-    haptics.impactAsync.mockClear();
-    haptics.notificationAsync.mockClear();
+    takeHaptics();
 
     await ask('Varför?');
-    expect(haptics.impactAsync).toHaveBeenCalledTimes(1);
-    expect(haptics.impactAsync).toHaveBeenCalledWith('light');
-    expect(haptics.notificationAsync).not.toHaveBeenCalled();
+    expect(takeHaptics()).toEqual(['soft']);
     await wait(300);
     expect(screen.getByTestId('questions-left')).toHaveTextContent('19 frågor kvar idag');
-    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
-    expect(haptics.notificationAsync).toHaveBeenCalledWith('success');
+    expect(takeHaptics()).toEqual(['success']);
 
     writeHaptics(false);
     await ask('Och sedan?');
     await wait(300);
     expect(screen.getAllByTestId('coach-answer')).toHaveLength(2);
-    expect(haptics.impactAsync).toHaveBeenCalledTimes(1);
-    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
+    expect(takeHaptics()).toEqual([]);
   });
 });
 

@@ -75,8 +75,6 @@ interface LanguageButtonProps {
    * exam and in its review, and says so on a tap (D-187).
    */
   onMissing: (notice: string) => void;
-  /** The haptic of the page's tools, when it is not the light tick of a tool. */
-  haptic?: () => void;
 }
 
 /**
@@ -87,7 +85,7 @@ interface LanguageButtonProps {
  * with one tap, keeping the answer (SWR-APP-062, SWR-APP-216). Screen readers
  * hear the language's own name.
  */
-export function LanguageButton({ question, onMissing, haptic }: LanguageButtonProps) {
+export function LanguageButton({ question, onMissing }: LanguageButtonProps) {
   const { t } = useTranslation();
   const { options, choose, lacking } = question;
   if (options.length < 2) {
@@ -97,7 +95,6 @@ export function LanguageButton({ question, onMissing, haptic }: LanguageButtonPr
         label={ownNames[lacking]}
         labelLanguage={lacking}
         hint={t('practice.showIn')}
-        haptic={haptic}
         onPress={() => {
           const notice = t('practice.notTranslated');
           AccessibilityInfo.announceForAccessibility(notice);
@@ -117,7 +114,6 @@ export function LanguageButton({ question, onMissing, haptic }: LanguageButtonPr
       label={ownNames[other]}
       labelLanguage={other}
       hint={t('practice.showIn')}
-      haptic={haptic}
       onPress={() => {
         choose(other);
       }}

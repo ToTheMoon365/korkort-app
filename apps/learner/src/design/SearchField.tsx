@@ -1,9 +1,10 @@
 import Search from 'lucide-react-native/icons/search';
 import X from 'lucide-react-native/icons/x';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 
 import { useFit } from './fit';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { colours, fontFamily, minTouchSize } from './tokens';
 
 interface SearchFieldProps {

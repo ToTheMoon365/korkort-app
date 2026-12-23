@@ -10,7 +10,7 @@ import Minus from 'lucide-react-native/icons/minus';
 import Plus from 'lucide-react-native/icons/plus';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { dateOf } from '../dates';
 import { AppText } from '../design/AppText';
@@ -18,6 +18,7 @@ import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { Screen } from '../design/Screen';
 import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
 import { useStudyPackage } from '../practice/useStudyPackage';

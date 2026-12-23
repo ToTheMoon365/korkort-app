@@ -23,6 +23,7 @@ import { openStore } from '../store/StoreProvider';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 import { takeExam, takeExamOf } from '../test/exams';
+import { takeHaptics } from '../test/haptics';
 
 import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
@@ -31,18 +32,6 @@ import { LessonScreen } from './LessonScreen';
 import { PlanScreen } from './PlanScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { StartScreen } from './StartScreen';
-
-jest.mock('expo-haptics', () => ({
-  __esModule: true,
-  notificationAsync: jest.fn(() => Promise.resolve()),
-  selectionAsync: jest.fn(() => Promise.resolve()),
-  impactAsync: jest.fn(() => Promise.resolve()),
-  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
-  ImpactFeedbackStyle: { Soft: 'soft' },
-  AndroidHaptics: { Long_Press: 'long-press' },
-}));
-
-const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics');
 
 const routes = {
   _layout: RootLayout,
@@ -147,7 +136,7 @@ beforeEach(() => {
   clearStoredChoices();
   deleteStore();
   setDeviceLanguage('sv');
-  haptics.notificationAsync.mockClear();
+  takeHaptics();
 });
 
 afterEach(() => {
@@ -194,7 +183,7 @@ describe('the result of an exam (S14, D-184)', () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
     const passed = takeExam({ right: 9, at: start - 2 * minute });
     await openResult(passed.id, true);
-    expect(haptics.notificationAsync.mock.calls).toEqual([['success']]);
+    expect(takeHaptics()).toEqual(['success']);
     expect(announce).toHaveBeenLastCalledWith('Godkänd. 9 av 10 rätt.');
     await screen.unmount();
 
@@ -205,7 +194,7 @@ describe('the result of an exam (S14, D-184)', () => {
     await screen.unmount();
     announce.mockClear();
     await openResult(passed.id);
-    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
+    expect(takeHaptics()).toEqual([]);
     expect(announce).not.toHaveBeenCalled();
   });
 
@@ -213,7 +202,7 @@ describe('the result of an exam (S14, D-184)', () => {
     jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
     const passed = takeExam({ right: 9, at: start - minute });
     await openResult(passed.id, true);
-    expect(haptics.notificationAsync.mock.calls).toEqual([['success']]);
+    expect(takeHaptics()).toEqual(['success']);
     expect(screen.getByTestId('exam-result-bar-fill', { includeHiddenElements: true })).toHaveStyle(
       { width: '90%' },
     );

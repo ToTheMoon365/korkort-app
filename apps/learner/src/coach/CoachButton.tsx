@@ -2,7 +2,7 @@ import type { StoredQuestion } from '@kortklar/local-store';
 import { useRouter } from 'expo-router';
 import MessageCircleQuestion from 'lucide-react-native/icons/message-circle-question';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { LockedButton } from '../access/LockedButton';
 import { studyLock } from '../access/locks';
@@ -10,6 +10,7 @@ import { useAccess } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import type { Language } from '../i18n/languages';
 

@@ -5,11 +5,12 @@ import {
 } from '@kortklar/content-schema';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { minTouchSize, partSizes, spacing } from '../design/tokens';
 import { provisionOf } from '../practice/legalBasis';
 

@@ -8,12 +8,13 @@ import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-cir
 import Scale from 'lucide-react-native/icons/scale';
 import { useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import { colours, fontFamily, fontSizes } from '../design/tokens';
 import type { PartColours } from '../home/parts';

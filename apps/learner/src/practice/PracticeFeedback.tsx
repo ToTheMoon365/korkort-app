@@ -11,7 +11,7 @@ import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
 import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-circle-exclamation-point';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { sourceGroups } from '../book/SourceLine';
 import { CoachButton } from '../coach/CoachButton';
@@ -20,6 +20,7 @@ import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize, partSizes } from '../design/tokens';
 import type { PartColours } from '../home/parts';

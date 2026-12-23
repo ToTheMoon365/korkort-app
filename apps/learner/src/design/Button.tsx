@@ -1,9 +1,10 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
+import { Pressable, type PressableProps } from './Pressable';
 import { colours, minTouchSize, radius, spacing } from './tokens';
 
 interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {

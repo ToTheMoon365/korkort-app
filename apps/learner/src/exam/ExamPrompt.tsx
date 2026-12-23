@@ -13,7 +13,6 @@ import { AppState, Keyboard, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
-import { examStepHaptic } from '../design/haptics';
 import { Sheet } from '../design/Sheet';
 import { pageMargin } from '../design/tokens';
 import { useWindowTurn } from '../design/windowTurn';
@@ -121,17 +120,9 @@ export function ExamPrompt() {
     if (ready.current) setLeft({ exam, over, open: false });
   }
 
-  /** Closes the popup, with the haptic of an exam's buttons. */
-  function later() {
-    if (!ready.current) return;
-    examStepHaptic();
-    close();
-  }
-
   /** Goes on with the exam, or to its result. The popup goes at once, as the page comes in. */
   function go() {
     if (!ready.current) return;
-    examStepHaptic();
     setLeft(undefined);
     router.push(
       over
@@ -155,7 +146,7 @@ export function ExamPrompt() {
         }}
         quiet={{
           label: t(over ? 'exam.left.close' : 'exam.left.later'),
-          onPress: later,
+          onPress: close,
           testID: 'left-exam-later',
         }}
         testID="left-exam"

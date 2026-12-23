@@ -6,7 +6,6 @@ import { useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -37,6 +36,7 @@ import { Button } from '../design/Button';
 import { Unfitted, useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { firstHalf, pageOpacity, pageScale, pageSpring } from '../design/pageMotion';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { raisedWaveBottom, raisedWaveEdge, RaisedWave } from '../design/RaisedWave';
 import {

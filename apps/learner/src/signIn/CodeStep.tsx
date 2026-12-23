@@ -8,7 +8,6 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Keyboard,
-  Pressable,
   StyleSheet,
   TextInput,
   useWindowDimensions,
@@ -42,6 +41,7 @@ import { useFit } from '../design/fit';
 import { notificationHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { pageOpacity, pageScale, secondHalf } from '../design/pageMotion';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { Problem } from '../design/Problem';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';

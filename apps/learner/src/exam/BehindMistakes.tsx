@@ -5,7 +5,7 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { BookMoment } from '../book/book';
@@ -15,6 +15,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { FoldRow } from '../design/FoldRow';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { fontSizes } from '../design/tokens';
 import { Hairline, RowGround, WhiteCard } from '../design/WhiteCard';
 import { textIn } from '../i18n/contentText';

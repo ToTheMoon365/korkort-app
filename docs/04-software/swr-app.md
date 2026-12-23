@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.81
+version: 1.82
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -250,7 +250,7 @@ phase: pilot
 parents: SYS-001
 sources: D-176
 verification: test
-rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation has haptics of its own, which do not tell the answer (SWR-APP-257).
+rationale: The learner feels the answer land (D-176), in place of the haptic of the button (SWR-APP-261). An exam simulation does not tell the answer (SWR-APP-257).
 ```
 
 ### SWR-APP-227 Setting of haptics
@@ -1277,17 +1277,17 @@ rationale: The learner learns why the coach stops answering at the moment that i
 
 ### SWR-APP-232 Coach haptics
 
-The app shall give a light haptic when the learner sends a coach question and a success haptic when the coach's answer has arrived in full, unless the learner has turned haptics off in the setting of SWR-APP-227.
+The app shall give the haptic of its buttons (SWR-APP-261) when the learner sends a coach question and a success haptic when the coach's answer has arrived in full, unless the learner has turned haptics off in the setting of SWR-APP-227.
 
 ```req
 id: SWR-APP-232
 title: Coach haptics
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-029
-sources: D-179
+sources: D-179, D-190
 verification: test
 rationale: The learner feels that the question has gone and that the answer is complete, as Svara is felt in practice (SWR-APP-226).
 ```
@@ -4423,6 +4423,23 @@ verification: test
 rationale: An iPhone shows one window at a time, so a second one would never appear (D-188).
 ```
 
+### SWR-APP-261 Haptics of buttons and choices
+
+The app shall give one haptic, the same on every page, when the learner presses a button, an icon, a row or a link, and another one, the same for every option, when the learner chooses an option that is not chosen already, except where Svara gives the haptic of an answer (SWR-APP-226) and while the learner has turned haptics off (SWR-APP-227).
+
+```req
+id: SWR-APP-261
+title: Haptics of buttons and choices
+type: functional
+status: review
+priority: could
+phase: pilot
+parents: SYS-001
+sources: D-190
+verification: test
+rationale: Every press feels the same wherever the learner is, and a choice feels like a choice, as in an exam simulation (D-190, SWR-APP-257).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -4509,3 +4526,4 @@ rationale: An iPhone shows one window at a time, so a second one would never app
 | 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, SWR-APP-257 gives Nästa and Föregående the haptic of Hoppa över, and SWR-APP-216 keeps the language button on every question of an exam and of its review, as in practice. They are in review until the PO has tested them (WP-126). |
 | 1.80 | 2026-12-23 | D-188, as the PO asked in chat: SWR-APP-258 asks about an exam in progress when the app opens, SWR-APP-259 tells that the time of an exam ran out, and SWR-APP-260 lets the windows that come by themselves show one at a time. SWR-APP-257 gives every button of an exam and of its review the haptic of Hoppa över, and SWR-APP-120 keeps a survey for a start without an exam in progress. They are in review until the PO has tested them (WP-126). |
 | 1.81 | 2026-12-23 | The PO accepted SWR-APP-258 to SWR-APP-260 and the changes to SWR-APP-120, SWR-APP-216, SWR-APP-250 and SWR-APP-257 on 2026-12-23 (D-187, D-188). SWR-APP-216, SWR-APP-250 and SWR-APP-257 to SWR-APP-260 are verified, because TC-APP-172, TC-APP-206, TC-APP-212 and TC-APP-214 to TC-APP-216 passed, and SWR-APP-120 is implemented again (WP-126). |
+| 1.82 | 2026-12-23 | D-190, as the PO asked in chat: SWR-APP-261 gives every button, icon, row and link of the app the haptic of Hoppa över, and every choice the click of an exam's option. SWR-APP-232 gives Skicka in the coach the haptic of a button in place of a light one. They are in review until the PO has felt them on the phone (WP-155). |

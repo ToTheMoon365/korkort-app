@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
-  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -44,10 +43,11 @@ import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
-import { coachAnsweredHaptic, sendHaptic } from '../design/haptics';
+import { coachAnsweredHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { fullLines } from '../design/lineBreaks';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import {
   colours,
@@ -443,7 +443,6 @@ function CoachConversation({
     if (signal === undefined || text === '' || asking !== undefined) return;
     const askedAt = Date.now();
     dispatch({ type: 'ask', question: text, preview, askedAt });
-    sendHaptic();
     void askToNotify(t('coach.notifyChannel'));
     setDraft('');
     const question = {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -11,6 +11,7 @@ import { AppText } from '../design/AppText';
 import { grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { firstHalf, secondHalf } from '../design/pageMotion';
+import { Pressable } from '../design/Pressable';
 import { colours, minTouchSize, radius, spacing } from '../design/tokens';
 
 /** The time in which the label changes to the busy label and back: the old out, then the new in. */

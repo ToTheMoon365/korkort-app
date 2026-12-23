@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.57
+version: 0.58
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -144,7 +144,8 @@ The questions are long, and the screens must never cut a question, an option or 
 ### 5.6 Feedback, sound and vibration
 
 - **In practice**, the app marks the chosen option as right or wrong, and highlights the correct option, within 300 ms of the answer (SWR-APP-005).
-- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). Choosing an option gives a short click, the same for every option, and every button of the exam and of its review a deeper, softer thud (SWR-APP-257, D-188).
+- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). Choosing an option gives the same click for every option, and every button the same thud (SWR-APP-257, D-188).
+- **Haptics** follow one rule in the whole app (D-190, SWR-APP-261). A press of a button, an icon, a row or a link gives one soft thud, also close, back and a tap outside a sheet. A choice, such as an answer, a language, a day or a checkbox, gives one short click, the same for every option, and none when the option is chosen already. What a press leads to has a haptic of its own: a right or a wrong answer to Svara in practice and in a check, in place of the thud, a sign-in code, the end of the first questions, a passed exam and a finished answer from the coach. A control that waits, a swipe and the phone's own Back give none. Vibrationer in S24 turns all of them off.
 - **A press** has the shape of what the learner presses (D-186). A control with a shape of its own, such as a button, a pill or a card, changes its fill. A row or a link has no shape, so it gets a soft rounded ground behind its words (C49). No square corner sticks out past the round corners of a card, on any page.
 - **One window at a time** (D-188). A sheet or a dialog that comes by itself waits until none has been open for half a second, so that it never comes over what the learner opened: first the popup of an exam that the learner left (C51), and then Här står du (C44), the end of an access, the survey (S22) and the reason after a break (S23) (SWR-APP-260).
 - **Proposal:** no sound effects in the pilot.
@@ -333,7 +334,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - read aloud;
   - save the question;
   - end the session with the close button, which shows its end (S44).
-- **Haptics:** Svara gives one for a right answer and a softer one for a wrong one (D-176), and the round tools at the top a light tick, the same for each (D-188), unless Vibrationer is off.
+- **Haptics:** as in the whole app (section 5.6), the click for the option that the learner chooses and the thud for every button and round tool. Svara gives one of its own in place of the thud, for a right answer and a softer one for a wrong one (D-176, D-190).
 - **States:** no option selected, with Svara dimmed; an option selected; answered, which leads to S08.
 - **Notes:** the learner selects an option and then taps Svara, so that a slip of the finger does not count. The report of an error opens from the answer (S08).
 - **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129, SWR-APP-215, SWR-APP-216, SWR-APP-224, SWR-APP-225.
@@ -393,7 +394,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - Föregående and the way on side by side, as two halves at the place of the main button: Hoppa över in white until the question has an answer, then Nästa, and Till översikten on the last question.
 - **Actions:** select or change an option, mark the question or take the mark away, go to the previous or next question, open the overview, read aloud, switch the content language, leave the exam.
 - **States:** not answered; answered; marked, with the note "Markerad, finns i översikten" for a moment; the first question, where Föregående waits, dimmed; the last question, which has no Översikt at the top, so that its button is the only way there; a question that is not translated, whose language button says so on a tap; the time that runs out, in colours that warm up. The exam shows no right or wrong, anywhere (SWR-APP-015).
-- **Haptics:** a short click when the learner chooses an option, the same whether the answer is right or wrong, and one deeper, softer thud for every button: those at the top and at the bottom, those of the overview (S13) and its bubbles, and those of the exam's sheets, unless Vibrationer is off (D-186 to D-188).
+- **Haptics:** as in the whole app (section 5.6), a short click when the learner chooses an option, the same whether the answer is right or wrong, and one deeper, softer thud for every button: those at the top and at the bottom, those of the overview (S13) and its bubbles, and those of the exam's sheets, unless Vibrationer is off (D-186 to D-188).
 - **Motion:** a question changes at once. The overview comes in from the side while the question leaves to the other, side by side, with the spring of the welcome tour in 400 ms (D-135). The round button and the clock stand still, and the words between them fade out and the new ones in, where they stand. The overview stands ready before the tap, so that nothing is built while the two change places. With reduced motion the pages only fade.
 - **Leaving:** the close button opens a sheet (C31): "Vill du avsluta provet?", "Du får inget resultat.", "Dina svar räknas som övning." and "Felen hamnar i Dina fel.", with Fortsätt provet and, quiet under it, Avsluta utan resultat, which goes back to where the exam began.
 - **Notes:** every answer and mark is stored at once, so the exam survives a restart of the app (SWR-APP-018, SWR-APP-247). When the time runs out, the app submits the exam with the answers given (SWR-APP-017). When the learner closes the app in the middle of an exam, a popup (C51) asks about it the next time that it opens (D-188), and an exam still on the screen goes on without a question. The phone's Back goes between the question and the overview, so that an exam is never left by mistake.
@@ -458,7 +459,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - **Until the answer starts to arrive**, three dots that rise in turn in the coach's bubble, which stand still with reduced motion (D-177).
   - **The answer**, which appears as it arrives (C29). It has a label that says it is generated by AI, and the provisions that it cites appear under it and open their wording.
   - **The number of questions left today.** The default limit is 20 a day (SWR-AI-009).
-- **Actions:** accept the AI notice, write and send a question, open a cited provision, go back. Skicka gives a light haptic and a finished answer a success haptic, unless Vibrationer is off; an answer that finishes while the app is in the background gives a notification "Coachen har svarat", without the question or the answer. The app asks for leave to notify at the first question (D-179).
+- **Actions:** accept the AI notice, write and send a question, open a cited provision, go back. Skicka gives the thud of a button and a finished answer a success haptic, unless Vibrationer is off; an answer that finishes while the app is in the background gives a notification "Coachen har svarat", without the question or the answer. The app asks for leave to notify at the first question (D-179).
 - **States:**
   - the AI notice;
   - empty;
@@ -695,7 +696,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S41 The check of a moment
 
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
-- **Shows:** one question at a time as in practice (S07), with its picture or scene first and the question under it (D-181), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
+- **Shows:** one question at a time as in practice (S07), with its picture or scene first and the question under it (D-181), and after each answer whether it was right, with the explanation; the haptics are those of practice (SWR-APP-226, SWR-APP-261). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
 - **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
@@ -1002,3 +1003,4 @@ Practical notes:
 | 0.55 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: a press has the shape of what the learner presses, with the ground of a press (C49) behind a row or a link, and S12 gives a click for each choice and a softer thud for Hoppa över, which do not tell the answer. |
 | 0.56 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: the time left (C16) is a clock of its own in the middle of S12 and S13, black at first, which warms up as the time runs out; Föregående and Nästa stand side by side (C03) with the haptic of Hoppa över, also in S15; the overview is a round tool (C50, new) beside the other language, Markera and Lyssna, and the number of the question (C17) stands on two short lines; the button of the other language (C12) stands on every question; and S12 and S13 change places with the motion of the welcome tour. |
 | 0.57 | 2026-12-23 | D-188, as the PO asked after testing Prov on the phone: a popup (C51, new) follows an exam that the learner left, on any page. With time left it asks whether to go on, and when the time has run out it offers the result. After Senare, the button of S01 and S32 says Fortsätt provet, and the exam is the step of now. A window that comes by itself waits until no other is open (section 5.6), and a survey (S22) waits until no exam is in progress. Every button of an exam and of its review gives the thud of Hoppa över (S12, S13, S15), and the round tools of practice (S07) give the light tick of Spara. |
+| 0.58 | 2026-12-23 | D-190, as the PO asked in chat: one rule for the haptics of the whole app (section 5.6). Every button, icon, row and link gives the thud of Hoppa över and every choice the click of an exam's option, also in practice (S07), in a check (S41) and in the coach (S17), whose light tick and light knock go. |

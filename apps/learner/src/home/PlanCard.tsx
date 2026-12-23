@@ -8,12 +8,13 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Lock from 'lucide-react-native/icons/lock';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, meaningColours, partSizes } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 

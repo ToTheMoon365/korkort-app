@@ -16,16 +16,10 @@ import { SignInScreen } from '../screens/SignInScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
+import { takeHaptics } from '../test/haptics';
 
 import { learnerAnswers } from './answers';
 import { introduction } from './introduction';
-
-jest.mock('expo-haptics', () => ({
-  __esModule: true,
-  notificationAsync: jest.fn(() => Promise.resolve()),
-  selectionAsync: jest.fn(() => Promise.resolve()),
-  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
-}));
 
 // The last test starts at the welcome tour, so these use the tour's store
 // itself, which clearStoredChoices() empties, as on a new install.
@@ -548,11 +542,9 @@ describe('TC-APP-121 S31 follows its design: the test day and the end (SWR-APP-1
   });
 
   it('ends with the name, the licence and the days left, turns on the check with the success haptic, and opens Home', async () => {
-    const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics');
     await toTest();
     await pick(inDays(86));
-    // Only the end's haptic, after the one of S03's right code.
-    haptics.notificationAsync.mockClear();
+    takeHaptics();
     await press('Fortsätt');
 
     expect(screen.getByRole('header', { name: 'Nu kör vi, Amina.' })).toBeOnTheScreen();
@@ -564,8 +556,8 @@ describe('TC-APP-121 S31 follows its design: the test day and the end (SWR-APP-1
     expect(screen.queryByRole('button', { name: 'Tillbaka' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Hoppa över' })).toBeNull();
     expect(screen.getByTestId('learner-card-check', hidden)).toBeOnTheScreen();
-    expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
-    expect(haptics.notificationAsync).toHaveBeenCalledWith('success');
+    // The button's own, and the one of the card's check.
+    expect(takeHaptics()).toEqual(['soft', 'success']);
     expectAccessible();
 
     await press('Till hemskärmen');

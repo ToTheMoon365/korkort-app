@@ -276,6 +276,27 @@ jest.mock('expo-speech', () => ({
   stop: jest.fn(() => Promise.resolve()),
 }));
 
+// The phone's haptics, which the stand-in device notes by their names in the
+// order in which they come. takeHaptics() in haptics.ts reads them.
+jest.mock('expo-haptics', () => {
+  const given: string[] = [];
+  const give = (name: string) => {
+    given.push(name);
+    return Promise.resolve();
+  };
+  return {
+    __esModule: true,
+    notificationAsync: give,
+    impactAsync: give,
+    performAndroidHapticsAsync: give,
+    NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
+    ImpactFeedbackStyle: { Rigid: 'rigid', Soft: 'soft' },
+    AndroidHaptics: { Keyboard_Tap: 'keyboard-tap', Long_Press: 'long-press' },
+    /** For the tests: the haptics that the app has given. */
+    mockGiven: given,
+  };
+});
+
 // Secure storage keeps its items in memory; clearStoredChoices() empties it.
 jest.mock('expo-secure-store', () => {
   const items = new Map<string, string>();

@@ -342,6 +342,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           <BookFooter
             label={t('practice.answer')}
             disabled={session.selected === undefined}
+            feel="none"
             onPress={submit}
             testID="answer"
           />
