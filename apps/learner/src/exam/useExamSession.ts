@@ -59,14 +59,20 @@ export function useExamSession(initial: StoredExam): ExamSession {
       return;
     }
     answerExamQuestion(db, exam.id, { questionId, answer: optionId }, at);
-    setExam({ ...exam, answers: { ...exam.answers, [questionId]: optionId } });
+    // Each change builds on the one before it, so that two quick taps both show.
+    setExam((current) => ({
+      ...current,
+      answers: { ...current.answers, [questionId]: optionId },
+    }));
   }
 
   function mark(questionId: string, marked: boolean) {
     if (done) return;
     markExamQuestion(db, exam.id, { questionId, marked });
-    const others = exam.marked.filter((id) => id !== questionId);
-    setExam({ ...exam, marked: marked ? [...others, questionId] : others });
+    setExam((current) => {
+      const others = current.marked.filter((id) => id !== questionId);
+      return { ...current, marked: marked ? [...others, questionId] : others };
+    });
   }
 
   function end() {
