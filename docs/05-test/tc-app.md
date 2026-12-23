@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.73
-date: 2026-12-22
+version: 1.74
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 158 test cases: 29 unit, 21 component, 8 integration, 88 system, 6 review, 6 analysis.
+This file has 211 test cases: 32 unit, 70 component, 8 integration, 89 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -240,7 +240,7 @@ status: approved
 
 ### TC-APP-018 Extended time
 
-Start an exam in the test package and choose the first extended time limit. Expected: the choice offers the normal and both extended limits of the test format, and the exam is submitted when the chosen limit is reached.
+Start an exam in the test package and choose the first extended time limit. Expected: the choice offers the normal and both extended limits of the test format, the exam is submitted when the chosen limit is reached, and the next exam starts from the same choice.
 
 ```test
 id: TC-APP-018
@@ -248,6 +248,176 @@ title: Extended time
 verifies: SWR-APP-022, SYS-018
 level: system
 status: approved
+```
+
+The test package's exam has 12 questions from 3 test areas, of which 10 count, a pass mark of 8 and a time limit of 10 minutes, or 15 or 18.
+
+### TC-APP-198 Latest exam on Prov
+
+Open Prov in Swedish from Home for a learner without exams. Then submit an exam with 5 right answers of the 10 that count after 7 minutes, and one with 9 right after 6 minutes, and open Prov after each. Expected: before the first exam the card says Börja här, Ditt första prov and 0 av 10, and Så går det till has three steps in place of Dina prov. After the first exam it says Senaste provet, Underkänd in orange with a cross, 5 av 10 on an orange bar that marks 80 %, Godkänt är 8 rätt. and Du var klar på 7 av 10 minuter.; after the second, Godkänd in green with a check, 9 av 10 on a green bar, and 6 av 10 minuter.
+
+```test
+id: TC-APP-198
+title: Latest exam on Prov
+verifies: SWR-APP-241, SWR-APP-243, SYS-017
+level: component
+status: draft
+```
+
+### TC-APP-199 Dina prov
+
+Open Prov in Swedish for a learner who has submitted six exams on different days, one of them passed. Tap Visa alla, and then the oldest exam. Expected: Dina prov lists the five newest exams, the newest first, each with its day, its minutes and its score on a bar that marks the pass mark, and only the passed one has a check; Visa alla shows the sixth too, and the tap opens the result of that exam.
+
+```test
+id: TC-APP-199
+title: Dina prov
+verifies: SWR-APP-242
+level: component
+status: draft
+```
+
+### TC-APP-200 The real test on Prov
+
+Open Prov in Swedish without a planned test date, choose a day 47 days ahead, change it and take it away. Then open Prov with the planned test date today, and with it yesterday. Expected: Ditt riktiga prov first says Välj dagen när du har bokat, then the day with 47 dagar kvar on the leaf of a calendar, then the new day, and then Välj dagen när du har bokat again, and Home follows each choice. On the day it says Idag, berätta sedan hur det gick, and the day after Berätta hur det gick, and then a tap opens the report of the official result.
+
+```test
+id: TC-APP-200
+title: The real test on Prov
+verifies: SWR-APP-244, SWR-APP-049, SYS-045
+level: component
+status: draft
+```
+
+### TC-APP-201 Practice of an exam's missed questions
+
+Submit an exam with 3 wrong answers and 1 question without an answer, and tap the button of the result. Answer one of the questions, end the session and open Prov. Expected: the button says Öva på de 4 felen and starts a practice session of those 4 questions; afterwards the link on Prov says Öva på de 3 felen. Once every one has been answered, Prov has no link and the button of that exam's result is Klar.
+
+```test
+id: TC-APP-201
+title: Practice of an exam's missed questions
+verifies: SWR-APP-245, SYS-006
+level: component
+status: draft
+```
+
+### TC-APP-202 One start for every exam
+
+Start an exam in Swedish from Prov, from Övning for a learner whose every test area is at or over the pass mark, and from Börja on Home and on Din plan for a learner whose next step is an exam. Choose 15 minutes the first time. Expected: each opens the same sheet, Ett helt prov, with 12, varav 10 räknas, 8 rätt and the minutes, and with the two rules of the exam, and no exam starts before Starta provet. The first sheet has 10 minuter, a tap on it offers 10, 15 and 18, and every later sheet has 15 minuter. Inte nu closes the sheet over the same page.
+
+```test
+id: TC-APP-202
+title: One start for every exam
+verifies: SWR-APP-246, SWR-APP-022
+level: component
+status: draft
+```
+
+### TC-APP-203 Marked questions
+
+In an exam, mark questions 1 and 3, take the mark on question 1 away, stop the app and start it again, and open the overview. Expected: each mark shows on its button and a short note says that it is in the overview; after the start, only question 3 is marked, in the overview and on the question, and TalkBack reads Fråga 3, inte besvarad, markerad. The marks change neither the answers nor the score.
+
+```test
+id: TC-APP-203
+title: Marked questions
+verifies: SWR-APP-247, SYS-016
+level: component
+status: draft
+```
+
+### TC-APP-204 Next step of the overview
+
+In an exam, answer every question but 2 and 5, and open the overview. Tap the button, answer question 2, open the overview again and answer question 5. Expected: the button says Svara på de 2 som är kvar and opens question 2, with Lämna in provet over it; then it says Svara på den som är kvar; with every question answered, the button is Lämna in provet, and it asks for a confirmation that says Du har svarat på alla frågor. On a question without an answer the button says Hoppa över, and Nästa once it has one.
+
+```test
+id: TC-APP-204
+title: Next step of the overview
+verifies: SWR-APP-248, SYS-016
+level: component
+status: draft
+```
+
+### TC-APP-205 Exam ended without a result
+
+Answer 3 questions of an exam, one of them wrong, tap the close button, and tap Fortsätt provet. Tap the close button again, and then Avsluta utan resultat. Expected: the sheet says Vill du avsluta provet?, that there is no result, that the answers count as practice and that the mistakes go to Dina fel; the exam goes on after Fortsätt provet with its answers and its time. After Avsluta utan resultat the app shows the page where the exam began, no exam is in progress, Prov has no exam in Dina prov, the store has the 3 answers as events of practice, Dina fel has the wrong one, and the study time of the exam counts as practice.
+
+```test
+id: TC-APP-205
+title: Exam ended without a result
+verifies: SWR-APP-249, SYS-006
+level: component
+status: draft
+```
+
+### TC-APP-206 The last five minutes
+
+Let the time of an exam go from 5 minutes and 1 second left to 5 minutes, on a question and on the overview. Expected: at 5:01 the time stands in Prov's colour; from 5:00 it stands in orange with a clock, without motion, sound or haptic, and TalkBack reads the time left as before.
+
+```test
+id: TC-APP-206
+title: The last five minutes
+verifies: SWR-APP-250, SYS-015
+level: component
+status: draft
+```
+
+### TC-APP-207 The result in one word
+
+Submit an exam with 5 right answers of the 10 that count, one with 8 and one with 7, in Swedish, and open Home after each. Expected: the results say Underkänd in orange with a cross, Godkänd in green with a check and 3 rätt bättre än förra provet., and Underkänd without a comparison; Prov's door on Home says Senaste provet: underkänd, then godkänd, then underkänd.
+
+```test
+id: TC-APP-207
+title: The result in one word
+verifies: SWR-APP-251, SWR-APP-252, SYS-017
+level: component
+status: draft
+```
+
+### TC-APP-208 Moments behind the mistakes
+
+Submit an exam with 2 missed questions of one moment and 1 each of three others, of which the learner has understood one. Expected: Momenten bakom felen shows the moment with 2 fel first and two more in the plan's order, each with the symbol of its state, and Visa alla 4 moment shows the fourth. A tap on a moment opens its lesson.
+
+```test
+id: TC-APP-208
+title: Moments behind the mistakes
+verifies: SWR-APP-253, SYS-209
+level: component
+status: draft
+```
+
+### TC-APP-209 Review of the missed questions or of all
+
+Submit an exam with questions 2 and 7 wrong and question 9 without an answer. Open Fel svar and go through it, save a question, report an error, and then open Alla frågor and tap question 5. Expected: Fel svar shows question 2 as Fel svar 1 av 3 with the learner's answer, the right answer, the explanation, Fråga coachen and Rapportera fel, then questions 7 and 9, the last one as Inget svar. Alla frågor shows the overview, 2 fel, 1 utan svar, with each question as right, wrong or without an answer, which TalkBack reads, and the tap opens question 5. No question of the exam itself offers Rapportera fel or Spara.
+
+```test
+id: TC-APP-209
+title: Review of the missed questions or of all
+verifies: SWR-APP-254, SWR-APP-006, SWR-APP-053, SYS-017
+level: component
+status: draft
+```
+
+### TC-APP-210 Stretch up to the pass mark
+
+Render a bar against the pass mark at 50 %, at 80 % and at 0 %, where the pass mark is 80 %. Expected: at 50 % a pale tone of orange runs from the share up to the mark, and at 80 % and 0 % there is none. Övning, the end of a session, Framsteg, Här står du, Prov and the result of an exam show it on their bars.
+
+```test
+id: TC-APP-210
+title: Stretch up to the pass mark
+verifies: SWR-APP-255, SYS-028
+level: component
+status: draft
+```
+
+### TC-APP-211 The test day on Din plan
+
+Render Din plan in Swedish for a learner with a planned test date, for one without, and on the test day. Tap the day, and choose another one. Expected: the day stands on the leaf of a calendar beside the title for the first learner alone; the tap opens the calendar of the test date, and the new day shows in the title and on the leaf.
+
+```test
+id: TC-APP-211
+title: The test day on Din plan
+verifies: SWR-APP-256, SWR-APP-049
+level: component
+status: draft
 ```
 
 ## 4. Adaptive practice and readiness
@@ -1968,7 +2138,7 @@ status: approved
 
 ### TC-APP-159 Colours of meaning
 
-Render in Swedish and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and paused as in TC-APP-152; Mina fel on Din plan with 14 questions; Övning's choice (S06) with 14 wrong answers in Mina fel; and Home with two moments to read again. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood, Mina fel on Din plan and Mina fel in Övning show in red; the moment partly understood, the checks of the moments behind Amina's wrong answers and the moments to read again on Teorikunskap's door in orange; the right answer, the moment understood and Elin's step done in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
+Render in Swedish and with TalkBack: the feedback of a wrong and of a right answer; Teorikunskap with a moment in each state; Din plan for Amina with the session of TC-APP-148, for Elin after the first step of her session, and paused as in TC-APP-152; Dina fel on Din plan with 14 questions; Övning's choice (S06) with 14 wrong answers in Dina fel; and Home with two moments to read again. Expected: the wrong answer, the 21 wrong answers of Amina's first step, the moment not understood, Dina fel on Din plan and Dina fel in Övning show in red; the moment partly understood, the checks of the moments behind Amina's wrong answers and the moments to read again on Teorikunskap's door in orange; the right answer, the moment understood and Elin's step done in green; and the moment not done and Paus in grey. Each has a dot, or for a moment the symbol of its state, beside its words, and its words have a contrast of at least 4.5 to 1 on their ground. TalkBack reads the words, so the colour is never the only sign.
 
 ```test
 id: TC-APP-159
@@ -2052,7 +2222,7 @@ status: passed
 
 ### TC-APP-166 Pages of the plan
 
-Render Din plan in Swedish for the test package and a learner who has answered 10 questions in practice, 2 of them wrongly, and has saved none. Tap Mina fel. Then render it for a learner who has answered 20 questions and saved 1, and tap each page. Expected: Alla moment says 9 i 3 områden, Framsteg Efter 10 frågor till, Mina fel 2 frågor in red, and Sparade frågor Inga än, which does not open. Mina fel opens the practice of the 2 questions. After 20 answers Framsteg gives the likely score out of 10, and Alla moment opens Teorikunskap, Framsteg the progress and Sparade frågor the practice of the saved question.
+Render Din plan in Swedish for the test package and a learner who has answered 10 questions in practice, 2 of them wrongly, and has saved none. Tap Dina fel. Then render it for a learner who has answered 20 questions and saved 1, and tap each page. Expected: Alla moment says 9 i 3 områden, Framsteg Efter 10 frågor till, Dina fel 2 frågor in red, and Sparade frågor Inga än, which does not open. Dina fel opens the practice of the 2 questions. After 20 answers Framsteg gives the likely score out of 10, and Alla moment opens Teorikunskap, Framsteg the progress and Sparade frågor the practice of the saved question.
 
 ```test
 id: TC-APP-166
@@ -2088,7 +2258,7 @@ status: passed
 
 ### TC-APP-169 Card on top of Övning
 
-Render Övning (S43) in Swedish for a learner without answers, for one with 12 answers, for one with 40 answers whose expected share is lowest in Trafikregler, and for one whose expected share is at or over 80 % in every test area. Expected: the card says Börja här, Blandade frågor and 0 av 20, then 12 av 20, and Börja öva starts a session of every test area; then Öva härnäst and Trafikregler with its share, and Börja öva starts a session of Trafikregler; then Redo för ett helt prov? with 5 av 5, and the page's button Gör ett prov opens the start of an exam.
+Render Övning (S43) in Swedish for a learner without answers, for one with 12 answers, for one with 40 answers whose expected share is lowest in Trafikregler, and for one whose expected share is at or over 80 % in every test area. Expected: the card says Börja här, Blandade frågor and 0 av 20, then 12 av 20, and Öva blandade frågor starts a session of every test area; then Öva härnäst and Trafikregler with its share, and Öva Trafikregler starts a session of Trafikregler; then Redo för ett helt prov? with 5 av 5, and the page's button Starta ett helt prov opens the start of an exam.
 
 ```test
 id: TC-APP-169
@@ -2136,7 +2306,7 @@ status: passed
 
 ### TC-APP-173 End of a practice session
 
-Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Mina fel, and Klar goes back to Övning. The session without answers goes back to Övning without the end.
+Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Dina fel, and Klar goes back to Övning. The session without answers goes back to Övning without the end.
 
 ```test
 id: TC-APP-173
@@ -2158,13 +2328,13 @@ level: component
 status: passed
 ```
 
-### TC-APP-175 Mina fel and Din plan at the end of a session
+### TC-APP-175 Dina fel and Din plan at the end of a session
 
-Close a session with two new mistakes for a learner who had three questions in Mina fel and has studied 7 of 15 minutes today. Expected: the end shows Mina fel with 5 frågor, 2 nya, and Din plan with today's minutes against 15. A tap on Mina fel starts a session of the mistakes, and a tap on Din plan opens Din plan.
+Close a session with two new mistakes for a learner who had three questions in Dina fel and has studied 7 of 15 minutes today. Expected: the end shows Dina fel with 5 frågor, 2 nya, and Din plan with today's minutes against 15. A tap on Dina fel starts a session of the mistakes, and a tap on Din plan opens Din plan.
 
 ```test
 id: TC-APP-175
-title: Mina fel and Din plan at the end of a session
+title: Dina fel and Din plan at the end of a session
 verifies: SWR-APP-219, SYS-220
 level: component
 status: passed
@@ -2172,7 +2342,7 @@ status: passed
 
 ### TC-APP-176 No mistakes left
 
-Answer a session of Mina fel with two mistakes in Swedish, one of them wrong at the first try. Expected: after the last right answer, the end says Inga fel kvar and Bra jobbat! Du har svarat rätt på alla dina fel., with 2 av 3 rätt, and Mina fel shows in grey that it has no mistakes.
+Answer a session of Dina fel with two mistakes in Swedish, one of them wrong at the first try. Expected: after the last right answer, the end says Inga fel kvar and Bra jobbat! Du har svarat rätt på alla dina fel., with 2 av 3 rätt, and Dina fel shows in grey that it has no mistakes.
 
 ```test
 id: TC-APP-176
@@ -2292,7 +2462,7 @@ status: passed
 
 ### TC-APP-186 Test coach's questions of the day
 
-In a development build without the API's address, open the coach, ask three questions, leave and open it again, and then open it on the next day. Expected: the count shows 3 frågor kvar i dag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again.
+In a development build without the API's address, open the coach, ask three questions, leave and open it again, and then open it on the next day. Expected: the count shows 3 frågor kvar idag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again.
 
 ```test
 id: TC-APP-186
@@ -2340,7 +2510,7 @@ status: passed
 
 ### TC-APP-190 Coach history
 
-Ask the coach two questions about a practice question, leave the coach, and open it for the same question again that day and the next day. Expected: the earlier questions and answers show with their labels and cited provisions, under I dag that day and under I går the next day, and opening the coach does not change the count of questions left.
+Ask the coach two questions about a practice question, leave the coach, and open it for the same question again that day and the next day. Expected: the earlier questions and answers show with their labels and cited provisions, under Idag that day and under Igår the next day, and opening the coach does not change the count of questions left.
 
 ```test
 id: TC-APP-190
@@ -2364,7 +2534,7 @@ status: passed
 
 ### TC-APP-192 Coach conversations
 
-Ask the coach about one practice question yesterday and about another today, and open AI-coachen from Övning. Expected: today's conversation shows first under I dag and the other under I går, each with its practice question and the learner's latest question, and a tap on a conversation opens the coach for its question with its questions and answers.
+Ask the coach about one practice question yesterday and about another today, and open AI-coachen from Övning. Expected: today's conversation shows first under Idag and the other under Igår, each with its practice question and the learner's latest question, and a tap on a conversation opens the coach for its question with its questions and answers.
 
 ```test
 id: TC-APP-192
@@ -2412,7 +2582,7 @@ status: passed
 
 ### TC-APP-196 Ways to the coach conversations
 
-Without coach conversations, open Övning, the start of an exam and the road sign library; then ask the coach about a question with a road sign, and open them again. Expected: without conversations, Övning shows AI-coachen grey and the other two show no way to it; afterwards all three show it with the number of conversations, and the library opens the page with Vägmärken chosen.
+Without coach conversations, open Övning, Prov and the road sign library; then ask the coach about a question with a road sign, and open them again. Expected: without conversations, Övning shows AI-coachen grey and the other two show no way to it; afterwards all three show it with the number of conversations, and the library opens the page with Vägmärken chosen.
 
 ```test
 id: TC-APP-196
@@ -2500,3 +2670,4 @@ status: passed
 | 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
 | 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
 | 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |
+| 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |
