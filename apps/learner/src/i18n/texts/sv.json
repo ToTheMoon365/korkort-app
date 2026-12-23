@@ -90,8 +90,8 @@
       "examOngoing": "Provet som du har börjat på.",
       "warmUpTestDay": "Lycka till idag. Bara frågor du kan.",
       "warmUpBack": "Välkommen tillbaka. Vi börjar med det du kunde.",
-      "repetition": "Du är kortklar. Håll kunskapen varm.",
-      "book": "Du är kortklar. Dags att boka provet.",
+      "repetition": "Du är provklar. Håll kunskapen varm.",
+      "book": "Du är provklar. Dags att boka provet.",
       "weak": "Frågor du har svarat fel på eller är osäker på."
     },
     "soon": {
@@ -175,7 +175,7 @@
     "aDay_other": "{{count}} om dagen"
   },
   "freeVersion": {
-    "trying": "Du provar Kortklar gratis",
+    "trying": "Du provar Teoriproffs gratis",
     "account": "Du har gratisversionen",
     "holds": "Du får en provsmak av varje del:",
     "practice_one": "{{count}} övningsfråga",
@@ -204,7 +204,7 @@
     "row": "{{name}}, {{what}}. Gratis {{free}}, premium {{premium}}.",
     "buy": "Skaffa premium",
     "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit öppnas premium.",
-    "closed": "Premium går inte att köpa än.\nKöpet öppnar när Kortklar lanseras.",
+    "closed": "Premium går inte att köpa än.\nKöpet öppnar när Teoriproffs lanseras.",
     "signedOut": "Din inloggning har gått ut. Logga in igen för att köpa.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen."
   },
@@ -593,7 +593,7 @@
   },
   "openSource": {
     "title": "Öppen källkod",
-    "intro": "Kortklar innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
+    "intro": "Teoriproffs innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
     "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
     "versionAndLicence": "Version {{version}} · Licens: {{licence}}",
     "nativeTitle": "Bibliotek i Android-appen",
@@ -977,18 +977,18 @@
   "plan": {
     "title": {
       "testDay": "Lycka till idag",
-      "kortklar": "Kortklar",
+      "kortklar": "Provklar",
       "date": "Provet {{date}}",
       "none": "Inget provdatum än"
     },
     "line": {
-      "none": "Planen säger till när du är kortklar.",
+      "none": "Planen säger till när du är provklar.",
       "days_one": "Om {{count}} dag.",
       "days_other": "Om {{count}} dagar.",
       "sinceDays_one": "Sedan {{date}}. Provet om {{count}} dag.",
       "sinceDays_other": "Sedan {{date}}. Provet om {{count}} dagar.",
       "sinceNoDate": "Sedan {{date}}. Inget provdatum än.",
-      "sinceTestDay": "Du är kortklar sedan {{date}}."
+      "sinceTestDay": "Du är provklar sedan {{date}}."
     },
     "pause": {
       "name": "Paus",
@@ -1020,7 +1020,7 @@
       },
       "form": {
         "name": "Håll formen",
-        "what": "Du är kortklar. Håll kunskapen varm."
+        "what": "Du är provklar. Håll kunskapen varm."
       },
       "day": {
         "name": "Provdagen",
@@ -1029,7 +1029,7 @@
     },
     "book": {
       "title": "Dags att boka provet?",
-      "text": "Du är kortklar: du skulle klara provet {{times}} gånger av {{of}}. Välj en dag som passar dig, så följer planen dig dit.",
+      "text": "Du är provklar: du skulle klara provet {{times}} gånger av {{of}}. Välj en dag som passar dig, så följer planen dig dit.",
       "button": "Lägg in provdatum"
     },
     "session": {

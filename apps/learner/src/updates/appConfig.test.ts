@@ -3,7 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 
 import { appConfig } from '../../app.config';
 
-const base: ExpoConfig = { name: 'Kortklar', slug: 'kortklar', extra: { supportsRTL: false } };
+const base: ExpoConfig = { name: 'Teoriproffs', slug: 'kortklar', extra: { supportsRTL: false } };
 const controller = {
   EXPO_PUBLIC_CONTROLLER_NAME: 'Controller',
   EXPO_PUBLIC_CONTROLLER_EMAIL: 'controller@example.org',

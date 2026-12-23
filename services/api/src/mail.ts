@@ -22,12 +22,12 @@ export interface Mailer {
 export function signInCodeEmail(to: string, code: string, validMinutes: number): Email {
   return {
     to,
-    subject: 'Din inloggningskod till Kortklar',
+    subject: 'Din inloggningskod till Teoriproffs',
     text: [
-      `Din inloggningskod till Kortklar är ${code}.`,
+      `Din inloggningskod till Teoriproffs är ${code}.`,
       `Den gäller i ${String(validMinutes)} minuter och kan användas en gång.`,
       '',
-      `Your Kortklar sign-in code is ${code}.`,
+      `Your Teoriproffs sign-in code is ${code}.`,
       `It is valid for ${String(validMinutes)} minutes and can be used once.`,
       '',
       'Om du inte bad om koden kan du bortse från mejlet.',
@@ -44,12 +44,12 @@ export function signInCodeEmail(to: string, code: string, validMinutes: number):
 export function emailChangeCodeEmail(to: string, code: string, validMinutes: number): Email {
   return {
     to,
-    subject: 'Bekräfta din nya e-postadress i Kortklar',
+    subject: 'Bekräfta din nya e-postadress i Teoriproffs',
     text: [
-      `Din kod för att byta till den här e-postadressen i Kortklar är ${code}.`,
+      `Din kod för att byta till den här e-postadressen i Teoriproffs är ${code}.`,
       `Den gäller i ${String(validMinutes)} minuter och kan användas en gång.`,
       '',
-      `Your code to change to this email address in Kortklar is ${code}.`,
+      `Your code to change to this email address in Teoriproffs is ${code}.`,
       `It is valid for ${String(validMinutes)} minutes and can be used once.`,
       '',
       'Om du inte bad om koden kan du bortse från mejlet.',
@@ -66,12 +66,12 @@ export function emailChangeCodeEmail(to: string, code: string, validMinutes: num
 export function emailChangedNotice(to: string): Email {
   return {
     to,
-    subject: 'Din e-postadress i Kortklar är ändrad',
+    subject: 'Din e-postadress i Teoriproffs är ändrad',
     text: [
-      'E-postadressen för ditt konto i Kortklar är ändrad. Du loggar nu in med den nya adressen.',
+      'E-postadressen för ditt konto i Teoriproffs är ändrad. Du loggar nu in med den nya adressen.',
       'Om det inte var du som ändrade den, kontakta den som bjöd in dig till piloten.',
       '',
-      'The email address of your Kortklar account has been changed. You now sign in with the new address.',
+      'The email address of your Teoriproffs account has been changed. You now sign in with the new address.',
       'If you did not change it, contact the person who invited you to the pilot.',
     ].join('\n'),
   };
@@ -100,11 +100,11 @@ export function invitationEmail(
   const { accessEndsOn, validDays, appUrl } = invitation;
   return {
     to,
-    subject: 'Inbjudan att testa Kortklar',
+    subject: 'Inbjudan att testa Teoriproffs',
     text: [
       'Hej!',
       '',
-      'Du är inbjuden att testa Kortklar, en app för att plugga inför kunskapsprovet för körkort B.',
+      'Du är inbjuden att testa Teoriproffs, en app för att plugga inför kunskapsprovet för körkort B.',
       '',
       `1. Ladda ned appen: ${appUrl}`,
       '2. Logga in med den här mejladressen. Appen skickar en kod till dig.',
@@ -115,7 +115,7 @@ export function invitationEmail(
       '',
       'Hello!',
       '',
-      'You are invited to test Kortklar, an app for studying for the car B theory test.',
+      'You are invited to test Teoriproffs, an app for studying for the car B theory test.',
       '',
       `1. Download the app: ${appUrl}`,
       '2. Sign in with this email address. The app sends you a code.',
@@ -143,7 +143,7 @@ export function capWarningEmail(
   const share = `${String(Math.round((cost / monthlyCap) * 100))} %`;
   return {
     to,
-    subject: 'Kortklar: AI-kostnaden har nått 80 % av taket',
+    subject: 'Teoriproffs: AI-kostnaden har nått 80 % av taket',
     text: [
       `AI-kostnaden för ${month} är ${dollars(cost)} av taket ${dollars(monthlyCap)} (${share}), i US-dollar före moms.`,
       'Coachen slutar svara när kostnaden når taket, till nästa månad eller tills du höjer taket:',

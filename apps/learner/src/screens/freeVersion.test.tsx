@@ -126,7 +126,7 @@ describe('TC-APP-221 what the free version holds, once on Home (SWR-APP-265)', (
   it('says so in a popup without an account, with the ways on and to sign in, and never again', async () => {
     await open();
 
-    expect(screen.getByRole('header', { name: 'Du provar Kortklar gratis' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Du provar Teoriproffs gratis' })).toBeOnTheScreen();
     for (const held of [
       '5 övningsfrågor',
       'Ett prov med 10 frågor',

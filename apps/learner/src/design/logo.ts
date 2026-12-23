@@ -4,10 +4,10 @@
 // box's middle, so a screen that centres the box centres both.
 
 /** A cubic curve as its four points: x, y, x, y, x, y, x, y. */
-export type Curve = readonly [number, number, number, number, number, number, number, number];
+type Curve = readonly [number, number, number, number, number, number, number, number];
 
 /** The two sides of a part of the mark, which both run the way that the pen draws it. */
-export interface Sides {
+interface Sides {
   a: Curve;
   b: Curve;
 }
@@ -23,7 +23,7 @@ export const markFoot = 253;
  * There the left edge of the road takes over and runs up to the horizon beside the road itself
  * and its right edge.
  */
-export const logoMark = {
+const logoMark = {
   wing: {
     a: [88.94, 105.14, 147.77, 137.9, 182.37, 188.41, 197.59, 253.31],
     b: [88.94, 105.14, 139.89, 105.79, 184.01, 123.91, 219.71, 160.89],

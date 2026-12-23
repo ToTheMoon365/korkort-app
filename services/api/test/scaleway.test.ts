@@ -19,8 +19,8 @@ function fakeFetch(answer: () => Response) {
 
 const email = {
   to: 'tester@example.org',
-  subject: 'Din inloggningskod till Kortklar',
-  text: 'Din kod är 123456.\nLadda ned appen: https://example.org/app?a=1&b=2\n<Kortklar>',
+  subject: 'Din inloggningskod till Teoriproffs',
+  text: 'Din kod är 123456.\nLadda ned appen: https://example.org/app?a=1&b=2\n<Teoriproffs>',
 };
 
 describe('email through Scaleway (ADR-003)', () => {
@@ -51,7 +51,7 @@ describe('email through Scaleway (ADR-003)', () => {
     if (typeof sent !== 'string') throw new Error('The request has no JSON text.');
     const body: unknown = JSON.parse(sent);
     expect(body).toEqual({
-      from: { email: 'noreply@example.org', name: 'Kortklar' },
+      from: { email: 'noreply@example.org', name: 'Teoriproffs' },
       to: [{ email: 'tester@example.org' }],
       subject: email.subject,
       text: email.text,
@@ -63,8 +63,8 @@ describe('email through Scaleway (ADR-003)', () => {
     expect(html).toContain(
       '<a href="https://example.org/app?a=1&amp;b=2">https://example.org/app?a=1&amp;b=2</a>',
     );
-    expect(html).toContain('&lt;Kortklar&gt;');
-    expect(html).not.toContain('<Kortklar>');
+    expect(html).toContain('&lt;Teoriproffs&gt;');
+    expect(html).not.toContain('<Teoriproffs>');
   });
 
   it('fails with the status and Scaleway reason, without the text of the email', async () => {

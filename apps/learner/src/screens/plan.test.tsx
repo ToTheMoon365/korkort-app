@@ -246,7 +246,7 @@ describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => 
     expect(screen.getByTestId('part-tag')).toHaveTextContent('Din plan');
     expect(screen.getByTestId('plan-title')).toHaveTextContent('Inget provdatum än');
     expect(screen.getByTestId('plan-line')).toHaveTextContent(
-      'Planen säger till när du är kortklar.',
+      'Planen säger till när du är provklar.',
     );
     expect(screen.queryByTestId('plan-pause')).not.toBeOnTheScreen();
     expect(screen.queryByTestId('plan-book')).not.toBeOnTheScreen();
@@ -326,7 +326,7 @@ describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => 
     answer(40);
     await openPlan();
 
-    expect(screen.getByTestId('plan-title')).toHaveTextContent('Kortklar');
+    expect(screen.getByTestId('plan-title')).toHaveTextContent('Provklar');
     expect(screen.getByTestId('plan-line')).toHaveTextContent(
       'Sedan 11 december. Inget provdatum än.',
     );

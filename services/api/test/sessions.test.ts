@@ -66,7 +66,7 @@ describe('device sessions (SWR-API-014)', () => {
   it('keeps no IP address or user agent of a session', async () => {
     await requestCode(api, email);
     const answer = await signIn(api, email, lastCode(api, email), {
-      'user-agent': 'Kortklar/1.0 (Android 15)',
+      'user-agent': 'Teoriproffs/1.0 (Android 15)',
       'x-forwarded-for': '203.0.113.7',
     });
     expect(answer.status).toBe(200);

@@ -175,7 +175,7 @@
     "aDay_other": "{{count}} maalintii"
   },
   "freeVersion": {
-    "trying": "Waxaad Kortklar ku tijaabinaysaa bilaash",
+    "trying": "Waxaad Teoriproffs ku tijaabinaysaa bilaash",
     "account": "Waxaad haysataa nuqulka bilaashka ah",
     "holds": "Qayb kasta wax yar baad ka tijaabinaysaa:",
     "practice_one": "{{count}} su’aal layli ah",
@@ -204,7 +204,7 @@
     "row": "{{name}}, {{what}}. Bilaash {{free}}, premium {{premium}}.",
     "buy": "Hel premium",
     "opened": "Iibsashada waxaa lagu furay biraawsarka. Markaad bixiso oo aad halkan ku soo noqoto, premium way furmaysaa.",
-    "closed": "Premium weli lama iibsan karo.\nIibsashadu waxay furmaysaa marka Kortklar la bilaabo.",
+    "closed": "Premium weli lama iibsan karo.\nIibsashadu waxay furmaysaa marka Teoriproffs la bilaabo.",
     "signedOut": "Galitaankaagu wuu dhacay. Mar kale gal si aad u iibsato.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale."
   },
@@ -593,7 +593,7 @@
   },
   "openSource": {
     "title": "Barnaamijyada il-furan",
-    "intro": "Kortklar waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
+    "intro": "Teoriproffs waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
     "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
     "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}",
     "nativeTitle": "Maktabadaha ku jira abka Android",

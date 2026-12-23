@@ -363,7 +363,7 @@ describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
 
     expect(screen.getByTestId('next-step-title')).toHaveTextContent('Repetition');
     expect(screen.getByTestId('next-step-why')).toHaveTextContent(
-      'Du är kortklar. Dags att boka provet.',
+      'Du är provklar. Dags att boka provet.',
     );
   });
 
@@ -374,7 +374,7 @@ describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
     await openHome();
 
     expect(screen.getByTestId('next-step-why')).toHaveTextContent(
-      'Du är kortklar. Håll kunskapen varm.',
+      'Du är provklar. Håll kunskapen varm.',
     );
   });
 

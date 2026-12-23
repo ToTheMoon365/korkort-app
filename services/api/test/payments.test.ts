@@ -188,7 +188,7 @@ describe('the order amount (SWR-API-034)', () => {
       url: 'https://api.mollie.com/v2/payments',
       body: {
         amount: { currency: 'SEK', value: '349.00' },
-        description: 'Kortklar, behörighet B, 6 månader',
+        description: 'Teoriproffs, behörighet B, 6 månader',
         redirectUrl: `${resultUrl}?order=${created.id}`,
         webhookUrl,
         metadata: { orderId: created.id },

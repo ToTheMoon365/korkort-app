@@ -89,7 +89,7 @@ export default function configure({ config }: ConfigContext): ExpoConfig {
     return typeof value === 'string' ? value : undefined;
   };
   return appConfig(
-    { name: 'Kortklar', slug: 'kortklar', ...config },
+    { name: 'Teoriproffs', slug: 'kortklar', ...config },
     {
       KORTKLAR_API_URL: read('KORTKLAR_API_URL'),
       EAS_BUILD_PROFILE: read('EAS_BUILD_PROFILE'),

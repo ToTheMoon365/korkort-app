@@ -39,7 +39,7 @@ export function scalewayMailer(options: ScalewayMailOptions): Mailer {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-auth-token': secretKey },
         body: JSON.stringify({
-          from: { email: from, name: 'Kortklar' },
+          from: { email: from, name: 'Teoriproffs' },
           to: [{ email: email.to }],
           subject: email.subject,
           text: email.text,

@@ -85,7 +85,7 @@ async function exported(bundle: string): Promise<string> {
   await writeFile(path.join(output, 'metadata.json'), JSON.stringify(metadata));
   await writeFile(
     path.join(output, 'expoConfig.json'),
-    JSON.stringify({ name: 'Kortklar', slug: 'kortklar' }),
+    JSON.stringify({ name: 'Teoriproffs', slug: 'kortklar' }),
   );
   return output;
 }
@@ -141,7 +141,7 @@ describe('the publish command (SWR-API-100, SWR-API-101)', () => {
       runtimeVersion: '1',
       launchAsset: { contentType: 'application/javascript' },
       assets: [{ contentType: 'image/png', fileExtension: '.png' }],
-      extra: { expoClient: { name: 'Kortklar', slug: 'kortklar' } },
+      extra: { expoClient: { name: 'Teoriproffs', slug: 'kortklar' } },
     });
     expect(update.manifest.launchAsset.url).toBe(
       `${apiUrl}/api/updates/assets/${update.manifest.launchAsset.key}`,

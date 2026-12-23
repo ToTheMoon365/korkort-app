@@ -221,7 +221,7 @@ describe('the cap warning and the cost view (SWR-AI-014, SWR-ADM-003)', () => {
     await ask(api, token);
     expect(warnings()).toBe(codeEmails + 1);
     const warning = api.mailbox.at(-1);
-    expect(warning?.subject).toBe('Kortklar: AI-kostnaden har nått 80 % av taket');
+    expect(warning?.subject).toBe('Teoriproffs: AI-kostnaden har nått 80 % av taket');
     expect(warning?.text).toContain('AI-kostnaden för 2027-03 är $0.90 av taket $1.00 (90 %)');
     expect(warning?.text).toContain('The AI cost of 2027-03 is $0.90 of the cap of $1.00 (90 %)');
 

@@ -128,7 +128,7 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
         if (popup === undefined) expect(screen.queryByTestId('free-version')).toBeNull();
         else header(popup);
       },
-      'Du provar Kortklar gratis',
+      'Du provar Teoriproffs gratis',
       'Du har gratisversionen',
       undefined,
     ),

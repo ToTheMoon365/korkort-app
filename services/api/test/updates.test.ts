@@ -78,7 +78,7 @@ function update(
       },
     ],
     metadata: {},
-    extra: { expoClient: { name: 'Kortklar' } },
+    extra: { expoClient: { name: 'Teoriproffs' } },
   });
   const signature = sign('sha256', Buffer.from(manifest), privateKey).toString('base64');
   return {

@@ -71,7 +71,7 @@ describe('the admin scripts (SWR-ADM-007, SWR-ADM-008)', () => {
     await signedIn(api, 'used@example.org');
 
     const invitations = api.mailbox.filter(
-      (email) => email.subject === 'Inbjudan att testa Kortklar',
+      (email) => email.subject === 'Inbjudan att testa Teoriproffs',
     );
     expect(invitations.map((email) => email.to)).toEqual([
       'expired@example.org',

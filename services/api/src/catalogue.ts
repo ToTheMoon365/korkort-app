@@ -63,11 +63,11 @@ export function productIn(catalogue: Catalogue, id: string): Product | undefined
 
 /**
  * The description of a purchase on Mollie's checkout page and the buyer's
- * statement, in Swedish, such as "Kortklar, behörighet B, 6 månader". It
+ * statement, in Swedish, such as "Teoriproffs, behörighet B, 6 månader". It
  * names no person (ADR-007, section 3).
  */
 export function descriptionOf(catalogue: Catalogue, product: Product, months: number): string {
-  if (product.kind === 'bundle') return `Kortklar, alla behörigheter, ${String(months)} månader`;
+  if (product.kind === 'bundle') return `Teoriproffs, alla behörigheter, ${String(months)} månader`;
   const category = catalogue.find((each) => each.id === product.id)?.licenceCategory ?? product.id;
-  return `Kortklar, behörighet ${category}, ${String(months)} månader`;
+  return `Teoriproffs, behörighet ${category}, ${String(months)} månader`;
 }
