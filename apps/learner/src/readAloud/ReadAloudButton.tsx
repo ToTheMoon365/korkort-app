@@ -18,6 +18,8 @@ interface ReadAloudButtonProps {
   language: Language;
   /** Hands the screen a notice to show, such as that the device lacks a voice, or takes it away. */
   onNotice: (notice: string | undefined) => void;
+  /** The haptic of the page's tools, when it is not the light tick of a tool. */
+  haptic?: () => void;
 }
 
 /**
@@ -28,7 +30,7 @@ interface ReadAloudButtonProps {
  * generated audio (SWR-APP-066). Give it a key that changes with the question
  * and the language, so that a new question stops the reading.
  */
-export function ReadAloudButton({ texts, language, onNotice }: ReadAloudButtonProps) {
+export function ReadAloudButton({ texts, language, onNotice, haptic }: ReadAloudButtonProps) {
   const { t } = useTranslation();
   const [speaking, setSpeaking] = useState(false);
 
@@ -64,6 +66,7 @@ export function ReadAloudButton({ texts, language, onNotice }: ReadAloudButtonPr
   return (
     <RoundTool
       label={speaking ? t('readAloud.stop') : t('readAloud.read')}
+      haptic={haptic}
       onPress={toggle}
       testID="read-aloud"
     >

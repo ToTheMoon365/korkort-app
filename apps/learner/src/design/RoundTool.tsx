@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type AccessibilityRole } from 'react-native';
 
 import { useFit } from './fit';
+import { selectionHaptic } from './haptics';
 import { colours, minTouchSize } from './tokens';
 
 /** The size of a round tool at the top of a question, in dp at a fit of 1. */
@@ -17,6 +18,8 @@ interface RoundToolProps {
   checked?: boolean;
   /** The colour that fills the round, such as a part's ink while a question is saved. */
   fill?: string;
+  /** The haptic of a press: a light tick, unless the page has its own, as an exam has. */
+  haptic?: () => void;
   onPress: () => void;
   testID: string;
   children: ReactNode;
@@ -34,6 +37,7 @@ export function RoundTool({
   role = 'button',
   checked,
   fill,
+  haptic = selectionHaptic,
   onPress,
   testID,
   children,
@@ -49,7 +53,10 @@ export function RoundTool({
       accessibilityHint={hint}
       accessibilityState={checked === undefined ? undefined : { checked }}
       hitSlop={slop}
-      onPress={onPress}
+      onPress={() => {
+        haptic();
+        onPress();
+      }}
       style={{ width: size, height: size }}
       testID={testID}
     >

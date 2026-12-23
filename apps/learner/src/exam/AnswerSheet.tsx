@@ -11,6 +11,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { examStepHaptic } from '../design/haptics';
 import { colours, meaningColours } from '../design/tokens';
 
 import { filledColour } from './examLook';
@@ -157,6 +158,7 @@ function Bubble({
         right: 4 * fit,
       }}
       onPress={() => {
+        examStepHaptic();
         onOpen(number - 1);
       }}
       style={{ width: size, height: size }}

@@ -64,12 +64,21 @@ export function examAnswerHaptic(): void {
 }
 
 /**
- * The haptic of a step in an exam simulation and in its review: one deep,
- * soft thud, unlike the click of an answer, and the same for Hoppa över,
- * Nästa and Föregående, as the PO chose on the phone (D-187).
+ * The haptic of every button of an exam simulation and of its review: one
+ * deep, soft thud, unlike the click of an answer, and the same for each of
+ * them, from Hoppa över to the round tools at the top, as the PO chose on the
+ * phone (D-187).
  */
 export function examStepHaptic(): void {
   beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
+}
+
+/** What a button of an exam or of its review does, after its haptic. */
+export function examPress(press: () => void): () => void {
+  return () => {
+    examStepHaptic();
+    press();
+  };
 }
 
 /** The success haptic of Svara when the coach's answer has arrived in full (SWR-APP-232). */

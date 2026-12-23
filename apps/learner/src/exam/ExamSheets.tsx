@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { examPress } from '../design/haptics';
 import { Sheet } from '../design/Sheet';
 
 import { ExamArt } from './ExamArt';
@@ -33,8 +34,8 @@ export function LeaveSheet({
       onClose={onClose}
       title={t('exam.during.leaveTitle')}
       art={<ExamArt />}
-      action={{ label: t('exam.continue'), onPress: onClose, testID: 'stay-in-exam' }}
-      quiet={{ label: t('exam.during.leave'), onPress: onLeave, testID: 'leave-exam' }}
+      action={{ label: t('exam.continue'), onPress: examPress(onClose), testID: 'stay-in-exam' }}
+      quiet={{ label: t('exam.during.leave'), onPress: examPress(onLeave), testID: 'leave-exam' }}
       testID="leave-sheet"
     >
       <AppText style={{ marginTop: 6 * fit }}>{t('exam.during.leaveText')}</AppText>
@@ -57,8 +58,8 @@ export function SubmitSheet({
       onClose={onClose}
       title={t('exam.confirmTitle')}
       art={<ExamArt />}
-      action={{ label: t('exam.confirm'), onPress: onSubmit, testID: 'confirm-submit' }}
-      quiet={{ label: t('exam.continue'), onPress: onClose, testID: 'back-to-overview' }}
+      action={{ label: t('exam.confirm'), onPress: examPress(onSubmit), testID: 'confirm-submit' }}
+      quiet={{ label: t('exam.continue'), onPress: examPress(onClose), testID: 'back-to-overview' }}
       testID="submit-sheet"
     >
       <SubmitText left={left} endsAt={endsAt} />

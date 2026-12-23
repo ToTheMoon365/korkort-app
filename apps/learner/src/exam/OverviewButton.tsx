@@ -1,6 +1,7 @@
 import LayoutGrid from 'lucide-react-native/icons/layout-grid';
 import { useTranslation } from 'react-i18next';
 
+import { examStepHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { RoundTool } from '../design/RoundTool';
 import { colours } from '../design/tokens';
@@ -13,7 +14,12 @@ import { colours } from '../design/tokens';
 export function OverviewButton({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
   return (
-    <RoundTool label={t('exam.overview')} onPress={onPress} testID="open-overview">
+    <RoundTool
+      label={t('exam.overview')}
+      haptic={examStepHaptic}
+      onPress={onPress}
+      testID="open-overview"
+    >
       <Icon icon={LayoutGrid} colour={colours.text} size={20} />
     </RoundTool>
   );

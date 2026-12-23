@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { examPress } from '../design/haptics';
 import { colours, pageMargin, spacing } from '../design/tokens';
 
 import { AnswerSheet } from './AnswerSheet';
@@ -59,6 +60,8 @@ export function ExamOverview({
         });
   }
 
+  const submit = examPress(onSubmit);
+
   const questions = exam.questionIds.map((id, index) => {
     const answered = exam.answers[id] !== undefined;
     const question = t(answered ? 'exam.questionAnswered' : 'exam.questionOpen', {
@@ -100,14 +103,14 @@ export function ExamOverview({
         />
       </ScrollView>
       {next === undefined ? (
-        <BookFooter label={t('exam.submit')} onPress={onSubmit} testID="submit-exam" />
+        <BookFooter label={t('exam.submit')} onPress={submit} testID="submit-exam" />
       ) : (
         <BookFooter
           label={t('exam.during.answerLeft', { count: toAnswer.length })}
-          onPress={() => {
+          onPress={examPress(() => {
             onOpen(next);
-          }}
-          link={{ label: t('exam.submit'), onPress: onSubmit, testID: 'submit-exam' }}
+          })}
+          link={{ label: t('exam.submit'), onPress: submit, testID: 'submit-exam' }}
           testID="answer-left"
         />
       )}

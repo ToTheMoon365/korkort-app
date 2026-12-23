@@ -4,7 +4,6 @@ import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { RoundTool } from '../design/RoundTool';
 import { colours } from '../design/tokens';
@@ -15,6 +14,8 @@ interface SaveToggleProps {
   questionId: string;
   /** The ink of the part, in which the tool shows that the question is saved (D-175). */
   ink: string;
+  /** The haptic of the page's tools, when it is not the light tick of a tool. */
+  haptic?: () => void;
   /** Tells the screen that the learner saved the question or took it off the list, so that it can say so. */
   onChange: (saved: boolean) => void;
 }
@@ -25,7 +26,7 @@ interface SaveToggleProps {
  * there with its explanation too. Give it the question's ID as its key, so
  * that it reads the state of each new question.
  */
-export function SaveToggle({ packageId, questionId, ink, onChange }: SaveToggleProps) {
+export function SaveToggle({ packageId, questionId, ink, haptic, onChange }: SaveToggleProps) {
   const { t } = useTranslation();
   const db = useStore();
   const [saved, setSaved] = useState(() => isSaved(db, packageId, questionId));
@@ -35,10 +36,10 @@ export function SaveToggle({ packageId, questionId, ink, onChange }: SaveToggleP
       label={t('practice.save')}
       checked={saved}
       fill={saved ? ink : undefined}
+      haptic={haptic}
       onPress={() => {
         const next = toggleSaved(db, packageId, questionId, Date.now());
         setSaved(next);
-        selectionHaptic();
         onChange(next);
       }}
       testID="save-question"

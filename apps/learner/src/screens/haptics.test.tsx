@@ -9,6 +9,7 @@ import { Platform } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
+import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { ExamResultScreen } from './ExamResultScreen';
@@ -89,6 +90,17 @@ async function answerShown(correct: boolean) {
 
 async function press(name: string | RegExp) {
   await fireEvent.press(screen.getByRole('button', { name }));
+}
+
+/** Presses the button and returns the haptics that it gave. */
+async function feelOf(testID: string) {
+  haptics.impactAsync.mockClear();
+  haptics.selectionAsync.mockClear();
+  await fireEvent.press(screen.getByTestId(testID));
+  return [
+    ...haptics.impactAsync.mock.calls.map(([style]) => style),
+    ...haptics.selectionAsync.mock.calls.map(() => 'tick'),
+  ];
 }
 
 /** Starts a whole exam from Prov. */
@@ -196,17 +208,66 @@ describe('haptics', () => {
     expect(haptics.selectionAsync).not.toHaveBeenCalled();
   });
 
-  it('TC-APP-212 gives Nästa and Föregående the same thud in the review of an exam', async () => {
+  it('TC-APP-212 gives every other button of an exam the same thud', async () => {
+    languageStore.writeSecondary('en');
+    await startExam();
+
+    for (const button of [
+      // The round tools at the top, and the way back from the overview.
+      'question-language-en',
+      'mark-question',
+      'read-aloud',
+      'open-overview',
+      'back-button',
+      // A question on the overview, the buttons at its foot, and the sheet that asks to submit.
+      'open-overview',
+      'sheet-3',
+      'open-overview',
+      'answer-left',
+      'open-overview',
+      'submit-exam',
+      'back-to-overview',
+      'back-button',
+      // The close button and its sheet.
+      'close-button',
+      'stay-in-exam',
+      'close-button',
+      'leave-exam',
+    ]) {
+      expect([button, await feelOf(button)]).toEqual([button, ['soft']]);
+    }
+  });
+
+  it('TC-APP-212 gives every button in the review of an exam the same thud', async () => {
+    languageStore.writeSecondary('en');
     await startExam();
     await press('Översikt');
     await press('Lämna in provet');
-    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    expect(await feelOf('confirm-submit')).toEqual(['soft']);
     await press(/^Fel svar, /);
-    haptics.impactAsync.mockClear();
 
-    await press('Nästa');
-    await press('Föregående');
+    for (const button of [
+      'next',
+      'previous',
+      'question-language-en',
+      'save-question',
+      'read-aloud',
+      'open-overview',
+      'sheet-3',
+      'back-button',
+      'review-missed',
+      'back-button',
+    ]) {
+      expect([button, await feelOf(button)]).toEqual([button, ['soft']]);
+    }
+  });
 
-    expect(haptics.impactAsync.mock.calls).toEqual([['soft'], ['soft']]);
+  it('gives the round tools of practice a light tick', async () => {
+    languageStore.writeSecondary('en');
+    await renderRouter(routes, { initialUrl: '/practice/session' });
+
+    for (const tool of ['question-language-en', 'save-question', 'read-aloud']) {
+      expect([tool, await feelOf(tool)]).toEqual([tool, ['tick']]);
+    }
   });
 });
