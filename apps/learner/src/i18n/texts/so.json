@@ -47,6 +47,13 @@
       "examFailed": "kuma gudbin",
       "sim": "Xaalado taraafik oo aad xalliso",
       "signs": "Calaamad kasta iyo macnaheeda",
+      "signsKnown": "{{known}} ka mid ah {{total}}",
+      "signsProgress_one": "Waxaad taqaannaa {{known}} ka mid ah {{count}} calaamad",
+      "signsProgress_other": "Waxaad taqaannaa {{known}} ka mid ah {{count}} calaamadood",
+      "signsStarted_one": "{{count}} socda",
+      "signsStarted_other": "{{count}} socda",
+      "signsAgain_one": "{{count}} in mar kale lagu tababarto",
+      "signsAgain_other": "{{count}} in mar kale lagu tababarto",
       "drive": "Ka hor casharka wadista ee xiga",
       "planToday": "Maanta {{studied}} ka mid ah {{goal}} daqiiqo",
       "planDone": "Maanta waad dhammaysay · {{minutes}} daqiiqo",
@@ -164,8 +171,6 @@
     "seePremium": "Fiiri premium",
     "moments_one": "{{count}} mawduuc",
     "moments_other": "{{count}} mawduuc",
-    "signCount_one": "{{count}} calaamad",
-    "signCount_other": "{{count}} calaamadood",
     "aDay_one": "{{count}} maalintii",
     "aDay_other": "{{count}} maalintii"
   },
@@ -603,22 +608,78 @@
     "missing": "Sawirku ma jiro."
   },
   "signs": {
-    "title": "Calaamadaha waddada",
     "none": "Xirmadu weli ma laha calaamado waddo.",
     "unlockAll": "Fur dhammaan {{number}} calaamadood",
     "freeGroup": "{{group}} waa bilaash in lagu tababaro",
-    "signToName": "Ku tababar: calaamad ilaa magac",
-    "nameToSign": "Ku tababar: magac ilaa calaamad",
-    "tooFew": "Tababarku wuxuu u baahan yahay ugu yaraan 4 calaamadood oo waddo.",
-    "whichName": "Calaamaddan magaceedu waa maxay?",
-    "whichSign": "Waa calaamaddee?",
-    "theSign": "Calaamadda waddada",
-    "choice": "Doorashada {{number}}",
-    "progress": "Calaamadda {{number}} ee {{total}}",
-    "next": "Calaamadda xigta",
-    "correctSign": "Calaamadda saxda ah",
-    "done": "Waa dhammaatay! Waxaad saxday {{correct}} ka mid ah {{total}}.",
-    "again": "Mar kale ku tababar"
+    "count_one": "{{count}} calaamad",
+    "count_other": "{{count}} calaamadood",
+    "page": {
+      "title": "Waxa calaamaddu leedahay",
+      "subtitle": "{{signs}} oo ku jira {{groups}}.\nAppku wuxuu doortaa calaamadda xigta iyadoo ku saleysan jawaabahaaga.",
+      "groupCount_one": "{{word}} koox",
+      "groupCount_other": "{{word}} kooxood",
+      "again": "Mar kale ku tababar",
+      "allKnown": "Waad taqaannaa dhammaan",
+      "keep": "Maskaxda ku hay",
+      "knownSpoken": "Waxaad taqaannaa {{known}} ka mid ah {{total}} calaamadood.",
+      "groups": "Kooxaha",
+      "groupSpoken": "{{group}}, waxaad taqaannaa {{known}} ka mid ah {{total}}",
+      "start": "Ku tababar calaamadaha",
+      "startGroup": "Ku tababar {{group}}"
+    },
+    "search": {
+      "open": "Raadi calaamad",
+      "field": "Magac, kood ama eray",
+      "hint": "Ku raadi magac, kood sida C39 ama eray ka mid ah macnaha.",
+      "none": "Ma jirto calaamad u dhiganta “{{search}}”."
+    },
+    "states": {
+      "known": "La yaqaan",
+      "started": "Waa socdaa",
+      "missed": "Ku celi",
+      "new": "Cusub"
+    },
+    "tally": {
+      "known": "la yaqaan",
+      "started": "socda",
+      "missed": "ku celi",
+      "new": "cusub"
+    },
+    "group": {
+      "known": "Waxaad taqaannaa",
+      "figure_one": "{{known}} ka mid ah {{count}} calaamad",
+      "figure_other": "{{known}} ka mid ah {{count}} calaamadood",
+      "lesson": "Akhri casharka"
+    },
+    "sheet": {
+      "similar": "Way fududahay in lagu khaldo",
+      "pair": "Way fududahay in la isku khaldo"
+    },
+    "round": {
+      "whatSign": "Maxay ka dhigan tahay calaamaddu?",
+      "whichSign": "Waa calaamaddee?",
+      "theSign": "Calaamadda waddada",
+      "choice": "Calaamadda {{number}}",
+      "again": "{{progress}} · mar kale",
+      "next": "Calaamadda xigta",
+      "youChose": "Waxaad dooratay",
+      "notTranslated": "Calaamadda weli lama turjumin, sidaas darteed waxay ku muuqataa iswiidhish."
+    },
+    "end": {
+      "title": "Wareeggii waa dhammaaday",
+      "subtitle": "{{signs}} {{minutes}} gudahood.",
+      "firstTry": "Isku daygii koowaad",
+      "gained_one": "Waxaad taqaannaa {{count}} calaamad oo kale.",
+      "gained_other": "Waxaad taqaannaa {{count}} calaamadood oo kale.",
+      "started_one": "{{count}} calaamad ayaa socota.",
+      "started_other": "{{count}} calaamadood ayaa socda.",
+      "comeBack": "Kuwii aad khaldday ayaa marka xigta ugu horreeya.",
+      "kept": "Weli waad xusuusataa.",
+      "signs": "Calaamadaha wareegga",
+      "more_one": "Ku tababar {{count}} kale",
+      "more_other": "Ku tababar {{count}} kale",
+      "again": "Mar kale ku tababar"
+    }
   },
   "report": {
     "open": "Soo sheeg khalad",
@@ -898,6 +959,7 @@
     "endGap": "{{right}} ka mid ah {{total}} waa sax, {{moment}}. Dib u akhri waxaad seegtay, kadibna mar kale samee hubinta.",
     "missed": "Waxaad seegtay",
     "takeAgain": "Mar kale samee hubinta",
+    "practiseSigns": "Ku tababar calaamadaha",
     "done": "Dhammaad",
     "readAgain": "Dib u akhri",
     "meaning": {
@@ -980,8 +1042,8 @@
       "examTomorrow": "Berri waxaa ku sugaya imtixaan dhan, {{minutes}} daqiiqo.",
       "bring": "Keen aqoonsi ansax ah marka aad imtixaanka u imanayso.",
       "finished": "Dhammaaday",
-      "lesson": "Cashar, hubin iyo {{questions}} su'aalood",
-      "check": "Hubin iyo {{questions}} su'aalood",
+      "lesson": "Cashar, hubin iyo {{practice}}",
+      "check": "Hubin iyo {{practice}}",
       "questions_one": "{{count}} su'aal",
       "questions_other": "{{count}} su'aalood",
       "doneToday": "Maanta la sameeyay",
@@ -1061,6 +1123,8 @@
         "understood": "Dhammaan mawduucyada waa la fahmay. Halkan ayay jawaabahaagu ugu hubsiimo yar yihiin hadda.",
         "lessonWhat": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna ka jawaabaysaa {{questions}} su'aalood oo ku saabsan mawduuca.",
         "checkWhat": "Waxaad samaynaysaa hubinta kadibna {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "lessonSigns": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna waxaad ku tababaranaysaa {{signs}}.",
+        "checkSigns": "Waxaad samaynaysaa hubinta kadibna waxaad ku tababaranaysaa {{signs}}.",
         "mistakesToday": "Su'aalaha aad ku khaladday imtixaanka maanta. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
         "mistakesYesterday": "Su'aalaha aad ku khaladday imtixaankii shalay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
         "mistakesEarlier": "Su'aalaha aad ku khaladday imtixaankaagii ugu dambeeyay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",

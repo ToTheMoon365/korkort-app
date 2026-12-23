@@ -75,7 +75,9 @@ const styles = StyleSheet.create({
 /**
  * The screens follow the reading direction of the interface language: a new
  * screen slides in from the end edge, which is the left edge in Arabic
- * (SWR-APP-060, motion rule 10 in the tools landscape).
+ * (SWR-APP-060, motion rule 10 in the tools landscape). The search of the
+ * road signs fades in, because its field takes the place of the magnifier in
+ * the bar of the page below (S18).
  */
 function Navigator() {
   const { direction } = useLanguage();
@@ -83,10 +85,15 @@ function Navigator() {
     <LocaleProvider direction={direction}>
       <StatusBar style="dark" />
       <Stack
-        screenOptions={{
+        screenOptions={({ route }) => ({
           headerShown: false,
-          animation: direction === 'rtl' ? 'slide_from_left' : 'slide_from_right',
-        }}
+          animation:
+            route.name === 'signs/search'
+              ? 'fade'
+              : direction === 'rtl'
+                ? 'slide_from_left'
+                : 'slide_from_right',
+        })}
       />
     </LocaleProvider>
   );

@@ -13,7 +13,7 @@ import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import type { PlanFacts } from '../plan/planFacts';
 import { mistakesByArea, reasonOf, type SessionView } from '../plan/planView';
-import { momentQuestions, useStepText } from '../plan/stepText';
+import { noPlanFacts, useMomentHolds, useStepText } from '../plan/stepText';
 import { useStore } from '../store/StoreProvider';
 
 /** The next step in the foot of Home, as the plan has it. */
@@ -75,10 +75,9 @@ export function usePlanNext(
   const { language } = useLanguage();
   const db = useStore();
   const examQuestions = release.definition.examFormat.questions;
-  const words = useStepText(
-    facts ?? { moments: [], latestExamDay: undefined, today: 0, free: undefined },
-    examQuestions,
-  );
+  const known = facts ?? noPlanFacts;
+  const words = useStepText(known, examQuestions);
+  const momentHolds = useMomentHolds(known);
   if (facts === undefined || session === undefined) return undefined;
   const step = homeStepOf(session);
   if (step === undefined) return undefined;
@@ -111,9 +110,7 @@ export function usePlanNext(
   function holdsOf(step: PlanStep, facts: PlanFacts): string {
     switch (step.kind) {
       case 'moment':
-        return t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
-          questions: momentQuestions,
-        });
+        return momentHolds(step);
       case 'checks':
         return t('plan.steps.checksFlag', { count: step.moments.length });
       case 'mistakes':

@@ -49,6 +49,7 @@ function factsOf(
     today,
     testDay: undefined,
     moments: [],
+    momentSigns: new Map(),
     states: new Map(),
     doneToday: [],
     lastStudyDay: undefined,

@@ -56,6 +56,7 @@ const lockedPaths = [
   '/progress',
   '/signs',
   '/signs/practice',
+  '/signs/group',
   '/practice',
   '/exam',
   '/coach',

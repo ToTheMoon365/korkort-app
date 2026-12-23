@@ -59,6 +59,7 @@ import { planOfToday } from '../plan/planFacts';
 import { sessionOf } from '../plan/planView';
 import { useStartStep } from '../plan/startStep';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
@@ -130,6 +131,8 @@ function readFacts(
     plan,
     standing,
     firstResult: firstDue ? { uneven: unevenRules(questions, events) } : undefined,
+    // The road signs that the learner may study, for the door of Vägmärken (SWR-APP-284).
+    signs: signStanding(readSignFacts(db, release, offer)),
     // The latest exam, whose outcome Prov's door says (SWR-APP-251).
     latestExam: examsOf(db, packageId, examOfferOf(release, offer).free)[0],
   };
@@ -246,8 +249,17 @@ function Hub({ release }: { release: InstalledRelease }) {
           : t('home.doors.examLatest', { outcome: '' });
       case 'sim':
         return t('home.doors.sim');
-      case 'signs':
-        return t('home.doors.signs');
+      case 'signs': {
+        // The signs to practise again follow in their flag (flagOf).
+        const { known, started, missed, total } = facts.signs;
+        if (known === 0) {
+          if (started > 0) return t('home.doors.signsStarted', { count: started });
+          return missed > 0 ? '' : t('home.doors.signs');
+        }
+        return missed > 0
+          ? t('home.doors.signsKnown', { known, total })
+          : t('home.doors.signsProgress', { known, count: total });
+      }
       case 'drive':
         return t('home.doors.drive');
     }
@@ -321,8 +333,15 @@ function Hub({ release }: { release: InstalledRelease }) {
 
   const progress = progressLock(access);
   const shown = parts.filter((part) => locks[part] !== 'hidden');
-  /** The flag after the line of a door (C42): the moments to read again on Teorikunskap's (D-173). */
+  /**
+   * The flag after the line of a door (C42): the moments to read again on
+   * Teorikunskap's (D-173), and the signs to practise again on Vägmärken's
+   * (D-196).
+   */
   function flagOf(part: Part): PartRow['flag'] {
+    if (part === 'signs' && facts.signs.missed > 0) {
+      return { meaning: 'wrong', text: t('home.doors.signsAgain', { count: facts.signs.missed }) };
+    }
     const again = part === 'book' ? toReadAgain(book) : 0;
     return again === 0
       ? undefined

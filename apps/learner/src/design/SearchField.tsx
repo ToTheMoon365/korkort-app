@@ -2,6 +2,8 @@ import Search from 'lucide-react-native/icons/search';
 import X from 'lucide-react-native/icons/x';
 import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 
+import type { PartColours } from '../home/parts';
+
 import { useFit } from './fit';
 import { Icon } from './Icon';
 import { Pressable } from './Pressable';
@@ -14,6 +16,10 @@ interface SearchFieldProps {
   placeholder: string;
   /** What screen readers hear for the button that clears the field. */
   clearLabel: string;
+  /** The colours of the part whose page the field stands in the bar of, for its edge and its symbol. */
+  look?: Pick<PartColours, 'line' | 'ink'>;
+  /** Whether the keyboard comes up with the page, as when the page is only a search. */
+  autoFocus?: boolean;
   testID?: string;
 }
 
@@ -28,6 +34,8 @@ export function SearchField({
   onChange,
   placeholder,
   clearLabel,
+  look,
+  autoFocus = false,
   testID,
 }: SearchFieldProps) {
   const fit = useFit();
@@ -42,9 +50,10 @@ export function SearchField({
           paddingEnd: 4 * fit,
           gap: 10 * fit,
         },
+        look !== undefined && { borderColor: look.line },
       ]}
     >
-      <Icon icon={Search} colour={colours.mutedText} size={18} />
+      <Icon icon={Search} colour={look?.ink ?? colours.mutedText} size={18} />
       <TextInput
         accessibilityLabel={placeholder}
         placeholder={placeholder}
@@ -55,6 +64,7 @@ export function SearchField({
           Keyboard.dismiss();
         }}
         returnKeyType="search"
+        autoFocus={autoFocus}
         autoCorrect={false}
         autoCapitalize="none"
         style={[

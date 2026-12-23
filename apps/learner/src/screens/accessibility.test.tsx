@@ -7,7 +7,6 @@
 // emulator (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
-import { signPractice } from '@kortklar/core';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
@@ -212,24 +211,40 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
-  it('road signs: the library, a choice, the feedback and the end of a round', async () => {
-    const signs = [...testRelease.roadSigns].sort((a, b) => (a.id < b.id ? -1 : 1));
-    const items = signPractice(signs, () => 0);
+  it('road signs: the groups, the search, a group, a sign and what stands beside it', async () => {
     await renderRouter(appDirectory, { initialUrl: '/signs' });
-    await press('Öva: namn till märke');
     await checkShown();
+    await fireEvent.press(screen.getByTestId('signs-search'));
+    await fireEvent.changeText(screen.getByTestId('signs-search-field'), 'Z1');
+    await checkShown();
+    await fireEvent.press(screen.getByTestId('back-button'));
 
-    for (const [index, item] of items.entries()) {
-      const wrong = item.choiceIds.find((id) => id !== item.signId);
-      await fireEvent.press(
-        screen.getByTestId(`choice-${String(index === 0 ? wrong : item.signId)}`),
-      );
-      if (index === 0) expectAccessible();
-      await press('Svara');
-      if (index === 0) expectAccessible();
-      await press('Nästa märke');
-    }
+    await fireEvent.press(screen.getByTestId('sign-group-sign-category-2'));
     await checkShown();
+    await fireEvent.press(screen.getByTestId('sign-test-sign-07'));
+    await checkShown();
+    await fireEvent.press(screen.getByTestId('sign-look-alike-test-sign-11'));
+    await checkShown();
+  });
+
+  it('road signs: a picture and its choices, the feedback, a name and its pictures, and the end', async () => {
+    await renderRouter(appDirectory, { initialUrl: '/signs/practice?group=sign-category-2' });
+    // The second round asks for the picture of each name.
+    for (const round of [1, 2]) {
+      for (let question = 0; question < 4; question += 1) {
+        const id = String(screen.getByTestId(/^round-test-sign-/).props.testID).slice(
+          'round-'.length,
+        );
+        if (question === 0) await checkShown();
+        await fireEvent.press(screen.getByTestId(`option-${id}`));
+        if (question === 0) expectAccessible();
+        await press('Svara');
+        if (question === 0) expectAccessible();
+        await fireEvent.press(screen.getByTestId('next'));
+      }
+      await checkShown();
+      if (round === 1) await press('Öva igen');
+    }
   });
 
   it('reports: an error in a question and the result of an official test', async () => {

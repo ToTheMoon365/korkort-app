@@ -32,6 +32,7 @@ import {
 import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
 import type { LearnerAnswers } from '../newLearner/answers';
+import { momentSignCounts } from '../signs/signFacts';
 
 import { freeVersionOf, type FreeVersion } from './freePlan';
 import { keepPlan, readKeptPlan } from './keptPlan';
@@ -76,6 +77,8 @@ export interface PlanFacts {
   testDay: number | undefined;
   /** The moments of the plan, those whose lessons the release has, in the plan's order. */
   moments: readonly StoredMoment[];
+  /** How many road signs the round after the check of a moment asks about, for each moment about signs (D-189). */
+  momentSigns: ReadonlyMap<string, number>;
   /** The state of each moment that the learner has checked (SWR-APP-163). */
   states: ReadonlyMap<string, MomentState>;
   /** What the learner did today, in the order in which the learner began it. */
@@ -222,6 +225,7 @@ export function planOfToday(
     today,
     testDay,
     moments,
+    momentSigns: momentSignCounts(db, release),
     states,
     doneToday: doneOf(
       // An exam simulation in progress is the step of now, and not done yet.

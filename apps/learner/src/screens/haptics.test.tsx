@@ -24,6 +24,10 @@ import { PlanScreen } from './PlanScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { SettingsScreen } from './SettingsScreen';
+import { SignGroupScreen } from './SignGroupScreen';
+import { SignRoundScreen } from './SignRoundScreen';
+import { SignSearchScreen } from './SignSearchScreen';
+import { SignsScreen } from './SignsScreen';
 import { StartScreen } from './StartScreen';
 
 const routes = {
@@ -38,6 +42,10 @@ const routes = {
   'exam/review': ExamReviewScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
+  'signs/index': SignsScreen,
+  'signs/group': SignGroupScreen,
+  'signs/practice': SignRoundScreen,
+  'signs/search': SignSearchScreen,
 };
 
 /** The release of the test package alone, as in the tests of practice. */
@@ -278,6 +286,25 @@ describe('haptics', () => {
       controls: ['question-language-en', 'save-question', 'read-aloud', 'close-button'],
     },
     { page: '/exam', controls: ['exam-page-start', 'exam-time', 'exam-not-now', 'back-button'] },
+    { page: '/signs', controls: ['signs-search'] },
+    { page: '/signs', controls: ['sign-group-sign-category-1'] },
+    { page: '/signs', controls: ['signs-start'] },
+    {
+      page: '/signs/group?id=sign-category-2',
+      controls: [
+        'sign-test-sign-07',
+        'read-aloud',
+        'sign-look-alike-test-sign-11',
+        'sign-beside-done',
+        'sign-next',
+        'previous',
+      ],
+    },
+    { page: '/signs/group?id=sign-category-2', controls: ['sign-group-start'] },
+    {
+      page: '/signs/practice',
+      controls: ['question-language-en', 'read-aloud', 'close-button'],
+    },
     { page: '/settings', controls: ['reset-app', 'cancel-reset', 'back-button'] },
   ])(
     'TC-APP-217 gives the buttons, rows and tools of every part the same thud: $page $controls',
@@ -289,6 +316,16 @@ describe('haptics', () => {
       }
     },
   );
+
+  it('TC-APP-217 gives a round of road signs the click of a choice and the haptic of Svara', async () => {
+    await renderRouter(routes, { initialUrl: '/signs/practice' });
+    const id = String(screen.getByTestId(/^round-test-sign-/).props.testID).slice('round-'.length);
+    const wrong = screen.getAllByRole('radio').find(({ props }) => props.testID !== `option-${id}`);
+    expect(await feelOf(String(wrong?.props.testID))).toEqual(['rigid']);
+    expect(await feelOf(`option-${id}`)).toEqual(['rigid']);
+    expect(await feelOf('answer')).toEqual(['success']);
+    expect(await feelOf('next')).toEqual(['soft']);
+  });
 
   it('TC-APP-217 gives the choices of every part the same click', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });

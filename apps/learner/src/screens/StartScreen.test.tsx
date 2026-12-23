@@ -285,7 +285,7 @@ describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
 
     expect(screen.getByTestId('next-step')).toHaveProp(
       'accessibilityLabel',
-      'Nästa steg. Testmoment 1 i testområde 1. Kontroll och 10 frågor · 7 min. Testområde 1 är ditt svagaste område.',
+      'Nästa steg. Testmoment 1 i testområde 1. Kontroll och 6 skyltar · 7 min. Testområde 1 är ditt svagaste område.',
     );
     expect(screen.queryByTestId('next-step-bring')).not.toBeOnTheScreen();
   });
@@ -311,7 +311,7 @@ describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
 
     expect(screen.getByTestId('next-step')).toHaveProp(
       'accessibilityLabel',
-      'Nästa steg. Testmoment 1 i testområde 1. Lektion, kontroll och 10 frågor · 13 min. Kontrollen visade en lucka. Läs igen.',
+      'Nästa steg. Testmoment 1 i testområde 1. Lektion, kontroll och 6 skyltar · 13 min. Kontrollen visade en lucka. Läs igen.',
     );
   });
 

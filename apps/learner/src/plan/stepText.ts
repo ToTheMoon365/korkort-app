@@ -17,6 +17,36 @@ import { examDayOf, partOfDone } from './planView';
 /** The questions of a moment after its check ("Kontroll och 10 frågor"). */
 export const momentQuestions = 10;
 
+/**
+ * What a moment of the plan holds: its lesson, its check, and then ten
+ * questions or, when the moment is about road signs, a round of its signs
+ * (D-189).
+ */
+export function useMomentHolds({ momentSigns }: Pick<PlanFacts, 'momentSigns'>) {
+  const { t } = useTranslation();
+  return ({ moment, lesson }: { moment: string; lesson: boolean }): string => {
+    const signs = momentSigns.get(moment);
+    return t(lesson ? 'plan.session.lesson' : 'plan.session.check', {
+      practice:
+        signs === undefined
+          ? t('plan.session.questions', { count: momentQuestions })
+          : t('signs.count', { count: signs }),
+    });
+  };
+}
+
+/** What the words of the steps need of the plan's facts. */
+type StepFacts = Pick<PlanFacts, 'moments' | 'momentSigns' | 'latestExamDay' | 'today' | 'free'>;
+
+/** What they need while the package has no plan. */
+export const noPlanFacts: StepFacts = {
+  moments: [],
+  momentSigns: new Map(),
+  latestExamDay: undefined,
+  today: 0,
+  free: undefined,
+};
+
 /** What a row says: its part's drawing, its name, its flag, what it holds and its minutes. */
 export interface StepText {
   part: Part;
@@ -28,13 +58,14 @@ export interface StepText {
 
 /** The words of the steps of today's session, planned and done. */
 export function useStepText(
-  facts: Pick<PlanFacts, 'moments' | 'latestExamDay' | 'today' | 'free'>,
+  facts: StepFacts,
   /** The questions of an exam simulation with the whole package. */
   examQuestions: number,
 ) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const stateWord = useStateWord();
+  const momentHolds = useMomentHolds(facts);
   // The free version has an exam of its own (SWR-APP-096).
   const examName = t(facts.free === undefined ? 'home.next.examTitle' : 'exam.page.freeExam');
   const momentName = (id: string) => {
@@ -48,9 +79,7 @@ export function useStepText(
         return {
           part: 'book',
           name: momentName(step.moment),
-          what: t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
-            questions: momentQuestions,
-          }),
+          what: momentHolds(step),
           minutes,
         };
       case 'checks':

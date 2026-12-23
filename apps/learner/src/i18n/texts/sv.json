@@ -47,6 +47,13 @@
       "examFailed": "underkänd",
       "sim": "Trafiksituationer att lösa",
       "signs": "Alla skyltar och vad de betyder",
+      "signsKnown": "{{known}} av {{total}}",
+      "signsProgress_one": "Du kan {{known}} av {{count}} skylt",
+      "signsProgress_other": "Du kan {{known}} av {{count}} skyltar",
+      "signsStarted_one": "{{count}} på väg",
+      "signsStarted_other": "{{count}} på väg",
+      "signsAgain_one": "{{count}} att öva igen",
+      "signsAgain_other": "{{count}} att öva igen",
       "drive": "Inför nästa körlektion",
       "planToday": "Idag {{studied}} av {{goal}} min",
       "planDone": "Klart för idag · {{minutes}} min",
@@ -164,8 +171,6 @@
     "seePremium": "Se premium",
     "moments_one": "{{count}} moment",
     "moments_other": "{{count}} moment",
-    "signCount_one": "{{count}} skylt",
-    "signCount_other": "{{count}} skyltar",
     "aDay_one": "{{count}} om dagen",
     "aDay_other": "{{count}} om dagen"
   },
@@ -603,22 +608,78 @@
     "missing": "Bilden finns inte."
   },
   "signs": {
-    "title": "Vägmärken",
     "none": "Paketet har inga vägmärken ännu.",
-    "unlockAll": "Lås upp alla {{number}} vägmärken",
+    "unlockAll": "Lås upp alla {{number}} skyltar",
     "freeGroup": "{{group}} är fria att öva på",
-    "signToName": "Öva: märke till namn",
-    "nameToSign": "Öva: namn till märke",
-    "tooFew": "Det behövs minst 4 vägmärken för att öva.",
-    "whichName": "Vad heter märket?",
-    "whichSign": "Vilket märke är det?",
-    "theSign": "Vägmärket",
-    "choice": "Alternativ {{number}}",
-    "progress": "Märke {{number}} av {{total}}",
-    "next": "Nästa märke",
-    "correctSign": "Rätt märke",
-    "done": "Klart! Du hade {{correct}} av {{total}} rätt.",
-    "again": "Öva igen"
+    "count_one": "{{count}} skylt",
+    "count_other": "{{count}} skyltar",
+    "page": {
+      "title": "Vad skylten säger",
+      "subtitle": "{{signs}} i {{groups}}.\nAppen väljer nästa skylt efter dina svar.",
+      "groupCount_one": "{{word}} grupp",
+      "groupCount_other": "{{word}} grupper",
+      "again": "Att öva igen",
+      "allKnown": "Du kan alla skyltar",
+      "keep": "Håll dem i minnet",
+      "knownSpoken": "Du kan {{known}} av {{total}} skyltar.",
+      "groups": "Grupperna",
+      "groupSpoken": "{{group}}, du kan {{known}} av {{total}}",
+      "start": "Öva skyltar",
+      "startGroup": "Öva {{group}}"
+    },
+    "search": {
+      "open": "Sök skylt",
+      "field": "Namn, kod eller ord",
+      "hint": "Sök på ett namn, en kod som C39 eller ett ord ur betydelsen.",
+      "none": "Ingen skylt matchar ”{{search}}”."
+    },
+    "states": {
+      "known": "Kan",
+      "started": "På väg",
+      "missed": "Öva igen",
+      "new": "Ny"
+    },
+    "tally": {
+      "known": "kan",
+      "started": "på väg",
+      "missed": "öva igen",
+      "new": "nya"
+    },
+    "group": {
+      "known": "Du kan",
+      "figure_one": "{{known}} av {{count}} skylt",
+      "figure_other": "{{known}} av {{count}} skyltar",
+      "lesson": "Läs lektionen"
+    },
+    "sheet": {
+      "similar": "Lätt att blanda ihop med",
+      "pair": "Lätt att blanda ihop"
+    },
+    "round": {
+      "whatSign": "Vad betyder skylten?",
+      "whichSign": "Vilken skylt är det?",
+      "theSign": "Skylten",
+      "choice": "Skylt {{number}}",
+      "again": "{{progress}} · en gång till",
+      "next": "Nästa skylt",
+      "youChose": "Du valde",
+      "notTranslated": "Skylten finns inte översatt än, så den visas på svenska."
+    },
+    "end": {
+      "title": "Omgången är klar",
+      "subtitle": "{{signs}} på {{minutes}}.",
+      "firstTry": "På första försöket",
+      "gained_one": "Du kan {{count}} skylt till.",
+      "gained_other": "Du kan {{count}} skyltar till.",
+      "started_one": "{{count}} skylt är på väg.",
+      "started_other": "{{count}} skyltar är på väg.",
+      "comeBack": "De du missade kommer först nästa gång.",
+      "kept": "Du minns dem fortfarande.",
+      "signs": "Skyltarna i omgången",
+      "more_one": "Öva {{count}} till",
+      "more_other": "Öva {{count}} till",
+      "again": "Öva igen"
+    }
   },
   "report": {
     "open": "Rapportera fel",
@@ -898,6 +959,7 @@
     "endGap": "{{right}} av {{total}} rätt i {{moment}}. Läs om det du missade, och gör sedan om kontrollen.",
     "missed": "Det du missade",
     "takeAgain": "Gör om kontrollen",
+    "practiseSigns": "Öva skyltarna",
     "done": "Klar",
     "readAgain": "Läs igen",
     "meaning": {
@@ -980,8 +1042,8 @@
       "examTomorrow": "Imorgon väntar ett helt prov, {{minutes}} min.",
       "bring": "Ta med giltig legitimation till provet.",
       "finished": "Klart",
-      "lesson": "Lektion, kontroll och {{questions}} frågor",
-      "check": "Kontroll och {{questions}} frågor",
+      "lesson": "Lektion, kontroll och {{practice}}",
+      "check": "Kontroll och {{practice}}",
       "questions_one": "{{count}} fråga",
       "questions_other": "{{count}} frågor",
       "doneToday": "Gjort idag",
@@ -1061,6 +1123,8 @@
         "understood": "Alla moment är förstådda. Här sitter svaren minst säkert just nu.",
         "lessonWhat": "Du läser lektionen, gör kontrollen och svarar sedan på {{questions}} frågor om momentet.",
         "checkWhat": "Du gör kontrollen och sedan {{questions}} frågor om momentet.",
+        "lessonSigns": "Du läser lektionen, gör kontrollen och övar sedan på {{signs}}.",
+        "checkSigns": "Du gör kontrollen och övar sedan på {{signs}}.",
         "mistakesToday": "Frågorna du fick fel på i provet idag. Du svarar på dem igen och ser förklaringen efter varje svar.",
         "mistakesYesterday": "Frågorna du fick fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.",
         "mistakesEarlier": "Frågorna du fick fel på i ditt senaste prov. Du svarar på dem igen och ser förklaringen efter varje svar.",

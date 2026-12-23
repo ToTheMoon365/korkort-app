@@ -15,6 +15,7 @@ import {
   type SyncRequestBody,
   type SyncResponseBody,
 } from '@kortklar/local-store';
+import { within } from '@testing-library/react-native';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
@@ -283,19 +284,30 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
   it('TC-APP-225 has the road signs of the first group free, with the way to the others (SWR-APP-267)', async () => {
     await renderRouter(appDirectory, { initialUrl: '/signs' });
 
-    expect(screen.getByTestId('category-sign-category-1')).toBeOnTheScreen();
-    expect(screen.queryByTestId('category-sign-category-2')).toBeNull();
-    expect(screen.getAllByTestId(/^sign-test-sign-/)).toHaveLength(6);
-
-    await press('Lås upp alla 12 vägmärken, Testkategori 1 är fria att öva på');
-    expectLock('Alla skyltar ingår i premium', signInFirst, [
-      'Gratis, 6 skyltar',
-      'Premium, 12 skyltar',
-    ]);
+    const locks = ['Gratis, 6 skyltar', 'Premium, 12 skyltar'];
+    expect(within(screen.getByTestId('signs-card')).getByText('0 av 6')).toBeOnTheScreen();
+    await press('Lås upp alla 12 skyltar, Testkategori 1 är fria att öva på');
+    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
     await press('Inte nu');
 
-    await press('Öva: märke till namn');
-    expect(screen.getByText('Märke 1 av 6')).toBeOnTheScreen();
+    // The first group opens, and the others say why they are locked.
+    await press('Testkategori 2, 4 skyltar. Låst, ingår i premium.');
+    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
+    await press('Inte nu');
+    await press('Testkategori 1, du kan 0 av 6');
+    expect(screen.getAllByTestId(/^sign-test-sign-\d+$/)).toHaveLength(6);
+    await press('Tillbaka');
+
+    // The search finds every sign, and those of the other groups are locked too.
+    await press('Sök skylt');
+    await fireEvent.changeText(screen.getByTestId('signs-search-field'), 'Testmärke Z7');
+    await press('Testmärke Z7, Z7 · Testkategori 2. Låst, ingår i premium.');
+    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
+    await press('Inte nu');
+    await press('Tillbaka');
+
+    await press('Öva skyltar');
+    expect(screen.getByTestId('round-progress')).toHaveTextContent('1 av 6');
   });
 
   it('practises only the free questions, with the coach locked, and sends the answers marked at the sign-in', async () => {
@@ -385,7 +397,9 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
     expect(screen).toHavePathname('/sign-in');
     await signInWithCode();
 
-    expect(await screen.findByTestId('category-sign-category-3')).toBeOnTheScreen();
+    expect(
+      await screen.findByRole('button', { name: 'Testkategori 3, du kan 0 av 2' }),
+    ).toBeOnTheScreen();
     expect(screen).toHavePathname('/signs');
     expect(screen.queryByTestId('signs-unlock')).toBeNull();
     // The sign-in is gone, so back leads to the start screen.

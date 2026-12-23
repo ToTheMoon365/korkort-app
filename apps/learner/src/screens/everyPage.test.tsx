@@ -219,17 +219,41 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     }),
   },
   '/signs': {
+    // Every group shows, and in the free version those after the first with a lock (SWR-APP-267).
     meets: each(
-      (count: number) => {
-        expect(screen.getAllByTestId(/^sign-test-/)).toHaveLength(count);
+      (open: number) => {
+        expect(screen.getAllByRole('button', { name: /^Testkategori \d, du kan/ })).toHaveLength(
+          open,
+        );
+        expect(screen.getAllByTestId(/^sign-group-sign-category-\d$/)).toHaveLength(3);
       },
-      6,
-      6,
-      12,
+      1,
+      1,
+      3,
     ),
   },
+  '/signs/group': {
+    address: () => '/signs/group?id=sign-category-2',
+    meets: {
+      'without an account': () => {
+        locked('Alla skyltar ingår i premium', 'Logga in');
+      },
+      'with a free account': () => {
+        locked('Alla skyltar ingår i premium', 'Se premium');
+      },
+      'with premium': () => {
+        header('Testkategori 2');
+        expect(screen.getAllByTestId(/^sign-test-sign-\d+$/)).toHaveLength(4);
+      },
+    },
+  },
   '/signs/practice': {
-    meets: each(text, 'Märke 1 av 6', 'Märke 1 av 6', 'Märke 1 av 12'),
+    meets: each(text, '1 av 6', '1 av 6', '1 av 10'),
+  },
+  '/signs/search': {
+    meets: everybody(() => {
+      text('Sök på ett namn, en kod som C39 eller ett ord ur betydelsen.');
+    }),
   },
   '/progress': {
     meets: {

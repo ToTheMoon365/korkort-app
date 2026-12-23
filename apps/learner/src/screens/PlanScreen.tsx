@@ -49,7 +49,7 @@ import { RoadCard } from '../plan/RoadCard';
 import { SessionCard } from '../plan/SessionCard';
 import { useStartStep } from '../plan/startStep';
 import { StepSheet, type PlannedRow } from '../plan/StepSheet';
-import { useStepText } from '../plan/stepText';
+import { noPlanFacts, useStepText } from '../plan/stepText';
 import { TestDaySheet } from '../plan/TestDaySheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
@@ -155,10 +155,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   // Starts a step of the plan where the app has it, as Home's Börja does (D-172).
   const examStart = useExamStart(release);
   const start = useStartStep(release, facts?.examInProgress, examStart.open);
-  const words = useStepText(
-    facts ?? { moments: [], latestExamDay: undefined, today: 0, free: undefined },
-    release.definition.examFormat.questions,
-  );
+  const words = useStepText(facts ?? noPlanFacts, release.definition.examFormat.questions);
 
   function back() {
     if (router.canGoBack()) router.back();

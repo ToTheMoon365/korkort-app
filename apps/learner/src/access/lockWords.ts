@@ -43,7 +43,7 @@ export function useLockWords(): (
       case 'moment':
         return both(versions.moment, (count) => t('lock.moments', { count }));
       case 'signs':
-        return both(versions.signs, (count) => t('lock.signCount', { count }));
+        return both(versions.signs, (count) => t('signs.count', { count }));
       case 'coach':
       case 'coachUsedUp':
         return both(versions.coach, (count) => t('lock.aDay', { count }));

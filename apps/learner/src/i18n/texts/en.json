@@ -47,6 +47,13 @@
       "examFailed": "failed",
       "sim": "Traffic situations to solve",
       "signs": "Every sign and what it means",
+      "signsKnown": "{{known}} of {{total}}",
+      "signsProgress_one": "You know {{known}} of {{count}} sign",
+      "signsProgress_other": "You know {{known}} of {{count}} signs",
+      "signsStarted_one": "{{count}} on the way",
+      "signsStarted_other": "{{count}} on the way",
+      "signsAgain_one": "{{count}} to practise again",
+      "signsAgain_other": "{{count}} to practise again",
       "drive": "Before your next driving lesson",
       "planToday": "Today {{studied}} of {{goal}} min",
       "planDone": "Done for today · {{minutes}} min",
@@ -164,8 +171,6 @@
     "seePremium": "See Premium",
     "moments_one": "{{count}} moment",
     "moments_other": "{{count}} moments",
-    "signCount_one": "{{count}} sign",
-    "signCount_other": "{{count}} signs",
     "aDay_one": "{{count}} a day",
     "aDay_other": "{{count}} a day"
   },
@@ -603,22 +608,78 @@
     "missing": "The image is missing."
   },
   "signs": {
-    "title": "Road signs",
     "none": "The package has no road signs yet.",
-    "unlockAll": "Unlock all {{number}} road signs",
+    "unlockAll": "Unlock all {{number}} signs",
     "freeGroup": "{{group}} are free to practise",
-    "signToName": "Practise: sign to name",
-    "nameToSign": "Practise: name to sign",
-    "tooFew": "Practice needs at least 4 road signs.",
-    "whichName": "What is the name of the sign?",
-    "whichSign": "Which sign is it?",
-    "theSign": "The road sign",
-    "choice": "Option {{number}}",
-    "progress": "Sign {{number}} of {{total}}",
-    "next": "Next sign",
-    "correctSign": "The correct sign",
-    "done": "Done! You got {{correct}} of {{total}} right.",
-    "again": "Practise again"
+    "count_one": "{{count}} sign",
+    "count_other": "{{count}} signs",
+    "page": {
+      "title": "What the sign says",
+      "subtitle": "{{signs}} in {{groups}}.\nThe app picks the next sign from your answers.",
+      "groupCount_one": "{{word}} group",
+      "groupCount_other": "{{word}} groups",
+      "again": "To practise again",
+      "allKnown": "You know every sign",
+      "keep": "Keep them in mind",
+      "knownSpoken": "You know {{known}} of {{total}} signs.",
+      "groups": "The groups",
+      "groupSpoken": "{{group}}, you know {{known}} of {{total}}",
+      "start": "Practise signs",
+      "startGroup": "Practise {{group}}"
+    },
+    "search": {
+      "open": "Search for a sign",
+      "field": "Name, code or word",
+      "hint": "Search for a name, a code such as C39 or a word of the meaning.",
+      "none": "No sign matches “{{search}}”."
+    },
+    "states": {
+      "known": "Known",
+      "started": "On the way",
+      "missed": "Practise again",
+      "new": "New"
+    },
+    "tally": {
+      "known": "known",
+      "started": "on the way",
+      "missed": "to practise again",
+      "new": "new"
+    },
+    "group": {
+      "known": "You know",
+      "figure_one": "{{known}} of {{count}} sign",
+      "figure_other": "{{known}} of {{count}} signs",
+      "lesson": "Read the lesson"
+    },
+    "sheet": {
+      "similar": "Easy to mix up with",
+      "pair": "Easy to mix up"
+    },
+    "round": {
+      "whatSign": "What does the sign mean?",
+      "whichSign": "Which sign is it?",
+      "theSign": "The road sign",
+      "choice": "Sign {{number}}",
+      "again": "{{progress}} · once more",
+      "next": "Next sign",
+      "youChose": "You chose",
+      "notTranslated": "The sign is not translated yet, so it shows in Swedish."
+    },
+    "end": {
+      "title": "The round is done",
+      "subtitle": "{{signs}} in {{minutes}}.",
+      "firstTry": "At the first try",
+      "gained_one": "You know {{count}} more sign.",
+      "gained_other": "You know {{count}} more signs.",
+      "started_one": "{{count}} sign is on the way.",
+      "started_other": "{{count}} signs are on the way.",
+      "comeBack": "The ones you missed come first next time.",
+      "kept": "You still remember them.",
+      "signs": "The signs of the round",
+      "more_one": "Practise {{count}} more",
+      "more_other": "Practise {{count}} more",
+      "again": "Practise again"
+    }
   },
   "report": {
     "open": "Report an error",
@@ -898,6 +959,7 @@
     "endGap": "{{right}} of {{total}} right in {{moment}}. Read again what you missed, then take the check again.",
     "missed": "What you missed",
     "takeAgain": "Take the check again",
+    "practiseSigns": "Practise the signs",
     "done": "Done",
     "readAgain": "Read again",
     "meaning": {
@@ -980,8 +1042,8 @@
       "examTomorrow": "A whole exam awaits you tomorrow, {{minutes}} min.",
       "bring": "Bring valid identification to the test.",
       "finished": "Done",
-      "lesson": "Lesson, check and {{questions}} questions",
-      "check": "Check and {{questions}} questions",
+      "lesson": "Lesson, check and {{practice}}",
+      "check": "Check and {{practice}}",
       "questions_one": "{{count}} question",
       "questions_other": "{{count}} questions",
       "doneToday": "Done today",
@@ -1061,6 +1123,8 @@
         "understood": "Every moment is understood. This is where your answers are least sure now.",
         "lessonWhat": "You read the lesson, do the check and then answer {{questions}} questions on the moment.",
         "checkWhat": "You do the check and then {{questions}} questions on the moment.",
+        "lessonSigns": "You read the lesson, do the check and then practise {{signs}}.",
+        "checkSigns": "You do the check and then practise {{signs}}.",
         "mistakesToday": "The questions you got wrong in today's exam. You answer them again and see the explanation after each answer.",
         "mistakesYesterday": "The questions you got wrong in yesterday's exam. You answer them again and see the explanation after each answer.",
         "mistakesEarlier": "The questions you got wrong in your latest exam. You answer them again and see the explanation after each answer.",
