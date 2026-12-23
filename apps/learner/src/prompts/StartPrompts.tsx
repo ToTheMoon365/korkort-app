@@ -13,7 +13,6 @@ import { useWindowTurn } from '../design/windowTurn';
 import { useLaunched } from '../launch/LaunchCover';
 import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
-import { useSyncedAccess } from '../sync/SyncProvider';
 import { sessionGapMs } from '../telemetry/telemetry';
 
 import { BreakPrompt } from './BreakPrompt';
@@ -46,16 +45,15 @@ export function StartPrompts() {
   const { t } = useTranslation();
   const db = useStore();
   const { state, apiUrl } = useAccount();
-  const { owner } = useSyncedAccess();
   const prompt = useSyncExternalStore(subscribe, () => promptOf(db));
   const launched = useLaunched();
   const shown = useWindowTurn(launched && prompt !== undefined);
   const [thanks, setThanks] = useState<'survey' | 'break'>();
 
   const reach: Reach =
-    apiUrl === undefined || state.status === 'signed out' || owner === false
+    apiUrl === undefined || state.status === 'signed out'
       ? 'no'
-      : state.status === 'signed in' && owner === true
+      : state.status === 'signed in'
         ? 'yes'
         : 'unknown';
 

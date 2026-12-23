@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
-import { signInFor } from '../access/locks';
+import { useExplainLock } from '../access/LockProvider';
 import { UnlockRow } from '../access/UnlockRow';
-import { useAccess, useOffer } from '../access/useAccess';
+import { useOffer } from '../access/useAccess';
 import type { Offer } from '../access/offer';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
@@ -43,7 +43,12 @@ import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
 import { HeroCard, ProgressMeter, Segments } from '../practice/HeroCard';
-import { countMistakes, countSaved, practiceQuestionsOf } from '../practice/offeredQuestions';
+import {
+  countAnswered,
+  countMistakes,
+  countSaved,
+  practiceQuestionsOf,
+} from '../practice/offeredQuestions';
 import {
   CoachDrawing,
   MistakesDrawing,
@@ -51,7 +56,7 @@ import {
   SavedDrawing,
 } from '../practice/PracticeDrawings';
 import { practicePageOf, type PracticeArea, type PracticePage } from '../practice/practicePage';
-import { scopeParams, type PracticeScope } from '../practice/session';
+import { useStartPractice } from '../practice/useStartPractice';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
@@ -70,7 +75,7 @@ const look = partColours.practice;
  */
 export function PracticeScreen() {
   return (
-    <AccessGate freeTier>
+    <AccessGate what="practice" freeTier>
       <Fit>
         <Practice />
       </Fit>
@@ -108,6 +113,7 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
       testAreas: release.definition.testAreas.map((area) => area.id),
       offered,
       answered,
+      freeAnswered: offer === 'free tier' ? countAnswered(offered, request.events) : undefined,
       estimate,
       pass: format.passMark / format.scored,
     }),
@@ -126,10 +132,11 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
   const router = useRouter();
   const db = useStore();
   const offer = useOffer();
-  const access = useAccess();
+  const explainLock = useExplainLock();
   const fit = useFit();
   const countWord = useCountWord();
   const examStart = useExamStart(release);
+  const start = useStartPractice(release.package);
   const format = release.definition.examFormat;
   const pass = format.passMark / format.scored;
   const exam = examOfferOf(release, offer);
@@ -146,10 +153,6 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
   );
   const [scrolled, setScrolled] = useState(false);
   const { page } = facts;
-
-  function start(scope: PracticeScope) {
-    router.push({ pathname: '/practice/session', params: scopeParams(scope) });
-  }
 
   return (
     <View style={[styles.screen, { direction }]} testID="practice">
@@ -189,16 +192,11 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
         <Card page={page} answered={facts.answered} pass={pass} exam={exam} release={release} />
         {offer === 'free tier' ? (
           <UnlockRow
-            title={t(
-              access === 'signed out' ? 'practice.page.signInForAll' : 'practice.page.unlockAll',
-              { number: facts.all },
-            )}
+            title={t('practice.page.unlockAll', { number: facts.all })}
             line={t('practice.page.freeQuestions', { count: facts.offered })}
             look={look}
             onPress={() => {
-              router.push(
-                access === 'signed out' ? signInFor({ pathname: '/practice' }) : '/purchase',
-              );
+              explainLock({ what: 'practice', target: { pathname: '/practice' } });
             }}
             testID="practice-unlock"
           />
@@ -206,7 +204,7 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
         <WhiteCard
           title={t('practice.page.areas')}
           legend={
-            page.card.kind === 'first' || page.card.kind === 'mixed'
+            page.card.kind === 'first' || page.card.kind === 'free' || page.card.kind === 'mixed'
               ? undefined
               : {
                   text: t('practice.page.passLegend', { percent: Math.round(100 * pass) }),
@@ -328,7 +326,11 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
               ? t('practice.page.practiseArea', {
                   area: areaName(release, page.start.testArea, language).text,
                 })
-              : t('practice.page.practiseMixed')
+              : t(
+                  page.card.kind === 'free'
+                    ? 'practice.page.practiseFree'
+                    : 'practice.page.practiseMixed',
+                )
           }
           disabled={facts.offered === 0}
           onPress={() => {
@@ -381,6 +383,23 @@ function Card({
           figure={figure}
           line={line}
           spoken={`${t('practice.page.startHere')}: ${t('practice.page.mixed')}. ${t('practice.page.answersSpoken', { done: card.answered, total: card.of })}. ${line}`}
+          testID="practice-card"
+        />
+      );
+    }
+    case 'free': {
+      const done = card.answered === card.of;
+      const label = t(card.answered === 0 ? 'practice.page.startHere' : 'practice.page.next');
+      const line = t(done ? 'lock.practiceUsedUp.text' : 'practice.page.freeLine');
+      return (
+        <HeroCard
+          label={label}
+          title={t('practice.page.freeTitle')}
+          art={practiceArt}
+          meter={<ProgressMeter share={card.answered / card.of} />}
+          figure={t('practice.page.ofCount', { done: card.answered, total: card.of })}
+          line={line}
+          spoken={`${label}: ${t('practice.page.freeTitle')}. ${t('practice.page.answersSpoken', { done: card.answered, total: card.of })}. ${line}`}
           testID="practice-card"
         />
       );

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-p3
+package: se-b
+version: 1
+state: draft
+code: P3
+category: signals
+name:
+  sv: 'Stopp med lykta'
+meaning:
+  sv: 'Stopp för den som lyktan är vänd mot. Tecknet används i mörker och när sikten är dålig.'
+image: media/sign-p3-1.svg
+similar: [se-b-sign-v1]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

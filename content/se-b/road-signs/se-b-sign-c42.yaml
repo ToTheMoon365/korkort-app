@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c42
+package: se-b
+version: 1
+state: draft
+code: C42
+category: prohibition
+name:
+  sv: 'Vändplats'
+meaning:
+  sv: 'Platsen är till för att vända. Du får inte parkera här.'
+image: media/sign-c42-1.svg
+similar: [se-b-sign-c43]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

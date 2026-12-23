@@ -148,6 +148,11 @@ export const roadSignSchema = z.strictObject({
   meaning: localizedTextSchema,
   /** The sign itself. Its name serves as the text alternative. */
   image: imageFile,
+  /**
+   * The IDs of the signs that a learner easily takes this one for (SWR-CMS-062).
+   * One of two such signs names the other, and it holds for both.
+   */
+  similar: z.array(slug).default([]),
 });
 
 /**
@@ -393,7 +398,20 @@ export const packageSchema = z.strictObject({
    * (SWR-CMS-050). Countries group their signs differently, so each package
    * defines its own.
    */
-  roadSignCategories: z.array(z.strictObject({ id: slug, name: localizedTextSchema })).default([]),
+  roadSignCategories: z
+    .array(
+      z.strictObject({
+        id: slug,
+        name: localizedTextSchema,
+        /** How to know the signs of the category, such as by their shape and colours (SWR-CMS-063). */
+        about: localizedTextSchema,
+        /** The ID of the moment that teaches the signs, if one does (SWR-CMS-064). */
+        moment: slug.optional(),
+        /** The ID of the sign that stands for the category, one of its own with its shape and colours (SWR-CMS-066). */
+        sign: slug,
+      }),
+    )
+    .default([]),
   examFormat: examFormatSchema,
   examFormatCheck: examFormatCheckSchema.optional(),
   /**

@@ -490,10 +490,10 @@ describe('the free moments (SWR-APP-183)', () => {
     globalThis.fetch = jest.fn(() => Promise.reject(new TypeError('Network request failed')));
   });
 
-  it('TC-APP-142 opens the first three moments of the plan without an account, and locks the others to the sign-in', async () => {
+  it('TC-APP-142 opens the first three moments of the plan without an account, and says in a popup what opens the others', async () => {
     await renderRouter(routes, { initialUrl: '/book' });
 
-    expect(screen.getByText('Logga in för alla 9 moment')).toBeOnTheScreen();
+    expect(screen.getByText('Lås upp alla 9 moment')).toBeOnTheScreen();
     expect(screen.getByText('Tre moment är fria att prova')).toBeOnTheScreen();
     for (const area of testRelease.package.testAreas) {
       await press(new RegExp(`^Kapitel \\d, ${area.name.sv},`));
@@ -508,7 +508,7 @@ describe('the free moments (SWR-APP-183)', () => {
     for (const moment of locked) {
       expect(
         screen.getByRole('button', {
-          name: `${moment.name.sv}. Låst, logga in för att låsa upp.`,
+          name: `${moment.name.sv}. Låst, ingår i premium.`,
         }),
       ).toBeOnTheScreen();
     }
@@ -518,7 +518,9 @@ describe('the free moments (SWR-APP-183)', () => {
 
     const [fourth] = locked;
     if (fourth === undefined) throw new Error('The test package has no locked moment.');
-    await press(`${fourth.name.sv}. Låst, logga in för att låsa upp.`);
+    await press(`${fourth.name.sv}. Låst, ingår i premium.`);
+    expect(screen.getByRole('header', { name: 'Momentet ingår i premium' })).toBeOnTheScreen();
+    await press('Logga in');
     expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
   });
 });

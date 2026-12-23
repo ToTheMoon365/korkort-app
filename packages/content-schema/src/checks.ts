@@ -138,6 +138,12 @@ function checkQuestion(question: Question, report: Report): void {
 }
 
 function checkRoadSign(sign: RoadSign, report: Report): void {
+  for (const other of duplicates(sign.similar)) {
+    report('similar', `lists road sign ${other} twice`, 'SWR-CMS-062');
+  }
+  if (sign.similar.includes(sign.id)) {
+    report('similar', 'names the sign itself', 'SWR-CMS-062');
+  }
   if (!mustBeComplete(sign.state)) return;
   requireAllLanguages(sign.name, 'name', 'the name', 'SWR-CMS-013', report);
   requireAllLanguages(sign.meaning, 'meaning', 'the meaning', 'SWR-CMS-013', report);
@@ -424,10 +430,14 @@ export function checkPackage(definition: ContentPackage): ContentProblem[] {
   for (const category of duplicates(roadSignCategories.map(({ id }) => id)))
     report('roadSignCategories', `lists ${category} twice`, 'SWR-CMS-050');
   roadSignCategories.forEach((category, index) => {
+    const at = `roadSignCategories[${String(index)}]`;
     for (const language of languages) {
+      const lacks = `of road sign category ${category.id} lacks ${languageNames[language]}`;
       if (category.name[language] === undefined) {
-        const message = `the name of road sign category ${category.id} lacks ${languageNames[language]}`;
-        report(`roadSignCategories[${String(index)}].name.${language}`, message, 'SWR-CMS-050');
+        report(`${at}.name.${language}`, `the name ${lacks}`, 'SWR-CMS-050');
+      }
+      if (category.about[language] === undefined) {
+        report(`${at}.about.${language}`, `the description ${lacks}`, 'SWR-CMS-063');
       }
     }
   });

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m1
+package: se-b
+version: 1
+state: draft
+code: M1
+category: road-markings
+name:
+  sv: 'Mittlinje eller körfältslinje'
+meaning:
+  sv: 'Mittlinjen skiljer körfält i motsatta riktningar. Körfältslinjen skiljer körfält i samma riktning.'
+image: media/sign-m1-1.svg
+similar: [se-b-sign-m3, se-b-sign-m7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 4 §
+origin:
+  work: original
+  ai: true

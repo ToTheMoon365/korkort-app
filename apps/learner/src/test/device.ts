@@ -2,11 +2,10 @@
 // choice of interface language and the local store.
 import { jest } from '@jest/globals';
 import { getLocales, type Locale } from 'expo-localization';
-import { deleteDatabaseSync } from 'expo-sqlite';
 import * as SecureStore from 'expo-secure-store';
 import Storage from 'expo-sqlite/kv-store';
 
-import { openStore, storeName } from '../store/StoreProvider';
+import { deleteStoresFromDevice, openStore } from '../store/StoreProvider';
 
 /** Sets the language of the device, for example 'so' or 'de'. */
 export function setDeviceLanguage(languageCode: string, textDirection: 'ltr' | 'rtl' = 'ltr') {
@@ -27,6 +26,15 @@ export function setDeviceLanguage(languageCode: string, textDirection: 'ltr' | '
     temperatureUnit: null,
   };
   jest.mocked(getLocales).mockReturnValue([locale]);
+}
+
+/**
+ * Lets the app's own check decide what is open, by the account and its
+ * entitlements, until clearStoredChoices(). Without it, the learner of a test
+ * without an API address has access to the whole package (setup.ts).
+ */
+export function lockAsTheApp() {
+  secureItems().set('test.locks', 'on');
 }
 
 /** Forgets the stored choices and the session, as on a new install. */
@@ -52,9 +60,9 @@ export function grantAccess(packageId = 'test', endsOn = '2099-12-31') {
   ]);
 }
 
-/** Removes the local store with its releases and answers, as on a new install. */
+/** Removes the local stores with their releases and answers, as on a new install and as the app's own reset does. */
 export function deleteStore() {
-  deleteDatabaseSync(storeName);
+  deleteStoresFromDevice(['kortklar.db', 'kortklar-2.db', 'kortklar-3.db']);
 }
 
 /**

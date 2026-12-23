@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-m33
+package: se-b
+version: 1
+state: draft
+code: M33
+category: road-markings
+name:
+  sv: 'Rörelsehindrad'
+meaning:
+  sv: 'Platsen är bara till för rörelsehindrade.'
+image: media/sign-m33-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

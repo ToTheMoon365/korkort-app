@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-f32
+package: se-b
+version: 1
+state: draft
+code: F32
+category: direction
+name:
+  sv: 'Farligt gods'
+meaning:
+  sv: 'Visar en rekommenderad väg för fordon med farligt gods.'
+image: media/sign-f32-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

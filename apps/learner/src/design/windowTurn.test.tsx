@@ -29,7 +29,7 @@ function Opened({ open }: { open: boolean }) {
 
 /** A window that comes by itself. */
 function Coming({ name, wants, first }: { name: string; wants: boolean; first?: boolean }) {
-  return useWindowTurn(wants, first) ? <Text>{name}</Text> : null;
+  return useWindowTurn(wants, { first }) ? <Text>{name}</Text> : null;
 }
 
 interface Windows {

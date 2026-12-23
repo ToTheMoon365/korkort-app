@@ -26,7 +26,15 @@ const release = {
     licenceCategory: 'B',
     contentLanguages: ['sv', 'en', 'ar', 'so'],
     testAreas: [{ id: 'area-1', name: inAllLanguages('Area 1') }],
-    roadSignCategories: [{ id: 'warning', name: inAllLanguages('Warning signs') }],
+    roadSignCategories: [
+      {
+        id: 'warning',
+        name: inAllLanguages('Warning signs'),
+        about: inAllLanguages('A triangle with a red border'),
+        moment: 'moment-1',
+        sign: 'sign-1',
+      },
+    ],
     examFormat: {
       questions: 1,
       scored: 1,

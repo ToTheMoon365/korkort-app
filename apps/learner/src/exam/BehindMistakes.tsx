@@ -5,7 +5,7 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { BookMoment } from '../book/book';
@@ -15,6 +15,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { FoldRow } from '../design/FoldRow';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { fontSizes } from '../design/tokens';
 import { Hairline, RowGround, WhiteCard } from '../design/WhiteCard';
 import { textIn } from '../i18n/contentText';
@@ -36,12 +37,11 @@ export interface MissedMoment {
 interface BehindMistakesProps {
   /** The moments, those with the most missed questions first. */
   moments: readonly MissedMoment[];
-  signedOut: boolean;
-  /** Opens the lesson of a moment, or the way to it when the moment is locked. */
+  /** Opens the lesson of a moment, or says why it is locked. */
   onOpen: (item: BookMoment) => void;
 }
 
-export function BehindMistakes({ moments, signedOut, onOpen }: BehindMistakesProps) {
+export function BehindMistakes({ moments, onOpen }: BehindMistakesProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { shown, folded } = foldList(moments);
@@ -51,7 +51,6 @@ export function BehindMistakes({ moments, signedOut, onOpen }: BehindMistakesPro
       <MomentRow
         item={item}
         missed={missed}
-        signedOut={signedOut}
         onPress={() => {
           onOpen(item);
         }}
@@ -85,12 +84,7 @@ export function BehindMistakes({ moments, signedOut, onOpen }: BehindMistakesPro
   );
 }
 
-function MomentRow({
-  item,
-  missed,
-  signedOut,
-  onPress,
-}: MissedMoment & { signedOut: boolean; onPress: () => void }) {
+function MomentRow({ item, missed, onPress }: MissedMoment & { onPress: () => void }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
@@ -99,7 +93,7 @@ function MomentRow({
   const count = t('plan.steps.mistakesFlag', { count: missed });
   const locked = item.lock === 'locked';
   const label = locked
-    ? `${t(signedOut ? 'access.lockedSignedOut' : 'access.lockedNone', { name: name.text })} ${count}`
+    ? `${t('access.lockedPremium', { name: name.text })} ${count}`
     : `${name.text}, ${stateWord(item.state)}, ${count}`;
   const content = (
     <>

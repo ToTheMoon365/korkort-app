@@ -1,0 +1,18 @@
+kind: provision
+id: vagmarkesforordningen-6-6
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 6 kap. 6 §
+wording: |-
+  Signaler vid korsning med järnväg eller spårväg är följande.
+
+  Y1 Ljussignal
+  Stopp. Trafikanter får inte passera stopplinjen eller, om sådan saknas, signalen.
+  Ljussignalen består av två ljusöppningar på samma höjd som avger växelvis blinkande rött ljus och en skärm i form av en triangel med rundade hörn och med spetsen nedåt. Skärmen kan vara försedd med vit bård.
+  Under de röda ljusöppningarna kan det finnas en cirkulär ljusöppning, från vilken det kan avges blinkande vitt ljus för att göra korsningen lättare att upptäcka.
+
+  Y2 Ljudsignal
+  Stopp. Trafikanter får inte passera stopplinjen eller, om sådan saknas, signalen.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

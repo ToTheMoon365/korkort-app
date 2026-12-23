@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t22
+package: se-b
+version: 1
+state: draft
+code: T22
+category: additional
+name:
+  sv: 'Text'
+meaning:
+  sv: 'Ger en anvisning som ingen annan tilläggstavla kan ge.'
+image: media/sign-t22-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

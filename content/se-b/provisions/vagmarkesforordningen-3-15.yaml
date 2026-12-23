@@ -1,0 +1,20 @@
+kind: provision
+id: vagmarkesforordningen-3-15
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 3 kap. 15 §
+wording: |-
+  Körfältssignaler visar följande signalbilder.
+
+  Rött kryss
+  Körfältet och i förekommande fall vägrenen intill körfältet får inte användas för trafik.
+
+  Gul pil eller pilar
+  Föraren skall byta körfält i den riktning pilen eller pilarna anger.
+
+  Grön pil
+  Körfältet får användas för trafik.
+  I stället för grön pil kan ett vägmärke förekomma.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

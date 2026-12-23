@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f31
+package: se-b
+version: 1
+state: draft
+code: F31
+category: direction
+name:
+  sv: 'Lämplig väg eller förbifart för visst fordonsslag eller trafikantgrupp'
+meaning:
+  sv: 'Visar en lämplig väg eller förbifart för det fordonsslag eller den trafikantgrupp som märket visar.'
+image: media/sign-f31-1.svg
+similar: [se-b-sign-f31a, se-b-sign-c7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

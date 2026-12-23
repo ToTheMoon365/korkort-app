@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-h12
+package: se-b
+version: 1
+state: draft
+code: H12
+category: service
+name:
+  sv: 'Husvagnsplats'
+meaning:
+  sv: 'Här finns platser för fordon som man kan bo i, men inte för tält.'
+image: media/sign-h12-1.svg
+similar: [se-b-sign-h28]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 24 §
+origin:
+  work: original
+  ai: true

@@ -6,15 +6,15 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { useCountWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
 import { Fact, FactGround, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
-import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import { colours } from '../design/tokens';
 
@@ -173,7 +173,6 @@ function TimeFact({
                   accessibilityState={{ checked: chosen }}
                   hitSlop={{ top: 2 * fit, bottom: 2 * fit }}
                   onPress={() => {
-                    if (!chosen) selectionHaptic();
                     onTime(place);
                   }}
                   style={({ pressed }) => [

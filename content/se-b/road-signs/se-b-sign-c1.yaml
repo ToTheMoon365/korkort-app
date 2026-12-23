@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c1
+package: se-b
+version: 1
+state: draft
+code: C1
+category: prohibition
+name:
+  sv: 'Förbud mot infart med fordon'
+meaning:
+  sv: 'Du får inte köra in här. Från andra hållet kan det komma trafik.'
+image: media/sign-c1-1.svg
+similar: [se-b-sign-c2]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

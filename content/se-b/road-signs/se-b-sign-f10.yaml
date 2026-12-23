@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f10
+package: se-b
+version: 1
+state: draft
+code: F10
+category: direction
+name:
+  sv: 'Platsmärke'
+meaning:
+  sv: 'Visar namnet på en ort eller en annan plats.'
+image: media/sign-f10-1.svg
+similar: [se-b-sign-f12, se-b-sign-e5]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

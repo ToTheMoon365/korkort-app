@@ -46,11 +46,13 @@ The model is simple on purpose, and it leaves room for what comes later. From th
 
 ## Road sign practice
 
-`signPractice(signs, random)` takes the road signs of the installed content release, each with its ID and sign category, and returns a session: every sign once, in random order, each with four choices in random order, of which exactly one is the sign itself (SWR-APP-044, SWR-APP-045). The same items serve both directions. In sign-to-name practice the screen shows the sign and the names of the four choices, and in name-to-sign practice it shows the name and the images of the four choices.
+`signRecords(answers)` says what the learner knows of each road sign, from their answers about signs (SWR-APP-270). A sign goes from new to started with the first right answer, and to known when the latest answers are right both from the picture to the name and from the name to the picture. It is missed when the latest answer was wrong. Only the first answer about a sign in a round counts, so that the sign that comes back in the same round does not hide the mistake. A known sign is due again after 1, 3, 8, 20 and 50 days (SWR-APP-271). `signCounts(signs, records)` counts a group's signs in each state.
 
-The three wrong choices come from the sign's own category while it has enough other signs, because signs of one category look alike and are the ones that learners mix up. When the category has too few, the rest come from the other categories at random. A package needs at least four signs, and the function refuses fewer.
+`signRound(request, random)` makes a round of ten signs (SWR-APP-272 to SWR-APP-274). `nextSigns(scope, records, now)` chooses them: the missed signs first, at most three known signs that are due, and then started and new signs in equal parts, in the order of the signs that the caller gives, which `inSignOrder(signs, categories)` puts in the order of the package. `nextDirection(record)` says whether the learner sees the picture with four names or the name with four pictures. The three wrong choices are the hardest that there are: the signs that this learner has mixed it up with, those that the content names as easily confused with it, its category, and last the others. `easilyConfused(sign, signs, answers)` gives the first two of these, for the page of a sign too. Two signs with the same name never stand among the same choices, so a round needs at least four signs with different names.
 
-The sign category comes with the road sign model of SWR-CMS-049. Until the content schema has it, the function takes the category as part of its input, so it does not depend on the schema.
+`askAgain(left, missed, random)` puts a missed sign back into the round after three others, with the same choices in a new order (SWR-APP-275).
+
+`freeSignCategory(categories, signs)` names the category that is open without an entitlement: the first one of the package that has signs (SWR-APP-267).
 
 ## Readiness and progress
 

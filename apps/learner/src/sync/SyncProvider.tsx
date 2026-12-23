@@ -10,21 +10,21 @@ import {
   type DeviceEntitlement,
   type SettingsPort,
 } from '@kortklar/local-store';
+import { useRouter } from 'expo-router';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Modal, StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet } from 'react-native';
 
 import { useAccount } from '../account/AccountProvider';
 import { usePackageName } from '../content/packageNames';
 import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
-import { colours, radius, spacing } from '../design/tokens';
+import { Fit } from '../design/fit';
+import { Sheet } from '../design/Sheet';
 import { useWindowTurn } from '../design/windowTurn';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 
 import { onBehindPages, onChange } from './changes';
-import { mayUse, markOwner } from './owner';
 import { localProfile, takeProfile } from './profile';
 import { localSettings, takeSettings } from './settings';
 
@@ -43,8 +43,6 @@ interface SyncState {
   revision: number;
   /** The entitlements of the last sync, which decide the access to a package (SWR-APP-100). */
   entitlements: readonly DeviceEntitlement[];
-  /** Whether the store may hold the signed-in account's study, or undefined while the app checks or nobody is signed in. */
-  owner: boolean | undefined;
   /**
    * Whether the first sync of the signed-in session has ended, or could not
    * run, so that the access of the account is known. The sign-in waits for
@@ -56,7 +54,6 @@ interface SyncState {
 const SyncContext = createContext<SyncState>({
   revision: 0,
   entitlements: [],
-  owner: undefined,
   checked: false,
 });
 
@@ -76,11 +73,13 @@ function keyOf(entitlements: readonly DeviceEntitlement[]): string {
  *
  * Only one sync runs at a time, and a sync asked for meanwhile runs after
  * it. When an access ended since the last sync, the learner is told
- * (SWR-APP-144). The entitlements of the last sync and whether the store
- * belongs to the signed-in account go to the access check (SWR-APP-100).
+ * (SWR-APP-144). The entitlements of the last sync go to the access check
+ * (SWR-APP-100). When another account's study shows (D-192), the pages read
+ * it from the start.
  */
 export function SyncProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  const router = useRouter();
   const packageName = usePackageName();
   const db = useStore();
   const { state, apiUrl, fetch } = useAccount();
@@ -88,7 +87,13 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
   const [ended, setEnded] = useState<string[]>([]);
   const [entitlements, setEntitlements] = useState(() => deviceEntitlements(db));
-  const [owner, setOwner] = useState<{ email: string; may: boolean }>();
+  // The store whose study shows, which changes when another account signs in.
+  const [shown, setShown] = useState(db);
+  if (shown !== db) {
+    setShown(db);
+    setEntitlements(deviceEntitlements(db));
+    setRevision((current) => current + 1);
+  }
   // The session whose first sync has ended.
   const [checkedToken, setCheckedToken] = useState<string>();
   const endedShows = useWindowTurn(ended.length > 0);
@@ -110,18 +115,6 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const token = state.status === 'signed in' ? state.token : undefined;
   const email = state.status === 'signed in' ? state.email : undefined;
 
-  // Whether the store may hold the study of the account that is signed in.
-  useEffect(() => {
-    if (email === undefined) return;
-    let active = true;
-    void mayUse(email).then((may) => {
-      if (active) setOwner({ email, may });
-    });
-    return () => {
-      active = false;
-    };
-  }, [email]);
-
   useEffect(() => {
     if (token === undefined || email === undefined || apiUrl === undefined) return;
     const connection = httpConnection({ apiUrl, token, fetch });
@@ -134,7 +127,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       },
     };
     // Changed by the timers and the cleanup, which the compiler does not follow.
-    const flags = { stopped: false, running: false, again: false, owner: false };
+    const flags = { stopped: false, running: false, again: false };
     let changeTimer: ReturnType<typeof setTimeout> | undefined;
     let foreground = AppState.currentState !== 'background';
 
@@ -148,12 +141,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         },
       };
       const outcome = await syncWithApi(store, connection, settings, Date.now, profile);
-      if (flags.stopped || email === undefined) return;
-      if (outcome.completed && !flags.owner) {
-        await markOwner(email);
-        flags.owner = true;
-        setOwner({ email, may: true });
-      }
+      if (flags.stopped) return;
       const synced = deviceEntitlements(store);
       setEntitlements((current) => (keyOf(current) === keyOf(synced) ? current : synced));
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
@@ -169,7 +157,6 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       }
       flags.running = true;
       try {
-        if (email === undefined || !(flags.owner || (await mayUse(email)))) return;
         await syncOnce(db);
         while (askedAgain()) await syncOnce(db);
       } catch {
@@ -217,34 +204,40 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       value={{
         revision,
         entitlements,
-        owner: owner?.email === email ? owner?.may : undefined,
-        // Without the API, as with the test server (D-137), there is nothing to sync, so the access is known.
+        // Without a server there is nothing to sync, so the access is known.
         checked: token !== undefined && (apiUrl === undefined || checkedToken === token),
       }}
     >
       {children}
-      <Modal
-        visible={endedShows}
-        transparent
-        animationType="fade"
-        onRequestClose={() => {
-          setEnded([]);
-        }}
-      >
-        <View style={styles.backdrop}>
-          <View style={styles.notice} accessibilityViewIsModal>
-            <AppText accessibilityRole="alert">
-              {t('sync.accessEnded', { package: names.join(', ') })}
-            </AppText>
-            <Button
-              label={t('sync.ok')}
-              onPress={() => {
-                setEnded([]);
-              }}
-            />
-          </View>
-        </View>
-      </Modal>
+      <Fit>
+        <Sheet
+          open={endedShows}
+          onClose={() => {
+            setEnded([]);
+          }}
+          title={t('sync.endedTitle')}
+          action={{
+            label: t('sync.ok'),
+            onPress: () => {
+              setEnded([]);
+            },
+            testID: 'access-ended-ok',
+          }}
+          quiet={{
+            label: t('lock.seePremium'),
+            onPress: () => {
+              setEnded([]);
+              router.push('/purchase');
+            },
+            testID: 'access-ended-premium',
+          }}
+          testID="access-ended"
+        >
+          <AppText style={styles.ended}>
+            {t('sync.accessEnded', { package: names.join(', ') })}
+          </AppText>
+        </Sheet>
+      </Fit>
     </SyncContext>
   );
 }
@@ -254,10 +247,9 @@ export function useSyncRevision(): number {
   return use(SyncContext).revision;
 }
 
-/** The entitlements of the last sync, and whether the store may hold the signed-in account's study. */
-export function useSyncedAccess(): Pick<SyncState, 'entitlements' | 'owner'> {
-  const { entitlements, owner } = use(SyncContext);
-  return { entitlements, owner };
+/** The entitlements of the last sync, by package. */
+export function useEntitlements(): readonly DeviceEntitlement[] {
+  return use(SyncContext).entitlements;
 }
 
 /**
@@ -269,16 +261,7 @@ export function useAccessChecked(): boolean {
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: spacing.l,
-    backgroundColor: colours.overlay,
-  },
-  notice: {
-    gap: spacing.m,
-    padding: spacing.l,
-    borderRadius: radius,
-    backgroundColor: colours.background,
+  ended: {
+    marginTop: 6,
   },
 });

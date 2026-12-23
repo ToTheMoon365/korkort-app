@@ -6,11 +6,12 @@
 // the hairline between two rows.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { createContext, use, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { PressGround } from './PressGround';
 import { colours, fontSizes, minTouchSize } from './tokens';
 

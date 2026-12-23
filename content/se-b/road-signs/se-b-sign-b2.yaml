@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-b2
+package: se-b
+version: 1
+state: draft
+code: B2
+category: give-way
+name:
+  sv: 'Stopplikt'
+meaning:
+  sv: 'Du måste stanna vid stopplinjen. Finns ingen linje stannar du innan du kör in på den korsande vägen. Sedan har du väjningsplikt.'
+image: media/sign-b2-1.svg
+similar: [se-b-sign-c34]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 6 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 19 §
+origin:
+  work: original
+  ai: true

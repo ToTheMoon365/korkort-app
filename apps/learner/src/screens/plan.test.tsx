@@ -195,7 +195,8 @@ function planOrder(): string[] {
   const release = installedRelease(db, 'test');
   if (release === undefined) throw new Error('The test package is not installed.');
   return (
-    planFacts.planOfToday(db, release, learnerAnswers.get(), new Date())?.plan.order.ranking ?? []
+    planFacts.planOfToday(db, release, learnerAnswers.get(), new Date(), 'everything')?.plan.order
+      .ranking ?? []
   );
 }
 
@@ -352,12 +353,31 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     expect(screen.getByTestId('plan-session-minutes')).toHaveTextContent('0 av 15 min');
     expect(screen.getByTestId('plan-step-0')).toHaveProp(
       'accessibilityLabel',
-      'Testmoment 1 i testområde 1, Lektion, kontroll och 10 frågor, Nu, 13 min',
+      'Testmoment 1 i testområde 1, Lektion, kontroll och 6\u00a0skyltar, Nu, 13 min',
     );
 
     await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
 
     expect(screen.getByTestId('lesson')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-236 says ten questions for a moment, and the signs of a moment about road signs', async () => {
+    // The first two moments are about the signs of the first two groups, and the others about none.
+    await openPlan();
+    expect(screen.getByTestId('plan-step-0')).toHaveAccessibleName(
+      'Testmoment 1 i testområde 1, Lektion, kontroll och 6\u00a0skyltar, Nu, 13 min',
+    );
+    await screen.unmount();
+    for (const moment of planOrder().slice(0, 2)) takeCheck(moment, [true, true]);
+    await openPlan();
+    await fireEvent.press(screen.getByTestId('plan-step-0'));
+
+    expect(screen.getByTestId('plan-step-0')).toHaveAccessibleName(
+      'Testmoment 1 i testområde 3, Lektion, kontroll och 10\u00a0frågor, Nu, 13 min',
+    );
+    expect(screen.getByTestId('step-sheet-reason')).toHaveTextContent(
+      /Du läser lektionen, gör kontrollen och svarar sedan på 10 frågor om momentet\.$/u,
+    );
   });
 
   it('TC-APP-151 starts a learner who has studied some with questions from every test area', async () => {
@@ -472,7 +492,7 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     ).toBeOnTheScreen();
     expect(within(sheet()).getByTestId('step-sheet-kind')).toHaveTextContent(/Inte gjort.*7 min/u);
     expect(within(sheet()).getByTestId('step-sheet-reason')).toHaveTextContent(
-      'Planen tar momenten i tur och ordning tills den vet var du står. Du gör kontrollen och sedan 10 frågor om momentet.',
+      'Planen tar momenten i tur och ordning tills den vet var du står. Du gör kontrollen och övar sedan på 6 skyltar.',
     );
     expect(within(sheet()).getByTestId('sheet-note')).toHaveTextContent(
       'Frågor från alla områden står före i planen, men du väljer själv.',

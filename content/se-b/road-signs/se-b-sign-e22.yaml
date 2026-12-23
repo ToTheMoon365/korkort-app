@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-e22
+package: se-b
+version: 1
+state: draft
+code: E22
+category: information
+name:
+  sv: 'Busshållplats'
+meaning:
+  sv: 'Hållplats för fordon i linjetrafik och för skolskjuts. Du får bara stanna för på- eller avstigning som inte hindrar dem.'
+image: media/sign-e22-1.svg
+similar: [se-b-sign-g7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 54 §
+origin:
+  work: original
+  ai: true

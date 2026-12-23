@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c12
+package: se-b
+version: 1
+state: draft
+code: C12
+category: prohibition
+name:
+  sv: 'Förbud mot trafik med fordon förspänt med dragdjur'
+meaning:
+  sv: 'Fordon som dras av djur får inte köra här.'
+image: media/sign-c12-1.svg
+similar: [se-b-sign-c14]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

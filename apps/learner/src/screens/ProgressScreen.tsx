@@ -9,7 +9,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 
-import { AccountGate } from '../access/AccessGate';
+import { ProgressGate } from '../access/AccessGate';
+import { useOffer } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
@@ -30,11 +31,10 @@ import { useSyncRevision } from '../sync/SyncProvider';
  * the screen says so, with the way to sign in (D-134, SWR-APP-152).
  */
 export function ProgressScreen() {
-  const { t } = useTranslation();
   return (
-    <AccountGate message={t('access.progressSignedOut')} target={{ pathname: '/progress' }}>
+    <ProgressGate>
       <ProgressOfPackage />
-    </AccountGate>
+    </ProgressGate>
   );
 }
 
@@ -53,6 +53,7 @@ function Progress({ release }: { release: InstalledRelease }) {
   const { t } = useTranslation();
   const router = useRouter();
   const db = useStore();
+  const offer = useOffer();
   const [summary] = useState(() =>
     progressSummary({
       questions: publishedQuestions(db, release.package),
@@ -70,7 +71,17 @@ function Progress({ release }: { release: InstalledRelease }) {
         <AppText variant="title" accessibilityRole="header">
           {t('progress.title')}
         </AppText>
-        <ReadinessView summary={summary} testAreas={testAreas} />
+        <ReadinessView
+          summary={summary}
+          testAreas={testAreas}
+          onPremium={
+            offer === 'free tier'
+              ? () => {
+                  router.push('/purchase');
+                }
+              : undefined
+          }
+        />
         <AreaProgressList areas={summary.areas} testAreas={testAreas} pass={summary.pass} />
         <Button
           variant="secondary"

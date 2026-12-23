@@ -12,7 +12,7 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useWithoutAccount } from '../access/useAccess';
 import { checkMinutes } from '../book/book';
@@ -32,12 +32,14 @@ import { Fit, useFit } from '../design/fit';
 import { answerHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { RisingFeedback } from '../design/RisingFeedback';
 import { colours, fontSizes, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { momentSignCounts } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
@@ -97,6 +99,8 @@ function Check({ release, open, fromLesson }: CheckProps) {
   const { moment, lesson } = open;
   const questions = lesson.check;
 
+  // A moment about road signs goes on to a round of its signs (D-189).
+  const [withSigns] = useState(() => momentSignCounts(db, release).has(moment.id));
   const [checkId, setCheckId] = useState(newCheckId);
   useStudyActivity({ package: release.package, activity: 'check', id: checkId });
   const [index, setIndex] = useState(0);
@@ -164,6 +168,13 @@ function Check({ release, open, fromLesson }: CheckProps) {
         onOpenProvision={openProvision}
         onAgain={again}
         onReadAgain={readAgain}
+        onPractiseSigns={
+          withSigns
+            ? () => {
+                router.push({ pathname: '/signs/practice', params: { moment: moment.id } });
+              }
+            : undefined
+        }
         onDone={() => {
           router.dismissTo('/book');
         }}
@@ -309,6 +320,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
           <BookFooter
             label={t('practice.answer')}
             disabled={selected === undefined}
+            feel="none"
             onPress={submit}
             testID="check-answer"
           />
@@ -485,6 +497,8 @@ interface CheckEndProps {
   onOpenProvision: (id: string) => void;
   onAgain: () => void;
   onReadAgain: () => void;
+  /** Starts a round of the moment's road signs, when the moment is about signs. */
+  onPractiseSigns: (() => void) | undefined;
   onDone: () => void;
 }
 
@@ -492,7 +506,10 @@ interface CheckEndProps {
  * The end of a check (SWR-APP-177): the moment's new state as its symbol and
  * its word, how many answers were right, and what the learner missed with
  * the right answer and its sources. With a gap, the button reads the lesson
- * again, and a row takes the check again.
+ * again, and a row takes the check again. After a moment about road signs,
+ * Öva skyltarna starts a round of its signs (SWR-APP-285): it is the button
+ * once the learner has understood the moment, with Klar as the quiet link
+ * over it, and the quiet link while the button reads the lesson again.
  */
 function CheckEnd({
   open,
@@ -501,6 +518,7 @@ function CheckEnd({
   onOpenProvision,
   onAgain,
   onReadAgain,
+  onPractiseSigns,
   onDone,
 }: CheckEndProps) {
   const { t } = useTranslation();
@@ -516,6 +534,15 @@ function CheckEnd({
     .map((answer) => lesson.check.find((question) => question.id === answer.question))
     .filter((question) => question !== undefined);
   const count = lesson.check.length;
+  const done = { label: t('book.done'), onPress: onDone, testID: 'check-done' };
+  const practise =
+    onPractiseSigns === undefined
+      ? undefined
+      : {
+          label: t('book.practiseSigns'),
+          onPress: onPractiseSigns,
+          testID: 'check-practise-signs',
+        };
   return (
     <View style={[styles.screen, { direction }]} testID="check-end">
       <BookBar kind="back" scrolled={false}>
@@ -615,10 +642,17 @@ function CheckEnd({
           <Icon icon={ChevronRight} directional colour={colours.mutedText} size={20} />
         </Pressable>
       </ScrollView>
-      {state === 'understood' ? (
-        <BookFooter label={t('book.done')} onPress={onDone} testID="check-done" />
+      {state !== 'understood' ? (
+        <BookFooter
+          label={t('book.readAgain')}
+          onPress={onReadAgain}
+          link={practise}
+          testID="check-read-again"
+        />
+      ) : practise === undefined ? (
+        <BookFooter {...done} />
       ) : (
-        <BookFooter label={t('book.readAgain')} onPress={onReadAgain} testID="check-read-again" />
+        <BookFooter {...practise} link={done} />
       )}
     </View>
   );

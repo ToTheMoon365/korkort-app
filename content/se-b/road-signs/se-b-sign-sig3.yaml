@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-sig3
+package: se-b
+version: 1
+state: draft
+code: SIG3
+category: signals
+name:
+  sv: 'Grön signal'
+meaning:
+  sv: 'Du får köra. En grön pil gäller bara åt det hållet.'
+image: media/sign-sig3-1.svg
+similar: [se-b-sign-sig14]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 6 §
+origin:
+  work: original
+  ai: true

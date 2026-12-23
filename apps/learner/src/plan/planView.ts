@@ -21,6 +21,7 @@ import { weakestOf } from '../home/home';
 import type { Part } from '../home/parts';
 import type { PracticeScope } from '../practice/session';
 
+import { offeredSteps } from './freePlan';
 import type { DoneToday, PlanFacts } from './planFacts';
 
 /** The five phases in the order in which a learner meets them (SWR-APP-191, SWR-APP-192). */
@@ -125,8 +126,11 @@ export function phaseOf(facts: {
 
 /** A row of today's session (C41). */
 export type SessionRow =
-  /** A planned step, with its minutes; the first is the step that Börja starts. */
-  | { kind: 'planned'; step: PlanStep; minutes: number; first: boolean }
+  /**
+   * A planned step, with its minutes; the first is the step that Börja
+   * starts. A locked one comes with premium (SWR-APP-266).
+   */
+  | { kind: 'planned'; step: PlanStep; minutes: number; first: boolean; locked: boolean }
   /** A step that the learner did today. */
   | { kind: 'done'; done: DoneToday };
 
@@ -145,6 +149,8 @@ export interface SessionView {
   examTomorrow: number | undefined;
   /** The step that the button at the foot starts: the first planned step, or the step for more. */
   start: PlanStep | undefined;
+  /** Whether that step comes with premium, so that the button says what opens it (SWR-APP-266). */
+  startLocked: boolean;
   /** The steps done today as one row, Gjort idag, once two or more are done (D-169). */
   fold: DoneFold | undefined;
 }
@@ -205,37 +211,46 @@ export function foldOf(done: readonly DoneToday[]): DoneFold | undefined {
  * Today's session as Din plan shows it (C41, SWR-APP-190): the steps done
  * today, which fold into one row from the second (D-169), then the planned
  * steps, with the steps of repetition of a learner who is kortklar as one
- * step (D-168). While an exam simulation is in
+ * step (D-168). The free version has the steps that it holds first, and those
+ * that come with premium last (SWR-APP-266). While an exam simulation is in
  * progress, the session is that exam, which the button continues.
  */
 export function sessionOf(facts: PlanFacts): SessionView {
-  const { plan, today, testDay } = facts;
+  const { plan, today, testDay, free } = facts;
   const minutes = (step: PlanStep) => Math.round(stepMinutes(step, plan.times));
-  const planned: PlanStep[] =
-    facts.examInProgress === undefined ? joinRepetition(plan.session) : [{ kind: 'exam' }];
-  const finished = planned.length === 0;
-  const more =
-    finished && plan.following !== undefined
-      ? { step: plan.following, minutes: minutes(plan.following) }
-      : undefined;
+  const offered = (steps: readonly PlanStep[]) => offeredSteps(steps, free, testDay !== today);
+  const finished = facts.examInProgress === undefined && plan.session.length === 0;
+  const planned =
+    facts.examInProgress !== undefined
+      ? [{ step: { kind: 'exam' } as const, locked: false }]
+      : finished
+        ? []
+        : offered(joinRepetition(plan.session));
+  const [next] = finished ? offered(plan.following === undefined ? [] : [plan.following]) : [];
+  const start = planned[0] ?? next;
   return {
     rows: [
       ...facts.doneToday.map((done): SessionRow => ({ kind: 'done', done })),
-      ...planned.map((step, index): SessionRow => ({
+      ...planned.map(({ step, locked }, index): SessionRow => ({
         kind: 'planned',
         step,
         minutes: minutes(step),
         first: index === 0,
+        locked,
       })),
     ],
     studied: Math.round(plan.studiedToday),
     goal: plan.goal.minutes,
     testDay: testDay === today,
     finished,
-    more,
+    more: next === undefined ? undefined : { step: next.step, minutes: minutes(next.step) },
+    // The free version has one short exam, which comes when it is left to try.
     examTomorrow:
-      !finished && plan.following?.kind === 'exam' ? minutes(plan.following) : undefined,
-    start: planned[0] ?? more?.step,
+      !finished && free === undefined && plan.following?.kind === 'exam'
+        ? minutes(plan.following)
+        : undefined,
+    start: start?.step,
+    startLocked: start?.locked === true,
     fold: foldOf(facts.doneToday),
   };
 }
@@ -361,6 +376,8 @@ export interface RoadMoment {
   step: Extract<PlanStep, { kind: 'moment' }>;
   minutes: number;
   testArea: string;
+  /** Whether it comes with premium (SWR-APP-266). */
+  locked: boolean;
 }
 
 /** The road of the plan (SWR-APP-165, D-166). */
@@ -406,7 +423,12 @@ export function roadOf(facts: PlanFacts): RoadView | undefined {
       lesson: startsWithLesson(facts.level, stateOf(id)),
     } as const;
     return [
-      { step, minutes: Math.round(stepMinutes(step, plan.times)), testArea: moment.testArea },
+      {
+        step,
+        minutes: Math.round(stepMinutes(step, plan.times)),
+        testArea: moment.testArea,
+        locked: facts.free !== undefined && !facts.free.moments.has(id),
+      },
     ];
   };
   const notDone = plan.order.ranking.filter(

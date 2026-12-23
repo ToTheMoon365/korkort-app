@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m29
+package: se-b
+version: 1
+state: draft
+code: M29
+category: road-markings
+name:
+  sv: 'Hastighet'
+meaning:
+  sv: 'Upplyser om den högsta tillåtna hastigheten.'
+image: media/sign-m29-1.svg
+similar: [se-b-sign-c31]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

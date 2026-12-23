@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-m12
+package: se-b
+version: 1
+state: draft
+code: M12
+category: road-markings
+name:
+  sv: 'Mittlinje och varningslinje'
+meaning:
+  sv: 'Är varningslinjen på din sida är det olämpligt att köra över den.'
+image: media/sign-m12-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 7 §
+origin:
+  work: original
+  ai: true

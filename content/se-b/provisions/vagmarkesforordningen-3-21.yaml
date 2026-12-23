@@ -1,0 +1,22 @@
+kind: provision
+id: vagmarkesforordningen-3-21
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 3 kap. 21 §
+wording: |-
+  Signaler för påkallande av särskild försiktighet är följande.
+
+  Rött fast ljus
+  Signalen anger att en väg är helt avstängd.
+
+  Gult blinkande ljus
+  Signalen används där en väg är delvis avstängd eller för att det ska vara lättare att upptäcka ett vägmärke eller en annan anordning.
+  Antalet ljusöppningar och deras placering är anpassade till den anordning signalen är placerad vid.
+  Signalen kan användas fristående eller tillsammans med en anordning som avger ljud för att ge anvisning för gående om korsande spårvagn eller buss.
+
+  Ljudfyr
+  En ljudfyr avger tonstötar eller motsvarande.
+  Signalen anger lämplig plats för gående att korsa en körbana.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

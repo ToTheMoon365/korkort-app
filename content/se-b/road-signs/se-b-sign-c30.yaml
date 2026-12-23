@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-c30
+package: se-b
+version: 1
+state: draft
+code: C30
+category: prohibition
+name:
+  sv: 'Slut på förbud mot omkörning med tung lastbil'
+meaning:
+  sv: 'Förbudet mot omkörning med tung lastbil slutar här.'
+image: media/sign-c30-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

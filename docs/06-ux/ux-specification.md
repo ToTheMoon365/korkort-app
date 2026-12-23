@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.57
+version: 0.60
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -144,9 +144,11 @@ The questions are long, and the screens must never cut a question, an option or 
 ### 5.6 Feedback, sound and vibration
 
 - **In practice**, the app marks the chosen option as right or wrong, and highlights the correct option, within 300 ms of the answer (SWR-APP-005).
-- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). Choosing an option gives a short click, the same for every option, and every button of the exam and of its review a deeper, softer thud (SWR-APP-257, D-188).
+- **In the exam**, no screen, sound or vibration may show whether an answer is right before the exam is submitted (SWR-APP-015). Choosing an option gives the same click for every option, and every button the same thud (SWR-APP-257, D-188).
+- **Haptics** follow one rule in the whole app (D-190, SWR-APP-261). A press of a button, an icon, a row or a link gives one soft thud, also close, back and a tap outside a sheet. A choice, such as an answer, a language, a day or a checkbox, gives one short click, the same for every option, and none when the option is chosen already. What a press leads to has a haptic of its own: a right or a wrong answer to Svara in practice and in a check, in place of the thud, a sign-in code, the end of the first questions, a passed exam and a finished answer from the coach. A control that waits, a swipe and the phone's own Back give none. Vibrationer in S24 turns all of them off.
 - **A press** has the shape of what the learner presses (D-186). A control with a shape of its own, such as a button, a pill or a card, changes its fill. A row or a link has no shape, so it gets a soft rounded ground behind its words (C49). No square corner sticks out past the round corners of a card, on any page.
-- **One window at a time** (D-188). A sheet or a dialog that comes by itself waits until none has been open for half a second, so that it never comes over what the learner opened: first the popup of an exam that the learner left (C51), and then Här står du (C44), the end of an access, the survey (S22) and the reason after a break (S23) (SWR-APP-260).
+- **One window at a time** (D-188). A sheet or a dialog that comes by itself waits until none has been open for half a second, so that it never comes over what the learner opened: first the popup of an exam that the learner left (C51) and the one that says that the free version is used up (C52), and then the popup of the free version (C53), Här står du (C44), the end of premium, the survey (S22) and the reason after a break (S23) (SWR-APP-260, SWR-APP-264, SWR-APP-265).
+- **A lock explains itself** (D-193). What the learner cannot open shows a small lock, and a press on it opens a popup that says why and what opens it (C52), on every page. No page asks the learner to sign in or to pay in a notice that always stands there. A popup has one short row of text under its title, without a line break in it.
 - **Proposal:** no sound effects in the pilot.
 
 ### 5.7 Interface texts
@@ -191,17 +193,17 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S15 | Exam review | Yes, with its design | WP-008 (#43), WP-126 (#279) |
 | S16 | Progress and readiness | Yes | WP-047 (#122) |
 | S17 | Coach | Yes, with its design apart from the AI notice, with the test coach of a development build and the history on the phone | WP-022 (#83), WP-137 (#304), WP-149 (#325) |
-| S18 | Road sign library | Yes, without a page for each sign and a search | WP-014 (#67) |
-| S19 | Road sign practice | Yes | WP-014 (#67) |
+| S18 | Vägmärken: the groups, the signs that come next and the search | Yes, with its design (D-196) | WP-074 (#204) |
+| S19 | A round of ten road signs, with its end in the pattern of S44 | Yes, with its design (D-196) | WP-075 (#205) |
 | S20 | Report an error | Yes | WP-024 (#85) |
 | S21 | Report an official result | Yes, from the progress and from Prov | WP-024 (#85), WP-126 (#279) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
-| S24 | Settings | Yes, with the languages, the other language of the questions, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices; without the appearance, the answers of S31 and the version of the app | Several |
+| S24 | Settings | Yes, with the languages, the other language of the questions, the read-aloud speed, the updates, the account with Premium, the legal texts and the open-source notices; without the appearance, the answers of S31 and the version of the app | Several |
 | S25 | Change the email address | Yes | WP-027 (#88) |
 | S26 | Privacy notice and terms | Yes, in Swedish | WP-011 (#46) |
 | S27 | Open-source notices | Yes | WP-013 (#54) |
-| S28 | Access and purchase | Yes, while the running API refuses a purchase until payments are on; the web checkout (W01) that it opens follows | WP-030 (#91), WP-028 |
+| S28 | Premium | Yes, as a plain page with what the free version and premium hold, while the running API refuses a purchase until payments are on; its design (WP-080) and the web checkout (W01) that it opens follow | WP-030 (#91), WP-028, WP-080 (#210) |
 | S29 | Launch screen | Yes, with its design | WP-053 (#182) |
 | S30 | Welcome tour | Yes, with its design | WP-055 (#185) |
 | S31 | Getting to know a new learner | Yes, every page, with its design; the answers follow the account to every phone | WP-096 to WP-099 (#239 to #242), WP-095 (#238), WP-134 (#293) |
@@ -219,6 +221,8 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S43 | Övning: the strong and weak test areas, and practice in each before an exam | Yes, with its design (D-175, D-176) | WP-137 (#304) |
 | S44 | The end of a practice session: the answers, the area's share before and after, and where the mistakes and the minutes went | Yes, with its design (D-175) | WP-137 (#304) |
 | S45 | AI-coachen: the coach's conversations, with a search and choices | Yes, with its design, which the PO approved on the phone on 2026-12-22 (D-180); its pictures come with WP-153 (#330) | WP-151 (#327) |
+| S46 | A group of road signs, as a poster | Yes, with its design (D-196) | WP-074 (#204) |
+| S47 | A road sign, in a sheet over the page | Yes, with its design (D-196) | WP-074 (#204) |
 
 ## 7. The screens of the pilot
 
@@ -232,7 +236,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the name and the picture that the learner chose, and the days left to the test (D-140);
   - the first step that the learner's level gives: the plan's first moment, questions from all test areas, or an exam simulation (SWR-APP-158);
   - where the learner stands, in the head (C36): the likely score with its range and the pass mark from the 20th answer, and before it how many answers are left (SWR-APP-174, SWR-APP-175). A tap on the head opens Framsteg (S16);
-  - the seven doors, one to each part of the app (C37), and the settings button (D-163);
+  - the seven doors, one to each part of the app (C37), and the settings button (D-163). The door of Vägmärken says how many signs the learner knows, "Du kan 84 av 324 skyltar", or "84 av 324" with "12 att öva igen" in the flag of wrong answers (C42, SWR-APP-284);
   - **Built by WP-136 (D-172):** the next step in the foot (C38), which is the step of now of today's session, the same step as Din plan's Börja (D-167), with its reason and Börja (SWR-APP-169, SWR-APP-170); once today's session is done, the foot's label asks Mer idag? over the step that comes next, with the reason Om du vill göra mer idag. On the test day, after the warm-up, Mer idag? offers another warm-up, since the plan has no new questions and no exam that day. Din plan's door (C37) shows the minutes studied today against the daily goal: Idag 7 av 30 min on a thin track in the plan's green, Klart för idag · 34 min in green once the goal is reached, and Provet idag on the test day, which has no goal (SWR-APP-211). After the 20th answer, Här står du (C44) shows the first result once (SWR-APP-182). The image is `docs/06-ux/mockups/04-home/s01-home-next.png`. The reasons:
     - the first step that the level gives: Här börjar planen. for the first moment, Så ser planen var du står. for questions from all areas, and Provet är snart. Se var du står. for an exam simulation (SWR-APP-158);
     - the warm-up on the test day: Lycka till idag. Bara frågor du kan. Under it, what to bring: Ta med giltig legitimation till provet. (SWR-APP-181);
@@ -247,18 +251,19 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
     - the moment of now in the plan's order, before the 20th answer: Nästa moment i planen.
     - the moment of now in the weakest test area: Trafiksäkerhet är ditt svagaste område.
     - the moment of now in another test area, by the order of the areas: Planen tar dina svagaste områden först.
-  - notices when there are any (C25): the access has ended (SWR-APP-144), or a new version of the app is available, with Update now and Not now (SWR-APP-147, SWR-APP-148).
+  - a notice (C25) when a new version of the app is available, with Update now and Not now (SWR-APP-147, SWR-APP-148).
 - **Actions:** open a part through its door, start the next step with Börja, open Framsteg with a tap on the head, and open the settings.
 - **States:**
   - first start with no answers;
   - normal;
   - an exam in progress: as the app opens, a popup (C51) asks whether to go on with it, or says that its time is over and offers the result. After Senare, the exam is the next step, and the button says Fortsätt provet (D-188);
-  - the free tier: nobody is signed in, or the account has no entitlement that holds today, and the release has a free tier (SWR-APP-095, SWR-APP-096). Practice and the exam offer the free questions and the shorter free exam, and a line says so. The road signs, and the progress without an account, show a lock, which opens the sign-in and then the function, or access and purchase for an account without access (SWR-APP-152);
-  - no access to the package and no free tier: instead of the entries to practice, the exam and the road signs, the reason. Nobody is signed in, with the button to sign in (S02); the account has no entitlement that holds today, with the button to access and purchase (S28); or the study on the device belongs to another account. Progress and the settings stay;
+  - the free version (D-191, D-193): nobody is signed in, or the account has no entitlement that holds today, and the release has a free tier (SWR-APP-095, SWR-APP-096). Every part gives a taste: the free questions, the short free exam, the first three moments of the plan and the first group of road signs, so no door is locked. Once without an account, and once for each account, a popup (C53) says what the free version holds. The foot leads first through what is free. When nothing free is left to do, the next step shows a small lock and "Ingår i premium", with "Med premium fortsätter planen här." and the button "Lås upp", which opens the popup of the lock (C52) (SWR-APP-266). The head says "Med premium ser du hur nära godkänt du är.", because the free questions are too few for a likely score. Without an account, a tap on the head opens the popup that says that Framsteg needs one;
+  - no access to the package and no free tier: instead of the entries to practice, the exam and the road signs, the reason: nobody is signed in, with the button to sign in (S02), or the account has no entitlement that holds today, with the button to Premium (S28). The settings stay;
+  - premium has ended (SWR-APP-144): a sheet (C31) over any page, "Premium har upphört", says that the answers and the progress are still there, and the free version goes on;
   - no content on the device, which only a broken installation shows;
   - a new version offered: downloading it, which ends with a restart; or the download failed, with a new try.
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-20, and with Boken's door, the green card on top and the doors that scroll on 2026-12-21 (D-153, D-157). The PO approved a new design the same day, which replaces the green card on top (D-162, D-163): the head (C36), the doors (C37) and the foot (C38) in `home-doors-c.png`. WP-060 built it, with a head that shrinks to a slim bar as Home scrolls, which the PO approved on the phone (D-164), and the screenshots `s01-home.png`, `s01-home-scrolling.png` and `s01-home-end.png` show it. They show Home before the likely score, which the app shows once every test area of the package has questions, so `home-doors-c.png` keeps the drawing of it. `exam-left.png` in [mockups/06-exam](mockups/06-exam/README.md) shows Home with an exam in progress (D-188).
-- **Requirements:** SWR-APP-001, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-152, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158, SWR-APP-174, SWR-APP-175, SWR-APP-258 to SWR-APP-260.
+- **Requirements:** SWR-APP-001, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-126, SWR-APP-127, SWR-APP-144, SWR-APP-152, SWR-APP-017, SWR-APP-147, SWR-APP-148, SWR-APP-158, SWR-APP-174, SWR-APP-175, SWR-APP-258 to SWR-APP-260, SWR-APP-262, SWR-APP-265, SWR-APP-266, SWR-APP-268.
 
 ### S02 Sign-in: email address
 
@@ -284,8 +289,9 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - **The button and the advice:** the button stands under the timer with room above it, and the advice to look in the spam folder stands under the button with an icon of an envelope and a magnifier. Change address and the wait for a new code stand at the bottom, where the tour's dots stood.
   - **Typing:** the sixth digit signs in, also from autofill or a pasted code. With the number keyboard open, the title stays where S02's stands, and only the cells and what is under them rise, as far as the button needs to stay clear of the keyboard. On a small screen the rest moves up too, while the back button stays where it stands.
 - **The right code:** after one second, a new account goes on to S31 (D-140). An account that exists is greeted by the name that its learner chose, "Välkommen tillbaka, Amina.", instead of "Du är inloggad." (SWR-APP-156), and goes on to S05 on a new device, or to Home.
-- **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong. The first right code for an address creates its account, so S31 follows, and a later one finds the account, until the app starts again.
-- **Requirements:** SWR-APP-081, SWR-APP-156.
+- **More than one account on a phone:** each account has its own study. The first account on the phone takes over what the learner did without one, and another account starts with its own. After a sign-out, the study of that account stays in view until another account signs in (D-192, SWR-APP-268).
+- **Trying it on a phone:** a development build without the API's address answers with a test server (D-137). The code 123456 signs in, 000000 is blocked, 111111 gets no answer, and every other code is wrong. The first right code for an address creates its account, so S31 follows, and a later one finds the account, until the app is reset in the settings. Three accounts, haidar@test.se, saif@test.se and test_tp@test.se, have premium, and every other address has the free version (D-191, SWR-APP-269).
+- **Requirements:** SWR-APP-081, SWR-APP-156, SWR-APP-268, SWR-APP-269.
 
 ### S04 Accept the terms
 
@@ -333,7 +339,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - read aloud;
   - save the question;
   - end the session with the close button, which shows its end (S44).
-- **Haptics:** Svara gives one for a right answer and a softer one for a wrong one (D-176), and the round tools at the top a light tick, the same for each (D-188), unless Vibrationer is off.
+- **Haptics:** as in the whole app (section 5.6), the click for the option that the learner chooses and the thud for every button and round tool. Svara gives one of its own in place of the thud, for a right answer and a softer one for a wrong one (D-176, D-190).
 - **States:** no option selected, with Svara dimmed; an option selected; answered, which leads to S08.
 - **Notes:** the learner selects an option and then taps Svara, so that a slip of the finger does not count. The report of an error opens from the answer (S08).
 - **Requirements:** SWR-APP-003, SWR-APP-005, SWR-APP-006, SWR-APP-062, SWR-APP-064, SWR-APP-072, SWR-APP-128, SWR-APP-129, SWR-APP-215, SWR-APP-216, SWR-APP-224, SWR-APP-225.
@@ -380,7 +386,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the rules: "Rätt och fel ser du när du har lämnat in." and "Tiden går även om du lämnar appen.";
   - for the free exam, "Gratisprovet" with its own numbers and times.
 - **Actions:** Starta provet; Inte nu, which closes the sheet; choose the time.
-- **States:** the times closed or open; the free exam.
+- **States:** the times closed or open; the free exam, before which a popup (C52) says that it is taken when the learner has submitted it already, with "Gör om gratisprovet" quiet under Logga in or Se premium (SWR-APP-264).
 - **Requirements:** SWR-APP-012, SWR-APP-013, SWR-APP-022, SWR-APP-100, SWR-APP-208, SWR-APP-246.
 
 ### S12 Exam question
@@ -393,7 +399,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - Föregående and the way on side by side, as two halves at the place of the main button: Hoppa över in white until the question has an answer, then Nästa, and Till översikten on the last question.
 - **Actions:** select or change an option, mark the question or take the mark away, go to the previous or next question, open the overview, read aloud, switch the content language, leave the exam.
 - **States:** not answered; answered; marked, with the note "Markerad, finns i översikten" for a moment; the first question, where Föregående waits, dimmed; the last question, which has no Översikt at the top, so that its button is the only way there; a question that is not translated, whose language button says so on a tap; the time that runs out, in colours that warm up. The exam shows no right or wrong, anywhere (SWR-APP-015).
-- **Haptics:** a short click when the learner chooses an option, the same whether the answer is right or wrong, and one deeper, softer thud for every button: those at the top and at the bottom, those of the overview (S13) and its bubbles, and those of the exam's sheets, unless Vibrationer is off (D-186 to D-188).
+- **Haptics:** as in the whole app (section 5.6), a short click when the learner chooses an option, the same whether the answer is right or wrong, and one deeper, softer thud for every button: those at the top and at the bottom, those of the overview (S13) and its bubbles, and those of the exam's sheets, unless Vibrationer is off (D-186 to D-188).
 - **Motion:** a question changes at once. The overview comes in from the side while the question leaves to the other, side by side, with the spring of the welcome tour in 400 ms (D-135). The round button and the clock stand still, and the words between them fade out and the new ones in, where they stand. The overview stands ready before the tap, so that nothing is built while the two change places. With reduced motion the pages only fade.
 - **Leaving:** the close button opens a sheet (C31): "Vill du avsluta provet?", "Du får inget resultat.", "Dina svar räknas som övning." and "Felen hamnar i Dina fel.", with Fortsätt provet and, quiet under it, Avsluta utan resultat, which goes back to where the exam began.
 - **Notes:** every answer and mark is stored at once, so the exam survives a restart of the app (SWR-APP-018, SWR-APP-247). When the time runs out, the app submits the exam with the answers given (SWR-APP-017). When the learner closes the app in the middle of an exam, a popup (C51) asks about it the next time that it opens (D-188), and an exam still on the screen goes on without a question. The phone's Back goes between the question and the overview, so that an exam is never left by mistake.
@@ -420,7 +426,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Gå igenom svaren": "Fel svar" with their number and "Alla frågor", which open the review (S15);
   - "Öva på de 20 felen" as the button while the exam has missed questions left to practise, with Klar quiet over it, and Klar as the button after that.
 - **Motion:** the bar runs to the score in less than a second, and then the word comes in; a passed exam gives the haptic of a right answer. With reduced motion everything stands still at once. An exam opened from Dina prov stands still too.
-- **States:** passed; failed; submitted when the time ran out; without missed questions; the free exam.
+- **States:** passed; failed; submitted when the time ran out; without missed questions; the free exam, where the row "Lås upp hela provet" leads on to the whole exam (C52).
 - **Requirements:** SWR-APP-020, SWR-APP-212, SWR-APP-245, SWR-APP-251 to SWR-APP-255.
 
 ### S15 Exam review
@@ -457,8 +463,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - **The earlier questions and answers** of the question, kept on the phone, under a line with the day on which they were asked, such as "Idag" or "Igår" (D-179).
   - **Until the answer starts to arrive**, three dots that rise in turn in the coach's bubble, which stand still with reduced motion (D-177).
   - **The answer**, which appears as it arrives (C29). It has a label that says it is generated by AI, and the provisions that it cites appear under it and open their wording.
-  - **The number of questions left today.** The default limit is 20 a day (SWR-AI-009).
-- **Actions:** accept the AI notice, write and send a question, open a cited provision, go back. Skicka gives a light haptic and a finished answer a success haptic, unless Vibrationer is off; an answer that finishes while the app is in the background gives a notification "Coachen har svarat", without the question or the answer. The app asks for leave to notify at the first question (D-179).
+  - **The number of questions left today:** 3 a day in the free version and 20 with premium (D-178, SWR-AI-009).
+- **Actions:** accept the AI notice, write and send a question, open a cited provision, go back. Skicka gives the thud of a button and a finished answer a success haptic, unless Vibrationer is off; an answer that finishes while the app is in the background gives a notification "Coachen har svarat", without the question or the answer. The app asks for leave to notify at the first question (D-179).
 - **States:**
   - the AI notice;
   - empty;
@@ -466,28 +472,60 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the answer arriving;
   - the answer complete;
   - the daily limit reached;
-  - the free questions of the day used up, in a development build: a sheet (C31) "Dagens frågor är slut" says "I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen i morgon.", with the button "OK";
+  - the questions of the day used up: a popup (C52) "Dagens frågor är slut". In the free version it says "Nya frågor imorgon, och fler med premium.", with 3 and 20 a day side by side and Se premium. With premium it says "Du får nya frågor imorgon.", with OK (SWR-APP-231, SWR-APP-264);
+  - without an account: "Fråga coachen" on the answer (S08, S15) shows a small lock, and a press opens the popup "AI-coachen kräver ett konto" (C52). After the sign-in, the coach opens about the same question (SWR-APP-152);
   - the coach unavailable, because of the network, the service or the monthly cost cap (SWR-APP-042). Everything else keeps working.
-- **Notes:** the coach answers in the content language shown (SWR-APP-036). It answers only about the question and the theory for the licence, and declines any other topic in a sentence or two (SWR-AI-005), so that it is no general chat. A development build without the API's address has a test coach on the phone, so that the coach can be tried before the pilot's server runs (D-177): it opens after the AI notice without sign-in, writes word by word after 1.5 seconds that the AI coach is not set up yet, under the label "Förhandsvisning" instead of "Svar skapat av AI", and allows 3 questions a day, which the phone counts, with the count shown from the start. A release build without the address says that the coach opens when the pilot's server runs (D-116).
-- **Requirements:** SWR-APP-035 to SWR-APP-042, SWR-APP-222, SWR-APP-228 to SWR-APP-235.
+- **Notes:** the coach answers in the content language shown (SWR-APP-036). It answers only about the question and the theory for the licence, and declines any other topic in a sentence or two (SWR-AI-005), so that it is no general chat. A development build without the API's address has a test coach on the phone, so that the coach can be tried before the pilot's server runs (D-177): it writes word by word after 1.5 seconds that the AI coach is not set up yet, under the label "Förhandsvisning" instead of "Svar skapat av AI". The phone counts the questions of the day, and the count shows from the start. A release build without the address says that the coach opens when the pilot's server runs (D-116).
+- **Requirements:** SWR-APP-035 to SWR-APP-042, SWR-APP-222, SWR-APP-228 to SWR-APP-235, SWR-APP-262, SWR-APP-264.
 
-### S18 Road sign library
+### S18 Vägmärken
 
-- **Purpose:** look up road signs.
-- **Shows:** all signs of the package in their categories, such as warning signs and prohibitory signs. Each sign has its image, name and meaning, in the content language shown (C30). When the learner has asked the coach about a question with a road sign, the row "AI-coachen" with the number of those conversations, which opens S45 with "Vägmärken" chosen (D-180).
-- **Actions:** browse the categories, open a sign, start sign practice, open AI-coachen. **Proposal:** search by name.
-- **States:** normal; no access to the package, as on S06.
-- **Requirements:** SWR-APP-043, SWR-APP-100, SWR-APP-239.
+- **Purpose:** learn what every road sign says, a round at a time, and look up a sign (D-189, D-196).
+- **Shows**, in the yellow of the part under its tag:
+  - the title "Vad skylten säger", and under it on a row each, the number of signs and groups, and that the app chooses the next sign from the learner's answers;
+  - a card on top that names what the button starts, with the signs that the learner knows of all those that the learner may study on a bar, and five of the signs that come next as small pictures with the number of the others, such as "+5":
+    - before the first answer: "Börja här" with the first group;
+    - with signs to practise again: "Att öva igen" with their number, such as "12 skyltar";
+    - on the way: "Öva härnäst" with the group of most of the coming signs;
+    - when the learner knows every sign: "Du kan alla skyltar" with "Håll dem i minnet";
+  - "Grupperna": the sign categories in the order of the package, each with its typical sign, its name, a bar and how many of its signs the learner knows;
+  - the row "AI-coachen" with the number of the conversations about road signs, once the learner has any, which opens S45 with "Vägmärken" chosen (D-180);
+  - in the free version, the row "Lås upp alla 324 skyltar", and a lock on the corner of the groups after the first (SWR-APP-267).
+- **The search:** the magnifier in the bar gives its place to a field with the keyboard up, in the same bar, and the page fades in. It finds a sign by its name, its code, such as C39, or a word of its meaning. Each hit has its picture, its name, its code and group, and the symbol of its state, and opens in S47. A word that begins with the text comes before one that only holds it. In the free version, a hit in a locked group has the lock on its corner.
+- **Actions:** "Öva skyltar" starts a round (S19). A tap on a group opens S46, and on a locked one the popup of the lock (C52).
+- **States:** the four of the card; the free version; the search empty, with hits and without.
+- **Design:** the drawings in [mockups/07-road-signs](mockups/07-road-signs/README.md), which the PO approved on 2026-12-23 (D-196).
+- **Requirements:** SWR-APP-043, SWR-APP-100, SWR-APP-239, SWR-APP-262, SWR-APP-267, SWR-APP-272, SWR-APP-277 to SWR-APP-279.
 
-### S19 Road sign practice
+### S46 A group of road signs
 
-- **Purpose:** learn the signs.
-- **Shows:** two kinds of task:
-  - a sign, and four names to choose from;
-  - a name, and four signs to choose from.
-- **Actions:** choose an answer, go to the next sign, end.
-- **States:** before the answer; right; wrong. After a wrong answer, the app shows the correct sign with its name and meaning.
-- **Requirements:** SWR-APP-044, SWR-APP-045, SWR-APP-046.
+- **Purpose:** see a whole group at once, and where the gaps are.
+- **Reached from:** a group of S18.
+- **Shows:** the name of the group, and how to know its signs on the road, with a row for each sentence; a card with how many of its signs the learner knows, a bar with a stretch for each state, and the number of signs in each state (C55); the row "Läs lektionen" when the group's moment has a lesson in the package; and the signs as a poster (C54).
+- **Actions:** a tap on a sign opens S47, the row opens the lesson (S40), and the button starts a round with the signs of the group, such as "Öva förbudsmärken".
+- **States:** every sign new; on the way; every sign known; locked, when a link leads to a group that comes with premium.
+- **Requirements:** SWR-APP-043, SWR-APP-267, SWR-APP-270, SWR-APP-280.
+
+### S47 A road sign
+
+- **Purpose:** one sign, large, with what it means and what it is easily taken for.
+- **Opened from:** the poster of S46, a hit of the search in S18, and a sign at the end of a round.
+- **Shows:** the code in a tag, the state with its symbol and its word, Lyssna, the picture on a tile, the name, the meaning, the paragraph behind it, and the card "Lätt att blanda ihop med": the signs that this learner has mixed it up with, and then those that look like it.
+- **Actions:** "Föregående" and "Nästa", or a swipe, go through the signs of the page behind. The old sign fades out as the new one comes, and the tile, the texts and the buttons keep their places. "Klar" on the last sign closes the sheet. A tap on a sign of the card opens the two side by side (C56), and a tap on the paragraph opens its wording: the sign moves aside and the sheet takes the height that they need, and "Klar" brings the sign back.
+- **States:** first, in the middle and last in the list; without signs that look like it; beside another sign; the wording of the law.
+- **Requirements:** SWR-APP-043, SWR-APP-281, SWR-APP-282.
+
+### S19 A round of road signs
+
+- **Purpose:** learn ten signs at a time, those that the learner needs most (D-189).
+- **Reached from:** the buttons of S18 and S46, "Öva skyltarna" at the end of the check of a moment about signs (S41), and "Öva 10 till" at the end of a round.
+- **Shows:** the close button, the name of the part or of the group with how far the round has come, such as "3 av 10", the language button (C12) and Lyssna, and under the bar ten small parts that fill with each sign (D-196). Then one of two kinds of question:
+  - the picture on a tile, "Vad betyder skylten?" and four names;
+  - "Vilken skylt är det?" with the name, and four pictures, two on a row.
+- **Actions:** choose, then "Svara". The feedback rises from the foot as in practice (S08): after a right answer the meaning and the paragraph, and after a wrong one "Inte riktigt" with the two signs side by side under "Du valde" and "Rätt svar" (C56). "Nästa skylt" goes on, and "Se resultatet" after the last sign.
+- **States:** before a choice, chosen, right and wrong, for both kinds; a missed sign that comes back, with "en gång till" after its number; a text that is not translated, in Swedish with a note; the free version, which asks only about the signs of the first group.
+- **The end**, in the pattern of S44: the title "Omgången är klar" with the signs and the minutes; a card with how many were right at the first try, how many signs the learner knows now, and what the round gave, such as "Du kan 3 skyltar till."; "Skyltarna i omgången" with the symbol of their new state on the corner, the missed ones first, where a tap opens S47; and Din plan with today's minutes. "Klar" goes back to where the round began, or to Teorikunskap after a check, and "Öva 10 till" over it starts the next round. The close button shows the end too, and a round without answers goes back without it.
+- **Requirements:** SWR-APP-044 to SWR-APP-046, SWR-APP-267, SWR-APP-272 to SWR-APP-276, SWR-APP-282, SWR-APP-283.
 
 ### S20 Report an error
 
@@ -543,12 +581,12 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Vibrationer": on, the default, or off, which holds for every haptic of the app and stays on the phone (SWR-APP-227, D-176);
   - the study reminders, "Påminnelser": on or off, and their time. When the operating system does not let the app notify, a line says so, and a tap opens the app's notification settings (SWR-APP-051, SWR-APP-202, D-165);
   - the updates: ask before each update, the default, or update automatically (SWR-APP-146, D-125);
-  - the account: the email address and the change of it (S25), access and purchase (S28), and signing out;
+  - the account: the email address and the change of it (S25), Premium (S28), and signing out;
   - the answers of S31, the name, the picture, the licence, the level and the day of the test, each of which the learner can change, and the day of the test also remove (SWR-APP-157, SWR-APP-049);
   - the privacy notice and the terms (S26, SWR-APP-083);
   - "About the app": the open-source notices (S27, SWR-APP-142) and the version of the app;
   - **Proposal:** reporting the result of an official test (S21).
-- **Notes:** the development build also shows a choice of content package and a button that shows the welcome tour again. Learners never see them.
+- **Notes:** the development build also shows a choice of content package, a button that shows the welcome tour again and Nollställ appen, which makes the app as on a new phone. Learners never see them.
 
 ### S25 Change the email address
 
@@ -567,21 +605,20 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** each open-source package that the app contains, with its name, version and licence. Then, under the heading "Libraries in the Android app" and a short introduction, each native library of the Android build with its Maven name, version and licence. The full licence text opens under each package or library, in its original language, which is usually English, and a library's text ends with the notices of its NOTICE files.
 - **Requirements:** SWR-APP-142.
 
-### S28 Access and purchase
+### S28 Premium
 
-- **Purpose:** in the pilot, a learner can try the purchase in test mode. No money is charged.
-- **Shows:** the learner's access to the package and its last day, or that there is none; that the purchase in the pilot is a test in which no money is charged; and a button that opens the web checkout (W01) in the browser.
-- **Opened from:** the account in the settings (S24), and the start screen when the account has no access (S01).
+- **Purpose:** say what premium gives, and start a purchase of it. In the pilot, nobody pays, and the purchase opens at the launch (D-145).
+- **Shows:** whether the learner has premium, "Du har premium till och med 30 juni 2027.", or the free version, "Du har gratisversionen."; without premium, what the free version and premium hold of each part, in the numbers of the package's release (SWR-APP-263); and the button "Skaffa premium", which opens the web checkout (W01) in the browser.
+- **Opened from:** the popups of a lock (C52) and of the free version (C53), the page of a locked part, and the account in the settings (S24).
 - **States:**
-  - access through an invitation or a purchase, with its last day;
-  - no access;
-  - the access has ended (SWR-APP-144);
-  - nobody is signed in, with the button to sign in (S02);
-  - the study on the device belongs to another account;
-  - the checkout opened in the browser: the access arrives at the next sync, when the learner returns to the app;
-  - purchases are not open yet, the session has ended, or no connection.
-- **Notes:** the app decides access only from what the API returns (SWR-APP-100).
-- **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144.
+  - premium through an invitation or a purchase, with its last day;
+  - the free version;
+  - nobody is signed in: the same numbers, "Premium hör till ditt konto, så logga in." and the button to sign in (S02);
+  - the checkout opened in the browser: premium arrives at the next sync, when the learner returns to the app;
+  - purchases are not open yet, "Premium går inte att köpa än. Köpet öppnar när Kortklar lanseras."; the session has ended; or no connection.
+- **Design:** a plain page. The PO finds it ugly and wants it designed later (2026-12-23), which WP-080 (#210) does, with the rules of the app stores for a purchase.
+- **Notes:** the app decides premium only from what the API returns, in every build (SWR-APP-100, D-191).
+- **Requirements:** SWR-APP-099, SWR-APP-100, SWR-APP-144, SWR-APP-263.
 
 ### S29 Launch screen
 
@@ -642,13 +679,13 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
     - Håll formen: Du är kortklar. Håll kunskapen varm.
     - Provdagen: Lycka till. Bara frågor du kan.
   - the suggestion to book the test, for a learner without a test date who is kortklar, as a white card with the plan's calendar over the phase: Dags att boka provet? Du är kortklar: du skulle klara provet 9 gånger av 10. Välj en dag som passar dig, så följer planen dig dit. With Lägg in provdatum, which opens the test date (SWR-APP-196);
-  - today's session (C41): "Dagens pass" with the minutes of the day against the daily goal, such as "7 av 20 min", and a line in the plan's green. Each step has the drawing of the part where it is done, its name, what it holds, such as "Kontroll och 10 frågor" or "Lektion, kontroll och 10 frågor", a flag where it is due (C42), such as "21 fel" in red on "Felen från provet igår", "6 med luckor" in orange on "Momenten bakom felen", and "10 frågor" on "Dina svaga frågor", which holds "Frågor du har svarat fel på eller är osäker på", and its minutes. The step that Börja starts stands on the app's light blue with "Nu" over its minutes. A moment done shows the state that its check gave (C33), such as Förstått, and another step done shows Klart in green. From the second step done in a day, the steps done fold into one row, "Gjort idag · 7 steg", with the drawings of the two latest parts as a stack, the latest in front, and, as flags (C42), how many checks gave each state, such as "3 förstådda" in green and "1 delvis" in orange; a day without a check has no flags. A tap opens the steps done, each as above, the chevron turns and they fade in, as a chapter of Boken opens, and a tap closes them again. The row is closed each time Din plan comes into view (D-169, SWR-APP-205). When an exam would follow the planned steps: "Imorgon väntar ett helt prov, 50 min." When no further step fits: "Klart för idag", the minutes of the day, and "Mer idag?" with the next step and its minutes, which "Ett steg till" at the bottom starts. A learner who is kortklar keeps the knowledge warm with "Repetition", which holds "20 frågor": the plan's steps of repetition as one step (D-168). On the test day: the warm-up alone, "Uppvärmning", flagged "10 frågor du kan" in green, with its minutes and without the daily goal, and "Ta med giltig legitimation till provet." (SWR-APP-181, SWR-APP-187, SWR-APP-190, SWR-APP-205);
+  - today's session (C41): "Dagens pass" with the minutes of the day against the daily goal, such as "7 av 20 min", and a line in the plan's green. Each step has the drawing of the part where it is done, its name, what it holds, such as "Kontroll och 10 frågor" or "Lektion, kontroll och 10 frågor", or for a moment about road signs "Lektion, kontroll och 10 skyltar" (SWR-APP-285), a flag where it is due (C42), such as "21 fel" in red on "Felen från provet igår", "6 med luckor" in orange on "Momenten bakom felen", and "10 frågor" on "Dina svaga frågor", which holds "Frågor du har svarat fel på eller är osäker på", and its minutes. The step that Börja starts stands on the app's light blue with "Nu" over its minutes. A moment done shows the state that its check gave (C33), such as Förstått, and another step done shows Klart in green. From the second step done in a day, the steps done fold into one row, "Gjort idag · 7 steg", with the drawings of the two latest parts as a stack, the latest in front, and, as flags (C42), how many checks gave each state, such as "3 förstådda" in green and "1 delvis" in orange; a day without a check has no flags. A tap opens the steps done, each as above, the chevron turns and they fade in, as a chapter of Boken opens, and a tap closes them again. The row is closed each time Din plan comes into view (D-169, SWR-APP-205). When an exam would follow the planned steps: "Imorgon väntar ett helt prov, 50 min." When no further step fits: "Klart för idag", the minutes of the day, and "Mer idag?" with the next step and its minutes, which "Ett steg till" at the bottom starts. A learner who is kortklar keeps the knowledge warm with "Repetition", which holds "20 frågor": the plan's steps of repetition as one step (D-168). On the test day: the warm-up alone, "Uppvärmning", flagged "10 frågor du kan" in green, with its minutes and without the daily goal, and "Ta med giltig legitimation till provet." (SWR-APP-181, SWR-APP-187, SWR-APP-190, SWR-APP-205);
   - Din vecka (C39): the week's study time and the mean a day, the bars of the 7 days by part, the daily goal, where the time went, and the weeks before (SWR-APP-197 to SWR-APP-200). Before the first study: "Här ser du hur länge du pluggar varje dag, och i vilka delar av appen.";
   - the road of the plan, "Vägen till provet", with "16 av 60 moment förstådda": drawn as Home draws it, in one drawing, so that the road, its stops and the car share one centre line. Green behind the car, with the moments understood and those partly and not understood counted in flags with their symbols (C42), such as "2 delvis" and "1 inte förstått"; the car at the moment of now, in a white card outlined in the app's blue with "Nu", its minutes and its test area; the next moments with their test areas; "och 36 moment till"; and the finish line with the flag at the test, such as "Provet 5 februari" with "Provträning från 22 januari" (SWR-APP-165);
   - the plan's own pages as tiles: Alla moment ("60 i 5 områden"), Framsteg ("Trolig poäng 46 av 65"), Dina fel ("14 frågor", flagged in red) and Sparade frågor ("6 frågor"). A tile without questions, such as Dina fel with "Inga än", does not open (SWR-APP-210);
   - Börja at the bottom, which starts the first planned step of today's session (D-162). An exam in progress is the step of now, and not among those done, and the button says Fortsätt provet (D-188).
 - **Actions:** start today's session; open a step of today's session with a tap: a step to come in its sheet (C43), with Börja for that step, a moment done in what its state means (C34) and a whole exam done in its review (S15) (D-170); open a moment of the road that is not understood in its sheet (C43); open a page of the plan; act on the suggestion to book the test; step Din vecka back and forward.
-- **States:** before the first step, in the phase Kom igång with the first step from the level; the three learners of D-165: Noah without a test date, Elin in the phase Momenten and Amina in Provträning; a day that starts with a weak spot; paused; today's session done; kortklar, with and without a test date; the test day; without an account, where the first three moments of the plan are open (D-156); without animations; at 200 % text size.
+- **States:** before the first step, in the phase Kom igång with the first step from the level; the three learners of D-165: Noah without a test date, Elin in the phase Momenten and Amina in Provträning; a day that starts with a weak spot; paused; today's session done; kortklar, with and without a test date; the test day; the free version, where the first three moments of the plan are open (D-156), today's session holds first the free steps that are left, a step that comes with premium shows a small lock in the place of its minutes, and the button says "Lås upp" when the step of now is one of them (SWR-APP-266); without animations; at 200 % text size.
 - **Sheets (C31):**
   - The offer of reminders, once, the first time that today's session is done, at the time when the learner began that day, rounded to the quarter (SWR-APP-201): "En påminnelse varje dag?" Du började plugga kl. 19.08 idag. Vill du få en påminnelse kl. 19.15 varje dag? With Ja tack and Inte nu, and under them: Du ändrar det när du vill under Inställningar. The settings change it (S24).
   - The sheet of a step (C43), when the learner taps a step to come (SWR-APP-206 to SWR-APP-208, D-170). For Elin's moment after the step of now: "Cirkulationsplatser", Inte gjort, 7 min. Ett moment i Trafikregler, ditt svagaste område. Du gör kontrollen och sedan 10 frågor om momentet. With Börja and Inte nu, and under them: Anvisningsmärken står före i planen, men du väljer själv. A whole exam opens the start of an exam (S11) with the plan's reason (D-184). The practice of an exam's mistakes adds the test areas of its questions, the most first, such as Trafikregler 8 fel, and Se de 21 frågorna, which opens them in the exam's review.
@@ -656,7 +693,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - The follower states facts and never presses: no exclamation marks and no words of blame (D-165). It never forecasts when the learner will be kortklar, and never advises the learner against taking the test: whether to take it is up to the learner (D-167). Its colours follow their meaning, so red marks only what is wrong (D-166, section 5.4).
   - The time of a part goes to the part where the learner studied, wherever the learner started it, so Din plan has no colour of its own in Din vecka (SWR-APP-197).
 - **Design:** `s32-plan.png` and `s32-plan-states.png` in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-166). They replace the S32 of `home-parts.png`, approved on 2026-12-20, and are saved before the code of WP-125 (D-153). WP-125 drew the head, the suggestion to book and the states again for D-167, and the PO approved them on 2026-12-21 (D-168). `s32-plan-fold.png` shows the steps done of a long day folded into one row, which the PO approved on 2026-12-22 (D-169), and `s32-plan-step.png` a tap on a step, which the PO approved the same day (D-170).
-- **Requirements:** SWR-APP-165 to SWR-APP-167, SWR-APP-181, SWR-APP-187 to SWR-APP-203, SWR-APP-205 to SWR-APP-210.
+- **Requirements:** SWR-APP-165 to SWR-APP-167, SWR-APP-181, SWR-APP-187 to SWR-APP-203, SWR-APP-205 to SWR-APP-210, SWR-APP-262, SWR-APP-266.
 
 ### S33 Prov
 
@@ -669,19 +706,19 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - before the first exam, in the place of Dina prov, "Så går det till" in three steps: "Svara på 70 frågor", "Lämna in provet" and "Öva på felen";
   - "AI-coachen" with the number of conversations, when there are any (D-180).
 - **Actions:** "Starta ett helt prov" opens the start (S11). While the latest exam has missed questions left to practise, "Öva på de 23 felen" stands quiet over it. A tap on an exam opens its result (S14). A tap on the real test opens the calendar (C32) in a sheet with Klar and "Ta bort provdagen", and from the test day on the report of its result (S21).
-- **States:** before the first exam; after an exam, passed or not; without an account, with the free exam, its own numbers, "Starta gratisprovet" and the row "Logga in för hela provet"; too few questions in the package for an exam, where the card says so and the button waits in grey. An exam in progress opens at once in place of the page.
+- **States:** before the first exam; after an exam, passed or not; the free version, with the free exam, its own numbers, "Starta gratisprovet" and the row "Lås upp hela provet", which opens the popup of the lock (C52); too few questions in the package for an exam, where the card says so and the button waits in grey. An exam in progress opens at once in place of the page.
 - **Design:** `s33-exam.png` and `exam-flow.png` in [mockups/06-exam](mockups/06-exam/README.md), which the PO approved on 2026-12-23 (D-184).
 - **Notes:** in the pilot the exams stay on the phone where they were taken.
-- **Requirements:** SWR-APP-049, SWR-APP-056, SWR-APP-096, SWR-APP-239, SWR-APP-241 to SWR-APP-245, SWR-APP-251, SWR-APP-255.
+- **Requirements:** SWR-APP-049, SWR-APP-056, SWR-APP-096, SWR-APP-239, SWR-APP-241 to SWR-APP-245, SWR-APP-251, SWR-APP-255, SWR-APP-262, SWR-APP-264.
 
 ### S39 Teorikunskap
 
 - **Purpose:** Kortklar's own digital book, in which the learner reads any moment (D-152, D-154). It was named Boken until the PO named it Teorikunskap on 2026-12-21 (D-163).
 - **Shows:** the part's name in the tag of its colour next to the back button; the five test areas as chapters in the order Trafikverket gives them, each with its moments in the order of the book, and each moment with its state (C33); on top, the lesson to read next, which is the moment of now or the lesson last opened, in the card on top of Övning (S43) in Teorikunskap's colours: Börja här or Läs härnäst, the moment's name, the part's drawing, a green bar of the package's moments understood out of all with the figure, such as 12 av 48, full when every moment is understood, and the lesson's chapter and minutes (D-183). The chapters are closed when Teorikunskap opens, and each shows its number, its title and the count of the moments understood beside a small ring.
 - **Actions:** open or close a chapter, open the lesson of a moment (S40), start its check without the lesson (S41), or tap the state's symbol to see what the state means (C34, D-159).
-- **States:** no moment done; some moments done; every moment understood; without an account, where the first three moments of the plan are open and the others show a lock that opens the sign-in, and from the launch the same without a pass, where the lock opens the passes (S28, D-156).
+- **States:** no moment done; some moments done; every moment understood; the free version, where the first three moments of the plan are open (D-156), the others show a lock, and a press on one, or on the row "Lås upp alla 60 moment", opens the popup of the lock (C52).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157). The app has them since WP-132. The card on top follows Övning's card since WP-152, as `s39-book-card.png` shows it, which the PO approved on the phone on 2026-12-22 (D-183). The meaning of a state replaces the symbols explained at the end of the book, as the drawing of the four states shows it, which the PO approved on the same day (D-159). The app has it since WP-132.
-- **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184, SWR-APP-240.
+- **Requirements:** SWR-APP-047, SWR-APP-162, SWR-APP-164, SWR-APP-183, SWR-APP-184, SWR-APP-240, SWR-APP-262.
 
 ### S40 A lesson
 
@@ -695,10 +732,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S41 The check of a moment
 
 - **Purpose:** three to five questions that show whether the learner has understood the lesson (D-152).
-- **Shows:** one question at a time as in practice (S07), with its picture or scene first and the question under it (D-181), and after each answer whether it was right, with the explanation; Svara gives the haptic of practice (SWR-APP-226). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. Then practice with the questions of the moment.
+- **Shows:** one question at a time as in practice (S07), with its picture or scene first and the question under it (D-181), and after each answer whether it was right, with the explanation; the haptics are those of practice (SWR-APP-226, SWR-APP-261). At the end, the moment's new state (C33), and after a gap Läs igen and Gör om kontrollen. After a moment about road signs, Öva skyltarna starts a round of its signs (S19): it is the button once the moment is understood, with Klar as the quiet link over it, and after a gap it is the quiet link over Läs igen (SWR-APP-285). The practice with the questions of the other moments comes later (SWR-APP-176).
 - **States:** understood, partly understood or not understood; started without the lesson (SWR-APP-162, SWR-APP-168).
 - **Design:** the drawings in [mockups/04-home](mockups/04-home/README.md), which the PO approved on 2026-12-21 (D-157).
-- **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178.
+- **Requirements:** SWR-APP-161, SWR-APP-163, SWR-APP-176, SWR-APP-177, SWR-APP-178, SWR-APP-285.
 
 ### S42 A part under development
 
@@ -720,11 +757,11 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
     - when every area is at or over the pass mark: "Redo för ett helt prov?" with the areas as green segments, and "Starta ett helt prov";
   - "Dina områden": each test area on a bar of its share of right answers, orange under the pass mark, with the stretch up to it in a pale tone (SWR-APP-255), and green at or over it, with the pass mark marked (SWR-APP-212), the weakest first; before the first picture, in the package's order with their questions;
   - "Fler sätt att öva": "Dina fel" with its questions in the red flag (C42), "Sparade frågor", "Blandade frågor" and "AI-coachen" with the number of the learner's conversations with the coach, such as "5 samtal", which opens S45 (D-180), each with its drawing;
-  - without an account, the free questions, and a row that leads to the sign-in for all the questions (SWR-APP-096).
+  - in the free version, the card "Gratisfrågorna" with the free questions answered, such as "2 av 5", and the button "Öva på gratisfrågorna"; the areas with their free questions; and the row "Lås upp alla 304 frågor", which opens the popup of the lock (C52) (SWR-APP-096, SWR-APP-213).
 - **Actions:** the button names and starts the session of the card on top, such as "Öva Trafikregler" or "Öva blandade frågor", and "Starta ett helt prov" opens the start of an exam (S11) (D-185). A tap on an area or a way to practise starts its session, and a tap on AI-coachen opens S45.
-- **States:** before the first picture; a week in; every area at or over the pass mark; without an account; a way to practise without questions, in grey, which cannot be chosen, and AI-coachen without conversations, in grey: "Inga samtal med coachen än".
+- **States:** before the first picture; a week in; every area at or over the pass mark; the free version, with free questions left, and with every one answered, when the button first opens a popup (C52) that says so, with "Öva på dem igen" quiet under it (SWR-APP-264); a way to practise without questions, in grey, which cannot be chosen, and AI-coachen without conversations, in grey: "Inga samtal med coachen än".
 - **Notes:** the share of each area comes from the same mastery estimates as the likely score (SWR-APP-175). S43 replaced S06, the plain choice of what to practise.
-- **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-096, SWR-APP-212, SWR-APP-213, SWR-APP-214, SWR-APP-239.
+- **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-096, SWR-APP-212, SWR-APP-213, SWR-APP-214, SWR-APP-239, SWR-APP-262, SWR-APP-264.
 
 ### S44 The end of a session
 
@@ -737,7 +774,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - Dina fel with its questions and the new ones, and Din plan with today's minutes against the daily goal;
   - after the last mistake of Dina fel: "Inga fel kvar", with "Bra jobbat! Du har svarat rätt på alla dina fel.", and Dina fel empty and grey.
 - **Actions:** Klar goes back to where the session began, and Öva vidare over it goes on practising (D-162). A tap on Dina fel or Din plan opens it.
-- **States:** a session of an area or a mix; the end of Dina fel; a session without answers, which goes back without S44.
+- **States:** a session of an area or a mix; the end of Dina fel; a session without answers, which goes back without S44; the last free question answered, when a popup (C52) says a moment later that the free questions are used up (SWR-APP-264).
 - **Requirements:** SWR-APP-217 to SWR-APP-220.
 
 ### S45 AI-coachen
@@ -792,7 +829,7 @@ These flows join the screens into the learner's main tasks. The designer turns t
    2. Choose a category, write a comment if needed, and send.
    3. Without a connection, the report is sent later.
 6. **Checkout in the pilot**
-   1. Access and purchase (S28) opens the checkout in the browser (W01).
+   1. Premium (S28) opens the checkout in the browser (W01).
    2. The learner pays in test mode.
    3. The result page (W02) says that the access is ready in the app.
    4. The app gets the access at the next sync.
@@ -841,7 +878,7 @@ These are the building blocks that the designer specifies with all their variant
 | C13 | Read-aloud | S07, S08, S12 | Ready, reading, paused, and no voice installed, with help to install one | SWR-APP-064, SWR-APP-065, SWR-APP-066, SWR-APP-067 |
 | C14 | Save control | S07, S08 | Saved and not saved. Saved, the round fills in the part's ink with a white bookmark, and a note under the bar says "Sparad i Sparade frågor" for a moment, or "Borttagen från Sparade frågor" (the PO, 2026-12-22) | SWR-APP-006 |
 | C15 | Report control | S08, S15 | Rapportera fel with a speech bubble that holds an exclamation mark, because the flag means Markera (D-185). It opens S20 as a sheet over the answer (D-175) | SWR-APP-053 |
-| C16 | Remaining time | S12, S13, C51 | A white pill of 46 dp across the page with a soft shadow, and in its middle the time in type of 28 dp, such as 42:18, between two thin lines that shorten toward it with the time left. Black on white until three tenths of the time are left. Then the time, the lines and the pill warm up more and more: orange on a pale orange when a tenth is left, and red on a pale red at the end, without animation, sound or haptic. It reads from left to right in every language (D-187) | SWR-APP-016, SWR-APP-250 |
+| C16 | Remaining time | S12, S13, C51 | A white pill of 46 dp across the page with a soft shadow, and in its middle the time in type of 28 dp, such as 42:18, between two thin lines that shorten toward it with the time left. Black on white until three tenths of the time are left. Then the time, the lines and the pill go straight to red, deep at first and clearer and clearer to the end, on a ground that turns a pale red, with no orange or brown on the way, and without animation, sound or haptic. It reads from left to right in every language (D-187, D-194) | SWR-APP-016, SWR-APP-250 |
 | C17 | Question position | S12, S15 | "Fråga 12" beside the round button, and under it in Prov's ink "av 70", or "Fel 3 av 20" in the review of the missed questions. Two short lines, so that four round tools have room beside them on a phone of 360 dp too. A screen reader hears "Fråga 12 av 70" (D-187) | SWR-APP-019, SWR-APP-254 |
 | C18 | Answer sheet | S13, S15 | A bubble for each question in rows of seven, with its number: filled in Prov's purple when it is answered, white with a line when it is not, with a flag on its corner when it is marked, and with a ring for the question of now. Corrected: red for wrong, white with a red line without an answer, and pale green for right. A legend names the kinds, and the screen reader reads each question with its state (D-184) | SWR-APP-019, SWR-APP-247, SWR-APP-254 |
 | C19 | Result per test area | S14 | Five areas with the share of correct answers, each on a bar that is orange under the pass mark's share of the scored questions and green at or over it, with the pass mark marked on the bar and said in words, as in Här står du (C44, D-173), and with the stretch up to the pass mark in a pale tone (D-185) | SWR-APP-020, SWR-APP-212, SWR-APP-255 |
@@ -855,14 +892,14 @@ These are the building blocks that the designer specifies with all their variant
 | C27 | Empty state | S06, S18 | No mistakes, no saved questions, no content | |
 | C28 | Loading | S05 and wherever data loads | A short wait, and a long wait with progress | SWR-APP-085 |
 | C29 | Coach answer | S17 | The learner's question, the line with the day over the first exchange of each day, three dots that rise in turn until the answer arrives, the answer arriving and complete, the AI label, and the cited provisions | SWR-APP-037, SWR-APP-038, SWR-APP-040, SWR-APP-230, SWR-APP-233 |
-| C30 | Road sign | S18, S19 | In the library with its name and meaning, and as an answer option among four | SWR-APP-043 to SWR-APP-046 |
-| C31 | Sheet (Sheet) | S01, S08, S11 to S13, S15, S17, S31 to S33, S43, and over any page (C51) | Rises from the bottom over the dimmed screen with a title, content that scrolls, a button where the screen's main button stands, and in the quiet row under it a link where and as the screen shows its own, or nothing. Its button, a tap on the dimmed screen, the phone's Back and the screen reader's escape gesture close it | SWR-APP-049, SWR-APP-154, SWR-APP-231 |
+| C30 | Road sign | S18, S19, S46, S47 | The official picture on a tile with round corners, in the largest size that fits, so that a wide plate and a round sign look as large (D-196). As an answer option it has the round of an option on its corner, and the states of C07 | SWR-APP-043 to SWR-APP-046 |
+| C31 | Sheet (Sheet) | S01, S08, S11 to S13, S15, S31 to S33, S43, and over any page (C51, C52) | Rises from the bottom over the dimmed screen with a title, content that scrolls, a button where the screen's main button stands, and in the quiet row under it a link where and as the screen shows its own, or nothing. Its button, a tap on the dimmed screen, the phone's Back and the screen reader's escape gesture close it | SWR-APP-049, SWR-APP-154, SWR-APP-231 |
 | C32 | Calendar (Calendar) | S31, S32, S33 | One month, Monday first, in six weeks. Today is ringed, the chosen day filled, and days that cannot be chosen faded. The arrows to the month before and after are mirrored in Arabic, and are disabled at the limits | SWR-APP-049 |
 | C33 | Moment state | S32, S39, S41 | A symbol whose shape tells the state: full in green for understood, half in orange for partly understood, a quarter in red for not understood and empty in grey for not done, so that the colour is never the only sign (D-152). A row shows the symbol only, the screen reader reads the state's word, and in Boken a tap on the symbol opens what the state means (C34, D-159) | SWR-APP-164, SWR-APP-184 |
 | C34 | Meaning of a state | S39 | A dialog in the middle of the screen over a dimmed Teorikunskap, 24 dp from the edges. Its head has the light colour of the state, with the symbol and the state's word in the state's colour, and a cross. Under it come the moment's name, the result of the latest check and what the state means, and the questions answered wrong in the latest check under "Det här behöver du öva på", without their right answers. The button is "Läs lektionen", with the link "Gör om kontrollen", or "Gör kontrollen" when the moment is not done; when it is understood, the button is "Klar" and the link "Gör om kontrollen". The cross, a tap outside and back close it (D-159) | SWR-APP-184 |
 | C36 | Head of Home | S01 | The blue of the wave from the top edge, ending in an arc that rises to the right, with the wave's contour lines. The greeting, the days to the test, the likely score as one big number with the points it is out of, and its range with the pass mark; before the 20th answer, when the first picture comes. The learner's card in its ring on a white collar on the edge of the arc, with the pass mark as a dot on the ring, green when the likely score passes it, and the settings button. As Home scrolls, the head shrinks with the doors to a slim bar in the same blue, at least 52 dp under the status bar: the contour lines fade over the first 16 dp; the words shrink with the room that the blue leaves them, down to the size of the greeting in the bar, and then each line goes, from the bottom up, as the edge of the blue reaches it, so that the greeting alone stays in the bar; and the ring shrinks from a collar of 102 dp to 40 dp beside the settings button (D-163, D-164, D-171) | SWR-APP-174, SWR-APP-175 |
-| C37 | Doors of Home | S01 | Din plan as a wide white card with the road of the plan: light black asphalt ahead of the learner's car, green with a white centre line behind it, and a flag in black and white. The other parts as the rows of one white card, each with its drawing on a tile in the part's colour, its name, its line and a chevron in the part's ink, at least 78 dp tall, in a card with 8 dp at its top and bottom; a locked part shows the lock; pressed. At rest the card runs on under the foot, and scrolled to its end it stands 16 dp over it (D-163, D-164). Teorikunskap's line says how many moments are understood, with the moments to read again in the orange flag (C42, D-173). Din plan's line is the minutes of today against the daily goal, beside a thin track 72 dp long in the plan's green, Klart för idag with the minutes in green once the goal is reached, and Provet idag on the test day (D-172) | SWR-APP-152, SWR-APP-211 |
-| C38 | Foot of Home | S01 | A white sheet on the bottom edge, with round corners at its top and a soft shadow upwards, that grows upwards with its text: "Nästa steg", or "Mer idag?" once the daily goal is reached, with the time it takes, the step's title and its reason, and on the test day what to bring in a light box with an ID card, over Börja at the bottom, or Fortsätt provet while an exam is in progress (D-162, D-163, D-172, D-188) | SWR-APP-169, SWR-APP-170, SWR-APP-181 |
+| C37 | Doors of Home | S01 | Din plan as a wide white card with the road of the plan: light black asphalt ahead of the learner's car, green with a white centre line behind it, and a flag in black and white. The other parts as the rows of one white card, each with its drawing on a tile in the part's colour, its name, its line and a chevron in the part's ink, at least 78 dp tall, in a card with 8 dp at its top and bottom; a part that the package's free version does not hold shows a lock in the chevron's place; pressed. At rest the card runs on under the foot, and scrolled to its end it stands 16 dp over it (D-163, D-164). Teorikunskap's line says how many moments are understood, with the moments to read again in the orange flag (C42, D-173). Din plan's line is the minutes of today against the daily goal, beside a thin track 72 dp long in the plan's green, Klart för idag with the minutes in green once the goal is reached, and Provet idag on the test day (D-172) | SWR-APP-152, SWR-APP-211 |
+| C38 | Foot of Home | S01 | A white sheet on the bottom edge, with round corners at its top and a soft shadow upwards, that grows upwards with its text: "Nästa steg", or "Mer idag?" once the daily goal is reached, with the time it takes, the step's title and its reason, and on the test day what to bring in a light box with an ID card, over Börja at the bottom, or Fortsätt provet while an exam is in progress. A step that comes with premium has a small lock and "Ingår i premium" where its time stands, and the button says Lås upp (D-162, D-163, D-172, D-188, D-193) | SWR-APP-169, SWR-APP-170, SWR-APP-181, SWR-APP-266 |
 | C35 | Sources of a paragraph | S40 | A quiet line under the paragraph for each source, in a smaller type in the deep colour of Teorikunskap: the scale, the source's short name or its name, and its sections, each a link with a touch target of at least 48 dp that opens the wording of its provision with the full name (D-160) | SWR-APP-186 |
 | C39 | Din vecka | S32 | The week's study time as one large number, such as 2 h 47 min, with the dates and the mean a day. Seven bars, today last, each a capsule made of the parts where the learner studied, in the part's colour from light at its top to deep at its foot, with a 2 dp white gap between two parts and a soft shadow; a day without study as a grey stub. Today's minutes in a dark bubble over its bar, which moves toward the start as far as it must to stay clear of the labels at the right, and Idag as a dark tag. Gridlines every 30 minutes and the daily goal as a dashed line, labelled at the right. Under the bars, the week split by part as one bar, and each part with its drawing, its name and its minutes, the most first. Round arrows to the weeks before and back. Variants: an empty week, low, with its text; a day over the goal; the test day without a goal (D-165, D-166) | SWR-APP-198 to SWR-APP-200 |
 | C40 | Plan status | S32 | Paus as a flag (C42) in grey under the title, with two short lines of facts: the last day of study and the minutes of today's session. Variants: paused and none, which shows nothing. The statuses Före, I fas, Efter and Hinner inte went with D-167 (D-165, D-166, D-167) | SWR-APP-193, SWR-APP-194 |
@@ -877,6 +914,11 @@ These are the building blocks that the designer specifies with all their variant
 | C49 | Ground of a press (PressGround) | All | The soft rounded ground behind a row or a link while the learner presses it, under its words, which stand still. In a card it keeps 8 dp from the card's sides, as the step of now does in Din plan, with corners of 16 dp in a card of 24 dp, and 3 dp clear of the lines between the rows. Behind a link it reaches past the words by 10 to 16 dp. It has the warm grey of a pressed button on white and on milk white, and on a ground with a colour of its own, such as the green of a right answer, it deepens that colour. Every text keeps 4.5 to 1 on it (D-186) | SWR-APP-075 |
 | C50 | Overview button (OverviewButton) | S12, S15 | A round tool with a grid of four, which stands for the overview. It is the first of the tools, so that the others keep the places that they have in practice. It is not there where another way leads to the overview: the button of the exam's last question, and Back in the review of every question (D-187) | SWR-APP-019, SWR-APP-254 |
 | C51 | Popup of an exam (ExamPrompt) | Any page | A sheet (C31) about an exam that the learner left, with Prov's drawing. **Time left**, when the app opens or comes back from the background: "Provet pågår fortfarande", "Du har svarat på 45 av 70 frågor.", "Tiden går även om du väntar." and the exam's own clock (C16), with Fortsätt provet, which opens the first question without an answer, and Senare quiet under it. **Time over**, when it runs out while the learner does something else, or ran out while the app was closed: "Tiden för provet är slut", "Provet lämnades in med dina svar.", "Du hann svara på 45 av 70 frågor." and "Resultatet finns också i Prov.", with Visa resultatet (S14) and Stäng quiet under it. It does not say whether the learner passed. When the time runs out while it is open, it changes in place. It never shows while the exam's page is open, waits until no other window is open, closes the keyboard, takes no tap in its first half second, and gives the thud of the exam's buttons (D-188) | SWR-APP-257 to SWR-APP-260 |
+| C52 | Popup of a lock (LockProvider) | Any page | A sheet (C31) that says why something is locked and what opens it, or that the free version is used up. It has the drawing of the part, with a lock on its corner while it is locked, a title of one line, such as "Alla frågor ingår i premium" or "AI-coachen kräver ett konto", and one short row under it, such as "Med premium övar du på alla." For what comes with premium, Gratis and Premium stand under it as two equal halves with what each holds, "5 frågor" and "304 frågor", with the lock on the half that is locked. The button is Logga in, which leads to the sign-in and then to what was locked, or for an account Se premium (S28), with Inte nu quiet under it. **Used up:** "Gratisfrågorna är slut", "Gratisprovet är gjort" and "Dagens frågor är slut", without the lock, and with "Öva på dem igen" or "Gör om gratisprovet" quiet under the button after a press. A popup that comes by itself takes no tap in its first half second. A learner who comes to something locked from a link gets a page that says the same, with the button at its foot (LockedPage) (D-193) | SWR-APP-262 to SWR-APP-264 |
+| C53 | Popup of the free version (FreeVersionPrompt) | S01 | A sheet (C31) over Home, once without an account, "Du provar Kortklar gratis", and once for each account without premium, "Du har gratisversionen". Under "Du får en provsmak av varje del:", a white card has a row for each part with its drawing and what it holds, such as "5 övningsfrågor", "Ett prov med 10 frågor", "3 moment i Teorikunskap" and "41 vägmärken", and with an account "3 frågor om dagen till AI-coachen". Then one line, "Med ett konto får du framsteg och AI-coachen." or "Med premium öppnas alla delar helt.", the button Fortsätt, which closes it, and Logga in or Se premium quiet under it (D-193) | SWR-APP-265 |
+| C54 | Poster (SignPoster) | S46 | The signs of a group in three columns, each on a white tile, with the symbol of its state (C33) on the outer corner of the tile. A new sign has no symbol. The name is in the sheet of the sign (S47), and a screen reader reads each tile as its name and its state | SWR-APP-280 |
+| C55 | Tally of states (SignTally) | S46, S19 | The symbol, the number and the word of each state, such as "26 kan", from side to side of the card, and two by two where they do not fit on one row | SWR-APP-280, SWR-APP-283 |
+| C56 | Two signs side by side (SignPair) | S47, S19 | Two equal halves, each with its picture, its name and what it means, and after a wrong answer with "Du valde" and "Rätt svar" over them in the colours of their meaning | SWR-APP-282 |
 
 ## 11. The web pages of the pilot
 
@@ -1002,3 +1044,6 @@ Practical notes:
 | 0.55 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: a press has the shape of what the learner presses, with the ground of a press (C49) behind a row or a link, and S12 gives a click for each choice and a softer thud for Hoppa över, which do not tell the answer. |
 | 0.56 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: the time left (C16) is a clock of its own in the middle of S12 and S13, black at first, which warms up as the time runs out; Föregående and Nästa stand side by side (C03) with the haptic of Hoppa över, also in S15; the overview is a round tool (C50, new) beside the other language, Markera and Lyssna, and the number of the question (C17) stands on two short lines; the button of the other language (C12) stands on every question; and S12 and S13 change places with the motion of the welcome tour. |
 | 0.57 | 2026-12-23 | D-188, as the PO asked after testing Prov on the phone: a popup (C51, new) follows an exam that the learner left, on any page. With time left it asks whether to go on, and when the time has run out it offers the result. After Senare, the button of S01 and S32 says Fortsätt provet, and the exam is the step of now. A window that comes by itself waits until no other is open (section 5.6), and a survey (S22) waits until no exam is in progress. Every button of an exam and of its review gives the thud of Hoppa över (S12, S13, S15), and the round tools of practice (S07) give the light tick of Spara. |
+| 0.58 | 2026-12-23 | D-190, as the PO asked in chat: one rule for the haptics of the whole app (section 5.6). Every button, icon, row and link gives the thud of Hoppa över and every choice the click of an exam's option, also in practice (S07), in a check (S41) and in the coach (S17), whose light tick and light knock go. |
+| 0.59 | 2026-12-23 | WP-156 (#335), as the PO asked in chat. D-191: a learner without an account, an account with the free version and an account with premium get what they shall, in every build, and the test server has three accounts with premium (S03). D-192: each account on a phone has its own study (S03). D-193: a lock explains itself in a popup (C52, new), also when the free version is used up, and a popup says once what the free version holds (C53, new), in place of the notices on Home. Every part gives a taste, so the first group of road signs is open for everybody (S18). S28 is named Premium and compares the two versions, and its design waits for WP-080. S01, S32, S33, S39, S43 and S17 follow. D-194: the clock of an exam (C16) goes from black straight to red. |
+| 0.60 | 2026-12-23 | WP-074 and WP-075, the flow of D-189 and the design of D-196, which the PO approved in chat: S18 becomes Vägmärken with the signs that come next, the groups and the search, S19 a round of ten signs with its end, and S46 and S47 a group and a sign. C30 is the sign on its tile, and C54 to C56 are the poster, the tally and the two signs side by side. The door of Vägmärken on Home (S01) says how many signs the learner knows, with the signs to practise again in a red flag, Din plan (S32) says how many signs a moment about signs asks about, and its check (S41) ends with Öva skyltarna. |

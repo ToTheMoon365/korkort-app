@@ -1,0 +1,26 @@
+kind: road-sign
+id: se-b-sign-b5
+package: se-b
+version: 1
+state: draft
+code: B5
+category: give-way
+name:
+  sv: 'Huvudled upphör'
+meaning:
+  sv: 'Vägen är inte längre en huvudled.'
+image: media/sign-b5-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 6 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 6 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

@@ -20,7 +20,6 @@ import {
 import { BookBar } from '../book/BookBar';
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
-import { examAnswerHaptic, examStepHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { RoundTool } from '../design/RoundTool';
@@ -202,7 +201,6 @@ function Session({ initial }: { initial: StoredExam }) {
           kind={overview ? 'back' : 'close'}
           label={overview ? undefined : t('exam.during.close')}
           onPress={() => {
-            examStepHaptic();
             if (overview) setOverview(false);
             else setSheet('leave');
           }}
@@ -236,13 +234,12 @@ function Session({ initial }: { initial: StoredExam }) {
                     {last ? null : <OverviewButton onPress={toOverview} />}
                     {question === undefined ? null : (
                       <>
-                        <LanguageButton question={shown} haptic={examStepHaptic} onMissing={tell} />
+                        <LanguageButton question={shown} onMissing={tell} />
                         <RoundTool
                           role="togglebutton"
                           label={t('exam.during.mark')}
                           checked={marked}
                           fill={marked ? examLook.ink : undefined}
-                          haptic={examStepHaptic}
                           onPress={toggleMark}
                           testID="mark-question"
                         >
@@ -255,7 +252,6 @@ function Session({ initial }: { initial: StoredExam }) {
                         <ReadAloudButton
                           key={`${question.id}-${shown.language}`}
                           {...readAloudTexts(question, shown.language)}
-                          haptic={examStepHaptic}
                           onNotice={tell}
                         />
                       </>
@@ -302,7 +298,6 @@ function Session({ initial }: { initial: StoredExam }) {
                 selected={selected}
                 answered={undefined}
                 onSelect={(optionId) => {
-                  if (optionId !== selected) examAnswerHaptic();
                   session.answer(questionId, optionId);
                 }}
                 onOpenImage={() => {

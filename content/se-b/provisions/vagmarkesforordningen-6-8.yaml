@@ -1,0 +1,14 @@
+kind: provision
+id: vagmarkesforordningen-6-8
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 6 kap. 8 §
+# The wording in force from 2027-01-05, after Förordning (2026:2156).
+wording: |-
+  Bommar vid korsning med järnväg eller spårväg är följande.
+
+  Y3 Bom
+  Märke E35, kör genom bommen, kan vara uppsatt på anordningens baksida. Baksidan får förses med texten "Kör genom bommen".
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

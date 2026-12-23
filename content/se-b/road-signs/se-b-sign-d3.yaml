@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-d3
+package: se-b
+version: 1
+state: draft
+code: D3
+category: mandatory
+name:
+  sv: 'Cirkulationsplats'
+meaning:
+  sv: 'Här är en cirkulationsplats. När du kör in i den har du väjningsplikt mot fordon som redan är där.'
+image: media/sign-d3-1.svg
+similar: [se-b-sign-x9]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 22 §
+origin:
+  work: original
+  ai: true

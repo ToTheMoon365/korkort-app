@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m10
+package: se-b
+version: 1
+state: draft
+code: M10
+category: road-markings
+name:
+  sv: 'Mittlinje eller körfältslinje och heldragen linje'
+meaning:
+  sv: 'Är den heldragna linjen på din sida får du inte byta körfält.'
+image: media/sign-m10-1.svg
+similar: [se-b-sign-m11, se-b-sign-m12]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 7 §
+origin:
+  work: original
+  ai: true

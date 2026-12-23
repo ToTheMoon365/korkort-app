@@ -41,6 +41,141 @@ testAreas:
       en: Personal conditions
       ar: الظروف الشخصية
       so: Xaaladaha shakhsiga ah
+# The groups of the road signs in the order of the page Vägmärken (SWR-CMS-050,
+# D-189). The first one is open to a learner without premium (D-193). The moment
+# is the one whose lesson teaches the signs of the group, and the sign stands for
+# the group in a list.
+roadSignCategories:
+  - id: warning
+    name:
+      sv: Varningsmärken
+      en: Warning signs
+      ar: إشارات التحذير
+      so: Calaamadaha digniinta
+    about:
+      sv: Oftast trekantiga och gula med röd kant. De varnar för en fara längre fram.
+      en: Usually yellow triangles with a red edge. They warn of a danger ahead.
+      ar: غالبًا مثلثات صفراء بحافة حمراء. تحذّر من خطر في الطريق أمامك.
+      so: Badanaa waa saddex-xagal jaale ah oo gees cas leh. Waxay ka digaan khatar kaa horraysa.
+    moment: se-b-moment-warning-signs
+    sign: se-b-sign-a40
+  - id: give-way
+    name:
+      sv: Väjningspliktsmärken
+      en: Give way and priority signs
+      ar: إشارات إفساح الطريق والأولوية
+      so: Calaamadaha mudnaanta
+    about:
+      sv: De säger vem som har väjningsplikt. Du ser dem i korsningar och vid möten.
+      en: They say who must give way. You see them at junctions and narrow roads.
+      ar: تبيّن مَن عليه إفساح الطريق. تراها عند التقاطعات وعند مقابلة المركبات.
+      so: Waxay sheegaan cidda mudnaanta bixinaysa. Waxaad ku aragtaa isgoysyada iyo meelaha gaadiidku iska hor yimaado.
+    moment: se-b-moment-priority-signs
+    sign: se-b-sign-b1
+  - id: prohibition
+    name:
+      sv: Förbudsmärken
+      en: Prohibitory signs
+      ar: إشارات المنع
+      so: Calaamadaha mamnuucidda
+    about:
+      sv: Oftast runda och gula med röd kant. De säger vad du inte får göra.
+      en: Usually round and yellow with a red border. They say what you must not do.
+      ar: غالبًا مستديرة وصفراء بحافة حمراء. تبيّن ما لا يجوز لك فعله.
+      so: Badanaa waa wareeg jaale ah oo gees cas leh. Waxay sheegaan waxa aan laguu oggolayn.
+    moment: se-b-moment-prohibitory-signs
+    sign: se-b-sign-c31
+  - id: mandatory
+    name:
+      sv: Påbudsmärken
+      en: Mandatory signs
+      ar: إشارات الإلزام
+      so: Calaamadaha waajibka
+    about:
+      sv: Runda och blå med vit symbol. De säger vad du måste göra.
+      en: Round and blue with a white symbol. They say what you must do.
+      ar: مستديرة وزرقاء مع رمز أبيض. تبيّن ما يجب عليك فعله.
+      so: Waa wareeg buluug ah oo leh astaan cad. Waxay sheegaan waxa ay tahay inaad samayso.
+    moment: se-b-moment-mandatory-signs
+    sign: se-b-sign-d3
+  - id: information
+    name:
+      sv: Anvisningsmärken
+      en: Information signs
+      ar: إشارات الإرشاد
+      so: Calaamadaha tilmaanta
+    about:
+      sv: Fyrkantiga och oftast blå. De säger vad som gäller på platsen.
+      en: Square and usually blue. They say what applies at the place.
+      ar: مربعة وغالبًا زرقاء. تبيّن ما ينطبق في المكان.
+      so: Waa afar-gees badanaa buluug ah. Waxay sheegaan waxa meesha ka jira.
+    moment: se-b-moment-information-signs
+    sign: se-b-sign-e19
+  - id: direction
+    name:
+      sv: Lokaliseringsmärken
+      en: Direction signs
+      ar: إشارات توجيه الطريق
+      so: Calaamadaha jihada
+    about:
+      sv: De visar vägen till orter och platser.
+      en: They show the way to towns and places.
+      ar: تدلّ على الطريق إلى المدن والأماكن.
+      so: Waxay tusaan jidka loo maro magaalooyinka iyo goobaha.
+    moment: se-b-moment-direction-signs
+    sign: se-b-sign-f5
+  - id: service
+    name:
+      sv: Service och sevärdheter
+      en: Services and sights
+      ar: الخدمات والمعالم
+      so: Adeegyada iyo goobaha la booqdo
+    about:
+      sv: Skyltar om service är blå med vit ruta. Skyltar om turism är bruna.
+      en: Signs for services are blue and white. Signs for tourism are brown.
+      ar: إشارات الخدمات زرقاء وبها مربع أبيض. إشارات السياحة بنية اللون.
+      so: Calaamadaha adeegyadu waa buluug leh afar-gees cad. Calaamadaha dalxiisku waa buni.
+    moment: se-b-moment-direction-signs
+    sign: se-b-sign-h5
+  - id: additional
+    name:
+      sv: Tilläggstavlor
+      en: Additional panels
+      ar: اللوحات الإضافية
+      so: Looxyada dheeraadka ah
+    about:
+      sv: De sitter under ett vägmärke. De säger mer om när och var det gäller.
+      en: They sit under a road sign. They say when and where it applies.
+      ar: توضع تحت إشارة المرور. تبيّن متى تسري وأين.
+      so: Waxay ka hooseeyaan calaamad waddo. Waxay sheegaan goorta iyo meesha ay khusayso.
+    moment: se-b-moment-prohibitory-signs
+    sign: se-b-sign-t2
+  - id: road-markings
+    name:
+      sv: Vägmarkeringar
+      en: Road markings
+      ar: علامات سطح الطريق
+      so: Calaamadaha dhulka waddada
+    about:
+      sv: Linjer, pilar och texter målade på vägen.
+      en: Lines, arrows and words on the road.
+      ar: خطوط وأسهم وكلمات مرسومة على الطريق.
+      so: Xarriiqyo, fallaadho iyo erayo lagu sawiray waddada.
+    moment: se-b-moment-road-markings
+    sign: se-b-sign-m15
+  - id: signals
+    name:
+      sv: Signaler och tecken
+      en: Signals and devices
+      ar: الإشارات الضوئية وإشارات الشرطة
+      so: Nalalka iyo tilmaamaha
+    about:
+      sv: Trafikljus och tecken av polis och vakt. Också bommar, pilar och skärmar vid vägen.
+      en: Lights, and signals by police and guards. Also barriers, arrows and screens.
+      ar: إشارات ضوئية وإشارات الشرطة والحراس. وأيضًا تجهيزات أخرى على جانب الطريق.
+      so: Nalalka iyo tilmaamaha booliska iyo ilaalada. Sidoo kale qalab kale oo waddada agteeda yaal.
+    moment: se-b-moment-traffic-signals
+    sign: se-b-sign-sig5
 examFormat:
   questions: 70
   scored: 65
@@ -58,3 +193,34 @@ examFormatCheck:
   sources:
     - https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/
     - https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/
+# What a learner without access gets (SWR-CMS-054, D-134): five practice
+# questions, one from each test area, and the free exam of ten other
+# questions, two from each area. They can be answered without a picture, and
+# every option of theirs has an explanation. The PO approved them on
+# 2026-12-23 (D-197). The free moments follow from the plan's order and need
+# no list (SYS-219).
+freeTier:
+  practiceQuestions: [se-b-q-0098, se-b-q-0275, se-b-q-0196, se-b-q-0001, se-b-q-0086]
+  examQuestions:
+    - se-b-q-0148
+    - se-b-q-0225
+    - se-b-q-0119
+    - se-b-q-0282
+    - se-b-q-0232
+    - se-b-q-0239
+    - se-b-q-0003
+    - se-b-q-0018
+    - se-b-q-0094
+    - se-b-q-0260
+  examFormat:
+    questions: 10
+    scored: 10
+    passMark: 8
+    timeLimitMinutes: 7
+    extendedTimeLimitsMinutes: [11, 13]
+    questionsPerTestArea:
+      vehicle-and-manoeuvring: 2
+      environment: 2
+      traffic-safety: 2
+      traffic-rules: 2
+      personal-conditions: 2

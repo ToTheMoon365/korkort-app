@@ -3,7 +3,6 @@
 // fake fetch answers as the API's sign-in routes do. TC-APP-120 checks the
 // same on a phone, with the look of the drawings.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import * as Haptics from 'expo-haptics';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { StyleSheet, type ViewStyle } from 'react-native';
 
@@ -12,12 +11,7 @@ import * as config from '../account/config';
 import { SignInScreen } from '../screens/SignInScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
-
-jest.mock('expo-haptics', () => ({
-  __esModule: true,
-  notificationAsync: jest.fn(() => Promise.resolve()),
-  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
-}));
+import { takeHaptics } from '../test/haptics';
 
 const routes = {
   _layout: RootLayout,
@@ -39,7 +33,6 @@ beforeEach(() => {
   setDeviceLanguage('sv');
   calls = [];
   codeAnswers = [];
-  jest.mocked(Haptics.notificationAsync).mockClear();
   jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
   globalThis.fetch = jest.fn((url: string) => {
     const route = url.replace('https://api.kortklar.test', '');
@@ -69,6 +62,8 @@ async function openCodeStep() {
   await fireEvent.press(screen.getByTestId('accept-terms'));
   await fireEvent.press(screen.getByTestId('send-code'));
   await screen.findByTestId('sign-in-code-step');
+  // Those of S02 do not count.
+  takeHaptics();
 }
 
 function codeField() {
@@ -116,10 +111,7 @@ describe('TC-APP-120 S03 follows its design (SWR-APP-081)', () => {
     await typeCode('123456');
     expect(calls).toEqual([sendRoute, signInRoute]);
     expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
-    expect(Haptics.notificationAsync).toHaveBeenCalledTimes(1);
-    expect(Haptics.notificationAsync).toHaveBeenCalledWith(
-      Haptics.NotificationFeedbackType.Success,
-    );
+    expect(takeHaptics()).toEqual(['success']);
     // The button, the advice and the row at the bottom have no job any more.
     expect(screen.getByTestId('action-bar', hidden)).toHaveProp('pointerEvents', 'none');
   });
@@ -133,8 +125,7 @@ describe('TC-APP-120 S03 follows its design (SWR-APP-081)', () => {
         'Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod.',
       ),
     ).toBeOnTheScreen();
-    expect(Haptics.notificationAsync).toHaveBeenCalledTimes(1);
-    expect(Haptics.notificationAsync).toHaveBeenCalledWith(Haptics.NotificationFeedbackType.Error);
+    expect(takeHaptics()).toEqual(['error']);
     expect(screen.getByRole('button', { name: 'Skicka ny kod' })).toBeOnTheScreen();
 
     await fireEvent(codeField(), 'focus');
@@ -171,7 +162,7 @@ describe('TC-APP-120 S03 follows its design (SWR-APP-081)', () => {
     expect(screen.queryByRole('button', { name: 'Logga in' })).not.toBeOnTheScreen();
     // The field takes no code that cannot sign in, and expiring gives no haptic.
     expect(codeField()).toHaveProp('editable', false);
-    expect(Haptics.notificationAsync).not.toHaveBeenCalled();
+    expect(takeHaptics()).toEqual([]);
 
     await press('Skicka ny kod');
     expect(calls).toEqual([sendRoute, sendRoute]);

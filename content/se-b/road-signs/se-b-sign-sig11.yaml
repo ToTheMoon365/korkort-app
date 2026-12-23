@@ -1,0 +1,22 @@
+kind: road-sign
+id: se-b-sign-sig11
+package: se-b
+version: 1
+state: draft
+code: SIG11
+category: signals
+name:
+  sv: 'Kollektivtrafiksignal vågrätt streck'
+meaning:
+  sv: 'Fordon i linjetrafik och spårvagnar ska stanna, om de inte har hunnit så långt fram att det blir farligt.'
+image: media/sign-sig11-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 12 §
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 9 §
+origin:
+  work: original
+  ai: true

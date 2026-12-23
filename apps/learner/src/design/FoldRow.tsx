@@ -1,10 +1,11 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { colours, minTouchSize } from './tokens';
 import { RowGround } from './WhiteCard';
 

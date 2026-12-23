@@ -15,6 +15,8 @@ export const likelyScoreFrom = 20;
 export type Standing =
   /** Before the 20th answer: how many answers are left until the likely score. */
   | { kind: 'first'; left: number; answered: number }
+  /** Before it in the free version, whose questions are too few for the likely score: premium shows it (SWR-APP-266). */
+  | { kind: 'premium' }
   /**
    * After the 20th answer in a package that cannot assemble an exam, such as
    * the preview of the drafts, whose likely score has no exam to stand for.
@@ -40,14 +42,19 @@ export type Standing =
  * likely score with its range from the 20th answer, and before it how many
  * answers are left (SWR-APP-175). `estimate` runs only when it is shown, and
  * is undefined when the package cannot assemble an exam of the format.
+ *
+ * @param free Whether the learner has the free version, whose questions never reach the likely score.
  */
 export function standingOf(
   answered: number,
   estimate: (() => LikelyScore) | undefined,
   format: { scored: number; passMark: number },
+  free = false,
 ): Standing {
   if (answered < likelyScoreFrom) {
-    return { kind: 'first', left: likelyScoreFrom - answered, answered };
+    return free
+      ? { kind: 'premium' }
+      : { kind: 'first', left: likelyScoreFrom - answered, answered };
   }
   if (estimate === undefined) return { kind: 'unknown' };
   const { expected, low, high, areas } = estimate();

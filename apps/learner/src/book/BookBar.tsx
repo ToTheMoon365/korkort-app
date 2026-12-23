@@ -3,12 +3,13 @@ import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import X from 'lucide-react-native/icons/x';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, minTouchSize, spacing } from '../design/tokens';
 import { roundSize, roundTop } from '../signIn/stepLayout';
 

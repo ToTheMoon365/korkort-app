@@ -1,0 +1,21 @@
+kind: provision
+id: vagmarkesforordningen-5-2
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 5 kap. 2 §
+wording: |-
+  Tecken av vakt är följande.
+
+  V1 Stopp
+  Tecknet anger stopp för den trafikant vakten är vänd mot.
+  Under mörker ges tecknet med lykta med rött ljus. Tecknet får också ges med märke C34, stopp för angivet ändamål, med texten Vakt.
+
+  V2 Kör fram
+  Tecknet anger att trafikanten får fortsätta framåt.
+  Tecknet ges med en vinkande rörelse i färdriktningen.
+
+  V3 Kännetecken
+  Kännetecken ska bäras både framtill och baktill.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

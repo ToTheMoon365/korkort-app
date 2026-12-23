@@ -6,12 +6,12 @@
 // corrected: the wrong answers stand out in red, and the right ones step back
 // in a pale green. A legend names the kinds, and screen readers hear each
 // question with its state, so that colour is never the only sign.
-import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { examStepHaptic } from '../design/haptics';
+import { Pressable } from '../design/Pressable';
 import { colours, meaningColours } from '../design/tokens';
 
 import { filledColour } from './examLook';
@@ -158,7 +158,6 @@ function Bubble({
         right: 4 * fit,
       }}
       onPress={() => {
-        examStepHaptic();
         onOpen(number - 1);
       }}
       style={{ width: size, height: size }}

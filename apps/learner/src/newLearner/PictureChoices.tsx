@@ -1,11 +1,12 @@
 import Check from 'lucide-react-native/icons/check';
 import UserRound from 'lucide-react-native/icons/user-round';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { brandColours, colours, fontFamily, minTouchSize, spacing } from '../design/tokens';
 
 import { avatars, type AvatarId } from './avatars';

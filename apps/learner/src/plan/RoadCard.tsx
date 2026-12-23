@@ -9,12 +9,14 @@
 // understood opens its sheet (C43, SWR-APP-206).
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { LockMark } from '../book/StateSymbol';
 import { dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize } from '../design/tokens';
 import { Car, sky } from '../home/PartDrawing';
@@ -182,13 +184,17 @@ export function RoadCard({
           <View style={[styles.row, row('now')]} onLayout={measure('now')}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={[
-                t('plan.session.now'),
-                nameOf(road.now),
-                areaName(road.now.testArea),
-                t('plan.session.minutes', { minutes: road.now.minutes }),
-              ].join(', ')}
-              accessibilityHint={t('plan.sheet.hintStep')}
+              accessibilityLabel={
+                road.now.locked
+                  ? t('access.lockedPremium', { name: nameOf(road.now) })
+                  : [
+                      t('plan.session.now'),
+                      nameOf(road.now),
+                      areaName(road.now.testArea),
+                      t('plan.session.minutes', { minutes: road.now.minutes }),
+                    ].join(', ')
+              }
+              accessibilityHint={road.now.locked ? undefined : t('plan.sheet.hintStep')}
               onPress={() => {
                 if (road.now !== undefined) onOpen(road.now);
               }}
@@ -206,9 +212,13 @@ export function RoadCard({
             >
               <View style={[styles.nowHead, { gap: 12 * fit }]}>
                 <AppText style={styles.nowLabel}>{t('plan.session.now')}</AppText>
-                <AppText style={styles.minutes}>
-                  {t('plan.session.minutes', { minutes: road.now.minutes })}
-                </AppText>
+                {road.now.locked ? (
+                  <LockMark size={22} />
+                ) : (
+                  <AppText style={styles.minutes}>
+                    {t('plan.session.minutes', { minutes: road.now.minutes })}
+                  </AppText>
+                )}
               </View>
               <AppText style={[styles.nowName, { marginTop: 2 * fit }]}>{nameOf(road.now)}</AppText>
               <AppText style={styles.area}>{areaName(road.now.testArea)}</AppText>
@@ -219,8 +229,12 @@ export function RoadCard({
           <Pressable
             key={moment.step.moment}
             accessibilityRole="button"
-            accessibilityLabel={`${nameOf(moment)}, ${areaName(moment.testArea)}`}
-            accessibilityHint={t('plan.sheet.hintStep')}
+            accessibilityLabel={
+              moment.locked
+                ? t('access.lockedPremium', { name: nameOf(moment) })
+                : `${nameOf(moment)}, ${areaName(moment.testArea)}`
+            }
+            accessibilityHint={moment.locked ? undefined : t('plan.sheet.hintStep')}
             onPress={() => {
               onOpen(moment);
             }}
@@ -236,6 +250,7 @@ export function RoadCard({
                   <AppText style={styles.name}>{nameOf(moment)}</AppText>
                   <AppText style={styles.area}>{areaName(moment.testArea)}</AppText>
                 </View>
+                {moment.locked ? <LockMark /> : null}
               </>
             )}
           </Pressable>

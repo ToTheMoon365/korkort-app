@@ -1,10 +1,11 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Lock from 'lucide-react-native/icons/lock';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 

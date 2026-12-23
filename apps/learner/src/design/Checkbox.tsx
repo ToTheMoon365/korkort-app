@@ -1,9 +1,10 @@
 import Check from 'lucide-react-native/icons/check';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
+import { Pressable } from './Pressable';
 import { Problem } from './Problem';
 import { colours, minTouchSize, spacing } from './tokens';
 

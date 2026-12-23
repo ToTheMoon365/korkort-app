@@ -1,8 +1,9 @@
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import type { PartColours } from '../home/parts';
 import { AppText } from './AppText';
 import { useFit } from './fit';
+import { Pressable } from './Pressable';
 import { colours, pageMargin } from './tokens';
 
 /** One choice of the row: its key and its label. */
@@ -46,6 +47,7 @@ export function Choices({ options, chosen, onChoose, look, testID }: ChoicesProp
             key={option.key}
             accessibilityRole="button"
             accessibilityState={{ selected }}
+            feel="choice"
             onPress={() => {
               onChoose(option.key);
             }}

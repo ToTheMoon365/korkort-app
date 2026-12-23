@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.14
-date: 2026-12-21
+version: 1.16
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 61 software requirements: 48 for the pilot, 11 for the launch and 2 for later.
+This file has 66 software requirements: 53 for the pilot, 11 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -272,6 +272,91 @@ parents: SYS-041
 sources: D-010
 verification: test
 rationale: A sign in an unknown category would be missing from the library.
+```
+
+### SWR-CMS-062 Easily confused signs
+
+The content schema shall store with each road sign the road signs that a learner easily takes it for.
+
+```req
+id: SWR-CMS-062
+title: Easily confused signs
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-041, SYS-042
+sources: D-189
+verification: test
+rationale: Practice sets a sign against the signs that a learner easily takes it for, and the page of a sign shows them beside it (D-189).
+```
+
+### SWR-CMS-063 Description of a sign category
+
+The content schema shall store with each road sign category a description of its signs in every content language of the package.
+
+```req
+id: SWR-CMS-063
+title: Description of a sign category
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-041
+sources: D-189
+verification: test
+rationale: The page of a category says how to know its signs, such as by their shape and colours (D-189).
+```
+
+### SWR-CMS-064 Moment of a sign category
+
+The content schema shall store with each road sign category the moment that teaches its signs, when the package has one.
+
+```req
+id: SWR-CMS-064
+title: Moment of a sign category
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-041, SYS-042
+sources: D-189
+verification: test
+rationale: The page of a category opens the lesson on its signs, and a lesson on signs ends with practice of the same signs (D-189).
+```
+
+### SWR-CMS-065 Known signs and moments
+
+The content checks shall reject a content release in which a road sign or a road sign category names a road sign or a moment that the release does not contain.
+
+```req
+id: SWR-CMS-065
+title: Known signs and moments
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-041, SYS-042
+sources: D-189
+verification: test
+rationale: A sign that is missing could not be set against the one that names it or stand for its category, and a missing moment would open no lesson.
+```
+
+### SWR-CMS-066 Typical sign of a category
+
+The content schema shall store with each road sign category the road sign of the category that stands for it.
+
+```req
+id: SWR-CMS-066
+title: Typical sign of a category
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-041
+sources: D-189
+verification: test
+rationale: The list of the categories shows each with a sign that has its shape and colours, so that the learner knows the category on the road (D-189).
 ```
 
 ### SWR-CMS-055 Moment model
@@ -880,7 +965,7 @@ The car B package for Sweden shall mark five practice questions and ten other qu
 id: SWR-CMS-054
 title: Car B free tier
 type: constraint
-status: approved
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-176
@@ -1079,3 +1164,5 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.12 | 2026-12-21 | SWR-CMS-058, SWR-CMS-059 and SWR-CMS-060 are verified, and SWR-CMS-010 is implemented: WP-129 adds the lesson of a moment with its check to the content schema, its checks and release format 5, and the first lessons of car B. TC-CMS-007 still waits for the explanation with a video block. |
 | 1.13 | 2026-12-21 | D-160: SWR-CMS-061 requires a short name of a source whose name is long, so that a lesson names it in one short line. |
 | 1.14 | 2026-12-21 | SWR-CMS-061 is verified: WP-132 adds the short name to the provisions of the content schema and its check, and TC-CMS-037 passes. |
+| 1.15 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 stores the signs that a learner easily takes a sign for. SWR-CMS-063, SWR-CMS-064 and SWR-CMS-066 store the description of a road sign category, the moment that teaches its signs and the sign that stands for it. SWR-CMS-065 rejects a release that lacks a sign or a moment that they name. Releases move to format 6. |
+| 1.16 | 2026-12-23 | The PO accepted SWR-CMS-062 to SWR-CMS-066 on 2026-12-23. They are verified, because TC-CMS-038 and TC-CMS-039 passed (WP-154). SWR-CMS-054 is implemented: the package of car B has its 15 free questions, which the PO approved the same day (D-197). TC-CMS-031 is recorded with the first release of car B, whose questions have to be approved first (WP-089). |

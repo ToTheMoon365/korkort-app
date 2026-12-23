@@ -33,6 +33,8 @@ export interface StudyClock {
   touch(): void;
   /** The app left the foreground (`false`) or came back (`true`). */
   setForeground(foreground: boolean): void;
+  /** Gives each span from now on to another keeper, as when another account's study shows (D-192). */
+  keepWith(keep: (time: NewStudyTime) => void): void;
 }
 
 export function createStudyClock(
@@ -42,6 +44,7 @@ export function createStudyClock(
   let state = stoppedStudyClock;
   let shown: ShownActivity | undefined;
   let foreground = true;
+  let keepSpan = keep;
 
   function signal(next: StudySignal) {
     const counted = shown;
@@ -49,7 +52,7 @@ export function createStudyClock(
     state = step.state;
     if (step.span === undefined || counted === undefined) return;
     for (const part of spansByDay(step.span.from, step.span.to)) {
-      keep({
+      keepSpan({
         package: counted.package,
         activityId: counted.id,
         activity: counted.activity,
@@ -82,6 +85,9 @@ export function createStudyClock(
       signal(
         next ? { kind: 'show', at: now(), activity: shown.activity } : { kind: 'hide', at: now() },
       );
+    },
+    keepWith(next) {
+      keepSpan = next;
     },
   };
 }

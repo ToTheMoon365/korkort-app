@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c3
+package: se-b
+version: 1
+state: draft
+code: C3
+category: prohibition
+name:
+  sv: 'Förbud mot trafik med annat motordrivet fordon än moped klass II'
+meaning:
+  sv: 'Motordrivna fordon får inte köra här, till exempel bilar och motorcyklar. För moped klass II gäller förbudet bara om en tilläggstavla säger det.'
+image: media/sign-c3-1.svg
+similar: [se-b-sign-c4, se-b-sign-c5]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

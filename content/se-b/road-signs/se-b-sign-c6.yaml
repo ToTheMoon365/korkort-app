@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c6
+package: se-b
+version: 1
+state: draft
+code: C6
+category: prohibition
+name:
+  sv: 'Förbud mot trafik med motordrivet fordon med tillkopplad släpvagn'
+meaning:
+  sv: 'Motordrivna fordon med släpvagn får inte köra här. För släpkärra och påhängsvagn gäller förbudet bara om en tilläggstavla säger det.'
+image: media/sign-c6-1.svg
+similar: [se-b-sign-c7, se-b-sign-c21]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

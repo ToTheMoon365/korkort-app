@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-d9
+package: se-b
+version: 1
+state: draft
+code: D9
+category: mandatory
+name:
+  sv: 'Påbjuden led för terrängmotorfordon och terrängsläp'
+meaning:
+  sv: 'Leden är till för snöskotrar och andra terrängmotorfordon, och för terrängsläp. Det är också tillåtet att gå här.'
+image: media/sign-d9-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

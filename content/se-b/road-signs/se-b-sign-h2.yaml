@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-h2
+package: se-b
+version: 1
+state: draft
+code: H2
+category: service
+name:
+  sv: 'Fordonsverkstad'
+meaning:
+  sv: 'Här finns en verkstad för fordon.'
+image: media/sign-h2-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 24 §
+origin:
+  work: original
+  ai: true

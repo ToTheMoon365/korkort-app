@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c17
+package: se-b
+version: 1
+state: draft
+code: C17
+category: prohibition
+name:
+  sv: 'Begränsad fordonshöjd'
+meaning:
+  sv: 'Fordon som är högre än måttet på märket får inte köra här. Märket används där höjden är lägre än 4,5 meter.'
+image: media/sign-c17-1.svg
+similar: [se-b-sign-c18]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

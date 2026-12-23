@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-h24
+package: se-b
+version: 1
+state: draft
+code: H24
+category: service
+name:
+  sv: 'Rum och frukost'
+meaning:
+  sv: 'Här kan du övernatta och få frukost.'
+image: media/sign-h24-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 24 §
+origin:
+  work: original
+  ai: true

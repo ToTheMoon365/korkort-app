@@ -31,6 +31,13 @@ export function StudyClockProvider({ children }: { children: ReactNode }) {
     }),
   );
 
+  // The clock lives as long as the app, and the store changes with the account (D-192).
+  useEffect(() => {
+    clock.keepWith((time) => {
+      addStudyTime(db, time);
+    });
+  }, [clock, db]);
+
   useEffect(() => {
     clock.setForeground(inForeground(AppState.currentState));
     const subscription = AppState.addEventListener('change', (state) => {

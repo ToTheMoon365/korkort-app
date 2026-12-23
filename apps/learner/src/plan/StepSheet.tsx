@@ -8,13 +8,14 @@
 // here an exam is the one in progress.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useStateWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
 import { Fact, FactGround, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
@@ -171,12 +172,15 @@ export function StepSheet({
                     : 'plan.sheet.reason.areaOrder',
                   { area: areaName(reason.area) },
                 );
-        const what = t(
-          reason.lesson ? 'plan.sheet.reason.lessonWhat' : 'plan.sheet.reason.checkWhat',
-          {
-            questions: momentQuestions,
-          },
-        );
+        const signs = step.kind === 'moment' ? facts.momentSigns.get(step.moment) : undefined;
+        const what =
+          signs === undefined
+            ? t(reason.lesson ? 'plan.sheet.reason.lessonWhat' : 'plan.sheet.reason.checkWhat', {
+                questions: momentQuestions,
+              })
+            : t(reason.lesson ? 'plan.sheet.reason.lessonSigns' : 'plan.sheet.reason.checkSigns', {
+                signs: t('signs.count', { count: signs }),
+              });
         return `${why} ${what}`;
       }
       case 'mistakes':

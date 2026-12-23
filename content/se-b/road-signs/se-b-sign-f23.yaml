@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f23
+package: se-b
+version: 1
+state: draft
+code: F23
+category: direction
+name:
+  sv: 'Orienteringstavla för omledningsväg'
+meaning:
+  sv: 'Visar vägen du ska ta när den vanliga vägen är tillfälligt avstängd.'
+image: media/sign-f23-1.svg
+similar: [se-b-sign-f24]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

@@ -46,6 +46,19 @@ describe('the test package', () => {
     expect(items.every((item) => item.state === 'approved')).toBe(true);
   });
 
+  it('TC-CMS-038 names signs that are easily confused, and TC-CMS-039 the moment of two sign categories', () => {
+    const { definition, moments, roadSigns } = loadTestPackage();
+    const ids = new Set(roadSigns.map(({ id }) => id));
+    const named = roadSigns.flatMap(({ similar }) => similar);
+    expect(named).toEqual(['test-sign-02', 'test-sign-03', 'test-sign-11']);
+    expect(named.every((id) => ids.has(id))).toBe(true);
+    const teaching = definition.roadSignCategories.map(({ moment }) => moment);
+    expect(teaching).toEqual(['test-moment-1-1', 'test-moment-1-2', undefined]);
+    expect(moments.map(({ id }) => id)).toEqual(expect.arrayContaining(teaching.slice(0, 2)));
+    const faces = definition.roadSignCategories.map(({ sign }) => sign);
+    expect(faces).toEqual(['test-sign-01', 'test-sign-07', 'test-sign-11']);
+  });
+
   it('TC-CMS-032 has 3 moments in each test area with its 15 knowledge points, and a course plan whose goals they cover', () => {
     const { definition, questions, moments, coursePlan } = loadTestPackage();
     for (const area of definition.testAreas) {

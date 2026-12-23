@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-c35
+package: se-b
+version: 1
+state: draft
+code: C35
+category: prohibition
+name:
+  sv: 'Förbud mot att parkera fordon'
+meaning:
+  sv: 'Du får inte parkera på den här sidan av vägen. På- och avstigning och lastning räknas inte som parkering.'
+image: media/sign-c35-1.svg
+similar: [se-b-sign-c39, se-b-sign-c36, se-b-sign-c37]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+  - name: Förordningen om vägtrafikdefinitioner
+    number: 2001:651
+    section: 2 §
+origin:
+  work: original
+  ai: true

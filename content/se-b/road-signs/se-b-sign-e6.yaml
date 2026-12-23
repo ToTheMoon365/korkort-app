@@ -1,0 +1,22 @@
+kind: road-sign
+id: se-b-sign-e6
+package: se-b
+version: 1
+state: draft
+code: E6
+category: information
+name:
+  sv: 'Tättbebyggt område upphör'
+meaning:
+  sv: 'Det tättbebyggda området slutar här. Utanför det får du köra högst 70 km/h, om ingen annan hastighet är utmärkt.'
+image: media/sign-e6-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 17 §
+origin:
+  work: original
+  ai: true

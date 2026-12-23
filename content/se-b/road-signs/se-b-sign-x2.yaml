@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-x2
+package: se-b
+version: 1
+state: draft
+code: X2
+category: signals
+name:
+  sv: 'Markeringsskärm för hinder'
+meaning:
+  sv: 'Ett hinder gör det svårare att komma fram, eller så är vägen helt eller delvis avstängd.'
+image: media/sign-x2-1.svg
+similar: [se-b-sign-x3, se-b-sign-x7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 5 kap. 1 §
+origin:
+  work: original
+  ai: true

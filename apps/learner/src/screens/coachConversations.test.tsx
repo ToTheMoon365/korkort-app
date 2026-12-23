@@ -12,15 +12,14 @@ import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import { acceptNotice } from '../coach/notice';
 import * as releases from '../content/releases';
-import * as testServer from '../signIn/testServer';
 import { openStore } from '../store/StoreProvider';
-import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
 
 import { CoachConversationsScreen } from './CoachConversationsScreen';
 import { CoachScreen } from './CoachScreen';
 import { ExamScreen } from './ExamScreen';
 import { PracticeScreen } from './PracticeScreen';
-import { SignLibraryScreen } from './SignLibraryScreen';
+import { SignsScreen } from './SignsScreen';
 import { StartScreen } from './StartScreen';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
@@ -30,7 +29,7 @@ const routes = {
   index: StartScreen,
   'practice/index': PracticeScreen,
   'exam/index': ExamScreen,
-  'signs/index': SignLibraryScreen,
+  'signs/index': SignsScreen,
   'coach/index': CoachScreen,
   'coach/conversations': CoachConversationsScreen,
 };
@@ -67,7 +66,8 @@ beforeEach(() => {
   deleteStore();
   setDeviceLanguage('sv');
   jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-  jest.spyOn(testServer, 'inDevelopment').mockReturnValue(true);
+  secureItems().set('session.token', 'test-session:amina@exempel.se');
+  secureItems().set('session.email', 'amina@exempel.se');
   acceptNotice();
   jest.useFakeTimers({ now: today });
 });
@@ -168,7 +168,7 @@ describe('AI-coachen (SWR-APP-235)', () => {
 });
 
 describe('the ways to AI-coachen (SWR-APP-239)', () => {
-  it('TC-APP-196 leads from Övning, Prov and the road sign library, which shows the conversations about road signs', async () => {
+  it('TC-APP-196 leads from Övning, Prov and Vägmärken, which shows the conversations about road signs', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     // Without conversations, Övning shows the way in grey, and the other two show none.
     const row = screen.getByTestId('practice-coach');
@@ -182,7 +182,7 @@ describe('the ways to AI-coachen (SWR-APP-239)', () => {
     await act(() => {
       router.push('/signs');
     });
-    expect(await screen.findByRole('header', { name: 'Vägmärken' })).toBeOnTheScreen();
+    expect(await screen.findByTestId('signs')).toBeOnTheScreen();
     expect(screen.queryByTestId('coach-conversations-link')).toBeNull();
 
     // The learner asks the coach about a question with a road sign and about another.

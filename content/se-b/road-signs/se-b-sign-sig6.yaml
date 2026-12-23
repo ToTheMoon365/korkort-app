@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-sig6
+package: se-b
+version: 1
+state: draft
+code: SIG6
+category: signals
+name:
+  sv: 'Röd gångsignal'
+meaning:
+  sv: 'Gående får inte gå ut. Den som redan är ute fortsätter till andra sidan, eller stannar på refugen om det finns en.'
+image: media/sign-sig6-1.svg
+similar: [se-b-sign-sig7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 8 §
+origin:
+  work: original
+  ai: true

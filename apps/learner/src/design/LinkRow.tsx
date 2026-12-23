@@ -1,10 +1,11 @@
 import { Link, type Href } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { PressGround } from './PressGround';
 import { minTouchSize, spacing } from './tokens';
 

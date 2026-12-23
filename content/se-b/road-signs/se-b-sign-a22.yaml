@@ -1,0 +1,26 @@
+kind: road-sign
+id: se-b-sign-a22
+package: se-b
+version: 1
+state: draft
+code: A22
+category: warning
+name:
+  sv: 'Varning för flerfärgssignal'
+meaning:
+  sv: 'Trafiken styrs av en trafiksignal längre fram. I tättbebyggt område sitter märket bara när det finns särskilda skäl.'
+image: media/sign-a22-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

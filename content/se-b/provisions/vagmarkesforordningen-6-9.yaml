@@ -1,0 +1,14 @@
+kind: provision
+id: vagmarkesforordningen-6-9
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 6 kap. 9 §
+wording: |-
+  Skärmar vid korsning med järnväg eller spårväg är följande.
+
+  Y4 Plankorsningsskärm
+  Skärmen används för att göra en plankorsning lättare att upptäcka.
+  Skärmen är anpassad till förhållandena på platsen och kan vara liggande.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

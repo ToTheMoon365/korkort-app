@@ -26,7 +26,7 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { Access } from '../access/access';
-import { signInFor } from '../access/locks';
+import { useExplainLock } from '../access/LockProvider';
 import type { Offer } from '../access/offer';
 import { useAccess, useOffer } from '../access/useAccess';
 import { bookOf, type BookMoment } from '../book/book';
@@ -55,6 +55,7 @@ import {
   weakestFirst,
 } from '../exam/exams';
 import { SheetDrawing } from '../exam/SheetDrawing';
+import { UnlockExam } from '../exam/UnlockExam';
 import { VerdictMark } from '../exam/VerdictMark';
 import { PartDrawing } from '../home/PartDrawing';
 import { textIn } from '../i18n/contentText';
@@ -102,7 +103,8 @@ function readResult(db: ReturnType<typeof useStore>, examId: string, offer: Offe
     return undefined;
   }
   const { submittedAt, package: packageId } = exam;
-  const testAreas = installedRelease(db, packageId)?.definition.testAreas ?? [];
+  const release = installedRelease(db, packageId);
+  const testAreas = release?.definition.testAreas ?? [];
   const missed = missedQuestions(outcomes);
   // Every moment of the book with a lesson, which is where the way from a mistake leads.
   const moments = bookOf({
@@ -139,6 +141,8 @@ function readResult(db: ReturnType<typeof useStore>, examId: string, offer: Offe
       return item === undefined ? [] : [{ item, missed: count }];
     }),
     left: readLeftToPractise(db, { id: examId, package: packageId, submittedAt }, offer),
+    // A free exam leads on to the whole one, as Prov does (SWR-APP-262).
+    unlocks: exam.free && offer === 'free tier' ? release : undefined,
   };
 }
 
@@ -167,6 +171,7 @@ function Result({ examId, fresh, access, offer }: ResultProps) {
   const { direction } = useLanguage();
   const router = useRouter();
   const db = useStore();
+  const explainLock = useExplainLock();
   const fit = useFit();
   // The practice of the mistakes and the checks of the moments change what is
   // left to do, so the facts are read again each time the result comes into
@@ -252,18 +257,18 @@ function Result({ examId, fresh, access, offer }: ResultProps) {
           limit={facts.limit}
           run={fresh ? run : undefined}
         />
+        {facts.unlocks === undefined ? null : <UnlockExam release={facts.unlocks} />}
         <Areas areas={facts.areas} testAreas={facts.testAreas} pass={passMark / scored} />
         {facts.behind.length === 0 ? null : (
           <BehindMistakes
             moments={facts.behind}
-            signedOut={access === 'signed out'}
             onOpen={(item: BookMoment) => {
               const lesson = {
                 pathname: '/book/lesson' as const,
                 params: { moment: item.moment.id },
               };
               if (item.lock !== 'locked') router.push(lesson);
-              else router.push(access === 'signed out' ? signInFor(lesson) : '/purchase');
+              else explainLock({ what: 'moment', target: lesson });
             }}
           />
         )}

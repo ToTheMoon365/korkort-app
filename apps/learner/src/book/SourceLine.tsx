@@ -6,11 +6,12 @@ import {
 import Scale from 'lucide-react-native/icons/scale';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize, partSizes } from '../design/tokens';
 import { provisionOf } from '../practice/legalBasis';

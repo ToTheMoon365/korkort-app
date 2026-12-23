@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Keyboard,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -30,6 +29,7 @@ import { AppText } from '../design/AppText';
 import { Checkbox } from '../design/Checkbox';
 import { useFit } from '../design/fit';
 import { firstHalf, pageOpacity, pageScale, secondHalf } from '../design/pageMotion';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { Problem } from '../design/Problem';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';

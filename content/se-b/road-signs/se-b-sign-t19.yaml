@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t19
+package: se-b
+version: 1
+state: draft
+code: T19
+category: additional
+name:
+  sv: 'Boende'
+meaning:
+  sv: 'Den som bor i området får, med ett särskilt tillstånd, parkera på särskilda villkor.'
+image: media/sign-t19.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

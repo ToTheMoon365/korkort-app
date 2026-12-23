@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m21
+package: se-b
+version: 1
+state: draft
+code: M21
+category: road-markings
+name:
+  sv: 'Förbud mot att stanna och parkera'
+meaning:
+  sv: 'Du får varken stanna eller parkera här. Linjen är gul och heldragen.'
+image: media/sign-m21-1.svg
+similar: [se-b-sign-m22, se-b-sign-m23, se-b-sign-c39]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

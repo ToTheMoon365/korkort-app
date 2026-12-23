@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-y4
+package: se-b
+version: 1
+state: draft
+code: Y4
+category: signals
+name:
+  sv: 'Plankorsningsskärm'
+meaning:
+  sv: 'Gör det lättare att upptäcka en plankorsning.'
+image: media/sign-y4.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 6 kap. 9 §
+origin:
+  work: original
+  ai: true

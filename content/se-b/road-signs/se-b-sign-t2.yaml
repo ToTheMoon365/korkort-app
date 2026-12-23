@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-t2
+package: se-b
+version: 1
+state: draft
+code: T2
+category: additional
+name:
+  sv: 'Avstånd'
+meaning:
+  sv: 'Visar hur långt det är till det som vägmärket gäller.'
+image: media/sign-t2-1.svg
+similar: [se-b-sign-t3]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-v2
+package: se-b
+version: 1
+state: draft
+code: V2
+category: signals
+name:
+  sv: 'Kör fram av vakt'
+meaning:
+  sv: 'Du får fortsätta framåt. Vakten vinkar i färdriktningen.'
+image: media/sign-v2.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 5 kap. 2 §
+origin:
+  work: original
+  ai: true

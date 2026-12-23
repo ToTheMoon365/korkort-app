@@ -32,3 +32,14 @@ export function rulesFirst<Source extends { name: string }>(sources: readonly So
     ...sources.filter((source) => isCoursePlan(source)),
   ];
 }
+
+/** The provisions that the sources cite, each once, the rules first and any course plan last. */
+export function provisionsOf(
+  sources: readonly SourceReference[],
+  provisions: readonly Provision[],
+): Provision[] {
+  const cited = rulesFirst(sources)
+    .map((source) => provisionOf(provisions, source))
+    .filter((provision) => provision !== undefined);
+  return cited.filter((provision, index) => cited.indexOf(provision) === index);
+}

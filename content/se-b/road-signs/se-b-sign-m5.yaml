@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m5
+package: se-b
+version: 1
+state: draft
+code: M5
+category: road-markings
+name:
+  sv: 'Cykelfältslinje'
+meaning:
+  sv: 'Skiljer ett cykelfält från ett annat körfält.'
+image: media/sign-m5-1.svg
+similar: [se-b-sign-m6]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 4 §
+origin:
+  work: original
+  ai: true

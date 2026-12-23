@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import {
   BackHandler,
   Keyboard,
-  Pressable,
   StyleSheet,
   TextInput,
   useWindowDimensions,
@@ -38,6 +37,7 @@ import {
   toPage,
   whenArrived,
 } from '../design/pageMotion';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
 import { sheetLeaving } from '../design/Sheet';

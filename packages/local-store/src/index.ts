@@ -63,6 +63,12 @@ export {
 } from './coach.ts';
 export { isSaved, savedQuestionIds, toggleSaved } from './saved.ts';
 export {
+  recordSignAnswer,
+  signAnswers,
+  type NewSignAnswer,
+  type StoredSignAnswer,
+} from './signs.ts';
+export {
   queueReport,
   sendWaitingReports,
   waitingReports,

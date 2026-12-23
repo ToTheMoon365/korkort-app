@@ -78,18 +78,22 @@ const markShare = 0.46;
  * A round mark on the tile's top corner at the start, half over its edge on a
  * white ring, where it shows best (the PO, 2026-12-22). Its symbol is drawn in
  * a box of 24.
+ *
+ * @param round The share of its size that the drawing rounds its corners with: 0.5 for a round one.
  */
 export function CornerMark({
   size,
   fill,
+  round = tileRadius,
   children,
 }: {
   size: number;
   fill: string;
+  round?: number;
   children: ReactNode;
 }) {
   const ring = markShare * size;
-  const corner = tileRadius * size * (1 - Math.SQRT1_2);
+  const corner = round * size * (1 - Math.SQRT1_2);
   return (
     <View
       style={[

@@ -8,7 +8,7 @@ import Storage from 'expo-sqlite/kv-store';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
-import * as testServer from '../signIn/testServer';
+import * as testServer from '../account/testServer';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
 
 import { SettingsScreen } from './SettingsScreen';
@@ -111,7 +111,8 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
     // A second later, the session is kept and Home opens (WP-058).
     expect(await screen.findByTestId('settings', {}, { timeout: 3000 })).toBeOnTheScreen();
-    expect([...secureItems().values()]).toEqual(['session-token', 'tester@example.org']);
+    expect(secureItems().get('session.token')).toBe('session-token');
+    expect(secureItems().get('session.email')).toBe('tester@example.org');
     // The token goes to no other store on the device (SWR-APP-084).
     expect(keyValueWrites.mock.calls.flat().join(' ')).not.toContain('session-token');
 
@@ -123,7 +124,8 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
       body: {},
       authorization: 'Bearer session-token',
     });
-    expect(secureItems().size).toBe(0);
+    expect(secureItems().has('session.token')).toBe(false);
+    expect(secureItems().has('session.email')).toBe(false);
     expect(await screen.findByRole('button', { name: 'Logga in' })).toBeOnTheScreen();
   });
 

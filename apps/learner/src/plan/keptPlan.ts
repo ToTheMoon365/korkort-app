@@ -9,9 +9,9 @@
 // gave those answers, so that one learner's plan never shows for another on
 // the same phone (PD-027).
 import type { DailyGoal, DayOrder, KeptGoal } from '@kortklar/core';
-import Storage from 'expo-sqlite/kv-store';
 
 import { dayPattern } from '../newLearner/answers';
+import { learnerStorage } from '../store/learnerStorage';
 
 export interface KeptPlan {
   /** The address of the account whose plan it is, or an empty string without an account. */
@@ -35,7 +35,7 @@ export function readKeptPlan(account: string): KeptPlan {
     kortklarSince: '',
     firstResult: false,
   };
-  const stored = Storage.getItemSync(key);
+  const stored = learnerStorage.getItemSync(key);
   if (stored === null) return empty;
   try {
     const data: unknown = JSON.parse(stored);
@@ -58,7 +58,7 @@ export function readKeptPlan(account: string): KeptPlan {
 /** Keeps the plan for the next reading, unless it is the plan that the device keeps already. */
 export function keepPlan(plan: KeptPlan): void {
   const text = JSON.stringify(plan);
-  if (Storage.getItemSync(key) !== text) Storage.setItemSync(key, text);
+  if (learnerStorage.getItemSync(key) !== text) learnerStorage.setItemSync(key, text);
 }
 
 /** Keeps that the learner of `account` has seen the first result, so that Home shows it only once. */

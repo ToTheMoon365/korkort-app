@@ -337,7 +337,8 @@ describe('practice', () => {
     await press('Svara');
     expect(screen.getByRole('header', { name: 'Rätt' })).toBeOnTheScreen();
 
-    await press('Nästa fråga');
+    // No mistake is left after this one, so the button leads to the end.
+    await press('Se resultatet');
 
     // No mistake is left (SWR-APP-220).
     expect(screen.getByRole('header', { name: 'Inga fel kvar' })).toBeOnTheScreen();

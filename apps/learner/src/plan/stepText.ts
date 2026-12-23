@@ -17,6 +17,38 @@ import { examDayOf, partOfDone } from './planView';
 /** The questions of a moment after its check ("Kontroll och 10 frågor"). */
 export const momentQuestions = 10;
 
+/**
+ * What a moment of the plan holds: its lesson, its check, and then ten
+ * questions or, when the moment is about road signs, a round of its signs
+ * (D-189).
+ */
+export function useMomentHolds({ momentSigns }: Pick<PlanFacts, 'momentSigns'>) {
+  const { t } = useTranslation();
+  return ({ moment, lesson }: { moment: string; lesson: boolean }): string => {
+    const signs = momentSigns.get(moment);
+    const practice =
+      signs === undefined
+        ? t('plan.session.questions', { count: momentQuestions })
+        : t('signs.count', { count: signs });
+    // The number and its word stay on one row on a narrow phone.
+    return t(lesson ? 'plan.session.lesson' : 'plan.session.check', {
+      practice: practice.replaceAll(' ', '\u00a0'),
+    });
+  };
+}
+
+/** What the words of the steps need of the plan's facts. */
+type StepFacts = Pick<PlanFacts, 'moments' | 'momentSigns' | 'latestExamDay' | 'today' | 'free'>;
+
+/** What they need while the package has no plan. */
+export const noPlanFacts: StepFacts = {
+  moments: [],
+  momentSigns: new Map(),
+  latestExamDay: undefined,
+  today: 0,
+  free: undefined,
+};
+
 /** What a row says: its part's drawing, its name, its flag, what it holds and its minutes. */
 export interface StepText {
   part: Part;
@@ -28,13 +60,16 @@ export interface StepText {
 
 /** The words of the steps of today's session, planned and done. */
 export function useStepText(
-  facts: Pick<PlanFacts, 'moments' | 'latestExamDay' | 'today'>,
-  /** The questions of an exam simulation. */
+  facts: StepFacts,
+  /** The questions of an exam simulation with the whole package. */
   examQuestions: number,
 ) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const stateWord = useStateWord();
+  const momentHolds = useMomentHolds(facts);
+  // The free version has an exam of its own (SWR-APP-096).
+  const examName = t(facts.free === undefined ? 'home.next.examTitle' : 'exam.page.freeExam');
   const momentName = (id: string) => {
     const moment = facts.moments.find((candidate) => candidate.id === id);
     return moment === undefined ? id : textIn(moment.name, language).text;
@@ -46,9 +81,7 @@ export function useStepText(
         return {
           part: 'book',
           name: momentName(step.moment),
-          what: t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
-            questions: momentQuestions,
-          }),
+          what: momentHolds(step),
           minutes,
         };
       case 'checks':
@@ -114,8 +147,10 @@ export function useStepText(
       case 'exam':
         return {
           part: 'exam',
-          name: t('home.next.examTitle'),
-          what: t('plan.session.questions', { count: examQuestions }),
+          name: examName,
+          what: t('plan.session.questions', {
+            count: facts.free?.exam.questions ?? examQuestions,
+          }),
           minutes,
         };
     }
@@ -143,7 +178,7 @@ export function useStepText(
       case 'mistakes':
         return { part, name: t('practice.mistakes'), flag: finished };
       case 'exam':
-        return { part, name: t('home.next.examTitle'), flag: finished };
+        return { part, name: examName, flag: finished };
     }
   }
 

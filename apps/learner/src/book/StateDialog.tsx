@@ -3,7 +3,7 @@ import type { MomentState } from '@kortklar/core';
 import X from 'lucide-react-native/icons/x';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -19,6 +19,7 @@ import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours, fontSizes, minTouchSize, partSizes, spacing } from '../design/tokens';
 import { useOpenWindow } from '../design/windowTurn';

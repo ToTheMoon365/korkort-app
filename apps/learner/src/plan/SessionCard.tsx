@@ -13,13 +13,15 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { LockMark } from '../book/StateSymbol';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
@@ -68,7 +70,9 @@ export function SessionCard({
     row.kind === 'done' ? words.done(row.done) : words.planned(row.step, row.minutes);
   const hintOf = (row: SessionRow) =>
     row.kind === 'planned'
-      ? t('plan.sheet.hintStep')
+      ? row.locked
+        ? undefined
+        : t('plan.sheet.hintStep')
       : row.done.kind === 'check'
         ? t('plan.sheet.hintCheck')
         : t('plan.sheet.hintExam');
@@ -83,6 +87,7 @@ export function SessionCard({
       key={`${row.kind}-${String(index)}`}
       text={rowText(row)}
       state={isNow(row) ? 'now' : row.kind === 'done' ? 'done' : 'next'}
+      locked={row.kind === 'planned' && row.locked}
       line={line}
       opens={
         opensOnTap(row)
@@ -322,16 +327,19 @@ function DoneStack({ front, back }: { front: Part; back: Part }) {
 function StepRow({
   text,
   state,
+  locked,
   line,
   opens,
   testID,
 }: {
   text: StepText;
   state: 'done' | 'now' | 'next';
+  /** Whether the step comes with premium, so that its lock stands in place of its minutes (SWR-APP-266). */
+  locked: boolean;
   /** Whether a line separates it from the step above. */
   line: boolean;
   /** What a tap does, and the hint that says so to a screen reader. */
-  opens: { hint: string; onPress: () => void } | undefined;
+  opens: { hint: string | undefined; onPress: () => void } | undefined;
   testID: string;
 }) {
   const { t } = useTranslation();
@@ -339,15 +347,11 @@ function StepRow({
   const now = state === 'now';
   const minutes =
     text.minutes === undefined ? undefined : t('plan.session.minutes', { minutes: text.minutes });
-  const label = [
-    text.name,
-    text.flag?.text,
-    text.what,
-    now ? t('plan.session.now') : undefined,
-    minutes,
-  ]
-    .filter((part): part is string => part !== undefined)
-    .join(', ');
+  const label = locked
+    ? t('access.lockedPremium', { name: text.name })
+    : [text.name, text.flag?.text, text.what, now ? t('plan.session.now') : undefined, minutes]
+        .filter((part): part is string => part !== undefined)
+        .join(', ');
   const ground = [
     styles.row,
     {
@@ -389,7 +393,9 @@ function StepRow({
           </View>
         )}
       </View>
-      {minutes === undefined ? null : (
+      {locked ? (
+        <LockMark />
+      ) : minutes === undefined ? null : (
         <View style={styles.meta}>
           {now ? <AppText style={styles.nowLabel}>{t('plan.session.now')}</AppText> : null}
           <AppText style={styles.minutes}>{minutes}</AppText>

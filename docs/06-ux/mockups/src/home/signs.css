@@ -1,0 +1,94 @@
+/* Vägmärken for WP-074 and WP-075 (#204, #205): S18, S46, S47, S19 and S44, in Vägmärken's yellow and the
+   pattern of Övning. What it adds to home.css, book.css, plan.css and practice.css. Sizes are dp on an
+   iPhone 15 (393 × 852). */
+
+/* A road sign, as large as its place lets it be, with the corners of its plate rounded: the official pictures
+   of the blue plates paint small corners outside their white frame. */
+.sgn { display: block; object-fit: contain; }
+
+/* The ground of a sign: warm and a little darker than the page, so that a white frame and a white car show. */
+.sgtile { position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #f1ece2; border-radius: 14px; }
+
+/* The card on top: the signs that come next, in the place of a line of text. */
+.sgnext { display: flex; gap: 8px; margin-top: 14px; }
+.sgnext .sgtile { flex: 1; height: 50px; border-radius: 12px; background: rgba(255, 255, 255, .72); }
+.sgnext .more { flex: 1; display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 12px; font-weight: 600; font-size: 15px;
+  background: rgba(255, 255, 255, .42); }
+
+/* A group: its typical sign, its name, and its bar with how many of its signs the learner knows. */
+.sggroup { display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 14px 0 12px; }
+.sggroup .sgtile { width: 48px; height: 48px; border-radius: 12px; }
+.sggroup .txt { flex: 1; min-width: 0; }
+.sggroup .name { font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; }
+.sggroup .meter { display: flex; align-items: center; gap: 12px; height: 20px; margin-top: 3px; }
+.sggroup .meter .pbar { height: 8px; }
+.sggroup .meter b { flex: none; min-width: 56px; text-align: right; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+.sggroup.off .name { color: var(--muted); }
+.sghair { height: 1px; margin: 0 14px 0 74px; background: #f0ebe3; }
+.cmark.corner { position: absolute; border-radius: 50%; box-shadow: 0 1px 3px rgba(30, 42, 59, .18); }
+.cmark.corner svg { display: block; width: 100%; height: 100%; }
+
+/* S46: how many signs are in each state, and the signs of the group as on a poster. */
+.sgcounts { display: flex; justify-content: space-between; margin-top: 12px; }
+.sgcounts div { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--ink); white-space: nowrap; }
+.sgcounts b { font-weight: 600; color: var(--text); }
+.sgbar { display: flex; gap: 3px; height: 10px; margin-top: 2px; }
+.sgbar i { height: 10px; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(30, 42, 59, .06); }
+.sggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.sgcell { position: relative; display: flex; align-items: center; justify-content: center; height: 104px; border-radius: 18px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 6px 16px rgba(30, 42, 59, .06); }
+.sgcell .state { position: absolute; left: -4px; top: -4px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(30, 42, 59, .18); }
+
+/* S47: a sign in a sheet, and two that are easy to take for each other. */
+.bsheet.sgsheet { background: var(--bg); }
+.sgtop { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.sgchips { display: flex; align-items: center; gap: 10px; }
+.sgcode { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 14px; font-weight: 600; font-size: 14px; }
+.sgstate { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.sgbig { height: 184px; margin-top: 12px; border-radius: 20px; }
+.bsheet.sgsheet h3 { margin-top: 16px; font-size: 22px; line-height: 28px; text-wrap: balance; }
+.sgsimilar { margin-top: 16px; border-radius: 20px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 6px 16px rgba(30, 42, 59, .06); }
+.sgsimilar .head { padding: 12px 14px 4px; font-weight: 600; font-size: 15px; line-height: 20px; }
+.sgsimilar .row { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 12px; }
+.sgsimilar .row .sgtile { flex: none; width: 44px; height: 44px; border-radius: 11px; }
+.sgsimilar .row span { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; }
+.sgpair { display: flex; gap: 12px; margin-top: 14px; }
+.sgpair > div { flex: 1; min-width: 0; }
+.sgpair .sgtile { height: 118px; border-radius: 18px; }
+.sgpair .lab { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.sgpair .nm { margin-top: 10px; font-weight: 600; font-size: 15px; line-height: 20px; text-wrap: balance; }
+.sgpair .mn { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink); text-wrap: pretty; }
+
+/* S19: the picture with four names, and the name with four pictures. */
+.sground { position: absolute; left: 20px; right: 20px; top: 108px; }
+.sgpic { height: 196px; border-radius: 20px; }
+.sgask { margin-top: 18px; font-weight: 600; font-size: 20px; line-height: 27px; text-wrap: balance; }
+.sgask small { display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.sgfour { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.sgopt { position: relative; display: flex; align-items: center; justify-content: center; height: 158px; border-radius: 20px; background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px #e3ddd3, 0 1px 2px rgba(30, 42, 59, .04); }
+.sgopt .pradio, .sgopt > svg { position: absolute; left: 12px; top: 12px; }
+.prfeed.sgfeed { padding-top: 20px; }
+.prfeed.sgfeed .fhead { margin-top: 0; }
+.prfeed.sgfeed .sgtile { background: rgba(255, 255, 255, .8); }
+.sgone { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.sgone .sgtile { width: 96px; height: 96px; border-radius: 18px; }
+.sgone b { display: block; font-weight: 600; font-size: 17px; line-height: 23px; }
+.sgone p { margin-top: 4px; font-size: 15px; line-height: 21px; }
+
+/* S44: the ten signs of the round. */
+.sgfive { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.sgfive .sgtile { height: 56px; }
+.sgfive .state { position: absolute; left: -5px; top: -5px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(30, 42, 59, .18); }
+
+/* S18 while the learner searches. */
+.sgfield { position: absolute; left: 68px; right: 20px; top: 32px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 22px;
+  background: var(--surface); box-shadow: inset 0 0 0 1.5px #dcb63f, 0 4px 12px rgba(30, 42, 59, .06); font-size: 16px; }
+.sgfield i { width: 1.5px; height: 20px; margin-left: -8px; background: var(--accent); }
+.sgfield span:last-child { margin-left: auto; }
+.sgfound { font-size: 14px; line-height: 20px; color: var(--muted); }
+.sghit { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px 14px 8px 12px; }
+.sghit .sgtile { width: 52px; height: 52px; border-radius: 13px; }
+.sghit .txt { flex: 1; min-width: 0; }
+.sghit .name { font-weight: 600; font-size: 16px; line-height: 21px; }
+.sghit .line { margin-top: 1px; font-size: 14px; line-height: 19px; color: var(--muted); }

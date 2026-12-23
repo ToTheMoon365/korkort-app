@@ -2,6 +2,8 @@ import { describe, expect, it } from '@jest/globals';
 import { seededRandom, type AnswerEvent } from '@kortklar/core';
 
 import {
+  bringsNew,
+  leftToAnswer,
   nextQuestion,
   scopeAfter,
   scopeFromParams,
@@ -81,6 +83,31 @@ describe('the questions of a session', () => {
       'q4',
     ]);
     expect(sessionQuestions({ kind: 'saved' }, questions, [])).toEqual([]);
+  });
+});
+
+describe('the few questions of the free version (SWR-APP-264)', () => {
+  it('TC-APP-222 takes the questions left to answer first, and all of them once each has an answer', () => {
+    const ids = questions.map((question) => question.id);
+    const events = [answer('q1', false, 1), answer('q3', true, 2)];
+    expect(leftToAnswer(ids, events)).toEqual(['q2', 'q4']);
+    expect(leftToAnswer(ids, [])).toEqual(ids);
+    expect(leftToAnswer(ids, [...events, answer('q2', true, 3), answer('q4', true, 4)])).toEqual(
+      ids,
+    );
+  });
+
+  it.each<[PracticeScope, boolean]>([
+    [{ kind: 'all' }, true],
+    [{ kind: 'area', testArea: 'rules' }, true],
+    [{ kind: 'step', step: 'questions', questions: ['q1'] }, true],
+    [{ kind: 'step', step: 'mistakes', questions: ['q1'] }, false],
+    [{ kind: 'step', step: 'warm-up', questions: ['q1'] }, false],
+    [{ kind: 'exam', questions: ['q1'] }, false],
+    [{ kind: 'mistakes' }, false],
+    [{ kind: 'saved' }, false],
+  ])('knows which sessions bring new questions: %j %s', (scope, brings) => {
+    expect(bringsNew(scope)).toBe(brings);
   });
 });
 

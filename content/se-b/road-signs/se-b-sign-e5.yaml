@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-e5
+package: se-b
+version: 1
+state: draft
+code: E5
+category: information
+name:
+  sv: 'Tättbebyggt område'
+meaning:
+  sv: 'Det tättbebyggda området börjar här. Du får köra högst 50 km/h, om ingen annan hastighet är utmärkt.'
+image: media/sign-e5-1.svg
+similar: [se-b-sign-e6]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 17 §
+origin:
+  work: original
+  ai: true

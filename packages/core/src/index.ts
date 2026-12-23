@@ -84,10 +84,25 @@ export {
 } from './plan.ts';
 export { seededRandom, type Random } from './random.ts';
 export {
+  askAgain,
+  easilyConfused,
+  freeSignCategory,
+  inSignOrder,
+  nextDirection,
+  nextSigns,
   signChoiceCount,
-  signPractice,
+  signCounts,
+  signRecords,
+  signRound,
+  signRoundSize,
   type PracticeSign,
-  type SignPracticeItem,
+  type RoundSign,
+  type SignAnswer,
+  type SignDirection,
+  type SignQuestion,
+  type SignRecord,
+  type SignRoundRequest,
+  type SignState,
 } from './signs.ts';
 export {
   advanceStudyClock,

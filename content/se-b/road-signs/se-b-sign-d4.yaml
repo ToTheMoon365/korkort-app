@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-d4
+package: se-b
+version: 1
+state: draft
+code: D4
+category: mandatory
+name:
+  sv: 'Påbjuden cykelbana'
+meaning:
+  sv: 'Banan är till för cyklar. Moped klass II får också köra här, om inte en tilläggstavla säger annat.'
+image: media/sign-d4-1.svg
+similar: [se-b-sign-d6, se-b-sign-d7, se-b-sign-e33]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

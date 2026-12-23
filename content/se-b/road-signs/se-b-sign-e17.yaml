@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-e17
+package: se-b
+version: 1
+state: draft
+code: E17
+category: information
+name:
+  sv: 'Återvändsväg'
+meaning:
+  sv: 'Det går inte att köra igenom. Visar märket en cykel går det att komma igenom med cykel och moped klass II.'
+image: media/sign-e17-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+origin:
+  work: original
+  ai: true

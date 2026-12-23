@@ -7,8 +7,8 @@
 // same phone (PD-027). Each change keeps its time, so that the sync takes
 // the newest answers to the account and to the learner's other phones
 // (src/sync/profile.ts, SWR-APP-154).
-import Storage from 'expo-sqlite/kv-store';
 
+import { learnerStorage } from '../store/learnerStorage';
 import { noteChange } from '../sync/changes';
 
 import { avatars, type AvatarId } from './avatars';
@@ -65,7 +65,7 @@ let cached: LearnerAnswers | undefined;
 
 /** The answers in the store, keeping only values that this version of the app knows. */
 function read(): LearnerAnswers {
-  const stored = Storage.getItemSync(key);
+  const stored = learnerStorage.getItemSync(key);
   if (stored === null) return noAnswers;
   try {
     const data: unknown = JSON.parse(stored);
@@ -99,7 +99,7 @@ export const learnerAnswers = {
    */
   set: (change: Partial<Omit<LearnerAnswers, 'account'>>): void => {
     keep({ ...learnerAnswers.get(), ...change });
-    Storage.setItemSync(changedAtKey, String(Date.now()));
+    learnerStorage.setItemSync(changedAtKey, String(Date.now()));
     noteChange();
   },
   /**
@@ -108,11 +108,11 @@ export const learnerAnswers = {
    */
   begin: (account: string): void => {
     keep({ ...noAnswers, account });
-    Storage.removeItemSync(changedAtKey);
+    learnerStorage.removeItemSync(changedAtKey);
   },
   /** When the answers last changed, or null when the account on the phone has given none. */
   changedAt: (): number | null => {
-    const stored = Storage.getItemSync(changedAtKey);
+    const stored = learnerStorage.getItemSync(changedAtKey);
     return stored === null ? null : Number(stored);
   },
   /**
@@ -121,7 +121,12 @@ export const learnerAnswers = {
    */
   adopt: (answers: LearnerAnswers, changedAt: number): void => {
     keep(answers);
-    Storage.setItemSync(changedAtKey, String(changedAt));
+    learnerStorage.setItemSync(changedAtKey, String(changedAt));
+  },
+  /** Reads the answers again, once the app shows another account's study (D-192). */
+  reload: (): void => {
+    cached = undefined;
+    notify();
   },
   /** Calls the listener when the answers change. */
   subscribe: (listener: () => void): (() => void) => {
@@ -134,7 +139,11 @@ export const learnerAnswers = {
 
 function keep(answers: LearnerAnswers) {
   cached = answers;
-  Storage.setItemSync(key, JSON.stringify(answers));
+  learnerStorage.setItemSync(key, JSON.stringify(answers));
+  notify();
+}
+
+function notify() {
   listeners.forEach((listener) => {
     listener();
   });

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-t11
+package: se-b
+version: 1
+state: draft
+code: T11
+category: additional
+name:
+  sv: 'Utsträckning'
+meaning:
+  sv: 'Pilarna visar åt vilket håll märket gäller. Två pilar betyder båda sidor, och en pil nedåt betyder att det slutar här.'
+image: media/sign-t11-6.svg
+similar: [se-b-sign-t12]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

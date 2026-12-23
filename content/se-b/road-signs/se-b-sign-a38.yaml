@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-a38
+package: se-b
+version: 1
+state: draft
+code: A38
+category: warning
+name:
+  sv: 'Avstånd till plankorsning'
+meaning:
+  sv: 'Märket visar avståndet till en korsning med järnväg eller spårväg. Tre streck är hela avståndet, två är två tredjedelar och ett är en tredjedel.'
+image: media/sign-a38-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true

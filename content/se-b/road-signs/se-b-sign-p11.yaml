@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-p11
+package: se-b
+version: 1
+state: draft
+code: P11
+category: signals
+name:
+  sv: 'Kör in till vägkanten och stanna framför polisfordonet'
+meaning:
+  sv: 'Du som kör framför polisbilen ska köra in till vägkanten och stanna. Tecknet blinkar växelvis blått och rött.'
+image: media/sign-p11-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

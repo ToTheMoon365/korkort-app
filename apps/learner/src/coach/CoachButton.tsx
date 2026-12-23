@@ -1,15 +1,17 @@
 import type { StoredQuestion } from '@kortklar/local-store';
 import { useRouter } from 'expo-router';
+import Lock from 'lucide-react-native/icons/lock';
 import MessageCircleQuestion from 'lucide-react-native/icons/message-circle-question';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { LockedButton } from '../access/LockedButton';
-import { studyLock } from '../access/locks';
+import { useExplainLock } from '../access/LockProvider';
+import { coachLock, type LockedFunction } from '../access/locks';
 import { useAccess } from '../access/useAccess';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, minTouchSize, spacing } from '../design/tokens';
 import type { Language } from '../i18n/languages';
 
@@ -25,31 +27,32 @@ interface CoachButtonProps {
 
 /**
  * Opens the coach about the question, from its explanation in practice or in
- * the review of an exam (SWR-APP-035). The coach needs an account with access
- * to the package (D-134), so without one it shows locked, and the sign-in
- * then opens the coach about the question (SWR-APP-152).
+ * the review of an exam (SWR-APP-035). The coach needs an account, which
+ * counts the questions of the day (D-178), so without one it shows a lock
+ * and says in a popup why (SWR-APP-262). The sign-in then opens the coach
+ * about the question (SWR-APP-152).
  */
 export function CoachButton({ question, language, ink, part }: CoachButtonProps) {
   const fit = useFit();
   const { t } = useTranslation();
   const router = useRouter();
-  const lock = studyLock(useAccess());
-  const params = { package: question.package, question: question.id, language, part };
+  const explainLock = useExplainLock();
+  const lock = coachLock(useAccess());
   if (lock === 'hidden') return null;
-  if (lock === 'locked') {
-    return (
-      <LockedButton
-        label={t('coach.open')}
-        target={{ pathname: '/coach', params }}
-        testID="ask-coach-locked"
-      />
-    );
-  }
+  const locked = lock === 'locked';
+  const target = {
+    pathname: '/coach',
+    params: { package: question.package, question: question.id, language, part },
+  } satisfies LockedFunction;
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={
+        locked ? t('access.lockedAccount', { name: t('coach.open') }) : t('coach.open')
+      }
       onPress={() => {
-        router.push({ pathname: '/coach', params });
+        if (locked) explainLock({ what: 'coach', target, coachPart: part });
+        else router.push(target);
       }}
       style={({ pressed }) => [
         styles.pill,
@@ -64,9 +67,9 @@ export function CoachButton({ question, language, ink, part }: CoachButtonProps)
         pressed && styles.pressed,
       ]}
       hitSlop={4 * fit}
-      testID="ask-coach"
+      testID={locked ? 'ask-coach-locked' : 'ask-coach'}
     >
-      <Icon icon={MessageCircleQuestion} colour={ink} size={18} />
+      <Icon icon={locked ? Lock : MessageCircleQuestion} colour={ink} size={18} />
       <AppText style={[styles.label, { color: ink }]}>{t('coach.open')}</AppText>
     </Pressable>
   );

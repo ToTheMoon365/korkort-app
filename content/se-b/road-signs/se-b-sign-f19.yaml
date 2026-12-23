@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f19
+package: se-b
+version: 1
+state: draft
+code: F19
+category: direction
+name:
+  sv: 'Väganslutning med accelerationsfält'
+meaning:
+  sv: 'En väg ansluter med ett accelerationsfält.'
+image: media/sign-f19-1.svg
+similar: [se-b-sign-f20]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

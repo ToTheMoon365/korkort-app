@@ -287,6 +287,36 @@ export const steps: readonly string[] = [
     PRIMARY KEY (exam_id, question_id)
   ) STRICT;
   `,
+  // 12: the answers about road signs (WP-075, D-189, SWR-APP-276): events that
+  // never change, apart from the answer events of the questions. What the
+  // learner knows of each sign follows from them (SWR-APP-270). They stay on
+  // the device in the pilot.
+  `
+  CREATE TABLE sign_answers (
+    id TEXT NOT NULL PRIMARY KEY,
+    package TEXT NOT NULL,
+    sign TEXT NOT NULL,
+    sign_version INTEGER NOT NULL,
+    release INTEGER NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('sign-to-name', 'name-to-sign')),
+    chosen TEXT NOT NULL,
+    round_id TEXT NOT NULL,
+    answered_at INTEGER NOT NULL,
+    without_account INTEGER NOT NULL DEFAULT 0 CHECK (without_account IN (0, 1))
+  ) STRICT;
+
+  CREATE INDEX sign_answers_by_time ON sign_answers (package, answered_at);
+
+  CREATE TRIGGER sign_answers_cannot_change BEFORE UPDATE ON sign_answers
+  BEGIN
+    SELECT RAISE(ABORT, 'An answer about a road sign cannot change.');
+  END;
+
+  CREATE TRIGGER sign_answers_cannot_be_deleted BEFORE DELETE ON sign_answers
+  BEGIN
+    SELECT RAISE(ABORT, 'An answer about a road sign cannot be deleted.');
+  END;
+  `,
 ];
 
 /** The schema version that this code expects. */

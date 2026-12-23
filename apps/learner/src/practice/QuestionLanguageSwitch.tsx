@@ -8,6 +8,9 @@ import { RoundTool } from '../design/RoundTool';
 import { ownNames, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 
+/** What the switch needs of a question, or of a road sign, whose text is its name (S19). */
+type Translated = Pick<StoredQuestion, 'id' | 'text'>;
+
 /**
  * The languages between which a question switches (D-117): the primary
  * language and the secondary language, each as the question shows it.
@@ -16,7 +19,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
  * secondary language, or when both would show the same text.
  */
 export function switchLanguages(
-  question: StoredQuestion,
+  question: Translated,
   primary: Language,
   secondary: Language | undefined,
 ): Language[] {
@@ -43,7 +46,7 @@ interface QuestionLanguage {
  * secondary language. The next question starts in the primary language
  * again.
  */
-export function useQuestionLanguage(question: StoredQuestion | undefined): QuestionLanguage {
+export function useQuestionLanguage(question: Translated | undefined): QuestionLanguage {
   const { language, secondary } = useLanguage();
   const [choice, setChoice] = useState<{ questionId: string; language: Language }>();
   const options = question === undefined ? [] : switchLanguages(question, language, secondary);
@@ -69,14 +72,14 @@ export function useQuestionLanguage(question: StoredQuestion | undefined): Quest
 
 interface LanguageButtonProps {
   question: QuestionLanguage;
+  /** What the button says about a question that is not translated, or about a road sign in its round. */
+  missing?: string;
   /**
    * Shows what the button says on a question that lacks the learner's
    * secondary language. The button keeps its place there, in practice, in an
    * exam and in its review, and says so on a tap (D-187).
    */
   onMissing: (notice: string) => void;
-  /** The haptic of the page's tools, when it is not the light tick of a tool. */
-  haptic?: () => void;
 }
 
 /**
@@ -87,7 +90,7 @@ interface LanguageButtonProps {
  * with one tap, keeping the answer (SWR-APP-062, SWR-APP-216). Screen readers
  * hear the language's own name.
  */
-export function LanguageButton({ question, onMissing, haptic }: LanguageButtonProps) {
+export function LanguageButton({ question, missing, onMissing }: LanguageButtonProps) {
   const { t } = useTranslation();
   const { options, choose, lacking } = question;
   if (options.length < 2) {
@@ -97,9 +100,8 @@ export function LanguageButton({ question, onMissing, haptic }: LanguageButtonPr
         label={ownNames[lacking]}
         labelLanguage={lacking}
         hint={t('practice.showIn')}
-        haptic={haptic}
         onPress={() => {
-          const notice = t('practice.notTranslated');
+          const notice = missing ?? t('practice.notTranslated');
           AccessibilityInfo.announceForAccessibility(notice);
           onMissing(notice);
         }}
@@ -117,7 +119,6 @@ export function LanguageButton({ question, onMissing, haptic }: LanguageButtonPr
       label={ownNames[other]}
       labelLanguage={other}
       hint={t('practice.showIn')}
-      haptic={haptic}
       onPress={() => {
         choose(other);
       }}

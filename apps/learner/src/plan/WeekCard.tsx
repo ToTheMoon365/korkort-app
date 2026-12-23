@@ -16,7 +16,7 @@ import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
@@ -34,6 +34,7 @@ import { dayAndMonth, dayNumbers, weekdayAndDate, weekdayLetters } from '../date
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
 import { mixColours, partColours, type PartColours } from '../home/parts';

@@ -45,7 +45,7 @@ describe('the book (SWR-APP-047)', () => {
       moments,
       withLessons: allLessons,
       checks: new Map(),
-      access: 'open',
+      access: 'granted',
     });
     expect(book.chapters.map((chapter) => [chapter.number, chapter.id])).toEqual([
       [1, 'area-1'],
@@ -71,7 +71,7 @@ describe('the book (SWR-APP-047)', () => {
         ['test-moment-1-2', check('test-moment-1-2', [true, true, false])],
         ['test-moment-2-1', check('test-moment-2-1', [false, false, true])],
       ]),
-      access: 'open',
+      access: 'granted',
     });
     const states = book.chapters.flatMap((chapter) =>
       chapter.moments.map((item) => [item.moment.id, item.state]),
@@ -92,7 +92,7 @@ describe('the book (SWR-APP-047)', () => {
       moments,
       withLessons: allLessons,
       checks: new Map<string, StoredCheckAnswer[]>(),
-      access: 'open' as const,
+      access: 'granted' as const,
     };
     expect(bookOf(facts).next?.moment.id).toBe('test-moment-1-1');
 
@@ -117,7 +117,7 @@ describe('the book (SWR-APP-047)', () => {
       moments,
       withLessons: allLessons,
       checks: new Map<string, StoredCheckAnswer[]>(),
-      access: 'open' as const,
+      access: 'granted' as const,
       lastOpened: 'test-moment-2-3',
     };
     expect(bookOf(facts).next?.moment.id).toBe('test-moment-2-3');

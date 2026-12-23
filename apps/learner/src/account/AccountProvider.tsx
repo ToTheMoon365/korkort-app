@@ -1,18 +1,26 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
-import { followAddress } from '../sync/owner';
+import { useOpenStudyOf } from '../store/StoreProvider';
+import { followAddress } from '../store/stores';
 
 import { signOutAtApi, type Fetch } from './client';
 import { apiUrl } from './config';
 import { clearSession, readSession, writeSession, type StoredSession } from './session';
+import { inDevelopment, sharedTestServer } from './testServer';
 
 export type AccountState =
   { status: 'loading' } | { status: 'signed out' } | ({ status: 'signed in' } & StoredSession);
 
 interface Account {
   state: AccountState;
-  /** The API's address, or undefined while the pilot's server does not run (D-116). */
+  /**
+   * The address of the API, or of the test server in a development build
+   * without it (D-137). A release build without it has none, so nobody can
+   * sign in there, and the app opens the free tier only (D-191).
+   */
   apiUrl: string | undefined;
+  /** Whether the test server answers in place of the API. */
+  testing: boolean;
   fetch: Fetch;
   /** Keeps the session of a sign-in in secure storage (SWR-APP-084). */
   keep: (session: StoredSession) => Promise<void>;
@@ -30,24 +38,31 @@ const platformFetch: Fetch = (url, init) => fetch(url, init);
 /**
  * The learner's account on this device: signed in with a session from the
  * API, or signed out (SWR-APP-081). The session is read from secure storage
- * when the app starts.
+ * when the app starts, and the account's own study shows from then on (D-192).
  */
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AccountState>({ status: 'loading' });
-  const url = apiUrl();
+  const openStudyOf = useOpenStudyOf();
+  const address = apiUrl();
+  const test = address === undefined && inDevelopment() ? sharedTestServer() : undefined;
+  const url = address ?? test?.url;
+  const send = test?.fetch ?? platformFetch;
 
   useEffect(() => {
     let active = true;
-    void readSession().then((session) => {
-      if (active)
-        setState(
-          session === undefined ? { status: 'signed out' } : { status: 'signed in', ...session },
-        );
-    });
+    async function readStart() {
+      const session = await readSession();
+      if (session !== undefined) await openStudyOf(session.email);
+      if (!active) return;
+      setState(
+        session === undefined ? { status: 'signed out' } : { status: 'signed in', ...session },
+      );
+    }
+    void readStart();
     return () => {
       active = false;
     };
-  }, []);
+  }, [openStudyOf]);
 
   async function keep(session: StoredSession) {
     await writeSession(session);
@@ -64,7 +79,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   async function signOut() {
     if (state.status === 'signed in' && url !== undefined) {
-      await signOutAtApi(platformFetch, url, state.token);
+      await signOutAtApi(send, url, state.token);
     }
     await clearSession();
     setState({ status: 'signed out' });
@@ -72,7 +87,15 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   return (
     <AccountContext
-      value={{ state, apiUrl: url, fetch: platformFetch, keep, signOut, changeEmail }}
+      value={{
+        state,
+        apiUrl: url,
+        testing: test !== undefined,
+        fetch: send,
+        keep,
+        signOut,
+        changeEmail,
+      }}
     >
       {children}
     </AccountContext>

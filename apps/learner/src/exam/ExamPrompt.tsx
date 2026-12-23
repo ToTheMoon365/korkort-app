@@ -7,16 +7,15 @@
 import { ongoingExam, submitExam, type Database, type StoredExam } from '@kortklar/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Keyboard, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
-import { examStepHaptic } from '../design/haptics';
 import { Sheet } from '../design/Sheet';
 import { pageMargin } from '../design/tokens';
-import { useWindowTurn } from '../design/windowTurn';
+import { calmMs, useCalm, useWindowTurn } from '../design/windowTurn';
 import { useLaunched } from '../launch/LaunchCover';
 import { useStore } from '../store/StoreProvider';
 import { noteBehindPages, noteChange } from '../sync/changes';
@@ -25,9 +24,6 @@ import { ExamArt } from './ExamArt';
 import { ExamClock } from './ExamClock';
 import { examPageOpen, useExamPageOpen } from './examPages';
 import { useTimeLimit } from './timeLeft';
-
-/** How long the popup takes no tap, because one in its first moment was meant for the page under it, in ms. */
-const calmMs = 500;
 
 interface LeftExam {
   exam: StoredExam;
@@ -61,12 +57,18 @@ export function ExamPrompt() {
   const db = useStore();
   const launched = useLaunched();
   const [left, setLeft] = useState(() => readLeft(db));
+  // Another account's study has exams of its own (D-192).
+  const [read, setRead] = useState(db);
+  if (read !== db) {
+    setRead(db);
+    setLeft(readLeft(db));
+  }
   // The learner went to the exam or to its result another way.
   const pageOpen = useExamPageOpen(left?.exam.id);
   if (pageOpen && left !== undefined) setLeft(undefined);
-  const shown = useWindowTurn(launched && left?.open === true, true);
+  const shown = useWindowTurn(launched && left?.open === true, { first: true });
   const over = left?.over === true;
-  const ready = useRef(false);
+  const takesTap = useCalm(shown, over ? 'over' : 'in progress');
 
   useEffect(() => {
     let away = false;
@@ -87,14 +89,11 @@ export function ExamPrompt() {
     if (!shown) return undefined;
     // The learner may be writing, and the keyboard would cover the buttons.
     Keyboard.dismiss();
-    const timer = setTimeout(() => {
-      ready.current = true;
-      // The pages behind it show the exam that is over, now that nothing moves.
-      if (over) noteBehindPages();
-    }, calmMs);
+    if (!over) return undefined;
+    // The pages behind it show the exam that is over, once nothing moves.
+    const timer = setTimeout(noteBehindPages, calmMs);
     return () => {
       clearTimeout(timer);
-      ready.current = false;
     };
   }, [shown, over]);
 
@@ -118,20 +117,12 @@ export function ExamPrompt() {
   }
 
   function close() {
-    if (ready.current) setLeft({ exam, over, open: false });
-  }
-
-  /** Closes the popup, with the haptic of an exam's buttons. */
-  function later() {
-    if (!ready.current) return;
-    examStepHaptic();
-    close();
+    if (takesTap()) setLeft({ exam, over, open: false });
   }
 
   /** Goes on with the exam, or to its result. The popup goes at once, as the page comes in. */
   function go() {
-    if (!ready.current) return;
-    examStepHaptic();
+    if (!takesTap()) return;
     setLeft(undefined);
     router.push(
       over
@@ -155,7 +146,7 @@ export function ExamPrompt() {
         }}
         quiet={{
           label: t(over ? 'exam.left.close' : 'exam.left.later'),
-          onPress: later,
+          onPress: close,
           testID: 'left-exam-later',
         }}
         testID="left-exam"

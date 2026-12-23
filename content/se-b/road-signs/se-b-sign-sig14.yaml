@@ -1,0 +1,22 @@
+kind: road-sign
+id: se-b-sign-sig14
+package: se-b
+version: 1
+state: draft
+code: SIG14
+category: signals
+name:
+  sv: 'Grön pil över körfältet'
+meaning:
+  sv: 'Du får köra i körfältet.'
+image: media/sign-sig14-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 15 §
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 13 §
+origin:
+  work: original
+  ai: true

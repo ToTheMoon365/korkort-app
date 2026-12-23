@@ -4,11 +4,13 @@ import { getRandomBytes } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 
+import { useExplainLock } from '../access/LockProvider';
 import { useOffer, useWithoutAccount } from '../access/useAccess';
 import { learnerAnswers } from '../newLearner/answers';
 import { useStore } from '../store/StoreProvider';
 
 import { examOfferOf, examQuestionsOf, timeLimitsOf, type ExamOffer } from './examOffer';
+import { examsOf } from './exams';
 import { ExamStartSheet } from './ExamStartSheet';
 import { readExamTime, writeExamTime } from './examTime';
 
@@ -38,6 +40,8 @@ interface OpenStart extends StartFrom {
  * after the format of the package, or of its free tier without access
  * (SWR-APP-012, SWR-APP-096), and shows it over the page where it began. An
  * exam in progress opens at once instead, because the app holds one at a time.
+ * The free exam has the same questions every time, so once the learner has
+ * taken it, a popup says so first, with the way to the whole one (SWR-APP-264).
  */
 export function useExamStart(release: InstalledRelease): {
   open: (from?: StartFrom) => void;
@@ -48,6 +52,7 @@ export function useExamStart(release: InstalledRelease): {
   const router = useRouter();
   const offer = useOffer();
   const withoutAccount = useWithoutAccount();
+  const explainLock = useExplainLock();
   const [shown, setShown] = useState<OpenStart>();
   // The place of the chosen time among the times of the exam.
   const [time, setTime] = useState(0);
@@ -59,6 +64,20 @@ export function useExamStart(release: InstalledRelease): {
       return;
     }
     const exam = examOfferOf(release, offer);
+    if (exam.free && examsOf(db, release.package, true).length > 0) {
+      explainLock({
+        what: 'examUsedUp',
+        target: { pathname: '/exam' },
+        again: () => {
+          show(exam, from);
+        },
+      });
+      return;
+    }
+    show(exam, from);
+  }
+
+  function show(exam: ExamOffer, from: StartFrom) {
     setTime(readExamTime(learnerAnswers.get().account, timeLimitsOf(exam).length));
     setShown({
       ...from,

@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t8
+package: se-b
+version: 1
+state: draft
+code: T8
+category: additional
+name:
+  sv: 'Symboltavla'
+meaning:
+  sv: 'Märket gäller bara det fordonsslag eller den trafikantgrupp som tavlan visar.'
+image: media/sign-t8-3.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

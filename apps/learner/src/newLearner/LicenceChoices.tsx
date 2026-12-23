@@ -1,11 +1,12 @@
 import Check from 'lucide-react-native/icons/check';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { colours, spacing } from '../design/tokens';
 import { packageArt } from '../welcome/art';
 

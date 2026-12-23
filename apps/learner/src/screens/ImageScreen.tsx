@@ -5,7 +5,7 @@ import Minus from 'lucide-react-native/icons/minus';
 import Plus from 'lucide-react-native/icons/plus';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import {
   GestureDetector,
   useExclusiveGestures,
@@ -25,6 +25,7 @@ import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { colours } from '../design/tokens';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';

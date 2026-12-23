@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c28
+package: se-b
+version: 1
+state: draft
+code: C28
+category: prohibition
+name:
+  sv: 'Slut på förbud mot omkörning'
+meaning:
+  sv: 'Förbudet mot omkörning slutar här.'
+image: media/sign-c28-1.svg
+similar: [se-b-sign-c30]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

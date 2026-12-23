@@ -2,10 +2,10 @@
 
 The content schema, the content checks and the release build (ADR-002, decision 8). The content build, the API and the learner app share it.
 
-| Import | Gives |
-|---|---|
-| `@kortklar/content-schema` | The Zod schemas, their types, `validateContent`, the checks, `buildRelease` and `parseRelease`. It has no YAML, so the app can use it. |
-| `@kortklar/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it. |
+| Import                           | Gives                                                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `@kortklar/content-schema`       | The Zod schemas, their types, `validateContent`, the checks, `buildRelease` and `parseRelease`. It has no YAML, so the app can use it. |
+| `@kortklar/content-schema/files` | `readContentFile`, which reads one YAML content file. Only the content build and the tools use it.                                     |
 
 ## Content files
 
@@ -78,6 +78,7 @@ name:
 meaning:
   sv: ...
 image: media/sign-a1.svg
+similar: [se-b-sign-a2]
 sources:
   - name: Vägmärkesförordningen
     number: 2007:90
@@ -90,8 +91,9 @@ origin:
 
 - `category` is the ID of one of the road sign categories of the package (SWR-CMS-049).
 - `name` also serves as the text alternative of the image. `meaning` says what the sign warns of, forbids, requires or tells.
+- `similar` lists the IDs of the signs that a learner easily takes the sign for (SWR-CMS-062). One of two such signs names the other, and it holds for both. A sign may lack the field.
 
-The package definition lists its road sign categories in `roadSignCategories`, in the order in which the app shows them (SWR-CMS-050). Each category has an `id` and a `name` in every content language of the package. Countries group their signs differently, so each package defines its own categories, as it does its test areas.
+The package definition lists its road sign categories in `roadSignCategories`, in the order in which the app shows them (SWR-CMS-050). Each category has an `id`, and a `name` and a description, `about`, in every content language of the package (SWR-CMS-063). `about` says how to know the signs, such as by their shape and colours. `sign` is the ID of the sign that stands for the category in a list, one of its own (SWR-CMS-066). `moment` is the ID of the moment that teaches the signs, when the package has one (SWR-CMS-064). Countries group their signs differently, so each package defines its own categories, as it does its test areas.
 
 The package definition marks its free tier, which a learner can use without an account (SWR-CMS-038, D-134): practice questions, and a fixed exam simulation of other questions with an exam format of its own (SWR-CMS-053).
 
@@ -129,8 +131,8 @@ name:
   en: Giving way and the right-hand rule
 book: 7
 plan: 5
-knowledgePoints: [ right-hand-rule, showing-give-way, ... ]
-goals: [ 3-2-1-1, 3-2-2 ]
+knowledgePoints: [right-hand-rule, showing-give-way, ...]
+goals: [3-2-1-1, 3-2-2]
 sources:
   - name: Transportstyrelsens föreskrifter om kursplan, behörighet B
     number: TSFS 2011:20
@@ -217,12 +219,12 @@ goals:
 
 ## States and checks
 
-| State | Meaning | The checks require |
-|---|---|---|
-| `draft` | Being written or translated | The schema, 2 to 5 options with exactly one correct, at least one source reference, the origin, and a text alternative for an image that is needed to answer. |
-| `verified` | Passed verification and waits for approval | Everything for drafts, and also every text in Swedish, English, Arabic and Somali, an explanation for every option, and the verification records below. |
-| `approved` | Goes into the next content release | The same as `verified`. |
-| `withdrawn` | Left out of the next release (SWR-CMS-034) | The same as `draft`. |
+| State       | Meaning                                    | The checks require                                                                                                                                            |
+| ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`     | Being written or translated                | The schema, 2 to 5 options with exactly one correct, at least one source reference, the origin, and a text alternative for an image that is needed to answer. |
+| `verified`  | Passed verification and waits for approval | Everything for drafts, and also every text in Swedish, English, Arabic and Somali, an explanation for every option, and the verification records below.       |
+| `approved`  | Goes into the next content release         | The same as `verified`.                                                                                                                                       |
+| `withdrawn` | Left out of the next release (SWR-CMS-034) | The same as `draft`.                                                                                                                                          |
 
 ## Verification records
 
@@ -278,7 +280,7 @@ A provision matches a source reference of an item by its `name`, `number` and `s
 - The release carries the wording of every cited provision (SWR-CMS-004).
 - Every test area has at least as many knowledge points among the released questions as the exam format takes questions from it (SWR-CMS-009).
 - Every released question belongs to the package and to one of its test areas (SWR-CMS-023).
-- Every released road sign is in one of the road sign categories of the package (SWR-CMS-051).
+- Every released road sign is in one of the road sign categories of the package (SWR-CMS-051), and the signs that a sign or a category names and the moments of the categories are in the release (SWR-CMS-065).
 - The package has a free tier whose questions are in the release (SWR-CMS-038), and whose exam matches its format (SWR-CMS-053).
 - Every released moment belongs to the package and to one of its test areas, and has a place in the plan that no other moment has and a place in the book that no other moment of its test area has (SWR-CMS-055).
 - The knowledge point of every released question belongs to a released moment, and no knowledge point belongs to two moments (SWR-CMS-011).
@@ -291,7 +293,7 @@ A release holds the package definition, the released items with their `published
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
-`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, format 4 the moments, and format 5 the lessons with their checks. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, format 4 the moments, format 5 the lessons with their checks, and format 6 the signs that are easily confused, and the description, the moment and the typical sign of each road sign category. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 

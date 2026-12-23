@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f17
+package: se-b
+version: 1
+state: draft
+code: F17
+category: direction
+name:
+  sv: 'Minskning av antal körfält'
+meaning:
+  sv: 'Vägen får färre körfält.'
+image: media/sign-f17-1.svg
+similar: [se-b-sign-f25]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

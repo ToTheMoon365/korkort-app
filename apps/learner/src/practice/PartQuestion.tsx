@@ -10,7 +10,7 @@ import type { AnswerOption, QuestionMedia } from '@kortklar/content-schema';
 import type { StoredQuestion } from '@kortklar/local-store';
 import Maximize2 from 'lucide-react-native/icons/maximize-2';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ContentImage } from '../content/ContentImage';
 import { RightMark, WrongMark } from '../design/AnswerMarks';
@@ -19,6 +19,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { fullLines } from '../design/lineBreaks';
+import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, minTouchSize } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
@@ -26,7 +27,7 @@ import type { Language } from '../i18n/languages';
 
 import { PicturePlaceholder } from './PicturePlaceholder';
 
-type OptionState = 'open' | 'chosen' | 'right' | 'wrong' | 'closed';
+export type OptionState = 'open' | 'chosen' | 'right' | 'wrong' | 'closed';
 
 interface PartQuestionProps {
   question: StoredQuestion;
@@ -80,7 +81,7 @@ export function PartQuestion({
         style={{ marginTop: 24 * fit, gap: 12 * fit }}
       >
         {question.options.map((option) => (
-          <Option
+          <AnswerCard
             key={option.id}
             packageId={question.package}
             option={option}
@@ -169,7 +170,7 @@ function Picture({
   );
 }
 
-function Option({
+export function AnswerCard({
   packageId,
   option,
   language,
@@ -178,7 +179,7 @@ function Option({
   onSelect,
 }: {
   packageId: string;
-  option: AnswerOption;
+  option: Pick<AnswerOption, 'id' | 'text' | 'image'>;
   language: Language;
   look: PartColours;
   state: OptionState;

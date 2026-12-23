@@ -17,6 +17,7 @@
     "firstPictureLeft_one": "Your first picture comes after {{count}} more question.",
     "firstPictureLeft_other": "Your first picture comes after {{count}}\u00a0more questions.",
     "noScore": "Your first picture comes when every area has questions.",
+    "withPremium": "With Premium, you see how close to a pass you are.",
     "scoreOf": "of {{scored}}",
     "scoreLine": "Likely score {{low}}–{{high}} · pass mark {{passMark}}",
     "scoreSpoken": "Likely score {{score}} of {{scored}}, probably between {{low}} and {{high}}. The pass mark is {{passMark}}.",
@@ -46,6 +47,13 @@
       "examFailed": "failed",
       "sim": "Traffic situations to solve",
       "signs": "Every sign and what it means",
+      "signsKnown": "{{known}} of {{total}}",
+      "signsProgress_one": "You know {{known}} of {{count}} sign",
+      "signsProgress_other": "You know {{known}} of {{count}} signs",
+      "signsStarted_one": "{{count}} on the way",
+      "signsStarted_other": "{{count}} on the way",
+      "signsAgain_one": "{{count}} to practise again",
+      "signsAgain_other": "{{count}} to practise again",
       "drive": "Before your next driving lesson",
       "planToday": "Today {{studied}} of {{goal}} min",
       "planDone": "Done for today · {{minutes}} min",
@@ -77,6 +85,8 @@
       "mistakes": "The questions you got wrong in the exam.",
       "checks": "The moments behind the mistakes in the exam.",
       "examTraining": "Now you practise with whole exams.",
+      "freeExam": "It shows you how a whole exam goes.",
+      "withPremium": "With Premium, the plan goes on here.",
       "examOngoing": "The exam that you have started.",
       "warmUpTestDay": "Good luck today. Only questions you know.",
       "warmUpBack": "Welcome back. We start with what you knew.",
@@ -107,24 +117,94 @@
     "tagline": "The app that helps you pass the theory test"
   },
   "access": {
+    "lockedPremium": "{{name}}. Locked, comes with Premium.",
+    "lockedAccount": "{{name}}. Locked, needs an account.",
     "signedOut": "Sign in with your email address to practise. The pilot is open to invited testers.",
-    "none": "Your account has no access to the practice right now.",
-    "freeSignedOut": "You are trying the app for free, with a few practice questions and a shorter exam. Sign in with your email address to practise everything. The pilot is open to invited testers.",
-    "freeNone": "Your account has no access to all the practice right now. You can practise the free questions and take the free exam.",
-    "lockedSignedOut": "{{name}}. Locked, sign in to unlock.",
-    "lockedNone": "{{name}}. Locked, needs access to the package.",
-    "progressSignedOut": "Sign in with your email address to see your progress.",
-    "otherAccount": "The study on this device belongs to another account. Sign out in the settings and sign in with that account."
+    "none": "Your account has no access to the practice right now."
+  },
+  "lock": {
+    "free": "Free",
+    "premium": "Premium",
+    "practice": {
+      "title": "All questions come with Premium",
+      "text": "With Premium, you practise them all."
+    },
+    "exam": {
+      "title": "The whole exam comes with Premium",
+      "text": "With Premium, the exam is like the real test."
+    },
+    "moment": {
+      "title": "This moment comes with Premium",
+      "text": "With Premium, you read them all."
+    },
+    "signs": {
+      "title": "All signs come with Premium",
+      "text": "With Premium, you practise them all."
+    },
+    "progress": {
+      "title": "Progress needs an account",
+      "text": "With a free account, you see how it goes."
+    },
+    "coach": {
+      "title": "The AI coach needs an account",
+      "text": "With a free account, you can ask right away."
+    },
+    "practiceUsedUp": {
+      "title": "The free questions are done",
+      "text": "With Premium, you get many more.",
+      "again": "Practise them again"
+    },
+    "examUsedUp": {
+      "title": "The free exam is done",
+      "text": "With Premium, you get new questions every time.",
+      "again": "Take the free exam again"
+    },
+    "coachUsedUp": {
+      "title": "Today's questions are used up",
+      "text": "New questions tomorrow, and more with Premium.",
+      "tomorrow": "You get new questions tomorrow.",
+      "ok": "OK"
+    },
+    "belongs": "Premium belongs to your account, so sign in.",
+    "open": "Unlock",
+    "comesWithPremium": "Comes with Premium",
+    "seePremium": "See Premium",
+    "moments_one": "{{count}} moment",
+    "moments_other": "{{count}} moments",
+    "aDay_one": "{{count}} a day",
+    "aDay_other": "{{count}} a day"
+  },
+  "freeVersion": {
+    "trying": "You are trying Kortklar for free",
+    "account": "You have the free version",
+    "holds": "You get a taste of every part:",
+    "practice_one": "{{count}} practice question",
+    "practice_other": "{{count}} practice questions",
+    "exam_one": "An exam with {{count}} question",
+    "exam_other": "An exam with {{count}} questions",
+    "moments_one": "{{count}} moment of Theory",
+    "moments_other": "{{count}} moments of Theory",
+    "signs_one": "{{count}} road sign",
+    "signs_other": "{{count}} road signs",
+    "coach_one": "{{count}} question a day to the AI coach",
+    "coach_other": "{{count}} questions a day to the AI coach",
+    "withAccount": "An account adds your progress and the AI coach.",
+    "withPremium": "With Premium, every part opens in full.",
+    "goOn": "Continue"
   },
   "purchase": {
-    "title": "Access and purchase",
-    "until": "You have access to {{package}} up to and including {{date}}.",
-    "none": "You have no access to {{package}} right now.",
-    "signIn": "Sign in to see your access and to buy.",
-    "testMode": "During the pilot, the purchase is a test. No money is charged.",
-    "buy": "Buy access",
-    "opened": "The purchase opened in the browser. When you have paid and come back here, the app gets your access.",
-    "closed": "Purchases are not open yet.",
+    "title": "Premium",
+    "until": "You have Premium up to and including {{date}}.",
+    "none": "You have the free version.",
+    "practice": "questions to practise",
+    "exam": "questions in the exam",
+    "moment": "moments to read",
+    "signs": "signs to practise",
+    "coach": "questions a day",
+    "row": "{{name}}, {{what}}. Free {{free}}, Premium {{premium}}.",
+    "buy": "Get Premium",
+    "opened": "The purchase opened in the browser. When you have paid and come back here, Premium opens.",
+    "closed": "Premium is not for sale yet.\nIt opens when Kortklar launches.",
     "signedOut": "Your sign-in has expired. Sign in again to buy.",
     "offline": "The server could not be reached. Check the connection and try again."
   },
@@ -237,6 +317,8 @@
       "ofCount": "{{done}} of {{total}}",
       "answersSpoken": "{{done}} of {{total}} answers",
       "firstLine": "After {{number}} answers you see where you are strong and what to practise.",
+      "freeTitle": "The free questions",
+      "freeLine": "One question from each area.\nYou see the explanation after each answer.",
       "answers": "{{number}} answers",
       "mixedNoEstimate": "The package does not have questions in every area yet, so the app cannot show where you stand.",
       "percent": "{{percent}} %",
@@ -245,7 +327,6 @@
       "ready": "Ready for a whole test?",
       "readySpoken": "{{done}} of {{total}} areas over the pass mark",
       "readyLine": "Every area is over the pass mark.\nA whole exam is {{questions}} questions in {{minutes}} minutes.",
-      "signInForAll": "Sign in for all {{number}} questions",
       "unlockAll": "Unlock all {{number}} questions",
       "freeQuestions_one": "{{count}} question is free to practise",
       "freeQuestions_other": "{{count}} questions are free to practise",
@@ -256,7 +337,8 @@
       "mixedLine_one": "{{count}} question from every area",
       "mixedLine_other": "{{count}} questions from every area",
       "practiseArea": "Practise {{area}}",
-      "practiseMixed": "Practise mixed questions"
+      "practiseMixed": "Practise mixed questions",
+      "practiseFree": "Practise the free questions"
     },
     "showIn": "Shows the question in the other language.",
     "backToQuestion": "Back to the question",
@@ -297,9 +379,6 @@
     "left_one": "{{count}} question left today",
     "left_other": "{{count}} questions left today",
     "limit": "You have asked the coach all of today's questions. You can ask again tomorrow.",
-    "freeUsedTitle": "Today's questions are used up",
-    "freeUsed": "In the free version, you can ask the coach {{limit}} questions a day. You can ask again tomorrow.",
-    "freeUsedOk": "OK",
     "notifyChannel": "The coach's answers",
     "notifyTitle": "The coach has answered",
     "notifyBody": "Open the app to read the answer.",
@@ -400,7 +479,6 @@
       "startFree": "Start the free exam",
       "practise_one": "Practise the mistake",
       "practise_other": "Practise the {{count}} mistakes",
-      "signIn": "Sign in for the whole exam",
       "unlock": "Unlock the whole exam"
     },
     "sheet": {
@@ -491,6 +569,7 @@
     "needed_one": "Answer {{count}} more question to see your chance of passing the test.",
     "needed_other": "Answer {{count}} more questions to see your chance of passing the test.",
     "neededRule": "The estimate needs answers to at least {{total}} questions, with at least {{perArea}} in each test area.",
+    "withPremium": "With Premium, you see your chance of passing the test.",
     "probability": "{{percent}}%",
     "estimateNote": "An estimate from your answers and your exams in the last 30 days. It is not a guarantee.",
     "expectedPerArea": "Expected result per test area",
@@ -529,20 +608,78 @@
     "missing": "The image is missing."
   },
   "signs": {
-    "title": "Road signs",
     "none": "The package has no road signs yet.",
-    "signToName": "Practise: sign to name",
-    "nameToSign": "Practise: name to sign",
-    "tooFew": "Practice needs at least 4 road signs.",
-    "whichName": "What is the name of the sign?",
-    "whichSign": "Which sign is it?",
-    "theSign": "The road sign",
-    "choice": "Option {{number}}",
-    "progress": "Sign {{number}} of {{total}}",
-    "next": "Next sign",
-    "correctSign": "The correct sign",
-    "done": "Done! You got {{correct}} of {{total}} right.",
-    "again": "Practise again"
+    "unlockAll": "Unlock all {{number}} signs",
+    "freeGroup": "{{group}} are free to practise",
+    "count_one": "{{count}} sign",
+    "count_other": "{{count}} signs",
+    "page": {
+      "title": "What the sign says",
+      "subtitle": "{{signs}} in {{groups}}.\nThe app picks the next sign from your answers.",
+      "groupCount_one": "{{word}} group",
+      "groupCount_other": "{{word}} groups",
+      "again": "To practise again",
+      "allKnown": "You know every sign",
+      "keep": "Keep them in mind",
+      "knownSpoken": "You know {{known}} of {{total}} signs.",
+      "groups": "The groups",
+      "groupSpoken": "{{group}}, you know {{known}} of {{total}}",
+      "start": "Practise signs",
+      "startGroup": "Practise {{group}}"
+    },
+    "search": {
+      "open": "Search for a sign",
+      "field": "Name, code or word",
+      "hint": "Search for a name, a code such as C39 or a word of the meaning.",
+      "none": "No sign matches “{{search}}”."
+    },
+    "states": {
+      "known": "Known",
+      "started": "On the way",
+      "missed": "Practise again",
+      "new": "New"
+    },
+    "tally": {
+      "known": "known",
+      "started": "on the way",
+      "missed": "to practise again",
+      "new": "new"
+    },
+    "group": {
+      "known": "You know",
+      "figure_one": "{{known}} of {{count}} sign",
+      "figure_other": "{{known}} of {{count}} signs",
+      "lesson": "Read the lesson"
+    },
+    "sheet": {
+      "similar": "Easy to mix up with",
+      "pair": "Easy to mix up"
+    },
+    "round": {
+      "whatSign": "What does the sign mean?",
+      "whichSign": "Which sign is it?",
+      "theSign": "The road sign",
+      "choice": "Sign {{number}}",
+      "again": "{{progress}} · once more",
+      "next": "Next sign",
+      "youChose": "You chose",
+      "notTranslated": "The sign is not translated yet, so it shows in Swedish."
+    },
+    "end": {
+      "title": "The round is done",
+      "subtitle": "{{signs}} in {{minutes}}.",
+      "firstTry": "At the first try",
+      "gained_one": "You know {{count}} more sign.",
+      "gained_other": "You know {{count}} more signs.",
+      "started_one": "{{count}} sign is on the way.",
+      "started_other": "{{count}} signs are on the way.",
+      "comeBack": "The ones you missed come first next time.",
+      "kept": "You still remember them.",
+      "signs": "The signs of the round",
+      "more_one": "Practise {{count}} more",
+      "more_other": "Practise {{count}} more",
+      "again": "Practise again"
+    }
   },
   "report": {
     "open": "Report an error",
@@ -631,7 +768,8 @@
     "signedOut": "Sign in to change the email address."
   },
   "sync": {
-    "accessEnded": "Your access to {{package}} has ended.",
+    "endedTitle": "Premium has ended",
+    "accessEnded": "Your Premium for {{package}} is no longer valid. Your answers and your progress are still here.",
     "ok": "OK"
   },
   "survey": {
@@ -793,7 +931,6 @@
     "understoodSpoken": "{{done}} of {{total}} moments understood",
     "freeToRead": "Free to read · {{minutes}} min",
     "readIn": "{{chapter}} · {{minutes}} min to read",
-    "signInForAll": "Sign in for all {{moments}} moments",
     "unlockAll": "Unlock all {{moments}} moments",
     "freeMoments": "Three moments are free to try",
     "chapterLabel": "Chapter {{number}}, {{name}}, {{understood}} of {{total}} understood",
@@ -822,6 +959,7 @@
     "endGap": "{{right}} of {{total}} right in {{moment}}. Read again what you missed, then take the check again.",
     "missed": "What you missed",
     "takeAgain": "Take the check again",
+    "practiseSigns": "Practise the signs",
     "done": "Done",
     "readAgain": "Read again",
     "meaning": {
@@ -904,8 +1042,8 @@
       "examTomorrow": "A whole exam awaits you tomorrow, {{minutes}} min.",
       "bring": "Bring valid identification to the test.",
       "finished": "Done",
-      "lesson": "Lesson, check and {{questions}} questions",
-      "check": "Check and {{questions}} questions",
+      "lesson": "Lesson, check and {{practice}}",
+      "check": "Check and {{practice}}",
       "questions_one": "{{count}} question",
       "questions_other": "{{count}} questions",
       "doneToday": "Done today",
@@ -985,6 +1123,8 @@
         "understood": "Every moment is understood. This is where your answers are least sure now.",
         "lessonWhat": "You read the lesson, do the check and then answer {{questions}} questions on the moment.",
         "checkWhat": "You do the check and then {{questions}} questions on the moment.",
+        "lessonSigns": "You read the lesson, do the check and then practise {{signs}}.",
+        "checkSigns": "You do the check and then practise {{signs}}.",
         "mistakesToday": "The questions you got wrong in today's exam. You answer them again and see the explanation after each answer.",
         "mistakesYesterday": "The questions you got wrong in yesterday's exam. You answer them again and see the explanation after each answer.",
         "mistakesEarlier": "The questions you got wrong in your latest exam. You answer them again and see the explanation after each answer.",

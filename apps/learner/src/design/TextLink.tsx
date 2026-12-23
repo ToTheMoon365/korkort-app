@@ -1,8 +1,9 @@
 import { Link, type Href } from 'expo-router';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
+import { Pressable } from './Pressable';
 import { PressGround } from './PressGround';
 import { colours, minTouchSize, spacing } from './tokens';
 

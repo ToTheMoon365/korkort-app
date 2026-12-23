@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-d5
+package: se-b
+version: 1
+state: draft
+code: D5
+category: mandatory
+name:
+  sv: 'Påbjuden gångbana'
+meaning:
+  sv: 'Banan är bara till för gående.'
+image: media/sign-d5-1.svg
+similar: [se-b-sign-d6, se-b-sign-e7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

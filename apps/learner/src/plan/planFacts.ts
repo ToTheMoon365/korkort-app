@@ -29,9 +29,12 @@ import {
   type StudiedActivity,
 } from '@kortklar/local-store';
 
+import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
 import type { LearnerAnswers } from '../newLearner/answers';
+import { momentSignCounts } from '../signs/signFacts';
 
+import { freeVersionOf, type FreeVersion } from './freePlan';
 import { keepPlan, readKeptPlan } from './keptPlan';
 
 const dayMs = 24 * 60 * 60 * 1000;
@@ -74,6 +77,8 @@ export interface PlanFacts {
   testDay: number | undefined;
   /** The moments of the plan, those whose lessons the release has, in the plan's order. */
   moments: readonly StoredMoment[];
+  /** How many road signs the round after the check of a moment asks about, for each moment about signs (D-189). */
+  momentSigns: ReadonlyMap<string, number>;
   /** The state of each moment that the learner has checked (SWR-APP-163). */
   states: ReadonlyMap<string, MomentState>;
   /** What the learner did today, in the order in which the learner began it. */
@@ -92,6 +97,8 @@ export interface PlanFacts {
   latestExamId: string | undefined;
   /** The level that the learner gave, which decides whether a moment starts with its lesson (SWR-APP-168). */
   level: PlanLevel;
+  /** What the free version has for the plan, or undefined for a learner with the whole package (SWR-APP-266). */
+  free: FreeVersion | undefined;
 }
 
 /**
@@ -105,6 +112,7 @@ export function planOfToday(
   release: InstalledRelease,
   answers: LearnerAnswers,
   now: Date,
+  offer: Offer,
 ): PlanFacts | undefined {
   const packageId = release.package;
   const format = release.definition.examFormat;
@@ -209,11 +217,15 @@ export function planOfToday(
     plan.answered >= likelyScoreFrom && examShortfalls(questions, format).length === 0
       ? Math.min(1, plan.likely.expected / format.scored)
       : 0;
+  const free = freeVersionOf(db, release, offer);
   return {
-    plan,
+    // The exam of the free version is shorter than the package's.
+    plan:
+      free === undefined ? plan : { ...plan, times: { ...plan.times, exam: free.exam.minutes } },
     today,
     testDay,
     moments,
+    momentSigns: momentSignCounts(db, release),
     states,
     doneToday: doneOf(
       // An exam simulation in progress is the step of now, and not done yet.
@@ -227,6 +239,7 @@ export function planOfToday(
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
     latestExamId: examId,
     level,
+    free,
   };
 }
 

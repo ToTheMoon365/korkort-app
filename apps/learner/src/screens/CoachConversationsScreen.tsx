@@ -3,7 +3,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { BookBar, PartTag } from '../book/BookBar';
 import { coachPartNames, coachPartOf } from '../coach/coachPart';
@@ -25,6 +25,7 @@ import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { fullLines } from '../design/lineBreaks';
 import { MessageScreen } from '../design/MessageScreen';
+import { Pressable } from '../design/Pressable';
 import { SearchField } from '../design/SearchField';
 import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
 import { partColours, type PartColours } from '../home/parts';

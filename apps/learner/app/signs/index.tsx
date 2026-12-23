@@ -1,1 +1,1 @@
-export { SignLibraryScreen as default } from '../../src/screens/SignLibraryScreen';
+export { SignsScreen as default } from '../../src/screens/SignsScreen';

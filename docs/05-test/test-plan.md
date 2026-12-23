@@ -3,7 +3,7 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.27
+version: 1.32
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -22,14 +22,14 @@ Each file holds the test cases of one subsystem and has its own change log.
 
 | File | Subsystem | Test cases |
 |---|---|---|
-| [tc-app.md](tc-app.md) | Learner app | 216 |
+| [tc-app.md](tc-app.md) | Learner app | 226 |
 | [tc-api.md](tc-api.md) | Backend | 64 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
-| [tc-cms.md](tc-cms.md) | Content system | 37 |
+| [tc-cms.md](tc-cms.md) | Content system | 39 |
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 9 |
 
-The 351 test cases verify all 504 software requirements in force and 197 of the 221 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 373 test cases verify all 534 software requirements in force and 198 of the 222 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -141,3 +141,8 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.25 | 2026-12-23 | 347 test cases. The table and the summary count every test case, also those that came since version 1.24, up to TC-APP-212 for the haptics of an exam (D-186). |
 | 1.26 | 2026-12-23 | 348 test cases with TC-APP-213 for the ways between a question of an exam and its overview (D-187). |
 | 1.27 | 2026-12-23 | 351 test cases with TC-APP-214 to TC-APP-216 for the popups of an exam that the learner left and the turns of the windows (D-188). |
+| 1.28 | 2026-12-23 | 352 test cases with TC-APP-217 for the haptics of every button and choice (D-190). |
+| 1.29 | 2026-12-23 | 361 test cases with TC-APP-218 to TC-APP-226 for the locks, the free version, each account's own study and the accounts of the test server (D-191 to D-193). |
+| 1.30 | 2026-12-23 | 363 test cases with TC-CMS-038 and TC-CMS-039 for the easily confused signs and the road sign categories of the content (D-189). |
+| 1.31 | 2026-12-23 | 368 test cases with TC-APP-227 to TC-APP-231 for what the learner knows of a road sign and for the rounds of practice (D-189). |
+| 1.32 | 2026-12-23 | 373 test cases with TC-APP-232 to TC-APP-236 for the pages of the road signs, Home, Din plan and the end of a check (D-196). |

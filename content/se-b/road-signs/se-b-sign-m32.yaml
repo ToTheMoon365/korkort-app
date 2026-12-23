@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m32
+package: se-b
+version: 1
+state: draft
+code: M32
+category: road-markings
+name:
+  sv: 'Stopp'
+meaning:
+  sv: 'Upplyser om stopplikten, tillsammans med märket Stopplikt.'
+image: media/sign-m32-1.svg
+similar: [se-b-sign-b2]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

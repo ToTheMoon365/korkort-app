@@ -1,1 +1,1 @@
-export { SignPracticeScreen as default } from '../../src/screens/SignPracticeScreen';
+export { SignRoundScreen as default } from '../../src/screens/SignRoundScreen';

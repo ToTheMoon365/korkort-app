@@ -5,18 +5,15 @@
 // screen stay the same, and it never reaches the network: after a wait, in
 // which the coach's bubble shows its typing dots, it writes a fixed answer
 // word by word, which says that the AI coach is not set up yet. It allows
-// the free version's 3 questions a day, which it counts by the phone's
-// calendar day in the SQLite key-value store for small preferences, where
-// the AI notice is kept too (notice.ts). A release build never has it, and
-// says instead that the coach opens when the pilot's server runs (D-116).
-import Storage from 'expo-sqlite/kv-store';
-
+// the questions of the day that the account has (limits.ts), which it counts
+// by the phone's calendar day among the learner's small choices, where the
+// AI notice is kept too (notice.ts). A release build never has it, and says
+// instead that the coach opens when the pilot's server runs (D-116).
 import { dateOf } from '../dates';
+import { learnerStorage } from '../store/learnerStorage';
 
 import type { CoachUpdate } from './client';
 
-/** The coach questions a day of the free version, which the test coach allows (SWR-APP-229). */
-export const freeQuestions = 3;
 /** How long the test coach takes before its answer starts, so that the typing dots show (SWR-APP-228). */
 export const thinkingTime = 1500;
 /** How long the test coach takes for each word of its answer. */
@@ -27,14 +24,14 @@ const key = 'testCoachQuestions';
 
 /** The questions that the learner has asked the test coach on the day. */
 function askedOn(day: string): number {
-  const [storedDay, count] = (Storage.getItemSync(key) ?? '').split(' ');
+  const [storedDay, count] = (learnerStorage.getItemSync(key) ?? '').split(' ');
   const asked = Number(count);
   return storedDay === day && Number.isInteger(asked) && asked > 0 ? asked : 0;
 }
 
-/** The questions that the learner has left today with the test coach (SWR-APP-229). */
-export function testQuestionsLeft(now = new Date()): number {
-  return Math.max(0, freeQuestions - askedOn(dateOf(now)));
+/** The questions that the learner has left today with the test coach, of the `limit` that the account has (SWR-APP-229). */
+export function testQuestionsLeft(limit: number, now = new Date()): number {
+  return Math.max(0, limit - askedOn(dateOf(now)));
 }
 
 /** Waits the time, or until the signal aborts. */
@@ -67,21 +64,22 @@ function wordsOf(text: string): string[] {
  */
 export async function* askTestCoach(
   answer: string,
+  limit: number,
   signal: AbortSignal,
   now: () => Date = () => new Date(),
 ): AsyncGenerator<CoachUpdate> {
   const day = dateOf(now());
   const asked = askedOn(day);
-  if (asked >= freeQuestions) {
+  if (asked >= limit) {
     yield { type: 'error', error: 'daily-limit', questionsLeft: 0 };
     return;
   }
-  Storage.setItemSync(key, `${day} ${String(asked + 1)}`);
+  learnerStorage.setItemSync(key, `${day} ${String(asked + 1)}`);
   await pause(thinkingTime, signal);
   for (const word of wordsOf(answer)) {
     if (signal.aborted) return;
     yield { type: 'text', text: word };
     await pause(wordTime, signal);
   }
-  if (!signal.aborted) yield { type: 'end', questionsLeft: freeQuestions - asked - 1 };
+  if (!signal.aborted) yield { type: 'end', questionsLeft: limit - asked - 1 };
 }

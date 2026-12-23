@@ -230,6 +230,20 @@ describe('road signs', () => {
     }
   });
 
+  it('TC-CMS-038 accepts a sign that no other sign is easily taken for, and rejects one that names itself or a sign twice', () => {
+    expect(problems(removed(approvedRoadSign(), 'similar'))).toEqual([]);
+    expect(problems(changed(approvedRoadSign(), ['similar'], ['sign-2', 'sign-3']))).toEqual([]);
+    expect(
+      problems(changed(approvedRoadSign(), ['similar'], ['sign-1', 'sign-2', 'sign-2'])),
+    ).toEqual([
+      'sign-1: similar: lists road sign sign-2 twice (SWR-CMS-062)',
+      'sign-1: similar: names the sign itself (SWR-CMS-062)',
+    ]);
+    expect(problems(changed(approvedRoadSign(), ['similar'], ['A2']))).toEqual([
+      'sign-1: similar[0]: must be lowercase letters and digits, joined by single hyphens (SWR-CMS-062)',
+    ]);
+  });
+
   it('TC-CMS-028 rejects a sign category that is not an ID', () => {
     expect(problems(changed(approvedRoadSign(), ['category'], 'Warning signs'))).toEqual([
       'sign-1: category: must be lowercase letters and digits, joined by single hyphens (SWR-CMS-049)',

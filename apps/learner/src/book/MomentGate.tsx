@@ -9,15 +9,11 @@ import {
 } from '@kortklar/local-store';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet } from 'react-native';
 
-import { AccessNotice } from '../access/AccessGate';
+import { LockedPage } from '../access/LockedPage';
 import { momentLock, type LockedFunction } from '../access/locks';
 import { useAccess } from '../access/useAccess';
-import { BackButton } from '../design/BackButton';
 import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { spacing } from '../design/tokens';
 import { useStore } from '../store/StoreProvider';
 
 /** A moment that the learner may open, with its lesson and its chapter. */
@@ -39,9 +35,8 @@ interface MomentGateProps {
 /**
  * Opens the lesson or the check of a moment only when the learner may: with
  * access to the package, or when the moment is one of the free moments
- * (SWR-APP-183). Otherwise it says why, with the way to sign in or to the
- * passes, as the gate of practice does, also when a lock leads here through
- * the sign-in of an account without access.
+ * (SWR-APP-183). Otherwise it says why, with the way on, as the gate of
+ * practice does.
  */
 export function MomentGate({ release, momentId, target, children }: MomentGateProps) {
   const { t } = useTranslation();
@@ -54,14 +49,7 @@ export function MomentGate({ release, momentId, target, children }: MomentGatePr
     return <MessageScreen message={t('book.missing')} />;
   }
   if (momentLock(access, freeMoments(moments).has(momentId)) !== 'open') {
-    return (
-      <Screen>
-        <BackButton label={t('common.back')} />
-        <ScrollView contentContainerStyle={styles.content}>
-          <AccessNotice access={access} target={target} />
-        </ScrollView>
-      </Screen>
-    );
+    return <LockedPage what="moment" target={target} />;
   }
   const { testAreas } = release.definition;
   const index = testAreas.findIndex((area) => area.id === moment.testArea);
@@ -72,9 +60,3 @@ export function MomentGate({ release, momentId, target, children }: MomentGatePr
     chapter: area === undefined ? undefined : { number: index + 1, name: area.name },
   });
 }
-
-const styles = StyleSheet.create({
-  content: {
-    paddingVertical: spacing.l,
-  },
-});

@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
-  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -27,28 +26,32 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 
+import { useExplainLock } from '../access/LockProvider';
+import { signInFor, type LockedFunction } from '../access/locks';
+import { useAccess } from '../access/useAccess';
 import { useAccount } from '../account/AccountProvider';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { askToNotify, notifyAnswered } from '../coach/answerNotification';
 import { askCoach, type CoachUpdate } from '../coach/client';
 import { CoachAnswer } from '../coach/CoachAnswer';
-import { coachPartNames, coachPartOf } from '../coach/coachPart';
+import { coachPartNames, coachPartOf, type CoachPart } from '../coach/coachPart';
 import { converse, newConversation, type CoachProblem } from '../coach/conversation';
 import { DayLine } from '../coach/DayLine';
+import { questionsADay } from '../coach/limits';
 import { acceptNotice, noticeAccepted } from '../coach/notice';
-import { askTestCoach, freeQuestions, testQuestionsLeft } from '../coach/testCoach';
+import { askTestCoach, testQuestionsLeft } from '../coach/testCoach';
 import { dateOf } from '../dates';
 import { RightMark } from '../design/AnswerMarks';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
-import { coachAnsweredHaptic, sendHaptic } from '../design/haptics';
+import { coachAnsweredHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { fullLines } from '../design/lineBreaks';
 import { MessageScreen } from '../design/MessageScreen';
-import { Sheet } from '../design/Sheet';
+import { Pressable } from '../design/Pressable';
 import {
   colours,
   fontFamily,
@@ -62,14 +65,13 @@ import { partColours, type PartColours } from '../home/parts';
 import { textIn, type ShownText } from '../i18n/contentText';
 import { languages, type Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { inDevelopment } from '../signIn/testServer';
 import { useStore } from '../store/StoreProvider';
 import { coachAvatar } from '../welcome/art';
 
 /** The longest question that the learner can write (SWR-APP-035). */
 const maxQuestion = 500;
-/** How long the last answer of the free questions stays in view before the sheet says so (SWR-APP-231). */
-const usedUpPause = 1200;
+/** How long the last answer of the day stays in view before the popup says that the questions are used up (SWR-APP-231). */
+const usedUpPause = 900;
 
 /** Sends a question to the coach, and yields the updates of its answer as they arrive. */
 type AskCoach = (question: CoachQuestion, signal: AbortSignal) => AsyncIterable<CoachUpdate>;
@@ -159,7 +161,7 @@ export function CoachScreen() {
       <Coach
         subject={subject}
         shown={textIn(subject.question.text, requested)}
-        look={look}
+        part={part}
         onScrolled={setScrolled}
       />
     </View>
@@ -169,7 +171,7 @@ export function CoachScreen() {
 interface CoachProps {
   subject: Subject;
   shown: ShownText;
-  look: PartColours;
+  part: CoachPart;
   onScrolled: OnScrolled;
 }
 
@@ -178,25 +180,28 @@ interface CoachProps {
  * otherwise what keeps the learner from asking: the pilot's server that does
  * not run yet (D-116), no account, or the notice, whose button stands at the
  * foot where the field comes (D-162). A development build without the API's
- * address has the test coach instead, which needs no account (D-177).
+ * address asks the test coach (D-177), which needs an account as the coach
+ * does (D-191).
  */
-function Coach({ subject, shown, look, onScrolled }: CoachProps) {
+function Coach({ subject, shown, part, onScrolled }: CoachProps) {
   const { t } = useTranslation();
+  const look = partColours[part];
   const router = useRouter();
   const account = useAccount();
+  const limit = questionsADay(useAccess());
   const [accepted, setAccepted] = useState(noticeAccepted);
 
   const header = <CoachHeader subject={subject} shown={shown} look={look} />;
-  const preview = account.apiUrl === undefined && inDevelopment();
+  const preview = account.testing;
   let ask: AskCoach;
-  if (preview) {
-    // The test coach answers in the content language, as the coach does (SWR-APP-036).
-    const answer = t('coach.previewAnswer', { lng: shown.language });
-    ask = (_question, signal) => askTestCoach(answer, signal);
-  } else if (account.apiUrl !== undefined && account.state.status === 'signed in') {
+  if (account.apiUrl !== undefined && account.state.status === 'signed in') {
     const { apiUrl } = account;
     const { token } = account.state;
-    ask = (question, signal) => askCoach(streamingFetch, apiUrl, token, question, signal);
+    // The test coach answers in the content language, as the coach does (SWR-APP-036).
+    const answer = t('coach.previewAnswer', { lng: shown.language });
+    ask = preview
+      ? (_question, signal) => askTestCoach(answer, limit, signal)
+      : (question, signal) => askCoach(streamingFetch, apiUrl, token, question, signal);
   } else {
     const signedOut = account.apiUrl !== undefined && account.state.status === 'signed out';
     return (
@@ -213,7 +218,17 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
           <BookFooter
             label={t('account.signIn')}
             onPress={() => {
-              router.push('/sign-in');
+              // The sign-in leads back to the coach about the question (SWR-APP-152).
+              const target: LockedFunction = {
+                pathname: '/coach',
+                params: {
+                  package: subject.question.package,
+                  question: subject.question.id,
+                  language: shown.language,
+                  part,
+                },
+              };
+              router.push(signInFor(target));
             }}
             testID="coach-sign-in"
           />
@@ -244,9 +259,10 @@ function Coach({ subject, shown, look, onScrolled }: CoachProps) {
       header={header}
       subject={subject}
       language={shown.language}
-      look={look}
+      part={part}
       ask={ask}
       preview={preview}
+      limit={limit}
       onScrolled={onScrolled}
     />
   );
@@ -294,7 +310,11 @@ function optionText(option: AnswerOption, language: Language): ShownText | undef
  * answer on a white card, in the content language in which the question
  * shows (SWR-APP-036).
  */
-function CoachHeader({ subject, shown, look }: Omit<CoachProps, 'onScrolled'>) {
+function CoachHeader({
+  subject,
+  shown,
+  look,
+}: Pick<CoachProps, 'subject' | 'shown'> & { look: PartColours }) {
   const { t } = useTranslation();
   const fit = useFit();
   const right = subject.question.options.find((option) => option.correct);
@@ -381,10 +401,12 @@ interface ConversationProps {
   header: ReactNode;
   subject: Subject;
   language: Language;
-  look: PartColours;
+  part: CoachPart;
   ask: AskCoach;
-  /** Whether the test coach answers, with the free version's questions of the day (D-177). */
+  /** Whether the test coach answers (D-177). */
   preview: boolean;
+  /** How many questions a day the learner has (SWR-APP-229). */
+  limit: number;
   onScrolled: OnScrolled;
 }
 
@@ -395,21 +417,25 @@ interface ConversationProps {
  * questions are left today and, while the learner writes, how many of the 500
  * characters they have used (C24). Leaving the screen ends an answer that is
  * still arriving. The test coach knows from the start how many questions are
- * left today, and when the last of them has its answer, a sheet says that
- * the free version's questions of the day are used up (SWR-APP-229,
- * SWR-APP-231).
+ * left today (SWR-APP-229). When the last question of the day has its
+ * answer, a popup says that they are used up, and that premium has more
+ * (SWR-APP-231).
  */
 function CoachConversation({
   header,
   subject,
   language,
-  look,
+  part,
   ask,
   preview,
+  limit,
   onScrolled,
 }: ConversationProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const access = useAccess();
+  const explainLock = useExplainLock();
+  const look = partColours[part];
   const fit = useFit();
   const insets = useSafeAreaInsets();
   const db = useStore();
@@ -417,10 +443,9 @@ function CoachConversation({
   const [conversation, dispatch] = useReducer(converse, undefined, () => ({
     ...newConversation,
     answered: coachExchanges(db, packageId, questionId),
-    questionsLeft: preview ? testQuestionsLeft() : undefined,
+    questionsLeft: preview ? testQuestionsLeft(limit) : undefined,
   }));
   const [draft, setDraft] = useState('');
-  const [usedUp, setUsedUp] = useState(false);
   const leaving = useRef<AbortController>(null);
   const scroll = useRef<ScrollViewInstance>(null);
 
@@ -443,7 +468,6 @@ function CoachConversation({
     if (signal === undefined || text === '' || asking !== undefined) return;
     const askedAt = Date.now();
     dispatch({ type: 'ask', question: text, preview, askedAt });
-    sendHaptic();
     void askToNotify(t('coach.notifyChannel'));
     setDraft('');
     const question = {
@@ -477,9 +501,11 @@ function CoachConversation({
         void notifyAnswered({ title: t('coach.notifyTitle'), body: t('coach.notifyBody') });
         AccessibilityInfo.announceForAccessibility(t('coach.answered'));
       }
-      if (preview && update.type === 'end' && update.questionsLeft === 0) {
+      if (update.type === 'end' && update.questionsLeft === 0) {
         setTimeout(() => {
-          if (!signal.aborted) setUsedUp(true);
+          if (!signal.aborted) {
+            explainLock({ what: 'coachUsedUp', coachPart: part, byItself: true });
+          }
         }, usedUpPause);
       }
       const failed =
@@ -560,6 +586,16 @@ function CoachConversation({
                 onPress={() => {
                   router.push('/sign-in');
                 }}
+              />
+            )}
+            {shownProblem === 'daily-limit' && access === 'none' && (
+              <Button
+                variant="secondary"
+                label={t('lock.seePremium')}
+                onPress={() => {
+                  router.push('/purchase');
+                }}
+                testID="coach-premium"
               />
             )}
           </View>
@@ -655,30 +691,6 @@ function CoachConversation({
           </Pressable>
         </View>
       </View>
-      <Sheet
-        open={usedUp}
-        onClose={() => {
-          setUsedUp(false);
-        }}
-        title={t('coach.freeUsedTitle')}
-        art={
-          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <SvgXml xml={coachAvatar} width={56 * fit} height={56 * fit} />
-          </View>
-        }
-        action={{
-          label: t('coach.freeUsedOk'),
-          onPress: () => {
-            setUsedUp(false);
-          },
-          testID: 'free-used-ok',
-        }}
-        testID="free-used"
-      >
-        <AppText style={{ marginTop: spacing.s * fit }}>
-          {t('coach.freeUsed', { limit: freeQuestions })}
-        </AppText>
-      </Sheet>
     </KeyboardAvoidingView>
   );
 }

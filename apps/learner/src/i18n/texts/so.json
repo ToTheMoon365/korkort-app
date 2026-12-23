@@ -17,6 +17,7 @@
     "firstPictureLeft_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal oo kale kadib.",
     "firstPictureLeft_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood oo kale kadib.",
     "noScore": "Sawirkaaga ugu horreeya wuxuu iman doonaa marka qayb kasta ay leedahay su'aalo.",
+    "withPremium": "Premium waxaad ku arkaysaa sida aad ugu dhowdahay inaad gudubto.",
     "scoreOf": "ka mid ah {{scored}}",
     "scoreLine": "Dhibcaha la filayo {{low}}–{{high}} · xadka {{passMark}}",
     "scoreSpoken": "Dhibcaha la filayo waa {{score}} ka mid ah {{scored}}, malaha inta u dhexeysa {{low}} iyo {{high}}. Xadku waa {{passMark}}.",
@@ -46,6 +47,13 @@
       "examFailed": "kuma gudbin",
       "sim": "Xaalado taraafik oo aad xalliso",
       "signs": "Calaamad kasta iyo macnaheeda",
+      "signsKnown": "{{known}} ka mid ah {{total}}",
+      "signsProgress_one": "Waxaad taqaannaa {{known}} ka mid ah {{count}} calaamad",
+      "signsProgress_other": "Waxaad taqaannaa {{known}} ka mid ah {{count}} calaamadood",
+      "signsStarted_one": "{{count}} socda",
+      "signsStarted_other": "{{count}} socda",
+      "signsAgain_one": "{{count}} in mar kale lagu tababarto",
+      "signsAgain_other": "{{count}} in mar kale lagu tababarto",
       "drive": "Ka hor casharka wadista ee xiga",
       "planToday": "Maanta {{studied}} ka mid ah {{goal}} daqiiqo",
       "planDone": "Maanta waad dhammaysay · {{minutes}} daqiiqo",
@@ -77,6 +85,8 @@
       "mistakes": "Su'aalaha aad ku khaldantay imtixaanka.",
       "checks": "Mawduucyada ka dambeeya khaladaadka imtixaanka.",
       "examTraining": "Hadda waxaad ku tababaranaysaa imtixaanno dhan.",
+      "freeExam": "Markaas waad garanaysaa sida imtixaan dhan u socdo.",
+      "withPremium": "Premium qorshuhu wuxuu ka sii socdaa halkan.",
       "examOngoing": "Imtixaanka aad bilowday.",
       "warmUpTestDay": "Nasiib wanaagsan maanta. Kaliya su'aalo aad taqaanno.",
       "warmUpBack": "Ku soo dhowow mar kale. Waxaan ku bilaabaynaa wixii aad taqaannay.",
@@ -107,24 +117,94 @@
     "tagline": "Abka kaa caawinaya inaad ku gudubto imtixaanka aragtida"
   },
   "access": {
+    "lockedPremium": "{{name}}. Waa xiran yahay, waa premium.",
+    "lockedAccount": "{{name}}. Waa xiran yahay, wuxuu u baahan yahay akoon.",
     "signedOut": "Ku gal cinwaanka iimaylkaaga si aad u tababaranto. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
-    "none": "Akoonkaagu hadda ma laha helitaanka tababarrada.",
-    "freeSignedOut": "Waxaad appka u tijaabinaysaa bilaash, adigoo haysta dhowr su’aalood oo tababar ah iyo imtixaan ka gaaban. Ku gal cinwaanka iimaylkaaga si aad ugu tababaranto wax walba. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
-    "freeNone": "Akoonkaagu hadda ma laha helitaanka dhammaan tababarrada. Waxaad ku tababaran kartaa su’aalaha bilaashka ah, waxaadna geli kartaa imtixaanka bilaashka ah.",
-    "lockedSignedOut": "{{name}}. Waa xiran yahay, gal si aad u furto.",
-    "lockedNone": "{{name}}. Waa xiran yahay, waxay u baahan tahay helitaanka xirmada.",
-    "progressSignedOut": "Ku gal cinwaanka iimaylkaaga si aad u aragto horumarkaaga.",
-    "otherAccount": "Waxbarashada qalabkan waxaa leh akoon kale. Ka bax dejinta, kadibna ku gal akoonkaas."
+    "none": "Akoonkaagu hadda ma laha helitaanka tababarrada."
+  },
+  "lock": {
+    "free": "Bilaash",
+    "premium": "Premium",
+    "practice": {
+      "title": "Su’aalaha oo dhan waa premium",
+      "text": "Premium waxaad ku tababaranaysaa dhammaan."
+    },
+    "exam": {
+      "title": "Imtixaanka oo dhan waa premium",
+      "text": "Premium imtixaanku waa sida kan dhabta ah."
+    },
+    "moment": {
+      "title": "Mawduucan waa premium",
+      "text": "Premium waxaad akhrinaysaa dhammaan."
+    },
+    "signs": {
+      "title": "Calaamadaha oo dhan waa premium",
+      "text": "Premium waxaad ku tababaranaysaa dhammaan."
+    },
+    "progress": {
+      "title": "Horumarku wuxuu u baahan yahay akoon",
+      "text": "Akoon bilaash ah ayaad ku arkaysaa sida ay kuugu socoto."
+    },
+    "coach": {
+      "title": "Tababaraha AI wuxuu u baahan yahay akoon",
+      "text": "Akoon bilaash ah ayaad isla markiiba wax ku weydiin kartaa."
+    },
+    "practiceUsedUp": {
+      "title": "Su’aalaha bilaashka ahi way dhammaadeen",
+      "text": "Premium waxaad ku helaysaa kuwo badan oo kale.",
+      "again": "Mar kale ku tababaro"
+    },
+    "examUsedUp": {
+      "title": "Imtixaanka bilaashka ah waad dhammaysay",
+      "text": "Premium waxaad mar kasta helaysaa su’aalo cusub.",
+      "again": "Mar kale gal imtixaanka bilaashka ah"
+    },
+    "coachUsedUp": {
+      "title": "Su’aalaha maanta way dhammaadeen",
+      "text": "Su’aalo cusub berri, kuwo badanna premium.",
+      "tomorrow": "Berri waxaad helaysaa su’aalo cusub.",
+      "ok": "Hagaag"
+    },
+    "belongs": "Premium wuxuu ku xiran yahay akoonkaaga, marka gal.",
+    "open": "Fur",
+    "comesWithPremium": "Waa premium",
+    "seePremium": "Fiiri premium",
+    "moments_one": "{{count}} mawduuc",
+    "moments_other": "{{count}} mawduuc",
+    "aDay_one": "{{count}} maalintii",
+    "aDay_other": "{{count}} maalintii"
+  },
+  "freeVersion": {
+    "trying": "Waxaad Kortklar ku tijaabinaysaa bilaash",
+    "account": "Waxaad haysataa nuqulka bilaashka ah",
+    "holds": "Qayb kasta wax yar baad ka tijaabinaysaa:",
+    "practice_one": "{{count}} su’aal layli ah",
+    "practice_other": "{{count}} su’aalood oo layli ah",
+    "exam_one": "Imtixaan leh {{count}} su’aal",
+    "exam_other": "Imtixaan leh {{count}} su’aalood",
+    "moments_one": "{{count}} mawduuc oo Aqoonta aragtida ah",
+    "moments_other": "{{count}} mawduuc oo Aqoonta aragtida ah",
+    "signs_one": "{{count}} calaamad waddo",
+    "signs_other": "{{count}} calaamadood oo waddo",
+    "coach_one": "{{count}} su’aal maalintii oo loo diro Tababaraha AI",
+    "coach_other": "{{count}} su’aalood maalintii oo loo diro Tababaraha AI",
+    "withAccount": "Akoon waxaad ku helaysaa horumarkaaga iyo Tababaraha AI.",
+    "withPremium": "Premium qayb kasta si buuxda ayuu u furayaa.",
+    "goOn": "Sii wad"
   },
   "purchase": {
-    "title": "Helitaan iyo iibsasho",
-    "until": "Waxaad helitaan u leedahay {{package}} ilaa {{date}}.",
-    "none": "Hadda helitaan uma lihid {{package}}.",
-    "signIn": "Gal si aad u aragto helitaankaaga oo aad u iibsato.",
-    "testMode": "Inta tijaabadu socoto, iibsashadu waa tijaabo. Lacag lagama jarayo.",
-    "buy": "Iibso helitaan",
-    "opened": "Iibsashada waxaa lagu furay biraawsarka. Markaad bixiso oo aad halkan ku soo noqoto, abku wuxuu soo qaadanayaa helitaankaaga.",
-    "closed": "Iibsashadu weli ma furna.",
+    "title": "Premium",
+    "until": "Premium waad haysataa ilaa {{date}}.",
+    "none": "Waxaad haysataa nuqulka bilaashka ah.",
+    "practice": "su’aalood oo tababar ah",
+    "exam": "su’aalood oo imtixaanka ku jira",
+    "moment": "mawduuc oo la akhriyo",
+    "signs": "calaamadood oo tababar ah",
+    "coach": "su’aalood maalintii",
+    "row": "{{name}}, {{what}}. Bilaash {{free}}, premium {{premium}}.",
+    "buy": "Hel premium",
+    "opened": "Iibsashada waxaa lagu furay biraawsarka. Markaad bixiso oo aad halkan ku soo noqoto, premium way furmaysaa.",
+    "closed": "Premium weli lama iibsan karo.\nIibsashadu waxay furmaysaa marka Kortklar la bilaabo.",
     "signedOut": "Galitaankaagu wuu dhacay. Mar kale gal si aad u iibsato.",
     "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale."
   },
@@ -237,6 +317,8 @@
       "ofCount": "{{done}} ka mid ah {{total}}",
       "answersSpoken": "{{done}} ka mid ah {{total}} jawaabood",
       "firstLine": "Kadib {{number}} jawaabood waxaad arki doontaa meesha aad ku xoog badan tahay iyo waxa aad u baahan tahay inaad ku tababarto.",
+      "freeTitle": "Su’aalaha bilaashka ah",
+      "freeLine": "Hal su’aal oo ka mid ah qayb kasta.\nSharraxaadda waxaad arkaysaa jawaab kasta kadib.",
       "answers": "{{number}} jawaabood",
       "mixedNoEstimate": "Xirmadu weli ma laha su’aalo qayb kasta, sidaa darteed appku ma muujin karo halka aad taagan tahay.",
       "percent": "{{percent}} %",
@@ -245,7 +327,6 @@
       "ready": "Diyaar ma u tahay imtixaan dhan?",
       "readySpoken": "{{done}} ka mid ah {{total}} qaybood ayaa ka sarreeya xadka",
       "readyLine": "Qayb kastaa way ka sarraysaa xadka.\nImtixaan dhan waa {{questions}} su’aalood oo {{minutes}} daqiiqo ah.",
-      "signInForAll": "Gal si aad u hesho dhammaan {{number}} su’aalood",
       "unlockAll": "Fur dhammaan {{number}} su’aalood",
       "freeQuestions_one": "{{count}} su’aal waa bilaash in lagu tababaro",
       "freeQuestions_other": "{{count}} su’aalood waa bilaash in lagu tababaro",
@@ -256,7 +337,8 @@
       "mixedLine_one": "{{count}} su’aal oo qayb kasta ah",
       "mixedLine_other": "{{count}} su’aalood oo qayb kasta ah",
       "practiseArea": "Ku tababar {{area}}",
-      "practiseMixed": "Ku tababar su’aalo isku dhafan"
+      "practiseMixed": "Ku tababar su’aalo isku dhafan",
+      "practiseFree": "Ku tababar su’aalaha bilaashka ah"
     },
     "showIn": "Waxay su’aasha ku muujinaysaa luqadda kale.",
     "backToQuestion": "Ku noqo su’aasha",
@@ -297,9 +379,6 @@
     "left_one": "{{count}} su’aal ayaa kuu hartay maanta",
     "left_other": "{{count}} su’aalood ayaa kuu haray maanta",
     "limit": "Waxaad tababaraha weydiisay dhammaan su’aalaha maanta. Berri ayaad mar kale weydiin kartaa.",
-    "freeUsedTitle": "Su’aalaha maanta way dhammaadeen",
-    "freeUsed": "Nuqulka bilaashka ah waxaad tababaraha weydiin kartaa {{limit}} su’aalood maalintii. Berri ayaad mar kale weydiin kartaa.",
-    "freeUsedOk": "Hagaag",
     "notifyChannel": "Jawaabaha tababaraha",
     "notifyTitle": "Tababaruhu wuu jawaabay",
     "notifyBody": "Fur app-ka si aad u akhrido jawaabta.",
@@ -400,7 +479,6 @@
       "startFree": "Bilow imtixaanka bilaashka ah",
       "practise_one": "Ku tababar khaladka",
       "practise_other": "Ku tababar {{count}}-ka khalad",
-      "signIn": "Gal si aad u hesho imtixaanka oo dhan",
       "unlock": "Fur imtixaanka oo dhan"
     },
     "sheet": {
@@ -491,6 +569,7 @@
     "needed_one": "Ka jawaab {{count}} su’aal oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
     "needed_other": "Ka jawaab {{count}} su’aalood oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
     "neededRule": "Qiyaastu waxay u baahan tahay jawaabaha ugu yaraan {{total}} su’aalood, oo ugu yaraan {{perArea}} ka mid ah ay ka yimaadaan qayb kasta oo imtixaanka ah.",
+    "withPremium": "Premium waxaad ku arkaysaa fursadda aad ku gudbayso imtixaanka.",
     "probability": "{{percent}}%",
     "estimateNote": "Waa qiyaas laga sameeyay jawaabahaaga iyo imtixaanadaada 30kii maalmood ee u dambeeyay. Ma aha dammaanad.",
     "expectedPerArea": "Natiijada la filayo ee qayb kasta oo imtixaanka ah",
@@ -529,20 +608,78 @@
     "missing": "Sawirku ma jiro."
   },
   "signs": {
-    "title": "Calaamadaha waddada",
     "none": "Xirmadu weli ma laha calaamado waddo.",
-    "signToName": "Ku tababar: calaamad ilaa magac",
-    "nameToSign": "Ku tababar: magac ilaa calaamad",
-    "tooFew": "Tababarku wuxuu u baahan yahay ugu yaraan 4 calaamadood oo waddo.",
-    "whichName": "Calaamaddan magaceedu waa maxay?",
-    "whichSign": "Waa calaamaddee?",
-    "theSign": "Calaamadda waddada",
-    "choice": "Doorashada {{number}}",
-    "progress": "Calaamadda {{number}} ee {{total}}",
-    "next": "Calaamadda xigta",
-    "correctSign": "Calaamadda saxda ah",
-    "done": "Waa dhammaatay! Waxaad saxday {{correct}} ka mid ah {{total}}.",
-    "again": "Mar kale ku tababar"
+    "unlockAll": "Fur dhammaan {{number}} calaamadood",
+    "freeGroup": "{{group}} waa bilaash in lagu tababaro",
+    "count_one": "{{count}} calaamad",
+    "count_other": "{{count}} calaamadood",
+    "page": {
+      "title": "Waxa calaamaddu leedahay",
+      "subtitle": "{{signs}} oo ku jira {{groups}}.\nAppku wuxuu doortaa calaamadda xigta iyadoo ku saleysan jawaabahaaga.",
+      "groupCount_one": "{{word}} koox",
+      "groupCount_other": "{{word}} kooxood",
+      "again": "Mar kale ku tababar",
+      "allKnown": "Waad taqaannaa dhammaan",
+      "keep": "Maskaxda ku hay",
+      "knownSpoken": "Waxaad taqaannaa {{known}} ka mid ah {{total}} calaamadood.",
+      "groups": "Kooxaha",
+      "groupSpoken": "{{group}}, waxaad taqaannaa {{known}} ka mid ah {{total}}",
+      "start": "Ku tababar calaamadaha",
+      "startGroup": "Ku tababar {{group}}"
+    },
+    "search": {
+      "open": "Raadi calaamad",
+      "field": "Magac, kood ama eray",
+      "hint": "Ku raadi magac, kood sida C39 ama eray ka mid ah macnaha.",
+      "none": "Ma jirto calaamad u dhiganta “{{search}}”."
+    },
+    "states": {
+      "known": "La yaqaan",
+      "started": "Waa socdaa",
+      "missed": "Ku celi",
+      "new": "Cusub"
+    },
+    "tally": {
+      "known": "la yaqaan",
+      "started": "socda",
+      "missed": "ku celi",
+      "new": "cusub"
+    },
+    "group": {
+      "known": "Waxaad taqaannaa",
+      "figure_one": "{{known}} ka mid ah {{count}} calaamad",
+      "figure_other": "{{known}} ka mid ah {{count}} calaamadood",
+      "lesson": "Akhri casharka"
+    },
+    "sheet": {
+      "similar": "Way fududahay in lagu khaldo",
+      "pair": "Way fududahay in la isku khaldo"
+    },
+    "round": {
+      "whatSign": "Maxay ka dhigan tahay calaamaddu?",
+      "whichSign": "Waa calaamaddee?",
+      "theSign": "Calaamadda waddada",
+      "choice": "Calaamadda {{number}}",
+      "again": "{{progress}} · mar kale",
+      "next": "Calaamadda xigta",
+      "youChose": "Waxaad dooratay",
+      "notTranslated": "Calaamadda weli lama turjumin, sidaas darteed waxay ku muuqataa iswiidhish."
+    },
+    "end": {
+      "title": "Wareeggii waa dhammaaday",
+      "subtitle": "{{signs}} {{minutes}} gudahood.",
+      "firstTry": "Isku daygii koowaad",
+      "gained_one": "Waxaad taqaannaa {{count}} calaamad oo kale.",
+      "gained_other": "Waxaad taqaannaa {{count}} calaamadood oo kale.",
+      "started_one": "{{count}} calaamad ayaa socota.",
+      "started_other": "{{count}} calaamadood ayaa socda.",
+      "comeBack": "Kuwii aad khaldday ayaa marka xigta ugu horreeya.",
+      "kept": "Weli waad xusuusataa.",
+      "signs": "Calaamadaha wareegga",
+      "more_one": "Ku tababar {{count}} kale",
+      "more_other": "Ku tababar {{count}} kale",
+      "again": "Mar kale ku tababar"
+    }
   },
   "report": {
     "open": "Soo sheeg khalad",
@@ -631,7 +768,8 @@
     "signedOut": "Gal si aad u beddesho cinwaanka iimaylka."
   },
   "sync": {
-    "accessEnded": "Helitaankaaga {{package}} wuu dhammaaday.",
+    "endedTitle": "Premium wuu dhammaaday",
+    "accessEnded": "Premium-kaaga {{package}} mar dambe ma shaqeynayo. Jawaabahaaga iyo horumarkaagu way jiraan.",
     "ok": "Hagaag"
   },
   "survey": {
@@ -793,7 +931,6 @@
     "understoodSpoken": "{{done}} mawduuc oo ka mid ah {{total}} ayaa la fahmay",
     "freeToRead": "Bilaash in la akhriyo · {{minutes}} daqiiqo",
     "readIn": "{{chapter}} · {{minutes}} daqiiqo oo akhris ah",
-    "signInForAll": "Gal si aad u hesho dhammaan {{moments}} mawduuc",
     "unlockAll": "Fur dhammaan {{moments}} mawduuc",
     "freeMoments": "Saddex mawduuc waa bilaash in la tijaabiyo",
     "chapterLabel": "Cutubka {{number}}, {{name}}, {{understood}} ka mid ah {{total}} waa la fahmay",
@@ -822,6 +959,7 @@
     "endGap": "{{right}} ka mid ah {{total}} waa sax, {{moment}}. Dib u akhri waxaad seegtay, kadibna mar kale samee hubinta.",
     "missed": "Waxaad seegtay",
     "takeAgain": "Mar kale samee hubinta",
+    "practiseSigns": "Ku tababar calaamadaha",
     "done": "Dhammaad",
     "readAgain": "Dib u akhri",
     "meaning": {
@@ -904,8 +1042,8 @@
       "examTomorrow": "Berri waxaa ku sugaya imtixaan dhan, {{minutes}} daqiiqo.",
       "bring": "Keen aqoonsi ansax ah marka aad imtixaanka u imanayso.",
       "finished": "Dhammaaday",
-      "lesson": "Cashar, hubin iyo {{questions}} su'aalood",
-      "check": "Hubin iyo {{questions}} su'aalood",
+      "lesson": "Cashar, hubin iyo {{practice}}",
+      "check": "Hubin iyo {{practice}}",
       "questions_one": "{{count}} su'aal",
       "questions_other": "{{count}} su'aalood",
       "doneToday": "Maanta la sameeyay",
@@ -985,6 +1123,8 @@
         "understood": "Dhammaan mawduucyada waa la fahmay. Halkan ayay jawaabahaagu ugu hubsiimo yar yihiin hadda.",
         "lessonWhat": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna ka jawaabaysaa {{questions}} su'aalood oo ku saabsan mawduuca.",
         "checkWhat": "Waxaad samaynaysaa hubinta kadibna {{questions}} su'aalood oo ku saabsan mawduuca.",
+        "lessonSigns": "Waxaad akhrinaysaa casharka, samaynaysaa hubinta, kadibna waxaad ku tababaranaysaa {{signs}}.",
+        "checkSigns": "Waxaad samaynaysaa hubinta kadibna waxaad ku tababaranaysaa {{signs}}.",
         "mistakesToday": "Su'aalaha aad ku khaladday imtixaanka maanta. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
         "mistakesYesterday": "Su'aalaha aad ku khaladday imtixaankii shalay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",
         "mistakesEarlier": "Su'aalaha aad ku khaladday imtixaankaagii ugu dambeeyay. Mar kale ayaad ka jawaabaysaa oo arkaysaa sharaxaadda jawaab kasta kadib.",

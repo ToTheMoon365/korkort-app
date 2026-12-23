@@ -8,17 +8,16 @@ import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-cir
 import Scale from 'lucide-react-native/icons/scale';
 import { useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
-import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import { colours, fontFamily, fontSizes } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 import type { Language } from '../i18n/languages';
-import { useLanguage } from '../i18n/LanguageProvider';
 import {
   maxComment,
   reportCategories,
@@ -26,6 +25,8 @@ import {
   type ReportCategory,
 } from '../report/errorReport';
 import { useStore } from '../store/StoreProvider';
+
+import { ProvisionWording } from './ProvisionWording';
 
 /** The symbol of a sheet on a tile in the part's colours. */
 function SheetArt({
@@ -68,19 +69,10 @@ export function ProvisionSheet({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
-  const fit = useFit();
   // The sheet keeps its provisions while it goes out.
   const [shown, setShown] = useState(provisions);
   if (provisions.length > 0 && provisions !== shown) setShown(provisions);
   const several = shown.length > 1;
-  const notes = [
-    ...new Set(
-      shown.map((provision) =>
-        t('provision.retrieved', { date: provision.retrieved, source: hostOf(provision.source) }),
-      ),
-    ),
-  ];
   return (
     <Sheet
       open={provisions.length > 0}
@@ -90,52 +82,9 @@ export function ProvisionSheet({
       action={{ label: t('practice.backToQuestion'), onPress: onClose, testID: 'provision-back' }}
       testID="provision-sheet"
     >
-      {language === 'sv' || shown.length === 0 ? null : (
-        <AppText style={[styles.note, { marginTop: 8 * fit }]}>
-          {t('provision.swedishOnly')}
-        </AppText>
-      )}
-      {shown.map((provision, index) => (
-        <View key={provision.id} style={{ marginTop: (index === 0 ? 2 : 18) * fit }}>
-          {several ? (
-            <ContentText language="sv" accessibilityRole="header" style={styles.section}>
-              {provision.section}
-            </ContentText>
-          ) : null}
-          <ContentText language="sv" style={styles.statute}>
-            {`${provision.name} (${provision.number})`}
-          </ContentText>
-          <ContentText
-            language="sv"
-            selectable
-            style={[
-              styles.law,
-              {
-                marginTop: 12 * fit,
-                paddingStart: 14 * fit,
-                paddingVertical: 2 * fit,
-                borderColor: look.line,
-              },
-            ]}
-            testID="provision-wording"
-          >
-            {provision.wording}
-          </ContentText>
-        </View>
-      ))}
-      {notes.map((note) => (
-        <AppText key={note} style={[styles.note, { marginTop: 12 * fit }]}>
-          {note}
-        </AppText>
-      ))}
+      <ProvisionWording provisions={shown} look={look} />
     </Sheet>
   );
-}
-
-/** The host of a web address, such as data.riksdagen.se. */
-function hostOf(address: string): string {
-  const match = /^https:\/\/([^/]+)/.exec(address);
-  return match?.[1] ?? address;
 }
 
 /**
@@ -262,27 +211,6 @@ const styles = StyleSheet.create({
   art: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  section: {
-    fontSize: 17,
-    lineHeight: 24,
-    fontWeight: '600',
-  },
-  statute: {
-    color: colours.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  law: {
-    borderStartWidth: 3,
-    fontSize: 17,
-    lineHeight: 26,
-    alignSelf: 'stretch',
-  },
-  note: {
-    color: colours.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
   },
   intro: {
     fontWeight: '600',

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-d11
+package: se-b
+version: 1
+state: draft
+code: D11
+category: mandatory
+name:
+  sv: 'Slut på påbjuden bana, körfält, väg eller led'
+meaning:
+  sv: 'Banan, körfältet, vägen eller leden som märket visar slutar här.'
+image: media/sign-d11-1.svg
+similar: [se-b-sign-d10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

@@ -592,6 +592,7 @@ describe('the schema of the exams', () => {
     );
     // Takes the store back to version 1, as an earlier app left it.
     db.execSync(`
+      DROP TABLE sign_answers;
       DROP TABLE exam_marks;
       DROP TABLE coach_exchanges;
       DROP TABLE study_time;
@@ -616,7 +617,7 @@ describe('the schema of the exams', () => {
     migrate(db);
 
     expect(db.getAllSync('PRAGMA user_version', [])).toEqual([{ user_version: schemaVersion }]);
-    expect(schemaVersion).toBe(11);
+    expect(schemaVersion).toBe(12);
     expect(answerEvents(db, 'test')).toEqual([event]);
     expect(begin(db).submittedAt).toBeUndefined();
   });

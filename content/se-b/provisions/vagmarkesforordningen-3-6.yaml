@@ -1,0 +1,28 @@
+kind: provision
+id: vagmarkesforordningen-3-6
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 3 kap. 6 §
+wording: |-
+  Fordonssignaler och cykelsignaler visar följande signalbilder.
+
+  Röd
+  Stopp. Fordon får inte passera stopplinjen eller, om sådan saknas, signalen.
+  Signal med konturpil gäller endast den eller de färdriktningar som anges med pilen.
+
+  Röd+gul
+  Växling till grön signalbild är omedelbart förestående. I övrigt har signalbilden samma innebörd som röd.
+
+  Grön
+  Fordon får fortsätta framåt.
+  Grön pil innebär att signalen gäller den färdriktning som anges med pilen. Fordon får föras i pilens riktning även om en annan signalbild visas samtidigt.
+
+  Gul
+  Stanna. Fordon får inte passera stopplinjen eller, om sådan saknas, signalen i annat fall än då det hunnit så långt fram när signalbilden växlar från grön till gul att det inte kan stannas utan fara.
+  Signal med konturpil gäller endast den eller de färdriktningar som anges med pilen.
+
+  Blinkande gul
+  Särskild försiktighet ska iakttas vid passage.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

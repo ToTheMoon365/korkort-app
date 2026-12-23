@@ -17,6 +17,7 @@
     "firstPictureLeft_one": "Din första bild kommer efter {{count}} fråga till.",
     "firstPictureLeft_other": "Din första bild kommer efter {{count}}\u00a0frågor till.",
     "noScore": "Din första bild kommer när alla områden har frågor.",
+    "withPremium": "Med premium ser du hur nära godkänt du är.",
     "scoreOf": "av {{scored}}",
     "scoreLine": "Trolig poäng {{low}}–{{high}} · godkänt {{passMark}}",
     "scoreSpoken": "Trolig poäng {{score}} av {{scored}}, troligen mellan {{low}} och {{high}}. Godkänt är {{passMark}}.",
@@ -46,6 +47,13 @@
       "examFailed": "underkänd",
       "sim": "Trafiksituationer att lösa",
       "signs": "Alla skyltar och vad de betyder",
+      "signsKnown": "{{known}} av {{total}}",
+      "signsProgress_one": "Du kan {{known}} av {{count}} skylt",
+      "signsProgress_other": "Du kan {{known}} av {{count}} skyltar",
+      "signsStarted_one": "{{count}} på väg",
+      "signsStarted_other": "{{count}} på väg",
+      "signsAgain_one": "{{count}} att öva igen",
+      "signsAgain_other": "{{count}} att öva igen",
       "drive": "Inför nästa körlektion",
       "planToday": "Idag {{studied}} av {{goal}} min",
       "planDone": "Klart för idag · {{minutes}} min",
@@ -77,6 +85,8 @@
       "mistakes": "Frågorna du fick fel på i provet.",
       "checks": "Momenten bakom felen i provet.",
       "examTraining": "Nu övar du på hela prov.",
+      "freeExam": "Så vet du hur ett helt prov går till.",
+      "withPremium": "Med premium fortsätter planen här.",
       "examOngoing": "Provet som du har börjat på.",
       "warmUpTestDay": "Lycka till idag. Bara frågor du kan.",
       "warmUpBack": "Välkommen tillbaka. Vi börjar med det du kunde.",
@@ -107,24 +117,94 @@
     "tagline": "Appen som hjälper dig att klara kunskapsprovet"
   },
   "access": {
+    "lockedPremium": "{{name}}. Låst, ingår i premium.",
+    "lockedAccount": "{{name}}. Låst, kräver ett konto.",
     "signedOut": "Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.",
-    "none": "Ditt konto har ingen åtkomst till övningarna just nu.",
-    "freeSignedOut": "Du provar appen gratis, med några övningsfrågor och ett kortare prov. Logga in med din e-postadress för att öva på allt. Piloten är öppen för inbjudna testare.",
-    "freeNone": "Ditt konto har ingen åtkomst till alla övningar just nu. Du kan öva på gratisfrågorna och göra gratisprovet.",
-    "lockedSignedOut": "{{name}}. Låst, logga in för att låsa upp.",
-    "lockedNone": "{{name}}. Låst, kräver åtkomst till paketet.",
-    "progressSignedOut": "Logga in med din e-postadress för att se dina framsteg.",
-    "otherAccount": "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna och logga in med det kontot."
+    "none": "Ditt konto har ingen åtkomst till övningarna just nu."
+  },
+  "lock": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "practice": {
+      "title": "Alla frågor ingår i premium",
+      "text": "Med premium övar du på alla."
+    },
+    "exam": {
+      "title": "Hela provet ingår i premium",
+      "text": "Med premium är provet som det riktiga."
+    },
+    "moment": {
+      "title": "Momentet ingår i premium",
+      "text": "Med premium läser du alla."
+    },
+    "signs": {
+      "title": "Alla skyltar ingår i premium",
+      "text": "Med premium övar du på alla."
+    },
+    "progress": {
+      "title": "Framsteg kräver ett konto",
+      "text": "Med ett gratis konto ser du hur det går."
+    },
+    "coach": {
+      "title": "AI-coachen kräver ett konto",
+      "text": "Med ett gratis konto kan du fråga direkt."
+    },
+    "practiceUsedUp": {
+      "title": "Gratisfrågorna är slut",
+      "text": "Med premium får du många fler.",
+      "again": "Öva på dem igen"
+    },
+    "examUsedUp": {
+      "title": "Gratisprovet är gjort",
+      "text": "Med premium får du nya frågor varje gång.",
+      "again": "Gör om gratisprovet"
+    },
+    "coachUsedUp": {
+      "title": "Dagens frågor är slut",
+      "text": "Nya frågor imorgon, och fler med premium.",
+      "tomorrow": "Du får nya frågor imorgon.",
+      "ok": "OK"
+    },
+    "belongs": "Premium hör till ditt konto, så logga in.",
+    "open": "Lås upp",
+    "comesWithPremium": "Ingår i premium",
+    "seePremium": "Se premium",
+    "moments_one": "{{count}} moment",
+    "moments_other": "{{count}} moment",
+    "aDay_one": "{{count}} om dagen",
+    "aDay_other": "{{count}} om dagen"
+  },
+  "freeVersion": {
+    "trying": "Du provar Kortklar gratis",
+    "account": "Du har gratisversionen",
+    "holds": "Du får en provsmak av varje del:",
+    "practice_one": "{{count}} övningsfråga",
+    "practice_other": "{{count}} övningsfrågor",
+    "exam_one": "Ett prov med {{count}} fråga",
+    "exam_other": "Ett prov med {{count}} frågor",
+    "moments_one": "{{count}} moment i Teorikunskap",
+    "moments_other": "{{count}} moment i Teorikunskap",
+    "signs_one": "{{count}} vägmärke",
+    "signs_other": "{{count}} vägmärken",
+    "coach_one": "{{count}} fråga om dagen till AI-coachen",
+    "coach_other": "{{count}} frågor om dagen till AI-coachen",
+    "withAccount": "Med ett konto får du framsteg och AI-coachen.",
+    "withPremium": "Med premium öppnas alla delar helt.",
+    "goOn": "Fortsätt"
   },
   "purchase": {
-    "title": "Åtkomst och köp",
-    "until": "Du har tillgång till {{package}} till och med {{date}}.",
-    "none": "Du har ingen tillgång till {{package}} just nu.",
-    "signIn": "Logga in för att se din tillgång och köpa.",
-    "testMode": "Under piloten är köpet ett test. Inga pengar dras.",
-    "buy": "Köp tillgång",
-    "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit hämtar appen din tillgång.",
-    "closed": "Köp är inte öppet ännu.",
+    "title": "Premium",
+    "until": "Du har premium till och med {{date}}.",
+    "none": "Du har gratisversionen.",
+    "practice": "frågor att öva på",
+    "exam": "frågor i provet",
+    "moment": "moment att läsa",
+    "signs": "skyltar att öva på",
+    "coach": "frågor om dagen",
+    "row": "{{name}}, {{what}}. Gratis {{free}}, premium {{premium}}.",
+    "buy": "Skaffa premium",
+    "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit öppnas premium.",
+    "closed": "Premium går inte att köpa än.\nKöpet öppnar när Kortklar lanseras.",
     "signedOut": "Din inloggning har gått ut. Logga in igen för att köpa.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen."
   },
@@ -237,6 +317,8 @@
       "ofCount": "{{done}} av {{total}}",
       "answersSpoken": "{{done}} av {{total}} svar",
       "firstLine": "Efter {{number}} svar ser du var du är stark och var du behöver öva.",
+      "freeTitle": "Gratisfrågorna",
+      "freeLine": "En fråga från varje område.\nDu ser förklaringen efter varje svar.",
       "answers": "{{number}} svar",
       "mixedNoEstimate": "Paketet har ännu inte frågor i alla områden, så appen kan inte visa var du står.",
       "percent": "{{percent}} %",
@@ -245,7 +327,6 @@
       "ready": "Redo för ett helt prov?",
       "readySpoken": "{{done}} av {{total}} områden når godkänt",
       "readyLine": "Alla områden når godkänt.\nEtt helt prov är {{questions}} frågor på {{minutes}} minuter.",
-      "signInForAll": "Logga in för alla {{number}} frågor",
       "unlockAll": "Lås upp alla {{number}} frågor",
       "freeQuestions_one": "{{count}} fråga är fri att öva på",
       "freeQuestions_other": "{{count}} frågor är fria att öva på",
@@ -256,7 +337,8 @@
       "mixedLine_one": "{{count}} fråga från alla områden",
       "mixedLine_other": "{{count}} frågor från alla områden",
       "practiseArea": "Öva {{area}}",
-      "practiseMixed": "Öva blandade frågor"
+      "practiseMixed": "Öva blandade frågor",
+      "practiseFree": "Öva på gratisfrågorna"
     },
     "showIn": "Visar frågan på det andra språket.",
     "backToQuestion": "Tillbaka till frågan",
@@ -297,9 +379,6 @@
     "left_one": "{{count}} fråga kvar idag",
     "left_other": "{{count}} frågor kvar idag",
     "limit": "Du har ställt dagens alla frågor till coachen. Du kan fråga igen imorgon.",
-    "freeUsedTitle": "Dagens frågor är slut",
-    "freeUsed": "I gratisversionen kan du ställa {{limit}} frågor om dagen till coachen. Du kan fråga igen imorgon.",
-    "freeUsedOk": "OK",
     "notifyChannel": "Coachens svar",
     "notifyTitle": "Coachen har svarat",
     "notifyBody": "Öppna appen för att läsa svaret.",
@@ -400,7 +479,6 @@
       "startFree": "Starta gratisprovet",
       "practise_one": "Öva på felet",
       "practise_other": "Öva på de {{count}} felen",
-      "signIn": "Logga in för hela provet",
       "unlock": "Lås upp hela provet"
     },
     "sheet": {
@@ -491,6 +569,7 @@
     "needed_one": "Svara på {{count}} fråga till, så ser du din chans att klara provet.",
     "needed_other": "Svara på {{count}} frågor till, så ser du din chans att klara provet.",
     "neededRule": "Uppskattningen kräver svar på minst {{total}} frågor, varav minst {{perArea}} i varje provområde.",
+    "withPremium": "Med premium ser du din chans att klara provet.",
     "probability": "{{percent}} %",
     "estimateNote": "En uppskattning från dina svar och dina prov de senaste 30 dagarna. Den är ingen garanti.",
     "expectedPerArea": "Väntat resultat per provområde",
@@ -529,20 +608,78 @@
     "missing": "Bilden finns inte."
   },
   "signs": {
-    "title": "Vägmärken",
     "none": "Paketet har inga vägmärken ännu.",
-    "signToName": "Öva: märke till namn",
-    "nameToSign": "Öva: namn till märke",
-    "tooFew": "Det behövs minst 4 vägmärken för att öva.",
-    "whichName": "Vad heter märket?",
-    "whichSign": "Vilket märke är det?",
-    "theSign": "Vägmärket",
-    "choice": "Alternativ {{number}}",
-    "progress": "Märke {{number}} av {{total}}",
-    "next": "Nästa märke",
-    "correctSign": "Rätt märke",
-    "done": "Klart! Du hade {{correct}} av {{total}} rätt.",
-    "again": "Öva igen"
+    "unlockAll": "Lås upp alla {{number}} skyltar",
+    "freeGroup": "{{group}} är fria att öva på",
+    "count_one": "{{count}} skylt",
+    "count_other": "{{count}} skyltar",
+    "page": {
+      "title": "Vad skylten säger",
+      "subtitle": "{{signs}} i {{groups}}.\nAppen väljer nästa skylt efter dina svar.",
+      "groupCount_one": "{{word}} grupp",
+      "groupCount_other": "{{word}} grupper",
+      "again": "Att öva igen",
+      "allKnown": "Du kan alla skyltar",
+      "keep": "Håll dem i minnet",
+      "knownSpoken": "Du kan {{known}} av {{total}} skyltar.",
+      "groups": "Grupperna",
+      "groupSpoken": "{{group}}, du kan {{known}} av {{total}}",
+      "start": "Öva skyltar",
+      "startGroup": "Öva {{group}}"
+    },
+    "search": {
+      "open": "Sök skylt",
+      "field": "Namn, kod eller ord",
+      "hint": "Sök på ett namn, en kod som C39 eller ett ord ur betydelsen.",
+      "none": "Ingen skylt matchar ”{{search}}”."
+    },
+    "states": {
+      "known": "Kan",
+      "started": "På väg",
+      "missed": "Öva igen",
+      "new": "Ny"
+    },
+    "tally": {
+      "known": "kan",
+      "started": "på väg",
+      "missed": "öva igen",
+      "new": "nya"
+    },
+    "group": {
+      "known": "Du kan",
+      "figure_one": "{{known}} av {{count}} skylt",
+      "figure_other": "{{known}} av {{count}} skyltar",
+      "lesson": "Läs lektionen"
+    },
+    "sheet": {
+      "similar": "Lätt att blanda ihop med",
+      "pair": "Lätt att blanda ihop"
+    },
+    "round": {
+      "whatSign": "Vad betyder skylten?",
+      "whichSign": "Vilken skylt är det?",
+      "theSign": "Skylten",
+      "choice": "Skylt {{number}}",
+      "again": "{{progress}} · en gång till",
+      "next": "Nästa skylt",
+      "youChose": "Du valde",
+      "notTranslated": "Skylten finns inte översatt än, så den visas på svenska."
+    },
+    "end": {
+      "title": "Omgången är klar",
+      "subtitle": "{{signs}} på {{minutes}}.",
+      "firstTry": "På första försöket",
+      "gained_one": "Du kan {{count}} skylt till.",
+      "gained_other": "Du kan {{count}} skyltar till.",
+      "started_one": "{{count}} skylt är på väg.",
+      "started_other": "{{count}} skyltar är på väg.",
+      "comeBack": "De du missade kommer först nästa gång.",
+      "kept": "Du minns dem fortfarande.",
+      "signs": "Skyltarna i omgången",
+      "more_one": "Öva {{count}} till",
+      "more_other": "Öva {{count}} till",
+      "again": "Öva igen"
+    }
   },
   "report": {
     "open": "Rapportera fel",
@@ -631,7 +768,8 @@
     "signedOut": "Logga in för att byta e-postadress."
   },
   "sync": {
-    "accessEnded": "Din åtkomst till {{package}} har upphört.",
+    "endedTitle": "Premium har upphört",
+    "accessEnded": "Din premium för {{package}} gäller inte längre. Dina svar och framsteg finns kvar.",
     "ok": "OK"
   },
   "survey": {
@@ -793,7 +931,6 @@
     "understoodSpoken": "{{done}} av {{total}} moment förstådda",
     "freeToRead": "Fri att läsa · {{minutes}} min",
     "readIn": "{{chapter}} · läs på {{minutes}} min",
-    "signInForAll": "Logga in för alla {{moments}} moment",
     "unlockAll": "Lås upp alla {{moments}} moment",
     "freeMoments": "Tre moment är fria att prova",
     "chapterLabel": "Kapitel {{number}}, {{name}}, {{understood}} av {{total}} förstådda",
@@ -822,6 +959,7 @@
     "endGap": "{{right}} av {{total}} rätt i {{moment}}. Läs om det du missade, och gör sedan om kontrollen.",
     "missed": "Det du missade",
     "takeAgain": "Gör om kontrollen",
+    "practiseSigns": "Öva skyltarna",
     "done": "Klar",
     "readAgain": "Läs igen",
     "meaning": {
@@ -904,8 +1042,8 @@
       "examTomorrow": "Imorgon väntar ett helt prov, {{minutes}} min.",
       "bring": "Ta med giltig legitimation till provet.",
       "finished": "Klart",
-      "lesson": "Lektion, kontroll och {{questions}} frågor",
-      "check": "Kontroll och {{questions}} frågor",
+      "lesson": "Lektion, kontroll och {{practice}}",
+      "check": "Kontroll och {{practice}}",
       "questions_one": "{{count}} fråga",
       "questions_other": "{{count}} frågor",
       "doneToday": "Gjort idag",
@@ -985,6 +1123,8 @@
         "understood": "Alla moment är förstådda. Här sitter svaren minst säkert just nu.",
         "lessonWhat": "Du läser lektionen, gör kontrollen och svarar sedan på {{questions}} frågor om momentet.",
         "checkWhat": "Du gör kontrollen och sedan {{questions}} frågor om momentet.",
+        "lessonSigns": "Du läser lektionen, gör kontrollen och övar sedan på {{signs}}.",
+        "checkSigns": "Du gör kontrollen och övar sedan på {{signs}}.",
         "mistakesToday": "Frågorna du fick fel på i provet idag. Du svarar på dem igen och ser förklaringen efter varje svar.",
         "mistakesYesterday": "Frågorna du fick fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.",
         "mistakesEarlier": "Frågorna du fick fel på i ditt senaste prov. Du svarar på dem igen och ser förklaringen efter varje svar.",

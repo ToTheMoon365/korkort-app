@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.22
+version: 1.27
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
+This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-226, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,10 +26,10 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-260 | 260 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-285 | 285 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-066 | 66 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
 | [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-023 | 23 |
 
@@ -135,7 +135,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-206 | – | CMS | SYS-206 came after ADR-001 (D-151). The content checks prove that the moments cover the course plan before a release. |
 | SYS-209 | – | APP, API | SYS-209 came after ADR-001 (D-152). The app computes the state of each moment from the answers of its check, and the API keeps those answers in the sync. |
 | SYS-210 to SYS-214, SYS-216 to SYS-218 | – | APP | These came after ADR-001 (D-155). The core computes the next step, its reason and the likely score on the device (ADR-001, principle 1). SYS-213, the forecast, is deprecated (D-167). |
-| SYS-219 | – | APP | SYS-219 came after ADR-001 (D-156). The app opens the free moments without an account. |
+| SYS-219, SYS-226 | – | APP | These came after ADR-001 (D-156, D-189). The app opens the free moments and the free road signs without an account. |
 | SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans the next steps from the learner's data and today's session, and sums the study time on the device (ADR-001, principle 1). SYS-221 and SYS-225 are deprecated (D-167). |
 
 ## 6. Verification methods
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-508 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 504 in force, 365 are for the pilot, 118 for the public launch and 21 for later. 336 are must, 157 should and 11 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+538 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 534 in force, 395 are for the pilot, 118 for the public launch and 21 for later. 348 are must, 174 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-226 has at least one software requirement.
 
 ## Change log
 
@@ -173,3 +173,8 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.20 | 2026-12-23 | D-184 and D-185: SWR-APP-241 to SWR-APP-256 build Prov (S33), a whole exam from its start to its review, the stretch up to the pass mark and the test day on Din plan, under SYS-006, SYS-012, SYS-014 to SYS-017, SYS-028, SYS-045, SYS-051, SYS-062 and SYS-209. The document map and the summary count every requirement up to SWR-APP-256. |
 | 1.21 | 2026-12-23 | D-186: SWR-APP-257 gives an exam haptics that do not tell the answer, under SYS-014. The document map and the summary count it. |
 | 1.22 | 2026-12-23 | D-188: SWR-APP-258 to SWR-APP-260 follow an exam that the learner left and show one window at a time, under SYS-015, SYS-016, SYS-120, SYS-121 and SYS-174. The document map and the summary count them. |
+| 1.23 | 2026-12-23 | D-190: SWR-APP-261 gives every button and every choice of the app its haptic, under SYS-001. The document map and the summary count it. |
+| 1.24 | 2026-12-23 | D-191 to D-194: SWR-APP-262 to SWR-APP-269 explain the locks, hold the free version together, keep each account's study apart and give the test server its accounts. SYS-226, the free road signs, is allocated to the app in section 5. The document map and the summary count them. |
+| 1.25 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 to SWR-CMS-066 store the signs that a learner easily takes a sign for, and the description, the moment and the typical sign of a road sign category, under SYS-041 and SYS-042. The document map and the summary count them. |
+| 1.26 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign and how a round of practice is made, under SYS-042 and SYS-022. The document map and the summary count them. |
+| 1.27 | 2026-12-23 | WP-074, D-196: SWR-APP-277 to SWR-APP-285 describe the pages of the road signs, under SYS-041, SYS-042 and SYS-216. The document map and the summary count them. |

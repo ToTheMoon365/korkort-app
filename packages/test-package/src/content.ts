@@ -136,9 +136,15 @@ const freeTier = {
 
 function definition(): Input<'package'> {
   const areas = range(shape.testAreas).map((area) => ({ id: areaId(area), name: areaName(area) }));
+  // The last category has no moment that teaches its signs, as a package may have (SWR-CMS-064).
   const categories = range(shape.roadSignsPerCategory.length).map((category) => ({
     id: categoryId(category),
     name: categoryName(category),
+    about: categoryAbout(category),
+    ...(category < shape.roadSignsPerCategory.length && {
+      moment: `test-moment-1-${String(category)}`,
+    }),
+    sign: signId(range(shape.roadSigns).find((number) => signCategory(number) === category) ?? 0),
   }));
   return {
     kind: 'package',
@@ -255,11 +261,15 @@ function answerOption(letter: string, correct: boolean, rule: string, sign?: num
   return { id, ...flag, text, explanation };
 }
 
+/** The signs that a learner easily takes a sign for: two of its own category, and one of another (SWR-CMS-062). */
+const similarSigns: Readonly<Record<number, readonly number[]>> = { 1: [2, 3], 7: [11] };
+
 function roadSign(number: number): Input<'road-sign'> {
   const source = { ...statute, section: `9 kap. ${String(number)} §` };
+  const similar = similarSigns[number]?.map(signId);
   return {
     kind: 'road-sign',
-    id: `test-sign-${pad(number)}`,
+    id: signId(number),
     package: testPackageId,
     version: 1,
     state: 'approved',
@@ -268,6 +278,7 @@ function roadSign(number: number): Input<'road-sign'> {
     name: signName(number),
     meaning: signMeaning(number),
     image: signFile(number),
+    ...(similar && { similar }),
     sources: [source],
     origin: { work: 'free-source', source: 'Testkällan: fria testmärken', ai: false },
     verifications: verifications([source]),
@@ -526,6 +537,20 @@ function categoryName(category: number): Texts {
     ar: `فئة الاختبار ${c}`,
     so: `Kooxda tijaabada ${c}`,
   };
+}
+
+function categoryAbout(category: number): Texts {
+  const c = String(category);
+  return {
+    sv: `Testmärkena i testkategori ${c} har en gul triangel med röd kant.`,
+    en: `The test signs in test category ${c} have a yellow triangle with a red border.`,
+    ar: `علامات الاختبار في فئة الاختبار ${c} لها مثلث أصفر بحافة حمراء.`,
+    so: `Calaamadaha tijaabada ee kooxda tijaabada ${c} waxay leeyihiin saddex-xagal jaale ah oo gees cas leh.`,
+  };
+}
+
+function signId(number: number): string {
+  return `test-sign-${pad(number)}`;
 }
 
 function signFile(number: number): string {

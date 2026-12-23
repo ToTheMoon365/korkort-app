@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t21
+package: se-b
+version: 1
+state: draft
+code: T21
+category: additional
+name:
+  sv: 'Uppställning av fordon'
+meaning:
+  sv: 'Visar hur fordonen ska stå på parkeringsplatsen.'
+image: media/sign-t21-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

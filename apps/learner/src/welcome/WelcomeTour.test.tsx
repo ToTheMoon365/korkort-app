@@ -554,10 +554,12 @@ describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', ()
 
   it('offers nothing to try where the package has no free tier and the API is there', async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
-    const preview = releases
+    const withoutFreeTier = releases
       .bundledReleases()
-      .filter((release) => parseRelease(release).package.id === 'se-b-preview');
-    jest.spyOn(releases, 'bundledReleases').mockReturnValue(preview);
+      .map(parseRelease)
+      .filter((release) => release.package.id === 'se-b-preview')
+      .map((release) => ({ ...release, package: { ...release.package, freeTier: undefined } }));
+    jest.spyOn(releases, 'bundledReleases').mockReturnValue(withoutFreeTier);
     deleteStore();
     await startApp();
     await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));

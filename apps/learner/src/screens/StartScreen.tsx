@@ -9,7 +9,7 @@ import {
   submittedExamIds,
   type InstalledRelease,
 } from '@kortklar/local-store';
-import { useFocusEffect, useIsFocused, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useIsFocused, useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,14 +18,9 @@ import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccessNotice } from '../access/AccessGate';
-
-import {
-  progressLock,
-  signInFor,
-  studyLock,
-  type Lock,
-  type LockedFunction,
-} from '../access/locks';
+import { FreeVersionPrompt } from '../access/FreeVersionPrompt';
+import { useExplainLock } from '../access/LockProvider';
+import { partLock, progressLock, type Lock } from '../access/locks';
 import type { Offer } from '../access/offer';
 import { useAccess, useOffer } from '../access/useAccess';
 import { bookOf, checkMinutes, readingMinutes } from '../book/book';
@@ -64,6 +59,7 @@ import { planOfToday } from '../plan/planFacts';
 import { sessionOf } from '../plan/planView';
 import { useStartStep } from '../plan/startStep';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
@@ -117,12 +113,13 @@ function readFacts(
   const { answered } = readinessData(request);
   const checks = latestChecks(db, packageId);
   // The plan of today, whose step of now Börja starts, as Din plan's does (D-172).
-  const plan = planOfToday(db, release, answers, new Date(Date.now()));
+  const plan = planOfToday(db, release, answers, new Date(Date.now()), offer);
   // The likely score stands for an exam that the package can assemble (SWR-APP-174).
   const standing = standingOf(
     answered,
     examShortfalls(questions, format).length === 0 ? () => estimateLikelyScore(request) : undefined,
     format,
+    offer === 'free tier',
   );
   // The first result comes once, from the 20th answer (SWR-APP-182).
   const firstDue =
@@ -134,6 +131,8 @@ function readFacts(
     plan,
     standing,
     firstResult: firstDue ? { uneven: unevenRules(questions, events) } : undefined,
+    // The road signs that the learner may study, for the door of Vägmärken (SWR-APP-284).
+    signs: signStanding(readSignFacts(db, release, offer)),
     // The latest exam, whose outcome Prov's door says (SWR-APP-251).
     latestExam: examsOf(db, packageId, examOfferOf(release, offer).free)[0],
   };
@@ -145,6 +144,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   const router = useRouter();
   const db = useStore();
   const access = useAccess();
+  const explainLock = useExplainLock();
   // The whole package with access, its free tier without access (SWR-APP-096), or nothing.
   const offer = useOffer();
   const fit = useFit();
@@ -199,19 +199,20 @@ function Hub({ release }: { release: InstalledRelease }) {
   const [firstClosed, setFirstClosed] = useState(false);
   const examFormat = examOfferOf(release, offer).format;
 
-  function open(target: Href, lock: Lock) {
-    if (lock === 'open') router.push(target);
-    else router.push(access === 'signed out' ? signInFor(lockedTarget(target)) : '/purchase');
+  /** Opens a part, or says in a popup why it is locked (SWR-APP-262). */
+  function openPart(part: Part) {
+    if (locks[part] === 'open') router.push(doorTarget(part));
+    else if (part === 'signs' || part === 'practice' || part === 'exam') {
+      explainLock({ what: part, target: { pathname: `/${part}` } });
+    }
   }
 
-  // Din plan's door opens S42 for every learner until its page is built, and
-  // Övning keeps the lock of the practice that Din plan's door opened before (D-163).
   const locks: Readonly<Record<Part, Lock>> = {
     plan: 'open',
-    book: access === 'checking' || access === 'other account' ? 'hidden' : 'open',
-    signs: studyLock(access),
-    practice: offer === 'nothing' ? studyLock(access) : 'open',
-    exam: offer === 'nothing' ? studyLock(access) : 'open',
+    book: access === 'checking' ? 'hidden' : 'open',
+    signs: partLock(access, offer),
+    practice: partLock(access, offer),
+    exam: partLock(access, offer),
     sim: 'open',
     drive: 'open',
   };
@@ -248,8 +249,17 @@ function Hub({ release }: { release: InstalledRelease }) {
           : t('home.doors.examLatest', { outcome: '' });
       case 'sim':
         return t('home.doors.sim');
-      case 'signs':
-        return t('home.doors.signs');
+      case 'signs': {
+        // The signs to practise again follow in their flag (flagOf).
+        const { known, started, missed, total } = facts.signs;
+        if (known === 0) {
+          if (started > 0) return t('home.doors.signsStarted', { count: started });
+          return missed > 0 ? '' : t('home.doors.signs');
+        }
+        return missed > 0
+          ? t('home.doors.signsKnown', { known, total })
+          : t('home.doors.signsProgress', { known, count: total });
+      }
       case 'drive':
         return t('home.doors.drive');
     }
@@ -263,6 +273,7 @@ function Hub({ release }: { release: InstalledRelease }) {
           label: planNext.label,
           title: planNext.title,
           meta: planNext.meta,
+          locked: planNext.locked,
           why: planNext.why,
           bring: planNext.bring,
           start: () => {
@@ -322,8 +333,15 @@ function Hub({ release }: { release: InstalledRelease }) {
 
   const progress = progressLock(access);
   const shown = parts.filter((part) => locks[part] !== 'hidden');
-  /** The flag after the line of a door (C42): the moments to read again on Teorikunskap's (D-173). */
+  /**
+   * The flag after the line of a door (C42): the moments to read again on
+   * Teorikunskap's (D-173), and the signs to practise again on Vägmärken's
+   * (D-196).
+   */
   function flagOf(part: Part): PartRow['flag'] {
+    if (part === 'signs' && facts.signs.missed > 0) {
+      return { meaning: 'wrong', text: t('home.doors.signsAgain', { count: facts.signs.missed }) };
+    }
     const again = part === 'book' ? toReadAgain(book) : 0;
     return again === 0
       ? undefined
@@ -338,7 +356,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   }
   function labelOf(part: Part, name: string, line: string, flag?: string): string {
     return locks[part] === 'locked'
-      ? t(access === 'signed out' ? 'access.lockedSignedOut' : 'access.lockedNone', { name })
+      ? t('access.lockedPremium', { name })
       : [name, line, flag].filter((words) => words !== undefined && words !== '').join(', ');
   }
   const rows = shown.flatMap((part): PartRow[] => {
@@ -357,7 +375,7 @@ function Hub({ release }: { release: InstalledRelease }) {
         locked: locks[part] === 'locked',
         label: labelOf(part, name, `${line}${outcome?.word ?? ''}`, flag?.text),
         onPress: () => {
-          open(doorTarget(part), locks[part]);
+          openPart(part);
         },
       },
     ];
@@ -374,7 +392,6 @@ function Hub({ release }: { release: InstalledRelease }) {
       >
         <View style={{ paddingHorizontal: pageMargin * fit, gap: 12 * fit }}>
           <UpdateNotice />
-          {offer === 'free tier' ? <AccessNotice access={access} freeTier /> : null}
           {shown.includes('plan') ? (
             <PlanCard
               name={t('home.parts.plan')}
@@ -385,7 +402,7 @@ function Hub({ release }: { release: InstalledRelease }) {
               locked={locks.plan === 'locked'}
               label={labelOf('plan', t('home.parts.plan'), planToday?.line ?? lineOf('plan'))}
               onPress={() => {
-                open(doorTarget('plan'), locks.plan);
+                openPart('plan');
               }}
             />
           ) : null}
@@ -405,10 +422,11 @@ function Hub({ release }: { release: InstalledRelease }) {
         openHint={
           progress === 'open'
             ? t('home.openProgress')
-            : t('access.lockedSignedOut', { name: t('start.progress') })
+            : t('access.lockedAccount', { name: t('start.progress') })
         }
         onOpen={() => {
-          open('/progress', progress);
+          if (progress === 'open') router.push('/progress');
+          else explainLock({ what: 'progress', target: { pathname: '/progress' } });
         }}
         onSettings={() => {
           router.push('/settings');
@@ -437,6 +455,7 @@ function Hub({ release }: { release: InstalledRelease }) {
           goal={facts.plan.plan.goal.minutes}
         />
       ) : null}
+      <FreeVersionPrompt release={release} open={launched && focused && offer === 'free tier'} />
       {examStart.sheet}
       {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
       <View
@@ -464,13 +483,20 @@ function Hub({ release }: { release: InstalledRelease }) {
               label={step.label}
               title={step.title}
               meta={step.meta}
+              locked={step.locked}
               why={step.why}
               ink={green.ink}
               bring={step.bring}
             />
             <View style={{ marginTop: 14 * fit }}>
               <Button
-                label={t(facts.plan?.examInProgress === undefined ? 'home.start' : 'exam.continue')}
+                label={t(
+                  step.locked === true
+                    ? 'lock.open'
+                    : facts.plan?.examInProgress === undefined
+                      ? 'home.start'
+                      : 'exam.continue',
+                )}
                 onPress={step.start}
                 testID="start"
               />
@@ -487,19 +513,11 @@ interface StepView {
   label?: string;
   title: string;
   meta?: string;
+  /** Whether the step comes with premium, so that the button says why (SWR-APP-262). */
+  locked?: boolean;
   why: string;
   bring?: string | undefined;
   start: () => void;
-}
-
-/**
- * The function behind a locked door or the locked card, which the sign-in
- * shows after the sign-in (SWR-APP-152). Only Progress, practice, Prov and
- * Vägmärken lock.
- */
-function lockedTarget(target: Href): LockedFunction {
-  const pathname = typeof target === 'string' ? target : target.pathname;
-  return { pathname: pathname as LockedFunction['pathname'] };
 }
 
 const styles = StyleSheet.create({

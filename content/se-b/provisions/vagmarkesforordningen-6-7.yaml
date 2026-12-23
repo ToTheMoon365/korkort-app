@@ -1,0 +1,12 @@
+kind: provision
+id: vagmarkesforordningen-6-7
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 6 kap. 7 §
+wording: |-
+  Bommar kan finnas som hel- eller halvbom.
+
+  På en bom finns minst en lykta som visar rött blinkande ljus mot ankommande trafik när bommen börjar fällas och till dess den är helt uppfälld.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

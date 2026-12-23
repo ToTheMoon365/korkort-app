@@ -1,7 +1,7 @@
 import Calendar from 'lucide-react-native/icons/calendar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { dateOf, writtenDate } from '../dates';
 import { AppText } from '../design/AppText';
@@ -9,6 +9,7 @@ import { Calendar as MonthCalendar } from '../design/Calendar';
 import { Checkbox } from '../design/Checkbox';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { Pressable } from '../design/Pressable';
 import { Sheet } from '../design/Sheet';
 import { fieldHeight } from '../design/TextField';
 import { colours, radius, spacing } from '../design/tokens';

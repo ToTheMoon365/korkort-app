@@ -36,11 +36,11 @@ import { SaveToggle } from '../practice/SaveToggle';
 import {
   scopeAfter,
   scopeFromParams,
-  scopeParams,
   studyActivityOf,
   type PracticeScope,
 } from '../practice/session';
 import { usePracticeSession } from '../practice/usePracticeSession';
+import { useStartPractice } from '../practice/useStartPractice';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
@@ -59,7 +59,7 @@ const look = partColours.practice;
  */
 export function PracticeSessionScreen() {
   return (
-    <AccessGate freeTier>
+    <AccessGate what="practice" freeTier>
       <PracticeSessionOfPackage />
     </AccessGate>
   );
@@ -102,6 +102,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const fit = useFit();
   const leave = useLeave();
   const session = usePracticeSession(release.package, scope);
+  const goOn = useStartPractice(release.package, { replace: true });
   const [ended, setEnded] = useState(false);
   const { question, answer } = session;
   // The end shows once the learner closes a session with answers, or when a
@@ -165,10 +166,10 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           else router.dismissTo('/practice');
         }}
         onGoOn={() => {
-          router.replace({
-            pathname: '/practice/session',
-            params: scopeParams(scopeAfter(scope, session.left())),
-          });
+          goOn(scopeAfter(scope, session.left()));
+        }}
+        onUsedUp={() => {
+          goOn({ kind: 'all' }, true);
         }}
         onMistakes={() => {
           router.replace({ pathname: '/practice/session', params: { scope: 'mistakes' } });
@@ -342,11 +343,17 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           <BookFooter
             label={t('practice.answer')}
             disabled={session.selected === undefined}
+            feel="none"
             onPress={submit}
             testID="answer"
           />
         ) : (
-          <BookFooter label={t('practice.next')} onPress={next} onFeedback testID="next" />
+          <BookFooter
+            label={t(session.last ? 'book.seeResult' : 'practice.next')}
+            onPress={next}
+            onFeedback
+            testID="next"
+          />
         )}
       </View>
       <ShortNote note={note} top={barHeight} ground={look.ink} testID="saved-note" />

@@ -3,7 +3,7 @@ import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { dateOf, dayNumbers, localDay, monthName, weekdayLetters, writtenDate } from '../dates';
@@ -11,8 +11,8 @@ import { useLanguage } from '../i18n/LanguageProvider';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
-import { selectionHaptic } from './haptics';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { colours, minTouchSize, spacing } from './tokens';
 
 /** How many months after the first one the calendar shows: a test is booked a year ahead at most. */
@@ -139,8 +139,8 @@ export function Calendar({
                     accessibilityLabel={writtenDate(cell, language)}
                     accessibilityState={{ selected: chosen, disabled: closed }}
                     disabled={closed}
+                    feel="choice"
                     onPress={() => {
-                      selectionHaptic();
                       onDay(cell);
                     }}
                     style={[styles.cell, { minHeight: minTouchSize * fit }]}

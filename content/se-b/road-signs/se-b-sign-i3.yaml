@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-i3
+package: se-b
+version: 1
+state: draft
+code: I3
+category: service
+name:
+  sv: 'Landmärke'
+meaning:
+  sv: 'Visar ett landmärke som du kan se från vägen.'
+image: media/sign-i3.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 26 §
+origin:
+  work: original
+  ai: true

@@ -32,6 +32,44 @@ describe('the car B package', () => {
     ]);
   });
 
+  it('has the free tier of SWR-CMS-054: five practice questions, and a free exam of ten others', () => {
+    const { freeTier, testAreas = [] } = content?.definition ?? {};
+    const areaOf = new Map(
+      (content?.items ?? []).flatMap((item) =>
+        item.kind === 'question' ? [[item.id, item.testArea] as const] : [],
+      ),
+    );
+    const perArea = (ids: readonly string[] = []) =>
+      testAreas.map(({ id }) => ids.filter((question) => areaOf.get(question) === id).length);
+    expect(perArea(freeTier?.practiceQuestions)).toEqual([1, 1, 1, 1, 1]);
+    expect(perArea(freeTier?.examQuestions)).toEqual([2, 2, 2, 2, 2]);
+    expect(
+      new Set([...(freeTier?.practiceQuestions ?? []), ...(freeTier?.examQuestions ?? [])]).size,
+    ).toBe(15);
+    expect(freeTier?.examFormat).toMatchObject({
+      questions: 10,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 7,
+      extendedTimeLimitsMinutes: [11, 13],
+    });
+  });
+
+  it('has free questions that a learner can answer without a picture, with an explanation of every option', () => {
+    const free = new Set([
+      ...(content?.definition.freeTier?.practiceQuestions ?? []),
+      ...(content?.definition.freeTier?.examQuestions ?? []),
+    ]);
+    const lacking = (content?.items ?? []).flatMap((item) =>
+      item.kind === 'question' &&
+      free.has(item.id) &&
+      item.options.some(({ explanation }) => explanation === undefined)
+        ? [item.id]
+        : [],
+    );
+    expect(lacking).toEqual([]);
+  });
+
   it('has the wording of every provision that an item cites', () => {
     const provisions = new Set(content?.provisions.map(formatSourceReference));
     const missing = (content?.items ?? []).flatMap((item) =>
@@ -46,9 +84,10 @@ describe('the car B package', () => {
   it('records a passed check of the Swedish text against every cited provision, in each item that AI wrote or that is past draft', () => {
     // The PO's own bank comes in as drafts that people wrote, and each of its
     // questions is checked against its provisions when it is verified (D-174,
-    // SWR-CMS-026). What AI writes is checked before it comes in.
+    // SWR-CMS-026). What AI writes is checked before it comes in, apart from the
+    // drafts of the road signs, whose check is a work package of its own (D-195).
     const checked = (content?.items ?? []).filter(
-      (item) => item.origin.ai || item.state !== 'draft',
+      (item) => (item.origin.ai && item.kind !== 'road-sign') || item.state !== 'draft',
     );
     const unchecked = checked.flatMap((item) =>
       item.sources
@@ -66,6 +105,51 @@ describe('the car B package', () => {
         .map((source) => `${item.id}: ${source}`),
     );
     expect(unchecked).toEqual([]);
+  });
+});
+
+describe('the road signs of car B (WP-154)', () => {
+  const items = content?.items ?? [];
+  const signs = items.flatMap((item) => (item.kind === 'road-sign' ? [item] : []));
+  const categories = content?.definition.roadSignCategories ?? [];
+
+  it('has the warning signs first, which are free (D-193), and enough names in every category for four choices', () => {
+    expect(categories[0]?.id).toBe('warning');
+    const names = categories.map(
+      ({ id }) =>
+        new Set(signs.filter(({ category }) => category === id).map(({ name }) => name.sv)).size,
+    );
+    expect(Math.min(...names)).toBeGreaterThanOrEqual(4);
+  });
+
+  it('has each code, picture and meaning once, and names each sign after its code', () => {
+    for (const of of [
+      signs.map(({ code }) => code),
+      signs.map(({ image }) => image),
+      signs.map(({ meaning }) => meaning.sv),
+    ]) {
+      expect(new Set(of).size).toBe(signs.length);
+    }
+    const misnamed = signs.filter(({ id, code }) => id !== `se-b-sign-${code.toLowerCase()}`);
+    expect(misnamed.map(({ id }) => id)).toEqual([]);
+  });
+
+  it('keeps each meaning short enough for the sheet of the sign', () => {
+    const long = signs.filter(({ meaning }) => meaning.sv.length > 150);
+    expect(long.map(({ id }) => id)).toEqual([]);
+  });
+
+  it('describes each category in one or two sentences that fit on a row of a phone each', () => {
+    const rows = categories.map(({ about }) => about.sv.split(/(?<=\.) /));
+    expect(rows.filter((sentences) => sentences.length < 1 || sentences.length > 2)).toEqual([]);
+    expect(rows.flat().filter((sentence) => sentence.length > 43)).toEqual([]);
+  });
+
+  it('names two easily confused signs once, and a moment of the package for every category', () => {
+    const pairs = signs.flatMap(({ id, similar }) => similar.map((other) => [id, other].sort()));
+    expect(new Set(pairs.map(String)).size).toBe(pairs.length);
+    const moments = new Set(items.flatMap(({ kind, id }) => (kind === 'moment' ? [id] : [])));
+    expect(categories.filter(({ moment }) => !moments.has(moment ?? ''))).toEqual([]);
   });
 });
 

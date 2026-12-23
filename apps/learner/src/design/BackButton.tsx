@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';
+import { Pressable } from './Pressable';
 import { PressGround } from './PressGround';
 import { minTouchSize, spacing } from './tokens';
 

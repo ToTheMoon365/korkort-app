@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-p10
+package: se-b
+version: 1
+state: draft
+code: P10
+category: signals
+name:
+  sv: 'Följ efter och stanna bakom polisfordonet när detta stannar'
+meaning:
+  sv: 'Följ efter polisbilen och stanna när den stannar.'
+image: media/sign-p10-1.svg
+similar: [se-b-sign-p11]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

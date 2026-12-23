@@ -13,6 +13,11 @@ import { answerTo, fixtureProvisions, questionWithImage } from '../test/question
 
 import { PracticeFeedback } from './PracticeFeedback';
 
+// The feedback stands alone here, without the app round it, so no lock can explain itself.
+jest.mock('../access/LockProvider', () => ({
+  useExplainLock: () => () => undefined,
+}));
+
 async function renderFeedback(answer: StoredAnswer | undefined, language: Language = 'sv') {
   const onOpenLaw = jest.fn();
   await render(
@@ -38,7 +43,7 @@ const answered = (optionId: string) => answerTo(questionWithImage, optionId);
 beforeEach(() => {
   clearStoredChoices();
   setDeviceLanguage('sv');
-  jest.spyOn(access, 'useAccess').mockReturnValue('open');
+  jest.spyOn(access, 'useAccess').mockReturnValue('granted');
 });
 
 describe('explanation (SWR-APP-009, SWR-APP-021)', () => {

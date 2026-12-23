@@ -62,5 +62,33 @@ export default defineConfig(
       'expo/use-dom-exports': 'error',
     },
   },
+  {
+    // Every control of the app feels the same, so none is made of React
+    // Native's own (SWR-APP-261, D-190).
+    files: ['apps/learner/{app,src}/**/*.{ts,tsx}'],
+    ignores: ['apps/learner/src/design/Pressable.tsx', '**/*.test.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-native',
+              importNames: [
+                'Button',
+                'Pressable',
+                'Switch',
+                'TouchableHighlight',
+                'TouchableNativeFeedback',
+                'TouchableOpacity',
+                'TouchableWithoutFeedback',
+              ],
+              message: "Use the Pressable of src/design, which gives the app's haptics.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 );
