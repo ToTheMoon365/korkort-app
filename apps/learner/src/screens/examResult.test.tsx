@@ -28,6 +28,7 @@ import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamScreen } from './ExamScreen';
 import { LessonScreen } from './LessonScreen';
+import { PlanScreen } from './PlanScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { StartScreen } from './StartScreen';
 
@@ -43,6 +44,7 @@ const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics
 const routes = {
   _layout: RootLayout,
   index: StartScreen,
+  plan: PlanScreen,
   'book/lesson': LessonScreen,
   'exam/index': ExamScreen,
   'exam/result': ExamResultScreen,
@@ -241,6 +243,10 @@ describe('the result of an exam (S14, D-184)', () => {
     await screen.unmount();
     await renderRouter(routes, { initialUrl: '/exam' });
     expect(screen.getByTestId('exam-practise')).toHaveTextContent('Öva på de 3 felen');
+    await screen.unmount();
+    // Din plan counts the question without an answer among them too (SWR-APP-169).
+    await renderRouter(routes, { initialUrl: '/plan' });
+    expect(within(screen.getByTestId('plan-step-0')).getByText('3 fel')).toBeOnTheScreen();
     await screen.unmount();
 
     for (const question of missed) practise(question, start - minute);

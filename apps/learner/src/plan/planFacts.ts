@@ -19,6 +19,7 @@ import {
   ongoingExam,
   publishedMoments,
   publishedQuestions,
+  questionOutcomes,
   studiedActivities,
   studyMinutesByDay,
   submittedExamIds,
@@ -148,6 +149,10 @@ export function planOfToday(
       examId = event.sessionId;
     }
   }
+  // The questions that the learner left without an answer in the latest exam
+  // are among its mistakes, as in its result.
+  const outcomes = examId === undefined ? undefined : questionOutcomes(db, examId);
+  const open = [...(outcomes ?? [])].flatMap(([id, how]) => (how === 'no answer' ? [id] : []));
   const ongoing = ongoingExam(db);
   const kept = readKeptPlan(answers.account);
   const level: PlanLevel = answers.level === '' ? 'begun' : answers.level;
@@ -160,6 +165,7 @@ export function planOfToday(
     questions,
     events,
     examSessionIds,
+    leftOpen: examId === undefined ? new Map() : new Map([[examId, open]]),
     format,
     moments: moments.map((moment): PlanMoment => ({
       id: moment.id,

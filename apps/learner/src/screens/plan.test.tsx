@@ -524,7 +524,7 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     ).toBeOnTheScreen();
     expect(within(sheet()).getByTestId('step-sheet-kind')).toHaveTextContent(/^5 fel/u);
     expect(within(sheet()).getByTestId('step-sheet-reason')).toHaveTextContent(
-      'Frågorna du svarade fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.',
+      'Frågorna du fick fel på i provet igår. Du svarar på dem igen och ser förklaringen efter varje svar.',
     );
     expect(
       within(sheet())

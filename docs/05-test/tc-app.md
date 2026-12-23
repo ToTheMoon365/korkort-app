@@ -290,12 +290,12 @@ status: draft
 
 ### TC-APP-201 Practice of an exam's missed questions
 
-Submit an exam with 3 wrong answers and 1 question without an answer, and tap the button of the result. Answer one of the questions, end the session and open Prov. Expected: the button says Öva på de 4 felen and starts a practice session of those 4 questions; afterwards the link on Prov says Öva på de 3 felen. Once every one has been answered, Prov has no link and the button of that exam's result is Klar.
+Submit an exam with 3 wrong answers and 1 question without an answer, and tap the button of the result. Answer one of the questions, end the session and open Prov. Expected: the button says Öva på de 4 felen and starts a practice session of those 4 questions; afterwards the link on Prov says Öva på de 3 felen, and the step of Din plan 3 fel. Once every one has been answered, Prov has no link and the button of that exam's result is Klar.
 
 ```test
 id: TC-APP-201
 title: Practice of an exam's missed questions
-verifies: SWR-APP-245, SYS-006
+verifies: SWR-APP-245, SWR-APP-169, SYS-006
 level: component
 status: draft
 ```
@@ -374,7 +374,7 @@ status: draft
 
 ### TC-APP-208 Moments behind the mistakes
 
-Submit an exam with 2 missed questions of one moment and 1 each of three others, of which the learner has understood one. Expected: Momenten bakom felen shows the moment with 2 fel first and two more in the plan's order, each with the symbol of its state, and Visa alla 4 moment shows the fourth. A tap on a moment opens its lesson.
+Submit an exam with 2 missed questions of one moment and 1 each of four others, of which the learner has understood one. Expected: Momenten bakom felen shows the moment with 2 fel first and two more in the plan's order, each with the symbol of its state, and Visa alla 5 moment shows the last two. A tap on a moment opens its lesson.
 
 ```test
 id: TC-APP-208
@@ -1812,7 +1812,7 @@ status: passed
 
 ### TC-APP-133 Next step
 
-Give the core a learner who has taken the first step, with a planned test date and these states in turn: the test day is today; the last session was 15 days ago; the learner is kortklar; the test is 10 days away and the latest exam simulation has six wrong answers in two moments not done, which are not practised; the same 40 days away; the test 10 days away after that practice; the same after the checks of the two moments; the test is 40 days away and the likely score is at the pass mark; the test is 40 days away and every moment has been checked; the test is 40 days away, the likely score is below the pass mark and a moment is not done; and an exam simulation in progress. Then give it, 40 days away and before the first step of the day, a moment not understood by a check of the day before, a moment partly understood and 12 weak questions; the same with that check done today; the same with 9 weak questions; and the first case after a step of the day. Also give it a readiness estimate of 0.92 with 149 answers, and of 0.92 with 150 answers and 10 in each test area. Expected: the next step is, in turn, the warm-up, the warm-up, 10 questions with those due for repetition first, the practice of the six wrong answers, the same practice, the checks of the two moments as one step, an exam simulation, an exam simulation, an exam simulation, and the moment of now, and with the exam in progress the core proposes no step. Before the first step of the day, it is the moment not understood with its lesson, then 10 of the weak questions, the oldest mistake first, then the moment of now, and after a step of the day the moment of now. Only the second readiness estimate makes the learner kortklar.
+Give the core a learner who has taken the first step, with a planned test date and these states in turn: the test day is today; the last session was 15 days ago; the learner is kortklar; the test is 10 days away and the latest exam simulation has six wrong answers in two moments not done, which are not practised; the same 40 days away; the test 10 days away after that practice; the same after the checks of the two moments; the test is 40 days away and the likely score is at the pass mark; the test is 40 days away and every moment has been checked; the test is 40 days away, the likely score is below the pass mark and a moment is not done; and an exam simulation in progress. Then give it, 40 days away and before the first step of the day, a moment not understood by a check of the day before, a moment partly understood and 12 weak questions; the same with that check done today; the same with 9 weak questions; and the first case after a step of the day. Also give it a readiness estimate of 0.92 with 149 answers, and of 0.92 with 150 answers and 10 in each test area. Expected: the next step is, in turn, the warm-up, the warm-up, 10 questions with those due for repetition first, the practice of the six wrong answers, the same practice, the checks of the two moments as one step, an exam simulation, an exam simulation, an exam simulation, and the moment of now, and with the exam in progress the core proposes no step. Before the first step of the day, it is the moment not understood with its lesson, then 10 of the weak questions, the oldest mistake first, then the moment of now, and after a step of the day the moment of now. Only the second readiness estimate makes the learner kortklar. Last, leave a question of a third moment without an answer in that exam simulation. Expected: the practice has it as a seventh question, and the third moment is among those behind the mistakes.
 
 ```test
 id: TC-APP-133
@@ -2670,4 +2670,4 @@ status: passed
 | 1.71 | 2026-12-22 | TC-APP-185 to TC-APP-196 passed: the tests named after them in `apps/learner/src/screens/coach.test.tsx` and `coachConversations.test.tsx`, and in `apps/learner/src/coach/conversations.test.ts` (WP-149, WP-151). |
 | 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
 | 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |
-| 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |
+| 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-133 and TC-APP-201 expect a question without an answer among the mistakes in the plan too. TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |

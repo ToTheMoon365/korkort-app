@@ -235,7 +235,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
     - the first step that the level gives: Här börjar planen. for the first moment, Så ser planen var du står. for questions from all areas, and Provet är snart. Se var du står. for an exam simulation (SWR-APP-158);
     - the warm-up on the test day: Lycka till idag. Bara frågor du kan. Under it, what to bring: Ta med giltig legitimation till provet. (SWR-APP-181);
     - the warm-up after a break: Välkommen tillbaka. Vi börjar med det du kunde.
-    - the wrong answers of the latest exam simulation: Mest Fordonskännedom, från dagens prov., or från gårdagens prov. or från ditt senaste prov., and Frågorna du svarade fel på i provet. when the release no longer has any of their questions;
+    - the wrong answers of the latest exam simulation: Mest Fordonskännedom, från dagens prov., or från gårdagens prov. or från ditt senaste prov., and Frågorna du fick fel på i provet. when the release no longer has any of their questions;
     - the checks of the moments behind them: Momenten bakom felen i provet.
     - kortklar: Du är kortklar. Håll kunskapen varm. Without a test day: Du är kortklar. Dags att boka provet.
     - the first moment of a day that a check showed not understood: Kontrollen visade en lucka. Läs igen.

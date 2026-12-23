@@ -318,6 +318,7 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
       questions: planQuestions,
       events,
       examSessionIds,
+      leftOpen: new Map(),
       format: planFormat,
       moments: planMoments,
       states,
