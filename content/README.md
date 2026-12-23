@@ -95,10 +95,16 @@ The road signs in `se-b/media/` are Transportstyrelsen's own sign files, from it
 Transportstyrelsen gives each sign as a PNG picture and as an EPS file for print. The app shows SVG only (ADR-011), so the tool turns the EPS file into an SVG:
 
 ```sh
-pnpm content:sign <sign.eps> <sign.png> content/se-b/media/sign-<code>.svg
+pnpm content:sign <sign.eps> content/se-b/media/sign-<code>.svg
 ```
 
-It reads the paths of the drawing, which stay exact vectors, and takes the colours from the PNG picture, because the EPS file gives them in print colours. It reads only the files that Adobe Illustrator 8 wrote, as most of the sign files are. It refuses others, such as A39, the kryssmärke, whose file Illustrator 12 wrote: that sign has no picture yet. Compare each new SVG with the PNG picture before it is used.
+It reads the paths of the drawing, which stay exact vectors, in both formats that Adobe Illustrator wrote the files in. The EPS file gives the colours in print colours, and the PNG pictures differ a little from sign to sign. The tool therefore gives each print colour one colour on every sign, so that all the reds are the same red, and it refuses a print colour that no road sign has. It leaves out the printer's marks beside the sign and cuts the picture to the sign. Compare each new SVG with the PNG picture before it is used.
+
+Transportstyrelsen only outlines five pictures, T1, T2, T6, T22 and X8, because their colours follow the sign that they are used with. An additional plate has the colours of the sign above it (vägmärkesförordningen, 2 kap. 29 §), so the app shows those plates as they look under a warning sign. X8, the red cross over a closed service, is shown over a blue service sign. The command then names the colours from the outside in, here the corners, the border, the ground, the text and the holes of its letters:
+
+```sh
+pnpm content:sign t2-1.eps content/se-b/media/sign-t2-1.svg yellow red yellow black yellow
+```
 
 A file is named after the sign's code and Transportstyrelsen's variant, such as `sign-a1-1.svg` for A1-1. A lesson names the sign and its code in the text, and its text alternative says what the picture shows.
 
@@ -106,7 +112,7 @@ A file is named after the sign's code and Transportstyrelsen's variant, such as 
 
 A learner can try each package without an account (D-134). `package.yaml` marks the free tier in `freeTier`, as the [content schema](../packages/content-schema/README.md) describes. For car B it is five practice questions and a fixed exam simulation of ten other questions, two from each test area, with a pass mark of 8, a time limit of 7 minutes and extended limits of 11 and 13 minutes (SWR-CMS-054).
 
-The free questions are chosen among approved questions, so car B gets its free tier when its questions are approved, and before its first release, which the content build refuses without one (WP-089). The PO chose on 2026-12-16 that the questions are drawn at random, with road sign questions in the mix.
+The content build refuses a release without a free tier (WP-089), and every free question must be approved by then. Since WP-156, `package.yaml` names the fifteen questions of car B, one and two from each test area, so that the preview shows the free version as it will be. The choice waits for the PO's yes, and a question that a check changes or stops is replaced.
 
 ## The preview in the app
 

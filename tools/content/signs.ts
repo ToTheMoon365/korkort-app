@@ -1,142 +1,55 @@
 // Turns Transportstyrelsen's sign files into the SVG images that the app
 // draws (ADR-011, D-152). Transportstyrelsen gives each road sign as an EPS
-// file for print and a PNG file for the web, which may be used freely
-// (content/README.md). Adobe Illustrator saved the EPS files, most of them in
-// the simple PostScript of its version 8 and the others in that of version 11
-// and later. Both draw paths of straight lines and Bézier curves, each filled
-// or stroked with a CMYK colour. This module reads that drawing and writes the
-// same paths as SVG, so the sign stays sharp at every zoom. Each colour becomes
-// the nearest main colour of the sign's own PNG file, so the SVG shows exactly
-// the colours of Transportstyrelsen's web file. A file that draws with
-// anything else is refused with the reason.
-import { inflateSync } from 'node:zlib';
-
+// file for print, which may be used freely (content/README.md). Adobe
+// Illustrator saved the files, most of them in the simple PostScript of its
+// version 8 and the others in that of version 11 and later. Both draw paths of
+// straight lines and Bézier curves, each filled or stroked with a CMYK colour.
+// This module reads that drawing and writes the same paths as SVG, so the sign
+// stays sharp at every zoom. A file that draws with anything else is refused
+// with the reason.
 import { codesOf, subsetFonts, type SubsetFont } from './type1.ts';
 
-type Rgb = readonly [number, number, number];
-
-/** A share of the PNG's opaque pixels that makes a colour one of the sign's main colours. */
-const mainColourShare = 0.03;
-
-/** The bytes of a pixel by the PNG's colour type: RGB, a place in the palette, and RGB with alpha. */
-const pixelBytes = new Map([
-  [2, 3],
-  [3, 1],
-  [6, 4],
-]);
-
 /**
- * The opaque colours of an 8-bit PNG in colour without interlacing, with the
- * number of pixels of each, as `r,g,b` keys.
+ * The colours of the road signs: the ink that the EPS files print each with, in
+ * CMYK, and the colour that it has in most of Transportstyrelsen's PNG files.
+ * One table for all signs, so that the red of a warning sign is the same red on
+ * every sign, though the PNG files differ a little.
  */
-export function pngColours(png: Uint8Array): Map<string, number> {
-  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  if (!signature.every((byte, index) => png[index] === byte)) throw new Error('is not a PNG');
-  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
-  let position = 8;
-  let width = 0;
-  let height = 0;
-  let bytes = 0;
-  let palette: Uint8Array = new Uint8Array();
-  let paletteAlpha: Uint8Array = new Uint8Array();
-  const data: Uint8Array[] = [];
-  while (position + 8 <= png.length) {
-    const length = view.getUint32(position);
-    const kind = String.fromCharCode(...png.subarray(position + 4, position + 8));
-    const chunk = png.subarray(position + 8, position + 8 + length);
-    if (kind === 'IHDR') {
-      width = view.getUint32(position + 8);
-      height = view.getUint32(position + 12);
-      const [depth, colourType, , , interlace] = chunk.subarray(8, 13);
-      bytes = pixelBytes.get(colourType ?? 0) ?? 0;
-      if (depth !== 8 || bytes === 0 || interlace !== 0) {
-        throw new Error('is not an 8-bit PNG in colour without interlacing');
-      }
-    } else if (kind === 'PLTE') palette = chunk;
-    else if (kind === 'tRNS') paletteAlpha = chunk;
-    else if (kind === 'IDAT') data.push(chunk);
-    position += 12 + length;
-  }
-  const raw = inflateSync(Buffer.concat(data));
-  const stride = width * bytes;
-  const colours = new Map<string, number>();
-  let previous = new Uint8Array(stride);
-  for (let row = 0; row < height; row += 1) {
-    const start = row * (stride + 1);
-    const filter = raw[start];
-    const line = Uint8Array.from(raw.subarray(start + 1, start + 1 + stride));
-    for (let x = 0; x < stride; x += 1) {
-      const left = x >= bytes ? (line[x - bytes] ?? 0) : 0;
-      const up = previous[x] ?? 0;
-      const upLeft = x >= bytes ? (previous[x - bytes] ?? 0) : 0;
-      let predicted = 0;
-      if (filter === 1) predicted = left;
-      else if (filter === 2) predicted = up;
-      else if (filter === 3) predicted = Math.floor((left + up) / 2);
-      else if (filter === 4) {
-        const estimate = left + up - upLeft;
-        const [toLeft, toUp, toUpLeft] = [left, up, upLeft].map((value) =>
-          Math.abs(estimate - value),
-        );
-        predicted =
-          (toLeft ?? 0) <= (toUp ?? 0) && (toLeft ?? 0) <= (toUpLeft ?? 0)
-            ? left
-            : (toUp ?? 0) <= (toUpLeft ?? 0)
-              ? up
-              : upLeft;
-      }
-      line[x] = ((line[x] ?? 0) + predicted) & 255;
-    }
-    for (let x = 0; x < stride; x += bytes) {
-      const place = line[x] ?? 0;
-      const [r, g, b, alpha = 255] =
-        bytes === 1
-          ? [...palette.subarray(place * 3, place * 3 + 3), paletteAlpha[place] ?? 255]
-          : line.subarray(x, x + bytes);
-      if (alpha === 255) {
-        const key = `${String(r)},${String(g)},${String(b)}`;
-        colours.set(key, (colours.get(key) ?? 0) + 1);
-      }
-    }
-    previous = line;
-  }
-  return colours;
+const signColours: readonly { name: string; ink: readonly number[]; colour: string }[] = [
+  { name: 'black', ink: [0, 0, 0, 1], colour: '#000000' },
+  { name: 'white', ink: [0, 0, 0, 0], colour: '#ffffff' },
+  { name: 'red', ink: [0, 0.91, 0.76, 0], colour: '#ee3a42' },
+  { name: 'yellow', ink: [0, 0.16, 1, 0], colour: '#ffd204' },
+  { name: 'blue', ink: [1, 0.58, 0, 0.21], colour: '#005596' },
+  { name: 'green', ink: [1, 0, 0.65, 0.3], colour: '#008065' },
+  { name: 'orange', ink: [0, 0.51, 1, 0.01], colour: '#f4911d' },
+  { name: 'brown', ink: [0, 0.52, 1, 0.62], colour: '#794500' },
+  // The posts of the signs, the uniform of the police and its lighter folds.
+  { name: 'grey', ink: [0.05, 0, 0, 0.45], colour: '#959ca1' },
+  { name: 'light-grey', ink: [0.09, 0, 0.06, 0.16], colour: '#c5d2d0' },
+];
+
+/** How far an ink may be from a colour of the table, in steps of 0 to 255 of red, green and blue together. */
+const inkTolerance = 70;
+
+/** The red, green and blue of an ink on white paper, from 0 to 255. */
+function rgbOf([c = 0, m = 0, y = 0, k = 0]: readonly number[]): number[] {
+  return [c, m, y].map((share) => 255 * (1 - share) * (1 - k));
 }
 
-/** The colours of at least 3 % of the PNG's opaque pixels: the sign's own colours, without the edges' blends. */
-function mainColours(png: Uint8Array): Rgb[] {
-  const colours = pngColours(png);
-  const total = [...colours.values()].reduce((sum, count) => sum + count, 0);
-  return [...colours]
-    .filter(([, count]) => count >= total * mainColourShare)
-    .map(([key]) => {
-      const [r = 0, g = 0, b = 0] = key.split(',').map(Number);
-      return [r, g, b] as const;
-    });
-}
-
-function hex([r, g, b]: Rgb): string {
-  return `#${[r, g, b].map((value) => value.toString(16).padStart(2, '0')).join('')}`;
-}
-
-/** The main colour of the PNG nearest to a CMYK colour of the EPS. */
-function nearestColour(cmyk: readonly number[], palette: readonly Rgb[]): string {
-  const [c = 0, m = 0, y = 0, k = 0] = cmyk;
-  const rgb = [c, m, y].map((value) => 255 * (1 - value) * (1 - k));
-  let best: Rgb | undefined;
-  let bestDistance = Infinity;
-  for (const colour of palette) {
-    const distance = colour.reduce(
-      (sum, value, index) => sum + (value - (rgb[index] ?? 0)) ** 2,
-      0,
-    );
-    if (distance < bestDistance) {
-      best = colour;
-      bestDistance = distance;
-    }
+/** The sign colour of an ink. */
+function colourOf(ink: readonly number[]): string {
+  const rgb = rgbOf(ink);
+  const [nearest] = signColours
+    .map(({ ink: own, colour }) => ({
+      colour,
+      distance: Math.hypot(...rgbOf(own).map((value, index) => value - (rgb[index] ?? 0))),
+    }))
+    .sort((one, other) => one.distance - other.distance);
+  if (nearest === undefined || nearest.distance > inkTolerance) {
+    throw new Error(`has the ink ${ink.join(' ')}, which is no colour of a road sign`);
   }
-  if (best === undefined) throw new Error('the PNG has no main colour');
-  return hex(best);
+  return nearest.colour;
 }
 
 type Point = readonly [x: number, y: number];
@@ -176,6 +89,9 @@ interface Shape {
   stroked: boolean;
 }
 
+/** The width in points under which a line is no part of the sign. */
+const hairline = 0.2;
+
 /** The path under the pen and the shapes painted so far, with the axes of SVG: y grows downwards. */
 class Drawing {
   readonly shapes: Shape[] = [];
@@ -203,9 +119,11 @@ class Drawing {
     this.steps.push(['Z']);
   }
 
+  /** Paints the path. A line thinner than a hairline is a mark for the printer, such as the cross beside a sign. */
   paint(filled: boolean, stroked: boolean): void {
-    if (this.steps.length > 0) {
-      this.shapes.push({ steps: this.steps, pen: this.pen, filled, stroked });
+    const drawn = stroked && this.pen.width >= hairline;
+    if (this.steps.length > 0 && (filled || drawn)) {
+      this.shapes.push({ steps: this.steps, pen: this.pen, filled, stroked: drawn });
     }
     this.steps = [];
   }
@@ -572,37 +490,137 @@ function write(
   return [x, y];
 }
 
+/** The edges of a box: its left, top, right and bottom. */
+type Box = readonly [left: number, top: number, right: number, bottom: number];
+
+/** The box around everything that the drawing paints. */
+function paintedBox(shapes: readonly Shape[]): Box {
+  let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const { steps, pen, stroked } of shapes) {
+    const around = stroked ? pen.width / 2 : 0;
+    const reach = ([x, y]: Point) => {
+      left = Math.min(left, x - around);
+      top = Math.min(top, y - around);
+      right = Math.max(right, x + around);
+      bottom = Math.max(bottom, y + around);
+    };
+    let at: Point = [0, 0];
+    for (const [kind, ...points] of steps) {
+      const to = points.at(-1);
+      if (to === undefined) continue;
+      if (kind === 'C') curveTurns(at, points).forEach(reach);
+      reach(to);
+      at = to;
+    }
+  }
+  return [left, top, right, bottom];
+}
+
+/** The points where a Bézier curve turns back in x or in y, since the curve reaches farthest there. */
+function curveTurns(from: Point, points: readonly Point[]): Point[] {
+  const [first = from, second = from, to = from] = points;
+  const on = (axis: 0 | 1, t: number) =>
+    (1 - t) ** 3 * from[axis] +
+    3 * (1 - t) ** 2 * t * first[axis] +
+    3 * (1 - t) * t ** 2 * second[axis] +
+    t ** 3 * to[axis];
+  return ([0, 1] as const).flatMap((axis) => {
+    // The derivative is a t² + b t + c, apart from a factor of three.
+    const a = to[axis] - 3 * second[axis] + 3 * first[axis] - from[axis];
+    const b = 2 * (second[axis] - 2 * first[axis] + from[axis]);
+    const c = first[axis] - from[axis];
+    const root = Math.sqrt(b ** 2 - 4 * a * c);
+    const turns = Math.abs(a) < 1e-9 ? [-c / b] : [(-b + root) / (2 * a), (-b - root) / (2 * a)];
+    return turns.filter((t) => t > 0 && t < 1).map((t): Point => [on(0, t), on(1, t)]);
+  });
+}
+
+/**
+ * Paints a picture that its file only outlines, as Transportstyrelsen gives an
+ * additional plate whose colours follow the sign that it is used under. Each
+ * outline takes the colour of its depth, which is how many other shapes it lies
+ * inside, such as the corners of the plate, its border, its ground, its text
+ * and the holes of the letters. A shape with an ink of its own keeps it.
+ */
+function paintOutlines(shapes: readonly Shape[], colours: readonly string[]): Shape[] {
+  const isOutline = ({ pen, filled }: Shape) => !filled || colourOf(pen.fill) === '#ffffff';
+  // The file may fill a path with white and then draw its line: one outline in two shapes.
+  const single = shapes
+    .filter(
+      ({ steps }, index) => JSON.stringify(steps) !== JSON.stringify(shapes[index + 1]?.steps),
+    )
+    .map((shape) => ({ shape, box: paintedBox([{ ...shape, stroked: false }]) }))
+    .filter(({ box: [left, top, right, bottom] }) => right > left && bottom > top);
+  let layer = 0;
+  return single
+    .map(({ shape, box }, index) => {
+      if (!isOutline(shape)) {
+        layer += 1;
+        return { shape, layer: layer - 1, depth: Infinity };
+      }
+      const depth = single.filter((other, at) => {
+        if (at === index || !liesIn(box, other.box)) return false;
+        // What is painted later covers the outline, and of two equal outlines the first is outside.
+        return at < index || (isOutline(other.shape) && !liesIn(other.box, box));
+      }).length;
+      const colour = signColours.find(({ name }) => name === colours[depth]);
+      if (colour === undefined) throw new Error(`needs a colour for depth ${String(depth)}`);
+      const pen: Pen = { ...shape.pen, fill: colour.ink };
+      return { shape: { ...shape, pen, filled: true, stroked: false }, layer, depth };
+    })
+    .sort((one, other) =>
+      one.layer === other.layer ? one.depth - other.depth : one.layer - other.layer,
+    )
+    .map(({ shape }) => shape);
+}
+
+/** Whether a box lies in another one, or reaches out of it by less than the thickness of a line. */
+function liesIn(box: Box, other: Box): boolean {
+  const [left, top, right, bottom] = box.map((edge, index) => edge - (other[index] ?? 0));
+  return (left ?? 0) > -1 && (top ?? 0) > -1 && (right ?? 0) < 1 && (bottom ?? 0) < 1;
+}
+
 /** How small a step of the SVG is: about a pixel of a phone that shows the sign at its largest zoom. */
 const steps = 4000;
 
 /**
- * The SVG of a sign from its EPS file, saved by Adobe Illustrator, and its
- * PNG file, whose main colours the SVG takes. Throws with the reason when the
- * EPS uses something that this reader does not draw.
+ * The SVG of a sign from its EPS file, saved by Adobe Illustrator, cut to what
+ * the sign paints. `outlineColours` names the colours of a picture that the file
+ * only outlines, from the outside in. Throws with the reason when the EPS uses
+ * something that this reader does not draw.
  */
-export function signSvg(eps: string, png: Uint8Array): string {
+export function signSvg(eps: string, outlineColours?: readonly string[]): string {
   const text = eps.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
   if (!/^%%Creator: Adobe Illustrator\(R\)/m.test(text)) {
     throw new Error('is not an EPS file of Adobe Illustrator, which this reader takes');
   }
-  const box = /^%%HiResBoundingBox: (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)$/m.exec(text);
+  const page = /^%%HiResBoundingBox: (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)$/m.exec(text);
   const layer = /\n%AI5_BeginLayer\n([\s\S]*?)\n%AI5_EndLayer/.exec(text)?.[1];
-  const page = /\n%%EndPageSetup\n([\s\S]*?)\n%%PageTrailer/.exec(text)?.[1];
-  if (box === null || (layer ?? page) === undefined) {
+  const drawn = /\n%%EndPageSetup\n([\s\S]*?)\n%%PageTrailer/.exec(text)?.[1];
+  if (page === null || (layer ?? drawn) === undefined) {
     throw new Error('has no bounding box or no drawing');
   }
-  const [left, bottom, right, top] = box.slice(1).map(Number) as [number, number, number, number];
+  const [x0, y0, x1, y1] = page.slice(1).map(Number) as [number, number, number, number];
   const drawing =
     layer === undefined
       ? drawIllustrator11(
-          (page ?? '').replace(/%ADOBeginClientInjection[\s\S]*?%ADOEndClientInjection[^\n]*/g, ''),
+          (drawn ?? '').replace(
+            /%ADOBeginClientInjection[\s\S]*?%ADOEndClientInjection[^\n]*/g,
+            '',
+          ),
         )
-      : drawIllustrator8(layer, left, top);
-  const palette = mainColours(png);
-  const decimals = Math.max(0, Math.ceil(Math.log10(steps / (right - left))));
-  const size = [right - left, top - bottom].map((side) => short(side, decimals)).join(' ');
-  const shapes = drawing.shapes.map((shape) => shapeSvg(shape, palette, decimals));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}">${shapes.join('')}</svg>\n`;
+      : drawIllustrator8(layer, x0, y1);
+  const painted =
+    outlineColours === undefined ? drawing.shapes : paintOutlines(drawing.shapes, outlineColours);
+  // The page clips what the drawing paints beside it.
+  const [left, top, right, bottom] = paintedBox(painted);
+  const corner: Point = [Math.max(left, 0), Math.max(top, 0)];
+  const size = [Math.min(right, x1 - x0) - corner[0], Math.min(bottom, y1 - y0) - corner[1]];
+  if (!size.every((side) => side > 0)) throw new Error('paints nothing');
+  const decimals = Math.max(0, Math.ceil(Math.log10(steps / Math.max(...size))));
+  const shapes = painted.map((shape) => shapeSvg(shape, corner, decimals));
+  const viewBox = size.map((side) => short(side, decimals)).join(' ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBox}">${shapes.join('')}</svg>\n`;
 }
 
 /** A number with at most so many decimals, and without zeros at its end. */
@@ -610,16 +628,12 @@ function short(value: number, decimals: number): string {
   return String(Number(value.toFixed(decimals)) + 0);
 }
 
-function shapeSvg(
-  { steps, pen, filled, stroked }: Shape,
-  palette: Rgb[],
-  decimals: number,
-): string {
-  const attributes = [`d="${pathData(steps, decimals)}"`];
-  attributes.push(`fill="${filled ? nearestColour(pen.fill, palette) : 'none'}"`);
+function shapeSvg({ steps, pen, filled, stroked }: Shape, corner: Point, decimals: number): string {
+  const attributes = [`d="${pathData(steps, corner, decimals)}"`];
+  attributes.push(`fill="${filled ? colourOf(pen.fill) : 'none'}"`);
   if (stroked) {
     attributes.push(
-      `stroke="${nearestColour(pen.stroke, palette)}"`,
+      `stroke="${colourOf(pen.stroke)}"`,
       `stroke-width="${short(pen.width, decimals + 1)}"`,
     );
     if (pen.cap !== 0) attributes.push(`stroke-linecap="${pen.cap === 1 ? 'round' : 'square'}"`);
@@ -636,13 +650,16 @@ function shapeSvg(
 }
 
 /**
- * The path in the short form of SVG: from its first point, each step goes on
- * from where the last one ended. The points are rounded before their
- * distances are taken, so that the rounding never adds up.
+ * The path from the corner of the picture in the short form of SVG: from its
+ * first point, each step goes on from where the last one ended. The points are
+ * rounded before their distances are taken, so that the rounding never adds up.
  */
-function pathData(path: readonly Step[], decimals: number): string {
+function pathData(path: readonly Step[], corner: Point, decimals: number): string {
   const scale = 10 ** decimals;
-  const round = ([x, y]: Point): Point => [Math.round(x * scale), Math.round(y * scale)];
+  const round = ([x, y]: Point): Point => [
+    Math.round((x - corner[0]) * scale),
+    Math.round((y - corner[1]) * scale),
+  ];
   let [x, y] = [0, 0];
   let start: Point = [0, 0];
   const data: string[] = [];
