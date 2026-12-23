@@ -257,29 +257,38 @@ describe('haptics', () => {
     }
   });
 
-  it('TC-APP-217 gives the buttons, rows and tools of every part the same thud', async () => {
-    languageStore.writeSecondary('en');
-    // The last control of each row leaves its page.
-    for (const [page, ...controls] of [
-      ['/', 'settings'],
-      ['/', 'standing-open'],
-      ['/', 'door-practice'],
-      ['/', 'start'],
-      ['/plan', 'plan-step-0', 'step-sheet-not-now', 'plan-road-next-0', 'plan-start'],
-      ['/book', 'chapter-head-area-2', 'moment-state-test-moment-2-1', 'state-dialog-close'],
-      ['/book', 'book-read'],
-      ['/practice', 'practice-mixed'],
-      ['/practice/session', 'question-language-en', 'save-question', 'read-aloud', 'close-button'],
-      ['/exam', 'exam-page-start', 'exam-time', 'exam-not-now', 'back-button'],
-      ['/settings', 'reset-app', 'cancel-reset', 'back-button'],
-    ] as const) {
+  // One test for each page. The last control of a row leaves its page.
+  it.each([
+    { page: '/', controls: ['settings'] },
+    { page: '/', controls: ['standing-open'] },
+    { page: '/', controls: ['door-practice'] },
+    { page: '/', controls: ['start'] },
+    {
+      page: '/plan',
+      controls: ['plan-step-0', 'step-sheet-not-now', 'plan-road-next-0', 'plan-start'],
+    },
+    {
+      page: '/book',
+      controls: ['chapter-head-area-2', 'moment-state-test-moment-2-1', 'state-dialog-close'],
+    },
+    { page: '/book', controls: ['book-read'] },
+    { page: '/practice', controls: ['practice-mixed'] },
+    {
+      page: '/practice/session',
+      controls: ['question-language-en', 'save-question', 'read-aloud', 'close-button'],
+    },
+    { page: '/exam', controls: ['exam-page-start', 'exam-time', 'exam-not-now', 'back-button'] },
+    { page: '/settings', controls: ['reset-app', 'cancel-reset', 'back-button'] },
+  ])(
+    'TC-APP-217 gives the buttons, rows and tools of every part the same thud: $page $controls',
+    async ({ page, controls }) => {
+      languageStore.writeSecondary('en');
       await renderRouter(routes, { initialUrl: page });
       for (const control of controls) {
-        expect([page, control, await feelOf(control)]).toEqual([page, control, ['soft']]);
+        expect([control, await feelOf(control)]).toEqual([control, ['soft']]);
       }
-      await screen.unmount();
-    }
-  });
+    },
+  );
 
   it('TC-APP-217 gives the choices of every part the same click', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
