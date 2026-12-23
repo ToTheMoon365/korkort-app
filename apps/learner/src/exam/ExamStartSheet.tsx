@@ -17,12 +17,10 @@ import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { Sheet } from '../design/Sheet';
 import { colours } from '../design/tokens';
-import { PartDrawing } from '../home/PartDrawing';
-import { partColours } from '../home/parts';
 
+import { ExamArt } from './ExamArt';
+import { examLook as look } from './examLook';
 import { timeLimitsOf, type ExamOffer } from './examOffer';
-
-const look = partColours.exam;
 
 interface ExamStartSheetProps {
   open: boolean;
@@ -69,15 +67,7 @@ export function ExamStartSheet({
       open={open}
       onClose={onClose}
       title={t(free ? 'exam.page.freeExam' : 'home.next.examTitle')}
-      art={
-        <View
-          style={[styles.art, { width: 56 * fit, height: 56 * fit, borderRadius: 15 * fit }]}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        >
-          <PartDrawing part="exam" size={56 * fit} />
-        </View>
-      }
+      art={<ExamArt />}
       action={{ label: t('exam.start'), onPress: onStart, disabled: !ready, testID: 'start-exam' }}
       quiet={{ label: t('plan.sheet.notNow'), onPress: onClose, testID: 'exam-not-now' }}
       note={note}
@@ -215,9 +205,6 @@ function TimeFact({
 }
 
 const styles = StyleSheet.create({
-  art: {
-    overflow: 'hidden',
-  },
   rules: {
     color: colours.mutedText,
     fontSize: 14,

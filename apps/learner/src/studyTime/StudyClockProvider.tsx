@@ -70,8 +70,12 @@ const styles = StyleSheet.create({
  * Counts the study time of the activity while its screen is in the
  * foreground (SWR-APP-173). A screen that shows no activity passes
  * `undefined`.
+ *
+ * @returns A function that ends the activity and keeps its time so far at
+ *   once, for a screen that does more with it, such as an exam that ends
+ *   without a result.
  */
-export function useStudyActivity(activity: ShownActivity | undefined): void {
+export function useStudyActivity(activity: ShownActivity | undefined): () => void {
   const clock = use(StudyClockContext);
   const packageId = activity?.package;
   const kind = activity?.activity;
@@ -107,4 +111,8 @@ export function useStudyActivity(activity: ShownActivity | undefined): void {
       ...(questions === undefined ? {} : { questions }),
     });
   }, [clock, packageId, kind, id, questions]);
+
+  return () => {
+    if (id !== undefined) clock?.hide(id);
+  };
 }
