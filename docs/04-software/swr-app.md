@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.83
+version: 1.84
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 260 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 257 in force, 218 are for the pilot, 35 for the launch and 4 for later.
+This file has 276 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 273 in force, 234 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1476,6 +1476,125 @@ phase: pilot
 parents: SYS-042
 verification: test
 rationale: The learner learns from the mistake at once.
+```
+
+### SWR-APP-270 State of a road sign
+
+The core shall count a road sign as new before the learner's first answer about it, as missed when the latest answer was wrong, as known when the latest answers are right both from sign to name and from name to sign, and otherwise as started. Only the first answer about a sign in a round of practice shall count.
+
+```req
+id: SWR-APP-270
+title: State of a road sign
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189
+verification: test
+rationale: The learner sees what they know, sign by sign. To recognise a picture and to remember what a named sign looks like are two skills, so a sign is known when both are right. A right answer just after a mistake shows that the learner read the feedback, not that they know the sign.
+```
+
+### SWR-APP-271 Repetition of a known road sign
+
+The core shall make a known road sign due for repetition after 1 day, and make the interval longer after each correct answer to a sign that is due: 3, 8, 20 and 50 days. A correct answer to a sign that is not due yet shall keep the interval.
+
+```req
+id: SWR-APP-271
+title: Repetition of a known road sign
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042, SYS-022
+sources: D-189
+verification: test
+rationale: Spaced repetition counters forgetting, with the intervals of the questions (SWR-APP-026). Several rounds on one evening do not show that the learner remembers the sign for weeks, so only an answer on time makes the interval longer.
+```
+
+### SWR-APP-272 Signs of a round
+
+A round of road sign practice shall ask about ten signs, or about every sign that it may ask about when they are fewer. The core shall choose first the missed signs, then at most three known signs that are due, and then started and new signs in equal parts, in the order of the package's sign categories and of the signs' codes. When one kind has too few signs, the others shall fill the round.
+
+```req
+id: SWR-APP-272
+title: Signs of a round
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189
+verification: test
+rationale: The app chooses, so that the learner only has to start. A mistake comes back first, a few known signs keep the memory fresh, and every round brings something new while there is something new to learn.
+```
+
+### SWR-APP-273 Direction of a question about a road sign
+
+The core shall ask about a road sign from sign to name until the learner's latest answer that way is right, then from name to sign until the latest answer that way is right, and about a known sign in the direction that it was asked about longest ago.
+
+```req
+id: SWR-APP-273
+title: Direction of a question about a road sign
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189
+verification: test
+rationale: To recognise a sign is easier than to remember how it looks, so the easier way comes first. The learner need not choose between two kinds of practice.
+```
+
+### SWR-APP-274 Wrong choices of a question about a road sign
+
+The core shall take the wrong choices of a question about a road sign first from the signs that this learner has mixed it up with, the latest first, then from the signs that are easily confused with it (SWR-CMS-062), then from its sign category, and last from the other categories. Two signs with the same name shall never be choices of the same question.
+
+```req
+id: SWR-APP-274
+title: Wrong choices of a question about a road sign
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189
+verification: test
+rationale: Signs that look alike teach the most when they stand side by side. In car B, B3 and M15 are both called Övergångsställe, so with both among the choices two answers would be right.
+```
+
+### SWR-APP-275 Missed sign in the same round
+
+After a wrong answer about a road sign, the core shall ask about the sign again in the same round after three other signs, or last when fewer are left, until the learner answers it right.
+
+```req
+id: SWR-APP-275
+title: Missed sign in the same round
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042, SYS-022
+sources: D-189
+verification: test
+rationale: The learner ends the round with every sign right, and has something else to think of in between.
+```
+
+### SWR-APP-276 Answers about road signs on the device
+
+The app shall store each answer about a road sign on the device before it shows the feedback, as an event that never changes: the sign and its version, the content release, the direction, the sign that the learner chose, the round and the time.
+
+```req
+id: SWR-APP-276
+title: Answers about road signs on the device
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189
+verification: test
+rationale: What the learner knows and mixes up follows from the answers, and an answer must not be lost when the app closes. The answers stay apart from those of the questions, so that they never count in the likely score. In the pilot they stay on the phone.
 ```
 
 ### SWR-APP-047 The book
@@ -4665,3 +4784,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.81 | 2026-12-23 | The PO accepted SWR-APP-258 to SWR-APP-260 and the changes to SWR-APP-120, SWR-APP-216, SWR-APP-250 and SWR-APP-257 on 2026-12-23 (D-187, D-188). SWR-APP-216, SWR-APP-250 and SWR-APP-257 to SWR-APP-260 are verified, because TC-APP-172, TC-APP-206, TC-APP-212 and TC-APP-214 to TC-APP-216 passed, and SWR-APP-120 is implemented again (WP-126). |
 | 1.82 | 2026-12-23 | D-190, as the PO asked in chat: SWR-APP-261 gives every button, icon, row and link of the app the haptic of Hoppa över, and every choice the click of an exam's option. SWR-APP-232 gives Skicka in the coach the haptic of a button in place of a light one. They are in review until the PO has felt them on the phone (WP-155). |
 | 1.83 | 2026-12-23 | D-191 to D-194, as the PO asked in chat: SWR-APP-262 to SWR-APP-267 explain a lock in a popup, compare the free version with premium, say what is used up and what the free version holds, lead the plan through what is free, and open the first group of road signs. SWR-APP-268 gives each account a study of its own on a phone, and SWR-APP-269 gives the test server its three accounts with premium. SWR-APP-100 holds in every build, SWR-APP-152 comes after the popup of a lock, SWR-APP-096, SWR-APP-097, SWR-APP-033, SWR-APP-175, SWR-APP-213, SWR-APP-214 and SWR-APP-260 follow the free version, SWR-APP-228, SWR-APP-229 and SWR-APP-231 the coach's two limits, and SWR-APP-250 takes the clock from black straight to red. They are in review until the PO has tested them on the phone (WP-156). |
+| 1.84 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign, when a known sign comes back, which ten signs a round asks about, in which direction and with which wrong choices, how a missed sign comes back, and that the answers are stored on the device. They are in review until the PO has tried the practice on the phone. The summary counts them, and SWR-APP-261 to SWR-APP-269, which it had left out. |

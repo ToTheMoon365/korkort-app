@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.25
+version: 1.26
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-269 | 269 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-276 | 276 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-066 | 66 |
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-522 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 518 in force, 379 are for the pilot, 118 for the public launch and 21 for later. 348 are must, 158 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-226 has at least one software requirement.
+529 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 525 in force, 386 are for the pilot, 118 for the public launch and 21 for later. 348 are must, 165 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-226 has at least one software requirement.
 
 ## Change log
 
@@ -176,3 +176,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.23 | 2026-12-23 | D-190: SWR-APP-261 gives every button and every choice of the app its haptic, under SYS-001. The document map and the summary count it. |
 | 1.24 | 2026-12-23 | D-191 to D-194: SWR-APP-262 to SWR-APP-269 explain the locks, hold the free version together, keep each account's study apart and give the test server its accounts. SYS-226, the free road signs, is allocated to the app in section 5. The document map and the summary count them. |
 | 1.25 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 to SWR-CMS-066 store the signs that a learner easily takes a sign for, and the description, the moment and the typical sign of a road sign category, under SYS-041 and SYS-042. The document map and the summary count them. |
+| 1.26 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign and how a round of practice is made, under SYS-042 and SYS-022. The document map and the summary count them. |

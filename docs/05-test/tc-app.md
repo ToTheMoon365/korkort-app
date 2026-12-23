@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.80
+version: 1.81
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 226 test cases: 32 unit, 85 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 231 test cases: 37 unit, 85 component, 8 integration, 89 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -700,6 +700,66 @@ title: Road sign practice
 verifies: SWR-APP-044, SYS-042, SWR-APP-045, SWR-APP-046
 level: system
 status: approved
+```
+
+### TC-APP-227 State of a road sign
+
+Answer about a sign right from sign to name, right from name to sign, wrong, and twice in the same round, first wrong and then right. Expected: the sign goes from new to started and known, is missed after the wrong answer until a later round has it right, and only the first answer in a round counts. A group counts its signs in each state.
+
+```test
+id: TC-APP-227
+title: State of a road sign
+verifies: SWR-APP-270, SYS-042
+level: unit
+status: passed
+```
+
+### TC-APP-228 Repetition of a known road sign
+
+Answer right both ways, and then right again each time the sign is due, before it is due, and after a mistake. Expected: the sign comes back after 1, 3, 8, 20 and 50 days, an early answer keeps the interval, and after a mistake the interval starts again at 1 day.
+
+```test
+id: TC-APP-228
+title: Repetition of a known road sign
+verifies: SWR-APP-271, SYS-042, SYS-022
+level: unit
+status: passed
+```
+
+### TC-APP-229 Signs of a round
+
+Take the next round without answers, with missed signs, with six known signs that are due, with ten started signs, in a group of four signs, and when every sign is known. Expected: ten signs, or all of a small group, with the missed first, at most three that are due, and started and new signs in equal parts in the order of the package. Each sign comes from sign to name until it is right, and then from name to sign. A simulated learner without mistakes knows 31 signs after seven rounds.
+
+```test
+id: TC-APP-229
+title: Signs of a round
+verifies: SWR-APP-272, SWR-APP-273, SYS-042
+level: unit
+status: passed
+```
+
+### TC-APP-230 Choices and return of a road sign
+
+Take 200 rounds with different random numbers, with signs that look alike, signs that the learner has mixed up and two signs with the same name, and answer one question wrong. Expected: each question has the right sign and three others, the mixed-up ones first and then those that look like it, never two with the same name, and the right one at every place. The missed sign comes back after three other signs, or last, with the same choices.
+
+```test
+id: TC-APP-230
+title: Choices and return of a road sign
+verifies: SWR-APP-274, SWR-APP-275, SYS-042
+level: unit
+status: passed
+```
+
+### TC-APP-231 Stored answers about road signs
+
+Store answers about the signs of the test package, also when the clock goes back, about a sign that the package does not have, and in a store that an earlier version of the app made. Expected: each answer is an event with the sign, its version, the release, the direction, the chosen sign, the round and the time, in the order they were given. No event can change or go, none counts among the answers to the questions, and a sign outside the package is refused.
+
+```test
+id: TC-APP-231
+title: Stored answers about road signs
+verifies: SWR-APP-276, SYS-042
+level: unit
+status: passed
 ```
 
 ### TC-APP-036 The book and the way from a question
@@ -2857,3 +2917,4 @@ status: passed
 | 1.78 | 2026-12-23 | D-188: TC-APP-214 to TC-APP-216 test the popups of an exam that the learner left and the turns of the windows (SWR-APP-258 to SWR-APP-260, SWR-APP-120). TC-APP-212 presses every button of an exam and of its review (SWR-APP-257), and TC-APP-014 and TC-APP-015 go through the popup, TC-APP-014 also with a picture open. TC-APP-212 and TC-APP-214 to TC-APP-216 passed: the tests named after them in `haptics.test.tsx`, `examPrompt.test.tsx` and `prompts.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/windowTurn.test.tsx` (WP-126). |
 | 1.79 | 2026-12-23 | D-190: TC-APP-217 tests the haptic of every button and of every choice (SWR-APP-261), TC-APP-189 gives Skicka the haptic of a button (SWR-APP-232), and TC-APP-212 no longer names the light tick of practice. They passed: the tests named after them in `haptics.test.tsx` and `coach.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/Pressable.test.tsx` (WP-155). |
 | 1.80 | 2026-12-23 | D-191 to D-194: TC-APP-218 to TC-APP-226 test each account's own study, every page to the three kinds of learner, the popups of the locks, of the free version and of what is used up, the numbers of both versions, the plan and the road signs of the free version, and the accounts of the test server (SWR-APP-262 to SWR-APP-269, SYS-226). TC-APP-115, TC-APP-118, TC-APP-142, TC-APP-185, TC-APP-186 and TC-APP-188 go through the popups, and TC-APP-206 follows the clock from black to red. The tests named after them passed, in `freeVersion.test.tsx`, `everyPage.test.tsx`, `access.test.tsx`, `purchase.test.tsx`, `coach.test.tsx` and `book.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/store/stores.test.ts`, `apps/learner/src/account/testServer.test.ts`, `apps/learner/src/exam/timeLook.test.ts` and `apps/learner/src/plan/planView.test.ts`, and in `packages/core/test/signs.test.ts`. The system tests TC-APP-073 and TC-APP-142 wait for a run on a phone (WP-156). |
+| 1.81 | 2026-12-23 | WP-075, D-189: TC-APP-227 to TC-APP-231 test the state and the repetition of a road sign, the signs, the directions and the choices of a round, and the stored answers (SWR-APP-270 to SWR-APP-276). They passed: the tests named after them in `packages/core/test/sign-rounds.test.ts` and `packages/local-store/test/signs.test.ts`. |

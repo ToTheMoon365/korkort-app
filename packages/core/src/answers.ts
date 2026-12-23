@@ -70,7 +70,9 @@ export function questionRecords(events: readonly AnswerEvent[]): Map<string, Que
 }
 
 /** The events in the order the learner gave them. */
-export function inAnswerOrder(events: readonly AnswerEvent[]): AnswerEvent[] {
+export function inAnswerOrder<Event extends { answeredAt: number }>(
+  events: readonly Event[],
+): Event[] {
   return [...events].sort((a, b) => a.answeredAt - b.answeredAt);
 }
 
@@ -84,6 +86,6 @@ export function masteryAfter(before: number | undefined, correct: boolean): numb
 }
 
 /** 1 day after the first correct answer, then 2.5 times longer each time, rounded up: 1, 3, 8, 20, 50 days. */
-function nextInterval(days: number): number {
+export function nextInterval(days: number): number {
   return days === 0 ? firstIntervalDays : Math.ceil(days * intervalGrowth);
 }
