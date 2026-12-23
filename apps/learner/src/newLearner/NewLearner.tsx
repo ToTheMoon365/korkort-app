@@ -86,7 +86,7 @@ const endPage = pages.indexOf('end');
 function succeed() {
   notificationHaptic(Haptics.NotificationFeedbackType.Success);
 }
-/** The card's check comes on at the end as the brand mark's check pops on the launch screen. */
+/** The card's check pops on at the end, a little past its size and back. */
 const checkPop = { duration: 400, easing: Easing.out(Easing.back(2.2)) } as const;
 
 /** How far above the keyboard the button rides, as on S02. */
