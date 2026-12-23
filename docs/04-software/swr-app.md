@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.80
+version: 1.81
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -782,7 +782,7 @@ The app shall change the colours of the remaining time of an exam simulation ste
 id: SWR-APP-250
 title: Time that runs out
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-062
@@ -1795,7 +1795,7 @@ When the learner has a secondary language, the app shall show on a question one 
 id: SWR-APP-216
 title: One language button
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-056
@@ -2946,7 +2946,7 @@ When the sync response contains a survey for the learner, the app shall show the
 id: SWR-APP-120
 title: In-app survey
 type: functional
-status: review
+status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
@@ -4363,7 +4363,7 @@ In an exam simulation, the app shall give one haptic when the learner chooses an
 id: SWR-APP-257
 title: Haptics of an exam
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-014
@@ -4380,7 +4380,7 @@ When the app opens or returns from the background while an exam simulation has t
 id: SWR-APP-258
 title: Question about an exam in progress
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-016
@@ -4397,7 +4397,7 @@ When the app has submitted an exam simulation at its time limit (SWR-APP-017) wh
 id: SWR-APP-259
 title: Message that the time of an exam is over
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015
@@ -4414,7 +4414,7 @@ The app shall open a window that comes by itself only when no window has been op
 id: SWR-APP-260
 title: One window at a time
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-120, SYS-121, SYS-174
@@ -4508,3 +4508,4 @@ rationale: An iPhone shows one window at a time, so a second one would never app
 | 1.78 | 2026-12-23 | The PO accepted SWR-APP-241 to SWR-APP-257 and the changes to SWR-APP-006, SWR-APP-022, SWR-APP-053, SWR-APP-169 and SWR-APP-239 on 2026-12-23, after testing Prov on the phone. They are verified, because TC-APP-133, TC-APP-196 and TC-APP-198 to TC-APP-212 passed. SWR-APP-049 is verified with them: Prov and Din plan change and remove the test date, and TC-APP-200 and TC-APP-211 passed (WP-126). |
 | 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, SWR-APP-257 gives Nästa and Föregående the haptic of Hoppa över, and SWR-APP-216 keeps the language button on every question of an exam and of its review, as in practice. They are in review until the PO has tested them (WP-126). |
 | 1.80 | 2026-12-23 | D-188, as the PO asked in chat: SWR-APP-258 asks about an exam in progress when the app opens, SWR-APP-259 tells that the time of an exam ran out, and SWR-APP-260 lets the windows that come by themselves show one at a time. SWR-APP-257 gives every button of an exam and of its review the haptic of Hoppa över, and SWR-APP-120 keeps a survey for a start without an exam in progress. They are in review until the PO has tested them (WP-126). |
+| 1.81 | 2026-12-23 | The PO accepted SWR-APP-258 to SWR-APP-260 and the changes to SWR-APP-120, SWR-APP-216, SWR-APP-250 and SWR-APP-257 on 2026-12-23 (D-187, D-188). SWR-APP-216, SWR-APP-250 and SWR-APP-257 to SWR-APP-260 are verified, because TC-APP-172, TC-APP-206, TC-APP-212 and TC-APP-214 to TC-APP-216 passed, and SWR-APP-120 is implemented again (WP-126). |
