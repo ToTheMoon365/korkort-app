@@ -14,7 +14,7 @@ import type { PartColours } from '../home/parts';
 import type { Language } from '../i18n/languages';
 
 import { ProvisionSheet, ReportSheet } from './AnswerSheets';
-import { provisionOf, rulesFirst } from './legalBasis';
+import { provisionsOf } from './legalBasis';
 import { PracticeFeedback } from './PracticeFeedback';
 
 interface AnswerPanelProps {
@@ -98,7 +98,7 @@ export function AnswerPanel({
         </ScrollView>
       </RisingFeedback>
       <ProvisionSheet
-        provisions={lawOpen ? provisionsOf(question, provisions) : []}
+        provisions={lawOpen ? provisionsOf(question.sources, provisions) : []}
         look={look}
         onClose={() => {
           setLawOpen(false);
@@ -120,14 +120,6 @@ export function AnswerPanel({
       />
     </>
   );
-}
-
-/** The provisions that a question cites, each once, the rules first and any course plan last. */
-function provisionsOf(question: StoredQuestion, provisions: readonly Provision[]): Provision[] {
-  const cited = rulesFirst(question.sources)
-    .map((source) => provisionOf(provisions, source))
-    .filter((provision) => provision !== undefined);
-  return cited.filter((provision, index) => cited.indexOf(provision) === index);
 }
 
 const styles = StyleSheet.create({

@@ -27,7 +27,7 @@ import type { Language } from '../i18n/languages';
 
 import { PicturePlaceholder } from './PicturePlaceholder';
 
-type OptionState = 'open' | 'chosen' | 'right' | 'wrong' | 'closed';
+export type OptionState = 'open' | 'chosen' | 'right' | 'wrong' | 'closed';
 
 interface PartQuestionProps {
   question: StoredQuestion;
@@ -81,7 +81,7 @@ export function PartQuestion({
         style={{ marginTop: 24 * fit, gap: 12 * fit }}
       >
         {question.options.map((option) => (
-          <Option
+          <AnswerCard
             key={option.id}
             packageId={question.package}
             option={option}
@@ -170,7 +170,7 @@ function Picture({
   );
 }
 
-function Option({
+export function AnswerCard({
   packageId,
   option,
   language,
@@ -179,7 +179,7 @@ function Option({
   onSelect,
 }: {
   packageId: string;
-  option: AnswerOption;
+  option: Pick<AnswerOption, 'id' | 'text' | 'image'>;
   language: Language;
   look: PartColours;
   state: OptionState;

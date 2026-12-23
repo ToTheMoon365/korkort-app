@@ -6,6 +6,8 @@ import {
   useWindowDimensions,
   View,
   type LayoutChangeEvent,
+  type StyleProp,
+  type ViewStyle,
 } from 'react-native';
 import Animated, {
   Easing,
@@ -60,6 +62,106 @@ function sheetMotion(open: boolean, closed: () => void): number {
   );
 }
 
+interface SheetFrameProps {
+  open: boolean;
+  /** Closes the sheet: after a tap on the dimmed screen. */
+  onClose: () => void;
+  /** What the phone's Back does, when it does not close the sheet at once, such as going back in it. */
+  onBack?: (() => void) | undefined;
+  /** The look of what comes up, such as its ground and its most height. */
+  style?: StyleProp<ViewStyle>;
+  children: ReactNode;
+  testID?: string | undefined;
+}
+
+/**
+ * What every sheet of the app shares (C31): it comes up from the bottom over
+ * the dimmed screen and goes back down, and a tap on the dimmed screen, the
+ * phone's Back and the screen reader's escape gesture close it. With reduced
+ * motion, it only fades.
+ */
+export function SheetFrame({
+  open,
+  onClose,
+  onBack = onClose,
+  style,
+  children,
+  testID,
+}: SheetFrameProps) {
+  const { height } = useWindowDimensions();
+  const { direction } = useLanguage();
+  const reduceMotion = useReducedMotion();
+  // The sheet stays until it has gone out, after it was told to close.
+  const [shown, setShown] = useState(open);
+  if (open && !shown) setShown(true);
+  useOpenWindow(shown);
+  const on = useSharedValue(0);
+  const sheetHeight = useSharedValue(height);
+
+  useEffect(() => {
+    on.set(
+      sheetMotion(open, () => {
+        setShown(false);
+      }),
+    );
+  }, [open, on]);
+
+  const scrimStyle = useAnimatedStyle(() => ({ opacity: on.get() }));
+  const sheetStyle = useAnimatedStyle(() => ({
+    opacity: reduceMotion ? on.get() : 1,
+    transform: [{ translateY: reduceMotion ? 0 : (1 - on.get()) * sheetHeight.get() }],
+  }));
+
+  return (
+    <Modal
+      visible={shown}
+      transparent
+      animationType="none"
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onBack}
+    >
+      <View style={[styles.root, { direction }]} testID={testID}>
+        <Animated.View style={[styles.scrim, scrimStyle]}>
+          {/* Screen readers close the sheet with its button, Back or the escape gesture. */}
+          <Pressable
+            style={styles.fill}
+            accessible={false}
+            importantForAccessibility="no"
+            onPress={onClose}
+            testID={testID === undefined ? undefined : `${testID}-scrim`}
+          />
+        </Animated.View>
+        <Animated.View
+          style={[style, sheetStyle]}
+          onLayout={(event: LayoutChangeEvent) => {
+            sheetHeight.set(event.nativeEvent.layout.height);
+          }}
+          accessibilityViewIsModal
+          onAccessibilityEscape={onBack}
+        >
+          {children}
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
+/** The most room that a sheet takes in height, which leaves the top of the screen under it in view. */
+export function mostSheetHeight(window: number, top: number, fit: number): number {
+  return window - top - spacing.l * fit;
+}
+
+/** The round top corners of a sheet, on the milk white of the screens. */
+export function sheetGround(fit: number): ViewStyle {
+  return {
+    borderTopLeftRadius: corner * fit,
+    borderTopRightRadius: corner * fit,
+    backgroundColor: colours.background,
+    overflow: 'hidden',
+  };
+}
+
 /**
  * A sheet of the app's own (C31), such as the calendar of the test day or why
  * S31 asks: it comes up from the bottom over a dimmed screen, on the milk
@@ -106,140 +208,86 @@ export function Sheet({
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const fit = useFit();
-  const { direction } = useLanguage();
-  const reduceMotion = useReducedMotion();
   const atStart = quiet?.at === 'start';
-  // The sheet stays until it has gone out, after it was told to close.
-  const [shown, setShown] = useState(open);
-  if (open && !shown) setShown(true);
-  useOpenWindow(shown);
-  const on = useSharedValue(0);
-  const sheetHeight = useSharedValue(height);
-
-  useEffect(() => {
-    on.set(
-      sheetMotion(open, () => {
-        setShown(false);
-      }),
-    );
-  }, [open, on]);
-
-  const scrimStyle = useAnimatedStyle(() => ({ opacity: on.get() }));
-  const sheetStyle = useAnimatedStyle(() => ({
-    opacity: reduceMotion ? on.get() : 1,
-    transform: [{ translateY: reduceMotion ? 0 : (1 - on.get()) * sheetHeight.get() }],
-  }));
-
   return (
-    <Modal
-      visible={shown}
-      transparent
-      animationType="none"
-      statusBarTranslucent
-      navigationBarTranslucent
-      onRequestClose={onClose}
+    <SheetFrame
+      open={open}
+      onClose={onClose}
+      style={[sheetGround(fit), { maxHeight: mostSheetHeight(height, insets.top, fit) }]}
+      testID={testID}
     >
-      <View style={[styles.root, { direction }]} testID={testID}>
-        <Animated.View style={[styles.scrim, scrimStyle]}>
-          {/* Screen readers close the sheet with its button, Back or the escape gesture. */}
-          <Pressable
-            style={styles.fill}
-            accessible={false}
-            importantForAccessibility="no"
-            onPress={onClose}
-            testID={testID === undefined ? undefined : `${testID}-scrim`}
-          />
-        </Animated.View>
-        <Animated.View
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={{
+          paddingTop: spacing.l * fit,
+          paddingHorizontal: pageMargin * fit,
+          paddingBottom: spacing.m * fit,
+        }}
+        alwaysBounceVertical={false}
+        overScrollMode="never"
+      >
+        {art === undefined ? null : <View style={{ marginBottom: 14 * fit }}>{art}</View>}
+        <AppText variant="title" accessibilityRole="header">
+          {title}
+        </AppText>
+        {children}
+      </ScrollView>
+      <View
+        style={{
+          paddingHorizontal: pageMargin * fit,
+          paddingBottom: insets.bottom + spacing.s * fit,
+        }}
+      >
+        <Button
+          label={action.label}
+          onPress={action.onPress}
+          disabled={action.disabled}
+          testID={action.testID}
+        />
+        <View
           style={[
-            styles.sheet,
-            {
-              maxHeight: height - insets.top - spacing.l * fit,
-              borderTopLeftRadius: corner * fit,
-              borderTopRightRadius: corner * fit,
-            },
-            sheetStyle,
+            styles.quiet,
+            atStart && styles.start,
+            { minHeight: minTouchSize * fit, marginTop: spacing.s * fit },
           ]}
-          onLayout={(event: LayoutChangeEvent) => {
-            sheetHeight.set(event.nativeEvent.layout.height);
-          }}
-          accessibilityViewIsModal
-          onAccessibilityEscape={onClose}
         >
-          <ScrollView
-            style={styles.content}
-            contentContainerStyle={{
-              paddingTop: spacing.l * fit,
-              paddingHorizontal: pageMargin * fit,
-              paddingBottom: spacing.m * fit,
-            }}
-            alwaysBounceVertical={false}
-            overScrollMode="never"
-          >
-            {art === undefined ? null : <View style={{ marginBottom: 14 * fit }}>{art}</View>}
-            <AppText variant="title" accessibilityRole="header">
-              {title}
-            </AppText>
-            {children}
-          </ScrollView>
-          <View
-            style={{
-              paddingHorizontal: pageMargin * fit,
-              paddingBottom: insets.bottom + spacing.s * fit,
-            }}
-          >
-            <Button
-              label={action.label}
-              onPress={action.onPress}
-              disabled={action.disabled}
-              testID={action.testID}
-            />
-            <View
+          {quiet === undefined ? null : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={quiet.label}
+              onPress={quiet.onPress}
               style={[
-                styles.quiet,
-                atStart && styles.start,
-                { minHeight: minTouchSize * fit, marginTop: spacing.s * fit },
+                styles.link,
+                {
+                  minHeight: minTouchSize * fit,
+                  minWidth: minTouchSize * fit,
+                  paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
+                },
               ]}
+              testID={quiet.testID}
             >
-              {quiet === undefined ? null : (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={quiet.label}
-                  onPress={quiet.onPress}
-                  style={[
-                    styles.link,
-                    {
-                      minHeight: minTouchSize * fit,
-                      minWidth: minTouchSize * fit,
-                      paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
-                    },
-                  ]}
-                  testID={quiet.testID}
-                >
-                  {({ pressed }) => (
-                    <>
-                      <PressGround
-                        pressed={pressed}
-                        start={atStart ? -spacing.s : 0}
-                        end={atStart ? -spacing.s : 0}
-                      />
-                      <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
-                        {quiet.label}
-                      </AppText>
-                    </>
-                  )}
-                </Pressable>
+              {({ pressed }) => (
+                <>
+                  <PressGround
+                    pressed={pressed}
+                    start={atStart ? -spacing.s : 0}
+                    end={atStart ? -spacing.s : 0}
+                  />
+                  <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
+                    {quiet.label}
+                  </AppText>
+                </>
               )}
-            </View>
-            {note === undefined ? null : (
-              <AppText style={[styles.note, { marginTop: 2 * fit }]} testID="sheet-note">
-                {note}
-              </AppText>
-            )}
-          </View>
-        </Animated.View>
+            </Pressable>
+          )}
+        </View>
+        {note === undefined ? null : (
+          <AppText style={[styles.note, { marginTop: 2 * fit }]} testID="sheet-note">
+            {note}
+          </AppText>
+        )}
       </View>
-    </Modal>
+    </SheetFrame>
   );
 }
 
@@ -254,10 +302,6 @@ const styles = StyleSheet.create({
   },
   fill: {
     flex: 1,
-  },
-  sheet: {
-    backgroundColor: colours.background,
-    overflow: 'hidden',
   },
   content: {
     flexGrow: 0,

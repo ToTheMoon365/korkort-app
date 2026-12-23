@@ -30,8 +30,12 @@ interface HeroCardProps {
   /** The figure at the end of the meter, or empty when the meter says it, as the answers at the end of a session do. */
   figure: string;
   figureColour?: string;
+  /** The least height of the meter's row, in dp at a fit of 1, which leaves room for the figure. */
+  meterHeight?: number;
   /** The line under the meter. Two sentences stand on a row each, with a line break between them (D-185). */
-  line: string;
+  line?: string;
+  /** What stands under the meter in the place of the line, such as the road signs that come next (S18, D-196). */
+  foot?: ReactNode;
   /** What screen readers hear for the whole card, which says the meter in words. A row's end is only a pause. */
   spoken: string;
   look?: PartColours;
@@ -48,7 +52,9 @@ export function HeroCard({
   meter,
   figure,
   figureColour = colours.text,
+  meterHeight = 32,
   line,
+  foot,
   spoken,
   look = partColours.practice,
   testID,
@@ -124,7 +130,9 @@ export function HeroCard({
           {art}
         </View>
       </View>
-      <View style={[styles.meter, { gap: 14 * fit, minHeight: 32 * fit, marginTop: 12 * fit }]}>
+      <View
+        style={[styles.meter, { gap: 14 * fit, minHeight: meterHeight * fit, marginTop: 12 * fit }]}
+      >
         <View style={styles.meterBar}>{meter}</View>
         {figure === '' ? null : (
           <AppText
@@ -135,7 +143,10 @@ export function HeroCard({
           </AppText>
         )}
       </View>
-      <AppText style={[styles.line, { marginTop: 6 * fit }]}>{line}</AppText>
+      {line === undefined ? null : (
+        <AppText style={[styles.line, { marginTop: 6 * fit }]}>{line}</AppText>
+      )}
+      {foot}
     </View>
   );
 }
