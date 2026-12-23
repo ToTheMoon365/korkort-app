@@ -166,7 +166,7 @@ Today the app is a stack of screens. Home (S01) leads to the seven doors of D-16
 
 **Decided (D-148):** Home is a hub, with no tab bar. Home shows where the learner stands, the next step with Börja, and one door to each part of the app, and scrolls to its last door under the next step and Börja, which stand still (D-157). The doors lead to Din plan, Teorikunskap, Vägmärken, Övning, Prov, Simulator and Övningskörning, in that order (D-163). Teorikunskap, Kortklar's own digital book, got its door on 2026-12-20 as Boken (D-154) and its name on 2026-12-21. Övning, where the learner practises many questions, sees their strong and weak test areas and gets ready for Prov, got its door on 2026-12-21 (D-163). Each part has a page of its own with its sub-pages. Each part has a colour of its own, which no other part shares, and every page of the part follows it. Din plan is green, the colour of progress, and its green deepens as the learner comes closer to kortklar, from light at the start; the road of the plan is green behind the car, light where the plan begins and deeper up to the car. Every page shows its part's name at the top, next to the back button, in a tag of that colour, and is at most two steps from Home. The PO approved the design of Home and of the pages of the parts on 2026-12-20, and the [chart of the hub](../03-system/flowcharts/04-home/hub.drawio.svg) shows it. The pages of the parts are saved before their code, so the app does not have them yet (D-153). The PO approved the door of Boken and its pages on 2026-12-21, with Home's top as one card in the plan's green (D-157). The same day the PO approved a new design of Home (D-162, D-163): a head in the wave's blue that ends in an arc with the learner's card in its ring on its edge (C36), Din plan as a wide card with the road of the plan, the other parts as the rows of one white card (C37), and the foot as a white sheet with the next step over Börja (C38). WP-060 (#190) built Home with this design, with a head that shrinks to a slim bar as Home scrolls, which the PO approved on the phone (D-164), and WP-074, WP-125 to WP-128, WP-132 and WP-137 build the pages of the parts. The home screen must appear from the data on the device within 2.5 seconds of a cold start (SWR-APP-126, SWR-APP-127).
 
-**Decided (D-161):** Until a part has its page, its door opens S42, a plain page that says that the part is under development, with the part's tag and the back button. Vägmärken opens the road signs (S18) as the app has them today, until the designed S18 is built. Prov opens its page S33, which WP-126 builds, in place of the start of an exam (S11). Din plan, Simulator and Övningskörning open S42 until WP-125, WP-127 and WP-128 build their pages, and Teorikunskap opens S39. Övning opens the choice of what to practise (S06) until WP-137 builds its page S43 (D-163).
+**Decided (D-161):** Until a part has its page, its door opens S42, a plain page that says that the part is under development, with the part's tag and the back button. Vägmärken opens the road signs (S18) as the app has them today, until the designed S18 is built. Simulator and Övningskörning open S42 until WP-127 and WP-128 build their pages. Din plan opens its page S32, Teorikunskap S39 and Övning S43 (D-163), and Prov S33, which WP-126 built in place of the start of an exam (S11, D-184).
 
 The table lists the pilot's screens. "Built" means that a working version exists in the app today. "With its design" means that the screen is built as its screenshots in [mockups](mockups/README.md) show it; the other screens are plain test versions of their functions until their design is made (D-143). The designer may change everything about how a test version looks, and its flow where this document allows it. The [flowcharts](../03-system/flowcharts/README.md) show what each screen does today.
 
@@ -177,7 +177,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S03 | Sign-in: code | Yes, with its design | WP-011 (#46), WP-058 (#188) |
 | S04 | Accept the terms | Yes, as part of S02, with its design | WP-011 (#46), WP-057 (#187) |
 | S05 | Restore after sign-in | No: the app goes straight on, and the first sync restores the data in the background | WP-026 (#87), WP-059 (#189) |
-| S06 | Choose what to practise | Yes | WP-007 (#42), WP-037 (#98) |
+| S06 | Choose what to practise | Replaced by S43 | WP-007 (#42), WP-037 (#98), WP-137 (#304) |
 | S07 | Practice question | Yes, without read-aloud in Somali | WP-007, WP-032 (#93), WP-037, WP-024 (#85), WP-031 |
 | S08 | Answer and explanation | Yes | WP-007, WP-022 (#83) |
 | S09 | Image in full screen | Yes | WP-007 (#42) |
@@ -192,7 +192,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S18 | Road sign library | Yes, without a page for each sign and a search | WP-014 (#67) |
 | S19 | Road sign practice | Yes | WP-014 (#67) |
 | S20 | Report an error | Yes | WP-024 (#85) |
-| S21 | Report an official result | Yes, from the progress | WP-024 (#85) |
+| S21 | Report an official result | Yes, from the progress and from Prov | WP-024 (#85), WP-126 (#279) |
 | S22 | Survey | Yes | WP-035 (#96) |
 | S23 | Reason after a break | Yes | WP-035 (#96) |
 | S24 | Settings | Yes, with the languages, the other language of the questions, the read-aloud speed, the updates, the account with access and purchase, the legal texts and the open-source notices; without the appearance, the answers of S31 and the version of the app | Several |
@@ -203,17 +203,17 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S29 | Launch screen | Yes, with its design | WP-053 (#182) |
 | S30 | Welcome tour | Yes, with its design | WP-055 (#185) |
 | S31 | Getting to know a new learner | Yes, every page, with its design; the answers follow the account to every phone | WP-096 to WP-099 (#239 to #242), WP-095 (#238), WP-134 (#293) |
-| S32 | Din plan: where the learner stands and the phase, today's session, Din vecka, and the plan moment by moment with every moment, the mistakes and the saved questions | No: designed again for the plan follower and approved on 2026-12-21 (D-165, D-166), without the forecast and the statuses that D-167 removed | WP-125 (#278) |
+| S32 | Din plan: where the learner stands and the phase, today's session, Din vecka, and the plan moment by moment with every moment, the mistakes and the saved questions | Yes, with its design (D-165, D-166), without the forecast and the statuses that D-167 removed | WP-125 (#278) |
 | S33 | Prov: the learner's exams, the start of the next one and the real test | Yes, with its design (D-184) | WP-126 (#279) |
 | S34 | Simulator: the situation of the day and the kinds of situation | No: designed and approved on 2026-12-20 (D-148, D-153) | WP-127 (#280), EP-023 (#252) |
 | S35 | Övningskörning: the recorded drives, and before a driving lesson | No: designed and approved on 2026-12-20 (D-148, D-153); the recorded drives come in the pilot (D-149) | WP-128 (#281), EP-024 (#271) |
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
-| S39 | Teorikunskap, named Boken until D-163: the test areas as chapters, with every moment and its state | Yes, with its design, opened by a button on Home until Home has its door (WP-060), and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285) |
+| S39 | Teorikunskap, named Boken until D-163: the test areas as chapters, with every moment and its state | Yes, with its design, and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285), WP-152 (#329) |
 | S40 | A lesson | Yes, with its design, without read-aloud, and with the description of each scene until the scenes play (WP-110), and with the easier reading of D-160 | WP-132 (#285), WP-129 (#282) |
 | S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
-| S42 | A part under development | No: decided on 2026-12-21 (D-161) | WP-060 (#190) |
+| S42 | A part under development | Yes, for Simulator and Övningskörning (D-161) | WP-060 (#190) |
 | S43 | Övning: the strong and weak test areas, and practice in each before an exam | Yes, with its design (D-175, D-176) | WP-137 (#304) |
 | S44 | The end of a practice session: the answers, the area's share before and after, and where the mistakes and the minutes went | Yes, with its design (D-175) | WP-137 (#304) |
 | S45 | AI-coachen: the coach's conversations, with a search and choices | Yes, with its design, which the PO approved on the phone on 2026-12-22 (D-180); its pictures come with WP-153 (#330) | WP-151 (#327) |
@@ -715,7 +715,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - without an account, the free questions, and a row that leads to the sign-in for all the questions (SWR-APP-096).
 - **Actions:** the button names and starts the session of the card on top, such as "Öva Trafikregler" or "Öva blandade frågor", and "Starta ett helt prov" opens the start of an exam (S11) (D-185). A tap on an area or a way to practise starts its session, and a tap on AI-coachen opens S45.
 - **States:** before the first picture; a week in; every area at or over the pass mark; without an account; a way to practise without questions, in grey, which cannot be chosen, and AI-coachen without conversations, in grey: "Inga samtal med coachen än".
-- **Notes:** the share of each area comes from the same mastery estimates as the likely score (SWR-APP-175). Until S43 is built, the door of Övning on Home opens S06.
+- **Notes:** the share of each area comes from the same mastery estimates as the likely score (SWR-APP-175). S43 replaced S06, the plain choice of what to practise.
 - **Requirements:** SWR-APP-001, SWR-APP-007, SWR-APP-008, SWR-APP-096, SWR-APP-212, SWR-APP-213, SWR-APP-214, SWR-APP-239.
 
 ### S44 The end of a session
@@ -764,7 +764,7 @@ These flows join the screens into the learner's main tasks. The designer turns t
    7. Home (S01).
 2. **A practice session**
    1. Home.
-   2. Övning (S43), or the choice of what to practise (S06) until S43 is built.
+   2. Övning (S43).
    3. Answer a question (S07), read the answer and explanation (S08), and open the law (S10) or ask the coach (S17) if needed.
    4. Go to the next question, and end the session when the learner wants, with its summary (S44).
 3. **An exam simulation**
@@ -780,7 +780,7 @@ These flows join the screens into the learner's main tasks. The designer turns t
    4. Read the answer as it arrives, and open a cited provision (S10) if needed.
    5. Later, find the conversation again in AI-coachen (S45), from Övning, Prov or Vägmärken, and open it.
 5. **Reporting an error**
-   1. From a question or an explanation, open the report (S20).
+   1. From an explanation, in practice (S08) or in the review of an exam (S15), open the report (S20).
    2. Choose a category, write a comment if needed, and send.
    3. Without a connection, the report is sent later.
 6. **Checkout in the pilot**
@@ -789,7 +789,7 @@ These flows join the screens into the learner's main tasks. The designer turns t
    3. The result page (W02) says that the access is ready in the app.
    4. The app gets the access at the next sync.
 7. **After the official test**
-   1. Settings (S24).
+   1. Prov (S33), whose row Ditt riktiga prov asks how it went from the test day on, or the progress (S16).
    2. Report the result (S21).
 
 ## 9. The screens of the launch
@@ -859,8 +859,8 @@ These are the building blocks that the designer specifies with all their variant
 | C39 | Din vecka | S32 | The week's study time as one large number, such as 2 h 47 min, with the dates and the mean a day. Seven bars, today last, each a capsule made of the parts where the learner studied, in the part's colour from light at its top to deep at its foot, with a 2 dp white gap between two parts and a soft shadow; a day without study as a grey stub. Today's minutes in a dark bubble over its bar, which moves toward the start as far as it must to stay clear of the labels at the right, and Idag as a dark tag. Gridlines every 30 minutes and the daily goal as a dashed line, labelled at the right. Under the bars, the week split by part as one bar, and each part with its drawing, its name and its minutes, the most first. Round arrows to the weeks before and back. Variants: an empty week, low, with its text; a day over the goal; the test day without a goal (D-165, D-166) | SWR-APP-198 to SWR-APP-200 |
 | C40 | Plan status | S32 | Paus as a flag (C42) in grey under the title, with two short lines of facts: the last day of study and the minutes of today's session. Variants: paused and none, which shows nothing. The statuses Före, I fas, Efter and Hinner inte went with D-167 (D-165, D-166, D-167) | SWR-APP-193, SWR-APP-194 |
 | C41 | Today's session | S32 | A white card: Dagens pass with the minutes of the day against the goal and a line in the plan's green; the steps, each with its part's drawing, its name, what it holds, a flag where it is due (C42) and its minutes; the step that Börja starts on the app's light blue with Nu over its minutes; a moment done with the state that its check gave (C33), and another step done with Klart in green; from the second step done, one row, Gjort idag, with the number of steps and the flags of the checks, which opens on a tap; a note when an exam comes the next day. A tap on a step opens it: a step to come in its sheet (C43), a moment done in what its state means (C34) and a whole exam done in its review (D-170). Variants: before the first step, under way, Klart för idag with Mer idag?, a long day folded and opened, a day that is one exam, and the test day with the warm-up alone and what to bring (D-165, D-166, D-169) | SWR-APP-187, SWR-APP-190, SWR-APP-205, SWR-APP-209 |
-| C42 | Flag | S32, S06's Dina fel, Teorikunskap's door on Home (C37), and every screen that flags a state | A short word or count in the colour of its meaning on a light ground of the same colour, with a dot before it, or for a moment the symbol of its state (C33): red for a wrong answer and a moment not understood; orange for a moment partly understood and the checks of the moments behind wrong answers; green for a right answer, a moment understood and a step done; grey for a moment not done and a pause. On a tile, the dot and the words without the ground. The screen reader reads the words (D-166) | SWR-APP-203 |
-| C43 | Sheet of a step | S32 | A sheet (C31) that a tap on a step to come in today's session, or on a moment of the road that is not understood, opens: the drawing of the step's part, its name, what it holds and its minutes, with its flag (C42) where it is due, and why the plan has it today. A whole exam adds its questions, how many count, its time and its pass mark; the practice of an exam's mistakes adds the test areas of its questions, the most first, and a link to the questions. Börja for that step in the app's blue, Inte nu quiet under it, and for a step later than the step of now a quiet note that the learner chooses (D-170) | SWR-APP-206 to SWR-APP-208 |
+| C42 | Flag | S32, S43's Dina fel, Teorikunskap's door on Home (C37), and every screen that flags a state | A short word or count in the colour of its meaning on a light ground of the same colour, with a dot before it, or for a moment the symbol of its state (C33): red for a wrong answer and a moment not understood; orange for a moment partly understood and the checks of the moments behind wrong answers; green for a right answer, a moment understood and a step done; grey for a moment not done and a pause. On a tile, the dot and the words without the ground. The screen reader reads the words (D-166) | SWR-APP-203 |
+| C43 | Sheet of a step | S32 | A sheet (C31) that a tap on a step to come in today's session, or on a moment of the road that is not understood, opens: the drawing of the step's part, its name, what it holds and its minutes, with its flag (C42) where it is due, and why the plan has it today. A whole exam opens the start of an exam (S11) in its place, with why the plan has it today (D-184). The practice of an exam's mistakes adds the test areas of its questions, the most first, and a link to the questions. Börja for that step in the app's blue, Inte nu quiet under it, and for a step later than the step of now a quiet note that the learner chooses (D-170) | SWR-APP-206 to SWR-APP-208 |
 | C44 | Här står du | S01 | A sheet (C31) over Home, once after the 20th answer: Här står du, a line on what it rests on, the likely score as one big number with the points it is out of, a track with its range, the learner's dot and the pass mark, the expected share of right answers of each test area on a thin bar with the pass mark, orange under it and green at or over it, the number of rules answered unevenly and the daily goal on a light box, and Fortsätt. TalkBack reads it as a dialog with its header (D-172) | SWR-APP-182 |
 | C45 | Search field | S45 | Empty with its hint and a magnifying glass; with text and a button that clears it; the keyboard's search key closes the keyboard | SWR-APP-236 |
 | C46 | Choices | S45 | A row of rounded choices that scrolls sideways when it is wider than the screen: the chosen one in the part's ink with white text, the others white with a line in the part's colour; pressed. A screen reader hears each as a button that is selected or not | SWR-APP-237 |

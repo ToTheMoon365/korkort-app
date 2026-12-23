@@ -38,7 +38,7 @@ window.SPEC = {
     { id: 'vc', kind: 'screen', x: VC, below: 'dOffer', gap: 84, w: VW, title: 'S01 with nothing to study', text: ['The app still checks the account, the phone holds another account\'s study, or the release has no free tier.'], items: ['The same head and doors, and in the foot the reason in place of the next step:', 'Signed out: "Logga in med din e-postadress för att öva." and "Logga in"', 'No entitlement: "Ditt konto har ingen åtkomst till övningarna just nu." and "Åtkomst och köp"', 'Another account: "Studierna på den här enheten hör till ett annat konto. Logga ut i inställningarna …"', 'Signed out or without an entitlement: Övning, Prov and Vägmärken locked, and Teorikunskap with the first three moments of the plan open (D-156); for another account, or while the app checks the account, the four are hidden'], ux: 'designed', ids: 'SWR-APP-100, SWR-APP-152, SWR-APP-183' },
 
     entry('cPractice', 'Practice (S43, S07 to S10, S20, S44)', '../05-practice/flowchart.drawio.svg', { x: 109, y: (N) => entriesTop(N) + 58 }),
-    entry('cExam', 'Exam (S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cExam', 'Exam (S33, S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cBook', 'Teorikunskap (S39 to S41)', 'book.drawio.svg', { rightOf: 'cExam', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cSigns', 'Road signs (S18, S19)', '../07-road-signs/flowchart.drawio.svg', { rightOf: 'cBook', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cProgress', 'Progress (S16, S21)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 21.6, alignTop: 'cPractice' }),
