@@ -58,3 +58,33 @@ examFormatCheck:
   sources:
     - https://www.trafikverket.se/korkort/korkortsprov/personbil-och-latt-lastbil/kunskapsprov-b/
     - https://www.trafikverket.se/korkort/ta-korkort/anpassade-teoriprov/
+# What a learner without access gets (SWR-CMS-054, D-134): five practice
+# questions, one from each test area, and the free exam of ten other
+# questions, two from each area. They can be answered without a picture, and
+# every option of theirs has an explanation. The free moments follow from the
+# plan's order and need no list (SYS-219).
+freeTier:
+  practiceQuestions: [se-b-q-0098, se-b-q-0275, se-b-q-0196, se-b-q-0001, se-b-q-0086]
+  examQuestions:
+    - se-b-q-0148
+    - se-b-q-0225
+    - se-b-q-0119
+    - se-b-q-0282
+    - se-b-q-0232
+    - se-b-q-0239
+    - se-b-q-0003
+    - se-b-q-0018
+    - se-b-q-0094
+    - se-b-q-0260
+  examFormat:
+    questions: 10
+    scored: 10
+    passMark: 8
+    timeLimitMinutes: 7
+    extendedTimeLimitsMinutes: [11, 13]
+    questionsPerTestArea:
+      vehicle-and-manoeuvring: 2
+      environment: 2
+      traffic-safety: 2
+      traffic-rules: 2
+      personal-conditions: 2

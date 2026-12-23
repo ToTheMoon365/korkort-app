@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -844,11 +844,14 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
 
   it('lets the drafts leave test areas empty and go without a free tier, but keeps the other release rules', () => {
     const { content } = readPackageFolder(previewPackageFolder);
-    // The free questions are chosen once the questions are approved (SWR-CMS-038).
-    expect(content?.definition.freeTier).toBeUndefined();
+    const withoutFreeTier = () => {
+      const folder = carBCopy();
+      edit(folder, 'package.yaml', /^freeTier:[\s\S]*/m, '');
+      return folder;
+    };
 
     // Drafts that leave a test area empty would fail the content build on SWR-CMS-009.
-    const oneAreaEmpty = carBCopy();
+    const oneAreaEmpty = withoutFreeTier();
     for (const item of content?.items ?? []) {
       if (item.kind === 'question' && item.testArea === 'environment') {
         rmSync(path.join(oneAreaEmpty, 'questions', `${item.id}.yaml`));
@@ -860,6 +863,7 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
       packageFolder: oneAreaEmpty,
     });
     expect(withoutArea.problems.map(formatProblem)).toEqual([]);
+    expect(withoutArea.release?.package.freeTier).toBeUndefined();
     expect(withoutArea.release?.questions.some(({ testArea }) => testArea === 'environment')).toBe(
       false,
     );
@@ -877,32 +881,15 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     );
 
     // A free tier that is there must name questions of the preview.
-    const withFreeTier = carBCopy();
-    const areas = (content?.definition.testAreas ?? []).map(({ id }) => id);
-    const perArea = areas.map((area) => `      ${area}: ${area === 'traffic-rules' ? '1' : '0'}`);
-    appendFileSync(
-      path.join(withFreeTier, 'package.yaml'),
-      [
-        'freeTier:',
-        '  practiceQuestions: [ se-b-q-0001 ]',
-        '  examQuestions: [ se-b-q-0999 ]',
-        '  examFormat:',
-        '    questions: 1',
-        '    scored: 1',
-        '    passMark: 1',
-        '    timeLimitMinutes: 1',
-        '    questionsPerTestArea:',
-        ...perArea,
-        '',
-      ].join('\n'),
-    );
+    const wrongFreeTier = carBCopy();
+    edit(wrongFreeTier, 'package.yaml', 'se-b-q-0098', 'se-b-q-0999');
     const wrong = nextPreviewRelease({
       previous: undefined,
       builtAt: firstBuild,
-      packageFolder: withFreeTier,
+      packageFolder: wrongFreeTier,
     });
     expect(wrong.problems.map(formatProblem)).toEqual([
-      'se-b-preview: freeTier.examQuestions[0]: names question se-b-q-0999, which the release does not contain (SWR-CMS-038)',
+      'se-b-preview: freeTier.practiceQuestions[0]: names question se-b-q-0999, which the release does not contain (SWR-CMS-038)',
     ]);
   });
 

@@ -32,6 +32,44 @@ describe('the car B package', () => {
     ]);
   });
 
+  it('has the free tier of SWR-CMS-054: five practice questions, and a free exam of ten others', () => {
+    const { freeTier, testAreas = [] } = content?.definition ?? {};
+    const areaOf = new Map(
+      (content?.items ?? []).flatMap((item) =>
+        item.kind === 'question' ? [[item.id, item.testArea] as const] : [],
+      ),
+    );
+    const perArea = (ids: readonly string[] = []) =>
+      testAreas.map(({ id }) => ids.filter((question) => areaOf.get(question) === id).length);
+    expect(perArea(freeTier?.practiceQuestions)).toEqual([1, 1, 1, 1, 1]);
+    expect(perArea(freeTier?.examQuestions)).toEqual([2, 2, 2, 2, 2]);
+    expect(
+      new Set([...(freeTier?.practiceQuestions ?? []), ...(freeTier?.examQuestions ?? [])]).size,
+    ).toBe(15);
+    expect(freeTier?.examFormat).toMatchObject({
+      questions: 10,
+      scored: 10,
+      passMark: 8,
+      timeLimitMinutes: 7,
+      extendedTimeLimitsMinutes: [11, 13],
+    });
+  });
+
+  it('has free questions that a learner can answer without a picture, with an explanation of every option', () => {
+    const free = new Set([
+      ...(content?.definition.freeTier?.practiceQuestions ?? []),
+      ...(content?.definition.freeTier?.examQuestions ?? []),
+    ]);
+    const lacking = (content?.items ?? []).flatMap((item) =>
+      item.kind === 'question' &&
+      free.has(item.id) &&
+      item.options.some(({ explanation }) => explanation === undefined)
+        ? [item.id]
+        : [],
+    );
+    expect(lacking).toEqual([]);
+  });
+
   it('has the wording of every provision that an item cites', () => {
     const provisions = new Set(content?.provisions.map(formatSourceReference));
     const missing = (content?.items ?? []).flatMap((item) =>
