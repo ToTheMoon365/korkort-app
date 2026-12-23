@@ -59,7 +59,8 @@
 // ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time;
 // ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183); ?view=exam, S33 Prov (WP-126),
 // and ?view=examflow, an exam from Home's door to its review, with ?view=examone&kind=elin,review for one or
-// more phones at a time; ?view=boost, what Prov gives the pages already built (D-185).
+// more phones at a time; ?view=examleft, an exam that the learner left (D-188); ?view=boost, what Prov gives
+// the pages already built (D-185).
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -904,7 +905,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>The result:</b> the bar runs to the score in less than a second, orange up to the tick and green past it, and then the word comes in. A passed exam gives the haptic of a right answer. With reduced motion everything stands still at once.</li>
       <li><b>The overview:</b> the sheet comes in as one, with no wave of bubbles.</li>
-      <li><b>In the exam</b> a question changes at once, so that no motion takes time from the learner. An answer gives a click, and Föregående, Nästa and Hoppa över one soft thud (D-187).</li>
+      <li><b>In the exam</b> a question changes at once, so that no motion takes time from the learner. An answer gives a click, and every button one soft thud (D-188).</li>
     </ul>
     <div class="gap"></div>
     <h2>New since the flow</h2>
@@ -914,6 +915,43 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>The corrected sheet</b> as the way into Alla frågor.</li>
       <li><b>What she has gained</b> since the last exam, under the word of the result.</li>
       <li><b>One symbol, one meaning:</b> the flag marks a question, so Rapportera fel gets a speech bubble.</li>
+    </ul>`));
+} else if (VIEW === 'examleft') {
+  const SIDE = X(5), SIDE_W = 460;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 190;
+  title = 'Prov: an exam that the learner left';
+  sub = `WP-126 (#279), as the PO asked for it on 2026-12-23 after testing Prov on the phone (D-188). Elin began an exam and closed the app. The app follows the exam wherever she is, and one popup (C51) says what holds now. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [EXAM_VIEW.leftAsk(), 'S01 Home', 'the app opens, with time left',
+      `The app asks and does not decide for her. The clock is the exam's own, and warms up as the time runs out. Fortsätt provet opens the first question without an answer.`],
+    [EXAM_VIEW.leftHome(), 'S01 Home', 'after Senare',
+      `The exam goes on. It is her next step, and the button says so in place of Börja. Prov's door leads to it too.`],
+    [EXAM_VIEW.leftPlan(), 'S32 Din plan', 'after Senare',
+      `Today's session is the exam, as the step of now. It is not done until it is submitted.`],
+    [EXAM_VIEW.leftOver(), 'S07 A practice session', 'the time runs out',
+      `The app submits the exam with her answers, and says so where she is. The popup leaves out whether she passed. Stäng goes back to her question, and the result waits in Dina prov.`],
+    [EXAM_VIEW.leftResult(), 'S14 The result', 'after Visa resultatet',
+      `The same result as after any exam. Klar goes back to the question of her practice.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>When it comes</h2>
+    <ul>
+      <li><b>The app opens</b>, or comes back from the background, while an exam has time left: Provet pågår fortfarande.</li>
+      <li><b>The time runs out</b> while she does something else, or ran out while the app was closed: Tiden för provet är slut.</li>
+      <li><b>Never over the exam.</b> When its page is open, the exam goes on, or its result shows.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>One window at a time</h2>
+    <ul>
+      <li><b>It waits</b> until no sheet or dialog has been open for half a second, so that it never comes over what she opened.</li>
+      <li><b>It goes first</b> among the windows that come by themselves: Här står du (C44), the end of an access and the questions at the start (S22, S23).</li>
+      <li><b>It takes no tap</b> in its first half second, because that tap was meant for the page under it.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Haptics</h2>
+    <ul>
+      <li><b>Its buttons</b> give the soft thud of every button of an exam (SWR-APP-257).</li>
     </ul>`));
 } else if (VIEW === 'boost') {
   const ROW2 = TOP + PH + 90, SIDE = X(5), SIDE_W = 520;

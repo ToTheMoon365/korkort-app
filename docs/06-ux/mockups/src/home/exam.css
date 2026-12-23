@@ -47,6 +47,9 @@
 .exclock b { display: inline-flex; font-weight: 600; font-size: 28px; line-height: 34px; font-variant-numeric: normal; }
 .exclock b span { width: .65em; text-align: center; }
 .exclock b span.colon { width: auto; }
+/* In the popup of an exam that the learner left (C51), the clock stands under the text. */
+.exleft .exclock { left: 0; right: 0; top: 0; position: relative; margin-top: 16px; }
+.exleft .btn2 { margin-top: 16px; }
 .foot.halves { display: flex; gap: 10px; }
 .foot.halves .btn { flex: 1; }
 .btn.ghost.waits { background: none; color: #8a93a3; box-shadow: inset 0 0 0 1.5px #e6dfd3; }

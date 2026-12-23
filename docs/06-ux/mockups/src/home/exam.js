@@ -300,6 +300,22 @@ const calendarSheet = ({ month, first, days, chosen }) => `<div class="dim"></di
       `<span${i + 1 === chosen ? ' class="on"' : ''}>${i + 1}</span>`).join('')}</div>
     <div class="btn2">Klar</div><div class="quiet2">Ta bort provdagen</div><div class="pad2"></div></div>`;
 
+// ---------------------------------------------------------------- C51 an exam that the learner left (D-188)
+
+// The popup that follows the exam wherever the learner is. With time left it asks whether to go on, with the exam's
+// own clock. Once the time has run out it says so and offers the result, and leaves out whether the learner passed.
+const leftSheet = (title, lines, clock, button, quiet) => `<div class="dim"></div><div class="bsheet exs exleft"><div class="grab"></div><div class="bart">${examIcon2(56, true)}</div><h3>${title}</h3>
+    <p>${rowsOf(...lines)}</p>${clock}<div class="btn2">${button}</div><div class="quiet2">${quiet}</div><div class="pad2"></div></div>`;
+const ASK_SHEET = leftSheet('Provet pågår fortfarande', ['Du har svarat på 45 av 70 frågor.', 'Tiden går även om du väntar.'], examClock('21:38'), 'Fortsätt provet', 'Senare');
+const OVER_SHEET = leftSheet('Tiden för provet är slut', ['Provet lämnades in med dina svar.', 'Du hann svara på 45 av 70 frågor.', 'Resultatet finns också i Prov.'], '', 'Visa resultatet', 'Stäng');
+// Home and Din plan have the exam as the next step while it goes on, and their button says so.
+const LEFT_NEXT = { ...ELIN_C, next: { title: 'Ett helt prov', meta: '70 frågor · 50 min', why: 'Provet som du har börjat på.' } };
+const leftHome = (sheet = '') => screenNext(LEFT_NEXT, { minutes: 7, goal: 30 }, {}, sheet).replace('<span>Börja</span>', '<span>Fortsätt provet</span>').replace('gräns 52', 'godkänt 52');
+const LEFT_PLAN = { ...PLAN_ELIN, session: { done: 7, goal: 30, steps: [PLAN_ELIN.session.steps[0], { part: 'exam', name: 'Ett helt prov', what: '70 frågor', mins: 50, state: 'now' }] } };
+// Its result: 45 answers, 38 of them right, and 36 of those among the questions that count.
+const LEFT_RESULT = { ...ELIN_RESULT, exam: { ...ELIN_NEW, right: 36, minutes: WHOLE.minutes }, areas: { rules: 5, safety: 7, vehicle: 8, personal: 9, environment: 9 }, wrong: 32,
+  sub: rowsOf('Tiden tog slut.', 'Provet lämnades in med dina svar.') };
+
 // ---------------------------------------------------------------- the views
 
 // Home, where Elin taps Prov's door, whose line now says how her latest exam went.
@@ -331,4 +347,10 @@ const EXAM_VIEW = {
   review: reviewScreen,
   corrected: correctedScreen,
   passed: () => resultScreen(AMINA_RESULT),
+  // An exam that Elin left (D-188): the app asks as it opens, and says when the time has run out.
+  leftAsk: () => leftHome(ASK_SHEET),
+  leftHome: () => leftHome(),
+  leftPlan: () => planScreen(LEFT_PLAN, { button: 'Fortsätt provet' }),
+  leftOver: () => sessionScreen({ state: 'open', tally: [7, 9], button: 'Svara', off: true, sheet: OVER_SHEET }),
+  leftResult: () => resultScreen(LEFT_RESULT),
 };
