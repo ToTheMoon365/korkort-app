@@ -17,7 +17,7 @@ import { BookBar } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
-import { selectionHaptic } from '../design/haptics';
+import { examAnswerHaptic, examSkipHaptic, selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { RoundTool } from '../design/RoundTool';
@@ -251,6 +251,7 @@ function Session({ initial }: { initial: StoredExam }) {
               selected={selected}
               answered={undefined}
               onSelect={(optionId) => {
+                if (optionId !== selected) examAnswerHaptic();
                 session.answer(questionId, optionId);
               }}
               onOpenImage={() => {
@@ -291,8 +292,12 @@ function Session({ initial }: { initial: StoredExam }) {
                 : 'exam.next',
           )}
           onPress={() => {
-            if (last) toOverview();
-            else go(index + 1);
+            if (last) {
+              toOverview();
+              return;
+            }
+            if (selected === undefined) examSkipHaptic();
+            go(index + 1);
           }}
           testID="next"
         />

@@ -5,6 +5,7 @@
 // for all of them.
 import * as Haptics from 'expo-haptics';
 import Storage from 'expo-sqlite/kv-store';
+import { Platform } from 'react-native';
 
 const key = 'haptics';
 
@@ -36,12 +37,35 @@ export function notificationHaptic(type: Haptics.NotificationFeedbackType): void
  * The haptic of Svara where the answer shows at once, as in practice and in
  * a check: its own feel for a right answer and a softer one for a wrong
  * answer, which is part of learning and not an error. An exam simulation
- * gives none, because it must not tell the answer.
+ * has haptics of its own, which never tell the answer.
  */
 export function answerHaptic(correct: boolean): void {
   notificationHaptic(
     correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning,
   );
+}
+
+/** One beat of the phone's own haptics: by its name on Android, and by its style on iPhone. */
+function beat(android: Haptics.AndroidHaptics, iphone: Haptics.ImpactFeedbackStyle): void {
+  if (!readHaptics()) return;
+  void (Platform.OS === 'android'
+    ? Haptics.performAndroidHapticsAsync(android)
+    : Haptics.impactAsync(iphone));
+}
+
+/**
+ * The haptic of an answer in an exam simulation (SWR-APP-257, D-186): one
+ * short, crisp click, the same for every option, so that it never tells
+ * whether the answer is right (SWR-APP-015). Right and wrong answers in
+ * practice have two beats, so this one is not mistaken for either.
+ */
+export function examAnswerHaptic(): void {
+  beat(Haptics.AndroidHaptics.Keyboard_Tap, Haptics.ImpactFeedbackStyle.Rigid);
+}
+
+/** The haptic of Hoppa över in an exam simulation: one deep, soft thud, unlike the click of an answer. */
+export function examSkipHaptic(): void {
+  beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
 }
 
 /** The success haptic of Svara when the coach's answer has arrived in full (SWR-APP-232). */
