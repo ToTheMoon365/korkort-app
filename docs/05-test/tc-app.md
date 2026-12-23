@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.83
-date: 2026-12-23
+version: 1.84
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1818,7 +1818,7 @@ status: approved
 
 ### TC-APP-116 Launch screen
 
-On the reference Android device and an iPhone, record the screen during cold starts of a release build: in the light and the dark appearance, with reduced motion on, and with a tap on the launch screen. Step through the frames from the tap on the app icon to the first screen. Expected: from the first frame, the screen has the app's milk white background, also in the dark appearance of the phone. The launch screen takes over with the blue wave at the top as the system's screen fades out, and the wave and the background never move or change colour. The licence card pops up small close below the wave, grows and turns into place, swings while a hologram shines over it, and gives a little as the green badge pops up and the check draws itself. Meanwhile the wordmark "kortklar" comes in below the card letter by letter, and its last letter lands as the check is drawn, together with a short line at the bottom that says what the app is for in the interface language. Then the finished screen stands still for 2 seconds. The card and the wordmark never lie on the wave. The launch screen has faded into the first screen, on the same background, at most 5.5 seconds after the wave shows. With reduced motion, the finished launch screen shows at once, stands still for 2 seconds and fades. A tap hands over at once. No frame is blank or jumps, screen readers skip the launch screen, and a prompt at the start opens only after it.
+On the reference Android device and an iPhone, record the screen during cold starts of a release build: in the light and the dark appearance, with reduced motion on, and with a tap on the launch screen. Step through the frames from the tap on the app icon to the first screen. Expected: from the first frame, the screen has the app's milk white background, also in the dark appearance of the phone. The launch screen takes over in the same colour, which fills the whole screen with no wave and never moves or changes. In the middle, the wing of the check is drawn from its tip down to the turn, and from there the road and its two edges run up towards the horizon in the same sweep. The lane lines stream towards the viewer and slow down into their places without a jump. Meanwhile a brush paints the name Teoriproffs below the check, letter by letter, and no dot or line shows outside a letter. A short line at the bottom says what the app is for in the interface language. Then the finished logo stands still for 2 seconds, and its edges are sharp. The launch screen has faded into the first screen, on the same background, at most 5.5 seconds after the app's first render. With reduced motion, the finished launch screen shows at once, stands still for 2 seconds and fades. A tap hands over at once. No frame is blank or jumps, screen readers skip the launch screen, and a prompt at the start opens only after it.
 
 ```test
 id: TC-APP-116
@@ -2980,3 +2980,4 @@ status: passed
 | 1.81 | 2026-12-23 | WP-075, D-189: TC-APP-227 to TC-APP-231 test the state and the repetition of a road sign, the signs, the directions and the choices of a round, and the stored answers (SWR-APP-270 to SWR-APP-276). They passed: the tests named after them in `packages/core/test/sign-rounds.test.ts` and `packages/local-store/test/signs.test.ts`. |
 | 1.82 | 2026-12-23 | WP-074, WP-075, D-196: TC-APP-232 to TC-APP-236 test the page of the road signs, the search, a group and a sign, the end of a round, and the road signs on Home, in Din plan and after a check (SWR-APP-277 to SWR-APP-285). TC-APP-034 and TC-APP-035 follow the new pages. The new ones passed in the automated tests of the app, apart from TC-APP-234, whose swipe through the signs needs a phone. |
 | 1.83 | 2026-12-23 | TC-APP-073 and TC-APP-234 passed: the tests named after them passed, and the PO approved the free version without an account and the pages of the road signs, with the swipe through the signs, after the test on the phone (WP-074, WP-156). |
+| 1.84 | 2026-12-24 | D-198: TC-APP-116 expects the logo of Teoriproffs on one colour, with the check, the road and the painted name. `apps/learner/src/launch/LaunchCover.test.tsx`, `launchMotion.test.ts` and `apps/learner/src/design/logo.test.ts` run its parts without a device. The state that the requirements call kortklar is "provklar" in the Swedish texts (WP-158). |

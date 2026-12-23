@@ -3,9 +3,9 @@ id: INC-003
 title: Name Proposals for the Umbrella Brand
 type: input
 iteration: 0
-status: proposal
-version: 0.2
-date: 2026-12-05
+status: closed
+version: 0.3
+date: 2026-12-24
 author: Claude (draft)
 reviewer: Product Owner
 traces to: Q-001
@@ -13,7 +13,7 @@ traces to: Q-001
 
 # Name Proposals for the Umbrella Brand
 
-The Product Owner wants a name that carries all packages under one umbrella and works in marketing (Q-001). "Kortklar" is the working name according to D-001.
+The Product Owner wants a name that carries all packages under one umbrella and works in marketing (Q-001). "Kortklar" was the working name according to D-001. The Product Owner chose Teoriproffs on 2026-12-23 (D-198), so this document is history.
 
 ## Criteria
 
@@ -63,3 +63,4 @@ Apple allows 30 characters in the app name and 30 characters in the subtitle. Th
 |---|---|---|
 | 0.1 | 2026-12-05 | First draft. |
 | 0.2 | 2026-12-05 | Translated to English (D-100). Linked to D-001. |
+| 0.3 | 2026-12-24 | The Product Owner chose the name Teoriproffs, which is not among these candidates (D-198). The trademark search, the domains and the social accounts of the next steps apply to it. |

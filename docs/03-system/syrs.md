@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.16
-date: 2026-12-23
+version: 1.17
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.10, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, ADR-004, ADR-007, ADR-009
@@ -87,7 +87,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | Today's session | The steps that the plan gives the learner for one day, starting with the next step, as many as fit the daily goal, and on the test day the warm-up alone (D-165, D-166). The session is done when no further step fits. |
 | Plan follower | The part of the plan that reads all of the learner's data again after every step, wherever the learner took it, and plans the next steps from it, with the learner's weak spots first. It says what holds now and never forecasts when the learner will be kortklar (D-165, D-167). |
 | Weak spot | The wrong answers of the latest exam simulation and the moments behind them, a moment whose check showed that it is not understood or partly understood, and a question whose latest answer was wrong or whose mastery estimate is below the threshold (D-167). |
-| Kortklar | The state of a learner whose readiness estimate (SYS-025) is at least 0.9, with the answers that the estimate needs (SYS-026): the learner would pass the test 9 times in 10, and the lower end of the range of the likely score has reached the pass mark (D-155). |
+| Kortklar | The state of a learner whose readiness estimate (SYS-025) is at least 0.9, with the answers that the estimate needs (SYS-026): the learner would pass the test 9 times in 10, and the lower end of the range of the likely score has reached the pass mark (D-155). The Swedish texts of the app call it provklar (D-198). |
 | Likely score | The number of correct answers that the learner would most likely get in an exam simulation today, out of the exam's scored questions (D-155). |
 | Traffic situation | An animated scene of road users seen from above, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
 | Misunderstanding | A wrong belief about a rule that choosing a wrong answer option shows, such as mixing up the duty to give way and the duty to stop (D-146). |
@@ -135,3 +135,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.14 | 2026-12-21 | Change request for the design of S32 (D-166): section 5 defines today's session as the steps that fit the daily goal, done when no further step fits, and the warm-up alone on the test day. The rationale of SYS-046 in sys-01 says that the learner is asked about the reminders the first time that today's session is done. |
 | 1.15 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, SYS-221 and SYS-225 in sys-01 are deprecated, and SYS-220, SYS-222 and SYS-224 change. Section 5 defines the plan follower again and adds the weak spot, and the summary counts the requirements in force. |
 | 1.16 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 in sys-03, the free road signs. The table of files and the summary count it. |
+| 1.17 | 2026-12-24 | D-198: the definition of kortklar says that the Swedish texts of the app call it provklar. No requirement changes (WP-158). |

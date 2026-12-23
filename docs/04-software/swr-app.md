@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.86
-date: 2026-12-23
+version: 1.87
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -3485,7 +3485,7 @@ rationale: The network is the least predictable part of a start.
 
 ### SWR-APP-150 Launch screen
 
-From the first frame of a cold start, the app shall show the launch screen, on which the brand mark appears, until it hands over to the first screen at most 5.5 seconds after the app's first render, or at once when the learner taps it, with no blank frame in between.
+From the first frame of a cold start, the app shall show the launch screen, on which the logo appears, until it hands over to the first screen at most 5.5 seconds after the app's first render, or at once when the learner taps it, with no blank frame in between.
 
 ```req
 id: SWR-APP-150
@@ -3495,7 +3495,7 @@ status: implemented
 priority: should
 phase: pilot
 parents: SYS-130
-sources: D-128, D-129, D-130, D-131, D-132
+sources: D-128, D-129, D-130, D-131, D-132, D-198
 verification: test
 rationale: A blank or jumping start looks broken, and the PO wants the learner to enjoy the brand at each start (D-132). A tap skips it, so a learner in a hurry starts at once (SYS-130).
 ```
@@ -4940,3 +4940,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.84 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign, when a known sign comes back, which ten signs a round asks about, in which direction and with which wrong choices, how a missed sign comes back, and that the answers are stored on the device. They are in review until the PO has tried the practice on the phone. The summary counts them, and SWR-APP-261 to SWR-APP-269, which it had left out. |
 | 1.85 | 2026-12-23 | WP-074, WP-075, D-196: SWR-APP-277 to SWR-APP-285 describe the page of the road signs, its groups and its search, the page of a group, the sheet of a sign, two signs side by side, the end of a round, the road signs on Home, and the round after a moment about signs. The PO approved the design in chat. They are in review until the PO has tried the pages on the phone. |
 | 1.86 | 2026-12-23 | The PO accepted SWR-APP-261 to SWR-APP-285 and the changes to SWR-APP-033, SWR-APP-096, SWR-APP-097, SWR-APP-100, SWR-APP-152, SWR-APP-175, SWR-APP-213, SWR-APP-214, SWR-APP-228, SWR-APP-229, SWR-APP-231, SWR-APP-232, SWR-APP-250 and SWR-APP-260 on 2026-12-23, after the test on the phone (D-189 to D-196). They are verified, because TC-APP-073, TC-APP-217 to TC-APP-236 and the other test cases that verify them passed. TC-APP-035 and TC-APP-142 also wait for their run on the reference devices (WP-074, WP-075, WP-155, WP-156). |
+| 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). |
