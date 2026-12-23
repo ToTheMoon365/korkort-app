@@ -1,6 +1,6 @@
 # The exam: the images
 
-S33 Prov is the page of the exam part, and the screens under it are the screens of an exam, as the PO approved them on 2026-12-23 in WP-126 (#279, D-184). S33 replaces the plain start of an exam, which Prov's door opens until S33 is built. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it.
+S33 Prov is the page of the exam part, and the screens under it are the screens of an exam, as the PO approved them on 2026-12-23 in WP-126 (#279, D-184). The app has them since WP-126, and S33 replaced the plain start of an exam that Prov's door opened. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it.
 
 | File | What it shows | The PO's review |
 |---|---|---|
