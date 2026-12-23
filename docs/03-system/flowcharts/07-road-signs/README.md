@@ -1,13 +1,13 @@
 # Road signs
 
-The library of the package's road signs and the two kinds of sign practice.
+From the door Vägmärken on Home to what the learner knows: the page of the road signs, a group of signs, one sign, and a round of practice to its end.
 
 | | |
 |---|---|
-| Screens | S18 Road sign library, S19 Road sign practice |
-| Design | Test version: a plain version for testing the functions, until its design is made |
-| Requirements | SWR-APP-043 to SWR-APP-046, SWR-APP-100, SWR-APP-152, SWR-APP-239 |
-| Decisions | D-134, D-180 |
+| Screens | S18 Vägmärken, S46 A group of signs, S47 A sign, S19 A round of practice, S44 The end of a round |
+| Design | The flow is proposed in WP-074 (#204) and WP-075 (#205) for the PO's approval (D-142). Today S18 is a plain list of the signs, and S19 a plain practice with every sign at once, for testing the functions, and the app has no S46 and S47 |
+| Requirements | SWR-APP-026, SWR-APP-043 to SWR-APP-046, SWR-APP-100, SWR-APP-152, SWR-APP-173, SWR-APP-239 |
+| Decisions | D-117, D-134, D-148, D-156, D-175, D-180 |
 
 ## The flowchart
 
@@ -15,8 +15,9 @@ The library of the package's road signs and the two kinds of sign practice.
 
 ## Where it leads
 
-- [10 Access and purchase](../10-access-and-purchase/README.md), without access to the package.
+- [02 Sign-in](../02-sign-in/README.md) and [10 Access and purchase](../10-access-and-purchase/README.md), from the lock of a group.
+- [04 Home](../04-home/README.md), for the lesson of a group (S40) in Teorikunskap, and for Home itself. A round also begins after the check of a moment about signs (S41).
+- [05 Practice](../05-practice/README.md), for the wording of the law (S10).
 - [09 Coach](../09-coach/README.md), to the coach's conversations about road signs (S45) from "AI-coachen" on S18.
-- [04 Home](../04-home/README.md), back from the library.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).
