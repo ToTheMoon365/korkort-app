@@ -537,10 +537,10 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
 
     expect(screen.queryByTestId('step-sheet')).not.toBeOnTheScreen();
     const first = exam.questions.findIndex((id) => exam.wrong.includes(id));
-    expect(screen.getByTestId('question-number')).toHaveTextContent(
-      `Fråga ${String(first + 1)} av 12`,
-    );
-    expect(screen.getByTestId('question-line')).toHaveTextContent('Fel svar 1 av 5');
+    expect(
+      screen.getByRole('header', { name: `Fråga ${String(first + 1)} av 12` }),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('question-line')).toHaveTextContent('Fel 1 av 5');
     expect(screen.getByTestId(`question-${String(exam.questions[first])}`)).toBeOnTheScreen();
   });
 

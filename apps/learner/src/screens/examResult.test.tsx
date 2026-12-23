@@ -38,8 +38,8 @@ jest.mock('expo-haptics', () => ({
   selectionAsync: jest.fn(() => Promise.resolve()),
   impactAsync: jest.fn(() => Promise.resolve()),
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
-  ImpactFeedbackStyle: { Light: 'light' },
-  AndroidHaptics: { Clock_Tick: 'clock-tick' },
+  ImpactFeedbackStyle: { Soft: 'soft' },
+  AndroidHaptics: { Long_Press: 'long-press' },
 }));
 
 const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics');
@@ -321,11 +321,14 @@ describe('the result of an exam (S14, D-184)', () => {
 });
 
 describe('the review of an exam (S15, D-184)', () => {
-  /** The place of the learner in the review: the question's number, and the line under it. */
-  const place = () =>
-    ['question-number', 'question-line'].map(
-      (testID) => screen.getByTestId(testID).props.children as string,
-    );
+  /** The place of the learner in the review: the question's number, and the line under it, which screen readers skip when the number says it. */
+  function place() {
+    const number = screen.getByTestId('question-number');
+    const line =
+      number.parent &&
+      within(number.parent).getByTestId('question-line', { includeHiddenElements: true });
+    return [number, line].map((text) => text?.props.children as string);
+  }
 
   it('TC-APP-209 goes through the missed questions, with Spara and Rapportera fel, and shows every question in the overview', async () => {
     const id = takeExamOf({
@@ -339,7 +342,7 @@ describe('the review of an exam (S15, D-184)', () => {
     await fireEvent.press(screen.getByTestId('review-wrong'));
 
     // The learner's answer, the right one and the explanation of the first mistake.
-    expect(place()).toEqual(['Fråga 2 av 12', 'Fel svar 1 av 3']);
+    expect(place()).toEqual(['Fråga 2', 'Fel 1 av 3']);
     expect(shownQuestion()).toBe(numbered(2));
     expect(screen.getByRole('header', { name: 'Inte riktigt' })).toBeOnTheScreen();
     expect(screen.getByText('Ditt svar')).toBeOnTheScreen();
@@ -367,10 +370,10 @@ describe('the review of an exam (S15, D-184)', () => {
     expect(screen.getByTestId('report-sent')).toBeOnTheScreen();
 
     await press('Nästa');
-    expect(place()).toEqual(['Fråga 7 av 12', 'Fel svar 2 av 3']);
+    expect(place()).toEqual(['Fråga 7', 'Fel 2 av 3']);
     expect(screen.getByRole('button', { name: 'Rapportera fel' })).toBeOnTheScreen();
     await press('Nästa');
-    expect(place()).toEqual(['Fråga 9 av 12', 'Fel svar 3 av 3']);
+    expect(place()).toEqual(['Fråga 9', 'Fel 3 av 3']);
     expect(screen.getByRole('header', { name: 'Inget svar' })).toBeOnTheScreen();
     expect(screen.queryByText('Ditt svar')).toBeNull();
     await press('Föregående');
@@ -399,13 +402,13 @@ describe('the review of an exam (S15, D-184)', () => {
     );
     expectAccessible();
     await press('Fråga 5, rätt');
-    expect(place()).toEqual(['Fråga 5 av 12', 'Hela provet']);
+    expect(place()).toEqual(['Fråga 5', 'av 12']);
     expect(shownQuestion()).toBe(numbered(5));
     expect(screen.getByRole('header', { name: 'Rätt' })).toBeOnTheScreen();
     expectAccessible();
   });
 
-  it("goes one level up with Back, with the phone's Back and with the heading", async () => {
+  it("goes one level up with Back and with the phone's Back, and to the overview with its button", async () => {
     const id = takeExamOf({
       questions: paper,
       wrong: [2, 7].map(numbered),
@@ -416,25 +419,26 @@ describe('the review of an exam (S15, D-184)', () => {
     await press('Nästa');
 
     // The overview marks the question that the learner came from, and opens any other over itself.
-    await press('Fel svar 2 av 2');
+    await press('Översikt');
     expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
     expect(screen.getByTestId('sheet-7-current')).toBeOnTheScreen();
     await press('Fråga 11, rätt');
-    expect(place()).toEqual(['Fråga 11 av 12', 'Hela provet']);
+    expect(place()).toEqual(['Fråga 11', 'av 12']);
+    expect(screen.queryByTestId('open-overview')).toBeNull();
     await press('Nästa');
     await press('Tillbaka');
     expect(screen.getByTestId('sheet-12-current')).toBeOnTheScreen();
 
     // The button goes on with the mistakes where the learner was.
     await press('Gå igenom de 2 felen');
-    expect(place()).toEqual(['Fråga 7 av 12', 'Fel svar 2 av 2']);
+    expect(place()).toEqual(['Fråga 7', 'Fel 2 av 2']);
 
     // The phone's Back goes one level up too, and at last back to the result.
-    await press('Fel svar 2 av 2');
+    await press('Översikt');
     await act(() => {
       router.back();
     });
-    expect(place()).toEqual(['Fråga 7 av 12', 'Fel svar 2 av 2']);
+    expect(place()).toEqual(['Fråga 7', 'Fel 2 av 2']);
     await act(() => {
       router.back();
     });

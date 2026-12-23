@@ -338,7 +338,6 @@
     "carB": "liisanka darawalnimada B"
   },
   "exam": {
-    "wholeExam": "Imtixaanka oo dhan",
     "minutes_one": "{{count}} daqiiqo",
     "minutes_other": "{{count}} daqiiqadood",
     "seconds_one": "{{count}} ilbiriqsi",
@@ -350,6 +349,8 @@
     "tooFewQuestions": "Xirmadu weli ma laha su’aalo ku filan oo imtixaan ah.",
     "notFound": "Imtixaanku kuma jiro qalabka.",
     "questionOf": "Su’aal {{number}} ee {{total}}",
+    "questionNumber": "Su’aal {{number}}",
+    "ofTotal": "ee {{total}}",
     "overview": "Dulmar",
     "previous": "Hore",
     "next": "Xiga",
@@ -416,7 +417,6 @@
       "unmarked": "Calaamadda waa laga qaaday",
       "skip": "Ka bood",
       "toOverview": "U gudub dulmarka",
-      "last": "Su’aasha ugu dambeysa",
       "leaveTitle": "Ma rabtaa inaad joojiso imtixaanka?",
       "leaveText": "Natiijo ma heli doontid.\nJawaabahaagu waxay noqonayaan tababar.\nKhaladaadku waxay galayaan Khaladaadkaaga.",
       "leave": "Jooji natiijo la’aan",
@@ -457,7 +457,7 @@
       "allLine": "Imtixaanka oo dhan, la saxay"
     },
     "answers": {
-      "wrongOf": "Jawaab khaldan {{number}} ee {{total}}",
+      "wrongOf": "Khalad {{number}} ee {{total}}",
       "none": "Jawaab la’aan",
       "openCount_one": "{{count}} jawaab la’aan",
       "openCount_other": "{{count}} jawaab la’aan",

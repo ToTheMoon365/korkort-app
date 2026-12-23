@@ -25,6 +25,7 @@ import { examLook } from '../exam/examLook';
 import { ExamOverview } from '../exam/ExamOverview';
 import { LeaveSheet, SubmitSheet } from '../exam/ExamSheets';
 import { LevelHeading, LevelPage, useLevelMove, useReadyOverview } from '../exam/levels';
+import { OverviewButton } from '../exam/OverviewButton';
 import { QuestionHeading } from '../exam/QuestionHeading';
 import { StepFooter } from '../exam/StepFooter';
 import { useExamSession } from '../exam/useExamSession';
@@ -154,6 +155,12 @@ function Session({ initial }: { initial: StoredExam }) {
     setOverview(true);
   }
 
+  /** Says what a tool of the question has to say over the question, where the page then goes. */
+  function tell(text: string | undefined) {
+    setNotice(text);
+    if (text !== undefined) scroll.current?.scrollTo({ y: 0, animated: false });
+  }
+
   function toggleMark() {
     session.mark(questionId, !marked);
     selectionHaptic();
@@ -208,38 +215,36 @@ function Session({ initial }: { initial: StoredExam }) {
             </LevelHeading>
             <LevelHeading place={onQuestion} over>
               <QuestionTop
-                heading={
-                  <QuestionHeading
-                    title={t('exam.questionOf', { number: index + 1, total })}
-                    line={t(last ? 'exam.during.last' : 'exam.overview')}
-                    onOverview={last ? undefined : toOverview}
-                  />
-                }
+                heading={<QuestionHeading number={index + 1} total={total} />}
                 tools={
-                  question === undefined ? undefined : (
-                    <>
-                      <LanguageButton question={shown} />
-                      <RoundTool
-                        role="togglebutton"
-                        label={t('exam.during.mark')}
-                        checked={marked}
-                        fill={marked ? examLook.ink : undefined}
-                        onPress={toggleMark}
-                        testID="mark-question"
-                      >
-                        <Icon
-                          icon={Flag}
-                          colour={marked ? colours.surface : colours.text}
-                          size={20}
+                  <>
+                    {/* On the last question, the button at the bottom is the way. */}
+                    {last ? null : <OverviewButton onPress={toOverview} />}
+                    {question === undefined ? null : (
+                      <>
+                        <LanguageButton question={shown} onMissing={tell} />
+                        <RoundTool
+                          role="togglebutton"
+                          label={t('exam.during.mark')}
+                          checked={marked}
+                          fill={marked ? examLook.ink : undefined}
+                          onPress={toggleMark}
+                          testID="mark-question"
+                        >
+                          <Icon
+                            icon={Flag}
+                            colour={marked ? colours.surface : colours.text}
+                            size={20}
+                          />
+                        </RoundTool>
+                        <ReadAloudButton
+                          key={`${question.id}-${shown.language}`}
+                          {...readAloudTexts(question, shown.language)}
+                          onNotice={tell}
                         />
-                      </RoundTool>
-                      <ReadAloudButton
-                        key={`${question.id}-${shown.language}`}
-                        {...readAloudTexts(question, shown.language)}
-                        onNotice={setNotice}
-                      />
-                    </>
-                  )
+                      </>
+                    )}
+                  </>
                 }
               />
             </LevelHeading>

@@ -1,101 +1,50 @@
-import LayoutGrid from 'lucide-react-native/icons/layout-grid';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../design/AppText';
-import { useFit } from '../design/fit';
-import { Icon } from '../design/Icon';
-import { PressGround } from '../design/PressGround';
-import { minTouchSize, spacing } from '../design/tokens';
 import { topType } from '../practice/QuestionTop';
 
 import { examLook } from './examLook';
 
-/**
- * How far the way to the overview takes touches over its words, up past the
- * title, and under them, in dp at a fit of 1. With the line itself, it is a
- * target of 48 dp.
- */
-const reach = { over: 26, under: 5 };
-
 interface QuestionHeadingProps {
-  /** The question's place in the exam, such as Fråga 12 av 70. */
-  title: string;
-  /** What stands under it in small type: Översikt, or where the learner is. */
-  line: string;
-  /** What a tap does, for screen readers, when the line does not say it. */
-  hint?: string;
-  /** Opens the overview. Without it, another button of the page leads there, and the line is only read. */
-  onOverview: (() => void) | undefined;
+  /** The question's place in the exam, counted from 1. */
+  number: number;
+  /** How many questions the exam has. */
+  total: number;
+  /** Which of the missed questions it is, when the review goes through them. */
+  missed?: { number: number; total: number };
 }
 
 /**
  * What the top of a question says in an exam (S12) and in its review (S15):
- * its place in the exam, and under it the way to the overview, with the grid
- * that stands for the overview everywhere (D-187). A tap anywhere on the
- * heading opens it. No page has two ways there: on the last question, the
- * button at the bottom is the way, and the line says that it is the last.
+ * Fråga 12 with av 70 under it, or with Fel 3 av 20 when the learner goes
+ * through the missed questions (D-187). The two lines are short, so that four
+ * round tools have room beside them on a small phone too. Screen readers hear
+ * the number and the total as one.
  */
-export function QuestionHeading({ title, line, hint, onOverview }: QuestionHeadingProps) {
-  const fit = useFit();
-  const words = (
-    <AppText
-      numberOfLines={1}
-      style={[topType.line, styles.words, { color: examLook.ink }]}
-      testID="question-line"
-    >
-      {line}
-    </AppText>
-  );
+export function QuestionHeading({ number, total, missed }: QuestionHeadingProps) {
+  const { t } = useTranslation();
   return (
     <>
       <AppText
         accessibilityRole="header"
+        accessibilityLabel={t('exam.questionOf', { number, total })}
         numberOfLines={1}
         adjustsFontSizeToFit
         style={topType.title}
         testID="question-number"
       >
-        {title}
+        {t('exam.questionNumber', { number })}
       </AppText>
-      {onOverview === undefined ? (
-        words
-      ) : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityHint={hint}
-          onPress={onOverview}
-          style={{
-            minHeight: minTouchSize * fit,
-            marginTop: -reach.over * fit,
-            paddingTop: reach.over * fit,
-            marginBottom: -reach.under * fit,
-            paddingBottom: reach.under * fit,
-            marginStart: -spacing.s * fit,
-            paddingStart: spacing.s * fit,
-          }}
-          testID="open-overview"
-        >
-          {({ pressed }) => (
-            <View style={[styles.way, { gap: 5 * fit }]}>
-              <PressGround pressed={pressed} start={-8} end={-8} top={-2} bottom={-3} radius={11} />
-              <Icon icon={LayoutGrid} colour={examLook.ink} size={13} strokeWidth={2.4} />
-              {words}
-            </View>
-          )}
-        </Pressable>
-      )}
+      <AppText
+        accessibilityElementsHidden={missed === undefined}
+        importantForAccessibility={missed === undefined ? 'no' : 'auto'}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[topType.line, { color: examLook.ink }]}
+        testID="question-line"
+      >
+        {missed === undefined ? t('exam.ofTotal', { total }) : t('exam.answers.wrongOf', missed)}
+      </AppText>
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  way: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-  },
-  words: {
-    flexShrink: 1,
-  },
-});

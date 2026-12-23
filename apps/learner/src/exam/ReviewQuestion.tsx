@@ -27,6 +27,7 @@ import { readAloudTexts } from '../readAloud/texts';
 
 import { examLook } from './examLook';
 import { LevelHeading, LevelPage, type LevelPlace } from './levels';
+import { OverviewButton } from './OverviewButton';
 import { QuestionHeading } from './QuestionHeading';
 import type { ExamReview, ReviewItem } from './review';
 import { StepFooter } from './StepFooter';
@@ -98,6 +99,14 @@ export function ReviewQuestion({
     );
   }
 
+  /** Says what a tool of the question has to say over the question, where the page then goes. */
+  function tell(text: string | undefined) {
+    setNotice(text);
+    if (text === undefined) return;
+    setSettled(true);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }
+
   useEffect(() => {
     scroll.current?.scrollToEnd({ animated: false });
   }, [at]);
@@ -114,49 +123,41 @@ export function ReviewQuestion({
             <QuestionTop
               heading={
                 <QuestionHeading
-                  title={t('exam.questionOf', { number, total })}
-                  line={
-                    whole
-                      ? t('exam.wholeExam')
-                      : t('exam.answers.wrongOf', { number: at + 1, total: items.length })
-                  }
-                  hint={t('exam.during.toOverview')}
-                  // The whole exam opens from the overview, and Back leads there.
-                  onOverview={whole ? undefined : onOverview}
+                  number={number}
+                  total={total}
+                  missed={whole ? undefined : { number: at + 1, total: items.length }}
                 />
               }
               tools={
-                question === undefined ? undefined : (
-                  <>
-                    <LanguageButton question={shown} />
-                    <SaveToggle
-                      key={question.id}
-                      packageId={review.package}
-                      questionId={question.id}
-                      ink={examLook.ink}
-                      onChange={(saved) => {
-                        const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
-                        AccessibilityInfo.announceForAccessibility(text);
-                        showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
-                      }}
-                    />
-                    <ReadAloudButton
-                      key={`${question.id}-${shown.language}`}
-                      {...readAloudTexts(
-                        question,
-                        shown.language,
-                        explanationOf(question, answer?.answer, shown.language),
-                      )}
-                      onNotice={(text) => {
-                        setNotice(text);
-                        if (text === undefined) return;
-                        // The notice stands over the question.
-                        setSettled(true);
-                        scroll.current?.scrollTo({ y: 0, animated: false });
-                      }}
-                    />
-                  </>
-                )
+                <>
+                  {/* The whole exam opens from the overview, and Back leads there. */}
+                  {whole ? null : <OverviewButton onPress={onOverview} />}
+                  {question === undefined ? null : (
+                    <>
+                      <LanguageButton question={shown} onMissing={tell} />
+                      <SaveToggle
+                        key={question.id}
+                        packageId={review.package}
+                        questionId={question.id}
+                        ink={examLook.ink}
+                        onChange={(saved) => {
+                          const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
+                          AccessibilityInfo.announceForAccessibility(text);
+                          showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
+                        }}
+                      />
+                      <ReadAloudButton
+                        key={`${question.id}-${shown.language}`}
+                        {...readAloudTexts(
+                          question,
+                          shown.language,
+                          explanationOf(question, answer?.answer, shown.language),
+                        )}
+                        onNotice={tell}
+                      />
+                    </>
+                  )}
+                </>
               }
             />
           </LevelHeading>

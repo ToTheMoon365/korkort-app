@@ -12,6 +12,10 @@ import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
+import { ExamResultScreen } from './ExamResultScreen';
+import { ExamReviewScreen } from './ExamReviewScreen';
+import { ExamScreen } from './ExamScreen';
+import { ExamSessionScreen } from './ExamSessionScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -21,6 +25,10 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   settings: SettingsScreen,
+  'exam/index': ExamScreen,
+  'exam/session': ExamSessionScreen,
+  'exam/result': ExamResultScreen,
+  'exam/review': ExamReviewScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
@@ -42,6 +50,29 @@ function secondaryLanguages() {
 function isChecked(name: string | RegExp): boolean {
   const radio = secondaryLanguages().getByRole('radio', { name });
   return (radio.props.accessibilityState as { checked?: boolean } | undefined)?.checked === true;
+}
+
+/** The release as the PO's bank is for now: its questions are in Swedish only. */
+const swedishOnly = {
+  ...testRelease,
+  questions: testRelease.questions.map((question) => ({
+    ...question,
+    text: { sv: question.text.sv },
+  })),
+};
+const notTranslated = 'Frågan finns inte översatt än, så den visas på svenska.';
+
+/** The question on the screen, in one language. */
+function textShown(language: 'sv' | 'ar'): string | undefined {
+  const id = String(screen.getByTestId(/^question-test-q-/).props.testID).replace('question-', '');
+  return testRelease?.questions.find((question) => question.id === id)?.text[language];
+}
+
+/** Starts a whole exam from Prov. */
+async function startExam() {
+  await renderRouter(routes, { initialUrl: '/exam' });
+  await press('Starta ett helt prov');
+  await press('Starta provet');
 }
 
 /** From the settings to the first question of test area 1. */
@@ -101,16 +132,7 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
   it('TC-APP-172 keeps the language button on a question without the secondary language, and says that it is not translated', async () => {
     languageStore.writeSecondary('ar');
-    // The PO's bank, which is in Swedish only for now.
-    jest.mocked(releases.bundledReleases).mockReturnValue([
-      {
-        ...testRelease,
-        questions: testRelease.questions.map((question) => ({
-          ...question,
-          text: { sv: question.text.sv },
-        })),
-      },
-    ]);
+    jest.mocked(releases.bundledReleases).mockReturnValue([swedishOnly]);
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
     const swedish = testRelease.questions.find((question) => question.id === 'test-q-2-01')?.text
@@ -118,11 +140,53 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await fireEvent.press(screen.getByTestId('question-language-ar'));
 
-    expect(
-      screen.getByText('Frågan finns inte översatt än, så den visas på svenska.'),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(notTranslated)).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: swedish })).toBeOnTheScreen();
     expect(screen.getByTestId('question-language-ar')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-172 switches a question of an exam with the same button, and keeps the answer', async () => {
+    languageStore.writeSecondary('ar');
+    await startExam();
+    await fireEvent.press(screen.getByTestId('option-a'));
+
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+
+    expect(screen.getByRole('header', { name: textShown('ar') })).toBeOnTheScreen();
+    expect(screen.getByTestId('question-language-sv')).toBeOnTheScreen();
+    expect(screen.getByTestId('option-a')).toBeChecked();
+    // The next question starts in Swedish again.
+    await press('Nästa');
+    expect(screen.getByRole('header', { name: textShown('sv') })).toBeOnTheScreen();
+  });
+
+  it('TC-APP-172 keeps the language button on every question of an exam and of its review', async () => {
+    languageStore.writeSecondary('ar');
+    jest.mocked(releases.bundledReleases).mockReturnValue([swedishOnly]);
+    await startExam();
+
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    expect(screen.getByText(notTranslated)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: textShown('sv') })).toBeOnTheScreen();
+    await press('Hoppa över');
+    expect(screen.queryByText(notTranslated)).toBeNull();
+    expect(screen.getByTestId('question-language-ar')).toBeOnTheScreen();
+
+    await press('Översikt');
+    await press('Lämna in provet');
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    await press(/^Fel svar, /);
+    await fireEvent.press(screen.getByTestId('question-language-ar'));
+    expect(screen.getByText(notTranslated)).toBeOnTheScreen();
+    await press('Nästa');
+    expect(screen.queryByText(notTranslated)).toBeNull();
+    expect(screen.getByTestId('question-language-ar')).toBeOnTheScreen();
+  });
+
+  it('TC-APP-172 shows no language button in an exam without a secondary language', async () => {
+    await startExam();
+    expect(screen.getByTestId('mark-question')).toBeOnTheScreen();
+    expect(screen.queryByTestId(/^question-language-/)).toBeNull();
   });
 
   it('TC-APP-047 switches the question and its explanation to Somali and back, keeping the answer', async () => {

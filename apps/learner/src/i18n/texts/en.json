@@ -338,7 +338,6 @@
     "carB": "car B"
   },
   "exam": {
-    "wholeExam": "The whole exam",
     "minutes_one": "{{count}} minute",
     "minutes_other": "{{count}} minutes",
     "seconds_one": "{{count}} second",
@@ -350,6 +349,8 @@
     "tooFewQuestions": "The package does not have enough questions for an exam yet.",
     "notFound": "The exam is not on the device.",
     "questionOf": "Question {{number}} of {{total}}",
+    "questionNumber": "Question {{number}}",
+    "ofTotal": "of {{total}}",
     "overview": "Overview",
     "previous": "Previous",
     "next": "Next",
@@ -416,7 +417,6 @@
       "unmarked": "No longer marked",
       "skip": "Skip",
       "toOverview": "To the overview",
-      "last": "Last question",
       "leaveTitle": "Do you want to end the exam?",
       "leaveText": "You get no result.\nYour answers count as practice.\nThe mistakes go to Your mistakes.",
       "leave": "End without a result",
@@ -457,7 +457,7 @@
       "allLine": "The whole exam, corrected"
     },
     "answers": {
-      "wrongOf": "Wrong answer {{number}} of {{total}}",
+      "wrongOf": "Mistake {{number}} of {{total}}",
       "none": "No answer",
       "openCount_one": "{{count}} without an answer",
       "openCount_other": "{{count}} without an answer",

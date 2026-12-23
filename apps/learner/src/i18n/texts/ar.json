@@ -414,7 +414,6 @@
     "carB": "رخصة القيادة من الفئة B"
   },
   "exam": {
-    "wholeExam": "الاختبار كاملًا",
     "minutes_zero": "{{count}} دقيقة",
     "minutes_one": "دقيقة واحدة",
     "minutes_two": "دقيقتان",
@@ -434,6 +433,8 @@
     "tooFewQuestions": "لا تحتوي الحزمة بعد على أسئلة كافية لاختبار.",
     "notFound": "الاختبار غير موجود على الجهاز.",
     "questionOf": "السؤال {{number}} من {{total}}",
+    "questionNumber": "السؤال {{number}}",
+    "ofTotal": "من {{total}}",
     "overview": "نظرة عامة",
     "previous": "السابق",
     "next": "التالي",
@@ -508,7 +509,6 @@
       "unmarked": "لم تعد عليه علامة",
       "skip": "تخطَّ السؤال",
       "toOverview": "إلى النظرة العامة",
-      "last": "السؤال الأخير",
       "leaveTitle": "هل تريد إنهاء الاختبار؟",
       "leaveText": "لن تحصل على نتيجة.\nتُحتسب إجاباتك تدريبًا.\nتجد الأخطاء في «أخطاؤك».",
       "leave": "أنهِ بلا نتيجة",
@@ -577,7 +577,7 @@
       "allLine": "الاختبار كاملًا، مصحّحًا"
     },
     "answers": {
-      "wrongOf": "إجابة خاطئة {{number}} من {{total}}",
+      "wrongOf": "خطأ {{number}} من {{total}}",
       "none": "بلا إجابة",
       "openCount_zero": "لا شيء بلا إجابة",
       "openCount_one": "واحد بلا إجابة",

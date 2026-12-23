@@ -338,7 +338,6 @@
     "carB": "körkort B"
   },
   "exam": {
-    "wholeExam": "Hela provet",
     "minutes_one": "{{count}} minut",
     "minutes_other": "{{count}} minuter",
     "seconds_one": "{{count}} sekund",
@@ -350,6 +349,8 @@
     "tooFewQuestions": "Paketet har ännu inte tillräckligt många frågor för ett prov.",
     "notFound": "Provet finns inte på enheten.",
     "questionOf": "Fråga {{number}} av {{total}}",
+    "questionNumber": "Fråga {{number}}",
+    "ofTotal": "av {{total}}",
     "overview": "Översikt",
     "previous": "Föregående",
     "next": "Nästa",
@@ -416,7 +417,6 @@
       "unmarked": "Inte markerad längre",
       "skip": "Hoppa över",
       "toOverview": "Till översikten",
-      "last": "Sista frågan",
       "leaveTitle": "Vill du avsluta provet?",
       "leaveText": "Du får inget resultat.\nDina svar räknas som övning.\nFelen hamnar i Dina fel.",
       "leave": "Avsluta utan resultat",
@@ -457,7 +457,7 @@
       "allLine": "Hela provet, rättat"
     },
     "answers": {
-      "wrongOf": "Fel svar {{number}} av {{total}}",
+      "wrongOf": "Fel {{number}} av {{total}}",
       "none": "Inget svar",
       "openCount_one": "{{count}} utan svar",
       "openCount_other": "{{count}} utan svar",

@@ -63,18 +63,13 @@ export function examAnswerHaptic(): void {
   beat(Haptics.AndroidHaptics.Keyboard_Tap, Haptics.ImpactFeedbackStyle.Rigid);
 }
 
-/** The haptic of Hoppa över in an exam simulation: one deep, soft thud, unlike the click of an answer. */
-export function examSkipHaptic(): void {
-  beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
-}
-
 /**
- * The haptic of Nästa and Föregående in an exam simulation and in its review
- * (D-187): one light tick, as when a page turns, lighter than the click of an
- * answer and the thud of Hoppa över, and the same both ways.
+ * The haptic of a step in an exam simulation and in its review: one deep,
+ * soft thud, unlike the click of an answer, and the same for Hoppa över,
+ * Nästa and Föregående, as the PO chose on the phone (D-187).
  */
 export function examStepHaptic(): void {
-  beat(Haptics.AndroidHaptics.Clock_Tick, Haptics.ImpactFeedbackStyle.Light);
+  beat(Haptics.AndroidHaptics.Long_Press, Haptics.ImpactFeedbackStyle.Soft);
 }
 
 /** The success haptic of Svara when the coach's answer has arrived in full (SWR-APP-232). */

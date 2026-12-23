@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { footRoom } from '../book/BookFooter';
 import { Button } from '../design/Button';
 import { useFit } from '../design/fit';
-import { examSkipHaptic, examStepHaptic } from '../design/haptics';
+import { examStepHaptic } from '../design/haptics';
 import { colours } from '../design/tokens';
 
 /** The room between the two buttons, in dp at a fit of 1: that between two answers. */
@@ -29,14 +29,12 @@ interface StepFooterProps {
  * The foot of a question in an exam (S12) and in its review (S15): Föregående
  * and the way on side by side, at the place of a page's main button (D-187).
  * Both keep their places on every question, so Föregående waits on the first.
- * Each gives a light tick, and a way on that leaves the question without an
- * answer gives the thud of Hoppa över (SWR-APP-257).
+ * Every step gives the same haptic, whichever button it is (SWR-APP-257).
  */
 export function StepFooter({ onPrevious, next, onFeedback = false }: StepFooterProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const fit = useFit();
-  const skips = next.skips === true;
   return (
     <View
       style={[
@@ -60,11 +58,10 @@ export function StepFooter({ onPrevious, next, onFeedback = false }: StepFooterP
       />
       <Button
         half
-        variant={skips ? 'white' : 'primary'}
+        variant={next.skips === true ? 'white' : 'primary'}
         label={next.label}
         onPress={() => {
-          if (skips) examSkipHaptic();
-          else examStepHaptic();
+          examStepHaptic();
           next.onPress();
         }}
         testID={next.testID}

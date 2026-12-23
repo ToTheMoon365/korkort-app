@@ -121,7 +121,7 @@ async function answerAll({ wrong = [], none = [] }: { wrong?: number[]; none?: n
   return ids;
 }
 
-/** Opens the overview from the question on the screen: with its heading, or with the button of the last question. */
+/** Opens the overview from the question on the screen: with its round tool, or with the button of the last question. */
 async function openOverview() {
   await fireEvent.press(screen.queryByTestId('open-overview') ?? screen.getByTestId('next'));
 }
@@ -473,8 +473,8 @@ describe('during the exam', () => {
       expect(ways()).toHaveLength(1);
       await press('Hoppa över');
     }
-    // On the last question, the heading says so, and the button is the way.
-    expect(screen.getByTestId('question-line')).toHaveTextContent('Sista frågan');
+    // On the last question, the button at the bottom is the way.
+    expect(screen.getByRole('header', { name: 'Fråga 12 av 12' })).toBeOnTheScreen();
     expect(screen.queryByTestId('open-overview')).toBeNull();
     expect(ways()).toHaveLength(1);
     await press('Till översikten');
@@ -589,8 +589,7 @@ describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
     await press(/^Alla frågor, /);
     expect(screen.getByRole('header', { name: '2 fel, 1 utan svar' })).toBeOnTheScreen();
     await press('Fråga 1, fel');
-    expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 12');
-    expect(screen.getByTestId('question-line')).toHaveTextContent('Hela provet');
+    expect(screen.getByRole('header', { name: 'Fråga 1 av 12' })).toHaveTextContent('Fråga 1');
     // It opened from the overview, and Back leads there.
     expect(screen.queryByTestId('open-overview')).toBeNull();
     expect(shownQuestion()).toBe(ids[0]);

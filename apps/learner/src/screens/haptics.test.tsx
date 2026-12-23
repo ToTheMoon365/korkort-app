@@ -28,11 +28,7 @@ jest.mock('expo-haptics', () => ({
   performAndroidHapticsAsync: jest.fn(() => Promise.resolve()),
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
   ImpactFeedbackStyle: { Light: 'light', Rigid: 'rigid', Soft: 'soft' },
-  AndroidHaptics: {
-    Clock_Tick: 'clock-tick',
-    Keyboard_Tap: 'keyboard-tap',
-    Long_Press: 'long-press',
-  },
+  AndroidHaptics: { Keyboard_Tap: 'keyboard-tap', Long_Press: 'long-press' },
 }));
 
 const haptics = jest.requireMock<{
@@ -137,7 +133,7 @@ describe('haptics', () => {
     expect(haptics.notificationAsync).not.toHaveBeenCalled();
   });
 
-  it('TC-APP-212 gives every answer of an exam the same click, Nästa and Föregående a light tick, and Hoppa över a thud', async () => {
+  it('TC-APP-212 gives every answer of an exam the same click, and Nästa, Föregående and Hoppa över the same thud', async () => {
     await startExam();
 
     await choose(true);
@@ -150,15 +146,15 @@ describe('haptics', () => {
 
     haptics.impactAsync.mockClear();
     await press('Nästa');
-    expect(haptics.impactAsync.mock.calls).toEqual([['light']]);
+    expect(haptics.impactAsync.mock.calls).toEqual([['soft']]);
     await press('Föregående');
-    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['light']]);
+    expect(haptics.impactAsync.mock.calls).toEqual([['soft'], ['soft']]);
     // After a right answer, Nästa feels as it does after a wrong one.
     await choose(true);
     haptics.impactAsync.mockClear();
     await press('Nästa');
     await press('Hoppa över');
-    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['soft']]);
+    expect(haptics.impactAsync.mock.calls).toEqual([['soft'], ['soft']]);
     // Föregående waits on the first question, and gives none there.
     await press('Föregående');
     await press('Föregående');
@@ -180,9 +176,9 @@ describe('haptics', () => {
 
     expect(haptics.performAndroidHapticsAsync.mock.calls).toEqual([
       ['keyboard-tap'],
-      ['clock-tick'],
       ['long-press'],
-      ['clock-tick'],
+      ['long-press'],
+      ['long-press'],
     ]);
     expect(haptics.impactAsync).not.toHaveBeenCalled();
   });
@@ -200,7 +196,7 @@ describe('haptics', () => {
     expect(haptics.selectionAsync).not.toHaveBeenCalled();
   });
 
-  it('TC-APP-212 gives Nästa and Föregående the same tick in the review of an exam', async () => {
+  it('TC-APP-212 gives Nästa and Föregående the same thud in the review of an exam', async () => {
     await startExam();
     await press('Översikt');
     await press('Lämna in provet');
@@ -211,6 +207,6 @@ describe('haptics', () => {
     await press('Nästa');
     await press('Föregående');
 
-    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['light']]);
+    expect(haptics.impactAsync.mock.calls).toEqual([['soft'], ['soft']]);
   });
 });
