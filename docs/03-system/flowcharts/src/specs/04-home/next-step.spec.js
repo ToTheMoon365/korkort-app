@@ -1,4 +1,4 @@
-// Home: how the app chooses the next step. Approved for WP-060 on 2026-12-20 and saved before its code (D-153), with the checks of D-152, the rules of D-155, the weak spots first of D-167 and the design of D-172, which WP-136 built; UX S01, S21, S23, S32, S39 to S41.
+// Home: how the app chooses the next step. Approved for WP-060 on 2026-12-20 and saved before its code (D-153), with the checks of D-152, the rules of D-155, the weak spots first of D-167, the design of D-172, which WP-136 built, and the exam in progress of D-188; UX S01, S21, S23, S32, S39 to S41.
 const LX = 60, LW = 420; // the notes
 const MC = 790; // the main way
 const RX = 1020, RW = 560; // what the checks lead to
@@ -11,7 +11,7 @@ window.SPEC = {
   nodes: [
     { id: 'start', kind: 'start', cx: MC, y: 0, w: 330, html: 'Home opens, or a session ends' },
     { id: 'dExam', kind: 'decision', cx: MC, below: 'start', gap: 50, w: 300, h: 120, html: 'An exam<br>in progress?' },
-    { id: 'exam', kind: 'connector', x: RX, alignMid: 'dExam', w: 440, title: 'Exam: it goes on (S12, SWR-APP-018)', link: '../06-exam/flowchart.drawio.svg' },
+    { id: 'exam', kind: 'connector', x: RX, alignMid: 'dExam', w: 440, title: 'Exam: it is the next step, and "Fortsätt provet" opens it (S12, SWR-APP-018, D-188)', link: '../06-exam/flowchart.drawio.svg' },
     { id: 'dDay', kind: 'decision', cx: MC, below: 'dExam', gap: 56, w: 300, h: 120, html: 'Is the test<br>today?' },
     { id: 'day', kind: 'screen', x: RX, alignMid: 'dDay', w: RW, title: 'Home on the test day: "Provet idag"', text: ['The next step is a warm-up of 10 questions that the learner knows, with what to bring to the test. No new questions and no exam. Once it is done, "Mer idag?" offers another warm-up.'], ux: 'designed', ids: 'SWR-APP-180, SWR-APP-181' },
     { id: 'dAfter', kind: 'decision', cx: MC, below: 'dDay', gap: 56, w: 300, h: 120, html: 'Has the test day passed<br>with no result?' },

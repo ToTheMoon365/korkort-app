@@ -25,7 +25,7 @@ window.SPEC = {
     { id: 'nTour', kind: 'note', x: 60, alignTop: 'd2', dy: 4, w: 300, text: ['"Left the tour" means that the learner tapped "Hoppa över" or "Kom igång" on this phone. The development build\'s settings can forget it with "Visa touren igen", which learners never see.'] },
     { id: 'nSeen', kind: 'note', x: 60, alignTop: 'seen', dy: -8, w: 300, text: ['The tour counts as seen as soon as the sign-in opens. A learner who closes the app during the sign-in gets Home without an account at the next start, not the tour or the sign-in.'] },
     { id: 'nS31', kind: 'note', x: 60, alignTop: 's31', dy: -6, w: 300, text: ['If the app closes during S31, the next start opens Home, signed in, with the answers given so far.'] },
-    { id: 'nHome', kind: 'note', x: 1320, alignTop: 'home1', dy: -4, w: 260, text: ['Over the first screen, a prompt (S22, S23) may open after the launch screen, and an exam in progress goes on. The Home chart shows both.'] },
+    { id: 'nHome', kind: 'note', x: 1320, alignTop: 'home1', dy: -4, w: 260, text: ['Over the first screen, the popup of an exam in progress (C51) or a prompt (S22, S23) may open after the launch screen. The Home chart shows them.'] },
   ],
   edges: [
     { from: 'open', fs: 'b', to: 's29', ts: 't' },
