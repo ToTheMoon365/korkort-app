@@ -209,7 +209,7 @@ describe('the readiness estimate (SWR-APP-032, SWR-APP-033)', () => {
     await renderReadiness(events);
 
     expect(screen.getByTestId('pass-line-expected')).toHaveTextContent(
-      'Strecket visar gränsen för godkänt: 80 % rätt.',
+      'Strecket visar godkänt: 80 % rätt.',
     );
     expectBar('expected-vehicle', 'good', percent('vehicle'));
     expectBar('expected-safety', 'gap', percent('safety'));
@@ -266,7 +266,7 @@ describe('the progress per test area (SWR-APP-034)', () => {
     ]);
 
     expect(screen.getByTestId('pass-line-progress')).toHaveTextContent(
-      'Strecket visar gränsen för godkänt: 80 % rätt.',
+      'Strecket visar godkänt: 80 % rätt.',
     );
     expectBar('progress-vehicle', 'good', 100);
     expectBar('progress-rules', 'gap', 50);

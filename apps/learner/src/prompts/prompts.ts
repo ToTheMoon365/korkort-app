@@ -3,7 +3,9 @@
 // brought (SWR-APP-120). The app asks only when a reply can reach the API: an
 // account is signed in, the store holds its study, and the app knows the
 // API's address. At most one question shows at a start, the reason first; a
-// survey then waits for the next start. The state lives outside React, as the
+// survey then waits for the next start. With time left in an exam in progress
+// the app asks nothing, so that no question comes over the exam (D-188). The
+// state lives outside React, as the
 // changes of the sync do (sync/changes.ts), so that the start of the app, the
 // sign-in and the screen can each take their part.
 import {
@@ -12,6 +14,7 @@ import {
   lastUse,
   markSurveyShown,
   noteUse,
+  ongoingExam,
   surveyToShow,
   type Database,
   type DeviceSurvey,
@@ -66,6 +69,8 @@ function decide(state: Prompts): void {
   if (opening === undefined || state.prompt !== undefined || state.reach === 'unknown') return;
   state.opening = undefined;
   if (state.reach === 'no') return;
+  const exam = ongoingExam(state.db);
+  if (exam !== undefined && opening.at < exam.endsAt) return;
   if (opening.previous !== undefined && opening.at - opening.previous >= breakMs) {
     state.prompt = { kind: 'break' };
   } else {

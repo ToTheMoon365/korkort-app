@@ -12,8 +12,10 @@ import { useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
 import { PassBar } from '../design/PassBar';
 import { colours, fontSizes, partSizes } from '../design/tokens';
+import { useWindowTurn } from '../design/windowTurn';
 
 interface FirstResultProps {
+  /** Whether it is due, which it waits its turn for, because it comes by itself. */
   open: boolean;
   /** Closes the sheet, with Fortsätt, a tap on the dimmed screen or Back. */
   onClose: () => void;
@@ -40,6 +42,7 @@ export function FirstResult({
 }: FirstResultProps) {
   const { t } = useTranslation();
   const fit = useFit();
+  const shown = useWindowTurn(open);
   const { expected, low, high, scored, passMark } = score;
   const at = (points: number): DimensionValue =>
     `${String(Math.min(100, Math.max(0, (points / scored) * 100)))}%`;
@@ -47,7 +50,7 @@ export function FirstResult({
   const passPercent = Math.round(pass * 100);
   return (
     <Sheet
-      open={open}
+      open={shown}
       onClose={onClose}
       title={t('home.first.title')}
       action={{

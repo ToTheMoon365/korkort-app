@@ -42,6 +42,7 @@ import { useFit } from '../design/fit';
 import { notificationHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { pageOpacity, pageScale, secondHalf } from '../design/pageMotion';
+import { PressGround } from '../design/PressGround';
 import { Problem } from '../design/Problem';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
 import {
@@ -616,20 +617,20 @@ export function CodeStep({
               Keyboard.dismiss();
               onBack();
             }}
-            style={({ pressed }) => [
+            style={[
               styles.quietLink,
-              {
-                minHeight: minTouchSize * fit,
-                minWidth: minTouchSize * fit,
-                borderRadius: radius * fit,
-              },
-              pressed && styles.pressed,
+              { minHeight: minTouchSize * fit, minWidth: minTouchSize * fit },
             ]}
             testID="change-address"
           >
-            <AppText variant="label" style={styles.muted}>
-              {t('signIn.changeAddress')}
-            </AppText>
+            {({ pressed }) => (
+              <>
+                <PressGround pressed={pressed} start={-spacing.s} end={-spacing.s} />
+                <AppText variant="label" style={styles.muted}>
+                  {t('signIn.changeAddress')}
+                </AppText>
+              </>
+            )}
           </Pressable>
           {needsNewCode ? null : (
             <View style={styles.quietEnd}>
@@ -735,20 +736,17 @@ function NewCode({
       accessibilityRole="button"
       accessibilityLabel={t('signIn.newCode')}
       onPress={onResend}
-      style={({ pressed }) => [
-        styles.quietLink,
-        {
-          minHeight: minTouchSize * fit,
-          minWidth: minTouchSize * fit,
-          borderRadius: radius * fit,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={[styles.quietLink, { minHeight: minTouchSize * fit, minWidth: minTouchSize * fit }]}
       testID="new-code"
     >
-      <AppText variant="label" style={styles.accent}>
-        {t('signIn.newCode')}
-      </AppText>
+      {({ pressed }) => (
+        <>
+          <PressGround pressed={pressed} start={-spacing.s} end={-spacing.s} />
+          <AppText variant="label" style={styles.accent}>
+            {t('signIn.newCode')}
+          </AppText>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -941,9 +939,6 @@ const styles = StyleSheet.create({
   quietLink: {
     justifyContent: 'center',
     paddingHorizontal: spacing.xs,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   muted: {
     color: colours.mutedText,

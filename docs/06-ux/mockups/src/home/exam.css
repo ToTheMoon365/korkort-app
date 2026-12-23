@@ -1,0 +1,104 @@
+/* Prov for WP-126 (#279): S33, and an exam from its start sheet to its review. What it adds to practice.css and
+   the files before it. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* S33: the exams done, each with its minutes after its day, and a score that is wider than a percent. */
+.sn i { margin-left: 4px; font-style: normal; font-weight: 400; font-size: 14px; color: var(--muted); }
+.smeter.wide b { display: flex; align-items: center; justify-content: flex-end; gap: 5px; width: 82px; }
+.pmark { flex: none; display: block; }
+.prmore.one { padding: 5px 0; }
+.tell { color: var(--accent); font-weight: 600; }
+
+/* S33 before the first exam: how an exam goes, step by step down a line. */
+.esteps { padding: 2px 0 6px; }
+.estep { position: relative; display: flex; gap: 14px; padding-bottom: 14px; }
+.estep:last-child { padding-bottom: 4px; }
+.estep:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 32px; bottom: 2px; width: 2px; border-radius: 1px; background: #e3d9f9; }
+.enum { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; background: #7a67b5; color: #ffffff;
+  font-weight: 600; font-size: 14px; }
+.estep .name { padding-top: 3px; font-weight: 600; font-size: 16px; line-height: 22px; }
+.estep .line { margin-top: 1px; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
+
+/* The sheets as the app has them: milk white, with the facts on white. */
+.bsheet.exs { background: var(--bg); }
+.bsheet.exs .facts { background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 4px 12px rgba(30, 42, 59, .05); }
+
+/* S11: the time is a fact that opens into the three times. */
+.exstart .ftime b { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+.tdown { display: inline-flex; }
+.tdown.up { transform: rotate(180deg); }
+.bsheet .facts .tchoice { display: block; min-height: 0; padding: 0 0 12px; border-top: 0; }
+.bsheet .facts .tseg { display: flex; gap: 8px; min-height: 0; }
+.tseg span { flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 12px; border: 1.5px solid #ddd6ca; background: var(--surface);
+  box-sizing: border-box; font-weight: 600; font-size: 15px; color: var(--text); }
+.tseg span.on { border-width: 2px; }
+.bsheet .tchoice p { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.exnote { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
+
+/* S12: the question fills each line before it breaks (D-181), four round tools beside its number, the clock in the
+   middle with its two lines, and Föregående and Nästa as two halves of the button's place (D-187). */
+.qpart .qtext { text-wrap: wrap; }
+.part.timed { top: 145px; }
+.stitle.extitle { right: 208px; }
+.stitle.extitle b, .stitle.extitle i { overflow: visible; white-space: nowrap; }
+.exclock { position: absolute; left: 20px; right: 20px; top: 86px; height: 46px; box-sizing: border-box; padding: 0 20px; border-radius: 23px; display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 6px 18px rgba(30, 42, 59, .07); }
+.exclock i { position: relative; flex: 1; height: 3px; border-radius: 1.5px; }
+.exclock i u { position: absolute; top: 0; bottom: 0; border-radius: 1.5px; }
+.exclock b { display: inline-flex; font-weight: 600; font-size: 28px; line-height: 34px; font-variant-numeric: normal; }
+.exclock b span { width: .65em; text-align: center; }
+.exclock b span.colon { width: auto; }
+/* In the popup of an exam that the learner left (C51), the clock stands under the text. */
+.exleft .exclock { left: 0; right: 0; top: 0; position: relative; margin-top: 16px; }
+.exleft .btn2 { margin-top: 16px; }
+.foot.halves { display: flex; gap: 10px; }
+.foot.halves .btn { flex: 1; }
+.btn.ghost.waits { background: none; color: #8a93a3; box-shadow: inset 0 0 0 1.5px #e6dfd3; }
+/* The short note under the bar after Markera, as after Spara in practice. */
+.qnote { position: absolute; left: 0; right: 0; top: 142px; display: flex; justify-content: center; }
+.qnote span { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 13px; border-radius: 18px; background: var(--text); color: #ffffff; font-weight: 600; font-size: 14px;
+  box-shadow: 0 4px 14px rgba(30, 42, 59, .22); }
+.btn.ghost { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1.5px #b9cbe0; }
+
+/* S13: the answer sheet, ten rows of seven bubbles, whole on one page. */
+.bsheetcard { margin-top: 14px; padding: 12px 14px 14px; border-radius: 24px; overflow: visible; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.blegend { display: flex; gap: 18px; height: 20px; padding: 0 3px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.blegend span { display: inline-flex; align-items: center; gap: 6px; }
+.blegend i { flex: none; width: 13px; height: 13px; border-radius: 7px; }
+.blegend i.flagonly { position: relative; width: 15px; height: 15px; }
+.blegend i.flagonly .bflag { position: static; display: block; width: 15px; height: 15px; }
+.bgrid { display: grid; grid-template-columns: repeat(7, 38px); justify-content: space-between; row-gap: 5.5px; margin-top: 10px; }
+.bub { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 19px; font-weight: 600; font-size: 14px; }
+.bub.here::after { content: ''; position: absolute; inset: -3.5px; border-radius: 50%; border: 2px solid var(--text); }
+.bflag { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 9px; filter: drop-shadow(0 1px 1.5px rgba(30, 42, 59, .22)); }
+
+/* S14: the word of the result with its mark, the moments behind the mistakes, and the ways to the answers. */
+.verdict { display: inline-flex; align-items: center; gap: 7px; }
+.vtitle { display: flex; }
+.vtitle .verdict { gap: 10px; }
+.mline { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 14px 0 16px; }
+.mline .mst { flex: none; display: flex; }
+.mline .txt { flex: 1; min-width: 0; }
+.mline .name { font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mline .line { font-size: 14px; line-height: 20px; }
+.hair3 { height: 1px; margin: 0 14px 0 54px; background: #f0ebe3; }
+.mall { display: flex; align-items: center; height: 46px; padding-left: 54px; font-weight: 600; font-size: 15px; color: var(--accent); }
+
+
+/* The calendar (C32) in its sheet. */
+.calsheet h3 { margin-top: 4px; }
+.cmonth { display: flex; align-items: center; justify-content: space-between; height: 48px; margin-top: 8px; padding: 0 13px; font-size: 17px; }
+.cmonth b { font-weight: 600; }
+.cgrid { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+.cgrid i { font-style: normal; font-size: 14px; line-height: 36px; color: var(--muted); }
+.cgrid span { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: 2.5px 0; border-radius: 21px; font-size: 16px; }
+.cgrid .on { background: var(--accent); color: #ffffff; font-weight: 600; }
+
+/* The sheet of S33: the row of the test in its states, beside the phones. */
+.rowstates { width: 353px; margin-top: 12px; color: var(--text); }
+.rowstates .prmore + .prmore { margin-top: 10px; }
+
+/* The proposals for the pages already built (boost.js): the number of each change, and the day beside Din plan's
+   title. */
+.mknum { position: absolute; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 12px;
+  background: #b3261e; border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(30, 42, 59, .3); box-sizing: border-box; color: #ffffff; font-weight: 600; font-size: 12px; line-height: 1; }
+.headleaf { float: right; width: 52px; height: 52px; margin: 2px 0 0 12px; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 12px rgba(30, 42, 59, .10); }

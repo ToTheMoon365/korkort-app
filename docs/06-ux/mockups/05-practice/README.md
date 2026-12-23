@@ -1,6 +1,6 @@
 # Practice: the images
 
-S43 Övning is the page of the practice part, and the screens under it are the screens of a session, as the PO approved them on 2026-12-22 in WP-137 (#304, D-175). S43 replaces S06, the plain choice of what to practise, which Övning's door opens until S43 is built. The flow sheet shows every screen from Övning's door on Home, through a session, to every page and sheet under it, all in Övning's turquoise.
+S43 Övning is the page of the practice part, and the screens under it are the screens of a session, as the PO approved them on 2026-12-22 in WP-137 (#304, D-175). S43 replaced S06, the plain choice of what to practise. On 2026-12-23 the PO approved changes to the words and the bars of these pages (D-185), which [built-pages-proposals.png](../06-exam/built-pages-proposals.png) shows, so the app says Dina fel, Öva Trafikregler and Starta ett helt prov where the images say otherwise. The flow sheet shows every screen from Övning's door on Home, through a session, to every page and sheet under it, all in Övning's turquoise.
 
 | File | What it shows | The PO's review |
 |---|---|---|

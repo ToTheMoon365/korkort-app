@@ -70,32 +70,34 @@ export function useQuestionLanguage(question: StoredQuestion | undefined): Quest
 interface LanguageButtonProps {
   question: QuestionLanguage;
   /**
-   * What the button says when the question lacks the learner's secondary
-   * language. With it, the button keeps its place on every question of a
-   * practice session and says so on a tap; without it, as in an exam, the
-   * button shows only on a question that switches.
+   * Shows what the button says on a question that lacks the learner's
+   * secondary language. The button keeps its place there, in practice, in an
+   * exam and in its review, and says so on a tap (D-187).
    */
-  onMissing?: (notice: string) => void;
+  onMissing: (notice: string) => void;
+  /** The haptic of the page's tools, when it is not the light tick of a tool. */
+  haptic?: () => void;
 }
 
 /**
  * One round button among the tools of a question (C12, D-175), only when the
- * question switches between two languages: it names the other language by its
- * short name, such as AR while the question shows in Swedish and SV while it
- * shows in Arabic, and switches the question, its options and its
- * explanation to it with one tap, keeping the answer (SWR-APP-062,
- * SWR-APP-216). Screen readers hear the language's own name.
+ * learner has a secondary language: it names the other language by its short
+ * name, such as AR while the question shows in Swedish and SV while it shows
+ * in Arabic, and switches the question, its options and its explanation to it
+ * with one tap, keeping the answer (SWR-APP-062, SWR-APP-216). Screen readers
+ * hear the language's own name.
  */
-export function LanguageButton({ question, onMissing }: LanguageButtonProps) {
+export function LanguageButton({ question, onMissing, haptic }: LanguageButtonProps) {
   const { t } = useTranslation();
   const { options, choose, lacking } = question;
   if (options.length < 2) {
-    if (lacking === undefined || onMissing === undefined) return null;
+    if (lacking === undefined) return null;
     return (
       <RoundTool
         label={ownNames[lacking]}
         labelLanguage={lacking}
         hint={t('practice.showIn')}
+        haptic={haptic}
         onPress={() => {
           const notice = t('practice.notTranslated');
           AccessibilityInfo.announceForAccessibility(notice);
@@ -115,6 +117,7 @@ export function LanguageButton({ question, onMissing }: LanguageButtonProps) {
       label={ownNames[other]}
       labelLanguage={other}
       hint={t('practice.showIn')}
+      haptic={haptic}
       onPress={() => {
         choose(other);
       }}

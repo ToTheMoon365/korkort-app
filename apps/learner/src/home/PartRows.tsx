@@ -12,7 +12,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes, partSizes, type Meaning } from '../design/tokens';
+import { PressGround } from '../design/PressGround';
+import { colours, fontSizes, meaningColours, partSizes, type Meaning } from '../design/tokens';
 import { Flag } from '../plan/Flag';
 
 import { PartDrawing } from './PartDrawing';
@@ -25,6 +26,11 @@ export interface PartRow {
   name: string;
   /** A line made for the learner, such as how many moments they have understood. */
   line: string;
+  /**
+   * The word that ends the line in the colour of its meaning, such as godkänd
+   * after Senaste provet on Prov's door (SWR-APP-251).
+   */
+  outcome?: { meaning: Meaning; word: string } | undefined;
   /**
    * A flag after the line in the colour of its meaning (C42), such as the
    * moments to read again on Teorikunskap's door (D-173).
@@ -56,7 +62,7 @@ export function PartRows({ rows }: { rows: readonly PartRow[] }) {
                 accessibilityRole="button"
                 accessibilityLabel={row.label}
                 onPress={row.onPress}
-                style={({ pressed }) => [
+                style={[
                   styles.row,
                   // More air between the rows than the sheet drew (the PO, 2026-12-21).
                   {
@@ -66,44 +72,58 @@ export function PartRows({ rows }: { rows: readonly PartRow[] }) {
                     paddingVertical: 14 * fit,
                     gap: 14 * fit,
                   },
-                  pressed && styles.pressed,
                 ]}
                 testID={`door-${row.part}`}
               >
-                <View
-                  style={[
-                    styles.tile,
-                    { width: 46 * fit, height: 46 * fit, borderRadius: 13 * fit },
-                  ]}
-                >
-                  <PartDrawing part={row.part} size={46 * fit} />
-                </View>
-                <View style={styles.words}>
-                  <AppText style={styles.name}>{row.name}</AppText>
-                  <View style={[styles.lines, { columnGap: 10 * fit }]}>
-                    {row.line === '' ? null : (
-                      <AppText style={styles.line} testID={`door-${row.part}-line`}>
-                        {row.line}
-                      </AppText>
-                    )}
-                    {row.flag === undefined ? null : (
-                      <Flag
-                        meaning={row.flag.meaning}
-                        text={row.flag.text}
-                        bare
-                        testID={`door-${row.part}-flag`}
-                      />
-                    )}
-                  </View>
-                </View>
-                <Icon
-                  icon={row.locked ? Lock : ChevronRight}
-                  directional={!row.locked}
-                  colour={look.ink}
-                  size={20}
-                  strokeWidth={2.2}
-                  testID={`door-${row.part}-chevron`}
-                />
+                {({ pressed }) => (
+                  <>
+                    <PressGround pressed={pressed} start={8} end={8} top={3} bottom={3} />
+                    <View
+                      style={[
+                        styles.tile,
+                        { width: 46 * fit, height: 46 * fit, borderRadius: 13 * fit },
+                      ]}
+                    >
+                      <PartDrawing part={row.part} size={46 * fit} />
+                    </View>
+                    <View style={styles.words}>
+                      <AppText style={styles.name}>{row.name}</AppText>
+                      <View style={[styles.lines, { columnGap: 10 * fit }]}>
+                        {row.line === '' ? null : (
+                          <AppText style={styles.line} testID={`door-${row.part}-line`}>
+                            {row.line}
+                            {row.outcome === undefined ? null : (
+                              <AppText
+                                style={[
+                                  styles.outcome,
+                                  { color: meaningColours[row.outcome.meaning].ink },
+                                ]}
+                              >
+                                {row.outcome.word}
+                              </AppText>
+                            )}
+                          </AppText>
+                        )}
+                        {row.flag === undefined ? null : (
+                          <Flag
+                            meaning={row.flag.meaning}
+                            text={row.flag.text}
+                            bare
+                            testID={`door-${row.part}-flag`}
+                          />
+                        )}
+                      </View>
+                    </View>
+                    <Icon
+                      icon={row.locked ? Lock : ChevronRight}
+                      directional={!row.locked}
+                      colour={look.ink}
+                      size={20}
+                      strokeWidth={2.2}
+                      testID={`door-${row.part}-chevron`}
+                    />
+                  </>
+                )}
               </Pressable>
             </Fragment>
           );
@@ -130,9 +150,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
   tile: {
     overflow: 'hidden',
   },
@@ -152,5 +169,9 @@ const styles = StyleSheet.create({
   line: {
     fontSize: fontSizes.small,
     color: colours.mutedText,
+  },
+  outcome: {
+    fontSize: fontSizes.small,
+    fontWeight: '600',
   },
 });

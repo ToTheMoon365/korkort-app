@@ -1,10 +1,12 @@
 // Tells the sync that the learner made something new on the device: an
 // answer, a submitted exam or a changed setting. The sync then starts
-// within 5 seconds (SWR-APP-086).
+// within 5 seconds (SWR-APP-086). And tells the pages when the app itself
+// changed the study in the store behind them.
 
 type Listener = () => void;
 
 const listeners = new Set<Listener>();
+const pageListeners = new Set<Listener>();
 
 /** Notes a new answer, a submitted exam or a changed setting. */
 export function noteChange(): void {
@@ -13,8 +15,26 @@ export function noteChange(): void {
 
 /** Calls the listener at each change, until the returned function is called. */
 export function onChange(listener: Listener): () => void {
-  listeners.add(listener);
+  return listen(listeners, listener);
+}
+
+/**
+ * Notes that the app changed the study behind the page that shows, such as an
+ * exam that it submitted while the learner did something else (D-188), so
+ * that the pages read the store again.
+ */
+export function noteBehindPages(): void {
+  for (const listener of pageListeners) listener();
+}
+
+/** Calls the listener each time the study changed behind the pages, until the returned function is called. */
+export function onBehindPages(listener: Listener): () => void {
+  return listen(pageListeners, listener);
+}
+
+function listen(to: Set<Listener>, listener: Listener): () => void {
+  to.add(listener);
   return () => {
-    listeners.delete(listener);
+    to.delete(listener);
   };
 }

@@ -8,6 +8,7 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { ContentText } from '../design/ContentText';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import { Screen } from '../design/Screen';
 import { colours, fontSizes, minTouchSize, spacing } from '../design/tokens';
 // Written by `pnpm notices` from the packages that the production bundle
@@ -57,7 +58,7 @@ export function OpenSourceScreen() {
   return (
     <Screen>
       <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <AppText variant="title" accessibilityRole="header" style={styles.title}>
           {t('openSource.title')}
         </AppText>
@@ -113,20 +114,25 @@ const NoticeRow = memo(function NoticeRow({ notice, expanded, onToggle }: Notice
         onPress={() => {
           onToggle(notice.name);
         }}
-        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        style={styles.row}
       >
-        <View style={styles.names}>
-          <ContentText language="en" style={styles.start}>
-            {notice.name}
-          </ContentText>
-          <AppText variant="muted" style={styles.start}>
-            {t('openSource.versionAndLicence', {
-              version: notice.version,
-              licence: notice.licence,
-            })}
-          </AppText>
-        </View>
-        <Icon icon={expanded ? ChevronUp : ChevronDown} />
+        {({ pressed }) => (
+          <>
+            <PressGround pressed={pressed} start={-10} end={-10} top={2} bottom={2} />
+            <View style={styles.names}>
+              <ContentText language="en" style={styles.start}>
+                {notice.name}
+              </ContentText>
+              <AppText variant="muted" style={styles.start}>
+                {t('openSource.versionAndLicence', {
+                  version: notice.version,
+                  licence: notice.licence,
+                })}
+              </AppText>
+            </View>
+            <Icon icon={expanded ? ChevronUp : ChevronDown} />
+          </>
+        )}
       </Pressable>
       {expanded && (
         <ContentText language="en" selectable style={styles.licenceText}>
@@ -138,7 +144,12 @@ const NoticeRow = memo(function NoticeRow({ notice, expanded, onToggle }: Notice
 });
 
 const styles = StyleSheet.create({
+  // The page scrolls from edge to edge of the screen, so that the ground of a press is never cut off.
+  scroll: {
+    marginHorizontal: -spacing.m,
+  },
   content: {
+    paddingHorizontal: spacing.m,
     paddingBottom: spacing.xl,
   },
   title: {
@@ -163,9 +174,6 @@ const styles = StyleSheet.create({
     gap: spacing.m,
     minHeight: minTouchSize,
     paddingVertical: spacing.s,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   names: {
     flex: 1,

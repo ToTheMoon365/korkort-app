@@ -1,178 +1,178 @@
-import {
-  installedRelease,
-  sessionAnswers,
-  storedExam,
-  storedQuestion,
-  type Database,
-} from '@kortklar/local-store';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
+import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { CoachButton } from '../coach/CoachButton';
-import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
-import { Button } from '../design/Button';
+import { Fit } from '../design/fit';
 import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { colours, spacing } from '../design/tokens';
-import { Feedback } from '../practice/Feedback';
-import { QuestionCard } from '../practice/QuestionCard';
-import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
-import { ReportButton } from '../report/ReportButton';
-import { ReadAloudButton } from '../readAloud/ReadAloudButton';
-import { readAloudTexts } from '../readAloud/texts';
+import { colours } from '../design/tokens';
+import { CorrectedSheet } from '../exam/CorrectedSheet';
+import { useLevelMove, useReadyOverview } from '../exam/levels';
+import { readReview, type ExamReview, type ReviewItem } from '../exam/review';
+import { ReviewQuestion } from '../exam/ReviewQuestion';
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /**
- * Every question of a submitted exam with the learner's stored answer, if
- * any, or only the questions named, such as the mistakes that a step of Din
- * plan practises (SWR-APP-208), when any of them is in the exam.
- */
-function reviewOf(
-  db: Database,
-  examId: string | string[] | undefined,
-  only: string | string[] | undefined,
-) {
-  if (typeof examId !== 'string') return undefined;
-  const exam = storedExam(db, examId);
-  if (exam?.submittedAt === undefined) return undefined;
-  const answers = new Map(sessionAnswers(db, examId).map((event) => [event.questionId, event]));
-  const named = new Set(typeof only === 'string' && only !== '' ? only.split(',') : []);
-  const shown = exam.questionIds.filter((id) => named.has(id));
-  return {
-    package: exam.package,
-    items: (shown.length > 0 ? shown : exam.questionIds).map((id) => ({
-      id,
-      question: storedQuestion(db, exam.package, id),
-      answer: answers.get(id),
-    })),
-    provisions: installedRelease(db, exam.package)?.provisions ?? [],
-  };
-}
-
-/**
- * The review of a submitted exam (SWR-APP-021): every question in the order
- * of the exam, or only those named, with the learner's answer, the correct
- * answer, the explanation and the legal basis, as practice shows them after
- * an answer.
+ * S15 The review of a submitted exam (SWR-APP-021, SWR-APP-254, D-184). Fel
+ * svar on the result goes through the missed questions, as a step of Din plan
+ * goes through those that it practises (SWR-APP-208): the parameter `only`
+ * names them. Without it, the exam opens as its corrected answer sheet, from
+ * which the learner opens any question.
  */
 export function ExamReviewScreen() {
   const { t } = useTranslation();
   const db = useStore();
-  const router = useRouter();
   const { id, only } = useLocalSearchParams<{ id: string; only?: string }>();
-  const [review] = useState(() => reviewOf(db, id, only));
-  const [index, setIndex] = useState(0);
-  const scroll = useRef<ScrollViewInstance>(null);
-  const shown = useQuestionLanguage(review?.items[index]?.question);
-  const [activityId] = useState(newActivityId);
-  useStudyActivity(
-    review === undefined
-      ? undefined
-      : { package: review.package, activity: 'review', id: activityId },
-  );
-
-  if (review === undefined) {
-    return <MessageScreen message={t('exam.notFound')} />;
-  }
-
-  const { items, provisions } = review;
-  const item = items[index];
-
-  function go(to: number) {
-    setIndex(to);
-    scroll.current?.scrollTo({ y: 0, animated: false });
-  }
-
-  const question = item?.question;
+  const [review] = useState(() => (typeof id === 'string' ? readReview(db, id) : undefined));
+  if (review === undefined) return <MessageScreen message={t('exam.notFound')} />;
+  const named = new Set(typeof only === 'string' ? only.split(',') : []);
   return (
-    <Screen>
-      <BackButton label={t('common.back')} />
-      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
-        <AppText variant="muted" testID="question-number">
-          {t('exam.questionOf', { number: index + 1, total: items.length })}
-        </AppText>
-        <LanguageButton question={shown} />
-        {question === undefined ? (
-          <AppText>{t('exam.missing')}</AppText>
-        ) : (
-          <>
-            <QuestionCard
-              question={question}
-              language={shown.language}
-              selected={undefined}
-              answered={item?.answer?.answer}
-              revealed
-              onOpenImage={() => {
-                router.push({
-                  pathname: '/image',
-                  params: { package: question.package, question: question.id },
-                });
-              }}
-              onSelect={() => undefined}
-            />
-            <Feedback
-              question={question}
-              answer={item?.answer}
-              language={shown.language}
-              provisions={provisions}
-              onOpenProvision={(provisionId) => {
-                router.push({ pathname: '/practice/provision', params: { id: provisionId } });
-              }}
-            />
-            <CoachButton question={question} language={shown.language} part="exam" />
-            <ReportButton question={question} language={shown.language} />
-            <ReadAloudButton
-              key={`${question.id}-${shown.language}`}
-              {...readAloudTexts(question, shown.language, item?.answer?.answer)}
-            />
-          </>
-        )}
-      </ScrollView>
-      <View style={styles.actions} testID="action-bar">
-        <View style={styles.half}>
-          <Button
-            variant="secondary"
-            label={t('exam.previous')}
-            disabled={index === 0}
-            onPress={() => {
-              go(index - 1);
-            }}
-            testID="previous"
-          />
-        </View>
-        <View style={styles.half}>
-          <Button
-            label={t('exam.next')}
-            disabled={index === items.length - 1}
-            onPress={() => {
-              go(index + 1);
-            }}
-            testID="next"
-          />
-        </View>
-      </View>
-    </Screen>
+    <Fit>
+      <Review review={review} named={review.items.filter((item) => named.has(item.id))} />
+    </Fit>
+  );
+}
+
+/**
+ * A level of the review: the corrected answer sheet, with the place of the
+ * question that the learner came from, or questions to go through, of which
+ * the learner stands at one.
+ */
+type Level =
+  | { kind: 'sheet'; from: number | undefined }
+  | { kind: 'questions'; items: readonly ReviewItem[]; whole: boolean; at: number };
+
+/** The place in the exam, counted from 0, of the question that a level shows. */
+function placeOf(level: Level): number | undefined {
+  if (level.kind === 'sheet') return level.from;
+  const number = level.items[level.at]?.number;
+  return number === undefined ? undefined : number - 1;
+}
+
+function Review({ review, named }: { review: ExamReview; named: readonly ReviewItem[] }) {
+  const router = useRouter();
+  const { direction } = useLanguage();
+  const [activityId] = useState(newActivityId);
+  useStudyActivity({ package: review.package, activity: 'review', id: activityId });
+  // Each level opens beside the one before it, and Back goes one level up: from
+  // a question to the overview that it opened from, and out from the first.
+  const [levels, setLevels] = useState<readonly Level[]>(() => [
+    named.length === 0
+      ? { kind: 'sheet', from: undefined }
+      : { kind: 'questions', items: named, whole: false, at: 0 },
+  ]);
+  // The level that the learner just left, until it has moved away.
+  const [leaving, setLeaving] = useState<Level>();
+  const [arrived] = useState(() => () => {
+    setLeaving(undefined);
+  });
+  const move = useLevelMove(levels.length - 1, arrived);
+  const top = levels.at(-1);
+  const under = levels.at(-2);
+  // From a question the overview is one tap away, so it stands ready out of
+  // sight, and follows the question when nothing else is going on.
+  const ready = useReadyOverview();
+  const from = useDeferredValue(top === undefined ? undefined : placeOf(top));
+  const beside: Level | undefined =
+    leaving ??
+    (ready && top?.kind === 'questions' && under?.kind !== 'sheet'
+      ? { kind: 'sheet', from }
+      : undefined);
+  usePreventRemove(under !== undefined, up);
+
+  function up() {
+    if (top === undefined || under === undefined) {
+      if (router.canGoBack()) router.back();
+      else router.replace({ pathname: '/exam/result', params: { id: review.examId } });
+      return;
+    }
+    setLeaving(top);
+    // The overview shows which question the learner comes back from.
+    setLevels([
+      ...levels.slice(0, -2),
+      under.kind === 'sheet' ? { ...under, from: placeOf(top) } : under,
+    ]);
+  }
+
+  function open(level: Level) {
+    setLeaving(undefined);
+    setLevels([...levels, level]);
+  }
+
+  return (
+    <View style={[styles.screen, { direction }]} testID="exam-review">
+      {[...levels, ...(beside === undefined ? [] : [beside])].map((level, depth) => {
+        const shown = depth === levels.length - 1;
+        const place = { move, depth, shown };
+        return (
+          <View
+            key={depth}
+            // Screen readers skip the levels beside the one that shows.
+            accessibilityElementsHidden={!shown}
+            importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}
+            style={[
+              styles.level,
+              !shown && styles.untouched,
+              // The overview that stands ready.
+              depth === levels.length && leaving === undefined && styles.waiting,
+            ]}
+          >
+            {level.kind === 'sheet' ? (
+              <CorrectedSheet
+                place={place}
+                review={review}
+                current={level.from}
+                onOpen={(at) => {
+                  open({ kind: 'questions', items: review.items, whole: true, at });
+                }}
+                onMissed={() => {
+                  // From the missed questions themselves, the learner goes on where they were.
+                  if (under?.kind === 'questions' && under.items.length === review.missed.length) {
+                    up();
+                  } else {
+                    open({ kind: 'questions', items: review.missed, whole: false, at: 0 });
+                  }
+                }}
+                onBack={up}
+              />
+            ) : (
+              <ReviewQuestion
+                place={place}
+                review={review}
+                items={level.items}
+                whole={level.whole}
+                at={level.at}
+                onGo={(at) => {
+                  setLevels([...levels.slice(0, depth), { ...level, at }]);
+                }}
+                onOverview={() => {
+                  if (under?.kind === 'sheet') up();
+                  else open({ kind: 'sheet', from: placeOf(level) });
+                }}
+                onBack={up}
+              />
+            )}
+          </View>
+        );
+      })}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    gap: spacing.l,
-    paddingTop: spacing.m,
-    paddingBottom: spacing.l,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: spacing.m,
-    paddingVertical: spacing.m,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colours.divider,
-  },
-  half: {
+  screen: {
     flex: 1,
+    backgroundColor: colours.background,
+  },
+  level: {
+    ...StyleSheet.absoluteFill,
+  },
+  untouched: {
+    pointerEvents: 'none',
+  },
+  waiting: {
+    opacity: 0,
   },
 });

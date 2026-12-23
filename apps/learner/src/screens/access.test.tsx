@@ -303,14 +303,18 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
   it('starts the free exam with the format and the questions of the free tier', async () => {
     await renderRouter(appDirectory, { initialUrl: '/exam' });
 
-    expect(screen.getByText('Gratisprovet är kortare än det riktiga provet.')).toBeOnTheScreen();
-    expect(screen.getByText(`Frågor: ${String(freeTier.examFormat.questions)}`)).toBeOnTheScreen();
+    const { questions, timeLimitMinutes, passMark } = freeTier.examFormat;
+    expect(screen.getByTestId('exam-format')).toHaveTextContent(
+      `Gratisprovet har ${String(questions)} frågor på ${String(timeLimitMinutes)} minuter. Du klarar det med ${String(passMark)} rätt.`,
+    );
     expect(
-      screen.getByText(`Rätt svar som krävs för godkänt: ${String(freeTier.examFormat.passMark)}`),
+      screen.getByRole('button', { name: 'Logga in för hela provet, 12 frågor på 10 minuter' }),
     ).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: '7 minuter, ordinarie provtid' })).toBeOnTheScreen();
+    await press('Starta gratisprovet');
+    expect(screen.getByRole('header', { name: 'Gratisprovet' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('exam-time'));
+    expect(screen.getByRole('radio', { name: '7 minuter, ordinarie provtid' })).toBeChecked();
     expect(screen.getByRole('radio', { name: '13 minuter, förlängd provtid' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: locked('Hela provet') })).toBeOnTheScreen();
     await press('Starta provet');
 
     const db = openStore();
@@ -387,17 +391,16 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     api.entitlements = [{ package: 'test', endsOn: '2027-06-30' }];
     await renderRouter(appDirectory, { initialUrl: '/exam' });
 
-    await press(locked('Hela provet'));
+    await fireEvent.press(screen.getByTestId('exam-unlock'));
     await signInWithCode();
 
     const { examFormat } = testRelease.package;
-    expect(await screen.findByText(`Frågor: ${String(examFormat.questions)}`)).toBeOnTheScreen();
-    expect(screen.queryByText('Gratisprovet är kortare än det riktiga provet.')).toBeNull();
-    expect(
-      screen.getByRole('radio', {
-        name: `${String(examFormat.timeLimitMinutes)} minuter, ordinarie provtid`,
-      }),
-    ).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Starta ett helt prov' })).toBeOnTheScreen();
+    expect(screen.getByTestId('exam-format')).toHaveTextContent(
+      `${String(examFormat.questions)} frågor på ${String(examFormat.timeLimitMinutes)} minuter. Du klarar det med ${String(examFormat.passMark)} rätt av ${String(examFormat.scored)}.`,
+    );
+    expect(screen.queryByTestId('exam-unlock')).toBeNull();
+    await press('Starta ett helt prov');
     await press('Starta provet');
     expect(ongoingExam(openStore())).toMatchObject({
       free: false,

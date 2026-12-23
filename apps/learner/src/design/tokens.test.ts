@@ -3,13 +3,13 @@
 // measures the screens.
 import { describe, expect, it } from '@jest/globals';
 
-import { contrast } from '../test/contrast';
+import { contrast, over } from '../test/contrast';
 
 import { textStyle } from './AppText';
-import { colours, fontSizes, lineHeightFor, partSizes } from './tokens';
+import { colours, fontSizes, lineHeightFor, meaningColours, partSizes } from './tokens';
 
-/** The solid colours, which are hex values; the overlay is a dimming, not a colour of its own. */
-type Solid = Exclude<keyof typeof colours, 'overlay'>;
+/** The solid colours, which are hex values; the others lie over them and let them through. */
+type Solid = Exclude<keyof typeof colours, 'overlay' | 'pressGround' | 'pressGroundOnTint'>;
 
 type Pair = [foreground: Solid, background: Solid];
 
@@ -63,6 +63,32 @@ describe('TC-APP-057 the contrast of the colour tokens (SWR-APP-075)', () => {
 
   it('meets WCAG 2.2 AA for text in the light appearance', () => {
     expect(below(textPairs, 4.5)).toEqual([]);
+  });
+
+  it('meets WCAG 2.2 AA for the words of a row or a link that the learner presses', () => {
+    const grounds = [
+      ...(['background', 'surface'] as const).map((under) =>
+        over(colours.pressGround, colours[under]),
+      ),
+      ...(['correctBackground', 'incorrectBackground'] as const).map((under) =>
+        over(colours.pressGroundOnTint, colours[under]),
+      ),
+    ];
+    const inks = [
+      ...(['text', 'mutedText', 'accent'] as const).map((ink) => colours[ink]),
+      ...Object.values(meaningColours).map((meaning) => meaning.ink),
+    ];
+    expect(
+      grounds.flatMap((ground) =>
+        inks
+          .filter((ink) => contrast(ink, ground) < 4.5)
+          .map((ink) => `${ink} on ${ground}: ${contrast(ink, ground).toFixed(2)}`),
+      ),
+    ).toEqual([]);
+  });
+
+  it('gives the ground of a press on white the fill of a pressed control', () => {
+    expect(over(colours.pressGround, colours.surface)).toBe(colours.pressed);
   });
 
   it('meets WCAG 2.2 AA for the edges of controls in the light appearance', () => {

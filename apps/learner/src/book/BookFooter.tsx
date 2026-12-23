@@ -7,6 +7,7 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import {
   colours,
   lineHeightFor,
@@ -27,14 +28,32 @@ interface Gate {
   hint: string;
 }
 
+/** The room round the buttons at the foot of a page, with the phone's own bottom edge. */
+export function footRoom(bottom: number, fit: number) {
+  return {
+    paddingHorizontal: pageMargin * fit,
+    paddingTop: spacing.s * fit,
+    paddingBottom: bottom + spacing.m * fit,
+  };
+}
+
+/** A quiet way over the button, in the app's blue. */
+interface FooterLink {
+  label: string;
+  onPress: () => void;
+  testID: string;
+}
+
 interface BookFooterProps {
   label: string;
   onPress: () => void;
   disabled?: boolean;
+  /** Whether the button stands in white, as Hoppa över does until an exam's question has an answer. */
+  white?: boolean;
   /** A quiet line under the button, such as how long the check takes. */
   quiet?: string;
   /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
-  link?: { label: string; onPress: () => void; testID: string };
+  link?: FooterLink;
   /** Whether the feedback of a check stands behind the foot, whose colour then shows through. */
   onFeedback?: boolean;
   /** Whether the button waits for the end of a lesson. */
@@ -55,6 +74,7 @@ export function BookFooter({
   label,
   onPress,
   disabled = false,
+  white = false,
   quiet,
   link,
   onFeedback = false,
@@ -67,14 +87,7 @@ export function BookFooter({
   const waiting = gate !== undefined && !gate.open;
   return (
     <View
-      style={[
-        {
-          paddingHorizontal: pageMargin * fit,
-          paddingTop: spacing.s * fit,
-          paddingBottom: insets.bottom + spacing.m * fit,
-        },
-        onFeedback ? null : styles.solid,
-      ]}
+      style={[footRoom(insets.bottom, fit), onFeedback ? null : styles.solid]}
       testID="action-bar"
     >
       {waiting ? (
@@ -92,25 +105,7 @@ export function BookFooter({
         </View>
       ) : link !== undefined ? (
         <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={link.onPress}
-            style={({ pressed }) => [
-              styles.link,
-              {
-                minHeight: minTouchSize * fit,
-                minWidth: minTouchSize * fit,
-                paddingHorizontal: spacing.m * fit,
-                borderRadius: 12 * fit,
-              },
-              pressed && styles.pressed,
-            ]}
-            testID={link.testID}
-          >
-            <AppText variant="label" style={styles.linkText}>
-              {link.label}
-            </AppText>
-          </Pressable>
+          <QuietLink link={link} />
         </View>
       ) : quiet === undefined ? null : (
         <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
@@ -136,13 +131,49 @@ export function BookFooter({
           </AppText>
         </Pressable>
       ) : gate === undefined ? (
-        <Button label={label} onPress={onPress} disabled={disabled} testID={testID} />
+        <Button
+          label={label}
+          variant={white ? 'white' : 'primary'}
+          onPress={onPress}
+          disabled={disabled}
+          testID={testID}
+        />
       ) : (
         <Animated.View entering={FadeIn.duration(240)}>
           <Button label={label} onPress={onPress} disabled={disabled} testID={testID} />
         </Animated.View>
       )}
     </View>
+  );
+}
+
+/** A quiet way over the button, with a touch target of its own. */
+function QuietLink({ link }: { link: FooterLink }) {
+  const fit = useFit();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={link.onPress}
+      style={[
+        styles.link,
+        {
+          minHeight: minTouchSize * fit,
+          minWidth: minTouchSize * fit,
+          gap: 7 * fit,
+          paddingHorizontal: spacing.m * fit,
+        },
+      ]}
+      testID={link.testID}
+    >
+      {({ pressed }) => (
+        <>
+          <PressGround pressed={pressed} start={0} end={0} />
+          <AppText variant="label" style={styles.linkText}>
+            {link.label}
+          </AppText>
+        </>
+      )}
+    </Pressable>
   );
 }
 
@@ -155,14 +186,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   link: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
   linkText: {
     color: colours.accent,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   quietText: {
     color: colours.mutedText,

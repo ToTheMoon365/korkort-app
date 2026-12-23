@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '../src/account/AccountProvider';
 import { useTypeface } from '../src/design/fonts';
+import { ExamPrompt } from '../src/exam/ExamPrompt';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { LaunchCover } from '../src/launch/LaunchCover';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
@@ -47,6 +48,7 @@ export default function RootLayout() {
                     <SyncProvider>
                       <StudyClockProvider>
                         <Navigator />
+                        <ExamPrompt />
                         <StartPrompts />
                       </StudyClockProvider>
                     </SyncProvider>

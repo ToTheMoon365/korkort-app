@@ -18,7 +18,7 @@ import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/devi
 
 import { CoachConversationsScreen } from './CoachConversationsScreen';
 import { CoachScreen } from './CoachScreen';
-import { ExamStartScreen } from './ExamStartScreen';
+import { ExamScreen } from './ExamScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { SignLibraryScreen } from './SignLibraryScreen';
 import { StartScreen } from './StartScreen';
@@ -29,7 +29,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   'practice/index': PracticeScreen,
-  'exam/index': ExamStartScreen,
+  'exam/index': ExamScreen,
   'signs/index': SignLibraryScreen,
   'coach/index': CoachScreen,
   'coach/conversations': CoachConversationsScreen,
@@ -105,7 +105,7 @@ describe('AI-coachen (SWR-APP-235)', () => {
     expect(
       within(screen.getByTestId('coach-conversations-part')).getByText('Övning'),
     ).toBeOnTheScreen();
-    expect(dayLines()).toEqual(['I dag', 'I går']);
+    expect(dayLines()).toEqual(['Idag', 'Igår']);
     expect(cards()).toEqual([
       `${textOf(3, 1)}, Du: Och på natten?`,
       `${textOf(1, 1)}, Du: Varför är A rätt?`,
@@ -168,7 +168,7 @@ describe('AI-coachen (SWR-APP-235)', () => {
 });
 
 describe('the ways to AI-coachen (SWR-APP-239)', () => {
-  it('TC-APP-196 leads from Övning, the exam start and the road sign library, which shows the conversations about road signs', async () => {
+  it('TC-APP-196 leads from Övning, Prov and the road sign library, which shows the conversations about road signs', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     // Without conversations, Övning shows the way in grey, and the other two show none.
     const row = screen.getByTestId('practice-coach');
@@ -177,8 +177,8 @@ describe('the ways to AI-coachen (SWR-APP-239)', () => {
     await act(() => {
       router.push('/exam');
     });
-    expect(await screen.findByRole('header', { name: 'Prov' })).toBeOnTheScreen();
-    expect(screen.queryByTestId('coach-conversations-link')).toBeNull();
+    expect(await screen.findByTestId('exam-page')).toBeOnTheScreen();
+    expect(screen.queryByTestId('exam-coach')).toBeNull();
     await act(() => {
       router.push('/signs');
     });

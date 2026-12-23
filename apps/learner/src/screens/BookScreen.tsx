@@ -38,6 +38,7 @@ import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
+import { PressGround } from '../design/PressGround';
 import {
   colours,
   fontSizes,
@@ -296,7 +297,7 @@ interface NextLessonProps {
  * colours (D-183): its label, the moment, the part's drawing, the green bar
  * of the moments understood out of all, full when every one is
  * (SWR-APP-240), and the lesson's chapter and minutes. The button at the foot
- * opens the lesson, as Börja öva does in Övning.
+ * opens the lesson, as the button of Övning starts what its card names.
  */
 function NextLesson({ item, lesson, chapter, started, free, understood, total }: NextLessonProps) {
   const { t } = useTranslation();
@@ -384,27 +385,43 @@ function Chapter({
               paddingStart: spacing.m * fit - spacing.xs * fit,
               paddingEnd: spacing.s * fit,
             },
-            pressed && styles.pressed,
+            // A closed chapter is one control and fills its whole card. The head of an open one is a row of it.
+            pressed && !open && [styles.pressed, { borderRadius: 20 * fit }],
           ]}
           testID={`chapter-head-${chapter.id}`}
         >
-          <View
-            style={[styles.number, { width: 40 * fit, height: 40 * fit, borderRadius: 12 * fit }]}
-          >
-            <AppText style={styles.numberText}>{String(chapter.number)}</AppText>
-          </View>
-          <ContentText language={name.language} style={[styles.chapterName, styles.rowText]}>
-            {name.text}
-          </ContentText>
-          <View style={[styles.progress, { gap: 7 * fit }]}>
-            <AppText
-              style={styles.count}
-            >{`${String(chapter.understood)}/${String(total)}`}</AppText>
-            <ChapterRing done={chapter.understood} total={total} />
-          </View>
-          <Animated.View style={[styles.chevron, { width: 24 * fit }, chevron]}>
-            <Icon icon={ChevronDown} colour={colours.mutedText} size={22} />
-          </Animated.View>
+          {({ pressed }) => (
+            <>
+              <PressGround
+                pressed={pressed && open}
+                start={6}
+                end={6}
+                top={6}
+                bottom={6}
+                radius={14}
+              />
+              <View
+                style={[
+                  styles.number,
+                  { width: 40 * fit, height: 40 * fit, borderRadius: 12 * fit },
+                ]}
+              >
+                <AppText style={styles.numberText}>{String(chapter.number)}</AppText>
+              </View>
+              <ContentText language={name.language} style={[styles.chapterName, styles.rowText]}>
+                {name.text}
+              </ContentText>
+              <View style={[styles.progress, { gap: 7 * fit }]}>
+                <AppText
+                  style={styles.count}
+                >{`${String(chapter.understood)}/${String(total)}`}</AppText>
+                <ChapterRing done={chapter.understood} total={total} />
+              </View>
+              <Animated.View style={[styles.chevron, { width: 24 * fit }, chevron]}>
+                <Icon icon={ChevronDown} colour={colours.mutedText} size={22} />
+              </Animated.View>
+            </>
+          )}
         </Pressable>
         {open ? (
           <Animated.View entering={FadeIn.duration(180)}>
@@ -518,15 +535,20 @@ function MomentRow({
         onPress={() => {
           onLocked(id);
         }}
-        style={({ pressed }) => [row, pressed && styles.pressed]}
+        style={row}
         testID={`moment-${id}`}
       >
-        <View style={[styles.mark, { width: 40 * fit }]}>
-          <LockMark />
-        </View>
-        <ContentText language={name.language} style={[styles.momentName, styles.muted]}>
-          {name.text}
-        </ContentText>
+        {({ pressed }) => (
+          <>
+            <PressGround pressed={pressed} start={6} end={6} top={4} bottom={4} radius={14} />
+            <View style={[styles.mark, { width: 40 * fit }]}>
+              <LockMark />
+            </View>
+            <ContentText language={name.language} style={[styles.momentName, styles.muted]}>
+              {name.text}
+            </ContentText>
+          </>
+        )}
       </Pressable>
     );
   }
@@ -575,14 +597,15 @@ function MomentRow({
         onPress={() => {
           onExplain(id);
         }}
-        style={({ pressed }) => [
-          styles.mark,
-          { width: 40 * fit, minHeight: minTouchSize * fit, borderRadius: 20 * fit },
-          pressed && styles.momentPressed,
-        ]}
+        style={[styles.mark, { width: 40 * fit, minHeight: minTouchSize * fit }]}
         testID={`moment-state-${id}`}
       >
-        <StateSymbol state={item.state} />
+        {({ pressed }) => (
+          <View style={[styles.mark, { width: 40 * fit, height: 40 * fit }]}>
+            <PressGround pressed={pressed} start={0} end={0} radius={20} onTint={now} />
+            <StateSymbol state={item.state} />
+          </View>
+        )}
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -591,28 +614,33 @@ function MomentRow({
         onPress={() => {
           onLesson(id);
         }}
-        style={({ pressed }) => [
-          styles.momentOpen,
-          { minHeight: minTouchSize * fit },
-          pressed && styles.momentPressed,
-        ]}
+        style={[styles.momentOpen, { minHeight: minTouchSize * fit }]}
         testID={`moment-open-${id}`}
       >
-        <View style={[styles.rowText, styles.nameLine, { gap: spacing.s * fit }]}>
-          <ContentText language={name.language} style={styles.momentName}>
-            {name.text}
-          </ContentText>
-          {now ? (
-            <View
-              style={[
-                styles.nowPill,
-                { height: 20 * fit, borderRadius: 10 * fit, paddingHorizontal: spacing.s * fit },
-              ]}
-            >
-              <AppText style={styles.nowText}>{t('book.now')}</AppText>
+        {({ pressed }) => (
+          <>
+            <PressGround pressed={pressed} start={-10} end={0} radius={12} onTint={now} />
+            <View style={[styles.rowText, styles.nameLine, { gap: spacing.s * fit }]}>
+              <ContentText language={name.language} style={styles.momentName}>
+                {name.text}
+              </ContentText>
+              {now ? (
+                <View
+                  style={[
+                    styles.nowPill,
+                    {
+                      height: 20 * fit,
+                      borderRadius: 10 * fit,
+                      paddingHorizontal: spacing.s * fit,
+                    },
+                  ]}
+                >
+                  <AppText style={styles.nowText}>{t('book.now')}</AppText>
+                </View>
+              ) : null}
             </View>
-          ) : null}
-        </View>
+          </>
+        )}
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -724,9 +752,6 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  momentPressed: {
-    opacity: 0.7,
   },
   mark: {
     alignItems: 'center',

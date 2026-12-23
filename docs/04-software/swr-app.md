@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.75
-date: 2026-12-22
+version: 1.81
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 204 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 201 in force, 162 are for the pilot, 35 for the launch and 4 for later.
+This file has 260 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 257 in force, 218 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -104,16 +104,17 @@ rationale: Feedback that arrives at once ties the result to the learner's reason
 
 ### SWR-APP-006 Save a question
 
-The app shall let the learner add the current question to the saved list of the package, or remove it, with one action on the question screen and on the explanation screen.
+The app shall let the learner add the current question to the saved list of the package, or remove it, with one action on the question screen and on the explanation screen of practice and in the review of an exam simulation.
 
 ```req
 id: SWR-APP-006
 title: Save a question
 type: functional
-status: implemented
+status: verified
 priority: should
 phase: pilot
 parents: SYS-005
+sources: D-184
 verification: test
 rationale: Learners return to questions they find hard or interesting.
 ```
@@ -220,7 +221,7 @@ rationale: Every question shall have a picture (D-176). Until WP-147 makes them,
 
 ### SWR-APP-225 Title of a practice session
 
-The app shall show beside the close button of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Mina fel, Sparade frågor or Dagens pass.
+The app shall show beside the close button of a practice session a title that names what it practises: Blandade frågor, the name of its test area, Dina fel, Sparade frågor or Dagens pass.
 
 ```req
 id: SWR-APP-225
@@ -249,7 +250,7 @@ phase: pilot
 parents: SYS-001
 sources: D-176
 verification: test
-rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation gives none, because it must not tell the answer.
+rationale: The learner feels the answer land, as when saving a question (D-176). An exam simulation has haptics of its own, which do not tell the answer (SWR-APP-257).
 ```
 
 ### SWR-APP-227 Setting of haptics
@@ -271,7 +272,7 @@ rationale: Some learners do not want the phone to vibrate (D-176).
 
 ### SWR-APP-217 End of a practice session
 
-When the learner ends a practice session in which they have answered at least one question, the app shall show the end of the session (S44) with its answers, its test area and its minutes, its right answers out of its answers, each answer in the order given as right or wrong, and how many of its questions are now in Mina fel.
+When the learner ends a practice session in which they have answered at least one question, the app shall show the end of the session (S44) with its answers, its test area and its minutes, its right answers out of its answers, each answer in the order given as right or wrong, and how many of its questions are now in Dina fel.
 
 ```req
 id: SWR-APP-217
@@ -303,13 +304,13 @@ verification: test
 rationale: The learner sees that the practice moves the share that Övning and Home show (D-175). Before the 20th answer the estimate is not shown (SWR-APP-175), and the first result on Home marks the 20th answer (SWR-APP-182).
 ```
 
-### SWR-APP-219 Mina fel and Din plan at the end of a session
+### SWR-APP-219 Dina fel and Din plan at the end of a session
 
-The end of a practice session (S44) shall show the questions in Mina fel with how many of them the session added, and today's study minutes against the daily goal, and start a session of Mina fel or open Din plan when the learner taps them.
+The end of a practice session (S44) shall show the questions in Dina fel with how many of them the session added, and today's study minutes against the daily goal, and start a session of Dina fel or open Din plan when the learner taps them.
 
 ```req
 id: SWR-APP-219
-title: Mina fel and Din plan at the end of a session
+title: Dina fel and Din plan at the end of a session
 type: functional
 status: verified
 priority: should
@@ -334,7 +335,7 @@ phase: pilot
 parents: SYS-006
 sources: D-175
 verification: test
-rationale: Mina fel empties as the learner answers each mistake right, and the end says so (D-175).
+rationale: Dina fel empties as the learner answers each mistake right, and the end says so (D-175).
 ```
 
 ### SWR-APP-223 Zoom buttons
@@ -587,18 +588,19 @@ rationale: Learners learn most from the questions they got wrong.
 
 ### SWR-APP-022 Extended time
 
-Before an exam simulation in a package whose exam format lists extended time limits, the app shall let the learner choose the normal time limit or one of the extended limits, and shall run the exam with the chosen limit.
+Before an exam simulation in a package whose exam format lists extended time limits, the app shall let the learner choose the normal time limit or one of the extended limits, shall run the exam with the chosen limit, and shall keep the choice on the device for the next exam simulation of the same learner.
 
 ```req
 id: SWR-APP-022
 title: Extended time
 type: functional
-status: implemented
+status: verified
 priority: should
 phase: pilot
 parents: SYS-018
+sources: D-184
 verification: test
-rationale: Trafikverket offers adapted tests with extended time, for example for dyslexia.
+rationale: Trafikverket offers adapted tests with extended time, for example for dyslexia. A learner who has it at the official test chooses it once (D-184).
 ```
 
 ### SWR-APP-023 One question per knowledge point
@@ -615,6 +617,263 @@ phase: pilot
 parents: SYS-019
 verification: test
 rationale: Two questions about the same fact waste test coverage.
+```
+
+In SWR-APP-241 to SWR-APP-252, the learner's exams are the submitted exam simulations on the device of the kind that the learner may start: whole exams with access to the package, and free exams without it (SWR-APP-096). A missed question is one that the learner answered wrong or left without an answer.
+
+### SWR-APP-241 Latest exam on Prov
+
+Prov (S33) shall show on top whether the learner passed the latest of the learner's exams, its number of correct scored answers on a bar against the pass mark, and its minutes out of its time limit, and before the first exam that the first exam is where to begin.
+
+```req
+id: SWR-APP-241
+title: Latest exam on Prov
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017
+sources: D-184
+verification: test
+rationale: The learner sees at once where the latest exam left them, as the card on top of every part shows where the learner stands (D-175, D-183, D-184).
+```
+
+### SWR-APP-242 Dina prov
+
+Prov (S33) shall list the learner's exams, the newest first, each with its day, its minutes and its number of correct scored answers on a bar against the pass mark, shall open the result of the exam that the learner taps, and from the fifth exam on shall fold all but the three newest into one row, which opens and closes on a tap.
+
+```req
+id: SWR-APP-242
+title: Dina prov
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017
+sources: D-184
+verification: test
+rationale: The bars under each other show the way towards the pass mark, and an earlier exam can be gone through again (D-184). A learner who takes many exams must not scroll past all of them, so the PO asked on 2026-12-23 that the list folds. The exams stay on the phone where they were taken in the pilot, as the approved flow says.
+```
+
+### SWR-APP-243 How an exam goes
+
+Before the learner's first exam, Prov (S33) shall say how an exam goes: the questions, with the mark on a question to see again, the submission with its result, and the practice of the missed questions.
+
+```req
+id: SWR-APP-243
+title: How an exam goes
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-012, SYS-017
+sources: D-184
+verification: test
+rationale: A learner who has not taken an exam knows what waits before they start one, and the list of exams has no empty place (D-184).
+```
+
+### SWR-APP-244 The real test on Prov
+
+Prov (S33) shall show the planned test date with the days left until it, shall let the learner choose, change and remove the date until that day, and from that day on shall open the report of the official result (SWR-APP-056).
+
+```req
+id: SWR-APP-244
+title: The real test on Prov
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045, SYS-051
+sources: D-184
+verification: test
+rationale: The day of the real test belongs where the learner prepares for it, and the learner can move it there when the booking changes (D-184).
+```
+
+### SWR-APP-245 Practice of an exam's missed questions
+
+From Prov (S33) for the latest exam, and from the result (S14) of each exam, the app shall let the learner start a practice session with the missed questions of that exam that the learner has not answered since and may practise.
+
+```req
+id: SWR-APP-245
+title: Practice of an exam's missed questions
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-006, SYS-017
+sources: D-184
+verification: test
+rationale: The mistakes of an exam are the shortest way to a better one, so their practice is one tap from the result (D-167, D-184).
+```
+
+### SWR-APP-246 One start for every exam
+
+Wherever the learner starts a new exam simulation, from Prov, Övning, Din plan or Home, the app shall first show the same sheet (S11) with the number of questions and how many of them are scored, the pass mark, the time limit, that right and wrong show only after the submission, and that the time runs on when the learner leaves the app.
+
+```req
+id: SWR-APP-246
+title: One start for every exam
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-012, SYS-014, SYS-015
+sources: D-184
+verification: test
+rationale: The learner meets the same start everywhere, and a tap by mistake never starts an exam (D-170, D-184).
+```
+
+### SWR-APP-247 Mark a question
+
+In an exam simulation, the app shall let the learner mark a question and take the mark away until the submission, shall keep the marks through a restart of the app, and shall show the marked questions in the overview.
+
+```req
+id: SWR-APP-247
+title: Mark a question
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-016
+sources: D-184
+verification: test
+rationale: The official test lets the learner mark a question and answer it at the end, as Trafikverket says in the texts of its podcast Klar för körkort, so the learner practises that too (D-184).
+```
+
+### SWR-APP-248 Next step of the overview
+
+While an exam simulation has questions without an answer, the main button of its overview shall open the first of them, and once every question has an answer, the button shall submit the exam after the confirmation of the submission.
+
+```req
+id: SWR-APP-248
+title: Next step of the overview
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-016
+sources: D-184
+verification: test
+rationale: A question without an answer counts as wrong, so the way to it stands first, while the learner can still submit at any time (D-184).
+```
+
+### SWR-APP-249 End of an exam without a result
+
+The app shall let the learner end an exam simulation in progress without a result, after a sheet that says so: the app shall then record the answers given as practice answers, and shall not count the exam among the learner's exams.
+
+```req
+id: SWR-APP-249
+title: End of an exam without a result
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-016, SYS-006
+sources: D-184
+verification: test
+rationale: A learner who is interrupted must not get a result that says nothing about them, and must not lose the answers either (D-184).
+```
+
+### SWR-APP-250 Time that runs out
+
+The app shall change the colours of the remaining time of an exam simulation step by step as the time runs out, from black when 30 % of the exam's time is left, through the colour of what needs care (SWR-APP-203) at 10 % to red at the end, beside lines that shorten with the time left, without animation, sound or haptic.
+
+```req
+id: SWR-APP-250
+title: Time that runs out
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-015, SYS-062
+sources: D-184, D-187
+verification: test
+rationale: The learner sees more and more clearly that the exam is ending, without being stressed, and the time and the lines tell it without the colour (D-187).
+```
+
+### SWR-APP-251 The result in one word
+
+The app shall say how an exam went with the word Godkänd or Underkänd, in the colour of its meaning, in its result (S14), on top of Prov (S33) and on Prov's door on Home, and with a symbol beside the word in S14 and S33.
+
+```req
+id: SWR-APP-251
+title: The result in one word
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017, SYS-062
+sources: D-184
+verification: test
+rationale: The PO asked for the one word in place of the distance to the pass mark (D-184), and the same word everywhere leaves no doubt.
+```
+
+### SWR-APP-252 Gain since the exam before
+
+The result of an exam shall say how many more correct scored answers it has than the learner's exam before it, when it has more.
+
+```req
+id: SWR-APP-252
+title: Gain since the exam before
+type: functional
+status: verified
+priority: could
+phase: pilot
+parents: SYS-017
+sources: D-184
+verification: test
+rationale: The learner sees that the practice between two exams helped (D-184). A lower score is not commented on, because the bar already shows it.
+```
+
+### SWR-APP-253 Moments behind the mistakes
+
+The result of an exam simulation shall show the moments of its missed questions, those with the most missed questions first, each with their number, the state of the moment (SWR-APP-163) and the way to its lesson.
+
+```req
+id: SWR-APP-253
+title: Moments behind the mistakes
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017, SYS-209
+sources: D-184
+verification: test
+rationale: The result says which rules to read again and not only which questions went wrong (D-184), which the official test does not tell.
+```
+
+### SWR-APP-254 Review of the missed questions or of all
+
+The review of an exam simulation shall let the learner go through only its missed questions or every question, and shall show every question in an overview as right, wrong or without an answer, from which the learner opens any of them.
+
+```req
+id: SWR-APP-254
+title: Review of the missed questions or of all
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017
+sources: D-184
+verification: test
+rationale: After an exam the learner first wants the mistakes, and the corrected answer sheet shows the whole exam at once (D-184).
+```
+
+### SWR-APP-255 Stretch up to the pass mark
+
+On each bar that shows a share of right answers under the pass mark against the pass mark, the app shall show the stretch between the share and the pass mark in a pale tone of the bar's colour.
+
+```req
+id: SWR-APP-255
+title: Stretch up to the pass mark
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-017, SYS-028
+sources: D-184, D-185
+verification: test
+rationale: The learner sees how far it is to the pass mark, and not only where they stand (D-185).
 ```
 
 ## 4. Adaptive practice and readiness
@@ -1137,7 +1396,7 @@ rationale: The questions need no field of their own, so the rule holds for every
 
 ### SWR-APP-239 Ways to the coach conversations
 
-The app shall lead to the page of the coach conversations from Övning, from the start of an exam when the package has coach conversations, and from the road sign library, with the choice road signs made, when the package has coach conversations about road signs.
+The app shall lead to the page of the coach conversations from Övning, from Prov (S33) when the package has coach conversations, and from the road sign library, with the choice road signs made, when the package has coach conversations about road signs.
 
 ```req
 id: SWR-APP-239
@@ -1147,7 +1406,7 @@ status: verified
 priority: should
 phase: pilot
 parents: SYS-029
-sources: D-180
+sources: D-180, D-184
 verification: test
 rationale: The way stands only where the questions come from, as the PO asked on 2026-12-22.
 ```
@@ -1260,13 +1519,13 @@ The app shall let the learner set, change and remove a planned date for the offi
 id: SWR-APP-049
 title: Planned test date
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-052, SYS-177
-sources: D-140
+sources: D-140, D-184, D-185
 verification: test
-rationale: The study plan and the result prompt depend on the date. A new learner gives it among the first questions (SWR-APP-154), and the settings change or remove it (D-140).
+rationale: The study plan and the result prompt depend on the date. A new learner gives it among the first questions (SWR-APP-154), and Prov and Din plan change it or take it away (D-184, D-185).
 ```
 
 ### SWR-APP-050 Daily goal
@@ -1324,18 +1583,19 @@ rationale: Video is deferred (D-011), but the app shall support it when the cont
 
 ### SWR-APP-053 Error report from a question
 
-The app shall let the learner report a suspected error from every question screen and explanation, with one category from a fixed list and an optional comment of up to 500 characters.
+The app shall let the learner report a suspected error from the explanation of every question in practice and in the review of an exam simulation, with one category from a fixed list and an optional comment of up to 500 characters.
 
 ```req
 id: SWR-APP-053
 title: Error report from a question
 type: functional
-status: implemented
+status: verified
 priority: must
 phase: pilot
 parents: SYS-048
+sources: D-175, D-184
 verification: test
-rationale: Reports from learners find errors that verification missed.
+rationale: Reports from learners find errors that verification missed. The learner reports once the explanation shows, and not during an exam simulation, whose time belongs to the test (D-184).
 ```
 
 ### SWR-APP-054 Error report sent later when offline
@@ -1529,7 +1789,7 @@ rationale: A learner reads in one language and checks a hard question in the one
 
 ### SWR-APP-216 One language button
 
-When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; in a practice session, on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
+When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
 
 ```req
 id: SWR-APP-216
@@ -1539,9 +1799,9 @@ status: verified
 priority: should
 phase: pilot
 parents: SYS-056
-sources: D-117, D-175
+sources: D-117, D-175, D-187
 verification: test
-rationale: One button in the round tools at the top replaces two pills, and its name says where it leads (D-175). The switch keeps the answer, as SWR-APP-062 asks.
+rationale: One button in the round tools at the top replaces two pills, and its name says where it leads (D-175). The switch keeps the answer, as SWR-APP-062 asks. The button has one place in practice, in an exam and in its review, so a learner who has chosen a language never looks for it (D-187).
 ```
 
 ## 9. Read-aloud
@@ -2680,7 +2940,7 @@ rationale: Familiar formats avoid misunderstandings, for example of dates.
 
 ### SWR-APP-120 In-app survey
 
-When the sync response contains a survey for the learner, the app shall show the survey once at the next app start and let the learner answer or dismiss it.
+When the sync response contains a survey for the learner, the app shall show the survey once, at the next app start without an exam simulation in progress, and let the learner answer or dismiss it.
 
 ```req
 id: SWR-APP-120
@@ -2690,7 +2950,7 @@ status: implemented
 priority: must
 phase: pilot
 parents: SYS-120
-sources: D-040
+sources: D-040, D-188
 verification: test
 rationale: The pilot exit criteria rely on survey answers (D-040).
 ```
@@ -3345,7 +3605,7 @@ rationale: A learner who has studied shows first what they know, and reads the l
 
 ### SWR-APP-169 Next step
 
-When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the wrong answers of the latest exam simulation, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those answers whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is kortklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
+When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the missed questions of the latest exam simulation, answered wrong or left without an answer, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those questions whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is kortklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
 
 ```req
 id: SWR-APP-169
@@ -3355,7 +3615,7 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-211, SYS-220
-sources: D-148, D-153, D-155, D-165, D-167
+sources: D-148, D-153, D-155, D-165, D-167, D-184
 verification: test
 rationale: Home shows the next step with Börja (D-148). The plan reads all of the learner's data after every step and goes to the weakest spot first (D-167). The mistakes of an exam simulation come first wherever the learner took it, and the checks of the moments behind them show whether the learner has understood the rule and not only the answer (D-165). A day starts with what the learner has not understood and then goes on with new moments, so that the plan mends the gaps without standing still (D-167).
 ```
@@ -3825,7 +4085,7 @@ rationale: A step done answers a tap with what it gave, in the place that alread
 
 ### SWR-APP-210 Pages of the plan
 
-The app shall offer on Din plan four pages, each with what it holds: Alla moment with the number of moments and test areas, Framsteg with the likely score or the answers left before it, Mina fel with the number of questions whose latest answer was wrong, and Sparade frågor with the number of saved questions. A page without questions shall not open.
+The app shall offer on Din plan four pages, each with what it holds: Alla moment with the number of moments and test areas, Framsteg with the likely score or the answers left before it, Dina fel with the number of questions whose latest answer was wrong, and Sparade frågor with the number of saved questions. A page without questions shall not open.
 
 ```req
 id: SWR-APP-210
@@ -4078,6 +4338,91 @@ verification: test
 rationale: The plan goes to the weak spots first (D-167). A wrong answer is a weak spot until the learner answers the question right, and a question answered right whose mastery is still low is one too. A question answered right that is only due for repetition is not: the warm-up and the steps of a learner who is kortklar repeat those (SWR-APP-169, SWR-APP-180).
 ```
 
+### SWR-APP-256 The test day on Din plan
+
+With a planned test date, Din plan (S32) shall show its day on the leaf of a calendar beside the title, and shall open the calendar of the test date when the learner taps it, until the test day.
+
+```req
+id: SWR-APP-256
+title: The test day on Din plan
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-045
+sources: D-185
+verification: test
+rationale: The plan's title names the day, so the learner changes the day where they read it (D-185, SWR-APP-049).
+```
+
+### SWR-APP-257 Haptics of an exam
+
+In an exam simulation, the app shall give one haptic when the learner chooses an option, the same for every option, and another one when the learner presses a button at the top or at the bottom of its pages, on its overview, in its sheets or in its popup, the same for all of them and also in the review of the exam, unless the learner has turned haptics off.
+
+```req
+id: SWR-APP-257
+title: Haptics of an exam
+type: functional
+status: verified
+priority: could
+phase: pilot
+parents: SYS-014
+sources: D-186, D-187, D-188
+verification: test
+rationale: The learner feels each step of the exam, and the haptics do not tell whether an answer is right (D-186, SWR-APP-015).
+```
+
+### SWR-APP-258 Question about an exam in progress
+
+When the app opens or returns from the background while an exam simulation has time left and its page is not open, the app shall show the learner how many of its questions have an answer and the time left, and let the learner go on with it or leave it for later.
+
+```req
+id: SWR-APP-258
+title: Question about an exam in progress
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-015, SYS-016
+sources: D-188
+verification: test
+rationale: The time of an exam goes on without the learner, who may have opened the app for something else (D-188).
+```
+
+### SWR-APP-259 Message that the time of an exam is over
+
+When the app has submitted an exam simulation at its time limit (SWR-APP-017) while the page of the exam was not open, the app shall tell the learner so without saying whether they passed, and let the learner open the result or close the message.
+
+```req
+id: SWR-APP-259
+title: Message that the time of an exam is over
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-015
+sources: D-188
+verification: test
+rationale: The learner knows what happened to the exam, and chooses when to see the result (D-188).
+```
+
+### SWR-APP-260 One window at a time
+
+The app shall open a window that comes by itself only when no window has been open for 500 ms, and the one about an exam simulation (SWR-APP-258, SWR-APP-259) before the others: the first result (SWR-APP-182), the end of an access (SWR-APP-144), the survey (SWR-APP-120) and the reason after a break (SWR-APP-121).
+
+```req
+id: SWR-APP-260
+title: One window at a time
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-015, SYS-120, SYS-121, SYS-174
+sources: D-188
+verification: test
+rationale: An iPhone shows one window at a time, so a second one would never appear (D-188).
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -4158,3 +4503,9 @@ rationale: The plan goes to the weak spots first (D-167). A wrong answer is a we
 | 1.73 | 2026-12-22 | The PO accepted SWR-APP-228 to SWR-APP-239 on 2026-12-22 after testing them on the phone. They are verified, because TC-APP-185 to TC-APP-196 passed (WP-149, WP-151). |
 | 1.74 | 2026-12-22 | D-183 adds SWR-APP-240: Teorikunskap shows the moments understood out of all in its card on top, as a figure and a bar (WP-152). |
 | 1.75 | 2026-12-22 | The PO accepted SWR-APP-240 on the phone on 2026-12-22. It is verified, because TC-APP-197 passed (WP-152). |
+| 1.76 | 2026-12-23 | Change request for Prov and a whole exam (D-184) and for the pages already built (D-185), whose design the PO approved on 2026-12-23 in WP-126. SWR-APP-241 to SWR-APP-254 are new: the latest exam, Dina prov, how an exam goes, the real test and the practice of the missed questions on Prov (S33), one start for every exam, the mark on a question, the next step of the overview, the end of an exam without a result, the last five minutes, and the result with its one word, its gain, the moments behind the mistakes and the two ways through the review. SWR-APP-255 shows the stretch up to the pass mark, and SWR-APP-256 the test day on Din plan. SWR-APP-022 keeps the chosen time limit for the next exam. SWR-APP-053 reports an error from the explanation in practice and in the review, and no longer from the questions of an exam. SWR-APP-006 saves a question in the review too. SWR-APP-239 leads to the coach conversations from Prov in place of the start of an exam. SWR-APP-169 counts a question that the learner left without an answer among the exam's mistakes in the plan too, as its result does, so that Din plan and Prov give the same number. These five go back to review for the PO's acceptance. SWR-APP-210, SWR-APP-217, SWR-APP-219 and SWR-APP-225 name Dina fel in place of Mina fel, and the rationale of SWR-APP-049 names Prov and Din plan. |
+| 1.77 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: SWR-APP-257 gives an exam a haptic for each choice, the same for every option, and another for Hoppa över. The rationale of SWR-APP-226 names it in place of saying that an exam gives none; its statement stands. |
+| 1.78 | 2026-12-23 | The PO accepted SWR-APP-241 to SWR-APP-257 and the changes to SWR-APP-006, SWR-APP-022, SWR-APP-053, SWR-APP-169 and SWR-APP-239 on 2026-12-23, after testing Prov on the phone. They are verified, because TC-APP-133, TC-APP-196 and TC-APP-198 to TC-APP-212 passed. SWR-APP-049 is verified with them: Prov and Din plan change and remove the test date, and TC-APP-200 and TC-APP-211 passed (WP-126). |
+| 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, SWR-APP-257 gives Nästa and Föregående the haptic of Hoppa över, and SWR-APP-216 keeps the language button on every question of an exam and of its review, as in practice. They are in review until the PO has tested them (WP-126). |
+| 1.80 | 2026-12-23 | D-188, as the PO asked in chat: SWR-APP-258 asks about an exam in progress when the app opens, SWR-APP-259 tells that the time of an exam ran out, and SWR-APP-260 lets the windows that come by themselves show one at a time. SWR-APP-257 gives every button of an exam and of its review the haptic of Hoppa över, and SWR-APP-120 keeps a survey for a start without an exam in progress. They are in review until the PO has tested them (WP-126). |
+| 1.81 | 2026-12-23 | The PO accepted SWR-APP-258 to SWR-APP-260 and the changes to SWR-APP-120, SWR-APP-216, SWR-APP-250 and SWR-APP-257 on 2026-12-23 (D-187, D-188). SWR-APP-216, SWR-APP-250 and SWR-APP-257 to SWR-APP-260 are verified, because TC-APP-172, TC-APP-206, TC-APP-212 and TC-APP-214 to TC-APP-216 passed, and SWR-APP-120 is implemented again (WP-126). |

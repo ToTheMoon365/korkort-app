@@ -11,8 +11,9 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize, partSizes } from '../design/tokens';
-import { provisionOf } from '../practice/Feedback';
+import { provisionOf } from '../practice/legalBasis';
 
 import { bookColours } from './bookColours';
 
@@ -65,8 +66,6 @@ interface SourceLineProps {
   onOpen: (provisionId: string) => void;
   /** The ink of the part, in which the scale and the sections stand: Boken's unless the page says otherwise. */
   ink?: string;
-  /** The pill of the part, which a section shows while it is pressed: Boken's unless the page says otherwise. */
-  pill?: string;
   testID?: string;
 }
 
@@ -83,7 +82,6 @@ export function SourceLine({
   provisions,
   onOpen,
   ink = bookColours.ink,
-  pill = bookColours.pill,
   testID,
 }: SourceLineProps) {
   const { t } = useTranslation();
@@ -147,17 +145,25 @@ export function SourceLine({
                       onPress={() => {
                         onOpen(provision.id);
                       }}
-                      style={({ pressed }) => [
-                        {
-                          minHeight: lineHeight * fit,
-                          minWidth: (minTouchSize - 12) * fit,
-                          borderRadius: 4 * fit,
-                        },
-                        pressed && { backgroundColor: pill },
-                      ]}
+                      style={{
+                        minHeight: lineHeight * fit,
+                        minWidth: (minTouchSize - 12) * fit,
+                      }}
                       testID={`source-${provision.id}`}
                     >
-                      {section}
+                      {({ pressed }) => (
+                        <>
+                          <PressGround
+                            pressed={pressed}
+                            start={-4}
+                            end={-4}
+                            top={-3}
+                            bottom={-3}
+                            radius={8}
+                          />
+                          {section}
+                        </>
+                      )}
                     </Pressable>
                   )}
                 </Fragment>

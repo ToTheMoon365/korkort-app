@@ -4,20 +4,26 @@ import { loadTestPackage } from '@kortklar/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
+  addStudyTime,
   answerEvents,
   answerExamQuestion,
+  endExamWithoutResult,
   examOutcome,
   installRelease,
+  markExamQuestion,
   migrate,
   ongoingExam,
   publishedQuestions,
+  questionOutcomes,
   recordAnswer,
   schemaVersion,
   sessionAnswers,
   startExam,
   storedExam,
+  studiedActivities,
   submitExam,
   submittedExamIds,
+  submittedExams,
   type Database,
   type StoredExam,
 } from '../src/index.ts';
@@ -129,6 +135,7 @@ describe('an exam in progress (SWR-APP-018, SWR-APP-019)', () => {
       endsAt: start + 10 * minute,
       submittedAt: undefined,
       answers: {},
+      marked: [],
     });
     expect(exam.questionIds).toHaveLength(12);
 
@@ -166,6 +173,7 @@ describe('an exam in progress (SWR-APP-018, SWR-APP-019)', () => {
       'endsAt',
       'free',
       'id',
+      'marked',
       'package',
       'questionIds',
       'release',
@@ -404,6 +412,176 @@ describe('the result (SWR-APP-020)', () => {
   });
 });
 
+describe('the marks on questions (SWR-APP-247)', () => {
+  it('TC-APP-203 keeps the marks through a restart in the order of the exam, takes one away, and forgets them at the submission', () => {
+    const db = newStore();
+    const exam = begin(db);
+    const [first, second, third] = [0, 1, 2].map((index) => questionAt(exam, index)) as [
+      string,
+      string,
+      string,
+    ];
+    markExamQuestion(db, exam.id, { questionId: third, marked: true });
+    markExamQuestion(db, exam.id, { questionId: first, marked: true });
+    markExamQuestion(db, exam.id, { questionId: first, marked: true });
+
+    // The app opens the store again at its next start.
+    migrate(db);
+    expect(ongoingExam(db)?.marked).toEqual([first, third]);
+    markExamQuestion(db, exam.id, { questionId: first, marked: false });
+    markExamQuestion(db, exam.id, { questionId: second, marked: false });
+    expect(storedExam(db, exam.id)?.marked).toEqual([third]);
+    expect(storedExam(db, exam.id)?.answers).toEqual({});
+
+    answer(db, exam, [0, 1, 2], 'right');
+    const submitted = submitExam(db, exam.id, { now: start + minute, randomBytes });
+    expect(submitted.marked).toEqual([]);
+    expect(db.getAllSync('SELECT * FROM exam_marks', [])).toEqual([]);
+    expect(answerEvents(db, 'test')).toHaveLength(3);
+  });
+
+  it('refuses a mark on a question outside the exam, and on a submitted exam', () => {
+    const db = newStore();
+    const exam = begin(db);
+    const outside = publishedQuestions(db, 'test').find(
+      (question) => !exam.questionIds.includes(question.id),
+    );
+    expect(() => {
+      markExamQuestion(db, exam.id, { questionId: outside?.id ?? '', marked: true });
+    }).toThrow(/is not in exam/);
+    submitExam(db, exam.id, { now: start + minute, randomBytes });
+    expect(() => {
+      markExamQuestion(db, exam.id, { questionId: questionAt(exam, 0), marked: true });
+    }).toThrow(`Exam ${exam.id} has been submitted.`);
+  });
+});
+
+describe('the end of an exam without a result (SWR-APP-249)', () => {
+  it('TC-APP-205 keeps the answers as practice, and leaves no exam behind', () => {
+    const db = newStore();
+    const exam = begin(db);
+    answer(db, exam, [0, 1], 'right');
+    answer(db, exam, [2], 'wrong');
+    markExamQuestion(db, exam.id, { questionId: questionAt(exam, 4), marked: true });
+    addStudyTime(db, {
+      package: 'test',
+      activityId: exam.id,
+      activity: 'exam',
+      day: '2026-12-10',
+      from: start,
+      to: start + 2 * minute,
+      questions: 3,
+    });
+
+    endExamWithoutResult(db, exam.id, { now: start + 2 * minute, randomBytes });
+
+    expect(ongoingExam(db)).toBeUndefined();
+    expect(storedExam(db, exam.id)).toBeUndefined();
+    expect(submittedExamIds(db, 'test')).toEqual(new Set());
+    expect(submittedExams(db, 'test')).toEqual([]);
+    expect(db.getAllSync('SELECT * FROM exam_answers', [])).toEqual([]);
+    expect(db.getAllSync('SELECT * FROM exam_marks', [])).toEqual([]);
+    expect(answerEvents(db, 'test').map((event) => [event.questionId, event.correct])).toEqual([
+      [questionAt(exam, 0), true],
+      [questionAt(exam, 1), true],
+      [questionAt(exam, 2), false],
+    ]);
+    // Its study time counts as practice, so that Din plan shows no exam done.
+    expect(studiedActivities(db, 'test', '2026-12-10')).toEqual([
+      {
+        activityId: exam.id,
+        activity: 'practice',
+        day: '2026-12-10',
+        minutes: 2,
+        questions: 3,
+      },
+    ]);
+    // The next exam can start.
+    expect(begin(db, assembled(db, 2)).submittedAt).toBeUndefined();
+  });
+
+  it('refuses to end an exam that has been submitted', () => {
+    const db = newStore();
+    const exam = begin(db);
+    submitExam(db, exam.id, { now: start + minute, randomBytes });
+    expect(() => {
+      endExamWithoutResult(db, exam.id, { now: start + 2 * minute, randomBytes });
+    }).toThrow(`Exam ${exam.id} has been submitted.`);
+  });
+});
+
+describe('the exams of the learner (SWR-APP-241, SWR-APP-242, SWR-APP-254)', () => {
+  it('lists the submitted exams, the newest first, with the result and the time that each took', () => {
+    const db = newStore();
+    const paper = assembled(db);
+    const first = begin(db, paper);
+    const scored = first.questionIds.flatMap((id, index) =>
+      paper.key.scoredIds.includes(id) ? [index] : [],
+    );
+    answer(db, first, scored.slice(0, 5), 'right');
+    answer(db, first, scored.slice(5), 'wrong');
+    submitExam(db, first.id, { now: start + 7 * minute, randomBytes });
+    // An exam whose time ran out took the whole time.
+    const second = startExam(
+      db,
+      { package: 'test', assembled: assembled(db, 2), timeLimitMinutes: 15 },
+      { now: start + 60 * minute, random: randomBytes(10) },
+    );
+    submitExam(db, second.id, { now: start + 200 * minute, randomBytes });
+    // An exam in progress is not in the list.
+    startExam(
+      db,
+      { package: 'test', assembled: assembled(db, 3), timeLimitMinutes: 10 },
+      { now: start + 300 * minute, random: randomBytes(10) },
+    );
+
+    expect(submittedExams(db, 'test')).toEqual([
+      {
+        id: second.id,
+        submittedAt: start + 75 * minute,
+        tookMs: 15 * minute,
+        timeLimitMinutes: 15,
+        free: false,
+        scored: 10,
+        correctScored: 0,
+        passMark: 8,
+        passed: false,
+      },
+      {
+        id: first.id,
+        submittedAt: start + 7 * minute,
+        tookMs: 7 * minute,
+        timeLimitMinutes: 10,
+        free: false,
+        scored: 10,
+        correctScored: 5,
+        passMark: 8,
+        passed: false,
+      },
+    ]);
+    expect(submittedExams(db, 'other')).toEqual([]);
+  });
+
+  it('tells how the learner did on each question of a submitted exam, in its order', () => {
+    const db = newStore();
+    const exam = begin(db);
+    answer(db, exam, [0, 3], 'right');
+    answer(db, exam, [1], 'wrong');
+    expect(questionOutcomes(db, exam.id)).toBeUndefined();
+    submitExam(db, exam.id, { now: start + 5 * minute, randomBytes });
+
+    const outcomes = questionOutcomes(db, exam.id) ?? new Map();
+    expect([...outcomes.keys()]).toEqual(exam.questionIds);
+    expect([...outcomes.values()].slice(0, 5)).toEqual([
+      'right',
+      'wrong',
+      'no answer',
+      'right',
+      'no answer',
+    ]);
+  });
+});
+
 describe('the schema of the exams', () => {
   it('upgrades a store of version 1 without losing its answers', () => {
     const db = newStore();
@@ -414,6 +592,7 @@ describe('the schema of the exams', () => {
     );
     // Takes the store back to version 1, as an earlier app left it.
     db.execSync(`
+      DROP TABLE exam_marks;
       DROP TABLE coach_exchanges;
       DROP TABLE study_time;
       DROP TABLE check_answers;
@@ -437,7 +616,7 @@ describe('the schema of the exams', () => {
     migrate(db);
 
     expect(db.getAllSync('PRAGMA user_version', [])).toEqual([{ user_version: schemaVersion }]);
-    expect(schemaVersion).toBe(10);
+    expect(schemaVersion).toBe(11);
     expect(answerEvents(db, 'test')).toEqual([event]);
     expect(begin(db).submittedAt).toBeUndefined();
   });

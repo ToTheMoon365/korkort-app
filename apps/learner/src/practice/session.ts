@@ -25,7 +25,9 @@ export type PracticeScope =
   | { kind: 'mistakes' }
   | { kind: 'saved' }
   /** A step of Din plan: the questions that the plan chose for it, each once (S32). */
-  | { kind: 'step'; step: PracticeStep; questions: readonly string[] };
+  | { kind: 'step'; step: PracticeStep; questions: readonly string[] }
+  /** The questions that the learner missed in an exam and has not answered since, each once (SWR-APP-245). */
+  | { kind: 'exam'; questions: readonly string[] };
 
 /** The part of a question that the choice of a scope needs. */
 interface ScopedQuestion {
@@ -37,8 +39,9 @@ interface ScopedQuestion {
  * The questions of a new session, from the release on the device
  * (SWR-APP-002): all the package's questions, those of one test area
  * (SWR-APP-001), those whose most recent answer was wrong (SWR-APP-008), or
- * those that the learner saved (SWR-APP-007), or those that Din plan chose
- * for a step, in the plan's order.
+ * those that the learner saved (SWR-APP-007), those that Din plan chose for
+ * a step, in the plan's order, or those that the learner missed in an exam,
+ * in the exam's order (SWR-APP-245).
  *
  * @param saved The IDs of the package's saved questions.
  */
@@ -48,7 +51,7 @@ export function sessionQuestions(
   events: readonly AnswerEvent[],
   saved: readonly string[] = [],
 ): string[] {
-  if (scope.kind === 'step') {
+  if (scope.kind === 'step' || scope.kind === 'exam') {
     const offered = new Set(questions.map((question) => question.id));
     return scope.questions.filter((id) => offered.has(id));
   }
@@ -80,13 +83,13 @@ export interface NextQuestionRequest {
  * The next question of the session, which the core chooses adaptively
  * (SWR-APP-025). A session of mistakes practises only the questions whose
  * most recent answer is still wrong, so it ends when the learner has
- * answered each of them right. A step of Din plan takes its questions once
- * each, in the plan's order, which puts what the learner needs most first.
- * Undefined when no question is left.
+ * answered each of them right. A step of Din plan and the missed questions
+ * of an exam come once each, in their order. Undefined when no question is
+ * left.
  */
 export function nextQuestion(request: NextQuestionRequest, random: Random): string | undefined {
   const { scope, questions, events, sessionId, now } = request;
-  if (scope.kind === 'step') {
+  if (scope.kind === 'step' || scope.kind === 'exam') {
     const answered = new Set(
       events.filter((event) => event.sessionId === sessionId).map((event) => event.questionId),
     );
@@ -94,6 +97,18 @@ export function nextQuestion(request: NextQuestionRequest, random: Random): stri
   }
   const open = scope.kind === 'mistakes' ? mistakes(events, questions) : questions;
   return nextAdaptiveQuestion({ scope: open, events, sessionId, now }, random);
+}
+
+/**
+ * What Öva vidare starts after a session: one of the same kind, the questions
+ * of an exam that are left when the learner ended that session early, or
+ * mixed questions after a step of Din plan and once no mistake is left.
+ *
+ * @param left The questions of the session that the learner has not answered in it.
+ */
+export function scopeAfter(scope: PracticeScope, left: readonly string[]): PracticeScope {
+  if (scope.kind === 'exam' && left.length > 0) return { kind: 'exam', questions: left };
+  return scope.kind === 'area' || scope.kind === 'saved' ? scope : { kind: 'all' };
 }
 
 /** The answers and the correct answers of one session, for the counter on the screen. */
@@ -108,12 +123,13 @@ export function sessionCounts(
 /**
  * The activity whose study time a session counts (SWR-APP-173): the practice
  * of mistakes or of saved questions, the warm-up, or otherwise practice. The
- * wrong answers of an exam are mistakes.
+ * missed questions of an exam are mistakes.
  */
 export function studyActivityOf(scope: PracticeScope): StudyActivity {
   if (scope.kind === 'step') {
     return scope.step === 'warm-up' || scope.step === 'mistakes' ? scope.step : 'practice';
   }
+  if (scope.kind === 'exam') return 'mistakes';
   return scope.kind === 'mistakes' || scope.kind === 'saved' ? scope.kind : 'practice';
 }
 
@@ -124,6 +140,8 @@ export function scopeParams(scope: PracticeScope): Record<string, string> {
       return { scope: 'area', area: scope.testArea };
     case 'step':
       return { scope: 'step', step: scope.step, questions: scope.questions.join(',') };
+    case 'exam':
+      return { scope: 'exam', questions: scope.questions.join(',') };
     default:
       return { scope: scope.kind };
   }
@@ -144,6 +162,7 @@ export function scopeFromParams(
   if (kind === 'step' && step !== undefined && questions.length > 0) {
     return { kind: 'step', step, questions };
   }
+  if (kind === 'exam' && questions.length > 0) return { kind: 'exam', questions };
   if (kind === 'mistakes') return { kind: 'mistakes' };
   if (kind === 'saved') return { kind: 'saved' };
   if (kind === 'area' && area !== undefined && area !== '') return { kind: 'area', testArea: area };

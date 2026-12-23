@@ -16,8 +16,8 @@ export const bookColours = {
   line: '#a3c35c',
   /** Texts in Boken's colour, on its tint and its pill. */
   ink: '#46591a',
-  /** The track of a chapter's ring. */
-  ringTrack: '#e3e9d9',
+  /** The track of a chapter's ring, #e3e9d9 on white, which also shows on the ground of a press. */
+  ringTrack: 'rgba(143, 167, 103, 0.25)',
   /** The green of progress, which fills a chapter's ring. */
   ring: meaningColours.good.mark,
   /** The line between the moments of a chapter. */

@@ -17,6 +17,7 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+import { beginExam } from '../test/exams';
 
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -125,10 +126,14 @@ async function wait(ms: number) {
   });
 }
 
-/** Starts the app on the start screen, and lets it read the session and sync. */
+/** How long a prompt waits for its turn among the windows of the app (windowTurn.ts). */
+const turn = 500;
+
+/** Starts the app on the start screen, and lets it read the session and sync, and a prompt come. */
 async function startApp() {
   await renderRouter(routes, { initialUrl: '/' });
   await wait(0);
+  await wait(turn);
 }
 
 /** Ends the app, as when the learner closes it, and lets a minute pass. */
@@ -156,6 +161,7 @@ async function backgroundFor(ms: number) {
     for (const handler of appStateHandlers) handler('active');
   });
   await wait(0);
+  await wait(turn);
 }
 
 const surveyTitle = 'En kort enkät';
@@ -334,6 +340,34 @@ describe('the reason after a break (SWR-APP-121)', () => {
   });
 });
 
+describe('the prompts and an exam that the learner left (SWR-APP-260, D-188)', () => {
+  it('TC-APP-216 asks no survey while an exam is in progress, and asks it after the popup of one that is over', async () => {
+    api.survey = survey;
+    signedIn();
+    await startApp();
+    await endApp();
+
+    beginExam({ at: Date.now(), answered: 3 });
+    await endApp();
+    await startApp();
+    expect(screen.getByText('Provet pågår fortfarande')).toBeOnTheScreen();
+    await wait(turn);
+    await press('Senare');
+    await wait(turn);
+    expect(screen.queryByText(surveyTitle)).toBeNull();
+    await endApp();
+
+    later(10 * 60_000);
+    await startApp();
+    expect(screen.getByText('Tiden för provet är slut')).toBeOnTheScreen();
+    expect(screen.queryByText(surveyTitle)).toBeNull();
+    await wait(turn);
+    await press('Stäng');
+    await wait(turn);
+    expect(screen.getByText(surveyTitle)).toBeOnTheScreen();
+  });
+});
+
 describe('the prompts and the launch screen (SWR-APP-150)', () => {
   it('TC-APP-116 opens a prompt at the start only after the launch screen', async () => {
     api.survey = survey;
@@ -357,7 +391,7 @@ describe('the prompts and the launch screen (SWR-APP-150)', () => {
     await act(() => {
       for (const end of ends) end(true);
     });
-    await wait(0);
+    await wait(turn);
     expect(screen.getByText(surveyTitle)).toBeOnTheScreen();
   });
 });

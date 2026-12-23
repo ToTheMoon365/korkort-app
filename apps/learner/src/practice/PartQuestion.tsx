@@ -35,6 +35,8 @@ interface PartQuestionProps {
   selected: string | undefined;
   /** The option that the learner answered with, once they have answered. */
   answered: string | undefined;
+  /** Whether the right option shows although the question has no answer, as in the review of an exam (S15). */
+  revealed?: boolean;
   onSelect: (optionId: string) => void;
   onOpenImage: () => void;
 }
@@ -45,6 +47,7 @@ export function PartQuestion({
   look,
   selected,
   answered,
+  revealed = false,
   onSelect,
   onOpenImage,
 }: PartQuestionProps) {
@@ -83,7 +86,13 @@ export function PartQuestion({
             option={option}
             language={language}
             look={look}
-            state={stateOf(option, selected, answered)}
+            state={
+              revealed || answered !== undefined
+                ? closedState(option, answered)
+                : option.id === selected
+                  ? 'chosen'
+                  : 'open'
+            }
             onSelect={onSelect}
           />
         ))}
@@ -92,12 +101,8 @@ export function PartQuestion({
   );
 }
 
-function stateOf(
-  option: AnswerOption,
-  selected: string | undefined,
-  answered: string | undefined,
-): OptionState {
-  if (answered === undefined) return option.id === selected ? 'chosen' : 'open';
+/** How an option stands once the answer shows: the right one, the learner's wrong one, or closed. */
+function closedState(option: AnswerOption, answered: string | undefined): OptionState {
   if (option.correct) return 'right';
   return option.id === answered ? 'wrong' : 'closed';
 }

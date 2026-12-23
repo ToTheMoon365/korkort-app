@@ -92,9 +92,7 @@ function SignLibrary() {
               }}
             />
             {!canPractise && <AppText variant="muted">{t('signs.tooFew')}</AppText>}
-            {roadSignConversations > 0 && (
-              <CoachConversationsLink part="signs" count={roadSignConversations} />
-            )}
+            {roadSignConversations > 0 && <CoachConversationsLink count={roadSignConversations} />}
             {categories.map((category) => {
               const inCategory = signs.filter((sign) => sign.category === category.id);
               if (inCategory.length === 0) return null;

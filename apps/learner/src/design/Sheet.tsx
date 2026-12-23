@@ -24,7 +24,9 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { useFit } from './fit';
+import { PressGround } from './PressGround';
 import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
+import { useOpenWindow } from './windowTurn';
 
 /** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
 const rise = { duration: 320, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
@@ -110,6 +112,7 @@ export function Sheet({
   // The sheet stays until it has gone out, after it was told to close.
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
+  useOpenWindow(shown);
   const on = useSharedValue(0);
   const sheetHeight = useSharedValue(height);
 
@@ -203,21 +206,28 @@ export function Sheet({
                   accessibilityRole="button"
                   accessibilityLabel={quiet.label}
                   onPress={quiet.onPress}
-                  style={({ pressed }) => [
+                  style={[
                     styles.link,
                     {
                       minHeight: minTouchSize * fit,
                       minWidth: minTouchSize * fit,
-                      borderRadius: radius * fit,
-                      paddingHorizontal: (atStart ? spacing.xs : spacing.m - spacing.xs) * fit,
+                      paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
                     },
-                    pressed && styles.pressed,
                   ]}
                   testID={quiet.testID}
                 >
-                  <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
-                    {quiet.label}
-                  </AppText>
+                  {({ pressed }) => (
+                    <>
+                      <PressGround
+                        pressed={pressed}
+                        start={atStart ? -spacing.s : 0}
+                        end={atStart ? -spacing.s : 0}
+                      />
+                      <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
+                        {quiet.label}
+                      </AppText>
+                    </>
+                  )}
                 </Pressable>
               )}
             </View>
@@ -261,9 +271,6 @@ const styles = StyleSheet.create({
   },
   link: {
     justifyContent: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   accent: {
     color: colours.accent,

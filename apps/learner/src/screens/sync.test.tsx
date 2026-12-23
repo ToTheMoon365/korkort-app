@@ -35,7 +35,6 @@ import {
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
-import { ReportScreen } from './ReportScreen';
 import { ResultReportScreen } from './ResultReportScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -47,7 +46,6 @@ const routes = {
   settings: SettingsScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
-  report: ReportScreen,
   'result-report': ResultReportScreen,
 };
 
@@ -359,10 +357,13 @@ describe('the sync of a signed-in device (WP-026)', () => {
 
     api.entitlements = [{ package: 'test', endsOn: '2099-12-31' }];
     await wait(25_000);
+    // It comes by itself, so it waits for half a second without another window.
+    await wait(500);
     expect(screen.getByText('Din åtkomst till körkort B har upphört.')).toBeOnTheScreen();
 
     await press('OK');
     await wait(25_000);
+    await wait(500);
     expect(screen.queryByText(/har upphört/)).not.toBeOnTheScreen();
   });
 

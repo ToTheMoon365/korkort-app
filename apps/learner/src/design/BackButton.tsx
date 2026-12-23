@@ -4,7 +4,8 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';
-import { colours, minTouchSize, spacing } from './tokens';
+import { PressGround } from './PressGround';
+import { minTouchSize, spacing } from './tokens';
 
 /**
  * Goes back to the previous screen, or to the start screen when the app
@@ -20,14 +21,14 @@ export function BackButton({ label }: { label: string }) {
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={goBack}
-      testID="back-button"
-      style={({ pressed }) => [styles.back, pressed && styles.pressed]}
-    >
-      <Icon icon={ArrowLeft} directional testID="back-arrow" />
-      <AppText>{label}</AppText>
+    <Pressable accessibilityRole="button" onPress={goBack} testID="back-button" style={styles.back}>
+      {({ pressed }) => (
+        <>
+          <PressGround pressed={pressed} start={-10} end={4} radius={minTouchSize / 2} />
+          <Icon icon={ArrowLeft} directional testID="back-arrow" />
+          <AppText>{label}</AppText>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -42,8 +43,5 @@ const styles = StyleSheet.create({
     minWidth: minTouchSize,
     marginTop: spacing.s,
     paddingEnd: spacing.m,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
 });

@@ -9,37 +9,27 @@ import { Icon } from '../design/Icon';
 import { colours, fontSizes } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { CoachDrawing } from '../practice/PracticeDrawings';
-import type { CoachPart } from './coachPart';
 
-interface CoachConversationsLinkProps {
-  /** The part whose page the row stands on, whose colours the row and AI-coachen take. */
-  part: Exclude<CoachPart, 'practice'>;
-  /** The conversations that the row opens: all of them from Prov, those about road signs from Vägmärken. */
-  count: number;
-}
+const look = partColours.signs;
 
 /**
- * The row AI-coachen on the start of an exam (S11) and the road sign library
- * (S18), which opens the coach's conversations (S45, SWR-APP-239): a white
- * card with the coach's drawing, its name, the number of conversations and
- * a chevron, in the part's colours. The pages show it only when it has
- * conversations to open; Övning has the same row among its ways to practise.
+ * The row AI-coachen in the road sign library (S18), which opens the coach's
+ * conversations about road signs (S45, SWR-APP-239): a white card with the
+ * coach's drawing, its name, the number of conversations and a chevron, in
+ * the colours of Vägmärken. The library shows it only when it has
+ * conversations to open; Övning and Prov have the same row on their cards.
  */
-export function CoachConversationsLink({ part, count }: CoachConversationsLinkProps) {
+export function CoachConversationsLink({ count }: { count: number }) {
   const { t } = useTranslation();
   const router = useRouter();
   const fit = useFit();
-  const look = partColours[part];
-  const line = t(
-    part === 'signs' ? 'coach.conversations.roadSignCount' : 'coach.conversations.count',
-    { count },
-  );
+  const line = t('coach.conversations.roadSignCount', { count });
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${t('coach.conversations.title')}, ${line}`}
       onPress={() => {
-        router.push({ pathname: '/coach/conversations', params: { part } });
+        router.push({ pathname: '/coach/conversations', params: { part: 'signs' } });
       }}
       style={({ pressed }) => [
         styles.card,

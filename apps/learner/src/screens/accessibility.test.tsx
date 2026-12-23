@@ -2,8 +2,9 @@
 // screen of the app, through its real layout, router and local store with the
 // release of the test package. Each route is checked as it first opens, and
 // the main flows are checked in each of their states. The checks are in
-// src/test/accessibility.ts. The system test cases with TalkBack and a text
-// size of 200 % run on the emulator (WP-038).
+// src/test/accessibility.ts, and src/test/press.ts adds the shape of a press.
+// The system test cases with TalkBack and a text size of 200 % run on the
+// emulator (WP-038).
 import { afterEach, beforeEach, describe, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import { signPractice } from '@kortklar/core';
@@ -22,6 +23,7 @@ import {
   secureItems,
   setDeviceLanguage,
 } from '../test/device';
+import { expectRoundPresses } from '../test/press';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 
@@ -58,6 +60,12 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+/** Checks the screen that is shown: its accessibility, and that no press on it turns square (PressGround). */
+async function checkShown() {
+  expectAccessible();
+  await expectRoundPresses();
+}
+
 async function press(name: string | RegExp, role: 'button' | 'radio' | 'link' = 'button') {
   await fireEvent.press(screen.getByRole(role, { name }));
 }
@@ -86,7 +94,7 @@ function fakeApi() {
 describe('TC-APP-053 and TC-APP-055: every screen', () => {
   it.each(routes)('%s as it opens', async (url) => {
     await renderRouter(appDirectory, { initialUrl: url });
-    expectAccessible();
+    await checkShown();
   });
 });
 
@@ -97,57 +105,57 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     if (moment === undefined || lesson === undefined) throw new Error('No moment 1-1.');
     await renderRouter(appDirectory, { initialUrl: '/book' });
     await press('Kapitel 1, Testområde 1, 0 av 3 förstådda');
-    expectAccessible();
+    await checkShown();
 
     await fireEvent.press(screen.getByTestId(`moment-state-${moment.id}`));
-    expectAccessible();
+    await checkShown();
     await press('Stäng');
 
     await press(`${moment.name.sv}, Inte gjort`);
-    expectAccessible();
+    await checkShown();
     await readLessonToEnd();
-    expectAccessible();
+    await checkShown();
 
     await press('Gör kontrollen');
-    expectAccessible();
+    await checkShown();
     for (const [index, question] of lesson.check.entries()) {
       const wrong = question.options.find((option) => !option.correct);
       if (wrong === undefined) throw new Error('A question needs a wrong option.');
       await press(wrong.text.sv, 'radio');
-      expectAccessible();
+      await checkShown();
       await press('Svara');
-      expectAccessible();
+      await checkShown();
       await press(index + 1 === lesson.check.length ? 'Se resultatet' : 'Nästa fråga');
     }
-    expectAccessible();
+    await checkShown();
   });
 
   it('practice: a choice, the feedback on a wrong answer, the source and the image', async () => {
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');
-    expectAccessible();
+    await checkShown();
 
     const { wrong } = optionsOfShown();
     await fireEvent.press(screen.getByTestId(`option-${wrong}`));
-    expectAccessible();
+    await checkShown();
     await press('Svara');
-    expectAccessible();
+    await checkShown();
 
     await press('Testförordningen (2026:1) 2 kap. 1 §', 'link');
-    expectAccessible();
+    await checkShown();
     await press('Tillbaka till frågan');
 
     await fireEvent.press(screen.getByRole('imagebutton', { name: 'Testmärke Z1' }));
-    expectAccessible();
+    await checkShown();
     await press('Zooma in');
-    expectAccessible();
+    await checkShown();
     await press('Stäng bilden');
 
     await press('Nästa fråga');
     const { right } = optionsOfShown();
     await fireEvent.press(screen.getByTestId(`option-${right}`));
     await press('Svara');
-    expectAccessible();
+    await checkShown();
   });
 
   it('practice: the end of the mistakes, and the progress', async () => {
@@ -156,35 +164,41 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().wrong}`));
     await press('Svara');
     await press('Avsluta');
-    expectAccessible();
+    await checkShown();
 
-    await press('Mina fel, 1 fråga, 1 ny');
+    await press('Dina fel, 1 fråga, 1 ny');
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
     await press('Svara');
     await press('Nästa fråga');
-    expectAccessible();
+    await checkShown();
 
     await renderRouter(appDirectory, { initialUrl: '/progress' });
-    expectAccessible();
+    await checkShown();
   });
 
-  it('the exam: start, a question, the overview, the submission, the result and the review', async () => {
+  it('the exam: its page, the start, a question, the overview, the submission, the result and the review', async () => {
     await renderRouter(appDirectory, { initialUrl: '/exam' });
-    expectAccessible();
+    await checkShown();
+    await press('Starta ett helt prov');
+    await checkShown();
+    await fireEvent.press(screen.getByTestId('exam-time'));
+    await checkShown();
     await press('Starta provet');
-    expectAccessible();
+    await checkShown();
 
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
-    expectAccessible();
+    await checkShown();
     await fireEvent.press(screen.getByTestId('open-overview'));
-    expectAccessible();
+    await checkShown();
     await press('Lämna in provet');
-    expectAccessible();
+    await checkShown();
     await fireEvent.press(screen.getByTestId('confirm-submit'));
-    expectAccessible();
+    await checkShown();
 
-    await press('Gå igenom provet');
-    expectAccessible();
+    await press(/^Fel svar, /);
+    await checkShown();
+    await fireEvent.press(screen.getByTestId('open-overview'));
+    await checkShown();
   });
 
   it('road signs: the library, a choice, the feedback and the end of a round', async () => {
@@ -192,7 +206,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     const items = signPractice(signs, () => 0);
     await renderRouter(appDirectory, { initialUrl: '/signs' });
     await press('Öva: namn till märke');
-    expectAccessible();
+    await checkShown();
 
     for (const [index, item] of items.entries()) {
       const wrong = item.choiceIds.find((id) => id !== item.signId);
@@ -204,7 +218,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
       if (index === 0) expectAccessible();
       await press('Nästa märke');
     }
-    expectAccessible();
+    await checkShown();
   });
 
   it('reports: an error in a question and the result of an official test', async () => {
@@ -213,47 +227,47 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().wrong}`));
     await press('Svara');
     await press('Rapportera fel');
-    expectAccessible();
+    await checkShown();
     await press('Rätt svar är fel', 'radio');
     await press('Skicka');
-    expectAccessible();
+    await checkShown();
 
     await renderRouter(appDirectory, { initialUrl: '/result-report' });
     await press('Godkänd', 'radio');
-    expectAccessible();
+    await checkShown();
   });
 
   it('the account: sign-in with a code, the settings while signed in and the change of address', async () => {
     fakeApi();
     await renderRouter(appDirectory, { initialUrl: '/settings' });
-    expectAccessible();
+    await checkShown();
     await press('Logga in');
-    expectAccessible();
+    await checkShown();
     await fireEvent.changeText(screen.getByLabelText('E-postadress'), 'tester@example.org');
     await fireEvent.press(
       screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }),
     );
     await press('Skicka kod');
-    expectAccessible();
+    await checkShown();
     // The sixth digit signs in, and the app goes on a second later (WP-058).
     await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
     await screen.findByText('Du är inloggad.');
-    expectAccessible();
+    await checkShown();
     await screen.findByTestId('settings', {}, { timeout: 3000 });
 
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     await renderRouter(appDirectory, { initialUrl: '/settings' });
-    expectAccessible();
+    await checkShown();
     await press('Byt e-postadress');
-    expectAccessible();
+    await checkShown();
     await fireEvent.changeText(screen.getByLabelText('Ny e-postadress'), 'new@example.org');
     await press('Skicka kod');
-    expectAccessible();
+    await checkShown();
     await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
     await press('Byt adress');
     await screen.findByText(/Din e-postadress är nu new@example.org/);
-    expectAccessible();
+    await checkShown();
   });
 
   it('access and purchase: the access of the account and the outcome of a purchase', async () => {
@@ -263,10 +277,10 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
     await screen.findByTestId('purchase-access');
-    expectAccessible();
+    await checkShown();
     await press('Köp tillgång');
     await screen.findByTestId('purchase-outcome');
-    expectAccessible();
+    await checkShown();
   });
 
   it('the coach: the AI notice, the question, the answer and the daily limit', async () => {
@@ -297,18 +311,18 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.press(screen.getByTestId(`option-${wrong}`));
     await press('Svara');
     await press('Fråga coachen');
-    expectAccessible();
+    await checkShown();
 
     await press('Jag förstår');
-    expectAccessible();
+    await checkShown();
     await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Varför?');
     await press('Skicka');
     await screen.findByText('Regeln gäller här, eftersom vägen saknar skyltar.');
-    expectAccessible();
+    await checkShown();
 
     await fireEvent.changeText(screen.getByLabelText('Vad undrar du om frågan?'), 'Och nu?');
     await press('Skicka');
     await screen.findByText(/dagens alla frågor/);
-    expectAccessible();
+    await checkShown();
   });
 });

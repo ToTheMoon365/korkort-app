@@ -19,10 +19,11 @@ import { usePackageName } from '../content/packageNames';
 import { AppText } from '../design/AppText';
 import { Button } from '../design/Button';
 import { colours, radius, spacing } from '../design/tokens';
+import { useWindowTurn } from '../design/windowTurn';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 
-import { onChange } from './changes';
+import { onBehindPages, onChange } from './changes';
 import { mayUse, markOwner } from './owner';
 import { localProfile, takeProfile } from './profile';
 import { localSettings, takeSettings } from './settings';
@@ -34,7 +35,11 @@ const syncIntervalMs = 25_000;
 const changeDelayMs = 2_000;
 
 interface SyncState {
-  /** Grows each time a sync brings answers or settings from another device, so that screens read the store again. */
+  /**
+   * Grows each time a sync brings answers or settings from another device, and
+   * each time the app changes the study behind the pages (changes.ts), so that
+   * screens read the store again.
+   */
   revision: number;
   /** The entitlements of the last sync, which decide the access to a package (SWR-APP-100). */
   entitlements: readonly DeviceEntitlement[];
@@ -86,6 +91,15 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [owner, setOwner] = useState<{ email: string; may: boolean }>();
   // The session whose first sync has ended.
   const [checkedToken, setCheckedToken] = useState<string>();
+  const endedShows = useWindowTurn(ended.length > 0);
+
+  useEffect(
+    () =>
+      onBehindPages(() => {
+        setRevision((current) => current + 1);
+      }),
+    [],
+  );
 
   // The sync runs outside rendering, so it reads the current languages here.
   const latest = useRef(languages);
@@ -210,7 +224,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     >
       {children}
       <Modal
-        visible={ended.length > 0}
+        visible={endedShows}
         transparent
         animationType="fade"
         onRequestClose={() => {
@@ -235,7 +249,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Grows when a sync brought answers or settings from another device. Screens that read the store read it again. */
+/** Grows when the study in the store changed behind the pages. Screens that read the store read it again. */
 export function useSyncRevision(): number {
   return use(SyncContext).revision;
 }

@@ -1,13 +1,13 @@
 # Home
 
-Where the learner starts to study: what Home shows with the whole package, the free tier or nothing to study, the exam that was in progress, the locks, the notices over Home and the questions at the start.
+Where the learner starts to study: what Home shows with the whole package, the free tier or nothing to study, the locks, the popup of an exam that the learner left, the notices over Home and the questions at the start.
 
 | | |
 |---|---|
-| Screens | S01 Home, S22 Survey, S23 Reason after a break, C25 Update notice, and S39 Teorikunskap (named Boken until D-163), S40 A lesson and S41 The check of a moment |
+| Screens | S01 Home, S22 Survey, S23 Reason after a break, C25 Update notice, C51 Popup of an exam, and S39 Teorikunskap (named Boken until D-163), S40 A lesson and S41 The check of a moment |
 | Design | Home is built with its design (D-163, D-164), and so are Teorikunskap, its lessons and checks (D-157) |
-| Requirements | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, SWR-APP-158, SWR-APP-170, SWR-APP-174, SWR-APP-175, SWR-APP-181, SWR-APP-182, SWR-APP-211, and for Teorikunskap SWR-APP-047, SWR-APP-159, SWR-APP-161 to SWR-APP-164, SWR-APP-177 to SWR-APP-179, SWR-APP-183, SWR-APP-184 |
-| Decisions | D-002, D-040, D-116, D-125, D-134, D-148, D-161 to D-164, D-171, D-172, ADR-010, for Teorikunskap D-152, D-154, D-156 to D-158, and for the plan follower and the design of S32, approved and not built yet, D-165 to D-167 |
+| Requirements | SWR-APP-001, SWR-APP-017, SWR-APP-018, SWR-APP-095, SWR-APP-096, SWR-APP-100, SWR-APP-120, SWR-APP-121, SWR-APP-127, SWR-APP-144, SWR-APP-147 to SWR-APP-149, SWR-APP-152, SWR-APP-158, SWR-APP-170, SWR-APP-174, SWR-APP-175, SWR-APP-181, SWR-APP-182, SWR-APP-211, SWR-APP-258 to SWR-APP-260, and for Teorikunskap SWR-APP-047, SWR-APP-159, SWR-APP-161 to SWR-APP-164, SWR-APP-177 to SWR-APP-179, SWR-APP-183, SWR-APP-184 |
+| Decisions | D-002, D-040, D-116, D-125, D-134, D-148, D-161 to D-164, D-171, D-172, D-188, ADR-010, for Teorikunskap D-152, D-154, D-156 to D-158, and for the plan follower and the design of S32, approved and not built yet, D-165 to D-167 |
 
 ## The flowchart
 
@@ -15,7 +15,7 @@ Where the learner starts to study: what Home shows with the whole package, the f
 
 ## Home as a hub
 
-The PO decided that Home is a hub (D-148). Home has a door to each part of the app and scrolls to the last door (D-157), and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and on 2026-12-21 a new design of Home, a seventh door to Övning (S43, WP-137) and the name Teorikunskap for the book, whose pages keep their design (D-162, D-163). WP-060 (#190) built Home with it, and with a head that shrinks to a slim bar as Home scrolls (D-164). The pages of the parts are saved here before their code, so the app does not have them yet (D-153): WP-074 and WP-125 to WP-128 build them. The book got a door of its own on Home after the approval (D-154), and the PO approved it with its pages on 2026-12-21 in WP-132 (#285).
+The PO decided that Home is a hub (D-148). Home has a door to each part of the app and scrolls to the last door (D-157), and each part has a page of its own with its sub-pages, S32 to S38. The PO approved the design on 2026-12-20, and on 2026-12-21 a new design of Home, a seventh door to Övning (S43, WP-137) and the name Teorikunskap for the book, whose pages keep their design (D-162, D-163). WP-060 (#190) built Home with it, and with a head that shrinks to a slim bar as Home scrolls (D-164). WP-125 (#278) built Din plan (S32), and WP-126 (#279) Prov (S33) with its whole exam. The other pages of the parts are saved here before their code, so the app does not have them yet (D-153): WP-074, WP-127 and WP-128 build them. The book got a door of its own on Home after the approval (D-154), and the PO approved it with its pages on 2026-12-21 in WP-132 (#285).
 
 [![Home as a hub, with a door to each part](hub.drawio.svg)](hub.drawio.svg)
 
@@ -40,7 +40,7 @@ Teorikunskap, named Boken until D-163, Kortklar's own digital book (D-152, D-154
 ## Where it leads
 
 - [Teorikunskap](#teorikunskap), in this folder, and [05 Practice](../05-practice/README.md), [06 Exam](../06-exam/README.md), [07 Road signs](../07-road-signs/README.md), [08 Progress](../08-progress/README.md) and [11 Settings](../11-settings/README.md), from its entries.
-- [06 Exam](../06-exam/README.md), when an exam was in progress as the app started.
+- [06 Exam](../06-exam/README.md), from the popup of an exam that the learner left (C51): the exam goes on, or its result shows.
 - [02 Sign-in](../02-sign-in/README.md) and [10 Access and purchase](../10-access-and-purchase/README.md), from a locked door or a locked moment of Teorikunskap.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

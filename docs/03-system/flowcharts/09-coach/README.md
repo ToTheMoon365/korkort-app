@@ -15,7 +15,7 @@ The learner asks the coach a follow-up question about a practice question, reads
 
 ## The conversations
 
-AI-coachen (S45) lists the learner's conversations with the coach, with a search and choices, and opens the coach for a conversation with its whole history. Övning, the start of Prov and Vägmärken lead to it (D-180).
+AI-coachen (S45) lists the learner's conversations with the coach, with a search and choices, and opens the coach for a conversation with its whole history. Övning, Prov and Vägmärken lead to it (D-180).
 
 [![The flowchart of the coach's conversations](conversations.drawio.svg)](conversations.drawio.svg)
 

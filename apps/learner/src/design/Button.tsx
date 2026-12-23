@@ -8,10 +8,21 @@ import { colours, minTouchSize, radius, spacing } from './tokens';
 
 interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
-  /** The main action of a screen is filled, other actions are outlined. */
-  variant?: 'primary' | 'secondary';
+  /**
+   * The main action of a screen is filled, and other actions are outlined.
+   * A white one stands in the place of the main action while the way on is
+   * not the usual one, such as Hoppa över before an exam's question has an
+   * answer (S12).
+   */
+  variant?: 'primary' | 'secondary' | 'white';
   /** An icon before the label, such as the lock of a locked function. */
   icon?: LucideIcon;
+  /**
+   * Whether it takes half of a row beside another button, as Föregående and
+   * Nästa in an exam (S12, D-187). A word that is wider than the half gets
+   * smaller, and never breaks.
+   */
+  half?: boolean;
 }
 
 /**
@@ -22,6 +33,7 @@ export function Button({
   label,
   variant = 'primary',
   icon,
+  half = false,
   disabled = false,
   ...props
 }: ButtonProps) {
@@ -36,19 +48,21 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         grownButton(fit),
-        primary ? styles.primary : styles.secondary,
+        half && [styles.half, { paddingHorizontal: spacing.s * fit }],
+        styles[variant],
         pressed && (primary ? styles.primaryPressed : styles.secondaryPressed),
-        disabled && styles.disabled,
+        disabled && (variant === 'white' ? styles.whiteDisabled : styles.disabled),
       ]}
       {...props}
     >
       {icon !== undefined && <Icon icon={icon} colour={colour} />}
       <AppText
         variant="label"
+        {...(half ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}
         style={[
           styles.label,
           primary ? styles.primaryLabel : styles.secondaryLabel,
-          disabled && styles.disabledLabel,
+          disabled && (variant === 'white' ? styles.whiteDisabledLabel : styles.disabledLabel),
         ]}
       >
         {label}
@@ -81,6 +95,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.s,
   },
+  half: {
+    flex: 1,
+  },
   primary: {
     backgroundColor: colours.accent,
   },
@@ -95,8 +112,18 @@ const styles = StyleSheet.create({
   secondaryPressed: {
     backgroundColor: colours.selected,
   },
+  white: {
+    backgroundColor: colours.surface,
+    borderWidth: 1.5,
+    borderColor: '#b9cbe0',
+  },
   disabled: {
     backgroundColor: colours.divider,
+    borderColor: colours.divider,
+  },
+  // A white button that waits steps back instead of filling in, since it is not the way on.
+  whiteDisabled: {
+    backgroundColor: 'transparent',
     borderColor: colours.divider,
   },
   label: {
@@ -111,5 +138,8 @@ const styles = StyleSheet.create({
   },
   disabledLabel: {
     color: colours.mutedText,
+  },
+  whiteDisabledLabel: {
+    color: colours.border,
   },
 });

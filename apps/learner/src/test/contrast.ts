@@ -1,5 +1,6 @@
 // The contrast of two colours as WCAG 2.2 measures it (SWR-APP-075), for the
-// tests of the colour tokens and of the colours of the parts.
+// tests of the colour tokens and of the colours of the parts, and the colour
+// that a translucent one gives on a solid one.
 
 /** The relative luminance of an sRGB colour such as #29588e, as WCAG 2.2 defines it. */
 function luminance(colour: string): number {
@@ -14,4 +15,16 @@ function luminance(colour: string): number {
 export function contrast(first: string, second: string): number {
   const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05);
+}
+
+/** What a colour such as rgba(30, 42, 59, 0.5) looks like on a solid colour such as #ffffff. */
+export function over(translucent: string, solid: string): string {
+  const [red = 0, green = 0, blue = 0, alpha = 1] = (translucent.match(/[\d.]+/gu) ?? []).map(
+    Number,
+  );
+  const channels = [red, green, blue].map((channel, index) => {
+    const under = Number.parseInt(solid.slice(1 + 2 * index, 3 + 2 * index), 16);
+    return Math.round(alpha * channel + (1 - alpha) * under);
+  });
+  return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
 }

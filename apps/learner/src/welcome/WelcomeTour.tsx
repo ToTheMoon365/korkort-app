@@ -37,6 +37,7 @@ import { Button } from '../design/Button';
 import { Unfitted, useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { firstHalf, pageOpacity, pageScale, pageSpring } from '../design/pageMotion';
+import { PressGround } from '../design/PressGround';
 import { raisedWaveBottom, raisedWaveEdge, RaisedWave } from '../design/RaisedWave';
 import {
   colours,
@@ -44,7 +45,6 @@ import {
   lineHeightFor,
   minTouchSize,
   pageMargin,
-  radius,
   spacing,
 } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -371,7 +371,6 @@ export function WelcomeTour({
     minWidth: minTouchSize * fit,
     gap: spacing.xs * fit,
     paddingHorizontal: footerSide * fit,
-    borderRadius: radius * fit,
   };
 
   // Where the pager is, which the dots, the footer and the pictures follow on
@@ -650,10 +649,15 @@ export function WelcomeTour({
               onLayout={(event: LayoutChangeEvent) => {
                 setSkipWidth(event.nativeEvent.layout.width);
               }}
-              style={({ pressed }) => [styles.quiet, quietSize, pressed && styles.pressed]}
+              style={[styles.quiet, quietSize]}
               testID="welcome-skip"
             >
-              <AppText style={styles.skip}>{t('welcome.skip')}</AppText>
+              {({ pressed }) => (
+                <>
+                  <PressGround pressed={pressed} start={0} end={0} />
+                  <AppText style={styles.skip}>{t('welcome.skip')}</AppText>
+                </>
+              )}
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -664,13 +668,18 @@ export function WelcomeTour({
               onLayout={(event: LayoutChangeEvent) => {
                 setNextWidth(event.nativeEvent.layout.width);
               }}
-              style={({ pressed }) => [styles.quiet, quietSize, pressed && styles.pressed]}
+              style={[styles.quiet, quietSize]}
               testID="welcome-next"
             >
-              <AppText variant="label" style={styles.next}>
-                {t('welcome.next')}
-              </AppText>
-              <Icon icon={ChevronRight} size={20} directional colour={colours.accent} />
+              {({ pressed }) => (
+                <>
+                  <PressGround pressed={pressed} start={0} end={0} />
+                  <AppText variant="label" style={styles.next}>
+                    {t('welcome.next')}
+                  </AppText>
+                  <Icon icon={ChevronRight} size={20} directional colour={colours.accent} />
+                </>
+              )}
             </Pressable>
           </Animated.View>
         </View>
@@ -1018,9 +1027,6 @@ const styles = StyleSheet.create({
   quiet: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   skip: {
     color: colours.mutedText,

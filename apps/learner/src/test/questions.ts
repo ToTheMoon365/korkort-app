@@ -148,23 +148,6 @@ export const questionWithImageOptions: StoredQuestion = {
   ],
 };
 
-/** A question with a video, which the app does not play yet (SWR-APP-052). */
-export const questionWithVideo: StoredQuestion = {
-  ...questionWithTwoOptions,
-  id: 'fixture-q-4',
-  media: {
-    type: 'video',
-    file: 'media/overtaking.mp4',
-    neededToAnswer: false,
-    alt: inFour(
-      'En bil kör om en lastbil.',
-      'A car overtakes a lorry.',
-      'سيارة تتجاوز شاحنة.',
-      'Baabuur ayaa dhaafaya gaari xamuul.',
-    ),
-  },
-};
-
 /** The SVG text of the fixture images, as the build would carry them (ADR-011). */
 export const fixtureImages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   fixture: {

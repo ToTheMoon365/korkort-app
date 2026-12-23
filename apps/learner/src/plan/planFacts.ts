@@ -19,6 +19,7 @@ import {
   ongoingExam,
   publishedMoments,
   publishedQuestions,
+  questionOutcomes,
   studiedActivities,
   studyMinutesByDay,
   submittedExamIds,
@@ -83,7 +84,7 @@ export interface PlanFacts {
   kortklarSince: number | undefined;
   /** How deep the plan's green is, from 0 to 1, as on Home's door of Din plan. */
   share: number;
-  /** The ID of the exam simulation in progress, which Börja continues. */
+  /** The ID of the exam simulation in progress, which the button at the foot continues. */
   examInProgress: string | undefined;
   /** The day of the latest exam simulation, whose mistakes a step practises. */
   latestExamDay: number | undefined;
@@ -148,6 +149,10 @@ export function planOfToday(
       examId = event.sessionId;
     }
   }
+  // The questions that the learner left without an answer in the latest exam
+  // are among its mistakes, as in its result.
+  const outcomes = examId === undefined ? undefined : questionOutcomes(db, examId);
+  const open = [...(outcomes ?? [])].flatMap(([id, how]) => (how === 'no answer' ? [id] : []));
   const ongoing = ongoingExam(db);
   const kept = readKeptPlan(answers.account);
   const level: PlanLevel = answers.level === '' ? 'begun' : answers.level;
@@ -160,6 +165,7 @@ export function planOfToday(
     questions,
     events,
     examSessionIds,
+    leftOpen: examId === undefined ? new Map() : new Map([[examId, open]]),
     format,
     moments: moments.map((moment): PlanMoment => ({
       id: moment.id,
@@ -210,7 +216,8 @@ export function planOfToday(
     moments,
     states,
     doneToday: doneOf(
-      studied.filter((activity) => activity.day === todayText),
+      // An exam simulation in progress is the step of now, and not done yet.
+      studied.filter(({ day, activityId }) => day === todayText && activityId !== ongoing?.id),
       checks,
     ),
     lastStudyDay,

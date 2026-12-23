@@ -201,7 +201,8 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     });
     expect(nextStep({ ...base, kortklar: true })).toEqual({ kind: 'repetition', questions: 10 });
 
-    const unpractised = latestExam(questions, six, exam, new Set(['exam-1']));
+    const exams = new Set(['exam-1']);
+    const unpractised = latestExam(questions, six, exam, exams, new Map());
     expect(unpractised?.moments).toEqual(['A1', 'B1']);
     const training = { ...base, testDay: today + 10, latestExam: unpractised };
     expect(nextStep(training)).toEqual({ kind: 'mistakes', questions: wrong });
@@ -211,7 +212,16 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
       questions: wrong,
     });
 
-    const practised = latestExam(questions, six, [...exam, ...practice], new Set(['exam-1']));
+    // A question left without an answer is a mistake too, as in the exam's result.
+    const leftOpen = new Map([['exam-1', ['C1-q2']]]);
+    const open = latestExam(questions, six, exam, exams, leftOpen);
+    expect(open?.moments).toEqual(['A1', 'B1', 'C1']);
+    expect(nextStep({ ...base, latestExam: open })).toEqual({
+      kind: 'mistakes',
+      questions: [...wrong, 'C1-q2'],
+    });
+
+    const practised = latestExam(questions, six, [...exam, ...practice], exams, new Map());
     expect(nextStep({ ...training, latestExam: practised })).toEqual({
       kind: 'checks',
       moments: ['A1', 'B1'],
@@ -342,6 +352,7 @@ describe('the daily goal kept for the day (SWR-APP-050)', () => {
       questions: questionsOf(sixty),
       events: [],
       examSessionIds: new Set(),
+      leftOpen: new Map(),
       format: {
         ...simulatedFormat,
         questionsPerTestArea: Object.fromEntries(areas.map((area) => [area, 14])),
@@ -575,6 +586,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       sixty,
       examEvents([...wrong, ...right].slice(0, 70), new Set(wrong), examAt),
       new Set(['exam-1']),
+      new Map(),
     );
     expect(exam?.unpractised).toHaveLength(21);
     const amina = {
@@ -613,6 +625,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
       questions,
       events: [],
       examSessionIds: new Set(),
+      leftOpen: new Map(),
       format: {
         ...simulatedFormat,
         questionsPerTestArea: Object.fromEntries(areas.map((a) => [a, 14])),

@@ -206,7 +206,7 @@ export function foldOf(done: readonly DoneToday[]): DoneFold | undefined {
  * today, which fold into one row from the second (D-169), then the planned
  * steps, with the steps of repetition of a learner who is kortklar as one
  * step (D-168). While an exam simulation is in
- * progress, the session is that exam, which Börja continues.
+ * progress, the session is that exam, which the button continues.
  */
 export function sessionOf(facts: PlanFacts): SessionView {
   const { plan, today, testDay } = facts;
@@ -350,13 +350,10 @@ export function mistakesByArea(
  * Whether a row of today's session opens something on a tap (D-170): a
  * planned step its sheet (SWR-APP-206), a moment done what its state means,
  * and an exam simulation submitted today its review (SWR-APP-209). Other
- * steps done have nothing to open, nor the exam simulation in progress, which
- * the planned step continues.
+ * steps done have nothing to open.
  */
-export function opensOnTap(row: SessionRow, examInProgress: string | undefined): boolean {
-  if (row.kind === 'planned') return true;
-  const { done } = row;
-  return done.kind === 'check' || (done.activity === 'exam' && done.id !== examInProgress);
+export function opensOnTap(row: SessionRow): boolean {
+  return row.kind === 'planned' || row.done.kind === 'check' || row.done.activity === 'exam';
 }
 
 /** A moment on the road, as the step that starts it, with its minutes and its test area. */

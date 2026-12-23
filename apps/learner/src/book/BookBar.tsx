@@ -27,6 +27,8 @@ interface BookBarProps {
   children?: ReactNode;
   /** Light on the milk white of the app, and dark over a picture on black, such as the picture in full screen (S09). */
   tone?: 'light' | 'dark';
+  /** Whether the bar of the page under it shows through, while the two change places (S15). */
+  clear?: boolean;
 }
 
 /**
@@ -41,6 +43,7 @@ export function BookBar({
   label,
   children,
   tone = 'light',
+  clear = false,
 }: BookBarProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -64,7 +67,7 @@ export function BookBar({
           paddingBottom: spacing.xs * fit,
           gap: spacing.s * fit,
         },
-        tone === 'dark' && styles.darkBar,
+        (clear || tone === 'dark') && styles.clear,
         scrolled && styles.scrolled,
       ]}
       testID="book-bar"
@@ -145,6 +148,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colours.background,
   },
+  clear: {
+    backgroundColor: 'transparent',
+  },
   scrolled: {
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colours.divider,
@@ -160,9 +166,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     backgroundColor: colours.pressed,
-  },
-  darkBar: {
-    backgroundColor: 'transparent',
   },
   darkRound: {
     backgroundColor: 'rgba(255, 255, 255, 0.14)',

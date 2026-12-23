@@ -13,7 +13,7 @@ import { colours, meaningColours } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
-import { ExamStartScreen } from './ExamStartScreen';
+import { ExamScreen } from './ExamScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProvisionScreen } from './ProvisionScreen';
@@ -27,7 +27,7 @@ const routes = {
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   'practice/provision': ProvisionScreen,
-  'exam/index': ExamStartScreen,
+  'exam/index': ExamScreen,
 };
 
 async function press(name: string | RegExp, role: 'button' | 'link' | 'radio' = 'button') {
@@ -121,7 +121,8 @@ describe('practice', () => {
     );
     expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('0 av 20');
 
-    await press('Börja öva');
+    // The button names what it starts (SWR-APP-213).
+    await press('Öva blandade frågor');
     expect(screen.getByTestId(/^question-test-q-/)).toBeOnTheScreen();
   });
 
@@ -132,29 +133,29 @@ describe('practice', () => {
     expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('12 av 20');
   });
 
-  it('TC-APP-169 names the weakest test area from the 20th answer, and Börja öva practises it', async () => {
+  it('TC-APP-169 names the weakest test area from the 20th answer, on the card and on the button that practises it', async () => {
     answerForty();
     await renderRouter(routes, { initialUrl: '/practice' });
 
     const card = screen.getByTestId('practice-card');
     expect(card.props.accessibilityLabel).toMatch(
-      /^Öva härnäst: Testområde 2\. \d+ % rätt\. Ditt svagaste område\. Gränsen för godkänt är 80 %\.$/u,
+      /^Öva härnäst: Testområde 2\. \d+ % rätt\. Ditt svagaste område\. Godkänt är 80 %\.$/u,
     );
     expect(within(card).getByTestId('practice-card-figure')).toHaveStyle({
       color: meaningColours.gap.ink,
     });
 
-    await press('Börja öva');
+    await press('Öva Testområde 2');
     expect(screen.getByTestId(/^question-test-q-2-/)).toBeOnTheScreen();
   });
 
-  it('TC-APP-169 TC-APP-170 offers a whole exam once every test area is at or over the pass mark', async () => {
+  it('TC-APP-169 TC-APP-170 TC-APP-202 offers a whole exam once every test area is at or over the pass mark', async () => {
     const all = testPackageOnly[0]?.questions ?? [];
     answer(all, true, 3);
     await renderRouter(routes, { initialUrl: '/practice' });
 
     expect(screen.getByTestId('practice-card').props.accessibilityLabel).toBe(
-      'Öva härnäst: Redo för ett helt prov?. 3 av 3 områden över gränsen. Alla områden är över gränsen. Ett helt prov är 12 frågor på 10 minuter.',
+      'Öva härnäst: Redo för ett helt prov?. 3 av 3 områden når godkänt. Alla områden når godkänt. Ett helt prov är 12 frågor på 10 minuter.',
     );
     expect(screen.getByTestId('practice-card-figure')).toHaveTextContent('3 av 3');
     for (const area of ['area-1', 'area-2', 'area-3']) {
@@ -165,8 +166,13 @@ describe('practice', () => {
       });
     }
 
-    await press('Gör ett prov');
-    expect(screen).toHavePathname('/exam');
+    // The start of an exam opens over the page, as everywhere (SWR-APP-246).
+    await press('Starta ett helt prov');
+    const sheet = within(screen.getByTestId('exam-sheet'));
+    expect(sheet.getByRole('header', { name: 'Ett helt prov' })).toBeOnTheScreen();
+    await fireEvent.press(sheet.getByRole('button', { name: 'Inte nu' }));
+    expect(screen.queryByTestId('exam-sheet')).toBeNull();
+    expect(screen).toHavePathname('/practice');
   });
 
   it('TC-APP-170 lists the test areas with their questions in the order of the package before the 20th answer', async () => {
@@ -189,7 +195,7 @@ describe('practice', () => {
     await renderRouter(routes, { initialUrl: '/practice' });
 
     const rows = areaRows();
-    expect(rows[0]).toMatch(/^Testområde 2: \d+ % rätt\. Gränsen är 80 %\.$/u);
+    expect(rows[0]).toMatch(/^Testområde 2: \d+ % rätt\. Godkänt är 80 %\.$/u);
     expect(rows).toHaveLength(3);
     expect(screen.getByText('Godkänt 80 %')).toBeOnTheScreen();
     expect(
@@ -200,6 +206,10 @@ describe('practice', () => {
     expect(
       screen.getByTestId('practice-area-bar-area-2-pass', { includeHiddenElements: true }),
     ).toHaveStyle({ start: '80%' });
+    // The stretch up to the pass mark shows in a pale tone (SWR-APP-255).
+    expect(
+      screen.getByTestId('practice-area-bar-area-2-gap', { includeHiddenElements: true }),
+    ).toHaveStyle({ width: '80%' });
 
     await fireEvent.press(screen.getByTestId('practice-area-area-3'));
     expect(screen.getByTestId(/^question-test-q-3-/)).toBeOnTheScreen();
@@ -319,8 +329,8 @@ describe('practice', () => {
     await press('Svara');
     await press('Avsluta');
 
-    // The end leads to Mina fel, with the mistake that the session added (SWR-APP-219).
-    await press('Mina fel, 1 fråga, 1 ny');
+    // The end leads to Dina fel, with the mistake that the session added (SWR-APP-219).
+    await press('Dina fel, 1 fråga, 1 ny');
 
     expect(screen.getByTestId('question-test-q-2-01')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('option-a'));
@@ -333,16 +343,16 @@ describe('practice', () => {
     expect(screen.getByRole('header', { name: 'Inga fel kvar' })).toBeOnTheScreen();
     expect(screen.getByText('Bra jobbat! Du har svarat rätt på alla dina fel.')).toBeOnTheScreen();
     expect(
-      screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
+      screen.getByRole('button', { name: 'Dina fel, Inga fel att öva på just nu' }),
     ).toBeDisabled();
     await press('Klar');
     expect(screen).toHavePathname('/practice');
     expect(
-      screen.getByRole('button', { name: 'Mina fel, Inga fel att öva på just nu' }),
+      screen.getByRole('button', { name: 'Dina fel, Inga fel att öva på just nu' }),
     ).toBeDisabled();
   });
 
-  it('TC-APP-159 flags the 14 wrong answers of Mina fel in red, and shows a wrong answer in red and a right answer in green', async () => {
+  it('TC-APP-159 flags the 14 wrong answers of Dina fel in red, and shows a wrong answer in red and a right answer in green', async () => {
     // 14 questions answered wrongly in practice yesterday.
     const [release] = testPackageOnly;
     release?.questions.slice(0, 14).forEach((question, index) => {
@@ -356,7 +366,7 @@ describe('practice', () => {
     });
     await renderRouter(routes, { initialUrl: '/practice' });
 
-    const mistakes = screen.getByRole('button', { name: 'Mina fel, 14 frågor' });
+    const mistakes = screen.getByRole('button', { name: 'Dina fel, 14 frågor' });
     expect(within(mistakes).getByTestId('practice-mistakes-flag')).toBeOnTheScreen();
     expect(within(mistakes).getByText('14 frågor')).toHaveStyle({
       color: meaningColours.wrong.ink,
@@ -369,7 +379,7 @@ describe('practice', () => {
       ).getByText('90 frågor från alla områden'),
     ).toHaveStyle({ color: colours.mutedText });
 
-    await press('Mina fel, 14 frågor');
+    await press('Dina fel, 14 frågor');
     const options = (id: string) =>
       release?.questions.find((question) => question.id === id)?.options ?? [];
     const shown = () =>
@@ -404,7 +414,7 @@ describe('practice', () => {
     );
     expect(screen.getByTestId('practice-end-card')).toHaveProp(
       'accessibilityLabel',
-      'Dina svar: 1 av 2 rätt. Felet ligger nu i Mina fel.',
+      'Dina svar: 1 av 2 rätt. Felet ligger nu i Dina fel.',
     );
     expect(
       screen
@@ -421,14 +431,14 @@ describe('practice', () => {
   it('TC-APP-174 shows the share of the test area before and after a session from the 20th answer', async () => {
     answerForty();
     await renderRouter(routes, { initialUrl: '/practice' });
-    await press('Börja öva');
+    await press('Öva Testområde 2');
     await chooseShown(true);
     await press('Nästa fråga');
     await chooseShown(true);
     await press('Avsluta');
 
     const spoken = String(screen.getByTestId('practice-end-gain').props.accessibilityLabel);
-    const shares = /^Testområde 2: från (\d+) % till (\d+) % rätt\. Gränsen är 80 %\.$/u.exec(
+    const shares = /^Testområde 2: från (\d+) % till (\d+) % rätt\. Godkänt är 80 %\.$/u.exec(
       spoken,
     );
     const before = Number(shares?.[1]);

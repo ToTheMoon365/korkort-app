@@ -382,26 +382,26 @@ describe('the facts of a step and the rows that open (SWR-APP-208, SWR-APP-209, 
   it('TC-APP-165 opens every planned step, a moment done and an exam submitted today, and nothing else', () => {
     const planned = { kind: 'planned', step: { kind: 'exam' }, minutes: 50, first: true } as const;
     const done = (row: Parameters<typeof opensOnTap>[0] & { kind: 'done' }) => row;
-    expect(opensOnTap(planned, undefined)).toBe(true);
+    expect(opensOnTap(planned)).toBe(true);
     expect(
       opensOnTap(
         done({ kind: 'done', done: { kind: 'check', moment: 'm1', state: 'understood' } }),
-        undefined,
       ),
     ).toBe(true);
-    const exam = done({
-      kind: 'done',
-      done: { kind: 'activity', activity: 'exam', id: 'e1', questions: 12 },
-    });
-    expect(opensOnTap(exam, undefined)).toBe(true);
-    expect(opensOnTap(exam, 'e1')).toBe(false);
+    expect(
+      opensOnTap(
+        done({
+          kind: 'done',
+          done: { kind: 'activity', activity: 'exam', id: 'e1', questions: 12 },
+        }),
+      ),
+    ).toBe(true);
     expect(
       opensOnTap(
         done({
           kind: 'done',
           done: { kind: 'activity', activity: 'practice', id: 'p1', questions: 10 },
         }),
-        undefined,
       ),
     ).toBe(false);
   });

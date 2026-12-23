@@ -17,7 +17,6 @@ import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/devi
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
-import { ReportScreen } from './ReportScreen';
 import { isTestDate, ResultReportScreen } from './ResultReportScreen';
 import { StartScreen } from './StartScreen';
 
@@ -27,7 +26,6 @@ const routes = {
   progress: ProgressScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
-  report: ReportScreen,
   'result-report': ResultReportScreen,
 };
 

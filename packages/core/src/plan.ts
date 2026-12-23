@@ -466,27 +466,30 @@ export function allChecked(
 // ---------------------------------------------------------------------------
 // The next step and today's session
 
-/** The wrong answers of the latest exam simulation. */
+/** The mistakes of the latest exam simulation: the questions answered wrong or left without an answer. */
 export interface LatestExam {
   /** When its last answer was given. */
   at: number;
-  /** The questions answered wrongly that the learner has not answered since. */
+  /** Its mistakes that the learner has not answered since. */
   unpractised: readonly string[];
-  /** The moments of all its wrong answers, in the plan's order. */
+  /** The moments of all its mistakes, in the plan's order. */
   moments: readonly string[];
 }
 
 /**
- * The latest exam simulation's wrong answers (SWR-APP-169), wherever the
- * learner started the exam: those that the learner has not answered again
- * since, and the moments of their knowledge points. Undefined before the
- * first exam simulation.
+ * The latest exam simulation's mistakes (SWR-APP-169), wherever the learner
+ * started the exam: those that the learner has not answered since, and the
+ * moments of their knowledge points. Undefined before the first exam
+ * simulation.
+ *
+ * @param leftOpen The questions left without an answer in each exam, by its session ID, which count as wrong there.
  */
 export function latestExam(
   questions: readonly ExamQuestion[],
   moments: readonly PlanMoment[],
   events: readonly AnswerEvent[],
   examSessionIds: ReadonlySet<string>,
+  leftOpen: ReadonlyMap<string, readonly string[]>,
 ): LatestExam | undefined {
   let sessionId: string | undefined;
   let at = Number.NEGATIVE_INFINITY;
@@ -497,22 +500,23 @@ export function latestExam(
     }
   }
   if (sessionId === undefined) return undefined;
-  const wrong = new Set(
-    events
+  const missed = new Set([
+    ...events
       .filter((event) => event.sessionId === sessionId && !event.correct)
       .map((event) => event.questionId),
-  );
+    ...(leftOpen.get(sessionId) ?? []),
+  ]);
   const since = new Set(
     events
       .filter((event) => event.sessionId !== sessionId && event.answeredAt > at)
       .map((event) => event.questionId),
   );
   const points = new Set(
-    questions.filter((question) => wrong.has(question.id)).map((q) => q.knowledgePoint),
+    questions.filter((question) => missed.has(question.id)).map((q) => q.knowledgePoint),
   );
   return {
     at,
-    unpractised: [...wrong].filter((id) => !since.has(id)),
+    unpractised: [...missed].filter((id) => !since.has(id)),
     moments: [...moments]
       .sort((a, b) => a.plan - b.plan)
       .filter((moment) => moment.knowledgePoints.some((point) => points.has(point)))
@@ -822,6 +826,8 @@ export interface PlanRequest {
   /** Every answer of the learner, wherever the learner gave it. */
   events: readonly AnswerEvent[];
   examSessionIds: ReadonlySet<string>;
+  /** The questions left without an answer in the submitted exam simulations, by session ID. */
+  leftOpen: ReadonlyMap<string, readonly string[]>;
   format: ExamFormat;
   moments: readonly PlanMoment[];
   /** The state of each moment that the learner has checked (SWR-APP-163). */
@@ -953,7 +959,13 @@ export function planOfTheDay(request: PlanRequest): Plan {
     lastStudyDay,
     kortklar,
     likelyAtPass: atPass,
-    latestExam: latestExam(request.questions, moments, events, request.examSessionIds),
+    latestExam: latestExam(
+      request.questions,
+      moments,
+      events,
+      request.examSessionIds,
+      request.leftOpen,
+    ),
     checkedAt: request.checkedAt,
     weak,
     firstOfDay: (minutesByDay.get(today) ?? 0) === 0,

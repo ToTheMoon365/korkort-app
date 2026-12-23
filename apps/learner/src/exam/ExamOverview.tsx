@@ -1,97 +1,125 @@
-import Check from 'lucide-react-native/icons/check';
+import type { StoredExam } from '@kortklar/local-store';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
+import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
-import { Icon } from '../design/Icon';
-import { colours, minTouchSize, radius, spacing } from '../design/tokens';
+import { useFit } from '../design/fit';
+import { examPress } from '../design/haptics';
+import { colours, pageMargin, spacing } from '../design/tokens';
+
+import { AnswerSheet } from './AnswerSheet';
 
 interface ExamOverviewProps {
-  questionIds: readonly string[];
-  /** The learner's answers so far, by question ID. */
-  answers: Readonly<Partial<Record<string, string>>>;
-  /** The position of the question that the learner came from, counted from 0. */
+  exam: StoredExam;
+  /** The place of the question that the learner came from, counted from 0. */
   current: number;
+  /** The places of the questions without an answer that the learner can still answer, in their order. */
+  toAnswer: readonly number[];
   onOpen: (index: number) => void;
+  /** Asks whether to submit the exam. */
+  onSubmit: () => void;
+  /** Tells whether the page has scrolled under the top of the screen. */
+  onScrolled: (scrolled: boolean) => void;
 }
 
 /**
- * Every question of the exam by its number, so that the learner can go to
- * any question and change its answer (SWR-APP-019). An answered question
- * has a check mark as well as a filled background, so that colour is not the
- * only sign (WCAG 1.4.1), and a screen reader says whether it is answered.
+ * The page of the overview of an exam in progress (S13, D-184), under the bar
+ * and the clock that it shares with the question: how many questions have no
+ * answer, and the answer sheet, from which the learner goes to any question
+ * (SWR-APP-019) and which shows the marked ones (SWR-APP-247). The button is
+ * the next good step: the first question without an answer, with Lämna in
+ * provet quiet over it, and Lämna in provet once none is left (SWR-APP-248).
  */
-export function ExamOverview({ questionIds, answers, current, onOpen }: ExamOverviewProps) {
+export function ExamOverview({
+  exam,
+  current,
+  toAnswer,
+  onOpen,
+  onSubmit,
+  onScrolled,
+}: ExamOverviewProps) {
   const { t } = useTranslation();
+  const fit = useFit();
+  const left = exam.questionIds.filter((id) => exam.answers[id] === undefined).length;
+  const marked = new Set(exam.marked);
+  const [next] = toAnswer;
+
+  function standing(): string {
+    if (left === 0) {
+      return marked.size === 0
+        ? t('exam.during.everyAnswer')
+        : t('exam.during.onlyMarked', { count: marked.size });
+    }
+    const open = t('exam.during.open', { count: left });
+    return marked.size === 0
+      ? t('exam.during.openOnly', { open })
+      : t('exam.during.openAndMarked', {
+          open,
+          marked: t('exam.during.alsoMarked', { count: marked.size }),
+        });
+  }
+
+  const submit = examPress(onSubmit);
+
+  const questions = exam.questionIds.map((id, index) => {
+    const answered = exam.answers[id] !== undefined;
+    const question = t(answered ? 'exam.questionAnswered' : 'exam.questionOpen', {
+      number: index + 1,
+    });
+    return {
+      id,
+      state: answered ? ('answered' as const) : ('open' as const),
+      marked: marked.has(id),
+      spoken: marked.has(id) ? t('exam.during.markedSpoken', { question }) : question,
+    };
+  });
+
   return (
-    <View style={styles.grid}>
-      {questionIds.map((id, index) => {
-        const answered = answers[id] !== undefined;
-        const number = index + 1;
-        return (
-          <Pressable
-            key={id}
-            accessibilityRole="button"
-            accessibilityLabel={t(answered ? 'exam.questionAnswered' : 'exam.questionOpen', {
-              number,
-            })}
-            onPress={() => {
-              onOpen(index);
-            }}
-            testID={`overview-${String(number)}`}
-            style={({ pressed }) => [
-              styles.cell,
-              answered ? styles.answered : styles.open,
-              index === current && styles.current,
-              pressed && styles.pressed,
-            ]}
-          >
-            <AppText style={[styles.number, answered && styles.answeredNumber]}>
-              {String(number)}
-            </AppText>
-            {answered && <Icon icon={Check} colour={colours.onAccent} />}
-          </Pressable>
-        );
-      })}
-    </View>
+    <>
+      <ScrollView
+        onScroll={(event) => {
+          onScrolled(event.nativeEvent.contentOffset.y > 0);
+        }}
+        scrollEventThrottle={32}
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingTop: spacing.s * fit,
+          paddingBottom: spacing.l * fit,
+        }}
+      >
+        <AppText style={styles.text} testID="overview-text">
+          {`${standing()}\n${t('exam.during.goTo')}`}
+        </AppText>
+        <AnswerSheet
+          questions={questions}
+          legend={[
+            { state: 'answered', name: t('exam.during.legendAnswered') },
+            { state: 'open', name: t('exam.during.legendOpen') },
+            { state: 'marked', name: t('exam.during.legendMarked') },
+          ]}
+          current={current}
+          onOpen={onOpen}
+        />
+      </ScrollView>
+      {next === undefined ? (
+        <BookFooter label={t('exam.submit')} onPress={submit} testID="submit-exam" />
+      ) : (
+        <BookFooter
+          label={t('exam.during.answerLeft', { count: toAnswer.length })}
+          onPress={examPress(() => {
+            onOpen(next);
+          })}
+          link={{ label: t('exam.submit'), onPress: submit, testID: 'submit-exam' }}
+          testID="answer-left"
+        />
+      )}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s,
-  },
-  cell: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 2,
-    minWidth: 64,
-    minHeight: minTouchSize,
-    paddingHorizontal: spacing.xs,
-    borderRadius: radius,
-    borderWidth: 2,
-  },
-  open: {
-    borderColor: colours.border,
-    backgroundColor: colours.background,
-  },
-  answered: {
-    borderColor: colours.accent,
-    backgroundColor: colours.accent,
-  },
-  current: {
-    borderColor: colours.text,
-  },
-  pressed: {
-    opacity: 0.85,
-  },
-  number: {
-    fontWeight: '600',
-  },
-  answeredNumber: {
-    color: colours.onAccent,
+  text: {
+    color: colours.mutedText,
   },
 });

@@ -38,10 +38,11 @@ import {
   toPage,
   whenArrived,
 } from '../design/pageMotion';
+import { PressGround } from '../design/PressGround';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
 import { sheetLeaving } from '../design/Sheet';
 import { TextField } from '../design/TextField';
-import { colours, minTouchSize, pageMargin, radius, spacing } from '../design/tokens';
+import { colours, minTouchSize, pageMargin, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { MainButton } from '../signIn/MainButton';
 import { RoundBack } from '../signIn/RoundBack';
@@ -946,7 +947,6 @@ function useLinkTarget() {
   return {
     minHeight: minTouchSize * fit,
     minWidth: minTouchSize * fit,
-    borderRadius: radius * fit,
   };
 }
 
@@ -975,17 +975,17 @@ function WelcomeRow({
           accessibilityRole="button"
           accessibilityLabel={t('newLearner.later')}
           onPress={onLater}
-          style={({ pressed }) => [
-            styles.quietLink,
-            target,
-            { paddingHorizontal: (spacing.m - spacing.xs) * fit },
-            pressed && styles.pressed,
-          ]}
+          style={[styles.quietLink, target, { paddingHorizontal: spacing.m * fit }]}
           testID="new-learner-later"
         >
-          <AppText variant="label" style={styles.accent}>
-            {t('newLearner.later')}
-          </AppText>
+          {({ pressed }) => (
+            <>
+              <PressGround pressed={pressed} start={0} end={0} />
+              <AppText variant="label" style={styles.accent}>
+                {t('newLearner.later')}
+              </AppText>
+            </>
+          )}
         </Pressable>
       </View>
     </Animated.View>
@@ -1032,17 +1032,17 @@ function QuestionRow({
             Keyboard.dismiss();
             onSkip();
           }}
-          style={({ pressed }) => [
-            styles.quietLink,
-            target,
-            { paddingHorizontal: spacing.xs * fit },
-            pressed && styles.pressed,
-          ]}
+          style={[styles.quietLink, target, { paddingHorizontal: spacing.xs * fit }]}
           testID="new-learner-skip"
         >
-          <AppText variant="label" style={styles.muted}>
-            {t('newLearner.skip')}
-          </AppText>
+          {({ pressed }) => (
+            <>
+              <PressGround pressed={pressed} start={-spacing.s} end={-spacing.s} />
+              <AppText variant="label" style={styles.muted}>
+                {t('newLearner.skip')}
+              </AppText>
+            </>
+          )}
         </Pressable>
         <View style={styles.count}>
           {Array.from({ length: questions }, (_, offset) => (
@@ -1190,9 +1190,6 @@ const styles = StyleSheet.create({
   },
   quietLink: {
     justifyContent: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   muted: {
     color: colours.mutedText,

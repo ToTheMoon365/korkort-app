@@ -15,8 +15,12 @@ export const colours = {
   surface: '#ffffff',
   /** Lines that only separate, and the track of a progress bar. */
   divider: '#e6dfd3',
-  /** A row or an option while the learner presses it. */
+  /** A control with a shape of its own while the learner presses it. */
   pressed: '#efe9df',
+  /** The ground of a press on a row or a link (PressGround): on white it is `pressed`. */
+  pressGround: 'rgba(141, 98, 26, 0.14)',
+  /** The same on a ground with a colour of its own, such as the green of a right answer, which it deepens. */
+  pressGroundOnTint: 'rgba(30, 42, 59, 0.07)',
   /** Text and icons, in the ink of the wordmark. */
   text: '#1e2a3b',
   /** Hints and details. */
@@ -41,6 +45,8 @@ export const colours = {
   overlay: 'rgba(30, 42, 59, 0.5)',
   /** The range of the likely score on its track (C44), a soft orange beside the words of the range. */
   scoreRange: '#f2d4a6',
+  /** The stretch from a share up to the pass mark (SWR-APP-255): the orange of a gap, pale, beside the share in words. */
+  passGap: '#f2d2b6',
 } as const;
 
 /** What a colour of meaning says (D-166): good, a gap, wrong, or quiet. */

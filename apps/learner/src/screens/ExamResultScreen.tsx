@@ -1,200 +1,483 @@
-import type { ContentPackage } from '@kortklar/content-schema';
+import type { LocalizedText } from '@kortklar/content-schema';
 import {
   examOutcome,
   installedRelease,
+  latestChecks,
+  momentsWithLessons,
+  publishedMoments,
+  questionOutcomes,
   storedExam,
+  storedQuestion,
   type AreaOutcome,
-  type Database,
 } from '@kortklar/local-store';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import CircleCheck from 'lucide-react-native/icons/circle-check';
-import CircleX from 'lucide-react-native/icons/circle-x';
-import { useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
+import type { Access } from '../access/access';
+import { signInFor } from '../access/locks';
+import type { Offer } from '../access/offer';
+import { useAccess, useOffer } from '../access/useAccess';
+import { bookOf, type BookMoment } from '../book/book';
+import { BookBar, PartTag } from '../book/BookBar';
+import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
-import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
-import { Icon } from '../design/Icon';
+import { Fit, useFit } from '../design/fit';
+import { answerHaptic } from '../design/haptics';
 import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { colours, radius, spacing } from '../design/tokens';
+import { PassBar } from '../design/PassBar';
+import { ShareMeter } from '../design/ShareMeter';
+import { colours, fontSizes, meaningColours, pageMargin, spacing } from '../design/tokens';
+import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
+import { BehindMistakes } from '../exam/BehindMistakes';
+import { examLook } from '../exam/examLook';
+import { useExamPage } from '../exam/examPages';
+import {
+  areaShare,
+  examMinutes,
+  examsOf,
+  gainOf,
+  missedQuestions,
+  momentsBehind,
+  readLeftToPractise,
+  weakestFirst,
+} from '../exam/exams';
+import { SheetDrawing } from '../exam/SheetDrawing';
+import { VerdictMark } from '../exam/VerdictMark';
+import { PartDrawing } from '../home/PartDrawing';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { AreaBar, PassLine } from '../progress/TestArea';
+import { Flag } from '../plan/Flag';
+import { HeroCard } from '../practice/HeroCard';
+import { scopeParams } from '../practice/session';
 import { useStore } from '../store/StoreProvider';
 
-/** What the result shows of a submitted exam. */
-function resultOf(db: Database, examId: string | string[] | undefined) {
-  if (typeof examId !== 'string') return undefined;
-  const exam = storedExam(db, examId);
-  const outcome = examOutcome(db, examId);
-  if (exam === undefined || outcome === undefined) return undefined;
-  const testAreas = installedRelease(db, exam.package)?.definition.testAreas ?? [];
-  return { exam, outcome, testAreas };
-}
+/** The motion of a fresh result: the bar runs to the score, and then the word comes in (S14). */
+const motion = { waitMs: 200, runMs: 900, wordMs: 240 };
 
 /**
- * The result of a submitted exam (SWR-APP-020): pass or fail, the correct
- * scored answers with the pass mark, and the share of correct answers per
- * test area, from which the learner goes through every question
- * (SWR-APP-021).
+ * S14 The result of an exam (D-184): in one word whether the learner passed
+ * (SWR-APP-251), what they gained since the exam before (SWR-APP-252), the
+ * score against the pass mark, the test areas with the weakest first
+ * (SWR-APP-020, SWR-APP-212), the moments behind the mistakes with the way to
+ * their lessons (SWR-APP-253), and the two ways through the answers
+ * (SWR-APP-254). The button practises the missed questions that are left
+ * (SWR-APP-245).
  */
 export function ExamResultScreen() {
   const { t } = useTranslation();
   const db = useStore();
-  const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const [result] = useState(() => resultOf(db, id));
-
-  if (result === undefined) {
-    return <MessageScreen message={t('exam.notFound')} />;
-  }
-  const { exam, outcome, testAreas } = result;
-  const colour = outcome.passed ? colours.correct : colours.incorrect;
-  // The pass mark's share of the scored questions, which each area's bar marks (SWR-APP-212).
-  const pass = outcome.passMark / outcome.scored;
-  const timeRanOut = exam.submittedAt !== undefined && exam.submittedAt >= exam.endsAt;
-
+  const access = useAccess();
+  const offer = useOffer();
+  const { id, fresh } = useLocalSearchParams<{ id: string; fresh?: string }>();
+  const [known] = useState(
+    () => typeof id === 'string' && readResult(db, id, offer, access) !== undefined,
+  );
+  if (typeof id !== 'string' || !known) return <MessageScreen message={t('exam.notFound')} />;
   return (
-    <Screen>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View
-          style={[
-            styles.verdict,
-            outcome.passed ? styles.passedBackground : styles.failedBackground,
-          ]}
-        >
-          <Icon icon={outcome.passed ? CircleCheck : CircleX} colour={colour} />
-          <AppText variant="title" accessibilityRole="header" style={{ color: colour }}>
-            {outcome.passed ? t('exam.passed') : t('exam.failed')}
-          </AppText>
-        </View>
-        {timeRanOut && <AppText>{t('exam.timeRanOut')}</AppText>}
-        <View style={styles.facts}>
-          <AppText testID="exam-score">
-            {t('exam.score', { correct: outcome.correctScored, scored: outcome.scored })}
-          </AppText>
-          <AppText>{t('exam.passMark', { passMark: outcome.passMark })}</AppText>
-        </View>
-        <AppText accessibilityRole="header" style={styles.heading}>
-          {t('exam.perArea')}
-        </AppText>
-        <PassLine pass={pass} testID="pass-line-exam" />
-        {inOrder(outcome.areas, testAreas).map((area) => (
-          <AreaResult
-            key={area.testArea}
-            area={area}
-            name={testAreas.find((candidate) => candidate.id === area.testArea)?.name}
-            pass={pass}
-          />
-        ))}
-      </ScrollView>
-      <View style={styles.actions} testID="action-bar">
-        <Button
-          label={t('exam.review')}
-          onPress={() => {
-            router.push({ pathname: '/exam/review', params: { id: exam.id } });
-          }}
-          testID="review-exam"
-        />
-        <Button
-          variant="secondary"
-          label={t('exam.done')}
-          onPress={() => {
-            router.dismissTo('/');
-          }}
-          testID="exam-done"
-        />
-      </View>
-    </Screen>
+    <Fit>
+      <Result examId={id} fresh={fresh === '1'} access={access} offer={offer} />
+    </Fit>
   );
 }
 
-/** The test areas in the order of the package, and any other test area after them. */
-function inOrder(
-  areas: readonly AreaOutcome[],
-  testAreas: ContentPackage['testAreas'],
-): AreaOutcome[] {
-  const position = (area: AreaOutcome) => {
-    const index = testAreas.findIndex((candidate) => candidate.id === area.testArea);
-    return index === -1 ? testAreas.length : index;
+/** What the result shows of a submitted exam, or undefined when the device has none with the ID. */
+function readResult(db: ReturnType<typeof useStore>, examId: string, offer: Offer, access: Access) {
+  const exam = storedExam(db, examId);
+  const outcome = examOutcome(db, examId);
+  const outcomes = questionOutcomes(db, examId);
+  if (exam?.submittedAt === undefined || outcome === undefined || outcomes === undefined) {
+    return undefined;
+  }
+  const { submittedAt, package: packageId } = exam;
+  const testAreas = installedRelease(db, packageId)?.definition.testAreas ?? [];
+  const missed = missedQuestions(outcomes);
+  // Every moment of the book with a lesson, which is where the way from a mistake leads.
+  const moments = bookOf({
+    testAreas,
+    moments: publishedMoments(db, packageId),
+    withLessons: momentsWithLessons(db, packageId),
+    checks: latestChecks(db, packageId),
+    access,
+  })
+    .chapters.flatMap((chapter) => chapter.moments)
+    .filter((item) => item.hasLesson);
+  const behind = momentsBehind(
+    missed,
+    missed.flatMap((id) => storedQuestion(db, packageId, id) ?? []),
+    moments.map((item) => item.moment),
+  );
+  return {
+    outcome,
+    minutes: examMinutes({
+      tookMs: submittedAt - exam.startedAt,
+      timeLimitMinutes: exam.timeLimitMinutes,
+    }),
+    limit: exam.timeLimitMinutes,
+    timeRanOut: submittedAt >= exam.endsAt,
+    gain: gainOf(examsOf(db, packageId, exam.free), examId),
+    testAreas,
+    areas: weakestFirst(
+      outcome.areas,
+      testAreas.map((area) => area.id),
+    ),
+    missed,
+    behind: behind.flatMap(({ moment, missed: count }) => {
+      const item = moments.find((candidate) => candidate.moment.id === moment.id);
+      return item === undefined ? [] : [{ item, missed: count }];
+    }),
+    left: readLeftToPractise(db, { id: examId, package: packageId, submittedAt }, offer),
   };
-  return [...areas].sort((a, b) => position(a) - position(b));
 }
 
-interface AreaResultProps {
-  area: AreaOutcome;
-  name: ContentPackage['testAreas'][number]['name'] | undefined;
-  /** The pass mark's share of the scored questions, from 0 to 1. */
-  pass: number;
+/** Runs the bar to the score and tells when it has come to rest. A worklet at the top, so that the React Compiler leaves it. */
+function runToScore(arrived: () => void): number {
+  const finish = (finished?: boolean) => {
+    'worklet';
+    if (finished === true) scheduleOnRN(arrived);
+  };
+  return withDelay(
+    motion.waitMs,
+    withTiming(1, { duration: motion.runMs, easing: Easing.out(Easing.cubic) }, finish),
+  );
 }
 
-/**
- * One test area: its name, the correct answers among its questions, and a bar
- * of the share against the pass mark (SWR-APP-212).
- */
-function AreaResult({ area, name, pass }: AreaResultProps) {
+interface ResultProps {
+  examId: string;
+  /** Whether the exam was submitted just now, so that the score runs in. */
+  fresh: boolean;
+  access: Access;
+  offer: Offer;
+}
+
+function Result({ examId, fresh, access, offer }: ResultProps) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
-  const shown = name === undefined ? undefined : textIn(name, language);
-  const share = area.questions === 0 ? 0 : area.correct / area.questions;
-  const percent = Math.round(100 * share);
+  const { direction } = useLanguage();
+  const router = useRouter();
+  const db = useStore();
+  const fit = useFit();
+  // The practice of the mistakes and the checks of the moments change what is
+  // left to do, so the facts are read again each time the result comes into
+  // view. They are read in state and effects, not while rendering, because
+  // the React Compiler may reuse a value computed while rendering.
+  // useFocusEffect needs a stable callback.
+  const [facts, setFacts] = useState(() => readResult(db, examId, offer, access));
+  useExamPage(examId);
+  useFocusEffect(
+    useCallback(() => {
+      setFacts(readResult(db, examId, offer, access));
+    }, [db, examId, offer, access]),
+  );
+  const [scrolled, setScrolled] = useState(false);
+  const word = facts === undefined ? '' : t(facts.outcome.passed ? 'exam.passed' : 'exam.failed');
+  const { run, coming } = useVerdict({
+    fresh,
+    passed: facts?.outcome.passed === true,
+    spoken:
+      facts === undefined
+        ? ''
+        : `${word}. ${t('exam.result.rightOf', {
+            correct: facts.outcome.correctScored,
+            scored: facts.outcome.scored,
+          })}.`,
+  });
+
+  /** Back to where the exam began, or where the learner opened its result. */
+  function done() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/exam');
+  }
+
+  if (facts === undefined) return <MessageScreen message={t('exam.notFound')} />;
+  const { outcome, missed, left } = facts;
+  const { correctScored: correct, scored, passMark, passed } = outcome;
+  const { ink } = passed ? meaningColours.good : meaningColours.gap;
+  const under = facts.timeRanOut
+    ? t('exam.result.timeRanOut')
+    : [
+        ...(passed ? [t('exam.result.wellDone')] : []),
+        ...(facts.gain > 0 ? [t('exam.result.better', { count: facts.gain })] : []),
+      ].join(' ');
+  const count = t('practice.questionCount', { count: missed.length });
+
   return (
-    <View style={styles.area} testID={`area-${area.testArea}`}>
-      {shown === undefined ? (
-        <AppText style={styles.areaName}>{area.testArea}</AppText>
+    <View style={[styles.screen, { direction }]} testID="exam-result">
+      <BookBar kind="close" onPress={done} scrolled={scrolled}>
+        <PartTag label={t('home.parts.exam')} pill={examLook.pill} ink={examLook.ink} />
+      </BookBar>
+      <ScrollView
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingTop: 14 * fit,
+          paddingBottom: spacing.l * fit,
+        }}
+        onScroll={(event) => {
+          setScrolled(event.nativeEvent.contentOffset.y > 0);
+        }}
+        scrollEventThrottle={32}
+      >
+        <Animated.View style={coming}>
+          <View style={[styles.verdict, { gap: 10 * fit }]}>
+            <VerdictMark passed={passed} size={32} />
+            <AppText accessibilityRole="header" style={[styles.word, { color: ink }]}>
+              {word}
+            </AppText>
+          </View>
+          {under === '' ? null : (
+            <AppText
+              style={[styles.under, { marginTop: spacing.xs * fit }]}
+              testID="exam-result-under"
+            >
+              {under}
+            </AppText>
+          )}
+        </Animated.View>
+        <ScoreCard
+          correct={correct}
+          scored={scored}
+          passMark={passMark}
+          minutes={facts.minutes}
+          limit={facts.limit}
+          run={fresh ? run : undefined}
+        />
+        <Areas areas={facts.areas} testAreas={facts.testAreas} pass={passMark / scored} />
+        {facts.behind.length === 0 ? null : (
+          <BehindMistakes
+            moments={facts.behind}
+            signedOut={access === 'signed out'}
+            onOpen={(item: BookMoment) => {
+              const lesson = {
+                pathname: '/book/lesson' as const,
+                params: { moment: item.moment.id },
+              };
+              if (item.lock !== 'locked') router.push(lesson);
+              else router.push(access === 'signed out' ? signInFor(lesson) : '/purchase');
+            }}
+          />
+        )}
+        <WhiteCard title={t('exam.result.goThrough')}>
+          {missed.length === 0 ? null : (
+            <>
+              <CardRow
+                ink={examLook.ink}
+                art={<SheetDrawing size={44 * fit} wrong />}
+                name={t('exam.result.wrongAnswers')}
+                line={<Flag meaning="wrong" bare text={count} />}
+                spoken={count}
+                onPress={() => {
+                  router.push({
+                    pathname: '/exam/review',
+                    params: { id: examId, only: missed.join(',') },
+                  });
+                }}
+                testID="review-wrong"
+              />
+              <Hairline />
+            </>
+          )}
+          <CardRow
+            ink={examLook.ink}
+            art={<SheetDrawing size={44 * fit} wrong={false} />}
+            name={t('exam.result.allQuestions')}
+            line={t('exam.result.allLine')}
+            onPress={() => {
+              router.push({ pathname: '/exam/review', params: { id: examId } });
+            }}
+            testID="review-all"
+          />
+        </WhiteCard>
+      </ScrollView>
+      {left.length === 0 ? (
+        <BookFooter label={t('exam.done')} onPress={done} testID="exam-done" />
       ) : (
-        <ContentText language={shown.language} style={styles.areaName}>
-          {shown.text}
-        </ContentText>
+        <BookFooter
+          label={t('exam.page.practise', { count: left.length })}
+          onPress={() => {
+            router.push({
+              pathname: '/practice/session',
+              params: scopeParams({ kind: 'exam', questions: left }),
+            });
+          }}
+          link={{ label: t('exam.done'), onPress: done, testID: 'exam-done' }}
+          testID="exam-result-practise"
+        />
       )}
-      <AppText variant="muted">
-        {t('exam.areaScore', { correct: area.correct, questions: area.questions, percent })}
-      </AppText>
-      <AreaBar share={share} pass={pass} />
     </View>
   );
 }
 
+/**
+ * The motion of the result. When the exam was submitted just now, the bar
+ * runs to the score, and then the word comes in with the haptic of a right
+ * answer for a passed exam, and screen readers hear it. With reduced motion
+ * everything stands still at once, and so does an exam opened from Dina prov.
+ */
+function useVerdict({
+  fresh,
+  passed,
+  spoken,
+}: {
+  fresh: boolean;
+  passed: boolean;
+  spoken: string;
+}) {
+  const moves = !useReducedMotion() && fresh;
+  const run = useSharedValue(moves ? 0 : 1);
+  const word = useSharedValue(moves ? 0 : 1);
+  useEffect(() => {
+    if (!fresh) return;
+    const say = () => {
+      if (passed) answerHaptic(true);
+      AccessibilityInfo.announceForAccessibility(spoken);
+    };
+    if (!moves) {
+      say();
+      return;
+    }
+    run.set(
+      runToScore(() => {
+        word.set(withTiming(1, { duration: motion.wordMs }));
+        say();
+      }),
+    );
+  }, [fresh, moves, passed, run, spoken, word]);
+  const coming = useAnimatedStyle(() => ({ opacity: word.get() }));
+  return { run, coming };
+}
+
+/** Ditt resultat: the right answers that count, on their bar against the pass mark, and the time that the exam took. */
+function ScoreCard({
+  correct,
+  scored,
+  passMark,
+  minutes,
+  limit,
+  run,
+}: {
+  correct: number;
+  scored: number;
+  passMark: number;
+  minutes: number;
+  limit: number;
+  run: SharedValue<number> | undefined;
+}) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  const label = t('exam.result.yours');
+  const title = t('exam.result.rightOf', { correct, scored });
+  const line = t('exam.page.passLine', { passMark, minutes, limit });
+  return (
+    <HeroCard
+      look={examLook}
+      label={label}
+      title={title}
+      art={<PartDrawing part="exam" size={56 * fit} />}
+      meter={
+        <PassBar
+          share={correct / scored}
+          pass={passMark / scored}
+          height={10}
+          style={styles.whiteBar}
+          run={run}
+          testID="exam-result-bar"
+        />
+      }
+      figure=""
+      line={line}
+      spoken={`${label}: ${title}. ${line}`}
+      testID="exam-result-card"
+    />
+  );
+}
+
+/** Dina områden: each test area's share of right answers against the pass mark, the weakest first. */
+function Areas({
+  areas,
+  testAreas,
+  pass,
+}: {
+  areas: readonly AreaOutcome[];
+  testAreas: readonly { id: string; name: LocalizedText }[];
+  pass: number;
+}) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const passPercent = Math.round(100 * pass);
+  return (
+    <WhiteCard
+      title={t('practice.page.areas')}
+      legend={{
+        text: t('practice.page.passLegend', { percent: passPercent }),
+        spoken: t('common.passLine', { percent: passPercent }),
+      }}
+      padded
+      testID="exam-areas"
+    >
+      {areas.map((area) => {
+        const known = testAreas.find((candidate) => candidate.id === area.testArea);
+        const name =
+          known === undefined ? { text: area.testArea, language } : textIn(known.name, language);
+        const share = areaShare(area);
+        return (
+          <BarRow
+            key={area.testArea}
+            name={
+              <ContentText language={name.language} style={styles.areaName}>
+                {name.text}
+              </ContentText>
+            }
+            meter={
+              <ShareMeter share={share} pass={pass} testID={`exam-area-bar-${area.testArea}`} />
+            }
+            spoken={t('practice.page.areaSpoken', {
+              area: name.text,
+              percent: Math.round(100 * share),
+              pass: passPercent,
+            })}
+            testID={`exam-area-${area.testArea}`}
+          />
+        );
+      })}
+    </WhiteCard>
+  );
+}
+
 const styles = StyleSheet.create({
-  content: {
-    gap: spacing.m,
-    paddingTop: spacing.l,
-    paddingBottom: spacing.l,
+  screen: {
+    flex: 1,
+    backgroundColor: colours.background,
   },
   verdict: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.s,
-    padding: spacing.m,
-    borderRadius: radius,
   },
-  passedBackground: {
-    backgroundColor: colours.correctBackground,
-  },
-  failedBackground: {
-    backgroundColor: colours.incorrectBackground,
-  },
-  facts: {
-    gap: spacing.xs,
-  },
-  heading: {
+  word: {
+    flexShrink: 1,
+    fontSize: 28,
+    lineHeight: 36,
     fontWeight: '600',
-    marginTop: spacing.s,
   },
-  area: {
-    gap: spacing.xs,
+  under: {
+    color: colours.mutedText,
+  },
+  whiteBar: {
+    backgroundColor: colours.surface,
   },
   areaName: {
-    alignSelf: 'flex-start',
+    fontSize: fontSizes.body,
+    lineHeight: 22,
     fontWeight: '600',
-  },
-  actions: {
-    gap: spacing.s,
-    paddingVertical: spacing.m,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colours.divider,
   },
 });

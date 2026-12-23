@@ -17,7 +17,7 @@ From Övning's page to the end of a session: the question, the answer with its e
 
 - [09 Coach](../09-coach/README.md), from "Fråga coachen" on the answer, and to the coach's conversations (S45) from "AI-coachen" on S43.
 - [10 Access and purchase](../10-access-and-purchase/README.md), without access to the package.
-- [06 Exam](../06-exam/README.md), from "Gör ett prov" on S43 when every test area is at or over the pass mark.
+- [06 Exam](../06-exam/README.md), from "Starta ett helt prov" on S43 when every test area is at or over the pass mark.
 - [04 Home](../04-home/README.md), when the session ends.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

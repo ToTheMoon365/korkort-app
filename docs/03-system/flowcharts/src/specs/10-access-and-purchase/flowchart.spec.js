@@ -9,7 +9,7 @@ window.SPEC = {
   title: 'Access and purchase (S28)',
   subtitle: 'Where a locked function leads, and S28, which shows the learner\'s access and starts a purchase. Drawn from the learner app (access/, PurchaseScreen.tsx and purchase/) and the API (orders.ts) as they are today, with the screen ID of the UX specification. S28 is still a plain version for testing the functions.',
   nodes: [
-    { id: 'e1', kind: 'connector', cx: 330, y: 0, w: 440, title: 'A lock on Home, S43, S11, S18 or the coach', link: '../04-home/flowchart.drawio.svg' },
+    { id: 'e1', kind: 'connector', cx: 330, y: 0, w: 440, title: 'A lock on Home, S43, S33, S18 or the coach', link: '../04-home/flowchart.drawio.svg' },
     { id: 'e2', kind: 'connector', cx: 820, y: 0, w: 440, title: 'Practice, the exam or the road signs without access', link: '../05-practice/flowchart.drawio.svg' },
     { id: 'e3', kind: 'connector', cx: 1310, y: 0, w: 440, title: 'Settings: the account', link: '../11-settings/flowchart.drawio.svg' },
     { id: 'dSigned', kind: 'decision', cx: 600, below: ['e1', 'e2'], gap: 64, w: 290, h: 120, html: 'Is anyone<br>signed in?' },

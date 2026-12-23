@@ -6,14 +6,13 @@ import {
   type InstalledRelease,
 } from '@kortklar/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import Lock from 'lucide-react-native/icons/lock';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
 import { signInFor } from '../access/locks';
+import { UnlockRow } from '../access/UnlockRow';
 import { useAccess, useOffer } from '../access/useAccess';
 import type { Offer } from '../access/offer';
 import { BookBar, PartTag } from '../book/BookBar';
@@ -23,21 +22,24 @@ import { readConversations } from '../coach/conversations';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
-import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { PassBar } from '../design/PassBar';
+import { ShareMeter } from '../design/ShareMeter';
 import {
   colours,
   fontSizes,
   meaningColours,
-  minTouchSize,
   pageMargin,
   partSizes,
   spacing,
 } from '../design/tokens';
+import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
+import { examOfferOf, type ExamOffer } from '../exam/examOffer';
+import { useExamStart } from '../exam/useExamStart';
 import { PartDrawing } from '../home/PartDrawing';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
+import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
 import { HeroCard, ProgressMeter, Segments } from '../practice/HeroCard';
@@ -52,18 +54,15 @@ import { practicePageOf, type PracticeArea, type PracticePage } from '../practic
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 
 const look = partColours.practice;
-/** The soft shadow of a white card on the milk white (practice.css). */
-const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.05), 0 8px 22px rgba(30, 42, 59, 0.07)';
-/** The track of a bar on a white card. */
-const whiteTrack = '#efe9df';
 
 /**
  * S43 Övning (D-175): where the learner practises many questions, sees their
  * strong and weak test areas and gets ready for an exam. On top stands what
- * Börja öva starts (SWR-APP-213), under it the test areas against the pass
- * mark (SWR-APP-214), and the other ways to practise: Mina fel (SWR-APP-008),
+ * the button starts (SWR-APP-213), under it the test areas against the pass
+ * mark (SWR-APP-214), and the other ways to practise: Dina fel (SWR-APP-008),
  * the saved questions (SWR-APP-007) and questions from every area
  * (SWR-APP-001). The app chooses each question from the learner's answers
  * (SWR-APP-025). Without access, the page practises the free tier's
@@ -82,8 +81,9 @@ export function PracticeScreen() {
 function Practice() {
   const { t } = useTranslation();
   const release = useStudyPackage();
+  const revision = useSyncRevision();
   if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
-  return <PracticeOfPackage release={release} />;
+  return <PracticeOfPackage key={revision} release={release} />;
 }
 
 /** What Övning reads from the device, again each time it comes into view. */
@@ -122,15 +122,17 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
 
 function PracticeOfPackage({ release }: { release: InstalledRelease }) {
   const { t } = useTranslation();
-  const { direction } = useLanguage();
+  const { direction, language } = useLanguage();
   const router = useRouter();
   const db = useStore();
   const offer = useOffer();
   const access = useAccess();
   const fit = useFit();
   const countWord = useCountWord();
+  const examStart = useExamStart(release);
   const format = release.definition.examFormat;
   const pass = format.passMark / format.scored;
+  const exam = examOfferOf(release, offer);
 
   // The answers change in a session, so the facts are read again each time
   // Övning comes into view. They are read in state and effects, not while
@@ -184,62 +186,33 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             }),
           })}
         </AppText>
-        <Card page={page} answered={facts.answered} pass={pass} release={release} />
+        <Card page={page} answered={facts.answered} pass={pass} exam={exam} release={release} />
         {offer === 'free tier' ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${t(
+          <UnlockRow
+            title={t(
               access === 'signed out' ? 'practice.page.signInForAll' : 'practice.page.unlockAll',
               { number: facts.all },
-            )}, ${t('practice.page.freeQuestions', { count: facts.offered })}`}
+            )}
+            line={t('practice.page.freeQuestions', { count: facts.offered })}
+            look={look}
             onPress={() => {
               router.push(
                 access === 'signed out' ? signInFor({ pathname: '/practice' }) : '/purchase',
               );
             }}
-            style={({ pressed }) => [
-              styles.unlock,
-              {
-                minHeight: 60 * fit,
-                marginTop: 12 * fit,
-                borderRadius: 16 * fit,
-                paddingStart: 10 * fit,
-                paddingEnd: 12 * fit,
-                gap: 12 * fit,
-              },
-              pressed && styles.pressed,
-            ]}
             testID="practice-unlock"
-          >
-            <View
-              style={[
-                styles.lockRound,
-                { width: 40 * fit, height: 40 * fit, borderRadius: 11 * fit },
-              ]}
-            >
-              <Icon icon={Lock} colour={look.ink} size={18} />
-            </View>
-            <View style={styles.rowText}>
-              <AppText style={styles.strong}>
-                {t(
-                  access === 'signed out'
-                    ? 'practice.page.signInForAll'
-                    : 'practice.page.unlockAll',
-                  {
-                    number: facts.all,
-                  },
-                )}
-              </AppText>
-              <AppText variant="muted">
-                {t('practice.page.freeQuestions', { count: facts.offered })}
-              </AppText>
-            </View>
-            <Icon icon={ChevronRight} directional colour={look.ink} size={20} />
-          </Pressable>
+          />
         ) : null}
         <WhiteCard
           title={t('practice.page.areas')}
-          legend={page.card.kind === 'first' || page.card.kind === 'mixed' ? undefined : pass}
+          legend={
+            page.card.kind === 'first' || page.card.kind === 'mixed'
+              ? undefined
+              : {
+                  text: t('practice.page.passLegend', { percent: Math.round(100 * pass) }),
+                  spoken: t('common.passLine', { percent: Math.round(100 * pass) }),
+                }
+          }
           padded
         >
           {page.areas.map((area) => (
@@ -255,7 +228,8 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
           ))}
         </WhiteCard>
         <WhiteCard title={t('practice.page.moreWays')}>
-          <WayRow
+          <CardRow
+            ink={look.ink}
             art={<MistakesDrawing size={44 * fit} />}
             name={t('practice.mistakes')}
             line={
@@ -285,7 +259,8 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             testID="practice-mistakes"
           />
           <Hairline />
-          <WayRow
+          <CardRow
+            ink={look.ink}
             art={<SavedDrawing size={44 * fit} />}
             name={t('practice.savedScope')}
             line={
@@ -303,7 +278,8 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             testID="practice-saved"
           />
           <Hairline />
-          <WayRow
+          <CardRow
+            ink={look.ink}
             art={<MixedDrawing size={44 * fit} />}
             name={t('practice.page.mixed')}
             line={t('practice.page.mixedLine', { count: facts.offered })}
@@ -317,7 +293,8 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             testID="practice-mixed"
           />
           <Hairline />
-          <WayRow
+          <CardRow
+            ink={look.ink}
             art={<CoachDrawing size={44 * fit} />}
             name={t('coach.conversations.title')}
             line={
@@ -338,15 +315,21 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
       </ScrollView>
       {page.start === 'exam' ? (
         <BookFooter
-          label={t('practice.page.takeExam')}
+          label={t(exam.free ? 'exam.page.startFree' : 'exam.page.start')}
           onPress={() => {
-            router.push('/exam');
+            examStart.open();
           }}
           testID="practice-exam"
         />
       ) : (
         <BookFooter
-          label={t('practice.page.start')}
+          label={
+            page.start.kind === 'area'
+              ? t('practice.page.practiseArea', {
+                  area: areaName(release, page.start.testArea, language).text,
+                })
+              : t('practice.page.practiseMixed')
+          }
           disabled={facts.offered === 0}
           onPress={() => {
             if (page.start !== 'exam') start(page.start);
@@ -354,20 +337,29 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
           testID="practice-start"
         />
       )}
+      {examStart.sheet}
     </View>
   );
 }
 
-/** The card on top: what Börja öva starts, and why (SWR-APP-213). */
+/** The name of a test area in the learner's language, or its ID when the package does not know it. */
+function areaName(release: InstalledRelease, id: string, language: Language) {
+  const area = release.definition.testAreas.find((candidate) => candidate.id === id);
+  return area === undefined ? { text: id, language } : textIn(area.name, language);
+}
+
+/** The card on top: what the page's button starts, and why (SWR-APP-213). */
 function Card({
   page,
   answered,
   pass,
+  exam,
   release,
 }: {
   page: PracticePage;
   answered: number;
   pass: number;
+  exam: ExamOffer;
   release: InstalledRelease;
 }) {
   const { t } = useTranslation();
@@ -409,9 +401,7 @@ function Card({
       );
     }
     case 'weakest': {
-      const area = release.definition.testAreas.find((candidate) => candidate.id === card.testArea);
-      const name =
-        area === undefined ? { text: card.testArea, language } : textIn(area.name, language);
+      const name = areaName(release, card.testArea, language);
       const percent = Math.round(100 * card.share);
       const meaning = card.share >= pass ? meaningColours.good : meaningColours.gap;
       const line = t('practice.page.weakestLine', { pass: passPercent });
@@ -440,8 +430,8 @@ function Card({
     }
     case 'ready': {
       const line = t('practice.page.readyLine', {
-        questions: release.definition.examFormat.questions,
-        minutes: release.definition.examFormat.timeLimitMinutes,
+        questions: exam.format.questions,
+        minutes: exam.format.timeLimitMinutes,
       });
       return (
         <HeroCard
@@ -460,62 +450,6 @@ function Card({
   }
 }
 
-/** A white card with its head inside: its name, and for the bars the legend of the pass mark's tick. */
-function WhiteCard({
-  title,
-  legend,
-  padded = false,
-  children,
-}: {
-  title: string;
-  /** The pass mark's share, whose tick the legend explains. */
-  legend?: number;
-  /** Whether the rows stand inside the card's padding, as the bars do, or reach its edges, as the rows do. */
-  padded?: boolean;
-  children: ReactNode;
-}) {
-  const { t } = useTranslation();
-  const fit = useFit();
-  return (
-    <View
-      style={[
-        styles.white,
-        {
-          marginTop: 12 * fit,
-          borderRadius: 24 * fit,
-          paddingTop: 2 * fit,
-          paddingBottom: (padded ? 10 : 6) * fit,
-          paddingHorizontal: padded ? 16 * fit : 0,
-        },
-      ]}
-    >
-      <View
-        style={[
-          styles.head,
-          { minHeight: 48 * fit, gap: 12 * fit, paddingHorizontal: padded ? 0 : 16 * fit },
-        ]}
-      >
-        <AppText accessibilityRole="header" style={styles.headText}>
-          {title}
-        </AppText>
-        {legend === undefined ? null : (
-          <View
-            style={[styles.legend, { gap: 7 * fit }]}
-            accessible
-            accessibilityLabel={t('common.passLine', { percent: Math.round(100 * legend) })}
-          >
-            <View style={[styles.tick, { width: 2 * fit, height: 14 * fit, borderRadius: fit }]} />
-            <AppText style={styles.legendText}>
-              {t('practice.page.passLegend', { percent: Math.round(100 * legend) })}
-            </AppText>
-          </View>
-        )}
-      </View>
-      {children}
-    </View>
-  );
-}
-
 /** A test area of Dina områden: its share on its bar against the pass mark, or before it its questions. */
 function AreaRow({
   area,
@@ -530,9 +464,7 @@ function AreaRow({
 }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const fit = useFit();
-  const content = release.definition.testAreas.find((candidate) => candidate.id === area.id);
-  const name = content === undefined ? { text: area.id, language } : textIn(content.name, language);
+  const name = areaName(release, area.id, language);
   const open = area.questions > 0;
   const percent = area.share === undefined ? undefined : Math.round(100 * area.share);
   const spoken =
@@ -540,24 +472,8 @@ function AreaRow({
       ? `${name.text}, ${t('practice.questionCount', { count: area.questions })}`
       : t('practice.page.areaSpoken', { area: name.text, percent, pass: Math.round(100 * pass) });
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={spoken}
-      accessibilityState={{ disabled: !open }}
-      disabled={!open}
-      onPress={onPress}
-      style={({ pressed }) => [
-        {
-          minHeight: minTouchSize * fit,
-          paddingTop: 7 * fit,
-          paddingBottom: 9 * fit,
-          borderRadius: 12 * fit,
-        },
-        pressed && styles.pressed,
-      ]}
-      testID={`practice-area-${area.id}`}
-    >
-      <View style={[styles.areaLine, { gap: 8 * fit }]}>
+    <BarRow
+      name={
         <ContentText
           language={name.language}
           style={[styles.areaName, !open && styles.muted]}
@@ -565,92 +481,22 @@ function AreaRow({
         >
           {name.text}
         </ContentText>
-        {open ? <Icon icon={ChevronRight} directional colour={look.ink} size={18} /> : null}
-      </View>
-      <View style={[styles.areaMeter, { gap: 12 * fit, minHeight: 20 * fit, marginTop: 7 * fit }]}>
-        {area.share === undefined ? (
+      }
+      meter={
+        area.share === undefined ? (
           <AppText style={styles.count}>
             {t('practice.questionCount', { count: area.questions })}
           </AppText>
         ) : (
-          <>
-            <PassBar
-              share={area.share}
-              pass={pass}
-              style={[styles.areaBar, { backgroundColor: whiteTrack }]}
-              testID={`practice-area-bar-${area.id}`}
-            />
-            <AppText
-              style={[
-                styles.areaPercent,
-                { minWidth: 42 * fit },
-                { color: (area.share >= pass ? meaningColours.good : meaningColours.gap).ink },
-              ]}
-            >
-              {t('practice.page.percent', { percent })}
-            </AppText>
-          </>
-        )}
-      </View>
-    </Pressable>
-  );
-}
-
-/** A way to practise of Fler sätt att öva, with its drawing, which rounds its own corners for its mark. One without questions is grey and cannot be chosen. */
-function WayRow({
-  art,
-  name,
-  line,
-  spoken,
-  onPress,
-  testID,
-}: {
-  art: ReactNode;
-  name: string;
-  line: ReactNode;
-  /** What screen readers hear after the name, when the line is not a text. */
-  spoken?: string;
-  onPress: (() => void) | undefined;
-  testID: string;
-}) {
-  const fit = useFit();
-  const open = onPress !== undefined;
-  const lineText = typeof line === 'string' ? line : spoken;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={lineText === undefined ? name : `${name}, ${lineText}`}
-      accessibilityState={{ disabled: !open }}
-      disabled={!open}
+          <ShareMeter share={area.share} pass={pass} testID={`practice-area-bar-${area.id}`} />
+        )
+      }
+      spoken={spoken}
+      ink={look.ink}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.way,
-        { minHeight: 66 * fit, gap: 14 * fit, paddingStart: 12 * fit, paddingEnd: 14 * fit },
-        pressed && styles.pressed,
-      ]}
-      testID={testID}
-    >
-      {art}
-      <View style={styles.rowText}>
-        <AppText style={[styles.wayName, !open && styles.muted]}>{name}</AppText>
-        {typeof line === 'string' ? (
-          <AppText style={styles.wayLine} numberOfLines={1}>
-            {line}
-          </AppText>
-        ) : (
-          line
-        )}
-      </View>
-      {open ? <Icon icon={ChevronRight} directional colour={look.ink} size={20} /> : null}
-    </Pressable>
-  );
-}
-
-/** The hairline between two rows, from the text's start to the card's end. */
-function Hairline() {
-  const fit = useFit();
-  return (
-    <View style={[styles.hairline, { marginStart: 70 * fit, marginEnd: 14 * fit, height: fit }]} />
+      disabled={!open}
+      testID={`practice-area-${area.id}`}
+    />
   );
 }
 
@@ -669,62 +515,7 @@ const styles = StyleSheet.create({
   whiteBar: {
     backgroundColor: colours.surface,
   },
-  unlock: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colours.surface,
-    boxShadow: cardShadow,
-  },
-  lockRound: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: look.pill,
-  },
-  rowText: {
-    flex: 1,
-    minWidth: 0,
-  },
-  strong: {
-    fontWeight: '600',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
-  white: {
-    backgroundColor: colours.surface,
-    boxShadow: cardShadow,
-  },
-  head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headText: {
-    flexShrink: 1,
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  legend: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tick: {
-    backgroundColor: colours.text,
-    opacity: 0.6,
-  },
-  legendText: {
-    color: colours.mutedText,
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  areaLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   areaName: {
-    flex: 1,
-    minWidth: 0,
     fontSize: fontSizes.body,
     lineHeight: 22,
     fontWeight: '600',
@@ -732,39 +523,9 @@ const styles = StyleSheet.create({
   muted: {
     color: colours.mutedText,
   },
-  areaMeter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  areaBar: {
-    flex: 1,
-  },
-  areaPercent: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '600',
-    textAlign: 'right',
-  },
   count: {
     color: colours.mutedText,
     fontSize: 14,
     lineHeight: 20,
-  },
-  way: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  wayName: {
-    fontSize: fontSizes.body,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  wayLine: {
-    color: colours.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  hairline: {
-    backgroundColor: '#f0ebe3',
   },
 });

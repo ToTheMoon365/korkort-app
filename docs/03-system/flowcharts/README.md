@@ -14,9 +14,9 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [01 Welcome tour](01-welcome-tour/README.md) | From the moment the app opens until the sign-in or Home: the launch screen and the welcome tour, at the first start and at later starts. The folder has the [flowchart](01-welcome-tour/flowchart.drawio.svg) and the [screen flow](01-welcome-tour/screen-flow.drawio.svg). | S29, S30 | Designed |
 | [02 Sign-in](02-sign-in/README.md) | The email address with the terms, the code, every message and problem, and where the sign-in leads: over the tour, from a lock, and from the settings, the coach or the purchase. The folder has the [flowchart](02-sign-in/flowchart.drawio.svg) and the [screen flow](02-sign-in/screen-flow.drawio.svg). | S02, S03, S04 | Designed |
 | [03 Getting to know a new learner](03-new-learner/README.md) | Once for each new account: the welcome, the five optional questions, the end, the sheet that says why S31 asks, and every way out. The folder has the [flowchart](03-new-learner/flowchart.drawio.svg) and the [screen flow](03-new-learner/screen-flow.drawio.svg). | S31 | Designed |
-| [04 Home](04-home/README.md) | What Home shows with the whole package, the free tier or nothing to study, the exam that was in progress, the locks, the notices over Home and the questions at the start. Teorikunskap, its lessons and its checks. | S01, S22, S23, S39 to S41 | Designed, apart from S22 and S23 |
+| [04 Home](04-home/README.md) | What Home shows with the whole package, the free tier or nothing to study, the locks, the popup of an exam that the learner left, the notices over Home and the questions at the start. Teorikunskap, its lessons and its checks. | S01, S22, S23, S39 to S41 | Designed, apart from S22 and S23 |
 | [05 Practice](05-practice/README.md) | Övning's page, the question, the answer with its explanation, what opens beside them: the image, the law, the error report and the coach, and the end of a session. | S43, S07 to S10, S20, S44 | Designed |
-| [06 Exam](06-exam/README.md) | The exam start with its format and time limit, the questions under time pressure, the overview and the submission, the result and the review. | S11 to S15 | Test version |
+| [06 Exam](06-exam/README.md) | Prov's page, the start of an exam with its format and time limit, the questions under time pressure, the overview and the submission, the result and the review. | S33, S11 to S15 | Designed |
 | [07 Road signs](07-road-signs/README.md) | The library of the package's road signs, and the two kinds of sign practice to their end. | S18, S19 | Test version |
 | [08 Progress](08-progress/README.md) | The progress before and with the readiness estimate, the progress in each test area, and the report of an official result. | S16, S21 | Test version |
 | [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; the pictures of S45 come with WP-153 (#330) |
@@ -25,21 +25,21 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 
 ## Not in the app yet
 
-What the app and the system do not have yet, as of 2026-12-21. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
+What the app and the system do not have yet, as of 2026-12-23. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
 
 | Part | What is not there yet | IDs |
 |---|---|---|
 | 01 Welcome tour | The time from a cold start to Home is not measured yet. | SWR-APP-126 |
 | 02 Sign-in | S05, a screen that shows the restore after the sign-in on a phone without the learner's data. Today the app goes straight on, and the first sync brings the data back in the background. | WP-059 |
-| 03 Getting to know a new learner, 11 Settings | Changing the answers of S31 in the settings, and changing or removing the test day. The study reminders, which the settings turn on or off and whose time they change (D-165). | SWR-APP-049, SWR-APP-157, SWR-APP-051, SWR-APP-202 |
-| 04 Home | The pages of the parts: S32 Din plan, S33 Prov, S34 Simulator, S18 as Vägmärken's page and S35 Övningskörning, whose design is approved and saved before the code (D-148, D-153). | WP-074, WP-125 to WP-128 |
+| 03 Getting to know a new learner, 11 Settings | Changing the answers of S31 in the settings. The test day can be changed and removed on Prov and Din plan (D-184, D-185). The study reminders, which the settings turn on or off and whose time they change (D-165). | SWR-APP-157, SWR-APP-051, SWR-APP-202 |
+| 04 Home | The pages of the parts: S34 Simulator, S18 as Vägmärken's page and S35 Övningskörning, whose design is approved and saved before the code (D-148, D-153). | WP-074, WP-127, WP-128 |
 | 04 Home | Din plan with the moments of the course plan and their states (D-151, D-155), and the lessons and checks of the moments that have none yet (D-152). How the plan chooses the next step, with the weak spots first, its reason and the daily goal (D-155, D-167). The plan follower, in its own chart: today's session, the phases, the pause, the suggestion to book the test, Din vecka and the offer of reminders (D-165, D-167). | WP-129, WP-125, WP-136 |
 | 04 Home | In Teorikunskap, named Boken until D-163: the read-aloud of a lesson, the scenes, the way from an explanation to the lesson of its moment, the practice after a check, and the answers of the checks in the sync. | WP-132, WP-110, SWR-APP-048, SWR-APP-160, SWR-APP-176, SWR-API-109 |
 | 04 Home | Recorded practice drives (S37, S38) (D-149). | EP-024, WP-114, WP-119 to WP-122 |
-| 04 Home | The notices on Home (C25) for an ended access and for an exam in progress, as the UX specification describes them. Today an ended access shows as a dialog over any screen, and an exam goes on at once. | UX specification, C25, WP-138 |
+| 04 Home | The notice on Home (C25) for an ended access, as the UX specification describes it. Today it shows as a dialog over any screen. | UX specification, C25, WP-138 |
 | 05 Practice | Read-aloud in Somali. | SWR-APP-066, SWR-API-008, SWR-CMS-016 to SWR-CMS-020, WP-031 |
 | 05 Practice | The time to the next question is not measured yet. | SWR-APP-128 |
-| 06 Exam | Practice from the result, as the UX specification describes S14. | UX specification, S14 |
+| 06 Exam | The learner's exams on another phone: the sync brings back the answers, but the exams stay on the phone where they were taken. | UX specification, S33 |
 | 07 Road signs | A page for each sign, and a search by name, as the UX specification describes S18. | UX specification, S18 |
 | 09 Coach | The quality and safety gate, without which the running API keeps the coach off. | SWR-AI-007, SWR-AI-015 to SWR-AI-017, SWR-AI-019 to SWR-AI-021, WP-016, WP-021 |
 | 10 Access and purchase | Payments in the running API, which has no Mollie keys. They come with the launch, because the pilot takes no payments (D-145). | WP-028 |
