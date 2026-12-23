@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.8
-date: 2026-12-21
+version: 1.9
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -559,6 +559,23 @@ verification: test
 rationale: A new or doubtful learner sees what a lesson and its check are before signing in or buying (D-156). The first three moments of the plan are the most basic, so they show the book without giving it away. They follow from the plan's order and need no mark in the content.
 ```
 
+### SYS-226 Free road signs
+
+The free tier of each package shall give access to the road signs of the package's first sign category that has signs.
+
+```req
+id: SYS-226
+title: Free road signs
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-025
+sources: D-189, D-193
+verification: test
+rationale: A learner gets a taste of every part before signing in or buying, the road signs too (D-193). In car B, the first category is the warning signs. It follows from the order of the package's categories and needs no mark in the content.
+```
+
 ### SYS-097 Gift codes
 
 The system shall let a buyer buy a gift code that gives a package with a stated access period to the person who redeems it.
@@ -798,3 +815,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.6 | 2026-12-18 | Change request for D-140: SYS-177 gets to know a new learner once after the first sign-in, and SYS-178 keeps the answers with the account. |
 | 1.7 | 2026-12-20 | Change request for D-145 and D-146: SYS-084, SYS-085 and SYS-088 move from the pilot to the launch, because payments wait until all functions work well. SYS-203 puts three traffic situations in the free tier of each package. |
 | 1.8 | 2026-12-21 | Change request for D-156: SYS-219 gives the free tier the lessons and checks of the first three moments of the plan. |
+| 1.9 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 gives the free tier the road signs of the first sign category, so that it has a taste of every part. |

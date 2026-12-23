@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.82
+version: 1.83
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -153,34 +153,34 @@ rationale: Targeted repetition of mistakes is the simplest form of adaptive prac
 
 ### SWR-APP-213 Card on top of Övning
 
-The app shall show on top of Övning (S43) the practice that the page's main button starts: questions from every test area until the learner has answered 20 questions of the package, then the test area with the lowest expected share of right answers, and an exam simulation once the expected share of every test area is at or over the pass mark's share of the scored questions.
+The app shall show on top of Övning (S43) the practice that the page's main button starts: questions from every test area until the learner has answered 20 questions of the package, then the test area with the lowest expected share of right answers, and an exam simulation once the expected share of every test area is at or over the pass mark's share of the scored questions. In the free version, it shall show the free questions and how many of them have an answer.
 
 ```req
 id: SWR-APP-213
 title: Card on top of Övning
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
-sources: D-163, D-175
+sources: D-163, D-175, D-193
 verification: test
 rationale: The learner starts the practice that helps most now with one tap, and the card says why (D-175). The 20 answers are those after which Home shows the likely score (SWR-APP-175), and the shares are that estimate's.
 ```
 
 ### SWR-APP-214 Test areas on Övning
 
-The app shall list each test area of the package on Övning (S43): in the package's order with its number of questions until the learner has answered 20 questions of the package, and from then on with its expected share of right answers on a bar against the pass mark, as SWR-APP-212 shows it, the lowest share first.
+The app shall list each test area of the package on Övning (S43): in the package's order with its number of questions that the learner may practise until the learner has answered 20 questions of the package, and from then on with its expected share of right answers on a bar against the pass mark, as SWR-APP-212 shows it, the lowest share first.
 
 ```req
 id: SWR-APP-214
 title: Test areas on Övning
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-028, SYS-001
-sources: D-173, D-175
+sources: D-173, D-175, D-193
 verification: test
 rationale: The learner sees the weak and the strong areas where they choose what to practise, in the colours of Här står du (D-173).
 ```
@@ -776,19 +776,19 @@ rationale: A learner who is interrupted must not get a result that says nothing 
 
 ### SWR-APP-250 Time that runs out
 
-The app shall change the colours of the remaining time of an exam simulation step by step as the time runs out, from black when 30 % of the exam's time is left, through the colour of what needs care (SWR-APP-203) at 10 % to red at the end, beside lines that shorten with the time left, without animation, sound or haptic.
+The app shall change the colours of the remaining time of an exam simulation step by step as the time runs out, from black when 30 % of the exam's time is left to red, which gets clearer until the end, with no orange or brown on the way, beside lines that shorten with the time left, without animation, sound or haptic.
 
 ```req
 id: SWR-APP-250
 title: Time that runs out
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-015, SYS-062
-sources: D-184, D-187
+sources: D-184, D-187, D-194
 verification: test
-rationale: The learner sees more and more clearly that the exam is ending, without being stressed, and the time and the lines tell it without the colour (D-187).
+rationale: The learner sees more and more clearly that the exam is ending, without being stressed, and the time and the lines tell it without the colour (D-187). The PO asked for a clock that only gets redder (D-194).
 ```
 
 ### SWR-APP-251 The result in one word
@@ -1026,18 +1026,19 @@ rationale: The learner sees which areas hold the result back.
 
 ### SWR-APP-033 Minimum data for readiness
 
-The app shall show the readiness estimate only when the learner has answered at least 150 questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed.
+The app shall show the readiness estimate only when the learner has answered at least 150 questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed, or in the free version that premium shows the estimate.
 
 ```req
 id: SWR-APP-033
 title: Minimum data for readiness
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-026
+sources: D-193
 verification: test
-rationale: An estimate based on too few answers would mislead the learner.
+rationale: An estimate based on too few answers would mislead the learner. The free questions are far fewer than 150, so the free version never promises the estimate for more answers (D-193).
 ```
 
 ### SWR-APP-034 Progress per test area
@@ -1209,34 +1210,34 @@ rationale: The learner sees what the coach answers about, so that it is not take
 
 ### SWR-APP-228 Test coach in a development build
 
-A development build of the app without the API's address shall answer the learner's coach questions without sign-in with a test coach on the device, which waits 1.5 seconds and then writes, word by word, a fixed answer under the label Förhandsvisning that says that the AI coach is not set up yet.
+A development build of the app without the API's address shall answer the coach questions of a signed-in learner with a test coach on the device, which waits 1.5 seconds and then writes, word by word, a fixed answer under the label Förhandsvisning that says that the AI coach is not set up yet.
 
 ```req
 id: SWR-APP-228
 title: Test coach in a development build
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-029
-sources: D-177, D-137, D-116
+sources: D-177, D-137, D-116, D-191
 verification: test
-rationale: The PO can try the coach's conversation on a phone before the pilot's server runs, without any call to the AI model (D-042), and the label does not claim that AI wrote the fixed answer.
+rationale: The PO can try the coach's conversation on a phone before the pilot's server runs, without any call to the AI model (D-042), and the label does not claim that AI wrote the fixed answer. The coach needs an account in every build (D-178, D-191).
 ```
 
 ### SWR-APP-229 Test coach's questions of the day
 
-The test coach shall allow 3 questions per calendar day of the device, and the coach shall show how many of them are left from its opening.
+The test coach shall allow 3 questions per calendar day of the device in the free version and 20 with access to the package, and the coach shall show how many of them are left from its opening.
 
 ```req
 id: SWR-APP-229
 title: Test coach's questions of the day
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-037
-sources: D-177
+sources: D-177, D-178, D-191
 verification: test
 rationale: The PO sees the count of questions left go down and the limit close the field, as they will with the pilot's server (SWR-APP-041).
 ```
@@ -1258,21 +1259,21 @@ verification: test
 rationale: The learner sees at once that the coach is answering, during the seconds before its first words arrive (SYS-036).
 ```
 
-### SWR-APP-231 Sheet when the free questions are used up
+### SWR-APP-231 Popup when the coach questions are used up
 
-When the answer to the test coach's last question of the day has arrived, the app shall say in a sheet that the free version's coach questions for today are used up and that the learner can ask again tomorrow.
+When the answer to the test coach's last question of the day has arrived, the app shall say in a popup that the coach questions for today are used up and that the learner gets new ones tomorrow, and in the free version that premium has more.
 
 ```req
 id: SWR-APP-231
-title: Sheet when the free questions are used up
+title: Popup when the coach questions are used up
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-037
-sources: D-177
+sources: D-177, D-193
 verification: test
-rationale: The learner learns why the coach stops answering at the moment that it happens, as the PO asked to see on 2026-12-22.
+rationale: The learner learns why the coach stops answering at the moment that it happens, as the PO asked to see on 2026-12-22, in the same popup as everything else that is used up (SWR-APP-264).
 ```
 
 ### SWR-APP-232 Coach haptics
@@ -2380,53 +2381,53 @@ rationale: Trying the app without an account lowers the threshold to start (D-01
 
 ### SWR-APP-096 Free tier contents
 
-Without a valid entitlement to a package, the app shall offer only the package's free-tier questions, its free-tier exam simulation and its free moments (SWR-APP-183), and show the rest of the package as locked.
+Without a valid entitlement to a package, the app shall offer only the package's free-tier questions, its free-tier exam simulation, its free moments (SWR-APP-183), its free road signs (SWR-APP-267) and the practice of the questions of a free exam simulation that the learner has submitted, and show the rest of the package as locked.
 
 ```req
 id: SWR-APP-096
 title: Free tier contents
 type: functional
-status: approved
+status: review
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-017, D-134, D-156
+sources: D-017, D-134, D-156, D-189, D-193
 verification: test
-rationale: The free tier shows the product without giving it away (D-017). The free moments joined it on 2026-12-21 (D-156), so the requirement goes back to approved until the app has them.
+rationale: The free tier shows the product without giving it away (D-017), with a taste of every part (D-193). The questions of a submitted exam are known to the learner, who learns the most from the mistakes.
 ```
 
 ### SWR-APP-097 Free progress kept
 
-When a learner who used the free tier signs in, the app shall upload the answer events made without an account to the learner's account.
+When the first account signs in on a device, the app shall upload the answer events made there without an account to that account.
 
 ```req
 id: SWR-APP-097
 title: Free progress kept
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-096
-sources: D-134
+sources: D-134, D-192
 verification: test
-rationale: Progress from the free tier must not be lost when the learner buys.
+rationale: Progress from the free tier must not be lost when the learner buys. What is answered after a sign-out belongs to the account that was signed in last, whose study the device shows (SWR-APP-268).
 ```
 
-### SWR-APP-152 Locked function opens the sign-in
+### SWR-APP-152 Way through the sign-in to a locked function
 
-When a learner who is not signed in chooses a locked function, the app shall open the sign-in, and after the sign-in shall show the chosen function if the account has access to it.
+From the popup of a lock (SWR-APP-262), the app shall open the sign-in for a learner who is not signed in, and after the sign-in shall show the chosen function if the account has access to it, and otherwise the page of the lock with what opens it.
 
 ```req
 id: SWR-APP-152
-title: Locked function opens the sign-in
+title: Way through the sign-in to a locked function
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-134
+sources: D-134, D-193
 verification: test
-rationale: A lock shows what an account gives, and leads straight to it (D-134). In the pilot, every tester gets car B with the invitation, so the function opens after the sign-in.
+rationale: The learner comes to what they chose, or learns what is still missing, without having to find the way back (D-134, D-193).
 ```
 
 ### SWR-APP-153 Try without an account
@@ -2444,6 +2445,40 @@ parents: SYS-080
 sources: D-134
 verification: test
 rationale: The tour's Get started leads to the sign-in. A learner who is not ready for an account gets a clear way to try the app first (D-134).
+```
+
+### SWR-APP-268 A study of its own for each account
+
+The app shall keep the study of each account that signs in on a device apart from every other account's: the answers, checks, exam simulations, saved questions, study time, plan, first questions and coach history. The first account that signs in on the device shall take over what was done there without an account, and after a sign-out the app shall show the study of the account that was signed in last until another account signs in.
+
+```req
+id: SWR-APP-268
+title: A study of its own for each account
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-096, SYS-067
+sources: D-192
+verification: test
+rationale: Three test accounts share the PO's phone (D-191), and a family may share one too. Nobody's answers may count for somebody else, and nothing may be lost when they take turns.
+```
+
+### SWR-APP-269 Accounts of the test server
+
+The test server of a development build without the API's address shall give the accounts haidar@test.se, saif@test.se and test_tp@test.se access to the packages of the build, shall give no other account any access, and shall know after a restart of the app which accounts have signed in before.
+
+```req
+id: SWR-APP-269
+title: Accounts of the test server
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-095, SYS-159
+sources: D-137, D-191
+verification: test
+rationale: The PO tries the free version and premium on a phone before the pilot's server runs, and a new account gets the first questions once. A release build has no test server (D-137).
 ```
 
 ### SWR-APP-098 School link
@@ -2586,19 +2621,121 @@ rationale: The pilot has no eID, so the token tells the checkout which account b
 
 ### SWR-APP-100 Access from entitlements only
 
-The app shall decide access to a package only from the entitlements that the API returns, regardless of how the access was given.
+The app shall decide access to a package only from the entitlements that the API returns, in every build and regardless of how the access was given.
 
 ```req
 id: SWR-APP-100
 title: Access from entitlements only
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-090, SYS-159
-sources: ADR-001
+sources: ADR-001, D-191
 verification: test
-rationale: One entitlement model gives the same access on every device (ADR-001, principle 4).
+rationale: One entitlement model gives the same access on every device (ADR-001, principle 4). A build without the API's address once opened the whole package for everyone, so a build that lost its address would have given everything away (D-191).
+```
+
+### SWR-APP-262 Lock explained
+
+When the learner chooses something that is locked, the app shall say in a popup what is locked and whether an account or access to the package opens it, and shall let the learner go on to it or stay on the page.
+
+```req
+id: SWR-APP-262
+title: Lock explained
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-095
+sources: D-134, D-193
+verification: test
+rationale: A learner who meets a lock learns at once why it is there and what to do, as the PO asked on 2026-12-23. Every lock says it in the same popup (C52), so that it is learnt once.
+```
+
+### SWR-APP-263 Free version and premium in numbers
+
+The popup of a lock that access to the package opens, and access and purchase (S28), shall show side by side how much the free version and premium hold, with the numbers of the content release on the device.
+
+```req
+id: SWR-APP-263
+title: Free version and premium in numbers
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-095
+sources: D-193
+verification: test
+rationale: The learner sees what they get before they decide, and the app never promises more than the release holds.
+```
+
+### SWR-APP-264 Free version used up
+
+A practice session of the free questions shall ask those that have no answer yet. Once each of them has an answer, or the free exam simulation has been submitted, the app shall say so in a popup with what premium gives, and shall let the learner practise the same questions or take the same exam simulation again.
+
+```req
+id: SWR-APP-264
+title: Free version used up
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-095
+sources: D-193
+verification: test
+rationale: The learner learns why nothing new comes, at the moment that it happens, and may still use what is free (D-193).
+```
+
+### SWR-APP-265 What the free version holds
+
+When Home shows to a learner without access to the package, the app shall say once without an account, and once for each account, in a popup what the free version holds, with the way on and the way to the sign-in or, for an account, to premium.
+
+```req
+id: SWR-APP-265
+title: What the free version holds
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-080, SYS-095
+sources: D-193
+verification: test
+rationale: The learner knows from the start what there is to try. The popup replaces a notice that always stood on Home, as the PO asked on 2026-12-23.
+```
+
+### SWR-APP-266 Plan in the free version
+
+In the free version, today's session on Din plan and the next step on Home shall hold first the steps that the learner may open, then the free practice questions and the free exam simulation that are left to do, and at last the next steps of the plan with a lock, which say that they come with premium.
+
+```req
+id: SWR-APP-266
+title: Plan in the free version
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-207, SYS-211
+sources: D-193
+verification: test
+rationale: The plan leads through all that is free before it meets a lock, and never leads to a lock without saying so.
+```
+
+### SWR-APP-267 Free road signs
+
+Without a valid entitlement to a package, the app shall open the road signs of the first sign category of the package that has signs, in the library and in the practice, and show the other categories as locked.
+
+```req
+id: SWR-APP-267
+title: Free road signs
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-226
+sources: D-189, D-193
+verification: test
+rationale: The learner gets a taste of the road signs too, as the PO asked on 2026-12-23. The first category follows from the order of the package and needs no mark in the content. In car B, it is the warning signs.
 ```
 
 ### SWR-APP-101 In-app purchase
@@ -3707,19 +3844,19 @@ rationale: The likely score and the chance to pass come from one estimate, so th
 
 ### SWR-APP-175 Likely score shown
 
-The app shall show the likely score with its range once the learner has answered at least 20 questions of the package, and shall otherwise show how many more answers are needed.
+The app shall show the likely score with its range once the learner has answered at least 20 questions of the package, and shall otherwise show how many more answers are needed, or in the free version that premium shows the score.
 
 ```req
 id: SWR-APP-175
 title: Likely score shown
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-214
-sources: D-155
+sources: D-155, D-193
 verification: test
-rationale: The range is wide while the score rests on few answers and narrows with more, so the score is honest from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155).
+rationale: The range is wide while the score rests on few answers and narrows with more, so the score is honest from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155). The free version of car B has 15 questions, so it never counts down to a score that it cannot show (D-193).
 ```
 
 ### SWR-APP-176 Practice of a moment
@@ -3853,9 +3990,9 @@ status: implemented
 priority: should
 phase: pilot
 parents: SYS-219
-sources: D-156
+sources: D-156, D-193
 verification: test
-rationale: The first three moments show a new learner what Boken is (D-156). A locked moment opens the sign-in, or from the launch the passes, as every locked function does (SWR-APP-152).
+rationale: The first three moments show a new learner what Boken is (D-156). A press on a locked moment says what opens it, as every lock does (SWR-APP-262).
 ```
 
 ### SWR-APP-184 The meaning of a state
@@ -4408,17 +4545,17 @@ rationale: The learner knows what happened to the exam, and chooses when to see 
 
 ### SWR-APP-260 One window at a time
 
-The app shall open a window that comes by itself only when no window has been open for 500 ms, and the one about an exam simulation (SWR-APP-258, SWR-APP-259) before the others: the first result (SWR-APP-182), the end of an access (SWR-APP-144), the survey (SWR-APP-120) and the reason after a break (SWR-APP-121).
+The app shall open a window that comes by itself only when no window has been open for 500 ms, and the one about an exam simulation (SWR-APP-258, SWR-APP-259) before the others: the first result (SWR-APP-182), the end of an access (SWR-APP-144), what the free version holds (SWR-APP-265), what is used up (SWR-APP-264), the survey (SWR-APP-120) and the reason after a break (SWR-APP-121).
 
 ```req
 id: SWR-APP-260
 title: One window at a time
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-015, SYS-120, SYS-121, SYS-174
-sources: D-188
+sources: D-188, D-193
 verification: test
 rationale: An iPhone shows one window at a time, so a second one would never appear (D-188).
 ```
@@ -4527,3 +4664,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.80 | 2026-12-23 | D-188, as the PO asked in chat: SWR-APP-258 asks about an exam in progress when the app opens, SWR-APP-259 tells that the time of an exam ran out, and SWR-APP-260 lets the windows that come by themselves show one at a time. SWR-APP-257 gives every button of an exam and of its review the haptic of Hoppa över, and SWR-APP-120 keeps a survey for a start without an exam in progress. They are in review until the PO has tested them (WP-126). |
 | 1.81 | 2026-12-23 | The PO accepted SWR-APP-258 to SWR-APP-260 and the changes to SWR-APP-120, SWR-APP-216, SWR-APP-250 and SWR-APP-257 on 2026-12-23 (D-187, D-188). SWR-APP-216, SWR-APP-250 and SWR-APP-257 to SWR-APP-260 are verified, because TC-APP-172, TC-APP-206, TC-APP-212 and TC-APP-214 to TC-APP-216 passed, and SWR-APP-120 is implemented again (WP-126). |
 | 1.82 | 2026-12-23 | D-190, as the PO asked in chat: SWR-APP-261 gives every button, icon, row and link of the app the haptic of Hoppa över, and every choice the click of an exam's option. SWR-APP-232 gives Skicka in the coach the haptic of a button in place of a light one. They are in review until the PO has felt them on the phone (WP-155). |
+| 1.83 | 2026-12-23 | D-191 to D-194, as the PO asked in chat: SWR-APP-262 to SWR-APP-267 explain a lock in a popup, compare the free version with premium, say what is used up and what the free version holds, lead the plan through what is free, and open the first group of road signs. SWR-APP-268 gives each account a study of its own on a phone, and SWR-APP-269 gives the test server its three accounts with premium. SWR-APP-100 holds in every build, SWR-APP-152 comes after the popup of a lock, SWR-APP-096, SWR-APP-097, SWR-APP-033, SWR-APP-175, SWR-APP-213, SWR-APP-214 and SWR-APP-260 follow the free version, SWR-APP-228, SWR-APP-229 and SWR-APP-231 the coach's two limits, and SWR-APP-250 takes the clock from black straight to red. They are in review until the PO has tested them on the phone (WP-156). |

@@ -3,7 +3,7 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.23
+version: 1.24
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Kortklar (working 
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
+This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-226, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-261 | 261 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-269 | 269 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-061 | 61 |
@@ -135,7 +135,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-206 | – | CMS | SYS-206 came after ADR-001 (D-151). The content checks prove that the moments cover the course plan before a release. |
 | SYS-209 | – | APP, API | SYS-209 came after ADR-001 (D-152). The app computes the state of each moment from the answers of its check, and the API keeps those answers in the sync. |
 | SYS-210 to SYS-214, SYS-216 to SYS-218 | – | APP | These came after ADR-001 (D-155). The core computes the next step, its reason and the likely score on the device (ADR-001, principle 1). SYS-213, the forecast, is deprecated (D-167). |
-| SYS-219 | – | APP | SYS-219 came after ADR-001 (D-156). The app opens the free moments without an account. |
+| SYS-219, SYS-226 | – | APP | These came after ADR-001 (D-156, D-189). The app opens the free moments and the free road signs without an account. |
 | SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans the next steps from the learner's data and today's session, and sums the study time on the device (ADR-001, principle 1). SYS-221 and SYS-225 are deprecated (D-167). |
 
 ## 6. Verification methods
@@ -144,7 +144,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-509 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 505 in force, 366 are for the pilot, 118 for the public launch and 21 for later. 336 are must, 157 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
+517 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 513 in force, 374 are for the pilot, 118 for the public launch and 21 for later. 343 are must, 158 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-225 has at least one software requirement.
 
 ## Change log
 
@@ -174,3 +174,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.21 | 2026-12-23 | D-186: SWR-APP-257 gives an exam haptics that do not tell the answer, under SYS-014. The document map and the summary count it. |
 | 1.22 | 2026-12-23 | D-188: SWR-APP-258 to SWR-APP-260 follow an exam that the learner left and show one window at a time, under SYS-015, SYS-016, SYS-120, SYS-121 and SYS-174. The document map and the summary count them. |
 | 1.23 | 2026-12-23 | D-190: SWR-APP-261 gives every button and every choice of the app its haptic, under SYS-001. The document map and the summary count it. |
+| 1.24 | 2026-12-23 | D-191 to D-194: SWR-APP-262 to SWR-APP-269 explain the locks, hold the free version together, keep each account's study apart and give the test server its accounts. SYS-226, the free road signs, is allocated to the app in section 5. The document map and the summary count them. |

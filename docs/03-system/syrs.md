@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.15
-date: 2026-12-21
+version: 1.16
+date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.10, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, ADR-004, ADR-007, ADR-009
@@ -26,7 +26,7 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
@@ -112,7 +112,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-225 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 221 in force, 153 are for the pilot, 57 for the public launch and 11 for later. 156 are must, 62 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
+226 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 222 in force, 154 are for the pilot, 57 for the public launch and 11 for later. 156 are must, 63 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
 
 ## Change log
 
@@ -134,3 +134,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.13 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 to SYS-225 in sys-01, and SYS-046 moves to the pilot. Section 5 defines today's session and the plan follower. The table of files names SYS-219 in sys-03, where D-156 put it, and the summary counts SYS-219 too. |
 | 1.14 | 2026-12-21 | Change request for the design of S32 (D-166): section 5 defines today's session as the steps that fit the daily goal, done when no further step fits, and the warm-up alone on the test day. The rationale of SYS-046 in sys-01 says that the learner is asked about the reminders the first time that today's session is done. |
 | 1.15 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, SYS-221 and SYS-225 in sys-01 are deprecated, and SYS-220, SYS-222 and SYS-224 change. Section 5 defines the plan follower again and adds the weak spot, and the summary counts the requirements in force. |
+| 1.16 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 in sys-03, the free road signs. The table of files and the summary count it. |

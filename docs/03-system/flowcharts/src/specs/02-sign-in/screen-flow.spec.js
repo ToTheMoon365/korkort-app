@@ -30,7 +30,7 @@ window.SPEC = {
     pic('right', X[2], row2, 's03-code-right.png'),
 
     { id: 'tour', kind: 'connector', x: 60, y: (N) => N.back02.y + N.back02.h / 2 - 16, w: 260, h: 64, title: 'The welcome tour: "Hoppa över" or "Kom igång"', link: '../01-welcome-tour/screen-flow.drawio.svg' },
-    { id: 'own', kind: 'connector', x: 60, below: 'tour', gap: 36, w: 260, h: 64, title: 'A lock, the settings, the coach or the purchase', link: 'flowchart.drawio.svg' },
+    { id: 'own', kind: 'connector', x: 60, below: 'tour', gap: 36, w: 260, h: 64, title: 'C52, C53, the settings, the coach or S28', link: 'flowchart.drawio.svg' },
     { id: 'homeOut', kind: 'connector', x: 60, y: (N) => mid(N) - 28, w: 260, h: 56, title: 'Home (S01) without an account', link: '../04-home/flowchart.drawio.svg' },
     { id: 's31', kind: 'connector', x: 1040, y: (N) => bottom2(N) + 110, w: 260, h: 56, title: 'Getting to know a new learner (S31)', link: '../03-new-learner/screen-flow.drawio.svg' },
     { id: 'home', kind: 'connector', x: X[2], alignTop: 's31', w: W, h: 56, title: 'Home (S01), or the locked function', link: '../04-home/flowchart.drawio.svg' },

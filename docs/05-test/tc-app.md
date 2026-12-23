@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.79
+version: 1.80
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 216 test cases: 32 unit, 75 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 226 test cases: 32 unit, 85 component, 8 integration, 89 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -350,7 +350,7 @@ status: passed
 
 ### TC-APP-206 Time that runs out
 
-Let the time of an exam of 10 minutes go from the start to its last second, on a question and on the overview. Expected: the time stands in black on white until 3:00, changes more and more after that, stands in orange at 1:00 and is almost red at 0:01, without animation, sound or haptic. The lines beside it are as long as the share of the time left, the time has a contrast of at least 4.5 to 1 on its ground all the way, and TalkBack reads the time left as before.
+Let the time of an exam of 10 minutes go from the start to its last second, on a question and on the overview. Expected: the time stands in black on white until 3:00, turns red after that, is a deep red at 2:00 and gets a clearer red until 0:01, with no orange or brown on the way, and without animation, sound or haptic. The lines beside it are as long as the share of the time left, the time has a contrast of at least 4.5 to 1 on its ground all the way, and TalkBack reads the time left as before.
 
 ```test
 id: TC-APP-206
@@ -1244,14 +1244,14 @@ status: approved
 
 ### TC-APP-073 Free tier without an account
 
-Install the app and use it without signing in. Expected: the five free practice questions and the free exam simulation of ten questions in seven minutes are open, and progress is stored on the device. Everything else is shown as locked, the coach too, and choosing a locked function opens the sign-in and shows that function after the sign-in.
+Install the app and use it without signing in. Expected: the five free practice questions, the free exam simulation of ten questions in seven minutes, the first three moments and the first group of road signs are open, and progress is stored on the device. Everything else is shown as locked, the coach and Framsteg too. A press on a locked function opens a popup that says what opens it, and its Logga in opens the sign-in and shows that function after the sign-in.
 
 ```test
 id: TC-APP-073
 title: Free tier without an account
 verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-APP-152
 level: system
-status: passed
+status: approved
 ```
 
 ### TC-APP-074 Free progress kept
@@ -1268,13 +1268,121 @@ status: passed
 
 ### TC-APP-118 Try without an account
 
-Open the sign-in without an account, from the tour and from a locked function. Expected: at the foot of the sign-in, where the tour's dots stood, a visible button offers to try for free without an account. Screen readers announce it as a button, and it leads to the free tier, whose home screen says what is free.
+Open the sign-in without an account, from the tour and from the popup of a lock. Expected: at the foot of the sign-in, where the tour's dots stood, a visible button offers to try for free without an account. Screen readers announce it as a button, and it leads to the free version, whose Home says once in a popup what is free.
 
 ```test
 id: TC-APP-118
 title: Try without an account
 verifies: SWR-APP-153, SYS-080
 level: system
+status: passed
+```
+
+### TC-APP-218 Own study of each account
+
+On one phone, practise without an account, sign in with a first account and then with a second. Let each answer questions and the first questions about itself, and go back and forth between them. Expected: the first account takes over what was done without an account. The second starts with an empty study and gets the first questions, and neither ever meets the other's answers, plan, name or picture. Each finds its study as it left it, also after a change of its address. After a sign-out, the study of the last account shows.
+
+```test
+id: TC-APP-218
+title: Own study of each account
+verifies: SWR-APP-268, SWR-APP-097
+level: component
+status: passed
+```
+
+### TC-APP-219 Every page to every kind of learner
+
+In a development build without the API's address, open every page of the app without an account, with an account of the free version and with premium. Expected: each page shows what that learner may open, or the page or popup that says what opens it. Without an account, no more opens than the free tier. The test reads the pages from the folder of the routes, so a page that it does not know fails.
+
+```test
+id: TC-APP-219
+title: Every page to every kind of learner
+verifies: SWR-APP-100, SWR-APP-096, SWR-APP-095, SWR-APP-262
+level: component
+status: passed
+```
+
+### TC-APP-220 Lock explained
+
+Press the locks of Home, Övning, Prov, Teorikunskap, Vägmärken and the coach, without an account and with the free version. Press Inte nu, and then the way on, and sign in with an account that has premium and with one that has not. Expected: each press opens a popup over the page, which says what is locked and whether an account or premium opens it. Inte nu closes it, and the page stays. After the sign-in, the learner comes to what they chose when it is open, and otherwise back to the page with what premium holds.
+
+```test
+id: TC-APP-220
+title: Lock explained
+verifies: SWR-APP-262, SWR-APP-152
+level: component
+status: passed
+```
+
+### TC-APP-221 What the free version holds
+
+Start the app without an account, close the popup on Home and start it again. Then do the same with an account of the free version, and start it with premium. Expected: the popup comes once without an account and once for the account, with the free questions, the free exam, the free moments and the free road signs, and for the account the coach's questions of a day. It takes no tap in its first half second, and never comes with premium. Fortsätt closes it, and the other way leads to the sign-in, or for the account to Premium.
+
+```test
+id: TC-APP-221
+title: What the free version holds
+verifies: SWR-APP-265, SWR-APP-260
+level: component
+status: passed
+```
+
+### TC-APP-222 Free version used up
+
+In the free version, answer some of the free questions and start a new session, answer the last one and ask for more. Then submit the free exam and start another. Expected: a session asks each free question once and goes on with those that are left. After the last one, the button leads to the result, and a moment later a popup says that the free questions are used up, with Inte nu. The next session and the next free exam open the popup first, which lets the learner do the same ones again. A session of the learner's own mistakes starts without it.
+
+```test
+id: TC-APP-222
+title: Free version used up
+verifies: SWR-APP-264
+level: component
+status: passed
+```
+
+### TC-APP-223 Free version and premium in numbers
+
+Open Premium (S28) and the popup of each lock with the test package, and Premium with a package without road signs. Open Övning before and after some of the free questions, the result of a free exam, and Framsteg. Expected: Premium and each popup show what both versions hold, with the numbers of the release, and leave out the road signs of a package that has none. Övning counts the free questions with an answer out of the free ones, the result of a free exam leads on to the whole exam, and Framsteg says that premium shows the chance to pass.
+
+```test
+id: TC-APP-223
+title: Free version and premium in numbers
+verifies: SWR-APP-263, SWR-APP-213, SWR-APP-033
+level: component
+status: passed
+```
+
+### TC-APP-224 Plan in the free version
+
+In the free version, finish the free moments, the free questions and the free exam with a mistake, one after the other, and look at Home and Din plan each time. Expected: both lead to the mistakes first, and then to what is free and left to do, with its real numbers. When nothing is left, they show the next step of the plan with a lock and Ingår i premium, the button says Lås upp, and it opens the popup of the lock. The head of Home says that premium shows the likely score.
+
+```test
+id: TC-APP-224
+title: Plan in the free version
+verifies: SWR-APP-266, SWR-APP-175
+level: component
+status: passed
+```
+
+### TC-APP-225 Free road signs
+
+Open the road signs, their library and their practice, without an account and with the free version, with the test package and with one whose first category has no signs. Expected: the first category that has signs is open, the others show a lock with the way to all of them, and a practice asks about the free signs only. With premium, every category is open.
+
+```test
+id: TC-APP-225
+title: Free road signs
+verifies: SWR-APP-267, SYS-226
+level: component
+status: passed
+```
+
+### TC-APP-226 Accounts of the test server
+
+In a development build without the API's address, sign in with haidar@test.se, saif@test.se, test_tp@test.se and another address, with the code 123456. Sign out and in again, also after a restart of the app. Expected: the three open the whole package, and the other gets the free version. The first sign-in of an address asks the first questions, and later ones do not.
+
+```test
+id: TC-APP-226
+title: Accounts of the test server
+verifies: SWR-APP-269, SYS-095
+level: component
 status: passed
 ```
 
@@ -1318,7 +1426,7 @@ status: approved
 
 ### TC-APP-115 Checkout from the app
 
-With a stand-in for the API and the browser, sign in, open Access and purchase from the settings and choose Buy access. Repeat from the start screen of an account without access, while the API takes no payments, without a connection, after the session has ended, and with an address from the API that is not https or has no token in its fragment. Expected: the screen shows the access with its last day, or that there is none, and that the purchase is a test. The app asks the API for a checkout token with the session, and opens the address that the API returns in the browser, with the token in its fragment. Otherwise it opens nothing, and says that purchases are not open yet, that the learner must sign in again, or that the server cannot be reached.
+With a stand-in for the API and the browser, sign in, open Premium from the settings and choose Skaffa premium. Repeat from the popup of a lock, while the API takes no payments, without a connection, after the session has ended, and with an address from the API that is not https or has no token in its fragment. Expected: the screen shows the last day of the access, or that the account has the free version. The app asks the API for a checkout token with the session, and opens the address that the API returns in the browser, with the token in its fragment. Otherwise it opens nothing, and says that premium cannot be bought yet, that the learner must sign in again, or that the server cannot be reached.
 
 ```test
 id: TC-APP-115
@@ -1992,7 +2100,7 @@ status: passed
 
 ### TC-APP-142 Free moments
 
-Without signing in, open Boken and Din plan with the car B package, open the lesson and the check of each of the first three moments of the plan, and tap a fourth moment. Then sign in with an account that has car B. Expected: the first three moments open their lessons and checks, and every other moment shows a lock. The lock opens the sign-in, and after it the fourth moment opens. Practice and the exam still offer only their free questions.
+Without signing in, open Teorikunskap and Din plan with the car B package, open the lesson and the check of each of the first three moments of the plan, and tap a fourth moment. Then sign in with an account that has car B. Expected: the first three moments open their lessons and checks, and every other moment shows a lock. A tap on it opens a popup that says that the moment comes with premium. Its Logga in opens the sign-in, and after it the fourth moment opens. Practice and the exam still offer only their free questions.
 
 ```test
 id: TC-APP-142
@@ -2522,19 +2630,19 @@ status: passed
 
 ### TC-APP-185 Test coach
 
-In a development build without the API's address, open the coach from a practice answer, accept the AI notice and send "Varför?". Expected: the coach opens without sign-in, its bubble says that the coach is answering, and after 1.5 seconds the answer arrives word by word under the label Förhandsvisning, without the label Svar skapat av AI, and says that the AI coach is not set up yet. In a release build without the API's address, the coach says that it opens when the pilot's server runs.
+In a development build without the API's address, open the coach from a practice answer without an account, and then with one, accept the AI notice and send "Varför?". Expected: without an account, a popup says that the coach needs one. With one, the coach opens, its bubble says that the coach is answering, and after 1.5 seconds the answer arrives word by word under the label Förhandsvisning, without the label Svar skapat av AI, and says that the AI coach is not set up yet. In a release build without the API's address, the coach says that it opens when the pilot's server runs.
 
 ```test
 id: TC-APP-185
 title: Test coach
-verifies: SWR-APP-228
+verifies: SWR-APP-228, SWR-APP-262
 level: component
 status: passed
 ```
 
 ### TC-APP-186 Test coach's questions of the day
 
-In a development build without the API's address, open the coach, ask three questions, leave and open it again, and then open it on the next day. Expected: the count shows 3 frågor kvar idag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again.
+In a development build without the API's address, open the coach with an account of the free version, ask three questions, leave and open it again, and then open it on the next day. Repeat the first step with premium. Expected: the count shows 3 frågor kvar idag at the opening, then 2, 1 and 0 after the answers; at 0 the field takes no text, also after the coach opens again that day; the next day the count shows 3 again. With premium it starts at 20.
 
 ```test
 id: TC-APP-186
@@ -2556,14 +2664,14 @@ level: component
 status: passed
 ```
 
-### TC-APP-188 Sheet when the free questions are used up
+### TC-APP-188 Popup when the coach questions are used up
 
-In a development build without the API's address, ask the test coach's three questions of the day. Expected: after the third answer has arrived, a sheet says that the free version's coach questions for today are used up and that the learner can ask again tomorrow; OK closes it, and the field stays closed.
+In a development build without the API's address, ask the test coach's three questions of the day with the free version, and then its twenty with premium. Expected: after the last answer has arrived, a popup says that the questions of the day are used up and that new ones come tomorrow, and in the free version that premium has more, with the way to it. It closes with one tap, and the field stays closed.
 
 ```test
 id: TC-APP-188
-title: Sheet when the free questions are used up
-verifies: SWR-APP-231
+title: Popup when the coach questions are used up
+verifies: SWR-APP-231, SWR-APP-264
 level: component
 status: passed
 ```
@@ -2748,3 +2856,4 @@ status: passed
 | 1.77 | 2026-12-23 | D-187: TC-APP-206, before called The last five minutes, follows the colours of the time left from the start of an exam to its end, TC-APP-212 also tests the haptic of Nästa and Föregående, TC-APP-172 tests the language button in an exam and in its review as in practice, and TC-APP-213 tests the ways between a question and the overview (SWR-APP-250, SWR-APP-257, SWR-APP-216, SWR-APP-019). They passed: the tests named after them in `exam.test.tsx`, `haptics.test.tsx` and `secondary.test.tsx` in `apps/learner/src/screens/`, and in `timeLook.test.ts` and `levels.test.tsx` in `apps/learner/src/exam/` (WP-126). |
 | 1.78 | 2026-12-23 | D-188: TC-APP-214 to TC-APP-216 test the popups of an exam that the learner left and the turns of the windows (SWR-APP-258 to SWR-APP-260, SWR-APP-120). TC-APP-212 presses every button of an exam and of its review (SWR-APP-257), and TC-APP-014 and TC-APP-015 go through the popup, TC-APP-014 also with a picture open. TC-APP-212 and TC-APP-214 to TC-APP-216 passed: the tests named after them in `haptics.test.tsx`, `examPrompt.test.tsx` and `prompts.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/windowTurn.test.tsx` (WP-126). |
 | 1.79 | 2026-12-23 | D-190: TC-APP-217 tests the haptic of every button and of every choice (SWR-APP-261), TC-APP-189 gives Skicka the haptic of a button (SWR-APP-232), and TC-APP-212 no longer names the light tick of practice. They passed: the tests named after them in `haptics.test.tsx` and `coach.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/Pressable.test.tsx` (WP-155). |
+| 1.80 | 2026-12-23 | D-191 to D-194: TC-APP-218 to TC-APP-226 test each account's own study, every page to the three kinds of learner, the popups of the locks, of the free version and of what is used up, the numbers of both versions, the plan and the road signs of the free version, and the accounts of the test server (SWR-APP-262 to SWR-APP-269, SYS-226). TC-APP-115, TC-APP-118, TC-APP-142, TC-APP-185, TC-APP-186 and TC-APP-188 go through the popups, and TC-APP-206 follows the clock from black to red. The tests named after them passed, in `freeVersion.test.tsx`, `everyPage.test.tsx`, `access.test.tsx`, `purchase.test.tsx`, `coach.test.tsx` and `book.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/store/stores.test.ts`, `apps/learner/src/account/testServer.test.ts`, `apps/learner/src/exam/timeLook.test.ts` and `apps/learner/src/plan/planView.test.ts`, and in `packages/core/test/signs.test.ts`. The system tests TC-APP-073 and TC-APP-142 wait for a run on a phone (WP-156). |

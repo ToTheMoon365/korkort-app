@@ -6,8 +6,8 @@ How ready the learner is for the official test, the progress in each test area, 
 |---|---|
 | Screens | S16 Progress and readiness, S21 Report an official result |
 | Design | Test version: a plain version for testing the functions, until its design is made |
-| Requirements | SWR-APP-031 to SWR-APP-034, SWR-APP-054, SWR-APP-056, SWR-APP-152 |
-| Decisions | D-134 |
+| Requirements | SWR-APP-031 to SWR-APP-034, SWR-APP-054, SWR-APP-056, SWR-APP-152, SWR-APP-262 |
+| Decisions | D-134, D-193 |
 
 ## The flowchart
 

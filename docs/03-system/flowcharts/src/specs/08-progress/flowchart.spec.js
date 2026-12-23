@@ -11,7 +11,7 @@ window.SPEC = {
   nodes: [
     { id: 'in', kind: 'connector', cx: MC, y: 0, w: 440, title: 'Home: "Framsteg", or the sign-in after a lock', link: '../04-home/flowchart.drawio.svg' },
     { id: 'dAccount', kind: 'decision', cx: MC, below: 'in', gap: 56, w: 300, h: 124, html: 'Is anyone<br>signed in?' },
-    { id: 'gate', kind: 'state', x: RX, alignMid: 'dAccount', w: RW, title: '"Logga in med din e-postadress för att se dina framsteg."', text: ['With "Logga in". The progress belongs to an account, also without access to the package (D-134).'] },
+    { id: 'gate', kind: 'state', x: RX, alignMid: 'dAccount', w: RW, title: '"Framsteg kräver ett konto"', text: ['"Med ett gratis konto ser du hur det går." and "Logga in", in the popup of the lock on Home (C52) and on the page that a link opens (SWR-APP-262). The progress needs an account, but not premium (D-134).'] },
     { id: 'toSignIn', kind: 'connector', cx: RC, below: 'gate', gap: 44, w: 430, title: 'Sign-in, and then the progress (SWR-APP-152)', link: '../02-sign-in/flowchart.drawio.svg' },
     { id: 'dContent', kind: 'decision', cx: MC, below: 'dAccount', gap: 64, w: 300, h: 124, html: 'Questions<br>on the phone?' },
     { id: 'noContent', kind: 'state', x: LX, alignMid: 'dContent', w: LW, title: '"Det finns inga frågor på enheten ännu."' },
