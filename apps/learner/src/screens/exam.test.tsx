@@ -14,9 +14,9 @@ import { Dimensions, StyleSheet, type ViewStyle } from 'react-native';
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { fitOf } from '../design/fit';
-import { meaningColours, widestDigit } from '../design/tokens';
-import { examLook } from '../exam/examLook';
+import { colours, meaningColours, widestDigit } from '../design/tokens';
 import { openStore } from '../store/StoreProvider';
+import { contrast } from '../test/contrast';
 import {
   clearStoredChoices,
   deleteStore,
@@ -121,9 +121,14 @@ async function answerAll({ wrong = [], none = [] }: { wrong?: number[]; none?: n
   return ids;
 }
 
+/** Opens the overview from the question on the screen: with its heading, or with the button of the last question. */
+async function openOverview() {
+  await fireEvent.press(screen.queryByTestId('open-overview') ?? screen.getByTestId('next'));
+}
+
 /** Submits the exam from the question on the screen. */
 async function submit() {
-  await fireEvent.press(screen.getByTestId('open-overview'));
+  await openOverview();
   await press('Lämna in provet');
   await fireEvent.press(screen.getByTestId('confirm-submit'));
 }
@@ -201,15 +206,15 @@ describe('during the exam', () => {
     // The question, the overview and the confirmation of the submission.
     expect(screen.getByRole('header', { name: 'Fråga 1 av 12' })).toBeOnTheScreen();
     expect(clock()).toHaveTextContent('9:05');
-    expect(screen.getByRole('timer')).toHaveTextContent('9:05kvar');
+    expect(screen.getByRole('timer')).toHaveTextContent('9:05');
     expect(timeLeft()).toBe('9 minuter och 5 sekunder kvar');
     // Each digit sits in a box as wide as the widest digit at the text size of
     // the phone, so that the clock stands still while it counts down (ADR-012).
     const { fontScale, width, height } = Dimensions.get('window');
-    const digit = Math.ceil(widestDigit * 13 * fitOf(width, height) * fontScale);
+    const digit = Math.ceil(widestDigit * 28 * fitOf(width, height) * fontScale);
     for (const box of screen.getAllByTestId('clock-digit'))
       expect(box).toHaveStyle({ width: digit });
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
     expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
     expect(clock()).toHaveTextContent('9:05');
     await press('Lämna in provet');
@@ -229,24 +234,51 @@ describe('during the exam', () => {
     expect(timeLeft()).toBe('9 minuter och 3 sekunder kvar');
   });
 
-  it('TC-APP-206 shows the last five minutes in orange beside a clock, on a question and on the overview (SWR-APP-250)', async () => {
-    const time = () => screen.getByTestId('remaining-time');
-    const { ink, ground } = meaningColours.gap;
+  it('TC-APP-206 warms the clock up more and more as the time runs out, on a question and on the overview (SWR-APP-250)', async () => {
+    /** The colour of the digits and the length of the lines beside them, on the ground of the clock. */
+    const look = () => {
+      const [digit] = screen.getAllByTestId('clock-digit');
+      const styleOf = (part: { props: object } | undefined) =>
+        StyleSheet.flatten((part?.props as { style?: ViewStyle & { color?: string } }).style);
+      return {
+        ink: styleOf(digit)?.color,
+        ground: styleOf(screen.getByRole('timer'))?.backgroundColor,
+        lines: (['left', 'right'] as const).map(
+          (side) =>
+            styleOf(screen.getByTestId(`clock-line-${side}`, { includeHiddenElements: true }))
+              ?.width,
+        ),
+      };
+    };
+    const { gap, wrong } = meaningColours;
+    // An exam of 10 minutes stands in black on white until 3 minutes are left.
     await startExam();
-    await wait(5 * minute - 1_000);
-    expect(clock()).toHaveTextContent('5:01');
-    expect(within(time()).getByText('kvar')).toHaveStyle({ color: examLook.ink });
-    expect(time()).not.toHaveStyle({ backgroundColor: ground });
+    expect(look()).toEqual({ ink: colours.text, ground: colours.surface, lines: ['100%', '100%'] });
+    await wait(7 * minute);
+    expect(clock()).toHaveTextContent('3:00');
+    expect(look()).toEqual({ ink: colours.text, ground: colours.surface, lines: ['30%', '30%'] });
 
-    await wait(1_000);
-    expect(clock()).toHaveTextContent('5:00');
-    expect(within(time()).getByText('kvar')).toHaveStyle({ color: ink });
-    expect(time()).toHaveStyle({ backgroundColor: ground });
-    expect(timeLeft()).toBe('5 minuter och 0 sekunder kvar');
+    // Then each second changes it a little, up to orange when a tenth is left.
+    const seen = new Set([look().ink]);
+    for (const left of ['2:30', '2:00', '1:30']) {
+      await wait(minute / 2);
+      expect(clock()).toHaveTextContent(left);
+      seen.add(look().ink);
+    }
+    expect(seen.size).toBe(4);
+    await wait(minute / 2);
+    expect(clock()).toHaveTextContent('1:00');
+    expect(look()).toMatchObject({ ground: gap.ground, lines: ['10%', '10%'] });
+    expect(timeLeft()).toBe('1 minut och 0 sekunder kvar');
 
-    await fireEvent.press(screen.getByTestId('open-overview'));
-    expect(within(time()).getByText('kvar')).toHaveStyle({ color: ink });
-    expect(time()).toHaveStyle({ backgroundColor: ground });
+    // The overview shows the same clock, which is almost red at the end.
+    const orange = look();
+    await openOverview();
+    expect(look()).toEqual(orange);
+    await wait(minute - 1_000);
+    expect(clock()).toHaveTextContent('0:01');
+    expect(look().ground).not.toBe(gap.ground);
+    expect(contrast(look().ink ?? '', wrong.ink)).toBeLessThan(1.1);
   });
 
   it('TC-APP-016 goes to any question from the overview, and counts a changed answer at submission (SWR-APP-019)', async () => {
@@ -256,8 +288,8 @@ describe('during the exam', () => {
       first.push(await answer('right'));
       await press('Nästa');
     }
-    await fireEvent.press(screen.getByTestId('open-overview'));
-    expect(screen.getByRole('header', { name: '5 av 12 besvarade' })).toBeOnTheScreen();
+    await openOverview();
+    expect(screen.getByTestId('answered-count')).toHaveTextContent('5 av 12 besvarade');
     expect(screen.getByTestId('overview-text')).toHaveTextContent(
       '7 frågor saknar svar. Tryck på en fråga för att gå till den.',
     );
@@ -267,7 +299,7 @@ describe('during the exam', () => {
     await press('Fråga 9, inte besvarad');
     expect(screen.getByRole('header', { name: 'Fråga 9 av 12' })).toBeOnTheScreen();
     const ninth = await answer('right');
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
 
     for (const number of [1, 2, 3, 4, 5, 9]) {
       expect(
@@ -313,7 +345,7 @@ describe('during the exam', () => {
     await fireEvent.press(mark());
     await press('Föregående');
     await press('Föregående');
-    expect(screen.queryByRole('button', { name: 'Föregående' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Föregående' })).toBeDisabled();
     await fireEvent.press(mark());
     expect(isMarked()).toBe(false);
     expect(note()).toHaveTextContent('Inte markerad längre');
@@ -321,7 +353,7 @@ describe('during the exam', () => {
     await screen.unmount();
     await startApp();
 
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
     expect(screen.getAllByRole('button', { name: /, markerad$/u })).toHaveLength(1);
     expect(screen.getByTestId('overview-text')).toHaveTextContent(
       '12 frågor saknar svar, och 1 är markerad. Tryck på en fråga för att gå till den.',
@@ -351,11 +383,11 @@ describe('during the exam', () => {
     await press('Svara på de 2 som är kvar');
     expect(screen.getByRole('header', { name: 'Fråga 2 av 12' })).toBeOnTheScreen();
     await answer('right');
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
     await press('Svara på den som är kvar');
     expect(screen.getByRole('header', { name: 'Fråga 5 av 12' })).toBeOnTheScreen();
     await answer('right');
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
 
     expect(screen.getByTestId('overview-text')).toHaveTextContent(
       'Alla frågor har ett svar. Tryck på en fråga för att gå till den.',
@@ -416,6 +448,40 @@ describe('during the exam', () => {
     expect(screen.getByRole('button', { name: /^Dina fel, 1 fråga/u })).toBeOnTheScreen();
   });
 
+  it('TC-APP-213 has one way to the overview on every question, and holds the overview ready beside it (SWR-APP-019)', async () => {
+    const ways = () => screen.getAllByRole('button', { name: /översikt/iu });
+    const ready = { includeHiddenElements: true };
+    await startExam();
+    expect(screen.getByRole('button', { name: 'Föregående' })).toBeDisabled();
+    expect(ways()).toHaveLength(1);
+
+    // The overview stands ready before the tap, out of reach of screen readers.
+    expect(screen.queryByTestId('answer-sheet-legend', ready)).toBeNull();
+    await wait(1_000);
+    expect(screen.getByTestId('answer-sheet-legend', ready)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Fråga 1, inte besvarad' })).toBeNull();
+
+    // One clock stands over both, and a screen reader reaches only the one that shows.
+    await press('Översikt');
+    expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Fråga 1, inte besvarad' })).toBeOnTheScreen();
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    expect(screen.getAllByTestId('clock', ready)).toHaveLength(1);
+    await press('Tillbaka');
+
+    for (let number = 1; number < 12; number += 1) {
+      expect(ways()).toHaveLength(1);
+      await press('Hoppa över');
+    }
+    // On the last question, the heading says so, and the button is the way.
+    expect(screen.getByTestId('question-line')).toHaveTextContent('Sista frågan');
+    expect(screen.queryByTestId('open-overview')).toBeNull();
+    expect(ways()).toHaveLength(1);
+    await press('Till översikten');
+    expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
+    expect(screen.getByTestId('sheet-12-current')).toBeOnTheScreen();
+  });
+
   it("keeps the learner in the exam: the system's back action goes between a question and the overview", async () => {
     await startExam();
 
@@ -429,7 +495,7 @@ describe('during the exam', () => {
     expect(screen.getByRole('header', { name: 'Fråga 1 av 12' })).toBeOnTheScreen();
     expect(ongoingExam(openStore())).toBeDefined();
 
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    await openOverview();
     await press('Lämna in provet');
     await press('Fortsätt provet');
     expect(screen.queryByTestId('submit-sheet')).toBeNull();
@@ -463,8 +529,8 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
 
     expect(screen.getByRole('header', { name: 'Fråga 6 av 12' })).toBeOnTheScreen();
     expect(clock()).toHaveTextContent('7:00');
-    await fireEvent.press(screen.getByTestId('open-overview'));
-    expect(screen.getByRole('header', { name: '5 av 12 besvarade' })).toBeOnTheScreen();
+    await openOverview();
+    expect(screen.getByTestId('answered-count')).toHaveTextContent('5 av 12 besvarade');
     expect(Object.keys(ongoingExam(openStore())?.answers ?? {}).sort()).toEqual(
       [...answered].sort(),
     );
@@ -524,7 +590,9 @@ describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
     expect(screen.getByRole('header', { name: '2 fel, 1 utan svar' })).toBeOnTheScreen();
     await press('Fråga 1, fel');
     expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 12');
-    expect(screen.getByTestId('review-place')).toHaveTextContent('Hela provet');
+    expect(screen.getByTestId('question-line')).toHaveTextContent('Hela provet');
+    // It opened from the overview, and Back leads there.
+    expect(screen.queryByTestId('open-overview')).toBeNull();
     expect(shownQuestion()).toBe(ids[0]);
     expect(screen.getByRole('header', { name: 'Inte riktigt' })).toBeOnTheScreen();
     expect(screen.getByText('Ditt svar')).toBeOnTheScreen();
@@ -619,10 +687,9 @@ describe('the exam in Arabic (SWR-APP-060)', () => {
     await fireEvent.press(screen.getByTestId('start-exam'));
     expect(screen.getByTestId('exam-session')).toHaveStyle({ direction: 'rtl' });
     expect(clock()).toHaveTextContent('10:00');
-    // The clock reads from left to right in Arabic too, after its word.
-    expect(clock()).toHaveStyle({ direction: 'ltr' });
-    expect(screen.getByRole('timer')).toHaveTextContent('متبقٍ10:00');
-    await fireEvent.press(screen.getByTestId('open-overview'));
+    // The clock reads from left to right in Arabic too.
+    expect(screen.getByRole('timer')).toHaveStyle({ direction: 'ltr' });
+    await openOverview();
     const [arrow] = screen
       .getByTestId('back-button')
       .queryAll(

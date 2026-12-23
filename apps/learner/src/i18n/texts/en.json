@@ -410,13 +410,13 @@
       "rules": "You see right and wrong once you have handed in.\nThe time runs on if you leave the app."
     },
     "during": {
-      "left": "{{clock}} left",
       "close": "End the exam",
       "mark": "Mark the question",
       "marked": "Marked, it is in the overview",
       "unmarked": "No longer marked",
       "skip": "Skip",
       "toOverview": "To the overview",
+      "last": "Last question",
       "leaveTitle": "Do you want to end the exam?",
       "leaveText": "You get no result.\nYour answers count as practice.\nThe mistakes go to Your mistakes.",
       "leave": "End without a result",

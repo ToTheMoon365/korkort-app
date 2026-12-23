@@ -9,6 +9,7 @@ import { useFit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
 
 import { ExamArt } from './ExamArt';
+import { useTimeLeft } from './timeLeft';
 
 interface ExamSheetProps {
   open: boolean;
@@ -47,16 +48,9 @@ export function SubmitSheet({
   onClose,
   onSubmit,
   left,
-  remainingMs,
-}: ExamSheetProps & {
-  onSubmit: () => void;
-  /** The number of questions without an answer. */
-  left: number;
-  remainingMs: number;
-}) {
+  endsAt,
+}: ExamSheetProps & { onSubmit: () => void } & SubmitTextProps) {
   const { t } = useTranslation();
-  const fit = useFit();
-  const minutes = Math.floor(remainingMs / 60_000);
   return (
     <Sheet
       open={open}
@@ -67,13 +61,30 @@ export function SubmitSheet({
       quiet={{ label: t('exam.continue'), onPress: onClose, testID: 'back-to-overview' }}
       testID="submit-sheet"
     >
-      <AppText style={{ marginTop: 6 * fit }} testID="submit-sheet-text">
-        {`${left === 0 ? t('exam.allAnswered') : t('exam.during.submitOpen', { count: left })}\n${
-          minutes === 0
-            ? t('exam.during.lastMinute')
-            : t('exam.during.minutesLeft', { count: minutes })
-        }`}
-      </AppText>
+      <SubmitText left={left} endsAt={endsAt} />
     </Sheet>
+  );
+}
+
+interface SubmitTextProps {
+  /** The number of questions without an answer. */
+  left: number;
+  /** When the time of the exam runs out, in milliseconds since 1970. */
+  endsAt: number;
+}
+
+/** The questions without an answer and the minutes left, which go on while the sheet is open. */
+function SubmitText({ left, endsAt }: SubmitTextProps) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  const minutes = Math.floor(useTimeLeft(endsAt) / 60_000);
+  return (
+    <AppText style={{ marginTop: 6 * fit }} testID="submit-sheet-text">
+      {`${left === 0 ? t('exam.allAnswered') : t('exam.during.submitOpen', { count: left })}\n${
+        minutes === 0
+          ? t('exam.during.lastMinute')
+          : t('exam.during.minutesLeft', { count: minutes })
+      }`}
+    </AppText>
   );
 }

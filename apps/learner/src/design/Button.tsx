@@ -17,6 +17,12 @@ interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   variant?: 'primary' | 'secondary' | 'white';
   /** An icon before the label, such as the lock of a locked function. */
   icon?: LucideIcon;
+  /**
+   * Whether it takes half of a row beside another button, as Föregående and
+   * Nästa in an exam (S12, D-187). A word that is wider than the half gets
+   * smaller, and never breaks.
+   */
+  half?: boolean;
 }
 
 /**
@@ -27,6 +33,7 @@ export function Button({
   label,
   variant = 'primary',
   icon,
+  half = false,
   disabled = false,
   ...props
 }: ButtonProps) {
@@ -41,19 +48,21 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         grownButton(fit),
+        half && [styles.half, { paddingHorizontal: spacing.s * fit }],
         styles[variant],
         pressed && (primary ? styles.primaryPressed : styles.secondaryPressed),
-        disabled && styles.disabled,
+        disabled && (variant === 'white' ? styles.whiteDisabled : styles.disabled),
       ]}
       {...props}
     >
       {icon !== undefined && <Icon icon={icon} colour={colour} />}
       <AppText
         variant="label"
+        {...(half ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}
         style={[
           styles.label,
           primary ? styles.primaryLabel : styles.secondaryLabel,
-          disabled && styles.disabledLabel,
+          disabled && (variant === 'white' ? styles.whiteDisabledLabel : styles.disabledLabel),
         ]}
       >
         {label}
@@ -86,6 +95,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.s,
   },
+  half: {
+    flex: 1,
+  },
   primary: {
     backgroundColor: colours.accent,
   },
@@ -109,6 +121,11 @@ const styles = StyleSheet.create({
     backgroundColor: colours.divider,
     borderColor: colours.divider,
   },
+  // A white button that waits steps back instead of filling in, since it is not the way on.
+  whiteDisabled: {
+    backgroundColor: 'transparent',
+    borderColor: colours.divider,
+  },
   label: {
     flexShrink: 1,
     textAlign: 'center',
@@ -121,5 +138,8 @@ const styles = StyleSheet.create({
   },
   disabledLabel: {
     color: colours.mutedText,
+  },
+  whiteDisabledLabel: {
+    color: colours.border,
   },
 });

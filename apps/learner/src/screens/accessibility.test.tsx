@@ -197,7 +197,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
 
     await press(/^Fel svar, /);
     await checkShown();
-    await press('Översikt');
+    await fireEvent.press(screen.getByTestId('open-overview'));
     await checkShown();
   });
 

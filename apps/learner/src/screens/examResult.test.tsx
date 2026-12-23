@@ -36,7 +36,10 @@ jest.mock('expo-haptics', () => ({
   __esModule: true,
   notificationAsync: jest.fn(() => Promise.resolve()),
   selectionAsync: jest.fn(() => Promise.resolve()),
+  impactAsync: jest.fn(() => Promise.resolve()),
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
+  ImpactFeedbackStyle: { Light: 'light' },
+  AndroidHaptics: { Clock_Tick: 'clock-tick' },
 }));
 
 const haptics = jest.requireMock<{ notificationAsync: jest.Mock }>('expo-haptics');
@@ -320,7 +323,7 @@ describe('the result of an exam (S14, D-184)', () => {
 describe('the review of an exam (S15, D-184)', () => {
   /** The place of the learner in the review: the question's number, and the line under it. */
   const place = () =>
-    ['question-number', 'review-place'].map(
+    ['question-number', 'question-line'].map(
       (testID) => screen.getByTestId(testID).props.children as string,
     );
 
@@ -343,7 +346,7 @@ describe('the review of an exam (S15, D-184)', () => {
     expect(screen.getByText('Rätt svar')).toBeOnTheScreen();
     expect(screen.getByTestId('practice-explanation')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Fråga coachen' })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Föregående' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Föregående' })).toBeDisabled();
     expectAccessible();
 
     // Spara keeps the question for practice.
@@ -402,7 +405,7 @@ describe('the review of an exam (S15, D-184)', () => {
     expectAccessible();
   });
 
-  it("goes one level up with Back, with the phone's Back and with Översikt", async () => {
+  it("goes one level up with Back, with the phone's Back and with the heading", async () => {
     const id = takeExamOf({
       questions: paper,
       wrong: [2, 7].map(numbered),
@@ -412,13 +415,14 @@ describe('the review of an exam (S15, D-184)', () => {
     await fireEvent.press(screen.getByTestId('review-wrong'));
     await press('Nästa');
 
-    // Översikt marks the question that the learner came from, and opens any other over itself.
-    await press('Översikt');
+    // The overview marks the question that the learner came from, and opens any other over itself.
+    await press('Fel svar 2 av 2');
+    expect(screen.getByRole('header', { name: 'Översikt' })).toBeOnTheScreen();
     expect(screen.getByTestId('sheet-7-current')).toBeOnTheScreen();
     await press('Fråga 11, rätt');
     expect(place()).toEqual(['Fråga 11 av 12', 'Hela provet']);
     await press('Nästa');
-    await press('Översikt');
+    await press('Tillbaka');
     expect(screen.getByTestId('sheet-12-current')).toBeOnTheScreen();
 
     // The button goes on with the mistakes where the learner was.
@@ -426,7 +430,7 @@ describe('the review of an exam (S15, D-184)', () => {
     expect(place()).toEqual(['Fråga 7 av 12', 'Fel svar 2 av 2']);
 
     // The phone's Back goes one level up too, and at last back to the result.
-    await press('Översikt');
+    await press('Fel svar 2 av 2');
     await act(() => {
       router.back();
     });

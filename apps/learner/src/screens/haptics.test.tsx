@@ -12,6 +12,7 @@ import * as releases from '../content/releases';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { ExamResultScreen } from './ExamResultScreen';
+import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamScreen } from './ExamScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
 import { PracticeScreen } from './PracticeScreen';
@@ -27,7 +28,11 @@ jest.mock('expo-haptics', () => ({
   performAndroidHapticsAsync: jest.fn(() => Promise.resolve()),
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
   ImpactFeedbackStyle: { Light: 'light', Rigid: 'rigid', Soft: 'soft' },
-  AndroidHaptics: { Keyboard_Tap: 'keyboard-tap', Long_Press: 'long-press' },
+  AndroidHaptics: {
+    Clock_Tick: 'clock-tick',
+    Keyboard_Tap: 'keyboard-tap',
+    Long_Press: 'long-press',
+  },
 }));
 
 const haptics = jest.requireMock<{
@@ -44,6 +49,7 @@ const routes = {
   'exam/index': ExamScreen,
   'exam/session': ExamSessionScreen,
   'exam/result': ExamResultScreen,
+  'exam/review': ExamReviewScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
 };
@@ -83,6 +89,10 @@ async function choose(correct: boolean) {
 async function answerShown(correct: boolean) {
   await choose(correct);
   await fireEvent.press(screen.getByRole('button', { name: 'Svara' }));
+}
+
+async function press(name: string | RegExp) {
+  await fireEvent.press(screen.getByRole('button', { name }));
 }
 
 /** Starts a whole exam from Prov. */
@@ -127,7 +137,7 @@ describe('haptics', () => {
     expect(haptics.notificationAsync).not.toHaveBeenCalled();
   });
 
-  it('TC-APP-212 gives every answer of an exam the same click, and Hoppa över a thud of its own', async () => {
+  it('TC-APP-212 gives every answer of an exam the same click, Nästa and Föregående a light tick, and Hoppa över a thud', async () => {
     await startExam();
 
     await choose(true);
@@ -138,10 +148,23 @@ describe('haptics', () => {
     await choose(false);
     expect(haptics.impactAsync.mock.calls).toEqual([['rigid'], ['rigid']]);
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
-    expect(haptics.impactAsync).toHaveBeenCalledTimes(2);
-    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
-    expect(haptics.impactAsync.mock.calls).toEqual([['rigid'], ['rigid'], ['soft']]);
+    haptics.impactAsync.mockClear();
+    await press('Nästa');
+    expect(haptics.impactAsync.mock.calls).toEqual([['light']]);
+    await press('Föregående');
+    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['light']]);
+    // After a right answer, Nästa feels as it does after a wrong one.
+    await choose(true);
+    haptics.impactAsync.mockClear();
+    await press('Nästa');
+    await press('Hoppa över');
+    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['soft']]);
+    // Föregående waits on the first question, and gives none there.
+    await press('Föregående');
+    await press('Föregående');
+    haptics.impactAsync.mockClear();
+    await press('Föregående');
+    expect(haptics.impactAsync).not.toHaveBeenCalled();
     // Neither of the haptics of a right and of a wrong answer in practice.
     expect(haptics.notificationAsync).not.toHaveBeenCalled();
   });
@@ -151,12 +174,15 @@ describe('haptics', () => {
     await startExam();
 
     await choose(false);
-    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+    await press('Nästa');
+    await press('Hoppa över');
+    await press('Föregående');
 
     expect(haptics.performAndroidHapticsAsync.mock.calls).toEqual([
       ['keyboard-tap'],
+      ['clock-tick'],
       ['long-press'],
+      ['clock-tick'],
     ]);
     expect(haptics.impactAsync).not.toHaveBeenCalled();
   });
@@ -166,10 +192,25 @@ describe('haptics', () => {
     await startExam();
 
     await choose(true);
-    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+    await press('Nästa');
+    await press('Hoppa över');
+    await press('Föregående');
 
     expect(haptics.impactAsync).not.toHaveBeenCalled();
     expect(haptics.selectionAsync).not.toHaveBeenCalled();
+  });
+
+  it('TC-APP-212 gives Nästa and Föregående the same tick in the review of an exam', async () => {
+    await startExam();
+    await press('Översikt');
+    await press('Lämna in provet');
+    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    await press(/^Fel svar, /);
+    haptics.impactAsync.mockClear();
+
+    await press('Nästa');
+    await press('Föregående');
+
+    expect(haptics.impactAsync.mock.calls).toEqual([['light'], ['light']]);
   });
 });

@@ -1,13 +1,13 @@
 import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { Fit } from '../design/fit';
 import { MessageScreen } from '../design/MessageScreen';
 import { colours } from '../design/tokens';
 import { CorrectedSheet } from '../exam/CorrectedSheet';
+import { useLevelMove, useReadyOverview } from '../exam/levels';
 import { readReview, type ExamReview, type ReviewItem } from '../exam/review';
 import { ReviewQuestion } from '../exam/ReviewQuestion';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -56,23 +56,39 @@ function Review({ review, named }: { review: ExamReview; named: readonly ReviewI
   const { direction } = useLanguage();
   const [activityId] = useState(newActivityId);
   useStudyActivity({ package: review.package, activity: 'review', id: activityId });
-  // Each level opens over the one before it, and Back goes one level up: from
+  // Each level opens beside the one before it, and Back goes one level up: from
   // a question to the overview that it opened from, and out from the first.
   const [levels, setLevels] = useState<readonly Level[]>(() => [
     named.length === 0
       ? { kind: 'sheet', from: undefined }
       : { kind: 'questions', items: named, whole: false, at: 0 },
   ]);
+  // The level that the learner just left, until it has moved away.
+  const [leaving, setLeaving] = useState<Level>();
+  const [arrived] = useState(() => () => {
+    setLeaving(undefined);
+  });
+  const move = useLevelMove(levels.length - 1, arrived);
+  const top = levels.at(-1);
   const under = levels.at(-2);
+  // From a question the overview is one tap away, so it stands ready out of
+  // sight, and follows the question when nothing else is going on.
+  const ready = useReadyOverview();
+  const from = useDeferredValue(top === undefined ? undefined : placeOf(top));
+  const beside: Level | undefined =
+    leaving ??
+    (ready && top?.kind === 'questions' && under?.kind !== 'sheet'
+      ? { kind: 'sheet', from }
+      : undefined);
   usePreventRemove(under !== undefined, up);
 
   function up() {
-    const top = levels.at(-1);
     if (top === undefined || under === undefined) {
       if (router.canGoBack()) router.back();
       else router.replace({ pathname: '/exam/result', params: { id: review.examId } });
       return;
     }
+    setLeaving(top);
     // The overview shows which question the learner comes back from.
     setLevels([
       ...levels.slice(0, -2),
@@ -81,25 +97,31 @@ function Review({ review, named }: { review: ExamReview; named: readonly ReviewI
   }
 
   function open(level: Level) {
+    setLeaving(undefined);
     setLevels([...levels, level]);
   }
 
   return (
     <View style={[styles.screen, { direction }]} testID="exam-review">
-      {levels.map((level, depth) => {
-        const top = depth === levels.length - 1;
+      {[...levels, ...(beside === undefined ? [] : [beside])].map((level, depth) => {
+        const shown = depth === levels.length - 1;
+        const place = { move, depth, shown };
         return (
-          <Animated.View
+          <View
             key={depth}
-            entering={depth === 0 ? undefined : FadeIn.duration(180)}
-            exiting={depth === 0 ? undefined : FadeOut.duration(140)}
-            // Screen readers skip the levels under the one that shows.
-            accessibilityElementsHidden={!top}
-            importantForAccessibility={top ? 'auto' : 'no-hide-descendants'}
-            style={styles.level}
+            // Screen readers skip the levels beside the one that shows.
+            accessibilityElementsHidden={!shown}
+            importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}
+            style={[
+              styles.level,
+              !shown && styles.untouched,
+              // The overview that stands ready.
+              depth === levels.length && leaving === undefined && styles.waiting,
+            ]}
           >
             {level.kind === 'sheet' ? (
               <CorrectedSheet
+                place={place}
                 review={review}
                 current={level.from}
                 onOpen={(at) => {
@@ -117,6 +139,7 @@ function Review({ review, named }: { review: ExamReview; named: readonly ReviewI
               />
             ) : (
               <ReviewQuestion
+                place={place}
                 review={review}
                 items={level.items}
                 whole={level.whole}
@@ -131,7 +154,7 @@ function Review({ review, named }: { review: ExamReview; named: readonly ReviewI
                 onBack={up}
               />
             )}
-          </Animated.View>
+          </View>
         );
       })}
     </View>
@@ -145,6 +168,11 @@ const styles = StyleSheet.create({
   },
   level: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: colours.background,
+  },
+  untouched: {
+    pointerEvents: 'none',
+  },
+  waiting: {
+    opacity: 0,
   },
 });

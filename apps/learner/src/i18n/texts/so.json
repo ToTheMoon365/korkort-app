@@ -410,13 +410,13 @@
       "rules": "Saxda iyo khaladka waxaad arkaysaa markaad dhiibto.\nWaqtigu wuu socdaa xitaa haddii aad ka baxdo appka."
     },
     "during": {
-      "left": "{{clock}} ayaa haray",
       "close": "Jooji imtixaanka",
       "mark": "Calaamadee su’aasha",
       "marked": "Waa la calaamadeeyay, dulmarka ayay ku jirtaa",
       "unmarked": "Calaamadda waa laga qaaday",
       "skip": "Ka bood",
       "toOverview": "U gudub dulmarka",
+      "last": "Su’aasha ugu dambeysa",
       "leaveTitle": "Ma rabtaa inaad joojiso imtixaanka?",
       "leaveText": "Natiijo ma heli doontid.\nJawaabahaagu waxay noqonayaan tababar.\nKhaladaadku waxay galayaan Khaladaadkaaga.",
       "leave": "Jooji natiijo la’aan",

@@ -410,13 +410,13 @@
       "rules": "Rätt och fel ser du när du har lämnat in.\nTiden går även om du lämnar appen."
     },
     "during": {
-      "left": "{{clock}} kvar",
       "close": "Avsluta provet",
       "mark": "Markera frågan",
       "marked": "Markerad, finns i översikten",
       "unmarked": "Inte markerad längre",
       "skip": "Hoppa över",
       "toOverview": "Till översikten",
+      "last": "Sista frågan",
       "leaveTitle": "Vill du avsluta provet?",
       "leaveText": "Du får inget resultat.\nDina svar räknas som övning.\nFelen hamnar i Dina fel.",
       "leave": "Avsluta utan resultat",

@@ -1,8 +1,7 @@
 import { storedExam, storedQuestion, type StoredExam } from '@kortklar/local-store';
 import { Redirect, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
 import Flag from 'lucide-react-native/icons/flag';
-import LayoutGrid from 'lucide-react-native/icons/layout-grid';
-import { useEffect, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
@@ -11,22 +10,23 @@ import {
   View,
   type ScrollViewInstance,
 } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { BookBar } from '../book/BookBar';
-import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { Fit, useFit } from '../design/fit';
-import { examAnswerHaptic, examSkipHaptic, selectionHaptic } from '../design/haptics';
+import { examAnswerHaptic, selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
 import { MessageScreen } from '../design/MessageScreen';
 import { RoundTool } from '../design/RoundTool';
 import { ShortNote, useShortNote } from '../design/ShortNote';
 import { colours, pageMargin, spacing } from '../design/tokens';
+import { ExamClock } from '../exam/ExamClock';
 import { examLook } from '../exam/examLook';
 import { ExamOverview } from '../exam/ExamOverview';
 import { LeaveSheet, SubmitSheet } from '../exam/ExamSheets';
-import { RemainingTime } from '../exam/RemainingTime';
+import { LevelHeading, LevelPage, useLevelMove, useReadyOverview } from '../exam/levels';
+import { QuestionHeading } from '../exam/QuestionHeading';
+import { StepFooter } from '../exam/StepFooter';
 import { useExamSession } from '../exam/useExamSession';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { PartQuestion } from '../practice/PartQuestion';
@@ -39,7 +39,7 @@ import { useStudyActivity } from '../studyTime/StudyClockProvider';
 
 /**
  * An exam in progress in Prov's purple (S12, S13, D-184): one question at a
- * time with the time left on every screen (SWR-APP-016), no sign of whether
+ * time under the clock of every screen (SWR-APP-016), no sign of whether
  * an answer is correct (SWR-APP-015), a flag on the questions to see again
  * (SWR-APP-247), and an overview from which the learner goes to any question
  * (SWR-APP-019). The exam ends when the learner submits it or its time runs
@@ -80,7 +80,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const db = useStore();
   const router = useRouter();
   const session = useExamSession(initial);
-  const { exam, ended, remainingMs } = session;
+  const { exam, ended } = session;
   const [questions] = useState(
     () => new Map(initial.questionIds.map((id) => [id, storedQuestion(db, initial.package, id)])),
   );
@@ -89,10 +89,17 @@ function Session({ initial }: { initial: StoredExam }) {
   const [sheet, setSheet] = useState<'leave' | 'submit'>();
   const scroll = useRef<ScrollViewInstance>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [barHeight, setBarHeight] = useState(0);
+  const [overviewScrolled, setOverviewScrolled] = useState(false);
+  const [topHeight, setTopHeight] = useState(0);
   const [notice, setNotice] = useState<string>();
-  // What the learner just did with Markera, which a note under the bar says for a moment.
+  // What the learner just did with Markera, which a note under the clock says for a moment.
   const [note, showNote] = useShortNote();
+  // The overview lies beside the question, one level deeper. It stands ready
+  // out of sight, and follows the answers when nothing else is going on.
+  const move = useLevelMove(overview ? 1 : 0);
+  const ready = useReadyOverview();
+  const examInOverview = useDeferredValue(exam);
+  const indexInOverview = useDeferredValue(index);
   const submitted = exam.submittedAt !== undefined;
   const done = submitted || ended;
 
@@ -122,8 +129,8 @@ function Session({ initial }: { initial: StoredExam }) {
   const shown = useQuestionLanguage(question);
   const selected = exam.answers[questionId];
   const marked = exam.marked.includes(questionId);
-  const toAnswer = exam.questionIds.flatMap((id, place) =>
-    exam.answers[id] === undefined && questions.get(id) !== undefined ? [place] : [],
+  const toAnswer = examInOverview.questionIds.flatMap((id, place) =>
+    examInOverview.answers[id] === undefined && questions.get(id) !== undefined ? [place] : [],
   );
   const answered = exam.questionIds.filter((id) => exam.answers[id] !== undefined).length;
   const endStudy = useStudyActivity({
@@ -156,175 +163,178 @@ function Session({ initial }: { initial: StoredExam }) {
   }
 
   const last = index === total - 1;
+  const onQuestion = { move, depth: 0, shown: !overview };
+  const onOverview = { move, depth: 1, shown: overview };
   return (
     <View style={[styles.screen, { direction }]} testID="exam-session">
-      {/* The overview comes in over the question, which screen readers then skip. */}
+      {/* The bar and the clock stand still, while the question and the overview change places under them. */}
       <View
-        accessibilityElementsHidden={overview}
-        importantForAccessibility={overview ? 'no-hide-descendants' : 'auto'}
-        style={styles.screen}
+        onLayout={(event) => {
+          setTopHeight(event.nativeEvent.layout.height);
+        }}
+        style={[
+          styles.top,
+          { paddingBottom: spacing.xs * fit },
+          (overview ? overviewScrolled : scrolled) && styles.scrolled,
+        ]}
       >
-        <View
-          onLayout={(event) => {
-            setBarHeight(event.nativeEvent.layout.height);
+        <BookBar
+          kind={overview ? 'back' : 'close'}
+          label={overview ? undefined : t('exam.during.close')}
+          onPress={() => {
+            if (overview) setOverview(false);
+            else setSheet('leave');
           }}
+          scrolled={false}
         >
-          <BookBar
-            kind="close"
-            label={t('exam.during.close')}
-            onPress={() => {
-              setSheet('leave');
-            }}
-            scrolled={scrolled}
-          >
-            <QuestionTop
-              heading={
-                <>
-                  <AppText
-                    accessibilityRole="header"
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    style={topType.title}
-                    testID="question-number"
-                  >
-                    {t('exam.questionOf', { number: index + 1, total })}
-                  </AppText>
-                  <RemainingTime remainingMs={remainingMs} />
-                </>
-              }
-              tools={
-                question === undefined ? undefined : (
+          <View style={styles.headings}>
+            <LevelHeading place={onOverview}>
+              <QuestionTop
+                heading={
                   <>
-                    <LanguageButton question={shown} />
-                    <RoundTool
-                      role="togglebutton"
-                      label={t('exam.during.mark')}
-                      checked={marked}
-                      fill={marked ? examLook.ink : undefined}
-                      onPress={toggleMark}
-                      testID="mark-question"
+                    <AppText accessibilityRole="header" numberOfLines={1} style={topType.title}>
+                      {t('exam.overview')}
+                    </AppText>
+                    <AppText
+                      numberOfLines={1}
+                      style={[topType.line, { color: examLook.ink }]}
+                      testID="answered-count"
                     >
-                      <Icon
-                        icon={Flag}
-                        colour={marked ? colours.surface : colours.text}
-                        size={20}
-                      />
-                    </RoundTool>
-                    <ReadAloudButton
-                      key={`${question.id}-${shown.language}`}
-                      {...readAloudTexts(question, shown.language)}
-                      onNotice={setNotice}
-                    />
+                      {t('exam.during.answeredOf', { answered, total })}
+                    </AppText>
                   </>
-                )
-              }
-            />
-          </BookBar>
+                }
+              />
+            </LevelHeading>
+            <LevelHeading place={onQuestion} over>
+              <QuestionTop
+                heading={
+                  <QuestionHeading
+                    title={t('exam.questionOf', { number: index + 1, total })}
+                    line={t(last ? 'exam.during.last' : 'exam.overview')}
+                    onOverview={last ? undefined : toOverview}
+                  />
+                }
+                tools={
+                  question === undefined ? undefined : (
+                    <>
+                      <LanguageButton question={shown} />
+                      <RoundTool
+                        role="togglebutton"
+                        label={t('exam.during.mark')}
+                        checked={marked}
+                        fill={marked ? examLook.ink : undefined}
+                        onPress={toggleMark}
+                        testID="mark-question"
+                      >
+                        <Icon
+                          icon={Flag}
+                          colour={marked ? colours.surface : colours.text}
+                          size={20}
+                        />
+                      </RoundTool>
+                      <ReadAloudButton
+                        key={`${question.id}-${shown.language}`}
+                        {...readAloudTexts(question, shown.language)}
+                        onNotice={setNotice}
+                      />
+                    </>
+                  )
+                }
+              />
+            </LevelHeading>
+          </View>
+        </BookBar>
+        <View style={{ marginTop: spacing.xs * fit }}>
+          <ExamClock startedAt={exam.startedAt} endsAt={exam.endsAt} />
         </View>
-        <ScrollView
-          ref={scroll}
-          onScroll={(event) => {
-            setScrolled(event.nativeEvent.contentOffset.y > 0);
-          }}
-          scrollEventThrottle={32}
-          contentContainerStyle={{
-            paddingHorizontal: pageMargin * fit,
-            paddingBottom: spacing.l * fit,
-          }}
-        >
-          {notice === undefined ? null : (
-            <AppText
-              accessibilityLiveRegion="polite"
-              style={[styles.notice, { marginTop: spacing.s * fit }]}
-              testID="read-aloud-notice"
-            >
-              {notice}
-            </AppText>
-          )}
-          {question === undefined ? (
-            <AppText style={{ marginTop: spacing.m * fit }}>{t('exam.missing')}</AppText>
-          ) : (
-            <PartQuestion
-              question={question}
-              language={shown.language}
-              look={examLook}
-              selected={selected}
-              answered={undefined}
-              onSelect={(optionId) => {
-                if (optionId !== selected) examAnswerHaptic();
-                session.answer(questionId, optionId);
-              }}
-              onOpenImage={() => {
-                router.push({
-                  pathname: '/image',
-                  params: { package: question.package, question: question.id },
-                });
-              }}
-            />
-          )}
-        </ScrollView>
-        <BookFooter
-          pair={{
-            first:
+      </View>
+      <View style={styles.pages}>
+        <LevelPage place={onQuestion}>
+          <ScrollView
+            ref={scroll}
+            onScroll={(event) => {
+              setScrolled(event.nativeEvent.contentOffset.y > 0);
+            }}
+            scrollEventThrottle={32}
+            contentContainerStyle={{
+              paddingHorizontal: pageMargin * fit,
+              paddingBottom: spacing.l * fit,
+            }}
+          >
+            {notice === undefined ? null : (
+              <AppText
+                accessibilityLiveRegion="polite"
+                style={[styles.notice, { marginTop: spacing.s * fit }]}
+                testID="read-aloud-notice"
+              >
+                {notice}
+              </AppText>
+            )}
+            {question === undefined ? (
+              <AppText style={{ marginTop: spacing.m * fit }}>{t('exam.missing')}</AppText>
+            ) : (
+              <PartQuestion
+                question={question}
+                language={shown.language}
+                look={examLook}
+                selected={selected}
+                answered={undefined}
+                onSelect={(optionId) => {
+                  if (optionId !== selected) examAnswerHaptic();
+                  session.answer(questionId, optionId);
+                }}
+                onOpenImage={() => {
+                  router.push({
+                    pathname: '/image',
+                    params: { package: question.package, question: question.id },
+                  });
+                }}
+              />
+            )}
+          </ScrollView>
+          <StepFooter
+            onPrevious={
               index === 0
                 ? undefined
-                : {
-                    label: t('exam.previous'),
-                    onPress: () => {
-                      go(index - 1);
-                    },
-                    testID: 'previous',
-                  },
-            last: {
-              label: t('exam.overview'),
-              icon: LayoutGrid,
-              onPress: toOverview,
-              testID: 'open-overview',
-            },
-          }}
-          // Without an answer the button waits in white, so that no question is left by mistake.
-          white={selected === undefined}
-          label={t(
-            last
-              ? 'exam.during.toOverview'
-              : selected === undefined
-                ? 'exam.during.skip'
-                : 'exam.next',
-          )}
-          onPress={() => {
-            if (last) {
-              toOverview();
-              return;
+                : () => {
+                    go(index - 1);
+                  }
             }
-            if (selected === undefined) examSkipHaptic();
-            go(index + 1);
-          }}
-          testID="next"
-        />
-        <ShortNote note={note} top={barHeight} ground={colours.text} testID="mark-note" />
-      </View>
-      {overview ? (
-        <Animated.View
-          entering={FadeIn.duration(180)}
-          exiting={FadeOut.duration(140)}
-          style={styles.over}
-          testID="exam-overview"
-        >
-          <ExamOverview
-            exam={exam}
-            remainingMs={remainingMs}
-            current={index}
-            toAnswer={toAnswer}
-            onOpen={go}
-            onBack={() => {
-              setOverview(false);
-            }}
-            onSubmit={() => {
-              setSheet('submit');
+            next={{
+              // Without an answer the button waits in white, so that no question is left by mistake.
+              skips: selected === undefined,
+              label: t(
+                last
+                  ? 'exam.during.toOverview'
+                  : selected === undefined
+                    ? 'exam.during.skip'
+                    : 'exam.next',
+              ),
+              onPress: () => {
+                if (last) toOverview();
+                else go(index + 1);
+              },
+              testID: 'next',
             }}
           />
-        </Animated.View>
-      ) : null}
+        </LevelPage>
+        {ready || overview ? (
+          <LevelPage place={onOverview}>
+            <ExamOverview
+              exam={examInOverview}
+              current={indexInOverview}
+              toAnswer={toAnswer}
+              onOpen={go}
+              onSubmit={() => {
+                setSheet('submit');
+              }}
+              onScrolled={setOverviewScrolled}
+            />
+          </LevelPage>
+        ) : null}
+      </View>
+      <ShortNote note={note} top={topHeight} ground={colours.text} testID="mark-note" />
       {/* The sheets go at once when the exam ends, as the next page comes in. */}
       {done ? null : (
         <>
@@ -346,7 +356,7 @@ function Session({ initial }: { initial: StoredExam }) {
             }}
             onSubmit={session.submit}
             left={total - answered}
-            remainingMs={remainingMs}
+            endsAt={exam.endsAt}
           />
         </>
       )}
@@ -359,9 +369,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colours.background,
   },
-  over: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: colours.background,
+  // The line shows once the page has scrolled under the top, and takes its room before that.
+  top: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'transparent',
+  },
+  scrolled: {
+    borderBottomColor: colours.divider,
+  },
+  headings: {
+    flex: 1,
+    flexDirection: 'row',
+  },
+  pages: {
+    flex: 1,
   },
   notice: {
     color: colours.mutedText,

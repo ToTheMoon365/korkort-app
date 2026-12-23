@@ -1,53 +1,45 @@
 import type { StoredExam } from '@kortklar/local-store';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 
-import { BookBar } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
-import { QuestionTop, topType } from '../practice/QuestionTop';
+import { colours, pageMargin, spacing } from '../design/tokens';
 
 import { AnswerSheet } from './AnswerSheet';
-import { RemainingTime } from './RemainingTime';
 
 interface ExamOverviewProps {
   exam: StoredExam;
-  remainingMs: number;
   /** The place of the question that the learner came from, counted from 0. */
   current: number;
   /** The places of the questions without an answer that the learner can still answer, in their order. */
   toAnswer: readonly number[];
   onOpen: (index: number) => void;
-  /** Goes back to the question. */
-  onBack: () => void;
   /** Asks whether to submit the exam. */
   onSubmit: () => void;
+  /** Tells whether the page has scrolled under the top of the screen. */
+  onScrolled: (scrolled: boolean) => void;
 }
 
 /**
- * The overview of an exam in progress (S13, D-184): how many questions have
- * an answer, and the answer sheet, from which the learner goes to any
- * question (SWR-APP-019) and which shows the marked ones (SWR-APP-247). The
- * button is the next good step: the first question without an answer, with
- * Lämna in provet quiet over it, and Lämna in provet once none is left
- * (SWR-APP-248).
+ * The page of the overview of an exam in progress (S13, D-184), under the bar
+ * and the clock that it shares with the question: how many questions have no
+ * answer, and the answer sheet, from which the learner goes to any question
+ * (SWR-APP-019) and which shows the marked ones (SWR-APP-247). The button is
+ * the next good step: the first question without an answer, with Lämna in
+ * provet quiet over it, and Lämna in provet once none is left (SWR-APP-248).
  */
 export function ExamOverview({
   exam,
-  remainingMs,
   current,
   toAnswer,
   onOpen,
-  onBack,
   onSubmit,
+  onScrolled,
 }: ExamOverviewProps) {
   const { t } = useTranslation();
   const fit = useFit();
-  const [scrolled, setScrolled] = useState(false);
-  const total = exam.questionIds.length;
   const left = exam.questionIds.filter((id) => exam.answers[id] === undefined).length;
   const marked = new Set(exam.marked);
   const [next] = toAnswer;
@@ -82,39 +74,18 @@ export function ExamOverview({
 
   return (
     <>
-      <BookBar kind="back" onPress={onBack} scrolled={scrolled}>
-        <QuestionTop
-          heading={
-            <>
-              <AppText accessibilityRole="header" numberOfLines={1} style={topType.title}>
-                {t('exam.overview')}
-              </AppText>
-              <RemainingTime remainingMs={remainingMs} />
-            </>
-          }
-        />
-      </BookBar>
       <ScrollView
         onScroll={(event) => {
-          setScrolled(event.nativeEvent.contentOffset.y > 0);
+          onScrolled(event.nativeEvent.contentOffset.y > 0);
         }}
         scrollEventThrottle={32}
         contentContainerStyle={{
           paddingHorizontal: pageMargin * fit,
-          paddingTop: 14 * fit,
+          paddingTop: spacing.s * fit,
           paddingBottom: spacing.l * fit,
         }}
       >
-        <AppText
-          accessibilityRole="header"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          style={styles.title}
-          testID="answered-count"
-        >
-          {t('exam.during.answeredOf', { answered: total - left, total })}
-        </AppText>
-        <AppText style={[styles.subtitle, { marginTop: spacing.xs * fit }]} testID="overview-text">
+        <AppText style={styles.text} testID="overview-text">
           {`${standing()}\n${t('exam.during.goTo')}`}
         </AppText>
         <AnswerSheet
@@ -145,11 +116,7 @@ export function ExamOverview({
 }
 
 const styles = StyleSheet.create({
-  title: {
-    fontSize: partSizes.page,
-    fontWeight: '600',
-  },
-  subtitle: {
+  text: {
     color: colours.mutedText,
   },
 });

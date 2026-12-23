@@ -1,4 +1,3 @@
-import type { LucideIcon } from 'lucide-react-native';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -29,12 +28,19 @@ interface Gate {
   hint: string;
 }
 
+/** The room round the buttons at the foot of a page, with the phone's own bottom edge. */
+export function footRoom(bottom: number, fit: number) {
+  return {
+    paddingHorizontal: pageMargin * fit,
+    paddingTop: spacing.s * fit,
+    paddingBottom: bottom + spacing.m * fit,
+  };
+}
+
 /** A quiet way over the button, in the app's blue. */
 interface FooterLink {
   label: string;
   onPress: () => void;
-  /** A small symbol before the label, such as the grid of an exam's overview. */
-  icon?: LucideIcon;
   testID: string;
 }
 
@@ -48,12 +54,6 @@ interface BookFooterProps {
   quiet?: string;
   /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
   link?: FooterLink;
-  /**
-   * Two quiet ways over the button, one at each end, as Föregående and
-   * Översikt in an exam (S12). The first may be missing, as on the first
-   * question, and the other keeps its place.
-   */
-  pair?: { first: FooterLink | undefined; last: FooterLink };
   /** Whether the feedback of a check stands behind the foot, whose colour then shows through. */
   onFeedback?: boolean;
   /** Whether the button waits for the end of a lesson. */
@@ -77,7 +77,6 @@ export function BookFooter({
   white = false,
   quiet,
   link,
-  pair,
   onFeedback = false,
   gate,
   testID,
@@ -88,14 +87,7 @@ export function BookFooter({
   const waiting = gate !== undefined && !gate.open;
   return (
     <View
-      style={[
-        {
-          paddingHorizontal: pageMargin * fit,
-          paddingTop: spacing.s * fit,
-          paddingBottom: insets.bottom + spacing.m * fit,
-        },
-        onFeedback ? null : styles.solid,
-      ]}
+      style={[footRoom(insets.bottom, fit), onFeedback ? null : styles.solid]}
       testID="action-bar"
     >
       {waiting ? (
@@ -110,18 +102,6 @@ export function BookFooter({
             <Icon icon={ChevronDown} colour={colours.mutedText} size={18} />
           </View>
           <AppText style={styles.hintText}>{gate.hint}</AppText>
-        </View>
-      ) : pair !== undefined ? (
-        // The words of the two ways stand just inside the button's ends, and
-        // the ground of a press reaches out from them.
-        <View
-          style={[
-            styles.pair,
-            { marginHorizontal: (spacing.xs - spacing.m) * fit, marginBottom: spacing.s * fit },
-          ]}
-        >
-          {pair.first === undefined ? <View /> : <QuietLink link={pair.first} />}
-          <QuietLink link={pair.last} />
         </View>
       ) : link !== undefined ? (
         <View style={[styles.quiet, { marginBottom: spacing.s * fit }]}>
@@ -188,9 +168,6 @@ function QuietLink({ link }: { link: FooterLink }) {
       {({ pressed }) => (
         <>
           <PressGround pressed={pressed} start={0} end={0} />
-          {link.icon === undefined ? null : (
-            <Icon icon={link.icon} colour={colours.accent} size={17} strokeWidth={2.2} />
-          )}
           <AppText variant="label" style={styles.linkText}>
             {link.label}
           </AppText>
@@ -207,11 +184,6 @@ const styles = StyleSheet.create({
   quiet: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  pair: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
   },
   link: {
     flexDirection: 'row',

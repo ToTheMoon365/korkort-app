@@ -11,15 +11,13 @@ import { useState } from 'react';
 import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
 
-import { useCountdown } from './useCountdown';
+import { useTimeLimit } from './timeLeft';
 
 export interface ExamSession {
   /** The exam with the answers and the marks so far. It has a submission time once it is submitted. */
   exam: StoredExam;
   /** Whether the learner ended the exam without a result, after which the device no longer holds it. */
   ended: boolean;
-  /** The time left, in milliseconds, renewed every second. */
-  remainingMs: number;
   /** Stores the answer to a question at once, in place of an earlier answer to it. */
   answer: (questionId: string, optionId: string) => void;
   /** Marks a question to see it again, or takes the mark away. */
@@ -49,7 +47,7 @@ export function useExamSession(initial: StoredExam): ExamSession {
     noteChange();
   }
 
-  const now = useCountdown(exam.endsAt, submit);
+  useTimeLimit(exam.endsAt, submit);
 
   function answer(questionId: string, optionId: string) {
     if (done) return;
@@ -85,7 +83,6 @@ export function useExamSession(initial: StoredExam): ExamSession {
   return {
     exam,
     ended,
-    remainingMs: Math.max(0, exam.endsAt - now),
     answer,
     mark,
     submit,

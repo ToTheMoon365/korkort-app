@@ -36,8 +36,8 @@ interface AnswerPanelProps {
 
 /**
  * Give the panel a key of its own for each answer when it shall rise anew, as
- * in practice. In a review it rises once and then stays, while its content
- * follows the question.
+ * in practice. In a review, where nothing is answered, it stands in place from
+ * the start, and its content follows the question.
  */
 export function AnswerPanel({
   question,
@@ -59,6 +59,7 @@ export function AnswerPanel({
     <>
       <RisingFeedback
         onHeight={onHeight}
+        still={part === 'exam'}
         style={[
           styles.panel,
           answer?.correct === true ? styles.right : styles.wrong,

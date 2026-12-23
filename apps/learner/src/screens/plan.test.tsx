@@ -540,7 +540,7 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     expect(screen.getByTestId('question-number')).toHaveTextContent(
       `Fråga ${String(first + 1)} av 12`,
     );
-    expect(screen.getByTestId('review-place')).toHaveTextContent('Fel svar 1 av 5');
+    expect(screen.getByTestId('question-line')).toHaveTextContent('Fel svar 1 av 5');
     expect(screen.getByTestId(`question-${String(exam.questions[first])}`)).toBeOnTheScreen();
   });
 
