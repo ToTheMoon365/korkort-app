@@ -162,10 +162,11 @@ const exOption = (text, kind, tap = false) => kind === 'chosen'
 const examQuestion = (state, tapOption = -1) => `<div class="hcard qpic2" style="background:${EX.tint}">${exScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
     <div class="qtext">${EQ.text}</div>
     <div class="popts">${EQ.options.map((text, i) => exOption(text, kindOf(state, i, EQ), i === tapOption)).join('')}</div>`;
-// The top of an exam: the round button, the number of the question with the way to the overview under it, where a
-// session of practice has its title and its tally, and the round tools, with Markera where practice has Spara. On the
-// last question the line says so, because its button is the way (C17, D-187).
-const examHeading = (title, line, way = false) => `<div class="stitle"><b>${title}</b><i${way ? ' class="way"' : ''} style="color:${EX.ink}">${way ? icon('layout-grid', 13, EX.ink, 2.4) : ''}${line}</i></div>`;
+// The top of an exam: the round button, the number of the question with how many there are under it, where a session
+// of practice has its title and its tally (C17), and the round tools, with Markera where practice has Spara. The
+// overview is the first of them, so that the others keep their places on the last question, which has its button as
+// the way there (C50, D-187).
+const examHeading = (title, line) => `<div class="stitle extitle"><b>${title}</b><i style="color:${EX.ink}">${line}</i></div>`;
 // The clock in the middle under the bar: the time between two lines that shorten toward it. It is black until three
 // tenths of the time are left, and then warms up through orange to red, with the colours of the app's timeLook.ts (C16).
 const clockColours = ({ ink, mark, bg }, digits = ink) => ({ ink: digits, mark, ground: bg, track: mixHex(bg, mark, 0.2) });
@@ -178,8 +179,9 @@ const examClock = time => {
   return `<div class="exclock" style="background:${ground}">${line('right')}<b style="color:${ink}">${[...time].map(c => `<span${c === ':' ? ' class="colon"' : ''}>${c}</span>`).join('')}</b>${line('left')}</div>`;
 };
 const roundTool = (content, { on = false, tap = false } = {}) => `<span class="qround${on ? ' on' : ''}${tap ? ' tap' : ''}"${on ? ` style="background:${EX.ink}"` : ''}>${content}</span>`;
-const examTools = (marked, tap) => `<div class="qtools">${roundTool('<b>AR</b>').replace('qround', 'qround qlang')}${roundTool(icon('flag', 20, marked ? '#ffffff' : 'var(--text)', 2), { on: marked, tap })}
+const questionTools = (own, overview = true) => `<div class="qtools">${overview ? roundTool(icon('layout-grid', 20, 'var(--text)', 2)) : ''}${roundTool('<b>AR</b>').replace('qround', 'qround qlang')}${own}
       ${roundTool(icon('volume-2', 20, 'var(--text)'))}</div>`;
+const flagTool = (marked, tap) => roundTool(icon('flag', 20, marked ? '#ffffff' : 'var(--text)', 2), { on: marked, tap });
 // The foot of a question: Föregående and Nästa side by side, where every page has its button, so that both keep their
 // places. Without an answer Nästa says Hoppa över and waits in white, so that no question is left by mistake, as Svara
 // waits in grey in practice.
@@ -189,7 +191,7 @@ const markedNote = `<div class="qnote"><span>${icon('flag', 16, '#ffffff', 2)}Ma
 const examSession = ({ state = 'open', number = 12, time = '42:18', marked = false, note = '', tapOption = -1, tap = '', sheet = '' }) => `<div class="phone">
     <div class="layer"><div class="part qpart timed">${examQuestion(state, tapOption)}</div></div><div class="footfade low"></div>
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
-    ${examHeading(`Fråga ${number} av ${WHOLE.questions}`, number === WHOLE.questions ? 'Sista frågan' : 'Översikt', number < WHOLE.questions)}${examTools(marked, tap === 'mark')}
+    ${examHeading(`Fråga ${number}`, `av ${WHOLE.questions}`)}${questionTools(flagTool(marked, tap === 'mark'), number < WHOLE.questions)}
     ${examClock(time)}${note}<div class="gb"></div>${examFoot({ answered: state === 'chosen', tap, first: number === 1, next: number === WHOLE.questions ? 'Till översikten' : undefined })}${sheet}${statusBar}</div>`;
 // The close button never ends the exam at once: this sheet says what leaving does, and the way on stands first.
 const LEAVE_SHEET = `<div class="dim"></div><div class="bsheet exs"><div class="grab"></div><div class="bart">${examIcon2(56, true)}</div><h3>Vill du avsluta provet?</h3>
@@ -269,17 +271,16 @@ const AMINA_RESULT = { exam: AMINA_EXAMS[0], areas: AMINA_AREAS, wrong: 9, more:
 // ---------------------------------------------------------------- S15 the review
 
 // A question of the review as practice shows an answer (S08): the answers over the feedback, which rises from the
-// foot with the explanation, its law, the coach and the report. Föregående and Nästa stand where the exam had them,
-// and the line under the number is the way to the overview there too, so the review feels like the exam with the
-// answers opened.
+// foot with the explanation, its law, the coach and the report. Föregående, Nästa and the overview stand where the
+// exam had them, so the review feels like the exam with the answers opened.
 const reviewFeedback = `<div class="prfeed bad"><div class="fhead">${crossMark}<span>Inte riktigt</span></div><p>${EQ.explain}</p>
     <div class="srcline">${icon('scale', 14, EX.ink, 2)}<span>${EQ.source[0]} <b style="color:${EX.ink}">${EQ.source[1]}</b></span></div>
     <div class="factions"><span class="coachbtn" style="background:#ffffff;color:${EX.ink}">${icon('message-circle-question-mark', 18, EX.ink, 2)}Fråga coachen</span>
       <span class="reportlink">${icon('message-circle-exclamation-point', 17, 'var(--muted)', 2)}Rapportera fel</span></div></div>`;
 const reviewScreen = () => `<div class="phone"><div class="layer"><div class="part qpart" data-feed="1">${examQuestion('wrong')}</div></div>
     <div class="bar"></div>${reviewFeedback}
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div>${examHeading(`Fråga 12 av ${WHOLE.questions}`, 'Fel svar 3 av 20', true)}
-    <div class="qtools">${roundTool('<b>AR</b>').replace('qround', 'qround qlang')}${roundTool(icon('bookmark', 20, 'var(--text)', 2))}${roundTool(icon('volume-2', 20, 'var(--text)'))}</div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div>${examHeading('Fråga 12', 'Fel 3 av 20')}
+    ${questionTools(roundTool(icon('bookmark', 20, 'var(--text)', 2)))}
     <div class="gb"></div>${examFoot({ answered: true })}${statusBar}</div>`;
 // The corrected answer sheet, which Alla frågor opens: 18 wrong answers and 2 without an answer.
 const ELIN_WRONG = [4, 9, 12, 15, 18, 22, 29, 33, 35, 38, 44, 46, 49, 51, 57, 60, 63, 69], ELIN_NONE = [52, 66];
