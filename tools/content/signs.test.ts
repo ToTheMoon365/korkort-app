@@ -95,6 +95,23 @@ describe('the SVG of a road sign from its EPS file (D-152, ADR-011)', () => {
     expect(pathsOf(svg)).toEqual(['d="M0 30c0-40 60-40 60 0c0 40-60 40-60 0z" fill="#ffd204"']);
   });
 
+  it('draws the contours of a white car or hand only when asked, thick enough for a phone', () => {
+    const car = eps8(
+      // A yellow square of 100 points with a contour around it, and an arm beside it that is a contour only.
+      ...[yellow, '0 0 0 1 K', '0.176 w', '100 200 m', '200 200 L', '200 300 L', '100 300 L', 'b'],
+      ...['220 250 m', '260 250 L', 'S'],
+    );
+    expect(pathsOf(signSvg(car))).toEqual(['d="M0 100h100v-100h-100z" fill="#ffd204"']);
+    const drawn = signSvg(car, { contours: true });
+    expect(pathsOf(drawn)).toHaveLength(2);
+    const widths = [...drawn.matchAll(/stroke-width="([^"]*)"/g)].map((width) => Number(width[1]));
+    expect(widths).toHaveLength(2);
+    const longerSide = Math.max(
+      ...(/viewBox="0 0 (\S+) (\S+)"/.exec(drawn)?.slice(1).map(Number) ?? []),
+    );
+    for (const width of widths) expect(width / longerSide).toBeGreaterThan(0.004);
+  });
+
   it('keeps the settings of a line and the short forms of a curve', () => {
     const svg = signSvg(
       eps8(
@@ -183,7 +200,7 @@ describe('the SVG of a road sign from its EPS file (D-152, ADR-011)', () => {
       ...[red, ...box(200, 230, 230, 260), 'f', '0 0 0 0 k', ...box(210, 240, 220, 250), 'f'],
     );
     const colours = ['yellow', 'red', 'yellow', 'black', 'yellow'];
-    expect(pathsOf(signSvg(plate, colours))).toEqual([
+    expect(pathsOf(signSvg(plate, { colours }))).toEqual([
       'd="M0 100h200v-100h-200z" fill="#ffd204"',
       'd="M200 100h-200v-100h200z" fill="#ee3a42"',
       'd="M10 90h180v-80h-180z" fill="#ffd204"',
@@ -192,8 +209,12 @@ describe('the SVG of a road sign from its EPS file (D-152, ADR-011)', () => {
       'd="M100 70h30v-30h-30z" fill="#ee3a42"',
       'd="M110 60h10v-10h-10z" fill="#ffd204"',
     ]);
-    expect(() => signSvg(plate, colours.slice(0, 4))).toThrow('needs a colour for depth 4');
-    expect(() => signSvg(plate, [...colours.slice(0, 4), 'pink'])).toThrow('needs a colour');
+    expect(() => signSvg(plate, { colours: colours.slice(0, 4) })).toThrow(
+      'needs a colour for depth 4',
+    );
+    expect(() => signSvg(plate, { colours: [...colours.slice(0, 4), 'pink'] })).toThrow(
+      'needs a colour',
+    );
   });
 
   it('refuses a file of another program and a drawing that it cannot draw', () => {

@@ -89,8 +89,15 @@ interface Shape {
   stroked: boolean;
 }
 
-/** The width in points under which a line is no part of the sign. */
-const hairline = 0.2;
+/** The width in points under which a line is a mark for the printer, such as the cross beside a sign. */
+const printersMark = 0.15;
+
+/**
+ * The width in points under which a line is a contour, which print shows and a
+ * phone does not. A sign on its ground needs none. A white car or hand is its
+ * contour, and gets lines of this share of the picture's longer side.
+ */
+const contour = { under: 0.2, share: 0.004 };
 
 /** The path under the pen and the shapes painted so far, with the axes of SVG: y grows downwards. */
 class Drawing {
@@ -119,9 +126,9 @@ class Drawing {
     this.steps.push(['Z']);
   }
 
-  /** Paints the path. A line thinner than a hairline is a mark for the printer, such as the cross beside a sign. */
+  /** Paints the path, and leaves out the marks for the printer. */
   paint(filled: boolean, stroked: boolean): void {
-    const drawn = stroked && this.pen.width >= hairline;
+    const drawn = stroked && this.pen.width >= printersMark;
     if (this.steps.length > 0 && (filled || drawn)) {
       this.shapes.push({ steps: this.steps, pen: this.pen, filled, stroked: drawn });
     }
@@ -583,13 +590,20 @@ function liesIn(box: Box, other: Box): boolean {
 /** How small a step of the SVG is: about a pixel of a phone that shows the sign at its largest zoom. */
 const steps = 4000;
 
+/** How to draw a picture that would otherwise not be seen as on the road. */
+interface SignLook {
+  /** The colours of a picture that the file only outlines, from the outside in. */
+  colours?: readonly string[];
+  /** Draws the contours, thick enough for a phone. */
+  contours?: boolean;
+}
+
 /**
  * The SVG of a sign from its EPS file, saved by Adobe Illustrator, cut to what
- * the sign paints. `outlineColours` names the colours of a picture that the file
- * only outlines, from the outside in. Throws with the reason when the EPS uses
- * something that this reader does not draw.
+ * the sign paints. Throws with the reason when the EPS uses something that this
+ * reader does not draw.
  */
-export function signSvg(eps: string, outlineColours?: readonly string[]): string {
+export function signSvg(eps: string, { colours, contours = false }: SignLook = {}): string {
   const text = eps.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
   if (!/^%%Creator: Adobe Illustrator\(R\)/m.test(text)) {
     throw new Error('is not an EPS file of Adobe Illustrator, which this reader takes');
@@ -610,8 +624,15 @@ export function signSvg(eps: string, outlineColours?: readonly string[]): string
           ),
         )
       : drawIllustrator8(layer, x0, y1);
-  const painted =
-    outlineColours === undefined ? drawing.shapes : paintOutlines(drawing.shapes, outlineColours);
+  const line = contours ? Math.max(x1 - x0, y1 - y0) * contour.share : 0;
+  const shown = drawing.shapes.flatMap((shape) => {
+    if (!shape.stroked || shape.pen.width >= contour.under) return [shape];
+    const stroked = line > 0;
+    return stroked || shape.filled
+      ? [{ ...shape, stroked, pen: { ...shape.pen, width: line } }]
+      : [];
+  });
+  const painted = colours === undefined ? shown : paintOutlines(shown, colours);
   // The page clips what the drawing paints beside it.
   const [left, top, right, bottom] = paintedBox(painted);
   const corner: Point = [Math.max(left, 0), Math.max(top, 0)];
