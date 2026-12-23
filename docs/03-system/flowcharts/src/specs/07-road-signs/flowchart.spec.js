@@ -33,9 +33,9 @@ window.SPEC = {
     { id: 'toConversations', kind: 'connector', x: LX, below: 'toLock', gap: 34, w: LW, title: 'Coach: AI-coachen (S45), about road signs', link: '../09-coach/conversations.drawio.svg' },
     { id: 'none', kind: 'state', x: LX, below: 'toConversations', gap: 34, w: LW, title: '"Paketet har inga vägmärken ännu."', text: ['The card says it, and there is no button.'] },
     { id: 'fromCheck', kind: 'connector', x: LX, alignMid: 'pick', w: LW, title: 'Teorikunskap and Din plan: "Öva skyltarna" after the check of a moment about signs (S41)', link: '../04-home/book.drawio.svg' },
-    { id: 'nDoor', kind: 'note', x: LX, alignTop: 's19', dy: 8, w: LW - 20, text: ['The door on Home says how far the learner has come, "84 av 325 skyltar", and has "12 att öva igen" in the red flag of wrong answers (C42).'] },
+    { id: 'nDoor', kind: 'note', x: LX, alignTop: 's19', dy: 8, w: LW - 20, text: ['The door on Home says how far the learner has come, "84 av 324 skyltar", and has "12 att öva igen" in the red flag of wrong answers (C42).'] },
     { id: 'nPlan', kind: 'note', x: LX, below: 'nDoor', gap: 26, w: LW - 20, text: ['In Din plan, a moment about signs says "Lektion, kontroll och 10 skyltar", because its practice is a round of its signs and not ten questions.'] },
-    { id: 'nContent', kind: 'note', x: LX, below: 'nPlan', gap: 26, w: LW - 20, text: ['Car B has no signs in its content yet. WP-154 (#332) adds them: about 325 signs in ten groups, with Transportstyrelsen\'s own pictures and the meanings from Vägmärkesförordningen.'] },
+    { id: 'nContent', kind: 'note', x: LX, below: 'nPlan', gap: 26, w: LW - 20, text: ['Car B has 324 signs in ten groups, with Transportstyrelsen\'s own pictures and their meanings in plain words (WP-154). Each sign names the signs that look like it, and each group its lesson and its typical sign (SWR-CMS-062 to SWR-CMS-066).'] },
     { id: 'nLink', kind: 'note', x: LX, below: 'nContent', gap: 26, w: LW - 20, text: ['A link to a locked group opens a page that says the same as the popup, with the same ways on (SWR-APP-262).'] },
   ],
   edges: [

@@ -481,7 +481,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Purpose:** look up road signs.
 - **Shows:** all signs of the package in their categories, such as warning signs and prohibitory signs. Each sign has its image, name and meaning, in the content language shown (C30). When the learner has asked the coach about a question with a road sign, the row "AI-coachen" with the number of those conversations, which opens S45 with "Vägmärken" chosen (D-180).
 - **Actions:** browse the categories, open a sign, start sign practice, open AI-coachen. **Proposal:** search by name.
-- **States:** normal; the free version, where the first group is open, the others show a lock, and the row "Lås upp alla 325 vägmärken" opens the popup of the lock (C52, D-193).
+- **States:** normal; the free version, where the first group is open, the others show a lock, and the row "Lås upp alla 324 vägmärken" opens the popup of the lock (C52, D-193).
 - **Requirements:** SWR-APP-043, SWR-APP-100, SWR-APP-239, SWR-APP-262, SWR-APP-267.
 
 ### S19 Road sign practice
