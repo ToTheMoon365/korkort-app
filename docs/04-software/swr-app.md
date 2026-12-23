@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.77
+version: 1.78
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -110,7 +110,7 @@ The app shall let the learner add the current question to the saved list of the 
 id: SWR-APP-006
 title: Save a question
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-005
@@ -594,7 +594,7 @@ Before an exam simulation in a package whose exam format lists extended time lim
 id: SWR-APP-022
 title: Extended time
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-018
@@ -629,7 +629,7 @@ Prov (S33) shall show on top whether the learner passed the latest of the learne
 id: SWR-APP-241
 title: Latest exam on Prov
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017
@@ -646,7 +646,7 @@ Prov (S33) shall list the learner's exams, the newest first, each with its day, 
 id: SWR-APP-242
 title: Dina prov
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017
@@ -663,7 +663,7 @@ Before the learner's first exam, Prov (S33) shall say how an exam goes: the ques
 id: SWR-APP-243
 title: How an exam goes
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-012, SYS-017
@@ -680,7 +680,7 @@ Prov (S33) shall show the planned test date with the days left until it, shall l
 id: SWR-APP-244
 title: The real test on Prov
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-051
@@ -697,7 +697,7 @@ From Prov (S33) for the latest exam, and from the result (S14) of each exam, the
 id: SWR-APP-245
 title: Practice of an exam's missed questions
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-006, SYS-017
@@ -714,7 +714,7 @@ Wherever the learner starts a new exam simulation, from Prov, Övning, Din plan 
 id: SWR-APP-246
 title: One start for every exam
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-012, SYS-014, SYS-015
@@ -731,7 +731,7 @@ In an exam simulation, the app shall let the learner mark a question and take th
 id: SWR-APP-247
 title: Mark a question
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-016
@@ -748,7 +748,7 @@ While an exam simulation has questions without an answer, the main button of its
 id: SWR-APP-248
 title: Next step of the overview
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-016
@@ -765,7 +765,7 @@ The app shall let the learner end an exam simulation in progress without a resul
 id: SWR-APP-249
 title: End of an exam without a result
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-016, SYS-006
@@ -782,7 +782,7 @@ When 5 minutes or less are left of an exam simulation, the app shall show the re
 id: SWR-APP-250
 title: The last five minutes
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-015, SYS-062
@@ -799,7 +799,7 @@ The app shall say how an exam went with the word Godkänd or Underkänd, in the 
 id: SWR-APP-251
 title: The result in one word
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017, SYS-062
@@ -816,7 +816,7 @@ The result of an exam shall say how many more correct scored answers it has than
 id: SWR-APP-252
 title: Gain since the exam before
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-017
@@ -833,7 +833,7 @@ The result of an exam simulation shall show the moments of its missed questions,
 id: SWR-APP-253
 title: Moments behind the mistakes
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017, SYS-209
@@ -850,7 +850,7 @@ The review of an exam simulation shall let the learner go through only its misse
 id: SWR-APP-254
 title: Review of the missed questions or of all
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017
@@ -867,7 +867,7 @@ On each bar that shows a share of right answers under the pass mark against the 
 id: SWR-APP-255
 title: Stretch up to the pass mark
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-017, SYS-028
@@ -1402,7 +1402,7 @@ The app shall lead to the page of the coach conversations from Övning, from Pro
 id: SWR-APP-239
 title: Ways to the coach conversations
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-029
@@ -1519,7 +1519,7 @@ The app shall let the learner set, change and remove a planned date for the offi
 id: SWR-APP-049
 title: Planned test date
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045, SYS-052, SYS-177
@@ -1589,7 +1589,7 @@ The app shall let the learner report a suspected error from the explanation of e
 id: SWR-APP-053
 title: Error report from a question
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-048
@@ -3611,7 +3611,7 @@ When no exam simulation is in progress and the learner has taken the first step 
 id: SWR-APP-169
 title: Next step
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-211, SYS-220
@@ -4346,7 +4346,7 @@ With a planned test date, Din plan (S32) shall show its day on the leaf of a cal
 id: SWR-APP-256
 title: The test day on Din plan
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-045
@@ -4363,7 +4363,7 @@ In an exam simulation, the app shall give a haptic when the learner chooses an o
 id: SWR-APP-257
 title: Haptics of an exam
 type: functional
-status: review
+status: verified
 priority: could
 phase: pilot
 parents: SYS-014
@@ -4454,3 +4454,4 @@ rationale: The learner feels each step of the exam, and the haptics do not tell 
 | 1.75 | 2026-12-22 | The PO accepted SWR-APP-240 on the phone on 2026-12-22. It is verified, because TC-APP-197 passed (WP-152). |
 | 1.76 | 2026-12-23 | Change request for Prov and a whole exam (D-184) and for the pages already built (D-185), whose design the PO approved on 2026-12-23 in WP-126. SWR-APP-241 to SWR-APP-254 are new: the latest exam, Dina prov, how an exam goes, the real test and the practice of the missed questions on Prov (S33), one start for every exam, the mark on a question, the next step of the overview, the end of an exam without a result, the last five minutes, and the result with its one word, its gain, the moments behind the mistakes and the two ways through the review. SWR-APP-255 shows the stretch up to the pass mark, and SWR-APP-256 the test day on Din plan. SWR-APP-022 keeps the chosen time limit for the next exam. SWR-APP-053 reports an error from the explanation in practice and in the review, and no longer from the questions of an exam. SWR-APP-006 saves a question in the review too. SWR-APP-239 leads to the coach conversations from Prov in place of the start of an exam. SWR-APP-169 counts a question that the learner left without an answer among the exam's mistakes in the plan too, as its result does, so that Din plan and Prov give the same number. These five go back to review for the PO's acceptance. SWR-APP-210, SWR-APP-217, SWR-APP-219 and SWR-APP-225 name Dina fel in place of Mina fel, and the rationale of SWR-APP-049 names Prov and Din plan. |
 | 1.77 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: SWR-APP-257 gives an exam a haptic for each choice, the same for every option, and another for Hoppa över. The rationale of SWR-APP-226 names it in place of saying that an exam gives none; its statement stands. |
+| 1.78 | 2026-12-23 | The PO accepted SWR-APP-241 to SWR-APP-257 and the changes to SWR-APP-006, SWR-APP-022, SWR-APP-053, SWR-APP-169 and SWR-APP-239 on 2026-12-23, after testing Prov on the phone. They are verified, because TC-APP-133, TC-APP-196 and TC-APP-198 to TC-APP-212 passed. SWR-APP-049 is verified with them: Prov and Din plan change and remove the test date, and TC-APP-200 and TC-APP-211 passed (WP-126). |
