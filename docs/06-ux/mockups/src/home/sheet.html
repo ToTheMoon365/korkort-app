@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="plan.css">
 <link rel="stylesheet" href="next.css">
 <link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="exam.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -42,6 +43,8 @@
 <script src="plan.js"></script>
 <script src="next.js"></script>
 <script src="practice.js"></script>
+<script src="exam.js"></script>
+<script src="boost.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -54,7 +57,9 @@
 // for the states of the follower, with ?view=planone&kind=elin for one phone at a time; ?view=next, Home's next step,
 // the minutes of today and the first result (WP-136); ?view=practice, S43 Övning (WP-137), and
 // ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time;
-// ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183).
+// ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183); ?view=exam, S33 Prov (WP-126),
+// and ?view=examflow, an exam from Home's door to its review, with ?view=examone&kind=elin,review for one or
+// more phones at a time; ?view=boost, what Prov could give the pages already built.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -784,6 +789,159 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = PW + 2 * M; SHEET_H = TOP + PH + 60;
   title = 'Övning'; sub = '';
   framed(PRACTICE_VIEW[kind](), M, TOP);
+} else if (VIEW === 'exam') {
+  const SIDE = X(5), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 270;
+  title = 'Prov: as the real test';
+  sub = `S33 for WP-126 (#279), a proposal after the flow that the PO approved on 2026-12-23: Prov's own page, in the purple of its door, which replaces the plain start of an exam. It answers three questions in the order a learner asks them: how far am I from passing, when is my real test, and how have my exams gone. The learners and their numbers are made up. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const phones = [
+    [EXAM_VIEW.noah(), 'Noah', 'before his first exam',
+      `Börja här and his first exam: an empty bar with the tick of the pass mark. His plan tells him when it is time. He has not booked his test, so the row asks for the day. Where his exams will stand, three steps say how an exam goes.`],
+    [EXAM_VIEW.elin(), 'Elin', 'after three exams',
+      `The card on top says how far she is from passing: 8 right answers, which the bar shows as a pale stretch up to the tick. Then the days to her real test, and her exams, the newest first. She has 23 mistakes left to practise, so that way stands quiet over the button.`],
+    [EXAM_VIEW.elinEnd(), 'Elin', 'scrolled to the end',
+      `Each exam has its day, its minutes and its score, and a tap opens its result again (S14). The ticks stand under each other, so the bars show her way to the pass mark. From the sixth exam on, the older ones fold into Visa alla. AI-coachen stands last, and only when she has talks (D-180).`],
+    [EXAM_VIEW.amina(), 'Amina', 'two days before her test',
+      `Passed: the bar goes past the tick and turns green. In the list a check stands beside the score, so that the colour is never the only sign. The leaf of the calendar has her own day.`],
+    [EXAM_VIEW.free(), 'Without an account', 'the free exam',
+      `The same page with the free exam of 10 questions, and a lock that leads to the sign-in, as in Övning and Teorikunskap. From the launch, a learner signed in without a pass sees the same, and the lock leads to the passes (S28).`],
+  ];
+  phones.forEach(([state, id, text, note], i) => {
+    framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>What is new</h2>
+    <ol>
+      <li><b>The distance in words.</b> 8 rätt från godkänt says more than 44 av 65. Home's door, this card and the result (S14) say it in the same words, and 5 rätt över godkänt after a passed exam.</li>
+      <li><b>The stretch that is missing</b> shows on the bar in a pale tone up to the pass mark.</li>
+      <li><b>The learner's own day</b> on the leaf of a calendar. A tap opens the calendar (C32) to choose, change or remove the day (SWR-APP-049).</li>
+      <li><b>Dina prov</b>: every exam with its day, minutes and score (SWR-APP-020). Before the first one, Så går det till stands in its place.</li>
+      <li><b>The app says du</b>: Dina prov and Dina områden, as in Din plan.</li>
+      <li><b>One sentence, one row</b> in the head and on the card, so that no row breaks off in the middle of a sentence.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Ditt riktiga prov, in its four states</h2>
+    <div class="rowstates">${[TEST_ROW.none(), TEST_ROW.day(5, '5 februari', '47 dagar kvar'), TEST_ROW.today(5), TEST_ROW.after(5)].map(row => exRows('', [row])).join('')}</div>
+    <p style="margin-top:12px">From the day of the test on, the row opens the report of how it went (S21).</p>
+    <div class="gap"></div>
+    <h2>The same as the other parts</h2>
+    <ul>
+      <li><b>One shape for the card on top</b>, as in Övning (D-175) and Teorikunskap (D-183), with the button where Home has Börja (D-162).</li>
+      <li><b>Too few questions in the package:</b> the card's line says so, and the button waits in grey.</li>
+    </ul>`));
+} else if (VIEW === 'examflow') {
+  const ROW2 = TOP + PH + 240, SIDE = X(8), SIDE_W = 460;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 200;
+  title = "Prov: an exam, from Home's door to the review of its answers";
+  sub = `WP-126 (#279), a proposal after the flow that the PO approved on 2026-12-23, in Prov's purple. The top row is Elin's way through an exam, and a ring marks where she taps. The bottom row holds the sheets and pages beside that way. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it. The question is a sample written from the law, with its picture first (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const row1 = [
+    [EXAM_VIEW.home(), 'S01 Home', 'Elin taps Prov',
+      `Prov's door says how far her latest exam was from the pass mark.`],
+    [EXAM_VIEW.start(), 'S33 Prov', 'Starta ett helt prov',
+      `Her latest exam on top, and the button that opens the start.`],
+    [EXAM_VIEW.sheet(), 'S11 The start', 'Starta provet',
+      `One sheet, the same from Prov, Övning, Din plan and Home: what the exam holds, and what holds during it. From Din plan the text says why the plan has an exam today (D-170).`],
+    [EXAM_VIEW.question(), 'S12 A question', 'an answer',
+      `The number of the question with the time left under it, where practice has its title and tally. Without an answer the button says Hoppa över and waits in white, so that no question is left by mistake.`],
+    [EXAM_VIEW.chosen(), 'S12 Answered and marked', 'Översikt',
+      `The answer takes Prov's purple and nothing tells whether it is right. The flag marks the question to look at again, as in the real test, and a short note says where to find it, as after Spara. Nästa turns blue.`],
+    [EXAM_VIEW.overview(), 'S13 The overview', 'Lämna in provet',
+      `The whole answer sheet in one view: filled for an answer, white without one, a flag for a mark. The button takes her through the 6 that are left, and Lämna in provet stands over it. When none is left, the button is Lämna in provet.`],
+    [EXAM_VIEW.submit(), 'S13 To submit', 'Lämna in',
+      `She has answered four more. The sheet says what is without an answer, what that means, and how much time she has.`],
+    [EXAM_VIEW.result(), 'S14 The result', 'not passed',
+      `The word with its symbol, and what she has gained since the last exam. The card is the one that then stands on Prov's page. Her areas follow, the weakest first, and the button starts the practice of exactly her mistakes.`],
+  ];
+  const row2 = [
+    [EXAM_VIEW.day(), 'S33 The test day', 'from Ditt riktiga prov',
+      `The calendar of S31 (C32) in a sheet. A day changes the plan at once, and Ta bort provdagen takes it away.`],
+    [EXAM_VIEW.time(), 'S11 Extended time', 'from Tid',
+      `The time is a fact until she taps it. Few learners need 75 or 90 minutes, and the app remembers the choice (SWR-APP-022).`],
+    [EXAM_VIEW.leave(), 'S12 Leaving the exam', 'from the cross',
+      `The cross never ends the exam at once. Fortsätt provet stands first. An exam left without a result is not in Dina prov, and its answers count as practice.`],
+    [EXAM_VIEW.low(), 'S12 Five minutes left', 'the time',
+      `The time gets a clock and the colour of what needs care (C16). Nothing blinks and nothing sounds.`],
+    [EXAM_VIEW.resultEnd(), 'S14 The result', 'scrolled to the end',
+      `The moments behind the mistakes, those with the most first, each with its state and the way to its lesson (S40). Then the two ways to go through the answers.`],
+    [EXAM_VIEW.review(), 'S15 A wrong answer', 'from Fel svar',
+      `As practice shows an answer (S08): her answer, the right one, the explanation, one law and the coach. Spara and Rapportera fel are here and not in the exam. Föregående and Översikt keep their places.`],
+    [EXAM_VIEW.corrected(), 'S15 The sheet, corrected', 'from Alla frågor',
+      `The same answer sheet comes back corrected. The mistakes stand out, and a tap on a number opens that question, so that she need not step through all 70.`],
+    [EXAM_VIEW.passed(), 'S14 The result', 'passed',
+      `Amina has passed, although one area is just under the pass mark: the real test has no pass mark for each area. Her 9 mistakes are still worth practising.`],
+  ];
+  row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
+  const taps = ['Prov', 'Starta ett helt prov', 'Starta provet', 'an answer and the flag', 'Nästa, and then Översikt', 'Lämna in provet', 'Lämna in'], arrowY = TOP + 330;
+  html.push(`<svg style="position:absolute;left:0;top:0" width="${SHEET_W}" height="${SHEET_H}" aria-hidden="true">${taps.map((_, i) => {
+    const x1 = X(i) + PW + 16, x2 = X(i + 1) - 16;
+    return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
+  }).join('')}</svg>`);
+  taps.forEach((tap, i) => html.push(`<div class="alabel" style="left:${X(i) + PW + 4}px;top:${arrowY + 14}px;width:${GAP - 8}px">${tap}</div>`));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>The answer sheet</h2>
+    <ul>
+      <li><b>One idea from the door to the review.</b> A bubble for each question, ten rows of seven, whole on one page. It fills in during the exam and comes back corrected.</li>
+      <li><b>Never the colour alone:</b> filled, white or flagged during the exam, and a screen reader says the state of each question.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>As the real test</h2>
+    <ul>
+      <li><b>No help on the way:</b> no right or wrong, no sound and no haptic that tells, before the exam is submitted (SWR-APP-015).</li>
+      <li><b>A mark on a question</b>, and a way back to it at the end.</li>
+      <li><b>The time</b> stands in the same place on every page of the exam and goes on outside the app (SWR-APP-016).</li>
+      <li><b>When the time runs out</b> the exam is submitted, and the result says so under the word.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>The button is the next good step</h2>
+    <ul>
+      <li><b>In the exam:</b> Hoppa över or Nästa, and on the last question Till översikten.</li>
+      <li><b>On the overview:</b> the questions without an answer, and then Lämna in provet.</li>
+      <li><b>On the result:</b> the practice of the mistakes, and Klar when none is left. The other way stands quiet over the button.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Motion and haptics</h2>
+    <ul>
+      <li><b>The result:</b> the bar runs to the score in less than a second, orange up to the tick and green past it, and then the word comes in. A passed exam gives the haptic of a right answer. With reduced motion everything stands still at once.</li>
+      <li><b>The overview:</b> the sheet comes in as one, with no wave of bubbles.</li>
+      <li><b>In the exam</b> a question changes at once, so that no motion takes time from the learner.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>New since the flow</h2>
+    <ul>
+      <li><b>Hoppa över</b> in place of Nästa while a question has no answer.</li>
+      <li><b>Svara på de 6 som är kvar</b> on the overview.</li>
+      <li><b>The corrected sheet</b> as the way into Alla frågor.</li>
+      <li><b>What she has gained</b> since the last exam, under the word of the result.</li>
+      <li><b>One symbol, one meaning:</b> the flag marks a question, so Rapportera fel gets a speech bubble.</li>
+    </ul>`));
+} else if (VIEW === 'boost') {
+  const ROW2 = TOP + PH + 90, SIDE = X(5), SIDE_W = 520;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 60;
+  title = 'What Prov could give the other pages';
+  sub = `Proposals of 2026-12-23, after the PO asked for ideas that also lift the pages already built: the words, the order and the presentation. The top row is each page today, and the bottom row the same page with the proposals. A number marks each change, and each number can be taken or left on its own. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  const pages = [['practice', 'S43 Övning', ''], ['practiceEnd', 'S43 Övning', 'scrolled to the end'], ['home', 'S01 Home', ''], ['plan', 'S32 Din plan', ''], ['answer', 'S08 The answer', '']];
+  pages.forEach(([key, id, text], i) => {
+    framed(TODAY_VIEW[key](), X(i), TOP); cap(X(i), TOP, id, `${text ? `${text}, ` : ''}today`);
+    framed(BOOST_VIEW[key](), X(i), ROW2); cap(X(i), ROW2, id, `${text ? `${text}, ` : ''}with the proposals`);
+  });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>The proposals</h2>
+    <ol>
+      <li><b>One sentence, one row.</b> The texts of the heads and of the cards on top break where a sentence ends, never in the middle of one. For Övning, Teorikunskap and Din plan.</li>
+      <li><b>The stretch that is missing</b> shows on every bar in a pale tone up to the pass mark: in Övning, at the end of a session (S44), in Här står du and in Framsteg (S16).</li>
+      <li><b>One word for the pass mark:</b> godkänt, on every page. Today the app says gräns, gränsen and gränsen för godkänt too.</li>
+      <li><b>The button names what it starts:</b> Öva Trafikregler in place of Börja öva. And one name for one thing: Starta ett helt prov wherever a whole exam starts, where the app now says Gör ett prov and Börja provet too.</li>
+      <li><b>The app says du:</b> Dina fel in place of Mina fel, as in Din plan, Dina områden and Dina prov. And idag in one word everywhere, which today is i dag on some pages.</li>
+      <li><b>The learner's own day</b> on the leaf of a calendar beside the title of Din plan, as on Prov. A tap opens the calendar, so that the day can be changed here too.</li>
+      <li><b>One symbol, one meaning.</b> The flag marks a question in an exam, so Rapportera fel gets a speech bubble with an exclamation mark.</li>
+    </ol>`));
+} else if (VIEW === 'examone') {
+  // One phone, or several beside each other: ?view=examone&kind=noah,elin.
+  const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');
+  SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
+  title = 'Prov'; sub = '';
+  kinds.forEach((kind, i) => { framed(EXAM_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
@@ -811,8 +969,8 @@ function fit() {
   document.body.dataset.size = `${SHEET_W}x${SHEET_H}`;
 }
 fit();
-scrollFrames(); fitFeedback(); placeTouches();
-document.fonts.ready.then(() => { fit(); scrollFrames(); fitFeedback(); placeTouches(); });
+scrollFrames(); fitFeedback(); placeTouches(); placeMarks();
+document.fonts.ready.then(() => { fit(); scrollFrames(); fitFeedback(); placeTouches(); placeMarks(); });
 document.title = title;
 </script>
 </body>
