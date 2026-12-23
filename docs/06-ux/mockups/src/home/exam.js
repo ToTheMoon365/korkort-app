@@ -168,11 +168,15 @@ const examQuestion = (state, tapOption = -1) => `<div class="hcard qpic2" style=
 // the way there (C50, D-187).
 const examHeading = (title, line) => `<div class="stitle extitle"><b>${title}</b><i style="color:${EX.ink}">${line}</i></div>`;
 // The clock in the middle under the bar: the time between two lines that shorten toward it. It is black until three
-// tenths of the time are left, and then warms up through orange to red, with the colours of the app's timeLook.ts (C16).
-const clockColours = ({ ink, mark, bg }, digits = ink) => ({ ink: digits, mark, ground: bg, track: mixHex(bg, mark, 0.2) });
-const CLOCK = { black: { ink: '#1e2a3b', mark: '#1e2a3b', ground: '#ffffff', track: EX.tint }, orange: clockColours(FLAG.gap, mixHex(FLAG.gap.ink, FLAG.gap.mark, 0.4)), red: clockColours(FLAG.wrong) };
+// tenths of the time are left, and then goes straight to red, deep at first and clearer and clearer to the end, with the
+// colours of the app's timeLook.ts and no orange or brown on the way (C16, D-194).
+const CLOCK = {
+  black: { ink: '#1e2a3b', mark: '#1e2a3b', ground: '#ffffff', track: EX.tint },
+  deep: { ink: '#8c1526', mark: '#a91c2e', ground: '#fdf4f3', track: '#f3d3d3' },
+  red: { ink: '#d3161f', mark: '#e5242e', ground: '#fde8e6', track: '#f8c6c3' },
+};
 const mixLooks = (from, to, at) => Object.fromEntries(Object.keys(from).map(key => [key, mixHex(from[key], to[key], at)]));
-const clockLook = share => share >= 0.3 ? CLOCK.black : share >= 0.1 ? mixLooks(CLOCK.black, CLOCK.orange, (0.3 - share) / 0.2) : mixLooks(CLOCK.orange, CLOCK.red, (0.1 - share) / 0.1);
+const clockLook = share => share >= 0.3 ? CLOCK.black : share >= 0.2 ? mixLooks(CLOCK.black, CLOCK.deep, (0.3 - share) / 0.1) : mixLooks(CLOCK.deep, CLOCK.red, (0.2 - share) / 0.2);
 const examClock = time => {
   const [minutes, seconds] = time.split(':').map(Number), share = (minutes * 60 + seconds) / (WHOLE.minutes * 60), { ink, mark, ground, track } = clockLook(share);
   const line = side => `<i style="background:${track}"><u style="${side}:0;width:${n(share * 100)}%;background:${mark}"></u></i>`;
