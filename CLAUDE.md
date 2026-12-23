@@ -67,6 +67,7 @@ The learner app, `apps/learner`, runs on Expo Router:
 | Home: the head, the doors and the road | `src/home/` |
 | Din plan (S32): the facts from the store, what the page shows, and its cards and sheets | `src/plan/`, with `planFacts.ts` and `planView.ts` |
 | Teorikunskap: the chapters, the lessons, the checks and the states of the moments | `src/book/`, and the screens `BookScreen`, `LessonScreen` and `CheckScreen` |
+| Vägmärken: the page of the groups, a group, a sign in its sheet, the search and the rounds of practice | `src/signs/`, and the screens `SignsScreen`, `SignGroupScreen`, `SignSearchScreen` and `SignRoundScreen` |
 | Practice, the exam and the progress | `src/practice/`, `src/exam/` and `src/progress/` |
 | The locks and the offer | `src/access/` |
 | The new learner's questions and the welcome tour | `src/newLearner/` and `src/welcome/` |

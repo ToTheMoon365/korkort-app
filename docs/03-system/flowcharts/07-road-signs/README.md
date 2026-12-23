@@ -4,10 +4,10 @@ From the door Vägmärken on Home to what the learner knows: the page of the roa
 
 | | |
 |---|---|
-| Screens | S18 Vägmärken, S46 A group of signs, S47 A sign, S19 A round of practice, S44 The end of a round |
-| Design | The PO approved the flow on 2026-12-23 for WP-074 (#204) and WP-075 (#205) (D-189). Today S18 is a plain list of the signs, and S19 a plain practice with every sign at once, for testing the functions, and the app has no S46 and S47 |
-| Requirements | SWR-APP-026, SWR-APP-043 to SWR-APP-046, SWR-APP-100, SWR-APP-152, SWR-APP-173, SWR-APP-239, SWR-APP-262, SWR-APP-267 |
-| Decisions | D-117, D-134, D-148, D-156, D-175, D-180, D-189, D-191, D-193 |
+| Screens | S18 Vägmärken with its search, S46 A group of signs, S47 A sign, S19 A round of practice, S44 The end of a round |
+| Design | The PO approved the flow (D-189) and the design (D-196) on 2026-12-23. The [images](../../../06-ux/mockups/07-road-signs/README.md) show the design |
+| Requirements | SWR-APP-026, SWR-APP-043 to SWR-APP-046, SWR-APP-100, SWR-APP-152, SWR-APP-173, SWR-APP-239, SWR-APP-262, SWR-APP-267, SWR-APP-270 to SWR-APP-285 |
+| Decisions | D-117, D-134, D-148, D-156, D-175, D-180, D-189, D-191, D-193, D-195, D-196 |
 
 ## The flowchart
 
