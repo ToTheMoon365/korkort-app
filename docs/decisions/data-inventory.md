@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.33
+version: 0.34
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -105,6 +105,7 @@ The tables `users` and `accounts` come from Better Auth. The columns `users.name
 | PD-010 | A coach conversation (tables `coach_conversations` and `coach_turns`), linked to the account: the package and the practice question, the time of the last message, and each question of the learner with contact details replaced, with the coach's answer and the time. The number of questions that the learner asked today (table `coach_question_counts`), which the daily limit uses. | Answer follow-up questions in the same conversation, and apply the daily limit. | Contract | API database | Conversations: 90 days after the last message. Counts: until the day ends in Swedish time. A daily job deletes both (SWR-AI-024). | SWR-AI-002, SWR-AI-009, SWR-AI-023, SWR-AI-024 |
 | PD-011 | The text sent to the model: the question with contact details replaced, the earlier turns of the conversation, the practice question with its explanations, and the wording of the cited provisions. No account ID, name or contact details are sent. | Answer the coach question. | Contract | Amazon Bedrock in the EU (SVC-002) | Not stored. Bedrock's data retention is set to `none`, and invocation logging is off (ADR-005). | SWR-AI-002, SWR-AI-022, SWR-AI-023 |
 | PD-031 | The coach history on the device (table `coach_exchanges`): for each answered coach question, the package and the practice question, the learner's question as written, the coach's answer, the IDs of the provisions that it cites, whether the test coach of a development build gave it (D-177), and the time. The learner is asked not to write personal data in a question (SWR-APP-039). | Show the earlier questions and answers of a practice question when the coach opens for it again, so that the learner need not ask again (SWR-APP-233). | Contract. In the pilot it never leaves the device. | Device | Until the app is removed. | SWR-APP-233 |
+| PD-033 | The learner's answers about road signs on the device (table `sign_answers`): an ID created on the device, the package, the sign and its version, the content release, whether the learner chose a name for a picture or a picture for a name, the sign that the learner chose, the round, the time, and whether it was given without an account. | Say what the learner knows of each sign, choose the signs of the next round, set the signs that the learner has mixed up against each other, and show how a round went (SWR-APP-270 to SWR-APP-276). | Contract. In the pilot it never leaves the device. | Device | Until the app is removed. | SWR-APP-276 |
 
 ### 4.4 Reports and measures
 
@@ -240,3 +241,4 @@ None yet.
 | 0.31 | 2026-12-22 | WP-149 (D-179): PD-031 is the coach history on the device. The notification of a coach answer is made on the phone and sends nothing. |
 | 0.32 | 2026-12-23 | WP-126 (D-184): PD-007 holds the questions marked in an exam in progress, and PD-032 is the time chosen for the latest exam, which stays on the device. The privacy notice 1.9 says both, and that the coach history (PD-031) is on the phone, which 1.8 left out. |
 | 0.33 | 2026-12-23 | WP-156 (D-191, D-192): each account that signs in on a device has a store of its own there, with its answers and its small choices, and secure storage holds which account each store belongs to (PD-001, PD-027, PD-030, PD-032). Nothing new is collected, but the data of several accounts can lie on one phone at once, until the app is removed. After a sign-out, the app shows the study of the last account. The privacy notice 1.10 says it. |
+| 0.34 | 2026-12-23 | WP-074 and WP-075 (D-189, D-196): PD-033 is the answers about road signs, which stay on the device. A round of road signs counts as study time (PD-029), as SWR-APP-173 says. The privacy notice 1.11 says what the answers are used for. |
