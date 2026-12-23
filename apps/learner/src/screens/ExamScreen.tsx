@@ -6,10 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
-import { signInFor } from '../access/locks';
 import type { Offer } from '../access/offer';
-import { UnlockRow } from '../access/UnlockRow';
-import { useAccess, useOffer } from '../access/useAccess';
+import { useOffer } from '../access/useAccess';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { readConversations } from '../coach/conversations';
@@ -26,6 +24,7 @@ import { examOfferOf, examQuestionsOf, type ExamOffer } from '../exam/examOffer'
 import { examMinutes, examsOf, readLeftToPractise } from '../exam/exams';
 import { HowItGoes } from '../exam/HowItGoes';
 import { RealTest } from '../exam/RealTest';
+import { UnlockExam } from '../exam/UnlockExam';
 import { useExamStart } from '../exam/useExamStart';
 import { VerdictMark } from '../exam/VerdictMark';
 import { PartDrawing } from '../home/PartDrawing';
@@ -48,7 +47,7 @@ import { useStore } from '../store/StoreProvider';
  */
 export function ExamScreen() {
   return (
-    <AccessGate freeTier>
+    <AccessGate what="exam" freeTier>
       <Fit>
         <Exam />
       </Fit>
@@ -102,12 +101,10 @@ function ExamOfPackage({ release, offer }: { release: InstalledRelease; offer: O
   const { direction } = useLanguage();
   const router = useRouter();
   const db = useStore();
-  const access = useAccess();
   const fit = useFit();
   const start = useExamStart(release);
   const exam = examOfferOf(release, offer);
   const { format } = exam;
-  const whole = release.definition.examFormat;
   const [ongoing] = useState(() => ongoingExam(db));
 
   // The exams, the answers and the conversations change on other pages, so the
@@ -171,22 +168,7 @@ function ExamOfPackage({ release, offer }: { release: InstalledRelease; offer: O
           })}
         </AppText>
         <TopCard latest={facts.exams[0]} exam={exam} ready={facts.ready} />
-        {exam.free ? (
-          <UnlockRow
-            title={t(access === 'signed out' ? 'exam.page.signIn' : 'exam.page.unlock')}
-            line={t('home.doors.exam', {
-              questions: whole.questions,
-              minutes: whole.timeLimitMinutes,
-            })}
-            look={examLook}
-            onPress={() => {
-              router.push(access === 'signed out' ? signInFor({ pathname: '/exam' }) : '/purchase');
-            }}
-            testID="exam-unlock"
-          />
-        ) : (
-          <RealTest today={facts.today} />
-        )}
+        {exam.free ? <UnlockExam release={release} /> : <RealTest today={facts.today} />}
         {facts.exams.length === 0 ? (
           <HowItGoes questions={format.questions} />
         ) : (

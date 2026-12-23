@@ -1,115 +1,298 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, StyleSheet } from 'react-native';
+import { AccessibilityInfo, Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import { lastDayOf } from '../access/access';
 import { useAccess } from '../access/useAccess';
+import { RowArt, type RowPart } from '../access/RowArt';
+import { versionsOf, type Held } from '../access/versions';
 import { useAccount } from '../account/AccountProvider';
-import { usePackageName } from '../content/packageNames';
+import { BookBar } from '../book/BookBar';
+import { BookFooter } from '../book/BookFooter';
 import { writtenDate } from '../dates';
 import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
-import { Button } from '../design/Button';
-import { Screen } from '../design/Screen';
-import { spacing } from '../design/tokens';
+import { Fit, useFit } from '../design/fit';
+import { MessageScreen } from '../design/MessageScreen';
+import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
+import { Hairline, WhiteCard } from '../design/WhiteCard';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
+import { useStudyPackage } from '../practice/useStudyPackage';
 import { requestCheckout } from '../purchase/checkout';
-import { useSyncedAccess } from '../sync/SyncProvider';
+import { useStore } from '../store/StoreProvider';
+import { useEntitlements } from '../sync/SyncProvider';
 
-type Outcome = 'opened' | 'closed' | 'signed out' | 'offline';
+type Outcome = 'opened' | 'closed' | 'signedOut' | 'offline';
+
+/** The widths of the two columns of numbers, in dp at a fit of 1. */
+const columns = { free: 60, premium: 80 };
 
 /**
- * Access and purchase (S28): the learner's access to the package, and in
- * the pilot the purchase in test mode on the web checkout, which the app
- * opens in the browser with a checkout token for the signed-in account
- * (SWR-APP-099). The access comes only from the entitlements that the API
- * returns, so a purchase shows here after the next sync, which runs when the
- * learner returns to the app (SWR-APP-100).
+ * Premium (S28), where every lock leads (D-193): what the learner has, and
+ * what the free version and premium hold side by side. The button asks the
+ * API for the web checkout with a token for the signed-in account and opens
+ * it in the browser (SWR-APP-099), or says that premium is not for sale yet.
+ * The access comes only from the entitlements that the API returns, so a
+ * purchase shows here after the next sync, which runs when the learner
+ * returns to the app (SWR-APP-100). Its whole design comes with the launch
+ * (WP-080).
  */
 export function PurchaseScreen() {
+  return (
+    <Fit>
+      <Premium />
+    </Fit>
+  );
+}
+
+function Premium() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
   const { state, apiUrl, fetch } = useAccount();
   const access = useAccess();
-  const { entitlements } = useSyncedAccess();
+  const entitlements = useEntitlements();
   const { packageId } = useStudyPackages();
-  const packageName = usePackageName();
+  const release = useStudyPackage();
+  const db = useStore();
+  const fit = useFit();
+  const [versions] = useState(() => (release === undefined ? undefined : versionsOf(db, release)));
+  const [scrolled, setScrolled] = useState(false);
   const [opening, setOpening] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>();
 
+  if (versions === undefined) return <MessageScreen message={t('start.noContent')} />;
+
+  async function open(url: string, sessionToken: string): Promise<Outcome> {
+    const result = await requestCheckout(fetch, url, sessionToken);
+    if (!('url' in result)) return result.refused === 'signed out' ? 'signedOut' : result.refused;
+    try {
+      await Linking.openURL(result.url);
+      return 'opened';
+    } catch {
+      return 'offline';
+    }
+  }
+
   async function buy(url: string, sessionToken: string) {
     setOpening(true);
-    const result = await requestCheckout(fetch, url, sessionToken);
-    if ('url' in result) {
-      try {
-        await Linking.openURL(result.url);
-        setOutcome('opened');
-      } catch {
-        setOutcome('offline');
-      }
-    } else {
-      setOutcome(result.refused);
-    }
+    const next = await open(url, sessionToken);
+    setOutcome(next);
+    AccessibilityInfo.announceForAccessibility(t(`purchase.${next}`));
     setOpening(false);
   }
 
-  const name = packageId === undefined ? '' : packageName(packageId);
   const lastDay = packageId === undefined ? undefined : lastDayOf(entitlements, packageId);
+  const account = state.status === 'signed in' && apiUrl !== undefined ? state : undefined;
+  const status = (() => {
+    if (access === 'granted') {
+      return lastDay === undefined
+        ? undefined
+        : t('purchase.until', { date: writtenDate(lastDay, language) });
+    }
+    if (access === 'none') return t('purchase.none');
+    return access === 'signed out' ? t('lock.belongs') : undefined;
+  })();
 
   return (
-    <Screen>
-      <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <AppText variant="title" accessibilityRole="header">
+    <View style={[styles.screen, { direction }]} testID="purchase">
+      <BookBar
+        kind="back"
+        scrolled={scrolled}
+        onPress={() => {
+          if (router.canGoBack()) router.back();
+          else router.replace('/');
+        }}
+      />
+      <ScrollView
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingTop: 14 * fit,
+          paddingBottom: spacing.l * fit,
+        }}
+        onScroll={(event) => {
+          setScrolled(event.nativeEvent.contentOffset.y > 0);
+        }}
+        scrollEventThrottle={32}
+      >
+        <AppText accessibilityRole="header" style={styles.title}>
           {t('purchase.title')}
         </AppText>
-        {apiUrl === undefined ? (
-          <AppText>{t('account.unavailable')}</AppText>
-        ) : state.status !== 'signed in' ? (
-          <>
-            <AppText>{t('purchase.signIn')}</AppText>
-            <Button
-              label={t('account.signIn')}
-              onPress={() => {
-                router.push('/sign-in');
-              }}
-            />
-          </>
-        ) : access === 'other account' ? (
-          <AppText>{t('access.otherAccount')}</AppText>
-        ) : (
-          <>
-            <AppText testID="purchase-access">
-              {access === 'granted' && lastDay !== undefined
-                ? t('purchase.until', { package: name, date: writtenDate(lastDay, language) })
-                : t('purchase.none', { package: name })}
-            </AppText>
-            <AppText variant="muted">{t('purchase.testMode')}</AppText>
-            <Button
-              label={t('purchase.buy')}
-              disabled={opening}
-              onPress={() => {
-                void buy(apiUrl, state.token);
-              }}
-            />
-            {outcome !== undefined && (
-              <AppText accessibilityLiveRegion="polite" testID="purchase-outcome">
-                {t(`purchase.${outcome === 'signed out' ? 'signedOut' : outcome}`)}
-              </AppText>
-            )}
-          </>
+        {status === undefined ? null : (
+          <AppText
+            style={[styles.status, { marginTop: spacing.xs * fit }]}
+            testID="purchase-access"
+          >
+            {status}
+          </AppText>
         )}
+        <WhiteCard testID="purchase-versions">
+          <View
+            style={[
+              styles.ground,
+              { width: columns.premium * fit, end: 12 * fit, top: 8 * fit, bottom: 8 * fit },
+              { borderRadius: 16 * fit },
+            ]}
+          />
+          <View
+            style={[styles.row, { minHeight: 44 * fit, paddingEnd: 12 * fit }]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <View style={styles.fill} />
+            <AppText style={[styles.head, { width: columns.free * fit }]}>{t('lock.free')}</AppText>
+            <AppText style={[styles.head, styles.premium, { width: columns.premium * fit }]}>
+              {t('lock.premium')}
+            </AppText>
+          </View>
+          <Row
+            part="practice"
+            name={t('home.parts.practice')}
+            what={t('purchase.practice')}
+            held={versions.practice}
+          />
+          <Hairline start={64} />
+          <Row
+            part="exam"
+            name={t('home.parts.exam')}
+            what={t('purchase.exam')}
+            held={versions.exam}
+          />
+          <Hairline start={64} />
+          <Row
+            part="book"
+            name={t('home.parts.book')}
+            what={t('purchase.moment')}
+            held={versions.moment}
+          />
+          <Hairline start={64} />
+          {versions.signs.premium === 0 ? null : (
+            <>
+              <Row
+                part="signs"
+                name={t('home.parts.signs')}
+                what={t('purchase.signs')}
+                held={versions.signs}
+              />
+              <Hairline start={64} />
+            </>
+          )}
+          <Row
+            part="coach"
+            name={t('coach.conversations.title')}
+            what={t('purchase.coach')}
+            held={versions.coach}
+          />
+        </WhiteCard>
       </ScrollView>
-    </Screen>
+      {access === 'signed out' && apiUrl !== undefined ? (
+        <BookFooter
+          label={t('account.signIn')}
+          onPress={() => {
+            router.push('/sign-in');
+          }}
+          testID="purchase-sign-in"
+        />
+      ) : access === 'none' && account !== undefined ? (
+        <BookFooter
+          label={t('purchase.buy')}
+          disabled={opening}
+          quiet={outcome === undefined ? undefined : t(`purchase.${outcome}`)}
+          onPress={() => {
+            if (apiUrl !== undefined) void buy(apiUrl, account.token);
+          }}
+          testID="purchase-buy"
+        />
+      ) : null}
+    </View>
+  );
+}
+
+/** What the free version and premium hold of one part, as two numbers in their columns. */
+function Row({
+  part,
+  name,
+  what,
+  held,
+}: {
+  part: RowPart;
+  name: string;
+  /** What the numbers count, such as frågor i provet. */
+  what: string;
+  held: Held;
+}) {
+  const { t } = useTranslation();
+  const fit = useFit();
+  return (
+    <View
+      accessible
+      accessibilityLabel={t('purchase.row', { name, what, ...held })}
+      style={[styles.row, { minHeight: 64 * fit, paddingHorizontal: 12 * fit }]}
+    >
+      <View style={{ marginEnd: 12 * fit }}>
+        <RowArt part={part} />
+      </View>
+      <View style={styles.fill}>
+        <AppText style={styles.name}>{name}</AppText>
+        <AppText style={styles.what}>{what}</AppText>
+      </View>
+      <AppText style={[styles.number, { width: columns.free * fit }]}>{held.free}</AppText>
+      <AppText style={[styles.number, styles.premium, { width: columns.premium * fit }]}>
+        {held.premium}
+      </AppText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    gap: spacing.m,
-    paddingBottom: spacing.xl,
+  screen: {
+    flex: 1,
+    backgroundColor: colours.background,
+  },
+  title: {
+    fontSize: partSizes.page,
+    fontWeight: '600',
+  },
+  status: {
+    color: colours.mutedText,
+  },
+  // The column of premium stands on a soft ground, which joins its numbers to its name.
+  ground: {
+    position: 'absolute',
+    backgroundColor: colours.selected,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  fill: {
+    flex: 1,
+    minWidth: 0,
+  },
+  head: {
+    color: colours.mutedText,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  name: {
+    fontSize: fontSizes.body,
+    lineHeight: 22,
+    fontWeight: '600',
+  },
+  what: {
+    color: colours.mutedText,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  number: {
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  premium: {
+    color: colours.accent,
   },
 });

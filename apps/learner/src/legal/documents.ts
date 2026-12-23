@@ -38,7 +38,7 @@ export function legalDocument(
 
 function privacyNotice(name: string, email: string): LegalDocument {
   return {
-    version: '1.9',
+    version: '1.10',
     date: '2026-12-23',
     sections: [
       {
@@ -100,6 +100,7 @@ function privacyNotice(name: string, email: string): LegalDocument {
         heading: 'På din telefon',
         paragraphs: [
           'Appen sparar dina svar, dina svar i kontrollerna i Teorikunskap och den lektion som du senast öppnade, hur länge du har pluggat varje dag, din plan för dagen, den provtid som du senast valde, dina inställningar, de frågor som du har sparat, dina frågor till coachen med svaren och dina svar om dig själv på telefonen. Rapporter som väntar på att skickas ligger kvar tills servern har tagit emot dem. Appen sparar också när du senast använde den, för att kunna fråga varför efter ett uppehåll, och den uppgiften lämnar aldrig telefonen. Din inloggning sparas i telefonens säkra lagring.',
+          'Loggar flera personer in på samma telefon har varje konto sina egna uppgifter där, och de blandas aldrig. Det första kontot tar med sig det som har gjorts utan konto. När du loggar ut visar appen dina uppgifter tills någon annan loggar in.',
           'Uppgifterna på telefonen finns kvar tills du tar bort appen eller rensar dess data.',
         ],
       },

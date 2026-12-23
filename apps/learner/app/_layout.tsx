@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { LockProvider } from '../src/access/LockProvider';
 import { AccountProvider } from '../src/account/AccountProvider';
 import { useTypeface } from '../src/design/fonts';
 import { ExamPrompt } from '../src/exam/ExamPrompt';
@@ -47,7 +48,9 @@ export default function RootLayout() {
                   <AccountProvider>
                     <SyncProvider>
                       <StudyClockProvider>
-                        <Navigator />
+                        <LockProvider>
+                          <Navigator />
+                        </LockProvider>
                         <ExamPrompt />
                         <StartPrompts />
                       </StudyClockProvider>

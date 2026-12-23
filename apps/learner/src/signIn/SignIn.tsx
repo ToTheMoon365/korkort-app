@@ -11,10 +11,10 @@ import { learnerAnswers } from '../newLearner/answers';
 import { introduction } from '../newLearner/introduction';
 import { NewLearner } from '../newLearner/NewLearner';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { useOpenStudyOf } from '../store/StoreProvider';
 
 import { codeLength, CodeStep, type CodeProblem } from './CodeStep';
 import { EmailStep, type CodeRefusal } from './EmailStep';
-import { inDevelopment, sharedTestServer } from './testServer';
 
 /**
  * How long S31 may take to be laid out after the second, before it comes in
@@ -58,7 +58,8 @@ export function SignIn({
   onBack: () => void;
   /**
    * Leads to the app without an account. It shows when the learner may study
-   * without one: the free tier, or everything in a build without the API.
+   * the free tier without one, and in a build without a server, where nobody
+   * can sign in, so that the sign-in is never a dead end.
    */
   onTryFree: () => void;
   /** Called once the session is kept, and for a new account once S31 has ended. */
@@ -69,6 +70,7 @@ export function SignIn({
   fromLastPage?: boolean;
 }) {
   const account = useAccount();
+  const openStudyOf = useOpenStudyOf();
   const reduceMotion = useReducedMotion();
   const [email, setEmail] = useState('');
   const [accepted, setAccepted] = useState(false);
@@ -104,13 +106,7 @@ export function SignIn({
   const learner = useRef({ ready: false, due: false, came: false });
   const learnerTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const { apiUrl, fetch } = account;
-  // Without the API's address, a development build answers with the test server (D-137).
-  const server =
-    apiUrl !== undefined
-      ? { url: apiUrl, fetch }
-      : inDevelopment()
-        ? sharedTestServer()
-        : undefined;
+  const server = apiUrl === undefined ? undefined : { url: apiUrl, fetch };
   const freeTier = useStudyPackage()?.definition.freeTier !== undefined;
   const address = email.trim().toLowerCase();
 
@@ -170,6 +166,8 @@ export function SignIn({
     setCodeProblem(undefined);
     setBusy('checking');
     const result = await signInWithCode(server.fetch, server.url, address, typed);
+    // The account's own study opens before the app shows or asks anything about the learner (D-192).
+    if ('token' in result) await openStudyOf(address);
     waiting.current = false;
     setBusy(undefined);
     if ('token' in result) {

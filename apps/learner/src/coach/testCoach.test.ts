@@ -5,22 +5,18 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { clearStoredChoices } from '../test/device';
 
 import type { CoachUpdate } from './client';
-import {
-  askTestCoach,
-  freeQuestions,
-  testQuestionsLeft,
-  thinkingTime,
-  wordTime,
-} from './testCoach';
+import { freeQuestions, paidQuestions } from './limits';
+import { askTestCoach, testQuestionsLeft, thinkingTime, wordTime } from './testCoach';
 
 const morning = new Date(2026, 11, 22, 9, 0);
 const nextDay = new Date(2026, 11, 23, 0, 30);
 
 /** Asks the test coach and lets its time pass until its last update. */
-async function updatesOf(answer: string, at: Date, signal = new AbortController().signal) {
+async function updatesOf(answer: string, at: Date, limit = freeQuestions) {
+  const { signal } = new AbortController();
   const updates: CoachUpdate[] = [];
   const asking = (async () => {
-    for await (const update of askTestCoach(answer, signal, () => at)) updates.push(update);
+    for await (const update of askTestCoach(answer, limit, signal, () => at)) updates.push(update);
   })();
   await jest.advanceTimersByTimeAsync(thinkingTime + 10 * wordTime);
   await asking;
@@ -38,7 +34,7 @@ afterEach(() => {
 
 describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
   it('writes its answer word by word after the wait, and counts the question', async () => {
-    expect(testQuestionsLeft(morning)).toBe(freeQuestions);
+    expect(testQuestionsLeft(freeQuestions, morning)).toBe(freeQuestions);
 
     expect(await updatesOf('Inte igång än.', morning)).toEqual([
       { type: 'text', text: 'Inte ' },
@@ -46,7 +42,7 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
       { type: 'text', text: 'än.' },
       { type: 'end', questionsLeft: 2 },
     ]);
-    expect(testQuestionsLeft(morning)).toBe(2);
+    expect(testQuestionsLeft(freeQuestions, morning)).toBe(2);
   });
 
   it("refuses a question after the day's last, as the gateway does, until the next day", async () => {
@@ -60,8 +56,18 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
       { type: 'error', error: 'daily-limit', questionsLeft: 0 },
     ]);
 
-    expect(testQuestionsLeft(nextDay)).toBe(freeQuestions);
+    expect(testQuestionsLeft(freeQuestions, nextDay)).toBe(freeQuestions);
     expect((await updatesOf('Svar.', nextDay)).at(-1)).toEqual({ type: 'end', questionsLeft: 2 });
+  });
+
+  it('allows more questions a day to a learner with access to the package', async () => {
+    await updatesOf('Svar.', morning);
+    expect(testQuestionsLeft(paidQuestions, morning)).toBe(19);
+    expect((await updatesOf('Svar.', morning, paidQuestions)).at(-1)).toEqual({
+      type: 'end',
+      questionsLeft: 18,
+    });
+    expect(testQuestionsLeft(freeQuestions, morning)).toBe(1);
   });
 
   it('ends its answer when the learner leaves, and the question still counts', async () => {
@@ -70,6 +76,7 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
     const asking = (async () => {
       for await (const update of askTestCoach(
         'Ett svar i flera ord.',
+        freeQuestions,
         leaving.signal,
         () => morning,
       )) {
@@ -85,6 +92,6 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
       { type: 'text', text: 'Ett ' },
       { type: 'text', text: 'svar ' },
     ]);
-    expect(testQuestionsLeft(morning)).toBe(2);
+    expect(testQuestionsLeft(freeQuestions, morning)).toBe(2);
   });
 });

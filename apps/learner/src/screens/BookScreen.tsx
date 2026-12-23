@@ -8,16 +8,16 @@ import {
 } from '@kortklar/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
-import Lock from 'lucide-react-native/icons/lock';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
-import { signInFor, type LockedFunction } from '../access/locks';
+import { useExplainLock } from '../access/LockProvider';
+import type { LockedFunction } from '../access/locks';
+import { UnlockRow } from '../access/UnlockRow';
 import { useAccess } from '../access/useAccess';
 import {
   bookOf,
@@ -89,6 +89,7 @@ function Book({ release }: { release: InstalledRelease }) {
   const router = useRouter();
   const db = useStore();
   const access = useAccess();
+  const explainLock = useExplainLock();
   const fit = useFit();
   const countWord = useCountWord();
   const packageId = release.package;
@@ -139,8 +140,9 @@ function Book({ release }: { release: InstalledRelease }) {
     router.push({ pathname: '/book/check', params: { moment } });
   }
 
+  /** Says in a popup why a moment is locked, or what opens them all (SWR-APP-262). */
   function unlock(target: LockedFunction) {
-    router.push(access === 'signed out' ? signInFor(target) : '/purchase');
+    explainLock({ what: 'moment', target });
   }
 
   function toggle(chapter: string) {
@@ -186,43 +188,15 @@ function Book({ release }: { release: InstalledRelease }) {
           />
         ) : null}
         {withoutAccess ? (
-          <Pressable
-            accessibilityRole="button"
+          <UnlockRow
+            title={t('book.unlockAll', { moments: book.momentCount })}
+            line={t('book.freeMoments')}
+            look={partColours.book}
             onPress={() => {
               unlock({ pathname: '/book' });
             }}
-            style={({ pressed }) => [
-              styles.unlock,
-              {
-                minHeight: 60 * fit,
-                marginTop: spacing.m * fit - spacing.xs * fit,
-                borderRadius: 16 * fit,
-                paddingStart: 10 * fit,
-                paddingEnd: spacing.m * fit - spacing.xs * fit,
-                gap: spacing.m * fit - spacing.xs * fit,
-              },
-              pressed && styles.pressed,
-            ]}
             testID="book-unlock"
-          >
-            <View
-              style={[
-                styles.lockRound,
-                { width: 40 * fit, height: 40 * fit, borderRadius: 11 * fit },
-              ]}
-            >
-              <Icon icon={Lock} colour={bookColours.ink} size={18} />
-            </View>
-            <View style={styles.rowText}>
-              <AppText style={styles.unlockName}>
-                {t(access === 'signed out' ? 'book.signInForAll' : 'book.unlockAll', {
-                  moments: book.momentCount,
-                })}
-              </AppText>
-              <AppText variant="muted">{t('book.freeMoments')}</AppText>
-            </View>
-            <Icon icon={ChevronRight} directional colour={colours.mutedText} size={20} />
-          </Pressable>
+          />
         ) : null}
         <View style={{ marginTop: spacing.m * fit, gap: 10 * fit }}>
           {book.chapters.map((chapter) => (
@@ -231,7 +205,6 @@ function Book({ release }: { release: InstalledRelease }) {
               chapter={chapter}
               open={opened.has(chapter.id)}
               now={book.started ? next?.moment.id : undefined}
-              signedOut={access === 'signed out'}
               onToggle={() => {
                 toggle(chapter.id);
               }}
@@ -336,7 +309,6 @@ interface ChapterProps {
   open: boolean;
   /** The moment of now, which the chapter marks with Nu, if the learner has started. */
   now: string | undefined;
-  signedOut: boolean;
   onToggle: () => void;
   onLesson: (moment: string) => void;
   onCheck: (moment: string) => void;
@@ -349,7 +321,6 @@ function Chapter({
   chapter,
   open,
   now,
-  signedOut,
   onToggle,
   onLesson,
   onCheck,
@@ -431,7 +402,6 @@ function Chapter({
                 key={item.moment.id}
                 item={item}
                 now={item.moment.id === now}
-                signedOut={signedOut}
                 onLesson={onLesson}
                 onCheck={onCheck}
                 onExplain={onExplain}
@@ -484,7 +454,6 @@ function ChapterRing({ done, total }: { done: number; total: number }) {
 interface MomentRowProps {
   item: BookMoment;
   now: boolean;
-  signedOut: boolean;
   onLesson: (moment: string) => void;
   onCheck: (moment: string) => void;
   onExplain: (moment: string) => void;
@@ -495,19 +464,11 @@ interface MomentRowProps {
  * A moment of an open chapter: the symbol of its state under the chapter's
  * number, its name under the title, and the check under the ring. The symbol
  * explains its state (SWR-APP-184), the name opens the lesson, and the check
- * starts without it (SWR-APP-162). A locked
- * moment shows the lock and leads to the sign-in or the passes, and a moment
- * whose lesson the release does not have yet says that it comes soon.
+ * starts without it (SWR-APP-162). A locked moment shows the lock and says in
+ * a popup why (SWR-APP-262), and a moment whose lesson the release does not
+ * have yet says that it comes soon.
  */
-function MomentRow({
-  item,
-  now,
-  signedOut,
-  onLesson,
-  onCheck,
-  onExplain,
-  onLocked,
-}: MomentRowProps) {
+function MomentRow({ item, now, onLesson, onCheck, onExplain, onLocked }: MomentRowProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
@@ -530,9 +491,7 @@ function MomentRow({
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t(signedOut ? 'access.lockedSignedOut' : 'access.lockedNone', {
-          name: name.text,
-        })}
+        accessibilityLabel={t('access.lockedPremium', { name: name.text })}
         onPress={() => {
           onLocked(id);
         }}
@@ -682,20 +641,6 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colours.mutedText,
-  },
-  unlock: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colours.surface,
-    boxShadow: cardShadow,
-  },
-  lockRound: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: bookColours.pill,
-  },
-  unlockName: {
-    fontWeight: '600',
   },
   rowText: {
     flex: 1,

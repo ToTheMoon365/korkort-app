@@ -4,7 +4,8 @@
 // 20th answer before the session, a card shows the expected share before and
 // after it (SWR-APP-218); and rows lead to Dina fel and Din plan
 // (SWR-APP-219). A session of mistakes that leaves none says so
-// (SWR-APP-220).
+// (SWR-APP-220), and one that used up the free questions says so in a popup
+// over the end (SWR-APP-264).
 import { estimateLikelyScore, examShortfalls } from '@kortklar/core';
 import {
   answerEvents,
@@ -14,7 +15,7 @@ import {
   type InstalledRelease,
 } from '@kortklar/local-store';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -38,7 +39,7 @@ import { sessionOf } from '../plan/planView';
 import { useStore } from '../store/StoreProvider';
 
 import { AnswerStrip, HeroCard } from './HeroCard';
-import { practiceQuestionsOf } from './offeredQuestions';
+import { openQuestionsOf, practiceQuestionsOf } from './offeredQuestions';
 import { MistakesDrawing } from './PracticeDrawings';
 import type { PracticeScope } from './session';
 import { eventsBefore, sessionEndOf } from './sessionEnd';
@@ -55,7 +56,12 @@ interface EndOfSessionProps {
   onGoOn: () => void;
   onMistakes: () => void;
   onPlan: () => void;
+  /** Called once when the session gave the last of the free questions its first answer (SWR-APP-264). */
+  onUsedUp: () => void;
 }
+
+/** How long the result stands alone before the popup says that the free questions are used up, in ms. */
+const usedUpPause = 900;
 
 /** What the end reads from the device, once the session's study time is kept. */
 function readEnd(
@@ -74,6 +80,7 @@ function readEnd(
     questions,
     events,
     offered: practiceQuestionsOf(db, packageId, offer).map((question) => question.id),
+    open: openQuestionsOf(db, packageId, offer).map((question) => question.id),
     published: published.map((question) => question.id),
   });
   const studied = studiedActivities(db, packageId, '').find(
@@ -97,7 +104,7 @@ function readEnd(
       after: shareOf(estimateLikelyScore(request)),
     };
   }
-  const plan = planOfToday(db, release, learnerAnswers.get(), new Date());
+  const plan = planOfToday(db, release, learnerAnswers.get(), new Date(), offer);
   return {
     end,
     minutes: Math.max(1, Math.round(studied?.minutes ?? 0)),
@@ -107,7 +114,7 @@ function readEnd(
 }
 
 export function EndOfSession(props: EndOfSessionProps) {
-  const { release, onDone, onGoOn, onMistakes, onPlan } = props;
+  const { release, onDone, onGoOn, onMistakes, onPlan, onUsedUp } = props;
   const { t } = useTranslation();
   const { direction, language } = useLanguage();
   const db = useStore();
@@ -125,6 +132,17 @@ export function EndOfSession(props: EndOfSessionProps) {
   );
   const planToday = usePlanToday(facts.session);
   const { end, minutes, gain } = facts;
+  const usedUp = offer === 'free tier' && end.usedUp;
+  const sayUsedUp = useEffectEvent(onUsedUp);
+  useEffect(() => {
+    if (!usedUp) return undefined;
+    const timer = setTimeout(() => {
+      sayUsedUp();
+    }, usedUpPause);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [usedUp]);
   const format = release.definition.examFormat;
   const pass = format.passMark / format.scored;
   const areaName = (id: string) => {

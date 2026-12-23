@@ -29,6 +29,15 @@ export type PracticeScope =
   /** The questions that the learner missed in an exam and has not answered since, each once (SWR-APP-245). */
   | { kind: 'exam'; questions: readonly string[] };
 
+/** Whether a session of the scope brings new questions, and not those that the learner missed, saved or should repeat. */
+export function bringsNew(scope: PracticeScope): boolean {
+  return (
+    scope.kind === 'all' ||
+    scope.kind === 'area' ||
+    (scope.kind === 'step' && scope.step === 'questions')
+  );
+}
+
 /** The part of a question that the choice of a scope needs. */
 interface ScopedQuestion {
   id: string;
@@ -68,6 +77,16 @@ export function sessionQuestions(
   return scope.kind === 'mistakes' ? mistakes(events, ids) : ids;
 }
 
+/** The questions that the learner has not answered, or all of them once each has an answer. */
+export function leftToAnswer(
+  questions: readonly string[],
+  events: readonly AnswerEvent[],
+): string[] {
+  const answered = new Set(events.map((event) => event.questionId));
+  const left = questions.filter((id) => !answered.has(id));
+  return left.length > 0 ? left : [...questions];
+}
+
 export interface NextQuestionRequest {
   scope: PracticeScope;
   /** The questions of the session, as `sessionQuestions` gave them at its start. */
@@ -77,6 +96,8 @@ export interface NextQuestionRequest {
   sessionId: string;
   /** The time now, in milliseconds since 1970-01-01 UTC. */
   now: number;
+  /** Whether each question comes once, as in the free version, whose few questions would come again at once. */
+  once?: boolean;
 }
 
 /**
@@ -84,18 +105,23 @@ export interface NextQuestionRequest {
  * (SWR-APP-025). A session of mistakes practises only the questions whose
  * most recent answer is still wrong, so it ends when the learner has
  * answered each of them right. A step of Din plan and the missed questions
- * of an exam come once each, in their order. Undefined when no question is
- * left.
+ * of an exam come once each, in their order, and so does each question of the
+ * free version (SWR-APP-264). Undefined when no question is left.
  */
 export function nextQuestion(request: NextQuestionRequest, random: Random): string | undefined {
-  const { scope, questions, events, sessionId, now } = request;
+  const { scope, questions, events, sessionId, now, once = false } = request;
+  const answered = new Set(
+    events.filter((event) => event.sessionId === sessionId).map((event) => event.questionId),
+  );
   if (scope.kind === 'step' || scope.kind === 'exam') {
-    const answered = new Set(
-      events.filter((event) => event.sessionId === sessionId).map((event) => event.questionId),
-    );
     return questions.find((id) => !answered.has(id));
   }
-  const open = scope.kind === 'mistakes' ? mistakes(events, questions) : questions;
+  const open =
+    scope.kind === 'mistakes'
+      ? mistakes(events, questions)
+      : once
+        ? questions.filter((id) => !answered.has(id))
+        : questions;
   return nextAdaptiveQuestion({ scope: open, events, sessionId, now }, random);
 }
 

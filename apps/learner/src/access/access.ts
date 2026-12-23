@@ -6,25 +6,19 @@
 import type { DeviceEntitlement } from '@kortklar/local-store';
 
 /**
- * The learner's access to the package that they study:
+ * The learner's access to the package that they study. Only an entitlement
+ * opens the whole package, in every build: one that knows no server has
+ * nobody signed in, so it opens the free tier only (D-191).
  *
- * - `open`: the build has no address of the API, as before the pilot's
- *   server runs, and works without an account (D-116);
- * - `checking`: the app still reads the session or the owner of the store;
+ * - `checking`: the app still reads the session;
  * - `signed out`: nobody is signed in;
- * - `other account`: the store holds the study of another account, which
- *   never syncs with this one;
  * - `none`: no entitlement of the account holds today;
  * - `granted`: an entitlement holds today.
  */
-export type Access = 'open' | 'checking' | 'signed out' | 'other account' | 'none' | 'granted';
+export type Access = 'checking' | 'signed out' | 'none' | 'granted';
 
 export interface AccessFacts {
-  /** Whether the app knows the address of the API. */
-  api: boolean;
   account: 'loading' | 'signed out' | 'signed in';
-  /** Whether the store may hold the signed-in account's study, or undefined while the app checks. */
-  owner: boolean | undefined;
   /** The entitlements of the last sync. */
   entitlements: readonly DeviceEntitlement[];
   /** The package that the learner studies, or undefined when the device holds none. */
@@ -46,11 +40,8 @@ export function holdsOn(
 
 /** The learner's access to the package, from the facts that the device has. */
 export function accessTo(facts: AccessFacts): Access {
-  if (!facts.api) return 'open';
   if (facts.account === 'loading') return 'checking';
   if (facts.account === 'signed out') return 'signed out';
-  if (facts.owner === undefined) return 'checking';
-  if (!facts.owner) return 'other account';
   if (facts.packageId === undefined) return 'none';
   return holdsOn(facts.entitlements, facts.packageId, facts.today) ? 'granted' : 'none';
 }
@@ -67,7 +58,7 @@ export function lastDayOf(
     .at(-1);
 }
 
-/** Whether the learner may study the package's questions, exams and road signs. */
+/** Whether the learner may study the whole package: its questions, exams and road signs. */
 export function mayStudy(access: Access): boolean {
-  return access === 'open' || access === 'granted';
+  return access === 'granted';
 }

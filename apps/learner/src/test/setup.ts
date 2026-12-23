@@ -251,6 +251,23 @@ jest.mock('../welcome/tourStore', () => ({
   },
 }));
 
+// The learner of the tests has access to the whole package, so that the tests
+// of the pages need no account. The app's own check decides in a test that
+// gives the app an API address, or that asks for it with lockAsTheApp().
+jest.mock('../access/access', () => {
+  const access = jest.requireActual<typeof import('../access/access')>('../access/access');
+  const config = jest.requireActual<typeof import('../account/config')>('../account/config');
+  const { mockItems } = jest.requireMock<{ mockItems: Map<string, string> }>('expo-secure-store');
+  return {
+    ...access,
+    __esModule: true,
+    accessTo: (facts: Parameters<typeof access.accessTo>[0]) =>
+      config.apiUrl() === undefined && !mockItems.has('test.locks')
+        ? 'granted'
+        : access.accessTo(facts),
+  };
+});
+
 // The typeface loads from the app's assets through a native module (ADR-012).
 // Here it is ready at once, so that every test sees the first frame of the
 // app at once. A test can hold it with mockReturnValue([false, null]).

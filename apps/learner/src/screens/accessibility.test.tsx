@@ -5,14 +5,15 @@
 // src/test/accessibility.ts, and src/test/press.ts adds the shape of a press.
 // The system test cases with TalkBack and a text size of 200 % run on the
 // emulator (WP-038).
-import { afterEach, beforeEach, describe, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
 import { signPractice } from '@kortklar/core';
 import { fetch as streamingFetch } from 'expo/fetch';
-import { fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
+import { openStore } from '../store/StoreProvider';
 import { expectAccessible } from '../test/accessibility';
 import { eventLines, streamedResponse } from '../test/coach';
 import { readLessonToEnd } from '../test/lesson';
@@ -20,6 +21,7 @@ import {
   clearStoredChoices,
   deleteStore,
   grantAccess,
+  lockAsTheApp,
   secureItems,
   setDeviceLanguage,
 } from '../test/device';
@@ -68,6 +70,15 @@ async function checkShown() {
 
 async function press(name: string | RegExp, role: 'button' | 'radio' | 'link' = 'button') {
   await fireEvent.press(screen.getByRole(role, { name }));
+}
+
+/** Lets the given time pass in short steps, because React runs its effects only when an act() ends. */
+async function wait(ms: number) {
+  for (let left = ms; left > 0; left -= 100) {
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(Math.min(100, left));
+    });
+  }
 }
 
 /** The correct and a wrong option of the question on the screen. */
@@ -169,7 +180,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Dina fel, 1 fråga, 1 ny');
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
     await press('Svara');
-    await press('Nästa fråga');
+    await press('Se resultatet');
     await checkShown();
 
     await renderRouter(appDirectory, { initialUrl: '/progress' });
@@ -270,17 +281,46 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
-  it('access and purchase: the access of the account and the outcome of a purchase', async () => {
+  it('Premium: what the versions hold, with premium and with the free version, and the outcome of a purchase', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByTestId('purchase-access');
+    await screen.findByText('Du har premium till och med 31 december 2099.');
     await checkShown();
-    await press('Köp tillgång');
-    await screen.findByTestId('purchase-outcome');
+    await screen.unmount();
+
+    openStore().runSync('DELETE FROM entitlements', []);
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await screen.findByText('Du har gratisversionen.');
     await checkShown();
+    await press('Skaffa premium');
+    await screen.findByText(/^Köp|^Premium går|^Det gick inte/);
+    await checkShown();
+  });
+
+  it('the popups of the locks and of the free version', async () => {
+    jest.useFakeTimers();
+    lockAsTheApp();
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await wait(1000);
+    expect(screen.getByTestId('free-version')).toBeOnTheScreen();
+    await checkShown();
+    await wait(500);
+    await press('Fortsätt');
+
+    await press(/^Övning, /);
+    await fireEvent.press(screen.getByTestId('practice-unlock'));
+    expect(screen.getByTestId('lock-sheet')).toBeOnTheScreen();
+    await checkShown();
+    await screen.unmount();
+
+    // The page of a lock, as a link opens it.
+    await renderRouter(appDirectory, { initialUrl: '/progress' });
+    expect(screen.getByTestId('locked-page')).toBeOnTheScreen();
+    await checkShown();
+    jest.useRealTimers();
   });
 
   it('the coach: the AI notice, the question, the answer and the daily limit', async () => {

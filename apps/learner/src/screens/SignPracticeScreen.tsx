@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { useOffer } from '../access/useAccess';
 import { ContentImage } from '../content/ContentImage';
 import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
@@ -19,6 +20,7 @@ import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { offeredSigns } from '../signs/offeredSigns';
 import { useStore } from '../store/StoreProvider';
 import { newActivityId, useStudyActivity } from '../studyTime/StudyClockProvider';
 
@@ -29,14 +31,14 @@ type Mode = 'sign-to-name' | 'name-to-sign';
  * once, in random order, each with four choices. In `sign-to-name`, the
  * learner sees the sign and chooses its name; in `name-to-sign`, the learner
  * sees the name and chooses the sign. After a wrong choice, the screen shows
- * the correct sign with its name and meaning (SWR-APP-046). The road signs
- * need access to the package, also when a link opens the practice (D-134).
+ * the correct sign with its name and meaning (SWR-APP-046). In the free
+ * version it has the signs of the first category (SWR-APP-267).
  */
 export function SignPracticeScreen() {
   const params = useLocalSearchParams<{ mode?: string }>();
   const mode: Mode = params.mode === 'name-to-sign' ? 'name-to-sign' : 'sign-to-name';
   return (
-    <AccessGate target={{ pathname: '/signs/practice', params: { mode } }}>
+    <AccessGate what="signs" freeTier target={{ pathname: '/signs/practice', params: { mode } }}>
       <SignPractice mode={mode} />
     </AccessGate>
   );
@@ -46,7 +48,15 @@ function SignPractice({ mode }: { mode: Mode }) {
   const { t } = useTranslation();
   const db = useStore();
   const release = useStudyPackage();
-  const signs = release === undefined ? [] : publishedRoadSigns(db, release.package);
+  const offer = useOffer();
+  const signs =
+    release === undefined
+      ? []
+      : offeredSigns(
+          publishedRoadSigns(db, release.package),
+          release.definition.roadSignCategories,
+          offer,
+        );
 
   if (signs.length < signChoiceCount) {
     return <MessageScreen message={t('signs.tooFew')} />;

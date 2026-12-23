@@ -22,6 +22,18 @@ export interface SignPracticeItem {
 export const signChoiceCount = 4;
 
 /**
+ * The sign category whose signs are open without an entitlement to the
+ * package: the first one of the package that has signs, which for car B is
+ * the warning signs (SWR-APP-267). Undefined when the package has no signs.
+ */
+export function freeSignCategory(
+  categories: readonly { id: string }[],
+  signs: readonly PracticeSign[],
+): string | undefined {
+  return categories.find(({ id }) => signs.some(({ category }) => category === id))?.id;
+}
+
+/**
  * A road sign practice session: every sign of the package once, in random
  * order, each with four choices in random order (SWR-APP-044, SWR-APP-045).
  * The same items serve both directions. The screen shows the sign and the

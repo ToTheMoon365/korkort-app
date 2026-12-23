@@ -11,13 +11,11 @@ import { mayStudy, type Access } from './access';
 /**
  * What the learner may study in the package now:
  *
- * - `everything`: the whole package, with an entitlement that holds, or in a
- *   build without the API (D-116);
+ * - `everything`: the whole package, with an entitlement that holds;
  * - `free tier`: only the free tier's practice questions and its free exam,
  *   when nobody is signed in, or when the account has no entitlement to the
  *   package (SWR-APP-095, SWR-APP-096);
- * - `nothing`: while the app checks, when the store holds another account's
- *   study, or when the package has no free tier.
+ * - `nothing`: while the app checks, or when the package has no free tier.
  */
 export type Offer = 'everything' | 'free tier' | 'nothing';
 

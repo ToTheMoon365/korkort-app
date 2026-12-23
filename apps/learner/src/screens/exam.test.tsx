@@ -15,6 +15,7 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { fitOf } from '../design/fit';
 import { colours, meaningColours, widestDigit } from '../design/tokens';
+import { timeLook } from '../exam/timeLook';
 import { openStore } from '../store/StoreProvider';
 import { contrast } from '../test/contrast';
 import {
@@ -252,7 +253,7 @@ describe('during the exam', () => {
     expect(timeLeft()).toBe('9 minuter och 3 sekunder kvar');
   });
 
-  it('TC-APP-206 warms the clock up more and more as the time runs out, on a question and on the overview (SWR-APP-250)', async () => {
+  it('TC-APP-206 reddens the clock more and more as the time runs out, on a question and on the overview (SWR-APP-250)', async () => {
     /** The colour of the digits and the length of the lines beside them, on the ground of the clock. */
     const look = () => {
       const [digit] = screen.getAllByTestId('clock-digit');
@@ -268,7 +269,6 @@ describe('during the exam', () => {
         ),
       };
     };
-    const { gap, wrong } = meaningColours;
     // An exam of 10 minutes stands in black on white until 3 minutes are left.
     await startExam();
     expect(look()).toEqual({ ink: colours.text, ground: colours.surface, lines: ['100%', '100%'] });
@@ -276,7 +276,7 @@ describe('during the exam', () => {
     expect(clock()).toHaveTextContent('3:00');
     expect(look()).toEqual({ ink: colours.text, ground: colours.surface, lines: ['30%', '30%'] });
 
-    // Then each second changes it a little, up to orange when a tenth is left.
+    // Then each second makes it a little redder (D-194).
     const seen = new Set([look().ink]);
     for (const left of ['2:30', '2:00', '1:30']) {
       await wait(minute / 2);
@@ -286,17 +286,16 @@ describe('during the exam', () => {
     expect(seen.size).toBe(4);
     await wait(minute / 2);
     expect(clock()).toHaveTextContent('1:00');
-    expect(look()).toMatchObject({ ground: gap.ground, lines: ['10%', '10%'] });
+    expect(look()).toMatchObject({ ink: timeLook(0.1).ink, lines: ['10%', '10%'] });
     expect(timeLeft()).toBe('1 minut och 0 sekunder kvar');
 
-    // The overview shows the same clock, which is almost red at the end.
-    const orange = look();
+    // The overview shows the same clock, which is at its reddest at the end.
+    const late = look();
     await openOverview();
-    expect(look()).toEqual(orange);
+    expect(look()).toEqual(late);
     await wait(minute - 1_000);
     expect(clock()).toHaveTextContent('0:01');
-    expect(look().ground).not.toBe(gap.ground);
-    expect(contrast(look().ink ?? '', wrong.ink)).toBeLessThan(1.1);
+    expect(contrast(look().ink ?? '', timeLook(0).ink)).toBeLessThan(1.1);
   });
 
   it('TC-APP-016 goes to any question from the overview, and counts a changed answer at submission (SWR-APP-019)', async () => {

@@ -6,19 +6,13 @@ import {
   storedQuestion,
   type InstalledRelease,
 } from '@kortklar/local-store';
-import { Redirect, useFocusEffect, useRouter, type Href } from 'expo-router';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import {
-  momentLock,
-  progressLock,
-  signInFor,
-  studyLock,
-  type Lock,
-  type LockedFunction,
-} from '../access/locks';
+import { useExplainLock } from '../access/LockProvider';
+import { momentLock, partLock, progressLock } from '../access/locks';
 import { useAccess, useOffer } from '../access/useAccess';
 import { checkOutcome, type CheckOutcome } from '../book/book';
 import { BookBar } from '../book/BookBar';
@@ -60,7 +54,7 @@ import { TestDaySheet } from '../plan/TestDaySheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
 import { countMistakes, countSaved } from '../practice/offeredQuestions';
-import { scopeParams } from '../practice/session';
+import { useStartPractice } from '../practice/useStartPractice';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
@@ -110,13 +104,15 @@ function Plan({ release }: { release: InstalledRelease }) {
   const db = useStore();
   const access = useAccess();
   const offer = useOffer();
+  const explainLock = useExplainLock();
+  const startPractice = useStartPractice(release.package);
   const fit = useFit();
   const packageId = release.package;
   const answers = useSyncExternalStore(learnerAnswers.subscribe, learnerAnswers.get);
   // A step taken anywhere changes the plan, so Din plan reads it again each
   // time it comes into view, in state and effects, not while rendering,
   // because the React Compiler may reuse a value computed while rendering.
-  const [facts, setFacts] = useState(() => planOfToday(db, release, answers, new Date()));
+  const [facts, setFacts] = useState(() => planOfToday(db, release, answers, new Date(), offer));
   // Din vecka, the number of weeks that it has stepped back, and its days.
   const [weeksBack, setWeeksBack] = useState(0);
   const [week, setWeek] = useState(() =>
@@ -130,7 +126,7 @@ function Plan({ release }: { release: InstalledRelease }) {
     saved: countSaved(db, release.package, offer),
   }));
   const read = useCallback(() => {
-    const next = planOfToday(db, release, learnerAnswers.get(), new Date());
+    const next = planOfToday(db, release, learnerAnswers.get(), new Date(), offer);
     setFacts(next);
     setPageCounts({
       mistakes: countMistakes(db, release.package, offer),
@@ -160,7 +156,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   const examStart = useExamStart(release);
   const start = useStartStep(release, facts?.examInProgress, examStart.open);
   const words = useStepText(
-    facts ?? { moments: [], latestExamDay: undefined, today: 0 },
+    facts ?? { moments: [], latestExamDay: undefined, today: 0, free: undefined },
     release.definition.examFormat.questions,
   );
 
@@ -190,7 +186,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   const phase = phaseOf(facts);
   const suggest = facts.plan.kortklar && facts.testDay === undefined;
   const free = freeMoments(moments);
-  const practiceLock: Lock = offer === 'nothing' ? studyLock(access) : 'open';
+  const practiceLock = partLock(access, offer);
   const { latestExamId } = facts;
   const testAreas = release.definition.testAreas;
   const areaName = (id: string) => {
@@ -202,11 +198,13 @@ function Plan({ release }: { release: InstalledRelease }) {
   const road = roadOf(facts);
   const pages = pagesOf();
   const now = session.rows.find((row): row is PlannedRow => row.kind === 'planned' && row.first);
-  const startLabel = session.finished
-    ? 'plan.oneMore'
-    : facts.examInProgress === undefined
-      ? 'home.start'
-      : 'exam.continue';
+  const startLabel = session.startLocked
+    ? 'lock.open'
+    : session.finished
+      ? 'plan.oneMore'
+      : facts.examInProgress === undefined
+        ? 'home.start'
+        : 'exam.continue';
 
   /** The note under a step that comes after the step of now, which the learner may still choose (D-170). */
   function noteOf(row: PlannedRow): string | undefined {
@@ -222,16 +220,11 @@ function Plan({ release }: { release: InstalledRelease }) {
     setWeek(weekOf(db, packageId, facts.today, back));
   }
 
-  function open(target: Href, locked: LockedFunction, lock: Lock) {
-    if (lock === 'open') router.push(target);
-    else router.push(access === 'signed out' ? signInFor(locked) : '/purchase');
-  }
-
-  /** Opens a step of today's session on a tap (D-170). */
+  /** Opens a step of today's session on a tap (D-170), or says why it is locked (SWR-APP-262). */
   function openRow(row: SessionRow) {
     if (row.kind === 'planned') {
       const { step } = row;
-      if (step.kind === 'exam' && facts?.examInProgress === undefined) {
+      if (row.locked || (step.kind === 'exam' && facts?.examInProgress === undefined)) {
         // Every new exam has the same start (SWR-APP-246).
         start(step, noteOf(row));
         return;
@@ -269,11 +262,15 @@ function Plan({ release }: { release: InstalledRelease }) {
     router.push({ pathname: '/exam/review', params: { id: done.id } });
   }
 
-  /** Opens the sheet of a moment of the road that is not understood (SWR-APP-206). */
+  /** Opens the sheet of a moment of the road that is not understood (SWR-APP-206), or says why it is locked. */
   function openRoadMoment(moment: RoadMoment) {
+    if (moment.locked) {
+      start(moment.step);
+      return;
+    }
     const first = session.start?.kind === 'moment' && session.start.moment === moment.step.moment;
     setSheet({
-      row: { kind: 'planned', step: moment.step, minutes: moment.minutes, first },
+      row: { kind: 'planned', step: moment.step, minutes: moment.minutes, first, locked: false },
       open: true,
       mistakes: [],
     });
@@ -286,6 +283,7 @@ function Plan({ release }: { release: InstalledRelease }) {
       facts.plan.answered,
       () => facts.plan.likely,
       release.definition.examFormat,
+      offer === 'free tier',
     );
     const progressLine =
       standing.kind === 'score'
@@ -301,11 +299,8 @@ function Plan({ release }: { release: InstalledRelease }) {
       count === 0
         ? undefined
         : () => {
-            open(
-              { pathname: '/practice/session', params: scopeParams({ kind }) },
-              { pathname: '/practice' },
-              practiceLock,
-            );
+            if (practiceLock === 'open') startPractice({ kind });
+            else explainLock({ what: 'practice', target: { pathname: '/practice' } });
           };
     return [
       {
@@ -323,7 +318,8 @@ function Plan({ release }: { release: InstalledRelease }) {
         name: t('plan.tiles.progress'),
         line: progressLine,
         onPress: () => {
-          open('/progress', { pathname: '/progress' }, progressLock(access));
+          if (progressLock(access) === 'open') router.push('/progress');
+          else explainLock({ what: 'progress', target: { pathname: '/progress' } });
         },
         testID: 'plan-page-progress',
       },
@@ -345,8 +341,9 @@ function Plan({ release }: { release: InstalledRelease }) {
 
   /** Opens a moment's lesson or check, from the dialog of its state. */
   function openMoment(moment: string, pathname: '/book/lesson' | '/book/check') {
-    const params = { moment };
-    open({ pathname, params }, { pathname, params }, momentLock(access, free.has(moment)));
+    const target = { pathname, params: { moment } };
+    if (momentLock(access, free.has(moment)) === 'open') router.push(target);
+    else explainLock({ what: 'moment', target });
   }
 
   return (

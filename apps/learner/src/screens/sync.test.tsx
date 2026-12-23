@@ -24,6 +24,7 @@ import * as config from '../account/config';
 import * as releases from '../content/releases';
 import { readSpeed } from '../readAloud/speed';
 import { openStore } from '../store/StoreProvider';
+import { shownStore, storeOf } from '../store/stores';
 import {
   clearStoredChoices,
   deleteStore,
@@ -230,7 +231,7 @@ describe('the sync of a signed-in device (WP-026)', () => {
     expect(screen.getByText('2 questions answered')).toBeOnTheScreen();
     expect(readSpeed()).toBe(1.25);
     // The store now holds this account's data, which secure storage remembers.
-    expect(secureItems().get('sync.account')).toBe('tester@example.org');
+    expect(await storeOf('tester@example.org')).toBe(shownStore());
   });
 
   it('sends a new answer within 5 seconds, and syncs every 25 seconds in the foreground (SWR-APP-086)', async () => {
@@ -359,7 +360,12 @@ describe('the sync of a signed-in device (WP-026)', () => {
     await wait(25_000);
     // It comes by itself, so it waits for half a second without another window.
     await wait(500);
-    expect(screen.getByText('Din åtkomst till körkort B har upphört.')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Premium har upphört' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Din premium för körkort B gäller inte längre. Dina svar och framsteg finns kvar.',
+      ),
+    ).toBeOnTheScreen();
 
     await press('OK');
     await wait(25_000);
@@ -367,14 +373,33 @@ describe('the sync of a signed-in device (WP-026)', () => {
     expect(screen.queryByText(/har upphört/)).not.toBeOnTheScreen();
   });
 
-  it("never sends one learner's answers to another learner's account", async () => {
-    secureItems().set('sync.account', 'first@example.org');
-    signedIn('second@example.org');
+  it("never sends one learner's answers to another learner's account (D-192)", async () => {
+    // The first learner has answered a question on the phone.
+    signedIn('first@example.org');
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await wait(0);
+    api.online = false;
+    await answerInPractice();
+    await screen.unmount();
+    const answered = answerEvents(openStore(), 'test');
+    expect(answered).toHaveLength(1);
 
+    api.online = true;
+    api.requests.length = 0;
+    signedIn('second@example.org');
     await renderRouter(routes, { initialUrl: '/' });
     await wait(60_000);
+    expect(api.requests.length).toBeGreaterThan(0);
+    expect(api.requests.flatMap((request) => request.events)).toEqual([]);
+    expect(answerEvents(openStore(), 'test')).toEqual([]);
+    await screen.unmount();
 
-    expect(api.requests).toHaveLength(0);
+    // The first learner's answer is still there, and goes to their own account.
+    signedIn('first@example.org');
+    await renderRouter(routes, { initialUrl: '/' });
+    await wait(0);
+    expect(answerEvents(openStore(), 'test')).toEqual(answered);
+    expect(api.requests.flatMap((request) => request.events)).toHaveLength(1);
   });
 
   it('syncs nothing while the learner is signed out', async () => {

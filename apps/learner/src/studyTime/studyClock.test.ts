@@ -39,6 +39,23 @@ function activity(id: string, kind: ShownActivity['activity'], questions?: numbe
 }
 
 describe('the study clock of the app (SWR-APP-173)', () => {
+  it('TC-APP-218 keeps the time from now on in the study of the account that has signed in', () => {
+    const { clock, at, kept, minutesOf } = testClock();
+    clock.show(activity('lesson-1', 'lesson'));
+    at(2);
+    clock.hide('lesson-1');
+
+    const others: NewStudyTime[] = [];
+    clock.keepWith((time) => others.push(time));
+    clock.show(activity('lesson-2', 'lesson'));
+    at(3);
+    clock.hide('lesson-2');
+
+    expect(minutesOf('lesson-1')).toBe(2);
+    expect(kept.map(({ activityId }) => activityId)).toEqual(['lesson-1']);
+    expect(others.map(({ activityId }) => activityId)).toEqual(['lesson-2']);
+  });
+
   it('TC-APP-136 counts a lesson, a practice left alone, the background and a check as the core does', () => {
     const { clock, at, minutesOf, kept } = testClock();
     clock.show(activity('lesson-1', 'lesson'));

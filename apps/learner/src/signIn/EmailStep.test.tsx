@@ -17,7 +17,7 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { SignInScreen } from '../screens/SignInScreen';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
-import * as testServer from './testServer';
+import * as testServer from '../account/testServer';
 
 // The tour leads here at the first start, so these tests use the tour's store itself.
 jest.unmock('../welcome/tourStore');

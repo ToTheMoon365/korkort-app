@@ -29,9 +29,11 @@ import {
   type StudiedActivity,
 } from '@kortklar/local-store';
 
+import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
 import type { LearnerAnswers } from '../newLearner/answers';
 
+import { freeVersionOf, type FreeVersion } from './freePlan';
 import { keepPlan, readKeptPlan } from './keptPlan';
 
 const dayMs = 24 * 60 * 60 * 1000;
@@ -92,6 +94,8 @@ export interface PlanFacts {
   latestExamId: string | undefined;
   /** The level that the learner gave, which decides whether a moment starts with its lesson (SWR-APP-168). */
   level: PlanLevel;
+  /** What the free version has for the plan, or undefined for a learner with the whole package (SWR-APP-266). */
+  free: FreeVersion | undefined;
 }
 
 /**
@@ -105,6 +109,7 @@ export function planOfToday(
   release: InstalledRelease,
   answers: LearnerAnswers,
   now: Date,
+  offer: Offer,
 ): PlanFacts | undefined {
   const packageId = release.package;
   const format = release.definition.examFormat;
@@ -209,8 +214,11 @@ export function planOfToday(
     plan.answered >= likelyScoreFrom && examShortfalls(questions, format).length === 0
       ? Math.min(1, plan.likely.expected / format.scored)
       : 0;
+  const free = freeVersionOf(db, release, offer);
   return {
-    plan,
+    // The exam of the free version is shorter than the package's.
+    plan:
+      free === undefined ? plan : { ...plan, times: { ...plan.times, exam: free.exam.minutes } },
     today,
     testDay,
     moments,
@@ -227,6 +235,7 @@ export function planOfToday(
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
     latestExamId: examId,
     level,
+    free,
   };
 }
 

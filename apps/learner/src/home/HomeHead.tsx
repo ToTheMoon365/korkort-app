@@ -12,6 +12,7 @@
 // reaches it, until the greeting alone is left in the bar (the PO,
 // 2026-12-22, D-171). The arc's low end keeps the same room over Din plan's
 // card until the head is a bar, and the doors then pass under the bar.
+import type { TFunction } from 'i18next';
 import Settings from 'lucide-react-native/icons/settings';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -400,9 +401,7 @@ export function HomeHead({
           high: standing.high,
           passMark: standing.passMark,
         })
-      : standing.kind === 'first'
-        ? firstPicture(t, standing.left, standing.answered)
-        : t('home.noScore');
+      : beforeScore(t, standing);
   const mark =
     standing.kind === 'score'
       ? {
@@ -496,13 +495,8 @@ export function HomeHead({
                 onLayout={layoutOf('last')}
                 testID="standing-last"
               >
-                <AppText
-                  style={styles.first}
-                  testID={standing.kind === 'first' ? 'standing-first' : 'standing-unknown'}
-                >
-                  {standing.kind === 'first'
-                    ? firstPicture(t, standing.left, standing.answered)
-                    : t('home.noScore')}
+                <AppText style={styles.first} testID={`standing-${standing.kind}`}>
+                  {beforeScore(t, standing)}
                 </AppText>
               </Animated.View>
             )}
@@ -570,15 +564,21 @@ export function HomeHead({
   );
 }
 
-/** What the head says before the 20th answer: how many answers are left until the first picture. */
-function firstPicture(
-  t: (key: 'home.firstPicture' | 'home.firstPictureLeft', options: { count: number }) => string,
-  left: number,
-  answered: number,
-): string {
-  return answered === 0
-    ? t('home.firstPicture', { count: left })
-    : t('home.firstPictureLeft', { count: left });
+/**
+ * What the head says without a likely score: how many answers are left until
+ * the first picture, or that premium shows it.
+ */
+function beforeScore(t: TFunction, standing: Exclude<Standing, { kind: 'score' }>): string {
+  switch (standing.kind) {
+    case 'first':
+      return standing.answered === 0
+        ? t('home.firstPicture', { count: standing.left })
+        : t('home.firstPictureLeft', { count: standing.left });
+    case 'premium':
+      return t('home.withPremium');
+    case 'unknown':
+      return t('home.noScore');
+  }
 }
 
 /**

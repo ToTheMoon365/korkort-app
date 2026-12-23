@@ -12,6 +12,8 @@ import type { PracticeScope } from './session';
 type PracticeCard =
   /** Before the 20th answer: questions from every test area, and the answers so far of the 20. */
   | { kind: 'first'; answered: number; of: number }
+  /** Before it in the free version, whose few questions never reach the 20: the free questions answered (SWR-APP-266). */
+  | { kind: 'free'; answered: number; of: number }
   /**
    * After the 20th answer in a package whose test areas the app cannot
    * estimate, such as a preview without questions in every area: questions
@@ -39,6 +41,8 @@ export interface PracticePageFacts {
   offered: readonly { testArea: string }[];
   /** The questions of the package that the learner has answered. */
   answered: number;
+  /** In the free version, how many of the questions that the learner may practise they have answered. */
+  freeAnswered?: number;
   /**
    * The expected share of each test area, from the estimate behind the
    * likely score (SWR-APP-175), or undefined when the package cannot
@@ -81,9 +85,11 @@ export function practicePageOf(facts: PracticePageFacts): PracticePage {
   if (shares === undefined) {
     return {
       card:
-        facts.answered < likelyScoreFrom
-          ? { kind: 'first', answered: facts.answered, of: likelyScoreFrom }
-          : { kind: 'mixed' },
+        facts.answered >= likelyScoreFrom
+          ? { kind: 'mixed' }
+          : facts.freeAnswered === undefined
+            ? { kind: 'first', answered: facts.answered, of: likelyScoreFrom }
+            : { kind: 'free', answered: facts.freeAnswered, of: facts.offered.length },
       start: { kind: 'all' },
       areas: inOrder,
     };

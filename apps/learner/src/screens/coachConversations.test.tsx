@@ -12,9 +12,8 @@ import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import { acceptNotice } from '../coach/notice';
 import * as releases from '../content/releases';
-import * as testServer from '../signIn/testServer';
 import { openStore } from '../store/StoreProvider';
-import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
 
 import { CoachConversationsScreen } from './CoachConversationsScreen';
 import { CoachScreen } from './CoachScreen';
@@ -67,7 +66,8 @@ beforeEach(() => {
   deleteStore();
   setDeviceLanguage('sv');
   jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-  jest.spyOn(testServer, 'inDevelopment').mockReturnValue(true);
+  secureItems().set('session.token', 'test-session:amina@exempel.se');
+  secureItems().set('session.email', 'amina@exempel.se');
   acceptNotice();
   jest.useFakeTimers({ now: today });
 });

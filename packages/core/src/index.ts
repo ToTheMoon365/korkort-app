@@ -84,6 +84,7 @@ export {
 } from './plan.ts';
 export { seededRandom, type Random } from './random.ts';
 export {
+  freeSignCategory,
   signChoiceCount,
   signPractice,
   type PracticeSign,

@@ -18,12 +18,14 @@ import { thinkingTime, wordTime } from '../coach/testCoach';
 import { writeHaptics } from '../design/haptics';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
-import * as testServer from '../signIn/testServer';
+import * as testServer from '../account/testServer';
 import { eventLines, streamedResponse, type CoachCall, type StreamPart } from '../test/coach';
+import { openStore } from '../store/StoreProvider';
 import {
   clearStoredChoices,
   deleteStore,
   grantAccess,
+  lockAsTheApp,
   secureItems,
   setDeviceLanguage,
 } from '../test/device';
@@ -38,6 +40,7 @@ import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { ProvisionScreen } from './ProvisionScreen';
+import { PurchaseScreen } from './PurchaseScreen';
 import { SignInScreen } from './SignInScreen';
 import { StartScreen } from './StartScreen';
 
@@ -48,6 +51,7 @@ const routes = {
   index: StartScreen,
   coach: CoachScreen,
   progress: ProgressScreen,
+  purchase: PurchaseScreen,
   'sign-in': SignInScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
@@ -617,15 +621,30 @@ describe('the test coach of a development build (D-177)', () => {
     'Jag är AI-coachen, men jag är inte igång än och kan därför inte svara på din fråga. När jag är igång svarar jag här, kort och med stöd i förklaringen och lagtexten.';
   const words = preview.split(' ');
   const answerTime = thinkingTime + words.length * wordTime;
-  const freeUsed =
-    'I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen imorgon.';
 
   beforeEach(() => {
+    // The test server answers for an account without access to the package.
+    openStore().runSync('DELETE FROM entitlements', []);
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-    jest.spyOn(testServer, 'inDevelopment').mockReturnValue(true);
-    // The test coach needs no account.
-    secureItems().clear();
+    lockAsTheApp();
+    secureItems().set('session.token', 'test-session:amina@exempel.se');
+    secureItems().set('session.email', 'amina@exempel.se');
   });
+
+  /** Answers one of the free version's questions, which shows its explanation. */
+  async function practiseFreeQuestion() {
+    await renderRouter(routes, { initialUrl: '/practice' });
+    await press('Öva på gratisfrågorna');
+    await fireEvent.press(screen.getByTestId('option-b'));
+    await press('Svara');
+  }
+
+  /** The popup comes a moment after the last answer, and then takes no tap for a moment (C52). */
+  async function untilPopup() {
+    await wait(900);
+    await wait(500);
+    await wait(500);
+  }
 
   /** Asks the test coach and waits until its whole answer has arrived. */
   async function askAndRead(text: string) {
@@ -633,9 +652,9 @@ describe('the test coach of a development build (D-177)', () => {
     await wait(answerTime);
   }
 
-  it('TC-APP-185 answers without sign-in after a wait, word by word, under the label Förhandsvisning', async () => {
+  it('TC-APP-185 answers after a wait, word by word, under the label Förhandsvisning', async () => {
     jest.useFakeTimers();
-    await practiseOneQuestion();
+    await practiseFreeQuestion();
     await openCoach();
     await ask('Varför?');
 
@@ -660,7 +679,7 @@ describe('the test coach of a development build (D-177)', () => {
 
   it('TC-APP-186 allows 3 questions a day, counted on the phone, and shows the count from the start', async () => {
     jest.useFakeTimers({ now: new Date(2026, 11, 22, 10, 0) });
-    await practiseOneQuestion();
+    await practiseFreeQuestion();
     await openCoach();
 
     expect(screen.getByTestId('questions-left')).toHaveTextContent('3 frågor kvar idag');
@@ -668,9 +687,8 @@ describe('the test coach of a development build (D-177)', () => {
       await askAndRead('Varför?');
       expect(screen.getByTestId('questions-left')).toHaveTextContent(count);
     }
-    // The sheet of SWR-APP-231 comes after a moment.
-    await wait(1200);
-    await press('OK');
+    await untilPopup();
+    await press('Inte nu');
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', false);
     expect(screen.getByText(limitReached)).toBeOnTheScreen();
 
@@ -688,9 +706,9 @@ describe('the test coach of a development build (D-177)', () => {
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', true);
   });
 
-  it('TC-APP-188 says in a sheet that the free questions of the day are used up when the last has its answer', async () => {
+  it('TC-APP-188 says in a popup that the questions of the day are used up, once the last has its answer', async () => {
     jest.useFakeTimers({ now: new Date(2026, 11, 22, 10, 0) });
-    await practiseOneQuestion();
+    await practiseFreeQuestion();
     await openCoach();
 
     await askAndRead('Varför?');
@@ -701,14 +719,41 @@ describe('the test coach of a development build (D-177)', () => {
     await askAndRead('En sista fråga?');
     // The last answer stays in view for a moment first.
     expect(screen.queryByText('Dagens frågor är slut')).toBeNull();
-    await wait(1200);
+    await untilPopup();
     expect(screen.getByRole('header', { name: 'Dagens frågor är slut' })).toBeOnTheScreen();
-    expect(screen.getByText(freeUsed)).toBeOnTheScreen();
+    expect(screen.getByTestId('lock-text')).toHaveTextContent(
+      'Nya frågor imorgon, och fler med premium.',
+    );
+    expect(screen.getByLabelText('Gratis, 3 om dagen')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Premium, 20 om dagen')).toBeOnTheScreen();
 
-    await press('OK');
+    await press('Inte nu');
     expect(screen.queryByText('Dagens frågor är slut')).toBeNull();
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', false);
     expect(screen.getByRole('button', { name: 'Skicka' })).toBeDisabled();
+    // The box of the limit keeps the way to premium.
+    await press('Se premium');
+    expect(screen.getByRole('header', { name: 'Premium' })).toBeOnTheScreen();
+  });
+
+  it('TC-APP-188 says to a learner with premium only that new questions come tomorrow', async () => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 22, 10, 0) });
+    // The test server answers for one of the premium accounts (D-191).
+    secureItems().set('session.token', 'test-session:haidar@test.se');
+    secureItems().set('session.email', 'haidar@test.se');
+    grantAccess();
+    await practiseOneQuestion();
+    await openCoach();
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('20 frågor kvar idag');
+    for (let asked = 0; asked < 20; asked += 1) await askAndRead('Varför?');
+    await untilPopup();
+
+    expect(screen.getByTestId('lock-text')).toHaveTextContent('Du får nya frågor imorgon.');
+    expect(screen.queryByTestId('lock-versions')).toBeNull();
+    expect(screen.queryByTestId('lock-premium')).toBeNull();
+    await press('OK');
+    expect(screen.queryByText('Dagens frågor är slut')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Se premium' })).toBeNull();
   });
 });
 

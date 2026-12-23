@@ -8,6 +8,7 @@ import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
+import { storeOf } from '../store/stores';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
 
 import { ChangeEmailScreen } from './ChangeEmailScreen';
@@ -35,13 +36,13 @@ function answer(route: string, status: number, body: unknown = {}) {
   (answers[route] ??= []).push({ status, body });
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   clearStoredChoices();
   setDeviceLanguage('sv');
   secureItems().set('session.token', 'session-token');
   secureItems().set('session.email', 'old@example.org');
   // The store on the device belongs to the account.
-  secureItems().set('sync.account', 'old@example.org');
+  await storeOf('old@example.org');
   calls = [];
   answers = {};
   jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
@@ -114,7 +115,7 @@ describe('change of email address (SWR-APP-088)', () => {
     ).toBeOnTheScreen();
     expect(secureItems().get('session.token')).toBe('session-token');
     expect(secureItems().get('session.email')).toBe('new@example.org');
-    expect(secureItems().get('sync.account')).toBe('new@example.org');
+    expect(await storeOf('new@example.org')).toBe('kortklar.db');
     expect(calls).toEqual([
       {
         route: '/api/auth/email-otp/request-email-change',
@@ -166,6 +167,6 @@ describe('change of email address (SWR-APP-088)', () => {
       screen.getByText('Det gick inte att nå servern. Kontrollera anslutningen och försök igen.'),
     ).toBeOnTheScreen();
     expect(secureItems().get('session.email')).toBe('old@example.org');
-    expect(secureItems().get('sync.account')).toBe('old@example.org');
+    expect(await storeOf('old@example.org')).toBe('kortklar.db');
   });
 });

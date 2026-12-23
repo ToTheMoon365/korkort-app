@@ -19,10 +19,12 @@ import { useStore } from '../store/StoreProvider';
 /** The next step in the foot of Home, as the plan has it. */
 export interface PlanNext {
   step: PlanStep;
+  /** Whether the step comes with premium, when the free version has nothing left for the plan (SWR-APP-266). */
+  locked: boolean;
   /** Nästa steg, or Mer idag? once today's session is done. */
   label: string;
   title: string;
-  /** What the step holds and its minutes, such as Kontroll och 10 frågor · 7 min. */
+  /** What the step holds and its minutes, such as Kontroll och 10 frågor · 7 min, or that it comes with premium. */
   meta: string;
   why: string;
   /** What to bring to the test, on the test day. */
@@ -74,7 +76,7 @@ export function usePlanNext(
   const db = useStore();
   const examQuestions = release.definition.examFormat.questions;
   const words = useStepText(
-    facts ?? { moments: [], latestExamDay: undefined, today: 0 },
+    facts ?? { moments: [], latestExamDay: undefined, today: 0, free: undefined },
     examQuestions,
   );
   if (facts === undefined || session === undefined) return undefined;
@@ -87,18 +89,26 @@ export function usePlanNext(
     return area === undefined ? id : textIn(area.name, language).text;
   };
   const minutes = Math.round(stepMinutes(step, facts.plan.times));
-  const holds = holdsOf(step);
+  const holds = holdsOf(step, facts);
+  const locked = session.startLocked;
   return {
     step,
+    locked,
     label: t(session.finished ? 'plan.session.more' : 'home.next.label'),
     title: words.planned(step, minutes).name,
-    meta: `${holds} · ${t('plan.session.minutes', { minutes })}`,
-    why: session.finished ? t('home.next.more') : whyOf(step, facts),
+    meta: locked
+      ? t('lock.comesWithPremium')
+      : `${holds} · ${t('plan.session.minutes', { minutes })}`,
+    why: locked
+      ? t('home.next.withPremium')
+      : session.finished
+        ? t('home.next.more')
+        : whyOf(step, facts),
     bring: session.testDay ? t('plan.session.bring') : undefined,
   };
 
   /** What a step holds, as the foot's meta says it. */
-  function holdsOf(step: PlanStep): string {
+  function holdsOf(step: PlanStep, facts: PlanFacts): string {
     switch (step.kind) {
       case 'moment':
         return t(step.lesson ? 'plan.session.lesson' : 'plan.session.check', {
@@ -115,7 +125,9 @@ export function usePlanNext(
       case 'questions':
         return t('plan.session.questions', { count: step.questions });
       case 'exam':
-        return t('plan.session.questions', { count: examQuestions });
+        return t('plan.session.questions', {
+          count: facts.free?.exam.questions ?? examQuestions,
+        });
     }
   }
 
@@ -158,6 +170,7 @@ export function usePlanNext(
         return t('home.next.checks');
       case 'exam':
         if (reason.ongoing) return t('home.next.examOngoing');
+        if (facts.free !== undefined) return t('home.next.freeExam');
         return t(started ? 'home.next.examTraining' : 'home.next.exam');
       case 'questions':
         return t('home.next.practiceLevel');

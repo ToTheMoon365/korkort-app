@@ -14,8 +14,15 @@ import { useOffer, useWithoutAccount } from '../access/useAccess';
 import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
 
-import { practiceQuestionsOf } from './offeredQuestions';
-import { nextQuestion, sessionCounts, sessionQuestions, type PracticeScope } from './session';
+import { openQuestionsOf, practiceQuestionsOf } from './offeredQuestions';
+import {
+  bringsNew,
+  leftToAnswer,
+  nextQuestion,
+  sessionCounts,
+  sessionQuestions,
+  type PracticeScope,
+} from './session';
 
 /** The random bytes that a UUID version 7 needs. */
 const idBytes = 10;
@@ -33,6 +40,8 @@ export interface PracticeSession {
   selected: string | undefined;
   /** The stored answer to the question on the screen, once the learner has answered. */
   answer: StoredAnswer | undefined;
+  /** Whether no question follows the answered one, so that the end comes next. */
+  last: boolean;
   answered: number;
   correct: number;
   select: (optionId: string) => void;
@@ -57,22 +66,41 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   const [start] = useState(() => {
     const now = Date.now();
     const events = answerEvents(db, packageId);
-    const questions = sessionQuestions(
+    const chosen = sessionQuestions(
       scope,
-      practiceQuestionsOf(db, packageId, offer),
+      (bringsNew(scope) ? practiceQuestionsOf : openQuestionsOf)(db, packageId, offer),
       events,
       savedQuestionIds(db, packageId),
     );
     const sessionId = uuidV7(now, getRandomBytes(idBytes));
-    const first = nextQuestion({ scope, questions, events, sessionId, now }, Math.random);
-    return { sessionId, questions, first };
+    // Each of the free version's few questions comes once, and those that are left come first (SWR-APP-264).
+    const once = offer === 'free tier';
+    const questions = once && bringsNew(scope) ? leftToAnswer(chosen, events) : chosen;
+    const first = nextQuestion({ scope, questions, events, sessionId, now, once }, Math.random);
+    return { sessionId, questions, once, first };
   });
   const [questionId, setQuestionId] = useState(start.first);
   const [selected, setSelected] = useState<string>();
   const [answer, setAnswer] = useState<StoredAnswer>();
+  const [last, setLast] = useState(false);
   const [counts, setCounts] = useState({ answered: 0, correct: 0 });
 
   const question = questionId === undefined ? undefined : storedQuestion(db, packageId, questionId);
+
+  /** The question that follows after these answers, or undefined when the session has none left. */
+  function following(events: readonly StoredAnswer[]): string | undefined {
+    return nextQuestion(
+      {
+        scope,
+        questions: start.questions,
+        events,
+        sessionId: start.sessionId,
+        now: Date.now(),
+        once: start.once,
+      },
+      Math.random,
+    );
+  }
 
   function select(optionId: string) {
     if (answer === undefined) setSelected(optionId);
@@ -95,24 +123,14 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     setAnswer(event);
     setSelected(undefined);
     noteChange();
-    setCounts(sessionCounts(answerEvents(db, packageId), start.sessionId));
+    const events = answerEvents(db, packageId);
+    setCounts(sessionCounts(events, start.sessionId));
+    setLast(following(events) === undefined);
     return event;
   }
 
   function next() {
-    const events = answerEvents(db, packageId);
-    setQuestionId(
-      nextQuestion(
-        {
-          scope,
-          questions: start.questions,
-          events,
-          sessionId: start.sessionId,
-          now: Date.now(),
-        },
-        Math.random,
-      ),
-    );
+    setQuestionId(following(answerEvents(db, packageId)));
     setSelected(undefined);
     setAnswer(undefined);
   }
@@ -133,6 +151,7 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     question,
     selected,
     answer,
+    last,
     answered: counts.answered,
     correct: counts.correct,
     select,

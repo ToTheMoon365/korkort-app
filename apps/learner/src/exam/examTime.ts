@@ -5,7 +5,7 @@
 // this phone, in the SQLite key-value store, and belongs to the account that
 // chose it, as the plan does: extended time can hint at why a learner has it,
 // so the choice never shows for another learner on the same phone (PD-032).
-import Storage from 'expo-sqlite/kv-store';
+import { learnerStorage } from '../store/learnerStorage';
 
 const key = 'examTime';
 
@@ -16,7 +16,7 @@ const key = 'examTime';
  * @param account The address of the account, or an empty string without one.
  */
 export function readExamTime(account: string, count: number): number {
-  const stored = Storage.getItemSync(key);
+  const stored = learnerStorage.getItemSync(key);
   if (stored === null) return 0;
   try {
     const data: unknown = JSON.parse(stored);
@@ -30,5 +30,5 @@ export function readExamTime(account: string, count: number): number {
 }
 
 export function writeExamTime(account: string, place: number): void {
-  Storage.setItemSync(key, JSON.stringify({ account, place }));
+  learnerStorage.setItemSync(key, JSON.stringify({ account, place }));
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
+import { Button } from '../design/Button';
 import { spacing } from '../design/tokens';
 
 import { percentOf, type ProgressSummary } from './summary';
@@ -11,6 +12,11 @@ import { AreaBar, inPackageOrder, PassLine, TestAreaName, type TestAreas } from 
 interface ReadinessViewProps {
   summary: ProgressSummary;
   testAreas: TestAreas;
+  /**
+   * Opens the page Premium, for a learner with the free version, whose
+   * questions are too few for the estimate.
+   */
+  onPremium?: () => void;
 }
 
 /**
@@ -18,9 +24,9 @@ interface ReadinessViewProps {
  * in each test area next to it (SWR-APP-031, SWR-APP-032), on a bar against
  * the pass mark (SWR-APP-212). Until the learner has answered enough
  * questions, it shows how many more answers the estimate needs instead
- * (SWR-APP-033).
+ * (SWR-APP-033), or that premium shows it (SWR-APP-266).
  */
-export function ReadinessView({ summary, testAreas }: ReadinessViewProps) {
+export function ReadinessView({ summary, testAreas, onPremium }: ReadinessViewProps) {
   const { t } = useTranslation();
   const { readiness, data } = summary;
   return (
@@ -28,7 +34,17 @@ export function ReadinessView({ summary, testAreas }: ReadinessViewProps) {
       <AppText accessibilityRole="header" style={styles.heading}>
         {t('progress.readiness')}
       </AppText>
-      {readiness === undefined ? (
+      {readiness === undefined && onPremium !== undefined ? (
+        <View style={styles.section} testID="readiness-premium">
+          <AppText>{t('progress.withPremium')}</AppText>
+          <Button
+            variant="secondary"
+            label={t('lock.seePremium')}
+            onPress={onPremium}
+            testID="readiness-see-premium"
+          />
+        </View>
+      ) : readiness === undefined ? (
         <View style={styles.section} testID="readiness-needed">
           <AppText>{t('progress.needed', { count: data.needed })}</AppText>
           <AppText variant="muted">

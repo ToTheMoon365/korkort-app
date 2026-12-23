@@ -195,7 +195,8 @@ function planOrder(): string[] {
   const release = installedRelease(db, 'test');
   if (release === undefined) throw new Error('The test package is not installed.');
   return (
-    planFacts.planOfToday(db, release, learnerAnswers.get(), new Date())?.plan.order.ranking ?? []
+    planFacts.planOfToday(db, release, learnerAnswers.get(), new Date(), 'everything')?.plan.order
+      .ranking ?? []
   );
 }
 

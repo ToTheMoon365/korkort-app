@@ -29,6 +29,7 @@ describe('the end of a practice session', () => {
       questions: ['q-1', 'q-2', 'q-3'],
       events,
       offered: published,
+      open: published,
       published,
     });
 
@@ -48,6 +49,7 @@ describe('the end of a practice session', () => {
       sessionId: 'now',
       questions: ['q-30'],
       offered: published,
+      open: published,
       published,
     };
 
@@ -76,6 +78,7 @@ describe('the end of a practice session', () => {
       questions: ['q-1', 'q-2'],
       events,
       offered: published,
+      open: published,
       published,
     });
 

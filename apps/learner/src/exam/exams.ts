@@ -15,7 +15,7 @@ import {
 } from '@kortklar/local-store';
 
 import type { Offer } from '../access/offer';
-import { practiceQuestionsOf } from '../practice/offeredQuestions';
+import { openQuestionsOf } from '../practice/offeredQuestions';
 
 /**
  * The exams that Prov lists and compares, the newest first: the whole exams
@@ -152,6 +152,6 @@ export function readLeftToPractise(
     missedQuestions(outcomes),
     exam,
     answerEvents(db, exam.package),
-    new Set(practiceQuestionsOf(db, exam.package, offer).map((question) => question.id)),
+    new Set(openQuestionsOf(db, exam.package, offer).map((question) => question.id)),
   );
 }

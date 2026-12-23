@@ -1,4 +1,4 @@
-import Storage from 'expo-sqlite/kv-store';
+import { learnerStorage } from '../store/learnerStorage';
 
 /** The key of the lesson that the learner opened last in a package. */
 const keyOf = (pkg: string): string => `bookLastLesson:${pkg}`;
@@ -9,10 +9,10 @@ const keyOf = (pkg: string): string => `bookLastLesson:${pkg}`;
  * the device (PD-028).
  */
 export function lastLesson(pkg: string): string | undefined {
-  return Storage.getItemSync(keyOf(pkg)) ?? undefined;
+  return learnerStorage.getItemSync(keyOf(pkg)) ?? undefined;
 }
 
 /** Remembers that the learner opened the lesson of the moment. */
 export function rememberLesson(pkg: string, moment: string): void {
-  Storage.setItemSync(keyOf(pkg), moment);
+  learnerStorage.setItemSync(keyOf(pkg), moment);
 }

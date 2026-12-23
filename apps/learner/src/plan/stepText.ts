@@ -28,13 +28,15 @@ export interface StepText {
 
 /** The words of the steps of today's session, planned and done. */
 export function useStepText(
-  facts: Pick<PlanFacts, 'moments' | 'latestExamDay' | 'today'>,
-  /** The questions of an exam simulation. */
+  facts: Pick<PlanFacts, 'moments' | 'latestExamDay' | 'today' | 'free'>,
+  /** The questions of an exam simulation with the whole package. */
   examQuestions: number,
 ) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const stateWord = useStateWord();
+  // The free version has an exam of its own (SWR-APP-096).
+  const examName = t(facts.free === undefined ? 'home.next.examTitle' : 'exam.page.freeExam');
   const momentName = (id: string) => {
     const moment = facts.moments.find((candidate) => candidate.id === id);
     return moment === undefined ? id : textIn(moment.name, language).text;
@@ -114,8 +116,10 @@ export function useStepText(
       case 'exam':
         return {
           part: 'exam',
-          name: t('home.next.examTitle'),
-          what: t('plan.session.questions', { count: examQuestions }),
+          name: examName,
+          what: t('plan.session.questions', {
+            count: facts.free?.exam.questions ?? examQuestions,
+          }),
           minutes,
         };
     }
@@ -143,7 +147,7 @@ export function useStepText(
       case 'mistakes':
         return { part, name: t('practice.mistakes'), flag: finished };
       case 'exam':
-        return { part, name: t('home.next.examTitle'), flag: finished };
+        return { part, name: examName, flag: finished };
     }
   }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { seededRandom, signPractice, type PracticeSign } from '../src/index.ts';
+import { freeSignCategory, seededRandom, signPractice, type PracticeSign } from '../src/index.ts';
 
 /** Signs in three categories: 5 warning signs, 2 prohibitory signs and 1 mandatory sign. */
 const signs: PracticeSign[] = [
@@ -84,5 +84,23 @@ describe('road sign practice (SWR-APP-044, SWR-APP-045)', () => {
     expect(() =>
       signPractice([...signs, { id: 'a1', category: 'warning' }], seededRandom(1)),
     ).toThrow('Road sign practice needs signs with different IDs.');
+  });
+});
+
+describe('the free road signs (SWR-APP-267)', () => {
+  const categories = [{ id: 'warning' }, { id: 'prohibitory' }, { id: 'mandatory' }];
+
+  it('TC-APP-225 are the first category of the package', () => {
+    expect(freeSignCategory(categories, signs)).toBe('warning');
+  });
+
+  it('TC-APP-225 are the first category that has signs, so that the taste is never empty', () => {
+    const later = signs.filter(({ category }) => category !== 'warning');
+    expect(freeSignCategory(categories, later)).toBe('prohibitory');
+  });
+
+  it('TC-APP-225 are none in a package without signs', () => {
+    expect(freeSignCategory(categories, [])).toBeUndefined();
+    expect(freeSignCategory([], signs)).toBeUndefined();
   });
 });

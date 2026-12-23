@@ -3,30 +3,69 @@
 import { describe, expect, it } from '@jest/globals';
 
 import type { Access } from './access';
-import { hrefOf, lockedFunctionOf, momentLock, progressLock, signInFor, studyLock } from './locks';
+import {
+  coachLock,
+  hrefOf,
+  lockedFunctionOf,
+  momentLock,
+  partLock,
+  premiumLock,
+  premiumLockOf,
+  progressLock,
+  signInFor,
+  type Locked,
+} from './locks';
+import type { Offer } from './offer';
 
 describe('which functions show locked (SWR-APP-096)', () => {
   it.each<[Access, string, string]>([
-    ['open', 'open', 'open'],
     ['granted', 'open', 'open'],
     ['signed out', 'locked', 'locked'],
-    ['none', 'locked', 'open'],
-    ['checking', 'hidden', 'open'],
-    ['other account', 'hidden', 'open'],
-  ])('with the access %s, the study is %s and the progress %s', (access, study, progress) => {
-    expect(studyLock(access)).toBe(study);
+    ['none', 'open', 'open'],
+    ['checking', 'open', 'hidden'],
+  ])('with the access %s, the progress is %s and the coach %s', (access, progress, coach) => {
     expect(progressLock(access)).toBe(progress);
+    expect(coachLock(access)).toBe(coach);
+  });
+
+  it.each<[Access, Offer, string]>([
+    ['granted', 'everything', 'open'],
+    ['signed out', 'free tier', 'open'],
+    ['none', 'free tier', 'open'],
+    ['signed out', 'nothing', 'locked'],
+    ['none', 'nothing', 'locked'],
+    ['checking', 'nothing', 'hidden'],
+  ])(
+    'with the access %s and %s to study, Övning, Prov and Vägmärken are %s (SWR-APP-267)',
+    (access, offer, lock) => {
+      expect(partLock(access, offer)).toBe(lock);
+    },
+  );
+});
+
+describe('what opens behind a lock (SWR-APP-262)', () => {
+  it.each<[Locked, string | undefined]>([
+    ['practice', 'practice'],
+    ['exam', 'exam'],
+    ['moment', 'moment'],
+    ['signs', 'signs'],
+    ['practiceUsedUp', 'practice'],
+    ['examUsedUp', 'exam'],
+    // A free account opens these, and more questions to the coach wait until tomorrow.
+    ['progress', undefined],
+    ['coach', undefined],
+    ['coachUsedUp', undefined],
+  ])('premium opens what is behind %s: %s', (what, opens) => {
+    expect(premiumLock(what)).toBe(opens);
   });
 });
 
 describe('which moments of Boken show locked (SWR-APP-183)', () => {
   it.each<[Access, string, string]>([
-    ['open', 'open', 'open'],
     ['granted', 'open', 'open'],
     ['signed out', 'open', 'locked'],
     ['none', 'open', 'locked'],
     ['checking', 'hidden', 'hidden'],
-    ['other account', 'hidden', 'hidden'],
   ])('with the access %s, a free moment is %s and another %s', (access, free, other) => {
     expect(momentLock(access, true)).toBe(free);
     expect(momentLock(access, false)).toBe(other);
@@ -58,6 +97,15 @@ describe('the way from a lock through the sign-in (SWR-APP-152)', () => {
     expect(signInFor(coach)).toEqual({ pathname: '/sign-in', params });
     expect(lockedFunctionOf(params)).toEqual(coach);
     expect(hrefOf(coach)).toEqual(coach);
+  });
+
+  it('carries the lock with premium behind it, so that an account with the free version hears so', () => {
+    const params = { next: '/exam', lock: 'exam' };
+    expect(signInFor({ pathname: '/exam' }, 'exam')).toEqual({ pathname: '/sign-in', params });
+    expect(premiumLockOf(params)).toBe('exam');
+    expect(lockedFunctionOf(params)).toEqual({ pathname: '/exam', params: {} });
+    expect(premiumLockOf({ next: '/progress' })).toBeUndefined();
+    expect(premiumLockOf({ next: '/exam', lock: 'settings' })).toBeUndefined();
   });
 
   it('opens the plain sign-in without a function', () => {

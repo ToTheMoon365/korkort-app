@@ -1,7 +1,11 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 import type { DeviceEntitlement } from '@kortklar/local-store';
 
-import { accessTo, holdsOn, mayStudy, type AccessFacts } from './access';
+import type * as accessModule from './access';
+import type { AccessFacts } from './access';
+
+// The app's own check, which the setup of the tests replaces.
+const { accessTo, holdsOn, mayStudy } = jest.requireActual<typeof accessModule>('./access');
 
 describe('TC-APP-077: access from entitlements only (SWR-APP-100)', () => {
   // The entitlements as a sync returns them: the API gives each package and
@@ -38,40 +42,25 @@ describe('TC-APP-077: access from entitlements only (SWR-APP-100)', () => {
 
 describe('the learner access to the package (SWR-APP-001)', () => {
   const signedIn: AccessFacts = {
-    api: true,
     account: 'signed in',
-    owner: true,
     entitlements: [{ package: 'se-b', endsOn: '2027-06-30' }],
     packageId: 'se-b',
     today: '2027-03-01',
   };
 
-  it('is granted to a signed-in owner of the store with an entitlement that holds', () => {
+  it('is granted to a signed-in account with an entitlement that holds', () => {
     expect(accessTo(signedIn)).toBe('granted');
     expect(mayStudy('granted')).toBe(true);
   });
 
-  it('is open in a build without the API, as before the pilot server runs (D-116)', () => {
-    expect(accessTo({ ...signedIn, api: false, account: 'signed out', entitlements: [] })).toBe(
-      'open',
-    );
-    expect(mayStudy('open')).toBe(true);
-  });
-
-  it('waits while the app reads the session and the owner of the store', () => {
+  it('waits while the app reads the session', () => {
     expect(accessTo({ ...signedIn, account: 'loading' })).toBe('checking');
-    expect(accessTo({ ...signedIn, owner: undefined })).toBe('checking');
     expect(mayStudy('checking')).toBe(false);
   });
 
-  it('needs a signed-in account', () => {
+  it('needs a signed-in account, also with entitlements in the store', () => {
     expect(accessTo({ ...signedIn, account: 'signed out' })).toBe('signed out');
     expect(mayStudy('signed out')).toBe(false);
-  });
-
-  it("never comes from another account's entitlements in the store", () => {
-    expect(accessTo({ ...signedIn, owner: false })).toBe('other account');
-    expect(mayStudy('other account')).toBe(false);
   });
 
   it('needs an entitlement to the package that holds today', () => {

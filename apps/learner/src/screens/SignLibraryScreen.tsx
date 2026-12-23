@@ -6,6 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
+import { useExplainLock } from '../access/LockProvider';
+import { UnlockRow } from '../access/UnlockRow';
+import { useOffer } from '../access/useAccess';
 import { CoachConversationsLink } from '../coach/CoachConversationsLink';
 import { readConversations } from '../coach/conversations';
 import { ContentImage } from '../content/ContentImage';
@@ -13,25 +16,31 @@ import { AppText } from '../design/AppText';
 import { BackButton } from '../design/BackButton';
 import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
+import { Fit } from '../design/fit';
 import { Screen } from '../design/Screen';
 import { colours, spacing } from '../design/tokens';
+import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { offeredSigns } from '../signs/offeredSigns';
 import { useStore } from '../store/StoreProvider';
 
 /**
- * The road sign library (SWR-APP-043): every road sign of the package,
+ * The road sign library (SWR-APP-043): the road signs of the package,
  * grouped by sign category in the package's order, each with its image, code,
  * name and meaning in the content language. From here the learner starts the
- * two kinds of road sign practice (SWR-APP-044, SWR-APP-045).
+ * two kinds of road sign practice (SWR-APP-044, SWR-APP-045). The free
+ * version has the signs of the first category, with the way to the others
+ * (SWR-APP-267).
  */
-/** The road signs come from the package, so they need access to it (SWR-APP-100). */
 export function SignLibraryScreen() {
   return (
-    <AccessGate target={{ pathname: '/signs' }}>
-      <SignLibrary />
+    <AccessGate what="signs" freeTier target={{ pathname: '/signs' }}>
+      <Fit>
+        <SignLibrary />
+      </Fit>
     </AccessGate>
   );
 }
@@ -48,8 +57,12 @@ function SignLibrary() {
   const router = useRouter();
   const db = useStore();
   const release = useStudyPackage();
-  const signs = release === undefined ? [] : publishedRoadSigns(db, release.package);
+  const offer = useOffer();
+  const explainLock = useExplainLock();
+  const all = release === undefined ? [] : publishedRoadSigns(db, release.package);
   const categories = release?.definition.roadSignCategories ?? [];
+  const signs = offeredSigns(all, categories, offer);
+  const free = categories.find((category) => category.id === signs[0]?.category)?.name;
   const canPractise = signs.length >= signChoiceCount;
   // The library leads to the conversations about road signs when there are any (SWR-APP-239).
   const [roadSignConversations, setRoadSignConversations] = useState(() =>
@@ -92,6 +105,17 @@ function SignLibrary() {
               }}
             />
             {!canPractise && <AppText variant="muted">{t('signs.tooFew')}</AppText>}
+            {signs.length < all.length && free !== undefined && (
+              <UnlockRow
+                title={t('signs.unlockAll', { number: all.length })}
+                line={t('signs.freeGroup', { group: textIn(free, language).text })}
+                look={partColours.signs}
+                onPress={() => {
+                  explainLock({ what: 'signs', target: { pathname: '/signs' } });
+                }}
+                testID="signs-unlock"
+              />
+            )}
             {roadSignConversations > 0 && <CoachConversationsLink count={roadSignConversations} />}
             {categories.map((category) => {
               const inCategory = signs.filter((sign) => sign.category === category.id);
