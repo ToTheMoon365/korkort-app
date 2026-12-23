@@ -6,6 +6,7 @@ import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
 import { colours, minTouchSize } from './tokens';
+import { RowGround } from './WhiteCard';
 
 interface FoldRowProps {
   /** Whether the rest of the list shows. */
@@ -36,22 +37,21 @@ export function FoldRow({ open, more, fewer, onToggle, start = 0, testID }: Fold
       accessibilityRole="button"
       accessibilityState={{ expanded: open }}
       onPress={onToggle}
-      style={({ pressed }) => [
+      style={[
         styles.row,
-        {
-          minHeight: minTouchSize * fit,
-          gap: 4 * fit,
-          paddingStart: start * fit,
-          borderRadius: 12 * fit,
-        },
-        pressed && styles.pressed,
+        { minHeight: minTouchSize * fit, gap: 4 * fit, paddingStart: start * fit },
       ]}
       testID={testID}
     >
-      <AppText style={styles.text}>{open ? fewer : more}</AppText>
-      <Animated.View style={chevron}>
-        <Icon icon={ChevronDown} colour={colours.accent} size={18} strokeWidth={2.4} />
-      </Animated.View>
+      {({ pressed }) => (
+        <>
+          <RowGround pressed={pressed} />
+          <AppText style={styles.text}>{open ? fewer : more}</AppText>
+          <Animated.View style={chevron}>
+            <Icon icon={ChevronDown} colour={colours.accent} size={18} strokeWidth={2.4} />
+          </Animated.View>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -60,9 +60,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   text: {
     color: colours.accent,

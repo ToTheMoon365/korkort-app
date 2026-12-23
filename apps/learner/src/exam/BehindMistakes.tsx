@@ -15,8 +15,8 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { FoldRow } from '../design/FoldRow';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes } from '../design/tokens';
-import { Hairline, WhiteCard } from '../design/WhiteCard';
+import { fontSizes } from '../design/tokens';
+import { Hairline, RowGround, WhiteCard } from '../design/WhiteCard';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
@@ -137,10 +137,15 @@ function MomentRow({
       accessibilityLabel={label}
       accessibilityHint={locked ? undefined : t('book.opensLesson')}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, place, pressed && styles.pressed]}
+      style={[styles.row, place]}
       testID={testID}
     >
-      {content}
+      {({ pressed }) => (
+        <>
+          <RowGround pressed={pressed} lines />
+          {content}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -149,9 +154,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   text: {
     flex: 1,

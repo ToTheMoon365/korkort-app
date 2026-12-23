@@ -20,6 +20,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import { colours } from '../design/tokens';
 import { PartDrawing } from '../home/PartDrawing';
 import { mixColours, type Part } from '../home/parts';
@@ -249,43 +250,37 @@ function DoneRow({
       accessibilityState={{ expanded: open }}
       accessibilityLabel={[name, steps, ...flags.map((flag) => flag.text)].join(', ')}
       onPress={onToggle}
-      style={({ pressed }) => [
-        styles.row,
-        {
-          minHeight: 66 * fit,
-          gap: 12 * fit,
-          paddingVertical: 10 * fit,
-          // The ground of a press reaches past the row's drawing and chevron, as the step of now does.
-          marginHorizontal: -8 * fit,
-          paddingHorizontal: 8 * fit,
-          borderRadius: 16 * fit,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={[styles.row, { minHeight: 66 * fit, gap: 12 * fit, paddingVertical: 10 * fit }]}
       testID="plan-done"
     >
-      <DoneStack front={fold.front} back={fold.back} />
-      <View style={styles.texts}>
-        <AppText style={[styles.name, styles.doneName]}>
-          {name}
-          <AppText style={styles.stepCount}>{` · ${steps}`}</AppText>
-        </AppText>
-        {flags.length === 0 ? null : (
-          <View style={[styles.kind, { gap: 6 * fit, marginTop: 2 * fit }]}>
-            {flags.map((flag) => (
-              <Flag
-                key={flag.state}
-                meaning={meaningOfState[flag.state]}
-                text={flag.text}
-                state={flag.state}
-              />
-            ))}
+      {({ pressed }) => (
+        <>
+          {/* The ground of a press reaches past the row's drawing and chevron, as the step of now does. */}
+          <PressGround pressed={pressed} start={-8} end={-8} top={3} bottom={3} />
+          <DoneStack front={fold.front} back={fold.back} />
+          <View style={styles.texts}>
+            <AppText style={[styles.name, styles.doneName]}>
+              {name}
+              <AppText style={styles.stepCount}>{` · ${steps}`}</AppText>
+            </AppText>
+            {flags.length === 0 ? null : (
+              <View style={[styles.kind, { gap: 6 * fit, marginTop: 2 * fit }]}>
+                {flags.map((flag) => (
+                  <Flag
+                    key={flag.state}
+                    meaning={meaningOfState[flag.state]}
+                    text={flag.text}
+                    state={flag.state}
+                  />
+                ))}
+              </View>
+            )}
           </View>
-        )}
-      </View>
-      <Animated.View style={chevron}>
-        <Icon icon={ChevronDown} colour={colours.mutedText} size={20} />
-      </Animated.View>
+          <Animated.View style={chevron}>
+            <Icon icon={ChevronDown} colour={colours.mutedText} size={20} />
+          </Animated.View>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -420,15 +415,8 @@ function StepRow({
     >
       {({ pressed }) => (
         <>
-          {/* The ground of a press reaches as far as the step of now's, and leaves the line above in place. */}
-          {pressed && !now ? (
-            <View
-              style={[
-                styles.pressGround,
-                { start: -8 * fit, end: -8 * fit, borderRadius: 16 * fit },
-              ]}
-            />
-          ) : null}
+          {/* The ground of a press reaches as far as the step of now's, and keeps off the lines. */}
+          <PressGround pressed={pressed && !now} start={-8} end={-8} top={3} bottom={3} />
           {content}
         </>
       )}
@@ -500,12 +488,6 @@ const styles = StyleSheet.create({
     backgroundColor: colours.surface,
   },
   pressed: {
-    backgroundColor: colours.pressed,
-  },
-  pressGround: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
     backgroundColor: colours.pressed,
   },
   texts: {

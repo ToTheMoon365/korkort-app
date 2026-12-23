@@ -20,6 +20,7 @@ import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize, partSizes } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 import type { Language } from '../i18n/languages';
@@ -97,7 +98,7 @@ export function PracticeFeedback({
           <Pressable
             accessibilityRole="button"
             onPress={onReport}
-            style={({ pressed }) => [
+            style={[
               styles.report,
               {
                 minHeight: minTouchSize * fit,
@@ -105,12 +106,24 @@ export function PracticeFeedback({
                 gap: 6 * fit,
                 paddingHorizontal: 4 * fit,
               },
-              pressed && styles.pressed,
             ]}
             testID="report-error"
           >
-            <Icon icon={MessageCircleExclamationPoint} colour={colours.mutedText} size={17} />
-            <AppText style={styles.reportText}>{t('report.open')}</AppText>
+            {({ pressed }) => (
+              <>
+                <PressGround
+                  pressed={pressed}
+                  start={-6}
+                  end={-6}
+                  top={4}
+                  bottom={4}
+                  radius={12}
+                  onTint
+                />
+                <Icon icon={MessageCircleExclamationPoint} colour={colours.mutedText} size={17} />
+                <AppText style={styles.reportText}>{t('report.open')}</AppText>
+              </>
+            )}
           </Pressable>
         )}
       </View>
@@ -175,15 +188,23 @@ function LawLink({
       accessibilityLabel={label}
       accessibilityHint={t('practice.openProvision')}
       onPress={onOpen}
-      style={({ pressed }) => [
-        styles.lawLine,
-        place,
-        { minWidth: minTouchSize * fit, paddingHorizontal: 4 * fit, marginStart: -4 * fit },
-        pressed && styles.pressed,
-      ]}
+      style={[styles.lawLine, place, { minWidth: minTouchSize * fit }]}
       testID="practice-sources"
     >
-      {content}
+      {({ pressed }) => (
+        <>
+          <PressGround
+            pressed={pressed}
+            start={-10}
+            end={-10}
+            top={4}
+            bottom={4}
+            radius={12}
+            onTint
+          />
+          {content}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -193,7 +214,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    borderRadius: 8,
   },
   law: {
     flexShrink: 1,
@@ -230,10 +250,6 @@ const styles = StyleSheet.create({
   report: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 12,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   sent: {
     flex: 1,

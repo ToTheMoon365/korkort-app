@@ -24,6 +24,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { useFit } from './fit';
+import { PressGround } from './PressGround';
 import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
 
 /** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
@@ -203,21 +204,28 @@ export function Sheet({
                   accessibilityRole="button"
                   accessibilityLabel={quiet.label}
                   onPress={quiet.onPress}
-                  style={({ pressed }) => [
+                  style={[
                     styles.link,
                     {
                       minHeight: minTouchSize * fit,
                       minWidth: minTouchSize * fit,
-                      borderRadius: radius * fit,
-                      paddingHorizontal: (atStart ? spacing.xs : spacing.m - spacing.xs) * fit,
+                      paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
                     },
-                    pressed && styles.pressed,
                   ]}
                   testID={quiet.testID}
                 >
-                  <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
-                    {quiet.label}
-                  </AppText>
+                  {({ pressed }) => (
+                    <>
+                      <PressGround
+                        pressed={pressed}
+                        start={atStart ? -spacing.s : 0}
+                        end={atStart ? -spacing.s : 0}
+                      />
+                      <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
+                        {quiet.label}
+                      </AppText>
+                    </>
+                  )}
                 </Pressable>
               )}
             </View>
@@ -261,9 +269,6 @@ const styles = StyleSheet.create({
   },
   link: {
     justifyContent: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   accent: {
     color: colours.accent,

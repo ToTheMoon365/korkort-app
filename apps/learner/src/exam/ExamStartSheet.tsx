@@ -11,7 +11,7 @@ import Animated, { FadeIn, useAnimatedStyle, withTiming } from 'react-native-rea
 
 import { useCountWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
-import { Fact, Facts, factStyles } from '../design/Facts';
+import { Fact, FactGround, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
 import { selectionHaptic } from '../design/haptics';
 import { Icon } from '../design/Icon';
@@ -141,13 +141,18 @@ function TimeFact({
         style={[factStyles.row, { minHeight: 48 * fit, gap: 12 * fit }]}
         testID="exam-time"
       >
-        <AppText style={factStyles.name}>{name}</AppText>
-        <View style={[styles.value, { gap: 4 * fit }]}>
-          <AppText style={[factStyles.value, styles.accent]}>{value}</AppText>
-          <Animated.View style={chevron}>
-            <Icon icon={ChevronDown} colour={colours.accent} size={18} strokeWidth={2.4} />
-          </Animated.View>
-        </View>
+        {({ pressed }) => (
+          <>
+            <FactGround pressed={pressed} />
+            <AppText style={factStyles.name}>{name}</AppText>
+            <View style={[styles.value, { gap: 4 * fit }]}>
+              <AppText style={[factStyles.value, styles.accent]}>{value}</AppText>
+              <Animated.View style={chevron}>
+                <Icon icon={ChevronDown} colour={colours.accent} size={18} strokeWidth={2.4} />
+              </Animated.View>
+            </View>
+          </>
+        )}
       </Pressable>
       {open ? (
         <Animated.View entering={FadeIn.duration(180)} style={{ paddingBottom: 12 * fit }}>

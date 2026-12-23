@@ -5,16 +5,35 @@
 // a line and a chevron in the part's ink; rows with a name over a bar; and
 // the hairline between two rows.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import type { ReactNode } from 'react';
+import { createContext, use, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
+import { PressGround } from './PressGround';
 import { colours, fontSizes, minTouchSize } from './tokens';
 
-/** The track of a bar on a white card. */
-export const whiteTrack = colours.pressed;
+/**
+ * The track of a bar on a white card. It is the tint of a press, so that the
+ * track still shows on the ground of a row that the learner presses.
+ */
+export const whiteTrack = colours.pressGround;
+
+/** How far the content of a padded card stands from the card's sides, in dp at a fit of 1. */
+const cardPadding = 16;
+
+/**
+ * How far the ground of a press keeps from the sides of a card, in dp at a fit
+ * of 1, as the step of now does in Din plan.
+ */
+const groundInset = 8;
+
+/** How far it keeps from the lines over and under a row, so that it never touches them. */
+const groundApart = 3;
+
+/** How far the rows of a card stand from its sides. */
+const RowsFrom = createContext(0);
 
 interface WhiteCardProps {
   /** The name of the card, or undefined for a card whose rows need none. */
@@ -39,7 +58,7 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
           borderRadius: 24 * fit,
           paddingTop: (title === undefined ? 5 : 2) * fit,
           paddingBottom: (padded ? 10 : title === undefined ? 5 : 6) * fit,
-          paddingHorizontal: padded ? 16 * fit : 0,
+          paddingHorizontal: padded ? cardPadding * fit : 0,
         },
       ]}
       testID={testID}
@@ -68,9 +87,19 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
           )}
         </View>
       )}
-      {children}
+      <RowsFrom value={padded ? cardPadding : 0}>{children}</RowsFrom>
     </View>
   );
+}
+
+/**
+ * The ground of a press on a row of a white card: as far from the card's sides
+ * on every card, and apart from the lines that part the rows, where they do.
+ */
+export function RowGround({ pressed, lines = false }: { pressed: boolean; lines?: boolean }) {
+  const inset = groundInset - use(RowsFrom);
+  const apart = lines ? groundApart : 0;
+  return <PressGround pressed={pressed} start={inset} end={inset} top={apart} bottom={apart} />;
 }
 
 interface CardRowProps {
@@ -100,25 +129,29 @@ export function CardRow({ art, name, line, spoken, ink, onPress, testID }: CardR
       accessibilityState={{ disabled: !open }}
       disabled={!open}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.row,
         { minHeight: 66 * fit, gap: 14 * fit, paddingStart: 12 * fit, paddingEnd: 14 * fit },
-        pressed && styles.pressed,
       ]}
       testID={testID}
     >
-      {art}
-      <View style={styles.rowText}>
-        <AppText style={[styles.name, !open && styles.muted]}>{name}</AppText>
-        {typeof line === 'string' ? (
-          <AppText style={styles.line} numberOfLines={1}>
-            {line}
-          </AppText>
-        ) : (
-          line
-        )}
-      </View>
-      {open ? <Icon icon={ChevronRight} directional colour={ink} size={20} /> : null}
+      {({ pressed }) => (
+        <>
+          <RowGround pressed={pressed} lines />
+          {art}
+          <View style={styles.rowText}>
+            <AppText style={[styles.name, !open && styles.muted]}>{name}</AppText>
+            {typeof line === 'string' ? (
+              <AppText style={styles.line} numberOfLines={1}>
+                {line}
+              </AppText>
+            ) : (
+              line
+            )}
+          </View>
+          {open ? <Icon icon={ChevronRight} directional colour={ink} size={20} /> : null}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -164,7 +197,6 @@ export function BarRow({
     minHeight: minTouchSize * fit,
     paddingTop: 7 * fit,
     paddingBottom: 9 * fit,
-    borderRadius: 12 * fit,
   };
   const content = (
     <>
@@ -193,10 +225,15 @@ export function BarRow({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [size, pressed && styles.pressed]}
+      style={size}
       testID={testID}
     >
-      {content}
+      {({ pressed }) => (
+        <>
+          <RowGround pressed={pressed} />
+          {content}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -233,9 +270,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   rowText: {
     flex: 1,

@@ -128,7 +128,6 @@ export function CoachAnswer({
               provisions={provisions}
               onOpen={onOpenProvision}
               ink={look.ink}
-              pill={look.pill}
               testID="coach-sources"
             />
           </View>

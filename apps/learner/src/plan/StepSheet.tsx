@@ -12,7 +12,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useStateWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
-import { Fact, Facts, factStyles } from '../design/Facts';
+import { Fact, FactGround, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { Sheet } from '../design/Sheet';
@@ -134,15 +134,7 @@ export function StepSheet({
             >
               {({ pressed }) => (
                 <>
-                  {/* The ground of a press reaches the edges of the box, and leaves the line above in place. */}
-                  {pressed ? (
-                    <View
-                      style={[
-                        styles.pressed,
-                        { start: -14 * fit, end: -14 * fit, bottom: -2 * fit },
-                      ]}
-                    />
-                  ) : null}
+                  <FactGround pressed={pressed} />
                   <AppText style={styles.link}>
                     {t('plan.sheet.seeQuestions', { count: step.questions.length })}
                   </AppText>
@@ -239,10 +231,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: colours.accent,
-  },
-  pressed: {
-    position: 'absolute',
-    top: 0,
-    backgroundColor: colours.pressed,
   },
 });

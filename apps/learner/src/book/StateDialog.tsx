@@ -19,7 +19,8 @@ import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes, minTouchSize, partSizes, radius, spacing } from '../design/tokens';
+import { PressGround } from '../design/PressGround';
+import { colours, fontSizes, minTouchSize, partSizes, spacing } from '../design/tokens';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -239,21 +240,24 @@ export function StateDialog({
               <Pressable
                 accessibilityRole="button"
                 onPress={onCheck}
-                style={({ pressed }) => [
+                style={[
                   styles.link,
                   {
                     minHeight: minTouchSize * fit,
                     minWidth: minTouchSize * fit,
-                    borderRadius: radius * fit,
-                    paddingHorizontal: (spacing.m - spacing.xs) * fit,
+                    paddingHorizontal: spacing.m * fit,
                   },
-                  pressed && styles.linkPressed,
                 ]}
                 testID="state-dialog-check"
               >
-                <AppText variant="label" style={styles.accent}>
-                  {done ? t('book.takeAgain') : t('book.takeCheck')}
-                </AppText>
+                {({ pressed }) => (
+                  <>
+                    <PressGround pressed={pressed} start={0} end={0} />
+                    <AppText variant="label" style={styles.accent}>
+                      {done ? t('book.takeAgain') : t('book.takeCheck')}
+                    </AppText>
+                  </>
+                )}
               </Pressable>
             </View>
           </View>
@@ -330,9 +334,6 @@ const styles = StyleSheet.create({
   },
   link: {
     justifyContent: 'center',
-  },
-  linkPressed: {
-    backgroundColor: colours.pressed,
   },
   accent: {
     color: colours.accent,

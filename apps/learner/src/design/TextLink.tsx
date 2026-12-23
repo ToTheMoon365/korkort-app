@@ -3,12 +3,12 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
-import { colours, minTouchSize } from './tokens';
+import { PressGround } from './PressGround';
+import { colours, minTouchSize, spacing } from './tokens';
 
 /**
  * A link in a text's place, such as the terms under the acceptance: its label
  * in the colour of the main action, 48 dp high. It opens another screen.
- * Android shows the press with a ripple, as on a row that opens a screen.
  */
 export function TextLink({ href, label, testID }: { href: Href; label: string; testID: string }) {
   const fit = useFit();
@@ -16,7 +16,6 @@ export function TextLink({ href, label, testID }: { href: Href; label: string; t
     <Link href={href} asChild>
       <Pressable
         accessibilityRole="link"
-        android_ripple={{ color: colours.pressed }}
         // Link hands its child one style, so the style is flat.
         style={StyleSheet.flatten([
           styles.link,
@@ -24,9 +23,14 @@ export function TextLink({ href, label, testID }: { href: Href; label: string; t
         ])}
         testID={testID}
       >
-        <AppText variant="label" style={styles.label}>
-          {label}
-        </AppText>
+        {({ pressed }) => (
+          <>
+            <PressGround pressed={pressed} start={-spacing.m} end={-spacing.m} />
+            <AppText variant="label" style={styles.label}>
+              {label}
+            </AppText>
+          </>
+        )}
       </Pressable>
     </Link>
   );

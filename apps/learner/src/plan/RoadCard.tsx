@@ -15,6 +15,7 @@ import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Rect, Stop } from 'react
 import { dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
+import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize } from '../design/tokens';
 import { Car, sky } from '../home/PartDrawing';
 import { mixColours, type PartColours } from '../home/parts';
@@ -102,6 +103,8 @@ export function RoadCard({
   const behindText = t('plan.road.behind', { count: road.understood });
   const row = (kind: keyof typeof rowHeights) => ({
     minHeight: rowHeights[kind] * fit,
+    // A name of two lines keeps the air that the drawing gives a name of one.
+    paddingVertical: 4 * fit,
     paddingStart: roadColumn * fit,
     paddingEnd: 14 * fit,
   });
@@ -228,14 +231,7 @@ export function RoadCard({
             {({ pressed }) => (
               <>
                 {/* The ground of a press stands behind the words, clear of the road. */}
-                {pressed ? (
-                  <View
-                    style={[
-                      styles.pressGround,
-                      { start: (roadColumn - 10) * fit, end: 6 * fit, borderRadius: 12 * fit },
-                    ]}
-                  />
-                ) : null}
+                <PressGround pressed={pressed} start={roadColumn - 10} end={8} radius={12} onTint />
                 <View style={styles.texts}>
                   <AppText style={styles.name}>{nameOf(moment)}</AppText>
                   <AppText style={styles.area}>{areaName(moment.testArea)}</AppText>
@@ -480,11 +476,5 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: colours.text,
-  },
-  pressGround: {
-    position: 'absolute',
-    top: 4,
-    bottom: 4,
-    backgroundColor: 'rgba(30, 42, 59, 0.06)',
   },
 });

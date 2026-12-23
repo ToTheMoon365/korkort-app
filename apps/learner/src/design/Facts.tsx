@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from './AppText';
 import { useFit } from './fit';
+import { PressGround } from './PressGround';
 import { colours } from './tokens';
 
 /** The white box round the rows. */
@@ -55,6 +56,11 @@ export function Fact({
       <AppText style={[factStyles.value, { color: colour }]}>{value}</AppText>
     </View>
   );
+}
+
+/** The ground of a press on a row of the box that a tap opens: 4 dp from the box's sides and from the lines. */
+export function FactGround({ pressed }: { pressed: boolean }) {
+  return <PressGround pressed={pressed} start={-10} end={-10} top={4} bottom={2} radius={12} />;
 }
 
 const styles = StyleSheet.create({

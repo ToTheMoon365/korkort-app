@@ -30,11 +30,12 @@ import { AppText } from '../design/AppText';
 import { Checkbox } from '../design/Checkbox';
 import { useFit } from '../design/fit';
 import { firstHalf, pageOpacity, pageScale, secondHalf } from '../design/pageMotion';
+import { PressGround } from '../design/PressGround';
 import { Problem } from '../design/Problem';
 import { raisedWaveBottom, RaisedWave } from '../design/RaisedWave';
 import { TextField } from '../design/TextField';
 import { TextLink } from '../design/TextLink';
-import { colours, minTouchSize, pageMargin, radius, spacing } from '../design/tokens';
+import { colours, minTouchSize, pageMargin, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
 import { MainButton } from './MainButton';
@@ -451,21 +452,24 @@ export function EmailStep({
               accessibilityRole="button"
               accessibilityLabel={t('signIn.tryFree')}
               onPress={onTryFree}
-              style={({ pressed }) => [
+              style={[
                 styles.quietLink,
                 {
                   minHeight: minTouchSize * fit,
                   minWidth: minTouchSize * fit,
-                  paddingHorizontal: (spacing.m - spacing.xs) * fit,
-                  borderRadius: radius * fit,
+                  paddingHorizontal: spacing.m * fit,
                 },
-                pressed && styles.pressed,
               ]}
               testID="try-free"
             >
-              <AppText variant="label" style={styles.quietLabel}>
-                {t('signIn.tryFree')}
-              </AppText>
+              {({ pressed }) => (
+                <>
+                  <PressGround pressed={pressed} start={0} end={0} />
+                  <AppText variant="label" style={styles.quietLabel}>
+                    {t('signIn.tryFree')}
+                  </AppText>
+                </>
+              )}
             </Pressable>
           )}
         </Animated.View>
@@ -502,9 +506,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   intro: {
     color: colours.mutedText,

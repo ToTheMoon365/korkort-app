@@ -8,6 +8,7 @@ import { AppText } from '../design/AppText';
 import { Button, grownButton } from '../design/Button';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import {
   colours,
   lineHeightFor,
@@ -173,25 +174,28 @@ function QuietLink({ link }: { link: FooterLink }) {
     <Pressable
       accessibilityRole="button"
       onPress={link.onPress}
-      style={({ pressed }) => [
+      style={[
         styles.link,
         {
           minHeight: minTouchSize * fit,
           minWidth: minTouchSize * fit,
           gap: 7 * fit,
           paddingHorizontal: spacing.m * fit,
-          borderRadius: 12 * fit,
         },
-        pressed && styles.pressed,
       ]}
       testID={link.testID}
     >
-      {link.icon === undefined ? null : (
-        <Icon icon={link.icon} colour={colours.accent} size={17} strokeWidth={2.2} />
+      {({ pressed }) => (
+        <>
+          <PressGround pressed={pressed} start={0} end={0} />
+          {link.icon === undefined ? null : (
+            <Icon icon={link.icon} colour={colours.accent} size={17} strokeWidth={2.2} />
+          )}
+          <AppText variant="label" style={styles.linkText}>
+            {link.label}
+          </AppText>
+        </>
       )}
-      <AppText variant="label" style={styles.linkText}>
-        {link.label}
-      </AppText>
     </Pressable>
   );
 }
@@ -216,9 +220,6 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: colours.accent,
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
   },
   quietText: {
     color: colours.mutedText,

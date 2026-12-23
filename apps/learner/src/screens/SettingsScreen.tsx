@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -10,6 +10,7 @@ import { Button } from '../design/Button';
 import { ContentText } from '../design/ContentText';
 import { readHaptics, selectionHaptic, writeHaptics } from '../design/haptics';
 import { Icon } from '../design/Icon';
+import { PressGround } from '../design/PressGround';
 import { Screen } from '../design/Screen';
 import { Sheet } from '../design/Sheet';
 import { developmentPackageNames } from '../content/releases';
@@ -61,7 +62,7 @@ export function SettingsScreen() {
   return (
     <Screen>
       <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <AppText variant="title" accessibilityRole="header" style={styles.title}>
           {t('settings.title')}
         </AppText>
@@ -97,18 +98,15 @@ export function SettingsScreen() {
             style={styles.options}
             testID="secondary-languages"
           >
-            <Pressable
-              accessibilityRole="radio"
-              accessibilityState={{ checked: secondary === undefined }}
+            <OptionRow
+              checked={secondary === undefined}
               onPress={() => {
                 setSecondary(undefined);
               }}
-              style={({ pressed }) => [styles.option, pressed && styles.pressed]}
               testID="secondary-none"
             >
               <AppText style={styles.optionNames}>{t('settings.noSecondaryLanguage')}</AppText>
-              {secondary === undefined && <Icon icon={Check} colour={colours.accent} />}
-            </Pressable>
+            </OptionRow>
             {languages
               .filter((option) => option !== language)
               .map((option) => (
@@ -135,21 +133,18 @@ export function SettingsScreen() {
             style={styles.options}
           >
             {readAloudSpeeds.map((option) => (
-              <Pressable
+              <OptionRow
                 key={option}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: option === speed }}
+                checked={option === speed}
                 onPress={() => {
                   writeSpeed(option);
                   setSpeed(option);
                   markSettingsChanged();
                 }}
-                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
                 testID={`speed-${String(option)}`}
               >
                 <AppText style={styles.optionNames}>{t(speedNames[option])}</AppText>
-                {option === speed && <Icon icon={Check} colour={colours.accent} />}
-              </Pressable>
+              </OptionRow>
             ))}
           </View>
         </View>
@@ -164,23 +159,20 @@ export function SettingsScreen() {
             style={styles.options}
           >
             {([true, false] as const).map((option) => (
-              <Pressable
+              <OptionRow
                 key={String(option)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: option === haptics }}
+                checked={option === haptics}
                 onPress={() => {
                   writeHaptics(option);
                   setHaptics(option);
                   selectionHaptic();
                 }}
-                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
                 testID={option ? 'haptics-on' : 'haptics-off'}
               >
                 <AppText style={styles.optionNames}>
                   {option ? t('settings.hapticsOn') : t('settings.hapticsOff')}
                 </AppText>
-                {option === haptics && <Icon icon={Check} colour={colours.accent} />}
-              </Pressable>
+              </OptionRow>
             ))}
           </View>
         </View>
@@ -195,20 +187,17 @@ export function SettingsScreen() {
             style={styles.options}
           >
             {updateModes.map((option) => (
-              <Pressable
+              <OptionRow
                 key={option}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: option === updateMode }}
+                checked={option === updateMode}
                 onPress={() => {
                   writeUpdateMode(option);
                   setUpdateMode(option);
                 }}
-                style={({ pressed }) => [styles.option, pressed && styles.pressed]}
                 testID={`updates-${option}`}
               >
                 <AppText style={styles.optionNames}>{t(`updates.${option}`)}</AppText>
-                {option === updateMode && <Icon icon={Check} colour={colours.accent} />}
-              </Pressable>
+              </OptionRow>
             ))}
           </View>
         </View>
@@ -225,20 +214,16 @@ export function SettingsScreen() {
               style={styles.options}
             >
               {packages.map((option) => (
-                <Pressable
+                <OptionRow
                   key={option}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: option === packageId }}
+                  checked={option === packageId}
                   onPress={() => {
                     choose(option);
                   }}
-                  style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+                  checkID={`selected-${option}`}
                 >
                   <AppText style={styles.optionNames}>{packageName(option)}</AppText>
-                  {option === packageId && (
-                    <Icon icon={Check} colour={colours.accent} testID={`selected-${option}`} />
-                  )}
-                </Pressable>
+                </OptionRow>
               ))}
             </View>
           </View>
@@ -330,12 +315,11 @@ function LanguageOption({ language, selected, onSelect, testID }: LanguageOption
   const ownName = ownNames[language];
   const name = t(`languageNames.${language}`);
   return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ checked: selected }}
+    <OptionRow
+      checked={selected}
       onPress={onSelect}
-      style={({ pressed }) => [styles.option, pressed && styles.pressed]}
       testID={testID}
+      checkID={`selected-${language}`}
     >
       <View style={styles.optionNames}>
         <ContentText language={language} style={styles.name}>
@@ -347,7 +331,37 @@ function LanguageOption({ language, selected, onSelect, testID }: LanguageOption
           </AppText>
         )}
       </View>
-      {selected && <Icon icon={Check} colour={colours.accent} testID={`selected-${language}`} />}
+    </OptionRow>
+  );
+}
+
+interface OptionRowProps {
+  checked: boolean;
+  onPress: () => void;
+  testID?: string;
+  /** The test ID of the check mark. */
+  checkID?: string;
+  /** The name of the option. */
+  children: ReactNode;
+}
+
+/** One option of a choice: its name, a check mark when it is chosen, and the ground of a press behind them. */
+function OptionRow({ checked, onPress, testID, checkID, children }: OptionRowProps) {
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked }}
+      onPress={onPress}
+      style={styles.option}
+      testID={testID}
+    >
+      {({ pressed }) => (
+        <>
+          <PressGround pressed={pressed} start={-10} end={-10} top={2} bottom={2} />
+          {children}
+          {checked && <Icon icon={Check} colour={colours.accent} testID={checkID} />}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -356,10 +370,12 @@ const styles = StyleSheet.create({
   sheetText: {
     marginTop: spacing.xs,
   },
-  pressed: {
-    backgroundColor: colours.pressed,
+  // The page scrolls from edge to edge of the screen, so that the ground of a press is never cut off.
+  scroll: {
+    marginHorizontal: -spacing.m,
   },
   content: {
+    paddingHorizontal: spacing.m,
     paddingBottom: spacing.l,
   },
   title: {
