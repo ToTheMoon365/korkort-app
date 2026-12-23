@@ -1,10 +1,10 @@
-// The sheets over the answer of a practice question (D-175, SWR-APP-221): the
-// wording of a provision (S10) and the report of an error (S20). Each opens
-// over the session and closes to the same question and answer, so that the
-// learner keeps their place.
+// The sheets over an answered question in practice (D-175, SWR-APP-221) and
+// in the review of an exam (D-184): the wording of a provision (S10) and the
+// report of an error (S20). Each opens over the question and closes to the
+// same question and answer, so that the learner keeps their place.
 import type { Provision } from '@kortklar/content-schema';
 import type { StoredQuestion } from '@kortklar/local-store';
-import FlagIcon from 'lucide-react-native/icons/flag';
+import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-circle-exclamation-point';
 import Scale from 'lucide-react-native/icons/scale';
 import { useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -169,7 +169,7 @@ export function ReportSheet({
       open={open}
       onClose={onClose}
       title={t('report.title')}
-      art={<SheetArt icon={FlagIcon} look={look} />}
+      art={<SheetArt icon={MessageCircleExclamationPoint} look={look} />}
       action={{
         label: t('report.send'),
         disabled: category === undefined,

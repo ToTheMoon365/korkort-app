@@ -492,71 +492,74 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
 describe('after the exam (SWR-APP-020, SWR-APP-021)', () => {
   it('TC-APP-017 shows pass or fail, the score with the pass mark, the share per test area, and every question in the review', async () => {
     await startExam();
-    const shown: { id: string; choice: 'right' | 'wrong' | 'none' }[] = [];
-    for (let index = 0; index < 12; index += 1) {
-      const choice = index < 2 ? 'wrong' : index === 2 ? 'none' : 'right';
-      shown.push({ id: choice === 'none' ? shownQuestion() : await answer(choice), choice });
-      if (index < 11) await press('Nästa');
-    }
+    const ids = await answerAll({ wrong: [1, 2], none: [3] });
     const examId = ongoingExam(openStore())?.id ?? '';
+    await submit();
+
     const [row] = openStore().getAllSync<{ scored: string }>(
       'SELECT scored FROM exams WHERE id = ?',
       [examId],
     );
     const scored = new Set(JSON.parse(row?.scored ?? '[]') as string[]);
-    const correctScored = shown.filter(
-      (item) => item.choice === 'right' && scored.has(item.id),
-    ).length;
-
-    await fireEvent.press(screen.getByTestId('open-overview'));
-    await press('Lämna in provet');
-    expect(screen.getByText('Obesvarade frågor: 1')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByTestId('confirm-submit'));
-
+    const correct = ids.slice(3).filter((id) => scored.has(id)).length;
+    const passed = correct >= 8;
     expect(
-      screen.getByRole('header', { name: correctScored >= 8 ? 'Godkänt' : 'Underkänt' }),
+      screen.getByRole('header', { name: passed ? 'Godkänd' : 'Underkänd' }),
     ).toBeOnTheScreen();
-    expect(screen.getByTestId('exam-score')).toHaveTextContent(
-      `Rätt svar bland frågorna som räknas: ${String(correctScored)} av 10`,
+    expect(screen.getByTestId('exam-result-card')).toHaveAccessibleName(
+      `Ditt resultat: ${String(correct)} av 10 rätt. Godkänt är 8 rätt. Du var klar på 1 av 10 minuter.`,
     );
-    expect(screen.getByText('Rätt svar som krävs för godkänt: 8')).toBeOnTheScreen();
     for (const area of ['area-1', 'area-2', 'area-3']) {
-      const correct = shown.filter(
-        (item) => item.choice === 'right' && byId.get(item.id)?.testArea === area,
-      ).length;
-      const percent = Math.round((100 * correct) / 4);
-      expect(screen.getByTestId(`area-${area}`)).toHaveTextContent(
-        `Testområde ${area.slice(-1)}${String(correct)} av 4 rätt (${String(percent)} %)`,
+      const right = ids.slice(3).filter((id) => byId.get(id)?.testArea === area).length;
+      expect(screen.getByTestId(`exam-area-${area}`)).toHaveAccessibleName(
+        `Testområde ${area.slice(-1)}: ${String((100 * right) / 4)} % rätt. Godkänt är 80 %.`,
       );
     }
 
-    await press('Gå igenom provet');
-    // A wrong answer: the learner's answer, the correct answer and the explanation.
-    expect(screen.getByText('Fråga 1 av 12')).toBeOnTheScreen();
-    expect(screen.getByTestId(`question-${shown[0]?.id ?? ''}`)).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Fel' })).toBeOnTheScreen();
+    // Every question from the corrected answer sheet: a wrong answer with the
+    // learner's answer, the right one and the explanation.
+    await press(/^Alla frågor, /);
+    expect(screen.getByRole('header', { name: '2 fel, 1 utan svar' })).toBeOnTheScreen();
+    await press('Fråga 1, fel');
+    expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 12');
+    expect(screen.getByTestId('review-place')).toHaveTextContent('Hela provet');
+    expect(shownQuestion()).toBe(ids[0]);
+    expect(screen.getByRole('header', { name: 'Inte riktigt' })).toBeOnTheScreen();
     expect(screen.getByText('Ditt svar')).toBeOnTheScreen();
     expect(screen.getByText('Rätt svar')).toBeOnTheScreen();
-    expect(screen.getByText('Förklaring')).toBeOnTheScreen();
+    const explanationOf = (id: string, option: string) =>
+      byId.get(id)?.options.find((candidate) => candidate.id === option)?.explanation?.sv ?? '';
+    expect(screen.getByTestId('practice-explanation')).toHaveTextContent(
+      explanationOf(ids[0] ?? '', optionsOf(ids[0] ?? '').wrong),
+    );
     for (const option of screen.getAllByRole('radio')) expect(option).toBeDisabled();
 
-    // A question left without an answer: the correct answer and its explanation.
+    // A question left without an answer: the right answer and its explanation.
     await press('Nästa');
     await press('Nästa');
-    expect(screen.getByText('Fråga 3 av 12')).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Inte besvarad' })).toBeOnTheScreen();
+    expect(shownQuestion()).toBe(ids[2]);
+    expect(screen.getByRole('header', { name: 'Inget svar' })).toBeOnTheScreen();
     expect(screen.getByText('Rätt svar')).toBeOnTheScreen();
     expect(screen.queryByText('Ditt svar')).toBeNull();
+    expect(screen.getByTestId('practice-explanation')).toHaveTextContent(
+      explanationOf(ids[2] ?? '', optionsOf(ids[2] ?? '').right),
+    );
 
-    // A right answer, and the last question.
-    for (let index = 3; index < 12; index += 1) await press('Nästa');
-    expect(screen.getByText('Fråga 12 av 12')).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Rätt!' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Nästa' })).toBeDisabled();
-
-    await press('Tillbaka');
+    // Right answers up to the last question, whose button goes back to the overview.
+    for (let index = 3; index < 12; index += 1) {
+      await press('Nästa');
+      expect(shownQuestion()).toBe(ids[index]);
+      expect(screen.getByRole('header', { name: 'Rätt' })).toBeOnTheScreen();
+    }
     await press('Klar');
-    expect(screen.getByTestId('door-exam')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: '2 fel, 1 utan svar' })).toBeOnTheScreen();
+    expect(screen.getByTestId('sheet-12-current')).toBeOnTheScreen();
+    await press('Tillbaka');
+
+    // Klar on the result goes back to where the exam began.
+    expect(screen).toHavePathname('/exam/result');
+    await press('Klar');
+    expect(screen).toHavePathname('/exam');
   });
 });
 
@@ -571,27 +574,34 @@ describe('the result against the pass mark (SWR-APP-212, D-173)', () => {
       await answer(wrong ? 'wrong' : 'right');
       if (index < 11) await press('Nästa');
     }
-    await fireEvent.press(screen.getByTestId('open-overview'));
-    await press('Lämna in provet');
-    await fireEvent.press(screen.getByTestId('confirm-submit'));
+    await submit();
 
-    expect(screen.getByTestId('pass-line-exam')).toHaveTextContent(
-      'Strecket visar gränsen för godkänt: 80 % rätt.',
-    );
-    for (const [area, words, meaning, percent] of [
-      ['area-1', '2 av 4 rätt (50 %)', 'gap', '50%'],
-      ['area-2', '4 av 4 rätt (100 %)', 'good', '100%'],
+    const card = within(screen.getByTestId('exam-areas'));
+    expect(card.getByText('Godkänt 80 %')).toBeOnTheScreen();
+    expect(card.getByLabelText('Strecket visar godkänt: 80 % rätt.')).toBeOnTheScreen();
+    // The weakest area first, and then those that are alike in the order of the package.
+    expect(
+      card
+        .getAllByTestId(/^exam-area-area-/u)
+        .map((area) => area.props.accessibilityLabel as string),
+    ).toEqual([
+      'Testområde 1: 50 % rätt. Godkänt är 80 %.',
+      'Testområde 2: 100 % rätt. Godkänt är 80 %.',
+      'Testområde 3: 100 % rätt. Godkänt är 80 %.',
+    ]);
+    for (const [area, meaning, percent] of [
+      ['area-1', 'gap', '50%'],
+      ['area-2', 'good', '100%'],
     ] as const) {
-      const row = within(screen.getByTestId(`area-${area}`));
-      const part = (testID: string) => row.getByTestId(testID, { includeHiddenElements: true });
-      expect(row.getByText(words)).toBeOnTheScreen();
-      expect(part('area-bar-fill')).toHaveStyle({
+      const part = (name: string) =>
+        screen.getByTestId(`exam-area-bar-${area}${name}`, { includeHiddenElements: true });
+      expect(part('-fill')).toHaveStyle({
         backgroundColor: meaningColours[meaning].mark,
         width: percent,
       });
-      expect(part('area-bar-pass')).toHaveStyle({ start: '80%' });
+      expect(part('-pass')).toHaveStyle({ start: '80%' });
       // Screen readers hear the share and the pass mark in words, and skip the bar.
-      expect(part('area-bar')).toHaveProp('accessibilityElementsHidden', true);
+      expect(part('')).toHaveProp('accessibilityElementsHidden', true);
     }
   });
 });

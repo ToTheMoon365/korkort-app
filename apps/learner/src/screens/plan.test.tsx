@@ -536,9 +536,12 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     await fireEvent.press(within(sheet()).getByRole('button', { name: 'Se de 5 frågorna' }));
 
     expect(screen.queryByTestId('step-sheet')).not.toBeOnTheScreen();
-    expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 5');
-    const first = exam.questions.find((id) => exam.wrong.includes(id));
-    expect(screen.getByTestId(`question-${String(first)}`)).toBeOnTheScreen();
+    const first = exam.questions.findIndex((id) => exam.wrong.includes(id));
+    expect(screen.getByTestId('question-number')).toHaveTextContent(
+      `Fråga ${String(first + 1)} av 12`,
+    );
+    expect(screen.getByTestId('review-place')).toHaveTextContent('Fel svar 1 av 5');
+    expect(screen.getByTestId(`question-${String(exam.questions[first])}`)).toBeOnTheScreen();
   });
 
   it('TC-APP-165 opens what the state of a moment done today means, with its latest check', async () => {
@@ -575,7 +578,9 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     expect(row).toHaveProp('accessibilityHint', 'Öppnar genomgången av provet');
     await fireEvent.press(row);
 
-    expect(screen.getByTestId('question-number')).toHaveTextContent('Fråga 1 av 12');
+    // The corrected answer sheet, from which the learner opens any question.
+    expect(screen.getByRole('header', { name: '5 fel' })).toBeOnTheScreen();
+    expect(screen.getByTestId('review-exam-day')).toHaveTextContent('Provet 10 december');
   });
 });
 

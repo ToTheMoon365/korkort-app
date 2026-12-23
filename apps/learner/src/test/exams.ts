@@ -1,7 +1,7 @@
 // Puts submitted exams of the test package on the device, as a learner who
 // has taken them has them (SWR-APP-020). The exam has 12 questions, 10 scored,
 // with the pass mark 8, and the free exam 10 questions, all scored.
-import { assembleExam, seededRandom } from '@kortklar/core';
+import { assembleExam, seededRandom, type AssembledExam } from '@kortklar/core';
 import {
   answerExamQuestion,
   installedRelease,
@@ -33,41 +33,97 @@ interface Taken {
   free?: boolean;
 }
 
+/** The test package on the device, with the format of its whole exam and of the free one. */
+function testPackage() {
+  const definition = installedRelease(openStore(), 'test')?.definition;
+  const freeTier = definition?.freeTier;
+  if (definition === undefined || freeTier === undefined) {
+    throw new Error('The device has no test package with a free tier.');
+  }
+  return { definition, freeTier, questions: publishedQuestions(openStore(), 'test') };
+}
+
 /** Takes an exam, whose last scored questions get a wrong answer, and gives its ID and the questions missed. */
 export function takeExam({ right, at, minutes = 7, free = false }: Taken): {
   id: string;
   questionIds: readonly string[];
   missed: string[];
 } {
-  const db = openStore();
-  const definition = installedRelease(db, 'test')?.definition;
-  const freeTier = definition?.freeTier;
-  if (definition === undefined || freeTier === undefined) {
-    throw new Error('The device has no test package with a free tier.');
-  }
-  const all = publishedQuestions(db, 'test');
-  const format = free ? freeTier.examFormat : definition.examFormat;
+  const { definition, freeTier, questions } = testPackage();
   taken += 1;
   const assembled = assembleExam(
-    free ? freeExamQuestions(all, freeTier) : all,
-    format,
+    free ? freeExamQuestions(questions, freeTier) : questions,
+    free ? freeTier.examFormat : definition.examFormat,
     seededRandom(taken),
   );
+  const scored = new Set(assembled.key.scoredIds);
+  const missed = assembled.paper.questionIds.filter((id) => scored.has(id)).slice(right);
+  const id = submitAnswers(assembled, { wrong: missed, none: [], at, minutes, free });
+  return { id, questionIds: assembled.paper.questionIds, missed };
+}
+
+/**
+ * Takes a whole exam of these 12 questions in this order, of which the first
+ * 10 count, and gives its ID. The others than the wrong ones and those
+ * without an answer are answered right.
+ */
+export function takeExamOf({
+  questions,
+  wrong = [],
+  none = [],
+  at,
+  minutes = 7,
+}: {
+  questions: readonly string[];
+  wrong?: readonly string[];
+  none?: readonly string[];
+  at: number;
+  minutes?: number;
+}): string {
+  const { scored, passMark, timeLimitMinutes } = testPackage().definition.examFormat;
+  return submitAnswers(
+    {
+      paper: { questionIds: questions, timeLimitMinutes },
+      key: { scoredIds: questions.slice(0, scored), passMark },
+    },
+    { wrong, none, at, minutes, free: false },
+  );
+}
+
+/** Starts an exam, answers its questions and submits it, and gives its ID. */
+function submitAnswers(
+  assembled: AssembledExam,
+  {
+    wrong,
+    none,
+    at,
+    minutes,
+    free,
+  }: {
+    wrong: readonly string[];
+    none: readonly string[];
+    at: number;
+    minutes: number;
+    free: boolean;
+  },
+): string {
+  const db = openStore();
+  const { definition, freeTier, questions } = testPackage();
+  const { timeLimitMinutes } = free ? freeTier.examFormat : definition.examFormat;
   const startedAt = at - minutes * 60_000;
   const exam = startExam(
     db,
-    { package: 'test', assembled, timeLimitMinutes: format.timeLimitMinutes, free },
+    { package: 'test', assembled, timeLimitMinutes, free },
     { now: startedAt, random: randomBytes(10) },
   );
-  const scored = new Set(assembled.key.scoredIds);
-  const missed = exam.questionIds.filter((id) => scored.has(id)).slice(right);
   for (const questionId of exam.questionIds) {
-    const option = all
+    if (none.includes(questionId)) continue;
+    const option = questions
       .find((question) => question.id === questionId)
-      ?.options.find((candidate) => candidate.correct !== missed.includes(questionId));
+      ?.options.find((candidate) => candidate.correct !== wrong.includes(questionId));
     if (option === undefined) throw new Error(`Question ${questionId} has too few options.`);
     answerExamQuestion(db, exam.id, { questionId, answer: option.id }, startedAt + 1000);
   }
   submitExam(db, exam.id, { now: at, randomBytes });
-  return { id: exam.id, questionIds: exam.questionIds, missed };
+  return exam.id;
 }

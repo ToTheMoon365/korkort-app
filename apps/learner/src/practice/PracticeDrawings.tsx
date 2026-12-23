@@ -1,7 +1,7 @@
 // The drawings of the ways to practise on Övning (practice.js in
 // docs/06-ux/mockups/src/home, D-175), made from the question card of
 // Övning's drawing in its turquoise, each with its mark on the tile's corner:
-// Mina fel a red cross, or a green check once no mistake is left, Sparade
+// Dina fel a red cross, or a green check once no mistake is left, Sparade
 // frågor a bookmark, Blandade frågor a shuffled pair with the shuffle, and
 // AI-coachen three dots, as the coach's bubble shows them while it writes
 // (D-180), in the colours of the part that leads to it.
@@ -79,7 +79,15 @@ const markShare = 0.46;
  * white ring, where it shows best (the PO, 2026-12-22). Its symbol is drawn in
  * a box of 24.
  */
-function CornerMark({ size, fill, children }: { size: number; fill: string; children: ReactNode }) {
+export function CornerMark({
+  size,
+  fill,
+  children,
+}: {
+  size: number;
+  fill: string;
+  children: ReactNode;
+}) {
   const ring = markShare * size;
   const corner = tileRadius * size * (1 - Math.SQRT1_2);
   return (
@@ -110,8 +118,16 @@ function CornerMark({ size, fill, children }: { size: number; fill: string; chil
   );
 }
 
-/** The tile with its corners rounded, and its mark over the corner. */
-function Marked({ size, mark, children }: { size: number; mark: ReactNode; children: ReactNode }) {
+/** The tile with its corners rounded, and its mark, if it has one, over the corner. */
+export function Marked({
+  size,
+  mark,
+  children,
+}: {
+  size: number;
+  mark?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <View style={{ width: size, height: size }}>
       <View style={[styles.tile, { borderRadius: tileRadius * size }]}>{children}</View>
@@ -120,7 +136,7 @@ function Marked({ size, mark, children }: { size: number; mark: ReactNode; child
   );
 }
 
-/** Mina fel: a question card with a red cross, or with a green check once no mistake is left. */
+/** Dina fel: a question card with a red cross, or with a green check once no mistake is left. */
 export function MistakesDrawing({ size, done = false }: { size: number; done?: boolean }) {
   return (
     <Marked

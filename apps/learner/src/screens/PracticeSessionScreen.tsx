@@ -1,5 +1,4 @@
-import type { Provision } from '@kortklar/content-schema';
-import type { InstalledRelease, StoredQuestion } from '@kortklar/local-store';
+import type { InstalledRelease } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
@@ -10,7 +9,6 @@ import {
   AccessibilityInfo,
   ScrollView,
   StyleSheet,
-  useWindowDimensions,
   View,
   type ScrollViewInstance,
 } from 'react-native';
@@ -22,20 +20,17 @@ import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { answerHaptic } from '../design/haptics';
-import { RisingFeedback } from '../design/RisingFeedback';
 import { ShortNote, useShortNote } from '../design/ShortNote';
 import { colours, pageMargin, spacing } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { ProvisionSheet, ReportSheet } from '../practice/AnswerSheets';
+import { AnswerPanel } from '../practice/AnswerPanel';
 import { EndOfSession } from '../practice/EndOfSession';
-import { provisionOf } from '../practice/Feedback';
-import { rulesFirst } from '../practice/legalBasis';
 import { PartQuestion } from '../practice/PartQuestion';
-import { PracticeFeedback } from '../practice/PracticeFeedback';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { QuestionTop, topType } from '../practice/QuestionTop';
 import { SaveToggle } from '../practice/SaveToggle';
 import {
   scopeAfter,
@@ -104,7 +99,6 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const router = useRouter();
   const { direction, language } = useLanguage();
   const fit = useFit();
-  const window = useWindowDimensions();
   const leave = useLeave();
   const session = usePracticeSession(release.package, scope);
   const [ended, setEnded] = useState(false);
@@ -133,9 +127,6 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   // for a moment (the PO, 2026-12-22).
   const [note, showNote] = useShortNote();
   const [barHeight, setBarHeight] = useState(0);
-  const [lawOpen, setLawOpen] = useState(false);
-  const [reporting, setReporting] = useState(false);
-  const [reported, setReported] = useState(false);
   const shown = useQuestionLanguage(question);
   const title = titleOf(scope, release, language, t);
 
@@ -156,7 +147,6 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   function next() {
     session.next();
     setNotice(undefined);
-    setReported(false);
     showNote(undefined);
     scroll.current?.scrollTo({ y: 0, animated: false });
   }
@@ -218,57 +208,59 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           onPress={close}
           scrolled={scrolled || answer !== undefined}
         >
-          <View style={[styles.top, { gap: spacing.s * fit }]}>
-            {/* The title stands after the close button in small type, so
-                that the question keeps the room (the PO, 2026-12-22), and
-                the tally under it from the first answer. */}
-            <View style={styles.heading}>
-              {title.language === undefined ? (
-                <AppText
-                  accessibilityRole="header"
-                  numberOfLines={1}
-                  style={styles.title}
-                  testID="session-title"
-                >
-                  {title.text}
-                </AppText>
-              ) : (
-                <ContentText
-                  language={title.language}
-                  accessibilityRole="header"
-                  numberOfLines={1}
-                  style={styles.title}
-                  testID="session-title"
-                >
-                  {title.text}
-                </ContentText>
-              )}
-              {session.answered === 0 ? null : (
-                <AppText style={[styles.tally, { color: look.ink }]} testID="session-tally">
-                  {t('practice.tally', { right: session.correct, total: session.answered })}
-                </AppText>
-              )}
-            </View>
-            <View style={[styles.tools, { gap: spacing.s * fit }]}>
-              <LanguageButton question={shown} onMissing={setNotice} />
-              <SaveToggle
-                key={question.id}
-                packageId={release.package}
-                questionId={question.id}
-                roundInk={look.ink}
-                onChange={(saved) => {
-                  const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
-                  AccessibilityInfo.announceForAccessibility(text);
-                  showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
-                }}
-              />
-              <ReadAloudButton
-                key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
-                {...readAloudTexts(question, shown.language, answer?.answer)}
-                round={{ onNotice: setNotice }}
-              />
-            </View>
-          </View>
+          <QuestionTop
+            heading={
+              <>
+                {title.language === undefined ? (
+                  <AppText
+                    accessibilityRole="header"
+                    numberOfLines={1}
+                    style={topType.title}
+                    testID="session-title"
+                  >
+                    {title.text}
+                  </AppText>
+                ) : (
+                  <ContentText
+                    language={title.language}
+                    accessibilityRole="header"
+                    numberOfLines={1}
+                    style={topType.title}
+                    testID="session-title"
+                  >
+                    {title.text}
+                  </ContentText>
+                )}
+                {/* The tally stands under the title from the first answer. */}
+                {session.answered === 0 ? null : (
+                  <AppText style={[topType.line, { color: look.ink }]} testID="session-tally">
+                    {t('practice.tally', { right: session.correct, total: session.answered })}
+                  </AppText>
+                )}
+              </>
+            }
+            tools={
+              <>
+                <LanguageButton question={shown} onMissing={setNotice} />
+                <SaveToggle
+                  key={question.id}
+                  packageId={release.package}
+                  questionId={question.id}
+                  roundInk={look.ink}
+                  onChange={(saved) => {
+                    const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
+                    AccessibilityInfo.announceForAccessibility(text);
+                    showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
+                  }}
+                />
+                <ReadAloudButton
+                  key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
+                  {...readAloudTexts(question, shown.language, answer?.answer)}
+                  round={{ onNotice: setNotice }}
+                />
+              </>
+            }
+          />
         </BookBar>
       </View>
       <ScrollView
@@ -322,44 +314,17 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         />
       </ScrollView>
       {answer === undefined ? null : (
-        <RisingFeedback
+        <AnswerPanel
           key={`feedback-${question.id}-${String(session.answered)}`}
+          question={question}
+          answer={answer}
+          language={shown.language}
+          provisions={release.provisions}
+          look={look}
+          part="practice"
+          footerHeight={footerHeight}
           onHeight={setFeedbackHeight}
-          style={[
-            styles.feedback,
-            answer.correct ? styles.feedbackRight : styles.feedbackWrong,
-            {
-              paddingBottom: footerHeight,
-              borderTopStartRadius: spacing.l * fit,
-              borderTopEndRadius: spacing.l * fit,
-            },
-          ]}
-          testID="practice-feedback"
-        >
-          {/* With a large text size, the feedback scrolls in at most half the screen. */}
-          <ScrollView
-            style={{ maxHeight: window.height / 2 }}
-            contentContainerStyle={{
-              paddingTop: spacing.l * fit - spacing.xs * fit,
-              paddingHorizontal: pageMargin * fit,
-            }}
-          >
-            <PracticeFeedback
-              question={question}
-              answer={answer}
-              language={shown.language}
-              provisions={release.provisions}
-              look={look}
-              onOpenLaw={() => {
-                setLawOpen(true);
-              }}
-              onReport={() => {
-                setReporting(true);
-              }}
-              reported={reported}
-            />
-          </ScrollView>
-        </RisingFeedback>
+        />
       )}
       <View
         onLayout={(event) => {
@@ -378,36 +343,8 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         )}
       </View>
       <ShortNote note={note} top={barHeight} ground={look.ink} testID="saved-note" />
-      <ProvisionSheet
-        provisions={lawOpen ? provisionsOf(question, release) : []}
-        look={look}
-        onClose={() => {
-          setLawOpen(false);
-        }}
-      />
-      <ReportSheet
-        question={question}
-        language={shown.language}
-        look={look}
-        open={reporting}
-        onClose={() => {
-          setReporting(false);
-        }}
-        onSent={() => {
-          setReporting(false);
-          setReported(true);
-        }}
-      />
     </View>
   );
-}
-
-/** The provisions that a question cites, each once, the rules first and any course plan last. */
-function provisionsOf(question: StoredQuestion, release: InstalledRelease): Provision[] {
-  const cited = rulesFirst(question.sources)
-    .map((source) => provisionOf(release.provisions, source))
-    .filter((provision) => provision !== undefined);
-  return cited.filter((provision, index) => cited.indexOf(provision) === index);
 }
 
 /**
@@ -445,29 +382,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colours.background,
   },
-  top: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tools: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginStart: 'auto',
-  },
-  heading: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '600',
-  },
-  tally: {
-    fontSize: 13,
-    lineHeight: 17,
-    fontWeight: '600',
-  },
   areaPlace: {
     alignItems: 'flex-start',
   },
@@ -476,18 +390,5 @@ const styles = StyleSheet.create({
   },
   message: {
     marginTop: spacing.l,
-  },
-  feedback: {
-    position: 'absolute',
-    start: 0,
-    end: 0,
-    bottom: 0,
-    boxShadow: '0 -6px 18px rgba(30, 42, 59, 0.08)',
-  },
-  feedbackRight: {
-    backgroundColor: colours.correctBackground,
-  },
-  feedbackWrong: {
-    backgroundColor: colours.incorrectBackground,
   },
 });

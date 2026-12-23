@@ -201,7 +201,7 @@ describe("the coach's question and scope (SWR-APP-222)", () => {
     await fireEvent.press(screen.getByTestId('open-overview'));
     await press('Lämna in provet');
     await fireEvent.press(screen.getByTestId('confirm-submit'));
-    await press('Gå igenom provet');
+    await press(/^Fel svar, /);
     await press('Fråga coachen');
 
     expect(screen.getByTestId('coach-part')).toHaveTextContent('Prov');
@@ -259,7 +259,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     await fireEvent.press(screen.getByTestId('open-overview'));
     await press('Lämna in provet');
     await fireEvent.press(screen.getByTestId('confirm-submit'));
-    await press('Gå igenom provet');
+    await press(/^Fel svar, /);
     const questionId = shownQuestion();
     await fireEvent.press(screen.getByTestId('question-language-ar'));
     await openCoach();

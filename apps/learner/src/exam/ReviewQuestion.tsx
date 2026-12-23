@@ -1,0 +1,268 @@
+import { useRouter } from 'expo-router';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
+import LayoutGrid from 'lucide-react-native/icons/layout-grid';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  AccessibilityInfo,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
+
+import { BookBar } from '../book/BookBar';
+import { BookFooter } from '../book/BookFooter';
+import { AppText } from '../design/AppText';
+import { useFit } from '../design/fit';
+import { ShortNote, useShortNote } from '../design/ShortNote';
+import { colours, pageMargin, spacing } from '../design/tokens';
+import { AnswerPanel } from '../practice/AnswerPanel';
+import { PartQuestion } from '../practice/PartQuestion';
+import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { QuestionTop, topType } from '../practice/QuestionTop';
+import { SaveToggle } from '../practice/SaveToggle';
+import { ReadAloudButton } from '../readAloud/ReadAloudButton';
+import { readAloudTexts } from '../readAloud/texts';
+
+import { examLook } from './examLook';
+import type { ExamReview, ReviewItem } from './review';
+
+/** The room between the answers and the panel under them, in dp at a fit of 1. */
+const overPanel = 14;
+
+interface ReviewQuestionProps {
+  review: ExamReview;
+  /** The questions that the learner goes through: the missed ones, or the whole exam. */
+  items: readonly ReviewItem[];
+  whole: boolean;
+  /** Where the learner stands among them, counted from 0. */
+  at: number;
+  onGo: (to: number) => void;
+  onOverview: () => void;
+  /** Goes one level up: Back, and Klar on the last question. */
+  onBack: () => void;
+}
+
+/**
+ * A question of a submitted exam as practice shows an answer (S15, S08,
+ * SWR-APP-021): the learner's answer and the right one over the explanation,
+ * its law, Fråga coachen (SWR-APP-035) and Rapportera fel (SWR-APP-053).
+ * Föregående and Översikt stand where the exam had them, so that the review
+ * feels like the exam with its answers opened. The question can be saved for
+ * practice (SWR-APP-006).
+ */
+export function ReviewQuestion({
+  review,
+  items,
+  whole,
+  at,
+  onGo,
+  onOverview,
+  onBack,
+}: ReviewQuestionProps) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const fit = useFit();
+  const scroll = useRef<ScrollViewInstance>(null);
+  // Each question comes with its answers just over the panel, until the
+  // learner scrolls it themselves.
+  const [settled, setSettled] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [barHeight, setBarHeight] = useState(0);
+  const [footerHeight, setFooterHeight] = useState(0);
+  const [panelHeight, setPanelHeight] = useState(0);
+  const [notice, setNotice] = useState<string>();
+  // What the learner just did with Spara, which a note under the bar says for a moment.
+  const [note, showNote] = useShortNote();
+  const item = items[at];
+  const question = item?.question;
+  const answer = item?.answer;
+  const shown = useQuestionLanguage(question);
+  const last = at === items.length - 1;
+  const number = item?.number ?? 0;
+  const total = review.items.length;
+  // Read-aloud reads the explanation that the panel shows.
+  const explained = answer?.answer ?? question?.options.find((option) => option.correct)?.id;
+
+  function go(to: number) {
+    onGo(to);
+    setSettled(false);
+    setNotice(undefined);
+    showNote(undefined);
+    AccessibilityInfo.announceForAccessibility(
+      t('exam.questionOf', { number: items[to]?.number ?? 0, total }),
+    );
+  }
+
+  useEffect(() => {
+    scroll.current?.scrollToEnd({ animated: false });
+  }, [at]);
+
+  return (
+    <>
+      <View
+        onLayout={(event) => {
+          setBarHeight(event.nativeEvent.layout.height);
+        }}
+      >
+        <BookBar kind="back" onPress={onBack} scrolled={scrolled}>
+          <QuestionTop
+            heading={
+              <>
+                <AppText
+                  accessibilityRole="header"
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  style={topType.title}
+                  testID="question-number"
+                >
+                  {t('exam.questionOf', { number, total })}
+                </AppText>
+                <AppText
+                  numberOfLines={1}
+                  style={[topType.line, { color: examLook.ink }]}
+                  testID="review-place"
+                >
+                  {whole
+                    ? t('exam.wholeExam')
+                    : t('exam.answers.wrongOf', { number: at + 1, total: items.length })}
+                </AppText>
+              </>
+            }
+            tools={
+              question === undefined ? undefined : (
+                <>
+                  <LanguageButton question={shown} />
+                  <SaveToggle
+                    key={question.id}
+                    packageId={review.package}
+                    questionId={question.id}
+                    roundInk={examLook.ink}
+                    onChange={(saved) => {
+                      const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
+                      AccessibilityInfo.announceForAccessibility(text);
+                      showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
+                    }}
+                  />
+                  <ReadAloudButton
+                    key={`${question.id}-${shown.language}`}
+                    {...readAloudTexts(question, shown.language, explained)}
+                    round={{
+                      onNotice: (text) => {
+                        setNotice(text);
+                        if (text === undefined) return;
+                        // The notice stands over the question.
+                        setSettled(true);
+                        scroll.current?.scrollTo({ y: 0, animated: false });
+                      },
+                    }}
+                  />
+                </>
+              )
+            }
+          />
+        </BookBar>
+      </View>
+      <ScrollView
+        ref={scroll}
+        onScroll={(event) => {
+          setScrolled(event.nativeEvent.contentOffset.y > 0);
+        }}
+        onScrollBeginDrag={() => {
+          setSettled(true);
+        }}
+        onContentSizeChange={() => {
+          if (!settled) scroll.current?.scrollToEnd({ animated: false });
+        }}
+        scrollEventThrottle={32}
+        contentContainerStyle={{
+          paddingHorizontal: pageMargin * fit,
+          paddingBottom: overPanel * fit + Math.max(0, panelHeight - footerHeight),
+        }}
+      >
+        {notice === undefined ? null : (
+          <AppText
+            accessibilityLiveRegion="polite"
+            style={[styles.notice, { marginTop: spacing.s * fit }]}
+            testID="read-aloud-notice"
+          >
+            {notice}
+          </AppText>
+        )}
+        {question === undefined ? (
+          <AppText style={{ marginTop: spacing.m * fit }}>{t('exam.missing')}</AppText>
+        ) : (
+          <PartQuestion
+            question={question}
+            language={shown.language}
+            look={examLook}
+            selected={undefined}
+            answered={answer?.answer}
+            revealed
+            onSelect={() => undefined}
+            onOpenImage={() => {
+              router.push({
+                pathname: '/image',
+                params: { package: question.package, question: question.id },
+              });
+            }}
+          />
+        )}
+      </ScrollView>
+      {question === undefined ? null : (
+        <AnswerPanel
+          question={question}
+          answer={answer}
+          language={shown.language}
+          provisions={review.provisions}
+          look={examLook}
+          part="exam"
+          footerHeight={footerHeight}
+          onHeight={setPanelHeight}
+        />
+      )}
+      <View
+        onLayout={(event) => {
+          setFooterHeight(event.nativeEvent.layout.height);
+        }}
+      >
+        <BookFooter
+          pair={{
+            first:
+              at === 0
+                ? undefined
+                : {
+                    label: t('exam.previous'),
+                    onPress: () => {
+                      go(at - 1);
+                    },
+                    testID: 'previous',
+                  },
+            last: {
+              label: t('exam.overview'),
+              icon: LayoutGrid,
+              onPress: onOverview,
+              testID: 'open-overview',
+            },
+          }}
+          label={last ? t('exam.done') : t('exam.next')}
+          onPress={() => {
+            if (last) onBack();
+            else go(at + 1);
+          }}
+          onFeedback={question !== undefined}
+          testID={last ? 'review-done' : 'next'}
+        />
+      </View>
+      <ShortNote note={note} top={barHeight} ground={examLook.ink} testID="saved-note" />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  notice: {
+    color: colours.mutedText,
+  },
+});

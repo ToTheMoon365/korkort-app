@@ -1,13 +1,14 @@
-// What rises from the foot after an answer in practice (S08, D-175), in the
-// colour of right or wrong as in Teorikunskap's check: Rätt or Inte riktigt
-// with its symbol, the explanation of the chosen option in the content
-// language shown (SWR-APP-009), the legal basis of the question as one quiet
-// link that opens the wording of all its provisions (SWR-APP-010,
-// SWR-APP-011), and Fråga coachen (SWR-APP-035) and Rapportera fel
-// (SWR-APP-053).
+// What rises from the foot after an answer in practice (S08, D-175) and in
+// the review of an exam (S15, D-184), in the colour of right or wrong as in
+// Teorikunskap's check: Rätt or Inte riktigt with its symbol, the explanation
+// of the chosen option in the content language shown (SWR-APP-009), the legal
+// basis of the question as one quiet link that opens the wording of all its
+// provisions (SWR-APP-010, SWR-APP-011), and Fråga coachen (SWR-APP-035) and
+// Rapportera fel (SWR-APP-053). A question of an exam without an answer says
+// Inget svar and explains the right option (SWR-APP-021).
 import { formatSourceReference, type Provision } from '@kortklar/content-schema';
 import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
-import FlagIcon from 'lucide-react-native/icons/flag';
+import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-circle-exclamation-point';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -29,10 +30,13 @@ import { rulesFirst } from './legalBasis';
 
 interface PracticeFeedbackProps {
   question: StoredQuestion;
-  answer: StoredAnswer;
+  /** The learner's answer, or undefined for a question of an exam that they left without one. */
+  answer: StoredAnswer | undefined;
   language: Language;
   provisions: readonly Provision[];
   look: PartColours;
+  /** The part that the coach opens from. */
+  part: 'practice' | 'exam';
   /** Opens the wording of the question's provisions, all together. */
   onOpenLaw: () => void;
   onReport: () => void;
@@ -46,24 +50,32 @@ export function PracticeFeedback({
   language,
   provisions,
   look,
+  part,
   onOpenLaw,
   onReport,
   reported,
 }: PracticeFeedbackProps) {
   const { t } = useTranslation();
   const fit = useFit();
-  const chosen = question.options.find((option) => option.id === answer.answer);
+  const right = answer?.correct === true;
+  const explained = question.options.find((option) =>
+    answer === undefined ? option.correct : option.id === answer.answer,
+  );
   const explanation =
-    chosen?.explanation === undefined ? undefined : textIn(chosen.explanation, language);
+    explained?.explanation === undefined ? undefined : textIn(explained.explanation, language);
   return (
     <View testID="practice-feedback-content">
       <View accessibilityLiveRegion="polite" style={[styles.head, { gap: 10 * fit }]}>
-        {answer.correct ? <RightMark /> : <WrongMark />}
+        {right ? <RightMark /> : <WrongMark />}
         <AppText
           accessibilityRole="header"
-          style={[styles.title, { color: answer.correct ? colours.correct : colours.incorrect }]}
+          style={[styles.title, { color: right ? colours.correct : colours.incorrect }]}
         >
-          {answer.correct ? t('book.right') : t('book.notQuite')}
+          {answer === undefined
+            ? t('exam.answers.none')
+            : right
+              ? t('book.right')
+              : t('book.notQuite')}
         </AppText>
       </View>
       {explanation === undefined ? null : (
@@ -77,7 +89,7 @@ export function PracticeFeedback({
       )}
       <LawLink question={question} provisions={provisions} ink={look.ink} onOpen={onOpenLaw} />
       <View style={[styles.actions, { marginTop: 14 * fit, gap: 12 * fit }]}>
-        <CoachButton question={question} language={language} ink={look.ink} part="practice" />
+        <CoachButton question={question} language={language} ink={look.ink} part={part} />
         {reported ? (
           <AppText
             accessibilityLiveRegion="polite"
@@ -102,7 +114,7 @@ export function PracticeFeedback({
             ]}
             testID="report-error"
           >
-            <Icon icon={FlagIcon} colour={colours.mutedText} size={16} />
+            <Icon icon={MessageCircleExclamationPoint} colour={colours.mutedText} size={17} />
             <AppText style={styles.reportText}>{t('report.open')}</AppText>
           </Pressable>
         )}

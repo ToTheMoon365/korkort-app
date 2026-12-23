@@ -99,7 +99,7 @@ export function StartScreen() {
       return;
     }
     if (ongoingExam(db)?.id === id) submitExam(db, id, { now, randomBytes: getRandomBytes });
-    router.push({ pathname: '/exam/result', params: { id } });
+    router.push({ pathname: '/exam/result', params: { id, fresh: '1' } });
   }, [db, examAtStart, router]);
 
   if (release === undefined) {

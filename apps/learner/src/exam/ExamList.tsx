@@ -13,7 +13,7 @@ import { BarRow, WhiteCard, whiteTrack } from '../design/WhiteCard';
 import { useLanguage } from '../i18n/LanguageProvider';
 
 import { examLook } from './examLook';
-import { examMinutes, foldExams } from './exams';
+import { examMinutes, foldList } from './exams';
 import { VerdictMark } from './VerdictMark';
 
 interface ExamListProps {
@@ -35,7 +35,7 @@ interface ExamListProps {
  */
 export function ExamList({ exams, passMark, open, onToggle, onExam }: ExamListProps) {
   const { t } = useTranslation();
-  const { shown, folded } = foldExams(exams);
+  const { shown, folded } = foldList(exams);
   const row = (exam: SubmittedExam) => (
     <ExamRow
       key={exam.id}

@@ -24,6 +24,7 @@ import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
 import { MessageScreen } from '../design/MessageScreen';
 import { PassBar } from '../design/PassBar';
+import { ShareMeter } from '../design/ShareMeter';
 import {
   colours,
   fontSizes,
@@ -32,7 +33,7 @@ import {
   partSizes,
   spacing,
 } from '../design/tokens';
-import { BarRow, CardRow, Hairline, WhiteCard, whiteTrack } from '../design/WhiteCard';
+import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
 import { examOfferOf, type ExamOffer } from '../exam/examOffer';
 import { useExamStart } from '../exam/useExamStart';
 import { PartDrawing } from '../home/PartDrawing';
@@ -461,7 +462,6 @@ function AreaRow({
 }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const fit = useFit();
   const name = areaName(release, area.id, language);
   const open = area.questions > 0;
   const percent = area.share === undefined ? undefined : Math.round(100 * area.share);
@@ -486,23 +486,7 @@ function AreaRow({
             {t('practice.questionCount', { count: area.questions })}
           </AppText>
         ) : (
-          <>
-            <PassBar
-              share={area.share}
-              pass={pass}
-              style={[styles.areaBar, { backgroundColor: whiteTrack }]}
-              testID={`practice-area-bar-${area.id}`}
-            />
-            <AppText
-              style={[
-                styles.areaPercent,
-                { minWidth: 42 * fit },
-                { color: (area.share >= pass ? meaningColours.good : meaningColours.gap).ink },
-              ]}
-            >
-              {t('practice.page.percent', { percent })}
-            </AppText>
-          </>
+          <ShareMeter share={area.share} pass={pass} testID={`practice-area-bar-${area.id}`} />
         )
       }
       spoken={spoken}
@@ -536,15 +520,6 @@ const styles = StyleSheet.create({
   },
   muted: {
     color: colours.mutedText,
-  },
-  areaBar: {
-    flex: 1,
-  },
-  areaPercent: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '600',
-    textAlign: 'right',
   },
   count: {
     color: colours.mutedText,

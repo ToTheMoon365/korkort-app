@@ -187,7 +187,9 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.press(screen.getByTestId('confirm-submit'));
     expectAccessible();
 
-    await press('Gå igenom provet');
+    await press(/^Fel svar, /);
+    expectAccessible();
+    await press('Översikt');
     expectAccessible();
   });
 

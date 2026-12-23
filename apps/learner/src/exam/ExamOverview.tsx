@@ -1,13 +1,14 @@
 import type { StoredExam } from '@kortklar/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { BookBar } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
+import { QuestionTop, topType } from '../practice/QuestionTop';
 
 import { AnswerSheet } from './AnswerSheet';
 import { RemainingTime } from './RemainingTime';
@@ -82,12 +83,16 @@ export function ExamOverview({
   return (
     <>
       <BookBar kind="back" onPress={onBack} scrolled={scrolled}>
-        <View style={styles.heading}>
-          <AppText accessibilityRole="header" numberOfLines={1} style={styles.barTitle}>
-            {t('exam.overview')}
-          </AppText>
-          <RemainingTime remainingMs={remainingMs} />
-        </View>
+        <QuestionTop
+          heading={
+            <>
+              <AppText accessibilityRole="header" numberOfLines={1} style={topType.title}>
+                {t('exam.overview')}
+              </AppText>
+              <RemainingTime remainingMs={remainingMs} />
+            </>
+          }
+        />
       </BookBar>
       <ScrollView
         onScroll={(event) => {
@@ -140,14 +145,6 @@ export function ExamOverview({
 }
 
 const styles = StyleSheet.create({
-  heading: {
-    flex: 1,
-  },
-  barTitle: {
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '600',
-  },
   title: {
     fontSize: partSizes.page,
     fontWeight: '600',

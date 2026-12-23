@@ -31,6 +31,7 @@ import { useExamSession } from '../exam/useExamSession';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { PartQuestion } from '../practice/PartQuestion';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
+import { QuestionTop, topType } from '../practice/QuestionTop';
 import { ReadAloudButton } from '../readAloud/ReadAloudButton';
 import { readAloudTexts } from '../readAloud/texts';
 import { useStore } from '../store/StoreProvider';
@@ -176,40 +177,48 @@ function Session({ initial }: { initial: StoredExam }) {
             }}
             scrolled={scrolled}
           >
-            <View style={[styles.top, { gap: spacing.s * fit }]}>
-              <View style={styles.heading}>
-                <AppText
-                  accessibilityRole="header"
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  style={styles.title}
-                  testID="question-number"
-                >
-                  {t('exam.questionOf', { number: index + 1, total })}
-                </AppText>
-                <RemainingTime remainingMs={remainingMs} />
-              </View>
-              {question === undefined ? null : (
-                <View style={[styles.tools, { gap: spacing.s * fit }]}>
-                  <LanguageButton question={shown} />
-                  <RoundTool
-                    role="togglebutton"
-                    label={t('exam.during.mark')}
-                    checked={marked}
-                    fill={marked ? examLook.ink : undefined}
-                    onPress={toggleMark}
-                    testID="mark-question"
+            <QuestionTop
+              heading={
+                <>
+                  <AppText
+                    accessibilityRole="header"
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    style={topType.title}
+                    testID="question-number"
                   >
-                    <Icon icon={Flag} colour={marked ? colours.surface : colours.text} size={20} />
-                  </RoundTool>
-                  <ReadAloudButton
-                    key={`${question.id}-${shown.language}`}
-                    {...readAloudTexts(question, shown.language)}
-                    round={{ onNotice: setNotice }}
-                  />
-                </View>
-              )}
-            </View>
+                    {t('exam.questionOf', { number: index + 1, total })}
+                  </AppText>
+                  <RemainingTime remainingMs={remainingMs} />
+                </>
+              }
+              tools={
+                question === undefined ? undefined : (
+                  <>
+                    <LanguageButton question={shown} />
+                    <RoundTool
+                      role="togglebutton"
+                      label={t('exam.during.mark')}
+                      checked={marked}
+                      fill={marked ? examLook.ink : undefined}
+                      onPress={toggleMark}
+                      testID="mark-question"
+                    >
+                      <Icon
+                        icon={Flag}
+                        colour={marked ? colours.surface : colours.text}
+                        size={20}
+                      />
+                    </RoundTool>
+                    <ReadAloudButton
+                      key={`${question.id}-${shown.language}`}
+                      {...readAloudTexts(question, shown.language)}
+                      round={{ onNotice: setNotice }}
+                    />
+                  </>
+                )
+              }
+            />
           </BookBar>
         </View>
         <ScrollView
@@ -348,24 +357,6 @@ const styles = StyleSheet.create({
   over: {
     ...StyleSheet.absoluteFill,
     backgroundColor: colours.background,
-  },
-  top: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  heading: {
-    flex: 1,
-  },
-  tools: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginStart: 'auto',
-  },
-  title: {
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '600',
   },
   notice: {
     color: colours.mutedText,
