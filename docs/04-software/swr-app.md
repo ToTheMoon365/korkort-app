@@ -1789,19 +1789,19 @@ rationale: A learner reads in one language and checks a hard question in the one
 
 ### SWR-APP-216 One language button
 
-When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; in a practice session, on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
+When the learner has a secondary language, the app shall show on a question one button that names the other language of the question by its short name, such as AR while the question shows in Swedish and SV while it shows in Arabic, and that switches the question to it; on a question that lacks the secondary language, the button stays and says that the question is not yet translated.
 
 ```req
 id: SWR-APP-216
 title: One language button
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-056
-sources: D-117, D-175
+sources: D-117, D-175, D-187
 verification: test
-rationale: One button in the round tools at the top replaces two pills, and its name says where it leads (D-175). The switch keeps the answer, as SWR-APP-062 asks.
+rationale: One button in the round tools at the top replaces two pills, and its name says where it leads (D-175). The switch keeps the answer, as SWR-APP-062 asks. The button has one place in practice, in an exam and in its review, so a learner who has chosen a language never looks for it (D-187).
 ```
 
 ## 9. Read-aloud
@@ -4357,7 +4357,7 @@ rationale: The plan's title names the day, so the learner changes the day where 
 
 ### SWR-APP-257 Haptics of an exam
 
-In an exam simulation, the app shall give one haptic when the learner chooses an option, the same for every option, a second one when the learner leaves a question without an answer with the button at the bottom, and a third one when the learner goes on or back with Nästa or Föregående, there and in the review of the exam, unless the learner has turned haptics off.
+In an exam simulation, the app shall give one haptic when the learner chooses an option, the same for every option, and another one when the learner goes on or back with a button at the bottom, the same for Föregående, Nästa and Hoppa över and also in the review of the exam, unless the learner has turned haptics off.
 
 ```req
 id: SWR-APP-257
@@ -4455,4 +4455,4 @@ rationale: The learner feels each step of the exam, and the haptics do not tell 
 | 1.76 | 2026-12-23 | Change request for Prov and a whole exam (D-184) and for the pages already built (D-185), whose design the PO approved on 2026-12-23 in WP-126. SWR-APP-241 to SWR-APP-254 are new: the latest exam, Dina prov, how an exam goes, the real test and the practice of the missed questions on Prov (S33), one start for every exam, the mark on a question, the next step of the overview, the end of an exam without a result, the last five minutes, and the result with its one word, its gain, the moments behind the mistakes and the two ways through the review. SWR-APP-255 shows the stretch up to the pass mark, and SWR-APP-256 the test day on Din plan. SWR-APP-022 keeps the chosen time limit for the next exam. SWR-APP-053 reports an error from the explanation in practice and in the review, and no longer from the questions of an exam. SWR-APP-006 saves a question in the review too. SWR-APP-239 leads to the coach conversations from Prov in place of the start of an exam. SWR-APP-169 counts a question that the learner left without an answer among the exam's mistakes in the plan too, as its result does, so that Din plan and Prov give the same number. These five go back to review for the PO's acceptance. SWR-APP-210, SWR-APP-217, SWR-APP-219 and SWR-APP-225 name Dina fel in place of Mina fel, and the rationale of SWR-APP-049 names Prov and Din plan. |
 | 1.77 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: SWR-APP-257 gives an exam a haptic for each choice, the same for every option, and another for Hoppa över. The rationale of SWR-APP-226 names it in place of saying that an exam gives none; its statement stands. |
 | 1.78 | 2026-12-23 | The PO accepted SWR-APP-241 to SWR-APP-257 and the changes to SWR-APP-006, SWR-APP-022, SWR-APP-053, SWR-APP-169 and SWR-APP-239 on 2026-12-23, after testing Prov on the phone. They are verified, because TC-APP-133, TC-APP-196 and TC-APP-198 to TC-APP-212 passed. SWR-APP-049 is verified with them: Prov and Din plan change and remove the test date, and TC-APP-200 and TC-APP-211 passed (WP-126). |
-| 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, and SWR-APP-257 gives Nästa and Föregående a haptic of their own. Both are in review until the PO has tested them (WP-126). |
+| 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, SWR-APP-257 gives Nästa and Föregående the haptic of Hoppa över, and SWR-APP-216 keeps the language button on every question of an exam and of its review, as in practice. They are in review until the PO has tested them (WP-126). |
