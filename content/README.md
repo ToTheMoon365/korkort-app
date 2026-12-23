@@ -104,7 +104,7 @@ The library shows each road sign with its picture, its name and what it means (S
 4. **Record.** When the text passes, add a verification record for its Swedish text against each cited section. A sign without its check stays a draft without a record, and 284 of the signs of car B wait for theirs (D-195, WP-157).
 5. **Translate and approve.** The other languages and the PO's approval follow as for the questions.
 
-`package.yaml` holds the ten groups in `roadSignCategories`, in the order of the regulation. Each has its official name, two sentences on how to know its signs on the road, the moment whose lesson teaches them and the sign that stands for the group in a list. The signs of the first group are free for everyone, so the warning signs stay first (D-189, D-193).
+`package.yaml` holds the ten groups in `roadSignCategories`, in the order of the regulation. Each has its official name, one or two sentences on how to know its signs on the road, the moment whose lesson teaches them and the sign that stands for the group in a list. Each sentence has a row of its own on the group's page, so it has at most 43 characters in Swedish. The signs of the first group are free for everyone, so the warning signs stay first (D-189, D-193).
 
 Some signs of the regulation are left out: E35, T23, M19a and M20a, because Transportstyrelsen's pages have no picture of them, Y2, because it is a sound, F34 to F38, which lead people who walk and cycle, and the symbols of the letter S, which only stand on other signs.
 

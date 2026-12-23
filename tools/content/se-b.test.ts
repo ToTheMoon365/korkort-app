@@ -139,6 +139,12 @@ describe('the road signs of car B (WP-154)', () => {
     expect(long.map(({ id }) => id)).toEqual([]);
   });
 
+  it('describes each category in one or two sentences that fit on a row of a phone each', () => {
+    const rows = categories.map(({ about }) => about.sv.split(/(?<=\.) /));
+    expect(rows.filter((sentences) => sentences.length < 1 || sentences.length > 2)).toEqual([]);
+    expect(rows.flat().filter((sentence) => sentence.length > 43)).toEqual([]);
+  });
+
   it('names two easily confused signs once, and a moment of the package for every category', () => {
     const pairs = signs.flatMap(({ id, similar }) => similar.map((other) => [id, other].sort()));
     expect(new Set(pairs.map(String)).size).toBe(pairs.length);
