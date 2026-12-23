@@ -32,6 +32,7 @@ function roadSign(id: string, image: string, section: string): StoredRoadSign {
     category: 'prohibitory',
     name: inFour(`Märket ${id}`),
     meaning: inFour(`Vad ${id} betyder`),
+    similar: [],
     image,
   };
 }
