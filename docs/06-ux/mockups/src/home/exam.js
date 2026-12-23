@@ -162,25 +162,35 @@ const exOption = (text, kind, tap = false) => kind === 'chosen'
 const examQuestion = (state, tapOption = -1) => `<div class="hcard qpic2" style="background:${EX.tint}">${exScene(353, 176, [0, 6, 353, 176])}<span class="zoom">${icon('maximize-2', 18, 'var(--text)', 2.2)}</span></div>
     <div class="qtext">${EQ.text}</div>
     <div class="popts">${EQ.options.map((text, i) => exOption(text, kindOf(state, i, EQ), i === tapOption)).join('')}</div>`;
-// The bar of an exam: the close button, then the number of the question with the time under it, where a session of
-// practice has its title and its tally, and the round tools. Markera stands where practice has Spara. With five
-// minutes left the time takes the colour of what needs care, with a clock beside it (C16).
-const timeOf = (time, low = false) => low
-  ? `<i class="low" style="color:${FLAG.gap.ink};background:${FLAG.gap.bg}">${icon('timer', 14, FLAG.gap.ink, 2.4)}${time} kvar</i>` : `<i style="color:${EX.ink}">${time} kvar</i>`;
+// The top of an exam: the round button, the number of the question with the way to the overview under it, where a
+// session of practice has its title and its tally, and the round tools, with Markera where practice has Spara. On the
+// last question the line says so, because its button is the way (C17, D-187).
+const examHeading = (title, line, way = false) => `<div class="stitle"><b>${title}</b><i${way ? ' class="way"' : ''} style="color:${EX.ink}">${way ? icon('layout-grid', 13, EX.ink, 2.4) : ''}${line}</i></div>`;
+// The clock in the middle under the bar: the time between two lines that shorten toward it. It is black until three
+// tenths of the time are left, and then warms up through orange to red, with the colours of the app's timeLook.ts (C16).
+const clockColours = ({ ink, mark, bg }, digits = ink) => ({ ink: digits, mark, ground: bg, track: mixHex(bg, mark, 0.2) });
+const CLOCK = { black: { ink: '#1e2a3b', mark: '#1e2a3b', ground: '#ffffff', track: EX.tint }, orange: clockColours(FLAG.gap, mixHex(FLAG.gap.ink, FLAG.gap.mark, 0.4)), red: clockColours(FLAG.wrong) };
+const mixLooks = (from, to, at) => Object.fromEntries(Object.keys(from).map(key => [key, mixHex(from[key], to[key], at)]));
+const clockLook = share => share >= 0.3 ? CLOCK.black : share >= 0.1 ? mixLooks(CLOCK.black, CLOCK.orange, (0.3 - share) / 0.2) : mixLooks(CLOCK.orange, CLOCK.red, (0.1 - share) / 0.1);
+const examClock = time => {
+  const [minutes, seconds] = time.split(':').map(Number), share = (minutes * 60 + seconds) / (WHOLE.minutes * 60), { ink, mark, ground, track } = clockLook(share);
+  const line = side => `<i style="background:${track}"><u style="${side}:0;width:${n(share * 100)}%;background:${mark}"></u></i>`;
+  return `<div class="exclock" style="background:${ground}">${line('right')}<b style="color:${ink}">${[...time].map(c => `<span${c === ':' ? ' class="colon"' : ''}>${c}</span>`).join('')}</b>${line('left')}</div>`;
+};
 const roundTool = (content, { on = false, tap = false } = {}) => `<span class="qround${on ? ' on' : ''}${tap ? ' tap' : ''}"${on ? ` style="background:${EX.ink}"` : ''}>${content}</span>`;
 const examTools = (marked, tap) => `<div class="qtools">${roundTool('<b>AR</b>').replace('qround', 'qround qlang')}${roundTool(icon('flag', 20, marked ? '#ffffff' : 'var(--text)', 2), { on: marked, tap })}
       ${roundTool(icon('volume-2', 20, 'var(--text)'))}</div>`;
-const pairOf = (left, right, tap = '') => `<div class="quiet overbtn"><div class="pair two"><span class="${left ? '' : 'none'}">${left || '&nbsp;'}</span><span${tap === 'overview' ? ' class="tap" data-tx="-.14"' : ''}>${icon('layout-grid', 17, 'var(--accent)', 2.2)}${right}</span></div></div>`;
-// The foot of a question: Nästa where every page has its button. Without an answer it says Hoppa över and waits
-// in white, so that no question is left by mistake, as Svara waits in grey in practice.
-const examFoot = ({ answered, tap = '', back = 'Föregående', over = 'Översikt', next }) => `<div class="foot" style="top:${BUTTON_TOP - 56}px">${pairOf(back, over, tap)}
+// The foot of a question: Föregående and Nästa side by side, where every page has its button, so that both keep their
+// places. Without an answer Nästa says Hoppa över and waits in white, so that no question is left by mistake, as Svara
+// waits in grey in practice.
+const examFoot = ({ answered, tap = '', first = false, next }) => `<div class="foot halves" style="top:${BUTTON_TOP}px"><div class="btn ghost${first ? ' waits' : ''}"><span>Föregående</span></div>
     <div class="btn${answered ? '' : ' ghost'}${tap === 'next' ? ' tap" data-tx=".78' : ''}"><span>${next ?? (answered ? 'Nästa' : 'Hoppa över')}</span></div></div>`;
 const markedNote = `<div class="qnote"><span>${icon('flag', 16, '#ffffff', 2)}Markerad, finns i översikten</span></div>`;
-const examSession = ({ state = 'open', number = 12, time = '42:18', low = false, marked = false, note = '', tapOption = -1, tap = '', sheet = '' }) => `<div class="phone">
-    <div class="layer"><div class="part qpart">${examQuestion(state, tapOption)}</div></div><div class="footfade over"></div>
+const examSession = ({ state = 'open', number = 12, time = '42:18', marked = false, note = '', tapOption = -1, tap = '', sheet = '' }) => `<div class="phone">
+    <div class="layer"><div class="part qpart timed">${examQuestion(state, tapOption)}</div></div><div class="footfade low"></div>
     <div class="round${tap === 'close' ? ' tap' : ''}">${icon('x', 24, 'var(--text)')}</div>
-    <div class="stitle"><b>Fråga ${number} av ${WHOLE.questions}</b>${timeOf(time, low)}</div>${examTools(marked, tap === 'mark')}
-    ${note}<div class="gb"></div>${examFoot({ answered: state === 'chosen', tap })}${sheet}${statusBar}</div>`;
+    ${examHeading(`Fråga ${number} av ${WHOLE.questions}`, number === WHOLE.questions ? 'Sista frågan' : 'Översikt', number < WHOLE.questions)}${examTools(marked, tap === 'mark')}
+    ${examClock(time)}${note}<div class="gb"></div>${examFoot({ answered: state === 'chosen', tap, first: number === 1, next: number === WHOLE.questions ? 'Till översikten' : undefined })}${sheet}${statusBar}</div>`;
 // The close button never ends the exam at once: this sheet says what leaving does, and the way on stands first.
 const LEAVE_SHEET = `<div class="dim"></div><div class="bsheet exs"><div class="grab"></div><div class="bart">${examIcon2(56, true)}</div><h3>Vill du avsluta provet?</h3>
     <p>${rowsOf('Du får inget resultat.', 'Dina svar räknas som övning.', 'Felen hamnar i Dina fel.')}</p>
@@ -210,9 +220,9 @@ const count = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 // when none is left. The other way stands quiet over it.
 const overviewScreen = ({ open = [], marked = [], time = '11:32', here = 0, tap = '', sheet = '' }) => {
   const left = open.length, text = left ? `${count(left, 'fråga saknar svar', 'frågor saknar svar')}${marked.length ? `, och ${count(marked.length, 'är markerad', 'är markerade')}` : ''}.` : marked.length ? `${count(marked.length, 'fråga är markerad', 'frågor är markerade')}.` : 'Alla frågor har ett svar.';
-  return `<div class="phone"><div class="layer"><div class="part prpage">${heading(`${WHOLE.questions - left} av ${WHOLE.questions} besvarade`, rowsOf(text, 'Tryck på en fråga för att gå till den.'))}
+  return `<div class="phone"><div class="layer"><div class="part prpage timed"><div class="psub">${rowsOf(text, 'Tryck på en fråga för att gå till den.')}</div>
       ${answerSheet(statesOf(open), { marked, here, legend: DOING })}</div></div><div class="footfade ${left ? 'over' : 'low'}"></div>
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="stitle"><b>Översikt</b>${timeOf(time)}</div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div>${examHeading('Översikt', `${WHOLE.questions - left} av ${WHOLE.questions} besvarade`)}${examClock(time)}
     <div class="gb"></div>${left ? `<div class="foot" style="top:${BUTTON_TOP - 56}px"><div class="quiet overbtn${tap === 'submit' ? ' tap" data-tx=".78' : ''}"><div class="centre">Lämna in provet</div></div>
       <div class="btn"><span>Svara på ${left === 1 ? 'den' : 'de'} ${left} som är kvar</span></div></div>` : footOf('Lämna in provet', { tap: tap === 'submit' })}${sheet}${statusBar}</div>`;
 };
@@ -259,15 +269,16 @@ const AMINA_RESULT = { exam: AMINA_EXAMS[0], areas: AMINA_AREAS, wrong: 9, more:
 // ---------------------------------------------------------------- S15 the review
 
 // A question of the review as practice shows an answer (S08): the answers over the feedback, which rises from the
-// foot with the explanation, its law, the coach and the report. Föregående and Översikt stand where the exam had
-// them, so the review feels like the exam with the answers opened.
-const reviewFeedback = `<div class="prfeed bad exfeed"><div class="fhead">${crossMark}<span>Inte riktigt</span></div><p>${EQ.explain}</p>
+// foot with the explanation, its law, the coach and the report. Föregående and Nästa stand where the exam had them,
+// and the line under the number is the way to the overview there too, so the review feels like the exam with the
+// answers opened.
+const reviewFeedback = `<div class="prfeed bad"><div class="fhead">${crossMark}<span>Inte riktigt</span></div><p>${EQ.explain}</p>
     <div class="srcline">${icon('scale', 14, EX.ink, 2)}<span>${EQ.source[0]} <b style="color:${EX.ink}">${EQ.source[1]}</b></span></div>
     <div class="factions"><span class="coachbtn" style="background:#ffffff;color:${EX.ink}">${icon('message-circle-question-mark', 18, EX.ink, 2)}Fråga coachen</span>
       <span class="reportlink">${icon('message-circle-exclamation-point', 17, 'var(--muted)', 2)}Rapportera fel</span></div></div>`;
 const reviewScreen = () => `<div class="phone"><div class="layer"><div class="part qpart" data-feed="1">${examQuestion('wrong')}</div></div>
     <div class="bar"></div>${reviewFeedback}
-    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="stitle"><b>Fråga 12 av ${WHOLE.questions}</b><i style="color:${EX.ink}">Fel svar 3 av 20</i></div>
+    <div class="round">${icon('arrow-left', 24, 'var(--text)')}</div>${examHeading(`Fråga 12 av ${WHOLE.questions}`, 'Fel svar 3 av 20', true)}
     <div class="qtools">${roundTool('<b>AR</b>').replace('qround', 'qround qlang')}${roundTool(icon('bookmark', 20, 'var(--text)', 2))}${roundTool(icon('volume-2', 20, 'var(--text)'))}</div>
     <div class="gb"></div>${examFoot({ answered: true })}${statusBar}</div>`;
 // The corrected answer sheet, which Alla frågor opens: 18 wrong answers and 2 without an answer.
@@ -306,15 +317,15 @@ const EXAM_VIEW = {
   start: () => examPageOf(ELIN_EXAM_PAGE(), { link: 'Öva på de 23 felen', tap: true }),
   sheet: () => examPageOf(ELIN_EXAM_PAGE(), { link: 'Öva på de 23 felen', sheet: startSheet({ tap: 'start' }) }),
   question: () => examSession({ state: 'open', tapOption: EQ.chosen }),
-  chosen: () => examSession({ state: 'chosen', time: '41:50', marked: true, note: markedNote, tap: 'overview' }),
+  chosen: () => examSession({ state: 'chosen', time: '41:50', marked: true, note: markedNote, tap: 'next' }),
   overview: () => overviewScreen({ open: LEFT, marked: MARKED, here: 70, tap: 'submit' }),
-  submit: () => overviewScreen({ open: [52, 66], marked: [12], time: '09:04', sheet: submitSheet(2, 9, true) }),
+  submit: () => overviewScreen({ open: [52, 66], marked: [12], time: '9:04', sheet: submitSheet(2, 9, true) }),
   result: () => resultScreen({ ...ELIN_RESULT }),
   // The sheets and pages beside it.
   day: () => examPageOf(ELIN_EXAM_PAGE(), { link: 'Öva på de 23 felen', sheet: calendarSheet({ month: 'Februari 2027', first: 0, days: 28, chosen: 5 }) }),
   time: () => examPageOf(ELIN_EXAM_PAGE(), { link: 'Öva på de 23 felen', sheet: startSheet({ open: true }) }),
   leave: () => examSession({ state: 'chosen', time: '41:50', marked: true, sheet: LEAVE_SHEET }),
-  low: () => examSession({ state: 'open', number: 66, time: '04:32', low: true }),
+  last: () => examSession({ state: 'chosen', number: 70, time: '4:12' }),
   resultEnd: () => resultScreen({ ...ELIN_RESULT, to: 'end' }),
   review: reviewScreen,
   corrected: correctedScreen,

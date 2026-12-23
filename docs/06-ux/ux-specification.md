@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.55
+version: 0.56
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -384,23 +384,26 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S12 Exam question
 
 - **Purpose:** answer the questions of the exam under time pressure, like the real test.
-- **Shows** (D-184), in Prov's purple:
-  - at the top, the close button, "Fråga 12 av 70" (C17) with the time left under it, such as "42:18 kvar" (C16), and round tools at the right: the other language (C12), Markera (C47) and Lyssna (C13);
+- **Shows** (D-184, D-187), in Prov's purple:
+  - at the top, the close button, "Fråga 12 av 70" with Översikt under it (C17), and round tools at the right: the other language (C12), Markera (C47) and Lyssna (C13);
+  - under them, in the middle of the page, the time left in large type, such as 42:18 (C16);
   - the image, the question under it, as in the real test (D-181), and its options (C07), of which the chosen one takes Prov's purple;
-  - Föregående and Översikt as quiet ways over the button, and the button: Hoppa över in white until the question has an answer, then Nästa, and Till översikten on the last question.
+  - Föregående and the way on side by side, as two halves at the place of the main button: Hoppa över in white until the question has an answer, then Nästa, and Till översikten on the last question.
 - **Actions:** select or change an option, mark the question or take the mark away, go to the previous or next question, open the overview, read aloud, switch the content language, leave the exam.
-- **States:** not answered; answered; marked, with the note "Markerad, finns i översikten" for a moment; the last five minutes, with the time in orange beside a clock. The exam shows no right or wrong, anywhere (SWR-APP-015).
-- **Haptics:** a short click when the learner chooses an option, and a deeper, softer thud for Hoppa över, the same whether the answer is right or wrong, unless Vibrationer is off (D-186).
+- **States:** not answered; answered; marked, with the note "Markerad, finns i översikten" for a moment; the first question, where Föregående waits, dimmed; the last question, which says "Sista frågan" under its number, so that its button is the only way to the overview; the time that runs out, in colours that warm up. The exam shows no right or wrong, anywhere (SWR-APP-015).
+- **Haptics:** a short click when the learner chooses an option, a light tick for Nästa and Föregående, and a deeper, softer thud for Hoppa över, the same whether the answer is right or wrong, unless Vibrationer is off (D-186, D-187).
+- **Motion:** a question changes at once. The overview comes in from the side while the question leaves to the other, side by side, with the spring of the welcome tour in 400 ms (D-135). The round button and the clock stand still, and the words between them fade out and the new ones in, where they stand. The overview stands ready before the tap, so that nothing is built while the two change places. With reduced motion the pages only fade.
 - **Leaving:** the close button opens a sheet (C31): "Vill du avsluta provet?", "Du får inget resultat.", "Dina svar räknas som övning." and "Felen hamnar i Dina fel.", with Fortsätt provet and, quiet under it, Avsluta utan resultat, which goes back to where the exam began.
-- **Notes:** every answer and mark is stored at once, so the exam survives a restart of the app (SWR-APP-018, SWR-APP-247). When the time runs out, the app submits the exam with the answers given (SWR-APP-017). The phone's Back goes between the question and the overview, so that an exam is never left by mistake. A question changes at once, without motion.
+- **Notes:** every answer and mark is stored at once, so the exam survives a restart of the app (SWR-APP-018, SWR-APP-247). When the time runs out, the app submits the exam with the answers given (SWR-APP-017). The phone's Back goes between the question and the overview, so that an exam is never left by mistake.
 - **Requirements:** SWR-APP-015 to SWR-APP-019, SWR-APP-062, SWR-APP-064, SWR-APP-247, SWR-APP-249, SWR-APP-250, SWR-APP-257.
 
 ### S13 Exam overview and submission
 
 - **Purpose:** see which questions are answered, go to any question, and submit.
-- **Shows** (D-184): "Översikt" with the time left under it (C16), "64 av 70 besvarade" with how many questions have no answer and how many are marked, and "Tryck på en fråga för att gå till den."; and the answer sheet (C18), a bubble for each question in rows of seven, with its legend: Besvarad, Utan svar and Markerad.
+- **Shows** (D-184, D-187): at the top the way back, and "Översikt" with "64 av 70 besvarade" under it; the time left (C16), at the same place as over a question; how many questions have no answer and how many are marked, and "Tryck på en fråga för att gå till den."; and the answer sheet (C18), a bubble for each question in rows of seven, with its legend: Besvarad, Utan svar and Markerad.
 - **Actions:** go to a question; "Svara på de 6 som är kvar", which opens the first question without an answer, with Lämna in provet quiet over it; and once every question has an answer, Lämna in provet as the button. Submitting asks in a sheet (C31): "Vill du lämna in provet?", how many questions have no answer and count as wrong, or "Du har svarat på alla frågor.", and the minutes left, with Lämna in and Fortsätt provet.
-- **States:** some not answered; all answered; the confirmation; the last five minutes.
+- **States:** some not answered; all answered; the confirmation; the time that runs out.
+- **Motion:** as S12, back the other way.
 - **Requirements:** SWR-APP-016, SWR-APP-019, SWR-APP-247, SWR-APP-248, SWR-APP-250.
 
 ### S14 Exam result
@@ -421,9 +424,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 ### S15 Exam review
 
 - **Purpose:** learn from the exam.
-- **Shows** (D-184), as practice shows an answer (S08) in Prov's purple: "Fråga 12 av 70" with "Fel svar 3 av 20" under it, or "Hela provet" when every question is gone through; the image first as in S12 (D-181), the learner's answer, the right answer, the explanation with its one link to the legal basis, Fråga coachen and Rapportera fel. A question without an answer says "Inget svar". The tools at the top are the other language, Spara (C14) and Lyssna. Föregående and Översikt stand where the exam had them, over Nästa, and Klar on the last one.
-- **The corrected overview**, which "Alla frågor" and Översikt open: "18 fel, 2 utan svar" over the answer sheet (C18) with the legend Fel, Utan svar and Rätt. A tap opens a question, and the button goes through the missed ones.
+- **Shows** (D-184, D-187), as practice shows an answer (S08) in Prov's purple: "Fråga 12 av 70" with "Fel svar 3 av 20" under it (C17), or "Hela provet" when every question is gone through; the image first as in S12 (D-181), the learner's answer, the right answer, the explanation with its one link to the legal basis, Fråga coachen and Rapportera fel. A question without an answer says "Inget svar". The tools at the top are the other language, Spara (C14) and Lyssna. Föregående and Nästa stand side by side as in the exam, with Klar on the last one, and give the same light tick.
+- **The corrected overview**, which "Alla frågor" opens, and "Fel svar 3 av 20" over a question; from a question of the whole exam, Back leads there: "18 fel, 2 utan svar" over the answer sheet (C18) with the legend Fel, Utan svar and Rätt. A tap opens a question, and the button goes through the missed ones.
 - **Actions:** go through the questions, open the overview, save a question, open the law, ask the coach, report an error.
+- **Motion:** the question and the overview change places as in the exam (S12). The feedback stands in place when a question comes.
 - **Requirements:** SWR-APP-006, SWR-APP-021, SWR-APP-035, SWR-APP-053, SWR-APP-254.
 
 ### S16 Progress and readiness
@@ -822,7 +826,7 @@ These are the building blocks that the designer specifies with all their variant
 |---|---|---|---|---|
 | C01 | Screen frame (Screen) | All | With and without a back button and a title; scrolling content; light and dark | SWR-APP-073, SWR-APP-074 |
 | C02 | Back button (BackButton) | All but the home screen | Mirrored in Arabic; pressed | SWR-APP-060 |
-| C03 | Button (Button) | All | Primary, secondary and text; pressed, disabled and working | SWR-APP-070, SWR-APP-071 |
+| C03 | Button (Button) | All | Primary, secondary and text; pressed, disabled and working; two halves side by side, as Föregående and Nästa in an exam (D-187) | SWR-APP-070, SWR-APP-071 |
 | C04 | Text styles (AppText) | All | Display, title, question, body, small and muted, each at 100 % and 200 % | SWR-APP-073 |
 | C05 | Content text (ContentText) | Questions, options, explanations and signs | Left to right and right to left in either kind of interface | SWR-APP-061 |
 | C06 | Icon (Icon) | All | Mirrored when directional | SWR-APP-060 |
@@ -835,8 +839,8 @@ These are the building blocks that the designer specifies with all their variant
 | C13 | Read-aloud | S07, S08, S12 | Ready, reading, paused, and no voice installed, with help to install one | SWR-APP-064, SWR-APP-065, SWR-APP-066, SWR-APP-067 |
 | C14 | Save control | S07, S08 | Saved and not saved. Saved, the round fills in the part's ink with a white bookmark, and a note under the bar says "Sparad i Sparade frågor" for a moment, or "Borttagen från Sparade frågor" (the PO, 2026-12-22) | SWR-APP-006 |
 | C15 | Report control | S08, S15 | Rapportera fel with a speech bubble that holds an exclamation mark, because the flag means Markera (D-185). It opens S20 as a sheet over the answer (D-175) | SWR-APP-053 |
-| C16 | Remaining time | S12, S13 | Under the title of the screen, such as 42:18 kvar, in Prov's ink. In the last 5 minutes in orange on a light ground beside a clock, without motion (D-184) | SWR-APP-016, SWR-APP-250 |
-| C17 | Question position | S12, S15 | "Fråga 12 av 70" beside the close button, with Föregående and Översikt over the button. In the review of the missed questions, the place among them under it, such as "Fel svar 3 av 20" (D-184) | SWR-APP-019, SWR-APP-254 |
+| C16 | Remaining time | S12, S13 | A white pill of 46 dp across the page with a soft shadow, and in its middle the time in type of 28 dp, such as 42:18, between two thin lines that shorten toward it with the time left. Black on white until three tenths of the time are left. Then the time, the lines and the pill warm up more and more: orange on a pale orange when a tenth is left, and red on a pale red at the end, without animation, sound or haptic. It reads from left to right in every language (D-187) | SWR-APP-016, SWR-APP-250 |
+| C17 | Question position | S12, S15 | "Fråga 12 av 70" beside the round button, and under it the way to the overview in Prov's ink, with a small grid that stands for the overview everywhere: Översikt in an exam, and "Fel svar 3 av 20" in the review of the missed questions. A tap anywhere on the two lines opens it, and the press lights up behind the lower one (C49). Without the grid, the line only says where the learner is, because the page has another way there: "Sista frågan" on the last question, and "Hela provet" in the review of every question (D-187) | SWR-APP-019, SWR-APP-254 |
 | C18 | Answer sheet | S13, S15 | A bubble for each question in rows of seven, with its number: filled in Prov's purple when it is answered, white with a line when it is not, with a flag on its corner when it is marked, and with a ring for the question of now. Corrected: red for wrong, white with a red line without an answer, and pale green for right. A legend names the kinds, and the screen reader reads each question with its state (D-184) | SWR-APP-019, SWR-APP-247, SWR-APP-254 |
 | C19 | Result per test area | S14 | Five areas with the share of correct answers, each on a bar that is orange under the pass mark's share of the scored questions and green at or over it, with the pass mark marked on the bar and said in words, as in Här står du (C44, D-173), and with the stretch up to the pass mark in a pale tone (D-185) | SWR-APP-020, SWR-APP-212, SWR-APP-255 |
 | C20 | Progress per test area | S16 | Answered, share right, and change since 30 days earlier: up, down or no change. The share's bar, and the bar of each area's expected share in C21, is orange under the pass mark's share of the scored questions and green at or over it, with the pass mark marked on the bar and said in words (D-173) | SWR-APP-034, SWR-APP-212 |
@@ -992,3 +996,4 @@ Practical notes:
 | 0.53 | 2026-12-22 | D-183: the card on top of S39 Teorikunskap takes the shape of Övning's card, with a green bar of the moments understood out of all (WP-152). | The PO approved it on the phone the same day, and `s39-book-card.png` shows it.
 | 0.54 | 2026-12-23 | D-184: the design of Prov and of a whole exam, as the PO approved it: S33 is new, S11 is one sheet wherever an exam starts, S12 has Markera (C47) and an end without a result, S13 and S15 share the answer sheet (C18), S14 says Godkänd or Underkänd and leads to the moments behind the mistakes and to their practice, and S15 goes through the missed questions or all of them. D-185: each sentence of a head or a card on a row of its own, the stretch up to the pass mark in a pale tone, godkänt as the one name of the pass mark, buttons that name what they start (S43), Dina fel in place of Mina fel, idag and igår in one word, the test day on a leaf (C48) beside Din plan's title, and a speech bubble for Rapportera fel (C15). |
 | 0.55 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: a press has the shape of what the learner presses, with the ground of a press (C49) behind a row or a link, and S12 gives a click for each choice and a softer thud for Hoppa över, which do not tell the answer. |
+| 0.56 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: the time left (C16) is a clock of its own in the middle of S12 and S13, black at first, which warms up as the time runs out; Föregående and Nästa stand side by side (C03) with a light tick, also in S15; the heading of a question (C17) is the way to the overview, except on the last question; and S12 and S13 change places with the motion of the welcome tour. |

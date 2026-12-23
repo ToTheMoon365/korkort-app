@@ -833,7 +833,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const ROW2 = TOP + PH + 240, SIDE = X(8), SIDE_W = 460;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 200;
   title = "Prov: an exam, from Home's door to the review of its answers";
-  sub = `WP-126 (#279), approved by the PO on 2026-12-23 (D-184), in Prov's purple. The top row is Elin's way through an exam, and a ring marks where she taps. The bottom row holds the sheets and pages beside that way. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it. The question is a sample written from the law, with its picture first (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `WP-126 (#279), approved by the PO on 2026-12-23 (D-184), in Prov's purple, with the clock, the two buttons side by side and the way to the overview as the PO changed them on the phone the same day (D-187). The top row is Elin's way through an exam, and a ring marks where she taps. The bottom row holds the sheets and pages beside that way. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it. The question is a sample written from the law, with its picture first (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const row1 = [
     [EXAM_VIEW.home(), 'S01 Home', 'Elin taps Prov',
       `Prov's door says how her latest exam went.`],
@@ -842,11 +842,11 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     [EXAM_VIEW.sheet(), 'S11 The start', 'Starta provet',
       `One sheet, the same from Prov, Övning, Din plan and Home: what the exam holds, and what holds during it. From Din plan the text says why the plan has an exam today (D-170).`],
     [EXAM_VIEW.question(), 'S12 A question', 'an answer',
-      `The number of the question with the time left under it, where practice has its title and tally. Without an answer the button says Hoppa över and waits in white, so that no question is left by mistake.`],
-    [EXAM_VIEW.chosen(), 'S12 Answered and marked', 'Översikt',
-      `The answer takes Prov's purple and nothing tells whether it is right. The flag marks the question to look at again, as in the real test, and a short note says where to find it, as after Spara. Nästa turns blue.`],
+      `The way to the overview stands under the number of the question, and the time left in the middle. Without an answer the button says Hoppa över and waits in white, so that no question is left by mistake.`],
+    [EXAM_VIEW.chosen(), 'S12 Answered and marked', 'Nästa',
+      `The answer takes Prov's purple and nothing tells whether it is right. The flag marks the question to look at again, as in the real test, and a short note says where to find it, as after Spara. Nästa turns blue, beside Föregående.`],
     [EXAM_VIEW.overview(), 'S13 The overview', 'Lämna in provet',
-      `The whole answer sheet in one view: filled for an answer, white without one, a flag for a mark. The button takes her through the 6 that are left, and Lämna in provet stands over it. When none is left, the button is Lämna in provet.`],
+      `It comes in from the side while the clock stands still. The whole answer sheet in one view: filled for an answer, white without one, a flag for a mark. The button takes her through the 6 that are left, and Lämna in provet stands over it. When none is left, the button is Lämna in provet.`],
     [EXAM_VIEW.submit(), 'S13 To submit', 'Lämna in',
       `She has answered four more. The sheet says what is without an answer, what that means, and how much time she has.`],
     [EXAM_VIEW.result(), 'S14 The result', 'not passed',
@@ -859,12 +859,12 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       `The time is a fact until she taps it. Few learners need 75 or 90 minutes, and the app remembers the choice (SWR-APP-022).`],
     [EXAM_VIEW.leave(), 'S12 Leaving the exam', 'from the cross',
       `The cross never ends the exam at once. Fortsätt provet stands first. An exam left without a result is not in Dina prov, and its answers count as practice.`],
-    [EXAM_VIEW.low(), 'S12 Five minutes left', 'the time',
-      `The time gets a clock and the colour of what needs care (C16). Nothing blinks and nothing sounds.`],
+    [EXAM_VIEW.last(), 'S12 The last question', 'and the end of the time',
+      `The line under the number says that it is the last, so that the button is the only way to the overview. The clock is black at first. From 15 minutes left it warms up more and more: orange at 5 minutes, and red at the end (C16). Nothing blinks and nothing sounds.`],
     [EXAM_VIEW.resultEnd(), 'S14 The result', 'scrolled to the end',
       `The moments behind the mistakes, those with the most first, each with its state and the way to its lesson (S40). Then the two ways to go through the answers.`],
     [EXAM_VIEW.review(), 'S15 A wrong answer', 'from Fel svar',
-      `As practice shows an answer (S08): her answer, the right one, the explanation, one law and the coach. Spara and Rapportera fel are here and not in the exam. Föregående and Översikt keep their places.`],
+      `As practice shows an answer (S08): her answer, the right one, the explanation, one law and the coach. Spara and Rapportera fel are here and not in the exam. Föregående and Nästa keep their places, and the line under the number leads to the overview.`],
     [EXAM_VIEW.corrected(), 'S15 The sheet, corrected', 'from Alla frågor',
       `The same answer sheet comes back corrected. The mistakes stand out, and a tap on a number opens that question, so that she need not step through all 70.`],
     [EXAM_VIEW.passed(), 'S14 The result', 'passed',
@@ -872,7 +872,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   ];
   row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
   row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
-  const taps = ['Prov', 'Starta ett helt prov', 'Starta provet', 'an answer and the flag', 'Nästa, and then Översikt', 'Lämna in provet', 'Lämna in'], arrowY = TOP + 330;
+  const taps = ['Prov', 'Starta ett helt prov', 'Starta provet', 'an answer and the flag', 'Nästa, and at last Till översikten', 'Lämna in provet', 'Lämna in'], arrowY = TOP + 330;
   html.push(`<svg style="position:absolute;left:0;top:0" width="${SHEET_W}" height="${SHEET_H}" aria-hidden="true">${taps.map((_, i) => {
     const x1 = X(i) + PW + 16, x2 = X(i + 1) - 16;
     return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
@@ -889,7 +889,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <ul>
       <li><b>No help on the way:</b> no right or wrong, no sound and no haptic that tells, before the exam is submitted (SWR-APP-015).</li>
       <li><b>A mark on a question</b>, and a way back to it at the end.</li>
-      <li><b>The time</b> stands in the same place on every page of the exam and goes on outside the app (SWR-APP-016).</li>
+      <li><b>The time</b> stands in the middle, in the same place on every page of the exam, and goes on outside the app (SWR-APP-016).</li>
       <li><b>When the time runs out</b> the exam is submitted, and the result says so under the word.</li>
     </ul>
     <div class="gap"></div>
