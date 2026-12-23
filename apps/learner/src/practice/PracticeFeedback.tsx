@@ -22,9 +22,9 @@ import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { colours, minTouchSize, partSizes } from '../design/tokens';
 import type { PartColours } from '../home/parts';
-import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 
+import { explanationOf } from './explanation';
 import { provisionOf, rulesFirst } from './legalBasis';
 
 interface PracticeFeedbackProps {
@@ -57,11 +57,7 @@ export function PracticeFeedback({
   const { t } = useTranslation();
   const fit = useFit();
   const right = answer?.correct === true;
-  const explained = question.options.find((option) =>
-    answer === undefined ? option.correct : option.id === answer.answer,
-  );
-  const explanation =
-    explained?.explanation === undefined ? undefined : textIn(explained.explanation, language);
+  const explanation = explanationOf(question, answer?.answer, language);
   return (
     <View testID="practice-feedback-content">
       <View accessibilityLiveRegion="polite" style={[styles.head, { gap: 10 * fit }]}>

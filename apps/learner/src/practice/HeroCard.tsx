@@ -68,6 +68,7 @@ export function HeroCard({
           paddingTop: 16 * fit,
           paddingHorizontal: 16 * fit,
           paddingBottom: 18 * fit,
+          backgroundColor: look.tint,
           boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(30, 42, 59, 0.05), 0 8px 22px ${shadowOf(look.ink)}`,
         },
       ]}
@@ -202,7 +203,6 @@ export function ProgressMeter({ share, testID }: { share: number; testID?: strin
 const styles = StyleSheet.create({
   card: {
     overflow: 'hidden',
-    backgroundColor: partColours.practice.tint,
   },
   top: {
     flexDirection: 'row',

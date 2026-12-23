@@ -28,6 +28,7 @@ import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { AnswerPanel } from '../practice/AnswerPanel';
 import { EndOfSession } from '../practice/EndOfSession';
+import { explanationOf } from '../practice/explanation';
 import { PartQuestion } from '../practice/PartQuestion';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { QuestionTop, topType } from '../practice/QuestionTop';
@@ -255,7 +256,13 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
                 />
                 <ReadAloudButton
                   key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
-                  {...readAloudTexts(question, shown.language, answer?.answer)}
+                  {...readAloudTexts(
+                    question,
+                    shown.language,
+                    answer === undefined
+                      ? undefined
+                      : explanationOf(question, answer.answer, shown.language),
+                  )}
                   onNotice={setNotice}
                 />
               </>

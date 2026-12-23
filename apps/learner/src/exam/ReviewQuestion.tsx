@@ -19,6 +19,7 @@ import { useFit } from '../design/fit';
 import { ShortNote, useShortNote } from '../design/ShortNote';
 import { colours, pageMargin, spacing } from '../design/tokens';
 import { AnswerPanel } from '../practice/AnswerPanel';
+import { explanationOf } from '../practice/explanation';
 import { PartQuestion } from '../practice/PartQuestion';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { QuestionTop, topType } from '../practice/QuestionTop';
@@ -83,8 +84,6 @@ export function ReviewQuestion({
   const last = at === items.length - 1;
   const number = item?.number ?? 0;
   const total = review.items.length;
-  // Read-aloud reads the explanation that the panel shows.
-  const explained = answer?.answer ?? question?.options.find((option) => option.correct)?.id;
 
   function go(to: number) {
     onGo(to);
@@ -148,7 +147,11 @@ export function ReviewQuestion({
                   />
                   <ReadAloudButton
                     key={`${question.id}-${shown.language}`}
-                    {...readAloudTexts(question, shown.language, explained)}
+                    {...readAloudTexts(
+                      question,
+                      shown.language,
+                      explanationOf(question, answer?.answer, shown.language),
+                    )}
                     onNotice={(text) => {
                       setNotice(text);
                       if (text === undefined) return;

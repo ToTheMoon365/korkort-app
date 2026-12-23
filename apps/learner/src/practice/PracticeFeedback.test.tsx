@@ -65,7 +65,7 @@ describe('explanation (SWR-APP-009, SWR-APP-021)', () => {
 
     expect(screen.getByRole('header', { name: 'Inget svar' })).toBeOnTheScreen();
     expect(screen.getByTestId('practice-explanation')).toHaveTextContent(
-      'Rätt. Den som har den andra till höger har väjningsplikt.',
+      'Den som har den andra till höger har väjningsplikt.',
     );
   });
 

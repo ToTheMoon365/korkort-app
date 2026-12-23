@@ -97,8 +97,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
   },
+  // The ground goes a little over and under the line, which keeps its height,
+  // so that the title above it does not move.
   low: {
     paddingVertical: 1,
+    marginVertical: -1,
   },
   clock: {
     flexDirection: 'row',
