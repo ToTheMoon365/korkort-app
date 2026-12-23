@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.76
+version: 1.77
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 212 test cases: 32 unit, 71 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 213 test cases: 32 unit, 72 component, 8 integration, 89 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -348,13 +348,13 @@ level: component
 status: passed
 ```
 
-### TC-APP-206 The last five minutes
+### TC-APP-206 Time that runs out
 
-Let the time of an exam go from 5 minutes and 1 second left to 5 minutes, on a question and on the overview. Expected: at 5:01 the time stands in Prov's colour; from 5:00 it stands in orange with a clock, without motion, sound or haptic, and TalkBack reads the time left as before.
+Let the time of an exam of 10 minutes go from the start to its last second, on a question and on the overview. Expected: the time stands in black on white until 3:00, changes more and more after that, stands in orange at 1:00 and is almost red at 0:01, without animation, sound or haptic. The lines beside it are as long as the share of the time left, the time has a contrast of at least 4.5 to 1 on its ground all the way, and TalkBack reads the time left as before.
 
 ```test
 id: TC-APP-206
-title: The last five minutes
+title: Time that runs out
 verifies: SWR-APP-250, SYS-015
 level: component
 status: passed
@@ -422,12 +422,24 @@ status: passed
 
 ### TC-APP-212 Haptics of an exam
 
-Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, and leave the next question with Hoppa över. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, the same option again and Nästa give none, and Hoppa över gives another. None of them is a haptic of practice. With Vibrationer off, nothing gives a haptic.
+Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, go back with Föregående, and leave a question with Hoppa över. Submit the exam, and go through its wrong answers with Nästa and Föregående. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, the same option again gives none, Hoppa över gives another, and Nästa and Föregående a third one, the same both ways, after a right and a wrong answer, and in the review. None of them is a haptic of practice. With Vibrationer off, nothing gives a haptic.
 
 ```test
 id: TC-APP-212
 title: Haptics of an exam
 verifies: SWR-APP-257, SWR-APP-015
+level: component
+status: passed
+```
+
+### TC-APP-213 Between a question and the overview
+
+Start an exam of the test package. Open the overview from the first question and go back, then go on to the last question and open the overview there. Hold the move at several points of its way, in Swedish, in Arabic and with reduced motion. Expected: Föregående is dimmed on the first question. Every question has one way to the overview: Översikt under its number, and on the last question, which says Sista frågan there, the button Till översikten. The overview stands ready before the tap, one clock stands over both, and TalkBack and touches reach only the page that shows. The two pages move side by side and never over each other, at least one of them shows at every point, and the words at the top change where they stand. In Arabic the overview comes from the left, and with reduced motion the pages only fade.
+
+```test
+id: TC-APP-213
+title: Between a question and the overview
+verifies: SWR-APP-019, SYS-016
 level: component
 status: passed
 ```
@@ -2685,3 +2697,4 @@ status: passed
 | 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-133 and TC-APP-201 expect a question without an answer among the mistakes in the plan too. TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-008 expects one link that names the first source reference and reads them all, as the PO approved it in D-176. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |
 | 1.75 | 2026-12-23 | TC-APP-198 to TC-APP-211 passed: the tests named after them in `examPage.test.tsx`, `exam.test.tsx`, `examResult.test.tsx`, `StartScreen.test.tsx`, `practice.test.tsx` and `plan.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/exam/exams.test.ts`, `apps/learner/src/practice/PartQuestion.test.tsx`, `apps/learner/src/practice/PracticeFeedback.test.tsx` and `apps/learner/src/design/PassBar.test.tsx`, and in `packages/local-store/test/exams.test.ts` (WP-126). |
 | 1.76 | 2026-12-23 | D-186: TC-APP-212 tests the haptics of an exam (SWR-APP-257). It passed: the tests named after it in `apps/learner/src/screens/haptics.test.tsx` (WP-126). |
+| 1.77 | 2026-12-23 | D-187: TC-APP-206, before called The last five minutes, follows the colours of the time left from the start of an exam to its end, TC-APP-212 also tests the haptic of Nästa and Föregående, and TC-APP-213 tests the ways between a question and the overview (SWR-APP-250, SWR-APP-257, SWR-APP-019). They passed: the tests named after them in `exam.test.tsx` and `haptics.test.tsx` in `apps/learner/src/screens/`, and in `timeLook.test.ts` and `levels.test.tsx` in `apps/learner/src/exam/` (WP-126). |
