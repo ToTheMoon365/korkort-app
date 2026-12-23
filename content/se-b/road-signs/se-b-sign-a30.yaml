@@ -1,0 +1,36 @@
+kind: road-sign
+id: se-b-sign-a30
+package: se-b
+version: 1
+state: draft
+code: A30
+category: warning
+name:
+  sv: 'Varning för cirkulationsplats'
+meaning:
+  sv: 'Du kommer till en cirkulationsplats. När du kör in i den har du väjningsplikt mot fordon som redan är där.'
+image: media/sign-a30-1.svg
+similar: [se-b-sign-d3]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 22 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z
+  - version: 1
+    language: sv
+    against: Trafikförordningen (1998:1276) 3 kap. 22 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

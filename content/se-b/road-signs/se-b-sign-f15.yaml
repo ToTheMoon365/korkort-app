@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-f15
+package: se-b
+version: 1
+state: draft
+code: F15
+category: direction
+name:
+  sv: 'Omledning'
+meaning:
+  sv: 'Visar den permanenta omledningsvägen för en numrerad väg.'
+image: media/sign-f15-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

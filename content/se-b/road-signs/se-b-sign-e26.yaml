@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-e26
+package: se-b
+version: 1
+state: draft
+code: E26
+category: information
+name:
+  sv: 'Tunnel'
+meaning:
+  sv: 'Här är en tunnel. Märket visar hur lång den är, och inne i tunneln hur långt som är kvar.'
+image: media/sign-e26-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+origin:
+  work: original
+  ai: true

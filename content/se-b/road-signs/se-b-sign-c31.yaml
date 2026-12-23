@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c31
+package: se-b
+version: 1
+state: draft
+code: C31
+category: prohibition
+name:
+  sv: 'Hastighetsbegränsning'
+meaning:
+  sv: 'Du får inte köra fortare än siffran visar. Det gäller tills en annan hastighet är utmärkt.'
+image: media/sign-c31-3.svg
+similar: [se-b-sign-c32, se-b-sign-e11, se-b-sign-e13]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

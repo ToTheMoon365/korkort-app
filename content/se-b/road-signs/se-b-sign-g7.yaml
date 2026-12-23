@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-g7
+package: se-b
+version: 1
+state: draft
+code: G7
+category: service
+name:
+  sv: 'Busstation'
+meaning:
+  sv: 'Här finns en busstation där flera busslinjer möts.'
+image: media/sign-g7.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 22 §
+origin:
+  work: original
+  ai: true

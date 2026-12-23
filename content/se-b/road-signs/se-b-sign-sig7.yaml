@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-sig7
+package: se-b
+version: 1
+state: draft
+code: SIG7
+category: signals
+name:
+  sv: 'Grön gångsignal'
+meaning:
+  sv: 'Gående får gå över. När signalen blinkar grönt blir den snart röd.'
+image: media/sign-sig7-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 8 §
+origin:
+  work: original
+  ai: true

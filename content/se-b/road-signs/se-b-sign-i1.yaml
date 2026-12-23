@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-i1
+package: se-b
+version: 1
+state: draft
+code: I1
+category: service
+name:
+  sv: 'Turistväg'
+meaning:
+  sv: 'Visar en väg eller vägsträcka som är intressant för turister.'
+image: media/sign-i1-1.svg
+similar: [se-b-sign-i2]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 26 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-j2
+package: se-b
+version: 1
+state: draft
+code: J2
+category: service
+name:
+  sv: 'Upplysningsmärke'
+meaning:
+  sv: 'Ger viktig information om framkomligheten eller säkerheten som inget annat märke kan ge.'
+image: media/sign-j2-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 27 §
+origin:
+  work: original
+  ai: true

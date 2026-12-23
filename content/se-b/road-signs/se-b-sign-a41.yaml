@@ -1,0 +1,26 @@
+kind: road-sign
+id: se-b-sign-a41
+package: se-b
+version: 1
+state: draft
+code: A41
+category: warning
+name:
+  sv: 'Varning för olycka'
+meaning:
+  sv: 'En olycka har hänt längre fram.'
+image: media/sign-a41.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

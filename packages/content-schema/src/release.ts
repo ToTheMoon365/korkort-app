@@ -24,10 +24,12 @@ import { formatSourceReference } from './sources.ts';
  * Grows when the shape of a release changes, so that a reader can tell the
  * shapes apart. Format 2 added the category and meaning of each road sign and
  * the road sign categories of the package (WP-014), format 3 the free tier
- * of the package (WP-085), format 4 its moments (WP-124), and format 5 the
- * lessons of the moments with their checks (WP-129).
+ * of the package (WP-085), format 4 its moments (WP-124), format 5 the
+ * lessons of the moments with their checks (WP-129), and format 6 the signs
+ * that are easily confused, and the description and the moment of each road
+ * sign category (WP-154).
  */
-export const releaseFormat = 5;
+export const releaseFormat = 6;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -188,7 +190,8 @@ export function buildRelease(
   const lessons = byId(released.filter((item) => item.kind === 'lesson'));
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
-  problems.push(...checkSignCategories(definition, roadSigns));
+  problems.push(...checkSignCategories(definition, roadSigns, moments));
+  problems.push(...checkSimilarSigns(roadSigns));
   problems.push(...checkFreeTier(definition, questions));
   problems.push(...checkMoments(definition, moments));
   problems.push(...checkMomentsOfQuestions(questions, moments));
@@ -361,10 +364,21 @@ function checkFreeTier(definition: ContentPackage, questions: Question[]): Conte
   return problems;
 }
 
-/** A sign in a category that the package does not define would be missing from the library (SWR-CMS-051). */
-function checkSignCategories(definition: ContentPackage, signs: RoadSign[]): ContentProblem[] {
+/**
+ * A sign in a category that the package does not define would be missing from
+ * the library (SWR-CMS-051). A category whose moment is not in the release would
+ * open no lesson, and one whose sign is not among its own would have no picture
+ * (SWR-CMS-065).
+ */
+function checkSignCategories(
+  definition: ContentPackage,
+  signs: RoadSign[],
+  moments: Moment[],
+): ContentProblem[] {
   const categories = new Set(definition.roadSignCategories.map(({ id }) => id));
-  return signs
+  const categoryOf = new Map(signs.map(({ id, category }) => [id, category]));
+  const released = new Set(moments.map(({ id }) => id));
+  const problems: ContentProblem[] = signs
     .filter(({ category }) => !categories.has(category))
     .map((sign) => ({
       item: sign.id,
@@ -372,6 +386,42 @@ function checkSignCategories(definition: ContentPackage, signs: RoadSign[]): Con
       message: `names road sign category ${sign.category}, which the package does not have`,
       requirement: 'SWR-CMS-051',
     }));
+  definition.roadSignCategories.forEach(({ id, moment, sign }, index) => {
+    const report = (field: string, message: string): void => {
+      problems.push({
+        item: definition.id,
+        path: `roadSignCategories[${String(index)}].${field}`,
+        message,
+        requirement: 'SWR-CMS-065',
+      });
+    };
+    if (moment !== undefined && !released.has(moment)) {
+      report('moment', `names moment ${moment}, which the release does not contain`);
+    }
+    if (categoryOf.get(sign) !== id) {
+      report('sign', `names road sign ${sign}, which the release does not have in the category`);
+    }
+  });
+  return problems;
+}
+
+/** Practice sets a sign against the signs that it is easily taken for, so they are in the release too (SWR-CMS-065). */
+function checkSimilarSigns(signs: RoadSign[]): ContentProblem[] {
+  const released = new Set(signs.map(({ id }) => id));
+  return signs.flatMap((sign) =>
+    sign.similar.flatMap((other, index) =>
+      released.has(other)
+        ? []
+        : [
+            {
+              item: sign.id,
+              path: `similar[${String(index)}]`,
+              message: `names road sign ${other}, which the release does not contain`,
+              requirement: 'SWR-CMS-065',
+            },
+          ],
+    ),
+  );
 }
 
 /**

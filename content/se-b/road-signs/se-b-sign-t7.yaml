@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-t7
+package: se-b
+version: 1
+state: draft
+code: T7
+category: additional
+name:
+  sv: 'Rörelsehindrade'
+meaning:
+  sv: 'Bara den som har parkeringstillstånd för rörelsehindrade får parkera här.'
+image: media/sign-t7.svg
+similar: [se-b-sign-m33]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 13 kap. 8 §
+origin:
+  work: original
+  ai: true

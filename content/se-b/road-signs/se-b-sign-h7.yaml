@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-h7
+package: se-b
+version: 1
+state: draft
+code: H7
+category: service
+name:
+  sv: 'Hotell'
+meaning:
+  sv: 'Här finns ett hotell.'
+image: media/sign-h7-1.svg
+similar: [se-b-sign-h8, se-b-sign-h24]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 24 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m22
+package: se-b
+version: 1
+state: draft
+code: M22
+category: road-markings
+name:
+  sv: 'Förbud mot att parkera'
+meaning:
+  sv: 'Du får inte parkera här. Linjen är gul och streckad, och kan också visa var en busshållplats är.'
+image: media/sign-m22-1.svg
+similar: [se-b-sign-m23, se-b-sign-c35]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

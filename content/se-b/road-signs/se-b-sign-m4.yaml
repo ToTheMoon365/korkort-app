@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-m4
+package: se-b
+version: 1
+state: draft
+code: M4
+category: road-markings
+name:
+  sv: 'Ledlinje'
+meaning:
+  sv: 'Visar en lämplig väg genom en svår korsning.'
+image: media/sign-m4-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 4 §
+origin:
+  work: original
+  ai: true

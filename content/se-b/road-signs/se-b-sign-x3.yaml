@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-x3
+package: se-b
+version: 1
+state: draft
+code: X3
+category: signals
+name:
+  sv: 'Markeringsskärm för sidohinder, farthinder med mera'
+meaning:
+  sv: 'Visar vägens kant, eller skiljer trafikriktningar åt. Kör på den sida som de gula fälten lutar ned mot.'
+image: media/sign-x3-1.svg
+similar: [se-b-sign-y4]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 5 kap. 1 §
+origin:
+  work: original
+  ai: true

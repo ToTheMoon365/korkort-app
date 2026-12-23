@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-m13
+package: se-b
+version: 1
+state: draft
+code: M13
+category: road-markings
+name:
+  sv: 'Stopplinje'
+meaning:
+  sv: 'Visar var du ska stanna för ett vägmärke, en trafiksignal eller en ljussignal vid järnväg.'
+image: media/sign-m13-1.svg
+similar: [se-b-sign-m14, se-b-sign-m32]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 8 §
+origin:
+  work: original
+  ai: true

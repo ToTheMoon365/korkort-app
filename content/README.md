@@ -10,6 +10,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 | [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
 | [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |
 | [se-b/lessons/](se-b/lessons/) | Kortklar's own lessons, one file per moment, each with its check |
+| [se-b/road-signs/](se-b/road-signs/) | The road signs, road markings and signals, one file each, named after the code |
 | [se-b/media/](se-b/media/) | The pictures that the items show, as SVG files: the road signs come from Transportstyrelsen |
 
 [tools/content/se-b.test.ts](../tools/content/se-b.test.ts) checks the package in every pull request. It checks that:
@@ -21,7 +22,8 @@ This folder holds the study content of the packages, in the file format of [@kor
 - the course plan has its 50 goals, every goal is covered by a moment, and each moment cites the sections of its goals;
 - the knowledge point of every question belongs to exactly one moment of its test area;
 - each moment has a place of its own in the plan, and in the book of its test area;
-- each lesson teaches one moment, backs every paragraph with a source, and has a check of three to five questions.
+- each lesson teaches one moment, backs every paragraph with a source, and has a check of three to five questions;
+- each road sign has a code, a picture and a meaning of its own, and the warning signs come first of the groups, because they are free.
 
 ## The exam format
 
@@ -88,6 +90,24 @@ Kortklar writes its own lessons (D-152). A lesson teaches one moment in short pa
 
 The writing rules below hold for lessons too: make no claim stronger than the source, and add the condition under which a rule holds.
 
+## How a road sign is made
+
+The library shows each road sign with its picture, its name and what it means (SYS-041), and practice asks for them both ways (SYS-042). A sign is made from the regulation and not from a question or a book (D-189). The flow follows D-037, like the flow of a question.
+
+1. **Source.** The name and the meaning come from the tables of vägmärkesförordningen, whose sections are in `provisions/`. The name is the regulation's own. A meaning that says what the driver must do also cites the section of trafikförordningen that says so.
+2. **Write.** An AI agent writes the meaning in Swedish as a draft at version 1, with `origin: { work: original, ai: true }`:
+   - what the sign tells the driver, in at most 150 characters and in words that a 17-year-old understands;
+   - the conditions of the regulation, such as that a sign can give another distance or time on an additional plate;
+   - nothing about the picture that the regulation does not say, unless the picture itself shows it;
+   - in `similar`, the signs that a learner easily takes it for, because they look alike or mean nearly the same. A pair is named on one of the two signs, and the app reads it both ways.
+3. **Check.** A second agent, which did not write the text, reads the wording of every cited section and checks that the meaning is right, that no condition that a driver needs is missing, that it is not stronger than the source, that the picture is the picture of the sign, that the similar signs are easy to mix up, and that the Swedish is correct. A text that fails is fixed and checked again, by an agent that wrote none of the fix.
+4. **Record.** When the text passes, add a verification record for its Swedish text against each cited section. A sign without its check stays a draft without a record, and 284 of the signs of car B wait for theirs (D-195, WP-157).
+5. **Translate and approve.** The other languages and the PO's approval follow as for the questions.
+
+`package.yaml` holds the ten groups in `roadSignCategories`, in the order of the regulation. Each has its official name, two sentences on how to know its signs on the road, the moment whose lesson teaches them and the sign that stands for the group in a list. The signs of the first group are free for everyone, so the warning signs stay first (D-189, D-193).
+
+Some signs of the regulation are left out: E35, T23, M19a and M20a, because Transportstyrelsen's pages have no picture of them, Y2, because it is a sound, F34 to F38, which lead people who walk and cycle, and the symbols of the letter S, which only stand on other signs.
+
 ## The pictures of road signs
 
 The road signs in `se-b/media/` are Transportstyrelsen's own sign files, from its pages of road signs, such as [the warning signs](https://www.transportstyrelsen.se/sv/vagtrafik/trafikregler-och-vagmarken/vagmarken/varningsmarken/). Its press page says that the files may be downloaded and used freely, without its approval, and asks that the signs are shown only in their right context, because their message is important. The files of the warning signs in the warning-signs lesson were retrieved on 2026-12-21.
@@ -104,6 +124,12 @@ Transportstyrelsen only outlines five pictures, T1, T2, T6, T22 and X8, because 
 
 ```sh
 pnpm content:sign t2-1.eps content/se-b/media/sign-t2-1.svg yellow red yellow black yellow
+```
+
+The white police cars, and the white hands and clothes of the police and the guards, are contours that print shows and a phone does not. With `--contours`, the command draws those thin lines thick enough for a phone. P1 to P5, P8 to P11 and V1 to V3 are made so, and without the lines P8 and P10 look the same:
+
+```sh
+pnpm content:sign --contours p8.eps content/se-b/media/sign-p8-1.svg
 ```
 
 A file is named after the sign's code and Transportstyrelsen's variant, such as `sign-a1-1.svg` for A1-1. A lesson names the sign and its code in the text, and its text alternative says what the picture shows.

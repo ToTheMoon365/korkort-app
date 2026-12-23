@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-e9
+package: se-b
+version: 1
+state: draft
+code: E9
+category: information
+name:
+  sv: 'Gångfartsområde'
+meaning:
+  sv: 'Gångfartsområdet börjar här. Kör inte fortare än gångfart och väj för gående. Du får inte parkera.'
+image: media/sign-e9-1.svg
+similar: [se-b-sign-e10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 8 kap. 1 §
+origin:
+  work: original
+  ai: true

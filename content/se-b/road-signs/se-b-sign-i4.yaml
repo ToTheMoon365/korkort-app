@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-i4
+package: se-b
+version: 1
+state: draft
+code: I4
+category: service
+name:
+  sv: 'Världsarv'
+meaning:
+  sv: 'Visar ett världsarv som Unesco har utsett.'
+image: media/sign-i4-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 26 §
+origin:
+  work: original
+  ai: true

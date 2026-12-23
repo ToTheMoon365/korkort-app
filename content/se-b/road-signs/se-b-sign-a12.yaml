@@ -1,0 +1,26 @@
+kind: road-sign
+id: se-b-sign-a12
+package: se-b
+version: 1
+state: draft
+code: A12
+category: warning
+name:
+  sv: 'Varning för stenras'
+meaning:
+  sv: 'Stenar kan rasa ner, och stenar från ett ras kan ligga på vägen.'
+image: media/sign-a12-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

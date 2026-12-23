@@ -1,0 +1,26 @@
+kind: provision
+id: trafikforordningen-8-1
+package: se-b
+name: Trafikförordningen
+number: 1998:1276
+section: 8 kap. 1 §
+wording: |-
+  På en gågata och i ett gångfartsområde gäller följande.
+
+  1. Fordon får inte föras med högre hastighet än gångfart.
+
+  2. Fordon får inte parkeras.
+
+  3. Fordonsförare har väjningsplikt mot gående.
+
+  På en gågata får motordrivna fordon inte föras annat än för att korsa den. Sådana fordon får dock föras på gågator om det behövs för
+
+  1. varuleveranser till eller från butiker eller motsvarande vid gågatan,
+
+  2. transporter av gods eller boende till eller från adress vid gågatan,
+
+  3. transporter av gäster till eller från hotell eller motsvarande vid gågatan, eller
+
+  4. transporter av sjuka eller rörelsehindrade personer till eller från adress vid gågatan.
+source: https://data.riksdagen.se/dokument/sfs-1998-1276.text
+retrieved: 2026-12-22

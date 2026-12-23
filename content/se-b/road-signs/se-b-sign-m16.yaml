@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-m16
+package: se-b
+version: 1
+state: draft
+code: M16
+category: road-markings
+name:
+  sv: 'Cykelpassage eller cykelöverfart'
+meaning:
+  sv: 'Här är en cykelpassage. Sitter märket Cykelöverfart här är det en cykelöverfart.'
+image: media/sign-m16-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 8 §
+origin:
+  work: original
+  ai: true

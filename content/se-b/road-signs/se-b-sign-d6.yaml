@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-d6
+package: se-b
+version: 1
+state: draft
+code: D6
+category: mandatory
+name:
+  sv: 'Påbjuden gång- och cykelbana'
+meaning:
+  sv: 'Gående och cyklande delar på samma bana. Moped klass II får också köra här, om inte en tilläggstavla säger annat.'
+image: media/sign-d6-1.svg
+similar: [se-b-sign-d7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

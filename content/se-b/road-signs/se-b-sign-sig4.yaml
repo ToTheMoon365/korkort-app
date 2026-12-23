@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-sig4
+package: se-b
+version: 1
+state: draft
+code: SIG4
+category: signals
+name:
+  sv: 'Gul signal'
+meaning:
+  sv: 'Stanna, om du inte har hunnit så långt fram att det blir farligt.'
+image: media/sign-sig4-1.svg
+similar: [se-b-sign-sig5]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 3 kap. 6 §
+origin:
+  work: original
+  ai: true

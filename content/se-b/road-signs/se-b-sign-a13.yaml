@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-a13
+package: se-b
+version: 1
+state: draft
+code: A13
+category: warning
+name:
+  sv: 'Varning för övergångsställe'
+meaning:
+  sv: 'Du kommer till ett övergångsställe. Det blå märket B3 visar själva övergångsstället.'
+image: media/sign-a13-1.svg
+similar: [se-b-sign-a14, se-b-sign-b3]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 6 §
+origin:
+  work: original
+  ai: true

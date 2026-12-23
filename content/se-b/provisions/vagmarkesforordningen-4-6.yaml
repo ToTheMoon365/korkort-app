@@ -1,0 +1,21 @@
+kind: provision
+id: vagmarkesforordningen-4-6
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 4 kap. 6 §
+# The wording in force from 2027-01-05, after Förordning (2026:2156).
+wording: |-
+  Heldragna linjer är följande.
+
+  M8 Heldragen linje
+  Markeringen anger att bestämmelserna i 3 kap. 11 § eller 12 § fjärde stycket trafikförordningen (1998:1276) eller föreskrifter meddelade med stöd av den förordningen är tillämpliga.
+  Heldragen linje kan vara heldragen mittlinje, heldragen körfältslinje eller heldragen kantlinje.
+  Heldragen körfältslinje och heldragen kantlinje är enkel.
+  Heldragen mittlinje kan vara såväl enkel som dubbel.
+
+  M9 Spärrområde
+  Markeringen anger ett område där fordon inte får föras enligt 3 kap. 11 § trafikförordningen.
+  Markeringen består av vinklade eller snedställda streck beroende på förhållandena på platsen. Del av eller hela området kan utföras i vitt.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

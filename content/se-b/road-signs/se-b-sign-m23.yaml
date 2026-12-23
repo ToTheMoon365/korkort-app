@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-m23
+package: se-b
+version: 1
+state: draft
+code: M23
+category: road-markings
+name:
+  sv: 'Förbud mot att stanna och parkera eller att parkera'
+meaning:
+  sv: 'Förstärker den gula linje som förbjuder att parkera, eller att stanna och parkera.'
+image: media/sign-m23-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 4 kap. 9 §
+origin:
+  work: original
+  ai: true

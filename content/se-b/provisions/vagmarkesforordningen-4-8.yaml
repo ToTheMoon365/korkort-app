@@ -1,0 +1,31 @@
+kind: provision
+id: vagmarkesforordningen-4-8
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 4 kap. 8 §
+wording: |-
+  Tvärgående markeringar är följande.
+
+  M13 Stopplinje
+  Markeringen anger var ett fordon ska stannas enligt ett vägmärke, en trafiksignal eller Y1, ljussignal.
+
+  M14 Väjningslinje
+  Markeringen anger den linje som fordon inte bör passera när föraren iakttar väjningsplikt.
+
+  M15 Övergångsställe
+  Markeringen anger ett övergångsställe och är utförd där märke B3, övergångsställe, är uppsatt.
+
+  M16 Cykelpassage eller cykelöverfart
+  Markeringen anger en cykelpassage eller en cykelöverfart där märke B8, cykelöverfart, är uppsatt.
+  Om markeringen avser en cykelöverfart ska den kombineras med markeringen M14, väjningslinje.
+  Markeringen M15, övergångsställe, får utgöra en av begränsningslinjerna till en cykelpassage eller en cykelöverfart.
+
+  M17 Farthinder
+  Markeringen anger ett farthinder i form av gupp, grop eller liknande.
+
+  17a Cykelbox
+  Markeringen anger lämplig placering för cyklande och förare av moped klass II.
+  Markeringen får anpassas efter förhållandena på platsen.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

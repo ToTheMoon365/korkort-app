@@ -1,0 +1,10 @@
+kind: provision
+id: vagmarkesforordningen-3-13
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 3 kap. 13 §
+wording: |-
+  En körfältssignal gäller förare av fordon i det körfält som signalen är uppsatt över.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

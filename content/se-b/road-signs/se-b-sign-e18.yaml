@@ -1,0 +1,22 @@
+kind: road-sign
+id: se-b-sign-e18
+package: se-b
+version: 1
+state: draft
+code: E18
+category: information
+name:
+  sv: 'Mötesplats'
+meaning:
+  sv: 'Här är en mötesplats. Du får inte parkera på den.'
+image: media/sign-e18-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 55 §
+origin:
+  work: original
+  ai: true

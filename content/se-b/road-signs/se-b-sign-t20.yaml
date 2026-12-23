@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-t20
+package: se-b
+version: 1
+state: draft
+code: T20
+category: additional
+name:
+  sv: 'Parkeringsbiljett'
+meaning:
+  sv: 'Det är gratis att parkera, men du ska ha en parkeringsbiljett.'
+image: media/sign-t20.svg
+similar: [se-b-sign-t17]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

@@ -18,6 +18,7 @@ meaning:
   ar: علامة الاختبار Z7 تبين قاعدة الاختبار 9.7.
   so: Calaamadda tijaabada Z7 waxay muujisaa xeerka tijaabada 9.7.
 image: media/sign-z7.svg
+similar: [ test-sign-11 ]
 sources:
   - name: Testförordningen
     number: 2026:1

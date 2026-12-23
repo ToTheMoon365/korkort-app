@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c15
+package: se-b
+version: 1
+state: draft
+code: C15
+category: prohibition
+name:
+  sv: 'Förbud mot gångtrafik'
+meaning:
+  sv: 'Det är förbjudet att gå här.'
+image: media/sign-c15-1.svg
+similar: [se-b-sign-d5]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

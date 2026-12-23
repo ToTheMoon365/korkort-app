@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-e8
+package: se-b
+version: 1
+state: draft
+code: E8
+category: information
+name:
+  sv: 'Gågata upphör'
+meaning:
+  sv: 'Gågatan slutar här.'
+image: media/sign-e8-1.svg
+similar: [se-b-sign-e10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+origin:
+  work: original
+  ai: true

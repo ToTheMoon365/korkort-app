@@ -81,6 +81,7 @@ export function approvedRoadSign(id = 'sign-1'): object {
     name: inAllLanguages('Warning for a bend'),
     meaning: inAllLanguages('A dangerous bend ahead'),
     image: 'media/sign-a1.svg',
+    similar: ['sign-9'],
     sources: [{ name: 'Vägmärkesförordningen', number: '2007:90', section: '2 kap. 2 §' }],
     origin: { work: 'free-source', source: 'Vägmärkesförordningen (2007:90), bilaga 1', ai: false },
     verifications: passedRecords(1, [

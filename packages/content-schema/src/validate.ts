@@ -75,7 +75,7 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   const byField = typeof field === 'string' ? fieldRequirements[field] : undefined;
   if (byField !== undefined) return byField;
   if (kind === 'package') return packageRequirement(path);
-  if (kind === 'road-sign') return 'SWR-CMS-049';
+  if (kind === 'road-sign') return field === 'similar' ? 'SWR-CMS-062' : 'SWR-CMS-049';
   if (kind === 'provision') return 'SWR-CMS-004';
   if (kind === 'course-plan') return 'SWR-CMS-056';
   if (kind === 'moment') return field === 'goals' ? 'SWR-CMS-056' : 'SWR-CMS-055';
@@ -85,8 +85,12 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
 }
 
 function packageRequirement(path: readonly PropertyKey[]): string {
-  const [field, child] = path;
-  if (field === 'roadSignCategories') return 'SWR-CMS-050';
+  const [field, child, part] = path;
+  if (field === 'roadSignCategories') {
+    if (part === 'about') return 'SWR-CMS-063';
+    if (part === 'moment') return 'SWR-CMS-064';
+    return part === 'sign' ? 'SWR-CMS-066' : 'SWR-CMS-050';
+  }
   if (field === 'freeTier') return child === 'examFormat' ? 'SWR-CMS-053' : 'SWR-CMS-038';
   return 'SWR-CMS-036';
 }

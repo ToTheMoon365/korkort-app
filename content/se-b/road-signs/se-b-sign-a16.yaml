@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-a16
+package: se-b
+version: 1
+state: draft
+code: A16
+category: warning
+name:
+  sv: 'Varning för cyklande och mopedförare'
+meaning:
+  sv: 'Cyklande eller mopedförare korsar ofta vägen här, eller kör in på den.'
+image: media/sign-a16-1.svg
+similar: [se-b-sign-b8, se-b-sign-d4, se-b-sign-c10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true

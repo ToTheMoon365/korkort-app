@@ -18,6 +18,7 @@ meaning:
   ar: علامة الاختبار Z1 تبين قاعدة الاختبار 9.1.
   so: Calaamadda tijaabada Z1 waxay muujisaa xeerka tijaabada 9.1.
 image: media/sign-z1.svg
+similar: [ test-sign-02, test-sign-03 ]
 sources:
   - name: Testförordningen
     number: 2026:1

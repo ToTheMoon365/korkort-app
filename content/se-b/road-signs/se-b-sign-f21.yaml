@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-f21
+package: se-b
+version: 1
+state: draft
+code: F21
+category: direction
+name:
+  sv: 'Körfältsindelning före korsning'
+meaning:
+  sv: 'Visar vilket körfält som är lämpligt för varje håll i korsningen.'
+image: media/sign-f21-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

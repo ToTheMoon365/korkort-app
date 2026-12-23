@@ -14,8 +14,19 @@ const definition = {
     { id: 'area-2', name: inAllLanguages('Area 2') },
   ],
   roadSignCategories: [
-    { id: 'warning', name: inAllLanguages('Warning signs') },
-    { id: 'prohibitory', name: inAllLanguages('Prohibitory signs') },
+    {
+      id: 'warning',
+      name: inAllLanguages('Warning signs'),
+      about: inAllLanguages('A triangle with a red border'),
+      moment: 'moment-1',
+      sign: 'sign-1',
+    },
+    {
+      id: 'prohibitory',
+      name: inAllLanguages('Prohibitory signs'),
+      about: inAllLanguages('A circle with a red border'),
+      sign: 'sign-2',
+    },
   ],
   examFormat: {
     questions: 8,
@@ -81,6 +92,22 @@ describe('package definitions', () => {
     ]);
     expect(problems(removed(definition, 'roadSignCategories', 0, 'id'))).toEqual([
       'se-b: roadSignCategories[0].id: is required (SWR-CMS-050)',
+    ]);
+  });
+
+  it('TC-CMS-039 requires a description in every content language and a sign of each road sign category, and no moment', () => {
+    expect(problems(removed(definition, 'roadSignCategories', 1, 'about'))).toEqual([
+      'se-b: roadSignCategories[1].about: is required (SWR-CMS-063)',
+    ]);
+    expect(problems(removed(definition, 'roadSignCategories', 0, 'about', 'so'))).toEqual([
+      'se-b: roadSignCategories[0].about.so: the description of road sign category warning lacks Somali (SWR-CMS-063)',
+    ]);
+    expect(problems(changed(definition, ['roadSignCategories', 0, 'moment'], 'Bends'))).toEqual([
+      'se-b: roadSignCategories[0].moment: must be lowercase letters and digits, joined by single hyphens (SWR-CMS-064)',
+    ]);
+    expect(problems(removed(definition, 'roadSignCategories', 0, 'moment'))).toEqual([]);
+    expect(problems(removed(definition, 'roadSignCategories', 1, 'sign'))).toEqual([
+      'se-b: roadSignCategories[1].sign: is required (SWR-CMS-066)',
     ]);
   });
 

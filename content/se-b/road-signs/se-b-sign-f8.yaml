@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f8
+package: se-b
+version: 1
+state: draft
+code: F8
+category: direction
+name:
+  sv: 'Körfältsvägvisare'
+meaning:
+  sv: 'Sitter över körfältet och visar vilket körfält som är lämpligt för att nå målet.'
+image: media/sign-f8-1.svg
+similar: [se-b-sign-f21]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

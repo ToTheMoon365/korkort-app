@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-c34
+package: se-b
+version: 1
+state: draft
+code: C34
+category: prohibition
+name:
+  sv: 'Stopp av angiven anledning'
+meaning:
+  sv: 'Du måste stanna av den anledning som står under strecket. Stanna vid stopplinjen, eller vid märket om det inte finns någon linje.'
+image: media/sign-c34.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

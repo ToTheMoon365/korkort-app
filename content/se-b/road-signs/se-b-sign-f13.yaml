@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-f13
+package: se-b
+version: 1
+state: draft
+code: F13
+category: direction
+name:
+  sv: 'Avståndstavla'
+meaning:
+  sv: 'Visar hur långt det är kvar till olika orter, i hela kilometer.'
+image: media/sign-f13-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

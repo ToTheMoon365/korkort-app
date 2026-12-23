@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-p5
+package: se-b
+version: 1
+state: draft
+code: P5
+category: signals
+name:
+  sv: 'Minska hastigheten'
+meaning:
+  sv: 'Den som polisen är vänd mot ska sänka farten.'
+image: media/sign-p5-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-g5
+package: se-b
+version: 1
+state: draft
+code: G5
+category: service
+name:
+  sv: 'Industriområde'
+meaning:
+  sv: 'Här finns ett område för industri eller liknande verksamhet.'
+image: media/sign-g5-1.svg
+similar: [se-b-sign-g10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 22 §
+origin:
+  work: original
+  ai: true

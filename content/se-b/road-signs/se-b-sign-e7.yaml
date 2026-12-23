@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-e7
+package: se-b
+version: 1
+state: draft
+code: E7
+category: information
+name:
+  sv: 'Gågata'
+meaning:
+  sv: 'Gågatan börjar här. Med bil får du som regel bara korsa den. Kör i gångfart och väj för gående.'
+image: media/sign-e7-1.svg
+similar: [se-b-sign-e9, se-b-sign-e8]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 8 kap. 1 §
+origin:
+  work: original
+  ai: true

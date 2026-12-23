@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c24
+package: se-b
+version: 1
+state: draft
+code: C24
+category: prohibition
+name:
+  sv: 'Begränsat boggitryck'
+meaning:
+  sv: 'Fordon med högre boggitryck än märket visar får inte köra här.'
+image: media/sign-c24-1.svg
+similar: [se-b-sign-c46]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

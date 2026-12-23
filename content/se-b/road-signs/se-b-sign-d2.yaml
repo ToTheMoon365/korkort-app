@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-d2
+package: se-b
+version: 1
+state: draft
+code: D2
+category: mandatory
+name:
+  sv: 'Påbjuden körbana'
+meaning:
+  sv: 'Du måste köra förbi märket på den sida som pilen visar. Med två pilar får du välja sida.'
+image: media/sign-d2-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 10 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,43 @@
+kind: provision
+id: vagmarkesforordningen-2-22
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 2 kap. 22 §
+wording: |-
+  Lokaliseringsmärken för upplysning om allmänna inrättningar m.m. är följande.
+
+  G1 Post
+  Märket anger postombud där brev- och pakethantering samt frimärksförsäljning erbjuds.
+
+  G2 Hjälptelefon
+
+  G3 Radiostation för vägtrafikinformation
+  Märket anger att vägtrafikinformation ges regelbundet i återkommande sändningar som är avsedda att täcka ett större område.
+
+  G4 Akutsjukhus
+  Märket anger ett sjukhus med akutmottagning.
+
+  G5 Industriområde
+  Märket anger ett område för industri eller annan liknande verksamhet.
+
+  G6 Järnvägsstation
+
+  G7 Busstation
+  Märket anger en busstation som utgör knutpunkt för flera busslinjer.
+
+  G8 Flygplats
+  Märket anger en flygplats med reguljär flygtrafik.
+
+  G9 Brandsläckare
+
+  G10 Handelsområde
+  Märket anger ett område för handel.
+
+  G11 Färja
+  Märket anger ett färjeläge eller att angivet färdmål kan nås med färja.
+
+  G12 Personfärja
+  Märket anger ett färjeläge för personfärja eller att angivet färdmål endast kan nås med färja avsedd för persontransport.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

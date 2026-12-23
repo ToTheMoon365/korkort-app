@@ -31,18 +31,38 @@ roadSignCategories:
       en: Test category 1
       ar: فئة الاختبار 1
       so: Kooxda tijaabada 1
+    about:
+      sv: Testmärkena i testkategori 1 har en gul triangel med röd kant.
+      en: The test signs in test category 1 have a yellow triangle with a red border.
+      ar: علامات الاختبار في فئة الاختبار 1 لها مثلث أصفر بحافة حمراء.
+      so: Calaamadaha tijaabada ee kooxda tijaabada 1 waxay leeyihiin saddex-xagal jaale ah oo gees cas leh.
+    moment: test-moment-1-1
+    sign: test-sign-01
   - id: sign-category-2
     name:
       sv: Testkategori 2
       en: Test category 2
       ar: فئة الاختبار 2
       so: Kooxda tijaabada 2
+    about:
+      sv: Testmärkena i testkategori 2 har en gul triangel med röd kant.
+      en: The test signs in test category 2 have a yellow triangle with a red border.
+      ar: علامات الاختبار في فئة الاختبار 2 لها مثلث أصفر بحافة حمراء.
+      so: Calaamadaha tijaabada ee kooxda tijaabada 2 waxay leeyihiin saddex-xagal jaale ah oo gees cas leh.
+    moment: test-moment-1-2
+    sign: test-sign-07
   - id: sign-category-3
     name:
       sv: Testkategori 3
       en: Test category 3
       ar: فئة الاختبار 3
       so: Kooxda tijaabada 3
+    about:
+      sv: Testmärkena i testkategori 3 har en gul triangel med röd kant.
+      en: The test signs in test category 3 have a yellow triangle with a red border.
+      ar: علامات الاختبار في فئة الاختبار 3 لها مثلث أصفر بحافة حمراء.
+      so: Calaamadaha tijaabada ee kooxda tijaabada 3 waxay leeyihiin saddex-xagal jaale ah oo gees cas leh.
+    sign: test-sign-11
 examFormat:
   questions: 12
   scored: 10

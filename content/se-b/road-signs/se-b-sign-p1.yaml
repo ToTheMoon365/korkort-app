@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-p1
+package: se-b
+version: 1
+state: draft
+code: P1
+category: signals
+name:
+  sv: 'Stopp med arm åt sidan'
+meaning:
+  sv: 'Stopp för dig som kommer framifrån eller bakifrån. För den som kommer från sidan är vägen fri.'
+image: media/sign-p1-1.svg
+similar: [se-b-sign-p2, se-b-sign-p5]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-t17
+package: se-b
+version: 1
+state: draft
+code: T17
+category: additional
+name:
+  sv: 'Parkeringsskiva'
+meaning:
+  sv: 'Du ska använda parkeringsskiva. Ställ in den på närmast följande halvtimme efter att du parkerade.'
+image: media/sign-t17-1.svg
+similar: [se-b-sign-t18]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 49 a §
+origin:
+  work: original
+  ai: true

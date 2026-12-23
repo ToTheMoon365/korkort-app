@@ -161,6 +161,26 @@ describe('road sign categories', () => {
       'test-sign-03: category: names road sign category sign-category-9, which the package does not have (SWR-CMS-051)',
     ]);
   });
+
+  it('TC-CMS-038, TC-CMS-039 rejects a release with an easily confused sign or a moment of a category that it lacks', () => {
+    const folder = packageCopy();
+    edit(folder, 'road-signs/test-sign-07.yaml', '[ test-sign-11 ]', '[ test-sign-99 ]');
+    edit(folder, 'package.yaml', 'moment: test-moment-1-2', 'moment: test-moment-1-9');
+    // A sign of another category cannot stand for this one.
+    edit(folder, 'package.yaml', 'sign: test-sign-11', 'sign: test-sign-01');
+    const { release, problems } = prepareRelease({
+      packageFolder: folder,
+      archiveFolder: temporaryFolder(),
+      builtAt: firstBuild,
+      seed: 28,
+    });
+    expect(release).toBeUndefined();
+    expect(problems.map(formatProblem)).toEqual([
+      'test: roadSignCategories[1].moment: names moment test-moment-1-9, which the release does not contain (SWR-CMS-065)',
+      'test: roadSignCategories[2].sign: names road sign test-sign-01, which the release does not have in the category (SWR-CMS-065)',
+      'test-sign-07: similar[0]: names road sign test-sign-99, which the release does not contain (SWR-CMS-065)',
+    ]);
+  });
 });
 
 describe('moments and the course plan (WP-124)', () => {
@@ -827,11 +847,13 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
       shown.flatMap((item) => (item.kind === kind ? [item.id] : [])).sort();
     expect(release?.questions.map(({ id }) => id)).toEqual(ids('question'));
     expect(release?.questions.map(({ id }) => id)).not.toContain('se-b-q-0002');
+    expect(release?.roadSigns.map(({ id }) => id)).toEqual(ids('road-sign'));
     expect(release?.moments.map(({ id }) => id)).toEqual(ids('moment'));
     expect(release?.lessons.map(({ id }) => id)).toEqual(ids('lesson'));
     expect(ids('lesson').length).toBeGreaterThan(0);
     const released = [
       ...(release?.questions ?? []),
+      ...(release?.roadSigns ?? []),
       ...(release?.moments ?? []),
       ...(release?.lessons ?? []),
     ];
@@ -842,16 +864,11 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(new Set(release?.provisions.map(formatSourceReference))).toEqual(cited);
   });
 
-  it('lets the drafts leave test areas empty and go without a free tier, but keeps the other release rules', () => {
+  it('lets the drafts leave test areas empty and go without a free tier', () => {
     const { content } = readPackageFolder(previewPackageFolder);
-    const withoutFreeTier = () => {
-      const folder = carBCopy();
-      edit(folder, 'package.yaml', /^freeTier:[\s\S]*/m, '');
-      return folder;
-    };
-
     // Drafts that leave a test area empty would fail the content build on SWR-CMS-009.
-    const oneAreaEmpty = withoutFreeTier();
+    const oneAreaEmpty = carBCopy();
+    edit(oneAreaEmpty, 'package.yaml', /^freeTier:[\s\S]*/m, '');
     for (const item of content?.items ?? []) {
       if (item.kind === 'question' && item.testArea === 'environment') {
         rmSync(path.join(oneAreaEmpty, 'questions', `${item.id}.yaml`));
@@ -867,7 +884,9 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(withoutArea.release?.questions.some(({ testArea }) => testArea === 'environment')).toBe(
       false,
     );
+  });
 
+  it('keeps the rule that a cited provision has its wording', () => {
     const folder = carBCopy();
     rmSync(path.join(folder, 'provisions', 'trafikforordningen-3-18.yaml'));
     const missing = nextPreviewRelease({
@@ -879,8 +898,9 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     expect(new Set(missing.problems.map(({ requirement }) => requirement))).toEqual(
       new Set(['SWR-CMS-004']),
     );
+  });
 
-    // A free tier that is there must name questions of the preview.
+  it('keeps the rule that a free tier names questions of the release', () => {
     const wrongFreeTier = carBCopy();
     edit(wrongFreeTier, 'package.yaml', 'se-b-q-0098', 'se-b-q-0999');
     const wrong = nextPreviewRelease({
@@ -893,12 +913,15 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
     ]);
   });
 
-  it('takes the next number when the content changes, and needs no new version number for a changed draft', () => {
+  it('stays the same while the content does', () => {
     const first = nextPreviewRelease({ previous: undefined, builtAt: firstBuild });
     expect(first).toMatchObject({ problems: [], changed: true, release: { number: 1 } });
     const same = nextPreviewRelease({ previous: first.release, builtAt: secondBuild });
     expect(same).toEqual({ release: first.release, problems: [], changed: false });
+  });
 
+  it('takes the next number when the content changes, and needs no new version number for a changed draft', () => {
+    const first = nextPreviewRelease({ previous: undefined, builtAt: firstBuild });
     const folder = carBCopy();
     edit(folder, 'questions/se-b-q-0001.yaml', 'Vem ska släppa fram vem?', 'Vem ska väja?');
     const changed = nextPreviewRelease({

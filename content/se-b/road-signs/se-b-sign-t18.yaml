@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t18
+package: se-b
+version: 1
+state: draft
+code: T18
+category: additional
+name:
+  sv: 'Tillåten tid för parkering'
+meaning:
+  sv: 'Visar hur länge du får parkera.'
+image: media/sign-t18.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

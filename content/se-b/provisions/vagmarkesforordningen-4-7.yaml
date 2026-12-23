@@ -1,0 +1,19 @@
+kind: provision
+id: vagmarkesforordningen-4-7
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 4 kap. 7 §
+wording: |-
+  Heldragna och brutna linjer i kombination anger i stället för enbart mittlinje eller körfältslinje gränsen mellan körfält. Sådana linjer är följande.
+
+  M10 Mittlinje eller körfältslinje och heldragen linje
+  Markeringen används där det inte är tillåtet för fordon som befinner sig på samma sida som den heldragna linjen att byta körfält.
+
+  M11 Varningslinje och heldragen linje
+  Markeringen används där det inte är tillåtet för fordon som befinner sig på samma sida som den heldragna linjen att byta körfält.
+
+  M12 Mittlinje och varningslinje
+  Markeringen används där det är olämpligt att överskrida varningslinjen på grund av trafikförhållandena.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-c20
+package: se-b
+version: 1
+state: draft
+code: C20
+category: prohibition
+name:
+  sv: 'Begränsad bruttovikt på fordon'
+meaning:
+  sv: 'Fordon med högre bruttovikt än märket visar får inte köra här. Bruttovikten är vad fordonet väger just då.'
+image: media/sign-c20-1.svg
+similar: [se-b-sign-c21, se-b-sign-c23]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+  - name: Lagen om vägtrafikdefinitioner
+    number: 2001:559
+    section: 2 §
+origin:
+  work: original
+  ai: true

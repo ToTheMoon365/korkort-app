@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-p8
+package: se-b
+version: 1
+state: draft
+code: P8
+category: signals
+name:
+  sv: 'Minska hastigheten bakom polisbilen'
+meaning:
+  sv: 'Du som kör bakom polisbilen ska sänka farten.'
+image: media/sign-p8-1.svg
+similar: [se-b-sign-p9, se-b-sign-p10]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-e21
+package: se-b
+version: 1
+state: draft
+code: E21
+category: information
+name:
+  sv: 'Slut på område'
+meaning:
+  sv: 'Området med förbudet eller tillåtelsen slutar här.'
+image: media/sign-e21-1.svg
+similar: [se-b-sign-c41]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+origin:
+  work: original
+  ai: true

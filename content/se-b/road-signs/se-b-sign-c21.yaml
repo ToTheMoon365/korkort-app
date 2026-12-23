@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c21
+package: se-b
+version: 1
+state: draft
+code: C21
+category: prohibition
+name:
+  sv: 'Begränsad bruttovikt på fordon och fordonståg'
+meaning:
+  sv: 'Fordon eller fordonståg med högre bruttovikt än märket visar får inte köra här.'
+image: media/sign-c21-1.svg
+similar: [se-b-sign-c22]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

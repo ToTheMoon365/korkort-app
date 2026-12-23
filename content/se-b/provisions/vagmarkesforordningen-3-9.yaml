@@ -1,0 +1,10 @@
+kind: provision
+id: vagmarkesforordningen-3-9
+package: se-b
+name: Vägmärkesförordningen
+number: 2007:90
+section: 3 kap. 9 §
+wording: |-
+  Kollektivtrafiksignaler gäller förare av fordon i linjetrafik och spårvagn. Om en signal är uppsatt vid ett körfält för fordon i linjetrafik m.fl. gäller den för alla som trafikerar körfältet.
+source: https://data.riksdagen.se/dokument/sfs-2007-90.text
+retrieved: 2026-12-23

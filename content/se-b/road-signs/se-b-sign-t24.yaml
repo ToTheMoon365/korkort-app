@@ -1,0 +1,19 @@
+kind: road-sign
+id: se-b-sign-t24
+package: se-b
+version: 1
+state: draft
+code: T24
+category: additional
+name:
+  sv: 'Laddplats'
+meaning:
+  sv: 'Bara fordon som kan laddas med el utifrån får parkera här.'
+image: media/sign-t24-1.svg
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 30 §
+origin:
+  work: original
+  ai: true

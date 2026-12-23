@@ -1,0 +1,27 @@
+kind: road-sign
+id: se-b-sign-a5
+package: se-b
+version: 1
+state: draft
+code: A5
+category: warning
+name:
+  sv: 'Varning för avsmalnande väg'
+meaning:
+  sv: 'Vägen blir smalare. Symbolen visar om det är på båda sidorna eller bara på den ena.'
+image: media/sign-a5-1.svg
+similar: [se-b-sign-f17, se-b-sign-a25]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true
+verifications:
+  - version: 1
+    language: sv
+    against: Vägmärkesförordningen (2007:90) 2 kap. 5 §
+    result: passed
+    verifier: { kind: agent, name: fact-checker, model: claude-opus-5-6 }
+    at: 2026-12-23T16:14:26Z

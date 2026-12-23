@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-e19
+package: se-b
+version: 1
+state: draft
+code: E19
+category: information
+name:
+  sv: 'Parkering'
+meaning:
+  sv: 'Du får parkera på parkeringsplatsen, eller på den sida av vägen där märket sitter.'
+image: media/sign-e19-1.svg
+similar: [se-b-sign-f28, se-b-sign-f29]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 12 §
+origin:
+  work: original
+  ai: true

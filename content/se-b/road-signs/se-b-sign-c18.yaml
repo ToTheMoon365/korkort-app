@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c18
+package: se-b
+version: 1
+state: draft
+code: C18
+category: prohibition
+name:
+  sv: 'Begränsad fordonslängd'
+meaning:
+  sv: 'Fordon och fordonståg som är längre än måttet på märket får inte köra här.'
+image: media/sign-c18-1.svg
+similar: [se-b-sign-c19]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

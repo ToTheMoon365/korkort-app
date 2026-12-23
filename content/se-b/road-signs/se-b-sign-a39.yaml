@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-a39
+package: se-b
+version: 1
+state: draft
+code: A39
+category: warning
+name:
+  sv: 'Kryssmärke'
+meaning:
+  sv: 'Här korsar vägen en järnväg eller en spårväg, med ett eller flera spår. Märket sitter precis före korsningen.'
+image: media/sign-a39-1.svg
+similar: [se-b-sign-y1]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true

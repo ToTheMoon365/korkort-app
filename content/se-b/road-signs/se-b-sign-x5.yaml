@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-x5
+package: se-b
+version: 1
+state: draft
+code: X5
+category: signals
+name:
+  sv: 'Gul ljuspil eller ljuspilar'
+meaning:
+  sv: 'Passera på den sida som pilen eller pilarna visar.'
+image: media/sign-x5-1.svg
+similar: [se-b-sign-d2]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 5 kap. 1 §
+origin:
+  work: original
+  ai: true

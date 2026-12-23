@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-f14
+package: se-b
+version: 1
+state: draft
+code: F14
+category: direction
+name:
+  sv: 'Vägnummer'
+meaning:
+  sv: 'Visar vägens nummer. En streckad kant betyder att vägen leder till vägen med det numret.'
+image: media/sign-f14-1.svg
+similar: [se-b-sign-f15]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 17 §
+origin:
+  work: original
+  ai: true

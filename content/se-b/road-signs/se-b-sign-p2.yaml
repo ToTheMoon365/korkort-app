@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-p2
+package: se-b
+version: 1
+state: draft
+code: P2
+category: signals
+name:
+  sv: 'Stopp med lyft hand'
+meaning:
+  sv: 'Stopp för den som handflatan är vänd mot.'
+image: media/sign-p2-1.svg
+similar: [se-b-sign-p3]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 7 kap. 2 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,23 @@
+kind: road-sign
+id: se-b-sign-a28
+package: se-b
+version: 1
+state: draft
+code: A28
+category: warning
+name:
+  sv: 'Varning för vägkorsning'
+meaning:
+  sv: 'Du kommer till en korsning där högerregeln gäller. Du har väjningsplikt mot fordon från höger när era körvägar korsas.'
+image: media/sign-a28-1.svg
+similar: [se-b-sign-a29, se-b-sign-b4, se-b-sign-a39]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 18 §
+origin:
+  work: original
+  ai: true

@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-c10
+package: se-b
+version: 1
+state: draft
+code: C10
+category: prohibition
+name:
+  sv: 'Förbud mot trafik med cykel och moped klass II'
+meaning:
+  sv: 'Cyklar och mopeder klass II får inte köra här.'
+image: media/sign-c10-1.svg
+similar: [se-b-sign-c11, se-b-sign-d4]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 8 §
+origin:
+  work: original
+  ai: true

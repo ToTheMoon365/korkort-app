@@ -41,6 +41,141 @@ testAreas:
       en: Personal conditions
       ar: الظروف الشخصية
       so: Xaaladaha shakhsiga ah
+# The groups of the road signs in the order of the page Vägmärken (SWR-CMS-050,
+# D-189). The first one is open to a learner without premium (D-193). The moment
+# is the one whose lesson teaches the signs of the group, and the sign stands for
+# the group in a list.
+roadSignCategories:
+  - id: warning
+    name:
+      sv: Varningsmärken
+      en: Warning signs
+      ar: إشارات التحذير
+      so: Calaamadaha digniinta
+    about:
+      sv: Oftast en trekant med röd kant och gul botten. De varnar för en fara längre fram och visar vilken den är.
+      en: Usually a yellow triangle with a red border. They warn of a danger ahead and show what it is.
+      ar: غالبًا مثلث أصفر بحافة حمراء. تحذّر من خطر في الطريق أمامك وتبيّن ما هو.
+      so: Badanaa waa saddex-xagal jaale ah oo gees cas leh. Waxay ka digaan khatar kaa horraysa waxayna tusaan waxa ay tahay.
+    moment: se-b-moment-warning-signs
+    sign: se-b-sign-a40
+  - id: give-way
+    name:
+      sv: Väjningspliktsmärken
+      en: Give way and priority signs
+      ar: إشارات إفساح الطريق والأولوية
+      so: Calaamadaha mudnaanta
+    about:
+      sv: De säger vem som har väjningsplikt, till exempel i korsningar, vid möten och vid övergångsställen.
+      en: They say who must give way, for example at junctions, when meeting other traffic and at pedestrian crossings.
+      ar: تبيّن مَن عليه إفساح الطريق، مثلًا عند التقاطعات وعند مقابلة مركبات قادمة وعند ممرات المشاة.
+      so: Waxay sheegaan cidda ay tahay inay mudnaanta bixiso, tusaale ahaan isgoysyada, marka gaadiid kaa hor yimaado iyo meelaha dadka lugaynaya ka gudbaan.
+    moment: se-b-moment-priority-signs
+    sign: se-b-sign-b1
+  - id: prohibition
+    name:
+      sv: Förbudsmärken
+      en: Prohibitory signs
+      ar: إشارات المنع
+      so: Calaamadaha mamnuucidda
+    about:
+      sv: Oftast runda och gula med röd kant. De säger vad du inte får göra.
+      en: Usually round and yellow with a red border. They say what you must not do.
+      ar: غالبًا مستديرة وصفراء بحافة حمراء. تبيّن ما لا يجوز لك فعله.
+      so: Badanaa waa wareeg jaale ah oo gees cas leh. Waxay sheegaan waxa aan laguu oggolayn.
+    moment: se-b-moment-prohibitory-signs
+    sign: se-b-sign-c31
+  - id: mandatory
+    name:
+      sv: Påbudsmärken
+      en: Mandatory signs
+      ar: إشارات الإلزام
+      so: Calaamadaha waajibka
+    about:
+      sv: Runda och blå med vit symbol. De säger vad du måste göra.
+      en: Round and blue with a white symbol. They say what you must do.
+      ar: مستديرة وزرقاء مع رمز أبيض. تبيّن ما يجب عليك فعله.
+      so: Waa wareeg buluug ah oo leh astaan cad. Waxay sheegaan waxa ay tahay inaad samayso.
+    moment: se-b-moment-mandatory-signs
+    sign: se-b-sign-d3
+  - id: information
+    name:
+      sv: Anvisningsmärken
+      en: Information signs
+      ar: إشارات الإرشاد
+      so: Calaamadaha tilmaanta
+    about:
+      sv: Fyrkantiga och oftast blå. De säger vad som gäller på en plats eller en väg.
+      en: Square and usually blue. They say what applies at a place or on a road.
+      ar: مربعة وغالبًا زرقاء. تبيّن ما ينطبق في مكان ما أو على طريق ما.
+      so: Waa afar-gees badanaa buluug ah. Waxay sheegaan waxa ka jira meel ama waddo.
+    moment: se-b-moment-information-signs
+    sign: se-b-sign-e19
+  - id: direction
+    name:
+      sv: Lokaliseringsmärken
+      en: Direction signs
+      ar: إشارات توجيه الطريق
+      so: Calaamadaha jihada
+    about:
+      sv: De visar vägen till orter, platser och vägar.
+      en: They show the way to towns, places and roads.
+      ar: تدلّ على الطريق إلى المدن والأماكن والطرق.
+      so: Waxay tusaan jidka loo maro magaalooyinka, goobaha iyo waddooyinka.
+    moment: se-b-moment-direction-signs
+    sign: se-b-sign-f5
+  - id: service
+    name:
+      sv: Service och sevärdheter
+      en: Services and sights
+      ar: الخدمات والمعالم
+      so: Adeegyada iyo goobaha la booqdo
+    about:
+      sv: Skyltar om service har blå kant och vit ruta. Skyltar om turism är bruna.
+      en: Signs for services have a blue border and a white square. Signs for tourism are brown.
+      ar: إشارات الخدمات لها حافة زرقاء ومربع أبيض. إشارات السياحة بنية اللون.
+      so: Calaamadaha adeegyadu waxay leeyihiin gees buluug ah iyo afar-gees cad. Calaamadaha dalxiisku waa buni.
+    moment: se-b-moment-direction-signs
+    sign: se-b-sign-h5
+  - id: additional
+    name:
+      sv: Tilläggstavlor
+      en: Additional panels
+      ar: اللوحات الإضافية
+      so: Looxyada dheeraadka ah
+    about:
+      sv: De sitter under ett vägmärke och säger mer om det, till exempel när och hur långt det gäller.
+      en: They sit under a road sign and say more about it, such as when and how far it applies.
+      ar: توضع تحت إشارة المرور وتضيف معلومات عنها، مثل متى تسري وإلى أي مسافة.
+      so: Waxay ka hooseeyaan calaamad waddo waxayna sheegaan wax dheeraad ah, tusaale ahaan goorta iyo masaafada ay khusayso.
+    moment: se-b-moment-prohibitory-signs
+    sign: se-b-sign-t2
+  - id: road-markings
+    name:
+      sv: Vägmarkeringar
+      en: Road markings
+      ar: علامات سطح الطريق
+      so: Calaamadaha dhulka waddada
+    about:
+      sv: Linjer, pilar, symboler och texter som är målade på vägen.
+      en: Lines, arrows, symbols and words painted on the road.
+      ar: خطوط وأسهم ورموز وكلمات مرسومة على سطح الطريق.
+      so: Xarriiqyo, fallaadho, astaamo iyo erayo lagu sawiray waddada.
+    moment: se-b-moment-road-markings
+    sign: se-b-sign-m15
+  - id: signals
+    name:
+      sv: Signaler och tecken
+      en: Signals and devices
+      ar: الإشارات الضوئية وإشارات الشرطة
+      so: Nalalka iyo tilmaamaha
+    about:
+      sv: Trafiksignaler, tecken av polis och vakt, och andra anordningar vid vägen.
+      en: Traffic signals, signals by police and guards, and other devices by the road.
+      ar: إشارات ضوئية وإشارات الشرطة والحراس وتجهيزات أخرى على جانب الطريق.
+      so: Nalalka taraafikada, tilmaamaha booliska iyo ilaalada, iyo qalab kale oo waddada agteeda yaal.
+    moment: se-b-moment-traffic-signals
+    sign: se-b-sign-sig5
 examFormat:
   questions: 70
   scored: 65

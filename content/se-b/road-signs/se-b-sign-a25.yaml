@@ -1,0 +1,20 @@
+kind: road-sign
+id: se-b-sign-a25
+package: se-b
+version: 1
+state: draft
+code: A25
+category: warning
+name:
+  sv: 'Varning för mötande trafik'
+meaning:
+  sv: 'Den enkelriktade körbanan övergår i en körbana med trafik i båda riktningarna. Du får mötande trafik.'
+image: media/sign-a25-1.svg
+similar: [se-b-sign-b6, se-b-sign-b7]
+sources:
+  - name: Vägmärkesförordningen
+    number: 2007:90
+    section: 2 kap. 5 §
+origin:
+  work: original
+  ai: true

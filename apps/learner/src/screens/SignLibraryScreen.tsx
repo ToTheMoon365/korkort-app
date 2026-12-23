@@ -3,7 +3,7 @@ import { publishedRoadSigns, type Database, type StoredRoadSign } from '@kortkla
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { AccessGate } from '../access/AccessGate';
 import { useExplainLock } from '../access/LockProvider';
@@ -64,6 +64,9 @@ function SignLibrary() {
   const signs = offeredSigns(all, categories, offer);
   const free = categories.find((category) => category.id === signs[0]?.category)?.name;
   const canPractise = signs.length >= signChoiceCount;
+  const groups = categories
+    .map((category) => ({ category, signs: signs.filter((sign) => sign.category === category.id) }))
+    .filter((group) => group.signs.length > 0);
   // The library leads to the conversations about road signs when there are any (SWR-APP-239).
   const [roadSignConversations, setRoadSignConversations] = useState(() =>
     countRoadSignConversations(db, release?.package),
@@ -81,64 +84,74 @@ function SignLibrary() {
   return (
     <Screen>
       <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <AppText variant="title" accessibilityRole="header">
-          {t('signs.title')}
-        </AppText>
-        {signs.length === 0 ? (
-          <AppText>{t('signs.none')}</AppText>
-        ) : (
-          <>
-            <Button
-              label={t('signs.signToName')}
-              disabled={!canPractise}
-              onPress={() => {
-                practise('sign-to-name');
-              }}
-            />
-            <Button
-              variant="secondary"
-              label={t('signs.nameToSign')}
-              disabled={!canPractise}
-              onPress={() => {
-                practise('name-to-sign');
-              }}
-            />
-            {!canPractise && <AppText variant="muted">{t('signs.tooFew')}</AppText>}
-            {signs.length < all.length && free !== undefined && (
-              <UnlockRow
-                title={t('signs.unlockAll', { number: all.length })}
-                line={t('signs.freeGroup', { group: textIn(free, language).text })}
-                look={partColours.signs}
-                onPress={() => {
-                  explainLock({ what: 'signs', target: { pathname: '/signs' } });
-                }}
-                testID="signs-unlock"
-              />
+      {/* Car B has over 300 signs, so the groups below the first ones are drawn as the learner scrolls. */}
+      <FlatList
+        data={groups}
+        keyExtractor={(group) => group.category.id}
+        initialNumToRender={3}
+        maxToRenderPerBatch={1}
+        contentContainerStyle={styles.content}
+        ListHeaderComponent={
+          <View style={styles.head}>
+            <AppText variant="title" accessibilityRole="header">
+              {t('signs.title')}
+            </AppText>
+            {signs.length === 0 ? (
+              <AppText>{t('signs.none')}</AppText>
+            ) : (
+              <>
+                <Button
+                  label={t('signs.signToName')}
+                  disabled={!canPractise}
+                  onPress={() => {
+                    practise('sign-to-name');
+                  }}
+                />
+                <Button
+                  variant="secondary"
+                  label={t('signs.nameToSign')}
+                  disabled={!canPractise}
+                  onPress={() => {
+                    practise('name-to-sign');
+                  }}
+                />
+                {!canPractise && <AppText variant="muted">{t('signs.tooFew')}</AppText>}
+                {signs.length < all.length && free !== undefined && (
+                  <UnlockRow
+                    title={t('signs.unlockAll', { number: all.length })}
+                    line={t('signs.freeGroup', { group: textIn(free, language).text })}
+                    look={partColours.signs}
+                    onPress={() => {
+                      explainLock({ what: 'signs', target: { pathname: '/signs' } });
+                    }}
+                    testID="signs-unlock"
+                  />
+                )}
+                {roadSignConversations > 0 && (
+                  <CoachConversationsLink count={roadSignConversations} />
+                )}
+              </>
             )}
-            {roadSignConversations > 0 && <CoachConversationsLink count={roadSignConversations} />}
-            {categories.map((category) => {
-              const inCategory = signs.filter((sign) => sign.category === category.id);
-              if (inCategory.length === 0) return null;
-              const name = textIn(category.name, language);
-              return (
-                <View key={category.id} style={styles.category} testID={`category-${category.id}`}>
-                  <ContentText
-                    language={name.language}
-                    accessibilityRole="header"
-                    style={styles.categoryName}
-                  >
-                    {name.text}
-                  </ContentText>
-                  {inCategory.map((sign) => (
-                    <SignRow key={sign.id} sign={sign} language={language} />
-                  ))}
-                </View>
-              );
-            })}
-          </>
-        )}
-      </ScrollView>
+          </View>
+        }
+        renderItem={({ item: group }) => {
+          const name = textIn(group.category.name, language);
+          return (
+            <View style={styles.category} testID={`category-${group.category.id}`}>
+              <ContentText
+                language={name.language}
+                accessibilityRole="header"
+                style={styles.categoryName}
+              >
+                {name.text}
+              </ContentText>
+              {group.signs.map((sign) => (
+                <SignRow key={sign.id} sign={sign} language={language} />
+              ))}
+            </View>
+          );
+        }}
+      />
     </Screen>
   );
 }
@@ -164,6 +177,9 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.m,
     paddingBottom: spacing.xl,
+  },
+  head: {
+    gap: spacing.m,
   },
   category: {
     gap: spacing.s,
