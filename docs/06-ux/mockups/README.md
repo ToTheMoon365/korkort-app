@@ -14,6 +14,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | Home, Din plan and Boken | S01, S32, S39 to S41 | [04-home](04-home/README.md) | [04-home](../../03-system/flowcharts/04-home/README.md) |
 | Practice | S43, S07 to S10, S17, S20 and S44 | [05-practice](05-practice/README.md) | [05-practice](../../03-system/flowcharts/05-practice/README.md) |
 | The exam | S33 and S11 to S15 | [06-exam](06-exam/README.md) | [06-exam](../../03-system/flowcharts/06-exam/README.md) |
+| Road signs | S18, S46, S47, S19 and S44 | [07-road-signs](07-road-signs/README.md) | [07-road-signs](../../03-system/flowcharts/07-road-signs/README.md) |
 | Locks, the free version and premium | C52 and C53 | [10-access-and-purchase](10-access-and-purchase/README.md) | [10-access-and-purchase](../../03-system/flowcharts/10-access-and-purchase/README.md) |
 
 ## An image without a folder
@@ -37,6 +38,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/home/home.js` draws Home (S01) as WP-060 proposes it, with the pieces of `src/sign-in/signin.js` and the card and ring of `src/new-learner/learner.js`, whose card now also draws the licence's vehicle as the built card does (D-141). `sheet.html?view=learners`, `sheet.html?view=moments`, `sheet.html?view=drive` and `sheet.html?view=first` lay out the four sheets in `04-home`.
 - `src/home/practice.js` draws S43 Övning and the screens of a session with the pieces of Home, Teorikunskap and Din plan. `src/home/sheet.html?view=practice` and `?view=practiceflow` lay out their sheets in `05-practice`.
 - `src/home/exam.js` draws S33 Prov and the screens of an exam in the same way, and `src/home/boost.js` what they give the pages already built. `src/home/sheet.html?view=exam`, `?view=examflow`, `?view=examleft` and `?view=boost` lay out their sheets in `06-exam`.
+- `src/home/signs.js` draws S18 Vägmärken with its group, its sign and its round in the same way, with the pictures of `content/se-b/media`. `src/home/sheet.html?view=signs` and `?view=signsflow` lay out their sheets in `07-road-signs`.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="next.css">
 <link rel="stylesheet" href="practice.css">
 <link rel="stylesheet" href="exam.css">
+<link rel="stylesheet" href="signs.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -45,6 +46,7 @@
 <script src="practice.js"></script>
 <script src="exam.js"></script>
 <script src="boost.js"></script>
+<script src="signs.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -980,6 +982,98 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
   title = 'Prov'; sub = '';
   kinds.forEach((kind, i) => { framed(EXAM_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
+} else if (VIEW === 'signs') {
+  const SIDE = X(6), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 270;
+  title = 'Vägmärken: what each sign says';
+  sub = `S18 for WP-074 (#204), a proposal in the flow that the PO approved on 2026-12-23 (D-189). The page of the road signs in the yellow of its door, in the pattern of Övning, Prov and Teorikunskap, with the real signs of car B from Transportstyrelsen. The learners and their numbers are made up.`;
+  const phones = [
+    [SIGNS_VIEW.noah(), 'Noah', 'before his first round',
+      `Börja här and the first group. The card shows the signs that come next, so that he sees what he is about to learn. He has nothing to choose: the app takes ten signs at a time.`],
+    [SIGNS_VIEW.elin(), 'Elin', 'with signs to practise again',
+      `Att öva igen comes first while signs that she answered wrong are left. The green bar has the signs that she knows out of all, and every group has its own.`],
+    [SIGNS_VIEW.more(), 'Elin', 'scrolled to the end',
+      `The ten groups with their official names, each with its typical sign, so that she knows the group on the road. AI-coachen stands last, and only when she has talks about signs (D-180).`],
+    [SIGNS_VIEW.search(), 'The search', 'from the magnifier',
+      `A name, a code or a word of the meaning finds a sign, also without a connection. Each hit says its code, its group and how well she knows it. A tap opens the sign (S47).`],
+    [SIGNS_VIEW.free(), 'Without an account', 'the free version',
+      `Varningsmärken are open as a taste, and the other groups have the lock on the corner of their tile. A press on a lock opens the popup that explains it (C52, D-193).`],
+    [SIGNS_VIEW.amina(), 'Amina', 'who knows every sign',
+      `The bars are full. The app keeps bringing back the signs that are due, so that she does not forget them before her test.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol>
+      <li><b>The card shows what comes next.</b> Five of the signs of the round stand on the card as small pictures, in the place of a line of text.</li>
+      <li><b>A group is a poster</b> (S46). Its signs stand as pictures in three columns, with the symbol of the state on the corner. The name stands in the sheet of the sign. The approved flow had a list with names, and 46 rows are long to scroll.</li>
+      <li><b>The bar of a group has every state</b>: kan, på väg, öva igen and nya, with their numbers. It also explains the symbols.</li>
+      <li><b>Two signs side by side.</b> “Lätt att blanda ihop med” opens the pair, each with what it means. The same pair shows after a wrong answer.</li>
+      <li><b>Ten small parts at the top of a round</b> show how far it has come, as in the check of a lesson.</li>
+      <li><b>The end of a round shows its ten signs</b> with their new states, the missed ones first, and how many signs the learner knows now.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As in the other parts</h2>
+    <ul>
+      <li>One sentence has one row in the head of the page.</li>
+      <li>The button, the card on top and the marks on the corner have the places that they have in Övning and Prov.</li>
+      <li>The states and their symbols are those of Teorikunskap (C33).</li>
+    </ul>`));
+} else if (VIEW === 'signsflow') {
+  const ROW2 = TOP + PH + 230, SIDE = X(5), SIDE_W = 640;
+  SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 180;
+  title = "Vägmärken: a round of ten signs, and the pages of a group and a sign";
+  sub = `WP-074 and WP-075 (#204, #205), a proposal in the flow that the PO approved on 2026-12-23 (D-189). The top row is the way through a round, and a ring marks where the learner taps. The bottom row is the way from a group to a sign and to the one that it is easily taken for.`;
+  const row1 = [
+    [SIGNS_VIEW.home(), 'S01 Home', 'Elin taps Vägmärken', `The door says how many signs are left to practise again, in the red flag of wrong answers, and how many she knows.`],
+    [SIGNS_VIEW.start(), 'S18 Vägmärken', 'Öva skyltar', `The button starts what the card names: the signs that she answered wrong come first.`],
+    [SIGNS_VIEW.choosing(), 'S19 A picture', 'and four names', `A new sign, or one that she missed, shows its picture. The wrong names are the hard ones: the signs that she has mixed it up with, and those that look like it.`],
+    [SIGNS_VIEW.wrong(), 'S19 The answer', 'wrong', `The two signs stand side by side with what each means, so that she sees the difference. The sign comes back after three others, until she has it right.`],
+    [SIGNS_VIEW.name(), 'S19 A name', 'and four pictures', `Once she has had a sign right, its name comes with four pictures. She knows a sign when both ways are right.`],
+    [SIGNS_VIEW.right(), 'S19 The answer', 'right', `What the sign means, and its place in the law. The name stands in the question.`],
+    [SIGNS_VIEW.end(), 'S44 The end', 'of the round', `How many were right at the first try, the ten signs with their new states, and the minutes in Din plan. Klar goes back, and Öva 10 till goes on.`],
+  ];
+  const row2 = [
+    [SIGNS_VIEW.group(), 'S46 A group', 'from its row on S18', `How to know the group on the road, how she stands with its signs, its lesson, and its signs as on a poster.`],
+    [SIGNS_VIEW.direction(), 'S46 A group', 'with wide plates', `The same page for every group. The symbol on the corner says how well she knows a sign, and a new sign has none. A screen reader reads each sign's name and state.`],
+    [SIGNS_VIEW.sign(), 'S47 A sign', 'from a picture', `The sign with its code, its state, its name and what it means. Föregående and Nästa, or a swipe, go through the group, and Lyssna reads the text.`],
+    [SIGNS_VIEW.pair(), 'S47 Two signs', 'from Lätt att blanda ihop med', `The sign beside the one that she tapped, with the same words for both.`],
+    [SIGNS_VIEW.search(), 'S18 The search', 'from the magnifier', `A name, a code or a word of the meaning finds a sign, also without a connection.`],
+  ];
+  row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>How the app chooses the ten signs</h2>
+    <ol>
+      <li><b>The signs answered wrong</b> come first.</li>
+      <li><b>A few that she knows</b> come when it is time to repeat them: after 1, 3, 8, 20 and 50 days.</li>
+      <li><b>Signs on the way and new ones</b> fill the rest, in the order of the groups. A round from a group takes only its signs.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>What the states mean</h2>
+    <ul>
+      <li><b>Ny</b>: not answered yet.</li>
+      <li><b>På väg</b>: right one way, the name of the picture.</li>
+      <li><b>Kan</b>: right both ways, also the picture of the name.</li>
+      <li><b>Öva igen</b>: the latest answer was wrong.</li>
+    </ul>
+    <p style="margin-top:12px">Only the first answer to a sign in a round decides its state. The answers after it are for learning.</p>
+    <div class="gap"></div>
+    <h2>Haptics and sound</h2>
+    <p>As everywhere (D-190): a press gives the soft thud, a choice the short click, and Svara tells right from wrong.</p>`).replace(`top:${TOP - 34}px`, `top:${ROW2 - 34}px`));
+  // The arrows of the top row, each with what the learner taps.
+  const taps = ['Vägmärken', 'Öva skyltar', 'an answer and Svara', 'Nästa skylt', 'a picture and Svara', 'Nästa skylt, eight more'], arrowY = TOP + 330;
+  html.push(`<svg style="position:absolute;left:0;top:0" width="${SHEET_W}" height="${SHEET_H}" aria-hidden="true">${taps.map((_, i) => {
+    const x1 = X(i) + PW + 16, x2 = X(i + 1) - 16;
+    return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
+  }).join('')}</svg>`);
+  taps.forEach((tap, i) => html.push(`<div class="alabel" style="left:${X(i) + PW + 4}px;top:${arrowY + 14}px;width:${GAP - 8}px">${tap}</div>`));
+} else if (VIEW === 'signsone') {
+  // One phone, or several beside each other: ?view=signsone&kind=elin,group.
+  const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');
+  SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
+  title = 'Vägmärken'; sub = '';
+  kinds.forEach((kind, i) => { framed(SIGNS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
