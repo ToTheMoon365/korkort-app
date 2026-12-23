@@ -29,6 +29,7 @@ import { colours, pageMargin, spacing } from '../design/tokens';
 import { ExamClock } from '../exam/ExamClock';
 import { examLook } from '../exam/examLook';
 import { ExamOverview } from '../exam/ExamOverview';
+import { useExamPage } from '../exam/examPages';
 import { LeaveSheet, SubmitSheet } from '../exam/ExamSheets';
 import { LevelHeading, LevelPage, useLevelMove, useReadyOverview } from '../exam/levels';
 import { OverviewButton } from '../exam/OverviewButton';
@@ -89,6 +90,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const navigation = useNavigation();
   const session = useExamSession(initial);
   const { exam, ended } = session;
+  useExamPage(exam.id);
   const [questions] = useState(
     () => new Map(initial.questionIds.map((id) => [id, storedQuestion(db, initial.package, id)])),
   );

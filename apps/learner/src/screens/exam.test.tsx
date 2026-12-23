@@ -97,6 +97,22 @@ async function startApp() {
   await renderRouter(routes, { initialUrl: '/' });
 }
 
+/**
+ * Starts the app again at the time `at` with an exam that was in progress, and
+ * takes the main way of the popup that comes: to the exam, or to its result.
+ */
+async function reopen(at: number) {
+  await screen.unmount();
+  jest.setSystemTime(at);
+  await startApp();
+  // The app submits an exam whose time is over at once. The popup then comes
+  // after half a second, and takes no tap in its first half second.
+  await wait(0);
+  await wait(500);
+  await wait(500);
+  await fireEvent.press(screen.getByTestId('left-exam-go'));
+}
+
 /** Starts an exam on Prov, with the time of the package or another one. */
 async function startExam(limit?: string) {
   await startApp();
@@ -352,8 +368,7 @@ describe('during the exam', () => {
     expect(isMarked()).toBe(false);
     expect(note()).toHaveTextContent('Inte markerad längre');
 
-    await screen.unmount();
-    await startApp();
+    await reopen(Date.now());
 
     await openOverview();
     expect(screen.getAllByRole('button', { name: /, markerad$/u })).toHaveLength(1);
@@ -525,12 +540,10 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
     await wait(2 * minute);
 
     // The app is force-stopped, and started again a minute later.
-    await screen.unmount();
-    jest.setSystemTime(start + 3 * minute);
-    await startApp();
+    await reopen(start + 3 * minute);
 
     expect(screen.getByRole('header', { name: 'Fråga 6 av 12' })).toBeOnTheScreen();
-    expect(clock()).toHaveTextContent('7:00');
+    expect(clock()).toHaveTextContent('6:59');
     await openOverview();
     expect(screen.getByTestId('answered-count')).toHaveTextContent('5 av 12 besvarade');
     expect(Object.keys(ongoingExam(openStore())?.answers ?? {}).sort()).toEqual(
@@ -546,9 +559,7 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
     await press('Nästa');
     answered.push(await answer('wrong'));
 
-    await screen.unmount();
-    jest.setSystemTime(start + 25 * minute);
-    await startApp();
+    await reopen(start + 25 * minute);
 
     expect(screen.getByRole('header', { name: 'Underkänd' })).toBeOnTheScreen();
     expect(screen.getByText(timeRanOut)).toBeOnTheScreen();

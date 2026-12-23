@@ -468,15 +468,24 @@ async function awayAndBack() {
   });
 }
 
+/** Lets the half second pass after which a window that comes by itself shows (windowTurn.ts). */
+async function windowsRest() {
+  await act(async () => {
+    await jest.advanceTimersByTimeAsync(500);
+  });
+}
+
 describe('TC-APP-141 the first result (SWR-APP-182, D-172)', () => {
   it('TC-APP-141 shows Här står du once after the 20th answer, and not again after the 40th', async () => {
     learnerAnswers.set({ level: 'some' });
     answer(19, 3);
     await openHome();
+    await windowsRest();
     expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
 
     answer(20, 3);
     await awayAndBack();
+    await windowsRest();
 
     const sheet = screen.getByTestId('first-result');
     expect(within(sheet).getByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
@@ -515,10 +524,12 @@ describe('TC-APP-141 the first result (SWR-APP-182, D-172)', () => {
     expect(screen.getByTestId('next-step')).toBeOnTheScreen();
 
     await awayAndBack();
+    await windowsRest();
     expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
 
     answer(40, 3);
     await awayAndBack();
+    await windowsRest();
     expect(screen.queryByTestId('first-result')).not.toBeOnTheScreen();
   });
 });

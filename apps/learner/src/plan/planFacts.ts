@@ -84,7 +84,7 @@ export interface PlanFacts {
   kortklarSince: number | undefined;
   /** How deep the plan's green is, from 0 to 1, as on Home's door of Din plan. */
   share: number;
-  /** The ID of the exam simulation in progress, which Börja continues. */
+  /** The ID of the exam simulation in progress, which the button at the foot continues. */
   examInProgress: string | undefined;
   /** The day of the latest exam simulation, whose mistakes a step practises. */
   latestExamDay: number | undefined;
@@ -216,7 +216,8 @@ export function planOfToday(
     moments,
     states,
     doneToday: doneOf(
-      studied.filter((activity) => activity.day === todayText),
+      // An exam simulation in progress is the step of now, and not done yet.
+      studied.filter(({ day, activityId }) => day === todayText && activityId !== ongoing?.id),
       checks,
     ),
     lastStudyDay,

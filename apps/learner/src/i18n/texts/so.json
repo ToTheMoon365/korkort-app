@@ -443,6 +443,16 @@
       "minutesLeft_other": "Waxaa kuu haray {{count}} daqiiqo.",
       "lastMinute": "Waxaa kuu haray wax ka yar hal daqiiqo."
     },
+    "left": {
+      "title": "Imtixaankaagu wali wuu socdaa",
+      "answered": "Waxaad ka jawaabtay {{answered}} ka mid ah {{total}} su’aalood.",
+      "runs": "Waqtigu wuu socdaa xitaa haddii aad sugto.",
+      "later": "Hadhow",
+      "overTitle": "Waqtigii imtixaanku wuu dhammaaday",
+      "over": "Imtixaanka waxaa lagu dhiibay jawaabahaaga.\nWaxaad ka jawaabtay {{answered}} ka mid ah {{total}} su’aalood.\nNatiijada waxaad sidoo kale ka helaysaa Imtixaan.",
+      "result": "Arag natiijada",
+      "close": "Xir"
+    },
     "result": {
       "better_one": "{{count}} sax ah ka badan imtixaankii hore.",
       "better_other": "{{count}} sax ah ka badan imtixaankii hore.",

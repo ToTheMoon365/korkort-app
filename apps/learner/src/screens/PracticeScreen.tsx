@@ -54,6 +54,7 @@ import { practicePageOf, type PracticeArea, type PracticePage } from '../practic
 import { scopeParams, type PracticeScope } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 
 const look = partColours.practice;
 
@@ -80,8 +81,9 @@ export function PracticeScreen() {
 function Practice() {
   const { t } = useTranslation();
   const release = useStudyPackage();
+  const revision = useSyncRevision();
   if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
-  return <PracticeOfPackage release={release} />;
+  return <PracticeOfPackage key={revision} release={release} />;
 }
 
 /** What Övning reads from the device, again each time it comes into view. */

@@ -3,7 +3,7 @@
 // test package.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@kortklar/content-schema';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import Storage from 'expo-sqlite/kv-store';
 import { Platform } from 'react-native';
 
@@ -11,6 +11,7 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { beginExam } from '../test/exams';
 
 import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
@@ -70,6 +71,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jest.useRealTimers();
   jest.restoreAllMocks();
 });
 
@@ -259,6 +261,23 @@ describe('haptics', () => {
       'back-button',
     ]) {
       expect([button, await feelOf(button)]).toEqual([button, ['soft']]);
+    }
+  });
+
+  it('TC-APP-212 gives both buttons of the popup of an exam that the learner left the same thud', async () => {
+    jest.useFakeTimers();
+    for (const button of ['left-exam-later', 'left-exam-go']) {
+      deleteStore();
+      beginExam({ at: Date.now() - 60_000, answered: 1 });
+      await renderRouter(routes, { initialUrl: '/' });
+      // It comes after half a second, and takes a tap half a second later.
+      for (let step = 0; step < 2; step += 1) {
+        await act(async () => {
+          await jest.advanceTimersByTimeAsync(500);
+        });
+      }
+      expect([button, await feelOf(button)]).toEqual([button, ['soft']]);
+      await screen.unmount();
     }
   });
 

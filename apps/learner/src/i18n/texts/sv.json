@@ -443,6 +443,16 @@
       "minutesLeft_other": "Du har {{count}} minuter kvar.",
       "lastMinute": "Du har mindre än en minut kvar."
     },
+    "left": {
+      "title": "Provet pågår fortfarande",
+      "answered": "Du har svarat på {{answered}} av {{total}} frågor.",
+      "runs": "Tiden går även om du väntar.",
+      "later": "Senare",
+      "overTitle": "Tiden för provet är slut",
+      "over": "Provet lämnades in med dina svar.\nDu hann svara på {{answered}} av {{total}} frågor.\nResultatet finns också i Prov.",
+      "result": "Visa resultatet",
+      "close": "Stäng"
+    },
     "result": {
       "better_one": "{{count}} rätt bättre än förra provet.",
       "better_other": "{{count}} rätt bättre än förra provet.",

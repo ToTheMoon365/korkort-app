@@ -85,7 +85,7 @@ export function SessionCard({
       state={isNow(row) ? 'now' : row.kind === 'done' ? 'done' : 'next'}
       line={line}
       opens={
-        opensOnTap(row, facts.examInProgress)
+        opensOnTap(row)
           ? {
               hint: hintOf(row),
               onPress: () => {

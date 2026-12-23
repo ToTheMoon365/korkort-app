@@ -26,6 +26,7 @@ import { Button } from './Button';
 import { useFit } from './fit';
 import { PressGround } from './PressGround';
 import { colours, minTouchSize, pageMargin, radius, spacing } from './tokens';
+import { useOpenWindow } from './windowTurn';
 
 /** The sheet comes up on the curve of the system's sheets (expo-animation skill)… */
 const rise = { duration: 320, easing: Easing.bezier(0.32, 0.72, 0, 1) } as const;
@@ -111,6 +112,7 @@ export function Sheet({
   // The sheet stays until it has gone out, after it was told to close.
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
+  useOpenWindow(shown);
   const on = useSharedValue(0);
   const sheetHeight = useSharedValue(height);
 

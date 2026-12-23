@@ -443,6 +443,16 @@
       "minutesLeft_other": "You have {{count}} minutes left.",
       "lastMinute": "You have less than a minute left."
     },
+    "left": {
+      "title": "Your exam is still going on",
+      "answered": "You have answered {{answered}} of {{total}} questions.",
+      "runs": "The time runs on even if you wait.",
+      "later": "Later",
+      "overTitle": "The time for the exam is up",
+      "over": "The exam was handed in with your answers.\nYou answered {{answered}} of {{total}} questions.\nYou also find the result in Exam.",
+      "result": "See the result",
+      "close": "Close"
+    },
     "result": {
       "better_one": "{{count}} right more than your last exam.",
       "better_other": "{{count}} right more than your last exam.",

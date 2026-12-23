@@ -43,6 +43,7 @@ import { colours, fontSizes, meaningColours, pageMargin, spacing } from '../desi
 import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
 import { BehindMistakes } from '../exam/BehindMistakes';
 import { examLook } from '../exam/examLook';
+import { useExamPage } from '../exam/examPages';
 import {
   areaShare,
   examMinutes,
@@ -173,6 +174,7 @@ function Result({ examId, fresh, access, offer }: ResultProps) {
   // the React Compiler may reuse a value computed while rendering.
   // useFocusEffect needs a stable callback.
   const [facts, setFacts] = useState(() => readResult(db, examId, offer, access));
+  useExamPage(examId);
   useFocusEffect(
     useCallback(() => {
       setFacts(readResult(db, examId, offer, access));

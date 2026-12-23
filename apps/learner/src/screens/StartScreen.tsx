@@ -4,17 +4,14 @@ import {
   latestChecks,
   lessonOf,
   momentsWithLessons,
-  ongoingExam,
   publishedMoments,
   publishedQuestions,
-  submitExam,
   submittedExamIds,
   type InstalledRelease,
 } from '@kortklar/local-store';
-import { getRandomBytes } from 'expo-crypto';
 import { useFocusEffect, useIsFocused, useRouter, type Href } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
@@ -60,6 +57,7 @@ import { PlanCard } from '../home/PlanCard';
 import { usePlanNext, usePlanToday } from '../home/planNext';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { useLaunched } from '../launch/LaunchCover';
 import { learnerAnswers, type LearnerAnswers } from '../newLearner/answers';
 import { keepFirstResultSeen, readKeptPlan } from '../plan/keptPlan';
 import { planOfToday } from '../plan/planFacts';
@@ -79,28 +77,10 @@ import { UpdateNotice } from '../updates/UpdateNotice';
  */
 export function StartScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
-  const db = useStore();
   const release = useStudyPackage();
-  // A sync that brings answers from another device shows them at once (WP-026).
+  // A sync that brings answers from another device shows them at once
+  // (WP-026), and so does an exam whose time ran out in the background (D-188).
   const revision = useSyncRevision();
-
-  // An exam in progress when the app starts continues at once, with the
-  // answers given and the time left (SWR-APP-018). One whose time ran out
-  // while the app was closed is submitted with the answers given, and the
-  // learner sees its result (SWR-APP-017).
-  const [examAtStart] = useState(() => ongoingExam(db));
-  useEffect(() => {
-    if (examAtStart === undefined) return;
-    const { id, endsAt } = examAtStart;
-    const now = Date.now();
-    if (now < endsAt) {
-      router.push({ pathname: '/exam/session', params: { id } });
-      return;
-    }
-    if (ongoingExam(db)?.id === id) submitExam(db, id, { now, randomBytes: getRandomBytes });
-    router.push({ pathname: '/exam/result', params: { id, fresh: '1' } });
-  }, [db, examAtStart, router]);
 
   if (release === undefined) {
     return (
@@ -214,6 +194,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   const examStart = useExamStart(release);
   const startStep = useStartStep(release, facts.plan?.examInProgress, examStart.open);
   // Här står du shows while Home is in view, until the learner closes it (C44).
+  const launched = useLaunched();
   const focused = useIsFocused();
   const [firstClosed, setFirstClosed] = useState(false);
   const examFormat = examOfferOf(release, offer).format;
@@ -437,7 +418,7 @@ function Hub({ release }: { release: InstalledRelease }) {
       facts.standing.kind === 'score' &&
       facts.plan !== undefined ? (
         <FirstResult
-          open={focused && !firstClosed}
+          open={launched && focused && !firstClosed}
           onClose={() => {
             keepFirstResultSeen(answers.account);
             setFirstClosed(true);
@@ -488,7 +469,11 @@ function Hub({ release }: { release: InstalledRelease }) {
               bring={step.bring}
             />
             <View style={{ marginTop: 14 * fit }}>
-              <Button label={t('home.start')} onPress={step.start} testID="start" />
+              <Button
+                label={t(facts.plan?.examInProgress === undefined ? 'home.start' : 'exam.continue')}
+                onPress={step.start}
+                testID="start"
+              />
             </View>
           </>
         )}

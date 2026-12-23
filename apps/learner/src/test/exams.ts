@@ -90,15 +90,25 @@ export function takeExamOf({
   );
 }
 
+/**
+ * Begins a whole exam at the time `at` and answers its first questions right,
+ * and leaves it in progress, as a learner who closes the app does.
+ */
+export function beginExam({ at, answered }: { at: number; answered: number }): void {
+  const { definition, questions } = testPackage();
+  taken += 1;
+  const assembled = assembleExam(questions, definition.examFormat, seededRandom(taken));
+  const none = assembled.paper.questionIds.slice(answered);
+  answerExam(assembled, { wrong: [], none, startedAt: at, free: false });
+}
+
 /** Starts an exam, answers its questions and submits it, and gives its ID. */
 function submitAnswers(
   assembled: AssembledExam,
   {
-    wrong,
-    none,
     at,
     minutes,
-    free,
+    ...answers
   }: {
     wrong: readonly string[];
     none: readonly string[];
@@ -107,10 +117,29 @@ function submitAnswers(
     free: boolean;
   },
 ): string {
+  const id = answerExam(assembled, { ...answers, startedAt: at - minutes * 60_000 });
+  submitExam(openStore(), id, { now: at, randomBytes });
+  return id;
+}
+
+/** Starts an exam and answers its questions, and gives its ID. */
+function answerExam(
+  assembled: AssembledExam,
+  {
+    wrong,
+    none,
+    startedAt,
+    free,
+  }: {
+    wrong: readonly string[];
+    none: readonly string[];
+    startedAt: number;
+    free: boolean;
+  },
+): string {
   const db = openStore();
   const { definition, freeTier, questions } = testPackage();
   const { timeLimitMinutes } = free ? freeTier.examFormat : definition.examFormat;
-  const startedAt = at - minutes * 60_000;
   const exam = startExam(
     db,
     { package: 'test', assembled, timeLimitMinutes, free },
@@ -124,6 +153,5 @@ function submitAnswers(
     if (option === undefined) throw new Error(`Question ${questionId} has too few options.`);
     answerExamQuestion(db, exam.id, { questionId, answer: option.id }, startedAt + 1000);
   }
-  submitExam(db, exam.id, { now: at, randomBytes });
   return exam.id;
 }

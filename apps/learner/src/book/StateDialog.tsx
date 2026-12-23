@@ -21,6 +21,7 @@ import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { PressGround } from '../design/PressGround';
 import { colours, fontSizes, minTouchSize, partSizes, spacing } from '../design/tokens';
+import { useOpenWindow } from '../design/windowTurn';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -98,6 +99,7 @@ export function StateDialog({
   const understood = state === 'understood';
   const done = state !== 'not done';
   const [open, setOpen] = useState(true);
+  useOpenWindow(true);
   const on = useSharedValue(0);
 
   useEffect(() => {

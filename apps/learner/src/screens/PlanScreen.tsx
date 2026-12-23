@@ -201,6 +201,11 @@ function Plan({ release }: { release: InstalledRelease }) {
   const road = roadOf(facts);
   const pages = pagesOf();
   const now = session.rows.find((row): row is PlannedRow => row.kind === 'planned' && row.first);
+  const startLabel = session.finished
+    ? 'plan.oneMore'
+    : facts.examInProgress === undefined
+      ? 'home.start'
+      : 'exam.continue';
 
   /** The note under a step that comes after the step of now, which the learner may still choose (D-170). */
   function noteOf(row: PlannedRow): string | undefined {
@@ -408,7 +413,7 @@ function Plan({ release }: { release: InstalledRelease }) {
         <PlanPages pages={pages} />
       </ScrollView>
       <BookFooter
-        label={session.finished ? t('plan.oneMore') : t('home.start')}
+        label={t(startLabel)}
         disabled={session.start === undefined}
         onPress={() => {
           if (session.start !== undefined) start(session.start);
