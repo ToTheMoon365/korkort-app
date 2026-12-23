@@ -59,7 +59,9 @@
 .bflag { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 9px; filter: drop-shadow(0 1px 1.5px rgba(30, 42, 59, .22)); }
 
 /* S14: the word of the result with its mark, the moments behind the mistakes, and the ways to the answers. */
-.vtitle { display: flex; align-items: center; gap: 10px; }
+.verdict { display: inline-flex; align-items: center; gap: 7px; }
+.vtitle { display: flex; }
+.vtitle .verdict { gap: 10px; }
 .mline { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 14px 0 16px; }
 .mline .mst { flex: none; display: flex; }
 .mline .txt { flex: 1; min-width: 0; }

@@ -27,9 +27,15 @@ const goalBar = (share, pass, { track = '#ffffff', h = 10 } = {}) => {
     <i style="width:${n(share * 100)}%;background:${fillOf(m)}"></i>
     <s style="left:calc(${n(pass * 100)}% - 1px);top:${-h / 2 - 1}px;height:${2 * h + 2}px"></s></div>`;
 };
-// How far an exam is from the pass mark, in words that say the same on every page.
-const distance = (right, { pass } = WHOLE) => right === pass ? 'Precis godkänt'
-  : right < pass ? `${pass - right} rätt från godkänt` : `${right - pass} rätt över godkänt`;
+// How an exam went, in the one word that says the same on every page: Home's door, the card on Prov's page and the
+// result (the PO, 2026-12-23). The bar shows how far it was from the pass mark.
+const passedOf = (right, { pass } = WHOLE) => right >= pass;
+const outcome = right => passedOf(right) ? 'Godkänd' : 'Underkänd';
+// The word with its symbol, in its colour of meaning: large as the title of the result, small on the card.
+const verdictMark = (passed, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="${(passed ? FLAG.good : FLAG.gap).mark}"/>${passed
+  ? '<path d="M7 12.3l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
+  : '<path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>'}</svg>`;
+const verdict = (right, size) => `<span class="verdict" style="color:${(passedOf(right) ? FLAG.good : FLAG.gap).ink}">${verdictMark(passedOf(right), size)}${outcome(right)}</span>`;
 
 // ---------------------------------------------------------------- the learners' exams, the newest first
 
@@ -37,12 +43,14 @@ const ELIN_EXAMS = [{ day: '15 december', right: 44, minutes: 41 }, { day: '11 d
 const AMINA_EXAMS = [{ day: '27 december', right: 57, minutes: 39 }, { day: '24 december', right: 53, minutes: 42 },
   { day: '21 december', right: 49, minutes: 44 }, { day: '19 december', right: 45, minutes: 48 }];
 
-// The card on top: the latest exam against the pass mark, or the first exam. The same card stands on top of the
-// result (S14), so that the learner finds it again on Prov's page after Klar.
-const examHero = (exam, { label = 'Senaste provet', limit = WHOLE.minutes } = {}) => prHero({ ...EX_LOOK, label, title: distance(exam.right),
+// The card on top: the latest exam against the pass mark, or the first exam. On the result (S14) the word stands
+// over the card, so there the card's title is the score and the bar takes the whole row.
+const examLine = (exam, limit) => rowsOf(`Godkänt är ${WHOLE.pass} rätt.`, `Du var klar på ${exam.minutes} av ${limit} minuter.`);
+const examHero = (exam, { limit = WHOLE.minutes } = {}) => prHero({ ...EX_LOOK, label: 'Senaste provet', title: verdict(exam.right, 22),
   meter: goalBar(exam.right / WHOLE.scored, WHOLE.pass / WHOLE.scored), figure: `${exam.right} av ${WHOLE.scored}`,
-  figColour: (exam.right >= WHOLE.pass ? FLAG.good : FLAG.gap).ink,
-  line: rowsOf(`Godkänt är ${WHOLE.pass} rätt.`, `Du var klar på ${exam.minutes} av ${limit} minuter.`), art: examIcon2(56) });
+  figColour: (passedOf(exam.right) ? FLAG.good : FLAG.gap).ink, line: examLine(exam, limit), art: examIcon2(56) });
+const resultHero = (exam, { limit = WHOLE.minutes } = {}) => prHero({ ...EX_LOOK, label: 'Ditt resultat', title: `${exam.right} av ${WHOLE.scored} rätt`,
+  meter: goalBar(exam.right / WHOLE.scored, WHOLE.pass / WHOLE.scored), figure: '', line: examLine(exam, limit), art: examIcon2(56) }).replace(/<b class="fig"[^>]*><\/b>/, '');
 const firstHero = (title, format, line) => prHero({ ...EX_LOOK, label: 'Börja här', title, meter: goalBar(0, format.pass / format.scored),
   figure: `0 av ${format.scored}`, line, art: examIcon2(56) });
 
@@ -236,16 +244,13 @@ const sheetArt = (wrong, size = 44) => tile2(EX, (shadow, id) => `<defs><linearG
       return `<circle cx="${n(17.6 + c * 6.3)}" cy="${n(14.2 + r * 6.3)}" r="2.3" fill="${bad ? FLAG.wrong.mark : wrong ? EX.pill : mixHex(FLAG.good.mark, '#ffffff', 0.45)}"/>`; }).join('')).join('')}`, size, true)
   + (wrong ? cornerMark(FLAG.wrong.mark, '<path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>', size) : '');
 const reviewRows = (wrong, opts = {}) => exRows('Gå igenom svaren', [exRow(sheetArt(true), 'Fel svar', flagged('wrong', `${wrong} frågor`), opts), exRow(sheetArt(false), 'Alla frågor', quiet('Hela provet, rättat'))]);
-const verdict = passed => `<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="${(passed ? FLAG.good : FLAG.gap).mark}"/>${passed
-  ? '<path d="M7 12.3l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
-  : '<path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>'}</svg>`;
-const resultScreen = ({ exam, areas, moments, more, wrong, sub, to = '', tap = '' }) => { const passed = exam.right >= WHOLE.pass; return `<div class="phone">
+const resultScreen = ({ exam, areas, moments, more, wrong, sub, to = '', tap = '' }) => `<div class="phone">
     <div class="layer"><div class="part prpage"${to ? ` data-to="${to}" data-gap="12" data-end="${BUTTON_TOP - 72}"` : ''}>
-      <div class="ptitle vtitle" style="color:${(passed ? FLAG.good : FLAG.gap).ink}">${verdict(passed)}<span>${passed ? 'Godkänt' : 'Underkänt'}</span></div><div class="psub">${sub}</div>
-      ${examHero(exam, { label: 'Ditt resultat' })}${resultAreas(areas)}${momentsCard(moments, more)}${reviewRows(wrong, { tap: tap === 'wrong' })}</div></div>
+      <div class="ptitle vtitle">${verdict(exam.right, 32)}</div><div class="psub">${sub}</div>
+      ${resultHero(exam)}${resultAreas(areas)}${momentsCard(moments, more)}${reviewRows(wrong, { tap: tap === 'wrong' })}</div></div>
     ${to ? '<div class="bar"></div>' : ''}<div class="footfade over"></div>
     <div class="round">${icon('x', 24, 'var(--text)')}</div><div class="crumb">${partPill(EX)}</div>
-    <div class="gb"></div>${footOf(`Öva på de ${wrong} felen`, { quiet: 'Klar', tap: tap === 'practise' })}${statusBar}</div>`; };
+    <div class="gb"></div>${footOf(`Öva på de ${wrong} felen`, { quiet: 'Klar', tap: tap === 'practise' })}${statusBar}</div>`;
 const ELIN_RESULT = { exam: ELIN_NEW, areas: ELIN_AREAS, wrong: 20, more: 12, sub: `${ELIN_NEW.right - ELIN_EXAMS[0].right} rätt bättre än förra provet.`,
   moments: [['give-way', 4, 'partly'], ['roundabouts', 2, 'none'], ['safety-margins', 2, 'none']] };
 const AMINA_RESULT = { exam: AMINA_EXAMS[0], areas: AMINA_AREAS, wrong: 9, more: 7, sub: 'Bra jobbat! 4 rätt bättre än förra provet.',
@@ -285,9 +290,9 @@ const calendarSheet = ({ month, first, days, chosen }) => `<div class="dim"></di
 
 // ---------------------------------------------------------------- the views
 
-// Home, where Elin taps Prov's door, whose line now says how far her latest exam was from the pass mark.
+// Home, where Elin taps Prov's door, whose line now says how her latest exam went.
 const examHomeTap = () => NEXT_VIEW.elin().replace(/<div class="crow">((?:(?!<div class="crow">)[\s\S])*?<div class="name">Prov<\/div><div class="line">)[^<]*/,
-  (_, before) => `<div class="crow tap" data-tx=".82">${before}${distance(ELIN_EXAMS[0].right)}`);
+  (_, before) => `<div class="crow tap" data-tx=".82">${before}Senaste provet: ${outcome(ELIN_EXAMS[0].right).toLowerCase()}`);
 const LEFT = [23, 37, 41, 52, 58, 66], MARKED = [12, 23, 41];
 const EXAM_VIEW = {
   // S33 in its states.

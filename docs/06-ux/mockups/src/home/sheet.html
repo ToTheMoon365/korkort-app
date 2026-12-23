@@ -59,7 +59,7 @@
 // ?view=practiceflow, its whole flow from Home's door, with ?view=practiceone&kind=elin for one phone at a time;
 // ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183); ?view=exam, S33 Prov (WP-126),
 // and ?view=examflow, an exam from Home's door to its review, with ?view=examone&kind=elin,review for one or
-// more phones at a time; ?view=boost, what Prov could give the pages already built.
+// more phones at a time; ?view=boost, what Prov gives the pages already built (D-185).
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -793,16 +793,16 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const SIDE = X(5), SIDE_W = 540;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 270;
   title = 'Prov: as the real test';
-  sub = `S33 for WP-126 (#279), a proposal after the flow that the PO approved on 2026-12-23: Prov's own page, in the purple of its door, which replaces the plain start of an exam. It answers three questions in the order a learner asks them: how far am I from passing, when is my real test, and how have my exams gone. The learners and their numbers are made up. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `S33 for WP-126 (#279), approved by the PO on 2026-12-23 (D-184): Prov's own page, in the purple of its door, which replaces the plain start of an exam. It answers three questions in the order a learner asks them: would I pass, when is my real test, and how have my exams gone. The learners and their numbers are made up. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const phones = [
     [EXAM_VIEW.noah(), 'Noah', 'before his first exam',
       `Börja här and his first exam: an empty bar with the tick of the pass mark. His plan tells him when it is time. He has not booked his test, so the row asks for the day. Where his exams will stand, three steps say how an exam goes.`],
     [EXAM_VIEW.elin(), 'Elin', 'after three exams',
-      `The card on top says how far she is from passing: 8 right answers, which the bar shows as a pale stretch up to the tick. Then the days to her real test, and her exams, the newest first. She has 23 mistakes left to practise, so that way stands quiet over the button.`],
+      `The card on top says in one word how her latest exam went, and the bar shows the 8 right answers that are missing as a pale stretch up to the tick. Then the days to her real test, and her exams, the newest first. She has 23 mistakes left to practise, so that way stands quiet over the button.`],
     [EXAM_VIEW.elinEnd(), 'Elin', 'scrolled to the end',
       `Each exam has its day, its minutes and its score, and a tap opens its result again (S14). The ticks stand under each other, so the bars show her way to the pass mark. From the sixth exam on, the older ones fold into Visa alla. AI-coachen stands last, and only when she has talks (D-180).`],
     [EXAM_VIEW.amina(), 'Amina', 'two days before her test',
-      `Passed: the bar goes past the tick and turns green. In the list a check stands beside the score, so that the colour is never the only sign. The leaf of the calendar has her own day.`],
+      `Godkänd, and the bar goes past the tick and turns green. In the list a check stands beside the score, so that the colour is never the only sign. The leaf of the calendar has her own day.`],
     [EXAM_VIEW.free(), 'Without an account', 'the free exam',
       `The same page with the free exam of 10 questions, and a lock that leads to the sign-in, as in Övning and Teorikunskap. From the launch, a learner signed in without a pass sees the same, and the lock leads to the passes (S28).`],
   ];
@@ -812,7 +812,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   html.push(side(SIDE, SIDE_W, `
     <h2>What is new</h2>
     <ol>
-      <li><b>The distance in words.</b> 8 rätt från godkänt says more than 44 av 65. Home's door, this card and the result (S14) say it in the same words, and 5 rätt över godkänt after a passed exam.</li>
+      <li><b>One word for how it went.</b> Home's door, this card and the result (S14) say the same: Godkänd or Underkänd, with its symbol. The PO chose the word on 2026-12-23, in place of the distance to the pass mark.</li>
       <li><b>The stretch that is missing</b> shows on the bar in a pale tone up to the pass mark.</li>
       <li><b>The learner's own day</b> on the leaf of a calendar. A tap opens the calendar (C32) to choose, change or remove the day (SWR-APP-049).</li>
       <li><b>Dina prov</b>: every exam with its day, minutes and score (SWR-APP-020). Before the first one, Så går det till stands in its place.</li>
@@ -833,10 +833,10 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const ROW2 = TOP + PH + 240, SIDE = X(8), SIDE_W = 460;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 200;
   title = "Prov: an exam, from Home's door to the review of its answers";
-  sub = `WP-126 (#279), a proposal after the flow that the PO approved on 2026-12-23, in Prov's purple. The top row is Elin's way through an exam, and a ring marks where she taps. The bottom row holds the sheets and pages beside that way. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it. The question is a sample written from the law, with its picture first (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  sub = `WP-126 (#279), approved by the PO on 2026-12-23 (D-184), in Prov's purple. The top row is Elin's way through an exam, and a ring marks where she taps. The bottom row holds the sheets and pages beside that way. The idea of the part is the answer sheet, which its drawing on Home shows: it fills in during the exam, and comes back corrected after it. The question is a sample written from the law, with its picture first (D-181). Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const row1 = [
     [EXAM_VIEW.home(), 'S01 Home', 'Elin taps Prov',
-      `Prov's door says how far her latest exam was from the pass mark.`],
+      `Prov's door says how her latest exam went.`],
     [EXAM_VIEW.start(), 'S33 Prov', 'Starta ett helt prov',
       `Her latest exam on top, and the button that opens the start.`],
     [EXAM_VIEW.sheet(), 'S11 The start', 'Starta provet',
@@ -850,7 +850,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     [EXAM_VIEW.submit(), 'S13 To submit', 'Lämna in',
       `She has answered four more. The sheet says what is without an answer, what that means, and how much time she has.`],
     [EXAM_VIEW.result(), 'S14 The result', 'not passed',
-      `The word with its symbol, and what she has gained since the last exam. The card is the one that then stands on Prov's page. Her areas follow, the weakest first, and the button starts the practice of exactly her mistakes.`],
+      `The word with its symbol, which then stands on Prov's page too, and what she has gained since the last exam. The card has her score against the pass mark. Her areas follow, the weakest first, and the button starts the practice of exactly her mistakes.`],
   ];
   const row2 = [
     [EXAM_VIEW.day(), 'S33 The test day', 'from Ditt riktiga prov',
@@ -918,15 +918,15 @@ if (VIEW === 'book' || VIEW === 'lesson') {
 } else if (VIEW === 'boost') {
   const ROW2 = TOP + PH + 90, SIDE = X(5), SIDE_W = 520;
   SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 60;
-  title = 'What Prov could give the other pages';
-  sub = `Proposals of 2026-12-23, after the PO asked for ideas that also lift the pages already built: the words, the order and the presentation. The top row is each page today, and the bottom row the same page with the proposals. A number marks each change, and each number can be taken or left on its own. Swedish texts on an iPhone 15, 393 × 852 dp.`;
+  title = 'What Prov gives the other pages';
+  sub = `Seven changes to the pages already built, which the PO approved on 2026-12-23 (D-185) after asking for ideas that also lift them: the words, the order and the presentation. The top row is each page before, and the bottom row the same page with the changes. A number marks each change. Swedish texts on an iPhone 15, 393 × 852 dp.`;
   const pages = [['practice', 'S43 Övning', ''], ['practiceEnd', 'S43 Övning', 'scrolled to the end'], ['home', 'S01 Home', ''], ['plan', 'S32 Din plan', ''], ['answer', 'S08 The answer', '']];
   pages.forEach(([key, id, text], i) => {
-    framed(TODAY_VIEW[key](), X(i), TOP); cap(X(i), TOP, id, `${text ? `${text}, ` : ''}today`);
-    framed(BOOST_VIEW[key](), X(i), ROW2); cap(X(i), ROW2, id, `${text ? `${text}, ` : ''}with the proposals`);
+    framed(TODAY_VIEW[key](), X(i), TOP); cap(X(i), TOP, id, `${text ? `${text}, ` : ''}before`);
+    framed(BOOST_VIEW[key](), X(i), ROW2); cap(X(i), ROW2, id, `${text ? `${text}, ` : ''}with the changes`);
   });
   html.push(side(SIDE, SIDE_W, `
-    <h2>The proposals</h2>
+    <h2>The changes</h2>
     <ol>
       <li><b>One sentence, one row.</b> The texts of the heads and of the cards on top break where a sentence ends, never in the middle of one. For Övning, Teorikunskap and Din plan.</li>
       <li><b>The stretch that is missing</b> shows on every bar in a pale tone up to the pass mark: in Övning, at the end of a session (S44), in Här står du and in Framsteg (S16).</li>

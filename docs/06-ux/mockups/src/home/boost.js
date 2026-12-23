@@ -1,6 +1,6 @@
-// What Prov's design could give the pages already built: a proposal of 2026-12-23, after the PO asked for ideas
-// that lift the other pages too, such as the words, the order and the presentation. Each page stands as it is
-// drawn today over the same page with the proposals, and a number marks each change. Loads after exam.js.
+// What Prov's design gives the pages already built (D-185): the PO asked for ideas that lift the other pages too,
+// such as the words, the order and the presentation, and approved all seven on 2026-12-23. Each page stands as it
+// was before over the same page with the changes, and a number marks each one. Loads after exam.js.
 
 const numbered = (html, find, k, x = 1, y = 0) => { if (!html.includes(find)) throw new Error(`No ${find}`); return html.replace(find, find.replace(/^<(\w+)/, `<$1 data-mark="${k}" data-mx="${x}" data-my="${y}"`)); };
 const swap = (html, from, to) => { if (!html.includes(from)) throw new Error(`No ${from}`); return html.split(from).join(to); };
