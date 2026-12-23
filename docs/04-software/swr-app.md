@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.84
+version: 1.85
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 276 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 273 in force, 234 are for the pilot, 35 for the launch and 4 for later.
+This file has 285 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 282 in force, 243 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1595,6 +1595,159 @@ parents: SYS-042
 sources: D-189
 verification: test
 rationale: What the learner knows and mixes up follows from the answers, and an answer must not be lost when the app closes. The answers stay apart from those of the questions, so that they never count in the likely score. In the pilot they stay on the phone.
+```
+
+### SWR-APP-277 Card of the road signs
+
+The page of the road signs shall show on a card which signs the next round begins with, and how many the learner knows of the signs that the learner may study. The card shall name the first sign category before the first answer, how many signs the learner has to practise again while there are any, the category of most of the coming signs otherwise, and that the learner knows every sign once that is so.
+
+```req
+id: SWR-APP-277
+title: Card of the road signs
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041, SYS-042
+sources: D-189, D-196
+verification: test
+rationale: The learner sees what the button starts and that the signs move from new to known. The pictures say more than a line about the next step, as the PO approved.
+```
+
+### SWR-APP-278 Sign categories with their progress
+
+The page of the road signs shall show the sign categories of the package in the package's order, each with its typical sign (SWR-CMS-066), its name and how many of its signs the learner knows.
+
+```req
+id: SWR-APP-278
+title: Sign categories with their progress
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041
+sources: D-189, D-196
+verification: test
+rationale: The road signs are many, and a group is a part that the learner can finish. Its typical sign shows its shape and colour, by which the learner knows the group on the road.
+```
+
+### SWR-APP-279 Search of the road signs
+
+The app shall find a road sign on the device by the beginning of its code, or by any part of its name or its meaning, in the content language shown and in Swedish. It shall show each hit with its picture, name, code, category and state, the hits on the code first, then those on the name and last those on the meaning, and among these a word that begins with the text before one that only holds it.
+
+```req
+id: SWR-APP-279
+title: Search of the road signs
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041
+sources: D-189
+verification: test
+rationale: A learner who has met a sign on the road, or read its code, finds what it means at once. A word that begins with the text comes first, so that cykel finds a cycle track before a motorcycle.
+```
+
+### SWR-APP-280 Page of a sign category
+
+The app shall show a sign category on a page of its own: how to know its signs on the road, how many of its signs are in each state (SWR-APP-270), the way to the lesson of its moment when the package has that lesson, and the picture of each of its signs with the symbol of its state.
+
+```req
+id: SWR-APP-280
+title: Page of a sign category
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041
+sources: D-189, D-196
+verification: test
+rationale: The learner sees the whole group as on a poster, and where the gaps are, and reads the lesson before the practice.
+```
+
+### SWR-APP-281 Sheet of a road sign
+
+The app shall open a road sign in a sheet with its picture, code, state, name, meaning and sources, with read-aloud, and with buttons and a swipe that lead to the next and the previous sign of the list from which the learner opened it.
+
+```req
+id: SWR-APP-281
+title: Sheet of a road sign
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041
+sources: D-189, D-196
+verification: test
+rationale: The picture stays large and the text short, and the learner goes through a group sign by sign without closing the sheet.
+```
+
+### SWR-APP-282 Two road signs side by side
+
+The app shall show two road signs side by side, each with its picture, name and meaning: a sign and the one that the learner chooses among those that the sheet of the sign names as easily taken for it, which are the signs that the learner has mixed it up with and then those of SWR-CMS-062, and, after a wrong answer in road sign practice, the sign that the learner chose and the right one.
+
+```req
+id: SWR-APP-282
+title: Two road signs side by side
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-041, SYS-042
+sources: D-189, D-196
+verification: test
+rationale: The difference between two signs is what the learner has to learn, and it shows when they stand beside each other with the same words for both.
+```
+
+### SWR-APP-283 End of a round of road signs
+
+When a round of road sign practice ends, or the learner closes one with answers, the app shall show how many of its signs the learner had right at the first try, how many the learner knows now of the signs that the learner may study, and the signs of the round with their new states, the missed ones first.
+
+```req
+id: SWR-APP-283
+title: End of a round of road signs
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189, D-196
+verification: test
+rationale: The learner sees what the round gave, and which signs come back. The first try is the honest one, because a missed sign comes back until it is right.
+```
+
+### SWR-APP-284 Road signs on Home
+
+Once the learner has answered about a road sign, the door of the road signs on Home shall say how many signs the learner knows, or how many are on the way while the learner knows none, and how many the learner has to practise again.
+
+```req
+id: SWR-APP-284
+title: Road signs on Home
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042
+sources: D-189, D-196
+verification: test
+rationale: The door says something made for the learner, as the other doors do (D-163), and the signs to practise again are the reason to open it.
+```
+
+### SWR-APP-285 Road signs of a moment
+
+At the end of the check of a moment that a sign category names (SWR-CMS-064), the app shall offer a round of road sign practice with the signs of the moment's categories, and wherever the plan says what the moment holds, it shall say how many signs that round asks about in place of the number of questions.
+
+```req
+id: SWR-APP-285
+title: Road signs of a moment
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-042, SYS-216
+sources: D-189
+verification: test
+rationale: A lesson about signs is learned by meeting the signs. The round takes the place of the questions of the moment (SWR-APP-176), and the plan says what comes.
 ```
 
 ### SWR-APP-047 The book
@@ -4785,3 +4938,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.82 | 2026-12-23 | D-190, as the PO asked in chat: SWR-APP-261 gives every button, icon, row and link of the app the haptic of Hoppa över, and every choice the click of an exam's option. SWR-APP-232 gives Skicka in the coach the haptic of a button in place of a light one. They are in review until the PO has felt them on the phone (WP-155). |
 | 1.83 | 2026-12-23 | D-191 to D-194, as the PO asked in chat: SWR-APP-262 to SWR-APP-267 explain a lock in a popup, compare the free version with premium, say what is used up and what the free version holds, lead the plan through what is free, and open the first group of road signs. SWR-APP-268 gives each account a study of its own on a phone, and SWR-APP-269 gives the test server its three accounts with premium. SWR-APP-100 holds in every build, SWR-APP-152 comes after the popup of a lock, SWR-APP-096, SWR-APP-097, SWR-APP-033, SWR-APP-175, SWR-APP-213, SWR-APP-214 and SWR-APP-260 follow the free version, SWR-APP-228, SWR-APP-229 and SWR-APP-231 the coach's two limits, and SWR-APP-250 takes the clock from black straight to red. They are in review until the PO has tested them on the phone (WP-156). |
 | 1.84 | 2026-12-23 | WP-075, D-189: SWR-APP-270 to SWR-APP-276 state what the learner knows of a road sign, when a known sign comes back, which ten signs a round asks about, in which direction and with which wrong choices, how a missed sign comes back, and that the answers are stored on the device. They are in review until the PO has tried the practice on the phone. The summary counts them, and SWR-APP-261 to SWR-APP-269, which it had left out. |
+| 1.85 | 2026-12-23 | WP-074, WP-075, D-196: SWR-APP-277 to SWR-APP-285 describe the page of the road signs, its groups and its search, the page of a group, the sheet of a sign, two signs side by side, the end of a round, the road signs on Home, and the round after a moment about signs. The PO approved the design in chat. They are in review until the PO has tried the pages on the phone. |

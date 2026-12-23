@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.81
+version: 1.82
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -680,7 +680,7 @@ status: approved
 
 ### TC-APP-034 Road sign library
 
-Open the road sign library of the test package. Expected: all signs of the package appear, grouped by category, each with its image, name and meaning in the content language shown.
+Open the road signs of the test package, each of its groups, and each sign of the group. Expected: all signs of the package appear, grouped by category, each with its image, name and meaning in the content language shown.
 
 ```test
 id: TC-APP-034
@@ -692,12 +692,12 @@ status: approved
 
 ### TC-APP-035 Road sign practice
 
-Play sign-to-name and name-to-sign practice and answer one item wrongly in each. Expected: every item offers four choices, and after a wrong choice the correct sign is shown with its name and meaning.
+Take a round that asks for the name of a picture and one that asks for the picture of a name, and answer one question wrongly in each. Expected: every question offers four choices, and after a wrong choice the correct sign is shown with its name and meaning, beside the sign that the learner chose.
 
 ```test
 id: TC-APP-035
 title: Road sign practice
-verifies: SWR-APP-044, SYS-042, SWR-APP-045, SWR-APP-046
+verifies: SWR-APP-044, SYS-042, SWR-APP-045, SWR-APP-046, SWR-APP-282
 level: system
 status: approved
 ```
@@ -759,6 +759,66 @@ id: TC-APP-231
 title: Stored answers about road signs
 verifies: SWR-APP-276, SYS-042
 level: unit
+status: passed
+```
+
+### TC-APP-232 Page of the road signs
+
+Open Vägmärken from Home before the first answer, with one sign known, one on the way and one to practise again, and with every sign known. Expected: the card names the first group, then the number of signs to practise again with that sign first among the pictures, and then that the learner knows every sign, always with how many the learner knows. Each group shows its name, its typical sign and how many of its signs the learner knows, in the order of the package.
+
+```test
+id: TC-APP-232
+title: Page of the road signs
+verifies: SWR-APP-277, SWR-APP-278, SYS-041
+level: system
+status: passed
+```
+
+### TC-APP-233 Search of the road signs
+
+Search for the beginning of a code, for a word that some names begin with and others hold, for a word of a meaning, for a translated name in Swedish and in the language shown, and for a word that no sign has. Expected: the hits come in the order of the requirement, each with its code, its group and its state, a hit opens the sheet of the sign, and the page says how many signs match, or that none does.
+
+```test
+id: TC-APP-233
+title: Search of the road signs
+verifies: SWR-APP-279, SYS-041
+level: system
+status: passed
+```
+
+### TC-APP-234 Group and sign
+
+Open a group with signs in every state, the lesson from it, a sign, the signs after and before it with the buttons and with a swipe, a sign that the learner has mixed it up with, and the law. Expected: the card counts the signs in each state, and each picture has the symbol of its state. The sheet goes through the whole group and stops at the first and the last sign. The sign that the learner chose by mistake stands first among those that it is easily taken for, both signs stand side by side with their names and meanings, and Klar goes back to the sign.
+
+```test
+id: TC-APP-234
+title: Group and sign
+verifies: SWR-APP-280, SWR-APP-281, SWR-APP-282, SYS-041
+level: system
+status: approved
+```
+
+### TC-APP-235 Round of road signs and its end
+
+Answer the first sign of a round wrong and all the others right, open the sign from the end, and start the next round. Then start the round of a group, close it without an answer, and close it after one. Expected: the missed sign comes back after three others with the words en gång till, and the end shows nine of ten right, the missed sign first with its new state, and how many signs the learner knows. A round without answers closes at once, and one with answers shows its end.
+
+```test
+id: TC-APP-235
+title: Round of road signs and its end
+verifies: SWR-APP-283, SWR-APP-275, SYS-042
+level: system
+status: passed
+```
+
+### TC-APP-236 Road signs on Home, in Din plan and after a check
+
+Answer about a sign, come to know two and miss one, and look at Home each time. Open Din plan with a moment about signs and with one about none, and take the check of a moment about signs to its end. Expected: the door says how many signs are on the way, how many the learner knows, and how many the learner has to practise again. Din plan names the number of signs for the first moment and ten questions for the other. The end of the check leads to a round of the moment's signs, whose Klar leads to the book.
+
+```test
+id: TC-APP-236
+title: Road signs on Home, in Din plan and after a check
+verifies: SWR-APP-284, SWR-APP-285, SYS-042, SYS-216
+level: system
 status: passed
 ```
 
@@ -2918,3 +2978,4 @@ status: passed
 | 1.79 | 2026-12-23 | D-190: TC-APP-217 tests the haptic of every button and of every choice (SWR-APP-261), TC-APP-189 gives Skicka the haptic of a button (SWR-APP-232), and TC-APP-212 no longer names the light tick of practice. They passed: the tests named after them in `haptics.test.tsx` and `coach.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/Pressable.test.tsx` (WP-155). |
 | 1.80 | 2026-12-23 | D-191 to D-194: TC-APP-218 to TC-APP-226 test each account's own study, every page to the three kinds of learner, the popups of the locks, of the free version and of what is used up, the numbers of both versions, the plan and the road signs of the free version, and the accounts of the test server (SWR-APP-262 to SWR-APP-269, SYS-226). TC-APP-115, TC-APP-118, TC-APP-142, TC-APP-185, TC-APP-186 and TC-APP-188 go through the popups, and TC-APP-206 follows the clock from black to red. The tests named after them passed, in `freeVersion.test.tsx`, `everyPage.test.tsx`, `access.test.tsx`, `purchase.test.tsx`, `coach.test.tsx` and `book.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/store/stores.test.ts`, `apps/learner/src/account/testServer.test.ts`, `apps/learner/src/exam/timeLook.test.ts` and `apps/learner/src/plan/planView.test.ts`, and in `packages/core/test/signs.test.ts`. The system tests TC-APP-073 and TC-APP-142 wait for a run on a phone (WP-156). |
 | 1.81 | 2026-12-23 | WP-075, D-189: TC-APP-227 to TC-APP-231 test the state and the repetition of a road sign, the signs, the directions and the choices of a round, and the stored answers (SWR-APP-270 to SWR-APP-276). They passed: the tests named after them in `packages/core/test/sign-rounds.test.ts` and `packages/local-store/test/signs.test.ts`. |
+| 1.82 | 2026-12-23 | WP-074, WP-075, D-196: TC-APP-232 to TC-APP-236 test the page of the road signs, the search, a group and a sign, the end of a round, and the road signs on Home, in Din plan and after a check (SWR-APP-277 to SWR-APP-285). TC-APP-034 and TC-APP-035 follow the new pages. The new ones passed in the automated tests of the app, apart from TC-APP-234, whose swipe through the signs needs a phone. |
