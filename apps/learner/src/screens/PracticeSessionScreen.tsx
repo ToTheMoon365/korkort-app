@@ -3,7 +3,7 @@ import type { InstalledRelease, StoredQuestion } from '@kortklar/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import {
@@ -14,7 +14,6 @@ import {
   View,
   type ScrollViewInstance,
 } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AccessGate } from '../access/AccessGate';
 import { BookBar, PartTag } from '../book/BookBar';
@@ -23,8 +22,8 @@ import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { answerHaptic } from '../design/haptics';
-import { Icon } from '../design/Icon';
 import { RisingFeedback } from '../design/RisingFeedback';
+import { ShortNote, useShortNote } from '../design/ShortNote';
 import { colours, pageMargin, spacing } from '../design/tokens';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
@@ -39,6 +38,7 @@ import { PracticeFeedback } from '../practice/PracticeFeedback';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { SaveToggle } from '../practice/SaveToggle';
 import {
+  scopeAfter,
   scopeFromParams,
   scopeParams,
   studyActivityOf,
@@ -131,17 +131,8 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
   const [notice, setNotice] = useState<string>();
   // What the learner just did with Spara, which a note under the bar says
   // for a moment (the PO, 2026-12-22).
-  const [savedNote, setSavedNote] = useState<{ saved: boolean; at: number }>();
+  const [note, showNote] = useShortNote();
   const [barHeight, setBarHeight] = useState(0);
-  useEffect(() => {
-    if (savedNote === undefined) return undefined;
-    const timer = setTimeout(() => {
-      setSavedNote(undefined);
-    }, 1800);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [savedNote]);
   const [lawOpen, setLawOpen] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reported, setReported] = useState(false);
@@ -166,7 +157,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
     session.next();
     setNotice(undefined);
     setReported(false);
-    setSavedNote(undefined);
+    showNote(undefined);
     scroll.current?.scrollTo({ y: 0, animated: false });
   }
 
@@ -178,14 +169,15 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         sessionId={session.sessionId}
         questions={session.questions}
         onDone={() => {
-          router.dismissTo('/practice');
+          // The practice of an exam's mistakes goes back to the exam (SWR-APP-245).
+          if (scope.kind === 'exam') leave();
+          else router.dismissTo('/practice');
         }}
         onGoOn={() => {
-          // A new session of the same kind, or of mixed questions after a
-          // step or once no mistake is left.
-          const again =
-            scope.kind === 'step' || scope.kind === 'mistakes' ? { kind: 'all' as const } : scope;
-          router.replace({ pathname: '/practice/session', params: scopeParams(again) });
+          router.replace({
+            pathname: '/practice/session',
+            params: scopeParams(scopeAfter(scope, session.left())),
+          });
         }}
         onMistakes={() => {
           router.replace({ pathname: '/practice/session', params: { scope: 'mistakes' } });
@@ -265,10 +257,9 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
                 questionId={question.id}
                 roundInk={look.ink}
                 onChange={(saved) => {
-                  AccessibilityInfo.announceForAccessibility(
-                    saved ? t('practice.savedNote') : t('practice.unsavedNote'),
-                  );
-                  setSavedNote({ saved, at: Date.now() });
+                  const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
+                  AccessibilityInfo.announceForAccessibility(text);
+                  showNote({ text, icon: saved ? BookmarkCheck : Bookmark });
                 }}
               />
               <ReadAloudButton
@@ -386,36 +377,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
           <BookFooter label={t('practice.next')} onPress={next} onFeedback testID="next" />
         )}
       </View>
-      {savedNote === undefined ? null : (
-        <View style={[styles.notePlace, { top: barHeight + spacing.s * fit }]}>
-          <Animated.View
-            key={savedNote.at}
-            entering={FadeIn.duration(160)}
-            exiting={FadeOut.duration(200)}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={[
-              styles.note,
-              {
-                gap: spacing.s * fit,
-                minHeight: 36 * fit,
-                borderRadius: 18 * fit,
-                paddingHorizontal: spacing.m * fit,
-              },
-            ]}
-            testID="saved-note"
-          >
-            <Icon
-              icon={savedNote.saved ? BookmarkCheck : Bookmark}
-              colour={colours.surface}
-              size={16}
-            />
-            <AppText style={styles.noteText}>
-              {savedNote.saved ? t('practice.savedNote') : t('practice.unsavedNote')}
-            </AppText>
-          </Animated.View>
-        </View>
-      )}
+      <ShortNote note={note} top={barHeight} ground={look.ink} testID="saved-note" />
       <ProvisionSheet
         provisions={lawOpen ? provisionsOf(question, release) : []}
         look={look}
@@ -463,6 +425,8 @@ function titleOf(
       return { text: t('practice.page.mixed') };
     case 'mistakes':
       return { text: t('practice.mistakes') };
+    case 'exam':
+      return { text: t('practice.examMistakes') };
     case 'saved':
       return { text: t('practice.savedScope') };
     case 'step':
@@ -525,24 +489,5 @@ const styles = StyleSheet.create({
   },
   feedbackWrong: {
     backgroundColor: colours.incorrectBackground,
-  },
-  notePlace: {
-    position: 'absolute',
-    start: 0,
-    end: 0,
-    alignItems: 'center',
-    pointerEvents: 'none',
-  },
-  note: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: look.ink,
-    boxShadow: '0 4px 14px rgba(22, 92, 102, 0.25)',
-  },
-  noteText: {
-    color: colours.surface,
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '600',
   },
 });

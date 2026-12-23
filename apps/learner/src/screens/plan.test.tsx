@@ -36,7 +36,8 @@ import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/devi
 import { BookScreen } from './BookScreen';
 import { CheckScreen } from './CheckScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
-import { ExamStartScreen } from './ExamStartScreen';
+import { ExamScreen } from './ExamScreen';
+import { ExamSessionScreen } from './ExamSessionScreen';
 import { LessonScreen } from './LessonScreen';
 import { PlanScreen } from './PlanScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
@@ -51,7 +52,8 @@ const routes = {
   'book/index': BookScreen,
   'book/lesson': LessonScreen,
   'book/check': CheckScreen,
-  'exam/index': ExamStartScreen,
+  'exam/index': ExamScreen,
+  'exam/session': ExamSessionScreen,
   'exam/review': ExamReviewScreen,
   'practice/session': PracticeSessionScreen,
 };
@@ -257,6 +259,31 @@ describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => 
     expect(screen.getByTestId('plan-line')).toHaveTextContent('Om 37 dagar.');
   });
 
+  it('TC-APP-211 shows the planned day on the leaf of a calendar beside the title, which opens the calendar', async () => {
+    const leaf = () => screen.queryByTestId('day-leaf', { includeHiddenElements: true });
+    await openPlan();
+    expect(leaf()).toBeNull();
+    await screen.unmount();
+
+    learnerAnswers.set({ test: '2027-01-17' });
+    await openPlan();
+    expect(leaf()).toHaveTextContent('17');
+    expectAccessible();
+
+    await fireEvent.press(screen.getByTestId('plan-test-day'));
+    await fireEvent.press(screen.getByTestId('calendar-2027-01-24'));
+    await fireEvent.press(screen.getByTestId('test-day-done'));
+    expect(screen.getByTestId('plan-title')).toHaveTextContent('Provet 24 januari');
+    expect(leaf()).toHaveTextContent('24');
+    await screen.unmount();
+
+    // On the test day, the wish of good luck has no leaf beside it.
+    learnerAnswers.set({ test: '2026-12-11' });
+    await openPlan();
+    expect(screen.getByTestId('plan-title')).toHaveTextContent('Lycka till idag');
+    expect(leaf()).toBeNull();
+  });
+
   it('TC-APP-153 wishes good luck on the test day, with the warm-up and what to bring', async () => {
     learnerAnswers.set({ test: '2026-12-11' });
     answer(20);
@@ -306,7 +333,7 @@ describe('the head of Din plan (SWR-APP-194, SWR-APP-196, D-167, D-168)', () => 
 
     await fireEvent.press(screen.getByRole('button', { name: 'Lägg in provdatum' }));
     await fireEvent.press(screen.getByTestId('calendar-2026-12-20'));
-    await fireEvent.press(screen.getByTestId('plan-test-done'));
+    await fireEvent.press(screen.getByTestId('test-day-done'));
 
     expect(learnerAnswers.get().test).toBe('2026-12-20');
     expect(screen.getByTestId('plan-line')).toHaveTextContent(
@@ -462,26 +489,27 @@ describe('the steps of the session opened (SWR-APP-206 to SWR-APP-209, D-170)', 
     expect(screen.getByTestId('check')).toBeOnTheScreen();
   });
 
-  it('TC-APP-164 gives an exam simulation its questions, its time and its pass mark, and Börja provet starts it', async () => {
+  it('TC-APP-164 opens the start of an exam from its step, with its questions, its pass mark and its time', async () => {
     sessionOfSteps([{ kind: 'exam' }]);
     await openPlan();
 
     await fireEvent.press(screen.getByTestId('plan-step-0'));
 
-    expect(within(sheet()).getByRole('header', { name: 'Ett helt prov' })).toBeOnTheScreen();
-    expect(within(sheet()).getByTestId('step-sheet-reason')).toHaveTextContent(
-      'Som det riktiga provet, med frågor från alla områden. Felen du gör blir ditt nästa steg i planen.',
+    // The same sheet as on Prov (SWR-APP-246), with why the plan has an exam now.
+    const start = within(screen.getByTestId('exam-sheet'));
+    expect(start.getByRole('header', { name: 'Ett helt prov' })).toBeOnTheScreen();
+    expect(start.getByTestId('exam-sheet-why')).toHaveTextContent(
+      'Som det riktiga provet. Felen du gör blir ditt nästa steg i planen.',
     );
     expect(
-      within(sheet())
-        .getAllByLabelText(/, /u)
-        .map((fact) => fact.props.accessibilityLabel as string),
-    ).toEqual(['Frågor, 12, varav 10 räknas', 'Tid, 10 minuter', 'För godkänt, 8 rätt']);
-    expect(within(sheet()).queryByTestId('sheet-note')).not.toBeOnTheScreen();
+      start.getAllByLabelText(/, /u).map((fact) => fact.props.accessibilityLabel as string),
+    ).toEqual(['Frågor, 12, varav 10 räknas', 'För godkänt, 8 rätt', 'Tid, 10 minuter']);
+    expect(start.queryByTestId('sheet-note')).not.toBeOnTheScreen();
 
-    await fireEvent.press(within(sheet()).getByRole('button', { name: 'Börja provet' }));
+    await fireEvent.press(start.getByRole('button', { name: 'Starta provet' }));
 
-    expect(screen.getByRole('header', { name: 'Prov' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('exam-sheet')).not.toBeOnTheScreen();
+    expect(screen.getByRole('timer')).toBeOnTheScreen();
   });
 
   it('TC-APP-164 counts the mistakes of the exam by test area, the most first, and opens the five in its review', async () => {
@@ -616,7 +644,7 @@ describe('the road and the pages of the plan (SWR-APP-165, SWR-APP-210, D-166)',
     const label = (testID: string) => screen.getByTestId(testID).props.accessibilityLabel as string;
     expect(label('plan-page-moments')).toBe('Alla moment, 9 i 3 områden');
     expect(label('plan-page-progress')).toBe('Framsteg, Efter 10 frågor till');
-    expect(label('plan-page-mistakes')).toBe('Mina fel, 2 frågor');
+    expect(label('plan-page-mistakes')).toBe('Dina fel, 2 frågor');
     expect(label('plan-page-saved')).toBe('Sparade frågor, Inga än');
     expect(screen.getByTestId('plan-page-saved')).toBeDisabled();
     expectAccessible();
@@ -775,7 +803,7 @@ describe('Din vecka (SWR-APP-198 to SWR-APP-200)', () => {
 });
 
 describe('TC-APP-159 the colours of meaning on Din plan (SWR-APP-203, D-166)', () => {
-  it("flags Amina's 21 wrong answers in red, the checks of the 6 moments behind them in orange, and the 14 questions of Mina fel in red", async () => {
+  it("flags Amina's 21 wrong answers in red, the checks of the 6 moments behind them in orange, and the 14 questions of Dina fel in red", async () => {
     answer(14, 14);
     sessionOfSteps([
       { kind: 'mistakes', questions: testRelease.questions.slice(0, 21).map(({ id }) => id) },

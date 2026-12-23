@@ -158,7 +158,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Avsluta');
     expectAccessible();
 
-    await press('Mina fel, 1 fråga, 1 ny');
+    await press('Dina fel, 1 fråga, 1 ny');
     await fireEvent.press(screen.getByTestId(`option-${optionsOfShown().right}`));
     await press('Svara');
     await press('Nästa fråga');
@@ -168,8 +168,12 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     expectAccessible();
   });
 
-  it('the exam: start, a question, the overview, the submission, the result and the review', async () => {
+  it('the exam: its page, the start, a question, the overview, the submission, the result and the review', async () => {
     await renderRouter(appDirectory, { initialUrl: '/exam' });
+    expectAccessible();
+    await press('Starta ett helt prov');
+    expectAccessible();
+    await fireEvent.press(screen.getByTestId('exam-time'));
     expectAccessible();
     await press('Starta provet');
     expectAccessible();

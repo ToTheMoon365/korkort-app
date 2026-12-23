@@ -1,16 +1,18 @@
-// The sheet of a step of today's session (C43, SWR-APP-206 to SWR-APP-208,
+// The sheet of a step of today's session (C43, SWR-APP-206, SWR-APP-207,
 // D-170). A tap on a step to come opens it over Din plan: the drawing of its
 // part, its name, its kind, and why the plan has it, from the learner's data;
-// for an exam simulation its facts, and for the mistakes of an exam their
-// test areas, with a link to those questions in the exam's review. Börja
-// starts that step, also a later one, which the note then says, and Inte nu
-// closes the sheet.
+// and for the mistakes of an exam their test areas, with a link to those
+// questions in the exam's review. Börja starts that step, also a later one,
+// which the note then says, and Inte nu closes the sheet. A new exam
+// simulation has a sheet of its own, the start of every exam (S11, D-184), so
+// here an exam is the one in progress.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useStateWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
+import { Fact, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { Sheet } from '../design/Sheet';
@@ -37,10 +39,10 @@ export function StepSheet({
   row,
   open,
   facts,
-  exam,
+  examQuestions,
   areaName,
   mistakes,
-  now,
+  note,
   onStart,
   onQuestions,
   onClose,
@@ -49,14 +51,13 @@ export function StepSheet({
   row: PlannedRow | undefined;
   open: boolean;
   facts: PlanFacts;
-  /** The format of an exam simulation. */
-  exam: { questions: number; scored: number; passMark: number; timeLimitMinutes: number };
+  examQuestions: number;
   /** The name of a test area in the learner's language. */
   areaName: (area: string) => string;
   /** The mistakes of the latest exam by test area, the most first, for a step of mistakes. */
   mistakes: readonly { area: string; count: number }[];
-  /** The step of now, which the note names when the step shown comes after it. */
-  now: PlannedRow | undefined;
+  /** The note that names the step of now, when the step shown comes after it. */
+  note: string | undefined;
   onStart: () => void;
   /** Opens the questions of the mistakes in the review of their exam. */
   onQuestions: (() => void) | undefined;
@@ -65,7 +66,7 @@ export function StepSheet({
   const { t } = useTranslation();
   const fit = useFit();
   const stateWord = useStateWord();
-  const words = useStepText(facts, exam.questions);
+  const words = useStepText(facts, examQuestions);
   if (row === undefined) return null;
   const { step } = row;
   const text = words.planned(step, row.minutes);
@@ -80,8 +81,6 @@ export function StepSheet({
   const kind = [step.kind === 'moment' ? undefined : text.what, minutes]
     .filter((part): part is string => part !== undefined)
     .join(' · ');
-  const later = now !== undefined && !row.first ? words.planned(now.step, now.minutes) : undefined;
-  const ongoing = step.kind === 'exam' && facts.examInProgress !== undefined;
 
   return (
     <Sheet
@@ -98,15 +97,12 @@ export function StepSheet({
         </View>
       }
       action={{
-        label:
-          step.kind === 'exam'
-            ? t(ongoing ? 'plan.sheet.continueExam' : 'plan.sheet.startExam')
-            : t('home.start'),
+        label: t(step.kind === 'exam' ? 'plan.sheet.continueExam' : 'home.start'),
         onPress: onStart,
         testID: 'step-sheet-start',
       }}
       quiet={{ label: t('plan.sheet.notNow'), onPress: onClose, testID: 'step-sheet-not-now' }}
-      note={later === undefined ? undefined : t('plan.sheet.later', { now: later.name })}
+      note={note}
       testID="step-sheet"
     >
       <View style={[styles.kind, { gap: 8 * fit, marginTop: 4 * fit }]} testID="step-sheet-kind">
@@ -118,34 +114,44 @@ export function StepSheet({
       <AppText style={[styles.reason, { marginTop: 6 * fit }]} testID="step-sheet-reason">
         {reasonText(reason)}
       </AppText>
-      {step.kind === 'exam' ? (
-        <Facts
-          rows={[
-            [
-              t('plan.sheet.questions'),
-              t('plan.sheet.questionsValue', { questions: exam.questions, scored: exam.scored }),
-            ],
-            [t('plan.sheet.time'), t('exam.minutes', { count: exam.timeLimitMinutes })],
-            [t('plan.sheet.pass'), t('plan.sheet.passValue', { passMark: exam.passMark })],
-          ]}
-        />
-      ) : null}
       {step.kind === 'mistakes' && mistakes.length > 0 ? (
-        <Facts
-          rows={mistakes.map(({ area, count }) => [
-            areaName(area),
-            t('plan.steps.mistakesFlag', { count }),
-          ])}
-          wrong
-          link={
-            onQuestions === undefined
-              ? undefined
-              : {
-                  label: t('plan.sheet.seeQuestions', { count: step.questions.length }),
-                  onPress: onQuestions,
-                }
-          }
-        />
+        <Facts testID="step-sheet-facts">
+          {mistakes.map(({ area, count }, index) => (
+            <Fact
+              key={area}
+              first={index === 0}
+              name={areaName(area)}
+              value={t('plan.steps.mistakesFlag', { count })}
+              colour={colours.incorrect}
+            />
+          ))}
+          {onQuestions === undefined ? null : (
+            <Pressable
+              accessibilityRole="button"
+              onPress={onQuestions}
+              style={[factStyles.row, factStyles.line, { minHeight: 48 * fit, gap: 12 * fit }]}
+              testID="step-sheet-questions"
+            >
+              {({ pressed }) => (
+                <>
+                  {/* The ground of a press reaches the edges of the box, and leaves the line above in place. */}
+                  {pressed ? (
+                    <View
+                      style={[
+                        styles.pressed,
+                        { start: -14 * fit, end: -14 * fit, bottom: -2 * fit },
+                      ]}
+                    />
+                  ) : null}
+                  <AppText style={styles.link}>
+                    {t('plan.sheet.seeQuestions', { count: step.questions.length })}
+                  </AppText>
+                  <Icon icon={ChevronRight} directional colour={colours.accent} size={20} />
+                </>
+              )}
+            </Pressable>
+          )}
+        </Facts>
       ) : null}
     </Sheet>
   );
@@ -198,7 +204,7 @@ export function StepSheet({
               : 'plan.sheet.reason.checksEarlier',
         );
       case 'exam':
-        return t(reason.ongoing ? 'plan.sheet.reason.examOngoing' : 'plan.sheet.reason.exam');
+        return t('plan.sheet.reason.examOngoing');
       case 'warm-up':
         return t(
           reason.testDay ? 'plan.sheet.reason.warmUpTestDay' : 'plan.sheet.reason.warmUpBack',
@@ -209,72 +215,6 @@ export function StepSheet({
         return t(reasonKeys[reason.kind]);
     }
   }
-}
-
-/** The facts of a step as rows of a name and a value, with a link under them. */
-function Facts({
-  rows,
-  wrong = false,
-  link,
-}: {
-  rows: readonly (readonly [string, string])[];
-  /** Whether the values are mistakes, in the ink of the wrong answers. */
-  wrong?: boolean;
-  link?: { label: string; onPress: () => void } | undefined;
-}) {
-  const fit = useFit();
-  return (
-    <View
-      style={[
-        styles.facts,
-        {
-          marginTop: 14 * fit,
-          borderRadius: 16 * fit,
-          paddingHorizontal: 14 * fit,
-          paddingVertical: 2 * fit,
-        },
-      ]}
-      testID="step-sheet-facts"
-    >
-      {rows.map(([name, value], index) => (
-        <View
-          key={name}
-          style={[
-            styles.fact,
-            { minHeight: 44 * fit, gap: 12 * fit },
-            index > 0 && styles.factLine,
-          ]}
-          accessible
-          accessibilityLabel={`${name}, ${value}`}
-        >
-          <AppText style={styles.factName}>{name}</AppText>
-          <AppText style={[styles.factValue, wrong && styles.wrong]}>{value}</AppText>
-        </View>
-      ))}
-      {link === undefined ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={link.label}
-          onPress={link.onPress}
-          style={[styles.fact, styles.factLine, { minHeight: 48 * fit, gap: 12 * fit }]}
-          testID="step-sheet-questions"
-        >
-          {({ pressed }) => (
-            <>
-              {/* The ground of a press reaches the edges of the box, and leaves the line above in place. */}
-              {pressed ? (
-                <View
-                  style={[styles.pressed, { start: -14 * fit, end: -14 * fit, bottom: -2 * fit }]}
-                />
-              ) : null}
-              <AppText style={styles.link}>{link.label}</AppText>
-              <Icon icon={ChevronRight} colour={colours.accent} size={20} />
-            </>
-          )}
-        </Pressable>
-      )}
-    </View>
-  );
 }
 
 const styles = StyleSheet.create({
@@ -293,32 +233,6 @@ const styles = StyleSheet.create({
   reason: {
     fontSize: 16,
     color: colours.text,
-  },
-  facts: {
-    overflow: 'hidden',
-    backgroundColor: colours.surface,
-  },
-  fact: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  factLine: {
-    borderTopWidth: 1,
-    borderTopColor: colours.divider,
-  },
-  factName: {
-    flexShrink: 1,
-    fontSize: 15,
-    color: colours.mutedText,
-  },
-  factValue: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: colours.text,
-  },
-  wrong: {
-    color: colours.incorrect,
   },
   link: {
     flexShrink: 1,

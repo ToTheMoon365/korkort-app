@@ -13,11 +13,11 @@ export interface SessionEnd {
   answers: boolean[];
   /** The right answers of the session. */
   right: number;
-  /** How many of the session's questions are now in Mina fel. */
+  /** How many of the session's questions are now in Dina fel. */
   inMistakes: number;
-  /** How many of those the session added to Mina fel (SWR-APP-219). */
+  /** How many of those the session added to Dina fel (SWR-APP-219). */
   added: number;
-  /** The questions in Mina fel now, of those that the learner may practise. */
+  /** The questions in Dina fel now, of those that the learner may practise. */
   mistakes: number;
   /** Whether a session of mistakes left no mistake (SWR-APP-220). */
   noMistakesLeft: boolean;

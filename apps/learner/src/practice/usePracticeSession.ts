@@ -39,6 +39,8 @@ export interface PracticeSession {
   /** Stores the answer with the selected option. The feedback comes from the stored event. */
   submit: () => StoredAnswer | undefined;
   next: () => void;
+  /** The questions of the session that the learner has not answered in it. */
+  left: () => string[];
 }
 
 /**
@@ -115,6 +117,15 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     setAnswer(undefined);
   }
 
+  function left(): string[] {
+    const answered = new Set(
+      answerEvents(db, packageId)
+        .filter((event) => event.sessionId === start.sessionId)
+        .map((event) => event.questionId),
+    );
+    return start.questions.filter((id) => !answered.has(id));
+  }
+
   return {
     sessionId: start.sessionId,
     size: start.questions.length,
@@ -127,5 +138,6 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     select,
     submit,
     next,
+    left,
   };
 }

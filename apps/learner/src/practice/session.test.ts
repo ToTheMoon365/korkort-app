@@ -3,6 +3,7 @@ import { seededRandom, type AnswerEvent } from '@kortklar/core';
 
 import {
   nextQuestion,
+  scopeAfter,
   scopeFromParams,
   scopeParams,
   sessionCounts,
@@ -64,6 +65,12 @@ describe('the questions of a session', () => {
       step: 'weak',
       questions: ['q4', 'removed', 'q1'],
     };
+
+    expect(sessionQuestions(scope, questions, [])).toEqual(['q4', 'q1']);
+  });
+
+  it('practises the questions missed in an exam, in its order (SWR-APP-245)', () => {
+    const scope: PracticeScope = { kind: 'exam', questions: ['q4', 'removed', 'q1'] };
 
     expect(sessionQuestions(scope, questions, [])).toEqual(['q4', 'q1']);
   });
@@ -139,6 +146,24 @@ describe('the next question', () => {
     ).toBeUndefined();
   });
 
+  it('takes the questions missed in an exam once each, and goes on with those that are left (SWR-APP-245)', () => {
+    const scope: PracticeScope = { kind: 'exam', questions: ['q3', 'q1'] };
+    const random = seededRandom(1);
+    const request = { scope, questions: ['q3', 'q1'], sessionId: 'now', now: start };
+
+    // The wrong answer that the exam itself left does not count as an answer of the session.
+    expect(nextQuestion({ ...request, events: [answer('q3', false, 1, 'exam')] }, random)).toBe(
+      'q3',
+    );
+    const once = [answer('q3', false, 2, 'now')];
+    expect(nextQuestion({ ...request, events: once }, random)).toBe('q1');
+    expect(scopeAfter(scope, ['q1'])).toEqual({ kind: 'exam', questions: ['q1'] });
+    expect(
+      nextQuestion({ ...request, events: [...once, answer('q1', true, 3, 'now')] }, random),
+    ).toBeUndefined();
+    expect(scopeAfter(scope, [])).toEqual({ kind: 'all' });
+  });
+
   it('has none when the scope is empty', () => {
     expect(
       nextQuestion(
@@ -168,6 +193,7 @@ describe('the study time of a session (SWR-APP-173, SWR-APP-197)', () => {
     expect(studyActivityOf({ kind: 'area', testArea: 'rules' })).toBe('practice');
     expect(studyActivityOf({ kind: 'mistakes' })).toBe('mistakes');
     expect(studyActivityOf({ kind: 'saved' })).toBe('saved');
+    expect(studyActivityOf({ kind: 'exam', questions: ['q1'] })).toBe('mistakes');
   });
 
   it("counts a step of Din plan as a warm-up, as the practice of an exam's mistakes, or as practice", () => {
@@ -192,6 +218,7 @@ describe('the scope in the route', () => {
       { kind: 'mistakes' },
       { kind: 'saved' },
       { kind: 'step', step: 'repetition', questions: ['q1', 'q2', 'q3'] },
+      { kind: 'exam', questions: ['q2', 'q1'] },
     ];
     for (const scope of scopes) expect(scopeFromParams(scopeParams(scope))).toEqual(scope);
   });
@@ -207,5 +234,6 @@ describe('the scope in the route', () => {
     expect(scopeFromParams({ scope: 'step', step: 'weak', questions: '' })).toEqual({
       kind: 'all',
     });
+    expect(scopeFromParams({ scope: 'exam', questions: '' })).toEqual({ kind: 'all' });
   });
 });

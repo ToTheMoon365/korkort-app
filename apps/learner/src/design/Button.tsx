@@ -8,8 +8,13 @@ import { colours, minTouchSize, radius, spacing } from './tokens';
 
 interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
-  /** The main action of a screen is filled, other actions are outlined. */
-  variant?: 'primary' | 'secondary';
+  /**
+   * The main action of a screen is filled, and other actions are outlined.
+   * A white one stands in the place of the main action while the way on is
+   * not the usual one, such as Hoppa över before an exam's question has an
+   * answer (S12).
+   */
+  variant?: 'primary' | 'secondary' | 'white';
   /** An icon before the label, such as the lock of a locked function. */
   icon?: LucideIcon;
 }
@@ -36,7 +41,7 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         grownButton(fit),
-        primary ? styles.primary : styles.secondary,
+        styles[variant],
         pressed && (primary ? styles.primaryPressed : styles.secondaryPressed),
         disabled && styles.disabled,
       ]}
@@ -94,6 +99,11 @@ const styles = StyleSheet.create({
   },
   secondaryPressed: {
     backgroundColor: colours.selected,
+  },
+  white: {
+    backgroundColor: colours.surface,
+    borderWidth: 1.5,
+    borderColor: '#b9cbe0',
   },
   disabled: {
     backgroundColor: colours.divider,

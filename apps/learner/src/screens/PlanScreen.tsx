@@ -24,18 +24,18 @@ import { checkOutcome, type CheckOutcome } from '../book/book';
 import { BookBar } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
 import { StateDialog } from '../book/StateDialog';
-import { dateOf, dayAndMonth } from '../dates';
+import { dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
-import { Calendar } from '../design/Calendar';
 import { Fit, useFit } from '../design/fit';
-import { Sheet } from '../design/Sheet';
 import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
+import { useExamStart } from '../exam/useExamStart';
 import { standingOf } from '../home/home';
 import { planColours, type PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { learnerAnswers } from '../newLearner/answers';
 import { CalendarDrawing } from '../plan/CalendarDrawing';
+import { DayLeaf } from '../plan/DayLeaf';
 import { Flag } from '../plan/Flag';
 import { PhaseCard } from '../plan/PhaseCard';
 import { PlanPages, type PlanPage } from '../plan/PlanPages';
@@ -54,6 +54,8 @@ import { RoadCard } from '../plan/RoadCard';
 import { SessionCard } from '../plan/SessionCard';
 import { useStartStep } from '../plan/startStep';
 import { StepSheet, type PlannedRow } from '../plan/StepSheet';
+import { useStepText } from '../plan/stepText';
+import { TestDaySheet } from '../plan/TestDaySheet';
 import { weekOf } from '../plan/week';
 import { WeekCard } from '../plan/WeekCard';
 import { countMistakes, countSaved } from '../practice/offeredQuestions';
@@ -83,9 +85,10 @@ const weekdayKeys = [
  * what do I do today, with today's session, whose first step Börja at the
  * foot starts, what did I do this week, with Din vecka, and how far is the
  * way to the test, with the road, followed by the plan's own pages. A tap on
- * a step of the session opens it (D-170): a step to come its sheet, a moment
- * done what its state means, and an exam done its review. A moment of the
- * road that is not understood opens its sheet too.
+ * a step of the session opens it (D-170): a step to come its sheet, a new exam
+ * its start (S11), a moment done what its state means, and an exam done its
+ * review. A moment of the road that is not understood opens its sheet too, and
+ * the day of the test beside the title its calendar (SWR-APP-256).
  */
 export function PlanScreen() {
   const release = useStudyPackage();
@@ -120,7 +123,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   );
   // Whether the row of the steps done today, Gjort idag, is open (D-169).
   const [doneOpen, setDoneOpen] = useState(false);
-  // The questions of the pages Mina fel and Sparade frågor (SWR-APP-210).
+  // The questions of the pages Dina fel and Sparade frågor (SWR-APP-210).
   const [pageCounts, setPageCounts] = useState(() => ({
     mistakes: countMistakes(db, release.package, offer),
     saved: countSaved(db, release.package, offer),
@@ -153,7 +156,12 @@ function Plan({ release }: { release: InstalledRelease }) {
   >(undefined);
 
   // Starts a step of the plan where the app has it, as Home's Börja does (D-172).
-  const start = useStartStep(release, facts?.examInProgress);
+  const examStart = useExamStart(release);
+  const start = useStartStep(release, facts?.examInProgress, examStart.open);
+  const words = useStepText(
+    facts ?? { moments: [], latestExamDay: undefined, today: 0 },
+    release.definition.examFormat.questions,
+  );
 
   function back() {
     if (router.canGoBack()) router.back();
@@ -192,6 +200,13 @@ function Plan({ release }: { release: InstalledRelease }) {
     explained === undefined ? undefined : moments.find((moment) => moment.id === explained.moment);
   const road = roadOf(facts);
   const pages = pagesOf();
+  const now = session.rows.find((row): row is PlannedRow => row.kind === 'planned' && row.first);
+
+  /** The note under a step that comes after the step of now, which the learner may still choose (D-170). */
+  function noteOf(row: PlannedRow): string | undefined {
+    if (now === undefined || row.first) return undefined;
+    return t('plan.sheet.later', { now: words.planned(now.step, now.minutes).name });
+  }
 
   /** Steps Din vecka 7 days back, or forward (SWR-APP-200). */
   function stepWeek(weeks: 1 | -1) {
@@ -210,6 +225,11 @@ function Plan({ release }: { release: InstalledRelease }) {
   function openRow(row: SessionRow) {
     if (row.kind === 'planned') {
       const { step } = row;
+      if (step.kind === 'exam' && facts?.examInProgress === undefined) {
+        // Every new exam has the same start (SWR-APP-246).
+        start(step, noteOf(row));
+        return;
+      }
       const areaOf = new Map<string, string>();
       if (step.kind === 'mistakes') {
         for (const id of step.questions) {
@@ -339,7 +359,14 @@ function Plan({ release }: { release: InstalledRelease }) {
         }}
         scrollEventThrottle={32}
       >
-        <PlanHead head={head} facts={facts} />
+        <PlanHead
+          head={head}
+          facts={facts}
+          green={green}
+          onTestDay={() => {
+            setPicking(true);
+          }}
+        />
         {suggest ? (
           <BookSuggestion
             green={green}
@@ -388,38 +415,22 @@ function Plan({ release }: { release: InstalledRelease }) {
         }}
         testID="plan-start"
       />
-      <Sheet
+      <TestDaySheet
         open={picking}
         onClose={() => {
           setPicking(false);
         }}
-        title={t('newLearner.testLabel')}
-        action={{
-          label: t('newLearner.testDone'),
-          onPress: () => {
-            setPicking(false);
-          },
-          testID: 'plan-test-done',
-        }}
-        testID="plan-test-sheet"
-      >
-        <Calendar
-          day={answers.test}
-          first={dateOf(new Date())}
-          onDay={(day) => {
-            learnerAnswers.set({ test: day });
-            read();
-          }}
-        />
-      </Sheet>
+        onChange={read}
+      />
+      {examStart.sheet}
       <StepSheet
         row={sheet?.row}
         open={sheet?.open ?? false}
         facts={facts}
-        exam={release.definition.examFormat}
+        examQuestions={release.definition.examFormat.questions}
         areaName={areaName}
         mistakes={sheet?.mistakes ?? []}
-        now={session.rows.find((row): row is PlannedRow => row.kind === 'planned' && row.first)}
+        note={sheet === undefined ? undefined : noteOf(sheet.row)}
         onStart={() => {
           if (sheet === undefined) return;
           // The sheet goes at once, as the next screen comes in.
@@ -465,8 +476,23 @@ function Plan({ release }: { release: InstalledRelease }) {
   );
 }
 
-/** The head (SWR-APP-194): the title on one line, the line of facts under it, and Paus when the plan is paused. */
-function PlanHead({ head, facts }: { head: Head; facts: PlanFacts }) {
+/**
+ * The head (SWR-APP-194): the title on one line, the line of facts under it,
+ * and Paus when the plan is paused. Until the test day, the day of a planned
+ * test stands beside them on the leaf of a calendar, which opens the calendar
+ * of the test date (SWR-APP-256).
+ */
+function PlanHead({
+  head,
+  facts,
+  green,
+  onTestDay,
+}: {
+  head: Head;
+  facts: PlanFacts;
+  green: PartColours;
+  onTestDay: () => void;
+}) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const fit = useFit();
@@ -509,23 +535,52 @@ function PlanHead({ head, facts }: { head: Head; facts: PlanFacts }) {
               'plan.pause.weekday0',
           )
         : t('plan.pause.date', { date: date(pause.lastStudyDay) });
+  const testDay =
+    facts.testDay !== undefined && facts.testDay > facts.today
+      ? dayOfNumber(facts.testDay)
+      : undefined;
   return (
     <View testID="plan-head">
-      <AppText
-        accessibilityRole="header"
-        style={styles.title}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        minimumFontScale={0.6}
-        testID="plan-title"
-      >
-        {title}
-      </AppText>
-      {line === undefined ? null : (
-        <AppText style={[styles.line, { marginTop: 4 * fit }]} testID="plan-line">
-          {line}
-        </AppText>
-      )}
+      <View style={[styles.head, { gap: 12 * fit }]}>
+        <View style={styles.headTexts}>
+          <AppText
+            accessibilityRole="header"
+            style={styles.title}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            testID="plan-title"
+          >
+            {title}
+          </AppText>
+          {line === undefined ? null : (
+            <AppText style={[styles.line, { marginTop: 4 * fit }]} testID="plan-line">
+              {line}
+            </AppText>
+          )}
+        </View>
+        {testDay === undefined ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${t('newLearner.testLabel')}, ${dayAndMonth(testDay, language)}`}
+            accessibilityHint={t('calendar.open')}
+            onPress={onTestDay}
+            style={({ pressed }) => [
+              styles.leaf,
+              {
+                width: 52 * fit,
+                height: 52 * fit,
+                marginTop: 2 * fit,
+                borderRadius: 14 * fit,
+              },
+              pressed && styles.leafPressed,
+            ]}
+            testID="plan-test-day"
+          >
+            <DayLeaf day={testDay} size={52 * fit} colours={green} />
+          </Pressable>
+        )}
+      </View>
       {pause === undefined || last === undefined ? null : (
         <View style={[styles.pause, { gap: 10 * fit, marginTop: 10 * fit }]} testID="plan-pause">
           <Flag meaning="quiet" text={t('plan.pause.name')} large />
@@ -585,7 +640,7 @@ function BookSuggestion({ green, onPress }: { green: PartColours; onPress: () =>
       testID="plan-book"
     >
       <View style={[styles.art, { width: 44 * fit, height: 44 * fit, borderRadius: 12 * fit }]}>
-        <CalendarDrawing size={44 * fit} green={green} />
+        <CalendarDrawing size={44 * fit} colours={green} />
       </View>
       <View style={styles.suggestTexts}>
         <AppText style={styles.suggestTitle}>{t('plan.book.title')}</AppText>
@@ -641,6 +696,20 @@ const styles = StyleSheet.create({
   line: {
     fontSize: fontSizes.body,
     color: colours.mutedText,
+  },
+  head: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  headTexts: {
+    flex: 1,
+    minWidth: 0,
+  },
+  leaf: {
+    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.08), 0 4px 12px rgba(30, 42, 59, 0.1)',
+  },
+  leafPressed: {
+    opacity: 0.8,
   },
   pause: {
     flexDirection: 'row',

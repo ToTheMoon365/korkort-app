@@ -1,0 +1,112 @@
+import { assembleExam, examShortfalls } from '@kortklar/core';
+import { ongoingExam, startExam, type InstalledRelease } from '@kortklar/local-store';
+import { getRandomBytes } from 'expo-crypto';
+import { useRouter } from 'expo-router';
+import { useState, type ReactNode } from 'react';
+
+import { useOffer, useWithoutAccount } from '../access/useAccess';
+import { useStore } from '../store/StoreProvider';
+
+import { examOfferOf, examQuestionsOf, timeLimitsOf, type ExamOffer } from './examOffer';
+import { ExamStartSheet } from './ExamStartSheet';
+import { readExamTime, writeExamTime } from './examTime';
+
+/** The random bytes that a UUID version 7 needs. */
+const idBytes = 10;
+
+/** What the page that opens the start says in it. */
+export interface StartFrom {
+  /** Why the plan has an exam now, in place of the text that the start has on Prov (D-170). */
+  why?: string;
+  /** A note under the ways on, such as which step stands before the exam in the plan. */
+  note?: string | undefined;
+}
+
+interface OpenStart extends StartFrom {
+  exam: ExamOffer;
+  /** Whether the package has enough questions for the exam. */
+  ready: boolean;
+  /** Whether the sheet is open, or going out. */
+  open: boolean;
+}
+
+/**
+ * The one start of every exam (S11, SWR-APP-246): the same sheet over Prov,
+ * Övning, Din plan and Home, with what the exam is and the choice of time
+ * (SWR-APP-022), which the app remembers. Starta provet assembles the exam
+ * after the format of the package, or of its free tier without access
+ * (SWR-APP-012, SWR-APP-096), and shows it over the page where it began. An
+ * exam in progress opens at once instead, because the app holds one at a time.
+ */
+export function useExamStart(release: InstalledRelease): {
+  open: (from?: StartFrom) => void;
+  /** The sheet, which the page shows over itself. */
+  sheet: ReactNode;
+} {
+  const db = useStore();
+  const router = useRouter();
+  const offer = useOffer();
+  const withoutAccount = useWithoutAccount();
+  const [shown, setShown] = useState<OpenStart>();
+  // The place of the chosen time among the times of the exam.
+  const [time, setTime] = useState(0);
+
+  function open(from: StartFrom = {}) {
+    const ongoing = ongoingExam(db);
+    if (ongoing !== undefined) {
+      router.push({ pathname: '/exam/session', params: { id: ongoing.id } });
+      return;
+    }
+    const exam = examOfferOf(release, offer);
+    setTime(readExamTime(timeLimitsOf(exam).length));
+    setShown({
+      ...from,
+      exam,
+      ready: examShortfalls(examQuestionsOf(db, release, exam), exam.format).length === 0,
+      open: true,
+    });
+  }
+
+  function start({ exam }: OpenStart) {
+    const started = startExam(
+      db,
+      {
+        package: release.package,
+        assembled: assembleExam(examQuestionsOf(db, release, exam), exam.format, Math.random),
+        timeLimitMinutes: timeLimitsOf(exam)[time] ?? exam.format.timeLimitMinutes,
+        free: exam.free,
+        withoutAccount,
+      },
+      { now: Date.now(), random: getRandomBytes(idBytes) },
+    );
+    // The sheet goes at once, as the exam comes in.
+    setShown(undefined);
+    router.push({ pathname: '/exam/session', params: { id: started.id } });
+  }
+
+  return {
+    open,
+    sheet:
+      shown === undefined ? null : (
+        <ExamStartSheet
+          open={shown.open}
+          exam={shown.exam}
+          areas={release.definition.testAreas.length}
+          ready={shown.ready}
+          why={shown.why}
+          note={shown.note}
+          time={time}
+          onTime={(place) => {
+            setTime(place);
+            writeExamTime(place);
+          }}
+          onStart={() => {
+            start(shown);
+          }}
+          onClose={() => {
+            setShown({ ...shown, open: false });
+          }}
+        />
+      ),
+  };
+}

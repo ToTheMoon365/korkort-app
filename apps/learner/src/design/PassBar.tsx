@@ -2,9 +2,12 @@
 // draws it (C44): the share fills the bar in the green of meaning at or over
 // the pass mark's share of the scored questions, and in its orange under it,
 // and a tick marks the pass mark, so that where the fill ends against the
-// tick shows it without the colour. A text beside the bar gives the share and
+// tick shows it without the colour. Under the pass mark, the stretch that is
+// missing shows in a pale tone up to the tick, so that the learner sees how
+// far it is (SWR-APP-255, D-185). A text beside the bar gives the share and
 // the pass mark in words, so screen readers skip the bar.
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 
 import { useFit } from './fit';
 import { colours, meaningColours } from './tokens';
@@ -18,6 +21,11 @@ interface PassBarProps {
   height?: number;
   /** The room round the bar, which its tick reaches into by half its height. */
   style?: StyleProp<ViewStyle>;
+  /**
+   * How far the bar has run to its share, from 0 to 1, as on the result of an
+   * exam (S14). Without it the bar stands still.
+   */
+  run?: SharedValue<number>;
   testID?: string;
 }
 
@@ -26,10 +34,10 @@ function percentOf(share: number): number {
   return Math.min(100, Math.max(0, Math.round(share * 100)));
 }
 
-export function PassBar({ share, pass, height = 8, style, testID }: PassBarProps) {
+export function PassBar({ share, pass, height = 8, style, run, testID }: PassBarProps) {
   const fit = useFit();
   const bar = height * fit;
-  const look = share >= pass ? meaningColours.good : meaningColours.gap;
+  const part = (name: string) => (testID === undefined ? undefined : `${testID}-${name}`);
   return (
     <View
       style={[styles.track, { height: bar, borderRadius: bar / 2 }, style]}
@@ -37,17 +45,24 @@ export function PassBar({ share, pass, height = 8, style, testID }: PassBarProps
       importantForAccessibility="no-hide-descendants"
       testID={testID}
     >
-      <View
-        style={[
-          styles.fill,
-          {
-            width: `${String(percentOf(share))}%`,
-            borderRadius: bar / 2,
-            backgroundColor: look.mark,
-          },
-        ]}
-        testID={testID === undefined ? undefined : `${testID}-fill`}
-      />
+      {share > 0 && share < pass ? (
+        <Gap pass={pass} corner={bar / 2} run={run} testID={part('gap')} />
+      ) : null}
+      {run === undefined ? (
+        <View
+          style={[
+            styles.fill,
+            {
+              width: `${String(percentOf(share))}%`,
+              borderRadius: bar / 2,
+              backgroundColor: (share >= pass ? meaningColours.good : meaningColours.gap).mark,
+            },
+          ]}
+          testID={part('fill')}
+        />
+      ) : (
+        <RunningFill share={share} pass={pass} corner={bar / 2} run={run} testID={part('fill')} />
+      )}
       <View
         style={[
           styles.pass,
@@ -59,10 +74,64 @@ export function PassBar({ share, pass, height = 8, style, testID }: PassBarProps
             marginStart: -fit,
           },
         ]}
-        testID={testID === undefined ? undefined : `${testID}-pass`}
+        testID={part('pass')}
       />
     </View>
   );
+}
+
+/** The stretch up to the pass mark, behind the share. On a bar that runs, it comes in as the bar comes to rest. */
+function Gap({
+  pass,
+  corner,
+  run,
+  testID,
+}: {
+  pass: number;
+  corner: number;
+  run: SharedValue<number> | undefined;
+  testID: string | undefined;
+}) {
+  const place = [
+    styles.fill,
+    styles.gap,
+    { width: `${String(percentOf(pass))}%` as const, borderRadius: corner },
+  ];
+  const coming = useAnimatedStyle(() => ({
+    opacity: run === undefined ? 1 : Math.max(0, (run.get() - 0.9) * 10),
+  }));
+  return run === undefined ? (
+    <View style={place} testID={testID} />
+  ) : (
+    <Animated.View style={[place, coming]} testID={testID} />
+  );
+}
+
+/** The share on its way: orange up to the tick, and green from it on. */
+function RunningFill({
+  share,
+  pass,
+  corner,
+  run,
+  testID,
+}: {
+  share: number;
+  pass: number;
+  corner: number;
+  run: SharedValue<number>;
+  testID: string | undefined;
+}) {
+  const { good, gap } = meaningColours;
+  const full = percentOf(share);
+  const passed = share >= pass;
+  const running = useAnimatedStyle(() => {
+    const at = run.get();
+    return {
+      width: `${String(full * at)}%` as const,
+      backgroundColor: passed && share * at >= pass ? good.mark : gap.mark,
+    };
+  });
+  return <Animated.View style={[styles.fill, { borderRadius: corner }, running]} testID={testID} />;
 }
 
 const styles = StyleSheet.create({
@@ -70,7 +139,13 @@ const styles = StyleSheet.create({
     backgroundColor: colours.divider,
   },
   fill: {
-    height: '100%',
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+  },
+  gap: {
+    backgroundColor: colours.passGap,
   },
   pass: {
     position: 'absolute',

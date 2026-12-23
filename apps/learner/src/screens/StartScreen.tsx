@@ -29,6 +29,7 @@ import {
   type Lock,
   type LockedFunction,
 } from '../access/locks';
+import type { Offer } from '../access/offer';
 import { useAccess, useOffer } from '../access/useAccess';
 import { bookOf, checkMinutes, readingMinutes } from '../book/book';
 import { AppText } from '../design/AppText';
@@ -37,6 +38,9 @@ import { Fit, useFit } from '../design/fit';
 import { LinkRow } from '../design/LinkRow';
 import { Screen } from '../design/Screen';
 import { colours, pageMargin, spacing } from '../design/tokens';
+import { examOfferOf } from '../exam/examOffer';
+import { examsOf } from '../exam/exams';
+import { useExamStart } from '../exam/useExamStart';
 import { FirstResult } from '../home/FirstResult';
 import {
   likelyScoreFrom,
@@ -122,6 +126,7 @@ function readFacts(
   db: ReturnType<typeof useStore>,
   release: InstalledRelease,
   answers: LearnerAnswers,
+  offer: Offer,
 ) {
   const packageId = release.package;
   const questions = publishedQuestions(db, packageId);
@@ -149,6 +154,8 @@ function readFacts(
     plan,
     standing,
     firstResult: firstDue ? { uneven: unevenRules(questions, events) } : undefined,
+    // The latest exam, whose outcome Prov's door says (SWR-APP-251).
+    latestExam: examsOf(db, packageId, examOfferOf(release, offer).free)[0],
   };
 }
 
@@ -180,11 +187,11 @@ function Hub({ release }: { release: InstalledRelease }) {
   // reads it again each time it comes into view, in state and effects, not
   // while rendering, because the React Compiler may reuse a value computed
   // while rendering.
-  const [facts, setFacts] = useState(() => readFacts(db, release, answers));
+  const [facts, setFacts] = useState(() => readFacts(db, release, answers, offer));
   useFocusEffect(
     useCallback(() => {
-      setFacts(readFacts(db, release, answers));
-    }, [db, release, answers]),
+      setFacts(readFacts(db, release, answers, offer));
+    }, [db, release, answers, offer]),
   );
 
   const book = bookOf({
@@ -203,14 +210,13 @@ function Hub({ release }: { release: InstalledRelease }) {
   const session = facts.plan === undefined ? undefined : sessionOf(facts.plan);
   const planNext = usePlanNext(release, facts.plan, session, facts.started);
   const planToday = usePlanToday(session);
-  const startStep = useStartStep(release, facts.plan?.examInProgress);
+  // Every exam has the same start, over the page where it begins (SWR-APP-246).
+  const examStart = useExamStart(release);
+  const startStep = useStartStep(release, facts.plan?.examInProgress, examStart.open);
   // Här står du shows while Home is in view, until the learner closes it (C44).
   const focused = useIsFocused();
   const [firstClosed, setFirstClosed] = useState(false);
-  const examFormat =
-    offer === 'free tier'
-      ? (release.definition.freeTier?.examFormat ?? release.definition.examFormat)
-      : release.definition.examFormat;
+  const examFormat = examOfferOf(release, offer).format;
 
   function open(target: Href, lock: Lock) {
     if (lock === 'open') router.push(target);
@@ -252,10 +258,13 @@ function Hub({ release }: { release: InstalledRelease }) {
           : t('home.doors.practiceWeakest', { area: textIn(area.name, language).text });
       }
       case 'exam':
-        return t('home.doors.exam', {
-          questions: examFormat.questions,
-          minutes: examFormat.timeLimitMinutes,
-        });
+        // After an exam its outcome follows (outcomeOf).
+        return facts.latestExam === undefined
+          ? t('home.doors.exam', {
+              questions: examFormat.questions,
+              minutes: examFormat.timeLimitMinutes,
+            })
+          : t('home.doors.examLatest', { outcome: '' });
       case 'sim':
         return t('home.doors.sim');
       case 'signs':
@@ -324,7 +333,7 @@ function Hub({ release }: { release: InstalledRelease }) {
           }),
           why: t('home.next.exam'),
           start: () => {
-            router.push('/exam');
+            examStart.open();
           },
         };
     }
@@ -339,6 +348,13 @@ function Hub({ release }: { release: InstalledRelease }) {
       ? undefined
       : { meaning: 'gap', text: t('home.doors.bookReadAgain', { count: again }) };
   }
+  /** The word that ends the line of Prov's door once the learner has taken an exam (SWR-APP-251). */
+  function outcomeOf(part: Part): PartRow['outcome'] {
+    if (part !== 'exam' || facts.latestExam === undefined) return undefined;
+    return facts.latestExam.passed
+      ? { meaning: 'good', word: t('home.doors.examPassed') }
+      : { meaning: 'gap', word: t('home.doors.examFailed') };
+  }
   function labelOf(part: Part, name: string, line: string, flag?: string): string {
     return locks[part] === 'locked'
       ? t(access === 'signed out' ? 'access.lockedSignedOut' : 'access.lockedNone', { name })
@@ -349,14 +365,16 @@ function Hub({ release }: { release: InstalledRelease }) {
     const name = t(`home.parts.${part}`);
     const line = lineOf(part);
     const flag = flagOf(part);
+    const outcome = outcomeOf(part);
     return [
       {
         part,
         name,
         line,
+        outcome,
         flag,
         locked: locks[part] === 'locked',
-        label: labelOf(part, name, line, flag?.text),
+        label: labelOf(part, name, `${line}${outcome?.word ?? ''}`, flag?.text),
         onPress: () => {
           open(doorTarget(part), locks[part]);
         },
@@ -438,6 +456,7 @@ function Hub({ release }: { release: InstalledRelease }) {
           goal={facts.plan.plan.goal.minutes}
         />
       ) : null}
+      {examStart.sheet}
       {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
       <View
         style={[

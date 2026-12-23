@@ -19,6 +19,7 @@ import type { PlanFacts } from '../plan/planFacts';
 import { openStore } from '../store/StoreProvider';
 import { expectAccessible } from '../test/accessibility';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { takeExam } from '../test/exams';
 
 import { CheckScreen } from './CheckScreen';
 import { PartUnderDevelopmentScreen } from './PartUnderDevelopmentScreen';
@@ -151,6 +152,27 @@ describe('Home as a hub (D-148, D-161, D-163)', () => {
     expect(screen.getByRole('button', { name: 'Prov, 12 frågor på 10 minuter' })).toBeOnTheScreen();
   });
 
+  it('TC-APP-207 says on the door of Prov in one word how the latest exam went', async () => {
+    const hour = 60 * minute;
+    for (const [right, word, meaning] of [
+      [5, 'underkänd', 'gap'],
+      [8, 'godkänd', 'good'],
+      [7, 'underkänd', 'gap'],
+    ] as const) {
+      takeExam({ right, at: Date.now() - minute });
+      await openHome();
+
+      expect(
+        screen.getByRole('button', { name: `Prov, Senaste provet: ${word}` }),
+      ).toBeOnTheScreen();
+      expect(within(screen.getByTestId('door-exam')).getByText(word)).toHaveStyle({
+        color: meaningColours[meaning].ink,
+      });
+      await screen.unmount();
+      jest.setSystemTime(Date.now() + hour);
+    }
+  });
+
   it('names the test area where the learner is weakest on the door of Övning, and opens the practice', async () => {
     answer(20);
     await openHome();
@@ -216,7 +238,7 @@ describe('TC-APP-138 where the learner stands (SWR-APP-175)', () => {
     // The ring is a picture, which TalkBack skips: the score says the same in words.
     expect(screen.getByTestId('card-ring-mark', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByTestId('standing-range')).toHaveTextContent(
-      /^Trolig poäng \d+–\d+ · gräns 8$/u,
+      /^Trolig poäng \d+–\d+ · godkänt 8$/u,
     );
     expect(screen.queryByTestId('standing-first')).toBeNull();
   });
@@ -466,14 +488,14 @@ describe('TC-APP-141 the first result (SWR-APP-182, D-172)', () => {
     expect(within(sheet).getByTestId('first-result-score')).toHaveProp(
       'accessibilityLabel',
       expect.stringMatching(
-        /^Trolig poäng \d+ av 10, troligen mellan \d+ och \d+\. Gränsen är 8\.$/u,
+        /^Trolig poäng \d+ av 10, troligen mellan \d+ och \d+\. Godkänt är 8\.$/u,
       ),
     );
     for (const area of ['1', '2', '3']) {
       expect(within(sheet).getByTestId(`first-result-area-area-${area}`)).toHaveProp(
         'accessibilityLabel',
         expect.stringMatching(
-          new RegExp(`^Testområde ${area}: \\d+ % rätt\\. Gränsen är 80 %\\.$`, 'u'),
+          new RegExp(`^Testområde ${area}: \\d+ % rätt\\. Godkänt är 80 %\\.$`, 'u'),
         ),
       );
     }

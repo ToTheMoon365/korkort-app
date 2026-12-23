@@ -2,7 +2,7 @@
 // its mistakes and minutes went. The card says the right answers and shows
 // each answer in the order it came as right or wrong (SWR-APP-217); from the
 // 20th answer before the session, a card shows the expected share before and
-// after it (SWR-APP-218); and rows lead to Mina fel and Din plan
+// after it (SWR-APP-218); and rows lead to Dina fel and Din plan
 // (SWR-APP-219). A session of mistakes that leaves none says so
 // (SWR-APP-220).
 import { estimateLikelyScore, examShortfalls } from '@kortklar/core';
@@ -13,11 +13,10 @@ import {
   submittedExamIds,
   type InstalledRelease,
 } from '@kortklar/local-store';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useOffer } from '../access/useAccess';
 import { BookBar, PartTag } from '../book/BookBar';
@@ -25,15 +24,8 @@ import { BookFooter } from '../book/BookFooter';
 import { useCountWord } from '../book/stateWords';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { Icon } from '../design/Icon';
-import {
-  colours,
-  meaningColours,
-  minTouchSize,
-  pageMargin,
-  partSizes,
-  spacing,
-} from '../design/tokens';
+import { colours, meaningColours, pageMargin, partSizes, spacing } from '../design/tokens';
+import { CardRow, Hairline, WhiteCard, whiteTrack } from '../design/WhiteCard';
 import { PartDrawing } from '../home/PartDrawing';
 import { mixColours, partColours } from '../home/parts';
 import { usePlanToday } from '../home/planNext';
@@ -52,8 +44,6 @@ import type { PracticeScope } from './session';
 import { eventsBefore, sessionEndOf } from './sessionEnd';
 
 const look = partColours.practice;
-const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.05), 0 8px 22px rgba(30, 42, 59, 0.07)';
-const whiteTrack = '#efe9df';
 
 interface EndOfSessionProps {
   release: InstalledRelease;
@@ -156,7 +146,9 @@ export function EndOfSession(props: EndOfSessionProps) {
           ? t('practice.sessionEnd.ofMistakes', sub)
           : scope.kind === 'saved'
             ? t('practice.sessionEnd.ofSaved', sub)
-            : t('practice.sessionEnd.ofStep', sub);
+            : scope.kind === 'exam'
+              ? t('practice.sessionEnd.ofExam', sub)
+              : t('practice.sessionEnd.ofStep', sub);
   const wrong = end.answers.length - end.right;
   const line =
     end.inMistakes === 1
@@ -167,6 +159,13 @@ export function EndOfSession(props: EndOfSessionProps) {
           ? t('practice.sessionEnd.cameBack')
           : t('practice.sessionEnd.allRight');
   const figure = t('practice.sessionEnd.figure', { right: end.right, total: end.answers.length });
+  const mistakesLine =
+    end.added === 0
+      ? t('practice.questionCount', { count: end.mistakes })
+      : t('practice.sessionEnd.mistakesRow', {
+          questions: t('practice.questionCount', { count: end.mistakes }),
+          added: t('practice.sessionEnd.added', { count: end.added }),
+        });
 
   return (
     <View style={[styles.screen, { direction }]} testID="practice-end">
@@ -215,13 +214,9 @@ export function EndOfSession(props: EndOfSessionProps) {
             pass={pass}
           />
         )}
-        <View
-          style={[
-            styles.white,
-            { marginTop: 12 * fit, borderRadius: 24 * fit, paddingVertical: 6 * fit },
-          ]}
-        >
-          <Row
+        <WhiteCard>
+          <CardRow
+            ink={look.ink}
             art={<MistakesDrawing size={44 * fit} done={end.mistakes === 0} />}
             name={t('practice.mistakes')}
             line={
@@ -231,40 +226,20 @@ export function EndOfSession(props: EndOfSessionProps) {
                 <Flag
                   meaning="wrong"
                   bare
-                  text={
-                    end.added === 0
-                      ? t('practice.questionCount', { count: end.mistakes })
-                      : t('practice.sessionEnd.mistakesRow', {
-                          questions: t('practice.questionCount', { count: end.mistakes }),
-                          added: t('practice.sessionEnd.added', { count: end.added }),
-                        })
-                  }
+                  text={mistakesLine}
                   testID="practice-end-mistakes-flag"
                 />
               )
             }
-            spoken={
-              end.mistakes === 0
-                ? t('practice.noMistakes')
-                : end.added === 0
-                  ? t('practice.questionCount', { count: end.mistakes })
-                  : t('practice.sessionEnd.mistakesRow', {
-                      questions: t('practice.questionCount', { count: end.mistakes }),
-                      added: t('practice.sessionEnd.added', { count: end.added }),
-                    })
-            }
+            spoken={mistakesLine}
             onPress={end.mistakes === 0 ? undefined : onMistakes}
             testID="practice-end-mistakes"
           />
           {planToday === undefined ? null : (
             <>
-              <View
-                style={[
-                  styles.hairline,
-                  { marginStart: 70 * fit, marginEnd: 14 * fit, height: fit },
-                ]}
-              />
-              <Row
+              <Hairline />
+              <CardRow
+                ink={look.ink}
                 art={
                   <View style={[styles.art, { borderRadius: 12 * fit }]}>
                     <PartDrawing part="plan" size={44 * fit} share={planToday.today?.share ?? 0} />
@@ -277,7 +252,7 @@ export function EndOfSession(props: EndOfSessionProps) {
               />
             </>
           )}
-        </View>
+        </WhiteCard>
       </ScrollView>
       <BookFooter
         label={t('practice.sessionEnd.done')}
@@ -289,7 +264,11 @@ export function EndOfSession(props: EndOfSessionProps) {
   );
 }
 
-/** The expected share before and after the session, on its bar against the pass mark (SWR-APP-218). */
+/**
+ * The expected share before and after the session, on its bar against the
+ * pass mark (SWR-APP-218), with the stretch that is missing up to it
+ * (SWR-APP-255).
+ */
 function Gain({
   name,
   before,
@@ -309,148 +288,68 @@ function Gain({
   const bar = 10 * fit;
   const width = (share: number) =>
     `${String(Math.min(100, Math.max(0, percent(share))))}%` as const;
-  return (
+  const part = (share: number, colour: string, testID?: string) => (
     <View
-      accessible
-      accessibilityLabel={t('practice.sessionEnd.gainSpoken', {
-        area: name,
-        before: percent(before),
-        after: percent(after),
-        pass: percent(pass),
-      })}
-      style={[
-        styles.white,
-        {
-          marginTop: 12 * fit,
-          borderRadius: 24 * fit,
-          paddingTop: 2 * fit,
-          paddingBottom: 14 * fit,
-          paddingHorizontal: 16 * fit,
-        },
-      ]}
-      testID="practice-end-gain"
+      style={[styles.fill, { width: width(share), borderRadius: bar / 2, backgroundColor: colour }]}
+      testID={testID}
+    />
+  );
+  return (
+    <WhiteCard
+      title={name}
+      legend={{
+        text: t('practice.page.passLegend', { percent: percent(pass) }),
+        spoken: t('common.passLine', { percent: percent(pass) }),
+      }}
+      padded
     >
-      <View style={[styles.head, { minHeight: 48 * fit, gap: 12 * fit }]}>
-        <AppText style={styles.headText}>{name}</AppText>
-        <View style={[styles.legend, { gap: 7 * fit }]}>
-          <View style={[styles.tick, { width: 2 * fit, height: 14 * fit, borderRadius: fit }]} />
-          <AppText style={styles.legendText}>
-            {t('practice.page.passLegend', { percent: percent(pass) })}
+      <View
+        accessible
+        accessibilityLabel={t('practice.sessionEnd.gainSpoken', {
+          area: name,
+          before: percent(before),
+          after: percent(after),
+          pass: percent(pass),
+        })}
+        style={{ paddingBottom: 4 * fit }}
+        testID="practice-end-gain"
+      >
+        <View style={[styles.gainLine, { gap: 8 * fit }]}>
+          <AppText style={styles.gainText} testID="practice-end-gain-line">
+            {t('practice.sessionEnd.gain', { before: percent(before), after: percent(after) })}
+          </AppText>
+          <AppText
+            style={[
+              styles.points,
+              { color: points > 0 ? meaningColours.good.ink : colours.mutedText },
+            ]}
+            testID="practice-end-gain-points"
+          >
+            {points > 0 ? `+${String(points)}` : points < 0 ? `−${String(-points)}` : '±0'}
           </AppText>
         </View>
-      </View>
-      <View style={[styles.gainLine, { gap: 8 * fit }]}>
-        <AppText style={styles.gainText} testID="practice-end-gain-line">
-          {t('practice.sessionEnd.gain', { before: percent(before), after: percent(after) })}
-        </AppText>
-        <AppText
-          style={[
-            styles.points,
-            { color: points > 0 ? meaningColours.good.ink : colours.mutedText },
-          ]}
-          testID="practice-end-gain-points"
-        >
-          {points > 0 ? `+${String(points)}` : points < 0 ? `−${String(-points)}` : '±0'}
-        </AppText>
-      </View>
-      <View
-        style={[
-          styles.track,
-          { height: bar, borderRadius: bar / 2, marginTop: 10 * fit, backgroundColor: whiteTrack },
-        ]}
-      >
-        {before > after ? (
+        <View style={[styles.track, { height: bar, borderRadius: bar / 2, marginTop: 10 * fit }]}>
+          {after > 0 && after < pass
+            ? part(pass, colours.passGap, 'practice-end-gain-missing')
+            : null}
+          {before > after ? part(before, mixColours(meaning.mark, '#ffffff', 0.7)) : null}
+          {part(after, meaning.mark, 'practice-end-gain-after')}
+          {before < after ? part(before, mixColours(meaning.mark, '#ffffff', 0.5)) : null}
           <View
             style={[
-              styles.fill,
-              { width: width(before), borderRadius: bar / 2 },
-              { backgroundColor: mixColours(meaning.mark, '#ffffff', 0.7) },
+              styles.pass,
+              {
+                start: width(pass),
+                top: -bar / 2,
+                width: 2 * fit,
+                height: 2 * bar,
+                marginStart: -fit,
+              },
             ]}
           />
-        ) : null}
-        <View
-          style={[
-            styles.fill,
-            { width: width(after), borderRadius: bar / 2, backgroundColor: meaning.mark },
-          ]}
-          testID="practice-end-gain-after"
-        />
-        {before < after ? (
-          <View
-            style={[
-              styles.fill,
-              { width: width(before), borderRadius: bar / 2 },
-              { backgroundColor: mixColours(meaning.mark, '#ffffff', 0.5) },
-            ]}
-          />
-        ) : null}
-        <View
-          style={[
-            styles.pass,
-            {
-              start: width(pass),
-              top: -bar / 2,
-              width: 2 * fit,
-              height: 2 * bar,
-              marginStart: -fit,
-            },
-          ]}
-        />
+        </View>
       </View>
-    </View>
-  );
-}
-
-function Row({
-  art,
-  name,
-  line,
-  spoken,
-  onPress,
-  testID,
-}: {
-  art: ReactNode;
-  name: string;
-  line: ReactNode;
-  spoken?: string;
-  onPress: (() => void) | undefined;
-  testID: string;
-}) {
-  const fit = useFit();
-  const open = onPress !== undefined;
-  const lineText = typeof line === 'string' ? line : spoken;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={lineText === undefined ? name : `${name}, ${lineText}`}
-      accessibilityState={{ disabled: !open }}
-      disabled={!open}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.row,
-        {
-          minHeight: Math.max(66, minTouchSize) * fit,
-          gap: 14 * fit,
-          paddingStart: 12 * fit,
-          paddingEnd: 14 * fit,
-        },
-        pressed && styles.pressed,
-      ]}
-      testID={testID}
-    >
-      {art}
-      <View style={styles.rowText}>
-        <AppText style={[styles.rowName, !open && styles.muted]}>{name}</AppText>
-        {typeof line === 'string' ? (
-          <AppText style={styles.rowLine} numberOfLines={1}>
-            {line}
-          </AppText>
-        ) : (
-          line
-        )}
-      </View>
-      {open ? <Icon icon={ChevronRight} directional colour={look.ink} size={20} /> : null}
-    </Pressable>
+    </WhiteCard>
   );
 }
 
@@ -466,34 +365,6 @@ const styles = StyleSheet.create({
   subtitle: {
     color: colours.mutedText,
   },
-  white: {
-    backgroundColor: colours.surface,
-    boxShadow: cardShadow,
-  },
-  head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headText: {
-    flexShrink: 1,
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  legend: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tick: {
-    backgroundColor: colours.text,
-    opacity: 0.6,
-  },
-  legendText: {
-    color: colours.mutedText,
-    fontSize: 13,
-    lineHeight: 18,
-  },
   gainLine: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -507,6 +378,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   track: {
+    backgroundColor: whiteTrack,
     boxShadow: 'inset 0 1px 2px rgba(30, 42, 59, 0.08)',
   },
   fill: {
@@ -520,34 +392,7 @@ const styles = StyleSheet.create({
     backgroundColor: colours.text,
     opacity: 0.6,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  pressed: {
-    backgroundColor: colours.pressed,
-  },
   art: {
     overflow: 'hidden',
-  },
-  rowText: {
-    flex: 1,
-    minWidth: 0,
-  },
-  rowName: {
-    fontSize: 16,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  muted: {
-    color: colours.mutedText,
-  },
-  rowLine: {
-    color: colours.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  hairline: {
-    backgroundColor: '#f0ebe3',
   },
 });

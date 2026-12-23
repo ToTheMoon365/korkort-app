@@ -32,7 +32,7 @@ import { CoachScreen } from './CoachScreen';
 import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
-import { ExamStartScreen } from './ExamStartScreen';
+import { ExamScreen } from './ExamScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
@@ -63,7 +63,7 @@ const routes = {
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
   'practice/provision': ProvisionScreen,
-  'exam/index': ExamStartScreen,
+  'exam/index': ExamScreen,
   'exam/session': ExamSessionScreen,
   'exam/result': ExamResultScreen,
   'exam/review': ExamReviewScreen,
@@ -77,7 +77,7 @@ if (testRelease === undefined) throw new Error('The development build has no tes
 
 const unavailable =
   'Coachen är inte tillgänglig just nu. Försök igen senare. Allt annat i appen fungerar som vanligt.';
-const limitReached = 'Du har ställt dagens alla frågor till coachen. Du kan fråga igen i morgon.';
+const limitReached = 'Du har ställt dagens alla frågor till coachen. Du kan fråga igen imorgon.';
 
 let calls: CoachCall[];
 let signals: AbortSignal[];
@@ -196,6 +196,7 @@ describe("the coach's question and scope (SWR-APP-222)", () => {
   it("takes the exam's tag when the exam review opens it", async () => {
     await renderRouter(routes, { initialUrl: '/' });
     await press(/^Prov, /);
+    await press('Starta ett helt prov');
     await press('Starta provet');
     await fireEvent.press(screen.getByTestId('open-overview'));
     await press('Lämna in provet');
@@ -253,6 +254,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
     ]);
     await renderRouter(routes, { initialUrl: '/' });
     await press(/^Prov, /);
+    await press('Starta ett helt prov');
     await press('Starta provet');
     await fireEvent.press(screen.getByTestId('open-overview'));
     await press('Lämna in provet');
@@ -404,9 +406,9 @@ describe('coach questions left (SWR-APP-041)', () => {
     await openCoach();
 
     for (const [left, count] of [
-      [2, '2 frågor kvar i dag'],
-      [1, '1 fråga kvar i dag'],
-      [0, '0 frågor kvar i dag'],
+      [2, '2 frågor kvar idag'],
+      [1, '1 fråga kvar idag'],
+      [0, '0 frågor kvar idag'],
     ] as const) {
       expect(screen.queryByText(limitReached)).toBeNull();
       await ask('Varför?');
@@ -421,7 +423,7 @@ describe('coach questions left (SWR-APP-041)', () => {
     await press('Fråga coachen');
     await ask('En fjärde fråga?');
     expect(await screen.findByText(limitReached)).toBeOnTheScreen();
-    expect(screen.getByTestId('questions-left')).toHaveTextContent('0 frågor kvar i dag');
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('0 frågor kvar idag');
   });
 });
 
@@ -490,7 +492,7 @@ describe('the haptics of the coach (SWR-APP-232)', () => {
     expect(haptics.impactAsync).toHaveBeenCalledWith('light');
     expect(haptics.notificationAsync).not.toHaveBeenCalled();
     await wait(300);
-    expect(screen.getByTestId('questions-left')).toHaveTextContent('19 frågor kvar i dag');
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('19 frågor kvar idag');
     expect(haptics.notificationAsync).toHaveBeenCalledTimes(1);
     expect(haptics.notificationAsync).toHaveBeenCalledWith('success');
 
@@ -526,7 +528,7 @@ describe('the history of the coach (SWR-APP-233)', () => {
     await wait(0);
     await ask('Och sedan?');
     await wait(0);
-    expect(dayLines()).toEqual(['I dag']);
+    expect(dayLines()).toEqual(['Idag']);
 
     // The coach opens again for the question, with the answers kept on the phone.
     await press('Tillbaka');
@@ -542,14 +544,14 @@ describe('the history of the coach (SWR-APP-233)', () => {
       within(first).getByRole('link', { name: 'Testförordningen (2026:1) 1 kap. 1 §' }),
     ).toBeOnTheScreen();
     expect(second).toHaveTextContent(/Svar skapat av AI.*Sedan gäller högerregeln\./);
-    expect(dayLines()).toEqual(['I dag']);
+    expect(dayLines()).toEqual(['Idag']);
     // Opening the coach asks nothing, so no question of the day is spent.
     expect(calls).toHaveLength(2);
 
     await press('Tillbaka');
     jest.setSystemTime(new Date(2026, 11, 23, 9, 0));
     await press('Fråga coachen');
-    expect(dayLines()).toEqual(['I går']);
+    expect(dayLines()).toEqual(['Igår']);
     expect(screen.getAllByTestId('coach-answer')).toHaveLength(2);
     expect(calls).toHaveLength(2);
   });
@@ -632,7 +634,7 @@ describe('the test coach of a development build (D-177)', () => {
   const words = preview.split(' ');
   const answerTime = thinkingTime + words.length * wordTime;
   const freeUsed =
-    'I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen i morgon.';
+    'I gratisversionen kan du ställa 3 frågor om dagen till coachen. Du kan fråga igen imorgon.';
 
   beforeEach(() => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
@@ -677,8 +679,8 @@ describe('the test coach of a development build (D-177)', () => {
     await practiseOneQuestion();
     await openCoach();
 
-    expect(screen.getByTestId('questions-left')).toHaveTextContent('3 frågor kvar i dag');
-    for (const count of ['2 frågor kvar i dag', '1 fråga kvar i dag', '0 frågor kvar i dag']) {
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('3 frågor kvar idag');
+    for (const count of ['2 frågor kvar idag', '1 fråga kvar idag', '0 frågor kvar idag']) {
       await askAndRead('Varför?');
       expect(screen.getByTestId('questions-left')).toHaveTextContent(count);
     }
@@ -691,14 +693,14 @@ describe('the test coach of a development build (D-177)', () => {
     // Another visit the same day knows the count from the start.
     await press('Tillbaka');
     await press('Fråga coachen');
-    expect(screen.getByTestId('questions-left')).toHaveTextContent('0 frågor kvar i dag');
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('0 frågor kvar idag');
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', false);
 
     // The next day has its 3 questions again.
     await press('Tillbaka');
     jest.setSystemTime(new Date(2026, 11, 23, 0, 1));
     await press('Fråga coachen');
-    expect(screen.getByTestId('questions-left')).toHaveTextContent('3 frågor kvar i dag');
+    expect(screen.getByTestId('questions-left')).toHaveTextContent('3 frågor kvar idag');
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', true);
   });
 
@@ -764,6 +766,7 @@ describe('the coach unavailable (SWR-APP-042)', () => {
     expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
     await press('Tillbaka');
     await press(/^Prov, /);
+    await press('Starta ett helt prov');
     await press('Starta provet');
     expect(screen.getByTestId(/^question-test-q-/)).toBeOnTheScreen();
   });

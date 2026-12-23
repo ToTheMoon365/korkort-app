@@ -1,8 +1,10 @@
-// The card on top of Övning (S43), of the end of a session (S44) and, in its
-// own colours, of Teorikunskap (S39, D-183), here in Övning's turquoise with a soft light from the top left (practice.css in
-// docs/06-ux/mockups/src/home, D-175): a label and a title, the drawing of
-// what it opens, a meter with its figure, and a line. Every state keeps this
-// shape, so that the card keeps its place as the learner goes on.
+// The card on top of Övning (S43), of the end of a session (S44), of
+// Teorikunskap (S39, D-183) and of Prov and the result of an exam (S33, S14,
+// D-184), each in its part's colours with a soft light from the top left
+// (practice.css in docs/06-ux/mockups/src/home, D-175): a label and a title,
+// the drawing of what it opens, a meter with its figure, and a line. Every
+// state keeps this shape, so that the card keeps its place as the learner
+// goes on.
 import { useId, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -20,13 +22,17 @@ interface HeroCardProps {
   title: string;
   /** The language of a title from the content, such as a test area's name. */
   titleLanguage?: Language;
+  /** A symbol before the title, such as the check of a passed exam. */
+  titleMark?: ReactNode;
+  titleColour?: string;
   art: ReactNode;
   meter: ReactNode;
   /** The figure at the end of the meter, or empty when the meter says it, as the answers at the end of a session do. */
   figure: string;
   figureColour?: string;
+  /** The line under the meter. Two sentences stand on a row each, with a line break between them (D-185). */
   line: string;
-  /** What screen readers hear for the whole card, which says the meter in words. */
+  /** What screen readers hear for the whole card, which says the meter in words. A row's end is only a pause. */
   spoken: string;
   look?: PartColours;
   testID: string;
@@ -36,6 +42,8 @@ export function HeroCard({
   label,
   title,
   titleLanguage,
+  titleMark,
+  titleColour = colours.text,
   art,
   meter,
   figure,
@@ -51,7 +59,7 @@ export function HeroCard({
   return (
     <View
       accessible
-      accessibilityLabel={spoken}
+      accessibilityLabel={spoken.replaceAll('\n', ' ')}
       style={[
         styles.card,
         {
@@ -88,12 +96,17 @@ export function HeroCard({
       <View style={[styles.top, { gap: 12 * fit }]}>
         <View style={[styles.say, { paddingTop: 2 * fit }]}>
           <AppText style={[styles.label, { color: look.ink }]}>{label}</AppText>
-          {titleLanguage === undefined ? (
-            <AppText style={[styles.title, { marginTop: 2 * fit }]}>{title}</AppText>
-          ) : (
+          {titleLanguage !== undefined ? (
             <ContentText language={titleLanguage} style={[styles.title, { marginTop: 2 * fit }]}>
               {title}
             </ContentText>
+          ) : (
+            <View style={[styles.marked, { gap: 7 * fit, marginTop: 2 * fit }]}>
+              {titleMark}
+              <AppText style={[styles.title, styles.titleText, { color: titleColour }]}>
+                {title}
+              </AppText>
+            </View>
           )}
         </View>
         <View
@@ -208,6 +221,13 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 28,
     fontWeight: '600',
+  },
+  marked: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  titleText: {
+    flexShrink: 1,
   },
   art: {
     overflow: 'hidden',

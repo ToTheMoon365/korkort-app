@@ -12,7 +12,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours, fontSizes, partSizes, type Meaning } from '../design/tokens';
+import { colours, fontSizes, meaningColours, partSizes, type Meaning } from '../design/tokens';
 import { Flag } from '../plan/Flag';
 
 import { PartDrawing } from './PartDrawing';
@@ -25,6 +25,11 @@ export interface PartRow {
   name: string;
   /** A line made for the learner, such as how many moments they have understood. */
   line: string;
+  /**
+   * The word that ends the line in the colour of its meaning, such as godkänd
+   * after Senaste provet on Prov's door (SWR-APP-251).
+   */
+  outcome?: { meaning: Meaning; word: string } | undefined;
   /**
    * A flag after the line in the colour of its meaning (C42), such as the
    * moments to read again on Teorikunskap's door (D-173).
@@ -84,6 +89,16 @@ export function PartRows({ rows }: { rows: readonly PartRow[] }) {
                     {row.line === '' ? null : (
                       <AppText style={styles.line} testID={`door-${row.part}-line`}>
                         {row.line}
+                        {row.outcome === undefined ? null : (
+                          <AppText
+                            style={[
+                              styles.outcome,
+                              { color: meaningColours[row.outcome.meaning].ink },
+                            ]}
+                          >
+                            {row.outcome.word}
+                          </AppText>
+                        )}
                       </AppText>
                     )}
                     {row.flag === undefined ? null : (
@@ -152,5 +167,9 @@ const styles = StyleSheet.create({
   line: {
     fontSize: fontSizes.small,
     color: colours.mutedText,
+  },
+  outcome: {
+    fontSize: fontSizes.small,
+    fontWeight: '600',
   },
 });

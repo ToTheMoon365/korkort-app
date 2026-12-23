@@ -1,1 +1,1 @@
-export { ExamStartScreen as default } from '../../src/screens/ExamStartScreen';
+export { ExamScreen as default } from '../../src/screens/ExamScreen';

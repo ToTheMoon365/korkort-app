@@ -16,7 +16,7 @@ function event(questionId: string, correct: boolean, sessionId: string): AnswerE
 }
 
 describe('the end of a practice session', () => {
-  it('TC-APP-173 gives the answers in the order they came, and the mistakes that the session leaves in Mina fel', () => {
+  it('TC-APP-173 gives the answers in the order they came, and the mistakes that the session leaves in Dina fel', () => {
     const events = [
       event('q-1', false, 'earlier'),
       event('q-2', false, 'now'),
@@ -35,7 +35,7 @@ describe('the end of a practice session', () => {
     expect(end.answers).toEqual([false, true, false]);
     expect(end.right).toBe(1);
     expect(end.inMistakes).toBe(2);
-    // q-1 was in Mina fel before the session, so only q-2 is new.
+    // q-1 was in Dina fel before the session, so only q-2 is new.
     expect(end.added).toBe(1);
     expect(end.mistakes).toBe(2);
     expect(end.noMistakesLeft).toBe(false);

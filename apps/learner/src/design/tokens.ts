@@ -41,6 +41,8 @@ export const colours = {
   overlay: 'rgba(30, 42, 59, 0.5)',
   /** The range of the likely score on its track (C44), a soft orange beside the words of the range. */
   scoreRange: '#f2d4a6',
+  /** The stretch from a share up to the pass mark (SWR-APP-255): the orange of a gap, pale, beside the share in words. */
+  passGap: '#f2d2b6',
 } as const;
 
 /** What a colour of meaning says (D-166): good, a gap, wrong, or quiet. */

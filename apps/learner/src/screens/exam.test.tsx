@@ -24,7 +24,7 @@ import {
 import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
-import { ExamStartScreen } from './ExamStartScreen';
+import { ExamScreen } from './ExamScreen';
 import { ProvisionScreen } from './ProvisionScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -33,7 +33,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   settings: SettingsScreen,
-  'exam/index': ExamStartScreen,
+  'exam/index': ExamScreen,
   'exam/session': ExamSessionScreen,
   'exam/result': ExamResultScreen,
   'exam/review': ExamReviewScreen,
