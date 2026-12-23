@@ -353,7 +353,7 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     expect(screen.getByTestId('plan-session-minutes')).toHaveTextContent('0 av 15 min');
     expect(screen.getByTestId('plan-step-0')).toHaveProp(
       'accessibilityLabel',
-      'Testmoment 1 i testområde 1, Lektion, kontroll och 6 skyltar, Nu, 13 min',
+      'Testmoment 1 i testområde 1, Lektion, kontroll och 6\u00a0skyltar, Nu, 13 min',
     );
 
     await fireEvent.press(screen.getByRole('button', { name: 'Börja' }));
@@ -365,7 +365,7 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     // The first two moments are about the signs of the first two groups, and the others about none.
     await openPlan();
     expect(screen.getByTestId('plan-step-0')).toHaveAccessibleName(
-      'Testmoment 1 i testområde 1, Lektion, kontroll och 6 skyltar, Nu, 13 min',
+      'Testmoment 1 i testområde 1, Lektion, kontroll och 6\u00a0skyltar, Nu, 13 min',
     );
     await screen.unmount();
     for (const moment of planOrder().slice(0, 2)) takeCheck(moment, [true, true]);
@@ -373,7 +373,7 @@ describe("the phase and today's session (SWR-APP-190, SWR-APP-192)", () => {
     await fireEvent.press(screen.getByTestId('plan-step-0'));
 
     expect(screen.getByTestId('plan-step-0')).toHaveAccessibleName(
-      'Testmoment 1 i testområde 3, Lektion, kontroll och 10 frågor, Nu, 13 min',
+      'Testmoment 1 i testområde 3, Lektion, kontroll och 10\u00a0frågor, Nu, 13 min',
     );
     expect(screen.getByTestId('step-sheet-reason')).toHaveTextContent(
       /Du läser lektionen, gör kontrollen och svarar sedan på 10 frågor om momentet\.$/u,

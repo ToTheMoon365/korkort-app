@@ -26,11 +26,13 @@ export function useMomentHolds({ momentSigns }: Pick<PlanFacts, 'momentSigns'>) 
   const { t } = useTranslation();
   return ({ moment, lesson }: { moment: string; lesson: boolean }): string => {
     const signs = momentSigns.get(moment);
+    const practice =
+      signs === undefined
+        ? t('plan.session.questions', { count: momentQuestions })
+        : t('signs.count', { count: signs });
+    // The number and its word stay on one row on a narrow phone.
     return t(lesson ? 'plan.session.lesson' : 'plan.session.check', {
-      practice:
-        signs === undefined
-          ? t('plan.session.questions', { count: momentQuestions })
-          : t('signs.count', { count: signs }),
+      practice: practice.replaceAll(' ', '\u00a0'),
     });
   };
 }
