@@ -169,7 +169,7 @@ describe('the time of an exam (SWR-APP-022)', () => {
 });
 
 describe('during the exam', () => {
-  it('TC-APP-012 shows no sign of whether an answer is correct before submission (SWR-APP-015)', async () => {
+  it('TC-APP-012 TC-APP-209 shows no sign of whether an answer is correct before submission (SWR-APP-015), and has neither Spara nor Rapportera fel', async () => {
     await startExam();
 
     for (let index = 0; index < 12; index += 1) {
@@ -186,6 +186,8 @@ describe('during the exam', () => {
       expect(
         screen.queryByTestId(/^option-.-(right|wrong|closed)$/, { includeHiddenElements: true }),
       ).toBeNull();
+      expect(screen.queryByTestId('save-question')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Rapportera fel' })).toBeNull();
       if (index < 11) await press('Nästa');
     }
     // No answer event, from which feedback or progress could come, before submission.

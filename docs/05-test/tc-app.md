@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.74
+version: 1.75
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -261,7 +261,7 @@ id: TC-APP-198
 title: Latest exam on Prov
 verifies: SWR-APP-241, SWR-APP-243, SYS-017
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-199 Dina prov
@@ -273,19 +273,19 @@ id: TC-APP-199
 title: Dina prov
 verifies: SWR-APP-242
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-200 The real test on Prov
 
-Open Prov in Swedish without a planned test date, choose a day 47 days ahead, change it and take it away. Then open Prov with the planned test date today, and with it yesterday. Expected: Ditt riktiga prov first says Välj dagen när du har bokat, then the day with 47 dagar kvar on the leaf of a calendar, then the new day, and then Välj dagen när du har bokat again, and Home follows each choice. On the day it says Idag, berätta sedan hur det gick, and the day after Berätta hur det gick, and then a tap opens the report of the official result.
+Open Prov in Swedish without a planned test date, choose a day 9 days ahead, change it to tomorrow and take it away. Then open Prov with the planned test date today, and with it yesterday. Expected: Ditt riktiga prov first says Välj dagen när du har bokat, then the day with 9 dagar kvar on the leaf of a calendar, then the new day with 1 dag kvar, and then Välj dagen när du har bokat again, and Home follows each choice. On the day it says Idag, berätta sedan hur det gick, and the day after Berätta hur det gick, and then a tap opens the report of the official result.
 
 ```test
 id: TC-APP-200
 title: The real test on Prov
 verifies: SWR-APP-244, SWR-APP-049, SYS-045
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-201 Practice of an exam's missed questions
@@ -297,7 +297,7 @@ id: TC-APP-201
 title: Practice of an exam's missed questions
 verifies: SWR-APP-245, SWR-APP-169, SYS-006
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-202 One start for every exam
@@ -309,7 +309,7 @@ id: TC-APP-202
 title: One start for every exam
 verifies: SWR-APP-246, SWR-APP-022
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-203 Marked questions
@@ -321,7 +321,7 @@ id: TC-APP-203
 title: Marked questions
 verifies: SWR-APP-247, SYS-016
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-204 Next step of the overview
@@ -333,7 +333,7 @@ id: TC-APP-204
 title: Next step of the overview
 verifies: SWR-APP-248, SYS-016
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-205 Exam ended without a result
@@ -345,7 +345,7 @@ id: TC-APP-205
 title: Exam ended without a result
 verifies: SWR-APP-249, SYS-006
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-206 The last five minutes
@@ -357,7 +357,7 @@ id: TC-APP-206
 title: The last five minutes
 verifies: SWR-APP-250, SYS-015
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-207 The result in one word
@@ -369,7 +369,7 @@ id: TC-APP-207
 title: The result in one word
 verifies: SWR-APP-251, SWR-APP-252, SYS-017
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-208 Moments behind the mistakes
@@ -381,7 +381,7 @@ id: TC-APP-208
 title: Moments behind the mistakes
 verifies: SWR-APP-253, SYS-209
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-209 Review of the missed questions or of all
@@ -393,7 +393,7 @@ id: TC-APP-209
 title: Review of the missed questions or of all
 verifies: SWR-APP-254, SWR-APP-006, SWR-APP-053, SYS-017
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-210 Stretch up to the pass mark
@@ -405,7 +405,7 @@ id: TC-APP-210
 title: Stretch up to the pass mark
 verifies: SWR-APP-255, SYS-028
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-211 The test day on Din plan
@@ -417,7 +417,7 @@ id: TC-APP-211
 title: The test day on Din plan
 verifies: SWR-APP-256, SWR-APP-049
 level: component
-status: draft
+status: passed
 ```
 
 ## 4. Adaptive practice and readiness
@@ -2671,3 +2671,4 @@ status: passed
 | 1.72 | 2026-12-22 | D-183: TC-APP-197 tests the moments understood in the card on top of Teorikunskap (SWR-APP-240, WP-152). |
 | 1.73 | 2026-12-22 | TC-APP-197 passed: the test named after it in `apps/learner/src/screens/book.test.tsx` (WP-152). |
 | 1.74 | 2026-12-23 | D-184 and D-185: TC-APP-198 to TC-APP-211 test Prov (S33), one start for every exam, the mark on a question, the overview, the end of an exam without a result, the last five minutes, the result, the review, the stretch up to the pass mark and the test day on Din plan (SWR-APP-241 to SWR-APP-256, WP-126). TC-APP-133 and TC-APP-201 expect a question without an answer among the mistakes in the plan too. TC-APP-018 also expects the chosen time in the next exam, and TC-APP-196 the way to the coach conversations from Prov. TC-APP-008 expects one link that names the first source reference and reads them all, as the PO approved it in D-176. TC-APP-169 names the buttons Öva blandade frågor, Öva Trafikregler and Starta ett helt prov. TC-APP-159, TC-APP-166, TC-APP-173, TC-APP-175 and TC-APP-176 say Dina fel in place of Mina fel, and TC-APP-186, TC-APP-190 and TC-APP-192 idag and igår in one word. |
+| 1.75 | 2026-12-23 | TC-APP-198 to TC-APP-211 passed: the tests named after them in `examPage.test.tsx`, `exam.test.tsx`, `examResult.test.tsx`, `StartScreen.test.tsx`, `practice.test.tsx` and `plan.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/exam/exams.test.ts`, `apps/learner/src/practice/PartQuestion.test.tsx`, `apps/learner/src/practice/PracticeFeedback.test.tsx` and `apps/learner/src/design/PassBar.test.tsx`, and in `packages/local-store/test/exams.test.ts` (WP-126). |

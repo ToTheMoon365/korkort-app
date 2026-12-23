@@ -218,6 +218,13 @@ describe('Prov (S33, D-184)', () => {
     expect(label('exam-real-test')).toBe('Ditt riktiga prov, Välj dagen när du har bokat');
     const leaf = () => screen.queryByTestId('day-leaf', { includeHiddenElements: true });
     expect(leaf()).toBeNull();
+    /** Goes back to Home, whose head says the same as Prov, and opens Prov again. */
+    async function expectOnHome(days: string) {
+      await press('Tillbaka');
+      expect(screen).toHavePathname('/');
+      expect(screen.getByText(days)).toBeOnTheScreen();
+      await fireEvent.press(screen.getByTestId('door-exam'));
+    }
 
     await fireEvent.press(screen.getByTestId('exam-real-test'));
     expect(screen.queryByTestId('test-day-remove')).toBeNull();
@@ -226,17 +233,20 @@ describe('Prov (S33, D-184)', () => {
     expect(label('exam-real-test')).toBe('Ditt riktiga prov, 20 december, 9 dagar kvar');
     expect(leaf()).toHaveTextContent('20');
     expect(learnerAnswers.get().test).toBe('2026-12-20');
+    await expectOnHome('9 dagar till provet');
 
     await fireEvent.press(screen.getByTestId('exam-real-test'));
     await fireEvent.press(screen.getByTestId('calendar-2026-12-12'));
     await fireEvent.press(screen.getByTestId('test-day-done'));
     expect(label('exam-real-test')).toBe('Ditt riktiga prov, 12 december, 1 dag kvar');
+    await expectOnHome('1 dag till provet');
 
     await fireEvent.press(screen.getByTestId('exam-real-test'));
     await press('Ta bort provdagen');
     expect(screen.queryByTestId('test-day-sheet')).toBeNull();
     expect(label('exam-real-test')).toBe('Ditt riktiga prov, Välj dagen när du har bokat');
     expect(learnerAnswers.get().test).toBe('');
+    await expectOnHome('Inget prov bokat än');
   });
 
   it('TC-APP-200 opens the report of the result from the test day on', async () => {
