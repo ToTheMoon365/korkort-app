@@ -296,7 +296,7 @@ interface NextLessonProps {
  * colours (D-183): its label, the moment, the part's drawing, the green bar
  * of the moments understood out of all, full when every one is
  * (SWR-APP-240), and the lesson's chapter and minutes. The button at the foot
- * opens the lesson, as Börja öva does in Övning.
+ * opens the lesson, as the button of Övning starts what its card names.
  */
 function NextLesson({ item, lesson, chapter, started, free, understood, total }: NextLessonProps) {
   const { t } = useTranslation();

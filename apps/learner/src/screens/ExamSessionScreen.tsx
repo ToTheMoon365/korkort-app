@@ -213,7 +213,7 @@ function Session({ initial }: { initial: StoredExam }) {
                     <ReadAloudButton
                       key={`${question.id}-${shown.language}`}
                       {...readAloudTexts(question, shown.language)}
-                      round={{ onNotice: setNotice }}
+                      onNotice={setNotice}
                     />
                   </>
                 )

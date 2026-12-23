@@ -25,8 +25,7 @@ import type { PartColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';
 
-import { provisionOf } from './Feedback';
-import { rulesFirst } from './legalBasis';
+import { provisionOf, rulesFirst } from './legalBasis';
 
 interface PracticeFeedbackProps {
   question: StoredQuestion;

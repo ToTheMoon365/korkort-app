@@ -16,7 +16,7 @@ import { colours, meaningColours } from '../design/tokens';
 import { filledColour } from './examLook';
 
 /** How a question stands: during the exam answered or open, and corrected right, wrong or without an answer. */
-export type BubbleState = 'answered' | 'open' | 'right' | 'wrong' | 'none';
+type BubbleState = 'answered' | 'open' | 'right' | 'wrong' | 'none';
 
 /** The bubbles of a row, and their size in dp at a fit of 1. */
 const inRow = 7;
@@ -55,7 +55,7 @@ function looksOf(state: BubbleState, size: number): ViewStyle {
   };
 }
 
-export interface SheetQuestion {
+interface SheetQuestion {
   id: string;
   state: BubbleState;
   marked?: boolean;

@@ -139,7 +139,7 @@ export function ReviewQuestion({
                     key={question.id}
                     packageId={review.package}
                     questionId={question.id}
-                    roundInk={examLook.ink}
+                    ink={examLook.ink}
                     onChange={(saved) => {
                       const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
                       AccessibilityInfo.announceForAccessibility(text);
@@ -149,14 +149,12 @@ export function ReviewQuestion({
                   <ReadAloudButton
                     key={`${question.id}-${shown.language}`}
                     {...readAloudTexts(question, shown.language, explained)}
-                    round={{
-                      onNotice: (text) => {
-                        setNotice(text);
-                        if (text === undefined) return;
-                        // The notice stands over the question.
-                        setSettled(true);
-                        scroll.current?.scrollTo({ y: 0, animated: false });
-                      },
+                    onNotice={(text) => {
+                      setNotice(text);
+                      if (text === undefined) return;
+                      // The notice stands over the question.
+                      setSettled(true);
+                      scroll.current?.scrollTo({ y: 0, animated: false });
                     }}
                   />
                 </>

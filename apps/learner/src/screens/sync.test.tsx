@@ -35,7 +35,6 @@ import {
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
 import { ProgressScreen } from './ProgressScreen';
-import { ReportScreen } from './ReportScreen';
 import { ResultReportScreen } from './ResultReportScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -47,7 +46,6 @@ const routes = {
   settings: SettingsScreen,
   'practice/index': PracticeScreen,
   'practice/session': PracticeSessionScreen,
-  report: ReportScreen,
   'result-report': ResultReportScreen,
 };
 

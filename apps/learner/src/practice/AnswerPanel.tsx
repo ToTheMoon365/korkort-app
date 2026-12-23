@@ -14,8 +14,7 @@ import type { PartColours } from '../home/parts';
 import type { Language } from '../i18n/languages';
 
 import { ProvisionSheet, ReportSheet } from './AnswerSheets';
-import { provisionOf } from './Feedback';
-import { rulesFirst } from './legalBasis';
+import { provisionOf, rulesFirst } from './legalBasis';
 import { PracticeFeedback } from './PracticeFeedback';
 
 interface AnswerPanelProps {

@@ -246,7 +246,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
                   key={question.id}
                   packageId={release.package}
                   questionId={question.id}
-                  roundInk={look.ink}
+                  ink={look.ink}
                   onChange={(saved) => {
                     const text = saved ? t('practice.savedNote') : t('practice.unsavedNote');
                     AccessibilityInfo.announceForAccessibility(text);
@@ -256,7 +256,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
                 <ReadAloudButton
                   key={`${question.id}-${shown.language}-${answer?.answer ?? ''}`}
                   {...readAloudTexts(question, shown.language, answer?.answer)}
-                  round={{ onNotice: setNotice }}
+                  onNotice={setNotice}
                 />
               </>
             }

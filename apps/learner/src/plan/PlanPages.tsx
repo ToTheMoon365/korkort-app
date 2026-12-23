@@ -1,6 +1,6 @@
 // The plan's own pages on Din plan (SWR-APP-210, D-166): Alla moment,
-// Framsteg, Mina fel and Sparade frågor as white tiles, two in a row, each
-// with what it holds. Mina fel flags its questions in the red of the wrong
+// Framsteg, Dina fel and Sparade frågor as white tiles, two in a row, each
+// with what it holds. Dina fel flags its questions in the red of the wrong
 // answers. A tile without questions says so and does not open.
 import { Pressable, StyleSheet, View } from 'react-native';
 

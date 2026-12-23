@@ -11,7 +11,7 @@ import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { minTouchSize, partSizes, spacing } from '../design/tokens';
-import { provisionOf } from '../practice/Feedback';
+import { provisionOf } from '../practice/legalBasis';
 
 import { bookColours } from './bookColours';
 
