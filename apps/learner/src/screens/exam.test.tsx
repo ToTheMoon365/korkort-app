@@ -28,6 +28,7 @@ import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
 import { ExamSessionScreen } from './ExamSessionScreen';
 import { ExamScreen } from './ExamScreen';
+import { ImageScreen } from './ImageScreen';
 import { PracticeScreen } from './PracticeScreen';
 import { ProvisionScreen } from './ProvisionScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -37,6 +38,7 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   settings: SettingsScreen,
+  image: ImageScreen,
   'exam/index': ExamScreen,
   'exam/session': ExamSessionScreen,
   'exam/result': ExamResultScreen,
@@ -554,6 +556,20 @@ describe('an exam across restarts of the app (SWR-APP-017, SWR-APP-018)', () => 
     expect(events.map((event) => event.questionId)).toEqual(answered);
     expect(events.every((event) => event.answeredAt >= start + 10 * minute)).toBe(true);
     expect(ongoingExam(openStore())).toBeUndefined();
+  });
+
+  it('TC-APP-014 shows the result when the time runs out over the picture of a question, from which Klar leaves the exam', async () => {
+    await startExam();
+    await act(() => {
+      router.push({ pathname: '/image', params: { package: 'test', question: shownQuestion() } });
+    });
+    expect(screen).toHavePathname('/image');
+
+    await wait(10 * minute);
+    expect(screen).toHavePathname('/exam/result');
+    await press('Klar');
+    expect(screen).toHavePathname('/exam');
+    expect(screen.getByTestId('exam-page')).toBeOnTheScreen();
   });
 });
 

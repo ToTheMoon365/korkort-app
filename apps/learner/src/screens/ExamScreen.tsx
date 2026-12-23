@@ -1,6 +1,6 @@
 import { examShortfalls } from '@kortklar/core';
 import { ongoingExam, type InstalledRelease, type SubmittedExam } from '@kortklar/local-store';
-import { Redirect, useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -65,6 +65,21 @@ function Exam() {
   return <ExamOfPackage key={offer} release={release} offer={offer} />;
 }
 
+/**
+ * Goes on with the exam in progress in place of Prov, once. Expo's Redirect
+ * would go again when the page draws again, which the exam takes for the
+ * system's back action and answers with its overview.
+ */
+function ToExam({ id }: { id: string }) {
+  const router = useRouter();
+  useFocusEffect(
+    useCallback(() => {
+      router.replace({ pathname: '/exam/session', params: { id } });
+    }, [id, router]),
+  );
+  return null;
+}
+
 /** What Prov reads from the device, again each time it comes into view. */
 function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, offer: Offer) {
   const exam = examOfferOf(release, offer);
@@ -113,10 +128,8 @@ function ExamOfPackage({ release, offer }: { release: InstalledRelease; offer: O
   );
   const [scrolled, setScrolled] = useState(false);
 
-  if (ongoing !== undefined) {
-    // The device holds an exam in progress, so the learner continues it.
-    return <Redirect href={{ pathname: '/exam/session', params: { id: ongoing.id } }} />;
-  }
+  // The device holds an exam in progress, so the learner continues it.
+  if (ongoing !== undefined) return <ToExam id={ongoing.id} />;
 
   return (
     <View style={[styles.screen, { direction }]} testID="exam-page">

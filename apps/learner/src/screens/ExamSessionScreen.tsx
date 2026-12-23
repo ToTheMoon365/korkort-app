@@ -1,5 +1,11 @@
 import { storedExam, storedQuestion, type StoredExam } from '@kortklar/local-store';
-import { Redirect, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
+import {
+  Redirect,
+  useLocalSearchParams,
+  useNavigation,
+  usePreventRemove,
+  useRouter,
+} from 'expo-router';
 import Flag from 'lucide-react-native/icons/flag';
 import { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,6 +86,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const fit = useFit();
   const db = useStore();
   const router = useRouter();
+  const navigation = useNavigation();
   const session = useExamSession(initial);
   const { exam, ended } = session;
   const [questions] = useState(
@@ -114,6 +121,11 @@ function Session({ initial }: { initial: StoredExam }) {
   useEffect(() => {
     if (!submitted && !ended) return;
     allowLeaving();
+    // The picture of a question lies over the exam while it is open. When the time runs out, it goes
+    // first, so that Klar on the result does not lead back to an exam that is over.
+    if (!navigation.isFocused()) {
+      router.dismissTo({ pathname: '/exam/session', params: { id: exam.id } });
+    }
     if (submitted) {
       // The result comes in place of the exam, so that Klar goes back to where the exam began.
       router.replace({ pathname: '/exam/result', params: { id: exam.id, fresh: '1' } });
@@ -122,7 +134,7 @@ function Session({ initial }: { initial: StoredExam }) {
     } else {
       router.replace('/exam');
     }
-  }, [allowLeaving, ended, exam.id, router, submitted]);
+  }, [allowLeaving, ended, exam.id, navigation, router, submitted]);
 
   const total = exam.questionIds.length;
   const questionId = exam.questionIds[index] ?? '';
