@@ -266,7 +266,7 @@ status: draft
 
 ### TC-APP-199 Dina prov
 
-Open Prov in Swedish for a learner who has submitted six exams on different days, one of them passed. Tap Visa alla, and then the oldest exam. Expected: Dina prov lists the five newest exams, the newest first, each with its day, its minutes and its score on a bar that marks the pass mark, and only the passed one has a check; Visa alla shows the sixth too, and the tap opens the result of that exam.
+Open Prov in Swedish for a learner who has submitted six exams on different days, one of them passed. Tap Visa alla 6 prov, Visa färre and Visa alla 6 prov again, and then the oldest exam. Expected: Dina prov lists the three newest exams, the newest first, each with its day, its minutes and its score on a bar that marks the pass mark, and only the passed one has a check; Visa alla 6 prov shows the other three too, Visa färre folds them again, and the tap opens the result of the oldest exam. Back on Prov, the list is folded. With four exams, all four show and nothing folds.
 
 ```test
 id: TC-APP-199

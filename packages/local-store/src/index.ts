@@ -35,16 +35,22 @@ export {
 export type { Database, SqlValue } from './database.ts';
 export {
   answerExamQuestion,
+  endExamWithoutResult,
   examOutcome,
+  markExamQuestion,
   ongoingExam,
+  questionOutcomes,
   startExam,
   storedExam,
   submitExam,
   submittedExamIds,
+  submittedExams,
   type AreaOutcome,
   type ExamOutcome,
   type NewExam,
+  type QuestionOutcome,
   type StoredExam,
+  type SubmittedExam,
 } from './exams.ts';
 export { uuidV7 } from './ids.ts';
 export { migrate, schemaVersion } from './migrations.ts';

@@ -640,7 +640,7 @@ rationale: The learner sees at once where the latest exam left them, as the card
 
 ### SWR-APP-242 Dina prov
 
-Prov (S33) shall list the learner's exams, the newest first, each with its day, its minutes and its number of correct scored answers on a bar against the pass mark, and shall open the result of the exam that the learner taps.
+Prov (S33) shall list the learner's exams, the newest first, each with its day, its minutes and its number of correct scored answers on a bar against the pass mark, shall open the result of the exam that the learner taps, and from the fifth exam on shall fold all but the three newest into one row, which opens and closes on a tap.
 
 ```req
 id: SWR-APP-242
@@ -652,7 +652,7 @@ phase: pilot
 parents: SYS-017
 sources: D-184
 verification: test
-rationale: The bars under each other show the way towards the pass mark, and an earlier exam can be gone through again (D-184). The exams stay on the phone where they were taken in the pilot, as the approved flow says.
+rationale: The bars under each other show the way towards the pass mark, and an earlier exam can be gone through again (D-184). A learner who takes many exams must not scroll past all of them, so the PO asked on 2026-12-23 that the list folds. The exams stay on the phone where they were taken in the pilot, as the approved flow says.
 ```
 
 ### SWR-APP-243 How an exam goes

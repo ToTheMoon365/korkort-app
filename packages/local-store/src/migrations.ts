@@ -277,6 +277,16 @@ export const steps: readonly string[] = [
 
   CREATE INDEX coach_exchanges_by_question ON coach_exchanges (package, question_id, asked_at);
   `,
+  // 11: the questions that the learner marked in the exam in progress, to see
+  // them again before the submission (WP-126, D-184, SWR-APP-247). The marks
+  // go with the submission, as the answers in progress do.
+  `
+  CREATE TABLE exam_marks (
+    exam_id TEXT NOT NULL REFERENCES exams (id) ON DELETE CASCADE,
+    question_id TEXT NOT NULL,
+    PRIMARY KEY (exam_id, question_id)
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */

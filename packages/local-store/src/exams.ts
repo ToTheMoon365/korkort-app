@@ -34,6 +34,11 @@ export interface StoredExam {
   free: boolean;
   /** The option that the learner chose for each answered question, by question ID. */
   answers: Readonly<Partial<Record<string, string>>>;
+  /**
+   * The questions that the learner has marked to see again, in the order of the
+   * exam (SWR-APP-247). Empty once the exam is submitted.
+   */
+  marked: readonly string[];
 }
 
 /** How the learner did in one test area of a submitted exam. */
@@ -49,6 +54,21 @@ export interface ExamOutcome extends ExamResult {
   /** The test areas of the exam, in the order of their IDs. */
   areas: AreaOutcome[];
 }
+
+/** A submitted exam with how it went, for the page of the learner's exams (SWR-APP-241, SWR-APP-242). */
+export interface SubmittedExam extends ExamResult {
+  id: string;
+  /** When it was submitted, in milliseconds since 1970. */
+  submittedAt: number;
+  /** The time that it took, in milliseconds, at most its time limit. */
+  tookMs: number;
+  timeLimitMinutes: number;
+  /** Whether it is the free exam of the package's free tier (SWR-APP-096). */
+  free: boolean;
+}
+
+/** How the learner did on a question of a submitted exam (SWR-APP-254). */
+export type QuestionOutcome = 'right' | 'wrong' | 'no answer';
 
 /** What the app knows when the learner starts an exam. */
 export interface NewExam {
@@ -175,6 +195,37 @@ export function submittedExamIds(db: Database, packageId: string): Set<string> {
   return new Set(rows.map((row) => row.id));
 }
 
+/**
+ * The package's submitted exams, the newest first, each with its result and
+ * the time that it took (SWR-APP-241, SWR-APP-242). In the pilot they are the
+ * exams taken on this device.
+ */
+export function submittedExams(db: Database, packageId: string): SubmittedExam[] {
+  const rows = db.getAllSync<ExamRow & { submitted_at: number }>(
+    `SELECT * FROM exams WHERE package = ? AND submitted_at IS NOT NULL
+      ORDER BY submitted_at DESC, id DESC`,
+    [packageId],
+  );
+  const correct = new Map<string, Set<string>>();
+  for (const answer of db.getAllSync<{ session_id: string; question_id: string }>(
+    `SELECT session_id, question_id FROM answer_events WHERE correct = 1 AND session_id IN
+      (SELECT id FROM exams WHERE package = ? AND submitted_at IS NOT NULL)`,
+    [packageId],
+  )) {
+    const ids = correct.get(answer.session_id) ?? new Set();
+    ids.add(answer.question_id);
+    correct.set(answer.session_id, ids);
+  }
+  return rows.map((row) => ({
+    ...resultOf(row, correct.get(row.id) ?? new Set()),
+    id: row.id,
+    submittedAt: row.submitted_at,
+    tookMs: Math.max(0, row.submitted_at - row.started_at),
+    timeLimitMinutes: row.time_limit_minutes,
+    free: row.free === 1,
+  }));
+}
+
 /** An exam on the device, in progress or submitted. */
 export function storedExam(db: Database, examId: string): StoredExam | undefined {
   const [row] = db.getAllSync<ExamRow>('SELECT * FROM exams WHERE id = ?', [examId]);
@@ -212,6 +263,28 @@ export function answerExamQuestion(
 }
 
 /**
+ * Marks a question of the exam in progress to see it again, or takes the mark
+ * away, at once, so that the marks survive a restart of the app
+ * (SWR-APP-247). A mark changes neither the answer nor the score.
+ */
+export function markExamQuestion(
+  db: Database,
+  examId: string,
+  mark: { questionId: string; marked: boolean },
+): void {
+  const row = ongoingRowOf(db, examId);
+  if (!questionsOf(row).some((question) => question.id === mark.questionId)) {
+    throw new Error(`Question ${mark.questionId} is not in exam ${examId}.`);
+  }
+  db.runSync(
+    mark.marked
+      ? 'INSERT OR IGNORE INTO exam_marks (exam_id, question_id) VALUES (?, ?)'
+      : 'DELETE FROM exam_marks WHERE exam_id = ? AND question_id = ?',
+    [examId, mark.questionId],
+  );
+}
+
+/**
  * Submits the exam in progress with the answers given so far, and returns it
  * (SWR-APP-017). An exam whose time has run out counts as submitted when the
  * time ran out, also when the app was closed then.
@@ -233,26 +306,63 @@ export function submitExam(
   db.withTransactionSync(() => {
     const row = ongoingRowOf(db, examId);
     const submittedAt = Math.min(at.now, endOf(row));
-    const answers = answersInProgress(db, examId);
-    for (const { id } of questionsOf(row)) {
-      const answer = answers[id];
-      if (answer === undefined || !hasOption(db, row.package, id, answer)) continue;
-      recordAnswer(
-        db,
-        {
-          package: row.package,
-          questionId: id,
-          answer,
-          sessionId: examId,
-          withoutAccount: row.without_account === 1,
-        },
-        { now: submittedAt, random: at.randomBytes(idBytes) },
-      );
-    }
+    recordAnswersInProgress(db, row, { now: submittedAt, randomBytes: at.randomBytes });
     db.runSync('UPDATE exams SET submitted_at = ? WHERE id = ?', [submittedAt, examId]);
     db.runSync('DELETE FROM exam_answers WHERE exam_id = ?', [examId]);
+    db.runSync('DELETE FROM exam_marks WHERE exam_id = ?', [examId]);
   });
   return examFrom(db, rowOf(db, examId));
+}
+
+/**
+ * Ends the exam in progress without a result (SWR-APP-249): the answers given
+ * so far become answer events as `submitExam` makes them, and the device
+ * forgets the exam, so that they count as answers in practice and the exam is
+ * not one of the learner's exams. Its study time so far counts as practice
+ * too, so the app ends the span that it counts before it calls this.
+ */
+export function endExamWithoutResult(
+  db: Database,
+  examId: string,
+  at: { now: number; randomBytes: (count: number) => Uint8Array },
+): void {
+  db.withTransactionSync(() => {
+    const row = ongoingRowOf(db, examId);
+    recordAnswersInProgress(db, row, {
+      now: Math.min(at.now, endOf(row)),
+      randomBytes: at.randomBytes,
+    });
+    db.runSync(
+      "UPDATE study_time SET activity = 'practice' WHERE package = ? AND activity_id = ?",
+      [row.package, examId],
+    );
+    // Its answers and marks in progress go with it.
+    db.runSync('DELETE FROM exams WHERE id = ?', [examId]);
+  });
+}
+
+/** Makes each answer of the exam in progress an answer event of the session with the exam's ID, in the exam's order. */
+function recordAnswersInProgress(
+  db: Database,
+  row: ExamRow,
+  at: { now: number; randomBytes: (count: number) => Uint8Array },
+): void {
+  const answers = answersInProgress(db, row.id);
+  for (const { id } of questionsOf(row)) {
+    const answer = answers[id];
+    if (answer === undefined || !hasOption(db, row.package, id, answer)) continue;
+    recordAnswer(
+      db,
+      {
+        package: row.package,
+        questionId: id,
+        answer,
+        sessionId: row.id,
+        withoutAccount: row.without_account === 1,
+      },
+      { now: at.now, random: at.randomBytes(idBytes) },
+    );
+  }
 }
 
 /**
@@ -269,8 +379,6 @@ export function examOutcome(db: Database, examId: string): ExamOutcome | undefin
       .filter((event) => event.correct)
       .map((event) => event.questionId),
   );
-  const scoredIds = JSON.parse(row.scored) as string[];
-  const result = scoreExam({ scoredIds, passMark: row.pass_mark }, (id) => correct.has(id));
 
   const areas = new Map<string, AreaOutcome>();
   for (const { id, testArea } of questionsOf(row)) {
@@ -281,7 +389,34 @@ export function examOutcome(db: Database, examId: string): ExamOutcome | undefin
   }
   const byId = (a: AreaOutcome, b: AreaOutcome) =>
     a.testArea < b.testArea ? -1 : a.testArea > b.testArea ? 1 : 0;
-  return { ...result, areas: [...areas.values()].sort(byId) };
+  return { ...resultOf(row, correct), areas: [...areas.values()].sort(byId) };
+}
+
+/**
+ * How the learner did on each question of a submitted exam, in the order of
+ * the exam (SWR-APP-254), or undefined while it is in progress.
+ */
+export function questionOutcomes(
+  db: Database,
+  examId: string,
+): Map<string, QuestionOutcome> | undefined {
+  const [row] = db.getAllSync<ExamRow>('SELECT * FROM exams WHERE id = ?', [examId]);
+  if (row === undefined || row.submitted_at === null) return undefined;
+  const answers = new Map(
+    sessionAnswers(db, examId).map((event) => [event.questionId, event.correct]),
+  );
+  return new Map(
+    questionsOf(row).map(({ id }): [string, QuestionOutcome] => {
+      const correct = answers.get(id);
+      return [id, correct === undefined ? 'no answer' : correct ? 'right' : 'wrong'];
+    }),
+  );
+}
+
+/** Pass or fail and the correct scored answers, from the questions answered right. */
+function resultOf(row: ExamRow, correct: ReadonlySet<string>): ExamResult {
+  const scoredIds = JSON.parse(row.scored) as string[];
+  return scoreExam({ scoredIds, passMark: row.pass_mark }, (id) => correct.has(id));
 }
 
 function rowOf(db: Database, examId: string): ExamRow {
@@ -317,6 +452,20 @@ function answersInProgress(db: Database, examId: string): Partial<Record<string,
   return Object.fromEntries(rows.map((row) => [row.question_id, row.answer]));
 }
 
+/** The questions marked in the exam in progress, in the order of the exam. */
+function marksInProgress(db: Database, row: ExamRow): string[] {
+  const marks = new Set(
+    db
+      .getAllSync<{ question_id: string }>('SELECT question_id FROM exam_marks WHERE exam_id = ?', [
+        row.id,
+      ])
+      .map((mark) => mark.question_id),
+  );
+  return questionsOf(row)
+    .map((question) => question.id)
+    .filter((id) => marks.has(id));
+}
+
 /** The answers of a submitted exam, which its answer events hold. */
 function submittedAnswers(db: Database, examId: string): Partial<Record<string, string>> {
   return Object.fromEntries(
@@ -337,5 +486,6 @@ function examFrom(db: Database, row: ExamRow): StoredExam {
     free: row.free === 1,
     answers:
       row.submitted_at === null ? answersInProgress(db, row.id) : submittedAnswers(db, row.id),
+    marked: row.submitted_at === null ? marksInProgress(db, row) : [],
   };
 }

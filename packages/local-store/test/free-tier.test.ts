@@ -177,6 +177,7 @@ describe('answers without an account (SWR-APP-097)', () => {
     const before = practise(db, lockedQuestion, start);
     // Takes the store back to version 6, as an app before the free tier left it.
     db.execSync(`
+      DROP TABLE exam_marks;
       DROP TABLE coach_exchanges;
       DROP TABLE study_time;
       DROP TABLE check_answers;
@@ -191,7 +192,7 @@ describe('answers without an account (SWR-APP-097)', () => {
 
     migrate(db);
 
-    expect(schemaVersion).toBe(10);
+    expect(schemaVersion).toBe(11);
     expect(unconfirmedEvents(db)).toEqual([{ ...before, withoutAccount: false }]);
   });
 
