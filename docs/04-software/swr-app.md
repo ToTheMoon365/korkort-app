@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.79
+version: 1.80
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 257 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 254 in force, 215 are for the pilot, 35 for the launch and 4 for later.
+This file has 260 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 257 in force, 218 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -2940,17 +2940,17 @@ rationale: Familiar formats avoid misunderstandings, for example of dates.
 
 ### SWR-APP-120 In-app survey
 
-When the sync response contains a survey for the learner, the app shall show the survey once at the next app start and let the learner answer or dismiss it.
+When the sync response contains a survey for the learner, the app shall show the survey once, at the next app start without an exam simulation in progress, and let the learner answer or dismiss it.
 
 ```req
 id: SWR-APP-120
 title: In-app survey
 type: functional
-status: implemented
+status: review
 priority: must
 phase: pilot
 parents: SYS-120
-sources: D-040
+sources: D-040, D-188
 verification: test
 rationale: The pilot exit criteria rely on survey answers (D-040).
 ```
@@ -4357,7 +4357,7 @@ rationale: The plan's title names the day, so the learner changes the day where 
 
 ### SWR-APP-257 Haptics of an exam
 
-In an exam simulation, the app shall give one haptic when the learner chooses an option, the same for every option, and another one when the learner goes on or back with a button at the bottom, the same for Föregående, Nästa and Hoppa över and also in the review of the exam, unless the learner has turned haptics off.
+In an exam simulation, the app shall give one haptic when the learner chooses an option, the same for every option, and another one when the learner presses a button at the top or at the bottom of its pages, on its overview, in its sheets or in its popup, the same for all of them and also in the review of the exam, unless the learner has turned haptics off.
 
 ```req
 id: SWR-APP-257
@@ -4367,9 +4367,60 @@ status: review
 priority: could
 phase: pilot
 parents: SYS-014
-sources: D-186, D-187
+sources: D-186, D-187, D-188
 verification: test
 rationale: The learner feels each step of the exam, and the haptics do not tell whether an answer is right (D-186, SWR-APP-015).
+```
+
+### SWR-APP-258 Question about an exam in progress
+
+When the app opens or returns from the background while an exam simulation has time left and its page is not open, the app shall show the learner how many of its questions have an answer and the time left, and let the learner go on with it or leave it for later.
+
+```req
+id: SWR-APP-258
+title: Question about an exam in progress
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-015, SYS-016
+sources: D-188
+verification: test
+rationale: The time of an exam goes on without the learner, who may have opened the app for something else (D-188).
+```
+
+### SWR-APP-259 Message that the time of an exam is over
+
+When the app has submitted an exam simulation at its time limit (SWR-APP-017) while the page of the exam was not open, the app shall tell the learner so without saying whether they passed, and let the learner open the result or close the message.
+
+```req
+id: SWR-APP-259
+title: Message that the time of an exam is over
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-015
+sources: D-188
+verification: test
+rationale: The learner knows what happened to the exam, and chooses when to see the result (D-188).
+```
+
+### SWR-APP-260 One window at a time
+
+The app shall open a window that comes by itself only when no window has been open for 500 ms, and the one about an exam simulation (SWR-APP-258, SWR-APP-259) before the others: the first result (SWR-APP-182), the end of an access (SWR-APP-144), the survey (SWR-APP-120) and the reason after a break (SWR-APP-121).
+
+```req
+id: SWR-APP-260
+title: One window at a time
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-015, SYS-120, SYS-121, SYS-174
+sources: D-188
+verification: test
+rationale: An iPhone shows one window at a time, so a second one would never appear (D-188).
 ```
 
 ## Change log
@@ -4456,3 +4507,4 @@ rationale: The learner feels each step of the exam, and the haptics do not tell 
 | 1.77 | 2026-12-23 | D-186, after the PO's first test of Prov on the phone: SWR-APP-257 gives an exam a haptic for each choice, the same for every option, and another for Hoppa över. The rationale of SWR-APP-226 names it in place of saying that an exam gives none; its statement stands. |
 | 1.78 | 2026-12-23 | The PO accepted SWR-APP-241 to SWR-APP-257 and the changes to SWR-APP-006, SWR-APP-022, SWR-APP-053, SWR-APP-169 and SWR-APP-239 on 2026-12-23, after testing Prov on the phone. They are verified, because TC-APP-133, TC-APP-196 and TC-APP-198 to TC-APP-212 passed. SWR-APP-049 is verified with them: Prov and Din plan change and remove the test date, and TC-APP-200 and TC-APP-211 passed (WP-126). |
 | 1.79 | 2026-12-23 | D-187, after the PO's second test of Prov on the phone: SWR-APP-250, before called The last five minutes, changes the colours of the time left step by step from 30 % of the time to the end, in place of once at 5 minutes, SWR-APP-257 gives Nästa and Föregående the haptic of Hoppa över, and SWR-APP-216 keeps the language button on every question of an exam and of its review, as in practice. They are in review until the PO has tested them (WP-126). |
+| 1.80 | 2026-12-23 | D-188, as the PO asked in chat: SWR-APP-258 asks about an exam in progress when the app opens, SWR-APP-259 tells that the time of an exam ran out, and SWR-APP-260 lets the windows that come by themselves show one at a time. SWR-APP-257 gives every button of an exam and of its review the haptic of Hoppa över, and SWR-APP-120 keeps a survey for a start without an exam in progress. They are in review until the PO has tested them (WP-126). |

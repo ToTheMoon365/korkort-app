@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.77
+version: 1.78
 date: 2026-12-23
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 213 test cases: 32 unit, 72 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 216 test cases: 32 unit, 75 component, 8 integration, 89 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -192,7 +192,7 @@ status: passed
 
 ### TC-APP-014 Submission at the time limit
 
-Start an exam with the normal time limit of the test format, answer three questions, close the app until the limit has passed and open it again. Expected: the exam was submitted with the three answers, and the result is shown.
+Start an exam with the normal time limit of the test format, answer three questions, close the app until the limit has passed and open it again. Start another exam, open the picture of a question and let the time run out. Expected: the first exam was submitted with the three answers, a popup says so, and Visa resultatet shows the result. The result of the second exam shows in place of the picture, and Klar leads back to where the exam began.
 
 ```test
 id: TC-APP-014
@@ -204,7 +204,7 @@ status: approved
 
 ### TC-APP-015 Exam survives a restart
 
-Answer five questions of an exam, force-stop the app and start it again. Expected: the exam continues with the five answers and the correct remaining time.
+Answer five questions of an exam, force-stop the app, start it again and tap Fortsätt provet in the popup. Expected: the exam continues with the five answers and the correct remaining time.
 
 ```test
 id: TC-APP-015
@@ -422,7 +422,7 @@ status: passed
 
 ### TC-APP-212 Haptics of an exam
 
-Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, go back with Föregående, and leave a question with Hoppa över. Submit the exam, and go through its wrong answers with Nästa and Föregående. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, and the same option again gives none. Hoppa över, Nästa and Föregående give another one, the same for all three, after a right and a wrong answer, and in the review. Neither is a haptic of practice. With Vibrationer off, nothing gives a haptic.
+Start an exam of the test package in Swedish, on an iPhone and on an Android phone. Choose the right option of the first question, the same option again and then a wrong one, go on with Nästa, go back with Föregående, and leave a question with Hoppa över. Tap every other button of the exam: the close button and the buttons of its sheet, the tools at the top, a question and the buttons of the overview, and the buttons of the sheet that submits it. Submit the exam, and tap every button at the top and at the bottom of its review. Leave another exam, and tap Senare and Fortsätt provet in its popup. Repeat with Vibrationer off. Expected: the right and the wrong option give the same haptic, and the same option again gives none. Every button gives another one, the same as Hoppa över, after a right and a wrong answer. Neither is a haptic of practice, where the round tools give a light tick. With Vibrationer off, nothing gives a haptic.
 
 ```test
 id: TC-APP-212
@@ -440,6 +440,42 @@ Start an exam of the test package. Open the overview from the first question and
 id: TC-APP-213
 title: Between a question and the overview
 verifies: SWR-APP-019, SYS-016
+level: component
+status: passed
+```
+
+### TC-APP-214 Question about an exam in progress
+
+Begin an exam of the test package, answer 5 of its 12 questions, close the app and open it 3 minutes later. Tap Senare, open Din plan, and then Prov from Home. Send the app to the background for a minute with the exam open, and then without it, and open the phone's notifications over the app. Open the app without an exam in progress. Expected: a popup over Home says that the exam goes on, with 5 of 12 answers and its clock at 7:00, and TalkBack reads it. Fortsätt provet opens question 6. After Senare the exam is still in progress: Home and Din plan say Fortsätt provet, Din plan has the exam as its one step and not as done, and Prov opens question 6. The popup comes again after the background, but not over the exam, not after the notifications and not without an exam in progress.
+
+```test
+id: TC-APP-214
+title: Question about an exam in progress
+verifies: SWR-APP-258, SYS-016
+level: component
+status: passed
+```
+
+### TC-APP-215 Message that the time of an exam is over
+
+Leave an exam with 5 of 12 answers and 2 minutes left with Senare, start practising and wait until the time has run out. Tap Visa resultatet and then Klar. Repeat on Home, and tap Stäng. Repeat with the app in the background when the time runs out, and with the popup of TC-APP-214 open. Expected: a popup says that the time is over, that the exam was submitted and that 5 of 12 questions were answered, with neither the clock nor whether the learner passed. Visa resultatet shows the result, and Klar leads back to the same question of the practice. After Stäng, Home shows the exam as the latest one, and Prov has it in Dina prov. The popup that was open changes its words in place, and takes no tap in its first half second. Nothing shows once the learner has opened the exam or its result.
+
+```test
+id: TC-APP-215
+title: Message that the time of an exam is over
+verifies: SWR-APP-259, SWR-APP-017, SYS-015
+level: component
+status: passed
+```
+
+### TC-APP-216 One window at a time
+
+Let two windows that come by themselves be due at once, one of them about an exam, then one while the learner has a sheet open, and one that is no longer due before its turn. Start the app with a survey waiting and an exam in progress, and again when the time of the exam has run out. Expected: a window comes when no other has been open for half a second, the one about the exam first, and never two at once or over the learner's sheet. The one that is no longer due does not come. The survey does not come while the exam is in progress, and comes after the popup of the exam that is over.
+
+```test
+id: TC-APP-216
+title: One window at a time
+verifies: SWR-APP-260, SWR-APP-120
 level: component
 status: passed
 ```
@@ -2698,3 +2734,4 @@ status: passed
 | 1.75 | 2026-12-23 | TC-APP-198 to TC-APP-211 passed: the tests named after them in `examPage.test.tsx`, `exam.test.tsx`, `examResult.test.tsx`, `StartScreen.test.tsx`, `practice.test.tsx` and `plan.test.tsx` in `apps/learner/src/screens/`, in `apps/learner/src/exam/exams.test.ts`, `apps/learner/src/practice/PartQuestion.test.tsx`, `apps/learner/src/practice/PracticeFeedback.test.tsx` and `apps/learner/src/design/PassBar.test.tsx`, and in `packages/local-store/test/exams.test.ts` (WP-126). |
 | 1.76 | 2026-12-23 | D-186: TC-APP-212 tests the haptics of an exam (SWR-APP-257). It passed: the tests named after it in `apps/learner/src/screens/haptics.test.tsx` (WP-126). |
 | 1.77 | 2026-12-23 | D-187: TC-APP-206, before called The last five minutes, follows the colours of the time left from the start of an exam to its end, TC-APP-212 also tests the haptic of Nästa and Föregående, TC-APP-172 tests the language button in an exam and in its review as in practice, and TC-APP-213 tests the ways between a question and the overview (SWR-APP-250, SWR-APP-257, SWR-APP-216, SWR-APP-019). They passed: the tests named after them in `exam.test.tsx`, `haptics.test.tsx` and `secondary.test.tsx` in `apps/learner/src/screens/`, and in `timeLook.test.ts` and `levels.test.tsx` in `apps/learner/src/exam/` (WP-126). |
+| 1.78 | 2026-12-23 | D-188: TC-APP-214 to TC-APP-216 test the popups of an exam that the learner left and the turns of the windows (SWR-APP-258 to SWR-APP-260, SWR-APP-120). TC-APP-212 presses every button of an exam and of its review (SWR-APP-257), and TC-APP-014 and TC-APP-015 go through the popup, TC-APP-014 also with a picture open. TC-APP-212 and TC-APP-214 to TC-APP-216 passed: the tests named after them in `haptics.test.tsx`, `examPrompt.test.tsx` and `prompts.test.tsx` in `apps/learner/src/screens/`, and in `apps/learner/src/design/windowTurn.test.tsx` (WP-126). |
