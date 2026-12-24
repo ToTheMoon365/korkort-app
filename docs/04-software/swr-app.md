@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.87
+version: 1.88
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 285 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 282 in force, 243 are for the pilot, 35 for the launch and 4 for later.
+This file has 295 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 292 in force, 253 are for the pilot, 35 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1010,18 +1010,19 @@ rationale: Learners want to know when to book the test.
 
 ### SWR-APP-032 Readiness per test area
 
-The core shall estimate, for each test area, the expected share of correct answers in an exam simulation, and the app shall show it next to the overall readiness estimate.
+The core shall estimate, for each test area, the expected share of correct answers in an exam simulation, and the app shall show it on the page of the readiness estimate, Framsteg (S16), from the learner's 20th answer on.
 
 ```req
 id: SWR-APP-032
 title: Readiness per test area
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-025
+sources: D-199
 verification: test
-rationale: The learner sees which areas hold the result back.
+rationale: The learner sees which areas hold the result back. The shares are those of the likely score, so they come with it, as on Övning (SWR-APP-214).
 ```
 
 ### SWR-APP-033 Minimum data for readiness
@@ -1043,18 +1044,189 @@ rationale: An estimate based on too few answers would mislead the learner. The f
 
 ### SWR-APP-034 Progress per test area
 
-For each test area, the app shall show the number of questions answered, the share of them whose most recent answer was correct, and the change in that share compared with 30 days earlier.
+For each test area, the app shall show the change in the expected share of right answers (SWR-APP-032) compared with 30 days earlier, or with the first day with 20 questions answered while that day is less than 30 days ago, and how many of the area's questions the learner has answered.
 
 ```req
 id: SWR-APP-034
 title: Progress per test area
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-028
+sources: D-199, D-200
 verification: test
-rationale: Learners see where they improve and where they need more practice.
+rationale: Learners see where they improve and where they need more practice. Each test area has one figure in the app, the one of Övning, so that no two pages say two numbers for the same thing (D-199). A learner who began last week sees what that week gave.
+```
+
+### SWR-APP-286 Chance to pass in words
+
+The app shall show the readiness estimate on Framsteg (S16) as how many times of ten the learner would pass an exam simulation today, in words and on ten parts with a mark where the learner is provklar: less than one time under 5 %, the nearest whole number from one to eight under 90 %, nine times from 90 %, and more than nine times over 95 %.
+
+```req
+id: SWR-APP-286
+title: Chance to pass in words
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-025
+sources: D-199, D-200
+verification: test
+rationale: One time of ten is easier to picture than 9 %. Nobody can promise ten times of ten, so the tenth part never fills. Under 90 % the words stop at eight, so that nine times always means provklar (SWR-APP-171).
+```
+
+### SWR-APP-287 Where the learner stands
+
+From the learner's 20th answer on, Framsteg (S16) shall show on top the likely score with its range and the pass mark, and how many right answers the score is from the pass mark or over it, or, while the learner is provklar, since which day.
+
+```req
+id: SWR-APP-287
+title: Where the learner stands
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-214, SYS-025
+sources: D-199, D-200
+verification: test
+rationale: The first question that the learner has is how far it is to the pass mark, and an answer in right answers says how much is left to do. The score is the one of Home (SWR-APP-175), and the day is the one of Din plan.
+```
+
+### SWR-APP-288 Likely score over time
+
+Framsteg (S16) shall show the likely score as a curve against the pass mark from the first day with 20 questions answered to today, with the learner's exam simulations of the whole format as dots, and shall say how much the score has changed in the last 30 days, or since that first day while it is less than 30 days ago. The core shall estimate each point again from the answers given by the end of its day, for at most ten days spread evenly over that time.
+
+```req
+id: SWR-APP-288
+title: Likely score over time
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-227
+sources: D-199, D-200, D-167
+verification: test
+rationale: The learner sees that practice moves the score, and that an exam lies near it. The points come from the answers on the device, so the app stores nothing new, and ten are enough for the shape. The curve ends today, because the app never forecasts (D-167).
+```
+
+### SWR-APP-289 Test area in its sheet
+
+When the learner chooses a test area on Framsteg (S16), the app shall open a sheet (S48) with the area's expected share of right answers against the pass mark, the progress of SWR-APP-034, and practice in the area as its main button.
+
+```req
+id: SWR-APP-289
+title: Test area in its sheet
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-028
+sources: D-199, D-200
+verification: test
+rationale: The page says how it goes in each area, and the sheet why and what to do about it, without leaving the page.
+```
+
+### SWR-APP-290 Moments behind the mistakes of an area
+
+The sheet of a test area (S48) shall show the moments with the most of the area's questions whose latest answer was wrong, at most three, each with the number of those questions, the state of the moment (SWR-APP-163) and the way to its lesson, or say that no mistakes are left.
+
+```req
+id: SWR-APP-290
+title: Moments behind the mistakes of an area
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-028, SYS-209
+sources: D-199, D-200
+verification: test
+rationale: The learner reads the rule behind the mistakes and does not only answer the same questions again, as the result of an exam also leads to (SWR-APP-253). Three are enough to begin with.
+```
+
+### SWR-APP-291 Button of Framsteg
+
+The main button of Framsteg (S16) shall start what the main button of Övning starts (SWR-APP-213).
+
+```req
+id: SWR-APP-291
+title: Button of Framsteg
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-001, SYS-021, SYS-028
+sources: D-199
+verification: test
+rationale: One rule says what helps most now, so that no two pages give two pieces of advice: the weakest test area, or a whole exam once every area is at or over the pass mark.
+```
+
+### SWR-APP-292 Framsteg before the first picture
+
+Until the learner has answered 20 questions of the package, Framsteg (S16) shall show how many answers are left and about how many minutes they take, counted at half a minute an answer, what shows after 20 answers, day by day and after 150 answers, and how many questions of each test area the learner has answered.
+
+```req
+id: SWR-APP-292
+title: Framsteg before the first picture
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-214, SYS-028
+sources: D-199, D-200
+verification: test
+rationale: A page without figures says when they come and how little is left, so that the learner has a reason to go on.
+```
+
+### SWR-APP-293 Framsteg in the free version
+
+In the free version, until the learner has answered 20 questions of the package, Framsteg (S16) shall say that premium shows the likely score, with a lock that opens the popup of SWR-APP-262, and shall show how many of the free questions of each test area have a right latest answer.
+
+```req
+id: SWR-APP-293
+title: Framsteg in the free version
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-095, SYS-214
+sources: D-193, D-199, D-200
+verification: test
+rationale: The free questions are too few for a likely score, so the page never counts down to one (D-193), but it still shows what the learner has done. A learner whose premium has ended keeps the page as it was, because the progress is the learner's own (D-134).
+```
+
+### SWR-APP-294 Report of the real test from Framsteg
+
+Framsteg (S16) shall open the report of the official result (SWR-APP-056) from the planned test date on, and also while the learner has no planned test date.
+
+```req
+id: SWR-APP-294
+title: Report of the real test from Framsteg
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-051
+sources: D-199
+verification: test
+rationale: The learner tells how it went where they look at how it goes. Before the test day there is nothing to tell. A learner who never gave a date may have taken the test, so the way is always there.
+```
+
+### SWR-APP-295 How the app counts
+
+Framsteg (S16) shall let the learner read what the likely score and the chance to pass rest on, that they are an estimate and no promise, and why the learner is provklar at nine times of ten.
+
+```req
+id: SWR-APP-295
+title: How the app counts
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-025
+sources: D-199, D-200
+verification: test
+rationale: A learner trusts a number that explains itself. A likely score at the pass mark passes only a little more than every second time, which is why provklar comes later.
 ```
 
 ## 5. AI coach
@@ -4941,3 +5113,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.85 | 2026-12-23 | WP-074, WP-075, D-196: SWR-APP-277 to SWR-APP-285 describe the page of the road signs, its groups and its search, the page of a group, the sheet of a sign, two signs side by side, the end of a round, the road signs on Home, and the round after a moment about signs. The PO approved the design in chat. They are in review until the PO has tried the pages on the phone. |
 | 1.86 | 2026-12-23 | The PO accepted SWR-APP-261 to SWR-APP-285 and the changes to SWR-APP-033, SWR-APP-096, SWR-APP-097, SWR-APP-100, SWR-APP-152, SWR-APP-175, SWR-APP-213, SWR-APP-214, SWR-APP-228, SWR-APP-229, SWR-APP-231, SWR-APP-232, SWR-APP-250 and SWR-APP-260 on 2026-12-23, after the test on the phone (D-189 to D-196). They are verified, because TC-APP-073, TC-APP-217 to TC-APP-236 and the other test cases that verify them passed. TC-APP-035 and TC-APP-142 also wait for their run on the reference devices (WP-074, WP-075, WP-155, WP-156). |
 | 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). The name is Teoriproffs in place of the working name, and the state of a learner who would pass the test is named provklar (WP-159). |
+| 1.88 | 2026-12-24 | D-199, D-200, the flow and the design of Framsteg that the PO approved in chat: SWR-APP-286 to SWR-APP-295 show the chance to pass as times of ten, where the learner stands against the pass mark, the likely score over time, a test area in its sheet with the moments behind its mistakes, what the button starts, the page before the first picture and in the free version, the way to the report, and how the app counts. SWR-APP-032 shows the shares from the 20th answer on, and SWR-APP-034 follows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. They are in review until the PO has tested the page on the phone (WP-073). |

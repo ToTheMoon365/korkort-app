@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.8
+version: 1.9
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -461,18 +461,19 @@ rationale: A readiness estimate is only useful if it is honest. The data comes f
 
 ### SYS-028 Progress per test area
 
-The system shall show, for each test area, the number of questions answered, the share answered correctly and the change in that share over the last 30 days.
+The system shall show, for each test area, the number of questions answered, the expected share of right answers in an exam simulation and the change in that share over the last 30 days.
 
 ```req
 id: SYS-028
 title: Progress per test area
 type: functional
-status: approved
+status: review
 priority: must
 phase: pilot
 parents: STK-009
+sources: D-199
 verification: test
-rationale: Learners see where they improve and where they need more practice.
+rationale: Learners see where they improve and where they need more practice. Each test area has one figure in the whole system, the expected share of the readiness estimate, so that no two pages say two numbers for the same thing (D-199).
 ```
 
 ### SYS-179 Start from the learner's level
@@ -1462,6 +1463,23 @@ verification: analysis
 rationale: A score such as "47 av 65" next to the pass mark says more to a learner than a probability. The range keeps the score honest while it rests on few answers, so it can show from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155). The readiness estimate keeps its own minimum (SYS-026).
 ```
 
+### SYS-227 Likely score over time
+
+The system shall show how the learner's likely score has changed against the pass mark from the first day with 20 questions answered to today.
+
+```req
+id: SYS-227
+title: Likely score over time
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: STK-008, STK-009
+sources: D-199, D-167
+verification: test
+rationale: The learner sees that practice moves the score, which keeps a learner going. The past is a fact, so the picture ends today and never forecasts (D-167).
+```
+
 ### SYS-215 Sources in a lesson
 
 Every paragraph of a published lesson shall reference at least one source: a provision, the course plan or a publication of an authority.
@@ -1645,3 +1663,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.6 | 2026-12-21 | Change request for the design of S32 (D-166): the rationale of SYS-046 says that the learner is asked about the reminders the first time that today's session is done, instead of the first time that the learner reaches the daily goal. |
 | 1.7 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, the forecast of provklar, SYS-221, moving the test, and SYS-225, the forecast's accuracy, are deprecated. SYS-220 plans the next steps again from all of the learner's answers after each step, with the weak spots before new moments, SYS-222 suggests booking the test once the learner is provklar, and SYS-224 sets its target for the learners whose test is 21 days away or more. |
 | 1.8 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
+| 1.9 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 shows the likely score over time, and SYS-028 shows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. Both are in review until the PO has tested the page on the phone (WP-073). |

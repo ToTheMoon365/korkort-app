@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.84
+version: 1.85
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 231 test cases: 37 unit, 85 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 244 test cases: 39 unit, 91 component, 8 integration, 94 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -568,38 +568,134 @@ status: passed
 
 ### TC-APP-025 Readiness per test area
 
-Render the readiness view with estimates for each test area. Expected: the expected share correct of each area is shown next to the overall estimate.
+Open Framsteg with a likely score. Expected: each test area shows its expected share of right answers on its bar against the pass mark, the weakest first, on the same page as the overall estimate, and the shares are those that Övning shows.
 
 ```test
 id: TC-APP-025
 title: Readiness per test area
 verifies: SWR-APP-032, SYS-025
 level: component
-status: passed
+status: draft
 ```
 
 ### TC-APP-026 Minimum data for readiness
 
-Render the readiness view for a learner with 149 answers, one with 150 answers but only 9 in one area, and one with 150 answers and at least 10 in each area. Expected: only the third learner sees the estimate, and the others see how many more answers they need.
+Show Framsteg to a learner with 149 answers, to one with 150 answers but only 9 in one area, and to one with 150 answers and at least 10 in each area. Expected: only the third learner sees the chance to pass. The others see how many more answers they need on a bar, and an area with fewer than 10 answers says how many it lacks.
 
 ```test
 id: TC-APP-026
 title: Minimum data for readiness
 verifies: SWR-APP-033, SYS-026
 level: component
-status: passed
+status: draft
 ```
 
 ### TC-APP-027 Progress per test area
 
-Give the core a history with known answers from 40 days and 10 days ago. Expected: for each area, the number answered, the share whose latest answer is correct and the change against 30 days earlier match hand-calculated values.
+Show the progress of a learner with 20 answers from 40 days ago and more from 10 days ago, of one whose first day with 20 answers was 5 days ago, and of one whose first day is today. Expected: for each area, the change is the expected share of today less the one from the answers given by the end of the day 30 days ago, then less the one from the end of the first day, and the third learner sees no change. The number of questions answered in each area matches the history.
 
 ```test
 id: TC-APP-027
 title: Progress per test area
 verifies: SWR-APP-034, SYS-028
 level: unit
-status: passed
+status: draft
+```
+
+### TC-APP-237 Chance to pass in words
+
+Write the chances 0.02, 0.05, 0.09, 0.14, 0.15, 0.36, 0.84, 0.89, 0.9, 0.95, 0.951 and 1 in words and on the ten parts. Expected: the first is less than one time of ten without a green part. Then come 1, 1, 1, 2, 4, 8 and 8 times with as many green parts, 9 times for 0.9 and 0.95, and more than 9 times for the last two, with nine green parts each. Never more than nine parts are green, and only from 0.9 does the row reach the mark of provklar.
+
+```test
+id: TC-APP-237
+title: Chance to pass in words
+verifies: SWR-APP-286, SYS-025
+level: unit
+status: draft
+```
+
+### TC-APP-238 Likely score over time
+
+Give the core a history of 40 days with answers of practice and of two exam simulations, and ask for the likely score at the end of several days. Then ask for the days of the curve for a learner whose first day with 20 answers is today, yesterday, 5 days ago and 40 days ago. Expected: each score and each share is the one that the estimate gives from the answers until then, and the last one is the likely score of today. The days are one, two, six and ten, spread evenly from the first day to today.
+
+```test
+id: TC-APP-238
+title: Likely score over time
+verifies: SWR-APP-288, SYS-227
+level: unit
+status: draft
+```
+
+### TC-APP-239 Framsteg with a likely score
+
+Open Framsteg from the head of Home as a learner with a likely score under the pass mark, as one over it, and as one who is provklar, each with a whole exam on the way, and as one on the first day. Expected: the page has the likely score, the range and the pass mark of Home, and how many right answers are left, how many it is over, or since when the learner is provklar, as Din plan says. The curve runs from the first day to today with the exam as a dot, says how much the score has changed and since when, and screen readers hear the same. On the first day it says that the curve grows with each day. The score stays in view in the slim bar when the page scrolls.
+
+```test
+id: TC-APP-239
+title: Framsteg with a likely score
+verifies: SWR-APP-287, SWR-APP-288, SWR-APP-286, SYS-214, SYS-227
+level: component
+status: draft
+```
+
+### TC-APP-240 Test area in its sheet
+
+Tap a test area on Framsteg that has questions in Dina fel in four moments, and one that has none. Open the first moment, go back, and start the practice. Expected: the sheet has the share and the bar of the page, the change with its words, and how many of the area's questions have an answer. The first area shows the three moments with the most mistakes, the most first, each with its state and its number. The second says that no mistakes are left. A moment opens its lesson, back leads to the page with its sheet closed, and the button starts a session in the area.
+
+```test
+id: TC-APP-240
+title: Test area in its sheet
+verifies: SWR-APP-289, SWR-APP-290, SWR-APP-034, SYS-028
+level: component
+status: draft
+```
+
+### TC-APP-241 Button of Framsteg
+
+Open Framsteg with a weakest test area, and with every area over the pass mark, press the button each time, and compare it with the button of Övning. Expected: the button names and starts the same practice or the same exam as on Övning. After a session, the learner comes back to Framsteg with the new figures.
+
+```test
+id: TC-APP-241
+title: Button of Framsteg
+verifies: SWR-APP-291, SWR-APP-213
+level: component
+status: draft
+```
+
+### TC-APP-242 Framsteg before the first picture
+
+Open Framsteg with an account and access after no answer, after 6 and after 19. Expected: the page counts the answers out of 20, says that 20, 14 and 1 are left and that they take about 10, 7 and 1 minutes, and shows what comes after 20 answers, day by day and after 150. Each test area shows how many of its questions have an answer, and no likely score, chance or curve shows. The button starts mixed questions.
+
+```test
+id: TC-APP-242
+title: Framsteg before the first picture
+verifies: SWR-APP-292, SWR-APP-175, SYS-214
+level: component
+status: draft
+```
+
+### TC-APP-243 Framsteg in the free version
+
+Open Framsteg with an account of the free version before and after some of the free questions, press the lock, and press Se premium. Then open it with an account whose premium has ended after 60 answers. Expected: the page says that premium shows how near the pass mark the learner is, and each test area shows how many of its free questions were right. The lock opens the popup, which says that the score needs more questions than the free ones, with the number of questions of both versions, and Se premium opens Premium. The learner whose premium has ended sees the likely score, the curve and the test areas as before.
+
+```test
+id: TC-APP-243
+title: Framsteg in the free version
+verifies: SWR-APP-293, SWR-APP-262, SWR-APP-263
+level: component
+status: draft
+```
+
+### TC-APP-244 The real test and how the app counts, on Framsteg
+
+Open Framsteg with a planned test date tomorrow, today and yesterday, and without one, and open Så räknar vi. Expected: only with the date of tomorrow is there no row about the real test. On the others the row opens the report of the official result. Så räknar vi says what the estimate rests on, that it is no promise, and why nine times of ten, with the pass mark of the package.
+
+```test
+id: TC-APP-244
+title: The real test and how the app counts, on Framsteg
+verifies: SWR-APP-294, SWR-APP-295, SWR-APP-286
+level: component
+status: draft
 ```
 
 ## 5. AI coach
@@ -1424,7 +1520,7 @@ status: passed
 
 ### TC-APP-220 Lock explained
 
-Press the locks of Home, Övning, Prov, Teorikunskap, Vägmärken and the coach, without an account and with the free version. Press Inte nu, and then the way on, and sign in with an account that has premium and with one that has not. Expected: each press opens a popup over the page, which says what is locked and whether an account or premium opens it. Inte nu closes it, and the page stays. After the sign-in, the learner comes to what they chose when it is open, and otherwise back to the page with what premium holds.
+Press the locks of Home, Framsteg, Övning, Prov, Teorikunskap, Vägmärken and the coach, without an account and with the free version. Press Inte nu, and then the way on, and sign in with an account that has premium and with one that has not. Expected: each press opens a popup over the page, which says what is locked and whether an account or premium opens it. Inte nu closes it, and the page stays. After the sign-in, the learner comes to what they chose when it is open, and otherwise back to the page with what premium holds.
 
 ```test
 id: TC-APP-220
@@ -2981,3 +3077,4 @@ status: passed
 | 1.82 | 2026-12-23 | WP-074, WP-075, D-196: TC-APP-232 to TC-APP-236 test the page of the road signs, the search, a group and a sign, the end of a round, and the road signs on Home, in Din plan and after a check (SWR-APP-277 to SWR-APP-285). TC-APP-034 and TC-APP-035 follow the new pages. The new ones passed in the automated tests of the app, apart from TC-APP-234, whose swipe through the signs needs a phone. |
 | 1.83 | 2026-12-23 | TC-APP-073 and TC-APP-234 passed: the tests named after them passed, and the PO approved the free version without an account and the pages of the road signs, with the swipe through the signs, after the test on the phone (WP-074, WP-156). |
 | 1.84 | 2026-12-24 | D-198: TC-APP-116 expects the logo of Teoriproffs on one colour, with the check, the road and the painted name. `apps/learner/src/launch/LaunchCover.test.tsx`, `launchMotion.test.ts` and `apps/learner/src/design/logo.test.ts` run its parts without a device. The state of a learner who would pass the test is named provklar in the test cases and in the Swedish texts (WP-158, WP-159). |
+| 1.85 | 2026-12-24 | WP-073, D-199, D-200: TC-APP-237 to TC-APP-244 test the chance to pass in words, the likely score over time, Framsteg with a likely score, before the first picture and in the free version, a test area in its sheet, what the button starts, the report of the real test and how the app counts (SWR-APP-286 to SWR-APP-295). TC-APP-025 to TC-APP-027 follow the new page and the one figure of each test area, and TC-APP-220 presses the lock on Framsteg too. They are drafts until the page is built. |
