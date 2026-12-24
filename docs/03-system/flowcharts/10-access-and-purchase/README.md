@@ -16,7 +16,7 @@ What a lock says when the learner presses it, what the free version holds and wh
 
 ## Hela vägen, approved and not built
 
-The way from a lock to the purchase, and on to the official test and the guarantee, as the PO approved it on 2026-12-24 (D-203). Hela vägen is the name that replaces premium. Its design comes next, in WP-080 (#210), and the purchase opens at the launch (D-145).
+The way from a lock to the purchase, and on to the official test and the guarantee, as the PO approved its flow and its design on 2026-12-24 (D-203, D-204). Hela vägen is the name that replaces premium. WP-080 (#210) builds the way to the opened road, and WP-081 (#211) the way after the official test. The purchase opens at the launch (D-145).
 
 [![The flowchart of the offer, the purchase and the guarantee](purchase.drawio.svg)](purchase.drawio.svg)
 
