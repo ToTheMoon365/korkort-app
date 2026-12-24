@@ -2702,7 +2702,7 @@ status: passed
 
 ### TC-APP-173 End of a practice session
 
-Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Dina fel, and Klar goes back to Övning. The session without answers goes back to Övning without the end.
+Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Do the first again from Home and from Framsteg. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Dina fel, and Klar goes back to where the session began: Övning, Home or Framsteg. The session without answers goes back to Övning without the end.
 
 ```test
 id: TC-APP-173

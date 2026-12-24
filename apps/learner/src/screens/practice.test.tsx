@@ -5,7 +5,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
-import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { router } from 'expo-router';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
@@ -427,6 +428,21 @@ describe('practice', () => {
 
     await press('Klar');
     expect(screen).toHavePathname('/practice');
+  });
+
+  it('TC-APP-173 goes back to where the session began, also after more practice (D-175)', async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(() => {
+      router.push({ pathname: '/practice/session', params: { scope: 'all' } });
+    });
+    await chooseShown(true);
+    await press('Avsluta');
+    await press('Öva vidare');
+    await chooseShown(true);
+    await press('Avsluta');
+
+    await press('Klar');
+    expect(screen).toHavePathname('/');
   });
 
   it('TC-APP-174 shows the share of the test area before and after a session from the 20th answer', async () => {

@@ -160,11 +160,7 @@ function Session({ release, scope }: { release: InstalledRelease; scope: Practic
         scope={scope}
         sessionId={session.sessionId}
         questions={session.questions}
-        onDone={() => {
-          // The practice of an exam's mistakes goes back to the exam (SWR-APP-245).
-          if (scope.kind === 'exam') leave();
-          else router.dismissTo('/practice');
-        }}
+        onDone={leave}
         onGoOn={() => {
           goOn(scopeAfter(scope, session.left()));
         }}

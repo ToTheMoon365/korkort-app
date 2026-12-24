@@ -453,7 +453,7 @@ describe('TC-APP-240 a test area in its sheet (SWR-APP-289, SWR-APP-290)', () =>
 });
 
 describe('TC-APP-241 the button of Framsteg (SWR-APP-291)', () => {
-  it('practises the weakest test area, as on Övning, and comes back to new figures', async () => {
+  it('practises the weakest test area, as on Övning, and Klar comes back to new figures', async () => {
     onTheWay();
     await openFromHome();
     expect(screen.getByTestId('progress-start')).toHaveTextContent('Öva Testområde 2');
@@ -461,10 +461,12 @@ describe('TC-APP-241 the button of Framsteg (SWR-APP-291)', () => {
 
     await press('Öva Testområde 2');
     expect(screen).toHavePathname('/practice/session');
-    // Twenty right answers in the area, and back to the page.
+    // Twenty more right answers in the area, and one in the session.
     answer(some(area2, 20, 60), true, 0);
+    await fireEvent.press(screen.getByTestId('option-a'));
+    await press('Svara');
     await press('Avsluta');
-    if (screen.queryByRole('button', { name: 'Klar' }) !== null) await press('Klar');
+    await press('Klar');
     expect(screen).toHavePathname('/progress');
     await settle();
     expect(label('progress-area-area-2')).not.toBe(before);
