@@ -58,6 +58,7 @@ export function SignInScreen() {
       <SignIn
         onBack={goBack}
         onTryFree={goBack}
+        goesOn={fromOffer || target !== undefined}
         onSignedIn={() => {
           setSignedIn(true);
         }}
