@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  assembleExam,
   estimateLikelyScore,
   estimateReadiness,
+  lastMet,
   likelyScoresAt,
   passProbability,
   readinessData,
@@ -314,6 +316,37 @@ describe('readiness estimate', () => {
     expect(shareOf(5)).toBeCloseTo((2 * newOnes + 3 * 0.3125) / 5, 3);
     // An exam of all twelve takes the two that were right as well, at 0.8125.
     expect(shareOf(12)).toBeCloseTo((2 * newOnes + 8 * 0.3125 + 2 * 0.8125) / 12, 3);
+  });
+
+  it('TC-APP-247 estimates on the same questions as the exam takes when all have come before', () => {
+    // Two questions about each of ten rules: the first one right, and the second one wrong.
+    const inA = questionsOf('a', 20).map((one, index) => ({
+      ...one,
+      knowledgePoint: `rule-${String(Math.floor(index / 2))}`,
+    }));
+    const events = answersOn(
+      0,
+      inA.map(({ id }, index) => [id, index % 2 === 0] as const),
+    );
+    const five: ExamFormat = {
+      ...format,
+      questions: 5,
+      scored: 5,
+      passMark: 4,
+      questionsPerTestArea: { a: 5 },
+    };
+    // The exam takes one about each rule, those met longest ago, and the learner had all of them right.
+    const { paper } = assembleExam(inA, five, () => 0.5, lastMet(events));
+    const firstOfEach = [0, 2, 4, 6, 8].map((place) => inA[place]?.id);
+    expect([...paper.questionIds].toSorted()).toEqual(firstOfEach.toSorted());
+    const { areas } = estimateReadiness({
+      questions: inA,
+      events,
+      now: start + dayMs,
+      format: five,
+      examSessionIds: new Set(),
+    });
+    expect(areas[0]?.expectedShare).toBeCloseTo(0.8125, 2);
   });
 
   describe('what the learner knows about a rule (SWR-APP-031)', () => {

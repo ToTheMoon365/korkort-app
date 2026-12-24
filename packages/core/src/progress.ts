@@ -1,5 +1,5 @@
 import { inAnswerOrder, masteryAfter, type AnswerEvent } from './answers.ts';
-import type { ExamFormat, ExamQuestion } from './exam.ts';
+import { metAgain, type ExamFormat, type ExamQuestion } from './exam.ts';
 
 /** SWR-APP-033: the readiness estimate needs 150 answers to questions of the package. */
 export const readinessMinimumAnswers = 150;
@@ -161,7 +161,9 @@ export interface Readiness {
  *    learner has answered other questions about its rule, the question counts
  *    halfway towards what they know about that rule by now, so a mistake put
  *    right or a rule forgotten moves the estimate too. Their first answers to
- *    such questions show how far that beats or falls short.
+ *    such questions show how far that beats or falls short, and count towards
+ *    the accuracy without it, because an exam asks about rules that the
+ *    learner has never met too.
  * 2. A question that the learner has answered counts with its mastery
  *    estimate (SWR-APP-024), which fades with the days since and is calibrated
  *    by the learner's own answers. Every answer to a question answered before
@@ -426,9 +428,7 @@ interface KnownRule extends Known {
 }
 
 /** A question that the learner has answered, as the model keeps it. */
-interface AnsweredQuestion extends Known {
-  testArea: string;
-}
+interface AnsweredQuestion extends Known, ExamQuestion {}
 
 /** The chance of answering a question right after `days` without it, from its mastery estimate then. */
 function faded(mastery: number, days: number): number {
@@ -505,11 +505,12 @@ function learnerModel(request: Omit<ReadinessRequest, 'events' | 'now'>): Learne
         examAnswers.push({ answeredAt, difference: Number(correct) - expected });
       }
       if (record === undefined) {
+        const fromRule = expectedOfNew(knowledgePoint, accuracy, answeredAt) - accuracy;
+        firstAnswers.add(testArea, Number(correct) - fromRule);
         if (rule !== undefined) {
           const expected = carriedOver(rule, accuracy, answeredAt);
           count(byRule[rangeOf(rule.mastery, masteryEdges)], correct, expected);
         }
-        firstAnswers.add(testArea, correct);
       } else {
         const range = rangeOf(record.mastery, masteryEdges);
         const days = (answeredAt - record.answeredAt) / dayMs;
@@ -518,7 +519,7 @@ function learnerModel(request: Omit<ReadinessRequest, 'events' | 'now'>): Learne
         count(byElapsed[range]?.[rangeOf(days, elapsedDayEdges)], correct, expected);
       }
       const mastery = masteryAfter(record?.mastery, correct);
-      records.set(questionId, { testArea, mastery, answeredAt });
+      records.set(questionId, { id: questionId, testArea, knowledgePoint, mastery, answeredAt });
       rules.set(knowledgePoint, {
         mastery: masteryAfter(rule?.mastery, correct),
         answeredAt,
@@ -543,20 +544,22 @@ function learnerModel(request: Omit<ReadinessRequest, 'events' | 'now'>): Learne
           throw new Error(`Test area ${testArea} of the exam format has no questions.`);
         }
         const unanswered = ofArea.filter(({ id }) => !records.has(id));
-        const fromAnswered = (format.questionsPerTestArea[testArea] ?? 0) - unanswered.length;
-        const longestAgo = [...(answered.get(testArea) ?? [])]
-          .sort((a, b) => a.answeredAt - b.answeredAt)
-          .slice(0, Math.max(0, fromAnswered));
+        const comeAgain = metAgain(
+          answered.get(testArea) ?? [],
+          (record) => record.answeredAt,
+          unanswered,
+          format.questionsPerTestArea[testArea] ?? 0,
+        );
         const accuracy = firstAnswers.accuracy(testArea);
         const expected =
-          longestAgo.reduce((sum, record) => sum + expectedOf(record, now), 0) +
+          comeAgain.reduce((sum, record) => sum + expectedOf(record, now), 0) +
           unanswered.reduce(
             (sum, { knowledgePoint }) => sum + expectedOfNew(knowledgePoint, accuracy, now),
             0,
           );
-        const inDraw = unanswered.length + longestAgo.length;
+        const inDraw = unanswered.length + comeAgain.length;
         unansweredShare += unanswered.length / inDraw / all.length;
-        answeredInDraw += longestAgo.length;
+        answeredInDraw += comeAgain.length;
         return { testArea, expectedShare: clamp(expected / inDraw + examShift) };
       });
 
@@ -595,18 +598,25 @@ class FirstAnswers {
     this.agedTo = at;
   }
 
-  add(testArea: string, correct: boolean): void {
+  /**
+   * Adds the first answer to a question: 1 for a right one and 0 for a wrong
+   * one, without what the learner knew about its rule from other questions
+   * (`fromRule` above). A right answer to a question about a known rule says
+   * less about a rule that the learner has never met.
+   */
+  add(testArea: string, correct: number): void {
     const sum = this.byArea.get(testArea) ?? { correct: 0, weight: 0 };
-    sum.correct += Number(correct);
+    sum.correct += correct;
     sum.weight += 1;
     this.byArea.set(testArea, sum);
-    this.correct += Number(correct);
+    this.correct += correct;
     this.weight += 1;
   }
 
   /**
-   * The accuracy on new questions of the area. An area with few answers leans
-   * on all areas, and all areas together lean on one half.
+   * The accuracy on questions of the area about rules that the learner has
+   * never met. An area with few answers leans on all areas, and all areas
+   * together lean on one half.
    */
   accuracy(testArea: string): number {
     const sum = this.byArea.get(testArea) ?? { correct: 0, weight: 0 };

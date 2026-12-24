@@ -100,7 +100,7 @@ function answer(ids: readonly string[], right: boolean, ago: number) {
   });
 }
 
-/** A learner on the way: 20 answers ten days ago, an exam five days ago and 180 questions in all, Testområde 2 the weakest. */
+/** A learner on the way: 20 answers ten days ago, an exam five days ago and 210 questions in all, Testområde 2 the weakest. */
 function onTheWay() {
   answer(some(area1, 7), true, 10);
   answer([...some(area2, 7), ...some(area3, 6)], false, 10);
@@ -110,8 +110,8 @@ function onTheWay() {
     answer(some(area, right, 7), true, 2);
     answer(some(area, 53 - right, 7 + right), false, 1);
   }
-  // Testområde 3 is over the pass mark, because she has got all of it right again.
-  for (let time = 0; time < 3; time += 1) answer(some(area3, 60), true, 0);
+  // Testområde 3 is over the pass mark, because she has had all of its 90 questions and got them right again.
+  for (let time = 0; time < 3; time += 1) answer(some(area3, 90), true, 0);
 }
 
 /** Every answer right: 60 questions are too few for the chance to pass, and 210 make the learner provklar. */

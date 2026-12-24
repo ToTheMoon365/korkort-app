@@ -150,21 +150,25 @@ export function byLastHad<Question extends { id: string }>(
   return [...questions].sort((a, b) => lastHad(a.id) - lastHad(b.id));
 }
 
-/** Questions in their order, but one about each rule before a second about any. */
+/**
+ * Questions in their order, but one about each rule before a second about any.
+ *
+ * @param before Questions that come before them, whose rules count too.
+ */
 export function ruleByRule<Question extends ExamQuestion>(
   questions: readonly Question[],
+  before: readonly ExamQuestion[] = [],
 ): Question[] {
-  const rules = new Set<string>();
-  const seconds: Question[] = [];
-  const firsts = questions.filter((question) => {
-    if (!rules.has(question.knowledgePoint)) {
-      rules.add(question.knowledgePoint);
-      return true;
-    }
-    seconds.push(question);
-    return false;
-  });
-  return seconds.length === 0 ? firsts : [...firsts, ...ruleByRule(seconds)];
+  const times = new Map<string, number>();
+  const roundOf = ({ knowledgePoint }: ExamQuestion) => {
+    const round = times.get(knowledgePoint) ?? 0;
+    times.set(knowledgePoint, round + 1);
+    return round;
+  };
+  for (const question of before) roundOf(question);
+  const rounds: Question[][] = [];
+  for (const question of questions) (rounds[roundOf(question)] ??= []).push(question);
+  return rounds.flat();
 }
 
 /**
