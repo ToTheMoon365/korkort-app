@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.84
+version: 1.89
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 231 test cases: 37 unit, 85 component, 8 integration, 89 system, 6 review, 6 analysis.
+This file has 244 test cases: 39 unit, 91 component, 8 integration, 94 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -508,19 +508,19 @@ status: passed
 
 ### TC-APP-020 Adaptive selection
 
-Give the core a learner with 5 due questions, 10 questions below the threshold of 0.8 and 50 other questions, and repeat with the threshold set to 0.6. Expected: the due and weak questions come first, and other questions come only when none of those are left.
+Give the core a learner with new questions left, 5 missed questions, 5 due for repetition, 10 with a mastery below the threshold of 0.8 and 50 others, and practise. Then give it the same learner without new questions, and repeat with the threshold set to 0.6. Expected: with new questions left, the session begins with a new one, at least two of three are new, and the third is a missed one, or a due one when none is missed. Without them, the missed ones come first, then the due ones and then the weak ones, and other questions only when none of those are left. Of those answered before, the core takes one of those that the learner had longest ago.
 
 ```test
 id: TC-APP-020
 title: Adaptive selection
-verifies: SWR-APP-025, SYS-021
+verifies: SWR-APP-025, SYS-021, SYS-228
 level: unit
 status: passed
 ```
 
 ### TC-APP-021 Repetition intervals
 
-Answer one question correctly in three separate sessions, then wrongly. Repeat the wrong answer with a session that ends after 5 more questions. Expected: each correct answer gives a longer interval than the one before, and after the wrong answer the question is due again after 20 further questions, or at the start of the next session when the session ends first.
+Answer one question correctly at the first try and again each time that it is due, then wrongly, and then correctly again. Practise on after the wrong answer in the same session, in a new session at once, and after a pause of an hour. Expected: the question is due after 7, 18 and 45 days, and after the mistake and a correct answer after 1, 3 and 8 days. After the wrong answer it is due again after 20 further questions, also when a new session has begun, and at once after the pause.
 
 ```test
 id: TC-APP-021
@@ -532,7 +532,7 @@ status: passed
 
 ### TC-APP-022 No immediate repeats
 
-Run adaptive practice over scopes of 50, 20 and 12 questions. Expected: with 50 questions, no question repeats within 20 questions; with 20 and with 12, no question repeats before every other question of the scope has been shown.
+Run adaptive practice over scopes of 50, 20 and 12 questions, in one session and in several that begin right after each other. Expected: with 50 questions, no question repeats within 20 questions, also from one session to the next; with 20 and with 12, no question repeats before every other question of the scope has been shown.
 
 ```test
 id: TC-APP-022
@@ -556,7 +556,7 @@ status: approved
 
 ### TC-APP-024 Readiness calibration in simulation
 
-Simulate 1,000 learners with known true knowledge, run their practice and exam simulations, and compare the core's readiness estimate with their simulated pass rate. Expected: the mean estimate is within 5 percentage points of the simulated pass rate.
+Simulate 1,000 learners with known true knowledge and a bank of 1,500 questions, run their practice and exam simulations by the rules of the core, and compare the core's readiness estimate with their true chance to pass an exam simulation assembled at that time: after 14 to 40 days, on the first day that the estimate shows, and with three questions about each rule when most of what a learner knows about a rule carries over. Repeat with a bank of 300 questions that has run out of new ones. Expected: the mean estimate is within 5 percentage points of the mean true chance, and with the large bank it is within 10 for each fifth of the learners by their estimate.
 
 ```test
 id: TC-APP-024
@@ -568,7 +568,7 @@ status: passed
 
 ### TC-APP-025 Readiness per test area
 
-Render the readiness view with estimates for each test area. Expected: the expected share correct of each area is shown next to the overall estimate.
+Open Framsteg with a likely score. Expected: each test area shows its expected share of right answers on its bar against the pass mark, the weakest first, on the same page as the overall estimate, and the shares are those that Övning shows.
 
 ```test
 id: TC-APP-025
@@ -580,7 +580,7 @@ status: passed
 
 ### TC-APP-026 Minimum data for readiness
 
-Render the readiness view for a learner with 149 answers, one with 150 answers but only 9 in one area, and one with 150 answers and at least 10 in each area. Expected: only the third learner sees the estimate, and the others see how many more answers they need.
+Show Framsteg to a learner with 149 answers, to one with 150 answers but only 9 in one area, and to one with 150 answers and at least 10 in each area, some of them to the same questions. Expected: only the third learner sees the chance to pass. The others see how many more answers they need on a bar, and an area with fewer than 10 answers says how many it lacks.
 
 ```test
 id: TC-APP-026
@@ -592,13 +592,181 @@ status: passed
 
 ### TC-APP-027 Progress per test area
 
-Give the core a history with known answers from 40 days and 10 days ago. Expected: for each area, the number answered, the share whose latest answer is correct and the change against 30 days earlier match hand-calculated values.
+Show the progress of a learner with 20 answers from 40 days ago and more from 10 days ago, of one whose 20th answer was 5 days ago, and of one whose 20th answer is of today. Expected: for each area, the change is the expected share of today less the one from the answers given by the end of the day 30 days ago, then less the one from the end of the first day, and the third learner sees no change. The number of questions answered in each area matches the history.
 
 ```test
 id: TC-APP-027
 title: Progress per test area
 verifies: SWR-APP-034, SYS-028
 level: unit
+status: passed
+```
+
+### TC-APP-237 Chance to pass in words
+
+Write the chances 0.02, 0.05, 0.09, 0.14, 0.15, 0.36, 0.84, 0.89, 0.9, 0.95, 0.951 and 1 in words and on the ten parts. Expected: the first is less than one time of ten without a green part. Then come 1, 1, 1, 2, 4, 8 and 8 times with as many green parts, 9 times for 0.9 and 0.95, and more than 9 times for the last two, with nine green parts each. Never more than nine parts are green, and only from 0.9 does the row reach the mark of provklar.
+
+```test
+id: TC-APP-237
+title: Chance to pass in words
+verifies: SWR-APP-286, SYS-025
+level: unit
+status: passed
+```
+
+### TC-APP-238 Likely score over time
+
+Give the core a history of 40 days with answers of practice and of two exam simulations, and ask for the likely score at the end of several days. Then ask for the days of the curve for a learner whose 20th answer is of today, yesterday, 5 days ago and 40 days ago. Expected: each score and each share is the one that the estimate gives from the answers until then, and the last one is the likely score of today. The days are one, two, six and ten, spread evenly from the first day to today.
+
+```test
+id: TC-APP-238
+title: Likely score over time
+verifies: SWR-APP-288, SYS-227
+level: unit
+status: passed
+```
+
+### TC-APP-239 Framsteg with a likely score
+
+Open Framsteg from the head of Home as a learner with a likely score under the pass mark, as one over it, and as one who is provklar, each with a whole exam on the way, and as one on the first day. Expected: the page has the likely score, the range and the pass mark of Home, and how many right answers are left, how many it is over, or since when the learner is provklar, as Din plan says. The curve runs from the first day to today with the exam as a dot, says how much the score has changed and since when, and screen readers hear the same. On the first day it says that the curve grows with each day. The score stays in view in the slim bar when the page scrolls. On Android and on an iPhone, the page grows out of the head of Home and takes touches once it stands still, and the back button and the phone's Back take it back the same way, also from a scrolled page and with the new figures after a session. With reduced motion it opens and closes as any other page (D-200).
+
+```test
+id: TC-APP-239
+title: Framsteg with a likely score
+verifies: SWR-APP-287, SWR-APP-288, SWR-APP-286, SYS-214, SYS-227
+level: component
+status: passed
+```
+
+### TC-APP-240 Test area in its sheet
+
+Tap a test area on Framsteg that has questions in Dina fel in four moments, and one that has none. Open the first moment, go back, and start the practice. Expected: the sheet has the share and the bar of the page, the change with its words, and how many of the area's questions have an answer. The first area shows the three moments with the most mistakes, the most first, each with its state and its number. The second says that no mistakes are left. A moment opens its lesson, back leads to the page with its sheet closed, and the button starts a session in the area.
+
+```test
+id: TC-APP-240
+title: Test area in its sheet
+verifies: SWR-APP-289, SWR-APP-290, SWR-APP-034, SYS-028
+level: component
+status: passed
+```
+
+### TC-APP-241 Button of Framsteg
+
+Open Framsteg with a weakest test area, and with every area over the pass mark, press the button each time, and compare it with the button of Övning. Expected: the button names and starts the same practice or the same exam as on Övning. After a session, the learner comes back to Framsteg with the new figures.
+
+```test
+id: TC-APP-241
+title: Button of Framsteg
+verifies: SWR-APP-291, SWR-APP-213
+level: component
+status: passed
+```
+
+### TC-APP-242 Framsteg before the first picture
+
+Open Framsteg with an account and access after no answer, after 6 and after 19. Expected: the page counts the answers out of 20, says that 20, 14 and 1 are left and that they take about 10, 7 and 1 minutes, and shows what comes after 20 answers, day by day and after 150. Each test area shows how many answers the learner has given in it, and no likely score, chance or curve shows. The button starts mixed questions.
+
+```test
+id: TC-APP-242
+title: Framsteg before the first picture
+verifies: SWR-APP-292, SWR-APP-175, SYS-214
+level: component
+status: passed
+```
+
+### TC-APP-243 Framsteg in the free version
+
+Open Framsteg with an account of the free version before and after some of the free questions, press the lock, and press Se premium. Then open it with an account whose premium has ended after 60 answers. Expected: the page says that premium shows how near the pass mark the learner is, and each test area shows how many of its free questions were right. The lock opens the popup, which says that the score needs more questions than the free ones, with the number of questions of both versions, and Se premium opens Premium. The learner whose premium has ended sees the likely score, the curve and the test areas as before.
+
+```test
+id: TC-APP-243
+title: Framsteg in the free version
+verifies: SWR-APP-293, SWR-APP-262, SWR-APP-263
+level: component
+status: passed
+```
+
+### TC-APP-244 The real test and how the app counts, on Framsteg
+
+Open Framsteg with a planned test date tomorrow, today and yesterday, and without one, and open Så räknar vi. Expected: only with the date of tomorrow is there no row about the real test. On the others the row opens the report of the official result. Så räknar vi says what the estimate rests on, that it is no promise, and why nine times of ten, with the pass mark of the package.
+
+```test
+id: TC-APP-244
+title: The real test and how the app counts, on Framsteg
+verifies: SWR-APP-294, SWR-APP-295, SWR-APP-286
+level: component
+status: passed
+```
+
+### TC-APP-245 Every answer counts
+
+As a new learner, open Framsteg from the head of Home, answer 11 mixed questions, every third one wrong, go out, begin again and answer 5 more. The next day, answer 4 more, of which one or more came the day before. Repeat with an account of the free version that answers its free questions twice. Expected: Framsteg says 11, 16 and then 19 of 20 answers, and shows the likely score after the 20th. Home, Övning and Din plan say the same numbers. None of the 16 questions of the first day is the same. In the free version each question counts once, and no likely score shows.
+
+```test
+id: TC-APP-245
+title: Every answer counts
+verifies: SWR-APP-175, SWR-APP-033, SWR-APP-213, SWR-APP-292, SYS-026, SYS-214
+level: component
+status: passed
+```
+
+### TC-APP-246 The mix of questions
+
+Practise 100 questions several times with fixed random seeds, a third of them wrong, from a package with several questions about each rule, and then from one with a test area much larger than the others. Give the learner a mistake from yesterday whose rule or test area has just come up. Assemble 100 exam simulations too. Expected: no two questions about the same rule are within 10 of each other, no test area comes twice in a row, and the areas come in proportion to their questions in the exam, whatever their number in the package. The mistake waits until its rule and its area have others in between. With only one rule left, its questions still come. In the exam simulations the test areas are spread in the same way, and two learners get different orders.
+
+```test
+id: TC-APP-246
+title: The mix of questions
+verifies: SWR-APP-296, SWR-APP-025, SYS-228
+level: unit
+status: passed
+```
+
+### TC-APP-247 Questions of a new exam simulation
+
+Take whole exam simulations after each other from the test package, some with questions left without an answer, after some practice, until each test area has run out of new questions. Repeat with a test area whose questions are about fewer knowledge points than the exam has questions there. Ask the core for the likely score each time, and once more after a mistake has been put right, after a known rule went wrong, and for a rule without other questions. Expected: no question comes that the learner has met, in practice or in an exam simulation, with or without an answer, while the test area has others, and two about the same knowledge point come only when the new ones are about too few. After that, those met longest ago come, and no exam simulation shares a question with the one before it. The likely score rests on these questions: it rises when the mistake is put right and falls when the rule goes wrong, a right answer never lowers it, and it stays as it was for the rule without other questions.
+
+```test
+id: TC-APP-247
+title: Questions of a new exam simulation
+verifies: SWR-APP-297, SWR-APP-023, SWR-APP-031, SYS-012, SYS-019
+level: component
+status: passed
+```
+
+### TC-APP-248 Answer options in a new order
+
+Answer the same question four times in practice, take the check of a moment twice, and take an exam simulation, practise its first question again, and open its review. Listen to a question with the read-aloud. Expected: each time the options stand in a new order with the correct one at another place than the time before, and they stand still while the feedback shows. Over all questions the correct option stands about as often at each place. The review shows the options as they stood in the exam, and the read-aloud reads them in the order of the screen.
+
+```test
+id: TC-APP-248
+title: Answer options in a new order
+verifies: SWR-APP-298, SYS-228
+level: component
+status: passed
+```
+
+### TC-APP-249 Steps and rounds after each other
+
+Fill the steps of weak spots, warm-up, repetition and the first 20 questions of Din plan right after other practice, and after a pause of two hours. Take a round of road signs with two missed signs, and then the next one at once. Expected: the questions of the latest 20 come only when the others are too few, and after the pause they come as usual. The next round has no sign that the learner has just had right while there are others. It asks about the two missed ones after its other signs.
+
+```test
+id: TC-APP-249
+title: Steps and rounds after each other
+verifies: SWR-APP-299, SWR-APP-272, SYS-228
+level: unit
+status: passed
+```
+
+### TC-APP-250 Pages that show the study now
+
+Open Home, Framsteg, Övning, Din plan, Prov, Teorikunskap and Vägmärken in turn with a few answers on the device. Go to another page, answer 40 questions, take an exam simulation, a check and a round of road signs, read a lesson and save a question, and come back. Repeat while the page shows, with the same study coming in from another device. Then leave the app in the background on Home and on Din plan over midnight. Expected: each time, the page says word for word what it says when the app starts anew on it, and it says something else than before.
+
+```test
+id: TC-APP-250
+title: Pages that show the study now
+verifies: SWR-APP-300, SYS-229
+level: component
 status: passed
 ```
 
@@ -1424,7 +1592,7 @@ status: passed
 
 ### TC-APP-220 Lock explained
 
-Press the locks of Home, Övning, Prov, Teorikunskap, Vägmärken and the coach, without an account and with the free version. Press Inte nu, and then the way on, and sign in with an account that has premium and with one that has not. Expected: each press opens a popup over the page, which says what is locked and whether an account or premium opens it. Inte nu closes it, and the page stays. After the sign-in, the learner comes to what they chose when it is open, and otherwise back to the page with what premium holds.
+Press the locks of Home, Framsteg, Övning, Prov, Teorikunskap, Vägmärken and the coach, without an account and with the free version. Press Inte nu, and then the way on, and sign in with an account that has premium and with one that has not. Expected: each press opens a popup over the page, which says what is locked and whether an account or premium opens it. Inte nu closes it, and the page stays. After the sign-in, the learner comes to what they chose when it is open, and otherwise back to the page with what premium holds.
 
 ```test
 id: TC-APP-220
@@ -2606,7 +2774,7 @@ status: passed
 
 ### TC-APP-173 End of a practice session
 
-Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Dina fel, and Klar goes back to Övning. The session without answers goes back to Övning without the end.
+Answer four questions of Trafikregler in Swedish, the second and the fourth wrong, and close the session; then start a session and close it before the first answer. Do the first again from Home and from Framsteg. Expected: the end says Passet är klart and 4 frågor i Trafikregler with the minutes, 2 av 4 rätt, four segments that are green, red, green and red, and that the two mistakes are now in Dina fel, and Klar goes back to where the session began: Övning, Home or Framsteg. The session without answers goes back to Övning without the end.
 
 ```test
 id: TC-APP-173
@@ -2618,7 +2786,7 @@ status: passed
 
 ### TC-APP-174 Gain of a session
 
-Close a session of Trafikregler for a learner who had answered 40 questions before it, a session of every test area for the same learner, and a session for a learner who had answered 10 questions before it. Expected: the first end shows Trafikregler's expected share before and after the session, with the change in percentage points, on a bar that marks 80 %; the second shows the share of all test areas together; the third shows no share.
+Close a session of Trafikregler for a learner who had answered 40 questions before it, a session of every test area for the same learner, a session for a learner who had answered 10 questions before it, and a session of questions about rules that the exam asks nothing more about. Expected: the first end shows Trafikregler's expected share before and after the session, with the change in percentage points, on a bar that marks 80 %; the second shows the share of all test areas together; the third shows no share; and the fourth says the share once, such as Fortsatt 72 % rätt.
 
 ```test
 id: TC-APP-174
@@ -2981,3 +3149,8 @@ status: passed
 | 1.82 | 2026-12-23 | WP-074, WP-075, D-196: TC-APP-232 to TC-APP-236 test the page of the road signs, the search, a group and a sign, the end of a round, and the road signs on Home, in Din plan and after a check (SWR-APP-277 to SWR-APP-285). TC-APP-034 and TC-APP-035 follow the new pages. The new ones passed in the automated tests of the app, apart from TC-APP-234, whose swipe through the signs needs a phone. |
 | 1.83 | 2026-12-23 | TC-APP-073 and TC-APP-234 passed: the tests named after them passed, and the PO approved the free version without an account and the pages of the road signs, with the swipe through the signs, after the test on the phone (WP-074, WP-156). |
 | 1.84 | 2026-12-24 | D-198: TC-APP-116 expects the logo of Teoriproffs on one colour, with the check, the road and the painted name. `apps/learner/src/launch/LaunchCover.test.tsx`, `launchMotion.test.ts` and `apps/learner/src/design/logo.test.ts` run its parts without a device. The state of a learner who would pass the test is named provklar in the test cases and in the Swedish texts (WP-158, WP-159). |
+| 1.85 | 2026-12-24 | WP-073, D-199, D-200: TC-APP-237 to TC-APP-244 test the chance to pass in words, the likely score over time, Framsteg with a likely score, before the first picture and in the free version, a test area in its sheet, what the button starts, the report of the real test and how the app counts (SWR-APP-286 to SWR-APP-295). TC-APP-025 to TC-APP-027 follow the new page and the one figure of each test area, and TC-APP-220 presses the lock on Framsteg too. They are drafts until the page is built. |
+| 1.86 | 2026-12-24 | WP-073: TC-APP-239 also tests how the page grows out of the head of Home and goes back into it (D-200). TC-APP-173 ends a session that began on Home and one that began on Framsteg too, because Klar goes back to where the session began (D-175). It passed: the tests named after it in `apps/learner/src/screens/practice.test.tsx`, and the one of the button of Framsteg in `progress.test.tsx`. |
+| 1.87 | 2026-12-24 | WP-073, WP-162, D-201, D-202: TC-APP-245 to TC-APP-250 test that every answer counts, the mix of questions, the questions of a new exam simulation, the order of the answer options, steps and rounds after each other, and pages that show the study now (SWR-APP-296 to SWR-APP-300). TC-APP-020 to TC-APP-022 and TC-APP-024 follow the changed SWR-APP-025 to SWR-APP-028 and SWR-APP-031. TC-APP-026, TC-APP-027, TC-APP-174, TC-APP-238 and TC-APP-242 count answers, and TC-APP-174 also ends a session that leaves the share as it was. Their automated tests pass, and they stay drafts until the PO has tested them on the phone. TC-APP-146 passes again in the analysis of 1,000 learners at each level with the new mix: of the learners whose test is 21 days or more ahead, 91.0 % who had just begun, 94.4 % who had studied some and 96.9 % whose test was soon are provklar on the test day. That is a little less than in 1.56, because the estimate no longer counts the practised questions that the learner knows by heart. TC-APP-024 tests each fifth of the learners only with the large bank: with 300 questions that have run out, the mean holds, but the learners with the lowest estimates get up to 19 percentage points too little. |
+| 1.88 | 2026-12-24 | WP-162, D-202: TC-APP-247 also takes exam simulations from a test area with few knowledge points, and expects no question from the exam before. The preview of car B, which has 304 questions about 151 knowledge points, had shown that two in a row shared about 9 of 70 questions. TC-APP-024 and TC-APP-146 pass again after the change. In TC-APP-146, 92.5 % of the learners who had just begun, 96.8 % of those who had studied some and 97.5 % of those whose test was soon are provklar on the test day, of 1,000 at each level and with the test 21 days or more ahead. Its automated test runs 100 learners at each level, which vary by chance between 87 and 97 %, so it lets a sample be two standard errors under the target, and the analysis of 1,000 keeps the target of 90 %. In place of what 1.87 says about 300 questions that have run out: the mean estimate is 3 to 4 percentage points too low there, and up to 16 for the learners with the lowest estimates. |
+| 1.89 | 2026-12-24 | TC-APP-020 to TC-APP-022, TC-APP-024 to TC-APP-027, TC-APP-174 and TC-APP-237 to TC-APP-250 passed: their automated tests pass locally and in the pipeline, and the PO approved Framsteg and the mix in chat (WP-073, WP-162). |

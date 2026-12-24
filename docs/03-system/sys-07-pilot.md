@@ -4,7 +4,7 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.5
+version: 1.6
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -185,7 +185,7 @@ phase: pilot
 parents: STK-001, STK-006, STK-008
 sources: D-109
 verification: inspection
-rationale: A smaller bank repeats too soon in adaptive practice, and the readiness estimate needs 150 answered questions with 10 in each test area (SYS-026). 60 per test area also leaves room for the exam simulation to draw 14 from each area (D-108).
+rationale: A smaller bank repeats too soon in adaptive practice, and the readiness estimate needs 150 answers with 10 in each test area (SYS-026). 60 per test area also leaves room for the exam simulation to draw 14 from each area (D-108).
 ```
 
 ### SYS-204 Pilot situations
@@ -215,3 +215,4 @@ rationale: The testers judge whether Teoriproffs is worth paying for, and the si
 | 1.3 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 sets the size of the pilot's question bank, SYS-168 is deprecated, and the introduction and the rationale of SYS-161 say that the pilot runs only on Android. |
 | 1.4 | 2026-12-20 | Change request for D-144 and D-145: SYS-204 sets the number of traffic situations of the pilot. SYS-159 and SYS-160 say that the pilot takes no payments. |
 | 1.5 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
+| 1.6 | 2026-12-24 | D-201: the rationale of SYS-170 says that the readiness estimate needs 150 answers, as SYS-026 does now. No requirement changes its meaning (WP-073). |

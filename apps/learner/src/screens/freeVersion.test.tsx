@@ -281,15 +281,70 @@ describe('TC-APP-223 the pages count what the free version has, and lead on to t
     await open(`/exam/result?id=${id}`);
     expect(screen.queryByTestId('exam-unlock')).toBeNull();
   });
+});
 
-  it('says on Framsteg that premium shows the chance to pass, which the free questions cannot', async () => {
+describe('TC-APP-243 Framsteg in the free version (SWR-APP-293)', () => {
+  const areas = testPackage.package.testAreas.map(({ id }) => id);
+  const rowOf = (area: string) =>
+    String(screen.getByTestId(`progress-area-${area}`).props.accessibilityLabel);
+
+  it('says that premium shows the score, and how many of the free questions were right', async () => {
     signedInAs('amina@exempel.se');
     await open('/progress');
-    expect(screen.getByTestId('readiness-premium')).toHaveTextContent(
-      /Med premium ser du din chans att klara provet\./,
-    );
+
+    expect(screen.getByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
+    expect(screen.getByTestId('progress-lock', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(areas.map(rowOf)).toEqual([
+      'Testområde 1, Inga svar än',
+      'Testområde 2, Inga svar än',
+      'Testområde 3, Inga svar än',
+    ]);
+    // It never counts down to a score that the free questions cannot give (D-193).
+    expect(screen.queryByText(/av 20|kvar till/u, { includeHiddenElements: true })).toBeNull();
+    for (const testID of ['progress-development', 'progress-grow', 'progress-how']) {
+      expect(screen.queryByTestId(testID)).toBeNull();
+    }
+    await screen.unmount();
+
+    // The free exam gets one answer wrong, and the practice questions of Testområde 2 are right.
+    const { missed } = takeExam({ right: 9, at: Date.now() - 60_000, free: true });
+    practised(freeTier.practiceQuestions.filter((id) => id.startsWith('test-q-2-')));
+    await open('/progress');
+    const wrongIn = (area: string) =>
+      missed.filter((id) => id.startsWith(`test-q-${area.slice(-1)}-`)).length;
+    // 1 + 4 free questions in Testområde 1, 3 + 3 in Testområde 2 and 1 + 3 in Testområde 3.
+    expect(rowOf('area-1')).toBe(`Testområde 1, ${String(4 - wrongIn('area-1'))} av 5 rätt`);
+    expect(rowOf('area-2')).toBe(`Testområde 2, ${String(6 - wrongIn('area-2'))} av 6 rätt`);
+    expect(rowOf('area-3')).toBe(`Testområde 3, ${String(3 - wrongIn('area-3'))} av 4 rätt`);
+  });
+
+  it('opens the popup of the lock, with the questions of both versions, and leads to Premium', async () => {
+    signedInAs('amina@exempel.se');
+    await open('/progress');
+    await press(/^Med premium ser du hur nära godkänt du är\. Du ser också hur ofta/u);
+
+    expect(screen.getByRole('header', { name: 'Din poäng ingår i premium' })).toBeOnTheScreen();
+    expect(screen.getByText('Den behöver fler frågor än de som är gratis.')).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Gratis.*15/u)).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Premium.*90/u)).toBeOnTheScreen();
     await press('Se premium');
+    await wait(500);
     expect(screen).toHavePathname('/purchase');
+  });
+
+  it('keeps the page of a learner whose premium has ended', async () => {
+    signedInAs('amina@exempel.se');
+    practised(testPackage.questions.slice(0, 60).map((question) => question.id));
+    await open('/progress');
+
+    expect(screen.queryByTestId('progress-unlock')).toBeNull();
+    expect(String(screen.getByTestId('progress-standing').props.accessibilityLabel)).toMatch(
+      /^Trolig poäng \d+ av 10, troligen mellan/u,
+    );
+    expect(screen.getByTestId('progress-development')).toBeOnTheScreen();
+    expect(areas.map(rowOf).every((row) => row.includes('% rätt'))).toBe(true);
+    // Its button starts what the learner may start now, as on Övning.
+    expect(screen.getByTestId('progress-exam')).toHaveTextContent('Starta gratisprovet');
   });
 });
 

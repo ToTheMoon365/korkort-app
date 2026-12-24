@@ -39,8 +39,11 @@ const RowsFrom = createContext(0);
 interface WhiteCardProps {
   /** The name of the card, or undefined for a card whose rows need none. */
   title?: string;
-  /** What the tick on the card's bars is, at the end of the head, and what screen readers hear for it. */
-  legend?: { text: string; spoken: string };
+  /**
+   * What a mark on the card is, at the end of the head, and what screen readers
+   * hear for it. The mark is the tick on the card's bars, unless it has another.
+   */
+  legend?: { text: string; spoken: string; mark?: ReactNode };
   /** Whether the content stands inside the card's padding, as bars do, or reaches its edges, as rows do. */
   padded?: boolean;
   children: ReactNode;
@@ -80,9 +83,11 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
               accessible
               accessibilityLabel={legend.spoken}
             >
-              <View
-                style={[styles.tick, { width: 2 * fit, height: 14 * fit, borderRadius: fit }]}
-              />
+              {legend.mark ?? (
+                <View
+                  style={[styles.tick, { width: 2 * fit, height: 14 * fit, borderRadius: fit }]}
+                />
+              )}
               <AppText style={styles.legendText}>{legend.text}</AppText>
             </View>
           )}
@@ -157,12 +162,13 @@ export function CardRow({ art, name, line, spoken, ink, onPress, testID }: CardR
   );
 }
 
-/** The hairline between two rows, from where their names start to the card's end. */
+/** The hairline between two rows, from where their names start to where the rows' content ends. */
 export function Hairline({ start = 70 }: { start?: number }) {
   const fit = useFit();
+  const end = use(RowsFrom) > 0 ? 0 : 14;
   return (
     <View
-      style={[styles.hairline, { marginStart: start * fit, marginEnd: 14 * fit, height: fit }]}
+      style={[styles.hairline, { marginStart: start * fit, marginEnd: end * fit, height: fit }]}
     />
   );
 }

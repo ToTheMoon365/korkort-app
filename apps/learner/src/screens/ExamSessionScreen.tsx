@@ -1,4 +1,4 @@
-import { storedExam, storedQuestion, type StoredExam } from '@teoriproffs/local-store';
+import { storedExam, type StoredExam } from '@teoriproffs/local-store';
 import {
   Redirect,
   useLocalSearchParams,
@@ -36,6 +36,7 @@ import { QuestionHeading } from '../exam/QuestionHeading';
 import { StepFooter } from '../exam/StepFooter';
 import { useExamSession } from '../exam/useExamSession';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { examQuestionsInTurn } from '../practice/optionOrder';
 import { PartQuestion } from '../practice/PartQuestion';
 import { LanguageButton, useQuestionLanguage } from '../practice/QuestionLanguageSwitch';
 import { QuestionTop, topType } from '../practice/QuestionTop';
@@ -90,9 +91,7 @@ function Session({ initial }: { initial: StoredExam }) {
   const session = useExamSession(initial);
   const { exam, ended } = session;
   useExamPage(exam.id);
-  const [questions] = useState(
-    () => new Map(initial.questionIds.map((id) => [id, storedQuestion(db, initial.package, id)])),
-  );
+  const [questions] = useState(() => examQuestionsInTurn(db, initial));
   const [index, setIndex] = useState(() => firstOpen(initial));
   const [overview, setOverview] = useState(false);
   const [sheet, setSheet] = useState<'leave' | 'submit'>();

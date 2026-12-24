@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { standingOf, testDayOf } from './home';
+import { answersTowards, standingOf, testDayOf } from './home';
 
 const format = { scored: 65, passMark: 52 };
 const likely = () => ({
@@ -16,9 +16,15 @@ const likely = () => ({
 });
 
 describe('where the learner stands (SWR-APP-175)', () => {
+  it('TC-APP-245 counts every answer, and each question once in the free version, whose few questions give no score', () => {
+    const counted = { answers: 31, answered: 12 };
+    expect(answersTowards(counted, false)).toBe(31);
+    expect(answersTowards(counted, true)).toBe(12);
+  });
+
   it('TC-APP-138 counts the answers left before the 20th answer', () => {
-    expect(standingOf(0, likely, format)).toEqual({ kind: 'first', left: 20, answered: 0 });
-    expect(standingOf(19, likely, format)).toEqual({ kind: 'first', left: 1, answered: 19 });
+    expect(standingOf(0, likely, format)).toEqual({ kind: 'first', left: 20, answers: 0 });
+    expect(standingOf(19, likely, format)).toEqual({ kind: 'first', left: 1, answers: 19 });
   });
 
   it('TC-APP-138 shows the likely score with its range from the 20th answer', () => {

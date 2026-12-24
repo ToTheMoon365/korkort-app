@@ -34,6 +34,7 @@ import { CoachDrawing } from '../practice/PracticeDrawings';
 import { scopeParams } from '../practice/session';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 
 /**
  * S33 Prov (D-184): whether the learner would pass, when their real test is
@@ -59,9 +60,11 @@ function Exam() {
   const { t } = useTranslation();
   const release = useStudyPackage();
   const offer = useOffer();
+  // An exam from another device, or one that the app handed in, shows at once.
+  const revision = useSyncRevision();
   if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
   // A sign-in from the lock leads back here, and the page then starts afresh with the whole exam (SWR-APP-152).
-  return <ExamOfPackage key={offer} release={release} offer={offer} />;
+  return <ExamOfPackage key={`${offer} ${String(revision)}`} release={release} offer={offer} />;
 }
 
 /**

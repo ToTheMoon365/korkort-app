@@ -1,8 +1,8 @@
 // What the learner's exams say on Prov (S33) and in their results (S14), from
 // what the store keeps (D-184): the exams that count for this learner, the
 // minutes that one took, the rows over and under the fold of a list, the
-// gain since the exam before, the missed questions that are left to practise
-// and the moments behind them.
+// gain since the exam before and the missed questions that are left to
+// practise.
 import type { AnswerEvent } from '@teoriproffs/core';
 import {
   answerEvents,
@@ -86,29 +86,6 @@ export function weakestFirst(
     const share = areaShare(a) - areaShare(b);
     return share === 0 ? place(a) - place(b) : share;
   });
-}
-
-/**
- * The moments behind the missed questions of an exam (SWR-APP-253): those
- * whose knowledge points the questions are about, with the number of missed
- * questions, the most first and then in the order of the plan.
- *
- * @param questions The questions of the package, with the knowledge point of each.
- */
-export function momentsBehind<Moment extends { plan: number; knowledgePoints: readonly string[] }>(
-  missed: readonly string[],
-  questions: readonly { id: string; knowledgePoint: string }[],
-  moments: readonly Moment[],
-): { moment: Moment; missed: number }[] {
-  const pointOf = new Map(questions.map((question) => [question.id, question.knowledgePoint]));
-  const points = missed.flatMap((id) => pointOf.get(id) ?? []);
-  return moments
-    .map((moment) => ({
-      moment,
-      missed: points.filter((point) => moment.knowledgePoints.includes(point)).length,
-    }))
-    .filter((behind) => behind.missed > 0)
-    .sort((a, b) => (a.missed === b.missed ? a.moment.plan - b.moment.plan : b.missed - a.missed));
 }
 
 /** The questions that the learner missed in an exam, answered wrong or not at all, in the exam's order. */

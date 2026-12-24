@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { seededRandom, type AnswerEvent } from '@teoriproffs/core';
+import { seededRandom, type AnswerEvent, type ExamQuestion } from '@teoriproffs/core';
 
 import {
   bringsNew,
@@ -15,12 +15,20 @@ import {
   type PracticeStep,
 } from './session';
 
+const question = (id: string, testArea: string): ExamQuestion => ({
+  id,
+  testArea,
+  knowledgePoint: `rule of ${id}`,
+});
 const questions = [
-  { id: 'q1', testArea: 'rules' },
-  { id: 'q2', testArea: 'rules' },
-  { id: 'q3', testArea: 'safety' },
-  { id: 'q4', testArea: 'safety' },
+  question('q1', 'rules'),
+  question('q2', 'rules'),
+  question('q3', 'safety'),
+  question('q4', 'safety'),
 ];
+/** The questions with the IDs, in their order. */
+const those = (...ids: string[]) =>
+  ids.flatMap((id) => questions.find((candidate) => candidate.id === id) ?? []);
 
 const day = 24 * 60 * 60 * 1000;
 const start = Date.UTC(2026, 11, 10, 9);
@@ -36,11 +44,10 @@ function answer(
 
 describe('the questions of a session', () => {
   it('practises every question of the package, or those of one test area (SWR-APP-001)', () => {
-    expect(sessionQuestions({ kind: 'all' }, questions, [])).toEqual(['q1', 'q2', 'q3', 'q4']);
-    expect(sessionQuestions({ kind: 'area', testArea: 'safety' }, questions, [])).toEqual([
-      'q3',
-      'q4',
-    ]);
+    expect(sessionQuestions({ kind: 'all' }, questions, [])).toEqual(questions);
+    expect(sessionQuestions({ kind: 'area', testArea: 'safety' }, questions, [])).toEqual(
+      those('q3', 'q4'),
+    );
   });
 
   it('practises only the questions whose most recent answer was wrong (SWR-APP-008)', () => {
@@ -52,13 +59,13 @@ describe('the questions of a session', () => {
       answer('q4', false, 5),
     ];
 
-    expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(['q1', 'q4']);
+    expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(those('q1', 'q4'));
   });
 
   it('leaves out the questions that the release on the device no longer has', () => {
     const events = [answer('removed', false, 1), answer('q1', false, 2)];
 
-    expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(['q1']);
+    expect(sessionQuestions({ kind: 'mistakes' }, questions, events)).toEqual(those('q1'));
   });
 
   it("practises the questions that Din plan chose for a step, in the plan's order (S32)", () => {
@@ -68,33 +75,31 @@ describe('the questions of a session', () => {
       questions: ['q4', 'removed', 'q1'],
     };
 
-    expect(sessionQuestions(scope, questions, [])).toEqual(['q4', 'q1']);
+    expect(sessionQuestions(scope, questions, [])).toEqual(those('q4', 'q1'));
   });
 
   it('practises the questions missed in an exam, in its order (SWR-APP-245)', () => {
     const scope: PracticeScope = { kind: 'exam', questions: ['q4', 'removed', 'q1'] };
 
-    expect(sessionQuestions(scope, questions, [])).toEqual(['q4', 'q1']);
+    expect(sessionQuestions(scope, questions, [])).toEqual(those('q4', 'q1'));
   });
 
   it('practises only the saved questions that the release still has (SWR-APP-007)', () => {
-    expect(sessionQuestions({ kind: 'saved' }, questions, [], ['q4', 'removed', 'q2'])).toEqual([
-      'q2',
-      'q4',
-    ]);
+    expect(sessionQuestions({ kind: 'saved' }, questions, [], ['q4', 'removed', 'q2'])).toEqual(
+      those('q2', 'q4'),
+    );
     expect(sessionQuestions({ kind: 'saved' }, questions, [])).toEqual([]);
   });
 });
 
 describe('the few questions of the free version (SWR-APP-264)', () => {
   it('TC-APP-222 takes the questions left to answer first, and all of them once each has an answer', () => {
-    const ids = questions.map((question) => question.id);
     const events = [answer('q1', false, 1), answer('q3', true, 2)];
-    expect(leftToAnswer(ids, events)).toEqual(['q2', 'q4']);
-    expect(leftToAnswer(ids, [])).toEqual(ids);
-    expect(leftToAnswer(ids, [...events, answer('q2', true, 3), answer('q4', true, 4)])).toEqual(
-      ids,
-    );
+    expect(leftToAnswer(questions, events)).toEqual(those('q2', 'q4'));
+    expect(leftToAnswer(questions, [])).toEqual(questions);
+    expect(
+      leftToAnswer(questions, [...events, answer('q2', true, 3), answer('q4', true, 4)]),
+    ).toEqual(questions);
   });
 
   it.each<[PracticeScope, boolean]>([
@@ -114,13 +119,13 @@ describe('the few questions of the free version (SWR-APP-264)', () => {
 describe('the next question', () => {
   it('stays in the chosen test area', () => {
     const scope: PracticeScope = { kind: 'area', testArea: 'rules' };
-    const ids = sessionQuestions(scope, questions, []);
+    const own = sessionQuestions(scope, questions, []);
     const random = seededRandom(7);
     const events: AnswerEvent[] = [];
 
     for (let index = 0; index < 20; index += 1) {
       const id = nextQuestion(
-        { scope, questions: ids, events, sessionId: 'now', now: start + index * 1000 },
+        { scope, questions: own, events, sessionId: 'now', now: start + index * 1000 },
         random,
       );
       expect(['q1', 'q2']).toContain(id);
@@ -131,12 +136,12 @@ describe('the next question', () => {
   it('ends a session of mistakes when each mistake has been answered right', () => {
     const scope: PracticeScope = { kind: 'mistakes' };
     const earlier = [answer('q1', false, 1), answer('q3', false, 2)];
-    const ids = sessionQuestions(scope, questions, earlier);
+    const own = sessionQuestions(scope, questions, earlier);
     const random = seededRandom(1);
     const now = start + day;
 
     const first = nextQuestion(
-      { scope, questions: ids, events: earlier, sessionId: 'now', now },
+      { scope, questions: own, events: earlier, sessionId: 'now', now },
       random,
     );
     expect(['q1', 'q3']).toContain(first);
@@ -144,7 +149,7 @@ describe('the next question', () => {
     // Wrong again: the question stays in the session.
     const wrongAgain = [...earlier, answer(first ?? '', false, 60 * 24 + 1, 'now')];
     const second = nextQuestion(
-      { scope, questions: ids, events: wrongAgain, sessionId: 'now', now },
+      { scope, questions: own, events: wrongAgain, sessionId: 'now', now },
       random,
     );
     expect(['q1', 'q3']).toContain(second);
@@ -155,14 +160,14 @@ describe('the next question', () => {
       answer('q3', true, 60 * 24 + 3, 'now'),
     ];
     expect(
-      nextQuestion({ scope, questions: ids, events: allRight, sessionId: 'now', now }, random),
+      nextQuestion({ scope, questions: own, events: allRight, sessionId: 'now', now }, random),
     ).toBeUndefined();
   });
 
   it("takes the questions of a step of Din plan once each, in the plan's order", () => {
     const scope: PracticeScope = { kind: 'step', step: 'warm-up', questions: ['q3', 'q1'] };
     const random = seededRandom(1);
-    const request = { scope, questions: ['q3', 'q1'], sessionId: 'now', now: start };
+    const request = { scope, questions: those('q3', 'q1'), sessionId: 'now', now: start };
 
     expect(nextQuestion({ ...request, events: [answer('q3', true, 1)] }, random)).toBe('q3');
     // A wrong answer does not come back: the plan takes it into its next steps.
@@ -176,7 +181,7 @@ describe('the next question', () => {
   it('takes the questions missed in an exam once each, and goes on with those that are left (SWR-APP-245)', () => {
     const scope: PracticeScope = { kind: 'exam', questions: ['q3', 'q1'] };
     const random = seededRandom(1);
-    const request = { scope, questions: ['q3', 'q1'], sessionId: 'now', now: start };
+    const request = { scope, questions: those('q3', 'q1'), sessionId: 'now', now: start };
 
     // The wrong answer that the exam itself left does not count as an answer of the session.
     expect(nextQuestion({ ...request, events: [answer('q3', false, 1, 'exam')] }, random)).toBe(

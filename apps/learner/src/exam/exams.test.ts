@@ -9,7 +9,6 @@ import {
   gainOf,
   leftToPractise,
   missedQuestions,
-  momentsBehind,
   weakestFirst,
 } from './exams';
 
@@ -101,39 +100,5 @@ describe('the test areas of a result (SWR-APP-020)', () => {
     ]);
     expect(areaShare(area('a', 3))).toBe(0.75);
     expect(areaShare(area('a', 0, 0))).toBe(0);
-  });
-});
-
-describe('the moments behind the mistakes (SWR-APP-253)', () => {
-  const moment = (id: string, plan: number, ...knowledgePoints: string[]) => ({
-    id,
-    plan,
-    knowledgePoints,
-  });
-  const questions = [
-    { id: 'q1', knowledgePoint: 'k1' },
-    { id: 'q2', knowledgePoint: 'k2' },
-    { id: 'q3', knowledgePoint: 'k3' },
-    { id: 'q4', knowledgePoint: 'k3' },
-    { id: 'q5', knowledgePoint: 'k5' },
-  ];
-  const moments = [moment('late', 9, 'k1'), moment('early', 2, 'k2'), moment('most', 5, 'k3')];
-
-  it('TC-APP-208 come with the most missed questions first, and then in the order of the plan', () => {
-    expect(
-      momentsBehind(['q1', 'q2', 'q3', 'q4'], questions, moments).map((behind) => [
-        behind.moment.id,
-        behind.missed,
-      ]),
-    ).toEqual([
-      ['most', 2],
-      ['early', 1],
-      ['late', 1],
-    ]);
-  });
-
-  it('leave out moments without a missed question, and questions without a moment', () => {
-    expect(momentsBehind(['q5'], questions, moments)).toEqual([]);
-    expect(momentsBehind(['gone'], questions, moments)).toEqual([]);
   });
 });

@@ -49,6 +49,7 @@ describe('what opens behind a lock (SWR-APP-262)', () => {
     ['exam', 'exam'],
     ['moment', 'moment'],
     ['signs', 'signs'],
+    ['score', 'score'],
     ['practiceUsedUp', 'practice'],
     ['examUsedUp', 'exam'],
     // A free account opens these, and more questions to the coach wait until tomorrow.

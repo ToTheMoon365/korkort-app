@@ -705,7 +705,7 @@ describe('the road and the pages of the plan (SWR-APP-165, SWR-APP-210, D-166)',
     });
 
     await fireEvent.press(screen.getByTestId('plan-page-progress'));
-    expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
   });
 });
 

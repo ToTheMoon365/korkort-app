@@ -32,6 +32,7 @@ import { mixColours, partColours } from '../home/parts';
 import { usePlanToday } from '../home/planNext';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { signed } from '../i18n/signed';
 import { learnerAnswers } from '../newLearner/answers';
 import { Flag } from '../plan/Flag';
 import { planOfToday } from '../plan/planFacts';
@@ -82,6 +83,7 @@ function readEnd(
     offered: practiceQuestionsOf(db, packageId, offer).map((question) => question.id),
     open: openQuestionsOf(db, packageId, offer).map((question) => question.id),
     published: published.map((question) => question.id),
+    free: offer === 'free tier',
   });
   const studied = studiedActivities(db, packageId, '').find(
     (activity) => activity.activityId === sessionId,
@@ -285,7 +287,8 @@ export function EndOfSession(props: EndOfSessionProps) {
 /**
  * The expected share before and after the session, on its bar against the
  * pass mark (SWR-APP-218), with the stretch that is missing up to it
- * (SWR-APP-255).
+ * (SWR-APP-255). A session of questions that the learner has had may leave it
+ * as it was, and then the card says one share and not two alike.
  */
 function Gain({
   name,
@@ -299,9 +302,12 @@ function Gain({
   pass: number;
 }) {
   const { t } = useTranslation();
+  const { direction } = useLanguage();
   const fit = useFit();
   const percent = (share: number) => Math.round(100 * share);
   const points = percent(after) - percent(before);
+  const words = { area: name, before: percent(before), after: percent(after), pass: percent(pass) };
+  const same = { ...words, share: words.after };
   const meaning = after >= pass ? meaningColours.good : meaningColours.gap;
   const bar = 10 * fit;
   const width = (share: number) =>
@@ -323,18 +329,19 @@ function Gain({
     >
       <View
         accessible
-        accessibilityLabel={t('practice.sessionEnd.gainSpoken', {
-          area: name,
-          before: percent(before),
-          after: percent(after),
-          pass: percent(pass),
-        })}
+        accessibilityLabel={
+          points === 0
+            ? t('practice.sessionEnd.sameSpoken', same)
+            : t('practice.sessionEnd.gainSpoken', words)
+        }
         style={{ paddingBottom: 4 * fit }}
         testID="practice-end-gain"
       >
         <View style={[styles.gainLine, { gap: 8 * fit }]}>
           <AppText style={styles.gainText} testID="practice-end-gain-line">
-            {t('practice.sessionEnd.gain', { before: percent(before), after: percent(after) })}
+            {points === 0
+              ? t('practice.sessionEnd.same', same)
+              : t('practice.sessionEnd.gain', words)}
           </AppText>
           <AppText
             style={[
@@ -343,7 +350,7 @@ function Gain({
             ]}
             testID="practice-end-gain-points"
           >
-            {points > 0 ? `+${String(points)}` : points < 0 ? `−${String(-points)}` : '±0'}
+            {signed(points, direction)}
           </AppText>
         </View>
         <View style={[styles.track, { height: bar, borderRadius: bar / 2, marginTop: 10 * fit }]}>

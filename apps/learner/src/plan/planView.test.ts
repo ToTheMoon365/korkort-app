@@ -28,7 +28,7 @@ function factsOf(
   const plan: Plan = {
     order: { day: today, byArea: false, ranking: [] },
     momentOfNow: undefined,
-    answered: 0,
+    answers: 0,
     likely: { expected: 0, low: 0, high: 0, probability: 0, areas: [] },
     provklar: false,
     likelyAtPass: false,
@@ -54,6 +54,7 @@ function factsOf(
     doneToday: [],
     lastStudyDay: undefined,
     provklarSince: undefined,
+    answers: 0,
     share: 0,
     examInProgress: undefined,
     latestExamDay: undefined,
@@ -105,19 +106,19 @@ describe('the head of Din plan (SWR-APP-194, D-167, D-168)', () => {
 describe('the phase shown (SWR-APP-192)', () => {
   const moments = [{ id: 'm1' }, { id: 'm2' }, { id: 'm3' }, { id: 'm4' }];
   const states = new Map([['m1', 'understood' as const]]);
-  const phase = (plan: Pick<Plan, 'phase' | 'answered'>, testDay?: number) =>
+  const phase = (plan: Pick<Plan, 'phase' | 'answers'>, testDay?: number) =>
     phaseOf({ plan, today, testDay, moments, states });
 
   it('TC-APP-151 places the phase among the five and fills it as far as the learner has come', () => {
-    expect(phase({ phase: 'getting started', answered: 10 })).toEqual({ index: 0, share: 0.5 });
-    expect(phase({ phase: 'moments', answered: 40 })).toEqual({ index: 1, share: 0.25 });
-    expect(phase({ phase: 'exam training', answered: 40 }, today + 10)).toEqual({
+    expect(phase({ phase: 'getting started', answers: 10 })).toEqual({ index: 0, share: 0.5 });
+    expect(phase({ phase: 'moments', answers: 40 })).toEqual({ index: 1, share: 0.25 });
+    expect(phase({ phase: 'exam training', answers: 40 }, today + 10)).toEqual({
       index: 2,
       share: 4 / 14,
     });
-    expect(phase({ phase: 'exam training', answered: 40 })).toEqual({ index: 2, share: 0.25 });
-    expect(phase({ phase: 'keeping in form', answered: 90 })).toEqual({ index: 3, share: 1 });
-    expect(phase({ phase: 'test day', answered: 90 }, today)).toEqual({ index: 4, share: 1 });
+    expect(phase({ phase: 'exam training', answers: 40 })).toEqual({ index: 2, share: 0.25 });
+    expect(phase({ phase: 'keeping in form', answers: 90 })).toEqual({ index: 3, share: 1 });
+    expect(phase({ phase: 'test day', answers: 90 }, today)).toEqual({ index: 4, share: 1 });
   });
 });
 
@@ -344,7 +345,11 @@ describe('the steps done today folded (SWR-APP-205, D-169)', () => {
 
 describe('the practice of a step (SWR-APP-187)', () => {
   const offered = ['a', 'b', 'c'].flatMap((area) =>
-    Array.from({ length: 10 }, (_, n) => ({ id: `${area}${String(n)}`, testArea: area })),
+    Array.from({ length: 10 }, (_, n) => ({
+      id: `${area}${String(n)}`,
+      testArea: area,
+      knowledgePoint: `rule ${area}${String(n)}`,
+    })),
   );
   const random = seededRandom(5);
 

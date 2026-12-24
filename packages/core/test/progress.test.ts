@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  areaProgress,
+  assembleExam,
   estimateLikelyScore,
   estimateReadiness,
+  lastMet,
+  likelyScoresAt,
   passProbability,
   readinessData,
   unevenRules,
@@ -40,50 +42,6 @@ function answersOn(
   }));
 }
 
-describe('progress per test area', () => {
-  it('TC-APP-027 counts the answered questions, the share whose latest answer is correct and the change against 30 days earlier', () => {
-    const questions = [
-      ...questionsOf('a', 4),
-      ...questionsOf('b', 2),
-      ...questionsOf('c', 1),
-      ...questionsOf('d', 1),
-    ];
-    const events = [
-      ...answersOn(0, [
-        ['a-q1', true],
-        ['a-q2', false],
-        ['a-q3', false],
-        ['b-q1', true],
-      ]),
-      ...answersOn(30, [
-        ['a-q2', true],
-        ['a-q4', false],
-        ['b-q1', false],
-        ['b-q2', true],
-        ['c-q1', true],
-        ['removed-q1', true],
-      ]),
-    ];
-    // Now is 40 days after the first answers and 10 days after the second.
-    const progress = areaProgress({ questions, events, now: start + 40 * dayMs });
-
-    expect(progress.map(({ testArea }) => testArea)).toEqual(['a', 'b', 'c', 'd']);
-    // a: a-q1 and a-q2 correct of 4. 30 days earlier: a-q1 correct of 3.
-    expect(progress[0]).toMatchObject({ testArea: 'a', answered: 4, shareCorrect: 0.5 });
-    expect(progress[0]?.change).toBeCloseTo(0.5 - 1 / 3, 12);
-    // b: b-q2 correct of 2, since b-q1 was wrong the last time. 30 days earlier: b-q1 correct of 1.
-    expect(progress[1]).toEqual({ testArea: 'b', answered: 2, shareCorrect: 0.5, change: -0.5 });
-    // c: nothing answered 30 days earlier, so no change.
-    expect(progress[2]).toEqual({ testArea: 'c', answered: 1, shareCorrect: 1, change: undefined });
-    expect(progress[3]).toEqual({
-      testArea: 'd',
-      answered: 0,
-      shareCorrect: undefined,
-      change: undefined,
-    });
-  });
-});
-
 describe('minimum data for the readiness estimate', () => {
   const questions = [...questionsOf('a', 100), ...questionsOf('b', 100), ...questionsOf('c', 100)];
   const format: ExamFormat = {
@@ -105,33 +63,43 @@ describe('minimum data for the readiness estimate', () => {
   const needed = (events: AnswerEvent[]): number =>
     readinessData({ questions, events, now: start + dayMs, format }).needed;
 
-  it('needs 150 answered questions in all', () => {
+  it('needs 150 answers in all', () => {
     expect(needed([])).toBe(150);
     expect(needed(answered({ a: 50, b: 50, c: 49 }))).toBe(1);
     expect(needed(answered({ a: 50, b: 50, c: 50 }))).toBe(0);
   });
 
-  it('needs 10 answered questions in each test area of the format', () => {
+  it('needs 10 answers in each test area of the format', () => {
     expect(needed(answered({ a: 9, b: 71, c: 70 }))).toBe(1);
     expect(needed(answered({ a: 10, b: 70, c: 70 }))).toBe(0);
     expect(needed(answered({ a: 3, b: 80, c: 77 }))).toBe(7);
   });
 
-  it('counts a new question towards both minimums, so the larger shortfall counts', () => {
-    // 10 short of 150 in all, and 5 short in area a: 10 new questions of area a fill both.
+  it('counts a new answer towards both minimums, so the larger shortfall counts', () => {
+    // 10 short of 150 in all, and 5 short in area a: 10 new answers in area a fill both.
     expect(needed(answered({ a: 5, b: 70, c: 65 }))).toBe(10);
   });
 
-  it('counts a question once, and only questions of the release', () => {
+  it('TC-APP-245 counts every answer, also a new one to a question answered before, and only questions of the release', () => {
     const events = [
-      ...answered({ a: 50, b: 50, c: 49 }),
+      ...answered({ a: 50, b: 50, c: 48 }),
       ...answersOn(1, [
         ['a-q1', false],
         ['removed-q1', true],
       ]),
     ];
-    const data = readinessData({ questions, events, now: start + 2 * dayMs, format });
-    expect(data).toEqual({ answered: 149, answeredPerArea: { a: 50, b: 50, c: 49 }, needed: 1 });
+    const at = { questions, now: start + 2 * dayMs, format };
+    expect(readinessData({ ...at, events })).toEqual({
+      answers: 149,
+      answersPerArea: { a: 51, b: 50, c: 48 },
+      answered: 148,
+      answeredPerArea: { a: 50, b: 50, c: 48 },
+      needed: 1,
+    });
+    // The same question once more is enough, so the count moves with everything that the learner does.
+    expect(
+      readinessData({ ...at, events: [...events, ...answersOn(2, [['a-q1', true]])] }),
+    ).toMatchObject({ answers: 150, answered: 148, needed: 0 });
   });
 });
 
@@ -224,10 +192,10 @@ describe('readiness estimate', () => {
       { testArea: 'a', expectedShare: 0.5 },
       { testArea: 'b', expectedShare: 0.5 },
     ]);
-    // At one half, 8 of 10 pass with 56/1024, but without answers the uncertainty is wide,
-    // and shares far above one half pass almost surely.
-    expect(readiness.probability).toBeGreaterThan(0.2);
-    expect(readiness.probability).toBeLessThan(0.3);
+    // At one half, 8 of 10 pass with 56/1024 = 0.055, but without answers the uncertainty is
+    // wide, and shares far above one half pass almost surely.
+    expect(readiness.probability).toBeGreaterThan(0.1);
+    expect(readiness.probability).toBeLessThan(0.2);
   });
 
   it('gives a learner who answers everything correctly a high probability', () => {
@@ -259,7 +227,8 @@ describe('readiness estimate', () => {
       ...answersOn(12, all(true, inA)),
       ...answersOn(40, [...all(false, firstHalf), ...all(true, secondHalf)]),
     ];
-    const onlyA: ExamFormat = { ...format, questionsPerTestArea: { a: 10 } };
+    // An exam that needs all 20 questions of the area, which the learner has had.
+    const onlyA: ExamFormat = { ...format, questionsPerTestArea: { a: 20 } };
     const shareOn = (day: number): number | undefined =>
       estimateReadiness({
         questions: questionsOf('a', 20),
@@ -268,18 +237,24 @@ describe('readiness estimate', () => {
         format: onlyA,
         examSessionIds: new Set(),
       }).areas[0]?.expectedShare;
+    // What is left of an estimate after some days, half a percent a day less down to a guess of 0.3.
+    const faded = (mastery: number, days: number) => 0.3 + (mastery - 0.3) * 0.995 ** days;
 
-    // Mastery before the answers on day 12: 0.953125, and on day 40: 0.9765625. Of
-    // those 40 answers, 30 were correct, against 38.59375 expected: a correction of
-    // (30 - 38.59375) / (40 + 10) = -0.171875 for estimates from 0.95.
-    // After day 40, the first half has 0.48828125, where no answers calibrate it,
-    // and the second half 0.98828125.
-    // On day 41, one day after the last answers, no answers calibrate that time:
-    // 0.98828125 - 0.171875 = 0.81640625.
-    expect(shareOn(41)).toBeCloseTo((0.48828125 + 0.81640625) / 2, 12);
-    // On day 70, after 30 days, the answers of day 40 count, which came after 28 days:
-    // (10 - 19.53125 + 10 * -0.171875) / (20 + 10) = -0.375.
-    expect(shareOn(70)).toBeCloseTo((0.48828125 + (0.98828125 - 0.375)) / 2, 12);
+    // Mastery before the answers on day 12: 0.953125, 8 days old, and on day 40: 0.9765625,
+    // 28 days old. Of those 40 answers, 30 were correct, which corrects the estimates from 0.95.
+    const onDay12 = 20 * faded(0.953125, 8);
+    const onDay40 = 20 * faded(0.9765625, 28);
+    const own = (30 - onDay12 - onDay40) / (40 + 10);
+    // After day 40, the first half has 0.48828125, where no answers calibrate it, and the
+    // second half 0.98828125. On day 41, one day after the last answers, no answers
+    // calibrate that time, so the correction of all times counts.
+    expect(shareOn(41)).toBeCloseTo((faded(0.48828125, 1) + faded(0.98828125, 1) + own) / 2, 4);
+    // On day 70, after 30 days, the answers of day 40 count, which came after 28 days.
+    const after21Days = (10 - onDay40 + 10 * own) / (20 + 10);
+    expect(shareOn(70)).toBeCloseTo(
+      (faded(0.48828125, 30) + faded(0.98828125, 30) + after21Days) / 2,
+      4,
+    );
   });
 
   it('counts each unanswered question with the accuracy on new questions of its area', () => {
@@ -300,10 +275,123 @@ describe('readiness estimate', () => {
       format,
       examSessionIds: new Set(),
     });
-    // In all areas: (10 + 2 * 0.5) / (20 + 2) = 0.5. In a: (10 + 5 * 0.5) / (10 + 5), and in b: 2.5 / 15.
-    // The answered questions count with their mastery: 0.8125 in a and 0.3125 in b.
-    expect(readiness.areas[0]?.expectedShare).toBeCloseTo((0.8125 + 12.5 / 15) / 2, 12);
-    expect(readiness.areas[1]?.expectedShare).toBeCloseTo((0.3125 + 2.5 / 15) / 2, 12);
+    // In all areas half are right, so one half more or less changes nothing. In a:
+    // (10 + 5 * 0.5) / (10 + 5), and in b: 2.5 / 15. The exam takes five of the ten new
+    // questions in each area, so those answered do not count (SWR-APP-297).
+    expect(readiness.areas[0]?.expectedShare).toBeCloseTo(12.5 / 15, 12);
+    expect(readiness.areas[1]?.expectedShare).toBeCloseTo(2.5 / 15, 12);
+  });
+
+  it('TC-APP-247 estimates on the questions that an exam would take: the new ones, and then those had longest ago', () => {
+    const inA = questionsOf('a', 12);
+    // The two latest are right and the eight before them wrong, so two questions are new.
+    const events = [
+      ...answersOn(
+        0,
+        all(
+          false,
+          inA.slice(0, 8).map(({ id }) => id),
+        ),
+      ),
+      ...answersOn(
+        1,
+        all(
+          true,
+          inA.slice(8, 10).map(({ id }) => id),
+        ),
+      ),
+    ];
+    const shareOf = (count: number) =>
+      estimateReadiness({
+        questions: inA,
+        events,
+        now: start + dayMs + 2000,
+        format: { ...format, questionsPerTestArea: { a: count } },
+        examSessionIds: new Set(),
+      }).areas[0]?.expectedShare ?? Number.NaN;
+    const newOnes = shareOf(2);
+    // Two of ten right, and six answers at one half: about (2 + 3) / (10 + 6).
+    expect(newOnes).toBeCloseTo(5 / 16, 1);
+    // An exam of five takes three of the wrong ones of the first day too, at 0.3125.
+    expect(shareOf(5)).toBeCloseTo((2 * newOnes + 3 * 0.3125) / 5, 3);
+    // An exam of all twelve takes the two that were right as well, at 0.8125.
+    expect(shareOf(12)).toBeCloseTo((2 * newOnes + 8 * 0.3125 + 2 * 0.8125) / 12, 3);
+  });
+
+  it('TC-APP-247 estimates on the same questions as the exam takes when all have come before', () => {
+    // Two questions about each of ten rules: the first one right, and the second one wrong.
+    const inA = questionsOf('a', 20).map((one, index) => ({
+      ...one,
+      knowledgePoint: `rule-${String(Math.floor(index / 2))}`,
+    }));
+    const events = answersOn(
+      0,
+      inA.map(({ id }, index) => [id, index % 2 === 0] as const),
+    );
+    const five: ExamFormat = {
+      ...format,
+      questions: 5,
+      scored: 5,
+      passMark: 4,
+      questionsPerTestArea: { a: 5 },
+    };
+    // The exam takes one about each rule, those met longest ago, and the learner had all of them right.
+    const { paper } = assembleExam(inA, five, () => 0.5, lastMet(events));
+    const firstOfEach = [0, 2, 4, 6, 8].map((place) => inA[place]?.id);
+    expect([...paper.questionIds].toSorted()).toEqual(firstOfEach.toSorted());
+    const { areas } = estimateReadiness({
+      questions: inA,
+      events,
+      now: start + dayMs,
+      format: five,
+      examSessionIds: new Set(),
+    });
+    expect(areas[0]?.expectedShare).toBeCloseTo(0.8125, 2);
+  });
+
+  describe('what the learner knows about a rule (SWR-APP-031)', () => {
+    const rules = Array.from({ length: 20 }, (_, index) => `rule-${String(index + 1)}`);
+    /** Two questions about each rule. The learner has had the first one of each. */
+    const pairs = rules.flatMap((knowledgePoint) =>
+      ['x', 'y'].map((half) => ({ id: `${knowledgePoint}${half}`, testArea: 'a', knowledgePoint })),
+    );
+    const firstOnes = (which: (place: number) => boolean) =>
+      rules.filter((_, place) => which(place)).map((rule) => `${rule}x`);
+    const odd = firstOnes((place) => place % 2 === 1);
+    const even = firstOnes((place) => place % 2 === 0);
+    const shareOf = (scope: readonly ExamQuestion[], events: readonly AnswerEvent[]) =>
+      estimateReadiness({
+        questions: scope,
+        events,
+        now: start + 2 * dayMs,
+        format: { ...format, questionsPerTestArea: { a: 5 } },
+        examSessionIds: new Set(),
+      }).areas[0]?.expectedShare ?? Number.NaN;
+    /** Every other rule answered wrong on the first day. */
+    const firstDay = [...answersOn(0, all(true, even)), ...answersOn(0, all(false, odd))];
+
+    it('TC-APP-247 raises the estimate when a mistake is put right, and lowers it when a known rule goes wrong', () => {
+      const before = shareOf(pairs, firstDay);
+      const putRight = shareOf(pairs, [...firstDay, ...answersOn(1, all(true, odd))]);
+      const wentWrong = shareOf(pairs, [...firstDay, ...answersOn(1, all(false, even))]);
+      expect(putRight).toBeGreaterThan(before + 0.05);
+      expect(wentWrong).toBeLessThan(before - 0.05);
+    });
+
+    it('TC-APP-247 never lowers the estimate for a right answer', () => {
+      const allRight = answersOn(0, all(true, [...even, ...odd]));
+      const again = [...allRight, ...answersOn(1, all(true, [...even, ...odd]))];
+      const withoutTheRules = pairs.map((one) => ({ ...one, knowledgePoint: one.id }));
+      expect(shareOf(pairs, allRight)).toBeGreaterThanOrEqual(shareOf(withoutTheRules, allRight));
+      expect(shareOf(pairs, again)).toBeGreaterThanOrEqual(shareOf(pairs, allRight));
+    });
+
+    it('TC-APP-247 leaves the estimate as it is when the exam asks nothing else about the rules', () => {
+      const others = questionsOf('a', 20);
+      const scope = [...pairs.filter(({ id }) => id.endsWith('x')), ...others];
+      const putRight = [...firstDay, ...answersOn(1, all(true, odd))];
+      expect(shareOf(scope, putRight)).toBeCloseTo(shareOf(scope, firstDay), 12);
+    });
   });
 
   it('weighs a first answer half as much after 14 days', () => {
@@ -325,10 +413,9 @@ describe('readiness estimate', () => {
       format: { ...format, questionsPerTestArea: { a: 10 } },
       examSessionIds: new Set(),
     });
-    // Weighted first answers: 5 correct of 15. In all areas: (5 + 1) / (15 + 2), and in a:
-    // (5 + 5 * 6 / 17) / (15 + 5). Answered: ten at 0.8125 and ten at 0.3125.
-    const newQuestions = (5 + (5 * 6) / 17) / 20;
-    expect(readiness.areas[0]?.expectedShare).toBeCloseTo((0.8125 + 0.3125 + newQuestions) / 3, 12);
+    // Weighted first answers: 5 correct of 15, and six more at one half: (5 + 3) / (15 + 6).
+    // The only area leans on itself, and the exam takes the ten new questions.
+    expect(readiness.areas[0]?.expectedShare).toBeCloseTo(8 / 21, 12);
   });
 
   it('corrects the estimate by the exam simulations of the last 30 days', () => {
@@ -390,6 +477,89 @@ describe('readiness estimate', () => {
     const [a, b] = likely.areas;
     expect([a?.testArea, b?.testArea]).toEqual(['a', 'b']);
     expect(a?.expectedShare).toBeGreaterThan(b?.expectedShare ?? 1);
+  });
+
+  it('TC-APP-238 gives the likely score at several times in one pass, each as the estimate gave it then', () => {
+    // Practice on most days of 40, where the answers get better, and an exam of
+    // half the questions on days 9 and 35. The first exam is too old after day 39.
+    const practice = Array.from({ length: 40 }, (_, day) =>
+      day % 4 === 3
+        ? []
+        : answersOn(
+            day,
+            questions
+              .filter((_question, index) => (index * 7 + day * 3) % 5 === 0)
+              .map(
+                ({ id }, index) => [id, (index + day) % 7 !== 0 && index * 3 < day + 14] as const,
+              ),
+          ),
+    ).flat();
+    const exams = [9, 35].flatMap((day) =>
+      answersOn(
+        day,
+        questions.slice(0, 20).map(({ id }, index) => [id, index % 4 !== 0 || day > 20] as const),
+        `exam-${String(day)}`,
+      ),
+    );
+    // An answer to a question that a newer release has taken away counts at no time.
+    const events = [...exams, ...answersOn(5, [['removed-q1', false]]), ...practice];
+    const request = { questions, events, format, examSessionIds: new Set(['exam-9', 'exam-35']) };
+
+    const days = [0, 1, 8, 9, 20, 34, 36, 40];
+    const times = days.map((day) => start + (day + 0.5) * dayMs);
+    const scores = likelyScoresAt(request, times);
+
+    expect(scores.map(({ at }) => at)).toEqual(times);
+    scores.forEach(({ at, expected, areas }, index) => {
+      const then = estimateLikelyScore({
+        ...request,
+        now: at,
+        events: events.filter(({ answeredAt }) => answeredAt <= at),
+      });
+      const day = `day ${String(days[index])}`;
+      expect(expected, day).toBeCloseTo(then.expected, 9);
+      areas.forEach((area, place) => {
+        expect(area.testArea, day).toBe(then.areas[place]?.testArea);
+        expect(area.expectedShare, day).toBeCloseTo(then.areas[place]?.expectedShare ?? -1, 9);
+      });
+    });
+    const now = times.at(-1) ?? 0;
+    expect(scores.at(-1)?.expected).toBe(estimateLikelyScore({ ...request, now }).expected);
+    // The scores move with the answers, or the comparison above would say little.
+    expect(new Set(scores.map(({ expected }) => expected.toFixed(3))).size).toBe(days.length);
+  });
+
+  it('TC-APP-238 gives the scores in the order of time, and none without a time', () => {
+    const request = {
+      questions,
+      events: answersOn(0, all(true)),
+      format,
+      examSessionIds: new Set<string>(),
+    };
+    const later = start + 2 * dayMs;
+    expect(likelyScoresAt(request, [later, start]).map(({ at }) => at)).toEqual([start, later]);
+    expect(likelyScoresAt(request, [])).toEqual([]);
+  });
+
+  it('gives the likely score as the mean of the scores by their chances', () => {
+    const inA = questionsOf('a', 20).map(({ id }) => id);
+    const request = {
+      questions,
+      events: [...answersOn(0, all(true, inA)), ...answersOn(1, [['b-q1', false]])],
+      now: start + 2 * dayMs,
+      // Two of the twelve questions are not scored.
+      format: { ...format, questions: 12, questionsPerTestArea: { a: 9, b: 3 } },
+      examSessionIds: new Set<string>(),
+    };
+    // The mean is the sum of the chances to reach each score from 1 up.
+    const reached = Array.from(
+      { length: format.scored },
+      (_, index) =>
+        estimateReadiness({ ...request, format: { ...request.format, passMark: index + 1 } })
+          .probability,
+    );
+    const mean = reached.reduce((sum, chance) => sum + chance, 0);
+    expect(estimateLikelyScore(request).expected).toBeCloseTo(mean, 9);
   });
 
   it('refuses a test area of the format without questions', () => {

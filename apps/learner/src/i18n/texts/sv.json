@@ -141,6 +141,10 @@
       "title": "Alla skyltar ingår i premium",
       "text": "Med premium övar du på alla."
     },
+    "score": {
+      "title": "Din poäng ingår i premium",
+      "text": "Den behöver fler frågor än de som är gratis."
+    },
     "progress": {
       "title": "Framsteg kräver ett konto",
       "text": "Med ett gratis konto ser du hur det går."
@@ -284,6 +288,8 @@
       "allAreas": "Alla områden",
       "gain": "{{before}} % till {{after}} % rätt",
       "gainSpoken": "{{area}}: från {{before}} % till {{after}} % rätt. Godkänt är {{pass}} %.",
+      "same": "Fortsatt {{share}} % rätt",
+      "sameSpoken": "{{area}}: fortsatt {{share}} % rätt. Godkänt är {{pass}} %.",
       "added_one": "{{count}} ny",
       "added_other": "{{count}} nya",
       "mistakesRow": "{{questions}}, {{added}}",
@@ -564,26 +570,90 @@
     }
   },
   "progress": {
-    "title": "Framsteg",
-    "readiness": "Chans att klara provet",
-    "needed_one": "Svara på {{count}} fråga till, så ser du din chans att klara provet.",
-    "needed_other": "Svara på {{count}} frågor till, så ser du din chans att klara provet.",
-    "neededRule": "Uppskattningen kräver svar på minst {{total}} frågor, varav minst {{perArea}} i varje provområde.",
-    "withPremium": "Med premium ser du din chans att klara provet.",
-    "probability": "{{percent}} %",
-    "estimateNote": "En uppskattning från dina svar och dina prov de senaste 30 dagarna. Den är ingen garanti.",
-    "expectedPerArea": "Väntat resultat per provområde",
-    "expectedShare": "{{percent}} % rätt väntas",
-    "perArea": "Dina svar per provområde",
-    "noAnswers": "Inga svar ännu",
-    "answered_one": "{{count}} fråga besvarad",
-    "answered_other": "{{count}} frågor besvarade",
-    "shareCorrect": "{{percent}} % rätt i det senaste svaret",
-    "changeUp_one": "Upp {{count}} procentenhet på 30 dagar",
-    "changeUp_other": "Upp {{count}} procentenheter på 30 dagar",
-    "changeDown_one": "Ned {{count}} procentenhet på 30 dagar",
-    "changeDown_other": "Ned {{count}} procentenheter på 30 dagar",
-    "changeNone": "Oförändrat på 30 dagar"
+    "status": {
+      "left_one": "{{count}} rätt kvar till godkänt",
+      "left_other": "{{count}} rätt kvar till godkänt",
+      "over_one": "{{count}} rätt över godkänt",
+      "over_other": "{{count}} rätt över godkänt",
+      "atPass": "Precis på godkänt",
+      "provklar": "Provklar sedan {{day}}"
+    },
+    "chance": {
+      "today": "Idag skulle du klara provet",
+      "less": "mindre än 1 gång av 10.",
+      "times_one": "{{count}} gång av 10.",
+      "times_other": "{{count}} gånger av 10.",
+      "more": "mer än 9 gånger av 10.",
+      "needed_one": "Svara på {{count}} fråga till,",
+      "needed_other": "Svara på {{count}} frågor till,",
+      "neededThen": "så ser du din chans.",
+      "free": "Du ser också hur ofta\ndu skulle klara provet."
+    },
+    "first": {
+      "of": "av {{total}} svar",
+      "left_one": "{{count}} svar till din första bild",
+      "left_other": "{{count}} svar till din första bild",
+      "minutes_one": "Ungefär {{count}} minut till,",
+      "minutes_other": "Ungefär {{count}} minuter till,",
+      "then": "så ser du var du står."
+    },
+    "development": {
+      "title": "Din utveckling",
+      "up_one": "Upp {{count}} rätt",
+      "up_other": "Upp {{count}} rätt",
+      "down_one": "Ner {{count}} rätt",
+      "down_other": "Ner {{count}} rätt",
+      "sinceDay": "sedan {{day}}",
+      "sinceWindow": "på 30 dagar",
+      "sameDay": "Samma som den {{day}}",
+      "sameWindow": "Samma som för 30 dagar sedan",
+      "grows": "Kurvan växer för varje dag du övar.",
+      "passFrom": "Godkänt från {{passMark}}",
+      "spoken": "Din troliga poäng från {{day}} till idag: från {{first}} till {{last}}.",
+      "exams": "Dina prov: {{scores}} rätt."
+    },
+    "areas": {
+      "up_one": "Upp {{count}} procentenhet",
+      "up_other": "Upp {{count}} procentenheter",
+      "down_one": "Ner {{count}} procentenhet",
+      "down_other": "Ner {{count}} procentenheter",
+      "missing_one": "{{count}} svar till",
+      "missing_other": "{{count}} svar till",
+      "answers_one": "{{count}} svar",
+      "answers_other": "{{count}} svar",
+      "right": "rätt",
+      "none": "Inga svar än"
+    },
+    "area": {
+      "up": "Upp från {{percent}} %",
+      "down": "Ner från {{percent}} %",
+      "same": "Oförändrat",
+      "first": "Första bilden",
+      "firstWhen": "kom idag",
+      "needed": "behövs i området",
+      "answered": "frågor besvarade",
+      "behind": "Här sitter felen",
+      "noMistakes": "Inga fel kvar här",
+      "close": "Stäng"
+    },
+    "grow": {
+      "title": "Så växer bilden",
+      "after_one": "Efter {{count}} svar",
+      "after_other": "Efter {{count}} svar",
+      "score": "Din troliga poäng på provet.",
+      "daily": "Dag för dag",
+      "curve": "Din utveckling som en kurva.",
+      "chance": "Din chans att klara provet."
+    },
+    "how": {
+      "title": "Så räknar vi",
+      "answers": "Dina svar",
+      "answersLine": "De nyaste väger mest.",
+      "examsLine": "De senaste 30 dagarna räknas med.",
+      "why": "Varför 9 av 10?",
+      "whyLine": "Med trolig poäng {{passMark}} klarar du provet drygt varannan gång. Därför är du provklar först vid 9 av 10.",
+      "note": "Bilden blir säkrare för varje svar. Den är en uppskattning och inget löfte."
+    }
   },
   "legal": {
     "privacyNotice": "Integritetsmeddelande",
@@ -673,7 +743,7 @@
       "gained_other": "Du kan {{count}} skyltar till.",
       "started_one": "{{count}} skylt är på väg.",
       "started_other": "{{count}} skyltar är på väg.",
-      "comeBack": "De du missade kommer först nästa gång.",
+      "comeBack": "De du missade kommer igen nästa gång.",
       "kept": "Du minns dem fortfarande.",
       "signs": "Skyltarna i omgången",
       "more_one": "Öva {{count}} till",

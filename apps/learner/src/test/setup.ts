@@ -132,9 +132,9 @@ function mockWorklets() {
 function mockReanimated() {
   const { View } = jest.requireActual<{ View: unknown }>('react-native');
   const { useRef } = jest.requireActual<{ useRef: <T>(value: T) => { current: T } }>('react');
-  function useSharedValue<T>(initial: T) {
+  function hold<T>(initial: T) {
     const holder = { value: initial };
-    return useRef({
+    return {
       get value() {
         return holder.value;
       },
@@ -145,8 +145,9 @@ function mockReanimated() {
       set: (next: T) => {
         holder.value = next;
       },
-    }).current;
+    };
   }
+  const useSharedValue = <T>(initial: T) => useRef(hold(initial)).current;
   const { ScrollView } = jest.requireActual<{ ScrollView: unknown }>('react-native');
   const createAnimatedComponent = (component: unknown) => component;
   const curve = (t: number) => t;
@@ -171,6 +172,7 @@ function mockReanimated() {
     default: { View, ScrollView, createAnimatedComponent },
     createAnimatedComponent,
     useSharedValue,
+    makeMutable: hold,
     useAnimatedStyle: (updater: () => object) => updater(),
     useAnimatedProps: (updater: () => object) => updater(),
     useAnimatedRef: () => useRef(null),

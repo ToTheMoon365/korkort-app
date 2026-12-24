@@ -414,7 +414,7 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
     await press('Logga in');
     await signInWithCode();
 
-    expect(await screen.findByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
     expect(screen).toHavePathname('/progress');
   });
 

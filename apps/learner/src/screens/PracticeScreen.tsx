@@ -16,7 +16,6 @@ import { UnlockRow } from '../access/UnlockRow';
 import { useOffer } from '../access/useAccess';
 import type { Offer } from '../access/offer';
 import { BookBar, PartTag } from '../book/BookBar';
-import { BookFooter } from '../book/BookFooter';
 import { useCountWord } from '../book/stateWords';
 import { readConversations } from '../coach/conversations';
 import { AppText } from '../design/AppText';
@@ -35,11 +34,10 @@ import {
 } from '../design/tokens';
 import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
 import { examOfferOf, type ExamOffer } from '../exam/examOffer';
-import { useExamStart } from '../exam/useExamStart';
+import { answersTowards } from '../home/home';
 import { PartDrawing } from '../home/PartDrawing';
 import { partColours } from '../home/parts';
-import { textIn } from '../i18n/contentText';
-import type { Language } from '../i18n/languages';
+import { areaNameIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
 import { HeroCard, ProgressMeter, Segments } from '../practice/HeroCard';
@@ -56,6 +54,7 @@ import {
   SavedDrawing,
 } from '../practice/PracticeDrawings';
 import { practicePageOf, type PracticeArea, type PracticePage } from '../practice/practicePage';
+import { StartFooter } from '../practice/StartFooter';
 import { useStartPractice } from '../practice/useStartPractice';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
@@ -104,7 +103,7 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
     format,
     now: Date.now(),
   };
-  const { answered } = readinessData(request);
+  const answers = answersTowards(readinessData(request), offer === 'free tier');
   // The shares are those of the likely score, which stands for an exam that the package can assemble (SWR-APP-174).
   const estimate =
     examShortfalls(questions, format).length === 0 ? estimateLikelyScore(request).areas : undefined;
@@ -112,12 +111,12 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
     page: practicePageOf({
       testAreas: release.definition.testAreas.map((area) => area.id),
       offered,
-      answered,
+      answers,
       freeAnswered: offer === 'free tier' ? countAnswered(offered, request.events) : undefined,
       estimate,
       pass: format.passMark / format.scored,
     }),
-    answered,
+    answers,
     all: questions.length,
     offered: offered.length,
     mistakes: countMistakes(db, packageId, offer),
@@ -128,14 +127,13 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
 
 function PracticeOfPackage({ release }: { release: InstalledRelease }) {
   const { t } = useTranslation();
-  const { direction, language } = useLanguage();
+  const { direction } = useLanguage();
   const router = useRouter();
   const db = useStore();
   const offer = useOffer();
   const explainLock = useExplainLock();
   const fit = useFit();
   const countWord = useCountWord();
-  const examStart = useExamStart(release);
   const start = useStartPractice(release.package);
   const format = release.definition.examFormat;
   const pass = format.passMark / format.scored;
@@ -189,7 +187,7 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             }),
           })}
         </AppText>
-        <Card page={page} answered={facts.answered} pass={pass} exam={exam} release={release} />
+        <Card page={page} answers={facts.answers} pass={pass} exam={exam} release={release} />
         {offer === 'free tier' ? (
           <UnlockRow
             title={t('practice.page.unlockAll', { number: facts.all })}
@@ -311,55 +309,21 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
           />
         </WhiteCard>
       </ScrollView>
-      {page.start === 'exam' ? (
-        <BookFooter
-          label={t(exam.free ? 'exam.page.startFree' : 'exam.page.start')}
-          onPress={() => {
-            examStart.open();
-          }}
-          testID="practice-exam"
-        />
-      ) : (
-        <BookFooter
-          label={
-            page.start.kind === 'area'
-              ? t('practice.page.practiseArea', {
-                  area: areaName(release, page.start.testArea, language).text,
-                })
-              : t(
-                  page.card.kind === 'free'
-                    ? 'practice.page.practiseFree'
-                    : 'practice.page.practiseMixed',
-                )
-          }
-          disabled={facts.offered === 0}
-          onPress={() => {
-            if (page.start !== 'exam') start(page.start);
-          }}
-          testID="practice-start"
-        />
-      )}
-      {examStart.sheet}
+      <StartFooter release={release} page={page} offered={facts.offered} testID="practice" />
     </View>
   );
-}
-
-/** The name of a test area in the learner's language, or its ID when the package does not know it. */
-function areaName(release: InstalledRelease, id: string, language: Language) {
-  const area = release.definition.testAreas.find((candidate) => candidate.id === id);
-  return area === undefined ? { text: id, language } : textIn(area.name, language);
 }
 
 /** The card on top: what the page's button starts, and why (SWR-APP-213). */
 function Card({
   page,
-  answered,
+  answers,
   pass,
   exam,
   release,
 }: {
   page: PracticePage;
-  answered: number;
+  answers: number;
   pass: number;
   exam: ExamOffer;
   release: InstalledRelease;
@@ -372,17 +336,17 @@ function Card({
   const practiceArt = <PartDrawing part="practice" size={56 * fit} />;
   switch (card.kind) {
     case 'first': {
-      const figure = t('practice.page.ofCount', { done: card.answered, total: card.of });
+      const figure = t('practice.page.ofCount', { done: card.answers, total: card.of });
       const line = t('practice.page.firstLine', { number: card.of });
       return (
         <HeroCard
           label={t('practice.page.startHere')}
           title={t('practice.page.mixed')}
           art={practiceArt}
-          meter={<ProgressMeter share={card.answered / card.of} />}
+          meter={<ProgressMeter share={card.answers / card.of} />}
           figure={figure}
           line={line}
-          spoken={`${t('practice.page.startHere')}: ${t('practice.page.mixed')}. ${t('practice.page.answersSpoken', { done: card.answered, total: card.of })}. ${line}`}
+          spoken={`${t('practice.page.startHere')}: ${t('practice.page.mixed')}. ${t('practice.page.answersSpoken', { done: card.answers, total: card.of })}. ${line}`}
           testID="practice-card"
         />
       );
@@ -412,15 +376,15 @@ function Card({
           title={t('practice.page.mixed')}
           art={practiceArt}
           meter={<ProgressMeter share={1} />}
-          figure={t('practice.page.answers', { number: answered })}
+          figure={t('practice.page.answers', { number: answers })}
           line={line}
-          spoken={`${t('practice.page.next')}: ${t('practice.page.mixed')}. ${t('practice.page.answers', { number: answered })}. ${line}`}
+          spoken={`${t('practice.page.next')}: ${t('practice.page.mixed')}. ${t('practice.page.answers', { number: answers })}. ${line}`}
           testID="practice-card"
         />
       );
     }
     case 'weakest': {
-      const name = areaName(release, card.testArea, language);
+      const name = areaNameIn(release.definition.testAreas, card.testArea, language);
       const percent = Math.round(100 * card.share);
       const meaning = card.share >= pass ? meaningColours.good : meaningColours.gap;
       const line = t('practice.page.weakestLine', { pass: passPercent });
@@ -483,7 +447,7 @@ function AreaRow({
 }) {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const name = areaName(release, area.id, language);
+  const name = areaNameIn(release.definition.testAreas, area.id, language);
   const open = area.questions > 0;
   const percent = area.share === undefined ? undefined : Math.round(100 * area.share);
   const spoken =
@@ -497,6 +461,8 @@ function AreaRow({
           language={name.language}
           style={[styles.areaName, !open && styles.muted]}
           numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}
         >
           {name.text}
         </ContentText>

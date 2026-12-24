@@ -16,6 +16,15 @@ export function seededRandom(seed: number): Random {
   };
 }
 
+/** A seed for `seededRandom` from a text (FNV-1a), so that the same text always gives the same order. */
+export function seedOf(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) {
+    hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193);
+  }
+  return hash >>> 0;
+}
+
 /** A copy of `items` in random order (Fisher–Yates). */
 export function shuffled<T>(items: readonly T[], random: Random): T[] {
   const copy = [...items];

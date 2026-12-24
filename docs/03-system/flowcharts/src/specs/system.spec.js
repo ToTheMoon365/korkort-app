@@ -29,7 +29,7 @@ window.SPEC = {
     { id: 'fPractice', kind: 'subsystem', x: FX(1), alignTop: 'fBook', w: FW, h: 140, title: 'Practice', text: ['S43, S07 to S10, S20, S44'], ux: 'designed', link: '05-practice/flowchart.drawio.svg' },
     { id: 'fExam', kind: 'subsystem', x: FX(2), alignTop: 'fBook', w: FW, h: 140, title: 'Exam', text: ['S33, S11 to S15'], ux: 'designed', link: '06-exam/flowchart.drawio.svg' },
     { id: 'fSigns', kind: 'subsystem', x: FX(3), alignTop: 'fBook', w: FW, h: 140, title: 'Road signs', text: ['S18, S46, S47, S19, S44'], ux: 'designed', link: '07-road-signs/flowchart.drawio.svg' },
-    { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21'], ux: 'plain', link: '08-progress/flowchart.drawio.svg' },
+    { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21, S48'], ux: 'designed', link: '08-progress/flowchart.drawio.svg' },
     { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'designed', link: '09-coach/flowchart.drawio.svg' },
     { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Locks and premium', text: ['C52, C53, S28. Payments are off'], ux: 'plain', link: '10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },

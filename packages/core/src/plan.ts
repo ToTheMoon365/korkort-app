@@ -8,6 +8,7 @@
 
 import { questionRecords, type AnswerEvent, type QuestionRecord } from './answers.ts';
 import type { ExamFormat, ExamQuestion } from './exam.ts';
+import { byLastHad, inMixedOrder, repeatGap, ruleByRule, sittingOf } from './mix.ts';
 import type { MomentState } from './moments.ts';
 import { adaptiveGroups, defaultMasteryThreshold } from './practice.ts';
 import { estimateLikelyScore, readinessData, type LikelyScore } from './progress.ts';
@@ -35,7 +36,7 @@ export const planRules = {
   weakQuestions: 10,
   repetitionQuestions: 10,
   /** The answers after which the order follows the test areas (SWR-APP-166, SWR-APP-191). */
-  answeredForOrder: 20,
+  answersForOrder: 20,
   /** Provklar (SWR-APP-171). */
   provklarReadiness: 0.9,
   /** A warm-up after this many days without study (SWR-APP-169). */
@@ -119,8 +120,8 @@ export interface DayOrder {
 export interface DayOrderRequest {
   today: number;
   moments: readonly PlanMoment[];
-  /** The questions of the package that the learner has answered. */
-  answered: number;
+  /** The learner's answers to questions of the package. */
+  answers: number;
   /** The expected share of correct answers of each test area (SWR-APP-032). */
   areaShares: ReadonlyMap<string, number> | undefined;
 }
@@ -133,7 +134,7 @@ export interface DayOrderRequest {
  * the order follows the test areas.
  */
 export function orderOfTheDay(kept: DayOrder | undefined, request: DayOrderRequest): DayOrder {
-  const byArea = request.answered >= planRules.answeredForOrder && request.areaShares !== undefined;
+  const byArea = request.answers >= planRules.answersForOrder && request.areaShares !== undefined;
   if (
     kept?.day === request.today &&
     kept.byArea === byArea &&
@@ -242,9 +243,9 @@ export function isProvklar(needed: number, probability: number): boolean {
 export function likelyAtPassMark(
   likely: LikelyScore,
   format: ExamFormat,
-  answered: number,
+  answers: number,
 ): boolean {
-  return answered >= planRules.answeredForOrder && Math.round(likely.expected) >= format.passMark;
+  return answers >= planRules.answersForOrder && Math.round(likely.expected) >= format.passMark;
 }
 
 // Minutes, the daily goal, the phase and the status
@@ -405,7 +406,7 @@ export type PlanPhase =
 export interface PhaseRequest {
   today: number;
   testDay: number | undefined;
-  answered: number;
+  answers: number;
   provklar: boolean;
   likelyAtPass: boolean;
   /** Whether every moment has been checked. */
@@ -414,9 +415,9 @@ export interface PhaseRequest {
 
 /** The learner's phase (SWR-APP-191). */
 export function planPhase(request: PhaseRequest): PlanPhase {
-  const { today, testDay, answered, provklar } = request;
+  const { today, testDay, answers, provklar } = request;
   if (testDay === today) return 'test day';
-  if (answered < planRules.answeredForOrder) return 'getting started';
+  if (answers < planRules.answersForOrder) return 'getting started';
   if (provklar) return 'keeping in form';
   if (inExamTraining(request)) return 'exam training';
   return 'moments';
@@ -717,7 +718,7 @@ function afterStep(request: StepRequest, step: PlanStep): StepRequest {
 
 export interface FillRequest {
   /** The questions of the package in the installed release. */
-  scope: readonly string[];
+  scope: readonly ExamQuestion[];
   events: readonly AnswerEvent[];
   now: number;
 }
@@ -727,13 +728,15 @@ export interface FillRequest {
  * whose latest answer was wrong, the oldest mistake first, and then those
  * whose mastery estimate is below the threshold (SWR-APP-025), the lowest
  * first. A question answered right whose repetition is due is no weak spot;
- * the warm-up and the steps when provklar repeat those.
+ * the warm-up and the steps when provklar repeat those. The questions among
+ * the learner's latest 20 of this sitting come after the others, so that two
+ * steps after each other are not about the same ones (SWR-APP-299).
  */
 export function weakQuestions(request: FillRequest): string[] {
   const records = questionRecords(request.events);
   const wrong: QuestionRecord[] = [];
   const unsure: QuestionRecord[] = [];
-  for (const id of request.scope) {
+  for (const { id } of request.scope) {
     const record = records.get(id);
     if (record === undefined) continue;
     if (!record.last.correct) wrong.push(record);
@@ -741,12 +744,28 @@ export function weakQuestions(request: FillRequest): string[] {
   }
   wrong.sort((a, b) => a.last.answeredAt - b.last.answeredAt);
   unsure.sort((a, b) => a.mastery - b.mastery);
-  return [...wrong, ...unsure].map((record) => record.last.questionId);
+  const ids = [...wrong, ...unsure].map((record) => record.last.questionId);
+  return justAskedLast(ids, (id) => id, request);
+}
+
+/** The questions with those among the learner's latest 20 of this sitting last, and otherwise in their order. */
+function justAskedLast<Item>(
+  items: readonly Item[],
+  idOf: (item: Item) => string,
+  { events, now }: FillRequest,
+): Item[] {
+  const latest = sittingOf(events, '', now).slice(-repeatGap);
+  const asked = new Set(latest.map((event) => event.questionId));
+  return [
+    ...items.filter((item) => !asked.has(idOf(item))),
+    ...items.filter((item) => asked.has(idOf(item))),
+  ];
 }
 
 /**
  * The questions of a warm-up (SWR-APP-180): 10 whose latest answer was right,
- * or `count`, those due for repetition first, at random within each group.
+ * or `count`, those due for repetition first and then those that the learner
+ * had longest ago, in the order of the mix.
  */
 export function warmUpQuestions(
   request: FillRequest,
@@ -754,60 +773,94 @@ export function warmUpQuestions(
   count: number = planRules.warmUpQuestions,
 ): string[] {
   const records = questionRecords(request.events);
-  const due: string[] = [];
-  const other: string[] = [];
-  for (const id of request.scope) {
-    const record = records.get(id);
+  const due: ExamQuestion[] = [];
+  const other: ExamQuestion[] = [];
+  for (const question of request.scope) {
+    const record = records.get(question.id);
     if (record?.last.correct !== true) continue;
     const isDue = request.now >= record.last.answeredAt + record.intervalDays * dayMs;
-    (isDue ? due : other).push(id);
+    (isDue ? due : other).push(question);
   }
-  return [...shuffled(due, random), ...shuffled(other, random)].slice(0, count);
+  return mixOf([...shuffled(due, random), ...byLastHad(other, records)], request, random, count);
 }
 
 /**
  * The 10 questions of a step when provklar (SWR-APP-169), or `count` for
  * the steps of repetition that Din plan shows as one (D-168): those due for
- * repetition first, then as adaptive practice orders them (SWR-APP-025).
+ * repetition first, then new ones, and then the others as adaptive practice
+ * orders them (SWR-APP-025), in the order of the mix.
  */
 export function repetitionQuestions(
   request: FillRequest,
   random: Random,
   count: number = planRules.repetitionQuestions,
 ): string[] {
+  const records = questionRecords(request.events);
   const groups = adaptiveGroups({ ...request, sessionId: '' });
-  return [groups.due, groups.weak, groups.unanswered, groups.mastered]
-    .flatMap((group) => shuffled(group, random))
-    .slice(0, count);
+  const first = [
+    ...shuffled(groups.missed, random),
+    ...shuffled(groups.due, random),
+    ...shuffled(groups.unanswered, random),
+    ...byLastHad(groups.weak, records),
+    ...byLastHad(groups.mastered, records),
+  ];
+  // What the learner had just now comes only when nothing else fills the step.
+  const taken = new Set(first);
+  const rest = request.scope.filter((question) => !taken.has(question));
+  return mixOf([...first, ...byLastHad(rest, records)], request, random, count);
+}
+
+/** The first `count` of the questions, with those that the learner had just now last, in the order of the mix. */
+function mixOf(
+  questions: readonly ExamQuestion[],
+  request: FillRequest,
+  random: Random,
+  count: number,
+): string[] {
+  const picked = justAskedLast(questions, (question) => question.id, request).slice(0, count);
+  return inMixedOrder(picked, random).map((question) => question.id);
 }
 
 /**
  * The questions of the first step of a learner who has studied some
  * (SWR-APP-158): 20 from all test areas, or `count`, taken from each area in
- * turn, so that the areas are as even as their questions allow, at random
- * within each area.
+ * turn, so that the areas are as even as their questions allow. Within each
+ * area those that the learner has not had come first, at random and one about
+ * each rule before a second about any, and then those that they had longest
+ * ago. They come in the order of the mix.
  */
 export function questionsFromAllAreas(
-  questions: readonly { id: string; testArea: string }[],
+  questions: readonly ExamQuestion[],
+  events: readonly AnswerEvent[],
   random: Random,
   count: number = planRules.firstStepQuestions,
 ): string[] {
-  const byArea = new Map<string, string[]>();
+  const records = questionRecords(events);
+  const byArea = new Map<string, ExamQuestion[]>();
   for (const question of questions) {
-    const ids = byArea.get(question.testArea) ?? [];
-    ids.push(question.id);
-    byArea.set(question.testArea, ids);
+    byArea.set(question.testArea, [...(byArea.get(question.testArea) ?? []), question]);
   }
-  const queues = [...byArea.values()].map((ids) => shuffled(ids, random));
+  const queues = [...byArea.values()].map((inArea) => [
+    ...ruleByRule(
+      shuffled(
+        inArea.filter(({ id }) => !records.has(id)),
+        random,
+      ),
+    ),
+    ...byLastHad(
+      inArea.filter(({ id }) => records.has(id)),
+      records,
+    ),
+  ]);
   const longest = Math.max(0, ...queues.map((queue) => queue.length));
-  const picked: string[] = [];
+  const picked: ExamQuestion[] = [];
   for (let round = 0; round < longest; round += 1) {
     for (const queue of queues) {
-      const id = queue[round];
-      if (id !== undefined && picked.length < count) picked.push(id);
+      const question = queue[round];
+      if (question !== undefined && picked.length < count) picked.push(question);
     }
   }
-  return picked;
+  return inMixedOrder(picked, random).map((question) => question.id);
 }
 
 // ---------------------------------------------------------------------------
@@ -857,7 +910,7 @@ export interface KeptGoal {
 export interface Plan {
   order: DayOrder;
   momentOfNow: string | undefined;
-  answered: number;
+  answers: number;
   likely: LikelyScore;
   provklar: boolean;
   likelyAtPass: boolean;
@@ -893,16 +946,16 @@ export function planOfTheDay(request: PlanRequest): Plan {
   });
   const data = readinessData({ questions: request.questions, events, now, format });
   const provklar = isProvklar(data.needed, likely.probability);
-  const atPass = likelyAtPassMark(likely, format, data.answered);
+  const atPass = likelyAtPassMark(likely, format, data.answers);
   const allMomentsDone = allChecked(moments, states);
   const order = orderOfTheDay(request.keptOrder, {
     today,
     moments,
-    answered: data.answered,
+    answers: data.answers,
     areaShares: new Map(likely.areas.map((area) => [area.testArea, area.expectedShare])),
   });
   const weak = weakQuestions({
-    scope: request.questions.map((question) => question.id),
+    scope: request.questions,
     events,
     now,
   });
@@ -933,7 +986,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
   const phase = planPhase({
     today,
     testDay,
-    answered: data.answered,
+    answers: data.answers,
     provklar,
     likelyAtPass: atPass,
     allMomentsDone,
@@ -983,7 +1036,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
   return {
     order,
     momentOfNow: momentOfNow(stepRequest),
-    answered: data.answered,
+    answers: data.answers,
     likely,
     provklar,
     likelyAtPass: atPass,

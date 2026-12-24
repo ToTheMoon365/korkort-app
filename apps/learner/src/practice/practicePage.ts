@@ -11,7 +11,7 @@ import type { PracticeScope } from './session';
 /** What the card on top of Övning names, which the page's button starts (SWR-APP-213). */
 type PracticeCard =
   /** Before the 20th answer: questions from every test area, and the answers so far of the 20. */
-  | { kind: 'first'; answered: number; of: number }
+  | { kind: 'first'; answers: number; of: number }
   /** Before it in the free version, whose few questions never reach the 20: the free questions answered (SWR-APP-266). */
   | { kind: 'free'; answered: number; of: number }
   /**
@@ -39,8 +39,8 @@ export interface PracticePageFacts {
   testAreas: readonly string[];
   /** The test area of each question that the learner may practise (SWR-APP-096). */
   offered: readonly { testArea: string }[];
-  /** The questions of the package that the learner has answered. */
-  answered: number;
+  /** The learner's answers that count towards the likely score (`answersTowards`). */
+  answers: number;
   /** In the free version, how many of the questions that the learner may practise they have answered. */
   freeAnswered?: number;
   /**
@@ -74,7 +74,7 @@ export function practicePageOf(facts: PracticePageFacts): PracticePage {
     counts.set(question.testArea, (counts.get(question.testArea) ?? 0) + 1);
   }
   const shares =
-    facts.answered >= likelyScoreFrom && facts.estimate !== undefined
+    facts.answers >= likelyScoreFrom && facts.estimate !== undefined
       ? new Map(facts.estimate.map((area) => [area.testArea, area.expectedShare]))
       : undefined;
   const inOrder = facts.testAreas.map((id) => ({
@@ -85,10 +85,10 @@ export function practicePageOf(facts: PracticePageFacts): PracticePage {
   if (shares === undefined) {
     return {
       card:
-        facts.answered >= likelyScoreFrom
+        facts.answers >= likelyScoreFrom
           ? { kind: 'mixed' }
           : facts.freeAnswered === undefined
-            ? { kind: 'first', answered: facts.answered, of: likelyScoreFrom }
+            ? { kind: 'first', answers: facts.answers, of: likelyScoreFrom }
             : { kind: 'free', answered: facts.freeAnswered, of: facts.offered.length },
       start: { kind: 'all' },
       areas: inOrder,

@@ -140,6 +140,6 @@ describe('the head that shrinks into the bar (D-164, D-171)', () => {
     await renderHead(1000);
 
     expect(words()).toEqual({ scale: 0.78, days: 0, score: 0, last: 0 });
-    expect(styleOf('standing-hello').opacity).toBeUndefined();
+    expect(styleOf('standing-hello').opacity).toBe(1);
   });
 });

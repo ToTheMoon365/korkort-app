@@ -5,7 +5,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
-import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { router } from 'expo-router';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
@@ -429,6 +430,21 @@ describe('practice', () => {
     expect(screen).toHavePathname('/practice');
   });
 
+  it('TC-APP-173 goes back to where the session began, also after more practice (D-175)', async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(() => {
+      router.push({ pathname: '/practice/session', params: { scope: 'all' } });
+    });
+    await chooseShown(true);
+    await press('Avsluta');
+    await press('Öva vidare');
+    await chooseShown(true);
+    await press('Avsluta');
+
+    await press('Klar');
+    expect(screen).toHavePathname('/');
+  });
+
   it('TC-APP-174 shows the share of the test area before and after a session from the 20th answer', async () => {
     answerForty();
     await renderRouter(routes, { initialUrl: '/practice' });
@@ -451,6 +467,23 @@ describe('practice', () => {
     expect(screen.getByTestId('practice-end-gain-points')).toHaveTextContent(
       `+${String(after - before)}`,
     );
+  });
+
+  it('TC-APP-174 says the share once when the session left it as it was', async () => {
+    answerForty();
+    // The learner has had both questions about the rule, so the exam asks nothing more about it.
+    const scope = 'scope=step&step=repetition&questions=test-q-1-01,test-q-1-02';
+    await renderRouter(routes, { initialUrl: `/practice/session?${scope}` });
+    await chooseShown(true);
+    await press('Avsluta');
+
+    const share = /^Alla områden: fortsatt (\d+) % rätt\. Godkänt är 80 %\.$/u.exec(
+      String(screen.getByTestId('practice-end-gain').props.accessibilityLabel),
+    )?.[1];
+    expect(screen.getByTestId('practice-end-gain-line')).toHaveTextContent(
+      `Fortsatt ${String(share)} % rätt`,
+    );
+    expect(screen.getByTestId('practice-end-gain-points')).toHaveTextContent('±0');
   });
 
   it('TC-APP-173 goes back without an end when the learner closes a session without answers', async () => {

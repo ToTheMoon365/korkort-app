@@ -1,0 +1,100 @@
+/* Framsteg for WP-073 (#203): S16, S48 and how the app counts. What it adds to home.css, heads.css, practice.css and
+   exam.css. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* The head: Home's, grown down over the page, with the title, the likely score and the chance to pass. */
+.pghead { position: absolute; left: 0; top: 0; width: 393px; height: 370px; }
+.pghead .hfield, .pgslim .hfield { position: absolute; left: 0; top: 0; display: block; }
+.pghead .ptitle { position: absolute; left: 20px; top: 88px; }
+.pgscore { position: absolute; left: 20px; top: 126px; display: flex; align-items: baseline; gap: 7px; }
+.pgscore b { font-weight: 600; font-size: 48px; line-height: 54px; letter-spacing: -1px; }
+.pgscore span { font-weight: 600; font-size: 18px; line-height: 24px; color: #1b3a60; }
+.pgstatus { position: absolute; left: 20px; top: 180px; display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 17px; line-height: 23px; white-space: nowrap; }
+.pgrange { position: absolute; left: 20px; top: 204px; font-size: 14px; line-height: 20px; color: #1b3a60; white-space: nowrap; }
+.pgpromise { position: absolute; left: 20px; top: 136px; width: 232px; font-weight: 600; font-size: 20px; line-height: 27px; text-wrap: balance; }
+.pghead .collar { position: absolute; width: 102px; height: 102px; border-radius: 51px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 8px 20px rgba(30, 42, 59, .12); }
+.pghead .ringat, .pgslim .ringat { position: absolute; }
+.pglock { position: absolute; margin: -2px 0 0 -2px; filter: drop-shadow(0 1px 2px rgba(30, 42, 59, .25)); }
+.pglock svg { display: block; }
+
+/* Ten parts, one for each time of ten, with the line where the learner is provklar. */
+.pgten { position: absolute; left: 20px; right: 20px; top: 246px; display: flex; gap: 5px; }
+.pgten i { flex: 1; height: 11px; border-radius: 5.5px; background: rgba(255, 255, 255, .5); }
+.pgten s { position: absolute; left: calc(90% - .75px); top: -5px; width: 1.5px; height: 21px; border-radius: 1px; background: #1b3a60; }
+.pgten span { position: absolute; left: 90%; top: 20px; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: #1b3a60; }
+.pgway { position: absolute; left: 20px; right: 20px; top: 246px; height: 11px; border-radius: 5.5px; background: rgba(255, 255, 255, .5); }
+.pgway i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5.5px; }
+.pgchance { position: absolute; left: 20px; top: 272px; font-size: 16px; line-height: 23px; }
+.pgchance b { font-weight: 600; }
+
+/* The head as a slim bar over the page that has scrolled. */
+.pgslim { position: absolute; left: 0; right: 0; top: 0; height: 90px; filter: drop-shadow(0 2px 6px rgba(30, 42, 59, .10)); }
+.pgslim .collar.slim { position: absolute; left: 329px; top: 34px; width: 40px; height: 40px; border-radius: 20px; background: var(--surface); }
+.pgsmall { position: absolute; right: 74px; top: 42px; font-size: 14px; line-height: 24px; font-weight: 600; color: #1b3a60; }
+.pgsmall b { font-weight: 600; font-size: 20px; color: var(--text); }
+
+/* The white cards on their way from Home's places to those of Framsteg. */
+.pgmove { position: absolute; left: 20px; width: 353px; border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .06), 0 6px 16px rgba(30, 42, 59, .06); }
+.pgmove .hcard { margin-top: 0; }
+
+/* Din utveckling. */
+.pgdev { padding-bottom: 12px; }
+.pggain { margin-top: -6px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.pggain b { font-weight: 600; color: #166534; }
+.pggain strong { font-weight: 600; color: var(--text); }
+.pgcurve { display: block; margin-top: 10px; overflow: visible; }
+.pgcurve .cl { font-family: Readex; font-size: 13px; }
+.pgcurve .cv { font-family: Readex; font-size: 17px; font-weight: 600; fill: var(--text); }
+.pgcurve .cv, .pgcurve .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+.legend .exdot { box-sizing: border-box; width: 11px; height: 11px; border-radius: 50%; border: 2.2px solid #1b3a60; background: #ffffff; }
+
+/* Dina områden: the change beside the figure, and the plain rows of the states without shares. */
+.pgup { flex: none; min-width: 26px; text-align: right; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.pgup.more { font-weight: 600; color: #166534; }
+.pgup.few { min-width: 68px; }
+.pgup + b { min-width: 40px; }
+.pgplain { padding: 9px 0; }
+.pgplain + .pgplain { border-top: 1px solid #f0ebe3; }
+.pgplains { padding-bottom: 6px; }
+.pgup b { font-weight: 600; color: var(--text); }
+.pgsteps .enum { background: #3b6ea8; }
+.pgsteps .estep:not(:last-child)::before { background: #c9dcf2; }
+.pghow { margin-top: 14px; text-align: center; font-weight: 600; font-size: 15px; line-height: 44px; color: var(--accent); }
+
+/* S48, a test area, and the other sheets. */
+.pgtop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pgtop b { font-weight: 600; font-size: 26px; line-height: 32px; }
+.bsheet.pgsheet h3 { margin-top: 0; }
+.pgmeter { position: relative; height: 40px; padding-top: 14px; box-sizing: border-box; }
+.pgmeter span { position: absolute; top: 34px; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.pgpair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.pgpair > div { padding: 11px 14px 12px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 4px 12px rgba(30, 42, 59, .05); }
+.pgpair b { display: block; font-weight: 600; font-size: 17px; line-height: 23px; }
+.pgpair span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.pgbehind .mline .name { max-width: 250px; }
+.pgnone { display: flex; align-items: center; gap: 10px; padding: 4px 0 12px; font-weight: 600; font-size: 16px; line-height: 22px; }
+.pganswers { margin-top: 12px; padding: 4px 16px; border-radius: 20px; }
+.pganswers div { padding: 12px 0; }
+.pganswers div + div { border-top: 1px solid #f0ebe3; }
+.pganswers b { display: block; font-weight: 600; font-size: 16px; line-height: 22px; }
+.pganswers span { display: block; margin-top: 1px; font-size: 15px; line-height: 21px; color: var(--muted); text-wrap: pretty; }
+.bsheet .pgnote { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
+.bsheet .pgart { position: relative; overflow: visible; }
+.pgart > svg { border-radius: 15px; }
+.bsheet.pgsheet .pgart + h3 { margin-top: 14px; }
+.pgart .cmark { position: absolute; border-radius: 50%; box-shadow: 0 1px 3px rgba(30, 42, 59, .18); }
+.pgart .cmark svg { display: block; width: 100%; height: 100%; }
+.pgheld { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.pgheld > div { padding: 10px 14px 12px; border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 4px 12px rgba(30, 42, 59, .05); font-size: 15px; line-height: 26px; }
+.pgheld small { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 13px; line-height: 18px; }
+.pgheld b { font-weight: 600; font-size: 22px; }
+
+/* The states of Din utveckling and the words of the chance, beside the phones. */
+.pgstate { position: absolute; width: 353px; }
+.pgstate .cap2 { margin: 0 0 8px 2px; font-size: 15px; line-height: 20px; color: var(--muted); }
+.pgstate .cap2 b { color: var(--text); font-weight: 600; }
+.pgstate .prchart { margin-top: 0; color: var(--text); }
+.pgchances { padding-top: 6px; padding-bottom: 6px; }
+.pgchances div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; font-size: 15px; line-height: 22px; }
+.pgchances div + div { border-top: 1px solid #f0ebe3; }
+.pgchances span { color: var(--muted); }
+.pgchances b { font-weight: 600; }

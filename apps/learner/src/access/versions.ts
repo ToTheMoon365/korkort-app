@@ -28,6 +28,8 @@ export interface Versions {
   moment: Held;
   /** The road signs. */
   signs: Held;
+  /** The questions that the likely score rests on, those of the free exam too. */
+  score: Held;
   /** The coach's questions a day, for a learner with an account. */
   coach: Held;
 }
@@ -40,19 +42,20 @@ export function versionsOf(
   const { freeTier, examFormat, roadSignCategories } = definition;
   const moments = publishedMoments(db, packageId);
   const signs = publishedRoadSigns(db, packageId);
+  const questions = publishedQuestions(db, packageId).length;
+  const freePractice = freeTier?.practiceQuestions.length ?? 0;
   const freeCategory =
     freeTier === undefined ? undefined : freeSignCategory(roadSignCategories, signs);
   return {
-    practice: {
-      free: freeTier?.practiceQuestions.length ?? 0,
-      premium: publishedQuestions(db, packageId).length,
-    },
+    practice: { free: freePractice, premium: questions },
     exam: { free: freeTier?.examFormat.questions ?? 0, premium: examFormat.questions },
     moment: { free: freeMoments(moments).size, premium: moments.length },
     signs: {
       free: signs.filter((sign) => sign.category === freeCategory).length,
       premium: signs.length,
     },
+    // The free exam never asks the questions that are free to practise.
+    score: { free: freePractice + (freeTier?.examQuestions.length ?? 0), premium: questions },
     coach: { free: freeQuestions, premium: paidQuestions },
   };
 }

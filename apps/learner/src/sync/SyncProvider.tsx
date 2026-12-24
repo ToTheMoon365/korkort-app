@@ -17,6 +17,7 @@ import { AppState, StyleSheet } from 'react-native';
 
 import { useAccount } from '../account/AccountProvider';
 import { usePackageName } from '../content/packageNames';
+import { dateOf } from '../dates';
 import { AppText } from '../design/AppText';
 import { Fit } from '../design/fit';
 import { Sheet } from '../design/Sheet';
@@ -36,9 +37,10 @@ const changeDelayMs = 2_000;
 
 interface SyncState {
   /**
-   * Grows each time a sync brings answers or settings from another device, and
-   * each time the app changes the study behind the pages (changes.ts), so that
-   * screens read the store again.
+   * Grows each time a sync brings answers or settings from another device,
+   * each time the app changes the study behind the pages (changes.ts), and
+   * when the learner comes back to the app on a new day, so that screens read
+   * the store again.
    */
   revision: number;
   /** The entitlements of the last sync, which decide the access to a package (SWR-APP-100). */
@@ -105,6 +107,21 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       }),
     [],
   );
+
+  // A new day changes what the pages say, such as today's session, also when
+  // the app has been open in the background since yesterday (SWR-APP-300).
+  useEffect(() => {
+    let day = dateOf(new Date());
+    const appState = AppState.addEventListener('change', (next) => {
+      const today = dateOf(new Date());
+      if (next !== 'active' || today === day) return;
+      day = today;
+      setRevision((current) => current + 1);
+    });
+    return () => {
+      appState.remove();
+    };
+  }, []);
 
   // The sync runs outside rendering, so it reads the current languages here.
   const latest = useRef(languages);
@@ -242,7 +259,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Grows when the study in the store changed behind the pages. Screens that read the store read it again. */
+/** Grows when the study in the store changed behind the pages, or the day did. Screens that read the store read it again. */
 export function useSyncRevision(): number {
   return use(SyncContext).revision;
 }

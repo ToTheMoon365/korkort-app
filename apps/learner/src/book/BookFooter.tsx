@@ -1,4 +1,5 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -53,6 +54,10 @@ interface BookFooterProps {
   disabled?: boolean;
   /** Whether the button stands in white, as Hoppa över does until an exam's question has an answer. */
   white?: boolean;
+  /** Whether a label that is wider than the button gets smaller, and never breaks. */
+  oneLine?: boolean;
+  /** What lies over the button for a moment, such as while Framsteg grows out of Home (C57). */
+  over?: ReactNode;
   /** A quiet line under the button, such as how long the check takes. */
   quiet?: string;
   /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
@@ -79,6 +84,8 @@ export function BookFooter({
   feel,
   disabled = false,
   white = false,
+  oneLine = false,
+  over,
   quiet,
   link,
   onFeedback = false,
@@ -135,14 +142,18 @@ export function BookFooter({
           </AppText>
         </Pressable>
       ) : gate === undefined ? (
-        <Button
-          label={label}
-          variant={white ? 'white' : 'primary'}
-          feel={feel}
-          onPress={onPress}
-          disabled={disabled}
-          testID={testID}
-        />
+        <View>
+          <Button
+            label={label}
+            variant={white ? 'white' : 'primary'}
+            oneLine={oneLine}
+            feel={feel}
+            onPress={onPress}
+            disabled={disabled}
+            testID={testID}
+          />
+          {over}
+        </View>
       ) : (
         <Animated.View entering={FadeIn.duration(240)}>
           <Button label={label} onPress={onPress} disabled={disabled} testID={testID} />

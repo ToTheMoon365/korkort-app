@@ -2,7 +2,7 @@
 // the days to the test, how far the plan has come and the next step over
 // Börja. WP-136 (#302) chooses the next step by its chart once Din plan
 // gives the moment of now.
-import type { AreaReadiness, LikelyScore } from '@teoriproffs/core';
+import type { AreaReadiness, LikelyScore, ReadinessData } from '@teoriproffs/core';
 
 import type { Book, BookMoment } from '../book/book';
 import { daysUntil } from '../dates';
@@ -14,7 +14,7 @@ export const likelyScoreFrom = 20;
 /** Where the learner stands, on the card on top of Home. */
 export type Standing =
   /** Before the 20th answer: how many answers are left until the likely score. */
-  | { kind: 'first'; left: number; answered: number }
+  | { kind: 'first'; left: number; answers: number }
   /** Before it in the free version, whose questions are too few for the likely score: premium shows it (SWR-APP-266). */
   | { kind: 'premium' }
   /**
@@ -38,7 +38,21 @@ export type Standing =
     };
 
 /**
- * Where the learner stands after `answered` questions of the package: the
+ * The answers that count towards the likely score (SWR-APP-175). Every answer
+ * does, also a new one to a question that the learner has had before, so the
+ * count moves with everything that the learner does (D-201). The free version
+ * has too few questions for a score, so there each question counts once,
+ * however often the learner repeats it (D-193).
+ */
+export function answersTowards(
+  { answers, answered }: Pick<ReadinessData, 'answers' | 'answered'>,
+  free: boolean,
+): number {
+  return free ? answered : answers;
+}
+
+/**
+ * Where the learner stands after `answers` that count (`answersTowards`): the
  * likely score with its range from the 20th answer, and before it how many
  * answers are left (SWR-APP-175). `estimate` runs only when it is shown, and
  * is undefined when the package cannot assemble an exam of the format.
@@ -46,15 +60,13 @@ export type Standing =
  * @param free Whether the learner has the free version, whose questions never reach the likely score.
  */
 export function standingOf(
-  answered: number,
+  answers: number,
   estimate: (() => LikelyScore) | undefined,
   format: { scored: number; passMark: number },
   free = false,
 ): Standing {
-  if (answered < likelyScoreFrom) {
-    return free
-      ? { kind: 'premium' }
-      : { kind: 'first', left: likelyScoreFrom - answered, answered };
+  if (answers < likelyScoreFrom) {
+    return free ? { kind: 'premium' } : { kind: 'first', left: likelyScoreFrom - answers, answers };
   }
   if (estimate === undefined) return { kind: 'unknown' };
   const { expected, low, high, areas } = estimate();

@@ -5,6 +5,7 @@ import {
   mistakes,
   nextAdaptiveQuestion,
   type AnswerEvent,
+  type ExamQuestion,
   type Random,
   type StudyActivity,
 } from '@teoriproffs/core';
@@ -38,12 +39,6 @@ export function bringsNew(scope: PracticeScope): boolean {
   );
 }
 
-/** The part of a question that the choice of a scope needs. */
-interface ScopedQuestion {
-  id: string;
-  testArea: string;
-}
-
 /**
  * The questions of a new session, from the release on the device
  * (SWR-APP-002): all the package's questions, those of one test area
@@ -54,75 +49,103 @@ interface ScopedQuestion {
  *
  * @param saved The IDs of the package's saved questions.
  */
-export function sessionQuestions(
+export function sessionQuestions<Question extends ExamQuestion>(
   scope: PracticeScope,
-  questions: readonly ScopedQuestion[],
+  questions: readonly Question[],
   events: readonly AnswerEvent[],
   saved: readonly string[] = [],
-): string[] {
-  if (scope.kind === 'step' || scope.kind === 'exam') {
-    const offered = new Set(questions.map((question) => question.id));
-    return scope.questions.filter((id) => offered.has(id));
+): Question[] {
+  switch (scope.kind) {
+    case 'step':
+    case 'exam':
+      return withIds(questions, scope.questions);
+    case 'saved': {
+      const kept = new Set(saved);
+      return questions.filter((question) => kept.has(question.id));
+    }
+    case 'area':
+      return questions.filter((question) => question.testArea === scope.testArea);
+    case 'mistakes':
+      return missedOf(questions, events);
+    default:
+      return [...questions];
   }
-  if (scope.kind === 'saved') {
-    const kept = new Set(saved);
-    return questions.filter((question) => kept.has(question.id)).map((question) => question.id);
-  }
-  if (scope.kind === 'area') {
-    return questions
-      .filter((question) => question.testArea === scope.testArea)
-      .map((question) => question.id);
-  }
-  const ids = questions.map((question) => question.id);
-  return scope.kind === 'mistakes' ? mistakes(events, ids) : ids;
+}
+
+/** The questions with the IDs, in the order of the IDs. */
+function withIds<Question extends { id: string }>(
+  questions: readonly Question[],
+  ids: readonly string[],
+): Question[] {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  return ids.flatMap((id) => byId.get(id) ?? []);
+}
+
+/** The questions whose most recent answer was wrong, the oldest mistake first (SWR-APP-008). */
+function missedOf<Question extends { id: string }>(
+  questions: readonly Question[],
+  events: readonly AnswerEvent[],
+): Question[] {
+  return withIds(
+    questions,
+    mistakes(
+      events,
+      questions.map((question) => question.id),
+    ),
+  );
 }
 
 /** The questions that the learner has not answered, or all of them once each has an answer. */
-export function leftToAnswer(
-  questions: readonly string[],
+export function leftToAnswer<Question extends { id: string }>(
+  questions: readonly Question[],
   events: readonly AnswerEvent[],
-): string[] {
+): Question[] {
   const answered = new Set(events.map((event) => event.questionId));
-  const left = questions.filter((id) => !answered.has(id));
+  const left = questions.filter((question) => !answered.has(question.id));
   return left.length > 0 ? left : [...questions];
 }
 
 export interface NextQuestionRequest {
   scope: PracticeScope;
   /** The questions of the session, as `sessionQuestions` gave them at its start. */
-  questions: readonly string[];
+  questions: readonly ExamQuestion[];
   /** All the learner's answer events in the package, those of this session included. */
   events: readonly AnswerEvent[];
   sessionId: string;
   /** The time now, in milliseconds since 1970-01-01 UTC. */
   now: number;
+  /** The questions of each test area in the package's exam, so that mixed practice has them alike (SWR-APP-296). */
+  weights?: Readonly<Record<string, number>>;
   /** Whether each question comes once, as in the free version, whose few questions would come again at once. */
   once?: boolean;
 }
 
 /**
  * The next question of the session, which the core chooses adaptively
- * (SWR-APP-025). A session of mistakes practises only the questions whose
- * most recent answer is still wrong, so it ends when the learner has
- * answered each of them right. A step of Din plan and the missed questions
- * of an exam come once each, in their order, and so does each question of the
- * free version (SWR-APP-264). Undefined when no question is left.
+ * (SWR-APP-025) and mixes over all of the learner's sessions, so that a new
+ * session does not begin with what the last one ended with (SWR-APP-027,
+ * SWR-APP-028, SWR-APP-296). A session of mistakes practises only the
+ * questions whose most recent answer is still wrong, so it ends when the
+ * learner has answered each of them right. A step of Din plan and the missed
+ * questions of an exam come once each, in their order, and so does each
+ * question of the free version (SWR-APP-264). Undefined when no question is
+ * left.
  */
 export function nextQuestion(request: NextQuestionRequest, random: Random): string | undefined {
-  const { scope, questions, events, sessionId, now, once = false } = request;
+  const { scope, questions, events, sessionId, now, weights = {}, once = false } = request;
   const answered = new Set(
     events.filter((event) => event.sessionId === sessionId).map((event) => event.questionId),
   );
   if (scope.kind === 'step' || scope.kind === 'exam') {
-    return questions.find((id) => !answered.has(id));
+    return questions.find((question) => !answered.has(question.id))?.id;
   }
   const open =
     scope.kind === 'mistakes'
-      ? mistakes(events, questions)
+      ? missedOf(questions, events)
       : once
-        ? questions.filter((id) => !answered.has(id))
+        ? questions.filter((question) => !answered.has(question.id))
         : questions;
-  return nextAdaptiveQuestion({ scope: open, events, sessionId, now }, random);
+  return nextAdaptiveQuestion({ scope: open, events, sessionId, now, weights }, random);
 }
 
 /**

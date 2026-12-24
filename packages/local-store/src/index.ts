@@ -9,6 +9,7 @@ export {
   type StoredAnswer,
 } from './answers.ts';
 export {
+  checksBegun,
   latestChecks,
   recordCheckAnswer,
   type NewCheckAnswer,

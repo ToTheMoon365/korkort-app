@@ -10,6 +10,7 @@ import {
   stepMinutes,
   warmUpQuestions,
   type AnswerEvent,
+  type ExamQuestion,
   type MomentState,
   type Plan,
   type PlanPhase,
@@ -95,7 +96,7 @@ export interface PhaseView {
 }
 
 export function phaseOf(facts: {
-  plan: Pick<Plan, 'phase' | 'answered'>;
+  plan: Pick<Plan, 'phase' | 'answers'>;
   today: number;
   testDay: number | undefined;
   moments: readonly { id: string }[];
@@ -110,7 +111,7 @@ export function phaseOf(facts: {
   const share = (() => {
     switch (plan.phase) {
       case 'getting started':
-        return plan.answered / planRules.answeredForOrder;
+        return plan.answers / planRules.answersForOrder;
       case 'moments':
         return understood;
       case 'exam training':
@@ -467,12 +468,12 @@ export function roadOf(facts: PlanFacts): RoadView | undefined {
  */
 export function practiceOf(
   step: PlanStep,
-  offered: readonly { id: string; testArea: string }[],
+  offered: readonly ExamQuestion[],
   events: readonly AnswerEvent[],
   now: number,
   random: Random,
 ): PracticeScope | undefined {
-  const fill = { scope: offered.map((question) => question.id), events, now };
+  const fill = { scope: offered, events, now };
   switch (step.kind) {
     case 'weak':
     case 'mistakes':
@@ -493,7 +494,7 @@ export function practiceOf(
       return {
         kind: 'step',
         step: 'questions',
-        questions: questionsFromAllAreas(offered, random, step.questions),
+        questions: questionsFromAllAreas(offered, events, random, step.questions),
       };
     default:
       return undefined;

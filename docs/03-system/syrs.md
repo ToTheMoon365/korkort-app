@@ -3,7 +3,7 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.17
+version: 1.19
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -24,7 +24,7 @@ The requirements are split by area. Each file has its own change log.
 
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
@@ -112,7 +112,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-226 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 222 in force, 154 are for the pilot, 57 for the public launch and 11 for later. 156 are must, 63 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
+229 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 225 in force, 157 are for the pilot, 57 for the public launch and 11 for later. 158 are must, 64 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
 
 ## Change log
 
@@ -136,3 +136,5 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.15 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, SYS-221 and SYS-225 in sys-01 are deprecated, and SYS-220, SYS-222 and SYS-224 change. Section 5 defines the plan follower again and adds the weak spot, and the summary counts the requirements in force. |
 | 1.16 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 in sys-03, the free road signs. The table of files and the summary count it. |
 | 1.17 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The defined term for a learner who would pass the test is provklar, as the app says. No requirement changes its meaning (WP-159). |
+| 1.18 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 in sys-01, the likely score over time, and SYS-028 with the expected share of right answers. The table of files and the summary count it. |
+| 1.19 | 2026-12-24 | Change request for D-201 and D-202: SYS-228, new questions first, and SYS-229, pages that follow the study, in sys-01, where SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. The table of files and the summary count them. |

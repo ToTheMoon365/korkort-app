@@ -128,6 +128,15 @@ function latestCheckAnswerTime(db: Database): number {
   return row?.latest ?? -1;
 }
 
+/** How many checks of the moment the learner has begun, which is the turn of its options now (SWR-APP-298). */
+export function checksBegun(db: Database, packageId: string, moment: string): number {
+  const [row] = db.getAllSync<{ checks: number }>(
+    'SELECT COUNT(DISTINCT check_id) AS checks FROM check_answers WHERE package = ? AND moment = ?',
+    [packageId, moment],
+  );
+  return row?.checks ?? 0;
+}
+
 /**
  * The answers of the latest whole check of each moment in the package, by
  * the moment's ID, in the order they were given. A check that the learner

@@ -20,10 +20,14 @@ interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   icon?: LucideIcon;
   /**
    * Whether it takes half of a row beside another button, as Föregående and
-   * Nästa in an exam (S12, D-187). A word that is wider than the half gets
-   * smaller, and never breaks.
+   * Nästa in an exam (S12, D-187). Its label is one line, as with `oneLine`.
    */
   half?: boolean;
+  /**
+   * Whether a label that is wider than the button gets smaller, and never
+   * breaks, such as the name of a test area (D-200).
+   */
+  oneLine?: boolean;
 }
 
 /**
@@ -35,6 +39,7 @@ export function Button({
   variant = 'primary',
   icon,
   half = false,
+  oneLine = half,
   disabled = false,
   ...props
 }: ButtonProps) {
@@ -59,7 +64,7 @@ export function Button({
       {icon !== undefined && <Icon icon={icon} colour={colour} />}
       <AppText
         variant="label"
-        {...(half ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}
+        {...(oneLine ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}
         style={[
           styles.label,
           primary ? styles.primaryLabel : styles.secondaryLabel,

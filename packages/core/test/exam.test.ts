@@ -4,10 +4,12 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleExam,
   examShortfalls,
+  lastMet,
   scoreExam,
   seededRandom,
   type ExamFormat,
   type ExamKey,
+  type ExamQuestion,
 } from '../src/index.ts';
 
 const { definition, questions } = loadTestPackage();
@@ -47,6 +49,17 @@ describe('exam assembly', () => {
     expect(assembleExam(questions, format, seededRandom(42))).toEqual(first);
     const areas = first.paper.questionIds.map((id) => byId.get(id)?.testArea);
     expect(areas.slice(0, 4).every((area) => area === areas[0])).toBe(false);
+  });
+
+  it('TC-APP-246 spreads the test areas over the whole exam, and never has two of the same in a row', () => {
+    for (const seed of seeds.slice(0, 100)) {
+      const { paper } = assembleExam(questions, format, seededRandom(seed));
+      const areas = paper.questionIds.map((id) => byId.get(id)?.testArea);
+      expect(areas.some((area, place) => area === areas[place - 1])).toBe(false);
+      for (let part = 0; part < 12; part += 6) {
+        expect(new Set(areas.slice(part, part + 6)).size).toBe(3);
+      }
+    }
   });
 
   it('keeps the exact number of questions when a test area has too few knowledge points', () => {
@@ -90,6 +103,132 @@ describe('exam assembly', () => {
       { testArea: 'area-2', needed: 4, available: 0 },
       { testArea: 'area-3', needed: 4, available: 0 },
     ]);
+  });
+});
+
+describe('TC-APP-247 the questions of an exam are new to the learner (SWR-APP-297)', () => {
+  const minute = 60 * 1000;
+  const hour = 60 * minute;
+  const start = Date.UTC(2027, 0, 4);
+  /** Area 1 has 30 questions, two about each of its 15 rules, and an exam takes four. */
+  const inArea = questions.filter((question) => question.testArea === 'area-1');
+
+  function fromArea1(questionIds: readonly string[]): string[] {
+    return questionIds.filter((id) => byId.get(id)?.testArea === 'area-1');
+  }
+
+  function rulesOf(questionIds: readonly string[], bank: readonly ExamQuestion[] = questions) {
+    return new Set(
+      bank.filter(({ id }) => questionIds.includes(id)).map(({ knowledgePoint }) => knowledgePoint),
+    );
+  }
+
+  /** Exams that follow each other, each an hour after the one before, whose questions the learner has met then. */
+  function examsInARow(
+    count: number,
+    seed: number,
+    bank: readonly ExamQuestion[] = questions,
+  ): string[][] {
+    const random = seededRandom(seed);
+    const shown: { questionId: string; at: number }[] = [];
+    return Array.from({ length: count }, (_, index) => {
+      const { paper } = assembleExam(bank, format, random, lastMet([], shown));
+      for (const questionId of paper.questionIds) {
+        shown.push({ questionId, at: start + index * hour });
+      }
+      return [...paper.questionIds];
+    });
+  }
+
+  it('asks no question again until the learner has met them all, and then those met longest ago', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const exams = examsInARow(20, seed);
+      // The 90 questions are 30 in each area, so four in each last for seven exams.
+      expect(new Set(exams.slice(0, 7).flat()).size).toBe(84);
+      const again = exams.flatMap((exam, place) => {
+        const before = new Set(exams.slice(Math.max(0, place - 5), place).flat());
+        return exam.filter((id) => before.has(id));
+      });
+      expect(again).toEqual([]);
+      expect(new Set(exams.flat()).size).toBe(90);
+    }
+  });
+
+  it('shares no question with the exam before, also when an area has fewer rules than the exam asks for', () => {
+    // The 30 questions of area 1 are about three rules here: 20, 6 and 4 of them.
+    const fewRules = questions.map((question) => {
+      const place = inArea.indexOf(question);
+      if (place === -1) return question;
+      return {
+        ...question,
+        knowledgePoint: place < 20 ? 'large' : place < 26 ? 'middle' : 'small',
+      };
+    });
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const exams = examsInARow(20, seed, fewRules).map(fromArea1);
+      expect(new Set(exams.slice(0, 7).flat()).size).toBe(28);
+      exams.forEach((exam, place) => {
+        expect(exam).toHaveLength(4);
+        const before = new Set(exams[place - 1]);
+        expect(exam.filter((id) => before.has(id))).toEqual([]);
+      });
+      // One question is about each rule before a second is about any.
+      expect(rulesOf(exams[0] ?? [], fewRules).size).toBe(3);
+    }
+  });
+
+  it('counts an answer in practice as met, and a question left without an answer in an exam too', () => {
+    // All but five of the area's questions have come up, some with an answer and some without.
+    const events = inArea.slice(0, 15).map((question, index) => ({
+      questionId: question.id,
+      correct: index % 2 === 0,
+      sessionId: 'practice',
+      answeredAt: start + index * 1000,
+    }));
+    const leftOpen = inArea
+      .slice(15, 25)
+      .map((question) => ({ questionId: question.id, at: start + hour }));
+    const met = lastMet(events, leftOpen);
+    expect(met.size).toBe(25);
+    expect(met.get(inArea[0]?.id ?? '')).toBe(start);
+    const unmet = inArea.slice(25).map(({ id }) => id);
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const { paper } = assembleExam(questions, format, seededRandom(seed), met);
+      const chosen = fromArea1(paper.questionIds);
+      // The four are new, although the five new ones are about only three rules.
+      expect(chosen).toHaveLength(4);
+      expect(chosen.filter((id) => !unmet.includes(id))).toEqual([]);
+      expect(rulesOf(chosen).size).toBe(3);
+    }
+  });
+
+  it('adds those met longest ago about other rules when the new ones are too few', () => {
+    // The learner has met the first 28 questions, one a minute, and the two others are about the last rule.
+    const met = new Map(inArea.slice(0, 28).map(({ id }, index) => [id, start + index * minute]));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const { paper } = assembleExam(questions, format, seededRandom(seed), met);
+      const expected = [0, 2, 28, 29].map((place) => inArea[place]?.id);
+      expect(fromArea1(paper.questionIds).toSorted()).toEqual(expected);
+    }
+  });
+
+  it('takes one of the latest only when the area has no other', () => {
+    // An exam of 20 from the 30 questions, which the learner has all met: ten of the latest 20 have to come.
+    const large: ExamFormat = {
+      ...format,
+      questions: 20,
+      questionsPerTestArea: { 'area-1': 20 },
+    };
+    const met = new Map(inArea.map(({ id }, index) => [id, start + index * minute]));
+    const { paper } = assembleExam(inArea, large, seededRandom(1), met);
+    const oldest = inArea.slice(0, 20).map(({ id }) => id);
+    expect([...paper.questionIds].toSorted()).toEqual(oldest);
+  });
+
+  it('takes the later of two times that the learner met a question', () => {
+    const event = { questionId: 'q', correct: true, sessionId: 's', answeredAt: start };
+    expect(lastMet([event], [{ questionId: 'q', at: start - hour }]).get('q')).toBe(start);
+    expect(lastMet([event], [{ questionId: 'q', at: start + hour }]).get('q')).toBe(start + hour);
   });
 });
 

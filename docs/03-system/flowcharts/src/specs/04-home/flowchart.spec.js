@@ -37,7 +37,7 @@ window.SPEC = {
     entry('cExam', 'Exam (S33, S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cBook', 'Teorikunskap (S39 to S41)', 'book.drawio.svg', { rightOf: 'cExam', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cSigns', 'Road signs (S18, S19)', '../07-road-signs/flowchart.drawio.svg', { rightOf: 'cBook', gapX: 21.6, alignTop: 'cPractice' }),
-    entry('cProgress', 'Progress (S16, S21)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 21.6, alignTop: 'cPractice' }),
+    entry('cProgress', 'Progress (S16, S21, S48)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cSettings', 'Settings (S24 to S27)', '../11-settings/flowchart.drawio.svg', { rightOf: 'cProgress', gapX: 21.6, alignTop: 'cPractice' }),
     { id: 'locked', kind: 'step', x: 109, below: 'cPractice', gap: 60, w: 560, text: ['What is locked says so to a screen reader too: "Framsteg. Låst, kräver ett konto." or, for a step or a door, "Låst, ingår i premium."'] },
     { id: 'toLock', kind: 'connector', x: 979, alignMid: 'locked', w: 561, title: 'The popup of the lock (C52), over Home, with the ways to sign in and to premium', link: '../10-access-and-purchase/flowchart.drawio.svg' },

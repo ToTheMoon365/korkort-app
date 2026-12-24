@@ -4,7 +4,7 @@
 // rules of its own, so the unit tests check these.
 import { mistakes, type AnswerEvent } from '@teoriproffs/core';
 
-import { likelyScoreFrom } from '../home/home';
+import { answersTowards, likelyScoreFrom } from '../home/home';
 
 import type { PracticeScope } from './session';
 
@@ -26,7 +26,7 @@ export interface SessionEnd {
    * session, or undefined for all test areas together (SWR-APP-218).
    */
   gainArea: string | undefined;
-  /** Whether the learner had answered 20 questions of the package before the session, so that the end shows the gain. */
+  /** Whether the learner had a likely score before the session, from 20 answers, so that the end shows the gain. */
   showsGain: boolean;
   /** Whether the session gave the last of the questions that the learner may practise its first answer (SWR-APP-264). */
   usedUp: boolean;
@@ -45,6 +45,8 @@ export interface SessionEndFacts {
   open: readonly string[];
   /** The IDs of the package's published questions, whose answers count towards the 20. */
   published: readonly string[];
+  /** Whether the learner has the free version, where each question counts once. */
+  free: boolean;
 }
 
 export function sessionEndOf(facts: SessionEndFacts): SessionEnd {
@@ -55,9 +57,8 @@ export function sessionEndOf(facts: SessionEndFacts): SessionEnd {
   const now = mistakes(facts.events, facts.open);
   const ofSession = now.filter((id) => asked.has(id));
   const published = new Set(facts.published);
-  const answeredBefore = new Set(
-    before.filter((event) => published.has(event.questionId)).map((event) => event.questionId),
-  );
+  const counted = before.filter((event) => published.has(event.questionId));
+  const answeredBefore = new Set(counted.map((event) => event.questionId));
   const answered = (id: string) => answeredBefore.has(id) || asked.has(id);
   return {
     answers: own.map((event) => event.correct),
@@ -68,7 +69,9 @@ export function sessionEndOf(facts: SessionEndFacts): SessionEnd {
     noMistakesLeft:
       facts.scope.kind === 'mistakes' && !now.some((id) => facts.questions.includes(id)),
     gainArea: facts.scope.kind === 'area' ? facts.scope.testArea : undefined,
-    showsGain: answeredBefore.size >= likelyScoreFrom,
+    showsGain:
+      answersTowards({ answers: counted.length, answered: answeredBefore.size }, facts.free) >=
+      likelyScoreFrom,
     usedUp: facts.offered.every(answered) && facts.offered.some((id) => !answeredBefore.has(id)),
   };
 }
