@@ -5,7 +5,13 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { clearStoredChoices } from '../test/device';
 
 import { requestCode, signInWithCode } from './client';
-import { createTestServer, accountsWithAccess, testCodes, testServerUrl } from './testServer';
+import {
+  createTestServer,
+  accountsWithAccess,
+  testCodes,
+  testPurchaseRoute,
+  testServerUrl,
+} from './testServer';
 
 /** A test server that answers at once, on a clock that the test moves. */
 function server(start = 0) {
@@ -127,5 +133,94 @@ describe('the accounts of the test server (D-191)', () => {
 
   it('takes a report', async () => {
     expect((await post('/api/error-reports', {}, 'amina@exempel.se')).status).toBe(201);
+  });
+});
+
+describe('the purchases of the test server (SWR-APP-315)', () => {
+  const noon = new Date(2026, 11, 23, 12, 0).getTime();
+
+  /** The account of an address on a server whose clock the test moves. */
+  function account(email: string | undefined, { fetch }: ReturnType<typeof server>) {
+    const headers: Record<string, string> =
+      email === undefined ? {} : { authorization: `Bearer test-session:${email}` };
+    const post = (path: string, body: unknown) =>
+      fetch(`${testServerUrl}${path}`, { method: 'POST', headers, body: JSON.stringify(body) });
+    return {
+      /** Buys an access period to the test package, with the consent unless the test says otherwise. */
+      buy: async (months: number, outcome: string, more: object = { immediateAccess: true }) =>
+        (await post(testPurchaseRoute, { package: 'test', months, outcome, ...more })).status,
+      /** The last day of the access to the test package, or undefined without access. */
+      lastDay: async () => {
+        const { entitlements } = (await (await post('/api/sync', { events: [] })).json()) as {
+          entitlements: { package: string; endsOn: string }[];
+        };
+        return entitlements.find((entitlement) => entitlement.package === 'test')?.endsOn;
+      },
+    };
+  }
+
+  it('sells each access period from today, and more time from the last day that the account has', async () => {
+    const elin = account('elin@exempel.se', server(noon));
+    expect(await elin.lastDay()).toBeUndefined();
+    expect(await elin.buy(1, 'paid')).toBe(201);
+    expect(await elin.lastDay()).toBe('2027-01-23');
+    expect(await elin.buy(3, 'paid')).toBe(201);
+    expect(await elin.lastDay()).toBe('2027-04-23');
+    expect(await elin.buy(12, 'paid')).toBe(201);
+    expect(await elin.lastDay()).toBe('2028-04-23');
+  });
+
+  it('counts from today again when the access has ended', async () => {
+    const running = server(noon);
+    const elin = account('elin@exempel.se', running);
+    await elin.buy(1, 'paid');
+    // The last day itself still counts.
+    running.later(31 * 24 * 60 * 60 * 1000);
+    expect(await elin.lastDay()).toBe('2027-01-23');
+    running.later(24 * 60 * 60 * 1000);
+    expect(await elin.lastDay()).toBeUndefined();
+    await elin.buy(1, 'paid');
+    expect(await elin.lastDay()).toBe('2027-02-24');
+  });
+
+  it('adds time after the 90 days of an account with access', async () => {
+    const saif = account('saif@test.se', server(noon));
+    expect(await saif.lastDay()).toBe('2027-03-23');
+    await saif.buy(1, 'paid');
+    expect(await saif.lastDay()).toBe('2027-04-23');
+  });
+
+  it('gives no access for a purchase that is declined or gets no answer', async () => {
+    const elin = account('elin@exempel.se', server(noon));
+    expect(await elin.buy(3, 'declined')).toBe(402);
+    await expect(elin.buy(3, 'offline')).rejects.toThrow();
+    expect(await elin.lastDay()).toBeUndefined();
+  });
+
+  it('sells nothing without a session, the consent or a known access period', async () => {
+    const running = server(noon);
+    expect(await account(undefined, running).buy(3, 'paid')).toBe(401);
+    const elin = account('elin@exempel.se', running);
+    expect(await elin.buy(3, 'paid', {})).toBe(400);
+    expect(await elin.buy(3, 'paid', { immediateAccess: false })).toBe(400);
+    expect(await elin.buy(6, 'paid')).toBe(400);
+    expect(await elin.lastDay()).toBeUndefined();
+  });
+
+  it('approves a purchase that waits after 20 seconds, also when the app has started again', async () => {
+    const elin = account('elin@exempel.se', server(noon));
+    expect(await elin.buy(3, 'waits')).toBe(202);
+    expect(await elin.lastDay()).toBeUndefined();
+    expect(await account('elin@exempel.se', server(noon + 19_999)).lastDay()).toBeUndefined();
+    expect(await account('elin@exempel.se', server(noon + 20_000)).lastDay()).toBe('2027-03-23');
+  });
+
+  it('keeps what each account has bought apart, until the reset', async () => {
+    const running = server(noon);
+    await account('elin@exempel.se', running).buy(12, 'paid');
+    expect(await account('noah@exempel.se', running).lastDay()).toBeUndefined();
+    expect(await account('elin@exempel.se', server(noon)).lastDay()).toBe('2027-12-23');
+    clearStoredChoices();
+    expect(await account('elin@exempel.se', server(noon)).lastDay()).toBeUndefined();
   });
 });

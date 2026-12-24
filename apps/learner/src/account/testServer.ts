@@ -16,8 +16,12 @@
 //   (SWR-API-108).
 // - Three accounts have access to every package of the build.
 //   Every other account studies the free version.
-// - It takes the learner's answers and reports without keeping them, and
-//   sells nothing, as the API before the launch (D-145).
+// - It sells the access periods without money (SWR-APP-315), and keeps what
+//   each account has bought until the reset. The learner chooses how a
+//   purchase ends, since no store shows its own sheet here. One that waits is
+//   approved after a while, and its access then comes with the sync.
+// - It takes the learner's answers and reports without keeping them.
+import { accessPeriods, lastDayOfPeriod, type AccessPeriod } from '@teoriproffs/core';
 import Storage from 'expo-sqlite/kv-store';
 
 import { developmentPackageNames } from '../content/releases';
@@ -41,6 +45,9 @@ export function sharedTestServer(): { url: string; fetch: Fetch } {
 /** The address that stands for the test server. It names no real host. */
 export const testServerUrl = 'https://test.teoriproffs.invalid';
 
+/** The route that sells without money. The API has none like it. */
+export const testPurchaseRoute = '/api/test-purchases';
+
 /** The codes that the test server knows, by what they do. */
 export const testCodes = { right: '123456', blocked: '000000', offline: '111111' } as const;
 
@@ -59,11 +66,74 @@ const hour = 60 * 60 * 1000;
 /** How many days such an account has left, which stays the same every day. */
 const accessDays = 90;
 
+/** How long a purchase waits before someone approves it, so that the waiting shows. */
+const approvalTime = 20_000;
+
 /** The addresses that have signed in on this phone, in the key-value store, which the reset empties. */
 const accountsKey = 'testServer.accounts';
 
 function knownAccounts(): string[] {
   return JSON.parse(Storage.getItemSync(accountsKey) ?? '[]') as string[];
+}
+
+/** What an account has bought. */
+interface Bought {
+  /** The last day of its access to each package. */
+  endsOn: Record<string, string>;
+  /** The purchases that wait for approval, and when each gets it. */
+  waiting: { packageId: string; months: AccessPeriod; approvedAt: number }[];
+}
+
+/** What every account has bought, by its address. */
+const boughtKey = 'testServer.bought';
+
+function everyBought(): Record<string, Bought> {
+  return JSON.parse(Storage.getItemSync(boughtKey) ?? '{}') as Record<string, Bought>;
+}
+
+/** What the account has bought by now, with the purchases that have been approved meanwhile. */
+function boughtBy(email: string, now: number): Bought {
+  const kept = everyBought()[email] ?? { endsOn: {}, waiting: [] };
+  return kept.waiting
+    .filter(({ approvedAt }) => approvedAt <= now)
+    .reduce((bought, { packageId, months, approvedAt }) => {
+      const waiting = bought.waiting.filter((other) => other.approvedAt > now);
+      return { ...extended(email, bought, packageId, months, approvedAt), waiting };
+    }, kept);
+}
+
+function keepBought(email: string, bought: Bought): void {
+  Storage.setItemSync(boughtKey, JSON.stringify({ ...everyBought(), [email]: bought }));
+}
+
+/** The last day of the account's access to the package on a day, or undefined without access. */
+function lastDayAt(email: string, bought: Bought, packageId: string, now: number) {
+  const today = dateOf(new Date(now));
+  const given = new Date(now);
+  given.setDate(given.getDate() + accessDays);
+  const days = [
+    ...(accountsWithAccess.includes(email) ? [dateOf(given)] : []),
+    ...(bought.endsOn[packageId] === undefined ? [] : [bought.endsOn[packageId]]),
+  ];
+  return days
+    .filter((day) => day >= today)
+    .sort()
+    .at(-1);
+}
+
+/** The purchase with the access that it gives: from today, or from the last day of the access that the account has. */
+function extended(
+  email: string,
+  bought: Bought,
+  packageId: string,
+  months: AccessPeriod,
+  now: number,
+): Bought {
+  const start = lastDayAt(email, bought, packageId, now) ?? dateOf(new Date(now));
+  return {
+    ...bought,
+    endsOn: { ...bought.endsOn, [packageId]: lastDayOfPeriod(start, months) },
+  };
 }
 
 /** An answer with a status and a body. */
@@ -84,17 +154,47 @@ function field(body: string, name: string): string {
 }
 
 /** The session of the account. Its token names the address, because the server keeps no sessions. */
-const tokenOf = (email: string): string => `test-session:${email}`;
+const sessionPrefix = 'test-session:';
+const tokenOf = (email: string): string => `${sessionPrefix}${email}`;
+
+/** The address of the session's account, or undefined without a session. */
+function accountOf(authorization: string | undefined): string | undefined {
+  const bearer = `Bearer ${sessionPrefix}`;
+  return authorization?.startsWith(bearer) === true
+    ? authorization.slice(bearer.length)
+    : undefined;
+}
 
 /** The packages of the build that the account of the session has access to, with the last day. */
 function entitlementsOf(authorization: string | undefined, now: number) {
-  if (!accountsWithAccess.some((email) => authorization === `Bearer ${tokenOf(email)}`)) return [];
-  const last = new Date(now);
-  last.setDate(last.getDate() + accessDays);
-  return Object.keys(developmentPackageNames()).map((id) => ({
-    package: id,
-    endsOn: dateOf(last),
-  }));
+  const email = accountOf(authorization);
+  if (email === undefined) return [];
+  const bought = boughtBy(email, now);
+  return Object.keys(developmentPackageNames()).flatMap((id) => {
+    const endsOn = lastDayAt(email, bought, id, now);
+    return endsOn === undefined ? [] : [{ package: id, endsOn }];
+  });
+}
+
+/** Sells an access period without money, with the end that the learner chose for the purchase. */
+function sell(authorization: string | undefined, body: string, now: number) {
+  const email = accountOf(authorization);
+  if (email === undefined) return answer(401);
+  const packageId = field(body, 'package');
+  const months = accessPeriods.find((period) => period === valueOf(body, 'months'));
+  // No purchase starts without the consent to immediate access (SWR-APP-105).
+  if (months === undefined || valueOf(body, 'immediateAccess') !== true) return answer(400);
+  const outcome = field(body, 'outcome');
+  if (outcome === 'offline') throw new Error('The test server does not answer.');
+  if (outcome === 'declined') return answer(402);
+  const bought = boughtBy(email, now);
+  if (outcome === 'waits') {
+    const waiting = [...bought.waiting, { packageId, months, approvedAt: now + approvalTime }];
+    keepBought(email, { ...bought, waiting });
+    return answer(202);
+  }
+  keepBought(email, extended(email, bought, packageId, months, now));
+  return answer(201);
 }
 
 /**
@@ -102,7 +202,7 @@ function entitlementsOf(authorization: string | undefined, now: number) {
  * that it has sent, so that a sixth code in an hour is refused.
  */
 export function createTestServer({
-  now = Date.now,
+  now = () => Date.now(),
   wait = (ms: number) =>
     new Promise<void>((resolve) => {
       setTimeout(resolve, ms);
@@ -164,6 +264,8 @@ export function createTestServer({
           entitlements: entitlementsOf(headers.authorization, now()),
         });
       }
+      case testPurchaseRoute:
+        return sell(headers.authorization, body, now());
       default:
         // The reports, such as of an error in a question.
         return answer(201);
