@@ -21,6 +21,9 @@ import { colours, fontSizes, minTouchSize } from './tokens';
  */
 export const whiteTrack = colours.pressGround;
 
+/** How far a card stands under what is over it, in dp at a fit of 1. */
+export const cardGap = 12;
+
 /** How far the content of a padded card stands from the card's sides, in dp at a fit of 1. */
 const cardPadding = 16;
 
@@ -50,7 +53,7 @@ interface WhiteCardProps {
   testID?: string;
 }
 
-/** A white card, 12 dp under what stands over it. */
+/** A white card, a gap under what stands over it. */
 export function WhiteCard({ title, legend, padded = false, children, testID }: WhiteCardProps) {
   const fit = useFit();
   return (
@@ -58,7 +61,7 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
       style={[
         styles.card,
         {
-          marginTop: 12 * fit,
+          marginTop: cardGap * fit,
           borderRadius: 24 * fit,
           paddingTop: (title === undefined ? 5 : 2) * fit,
           paddingBottom: (padded ? 10 : title === undefined ? 5 : 6) * fit,

@@ -15,17 +15,20 @@ export const roadColours = {
   flag: '#1b1f24',
 } as const;
 
-type Point = readonly [number, number];
+/** A point of the road, as x and y. */
+export type Point = readonly [number, number];
 /** A cubic curve: where the road begins, its two control points and where it ends. */
 export type Curve = readonly [Point, Point, Point, Point];
 
 /** A number for a path, with two decimals at most. */
 export function f(value: number): string {
+  'worklet';
   return String(Math.round(value * 100) / 100);
 }
 
 /** The point of `curve` at `t` from 0 to 1. */
 export function pointOn(curve: Curve, t: number): [number, number] {
+  'worklet';
   const u = 1 - t;
   const [p0, p1, p2, p3] = curve;
   const at = (k: 0 | 1) =>

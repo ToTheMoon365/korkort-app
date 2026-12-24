@@ -164,8 +164,6 @@ export function createTestServer({
           entitlements: entitlementsOf(headers.authorization, now()),
         });
       }
-      case '/api/checkout-tokens':
-        return answer(503);
       default:
         // The reports, such as of an error in a question.
         return answer(201);

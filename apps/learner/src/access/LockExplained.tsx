@@ -3,17 +3,19 @@
 // and what the free version and Hela vägen hold, side by side as equal halves.
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Circle, Ellipse, Path, SvgXml } from 'react-native-svg';
+import { Path, SvgXml } from 'react-native-svg';
 
 import type { CoachPart } from '../coach/coachPart';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { colours, meaningColours } from '../design/tokens';
-import { PartDrawing, Tile } from '../home/PartDrawing';
+import { colours } from '../design/tokens';
+import { PartDrawing } from '../home/PartDrawing';
 import { partColours, progressColours, type PartColours } from '../home/parts';
+import { ProgressDrawing } from '../home/ProgressDrawing';
 import { CornerMark, Marked } from '../practice/PracticeDrawings';
 import { coachAvatar } from '../welcome/art';
 
+import { countParts } from './countParts';
 import type { Locked } from './locks';
 
 /** The part whose drawing and colours a lock has. The progress and the coach have drawings of their own. */
@@ -83,41 +85,6 @@ export function LockArt({ what, coachPart = 'practice' }: { what: Locked; coachP
   );
 }
 
-/** Framsteg as a ring that fills with green on the blue of its head, as the likely score does there (D-200). */
-function ProgressDrawing({ size }: { size: number }) {
-  const radius = 10.6;
-  const round = 2 * Math.PI * radius;
-  return (
-    <Tile size={size} colours={progressColours}>
-      {(shadow) => (
-        <>
-          <Ellipse cx="24" cy="41" rx="12" ry="2" fill={shadow} />
-          <Circle cx="24" cy="23.6" r="14.6" fill="#ffffff" />
-          <Circle
-            cx="24"
-            cy="23.6"
-            r={radius}
-            fill="none"
-            stroke={progressColours.pill}
-            strokeWidth="4.4"
-          />
-          <Circle
-            cx="24"
-            cy="23.6"
-            r={radius}
-            fill="none"
-            stroke={meaningColours.good.mark}
-            strokeWidth="4.4"
-            strokeLinecap="round"
-            strokeDasharray={`${String(0.7 * round)} ${String(round)}`}
-            transform="rotate(-90 24 23.6)"
-          />
-        </>
-      )}
-    </Tile>
-  );
-}
-
 /** What the free version and Hela vägen hold, side by side as equal halves. */
 export function TwoVersions({
   free,
@@ -164,7 +131,7 @@ function Version({ name, holds, look }: { name: string; holds: string; look?: Pa
 
 /** A count in words, such as 2 140 frågor, whose number stands out. */
 function Count({ text, colour }: { text: string; colour: string }) {
-  const [, before = '', number, after = ''] = /^(\D*)(\d+(?:[\s,.]\d{3})*)(.*)$/su.exec(text) ?? [];
+  const { before, number, after } = countParts(text);
   if (number === undefined)
     return <AppText style={[styles.count, { color: colour }]}>{text}</AppText>;
   return (

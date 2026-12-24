@@ -12,7 +12,8 @@ import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-route
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
-import { openStore } from '../store/StoreProvider';
+import { dateOf } from '../dates';
+import { learnerAnswers } from '../newLearner/answers';
 import { expectAccessible } from '../test/accessibility';
 import { eventLines, streamedResponse } from '../test/coach';
 import { readLessonToEnd } from '../test/lesson';
@@ -296,22 +297,26 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
-  it('Hela vägen: what the versions hold, with access and with the free version, and the outcome of a purchase', async () => {
+  it('Hela vägen: the offer with a period that is too short, the guarantee, and the page of a learner with access', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
-    grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByText('Du har Hela vägen till och med 31 december 2099.');
+    await screen.findByText('Det här öppnas');
+    await checkShown();
+    await act(() => {
+      learnerAnswers.set({ test: dateOf(new Date(Date.now() + 60 * 24 * 60 * 60 * 1000)) });
+    });
+    await fireEvent.press(screen.getByRole('radio', { name: /^1 månad/ }));
+    expect(screen.getByTestId('period-too-short')).toBeOnTheScreen();
+    await checkShown();
+    await press('Så fungerar garantin');
     await checkShown();
     await screen.unmount();
 
-    openStore().runSync('DELETE FROM entitlements', []);
+    grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByText('Du har gratisversionen.');
-    await checkShown();
-    await press('Skaffa Hela vägen');
-    await screen.findByText(/^Köp|^Hela vägen går|^Det gick inte/);
+    await screen.findByText('Det här är ditt');
     await checkShown();
   });
 

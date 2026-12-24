@@ -14,7 +14,7 @@ const numberLocales = {
 } as const satisfies Record<Language, string>;
 
 /** A whole number with its thousands apart, as the language writes it: 2 140 in Swedish and 2,140 in English. */
-export function writtenNumber(value: number, language: Language): string {
+function writtenNumber(value: number, language: Language): string {
   return value < 1000 ? String(value) : value.toLocaleString(numberLocales[language]);
 }
 

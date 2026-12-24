@@ -51,12 +51,19 @@ interface SyncState {
    * it before it shows a locked function (SWR-APP-152).
    */
   checked: boolean;
+  /**
+   * Syncs at once, or after the sync that runs now, and says whether the API
+   * answered. A purchase opens the package with it, and a learner who
+   * restores one asks for it (S28).
+   */
+  syncNow: () => Promise<boolean>;
 }
 
 const SyncContext = createContext<SyncState>({
   revision: 0,
   entitlements: [],
   checked: false,
+  syncNow: () => Promise.resolve(false),
 });
 
 /** The entitlements in the order of their packages, as one text, to see whether a sync changed them. */
@@ -131,6 +138,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   const token = state.status === 'signed in' ? state.token : undefined;
   const email = state.status === 'signed in' ? state.email : undefined;
+  /** The sync of the session, or undefined while nobody is signed in. */
+  const runSync = useRef<() => Promise<boolean>>(undefined);
 
   useEffect(() => {
     if (token === undefined || email === undefined || apiUrl === undefined) return;
@@ -144,11 +153,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       },
     };
     // Changed by the timers and the cleanup, which the compiler does not follow.
-    const flags = { stopped: false, running: false, again: false };
+    const flags = { stopped: false, again: false };
+    let running: Promise<boolean> | undefined;
     let changeTimer: ReturnType<typeof setTimeout> | undefined;
     let foreground = AppState.currentState !== 'background';
 
-    async function syncOnce(store: Database) {
+    async function syncOnce(store: Database): Promise<boolean> {
       const taken = { settings: false };
       const settings: SettingsPort = {
         local: () => localSettings(latest.current),
@@ -158,30 +168,35 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         },
       };
       const outcome = await syncWithApi(store, connection, settings, Date.now, profile);
-      if (flags.stopped) return;
+      if (flags.stopped) return false;
       const synced = deviceEntitlements(store);
       setEntitlements((current) => (keyOf(current) === keyOf(synced) ? current : synced));
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
       if (outcome.endedPackages.length > 0) {
         setEnded((current) => [...new Set([...current, ...outcome.endedPackages])]);
       }
+      return outcome.completed;
     }
 
-    async function run() {
-      if (flags.running) {
-        flags.again = true;
-        return;
-      }
-      flags.running = true;
+    /** Syncs, and again while a sync was asked for meanwhile. Says whether the last one got its answer. */
+    async function syncAll(): Promise<boolean> {
       try {
-        await syncOnce(db);
-        while (askedAgain()) await syncOnce(db);
+        let answered = await syncOnce(db);
+        while (askedAgain()) answered = await syncOnce(db);
+        return answered;
       } catch {
         // An answer that the store cannot read ends this sync, and the next one tries again.
+        return false;
       } finally {
-        flags.running = false;
+        running = undefined;
         if (!flags.stopped) setCheckedToken(token);
       }
+    }
+
+    function run(): Promise<boolean> {
+      if (running === undefined) running = syncAll();
+      else flags.again = true;
+      return running;
     }
 
     /** Whether a sync was asked for while one ran, and forgets the request. */
@@ -191,6 +206,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       return asked;
     }
 
+    runSync.current = run;
     void run();
     const interval = setInterval(() => {
       if (foreground) void run();
@@ -207,6 +223,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     });
     return () => {
       flags.stopped = true;
+      runSync.current = undefined;
       clearInterval(interval);
       clearTimeout(changeTimer);
       appState.remove();
@@ -223,6 +240,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         entitlements,
         // Without a server there is nothing to sync, so the access is known.
         checked: token !== undefined && (apiUrl === undefined || checkedToken === token),
+        syncNow: () => runSync.current?.() ?? Promise.resolve(false),
       }}
     >
       {children}
@@ -275,6 +293,11 @@ export function useEntitlements(): readonly DeviceEntitlement[] {
  */
 export function useAccessChecked(): boolean {
   return use(SyncContext).checked;
+}
+
+/** Syncs at once, and says whether the API answered. */
+export function useSyncNow(): () => Promise<boolean> {
+  return use(SyncContext).syncNow;
 }
 
 const styles = StyleSheet.create({

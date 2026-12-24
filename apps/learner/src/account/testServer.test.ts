@@ -125,8 +125,7 @@ describe('the accounts of the test server (D-191)', () => {
     expect(body).toMatchObject({ confirmed: ['event-1', 'event-2'], events: [], settings: null });
   });
 
-  it('sells nothing yet, and takes a report', async () => {
-    expect((await post('/api/checkout-tokens', {}, 'amina@exempel.se')).status).toBe(503);
+  it('takes a report', async () => {
     expect((await post('/api/error-reports', {}, 'amina@exempel.se')).status).toBe(201);
   });
 });

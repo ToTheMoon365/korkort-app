@@ -287,12 +287,7 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     }),
   },
   '/purchase': {
-    meets: each(
-      text,
-      'Du har gratisversionen.',
-      'Du har gratisversionen.',
-      /^Du har Hela vägen till och med /,
-    ),
+    meets: each(header, 'Det här öppnas', 'Det här öppnas', 'Det här är ditt'),
   },
   '/settings': { meets: each(button, 'Logga in', 'Logga ut', 'Logga ut') },
   '/legal': {
