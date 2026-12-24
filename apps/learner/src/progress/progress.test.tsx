@@ -7,7 +7,7 @@ import {
   type AnswerEvent,
   type ExamFormat,
   type ExamQuestion,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 import { render, screen, within } from '@testing-library/react-native';
 
 import { meaningColours } from '../design/tokens';

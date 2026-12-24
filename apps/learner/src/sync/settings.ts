@@ -1,7 +1,7 @@
 // The learner's settings as the sync carries them between devices
 // (SWR-API-068): the interface language, the secondary language (D-117) and
 // the read-aloud speed, with the time of their last change on this device.
-import type { SettingsSnapshot } from '@kortklar/local-store';
+import type { SettingsSnapshot } from '@teoriproffs/local-store';
 import Storage from 'expo-sqlite/kv-store';
 
 import { isLanguage, type Language } from '../i18n/languages';

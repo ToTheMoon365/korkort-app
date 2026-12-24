@@ -1,6 +1,6 @@
 # Content
 
-This folder holds the study content of the packages, in the file format of [@kortklar/content-schema](../packages/content-schema/README.md). In the pilot it holds only the car B package for Sweden (SWR-CMS-037).
+This folder holds the study content of the packages, in the file format of [@teoriproffs/content-schema](../packages/content-schema/README.md). In the pilot it holds only the car B package for Sweden (SWR-CMS-037).
 
 | Path | Contents |
 |---|---|
@@ -9,7 +9,7 @@ This folder holds the study content of the packages, in the file format of [@kor
 | [se-b/questions/](se-b/questions/) | The questions, one file per question |
 | [se-b/se-b-course-plan.yaml](se-b/se-b-course-plan.yaml) | The goals of the course plan for B, Transportstyrelsen's TSFS 2011:20, each with its wording and the chapter and section it comes from |
 | [se-b/moments/](se-b/moments/) | The moments of the plan and the book, one file per moment |
-| [se-b/lessons/](se-b/lessons/) | Kortklar's own lessons, one file per moment, each with its check |
+| [se-b/lessons/](se-b/lessons/) | Teoriproffs' own lessons, one file per moment, each with its check |
 | [se-b/road-signs/](se-b/road-signs/) | The road signs, road markings and signals, one file each, named after the code |
 | [se-b/media/](se-b/media/) | The pictures that the items show, as SVG files: the road signs come from Transportstyrelsen |
 
@@ -76,7 +76,7 @@ A moment is made like a question: an AI agent drafts it from the course plan and
 
 ## How a lesson is made
 
-Kortklar writes its own lessons (D-152). A lesson teaches one moment in short paragraphs, with pictures and scenes, and ends with a check of three to five questions that sets the moment's state. The flow follows D-037, like the flow of a question.
+Teoriproffs writes its own lessons (D-152). A lesson teaches one moment in short paragraphs, with pictures and scenes, and ends with a check of three to five questions that sets the moment's state. The flow follows D-037, like the flow of a question.
 
 1. **Source.** Every fact comes from a provision, the course plan or a publication of an authority, whose wording is in `provisions/`. A competitor's book may be read for which topics a moment needs, but no text, name, order or picture is taken from it, not even reworded (CLAUDE.md, D-152). A fact that no free official text states is left out, until the driving instructor has checked it in the review before the release (D-158).
 2. **Write.** An AI agent writes the lesson in Swedish as a draft at version 1, with `origin: { work: original, ai: true }`:

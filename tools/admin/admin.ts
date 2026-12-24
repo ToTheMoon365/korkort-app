@@ -12,7 +12,12 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import type { CoachCostView, DailyMetricsView, QuestionResult, SurveySummary } from '@kortklar/api';
+import type {
+  CoachCostView,
+  DailyMetricsView,
+  QuestionResult,
+  SurveySummary,
+} from '@teoriproffs/api';
 
 import { AdminError, adminClient, type AdminClient, type Fetch } from './client.ts';
 import { setPrice, showPrices } from './prices.ts';
@@ -25,7 +30,7 @@ export interface AdminIo {
   print: (line: string) => void;
   /** Where the staff session stays between commands, readable only by its owner. */
   sessionFile: string;
-  /** The API to sign in to when the command line names none, from KORTKLAR_API_URL. */
+  /** The API to sign in to when the command line names none, from TEORIPROFFS_API_URL. */
   apiUrl?: string | undefined;
 }
 
@@ -73,7 +78,7 @@ export const usage = `Usage: pnpm admin <command>
                                   30 days up to yesterday, or write them to a CSV file
   sign-out                        Sign out and forget the session
 
-The API is the one given with --api or in KORTKLAR_API_URL at sign-in.`;
+The API is the one given with --api or in TEORIPROFFS_API_URL at sign-in.`;
 
 /** Runs one admin command and returns the exit code. */
 export async function runAdmin(args: readonly string[], io: AdminIo): Promise<number> {
@@ -184,7 +189,7 @@ async function signIn(args: readonly string[], io: AdminIo): Promise<number> {
   const [email] = positionals;
   const apiUrl = values.api ?? io.apiUrl;
   if (email === undefined || positionals.length > 1 || apiUrl === undefined) {
-    io.print('Usage: pnpm admin sign-in <email> --api <url>, or set KORTKLAR_API_URL.');
+    io.print('Usage: pnpm admin sign-in <email> --api <url>, or set TEORIPROFFS_API_URL.');
     return 2;
   }
   const client = adminClient({ apiUrl, fetch: io.fetch });

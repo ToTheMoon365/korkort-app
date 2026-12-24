@@ -38,13 +38,13 @@ export function legalDocument(
 
 function privacyNotice(name: string, email: string): LegalDocument {
   return {
-    version: '1.11',
-    date: '2026-12-23',
+    version: '1.12',
+    date: '2026-12-24',
     sections: [
       {
         heading: 'Vem som ansvarar',
         paragraphs: [
-          `Kortklar är ett arbetsnamn för en app som hjälper dig att plugga till kunskapsprovet för körkort B. Under piloten finns inget företag bakom appen. ${name} driver piloten som privatperson och är personuppgiftsansvarig för dina personuppgifter.`,
+          `Teoriproffs är en app som hjälper dig att plugga till kunskapsprovet för körkort B. Under piloten finns inget företag bakom appen. ${name} driver piloten som privatperson och är personuppgiftsansvarig för dina personuppgifter.`,
           `Du når ${name} på ${email}.`,
         ],
       },
@@ -63,7 +63,7 @@ function privacyNotice(name: string, email: string): LegalDocument {
           'I Vägmärken sparar appen dina svar om skyltarna, med tiden, vilken skylt frågan gällde och vilken du valde, för att visa vilka skyltar du kan, välja vilka som kommer härnäst och ställa skyltar som du har blandat ihop mot varandra. Svaren finns än så länge bara på telefonen.',
           'Appen räknar hur länge du pluggar varje dag och i vilken del av appen, till exempel Teorikunskap eller Övning, för att planera din dag och visa hur dina dagar har gått. Tiden räknas medan du har en lektion, en kontroll, en övning eller ett prov framför dig, och den stannar efter tre minuter utan att du rör skärmen. Uppgiften finns än så länge bara på telefonen.',
           'Medan du gör ett prov sparar appen vilka frågor du har markerat för att se dem igen. Markeringarna tas bort när du lämnar in eller avslutar provet. Appen minns också vilken provtid du valde senast, så att du slipper välja om. Uppgifterna finns bara på telefonen.',
-          'Din plan sparar den ordning och det dagsmål som planen satte när du började dagen, så att de gäller hela dagen, vilken dag du blev kortklar, för att visa det överst, och att du har sett din första bild av var du står, så att den bara visas en gång. Uppgifterna hör till ditt konto och finns än så länge bara på telefonen.',
+          'Din plan sparar den ordning och det dagsmål som planen satte när du började dagen, så att de gäller hela dagen, vilken dag du blev provklar, för att visa det överst, och att du har sett din första bild av var du står, så att den bara visas en gång. Uppgifterna hör till ditt konto och finns än så länge bara på telefonen.',
           'Provar du appen utan konto finns dina svar bara på telefonen. När du loggar in skickas dina svar på gratisfrågorna till ditt konto, så att du behåller det du har gjort.',
           'Efter din första inloggning kan du berätta vad du vill att appen kallar dig, till exempel ditt förnamn eller ett smeknamn, välja en tecknad bild som står för dig, och säga vilket körkort du pluggar för, hur långt du har kommit med teorin och vilken dag ditt prov är. Appen tar inga foton. Svaren är frivilliga. Appen använder dem för att hälsa på dig, för att välja var din övning börjar och för att räkna ner till provet, och bara du ser dem. De sparas på telefonen och med ditt konto, så att de följer med till varje telefon där du loggar in, och de raderas med kontot.',
           'Rapporterar du resultatet från ditt riktiga kunskapsprov sparar vi datumet, behörigheten, vilket försök det var, om du klarade provet och appens uppskattning av hur redo du var den dagen. Det gör du frivilligt. Vi använder uppgifterna för att mäta hur många som klarar provet och för att göra uppskattningen bättre.',
@@ -160,13 +160,13 @@ function privacyNotice(name: string, email: string): LegalDocument {
 
 function termsOfUse(name: string, email: string): LegalDocument {
   return {
-    version: '1.0',
-    date: '2026-12-13',
+    version: '1.1',
+    date: '2026-12-24',
     sections: [
       {
         heading: 'Om tjänsten',
         paragraphs: [
-          'Kortklar är ett arbetsnamn för en app som hjälper dig att plugga till kunskapsprovet för körkort B. Appen finns just nu som en sluten pilot för inbjudna testare, och piloten kostar ingenting.',
+          'Teoriproffs är en app som hjälper dig att plugga till kunskapsprovet för körkort B. Appen finns just nu som en sluten pilot för inbjudna testare, och piloten kostar ingenting.',
           `${name} driver piloten som privatperson. Du når ${name} på ${email}.`,
         ],
       },

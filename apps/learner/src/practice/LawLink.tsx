@@ -4,7 +4,7 @@ import {
   formatSourceReference,
   type Provision,
   type SourceReference,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 import Scale from 'lucide-react-native/icons/scale';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

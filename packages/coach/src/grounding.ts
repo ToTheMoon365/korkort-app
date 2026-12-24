@@ -4,7 +4,7 @@ import {
   type ContentRelease,
   type LocalizedText,
   type Question,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 
 /** Where the text of a document comes from, so that a citation of it can be traced back. */
 export type DocumentSource =

@@ -3,8 +3,8 @@
 // what the sign means and the law behind it, and after a wrong one, the sign
 // that the learner chose beside the right one, each with what it means
 // (SWR-APP-046).
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';

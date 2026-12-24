@@ -3,8 +3,8 @@
 // and how its chart stands, as weekCard in plan.js draws it: a bar of minutes
 // for each day made of its parts, the lines of every 30 minutes and the daily
 // goal. A week without study keeps a low chart.
-import { minutesByPart, type StudyPart } from '@kortklar/core';
-import { studyMinutesByDay, studyTimeByDay, type Database } from '@kortklar/local-store';
+import { minutesByPart, type StudyPart } from '@teoriproffs/core';
+import { studyMinutesByDay, studyTimeByDay, type Database } from '@teoriproffs/local-store';
 
 import { dayNumber, dayOfNumber } from './planFacts';
 

@@ -3,8 +3,8 @@
 // an exam of 12 questions in 10 minutes. The tests of a restart in the middle
 // of an exam that the learner began in the app are in exam.test.tsx.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { answerEvents, ongoingExam } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { answerEvents, ongoingExam } from '@teoriproffs/local-store';
 import { router, type Href } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus } from 'react-native';

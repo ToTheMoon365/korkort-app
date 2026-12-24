@@ -30,14 +30,14 @@ export const planRules = {
   momentQuestions: 10,
   /** The first step of "studied some": questions from all test areas (SWR-APP-158). */
   firstStepQuestions: 20,
-  /** The questions of a warm-up (SWR-APP-180), of the weak questions and of a step when kortklar. */
+  /** The questions of a warm-up (SWR-APP-180), of the weak questions and of a step when provklar. */
   warmUpQuestions: 10,
   weakQuestions: 10,
   repetitionQuestions: 10,
   /** The answers after which the order follows the test areas (SWR-APP-166, SWR-APP-191). */
   answeredForOrder: 20,
-  /** Kortklar (SWR-APP-171). */
-  kortklarReadiness: 0.9,
+  /** Provklar (SWR-APP-171). */
+  provklarReadiness: 0.9,
   /** A warm-up after this many days without study (SWR-APP-169). */
   breakDays: 14,
   /** The exam training and its minutes a day (SWR-APP-169, SWR-APP-189). */
@@ -77,7 +77,7 @@ export type PlanStep =
   | { kind: 'questions'; questions: number }
   /** 10 questions whose latest answer was right (SWR-APP-180). */
   | { kind: 'warm-up'; questions: number }
-  /** 10 questions, those due for repetition first, when the learner is kortklar. */
+  /** 10 questions, those due for repetition first, when the learner is provklar. */
   | { kind: 'repetition'; questions: number }
   /** The practice of the wrong answers of the latest exam simulation. */
   | { kind: 'mistakes'; questions: readonly string[] }
@@ -224,14 +224,14 @@ export function momentOfNow(request: MomentOfNowRequest): string | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// Kortklar and the likely score: the state now, from the data
+// Provklar and the likely score: the state now, from the data
 
 /**
- * Whether the learner is kortklar (SWR-APP-171): the readiness estimate has
+ * Whether the learner is provklar (SWR-APP-171): the readiness estimate has
  * the answers that it needs (SWR-APP-033) and is at least 0.9.
  */
-export function isKortklar(needed: number, probability: number): boolean {
-  return needed === 0 && probability >= planRules.kortklarReadiness;
+export function isProvklar(needed: number, probability: number): boolean {
+  return needed === 0 && probability >= planRules.provklarReadiness;
 }
 
 /**
@@ -373,7 +373,7 @@ export interface GoalRequest {
   testDay: number | undefined;
   /** The minutes left in the plan (`minutesLeft`). */
   minutesLeft: number;
-  kortklar: boolean;
+  provklar: boolean;
 }
 
 /** The daily goal (SWR-APP-050). */
@@ -385,14 +385,14 @@ export interface DailyGoal {
 /**
  * The daily goal (SWR-APP-050): the minutes left in the plan divided by the
  * days left before the test day, rounded up to a multiple of 5 and kept
- * between 10 and 120. 10 when the learner is kortklar, and 15 without a test
+ * between 10 and 120. 10 when the learner is provklar, and 15 without a test
  * date. It grows when the data shows more weak spots and shrinks as the
  * learner mends them.
  */
 export function dailyGoal(request: GoalRequest): DailyGoal {
   const { today, testDay } = request;
   if (testDay === undefined) return { minutes: planRules.goalWithoutTestDay };
-  if (request.kortklar) return { minutes: planRules.goalLeast };
+  if (request.provklar) return { minutes: planRules.goalLeast };
   const needed = request.minutesLeft / Math.max(1, testDay - today);
   const rounded = Math.ceil(needed / planRules.goalStep - 1e-9) * planRules.goalStep;
   return { minutes: Math.min(planRules.goalMost, Math.max(planRules.goalLeast, rounded)) };
@@ -406,7 +406,7 @@ export interface PhaseRequest {
   today: number;
   testDay: number | undefined;
   answered: number;
-  kortklar: boolean;
+  provklar: boolean;
   likelyAtPass: boolean;
   /** Whether every moment has been checked. */
   allMomentsDone: boolean;
@@ -414,10 +414,10 @@ export interface PhaseRequest {
 
 /** The learner's phase (SWR-APP-191). */
 export function planPhase(request: PhaseRequest): PlanPhase {
-  const { today, testDay, answered, kortklar } = request;
+  const { today, testDay, answered, provklar } = request;
   if (testDay === today) return 'test day';
   if (answered < planRules.answeredForOrder) return 'getting started';
-  if (kortklar) return 'keeping in form';
+  if (provklar) return 'keeping in form';
   if (inExamTraining(request)) return 'exam training';
   return 'moments';
 }
@@ -536,7 +536,7 @@ export interface StepRequest extends MomentOfNowRequest {
   examInProgress: boolean;
   /** The latest day with study, today included. */
   lastStudyDay: number | undefined;
-  kortklar: boolean;
+  provklar: boolean;
   likelyAtPass: boolean;
   latestExam: LatestExam | undefined;
   /** When the learner last did the check of each moment. */
@@ -555,7 +555,7 @@ export interface StepRequest extends MomentOfNowRequest {
  * 2. the follow-up of the latest exam simulation, wherever the learner took
  *    it: the practice of its wrong answers, and then the checks of their
  *    moments that are not understood and not checked since, as one step;
- * 3. when kortklar, 10 questions, those due for repetition first;
+ * 3. when provklar, 10 questions, those due for repetition first;
  * 4. as the first step of the day, the weakest spot: the first moment in the
  *    plan whose check before today showed that it is not understood, with its
  *    lesson, and else 10 of the questions answered wrongly or weakly;
@@ -565,7 +565,7 @@ export interface StepRequest extends MomentOfNowRequest {
  * None while an exam simulation is in progress.
  */
 export function nextStep(request: StepRequest): PlanStep | undefined {
-  const { level, today, kortklar, latestExam: exam, states, todayStart } = request;
+  const { level, today, provklar, latestExam: exam, states, todayStart } = request;
   if (request.examInProgress) return undefined;
   const now = momentOfNow(request);
   const moment = (): PlanStep | undefined =>
@@ -589,7 +589,7 @@ export function nextStep(request: StepRequest): PlanStep | undefined {
       (id) => states.get(id) !== 'understood' && (request.checkedAt.get(id) ?? -1) <= exam.at,
     ) ?? [];
   if (checks.length > 0) return { kind: 'checks', moments: checks };
-  if (kortklar) return { kind: 'repetition', questions: planRules.repetitionQuestions };
+  if (provklar) return { kind: 'repetition', questions: planRules.repetitionQuestions };
   if (request.firstOfDay === true) {
     const gap = [...request.moments]
       .sort((a, b) => a.plan - b.plan)
@@ -727,7 +727,7 @@ export interface FillRequest {
  * whose latest answer was wrong, the oldest mistake first, and then those
  * whose mastery estimate is below the threshold (SWR-APP-025), the lowest
  * first. A question answered right whose repetition is due is no weak spot;
- * the warm-up and the steps when kortklar repeat those.
+ * the warm-up and the steps when provklar repeat those.
  */
 export function weakQuestions(request: FillRequest): string[] {
   const records = questionRecords(request.events);
@@ -766,7 +766,7 @@ export function warmUpQuestions(
 }
 
 /**
- * The 10 questions of a step when kortklar (SWR-APP-169), or `count` for
+ * The 10 questions of a step when provklar (SWR-APP-169), or `count` for
  * the steps of repetition that Din plan shows as one (D-168): those due for
  * repetition first, then as adaptive practice orders them (SWR-APP-025).
  */
@@ -859,7 +859,7 @@ export interface Plan {
   momentOfNow: string | undefined;
   answered: number;
   likely: LikelyScore;
-  kortklar: boolean;
+  provklar: boolean;
   likelyAtPass: boolean;
   phase: PlanPhase;
   paused: boolean;
@@ -876,7 +876,7 @@ export interface Plan {
 }
 
 /**
- * The plan of the day: the order, the moment of now, kortklar, the phase, the
+ * The plan of the day: the order, the moment of now, provklar, the phase, the
  * daily goal, the next step and today's session, all from the learner's data
  * now. The app calls it at the first start of each day, after each step,
  * wherever the learner took it, and when the learner changes the test date,
@@ -892,7 +892,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
     examSessionIds: request.examSessionIds,
   });
   const data = readinessData({ questions: request.questions, events, now, format });
-  const kortklar = isKortklar(data.needed, likely.probability);
+  const provklar = isProvklar(data.needed, likely.probability);
   const atPass = likelyAtPassMark(likely, format, data.answered);
   const allMomentsDone = allChecked(moments, states);
   const order = orderOfTheDay(request.keptOrder, {
@@ -928,13 +928,13 @@ export function planOfTheDay(request: PlanRequest): Plan {
       : {
           day: today,
           testDay,
-          goal: dailyGoal({ today, testDay, minutesLeft: left ?? 0, kortklar }),
+          goal: dailyGoal({ today, testDay, minutesLeft: left ?? 0, provklar }),
         };
   const phase = planPhase({
     today,
     testDay,
     answered: data.answered,
-    kortklar,
+    provklar,
     likelyAtPass: atPass,
     allMomentsDone,
   });
@@ -957,7 +957,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
     firstStepTaken: request.firstStepTaken,
     examInProgress: request.examInProgress,
     lastStudyDay,
-    kortklar,
+    provklar,
     likelyAtPass: atPass,
     latestExam: latestExam(
       request.questions,
@@ -985,7 +985,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
     momentOfNow: momentOfNow(stepRequest),
     answered: data.answered,
     likely,
-    kortklar,
+    provklar,
     likelyAtPass: atPass,
     phase,
     paused: isPaused(minutesByDay, today),

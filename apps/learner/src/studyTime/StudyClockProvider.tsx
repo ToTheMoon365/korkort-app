@@ -1,4 +1,4 @@
-import { addStudyTime, uuidV7 } from '@kortklar/local-store';
+import { addStudyTime, uuidV7 } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useFocusEffect } from 'expo-router';
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';

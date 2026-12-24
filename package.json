@@ -1,8 +1,8 @@
 {
-  "name": "kortklar",
+  "name": "teoriproffs",
   "version": "0.0.0",
   "private": true,
-  "description": "Kortklar (working name): theory training for driving licences in the Nordics",
+  "description": "Teoriproffs: theory training for driving licences in the Nordics",
   "type": "module",
   "packageManager": "pnpm@12.25.1",
   "engines": {
@@ -29,9 +29,9 @@
     "format": "prettier --write .",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
-    "test": "vitest run && pnpm --filter @kortklar/learner test",
+    "test": "vitest run && pnpm --filter @teoriproffs/learner test",
     "knip": "knip",
-    "demo": "pnpm --filter @kortklar/learner start"
+    "demo": "pnpm --filter @teoriproffs/learner start"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

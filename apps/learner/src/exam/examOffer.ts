@@ -1,5 +1,5 @@
-import type { ExamQuestion } from '@kortklar/core';
-import { publishedQuestions, type Database, type InstalledRelease } from '@kortklar/local-store';
+import type { ExamQuestion } from '@teoriproffs/core';
+import { publishedQuestions, type Database, type InstalledRelease } from '@teoriproffs/local-store';
 
 import { freeExamQuestions, type Offer } from '../access/offer';
 

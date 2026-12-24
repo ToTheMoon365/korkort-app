@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Kortklar",
-    "slug": "kortklar",
+    "name": "Teoriproffs",
+    "slug": "teoriproffs",
     "version": "0.0.0",
-    "scheme": "kortklar",
+    "scheme": "teoriproffs",
     "platforms": ["android", "ios"],
     "orientation": "portrait",
     "runtimeVersion": {

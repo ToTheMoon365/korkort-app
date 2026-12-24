@@ -2,7 +2,7 @@
 // the days to the test, how far the plan has come and the next step over
 // Börja. WP-136 (#302) chooses the next step by its chart once Din plan
 // gives the moment of now.
-import type { AreaReadiness, LikelyScore } from '@kortklar/core';
+import type { AreaReadiness, LikelyScore } from '@teoriproffs/core';
 
 import type { Book, BookMoment } from '../book/book';
 import { daysUntil } from '../dates';

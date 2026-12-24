@@ -3,7 +3,7 @@
 // name, the picture, the licence package, the level and the planned test
 // date, with the time of their last change. The API refuses values that it
 // does not know, and the app keeps only the values that this version knows.
-import type { SettingsSnapshot } from '@kortklar/local-store';
+import type { SettingsSnapshot } from '@teoriproffs/local-store';
 
 import {
   dayPattern,

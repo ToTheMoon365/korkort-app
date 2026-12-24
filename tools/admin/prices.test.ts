@@ -6,7 +6,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { addStaff, mollie, schema } from '@kortklar/api';
+import { addStaff, mollie, schema } from '@teoriproffs/api';
 import {
   fakeMollie,
   invite,
@@ -15,7 +15,7 @@ import {
   testApi,
   type FakeMollie,
   type TestApi,
-} from '@kortklar/api/testing';
+} from '@teoriproffs/api/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runAdmin, type AdminIo } from './admin.ts';
@@ -26,7 +26,7 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
-const apiUrl = 'https://api.kortklar.example';
+const apiUrl = 'https://api.teoriproffs.example';
 const catalogue = [
   { id: 'se-b', country: 'SE', licenceCategory: 'B' },
   { id: 'se-am', country: 'SE', licenceCategory: 'AM' },
@@ -45,12 +45,12 @@ beforeEach(async () => {
     payments: {
       provider: mollie({ apiKey: stand.apiKey, fetch: stand.fetch }),
       webhookUrl: `${apiUrl}/api/payments/webhook`,
-      resultUrl: 'https://kortklar.example/kop/resultat',
-      checkoutUrl: 'https://kortklar.example/kop',
+      resultUrl: 'https://teoriproffs.example/kop/resultat',
+      checkoutUrl: 'https://teoriproffs.example/kop',
     },
   });
   await addStaff(api.db, 'owner@example.org', now);
-  folder = await mkdtemp(path.join(tmpdir(), 'kortklar-prices-'));
+  folder = await mkdtemp(path.join(tmpdir(), 'teoriproffs-prices-'));
   printed = [];
   io = {
     fetch: (url, init) => Promise.resolve(api.app.request(url, init)),
@@ -58,7 +58,7 @@ beforeEach(async () => {
     print: (line) => {
       printed.push(line);
     },
-    sessionFile: path.join(folder, 'kortklar', 'admin-session.json'),
+    sessionFile: path.join(folder, 'teoriproffs', 'admin-session.json'),
     apiUrl,
   };
   await runAdmin(['sign-in', 'owner@example.org'], io);

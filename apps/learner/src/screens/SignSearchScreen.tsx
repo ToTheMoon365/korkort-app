@@ -4,7 +4,7 @@
 // and how well the learner knows it, and opens in its sheet (S47). In the
 // free version, a sign that comes with premium has the lock on its corner
 // (SWR-APP-267).
-import type { InstalledRelease, StoredRoadSign } from '@kortklar/local-store';
+import type { InstalledRelease, StoredRoadSign } from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Fragment, useCallback, useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';

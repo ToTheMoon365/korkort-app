@@ -1,4 +1,4 @@
-import { storedExam, storedQuestion, type StoredExam } from '@kortklar/local-store';
+import { storedExam, storedQuestion, type StoredExam } from '@teoriproffs/local-store';
 import {
   Redirect,
   useLocalSearchParams,

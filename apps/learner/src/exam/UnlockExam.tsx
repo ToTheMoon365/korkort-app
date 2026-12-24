@@ -1,4 +1,4 @@
-import type { InstalledRelease } from '@kortklar/local-store';
+import type { InstalledRelease } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 
 import { useExplainLock } from '../access/LockProvider';

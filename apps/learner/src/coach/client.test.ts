@@ -2,7 +2,7 @@
 // reads the streamed answer and what it makes of failures (SWR-APP-037,
 // SWR-APP-042).
 import { describe, expect, it } from '@jest/globals';
-import type { CoachQuestion } from '@kortklar/coach/protocol';
+import type { CoachQuestion } from '@teoriproffs/coach/protocol';
 
 import { eventLines, streamedResponse, type CoachCall, type StreamPart } from '../test/coach';
 
@@ -30,7 +30,7 @@ async function ask(
   const updates: CoachUpdate[] = [];
   for await (const update of askCoach(
     fetch,
-    'https://api.kortklar.test/',
+    'https://api.teoriproffs.test/',
     'token',
     question,
     signal,
@@ -56,7 +56,11 @@ describe('the coach client (SWR-APP-035, SWR-APP-037)', () => {
     const { calls, updates } = await ask({ status: 200, parts });
 
     expect(calls).toEqual([
-      { url: 'https://api.kortklar.test/api/coach', authorization: 'Bearer token', body: question },
+      {
+        url: 'https://api.teoriproffs.test/api/coach',
+        authorization: 'Bearer token',
+        body: question,
+      },
     ]);
     expect(updates).toEqual([
       { type: 'text', text: 'Därför att ' },

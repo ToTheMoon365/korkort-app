@@ -1,5 +1,5 @@
-import { examShortfalls } from '@kortklar/core';
-import { ongoingExam, type InstalledRelease, type SubmittedExam } from '@kortklar/local-store';
+import { examShortfalls } from '@teoriproffs/core';
+import { ongoingExam, type InstalledRelease, type SubmittedExam } from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

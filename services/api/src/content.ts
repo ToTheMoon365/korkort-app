@@ -17,7 +17,7 @@ import {
   type Provision,
   type Question,
   type Released,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 import { Hono } from 'hono';
 
 /** The content releases that the API holds, by package and number. */

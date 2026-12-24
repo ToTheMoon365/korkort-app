@@ -24,7 +24,7 @@ describe.each(['begun', 'some', 'soon'] as const)(
       report = simulationReport(level, simulatePlanLearners(planLearnerSettings(level, learners)));
     }, 300_000);
 
-    it('TC-APP-146 makes 9 in 10 learners kortklar by a test day 21 days or more ahead', () => {
+    it('TC-APP-146 makes 9 in 10 learners provklar by a test day 21 days or more ahead', () => {
       expect(report.learners).toBe(learners);
       expect(report.target.share).toBeGreaterThanOrEqual(0.9);
     });

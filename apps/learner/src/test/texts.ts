@@ -18,7 +18,7 @@ function values(node: unknown): string[] {
 
 /** Every text of the language, with the names that are never translated. */
 export function textsOf(language: Language): Set<string> {
-  return new Set([...values(texts[language]), ...Object.values(ownNames), 'Kortklar']);
+  return new Set([...values(texts[language]), ...Object.values(ownNames), 'Teoriproffs']);
 }
 
 /**

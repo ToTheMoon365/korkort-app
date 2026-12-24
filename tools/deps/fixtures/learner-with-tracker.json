@@ -1,6 +1,6 @@
 [
   {
-    "name": "@kortklar/learner",
+    "name": "@teoriproffs/learner",
     "version": "0.0.0",
     "private": true,
     "dependencies": {

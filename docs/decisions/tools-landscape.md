@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.25
-date: 2026-12-21
+version: 1.26
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
@@ -82,7 +82,7 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Scalable text | Adopt | built in | Accessibility | All text follows the system text size up to 200% (SYS-064), and layouts are tested at 200%. |
 | react-native-svg | Adopt | built in | Vector graphics and icons | Draws the Lucide icons and the SVG images of the content (ADR-011). Declared in the app with the Expo SDK's version, because it is native code. |
 | Lucide (lucide-react-native) | Adopt | JS | Icon set | One consistent style, and each icon is imported on its own from `lucide-react-native/icons/<name>`, so the bundle holds only the icons in use. ISC licence. |
-| Readex Pro (@expo-google-fonts/readex-pro) | Adopt | JS | Brand typography | One design of Latin and Arabic letters, the expansion of Lexend to Arabic script, from which the wordmark is drawn (ADR-012, D-130). The weights 400 and 600 are imported one by one, 196 KB in all. The package is MIT and the fonts SIL Open Font License 1.1. |
+| Readex Pro (@expo-google-fonts/readex-pro) | Adopt | JS | Brand typography | One design of Latin and Arabic letters, the expansion of Lexend to Arabic script (ADR-012). The weights 400 and 600 are imported one by one, 196 KB in all. The package is MIT and the fonts SIL Open Font License 1.1. |
 | expo-font | Adopt | built in | Loads the fonts | Loads the two weights of Readex Pro as one family before the launch screen. Its config plugin can embed them at build time when the first APK is built (D-124). |
 | Storybook for React Native | Assess | JS | Component catalogue | Useful once the design system has more than a handful of components. |
 | NativeWind | Assess | JS | Tailwind classes in React Native | Fast to write, but adds a build step and a runtime layer that must follow every SDK upgrade. |
@@ -364,3 +364,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.23 | 2026-12-21 | Dependabot's update of the shipped libraries (#294) moves Hono from 4.13 to 5.0, Better Auth to 1.7.30, `@anthropic-ai/bedrock-sdk` to 1.3.0, i18next to 27.2.12 and lucide-react-native to 1.91.0. The lint, the type check and every test pass without a change of code, and the open-source notices name the new versions. |
 | 1.24 | 2026-12-22 | WP-149 adds expo-notifications 58.1.11 to the learner app for the notification of a coach answer that arrives in the background (SWR-APP-234). It is built into Expo Go, which keeps local notifications; 58.1.12, which Expo recommends, is newer than the minimum release age of the workspace. |
 | 1.25 | 2026-12-22 | D-182: the Google libraries that expo-notifications brings to the Android build ship under the Android SDK License, as exceptions for those libraries only. |
+| 1.26 | 2026-12-24 | D-198: the name in the logo is drawn from the PO's picture and no longer from Readex Pro. The launch screen keeps the time of D-132 (WP-158). |

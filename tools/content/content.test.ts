@@ -13,8 +13,8 @@ import {
   type ContentRelease,
   type FreeTier,
   type PackageContent,
-} from '@kortklar/content-schema';
-import { testPackageFolder } from '@kortklar/test-package';
+} from '@teoriproffs/content-schema';
+import { testPackageFolder } from '@teoriproffs/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
@@ -44,7 +44,7 @@ const folders: string[] = [];
 
 /** A new empty folder that is removed after the test. */
 function temporaryFolder(): string {
-  const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-content-'));
+  const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-content-'));
   folders.push(folder);
   return folder;
 }

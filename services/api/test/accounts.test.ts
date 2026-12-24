@@ -66,7 +66,7 @@ describe('change of email address (SWR-API-015)', () => {
     // Better Auth writes the address in small letters; the app trims it.
     expect((await requestChange(token, 'New@Example.org')).status).toBe(200);
     const [codeEmail] = emailsTo('new@example.org');
-    expect(codeEmail?.subject).toBe('Bekräfta din nya e-postadress i Kortklar');
+    expect(codeEmail?.subject).toBe('Bekräfta din nya e-postadress i Teoriproffs');
     const code = lastCode(api, 'new@example.org');
 
     // A wrong code changes nothing.
@@ -79,7 +79,7 @@ describe('change of email address (SWR-API-015)', () => {
     // The device keeps its session, now with the new address.
     expect((await sessionOf(api, token))?.user.email).toBe('new@example.org');
     const notice = emailsTo('old@example.org').at(-1);
-    expect(notice?.subject).toBe('Din e-postadress i Kortklar är ändrad');
+    expect(notice?.subject).toBe('Din e-postadress i Teoriproffs är ändrad');
     expect(notice?.text).not.toContain('new@example.org');
 
     // The account signs in with the new address, and no longer with the old one.

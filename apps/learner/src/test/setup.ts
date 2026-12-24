@@ -205,6 +205,7 @@ function mockReanimated() {
     FadeOut: layoutAnimation(),
     LayoutAnimationConfig: ({ children }: { children: unknown }) => children,
     Easing: {
+      linear: curve,
       back: () => curve,
       bezier: () => curve,
       cubic: curve,

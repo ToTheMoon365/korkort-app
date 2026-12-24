@@ -4,13 +4,13 @@ The business owner's admin functions in the pilot (ADR-001): invitations, the en
 
 ## Sign in
 
-The operator first makes the business owner's address a staff account (`pnpm --filter @kortklar/api staff:add`, see the [API's README](../../services/api/README.md#staff-accounts)). Then:
+The operator first makes the business owner's address a staff account (`pnpm --filter @teoriproffs/api staff:add`, see the [API's README](../../services/api/README.md#staff-accounts)). Then:
 
 ```sh
 pnpm admin sign-in owner@example.org --api https://api.example.org
 ```
 
-The API sends a code by email, and the script asks for it. `KORTKLAR_API_URL` can name the API instead of `--api`. The script keeps the session in `~/.config/kortklar/admin-session.json`, or under `XDG_CONFIG_HOME` when it is set, in a file that only you can read. The session ends 90 days after its last use. `pnpm admin sign-out` ends it at once, also at the API.
+The API sends a code by email, and the script asks for it. `TEORIPROFFS_API_URL` can name the API instead of `--api`. The script keeps the session in `~/.config/teoriproffs/admin-session.json`, or under `XDG_CONFIG_HOME` when it is set, in a file that only you can read. The session ends 90 days after its last use. `pnpm admin sign-out` ends it at once, also at the API.
 
 ## Invitations
 
@@ -135,19 +135,19 @@ The API counts each day after it has ended, with the job `metrics:daily` (SWR-AP
 ## Updates of the app
 
 ```sh
-pnpm admin update-publish --key ~/kortklar/code-signing-key.pem
+pnpm admin update-publish --key ~/teoriproffs/code-signing-key.pem
 pnpm admin updates
-pnpm admin update-rollback <id> --key ~/kortklar/code-signing-key.pem
+pnpm admin update-rollback <id> --key ~/teoriproffs/code-signing-key.pem
 ```
 
-`update-publish` exports the learner app with `expo export`, builds the manifest, signs it with the code signing key and sends it with its files to the API's update server (ADR-010, SWR-API-100). It publishes for Android unless `--platform ios` is given. The runtime version is the fingerprint of the app's native parts (the `fingerprint` policy in `apps/learner/app.json`), which the command works out with `expo-updates runtimeversion:resolve`, as EAS Build does for the APK. `--runtime-version` overrides it, for example with `--from`. The export and the fingerprint read the app's configuration with the address of the API that the command publishes to in `KORTKLAR_API_URL`, so an update carries the same configuration as the build it is for. Like the build, the export needs `EXPO_PUBLIC_CONTROLLER_NAME` and `EXPO_PUBLIC_CONTROLLER_EMAIL`, for example in `apps/learner/.env.local`. `--from <folder>` publishes an earlier export instead of exporting again. The key is the private key in PEM whose certificate the app holds. Give it with `--key` or in `KORTKLAR_UPDATE_KEY`. It stays on your computer, outside the repository, and only the signature goes to the API.
+`update-publish` exports the learner app with `expo export`, builds the manifest, signs it with the code signing key and sends it with its files to the API's update server (ADR-010, SWR-API-100). It publishes for Android unless `--platform ios` is given. The runtime version is the fingerprint of the app's native parts (the `fingerprint` policy in `apps/learner/app.json`), which the command works out with `expo-updates runtimeversion:resolve`, as EAS Build does for the APK. `--runtime-version` overrides it, for example with `--from`. The export and the fingerprint read the app's configuration with the address of the API that the command publishes to in `TEORIPROFFS_API_URL`, so an update carries the same configuration as the build it is for. Like the build, the export needs `EXPO_PUBLIC_CONTROLLER_NAME` and `EXPO_PUBLIC_CONTROLLER_EMAIL`, for example in `apps/learner/.env.local`. `--from <folder>` publishes an earlier export instead of exporting again. The key is the private key in PEM whose certificate the app holds. Give it with `--key` or in `TEORIPROFFS_UPDATE_KEY`. It stays on your computer, outside the repository, and only the signature goes to the API.
 
 Each update records the schema version of the local store (`packages/local-store`) that its code needs. The API refuses an update whose schema version is lower than the latest update's, because apps that already migrated their store could not open it (SWR-API-101).
 
 `updates` lists the updates, the newest first, with the schema version and the number of requests that got each. `update-rollback` publishes an earlier update again under a new ID and the current time, signed anew, so that the apps load it instead of a bad update. The API refuses a rollback, like any update, that would lower the schema version. Then fix forward with a new update.
 
-A build of the app with the https address of the API in `KORTKLAR_API_URL` asks the API for an update at each launch. By default, it offers the update on the start screen, and downloads and applies it only when the learner accepts. A learner who chose automatic updates in the settings gets it in the background, from the next launch (D-125). It applies only updates whose signature verifies against `apps/learner/certs/code-signing-certificate.pem`, the certificate of the key in `~/kortklar/code-signing-key.pem`. Keep a copy of the key in a safe place, such as a password manager: without it, no update can reach the APKs that testers have installed, and they would need a new APK with a new certificate. An update reaches only the builds with the same fingerprint. A change to the native parts, such as a new native library, an Expo upgrade or a change to the app's configuration, needs a new APK (D-124).
+A build of the app with the https address of the API in `TEORIPROFFS_API_URL` asks the API for an update at each launch. By default, it offers the update on the start screen, and downloads and applies it only when the learner accepts. A learner who chose automatic updates in the settings gets it in the background, from the next launch (D-125). It applies only updates whose signature verifies against `apps/learner/certs/code-signing-certificate.pem`, the certificate of the key in `~/teoriproffs/code-signing-key.pem`. Keep a copy of the key in a safe place, such as a password manager: without it, no update can reach the APKs that testers have installed, and they would need a new APK with a new certificate. An update reaches only the builds with the same fingerprint. A change to the native parts, such as a new native library, an Expo upgrade or a change to the app's configuration, needs a new APK (D-124).
 
 ## Tests
 
-`admin.test.ts` runs the commands against the API in the test process (`@kortklar/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email. `prices.test.ts` runs TC-API-021: it sets the prices and buys the 6-month bundle with a stand-in for Mollie. `updates.test.ts` runs TC-API-056: it publishes an export with a key that the test makes, and checks the signature with the key's public key.
+`admin.test.ts` runs the commands against the API in the test process (`@teoriproffs/api/testing`), with PGlite and a mailbox in memory. It runs the procedure of TC-ADM-002, whose system test runs against the deployed API with real email. `prices.test.ts` runs TC-API-021: it sets the prices and buys the 6-month bundle with a stand-in for Mollie. `updates.test.ts` runs TC-API-056: it publishes an export with a key that the test makes, and checks the signature with the key's public key.

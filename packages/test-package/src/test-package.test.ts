@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { formatProblem, validateContent } from '@kortklar/content-schema';
+import { formatProblem, validateContent } from '@teoriproffs/content-schema';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -168,7 +168,7 @@ describe('the test package', () => {
 
 describe('loadTestPackage', () => {
   it('throws with every problem when a file fails the checks', () => {
-    const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-test-package-'));
+    const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-test-package-'));
     try {
       writeFileSync(path.join(folder, 'package.yaml'), 'kind: package\nid: test\n');
       expect(() => loadTestPackage(folder)).toThrow(
@@ -180,7 +180,7 @@ describe('loadTestPackage', () => {
   });
 
   it('throws when the package definition is missing', () => {
-    const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-test-package-'));
+    const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-test-package-'));
     try {
       expect(() => loadTestPackage(folder)).toThrow(/package\.yaml is missing/);
     } finally {

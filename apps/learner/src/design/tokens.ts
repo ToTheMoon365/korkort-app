@@ -95,13 +95,23 @@ export const meaningColours: Readonly<Record<Meaning, MeaningColours>> = {
 };
 
 /**
- * The brand (D-130, D-131): a white driving licence card with a green check,
- * the soft blue wave with its contour lines, and the wordmark in deep ink.
- * The white check has 3.3:1 on the green. The mark is a logo, so WCAG sets
- * no contrast for it, but the check stays clear. A thin edge sets the card
- * off a light background, and the launch screen adds a hologram shimmer in
- * three soft colours, as on a real licence card. The wordmark has 13.6:1
- * on the background.
+ * The logo of Teoriproffs (D-198): navy and the green of the road, with white lines on the road.
+ * On the launch screen a brush paints the name, and its wet tip is lighter than its ink. A logo
+ * has no contrast to meet in WCAG, but the name reads at once on the milk white background.
+ */
+export const logoColours = {
+  navy: '#0f2340',
+  green: '#10b07c',
+  lines: '#ffffff',
+  teori: { ink: '#0f2340', wet: '#10b07c' },
+  proffs: { ink: '#10b07c', wet: '#8fe0c3' },
+} as const;
+
+/**
+ * The art of the first screens (D-130, D-131, D-140): the learner's white
+ * licence card with its green check, and the soft blue wave with its contour
+ * lines. The white check has 3.3:1 on the green. A thin edge sets the card
+ * off a light background, and the name on it has the deep ink.
  */
 export const brandColours = {
   card: '#ffffff',
@@ -114,16 +124,14 @@ export const brandColours = {
   badgeRing: '#ffffff',
   check: '#ffffff',
   shadow: '#1e2430',
-  hologram: { cyan: '#67e8f9', pink: '#e9a8fb', gold: '#fde68a' },
-  ripple: '#4ade80',
   wave: '#8db3de',
   contour: '#a9c7e8',
-  wordmark: '#1e2a3b',
+  name: '#1e2a3b',
   /**
    * The few pieces of confetti round the learner's card when the app welcomes
-   * a new learner (S31): the blues of the wave and the mark's person, and
-   * the hologram's soft pink, gold and cyan, deeper so that they read on milk
-   * white. They are decoration, so WCAG sets no contrast for them.
+   * a new learner (S31): the blues of the wave and the card's person, and
+   * a soft pink, gold and cyan that read on milk white. They are decoration,
+   * so WCAG sets no contrast for them.
    */
   confetti: { blue: '#a9c7e8', sky: '#7faeeb', pink: '#e9a8fb', gold: '#f2c46b', cyan: '#7fd3e0' },
 } as const;

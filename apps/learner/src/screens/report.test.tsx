@@ -4,8 +4,8 @@
 // checks; the system test cases TC-APP-041 and TC-APP-043 check the sending
 // on emulators against the pilot's server (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { waitingReports } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { waitingReports } from '@teoriproffs/local-store';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';

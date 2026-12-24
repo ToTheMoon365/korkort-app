@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { signCounts, signRecords, type SignAnswer, type SignDirection } from '@kortklar/core';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import { signCounts, signRecords, type SignAnswer, type SignDirection } from '@teoriproffs/core';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 
 import { roundEndOf } from './roundEnd';
 import {

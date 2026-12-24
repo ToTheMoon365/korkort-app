@@ -35,7 +35,7 @@ const checkoutTokenMinutes = 60;
 /** Mollie and the addresses of the checkout. */
 export interface PaymentOptions {
   provider: PaymentProvider;
-  /** Where Mollie calls the webhook, such as https://api.kortklar.se/api/payments/webhook. */
+  /** Where Mollie calls the webhook, such as https://api.teoriproffs.se/api/payments/webhook. */
   webhookUrl: string;
   /** The web checkout's result page, to which Mollie sends the buyer back with ?order=<id> (SWR-WEB-006). */
   resultUrl: string;

@@ -22,7 +22,7 @@ afterEach(() => {
 
 /** A package folder with the given files. */
 function packageFolder(files: Record<string, string>): string {
-  const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-notices-'));
+  const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-notices-'));
   folders.push(folder);
   for (const [name, text] of Object.entries(files)) {
     const file = path.join(folder, name);

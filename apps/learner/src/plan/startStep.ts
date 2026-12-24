@@ -2,8 +2,8 @@
 // plan's Börja and the sheets of its steps, and for Home's Börja, which
 // starts the same step as Din plan's (D-172).
 
-import { freeMoments, type AnswerEvent, type PlanStep } from '@kortklar/core';
-import { answerEvents, publishedMoments, type InstalledRelease } from '@kortklar/local-store';
+import { freeMoments, type AnswerEvent, type PlanStep } from '@teoriproffs/core';
+import { answerEvents, publishedMoments, type InstalledRelease } from '@teoriproffs/local-store';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

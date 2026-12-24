@@ -1,7 +1,7 @@
 // The card on top of S18 (D-196): what Öva skyltar starts, how many signs
 // the learner knows, and in the place of a line of text the signs that come
 // next, as small pictures.
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 

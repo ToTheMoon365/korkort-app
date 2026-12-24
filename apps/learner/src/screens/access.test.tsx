@@ -7,14 +7,14 @@
 // the account's entitlements, as `POST /api/sync` does
 // (services/api/test/sync.test.ts).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease, type ContentRelease, type FreeTier } from '@kortklar/content-schema';
+import { parseRelease, type ContentRelease, type FreeTier } from '@teoriproffs/content-schema';
 import {
   ongoingExam,
   publishedQuestions,
   unconfirmedEvents,
   type SyncRequestBody,
   type SyncResponseBody,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { within } from '@testing-library/react-native';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
@@ -33,7 +33,7 @@ import {
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';
-const apiUrl = 'https://api.kortklar.test';
+const apiUrl = 'https://api.teoriproffs.test';
 
 function testPackageRelease(): ContentRelease {
   const release = releases

@@ -2,7 +2,7 @@ import type {
   MessageCreateParamsStreaming,
   RawMessageStreamEvent,
 } from '@anthropic-ai/sdk/resources/messages';
-import type { ContentRelease } from '@kortklar/content-schema';
+import type { ContentRelease } from '@teoriproffs/content-schema';
 
 import {
   answerReader,

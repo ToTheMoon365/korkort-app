@@ -7,8 +7,8 @@ import {
   type CoachModel,
   type CoachQuestion,
   type PriceTable,
-} from '@kortklar/coach';
-import { citedAnswer, messageStart, testRelease } from '@kortklar/coach/testing';
+} from '@teoriproffs/coach';
+import { citedAnswer, messageStart, testRelease } from '@teoriproffs/coach/testing';
 import { eq } from 'drizzle-orm';
 
 import { schema, type CoachOptions } from '../src/index.ts';
@@ -23,7 +23,7 @@ const testPrices: PriceTable = {
 };
 
 /** The business owner's address in the tests. */
-export const ownerEmail = 'owner@kortklar.example';
+export const ownerEmail = 'owner@teoriproffs.example';
 
 /** The answer that the recordings give to every question. */
 export const answerText = 'Answer A is right, because test rule 1.1 says so.';
@@ -78,7 +78,7 @@ export function testCoach(model: CoachModel): CoachOptions {
 /** Signs in an invited learner with access to the test package, and returns the session token and the account ID. */
 export async function learner(
   api: TestApi,
-  email = 'learner@kortklar.example',
+  email = 'learner@teoriproffs.example',
 ): Promise<{ token: string; userId: string }> {
   await invite(api, email);
   const token = await signedIn(api, email);

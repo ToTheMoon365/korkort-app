@@ -18,7 +18,7 @@ export async function isStaff(db: Database, userId: string): Promise<boolean> {
  * account first when the address has none. The staff member then signs in
  * with a code by email, as a tester does. Only someone with access to the
  * service's database can add staff, so the first staff account comes from
- * the operator (`pnpm --filter @kortklar/api staff:add`).
+ * the operator (`pnpm --filter @teoriproffs/api staff:add`).
  */
 export async function addStaff(
   db: Database,

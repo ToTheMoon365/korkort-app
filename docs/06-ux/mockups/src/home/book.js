@@ -1,4 +1,4 @@
-// Draws Boken, the part of the app that holds Kortklar's own digital book (D-152, D-154), a proposal for
+// Draws Boken, the part of the app that holds Teoriproffs' own digital book (D-152, D-154), a proposal for
 // WP-132: S39 Boken, with the test areas as chapters and every moment with its state (C33); S40 a lesson;
 // and S41 the check of a moment, a question with its feedback and the end. Boken has its own colour,
 // pistachio, which the PO chose on 2026-12-21 from the six of BOOK_COLOURS, and every page of Boken

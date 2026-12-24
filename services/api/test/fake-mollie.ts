@@ -71,7 +71,7 @@ function invalidIn(body: Record<string, unknown>): string | undefined {
 export type FakeMollie = ReturnType<typeof fakeMollie>;
 
 /** A stand-in for Mollie with a test key. */
-export function fakeMollie(apiKey = 'test_kortklarStandInForMollie0001') {
+export function fakeMollie(apiKey = 'test_teoriproffsStandInForMollie0001') {
   const payments = new Map<string, StoredPayment>();
   /** Every request that reached the stand-in, with its body. */
   const requests: { method: string; url: string; body: Record<string, unknown> | undefined }[] = [];

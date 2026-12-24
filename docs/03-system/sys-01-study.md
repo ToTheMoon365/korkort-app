@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.7
-date: 2026-12-21
+version: 1.8
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -806,7 +806,7 @@ phase: pilot
 parents: STK-011
 sources: D-011, D-146, D-151, D-152, D-154
 verification: test
-rationale: Learners need theory to understand the questions. Scenes from the traffic simulator show what the text says, and they take the place of video lessons for now (D-146). The pilot has the book, in Kortklar's own words (D-152), with a door of its own on Home (D-154).
+rationale: Learners need theory to understand the questions. Scenes from the traffic simulator show what the text says, and they take the place of video lessons for now (D-146). The pilot has the book, in Teoriproffs' own words (D-152), with a door of its own on Home (D-154).
 ```
 
 ### SYS-044 From question to theory
@@ -1290,7 +1290,7 @@ rationale: Finding every risk in a scene trains the scanning of the road that ha
 
 ## 9. Moments, checks and the plan
 
-The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to kortklar (D-151, D-152, D-154, D-155). The plan follower tells the learner every day whether the plan holds (D-165).
+The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to provklar (D-151, D-152, D-154, D-155). The plan follower tells the learner every day whether the plan holds (D-165).
 
 ### SYS-205 Moments
 
@@ -1306,7 +1306,7 @@ phase: pilot
 parents: STK-011, STK-012
 sources: D-151
 verification: test
-rationale: A moment is what a learner studies at one time: one topic of one test area, with the knowledge points that its questions test. The plan and the book are made of moments (D-151, D-154). The course plan for B calls its four parts moments, and a moment of Kortklar is one topic under one of them.
+rationale: A moment is what a learner studies at one time: one topic of one test area, with the knowledge points that its questions test. The plan and the book are made of moments (D-151, D-154). The course plan for B calls its four parts moments, and a moment of Teoriproffs is one topic under one of them.
 ```
 
 ### SYS-206 Course plan covered
@@ -1340,7 +1340,7 @@ phase: pilot
 parents: STK-012
 sources: D-148, D-153, D-155
 verification: test
-rationale: Din plan shows the road to kortklar and where the learner stands on it (D-148). The plan's order starts with what a beginner needs first and mixes the test areas, so that practice stays varied (D-009), and once the learner has answered, the weakest test area comes first (D-153, D-155).
+rationale: Din plan shows the road to provklar and where the learner stands on it (D-148). The plan's order starts with what a beginner needs first and mixes the test areas, so that practice stays varied (D-009), and once the learner has answered, the weakest test area comes first (D-153, D-155).
 ```
 
 ### SYS-208 Check of a moment
@@ -1428,13 +1428,13 @@ verification: test
 rationale: A learner follows a plan that they understand, and the reason shows that the plan is made for them, such as "Du kan svaret, men inte regeln än." (D-155).
 ```
 
-### SYS-213 Forecast of kortklar
+### SYS-213 Forecast of provklar
 
-The system shall forecast the day on which the learner will be kortklar at the pace of the learner's last 14 days.
+The system shall forecast the day on which the learner will be provklar at the pace of the learner's last 14 days.
 
 ```req
 id: SYS-213
-title: Forecast of kortklar
+title: Forecast of provklar
 type: functional
 status: deprecated
 priority: should
@@ -1442,7 +1442,7 @@ phase: pilot
 parents: STK-012, STK-008
 sources: D-153, D-155, D-167
 verification: test
-rationale: The forecast, such as "Kortklar runt 20 januari", told the learner whether the pace was enough for the test date (D-153, D-155). Deprecated by D-167: the plan says what holds now and never forecasts, because a simulated forecast was right to within 7 days for only a quarter to a third of the learners.
+rationale: The forecast, such as "Provklar runt 20 januari", told the learner whether the pace was enough for the test date (D-153, D-155). Deprecated by D-167: the plan says what holds now and never forecasts, because a simulated forecast was right to within 7 days for only a quarter to a third of the learners.
 ```
 
 ### SYS-214 Likely score
@@ -1476,7 +1476,7 @@ phase: pilot
 parents: STK-011
 sources: D-037, D-152
 verification: test
-rationale: Each fact of a lesson can be checked, as the facts of the questions can (SYS-009, D-037). The lessons are written in Kortklar's own words from the law and the course plan, and never from a competitor's book (D-152).
+rationale: Each fact of a lesson can be checked, as the facts of the questions can (SYS-009, D-037). The lessons are written in Teoriproffs' own words from the law and the course plan, and never from a competitor's book (D-152).
 ```
 
 ### SYS-216 Practice of a moment
@@ -1549,7 +1549,7 @@ rationale: A plan without a follower is only a list (D-165). The plan is dynamic
 
 ### SYS-221 Moving the test
 
-When the planned test date would need more than 120 minutes of study a day, the system shall suggest once for each planned test date that the learner moves the test to the day of the forecast of kortklar or later.
+When the planned test date would need more than 120 minutes of study a day, the system shall suggest once for each planned test date that the learner moves the test to the day of the forecast of provklar or later.
 
 ```req
 id: SYS-221
@@ -1566,7 +1566,7 @@ rationale: A learner who cannot be ready in time does better to move the test th
 
 ### SYS-222 Booking the test
 
-For a learner without a planned test date, the system shall suggest booking the test when the learner is kortklar.
+For a learner without a planned test date, the system shall suggest booking the test when the learner is provklar.
 
 ```req
 id: SYS-222
@@ -1578,7 +1578,7 @@ phase: pilot
 parents: STK-012
 sources: D-165, D-167
 verification: test
-rationale: A learner without a test date does not know when to book (D-165). Kortklar is a fact of now: the learner would pass 9 times in 10, so it is time to book, without a forecast (D-167).
+rationale: A learner without a test date does not know when to book (D-165). Provklar is a fact of now: the learner would pass 9 times in 10, so it is time to book, without a forecast (D-167).
 ```
 
 ### SYS-223 Study time by part
@@ -1598,13 +1598,13 @@ verification: test
 rationale: The PO asked that the learner sees how active they are, and in which parts of the app they spend their time (D-165).
 ```
 
-### SYS-224 Plan reaches kortklar
+### SYS-224 Plan reaches provklar
 
-Of simulated learners who take today's session on every day before a planned test date between 21 and 90 days ahead, at least 90 % shall be kortklar on the planned test day, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
+Of simulated learners who take today's session on every day before a planned test date between 21 and 90 days ahead, at least 90 % shall be provklar on the planned test day, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
 
 ```req
 id: SYS-224
-title: Plan reaches kortklar
+title: Plan reaches provklar
 type: quality
 status: approved
 priority: should
@@ -1612,12 +1612,12 @@ phase: pilot
 parents: STK-012
 sources: D-165, D-167
 verification: analysis
-rationale: STK-012 promises a daily plan that leads to readiness by the test date. The simulation tests the plan's rules on synthetic learners and a synthetic bank before the code, and again on the real bank, and its numbers are no promise to a learner (D-167). A test sooner than 3 weeks leaves a beginner too little time in the simulation, so those learners are reported without a target, and the plan never tells a learner that the time is too short (D-167). In the pilot, kortklar is compared with the results that learners report (SYS-052).
+rationale: STK-012 promises a daily plan that leads to readiness by the test date. The simulation tests the plan's rules on synthetic learners and a synthetic bank before the code, and again on the real bank, and its numbers are no promise to a learner (D-167). A test sooner than 3 weeks leaves a beginner too little time in the simulation, so those learners are reported without a target, and the plan never tells a learner that the time is too short (D-167). In the pilot, provklar is compared with the results that learners report (SYS-052).
 ```
 
 ### SYS-225 Forecast accuracy
 
-For simulated learners who become kortklar, the forecast of kortklar made 14 days before they become kortklar shall be within 7 days of that day for at least 80 % of them, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
+For simulated learners who become provklar, the forecast of provklar made 14 days before they become provklar shall be within 7 days of that day for at least 80 % of them, evaluated on 1,000 simulated learners for each of the three levels of SYS-179.
 
 ```req
 id: SYS-225
@@ -1629,7 +1629,7 @@ phase: pilot
 parents: STK-012, STK-008
 sources: D-165, D-167
 verification: analysis
-rationale: Din plan said "Kortklar runt 20 januari", and the learner booked the test from it (SYS-222), so the date had to hold (D-165). Deprecated by D-167: in the simulation the forecast held for only a quarter to a third of the learners, and the plan no longer forecasts.
+rationale: Din plan said "Provklar runt 20 januari", and the learner booked the test from it (SYS-222), so the date had to hold (D-165). Deprecated by D-167: in the simulation the forecast held for only a quarter to a third of the learners, and the plan no longer forecasts.
 ```
 
 ## Change log
@@ -1640,7 +1640,8 @@ rationale: Din plan said "Kortklar runt 20 januari", and the learner booked the 
 | 1.1 | 2026-12-16 | Change request for D-134: SYS-018 applies to the full car B exam simulation. The free exam simulation has its own extended limits (SYS-176). |
 | 1.2 | 2026-12-18 | Change request for D-140: SYS-179 suggests where a learner starts practising from the level that the learner gave. |
 | 1.3 | 2026-12-20 | Change request for D-144 and D-146: section 8 adds the traffic situations, SYS-180 to SYS-197. The pilot gets the right-of-way order, the decision and the stopping distance, and the launch gets the hazard to tap and the risks to find. SYS-198 and SYS-199 name the misunderstandings that wrong answers show, from the launch. SYS-200 and SYS-201 give the coach a simpler explanation and a link to a situation. SYS-043 makes the theory lessons with animated scenes, SYS-044 links a question to its lesson, and SYS-202 reads the lessons aloud. |
-| 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of kortklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |
+| 1.4 | 2026-12-20 | Change request for the plan (D-151 to D-155): section 9 adds the moments (SYS-205) and their coverage of the course plan (SYS-206), the plan moment by moment (SYS-207), the check of a moment and its state (SYS-208 to SYS-210), the next step and its reason (SYS-211, SYS-212), the forecast of provklar (SYS-213), the likely score (SYS-214), the sources of a lesson (SYS-215), the practice of a moment (SYS-216), the first result (SYS-217) and the warm-up (SYS-218), as the approved chart of the next step has them. SYS-043, SYS-044, SYS-045, SYS-052 and SYS-202 move from the launch to the pilot, and SYS-043 makes the lessons a book with one lesson for each moment. SYS-179 starts a beginner with the plan's first moment. |
 | 1.5 | 2026-12-21 | Change request for the plan follower (D-165): SYS-220 tells the learner every day whether the plan holds, SYS-221 suggests moving a test that cannot be made, SYS-222 suggests booking the test, SYS-223 shows the study time by part, and SYS-224 and SYS-225 set how the plan and its forecast are validated. SYS-046, the study reminders, moves from the launch to the pilot and from could to should. |
 | 1.6 | 2026-12-21 | Change request for the design of S32 (D-166): the rationale of SYS-046 says that the learner is asked about the reminders the first time that today's session is done, instead of the first time that the learner reaches the daily goal. |
-| 1.7 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, the forecast of kortklar, SYS-221, moving the test, and SYS-225, the forecast's accuracy, are deprecated. SYS-220 plans the next steps again from all of the learner's answers after each step, with the weak spots before new moments, SYS-222 suggests booking the test once the learner is kortklar, and SYS-224 sets its target for the learners whose test is 21 days away or more. |
+| 1.7 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, the forecast of provklar, SYS-221, moving the test, and SYS-225, the forecast's accuracy, are deprecated. SYS-220 plans the next steps again from all of the learner's answers after each step, with the weak spots before new moments, SYS-222 suggests booking the test once the learner is provklar, and SYS-224 sets its target for the learners whose test is 21 days away or more. |
+| 1.8 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |

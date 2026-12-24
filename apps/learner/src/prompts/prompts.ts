@@ -18,7 +18,7 @@ import {
   surveyToShow,
   type Database,
   type DeviceSurvey,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { dateOf } from '../dates';
 

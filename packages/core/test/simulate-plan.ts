@@ -3,7 +3,7 @@
 // a Markdown table for the record. Run it before each delivery with
 // `pnpm simulate:plan`. It takes about 8 minutes, and it fails when fewer
 // than 9 in 10 of the learners at any level whose test day is 21 days or more
-// ahead are kortklar on it.
+// ahead are provklar on it.
 import {
   planLearnerSettings,
   reportTable,

@@ -175,7 +175,7 @@
     "aDay_other": "{{count}} a day"
   },
   "freeVersion": {
-    "trying": "You are trying Kortklar for free",
+    "trying": "You are trying Teoriproffs for free",
     "account": "You have the free version",
     "holds": "You get a taste of every part:",
     "practice_one": "{{count}} practice question",
@@ -204,7 +204,7 @@
     "row": "{{name}}, {{what}}. Free {{free}}, Premium {{premium}}.",
     "buy": "Get Premium",
     "opened": "The purchase opened in the browser. When you have paid and come back here, Premium opens.",
-    "closed": "Premium is not for sale yet.\nIt opens when Kortklar launches.",
+    "closed": "Premium is not for sale yet.\nIt opens when Teoriproffs launches.",
     "signedOut": "Your sign-in has expired. Sign in again to buy.",
     "offline": "The server could not be reached. Check the connection and try again."
   },
@@ -593,7 +593,7 @@
   },
   "openSource": {
     "title": "Open-source software",
-    "intro": "Kortklar contains open-source software. Here you find each package with its version, its licence and the full licence text.",
+    "intro": "Teoriproffs contains open-source software. Here you find each package with its version, its licence and the full licence text.",
     "originalLanguage": "The licence texts are shown in their original language.",
     "versionAndLicence": "Version {{version}} · Licence: {{licence}}",
     "nativeTitle": "Libraries in the Android app",
@@ -977,7 +977,7 @@
   "plan": {
     "title": {
       "testDay": "Good luck today",
-      "kortklar": "Test-ready",
+      "provklar": "Test-ready",
       "date": "Test on {{date}}",
       "none": "No test date yet"
     },

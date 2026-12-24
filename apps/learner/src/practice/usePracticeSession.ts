@@ -6,7 +6,7 @@ import {
   type StoredQuestion,
   storedQuestion,
   uuidV7,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 

@@ -12,8 +12,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import type { UpdateManifest, UpdateSummary } from '@kortklar/api';
-import { schemaVersion } from '@kortklar/local-store';
+import type { UpdateManifest, UpdateSummary } from '@teoriproffs/api';
+import { schemaVersion } from '@teoriproffs/local-store';
 
 import type { AdminIo } from './admin.ts';
 import type { AdminClient } from './client.ts';
@@ -131,11 +131,11 @@ export function signManifest(manifest: string, privateKey: string): string {
   return `sig="${signature.toString('base64')}", keyid="${signingKeyId}"`;
 }
 
-/** The private key from --key or KORTKLAR_UPDATE_KEY, or undefined after telling how to give it. */
+/** The private key from --key or TEORIPROFFS_UPDATE_KEY, or undefined after telling how to give it. */
 async function privateKeyFrom(file: string | undefined, io: AdminIo): Promise<string | undefined> {
-  const keyFile = file ?? process.env.KORTKLAR_UPDATE_KEY;
+  const keyFile = file ?? process.env.TEORIPROFFS_UPDATE_KEY;
   if (keyFile === undefined) {
-    io.print('Give the code signing key with --key <file> or in KORTKLAR_UPDATE_KEY.');
+    io.print('Give the code signing key with --key <file> or in TEORIPROFFS_UPDATE_KEY.');
     return undefined;
   }
   try {
@@ -152,7 +152,7 @@ async function privateKeyFrom(file: string | undefined, io: AdminIo): Promise<st
  * API as the build, whose fingerprint covers the configuration too.
  */
 function appEnvironment(apiUrl: string): NodeJS.ProcessEnv {
-  return { ...process.env, KORTKLAR_API_URL: new URL(apiUrl).origin };
+  return { ...process.env, TEORIPROFFS_API_URL: new URL(apiUrl).origin };
 }
 
 /**
@@ -241,7 +241,7 @@ export async function publishUpdate(
     return 2;
   }
 
-  const exported = values.from ?? (await mkdtemp(path.join(tmpdir(), 'kortklar-update-')));
+  const exported = values.from ?? (await mkdtemp(path.join(tmpdir(), 'teoriproffs-update-')));
   try {
     if (values.from === undefined) await exportApp(values.platform, exported, session.apiUrl);
     const { manifest, files } = await buildUpdate(exported, {

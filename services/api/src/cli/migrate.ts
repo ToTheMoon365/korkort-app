@@ -2,7 +2,7 @@
 // The deployment runs it once before it starts a new version of the API, so
 // that two containers never migrate at the same time:
 //
-//   DATABASE_URL=postgres://... pnpm --filter @kortklar/api db:migrate
+//   DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api db:migrate
 //
 // The database records the migrations that it has, so a second run changes
 // nothing.
@@ -17,7 +17,7 @@ import { jsonLogger } from '../log.ts';
 async function main(): Promise<number> {
   const url = process.env.DATABASE_URL;
   if (url === undefined || url === '' || process.argv.length > 2) {
-    console.error('Usage: DATABASE_URL=<url> pnpm --filter @kortklar/api db:migrate');
+    console.error('Usage: DATABASE_URL=<url> pnpm --filter @teoriproffs/api db:migrate');
     return 2;
   }
   const pool = new pg.Pool({ connectionString: url });

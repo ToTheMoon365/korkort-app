@@ -1,5 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import type { DeviceEntitlement } from '@kortklar/local-store';
+import type { DeviceEntitlement } from '@teoriproffs/local-store';
 
 import type * as accessModule from './access';
 import type { AccessFacts } from './access';

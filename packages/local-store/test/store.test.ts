@@ -1,6 +1,6 @@
-import { buildRelease, releaseFormat, type ContentRelease } from '@kortklar/content-schema';
-import { questionRecords } from '@kortklar/core';
-import { loadTestPackage } from '@kortklar/test-package';
+import { buildRelease, releaseFormat, type ContentRelease } from '@teoriproffs/content-schema';
+import { questionRecords } from '@teoriproffs/core';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

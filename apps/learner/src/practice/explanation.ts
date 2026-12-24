@@ -1,4 +1,4 @@
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 
 import { textIn, type ShownText } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';

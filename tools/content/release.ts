@@ -10,7 +10,7 @@
 import { randomInt } from 'node:crypto';
 import { parseArgs } from 'node:util';
 
-import { formatProblem } from '@kortklar/content-schema';
+import { formatProblem } from '@teoriproffs/content-schema';
 
 import { prepareRelease, writeRelease } from './archive.ts';
 

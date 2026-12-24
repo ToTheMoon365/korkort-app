@@ -5,8 +5,8 @@
 // TC-APP-142 check the same on a device (WP-132), and the component test
 // cases TC-APP-143 and TC-APP-144 run here.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { formatSourceReference, parseRelease } from '@kortklar/content-schema';
-import { answerEvents, latestChecks, recordCheckAnswer } from '@kortklar/local-store';
+import { formatSourceReference, parseRelease } from '@teoriproffs/content-schema';
+import { answerEvents, latestChecks, recordCheckAnswer } from '@teoriproffs/local-store';
 import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
@@ -486,7 +486,7 @@ describe('the meaning of a state (SWR-APP-184)', () => {
 
 describe('the free moments (SWR-APP-183)', () => {
   beforeEach(() => {
-    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
     globalThis.fetch = jest.fn(() => Promise.reject(new TypeError('Network request failed')));
   });
 

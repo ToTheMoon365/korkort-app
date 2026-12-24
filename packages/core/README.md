@@ -1,4 +1,4 @@
-# @kortklar/core
+# @teoriproffs/core
 
 The shared domain core (ADR-001, principle 7). It holds exam assembly and scoring, the mastery estimate, adaptive practice and road sign practice. The learner app and the tests run the same code.
 

@@ -7,8 +7,8 @@ From the moment the app opens until the sign-in or Home: the launch screen, the 
 | Screens | S29 Launch screen, S30 Welcome tour |
 | Design | Built with its design |
 | Requirements | SWR-APP-126, SWR-APP-150, SWR-APP-151 |
-| Decisions | D-130 to D-133, D-135 |
-| Work packages | WP-053, WP-055 |
+| Decisions | D-131 to D-133, D-135, D-198 |
+| Work packages | WP-053, WP-055, WP-158 |
 | Images | [docs/06-ux/mockups/01-welcome-tour](../../../06-ux/mockups/01-welcome-tour/README.md) |
 
 ## The flowchart

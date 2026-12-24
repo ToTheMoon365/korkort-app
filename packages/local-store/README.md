@@ -1,4 +1,4 @@
-# @kortklar/local-store
+# @teoriproffs/local-store
 
 The learner's local store on the device (WP-006). It holds the installed content release of each package, with its questions, road signs and theory sections, the learner's answers as events, and the exam simulations (WP-008). Study runs on this store alone, so it is fast and works without a connection (ADR-001, principle 1).
 
@@ -20,7 +20,7 @@ Each time the app opens the database, it runs `migrate(db)` before any other cal
 
 ## In the app
 
-The app opens the store once, in [StoreProvider](../../apps/learner/src/store/StoreProvider.tsx). It opens the SQLite database `kortklar.db`, runs `migrate(db)` and passes every release that the build carries to `installRelease`. Screens get the store with `useStore()`. The development build carries the preview of the car B drafts (WP-045) and a release of the [test package](../test-package/README.md), and a production build carries none yet.
+The app opens the store once, in [StoreProvider](../../apps/learner/src/store/StoreProvider.tsx). It opens the SQLite database `teoriproffs.db`, runs `migrate(db)` and passes every release that the build carries to `installRelease`. Screens get the store with `useStore()`. The development build carries the preview of the car B drafts (WP-045) and a release of the [test package](../test-package/README.md), and a production build carries none yet.
 
 The store reads releases with the content schema, so the app's production bundle contains the content schema and Zod. For Android, the store, the content schema and Zod add 0.57 MB of Hermes bytecode, 0.21 MB compressed, to a bundle of 2.38 MB, 1.00 MB compressed, without them. About half of Zod's code is its 64 locales and its JSON Schema conversion, which Metro keeps because it does not remove unused exports. The cold-start test of SWR-APP-126 will show whether this needs a change, such as Metro's tree shaking.
 
@@ -121,4 +121,4 @@ When the API cannot be reached, the sync stops and the rest waits for the next o
 
 Answers from other devices are marked as such, and a new answer on this device is timed after this device's own latest answer only, so a device whose clock runs ahead cannot move the times here.
 
-The tests in `test/sync.test.ts` sync two device stores with the API on PGlite through `@kortklar/api/testing`. Those in `test/free-tier.test.ts` do so with answers and a free exam given without an account, for TC-APP-074.
+The tests in `test/sync.test.ts` sync two device stores with the API on PGlite through `@teoriproffs/api/testing`. Those in `test/free-tier.test.ts` do so with answers and a free exam given without an account, for TC-APP-074.

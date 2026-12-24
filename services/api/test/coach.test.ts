@@ -118,7 +118,7 @@ describe('the daily limit in the admin (SWR-AI-009, SWR-ADM-001)', () => {
   it('TC-AI-009 refuses the fourth question of a day with a limit of 3, and counts again from midnight Swedish time', async () => {
     const { model, requests } = replay();
     api = await testApi({ coach: testCoach(model), log: () => undefined });
-    const staff = await staffSignedIn(api, 'owner@kortklar.example');
+    const staff = await staffSignedIn(api, 'owner@teoriproffs.example');
     const { token } = await learner(api);
     await setLimits(staff, { dailyLimit: 3 });
 
@@ -143,7 +143,7 @@ describe('the daily limit in the admin (SWR-AI-009, SWR-ADM-001)', () => {
 
   it('refuses a limit that is not a whole number from 0 to 1000', async () => {
     api = await testApi({ log: () => undefined });
-    const staff = await staffSignedIn(api, 'owner@kortklar.example');
+    const staff = await staffSignedIn(api, 'owner@teoriproffs.example');
 
     for (const limits of [{ dailyLimit: -1 }, { dailyLimit: 2.5 }, { dailyLimit: 1001 }, {}]) {
       const response = await adminRequest(api, staff, 'POST', '/coach/limits', limits);
@@ -158,7 +158,7 @@ describe('the cost and the monthly cap in the admin (SWR-AI-011, SWR-AI-012, SWR
     // Each call costs 30 cents at the test prices.
     const { model, requests } = replay(...Array.from({ length: 8 }, () => answerCosting(0.3)));
     api = await testApi({ coach: testCoach(model), log: () => undefined });
-    const staff = await staffSignedIn(api, 'owner@kortklar.example');
+    const staff = await staffSignedIn(api, 'owner@teoriproffs.example');
     const { token } = await learner(api);
     // SEK 10 with VAT at SEK 10.30 a dollar is about 78 cents before VAT.
     await setLimits(staff, { monthlyCap: 0.78 });
@@ -193,7 +193,7 @@ describe('the cost and the monthly cap in the admin (SWR-AI-011, SWR-AI-012, SWR
 
   it('refuses a cap above what D-042 approves', async () => {
     api = await testApi({ log: () => undefined });
-    const staff = await staffSignedIn(api, 'owner@kortklar.example');
+    const staff = await staffSignedIn(api, 'owner@teoriproffs.example');
 
     for (const limits of [{ monthlyCap: 0 }, { monthlyCap: 36.01 }, { monthlyCap: '10' }]) {
       const response = await adminRequest(api, staff, 'POST', '/coach/limits', limits);
@@ -221,7 +221,7 @@ describe('the cap warning and the cost view (SWR-AI-014, SWR-ADM-003)', () => {
     await ask(api, token);
     expect(warnings()).toBe(codeEmails + 1);
     const warning = api.mailbox.at(-1);
-    expect(warning?.subject).toBe('Kortklar: AI-kostnaden har nått 80 % av taket');
+    expect(warning?.subject).toBe('Teoriproffs: AI-kostnaden har nått 80 % av taket');
     expect(warning?.text).toContain('AI-kostnaden för 2027-03 är $0.90 av taket $1.00 (90 %)');
     expect(warning?.text).toContain('The AI cost of 2027-03 is $0.90 of the cap of $1.00 (90 %)');
 
@@ -244,7 +244,7 @@ describe('the cap warning and the cost view (SWR-AI-014, SWR-ADM-003)', () => {
       log: () => undefined,
       undeliverable: [ownerEmail],
     });
-    const staff = await staffSignedIn(api, 'staff@kortklar.example');
+    const staff = await staffSignedIn(api, 'staff@teoriproffs.example');
     const { token } = await learner(api);
     await setLimits(staff, { monthlyCap: 1 });
 

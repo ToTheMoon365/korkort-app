@@ -3,8 +3,8 @@
 // The system test cases TC-APP-001, TC-APP-007, TC-APP-009 and TC-APP-109
 // check the same on a device.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { answerEvents, recordAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';

@@ -1,4 +1,4 @@
-import { scoreExam, type AssembledExam, type ExamResult } from '@kortklar/core';
+import { scoreExam, type AssembledExam, type ExamResult } from '@teoriproffs/core';
 
 import { recordAnswer, sessionAnswers } from './answers.ts';
 import { installedRelease, storedQuestion } from './content.ts';

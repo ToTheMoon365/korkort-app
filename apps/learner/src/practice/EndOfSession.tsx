@@ -6,14 +6,14 @@
 // (SWR-APP-219). A session of mistakes that leaves none says so
 // (SWR-APP-220), and one that used up the free questions says so in a popup
 // over the end (SWR-APP-264).
-import { estimateLikelyScore, examShortfalls } from '@kortklar/core';
+import { estimateLikelyScore, examShortfalls } from '@teoriproffs/core';
 import {
   answerEvents,
   publishedQuestions,
   studiedActivities,
   submittedExamIds,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';

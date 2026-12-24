@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.16
-date: 2026-12-23
+version: 1.17
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -186,7 +186,7 @@ phase: pilot
 parents: SYS-043, SYS-215
 sources: D-011, D-146, D-152
 verification: test
-rationale: The book has one lesson for each moment, in Kortklar's own words, and each paragraph shows where its facts come from (D-152).
+rationale: The book has one lesson for each moment, in Teoriproffs' own words, and each paragraph shows where its facts come from (D-152).
 ```
 
 ### SWR-CMS-011 Link from a question to theory
@@ -1166,3 +1166,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.14 | 2026-12-21 | SWR-CMS-061 is verified: WP-132 adds the short name to the provisions of the content schema and its check, and TC-CMS-037 passes. |
 | 1.15 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 stores the signs that a learner easily takes a sign for. SWR-CMS-063, SWR-CMS-064 and SWR-CMS-066 store the description of a road sign category, the moment that teaches its signs and the sign that stands for it. SWR-CMS-065 rejects a release that lacks a sign or a moment that they name. Releases move to format 6. |
 | 1.16 | 2026-12-23 | The PO accepted SWR-CMS-062 to SWR-CMS-066 on 2026-12-23. They are verified, because TC-CMS-038 and TC-CMS-039 passed (WP-154). SWR-CMS-054 is implemented: the package of car B has its 15 free questions, which the PO approved the same day (D-197). TC-CMS-031 is recorded with the first release of car B, whose questions have to be approved first (WP-089). |
+| 1.17 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |

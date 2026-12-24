@@ -4,8 +4,8 @@
 // (D-192). The app runs through its real layout, router and store, as a
 // development build without the API's address, which has the test server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { lessonOf, recordAnswer, recordCheckAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
@@ -126,7 +126,7 @@ describe('TC-APP-221 what the free version holds, once on Home (SWR-APP-265)', (
   it('says so in a popup without an account, with the ways on and to sign in, and never again', async () => {
     await open();
 
-    expect(screen.getByRole('header', { name: 'Du provar Kortklar gratis' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Du provar Teoriproffs gratis' })).toBeOnTheScreen();
     for (const held of [
       '5 övningsfrågor',
       'Ett prov med 10 frågor',

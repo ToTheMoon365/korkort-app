@@ -3,7 +3,7 @@
 // the PO chose on 2026-12-21 (D-157, docs/06-ux/mockups/04-home). Colour is
 // never the only sign: the state of a moment has a symbol whose shape tells
 // it, and a word for screen readers (SWR-APP-164).
-import type { MomentState } from '@kortklar/core';
+import type { MomentState } from '@teoriproffs/core';
 
 import { meaningColours, type Meaning } from '../design/tokens';
 

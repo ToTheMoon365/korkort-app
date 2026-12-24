@@ -30,12 +30,12 @@ beforeEach(() => {
   clearStoredChoices();
   setDeviceLanguage('sv');
   requests = [];
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   jest
     .spyOn(controller, 'controller')
     .mockReturnValue({ name: 'Test Testsson', email: 'pilot@example.org' });
   globalThis.fetch = jest.fn((url: string) => {
-    requests.push(url.replace('https://api.kortklar.test', ''));
+    requests.push(url.replace('https://api.teoriproffs.test', ''));
     return Promise.resolve({ status: 200, json: () => Promise.resolve({ success: true }) });
   }) as unknown as typeof fetch;
 });
@@ -63,7 +63,7 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
 
     await fireEvent.press(screen.getByTestId('privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.11, gäller från 2026-12-23')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.12, gäller från 2026-12-24')).toBeOnTheScreen();
     expect(
       screen.getByText(
         /Test Testsson driver piloten som privatperson och är personuppgiftsansvarig/,
@@ -96,7 +96,7 @@ describe('the privacy notice in the settings (SWR-APP-083)', () => {
 
     await fireEvent.press(screen.getByTestId('settings-privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.11, gäller från 2026-12-23')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.12, gäller från 2026-12-24')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Dina rättigheter' })).toBeOnTheScreen();
     expect(
       screen.getByText(/^Skriv till pilot@example\.org för att använda dina rättigheter\./),
@@ -106,7 +106,7 @@ describe('the privacy notice in the settings (SWR-APP-083)', () => {
 
     await fireEvent.press(screen.getByTestId('settings-terms-of-use'));
     expect(screen.getByRole('header', { name: 'Användarvillkor' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.0, gäller från 2026-12-13')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.1, gäller från 2026-12-24')).toBeOnTheScreen();
     expect(screen.getByText('Svensk lag gäller för de här villkoren.')).toBeOnTheScreen();
   });
 

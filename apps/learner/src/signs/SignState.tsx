@@ -2,7 +2,7 @@
 // of Vägmärken (SWR-APP-270, D-196). A sign has the same four symbols as a
 // moment of Teorikunskap (C33), with words of its own: Kan, På väg, Öva igen
 // and Ny.
-import type { MomentState, SignState } from '@kortklar/core';
+import type { MomentState, SignState } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 

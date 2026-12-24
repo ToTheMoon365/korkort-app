@@ -1,4 +1,4 @@
-# @kortklar/coach
+# @teoriproffs/coach
 
 The core of the AI gateway (WP-015, ADR-005). It turns a learner's coach question into a grounded model request, streams the model's answer to the app as events, and applies the daily limit, the cost of each call and the monthly cap. The API serves the coach with it, and the evaluation runner in `tools/eval/` sends the evaluation sets through the same code (ADR-005, section 3).
 
@@ -21,7 +21,7 @@ The cost of every call goes into the month's total from its token counts and the
 
 ## The protocol
 
-`@kortklar/coach/protocol` holds what the app and the gateway send each other: `coachQuestionSchema` for the question and `coachEventSchema` for the events. The app reads the events with the same schema. The module imports only Zod and the content schema, so it fits in the learner app.
+`@teoriproffs/coach/protocol` holds what the app and the gateway send each other: `coachQuestionSchema` for the question and `coachEventSchema` for the events. The app reads the events with the same schema. The module imports only Zod and the content schema, so it fits in the learner app.
 
 | Event | Meaning |
 |---|---|
@@ -49,9 +49,9 @@ The cost of every call goes into the month's total from its token counts and the
 ## Tests
 
 ```sh
-pnpm vitest run --project @kortklar/coach
+pnpm vitest run --project @teoriproffs/coach
 ```
 
 The tests are named by the test cases that they implement: TC-AI-001 to TC-AI-006, TC-AI-008 to TC-AI-010 and TC-AI-016. They replay streams in the shape that the Messages API sends them, and use fake timers for the 10-second timeout.
 
-`@kortklar/coach/testing` gives the builders of those streams and the release of the test package to the tests of the evaluation runner, which replay recorded answers in the same way.
+`@teoriproffs/coach/testing` gives the builders of those streams and the release of the test package to the tests of the evaluation runner, which replay recorded answers in the same way.

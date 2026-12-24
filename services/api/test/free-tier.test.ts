@@ -6,12 +6,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { testRelease } from '@kortklar/coach/testing';
+import { testRelease } from '@teoriproffs/coach/testing';
 import {
   formatSourceReference,
   type ContentRelease,
   type FreeTier,
-} from '@kortklar/content-schema';
+} from '@teoriproffs/content-schema';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -220,7 +220,7 @@ describe('the content releases of the API (WP-086)', () => {
 
   /** A folder of release archives, as `pnpm content:release` writes them. */
   function archiveFolder(files: Record<string, unknown>): string {
-    const folder = mkdtempSync(path.join(tmpdir(), 'kortklar-releases-'));
+    const folder = mkdtempSync(path.join(tmpdir(), 'teoriproffs-releases-'));
     folders.push(folder);
     for (const [file, content] of Object.entries(files)) {
       mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });

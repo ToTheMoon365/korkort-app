@@ -1,4 +1,4 @@
-import type { SubmittedExam } from '@kortklar/local-store';
+import type { SubmittedExam } from '@teoriproffs/local-store';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';

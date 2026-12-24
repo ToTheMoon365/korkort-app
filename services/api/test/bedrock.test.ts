@@ -3,7 +3,7 @@
 // No test calls the live model (WP-020, acceptance criterion 2).
 import { crc32 } from 'node:zlib';
 
-import { citedAnswer } from '@kortklar/coach/testing';
+import { citedAnswer } from '@teoriproffs/coach/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { bedrockModel } from '../src/index.ts';
@@ -81,7 +81,7 @@ function network(response: () => Response) {
   return { send, calls };
 }
 
-const keys = { accessKeyId: 'AKIAKORTKLARTEST', secretAccessKey: 'test-secret' };
+const keys = { accessKeyId: 'AKIATEORIPROFFSTEST', secretAccessKey: 'test-secret' };
 
 describe('the Bedrock adapter (ADR-005)', () => {
   it('calls the EU inference profile from Paris, signed with the IAM keys, and streams the decoded answer', async () => {
@@ -106,7 +106,7 @@ describe('the Bedrock adapter (ADR-005)', () => {
       'https://bedrock-runtime.eu-west-3.amazonaws.com/model/eu.anthropic.claude-haiku-5-5/invoke-with-response-stream',
     );
     expect(call?.headers.get('authorization')).toMatch(
-      /^AWS4-HMAC-SHA256 Credential=AKIAKORTKLARTEST\/\d{8}\/eu-west-3\/bedrock\/aws4_request, /,
+      /^AWS4-HMAC-SHA256 Credential=AKIATEORIPROFFSTEST\/\d{8}\/eu-west-3\/bedrock\/aws4_request, /,
     );
     expect(call?.body).toMatchObject({
       // The SDK names the version of the Messages API that it speaks.

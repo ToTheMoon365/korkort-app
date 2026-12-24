@@ -1,5 +1,5 @@
 // The content schema, the content checks and the release build. The YAML
-// reader is in `@kortklar/content-schema/files`.
+// reader is in `@teoriproffs/content-schema/files`.
 export { checkCoursePlan, checkItem, checkPackage } from './checks.ts';
 export {
   contentLanguages,

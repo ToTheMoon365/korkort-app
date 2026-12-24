@@ -3,8 +3,8 @@
 // questions, 10 scored, with the pass mark 8 and 10 minutes, or 15 or 18.
 // Today is Friday 11 December 2026.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { ongoingExam, recordAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { ongoingExam, recordAnswer } from '@teoriproffs/local-store';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';

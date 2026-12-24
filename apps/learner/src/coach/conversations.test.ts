@@ -1,6 +1,6 @@
 // The coach's conversations as AI-coachen shows them (S45, D-180).
 import { describe, expect, it } from '@jest/globals';
-import type { CoachExchange, StoredQuestion, StoredRoadSign } from '@kortklar/local-store';
+import type { CoachExchange, StoredQuestion, StoredRoadSign } from '@teoriproffs/local-store';
 
 import { questionWithImage, questionWithTwoOptions } from '../test/questions';
 

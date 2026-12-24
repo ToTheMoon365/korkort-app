@@ -3,9 +3,9 @@
 // areas, a lesson for every moment, and an exam of 12 questions, 10 scored,
 // with the pass mark 8.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { MomentState, PlanStep, StudyActivity } from '@kortklar/core';
-import { addStudyTime, lessonOf, recordAnswer, recordCheckAnswer } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import type { MomentState, PlanStep, StudyActivity } from '@teoriproffs/core';
+import { addStudyTime, lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
@@ -356,25 +356,25 @@ describe('TC-APP-134 the reason for the next step (SWR-APP-170, D-172)', () => {
     expect(screen.getByTestId('next-step-why')).toHaveTextContent('Nu övar du på hela prov.');
   });
 
-  it('TC-APP-134 says that it is time to book the test to a kortklar learner without a test date', async () => {
+  it('TC-APP-134 says that it is time to book the test to a provklar learner without a test date', async () => {
     answer(1);
     sessionOfSteps([{ kind: 'repetition', questions: 10 }]);
     await openHome();
 
     expect(screen.getByTestId('next-step-title')).toHaveTextContent('Repetition');
     expect(screen.getByTestId('next-step-why')).toHaveTextContent(
-      'Du är kortklar. Dags att boka provet.',
+      'Du är provklar. Dags att boka provet.',
     );
   });
 
-  it('TC-APP-134 keeps the knowledge of a kortklar learner with a test date warm', async () => {
+  it('TC-APP-134 keeps the knowledge of a provklar learner with a test date warm', async () => {
     learnerAnswers.set({ test: '2027-01-17' });
     answer(1);
     sessionOfSteps([{ kind: 'repetition', questions: 10 }]);
     await openHome();
 
     expect(screen.getByTestId('next-step-why')).toHaveTextContent(
-      'Du är kortklar. Håll kunskapen varm.',
+      'Du är provklar. Håll kunskapen varm.',
     );
   });
 

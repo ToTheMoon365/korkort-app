@@ -1,4 +1,4 @@
-import type { ContentRelease, Question, Released } from '@kortklar/content-schema';
+import type { ContentRelease, Question, Released } from '@teoriproffs/content-schema';
 
 import type { CoachQuestion } from './protocol.ts';
 

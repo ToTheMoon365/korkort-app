@@ -3,11 +3,11 @@
 // runs it once a day, after midnight in Sweden, where the service's
 // database can be reached:
 //
-//   DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily
+//   DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api metrics:daily
 //
 // With a date, it counts that day again:
 //
-//   DATABASE_URL=postgres://... pnpm --filter @kortklar/api metrics:daily 2027-02-10
+//   DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api metrics:daily 2027-02-10
 import { connect } from '../db/connect.ts';
 import { swedishDate } from '../invitations.ts';
 import { jsonLogger } from '../log.ts';
@@ -17,7 +17,9 @@ async function main(): Promise<number> {
   const url = process.env.DATABASE_URL;
   const [date, ...rest] = process.argv.slice(2);
   if (url === undefined || rest.length > 0 || (date !== undefined && !isDate(date))) {
-    console.error('Usage: DATABASE_URL=<url> pnpm --filter @kortklar/api metrics:daily [<date>]');
+    console.error(
+      'Usage: DATABASE_URL=<url> pnpm --filter @teoriproffs/api metrics:daily [<date>]',
+    );
     return 2;
   }
   const now = new Date();

@@ -1,5 +1,5 @@
-import { assembleExam, examShortfalls } from '@kortklar/core';
-import { ongoingExam, startExam, type InstalledRelease } from '@kortklar/local-store';
+import { assembleExam, examShortfalls } from '@teoriproffs/core';
+import { ongoingExam, startExam, type InstalledRelease } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';

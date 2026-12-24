@@ -3,8 +3,8 @@
 // development build without the API's address has the test coach, so the
 // coach opens after the AI notice without an account (D-177).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { saveCoachExchange } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { saveCoachExchange } from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 

@@ -6,8 +6,8 @@
 // provisions (SWR-APP-010, SWR-APP-011), and Fråga coachen (SWR-APP-035) and
 // Rapportera fel (SWR-APP-053). A question of an exam without an answer says
 // Inget svar and explains the right option (SWR-APP-021).
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredAnswer, StoredQuestion } from '@teoriproffs/local-store';
 import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-circle-exclamation-point';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

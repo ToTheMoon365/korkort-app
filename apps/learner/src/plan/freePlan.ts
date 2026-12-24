@@ -2,13 +2,13 @@
 // for the whole package, so some of its steps come with premium. The learner
 // gets those that the free version has first, then what is left to try in it,
 // and last the steps that come with premium, each with its lock.
-import { freeMoments, type PlanStep } from '@kortklar/core';
+import { freeMoments, type PlanStep } from '@teoriproffs/core';
 import {
   answerEvents,
   publishedMoments,
   type Database,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import type { Offer } from '../access/offer';
 import { examsOf } from '../exam/exams';

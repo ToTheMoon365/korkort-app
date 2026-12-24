@@ -2,13 +2,13 @@
 // that the app chooses, each asked the way that the learner needs next. A
 // missed sign comes back in the same round until the learner has it right.
 // Each answer is stored on the device before the feedback shows.
-import { askAgain, signRound, type SignQuestion } from '@kortklar/core';
+import { askAgain, signRound, type SignQuestion } from '@teoriproffs/core';
 import {
   recordSignAnswer,
   uuidV7,
   type StoredRoadSign,
   type StoredSignAnswer,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useState } from 'react';
 

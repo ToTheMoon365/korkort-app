@@ -31,21 +31,21 @@ function link(target: string, nodeModules: string, name: string): void {
  * dependencies next to it, and a workspace package is a link to its folder.
  */
 function workspace(): { root: string; api: string } {
-  const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'kortklar-deps-')));
+  const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'teoriproffs-deps-')));
   folders.push(root);
   const store = (name: string, version: string) =>
     path.join(root, 'node_modules', '.pnpm', `${name}@${version}`, 'node_modules');
 
   const api = path.join(root, 'services', 'api');
   writePackage(api, {
-    name: '@kortklar/api',
+    name: '@teoriproffs/api',
     private: true,
-    dependencies: { a: '^1.0.0', '@kortklar/own': 'workspace:*' },
+    dependencies: { a: '^1.0.0', '@teoriproffs/own': 'workspace:*' },
     devDependencies: { 'dev-tool': '^1.0.0' },
     optionalDependencies: { 'not-installed': '^1.0.0' },
   });
   const own = path.join(root, 'packages', 'own');
-  writePackage(own, { name: '@kortklar/own', private: true, dependencies: { b: '^1.0.0' } });
+  writePackage(own, { name: '@teoriproffs/own', private: true, dependencies: { b: '^1.0.0' } });
 
   writePackage(path.join(store('a', '1.0.0'), 'a'), {
     name: 'a',
@@ -77,7 +77,7 @@ function workspace(): { root: string; api: string } {
   });
 
   link(path.join(store('a', '1.0.0'), 'a'), path.join(api, 'node_modules'), 'a');
-  link(own, path.join(api, 'node_modules'), '@kortklar/own');
+  link(own, path.join(api, 'node_modules'), '@teoriproffs/own');
   link(
     path.join(store('dev-tool', '1.0.0'), 'dev-tool'),
     path.join(api, 'node_modules'),
@@ -119,6 +119,6 @@ describe('the packages that ship in the API container', () => {
     for (const name of ['vitest', 'drizzle-kit', '@electric-sql/pglite', 'typescript']) {
       expect(names).not.toContain(name);
     }
-    expect([...names].filter((name) => name.startsWith('@kortklar/'))).toEqual([]);
+    expect([...names].filter((name) => name.startsWith('@teoriproffs/'))).toEqual([]);
   });
 });

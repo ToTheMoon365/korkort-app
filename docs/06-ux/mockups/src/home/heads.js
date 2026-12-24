@@ -78,7 +78,7 @@ const headArc = (L, g, c = headGreen(g)) => {
     ${headRing(L, [cx - 46, cy - 46], c.track)}${headGear}</div>`;
 };
 
-// C: the head ends in a road, which runs from where the plan begins on the left to kortklar beyond the
+// C: the head ends in a road, which runs from where the plan begins on the left to provklar beyond the
 // right edge. The stretch driven is green up to the car, light where the plan began and deeper at the car,
 // and the road ahead is white. The road takes the place of the contour lines.
 const ROAD_HEAD = [[-24, 186], [110, 226], [262, 160], [PW + 24, 196]];

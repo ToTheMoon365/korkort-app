@@ -11,7 +11,7 @@ import {
   type Plan,
   type PlanLevel,
   type PlanMoment,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 import {
   answerEvents,
   latestChecks,
@@ -27,7 +27,7 @@ import {
   type InstalledRelease,
   type StoredMoment,
   type StudiedActivity,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
@@ -85,8 +85,8 @@ export interface PlanFacts {
   doneToday: readonly DoneToday[];
   /** The latest day before today on which the learner studied. */
   lastStudyDay: number | undefined;
-  /** The day since when the learner is kortklar, while the learner is (D-168). */
-  kortklarSince: number | undefined;
+  /** The day since when the learner is provklar, while the learner is (D-168). */
+  provklarSince: number | undefined;
   /** How deep the plan's green is, from 0 to 1, as on Home's door of Din plan. */
   share: number;
   /** The ID of the exam simulation in progress, which the button at the foot continues. */
@@ -105,7 +105,7 @@ export interface PlanFacts {
  * The plan of today for the learner, from the device, or undefined when the
  * package cannot estimate a likely score because a test area of its exam has
  * no questions. It keeps the day's order and goal, and the day since when the
- * learner is kortklar, for the next reading.
+ * learner is provklar, for the next reading.
  */
 export function planOfToday(
   db: Database,
@@ -196,13 +196,13 @@ export function planOfToday(
     keptGoal: kept.goal,
   });
 
-  const since = kept.kortklarSince === '' ? todayText : kept.kortklarSince;
-  const kortklarSince = plan.kortklar ? since : '';
+  const since = kept.provklarSince === '' ? todayText : kept.provklarSince;
+  const provklarSince = plan.provklar ? since : '';
   keepPlan({
     account: answers.account,
     order: plan.order,
     goal: plan.keptGoal,
-    kortklarSince,
+    provklarSince,
     firstResult: kept.firstResult,
   });
 
@@ -233,7 +233,7 @@ export function planOfToday(
       checks,
     ),
     lastStudyDay,
-    kortklarSince: kortklarSince === '' ? undefined : dayNumber(kortklarSince),
+    provklarSince: provklarSince === '' ? undefined : dayNumber(provklarSince),
     share: ((allMoments.length === 0 ? 0 : understood / allMoments.length) + ring) / 2,
     examInProgress: ongoing?.id,
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),

@@ -1,6 +1,6 @@
 ---
 name: development-process
-description: Use when you start, implement, test, finish or demo work in the Kortklar repo, including picking a work package, checking the Definition of Ready, writing code and tests, checking the Definition of Done before a pull request, and preparing a delivery. Enforces the continuous-flow workflow in docs/01-process/process-handbook.md.
+description: Use when you start, implement, test, finish or demo work in the Teoriproffs repo, including picking a work package, checking the Definition of Ready, writing code and tests, checking the Definition of Done before a pull request, and preparing a delivery. Enforces the continuous-flow workflow in docs/01-process/process-handbook.md.
 ---
 
 # Development process

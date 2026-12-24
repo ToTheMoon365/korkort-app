@@ -5,8 +5,8 @@
 // a missed sign comes back until the learner has it right (SWR-APP-275). The
 // end of the round (S44) shows when no sign is left, or when the learner
 // closes a round with answers.
-import { signRoundSize } from '@kortklar/core';
-import type { InstalledRelease } from '@kortklar/local-store';
+import { signRoundSize } from '@teoriproffs/core';
+import type { InstalledRelease } from '@teoriproffs/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -233,7 +233,7 @@
     const L = {
       screen: 'A screen', subsystem: 'A subsystem, with its own chart', step: 'What the app or a server does',
       state: 'A message or a problem', ok: 'A success', decision: 'A choice', start: 'Where the flow starts or ends',
-      connector: 'Another chart', external: 'A service outside Kortklar', note: 'A note',
+      connector: 'Another chart', external: 'A service outside Teoriproffs', note: 'A note',
       shot: 'A screen as the app shows it',
     };
     const items = [];
@@ -338,7 +338,7 @@
     vertex(id(), '', 'line;strokeColor=#e2dacd;strokeWidth=1;html=1;', M, bottom + 56, PAGE - 2 * M, 2);
     const end = legend(S, bottom + 84) + 30;
     cells[0] = `<mxCell id="page" value="" style="rounded=0;fillColor=none;strokeColor=none;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="${PAGE}" height="${end}" as="geometry"/></mxCell>`;
-    const xml = `<mxfile host="Kortklar" type="device"><diagram id="${S.id}" name="${esc(S.name)}"><mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="${PAGE}" pageHeight="${end}" background="${C.bg}" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
+    const xml = `<mxfile host="Teoriproffs" type="device"><diagram id="${S.id}" name="${esc(S.name)}"><mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="${PAGE}" pageHeight="${end}" background="${C.bg}" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
     document.body.dataset.xml = btoa(unescape(encodeURIComponent(xml)));
     document.body.dataset.done = 'yes';
   }

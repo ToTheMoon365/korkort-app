@@ -1,14 +1,14 @@
 // Puts submitted exams of the test package on the device, as a learner who
 // has taken them has them (SWR-APP-020). The exam has 12 questions, 10 scored,
 // with the pass mark 8, and the free exam 10 questions, all scored.
-import { assembleExam, seededRandom, type AssembledExam } from '@kortklar/core';
+import { assembleExam, seededRandom, type AssembledExam } from '@teoriproffs/core';
 import {
   answerExamQuestion,
   installedRelease,
   publishedQuestions,
   startExam,
   submitExam,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { freeExamQuestions } from '../access/offer';
 import { openStore } from '../store/StoreProvider';

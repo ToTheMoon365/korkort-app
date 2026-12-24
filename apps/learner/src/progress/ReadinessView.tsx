@@ -1,4 +1,4 @@
-import { readinessMinimumAnswered, readinessMinimumPerArea } from '@kortklar/core';
+import { readinessMinimumAnswered, readinessMinimumPerArea } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 

@@ -1,5 +1,5 @@
 {
-  "name": "@kortklar/tools",
+  "name": "@teoriproffs/tools",
   "version": "0.0.0",
   "private": true,
   "description": "Repository tools: traceability, git checks, dependency checks and the content build. They run with Node.js and no build step.",
@@ -8,16 +8,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@kortklar/coach": "workspace:*",
-    "@kortklar/content-schema": "workspace:*",
-    "@kortklar/core": "workspace:*",
-    "@kortklar/local-store": "workspace:*",
-    "@kortklar/test-package": "workspace:*",
+    "@teoriproffs/coach": "workspace:*",
+    "@teoriproffs/content-schema": "workspace:*",
+    "@teoriproffs/core": "workspace:*",
+    "@teoriproffs/local-store": "workspace:*",
+    "@teoriproffs/test-package": "workspace:*",
     "yaml": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@kortklar/api": "workspace:*",
+    "@teoriproffs/api": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

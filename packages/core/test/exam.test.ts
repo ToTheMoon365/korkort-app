@@ -1,4 +1,4 @@
-import { loadTestPackage } from '@kortklar/test-package';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { describe, expect, it } from 'vitest';
 
 import {

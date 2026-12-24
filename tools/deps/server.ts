@@ -1,5 +1,5 @@
 // The packages that ship in the API's container (ADR-003): the production
-// dependencies of @kortklar/api and of the workspace packages that it uses,
+// dependencies of @teoriproffs/api and of the workspace packages that it uses,
 // with everything that they depend on in turn. Development tools such as
 // Vitest and drizzle-kit stay out, because the container installs only the
 // production dependencies.
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { isRecord, isText } from './guards.ts';
 import { licenceOf, type ShippedPackage } from './licences.ts';
 
-export const apiPackage = '@kortklar/api';
+export const apiPackage = '@teoriproffs/api';
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 const apiRoot = path.join(repoRoot, 'services', 'api');
 

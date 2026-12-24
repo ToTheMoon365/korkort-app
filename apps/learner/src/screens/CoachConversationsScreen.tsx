@@ -1,4 +1,4 @@
-import type { InstalledRelease } from '@kortklar/local-store';
+import type { InstalledRelease } from '@teoriproffs/local-store';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useCallback, useState } from 'react';

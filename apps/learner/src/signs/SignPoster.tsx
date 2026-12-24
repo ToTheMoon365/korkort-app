@@ -2,8 +2,8 @@
 // pictures, each with the symbol of what the learner knows of it on its
 // corner. A new sign has none. The name and the meaning stand in the sign's
 // sheet (S47), and screen readers hear the name and the state here.
-import type { SignRecord } from '@kortklar/core';
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { SignRecord } from '@teoriproffs/core';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 import { StyleSheet, View } from 'react-native';
 
 import { useFit } from '../design/fit';

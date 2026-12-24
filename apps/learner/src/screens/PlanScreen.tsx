@@ -1,11 +1,11 @@
-import { freeMoments, type MomentState } from '@kortklar/core';
+import { freeMoments, type MomentState } from '@teoriproffs/core';
 import {
   latestChecks,
   lessonOf,
   publishedMoments,
   storedQuestion,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -59,8 +59,8 @@ import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
 
-/** The share of exams that a learner who is kortklar would pass, which the suggestion to book names (SWR-APP-171). */
-const kortklarTimes = { times: 9, of: 10 };
+/** The share of exams that a learner who is provklar would pass, which the suggestion to book names (SWR-APP-171). */
+const provklarTimes = { times: 9, of: 10 };
 /** The days back within which the pause names the weekday of the last study, and before them its date. */
 const weekdayDays = 6;
 const weekdayKeys = [
@@ -181,7 +181,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   const head = headOf(facts);
   const session = sessionOf(facts);
   const phase = phaseOf(facts);
-  const suggest = facts.plan.kortklar && facts.testDay === undefined;
+  const suggest = facts.plan.provklar && facts.testDay === undefined;
   const free = freeMoments(moments);
   const practiceLock = partLock(access, offer);
   const { latestExamId } = facts;
@@ -497,13 +497,13 @@ function PlanHead({
   const { language } = useLanguage();
   const fit = useFit();
   const date = (day: number) => dayAndMonth(dayOfNumber(day), language);
-  const since = head.kortklarSince === undefined ? undefined : date(head.kortklarSince);
+  const since = head.provklarSince === undefined ? undefined : date(head.provklarSince);
   const title = (() => {
     switch (head.title) {
       case 'test day':
         return t('plan.title.testDay');
-      case 'kortklar':
-        return t('plan.title.kortklar');
+      case 'provklar':
+        return t('plan.title.provklar');
       case 'date':
         return t('plan.title.date', { date: date(facts.testDay ?? facts.today) });
       case 'none':
@@ -514,7 +514,7 @@ function PlanHead({
     switch (head.title) {
       case 'test day':
         return since === undefined ? undefined : t('plan.line.sinceTestDay', { date: since });
-      case 'kortklar':
+      case 'provklar':
         if (since === undefined) return undefined;
         return head.daysLeft === undefined
           ? t('plan.line.sinceNoDate', { date: since })
@@ -617,7 +617,7 @@ function PlanTag({ green }: { green: PartColours }) {
 
 /**
  * The suggestion to book the test (SWR-APP-196), for a learner without a test
- * date who is kortklar: a white card with the plan's calendar, which names no
+ * date who is provklar: a white card with the plan's calendar, which names no
  * day of its own and opens the calendar of the test date.
  */
 function BookSuggestion({ green, onPress }: { green: PartColours; onPress: () => void }) {
@@ -645,7 +645,7 @@ function BookSuggestion({ green, onPress }: { green: PartColours; onPress: () =>
       <View style={styles.suggestTexts}>
         <AppText style={styles.suggestTitle}>{t('plan.book.title')}</AppText>
         <AppText style={[styles.suggestText, { marginTop: 2 * fit }]}>
-          {t('plan.book.text', kortklarTimes)}
+          {t('plan.book.text', provklarTimes)}
         </AppText>
         <Pressable
           accessibilityRole="button"

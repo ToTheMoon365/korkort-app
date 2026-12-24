@@ -4,8 +4,8 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.4
-date: 2026-12-20
+version: 1.5
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -202,7 +202,7 @@ phase: pilot
 parents: STK-049, STK-065
 sources: D-144
 verification: inspection
-rationale: The testers judge whether Kortklar is worth paying for, and the situations are what makes it different (D-144). Ten of each kind repeat rarely in four to six weeks, and their variants add more.
+rationale: The testers judge whether Teoriproffs is worth paying for, and the situations are what makes it different (D-144). Ten of each kind repeat rarely in four to six weeks, and their variants add more.
 ```
 
 ## Change log
@@ -214,3 +214,4 @@ rationale: The testers judge whether Kortklar is worth paying for, and the situa
 | 1.2 | 2026-12-06 | Change request for D-104: SYS-162 allows the managed database that the PO approved. |
 | 1.3 | 2026-12-10 | Change request for D-109 and D-110: SYS-170 sets the size of the pilot's question bank, SYS-168 is deprecated, and the introduction and the rationale of SYS-161 say that the pilot runs only on Android. |
 | 1.4 | 2026-12-20 | Change request for D-144 and D-145: SYS-204 sets the number of traffic situations of the pilot. SYS-159 and SYS-160 say that the pilot takes no payments. |
+| 1.5 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |

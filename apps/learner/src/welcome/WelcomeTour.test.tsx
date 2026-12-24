@@ -1,7 +1,7 @@
 // The welcome tour (SWR-APP-151), rendered with the app's layout and router.
 // TC-APP-117 checks the same on a phone, with the look of the drawings.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import {
   AccessibilityInfo,
@@ -522,7 +522,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
 
 describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', () => {
   it('offers the free tier below the sign-in that the tour leads to, as a button that leads to it', async () => {
-    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
     // Only the test package, whose release has a free tier, in a new store.
     const test = releases
       .bundledReleases()
@@ -553,7 +553,7 @@ describe('TC-APP-118 trying without an account after the tour (SWR-APP-153)', ()
   });
 
   it('offers nothing to try where the package has no free tier and the API is there', async () => {
-    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+    jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
     const withoutFreeTier = releases
       .bundledReleases()
       .map(parseRelease)

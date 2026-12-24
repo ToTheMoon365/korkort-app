@@ -1,4 +1,4 @@
-import type { InstalledRelease } from '@kortklar/local-store';
+import type { InstalledRelease } from '@teoriproffs/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';

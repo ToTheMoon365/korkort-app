@@ -7,9 +7,15 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { addStaff, type UpdateManifest } from '@kortklar/api';
-import { adminRequest, lastCode, manifestIn, testApi, type TestApi } from '@kortklar/api/testing';
-import { schemaVersion } from '@kortklar/local-store';
+import { addStaff, type UpdateManifest } from '@teoriproffs/api';
+import {
+  adminRequest,
+  lastCode,
+  manifestIn,
+  testApi,
+  type TestApi,
+} from '@teoriproffs/api/testing';
+import { schemaVersion } from '@teoriproffs/local-store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runAdmin, type AdminIo } from './admin.ts';
@@ -22,7 +28,7 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 // 10:00 in Stockholm on 10 February 2027.
 const now = new Date('2027-02-10T09:00:00Z');
 const hour = 60 * 60 * 1000;
-const apiUrl = 'https://api.kortklar.example';
+const apiUrl = 'https://api.teoriproffs.example';
 // The app's code signing certificate (part 2 of WP-012) holds the public key.
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const privateKeyPem = privateKey.export({ type: 'pkcs8', format: 'pem' });
@@ -34,10 +40,10 @@ let io: AdminIo;
 
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now });
-  vi.stubEnv('KORTKLAR_UPDATE_KEY', undefined);
+  vi.stubEnv('TEORIPROFFS_UPDATE_KEY', undefined);
   api = await testApi();
   await addStaff(api.db, 'owner@example.org', now);
-  folder = await mkdtemp(path.join(tmpdir(), 'kortklar-updates-'));
+  folder = await mkdtemp(path.join(tmpdir(), 'teoriproffs-updates-'));
   keyFile = path.join(folder, 'code-signing-key.pem');
   await writeFile(keyFile, privateKeyPem);
   printed = [];
@@ -47,7 +53,7 @@ beforeEach(async () => {
     print: (line) => {
       printed.push(line);
     },
-    sessionFile: path.join(folder, 'kortklar', 'admin-session.json'),
+    sessionFile: path.join(folder, 'teoriproffs', 'admin-session.json'),
     apiUrl,
   };
   await runAdmin(['sign-in', 'owner@example.org'], io);
@@ -85,7 +91,7 @@ async function exported(bundle: string): Promise<string> {
   await writeFile(path.join(output, 'metadata.json'), JSON.stringify(metadata));
   await writeFile(
     path.join(output, 'expoConfig.json'),
-    JSON.stringify({ name: 'Kortklar', slug: 'kortklar' }),
+    JSON.stringify({ name: 'Teoriproffs', slug: 'teoriproffs' }),
   );
   return output;
 }
@@ -141,7 +147,7 @@ describe('the publish command (SWR-API-100, SWR-API-101)', () => {
       runtimeVersion: '1',
       launchAsset: { contentType: 'application/javascript' },
       assets: [{ contentType: 'image/png', fileExtension: '.png' }],
-      extra: { expoClient: { name: 'Kortklar', slug: 'kortklar' } },
+      extra: { expoClient: { name: 'Teoriproffs', slug: 'teoriproffs' } },
     });
     expect(update.manifest.launchAsset.url).toBe(
       `${apiUrl}/api/updates/assets/${update.manifest.launchAsset.key}`,
@@ -213,7 +219,7 @@ describe('the publish command (SWR-API-100, SWR-API-101)', () => {
   it('tells what is missing before it publishes', async () => {
     expect(await admin('update-publish', '--runtime-version', '1')).toEqual({
       code: 2,
-      output: 'Give the code signing key with --key <file> or in KORTKLAR_UPDATE_KEY.',
+      output: 'Give the code signing key with --key <file> or in TEORIPROFFS_UPDATE_KEY.',
     });
     expect((await admin('update-publish', '--platform', 'web')).code).toBe(2);
     expect(

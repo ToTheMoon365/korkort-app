@@ -13,14 +13,14 @@ import {
   type SignAnswer,
   type SignRecord,
   type SignState,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 import {
   publishedRoadSigns,
   signAnswers,
   type Database,
   type InstalledRelease,
   type StoredRoadSign,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import type { Offer } from '../access/offer';
 

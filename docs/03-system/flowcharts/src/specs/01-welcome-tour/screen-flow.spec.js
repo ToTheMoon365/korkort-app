@@ -30,7 +30,7 @@ window.SPEC = {
     { id: 'nSeen', kind: 'note', x: 680, alignTop: 'nHome', w: 560, text: ['The tour counts as left as soon as the sign-in opens. A learner who closes the app on the sign-in gets Home without an account at the next start, not the tour.'] },
   ],
   groups: [
-    { x: 60, x2: 320, top: (N) => N.s29.y - ROW, bottom: (N) => bottom(N) + 20, title: 'S29 Launch screen', text: ['About 5 seconds, or until a tap.'], ux: 'designed', ids: 'SWR-APP-150' },
+    { x: 60, x2: 320, top: (N) => N.s29.y - ROW, bottom: (N) => bottom(N) + 20, title: 'S29 Launch screen', text: ['About 5 seconds, or until a tap.'], ux: 'designed', ids: 'SWR-APP-150, D-198' },
     { x: 420, x2: 1580, top: (N) => N.s29.y - ROW, bottom: (N) => bottom(N) + 20, title: 'S30 Welcome tour', text: ['Four pages. A swipe also turns the page.'], ux: 'designed', ids: 'SWR-APP-151, D-133, D-135, WP-055' },
   ],
   edges: [

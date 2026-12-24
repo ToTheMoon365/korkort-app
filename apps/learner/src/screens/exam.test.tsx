@@ -5,8 +5,8 @@
 // a device (WP-038). The page of Prov and the start of an exam have their
 // tests in examPage.test.tsx.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import { answerEvents, ongoingExam, storedExam } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import { answerEvents, ongoingExam, storedExam } from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { Dimensions, StyleSheet, type ViewStyle } from 'react-native';

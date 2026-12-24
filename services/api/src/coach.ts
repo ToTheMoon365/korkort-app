@@ -1,5 +1,5 @@
 // The AI gateway's module of the API (ADR-005): the coach route, which runs
-// the core of @kortklar/coach, the storage of its counts, costs and
+// the core of @teoriproffs/coach, the storage of its counts, costs and
 // conversations, the cap warning and the retention of conversations.
 import {
   askCoach,
@@ -19,8 +19,8 @@ import {
   type CoachTurn,
   type ModelSettings,
   type PriceTable,
-} from '@kortklar/coach';
-import type { ContentRelease } from '@kortklar/content-schema';
+} from '@teoriproffs/coach';
+import type { ContentRelease } from '@teoriproffs/content-schema';
 import { and, desc, eq, gt, gte, isNull, lt, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { stream } from 'hono/streaming';

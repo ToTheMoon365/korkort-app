@@ -1,4 +1,4 @@
-import { giveStopReason, replyToSurvey } from '@kortklar/local-store';
+import { giveStopReason, replyToSurvey } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';

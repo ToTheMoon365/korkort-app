@@ -1,4 +1,4 @@
-import type { ContentLanguage } from '@kortklar/content-schema';
+import type { ContentLanguage } from '@teoriproffs/content-schema';
 
 import { answerLanguage } from './language.ts';
 import type { EvaluationItem } from './sets.ts';

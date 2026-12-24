@@ -224,7 +224,7 @@ const planRoad: Curve = [
 ];
 
 /**
- * Din plan: the road to kortklar, which sweeps up to the finish flag, as the
+ * Din plan: the road to provklar, which sweeps up to the finish flag, as the
  * wide card of Home draws it (D-163): light black ahead of the learner's car,
  * green behind it, and a flag in black and white.
  */

@@ -5,7 +5,7 @@ import {
   publishedMoments,
   type InstalledRelease,
   type StoredLesson,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
@@ -61,7 +61,7 @@ import { useStore } from '../store/StoreProvider';
 const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.06), 0 6px 16px rgba(30, 42, 59, 0.06)';
 
 /**
- * S39 Boken (SWR-APP-047): Kortklar's own book of the package, from the
+ * S39 Boken (SWR-APP-047): Teoriproffs' own book of the package, from the
  * release on the device. On top stands the lesson to read next, and under it
  * the test areas as chapters in the order of the package, all closed. A tap
  * on a chapter opens it, with its moments in the order of the book, each

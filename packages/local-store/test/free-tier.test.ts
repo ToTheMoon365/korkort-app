@@ -4,11 +4,11 @@
 // questions join the account (SWR-APP-096, SWR-APP-097). The end-to-end test
 // runs against the API's sync on PGlite, which holds the same release as the
 // devices (SWR-API-105). A phone and a tablet stand for the learner's devices.
-import { schema } from '@kortklar/api';
-import { invite, signedIn, testApi, type TestApi } from '@kortklar/api/testing';
-import { buildRelease, type ContentRelease, type FreeTier } from '@kortklar/content-schema';
-import { assembleExam, seededRandom, type AssembledExam } from '@kortklar/core';
-import { loadTestPackage } from '@kortklar/test-package';
+import { schema } from '@teoriproffs/api';
+import { invite, signedIn, testApi, type TestApi } from '@teoriproffs/api/testing';
+import { buildRelease, type ContentRelease, type FreeTier } from '@teoriproffs/content-schema';
+import { assembleExam, seededRandom, type AssembledExam } from '@teoriproffs/core';
+import { loadTestPackage } from '@teoriproffs/test-package';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

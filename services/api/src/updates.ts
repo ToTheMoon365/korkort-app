@@ -307,7 +307,7 @@ export function updateRoutes({ db }: { db: Database }): Hono {
     c.header('cache-control', 'private, max-age=0');
     const latest = await latestUpdate(db, runtimeVersion, platform);
     if (latest === undefined) return c.body(null, 204);
-    const boundary = `kortklar-${latest.id}`;
+    const boundary = `teoriproffs-${latest.id}`;
     c.header('content-type', `multipart/mixed; boundary=${boundary}`);
     return c.body(manifestPart(latest.manifest, latest.signature, boundary));
   });

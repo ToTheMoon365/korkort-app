@@ -2,9 +2,9 @@
 // in the order of the package, each with its moments in the order of the
 // book (SWR-APP-047), the state of each moment from its latest check
 // (SWR-APP-163), and which moments the learner may open (SWR-APP-183).
-import type { CheckQuestion, LocalizedText } from '@kortklar/content-schema';
-import { freeMoments, momentState, type MomentState } from '@kortklar/core';
-import type { StoredCheckAnswer, StoredLesson, StoredMoment } from '@kortklar/local-store';
+import type { CheckQuestion, LocalizedText } from '@teoriproffs/content-schema';
+import { freeMoments, momentState, type MomentState } from '@teoriproffs/core';
+import type { StoredCheckAnswer, StoredLesson, StoredMoment } from '@teoriproffs/local-store';
 
 import type { Access } from '../access/access';
 import { momentLock, type Lock } from '../access/locks';

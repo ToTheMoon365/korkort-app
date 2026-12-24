@@ -1,4 +1,4 @@
-import type { SignAnswer, SignDirection } from '@kortklar/core';
+import type { SignAnswer, SignDirection } from '@teoriproffs/core';
 
 import { installedRelease } from './content.ts';
 import type { Database } from './database.ts';

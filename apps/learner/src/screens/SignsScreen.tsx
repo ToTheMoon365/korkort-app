@@ -6,7 +6,7 @@
 // about signs (SWR-APP-239). The magnifier finds any sign (SWR-APP-279). The
 // free version has the signs of the first group, with the way to the others
 // (SWR-APP-267).
-import type { Database, InstalledRelease } from '@kortklar/local-store';
+import type { Database, InstalledRelease } from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
 import Search from 'lucide-react-native/icons/search';
 import { useCallback, useState } from 'react';

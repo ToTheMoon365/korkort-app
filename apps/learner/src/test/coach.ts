@@ -1,7 +1,7 @@
 // A stand-in for the API's coach route (POST /api/coach) for the tests: it
 // answers with the status and the stream of JSON lines that the route sends
 // (services/api/src/coach.ts), part by part, with the given pauses.
-import type { CoachEvent } from '@kortklar/coach/protocol';
+import type { CoachEvent } from '@teoriproffs/coach/protocol';
 
 /** A part of the streamed body, as text or bytes, sent after a pause in milliseconds. */
 export interface StreamPart {

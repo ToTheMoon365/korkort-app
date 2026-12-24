@@ -15,8 +15,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { formatProblem } from '@kortklar/content-schema';
-import { testPackageFolder } from '@kortklar/test-package';
+import { formatProblem } from '@teoriproffs/content-schema';
+import { testPackageFolder } from '@teoriproffs/test-package';
 
 import {
   developmentReleaseFile,

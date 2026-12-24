@@ -1,4 +1,4 @@
-import { formatSourceReference } from '@kortklar/content-schema';
+import { formatSourceReference } from '@teoriproffs/content-schema';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';

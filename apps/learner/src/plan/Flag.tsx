@@ -4,7 +4,7 @@
 // only sign (D-166). Red marks only what is wrong, orange a gap or what to
 // read again, green what is understood or done, and grey what is not done
 // or paused, as plan.js in docs/06-ux/mockups/src/home draws them.
-import type { MomentState } from '@kortklar/core';
+import type { MomentState } from '@teoriproffs/core';
 import { StyleSheet, View } from 'react-native';
 
 import { StateSymbol } from '../book/StateSymbol';

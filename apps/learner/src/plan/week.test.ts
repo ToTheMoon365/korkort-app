@@ -1,6 +1,6 @@
 // The chart of Din vecka (C39, SWR-APP-198): its top, its lines, and the
 // bars of the days made of their parts.
-import type { StudyPart } from '@kortklar/core';
+import type { StudyPart } from '@teoriproffs/core';
 import { describe, expect, it } from '@jest/globals';
 
 import { barHeight, chartOf, mostFirst, type Week, type WeekDay } from './week';

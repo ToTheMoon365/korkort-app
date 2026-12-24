@@ -62,7 +62,7 @@ export function grantAccess(packageId = 'test', endsOn = '2099-12-31') {
 
 /** Removes the local stores with their releases and answers, as on a new install and as the app's own reset does. */
 export function deleteStore() {
-  deleteStoresFromDevice(['kortklar.db', 'kortklar-2.db', 'kortklar-3.db']);
+  deleteStoresFromDevice(['teoriproffs.db', 'teoriproffs-2.db', 'teoriproffs-3.db']);
 }
 
 /**

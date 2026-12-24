@@ -2,7 +2,7 @@
 // automated part of TC-APP-145. The system test case reads the line with
 // TalkBack and taps each section on a device.
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import type { Provision, SourceReference } from '@kortklar/content-schema';
+import type { Provision, SourceReference } from '@teoriproffs/content-schema';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { LanguageProvider } from '../i18n/LanguageProvider';

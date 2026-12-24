@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultPort, settingsFrom } from '../src/settings.ts';
 
 const complete = {
-  DATABASE_URL: 'postgres://api@db.example.org:5432/kortklar',
+  DATABASE_URL: 'postgres://api@db.example.org:5432/teoriproffs',
   AUTH_SECRET: 'x'.repeat(40),
   PUBLIC_URL: 'https://api.example.org',
   APP_URL: 'https://example.org/app',
@@ -57,7 +57,7 @@ describe('the settings of the API (ADR-003)', () => {
   it('names each wrong setting without repeating its value', () => {
     const wrong = {
       PORT: '70000',
-      DATABASE_URL: 'mysql://api@db.example.org/kortklar',
+      DATABASE_URL: 'mysql://api@db.example.org/teoriproffs',
       AUTH_SECRET: 'x'.repeat(20),
       PUBLIC_URL: 'http://api.example.org',
       APP_URL: 'download-page-of-the-app',

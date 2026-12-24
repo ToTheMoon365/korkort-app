@@ -1,4 +1,4 @@
-import type { MomentState } from '@kortklar/core';
+import type { MomentState } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 
 /**

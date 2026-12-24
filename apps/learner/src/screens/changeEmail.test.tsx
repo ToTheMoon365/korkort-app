@@ -45,10 +45,10 @@ beforeEach(async () => {
   await storeOf('old@example.org');
   calls = [];
   answers = {};
-  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.kortklar.test');
+  jest.spyOn(config, 'apiUrl').mockReturnValue('https://api.teoriproffs.test');
   globalThis.fetch = jest.fn(
     (url: string, init: { headers: Record<string, string>; body: string }) => {
-      const route = url.replace('https://api.kortklar.test', '');
+      const route = url.replace('https://api.teoriproffs.test', '');
       // The sync of the app finds no API, and the change goes on without it.
       if (!route.startsWith('/api/auth/')) {
         return Promise.reject(new TypeError('Network request failed'));
@@ -115,7 +115,7 @@ describe('change of email address (SWR-APP-088)', () => {
     ).toBeOnTheScreen();
     expect(secureItems().get('session.token')).toBe('session-token');
     expect(secureItems().get('session.email')).toBe('new@example.org');
-    expect(await storeOf('new@example.org')).toBe('kortklar.db');
+    expect(await storeOf('new@example.org')).toBe('teoriproffs.db');
     expect(calls).toEqual([
       {
         route: '/api/auth/email-otp/request-email-change',
@@ -167,6 +167,6 @@ describe('change of email address (SWR-APP-088)', () => {
       screen.getByText('Det gick inte att nå servern. Kontrollera anslutningen och försök igen.'),
     ).toBeOnTheScreen();
     expect(secureItems().get('session.email')).toBe('old@example.org');
-    expect(await storeOf('old@example.org')).toBe('kortklar.db');
+    expect(await storeOf('old@example.org')).toBe('teoriproffs.db');
   });
 });

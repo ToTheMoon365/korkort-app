@@ -3,14 +3,14 @@
 // of 12 questions, of which 10 count, with the pass mark 8. Today is Friday
 // 11 December 2026.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import {
   isSaved,
   lessonOf,
   recordAnswer,
   recordCheckAnswer,
   waitingReports,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import { AccessibilityInfo } from 'react-native';

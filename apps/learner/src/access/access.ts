@@ -3,7 +3,7 @@
 // day of each entitlement that holds, never how the access was given, so an
 // invitation, a purchase on the web and a purchase in a store give the same
 // access. The device keeps them, so that access holds without a connection.
-import type { DeviceEntitlement } from '@kortklar/local-store';
+import type { DeviceEntitlement } from '@teoriproffs/local-store';
 
 /**
  * The learner's access to the package that they study. Only an entitlement

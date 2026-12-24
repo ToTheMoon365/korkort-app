@@ -2,7 +2,7 @@
 // arrives (SWR-APP-037). The API streams one JSON event per line
 // (services/api/README.md), and the app checks each event with the
 // gateway's own schema.
-import { coachEventSchema, type CoachEvent, type CoachQuestion } from '@kortklar/coach/protocol';
+import { coachEventSchema, type CoachEvent, type CoachQuestion } from '@teoriproffs/coach/protocol';
 
 /** The part of a streamed response body that the client reads. */
 interface StreamReader {

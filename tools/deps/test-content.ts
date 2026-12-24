@@ -4,7 +4,7 @@
 // production build only while the app loads them in a __DEV__ branch. The
 // licence check bundles the app for production, and this finds test content
 // and the preview in those bundles.
-import type { TestPackage } from '@kortklar/test-package';
+import type { TestPackage } from '@teoriproffs/test-package';
 
 /** A bundle that Expo exported, with the source paths from its source map. */
 export interface Bundle {
@@ -18,7 +18,7 @@ export interface Bundle {
 const testContentFolders = [
   // The test package, by its folder and by its package name.
   '/packages/test-package/',
-  '/@kortklar/test-package/',
+  '/@teoriproffs/test-package/',
   // The development release, which tools/content/dev-release.ts writes.
   '/apps/learner/src/dev/',
 ];

@@ -10,7 +10,7 @@ import {
   type Database,
   type StoredQuestion,
   type StoredRoadSign,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 
 import { textIn } from '../i18n/contentText';
 import type { Language } from '../i18n/languages';

@@ -1,11 +1,11 @@
-import type { CheckQuestion, Provision } from '@kortklar/content-schema';
-import { momentState } from '@kortklar/core';
+import type { CheckQuestion, Provision } from '@teoriproffs/content-schema';
+import { momentState } from '@teoriproffs/core';
 import {
   recordCheckAnswer,
   uuidV7,
   type InstalledRelease,
   type StoredCheckAnswer,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';

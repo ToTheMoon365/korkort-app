@@ -1,6 +1,6 @@
 // What the app and the gateway send each other. The app validates the events
 // that it reads with the same schema.
-import { contentLanguages } from '@kortklar/content-schema';
+import { contentLanguages } from '@teoriproffs/content-schema';
 import { z } from 'zod';
 
 /** A coach question as the app sends it (SWR-AI-001). */

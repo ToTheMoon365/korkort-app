@@ -2,7 +2,7 @@
 // (D-175): the session's answers in the order they came, where its mistakes
 // went, and the expected share before and after it. The screen holds no
 // rules of its own, so the unit tests check these.
-import { mistakes, type AnswerEvent } from '@kortklar/core';
+import { mistakes, type AnswerEvent } from '@teoriproffs/core';
 
 import { likelyScoreFrom } from '../home/home';
 

@@ -9,7 +9,7 @@ window.SPEC = {
   nodes: [
     { id: 'screens', kind: 'connector', x: 1280, y: () => 44, w: 300, title: 'The screens of the welcome tour', link: 'screen-flow.drawio.svg' },
     { id: 'open', kind: 'start', cx: MC, y: 0, w: 300, title: 'The learner opens the app' },
-    { id: 's29', kind: 'screen', x: MX, below: 'open', gap: 56, w: MW, title: 'S29 Launch screen', text: ['Covers the cold start, in the phone\'s language: the blue wave, the licence card whose green check draws itself, and the wordmark, for about 5 seconds (D-132). A tap skips it. The first screen renders below it from the start.'], ux: 'designed', ids: 'SWR-APP-150, SWR-APP-126, D-130, D-131, D-132, WP-053' },
+    { id: 's29', kind: 'screen', x: MX, below: 'open', gap: 56, w: MW, title: 'S29 Launch screen', text: ['Covers the cold start, in the phone\'s language: the logo of Teoriproffs on one colour, whose check and road draw themselves while a brush paints the name, for about 5 seconds (D-132). A tap skips it. The first screen renders below it from the start.'], ux: 'designed', ids: 'SWR-APP-150, SWR-APP-126, D-132, D-198, WP-053, WP-158' },
     { id: 'd1', kind: 'decision', cx: MC, below: 's29', gap: 64, w: 230, html: 'Signed in?' },
     { id: 'home1', kind: 'connector', x: RX, alignMid: 'd1', w: RW, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
     { id: 'd2', kind: 'decision', cx: MC, below: 'd1', gap: 64, w: 270, h: 124, html: 'Has the learner left<br>the tour before?' },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import type { FreeTier } from '@kortklar/content-schema';
+import type { FreeTier } from '@teoriproffs/content-schema';
 
 import { freeExamQuestions, offeredPracticeQuestions, offerOf } from './offer';
 

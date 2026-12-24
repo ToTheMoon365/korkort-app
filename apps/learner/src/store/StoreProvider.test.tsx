@@ -7,7 +7,7 @@ import {
   publishedRoadSigns,
   publishedTheorySections,
   recordAnswer,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 

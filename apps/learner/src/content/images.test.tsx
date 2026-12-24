@@ -6,7 +6,7 @@
 // The system test case TC-APP-098 measures the time to the next question on
 // the reference device (WP-038).
 import { describe, expect, it } from '@jest/globals';
-import { parseRelease, type ContentRelease } from '@kortklar/content-schema';
+import { parseRelease, type ContentRelease } from '@teoriproffs/content-schema';
 import { render, screen } from '@testing-library/react-native';
 
 import { ContentImage } from './ContentImage';

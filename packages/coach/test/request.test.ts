@@ -1,4 +1,4 @@
-import { contentLanguages, type ContentRelease } from '@kortklar/content-schema';
+import { contentLanguages, type ContentRelease } from '@teoriproffs/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import {

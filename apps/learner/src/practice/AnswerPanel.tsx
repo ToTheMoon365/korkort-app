@@ -2,8 +2,8 @@
 // (S08, D-175) and in the review of an exam (S15, D-184), in the colour of
 // right or wrong, with the feedback and the two sheets that open from it: the
 // wording of the law (S10) and the report of an error (S20).
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredAnswer, StoredQuestion } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredAnswer, StoredQuestion } from '@teoriproffs/local-store';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 

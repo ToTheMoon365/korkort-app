@@ -21,7 +21,7 @@ function ringOf(size: number) {
 
 /**
  * Where the learner's card stands in a ring `size` wide at `left`, `top`:
- * turned as in the brand mark, its middle in the ring's middle, with its
+ * turned as it always is, its middle in the ring's middle, with its
  * corners just inside the soft disc.
  */
 export function cardInRing(left: number, top: number, size: number) {

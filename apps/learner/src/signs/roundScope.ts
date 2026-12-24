@@ -1,7 +1,7 @@
 // Which signs a round asks about (SWR-APP-272): every sign that the learner
 // may study, from S18, one group, from its page (S46), or the groups that a
 // moment is about, after its check (S41) and in Din plan.
-import type { StoredRoadSign } from '@kortklar/local-store';
+import type { StoredRoadSign } from '@teoriproffs/local-store';
 
 import type { SignFacts, SignGroup } from './signFacts';
 

@@ -1,8 +1,8 @@
 // The images that the learner app carries with its bundled releases (ADR-011).
 import { existsSync, readFileSync } from 'node:fs';
 
-import type { ContentRelease } from '@kortklar/content-schema';
-import { testPackageFolder } from '@kortklar/test-package';
+import type { ContentRelease } from '@teoriproffs/content-schema';
+import { testPackageFolder } from '@teoriproffs/test-package';
 import { describe, expect, it } from 'vitest';
 
 import { developmentReleaseFile, readDevelopmentRelease } from './development.ts';

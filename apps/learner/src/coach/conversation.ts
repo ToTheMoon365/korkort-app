@@ -1,7 +1,7 @@
 // The learner's questions to the coach during one visit to the coach screen,
 // with the answers as far as they have arrived (UXS S17).
-import type { CoachError } from '@kortklar/coach/protocol';
-import type { CoachExchange } from '@kortklar/local-store';
+import type { CoachError } from '@teoriproffs/coach/protocol';
+import type { CoachExchange } from '@teoriproffs/local-store';
 
 import type { CoachFailure, CoachUpdate } from './client';
 

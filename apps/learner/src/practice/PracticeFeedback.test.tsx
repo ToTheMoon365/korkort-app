@@ -1,7 +1,7 @@
 // The feedback of an answered question (S08, S15): the word, the explanation
 // and the legal basis, with a question of the fixtures that cites two sections.
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import type { StoredAnswer } from '@kortklar/local-store';
+import type { StoredAnswer } from '@teoriproffs/local-store';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import * as access from '../access/useAccess';

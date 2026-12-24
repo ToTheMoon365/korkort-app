@@ -2,9 +2,9 @@
 // release of the test package: 12 signs in 3 groups of 6, 4 and 2. The system
 // test cases TC-APP-034 and TC-APP-035 check the same on a device (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
-import type { SignDirection } from '@kortklar/core';
-import { recordSignAnswer, signAnswers } from '@kortklar/local-store';
+import { parseRelease } from '@teoriproffs/content-schema';
+import type { SignDirection } from '@teoriproffs/core';
+import { recordSignAnswer, signAnswers } from '@teoriproffs/local-store';
 import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 

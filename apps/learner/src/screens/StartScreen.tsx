@@ -1,4 +1,4 @@
-import { estimateLikelyScore, examShortfalls, readinessData, unevenRules } from '@kortklar/core';
+import { estimateLikelyScore, examShortfalls, readinessData, unevenRules } from '@teoriproffs/core';
 import {
   answerEvents,
   latestChecks,
@@ -8,7 +8,7 @@ import {
   publishedQuestions,
   submittedExamIds,
   type InstalledRelease,
-} from '@kortklar/local-store';
+} from '@teoriproffs/local-store';
 import { useFocusEffect, useIsFocused, useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useCallback, useState, useSyncExternalStore } from 'react';

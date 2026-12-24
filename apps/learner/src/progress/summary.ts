@@ -9,7 +9,7 @@ import {
   type ExamQuestion,
   type Readiness,
   type ReadinessData,
-} from '@kortklar/core';
+} from '@teoriproffs/core';
 
 export interface ProgressInput {
   /** The published questions of the package on the device. */

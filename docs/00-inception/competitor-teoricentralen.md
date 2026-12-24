@@ -4,8 +4,8 @@ title: Competitor Analysis Teoricentralen
 type: input
 iteration: 0
 status: draft
-version: 0.5
-date: 2026-12-05
+version: 0.6
+date: 2026-12-24
 author: Claude (draft)
 reviewer: Product Owner
 traces to: INC-001, OPP-07, Q-005, Q-035
@@ -102,7 +102,7 @@ B, B96, BE, AM, moped class II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snowm
 | Other | Features outside the checklist | Two games. In the theory duel, the learner searches for another learner by name and sends a challenge; it was not started. In the road sign game, the name of a sign is shown and the learner picks the right sign among four before a time bar runs out. Faster answers give more points, and one mistake or a late guess ends the round. A leaderboard with usernames follows, but not which sign was correct. Help is a three-step introduction with a fixed study order: read the book, practise unanswered and wrongly answered questions, take a final exam. There is also a checklist for the whole way to the licence, a searchable glossary and a road sign library per category. |
 | Defects | Bugs, slow views and unclear flows | The weak-topic carousel and the test page showed empty boxes for the first seconds. The file picker in the profile shows English default text in a Swedish interface. The number row in the practice test could not be clicked in our test. The final exam contained two questions about the same fact. Small details in images, such as signs at a distance, are hard to see without full screen. Explanations are static and cite no source. The road sign game does not show the correct answer after a mistake. The language setting is hidden in settings. Image options have no text for screen readers. No AI and no explaining coach are visible. |
 
-### 8.1 Lessons for Kortklar
+### 8.1 Lessons for Teoriproffs
 
 1. **Baseline that schools expect:** a book with read-aloud, chapter questions, a test builder with final exam and optional extended time, statistics per test area, a road sign library, a glossary, a checklist, booking and instructor comments. School features are needed only when we sell to schools, but learner features are needed from the start.
 2. **Where we can be clearly better:** explanations based on the specific error the learner made and citing the source, AI that answers follow-up questions and selects the next question, per-question language switching for all categories, a test-day forecast, repetition that adapts instead of static lists, and offline use. Language breadth alone is not an advantage: the competitor has B in 13 languages.
@@ -112,7 +112,7 @@ B, B96, BE, AM, moped class II, A1, A2, A, C, C1, CE, C1E, D, D1, DE, D1E, snowm
 6. **Two feedback modes:** a test mode without feedback, as in the real test, and a training mode with an explanation right after each answer. Games shall show the correct answer after a mistake.
 7. **BankID:** the competitor logs in with Mobile BankID, which confirms our decision D-019 and shows that schools accept it.
 
-### 8.2 Improvement ideas for Kortklar
+### 8.2 Improvement ideas for Teoriproffs
 
 The ideas come from the walkthrough and are our own. They are input to the stakeholder requirements and are prioritised there.
 
@@ -166,3 +166,4 @@ The ideas come from the walkthrough and are our own. They are input to the stake
 | 0.3 | 2026-12-05 | Practice test and road sign game with PO permission. Corrected the personal data conclusion. |
 | 0.4 | 2026-12-05 | Full walkthrough including the final exam, settings and help. Added improvement ideas. |
 | 0.5 | 2026-12-05 | Translated to English (D-100). Repaired the front matter broken in 0.4. Sections 1, 4 and 6 aligned with the walkthrough: B in 13 languages, light gamification, no visible AI. |
+| 0.6 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. (WP-159) |

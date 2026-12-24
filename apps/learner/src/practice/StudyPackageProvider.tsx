@@ -1,5 +1,5 @@
 // Holds the package that the learner studies for the whole app.
-import { installedPackages } from '@kortklar/local-store';
+import { installedPackages } from '@teoriproffs/local-store';
 import Storage from 'expo-sqlite/kv-store';
 import { createContext, use, useState, type ReactNode } from 'react';
 

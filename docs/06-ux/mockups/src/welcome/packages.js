@@ -1,4 +1,4 @@
-// Side views of the six packages (D-129), drawn for Kortklar, so we own them.
+// Side views of the six packages (D-129), drawn for Teoriproffs, so we own them.
 // Units are decimetres. The ground is y = 0 and up is negative.
 // Every vehicle returns { vb, svg }: its viewBox and its content, with gradients under ids that start with `id`.
 const PK = {

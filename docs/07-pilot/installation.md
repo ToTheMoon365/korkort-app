@@ -3,8 +3,8 @@ id: PILOT-001
 title: Installation Guide for Testers
 type: guide
 status: draft
-version: 0.1
-date: 2026-12-13
+version: 0.2
+date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -18,15 +18,15 @@ services/api/src/mail.ts. Change the guide when they change. TC-APP-103
 follows the guide on a clean Android 9 phone.
 -->
 
-# Installera Kortklar
+# Installera Teoriproffs
 
-Den här guiden visar hur du laddar ned Kortklar till din Android-telefon, installerar appen och loggar in.
+Den här guiden visar hur du laddar ned Teoriproffs till din Android-telefon, installerar appen och loggar in.
 
 ## Innan du börjar
 
 - Du behöver en Android-telefon med Android 9 eller senare. Vilken version telefonen har ser du i telefonens inställningar under **Om telefonen**.
-- Piloten finns bara för Android. Kortklar kommer till iPhone först när appen lanseras.
-- Du behöver mejlet med inbjudan. Det har ämnet "Inbjudan att testa Kortklar".
+- Piloten finns bara för Android. Teoriproffs kommer till iPhone först när appen lanseras.
+- Du behöver mejlet med inbjudan. Det har ämnet "Inbjudan att testa Teoriproffs".
 - Telefonen behöver internet när du laddar ned appen och loggar in.
 - Är du under 18 år ska din vårdnadshavare ha godkänt användarvillkoren innan du blev inbjuden.
 
@@ -37,7 +37,7 @@ Den här guiden visar hur du laddar ned Kortklar till din Android-telefon, insta
 3. Ladda ned appen från sidan. Filen slutar på .apk.
 4. Varnar webbläsaren för att filen kan skada telefonen? Välj då att ladda ned den ändå.
 
-Ladda bara ned Kortklar från länken i inbjudan.
+Ladda bara ned Teoriproffs från länken i inbjudan.
 
 ## 2. Installera appen
 
@@ -45,7 +45,7 @@ Ladda bara ned Kortklar från länken i inbjudan.
 2. Första gången frågar telefonen om webbläsaren får installera okända appar. Tryck på **Inställningar**, slå på **Tillåt från den här källan** och gå sedan tillbaka. Namnen kan skilja sig lite mellan olika telefoner.
 3. Tryck på **Installera**.
 4. Google Play Protect kan fråga om den ska söka igenom appen. Det går bra att låta den göra det. Varnar Play Protect för att appen är okänd kan du installera den ändå, ibland under **Mer information** och sedan **Installera ändå**.
-5. Tryck på **Öppna** när installationen är klar. Appen heter Kortklar bland dina appar.
+5. Tryck på **Öppna** när installationen är klar. Appen heter Teoriproffs bland dina appar.
 
 När appen är installerad kan du stänga av **Tillåt från den här källan** igen.
 
@@ -58,7 +58,7 @@ Appen visar sina texter på telefonens språk om det är svenska, engelska, arab
 3. Läs **Integritetsmeddelande** och **Användarvillkor**. Du öppnar dem med ett tryck.
 4. Kryssa i rutan "Jag godkänner användarvillkoren. Är jag under 18 år har min vårdnadshavare också godkänt dem."
 5. Tryck på **Skicka kod**.
-6. Öppna mejlet med ämnet "Din inloggningskod till Kortklar". Skriv koden med sex siffror i appen och tryck på **Logga in**. Koden gäller i 10 minuter och kan användas en gång.
+6. Öppna mejlet med ämnet "Din inloggningskod till Teoriproffs". Skriv koden med sex siffror i appen och tryck på **Logga in**. Koden gäller i 10 minuter och kan användas en gång.
 7. Appen visar "Du är inloggad." Tryck på **Tillbaka**. Nu kan du öva och göra prov.
 
 Logga in innan inbjudan går ut. Hur länge den gäller står i inbjudan.

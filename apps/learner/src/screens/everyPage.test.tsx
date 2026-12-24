@@ -6,7 +6,7 @@
 // address, as it is tried on a phone, whose test server knows the premium
 // accounts (D-191).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { parseRelease } from '@kortklar/content-schema';
+import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
@@ -128,7 +128,7 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
         if (popup === undefined) expect(screen.queryByTestId('free-version')).toBeNull();
         else header(popup);
       },
-      'Du provar Kortklar gratis',
+      'Du provar Teoriproffs gratis',
       'Du har gratisversionen',
       undefined,
     ),

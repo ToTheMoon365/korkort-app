@@ -1,4 +1,4 @@
-import { storedQuestion } from '@kortklar/local-store';
+import { storedQuestion } from '@teoriproffs/local-store';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import Minus from 'lucide-react-native/icons/minus';

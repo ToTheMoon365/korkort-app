@@ -2,7 +2,7 @@
 // (SYS-149). The operator runs it where the service's database can be
 // reached:
 //
-//   DATABASE_URL=postgres://... pnpm --filter @kortklar/api staff:add owner@example.org
+//   DATABASE_URL=postgres://... pnpm --filter @teoriproffs/api staff:add owner@example.org
 //
 // The staff member then signs in with a code by email (`pnpm admin sign-in`).
 import { connect } from '../db/connect.ts';
@@ -12,7 +12,7 @@ async function main(): Promise<number> {
   const [email, ...rest] = process.argv.slice(2);
   const url = process.env.DATABASE_URL;
   if (email === undefined || rest.length > 0 || url === undefined) {
-    console.error('Usage: DATABASE_URL=<url> pnpm --filter @kortklar/api staff:add <email>');
+    console.error('Usage: DATABASE_URL=<url> pnpm --filter @teoriproffs/api staff:add <email>');
     return 2;
   }
   const { db, close } = connect(url);

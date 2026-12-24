@@ -15,7 +15,7 @@ import { licenceOf, packageRoot, type Delivery, type ShippedPackage } from './li
 import { runNode } from './run.ts';
 import type { Bundle } from './test-content.ts';
 
-export const appPackage = '@kortklar/learner';
+export const appPackage = '@teoriproffs/learner';
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 const appRoot = path.join(repoRoot, 'apps', 'learner');
 const expoBin = path.join(appRoot, 'node_modules', 'expo', 'bin');
@@ -150,7 +150,7 @@ function packagesIn(folders: ReadonlyMap<string, ReadonlySet<Delivery>>): FoundP
 
 /** The app's production bundles for Android and iOS, with their source maps. */
 function exportBundles(): Bundle[] {
-  const outputDir = mkdtempSync(path.join(tmpdir(), 'kortklar-licences-'));
+  const outputDir = mkdtempSync(path.join(tmpdir(), 'teoriproffs-licences-'));
   try {
     const exportArgs = ['export', '--platform', 'android', '--platform', 'ios', '--source-maps'];
     try {

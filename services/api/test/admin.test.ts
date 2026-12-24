@@ -86,7 +86,9 @@ describe('invitations (SWR-ADM-007, SWR-ADM-008)', () => {
       ['anna@example.org', 'sent'],
       ['bo@example.org', 'sent'],
     ]);
-    const emails = api.mailbox.filter((email) => email.subject === 'Inbjudan att testa Kortklar');
+    const emails = api.mailbox.filter(
+      (email) => email.subject === 'Inbjudan att testa Teoriproffs',
+    );
     expect(emails.map((email) => email.to)).toEqual(['anna@example.org', 'bo@example.org']);
     const [first] = emails;
     expect(first?.text).toContain(`Ladda ned appen: ${testAppUrl}`);

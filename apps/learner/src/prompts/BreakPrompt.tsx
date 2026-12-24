@@ -1,4 +1,8 @@
-import { maxFreeTextLength, stopReasonOptions, type StopReasonOption } from '@kortklar/local-store';
+import {
+  maxFreeTextLength,
+  stopReasonOptions,
+  type StopReasonOption,
+} from '@teoriproffs/local-store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';

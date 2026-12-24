@@ -9,29 +9,42 @@ import {
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop, SvgXml } from 'react-native-svg';
 
-import { markBadge } from '../design/BrandMark';
 import { brandColours, colours, fontFamily } from '../design/tokens';
 import { packageArt } from '../welcome/art';
 
 import { avatars, type AvatarId } from './avatars';
 
 /**
- * The part of the brand mark's box that the card fills, turned as it is: x,
- * y, width and height in the mark's units of 1024 by 1024 (BrandMark.tsx).
+ * The green badge on the lower right corner of the card, and the check on it, which says that the
+ * card is ready. It is small enough that the card leads and large enough to read at once.
+ */
+const badge = {
+  cx: 780,
+  cy: 646,
+  r: 100,
+  /** The white ring around the badge, which sets it off the background. */
+  ringR: 109,
+  check: 'M734 647 L767 681 L830 614',
+  checkWidth: 29,
+} as const;
+
+/**
+ * The part of the card's box that the card fills, turned as it is: x, y,
+ * width and height in a box of 1024 by 1024.
  */
 export const cardView = { x: 130, y: 195, width: 770, height: 570 } as const;
 /** The card's width divided by its height. */
 export const cardRatio = cardView.width / cardView.height;
 /**
- * The middle of the turned card in the mark's units, round which the card
+ * The middle of the turned card in the box's units, round which the card
  * turns, and how far its corners reach from it. The ring beside the title
  * holds the card by these.
  */
 export const cardMiddle = { x: 501, y: 459, reach: 392 } as const;
 
-/** The card turns by 10 degrees, as in the brand mark. */
+/** The card turns by 10 degrees, like a licence held out in a hand. */
 const turn = -10;
-/** The lines of the card, as the brand mark draws them when they are empty. */
+/** The lines of the card, which are bars as long as they are empty. */
 const lines = { start: 483, name: 381, nameSize: 66, nameEnd: 790 } as const;
 /**
  * The second line, the licence, as new-learner-flow-v2.png draws it: the
@@ -72,13 +85,12 @@ const picturePlace = { x: 196, size: 246 };
 const lineShare = 1.25;
 
 /**
- * The learner's licence card (S31, D-140): the card of the brand mark, which
- * fills in as the learner answers. The photo shows the picture that the
- * learner chose, or else the initial of the name, or the mark's plain person
- * without a name, the first line shows the name, the second the licence,
- * and the third the day of the test, with the licence's vehicle under them.
- * The lines that are not answered yet stay the mark's empty bars. With
- * `check` the green badge of the brand mark comes on, from 0 to 1.
+ * The learner's licence card (S31, D-140), which fills in as the learner
+ * answers. The photo shows the picture that the learner chose, or else the
+ * initial of the name, or a plain person without a name, the first line
+ * shows the name, the second the licence, and the third the day of the test,
+ * with the licence's vehicle under them. The lines that are not answered yet
+ * stay empty bars. With `check` the card's green badge comes on, from 0 to 1.
  *
  * It is a picture: screen readers skip it, and its texts keep their size in
  * the picture at every system text size, while the name shrinks to fit its
@@ -179,20 +191,15 @@ export function LearnerCard({
         </G>
         {check > 0 ? (
           <G
-            transform={`translate(${String(markBadge.cx)} ${String(markBadge.cy)}) scale(${String(check)}) translate(${String(-markBadge.cx)} ${String(-markBadge.cy)})`}
+            transform={`translate(${String(badge.cx)} ${String(badge.cy)}) scale(${String(check)}) translate(${String(-badge.cx)} ${String(-badge.cy)})`}
           >
-            <Circle
-              cx={markBadge.cx}
-              cy={markBadge.cy}
-              r={markBadge.ringR}
-              fill={brandColours.badgeRing}
-            />
-            <Circle cx={markBadge.cx} cy={markBadge.cy} r={markBadge.r} fill={brandColours.badge} />
+            <Circle cx={badge.cx} cy={badge.cy} r={badge.ringR} fill={brandColours.badgeRing} />
+            <Circle cx={badge.cx} cy={badge.cy} r={badge.r} fill={brandColours.badge} />
             <Path
-              d={markBadge.check}
+              d={badge.check}
               fill="none"
               stroke={brandColours.check}
-              strokeWidth={markBadge.checkWidth}
+              strokeWidth={badge.checkWidth}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -366,7 +373,7 @@ const styles = StyleSheet.create({
   },
   name: {
     position: 'absolute',
-    color: brandColours.wordmark,
+    color: brandColours.name,
     fontFamily,
     fontWeight: '600',
     textAlign: 'left',
@@ -375,7 +382,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The green check of the brand mark, alone, in the place where it stands on
+ * The green check of the card, alone, in the place where it stands on
  * a card of this width, so that the end of S31 can draw it on with the
  * success haptic over a card that is already there.
  */
@@ -388,14 +395,14 @@ export function LearnerCardCheck({
   style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>;
 }) {
   const scale = width / cardView.width;
-  const size = 2 * markBadge.ringR * scale;
+  const size = 2 * badge.ringR * scale;
   return (
     <Animated.View
       style={[
         {
           position: 'absolute',
-          left: (markBadge.cx - markBadge.ringR - cardView.x) * scale,
-          top: (markBadge.cy - markBadge.ringR - cardView.y) * scale,
+          left: (badge.cx - badge.ringR - cardView.x) * scale,
+          top: (badge.cy - badge.ringR - cardView.y) * scale,
         },
         style,
       ]}
@@ -407,20 +414,15 @@ export function LearnerCardCheck({
       <Svg
         width={size}
         height={size}
-        viewBox={`${String(markBadge.cx - markBadge.ringR)} ${String(markBadge.cy - markBadge.ringR)} ${String(2 * markBadge.ringR)} ${String(2 * markBadge.ringR)}`}
+        viewBox={`${String(badge.cx - badge.ringR)} ${String(badge.cy - badge.ringR)} ${String(2 * badge.ringR)} ${String(2 * badge.ringR)}`}
       >
-        <Circle
-          cx={markBadge.cx}
-          cy={markBadge.cy}
-          r={markBadge.ringR}
-          fill={brandColours.badgeRing}
-        />
-        <Circle cx={markBadge.cx} cy={markBadge.cy} r={markBadge.r} fill={brandColours.badge} />
+        <Circle cx={badge.cx} cy={badge.cy} r={badge.ringR} fill={brandColours.badgeRing} />
+        <Circle cx={badge.cx} cy={badge.cy} r={badge.r} fill={brandColours.badge} />
         <Path
-          d={markBadge.check}
+          d={badge.check}
           fill="none"
           stroke={brandColours.check}
-          strokeWidth={markBadge.checkWidth}
+          strokeWidth={badge.checkWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
         />

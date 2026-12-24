@@ -2,8 +2,8 @@
 // in the review of an exam (D-184): the wording of a provision (S10) and the
 // report of an error (S20). Each opens over the question and closes to the
 // same question and answer, so that the learner keeps their place.
-import type { Provision } from '@kortklar/content-schema';
-import type { StoredQuestion } from '@kortklar/local-store';
+import type { Provision } from '@teoriproffs/content-schema';
+import type { StoredQuestion } from '@teoriproffs/local-store';
 import MessageCircleExclamationPoint from 'lucide-react-native/icons/message-circle-exclamation-point';
 import Scale from 'lucide-react-native/icons/scale';
 import { useState, type ComponentProps } from 'react';
