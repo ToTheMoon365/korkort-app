@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  areaProgress,
   estimateLikelyScore,
   estimateReadiness,
   likelyScoresAt,
@@ -40,50 +39,6 @@ function answersOn(
     answeredAt: start + day * dayMs + index * 1000,
   }));
 }
-
-describe('progress per test area', () => {
-  it('TC-APP-027 counts the answered questions, the share whose latest answer is correct and the change against 30 days earlier', () => {
-    const questions = [
-      ...questionsOf('a', 4),
-      ...questionsOf('b', 2),
-      ...questionsOf('c', 1),
-      ...questionsOf('d', 1),
-    ];
-    const events = [
-      ...answersOn(0, [
-        ['a-q1', true],
-        ['a-q2', false],
-        ['a-q3', false],
-        ['b-q1', true],
-      ]),
-      ...answersOn(30, [
-        ['a-q2', true],
-        ['a-q4', false],
-        ['b-q1', false],
-        ['b-q2', true],
-        ['c-q1', true],
-        ['removed-q1', true],
-      ]),
-    ];
-    // Now is 40 days after the first answers and 10 days after the second.
-    const progress = areaProgress({ questions, events, now: start + 40 * dayMs });
-
-    expect(progress.map(({ testArea }) => testArea)).toEqual(['a', 'b', 'c', 'd']);
-    // a: a-q1 and a-q2 correct of 4. 30 days earlier: a-q1 correct of 3.
-    expect(progress[0]).toMatchObject({ testArea: 'a', answered: 4, shareCorrect: 0.5 });
-    expect(progress[0]?.change).toBeCloseTo(0.5 - 1 / 3, 12);
-    // b: b-q2 correct of 2, since b-q1 was wrong the last time. 30 days earlier: b-q1 correct of 1.
-    expect(progress[1]).toEqual({ testArea: 'b', answered: 2, shareCorrect: 0.5, change: -0.5 });
-    // c: nothing answered 30 days earlier, so no change.
-    expect(progress[2]).toEqual({ testArea: 'c', answered: 1, shareCorrect: 1, change: undefined });
-    expect(progress[3]).toEqual({
-      testArea: 'd',
-      answered: 0,
-      shareCorrect: undefined,
-      change: undefined,
-    });
-  });
-});
 
 describe('minimum data for the readiness estimate', () => {
   const questions = [...questionsOf('a', 100), ...questionsOf('b', 100), ...questionsOf('c', 100)];

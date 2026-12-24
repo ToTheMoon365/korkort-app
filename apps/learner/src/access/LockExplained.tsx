@@ -10,16 +10,13 @@ import type { CoachPart } from '../coach/coachPart';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { colours } from '../design/tokens';
+import { colours, meaningColours } from '../design/tokens';
 import { PartDrawing, Tile } from '../home/PartDrawing';
-import { partColours, planColours, type PartColours } from '../home/parts';
+import { partColours, progressColours, type PartColours } from '../home/parts';
 import { CornerMark, Marked } from '../practice/PracticeDrawings';
 import { coachAvatar } from '../welcome/art';
 
 import type { Locked } from './locks';
-
-/** The green of the progress, as Home's ring has it. */
-const progressColours = planColours(0.6);
 
 /** The part whose drawing and colours a lock has. The progress and the coach have drawings of their own. */
 function partOf(what: Locked, coachPart: CoachPart) {
@@ -38,6 +35,7 @@ function partOf(what: Locked, coachPart: CoachPart) {
     case 'coachUsedUp':
       return coachPart;
     case 'progress':
+    case 'score':
       return undefined;
   }
 }
@@ -87,34 +85,34 @@ export function LockArt({ what, coachPart = 'practice' }: { what: Locked; coachP
   );
 }
 
-/** Framsteg as a ring that fills with green, as the likely score does in the head of Home. */
+/** Framsteg as a ring that fills with green on the blue of its head, as the likely score does there (D-200). */
 function ProgressDrawing({ size }: { size: number }) {
-  const radius = 11.5;
+  const radius = 10.6;
   const round = 2 * Math.PI * radius;
   return (
     <Tile size={size} colours={progressColours}>
       {(shadow) => (
         <>
-          <Ellipse cx="24" cy="40.5" rx="12" ry="2.4" fill={shadow} />
-          <Circle cx="24" cy="24" r="14.5" fill="#ffffff" />
+          <Ellipse cx="24" cy="41" rx="12" ry="2" fill={shadow} />
+          <Circle cx="24" cy="23.6" r="14.6" fill="#ffffff" />
           <Circle
             cx="24"
-            cy="24"
+            cy="23.6"
             r={radius}
             fill="none"
-            stroke={progressColours.tint}
-            strokeWidth="5"
+            stroke={progressColours.pill}
+            strokeWidth="4.4"
           />
           <Circle
             cx="24"
-            cy="24"
+            cy="23.6"
             r={radius}
             fill="none"
-            stroke={progressColours.line}
-            strokeWidth="5"
+            stroke={meaningColours.good.mark}
+            strokeWidth="4.4"
             strokeLinecap="round"
             strokeDasharray={`${String(0.7 * round)} ${String(round)}`}
-            transform="rotate(-90 24 24)"
+            transform="rotate(-90 24 23.6)"
           />
         </>
       )}

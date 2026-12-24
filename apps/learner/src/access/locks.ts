@@ -86,7 +86,7 @@ export type Locked =
   PremiumLock | 'progress' | 'coach' | 'practiceUsedUp' | 'examUsedUp' | 'coachUsedUp';
 
 /** What comes with premium, which an account alone does not open. */
-const premiumLocks = ['practice', 'exam', 'moment', 'signs'] as const;
+const premiumLocks = ['practice', 'exam', 'moment', 'signs', 'score'] as const;
 export type PremiumLock = (typeof premiumLocks)[number];
 
 /** What premium opens behind the lock, or undefined when an account alone opens it, which is free. */

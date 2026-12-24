@@ -22,7 +22,6 @@ export {
   type AdaptiveRequest,
 } from './practice.ts';
 export {
-  areaProgress,
   estimateLikelyScore,
   estimateReadiness,
   likelyScoresAt,
@@ -31,7 +30,6 @@ export {
   readinessMinimumAnswered,
   readinessMinimumPerArea,
   unevenRules,
-  type AreaProgress,
   type AreaReadiness,
   type LikelyScore,
   type ProgressRequest,

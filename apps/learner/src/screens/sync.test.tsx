@@ -227,8 +227,10 @@ describe('the sync of a signed-in device (WP-026)', () => {
 
     expect(api.requests[0]).toMatchObject({ cursor: null, events: [], settings: null });
     expect(answerEvents(openStore(), 'test')).toHaveLength(2);
-    expect(screen.getByRole('header', { name: 'Progress' })).toBeOnTheScreen();
-    expect(screen.getByText('2 questions answered')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Where you stand' })).toBeOnTheScreen();
+    expect(screen.getByTestId('progress-area-area-1').props.accessibilityLabel).toBe(
+      'Test area 1, 2 answers',
+    );
     expect(readSpeed()).toBe(1.25);
     // The store now holds this account's data, which secure storage remembers.
     expect(await storeOf('tester@example.org')).toBe(shownStore());
@@ -471,7 +473,7 @@ describe('the reports made offline (SWR-APP-054, SWR-APP-056)', () => {
     api.online = false;
     signedIn();
     await renderRouter(routes, { initialUrl: '/progress' });
-    await press('Rapportera provresultat');
+    await fireEvent.press(screen.getByTestId('report-result'));
     await fireEvent.changeText(
       screen.getByLabelText('Datum för provet (ÅÅÅÅ-MM-DD)'),
       '2027-03-09',

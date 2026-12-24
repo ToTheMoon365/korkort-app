@@ -109,7 +109,7 @@ describe('error report (SWR-APP-053, SWR-APP-054)', () => {
 describe('official result (SWR-APP-056)', () => {
   it('TC-APP-043 keeps the date, licence category, attempt, result and readiness estimate', async () => {
     await renderRouter(routes, { initialUrl: '/progress' });
-    await press('Rapportera provresultat');
+    await press('Ditt riktiga prov, Berätta hur det gick');
 
     const yesterday = daysFromToday(-1);
     await fireEvent.changeText(screen.getByLabelText('Datum för provet (ÅÅÅÅ-MM-DD)'), yesterday);

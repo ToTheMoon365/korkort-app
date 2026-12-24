@@ -48,6 +48,14 @@ export const partColours: Readonly<Record<Exclude<Part, 'plan'>, PartColours>> =
   practice: { tint: '#ddf2f4', pill: '#c4e8ec', line: '#5cb8c4', ink: '#165c66' },
 };
 
+/** The colours of Framsteg, which the head of Home opens: the blue of that head (D-200). */
+export const progressColours: PartColours = {
+  tint: '#dfeaf7',
+  pill: '#c9dcf2',
+  line: '#6f9bcf',
+  ink: '#1b3a60',
+};
+
 const greenStart: PartColours = {
   tint: '#eff8f1',
   pill: '#ddf0e3',

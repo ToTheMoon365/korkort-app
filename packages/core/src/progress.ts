@@ -6,7 +6,7 @@ export const readinessMinimumAnswered = 150;
 /** SWR-APP-033: and to 10 questions in each test area of the exam format. */
 export const readinessMinimumPerArea = 10;
 
-/** SWR-APP-031 uses the exam simulations of the last 30 days, and SWR-APP-034 compares with 30 days earlier. */
+/** SWR-APP-031 uses the exam simulations of the last 30 days. */
 const windowDays = 30;
 const dayMs = 24 * 60 * 60 * 1000;
 
@@ -57,45 +57,6 @@ export interface ProgressRequest {
   events: readonly AnswerEvent[];
   /** The time now, in milliseconds since 1970-01-01 UTC. */
   now: number;
-}
-
-/** The progress in one test area (SWR-APP-034). */
-export interface AreaProgress {
-  testArea: string;
-  /** The questions of the area that the learner has answered at least once. */
-  answered: number;
-  /** The share of those questions whose most recent answer was correct, or undefined when none is answered. */
-  shareCorrect: number | undefined;
-  /**
-   * The share now minus the share 30 days earlier, or undefined when the
-   * learner had answered no question of the area 30 days earlier.
-   */
-  change: number | undefined;
-}
-
-/**
- * The progress in each test area, in the order in which the areas first occur
- * among the questions (SWR-APP-034). A question counts once, with its most
- * recent answer. The share 30 days earlier uses only the answers given until
- * then.
- */
-export function areaProgress(request: ProgressRequest): AreaProgress[] {
-  const { questions, events, now } = request;
-  const current = latestCorrect(events, Number.POSITIVE_INFINITY);
-  const earlier = latestCorrect(events, now - windowDays * dayMs);
-  return [...questionsByArea(questions)].map(([testArea, inArea]) => {
-    const shareNow = shareOfCorrect(inArea, current);
-    const shareThen = shareOfCorrect(inArea, earlier);
-    return {
-      testArea,
-      answered: shareNow.answered,
-      shareCorrect: shareNow.share,
-      change:
-        shareNow.share === undefined || shareThen.share === undefined
-          ? undefined
-          : shareNow.share - shareThen.share,
-    };
-  });
 }
 
 /** What the readiness estimate still needs (SWR-APP-033). */
@@ -597,41 +558,6 @@ function convolve(a: readonly number[], b: readonly number[]): number[] {
     });
   });
   return result;
-}
-
-function questionsByArea(questions: readonly ExamQuestion[]): Map<string, ExamQuestion[]> {
-  const byArea = new Map<string, ExamQuestion[]>();
-  for (const question of questions) {
-    const inArea = byArea.get(question.testArea) ?? [];
-    inArea.push(question);
-    byArea.set(question.testArea, inArea);
-  }
-  return byArea;
-}
-
-/** Whether the most recent answer to each question, until `until`, was correct. */
-function latestCorrect(events: readonly AnswerEvent[], until: number): Map<string, boolean> {
-  const latest = new Map<string, boolean>();
-  for (const event of inAnswerOrder(events)) {
-    if (event.answeredAt > until) break;
-    latest.set(event.questionId, event.correct);
-  }
-  return latest;
-}
-
-function shareOfCorrect(
-  inArea: readonly ExamQuestion[],
-  latest: ReadonlyMap<string, boolean>,
-): { answered: number; share: number | undefined } {
-  let answered = 0;
-  let correct = 0;
-  for (const question of inArea) {
-    const last = latest.get(question.id);
-    if (last === undefined) continue;
-    answered += 1;
-    if (last) correct += 1;
-  }
-  return { answered, share: answered === 0 ? undefined : correct / answered };
 }
 
 /**

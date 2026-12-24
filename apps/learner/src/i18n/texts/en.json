@@ -141,6 +141,10 @@
       "title": "All signs come with Premium",
       "text": "With Premium, you practise them all."
     },
+    "score": {
+      "title": "Your score comes with Premium",
+      "text": "It needs more questions than the free ones."
+    },
     "progress": {
       "title": "Progress needs an account",
       "text": "With a free account, you see how it goes."
@@ -564,26 +568,90 @@
     }
   },
   "progress": {
-    "title": "Progress",
-    "readiness": "Chance of passing the test",
-    "needed_one": "Answer {{count}} more question to see your chance of passing the test.",
-    "needed_other": "Answer {{count}} more questions to see your chance of passing the test.",
-    "neededRule": "The estimate needs answers to at least {{total}} questions, with at least {{perArea}} in each test area.",
-    "withPremium": "With Premium, you see your chance of passing the test.",
-    "probability": "{{percent}}%",
-    "estimateNote": "An estimate from your answers and your exams in the last 30 days. It is not a guarantee.",
-    "expectedPerArea": "Expected result per test area",
-    "expectedShare": "{{percent}}% correct expected",
-    "perArea": "Your answers per test area",
-    "noAnswers": "No answers yet",
-    "answered_one": "{{count}} question answered",
-    "answered_other": "{{count}} questions answered",
-    "shareCorrect": "{{percent}}% correct in the latest answer",
-    "changeUp_one": "Up {{count}} percentage point in 30 days",
-    "changeUp_other": "Up {{count}} percentage points in 30 days",
-    "changeDown_one": "Down {{count}} percentage point in 30 days",
-    "changeDown_other": "Down {{count}} percentage points in 30 days",
-    "changeNone": "No change in 30 days"
+    "status": {
+      "left_one": "{{count}} right answer to a pass",
+      "left_other": "{{count}} right answers to a pass",
+      "over_one": "{{count}} right answer over the pass mark",
+      "over_other": "{{count}} right answers over the pass mark",
+      "atPass": "Right at the pass mark",
+      "provklar": "Test-ready since {{day}}"
+    },
+    "chance": {
+      "today": "Today you would pass the test",
+      "less": "less than 1 time in 10.",
+      "times_one": "{{count}} time in 10.",
+      "times_other": "{{count}} times in 10.",
+      "more": "more than 9 times in 10.",
+      "needed_one": "Answer {{count}} more question",
+      "needed_other": "Answer {{count}} more questions",
+      "neededThen": "to see your chance.",
+      "free": "You also see how often\nyou would pass the test."
+    },
+    "first": {
+      "of": "of {{total}} answers",
+      "left_one": "{{count}} answer to your first picture",
+      "left_other": "{{count}} answers to your first picture",
+      "minutes_one": "About {{count}} more minute,",
+      "minutes_other": "About {{count}} more minutes,",
+      "then": "and you see where you stand."
+    },
+    "development": {
+      "title": "Your development",
+      "up_one": "Up {{count}} right answer",
+      "up_other": "Up {{count}} right answers",
+      "down_one": "Down {{count}} right answer",
+      "down_other": "Down {{count}} right answers",
+      "sinceDay": "since {{day}}",
+      "sinceWindow": "in 30 days",
+      "sameDay": "The same as on {{day}}",
+      "sameWindow": "The same as 30 days ago",
+      "grows": "The curve grows with every day you practise.",
+      "passFrom": "Pass from {{passMark}}",
+      "spoken": "Your likely score from {{day}} to today: from {{first}} to {{last}}.",
+      "exams": "Your exams: {{scores}} right."
+    },
+    "areas": {
+      "up_one": "Up {{count}} percentage point",
+      "up_other": "Up {{count}} percentage points",
+      "down_one": "Down {{count}} percentage point",
+      "down_other": "Down {{count}} percentage points",
+      "missing_one": "{{count}} more answer",
+      "missing_other": "{{count}} more answers",
+      "answers_one": "{{count}} answer",
+      "answers_other": "{{count}} answers",
+      "right": "right",
+      "none": "No answers yet"
+    },
+    "area": {
+      "up": "Up from {{percent}} %",
+      "down": "Down from {{percent}} %",
+      "same": "No change",
+      "first": "The first picture",
+      "firstWhen": "came today",
+      "needed": "needed in the area",
+      "answered": "questions answered",
+      "behind": "Where the mistakes are",
+      "noMistakes": "No mistakes left here",
+      "close": "Close"
+    },
+    "grow": {
+      "title": "How the picture grows",
+      "after_one": "After {{count}} answer",
+      "after_other": "After {{count}} answers",
+      "score": "Your likely score in the test.",
+      "daily": "Day by day",
+      "curve": "Your development as a curve.",
+      "chance": "Your chance of passing the test."
+    },
+    "how": {
+      "title": "How we count",
+      "answers": "Your answers",
+      "answersLine": "The latest weigh most.",
+      "examsLine": "Those of the last 30 days count.",
+      "why": "Why 9 out of 10?",
+      "whyLine": "With a likely score of {{passMark}}, you pass a little more than every second time. That is why you are test-ready only at 9 out of 10.",
+      "note": "The picture gets surer with every answer. It is an estimate and no promise."
+    }
   },
   "legal": {
     "privacyNotice": "Privacy notice",

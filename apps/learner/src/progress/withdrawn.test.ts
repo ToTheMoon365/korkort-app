@@ -3,20 +3,17 @@
 // development build installs.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease, type ContentRelease } from '@teoriproffs/content-schema';
-import { assembleExam } from '@teoriproffs/core';
+import { assembleExam, readinessData } from '@teoriproffs/core';
 import {
   answerEvents,
   installRelease,
   publishedQuestions,
   recordAnswer,
-  submittedExamIds,
 } from '@teoriproffs/local-store';
 
 import { bundledReleases } from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import { deleteStore } from '../test/device';
-
-import { progressSummary } from './summary';
 
 const withdrawn = 'test-q-1-01';
 
@@ -61,15 +58,14 @@ describe('withdrawn questions (SWR-APP-113)', () => {
       const exam = assembleExam(questions, next.package.examFormat, () => (draw + 0.5) / 20);
       expect(exam.paper.questionIds).not.toContain(withdrawn);
     }
-    const summary = progressSummary({
+    const data = readinessData({
       questions,
       events: answerEvents(db, 'test'),
-      examSessionIds: submittedExamIds(db, 'test'),
       format: next.package.examFormat,
       now: Date.parse('2027-03-11T10:00:00Z'),
     });
-    expect(summary.areas.find((area) => area.testArea === 'area-1')?.answered).toBe(0);
-    expect(summary.data.answered).toBe(0);
+    expect(data.answeredPerArea['area-1']).toBe(0);
+    expect(data.answered).toBe(0);
 
     expect(answerEvents(db, 'test')).toEqual([
       expect.objectContaining({ questionId: withdrawn, answer: 'a' }),

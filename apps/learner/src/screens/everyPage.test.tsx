@@ -84,7 +84,7 @@ function text(shown: string | RegExp) {
 function header(name: string) {
   expect(screen.getByRole('header', { name })).toBeOnTheScreen();
 }
-function button(name: string) {
+function button(name: string | RegExp) {
   expect(screen.getByRole('button', { name })).toBeOnTheScreen();
 }
 
@@ -261,12 +261,12 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
         locked('Framsteg kräver ett konto', 'Logga in');
       },
       'with a free account': () => {
-        header('Framsteg');
-        button('Se premium');
+        header('Här står du');
+        button(/^Med premium ser du hur nära godkänt du är\./u);
       },
       'with premium': () => {
-        header('Framsteg');
-        expect(screen.queryByRole('button', { name: 'Se premium' })).toBeNull();
+        header('Här står du');
+        expect(screen.queryByTestId('progress-unlock')).toBeNull();
       },
     },
   },

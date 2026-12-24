@@ -141,6 +141,10 @@
       "title": "Calaamadaha oo dhan waa premium",
       "text": "Premium waxaad ku tababaranaysaa dhammaan."
     },
+    "score": {
+      "title": "Dhibcahaagu waa premium",
+      "text": "Waxay u baahan yihiin su’aalo ka badan kuwa bilaashka ah."
+    },
     "progress": {
       "title": "Horumarku wuxuu u baahan yahay akoon",
       "text": "Akoon bilaash ah ayaad ku arkaysaa sida ay kuugu socoto."
@@ -564,26 +568,90 @@
     }
   },
   "progress": {
-    "title": "Horumarka",
-    "readiness": "Fursadda aad ku gudbayso imtixaanka",
-    "needed_one": "Ka jawaab {{count}} su’aal oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
-    "needed_other": "Ka jawaab {{count}} su’aalood oo kale si aad u aragto fursadda aad ku gudbayso imtixaanka.",
-    "neededRule": "Qiyaastu waxay u baahan tahay jawaabaha ugu yaraan {{total}} su’aalood, oo ugu yaraan {{perArea}} ka mid ah ay ka yimaadaan qayb kasta oo imtixaanka ah.",
-    "withPremium": "Premium waxaad ku arkaysaa fursadda aad ku gudbayso imtixaanka.",
-    "probability": "{{percent}}%",
-    "estimateNote": "Waa qiyaas laga sameeyay jawaabahaaga iyo imtixaanadaada 30kii maalmood ee u dambeeyay. Ma aha dammaanad.",
-    "expectedPerArea": "Natiijada la filayo ee qayb kasta oo imtixaanka ah",
-    "expectedShare": "{{percent}}% sax ah ayaa la filayaa",
-    "perArea": "Jawaabahaaga qayb kasta oo imtixaanka ah",
-    "noAnswers": "Weli jawaabo ma jiraan",
-    "answered_one": "{{count}} su’aal ayaa laga jawaabay",
-    "answered_other": "{{count}} su’aalood ayaa laga jawaabay",
-    "shareCorrect": "{{percent}}% sax ah jawaabtii u dambeysay",
-    "changeUp_one": "Kor u kac {{count}} dhibic boqolley 30 maalmood gudahood",
-    "changeUp_other": "Kor u kac {{count}} dhibcood boqolley 30 maalmood gudahood",
-    "changeDown_one": "Hoos u dhac {{count}} dhibic boqolley 30 maalmood gudahood",
-    "changeDown_other": "Hoos u dhac {{count}} dhibcood boqolley 30 maalmood gudahood",
-    "changeNone": "Isbeddel ma jiro 30 maalmood gudahood"
+    "status": {
+      "left_one": "{{count}} sax ah ayaa ka hartay gudbitaanka",
+      "left_other": "{{count}} sax ah ayaa ka haray gudbitaanka",
+      "over_one": "{{count}} sax ah ka sarreeya xadka",
+      "over_other": "{{count}} sax ah ka sarreeya xadka",
+      "atPass": "Joogta xadka gudbitaanka",
+      "provklar": "Diyaar tan iyo {{day}}"
+    },
+    "chance": {
+      "today": "Maanta waxaad imtixaanka ku gudbi lahayd",
+      "less": "in ka yar 1 jeer 10kiiba.",
+      "times_one": "{{count}} jeer 10kiiba.",
+      "times_other": "{{count}} jeer 10kiiba.",
+      "more": "in ka badan 9 jeer 10kiiba.",
+      "needed_one": "Ka jawaab {{count}} su’aal oo kale",
+      "needed_other": "Ka jawaab {{count}} su’aalood oo kale",
+      "neededThen": "si aad u aragto fursaddaada.",
+      "free": "Waxaad sidoo kale arkaysaa inta jeer\nee aad imtixaanka ku gudbi lahayd."
+    },
+    "first": {
+      "of": "ka mid ah {{total}} jawaabood",
+      "left_one": "{{count}} jawaab ilaa sawirkaaga ugu horreeya",
+      "left_other": "{{count}} jawaabood ilaa sawirkaaga ugu horreeya",
+      "minutes_one": "Qiyaastii {{count}} daqiiqo oo kale",
+      "minutes_other": "Qiyaastii {{count}} daqiiqo oo kale",
+      "then": "si aad u aragto halka aad taagan tahay."
+    },
+    "development": {
+      "title": "Horumarkaaga",
+      "up_one": "Kor u kac {{count}} sax ah",
+      "up_other": "Kor u kac {{count}} sax ah",
+      "down_one": "Hoos u dhac {{count}} sax ah",
+      "down_other": "Hoos u dhac {{count}} sax ah",
+      "sinceDay": "tan iyo {{day}}",
+      "sinceWindow": "30 maalmood gudahood",
+      "sameDay": "La mid ah {{day}}",
+      "sameWindow": "La mid ah 30 maalmood ka hor",
+      "grows": "Qaloocu wuu koraa maalin kasta oo aad tababarato.",
+      "passFrom": "Gudbid laga bilaabo {{passMark}}",
+      "spoken": "Dhibcahaaga la filayo laga bilaabo {{day}} ilaa maanta: laga bilaabo {{first}} ilaa {{last}}.",
+      "exams": "Imtixaannadaada: {{scores}} sax ah."
+    },
+    "areas": {
+      "up_one": "Kor u kac {{count}} dhibic boqolley",
+      "up_other": "Kor u kac {{count}} dhibcood boqolley",
+      "down_one": "Hoos u dhac {{count}} dhibic boqolley",
+      "down_other": "Hoos u dhac {{count}} dhibcood boqolley",
+      "missing_one": "{{count}} jawaab oo kale",
+      "missing_other": "{{count}} jawaabood oo kale",
+      "answers_one": "{{count}} jawaab",
+      "answers_other": "{{count}} jawaabood",
+      "right": "sax",
+      "none": "Weli jawaabo ma jiraan"
+    },
+    "area": {
+      "up": "Kor uga kacay {{percent}} %",
+      "down": "Hoos uga dhacay {{percent}} %",
+      "same": "Isbeddel ma jiro",
+      "first": "Sawirkii ugu horreeyay",
+      "firstWhen": "wuxuu yimid maanta",
+      "needed": "ayaa qaybta looga baahan yahay",
+      "answered": "su’aalood oo laga jawaabay",
+      "behind": "Halkan ayay khaladaadku joogaan",
+      "noMistakes": "Khalad kuma harin halkan",
+      "close": "Xir"
+    },
+    "grow": {
+      "title": "Sida sawirku u koro",
+      "after_one": "{{count}} jawaab kadib",
+      "after_other": "{{count}} jawaabood kadib",
+      "score": "Dhibcahaaga la filayo ee imtixaanka.",
+      "daily": "Maalinba maalinta ka dambaysa",
+      "curve": "Horumarkaaga oo ah qalooc.",
+      "chance": "Fursadda aad ku gudbayso imtixaanka."
+    },
+    "how": {
+      "title": "Sida aan u xisaabinno",
+      "answers": "Jawaabahaaga",
+      "answersLine": "Kuwa ugu cusub ayaa ugu culus.",
+      "examsLine": "30kii maalmood ee u dambeeyay ayaa la tiriyaa.",
+      "why": "Maxay tahay sababta 9 10kiiba?",
+      "whyLine": "Dhibcaha la filayo ee {{passMark}} waxaad imtixaanka ku gudbaysaa in yar ka badan labadii jeerba mar. Sidaas darteed waxaad diyaar tahay markaad gaarto 9 10kiiba.",
+      "note": "Sawirku wuu sii sugnaadaa jawaab kasta. Waa qiyaas, ma aha ballan."
+    }
   },
   "legal": {
     "privacyNotice": "Ogeysiiska xogta gaarka ah",
