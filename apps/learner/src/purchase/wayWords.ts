@@ -1,7 +1,8 @@
-// The words of the head of Hela vägen that the learner's name and days decide.
+// The words of Hela vägen that the learner's name and days decide.
 import type { TFunction } from 'i18next';
 
 import type { LockedFunction } from '../access/locks';
+import { writtenDate } from '../dates';
 import type { Language } from '../i18n/languages';
 
 import type { Reach } from './accessPeriods';
@@ -56,6 +57,11 @@ export function goOnWord(t: TFunction, target: LockedFunction | undefined): stri
     case undefined:
       return t('purchase.goOn.home');
   }
+}
+
+/** The last day of an access, such as 30 september 2027, which no line breaks in the middle of. */
+export function lastDayWords(day: string, language: Language): string {
+  return writtenDate(day, language).replaceAll(' ', '\u00a0');
 }
 
 /** How far the learner's access lasts against the test day, in a sentence (SWR-APP-313). */

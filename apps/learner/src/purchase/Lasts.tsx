@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { writtenDate } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours, fontSizes, meaningColours } from '../design/tokens';
@@ -11,6 +10,7 @@ import { VerdictMark } from '../exam/VerdictMark';
 import { useLanguage } from '../i18n/LanguageProvider';
 
 import type { Reach } from './accessPeriods';
+import { lastDayWords } from './wayWords';
 
 /** How far an access period lasts against the test day, in words (SWR-APP-304). */
 function reachText(t: TFunction, reach: Reach): string {
@@ -37,7 +37,7 @@ export function Lasts({ reach, lastDay }: { reach: Reach; lastDay: string }) {
   const { fontScale } = useWindowDimensions();
   const fit = useFit();
   const says = reachText(t, reach);
-  const until = t('purchase.validUntil', { date: writtenDate(lastDay, language) });
+  const until = t('purchase.validUntil', { date: lastDayWords(lastDay, language) });
   return (
     <View
       accessible

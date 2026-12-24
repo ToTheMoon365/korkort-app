@@ -236,11 +236,11 @@
       "how": "Sida dammaanaddu u shaqayso",
       "close": "Xir",
       "said": "Abku wuxuu sheegay inaad diyaar tahay",
-      "saidLine": "Mid ka mid ah {{days}}da maalmood ee ugu dambeeya imtixaanka ka hor.",
+      "saidLine": "{{days}} maalmood gudahood imtixaanka ka hor.",
       "result": "Waxaad soo gelinaysaa natiijadaada",
-      "resultLine": "Sawir laga qaaday ballansashada Trafikverket ayaa ku filan.",
+      "resultLine": "Sawir ka yimid Trafikverket waa ku filan.",
       "more": "Waxaad helaysaa {{days}} maalmood oo dheeraad ah",
-      "moreLine": "Isla markiiba. Sidaas oo kale ayay tahay imtixaanka xiga.",
+      "moreLine": "Isla markiiba, iyo mar kale imtixaanka xiga.",
       "note": "Dammaanaddu waxay khusaysaa saddexda muddo oo dhan."
     },
     "know": {
@@ -282,9 +282,9 @@
       "missing": "Calaamadee sanduuqa si aad u sii waddo.",
       "pay": "Bixi {{price}}",
       "paying": "Iibka waa la samaynayaa",
-      "cancelled": "Iibkii waa la joojiyay. Lacag lagama jarin.",
-      "declined": "Iibkii waa la diiday. Lacag lagama jarin.",
-      "offline": "Xiriir ma jiro. Lacag lagama jarin."
+      "cancelled": "Iibkii waa la joojiyay. Lacag lagama jarin.",
+      "declined": "Iibkii waa la diiday. Lacag lagama jarin.",
+      "offline": "Xiriir ma jiro. Lacag lagama jarin."
     },
     "trial": {
       "title": "Iib tijaabo ah",
@@ -325,6 +325,17 @@
       "coach": "U gudub tababaraha",
       "progress": "U gudub Horumarka",
       "home": "Sii wad"
+    },
+    "row": {
+      "opens": "Dhammaan su’aalaha iyo imtixaanno dhan",
+      "until": "Ilaa iyo {{date}}"
+    },
+    "lastDays": {
+      "left_one": "{{count}} maalin ayaa ka hartay Jidka oo dhan",
+      "left_other": "{{count}} maalmood ayaa ka haray Jidka oo dhan",
+      "today": "Jidka oo dhan maanta ayuu dhammaanayaa",
+      "kept": "Horumarkaagu wuu kuu harayaa xitaa kadib.",
+      "lastDay": "Maalinta ugu dambaysa"
     }
   },
   "common": {

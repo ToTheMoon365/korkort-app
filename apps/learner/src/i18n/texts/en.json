@@ -236,11 +236,11 @@
       "how": "How the guarantee works",
       "close": "Close",
       "said": "The app says test-ready",
-      "saidLine": "On one of the last {{days}} days before the test.",
+      "saidLine": "Within {{days}} days before the test.",
       "result": "You upload your result",
-      "resultLine": "A picture from Trafikverket's booking is enough.",
+      "resultLine": "A picture from Trafikverket is enough.",
       "more": "You get {{days}} more days",
-      "moreLine": "At once. The same holds for your next test.",
+      "moreLine": "At once, and again at your next test.",
       "note": "The guarantee holds for all three periods."
     },
     "know": {
@@ -282,9 +282,9 @@
       "missing": "Tick the box to go on.",
       "pay": "Pay {{price}}",
       "paying": "Making the purchase",
-      "cancelled": "The purchase was cancelled. Nothing was charged.",
-      "declined": "The purchase was declined. Nothing was charged.",
-      "offline": "No connection. Nothing was charged."
+      "cancelled": "The purchase was cancelled. Nothing was charged.",
+      "declined": "The purchase was declined. Nothing was charged.",
+      "offline": "No connection. Nothing was charged."
     },
     "trial": {
       "title": "Test purchase",
@@ -325,6 +325,17 @@
       "coach": "Continue to the coach",
       "progress": "Continue to Progress",
       "home": "Continue"
+    },
+    "row": {
+      "opens": "All questions and whole exams",
+      "until": "Up to and including {{date}}"
+    },
+    "lastDays": {
+      "left_one": "{{count}} day left of The whole way",
+      "left_other": "{{count}} days left of The whole way",
+      "today": "The whole way ends today",
+      "kept": "Your progress stays afterwards too.",
+      "lastDay": "Last day"
     }
   },
   "common": {

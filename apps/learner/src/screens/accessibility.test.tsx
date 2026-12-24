@@ -365,6 +365,25 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     jest.useRealTimers();
   });
 
+  it('the last seven days of Hela vägen: the popup on Home and the row in the settings', async () => {
+    jest.useFakeTimers();
+    fakeApi();
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    grantAccess('test', dateOf(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000)));
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await wait(1500);
+    expect(screen.getByTestId('last-days')).toBeOnTheScreen();
+    await checkShown();
+    await screen.unmount();
+
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
+    await wait(500);
+    expect(screen.getByTestId('settings-whole-way')).toBeOnTheScreen();
+    await checkShown();
+    jest.useRealTimers();
+  });
+
   it('the popups of the locks and of the free version', async () => {
     jest.useFakeTimers();
     lockAsTheApp();

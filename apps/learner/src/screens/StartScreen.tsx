@@ -75,6 +75,7 @@ import { planOfToday } from '../plan/planFacts';
 import { sessionOf } from '../plan/planView';
 import { useStartStep } from '../plan/startStep';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { LastDaysPrompt } from '../purchase/LastDaysPrompt';
 import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
@@ -549,6 +550,7 @@ function Hub({ release }: { release: InstalledRelease }) {
         />
       ) : null}
       <FreeVersionPrompt release={release} open={launched && focused && offer === 'free tier'} />
+      <LastDaysPrompt release={release} open={launched && focused} />
       {examStart.sheet}
       {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
       <View

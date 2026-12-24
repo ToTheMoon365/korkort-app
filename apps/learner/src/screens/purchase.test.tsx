@@ -135,7 +135,7 @@ describe('TC-APP-252 the access periods against the test day (SWR-APP-301, SWR-A
     await openOffer(test);
 
     expect(periods()[right]).toBe(true);
-    expect(String(lasts())).toContain(says);
+    expect(lasts()).toContain(says);
     const asks = says.startsWith('Välj');
     expect(screen.queryByRole('button', { name: 'Välj provdag' }) !== null).toBe(asks);
   });
@@ -143,15 +143,15 @@ describe('TC-APP-252 the access periods against the test day (SWR-APP-301, SWR-A
   it('says it in words of their own when it lasts to the day, a day more or a day less', async () => {
     await openOffer('2027-01-20');
     await choose(/^1 månad/);
-    expect(String(lasts())).toMatch(/^Räcker precis till provet\. /);
+    expect(lasts()).toMatch(/^Räcker precis till provet\. /);
     await act(() => {
       learnerAnswers.set({ test: '2027-01-19' });
     });
-    expect(String(lasts())).toMatch(/^Räcker till provet och 1 dag till\. /);
+    expect(lasts()).toMatch(/^Räcker till provet och 1 dag till\. /);
     await act(() => {
       learnerAnswers.set({ test: '2027-01-21' });
     });
-    expect(String(lasts())).toMatch(/^Tar slut dagen före ditt prov\. /);
+    expect(lasts()).toMatch(/^Tar slut dagen före ditt prov\. /);
   });
 
   it('lets the learner set, change and remove the test day at the flag, for the plan too (SWR-APP-305)', async () => {
@@ -187,7 +187,7 @@ describe('TC-APP-252 the access periods against the test day (SWR-APP-301, SWR-A
 
   it('counts from the new day when the page stays open over midnight', async () => {
     await openOffer('2027-02-05');
-    expect(String(lasts())).toContain('20 mars 2027');
+    expect(lasts()).toContain('20 mars 2027');
     await wait(12 * 60 * 60 * 1000 + 1000);
     expect(lasts()).toBe('Räcker till provet och 44 dagar till. Gäller till och med 21 mars 2027.');
   });
@@ -230,9 +230,9 @@ describe('TC-APP-253 what access opens, and the guarantee (SWR-APP-306, SWR-APP-
     );
     await press('Så fungerar garantin');
     for (const step of [
-      '1. Appen säger provklar. Någon av de sista 7 dagarna före provet.',
-      '2. Du laddar upp ditt resultat. En bild från Trafikverkets bokning räcker.',
-      '3. Du får 60 dagar till. Direkt. Samma sak gäller vid nästa prov.',
+      '1. Appen säger provklar. Inom 7 dagar före provet.',
+      '2. Du laddar upp ditt resultat. En bild från Trafikverket räcker.',
+      '3. Du får 60 dagar till. Direkt, och igen vid nästa prov.',
     ]) {
       expect(screen.getByLabelText(step)).toBeOnTheScreen();
     }

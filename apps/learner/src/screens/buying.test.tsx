@@ -4,7 +4,7 @@
 // stops or waits, the road that opens, and more time.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 import * as Reanimated from 'react-native-reanimated';
 
 import * as testServer from '../account/testServer';
@@ -18,10 +18,21 @@ import {
   setDeviceLanguage,
 } from '../test/device';
 import { takeHaptics } from '../test/haptics';
-import { choose, lasts, periods, press, wait } from '../test/offer';
-
-/** The app's folder of routes. Jest runs in the app's folder. */
-const appDirectory = './app';
+import {
+  box,
+  choose,
+  endsWith,
+  lasts,
+  pays,
+  periods,
+  press,
+  restart,
+  roadOpens,
+  signedIn,
+  start,
+  title,
+  wait,
+} from '../test/offer';
 
 const testPackageOnly = releases
   .bundledReleases()
@@ -57,57 +68,12 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-function signedIn(email = 'elin@test.se') {
-  secureItems().set('session.token', `test-session:${email}`);
-  secureItems().set('session.email', email);
-}
-
-/** Starts the app on a page, and lets it read the session and sync. */
-async function start(page: string) {
-  await renderRouter(appDirectory, { initialUrl: page });
-  await wait(2000);
-}
-
-/** Starts the app again on a page, as after the learner has closed it. */
-async function restart(page: string) {
-  await screen.unmount();
-  await start(page);
-}
-
 /** Opens the offer of a learner with an account and the free version, whose test is on 5 February. */
 async function openOffer(test = '2027-02-05') {
   signedIn();
   learnerAnswers.set({ name: 'Elin', test });
   await start('/purchase');
 }
-
-const accepts = /^Jag vill börja direkt och vet att ångerrätten på 14 dagar/;
-
-function box() {
-  return screen.getByRole('checkbox', { name: accepts });
-}
-
-/** Goes from the offer to how the test purchase ends. */
-async function pays(period = /^(Välj|Lägg till) \d+ månad/) {
-  await press(period);
-  await fireEvent.press(box());
-  await press(/^Betala /);
-  expect(screen.getByText('Inga pengar dras. Välj hur köpet slutar.')).toBeOnTheScreen();
-}
-
-/** Ends the test purchase, whose answer and access take a moment. */
-async function endsWith(name: string) {
-  await press(name);
-  await wait(2000);
-}
-
-/** Lets the road open to its end. */
-async function roadOpens() {
-  await wait(3000);
-}
-
-const title = () =>
-  screen.getByTestId(/^way(-open)?-words-title$/, { includeHiddenElements: false });
 
 describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-APP-105)', () => {
   it('says the period, its last day, that it never renews, the guarantee and the price', async () => {

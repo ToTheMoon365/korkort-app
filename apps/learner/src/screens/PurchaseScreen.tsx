@@ -12,7 +12,6 @@ import { hrefOf, lockedFunctionOf, signInFromOffer } from '../access/locks';
 import { useAccess } from '../access/useAccess';
 import { useVersions } from '../access/useVersions';
 import { BookFooter, QuietFoot } from '../book/BookFooter';
-import { writtenDate } from '../dates';
 import { Fit } from '../design/fit';
 import { notificationHaptic } from '../design/haptics';
 import { MessageScreen } from '../design/MessageScreen';
@@ -48,7 +47,7 @@ import { WayBody } from '../purchase/WayBody';
 import { dawn } from '../purchase/wayLook';
 import { lightAt, useOpening } from '../purchase/wayMotion';
 import { WayPage, type WayWords } from '../purchase/WayPage';
-import { accessReach, goOnWord, openedTitle, wayTitle } from '../purchase/wayWords';
+import { accessReach, goOnWord, lastDayWords, openedTitle, wayTitle } from '../purchase/wayWords';
 import { WordCover } from '../purchase/WordCover';
 import { useEntitlements } from '../sync/SyncProvider';
 import { useToday } from '../today';
@@ -171,7 +170,7 @@ function Way({
         title: openedTitle(t, name, view === 'more'),
         lines: [
           t(view === 'more' ? 'purchase.openUntil' : 'purchase.opened.until', {
-            date: writtenDate(lastDay ?? periodEnd, language),
+            date: lastDayWords(lastDay ?? periodEnd, language),
           }),
           t('purchase.opened.receipt'),
         ],
@@ -221,7 +220,7 @@ function Way({
         return {
           title: t('purchase.more.title'),
           lines: [
-            t('purchase.more.have', { date: writtenDate(start, language) }),
+            t('purchase.more.have', { date: lastDayWords(start, language) }),
             t('purchase.more.added'),
           ],
         };
@@ -232,7 +231,7 @@ function Way({
             lastDay === undefined
               ? [t('purchase.all')]
               : [
-                  t('purchase.openUntil', { date: writtenDate(lastDay, language) }),
+                  t('purchase.openUntil', { date: lastDayWords(lastDay, language) }),
                   accessReach(t, reachOf(lastDay, testDay)),
                 ],
         };

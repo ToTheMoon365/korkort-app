@@ -236,11 +236,11 @@
       "how": "Så fungerar garantin",
       "close": "Stäng",
       "said": "Appen säger provklar",
-      "saidLine": "Någon av de sista {{days}} dagarna före provet.",
+      "saidLine": "Inom {{days}} dagar före provet.",
       "result": "Du laddar upp ditt resultat",
-      "resultLine": "En bild från Trafikverkets bokning räcker.",
+      "resultLine": "En bild från Trafikverket räcker.",
       "more": "Du får {{days}} dagar till",
-      "moreLine": "Direkt. Samma sak gäller vid nästa prov.",
+      "moreLine": "Direkt, och igen vid nästa prov.",
       "note": "Garantin gäller alla tre paketen."
     },
     "know": {
@@ -282,9 +282,9 @@
       "missing": "Kryssa i rutan för att gå vidare.",
       "pay": "Betala {{price}}",
       "paying": "Köpet görs",
-      "cancelled": "Köpet avbröts. Inget har dragits.",
-      "declined": "Köpet nekades. Inget har dragits.",
-      "offline": "Ingen uppkoppling. Inget har dragits."
+      "cancelled": "Köpet avbröts. Inget har dragits.",
+      "declined": "Köpet nekades. Inget har dragits.",
+      "offline": "Ingen uppkoppling. Inget har dragits."
     },
     "trial": {
       "title": "Testköp",
@@ -325,6 +325,17 @@
       "coach": "Fortsätt till coachen",
       "progress": "Fortsätt till Framsteg",
       "home": "Fortsätt"
+    },
+    "row": {
+      "opens": "Alla frågor och hela prov",
+      "until": "Till och med {{date}}"
+    },
+    "lastDays": {
+      "left_one": "{{count}} dag kvar av Hela vägen",
+      "left_other": "{{count}} dagar kvar av Hela vägen",
+      "today": "Hela vägen tar slut idag",
+      "kept": "Dina framsteg är kvar också efteråt.",
+      "lastDay": "Sista dagen"
     }
   },
   "common": {
