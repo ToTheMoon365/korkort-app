@@ -14,11 +14,11 @@ What a lock says when the learner presses it, what the free version holds and wh
 
 [![The flowchart of the locks, the free version and premium](flowchart.drawio.svg)](flowchart.drawio.svg)
 
-## Proposed: Hela vägen
+## Hela vägen, approved and not built
 
-A proposal of 2026-12-24 for WP-080 (#210), not approved and not built. The PO chose the name Hela vägen in place of premium, and a free extension as the guarantee. The prices, the days and the rules in the chart are proposals.
+The way from a lock to the purchase, and on to the official test and the guarantee, as the PO approved it on 2026-12-24 (D-203). Hela vägen is the name that replaces premium. Its design comes next, in WP-080 (#210), and the purchase opens at the launch (D-145).
 
-[![The proposed flowchart of the offer, the purchase and the guarantee](purchase.drawio.svg)](purchase.drawio.svg)
+[![The flowchart of the offer, the purchase and the guarantee](purchase.drawio.svg)](purchase.drawio.svg)
 
 ## Three kinds of learner
 
