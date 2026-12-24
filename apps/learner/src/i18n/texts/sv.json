@@ -743,7 +743,7 @@
       "gained_other": "Du kan {{count}} skyltar till.",
       "started_one": "{{count}} skylt är på väg.",
       "started_other": "{{count}} skyltar är på väg.",
-      "comeBack": "De du missade kommer tillbaka nästa gång.",
+      "comeBack": "De du missade kommer igen nästa gång.",
       "kept": "Du minns dem fortfarande.",
       "signs": "Skyltarna i omgången",
       "more_one": "Öva {{count}} till",
