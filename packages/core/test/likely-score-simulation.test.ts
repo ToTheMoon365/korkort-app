@@ -3,8 +3,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { estimateLikelyScore, estimateReadiness } from '../src/index.ts';
 import {
   defaultLearnerSettings,
+  simulatedBank,
   simulatedFormat,
-  simulatedQuestions,
   simulateLearners,
 } from './simulated-learners.ts';
 
@@ -22,6 +22,7 @@ function mean(values: readonly number[]): number {
 }
 
 const answerCounts = [20, 60, 150] as const;
+const questions = simulatedBank(defaultLearnerSettings);
 
 describe('likely score calibration', () => {
   const results = new Map<number, Result[]>();
@@ -34,7 +35,7 @@ describe('likely score calibration', () => {
         answers,
         learners.map((learner) => {
           const request = {
-            questions: simulatedQuestions,
+            questions,
             events: learner.events,
             now: learner.now,
             format: simulatedFormat,
@@ -93,7 +94,7 @@ describe('likely score', () => {
     const [learner] = simulateLearners({ ...defaultLearnerSettings, learners: 1, answers: 60 });
     if (learner === undefined) throw new Error('No learner was simulated.');
     const request = {
-      questions: simulatedQuestions,
+      questions,
       events: learner.events,
       now: learner.now,
       format: simulatedFormat,

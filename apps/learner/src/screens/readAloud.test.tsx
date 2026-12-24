@@ -70,7 +70,13 @@ describe('read-aloud (SWR-APP-064, SWR-APP-065, SWR-APP-067)', () => {
     await waitFor(() => {
       expect(spoken()).toHaveLength(1 + question.options.length);
     });
-    const options = question.options.map((option) => (option.text ?? option.image?.alt)?.sv);
+    // The options in the order that the screen shows them (SWR-APP-298).
+    const options = screen.getAllByTestId(/^option-[a-z]$/u).map((shown) => {
+      const id = String(shown.props.testID).slice('option-'.length);
+      const option = question.options.find((candidate) => candidate.id === id);
+      return (option?.text ?? option?.image?.alt)?.sv;
+    });
+    expect(options).toHaveLength(question.options.length);
     expect(spoken()).toEqual([question.text.sv, ...options]);
     expect(speak.mock.calls[0]?.[1]).toMatchObject({
       voice: 'sv-se-x-voice',

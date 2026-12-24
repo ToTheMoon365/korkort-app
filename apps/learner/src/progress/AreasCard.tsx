@@ -144,7 +144,7 @@ function SharedRow({
 }
 
 /** An area without a share: its answers, or in the free version its right answers. */
-function PlainRow({ area: { id, answered, free }, name }: { area: ProgressArea; name: ShownText }) {
+function PlainRow({ area: { id, answers, free }, name }: { area: ProgressArea; name: ShownText }) {
   const { t } = useTranslation();
   const fit = useFit();
   const right =
@@ -153,7 +153,7 @@ function PlainRow({ area: { id, answered, free }, name }: { area: ProgressArea; 
       : undefined;
   const plain =
     free === undefined
-      ? t('progress.areas.answers', { count: answered })
+      ? t('progress.areas.answers', { count: answers })
       : right === undefined
         ? t('progress.areas.none')
         : t('progress.areas.right');

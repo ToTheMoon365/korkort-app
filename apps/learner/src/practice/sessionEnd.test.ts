@@ -31,6 +31,7 @@ describe('the end of a practice session', () => {
       offered: published,
       open: published,
       published,
+      free: false,
     });
 
     expect(end.answers).toEqual([false, true, false]);
@@ -42,7 +43,7 @@ describe('the end of a practice session', () => {
     expect(end.noMistakesLeft).toBe(false);
   });
 
-  it('TC-APP-174 shows the gain only from the 20th question answered before the session, for its test area', () => {
+  it('TC-APP-174 shows the gain only from the 20th answer before the session, for its test area', () => {
     const before = ids(19).map((id) => event(id, true, 'earlier'));
     const facts = {
       scope: { kind: 'area' as const, testArea: 'area-2' },
@@ -51,6 +52,7 @@ describe('the end of a practice session', () => {
       offered: published,
       open: published,
       published,
+      free: false,
     };
 
     const nineteen = sessionEndOf({ ...facts, events: [...before, event('q-30', true, 'now')] });
@@ -62,6 +64,10 @@ describe('the end of a practice session', () => {
     });
     expect(twenty.showsGain).toBe(true);
     expect(twenty.gainArea).toBe('area-2');
+    // A new answer to the same question counts as one more, but not in the free version (D-201).
+    const again = [...before, event('q-1', false, 'earlier'), event('q-30', true, 'now')];
+    expect(sessionEndOf({ ...facts, events: again }).showsGain).toBe(true);
+    expect(sessionEndOf({ ...facts, events: again, free: true }).showsGain).toBe(false);
     expect(sessionEndOf({ ...facts, scope: { kind: 'all' }, events: [] }).gainArea).toBeUndefined();
   });
 
@@ -80,6 +86,7 @@ describe('the end of a practice session', () => {
       offered: published,
       open: published,
       published,
+      free: false,
     });
 
     expect(end.noMistakesLeft).toBe(true);

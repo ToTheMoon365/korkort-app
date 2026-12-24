@@ -1,5 +1,13 @@
-import { assembleExam, examShortfalls } from '@teoriproffs/core';
-import { ongoingExam, startExam, type InstalledRelease } from '@teoriproffs/local-store';
+import { assembleExam, examShortfalls, lastMet } from '@teoriproffs/core';
+import {
+  answerEvents,
+  ongoingExam,
+  questionOutcomes,
+  startExam,
+  submittedExams,
+  type Database,
+  type InstalledRelease,
+} from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
@@ -25,6 +33,16 @@ export interface StartFrom {
   note?: string | undefined;
 }
 
+/** When the learner last met each question: as they answered it, or as they left it without an answer in an exam (SWR-APP-297). */
+function metQuestions(db: Database, packageId: string): Map<string, number> {
+  const leftOpen = submittedExams(db, packageId).flatMap((exam) =>
+    [...(questionOutcomes(db, exam.id) ?? [])].flatMap(([questionId, outcome]) =>
+      outcome === 'no answer' ? [{ questionId, at: exam.submittedAt }] : [],
+    ),
+  );
+  return lastMet(answerEvents(db, packageId), leftOpen);
+}
+
 interface OpenStart extends StartFrom {
   exam: ExamOffer;
   /** Whether the package has enough questions for the exam. */
@@ -38,10 +56,12 @@ interface OpenStart extends StartFrom {
  * Övning, Din plan and Home, with what the exam is and the choice of time
  * (SWR-APP-022), which the app remembers. Starta provet assembles the exam
  * after the format of the package, or of its free tier without access
- * (SWR-APP-012, SWR-APP-096), and shows it over the page where it began. An
- * exam in progress opens at once instead, because the app holds one at a time.
- * The free exam has the same questions every time, so once the learner has
- * taken it, a popup says so first, with the way to the whole one (SWR-APP-264).
+ * (SWR-APP-012, SWR-APP-096), from the questions that the learner has not met
+ * as far as they last (SWR-APP-297), and shows it over the page where it
+ * began. An exam in progress opens at once instead, because the app holds one
+ * at a time. The free exam has the same questions every time, so once the
+ * learner has taken it, a popup says so first, with the way to the whole one
+ * (SWR-APP-264).
  */
 export function useExamStart(release: InstalledRelease): {
   open: (from?: StartFrom) => void;
@@ -92,7 +112,12 @@ export function useExamStart(release: InstalledRelease): {
       db,
       {
         package: release.package,
-        assembled: assembleExam(examQuestionsOf(db, release, exam), exam.format, Math.random),
+        assembled: assembleExam(
+          examQuestionsOf(db, release, exam),
+          exam.format,
+          Math.random,
+          metQuestions(db, release.package),
+        ),
         timeLimitMinutes: timeLimitsOf(exam)[time] ?? exam.format.timeLimitMinutes,
         free: exam.free,
         withoutAccount,

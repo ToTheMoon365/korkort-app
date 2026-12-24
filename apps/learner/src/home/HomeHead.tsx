@@ -481,7 +481,7 @@ export function HomeHead({
 function beforeScore(t: TFunction, standing: Exclude<Standing, { kind: 'score' }>): string {
   switch (standing.kind) {
     case 'first':
-      return standing.answered === 0
+      return standing.answers === 0
         ? t('home.firstPicture', { count: standing.left })
         : t('home.firstPictureLeft', { count: standing.left });
     case 'premium':

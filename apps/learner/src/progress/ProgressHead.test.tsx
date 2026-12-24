@@ -24,7 +24,7 @@ const facts: ProgressFacts = {
   },
   status: { kind: 'left', count: 4 },
   chance: { times: 3, parts: 3, words: 'times' },
-  answered: 214,
+  answers: 214,
   needed: 0,
   development: undefined,
   areas: [],

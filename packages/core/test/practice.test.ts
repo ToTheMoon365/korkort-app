@@ -8,6 +8,7 @@ import {
   questionRecords,
   seededRandom,
   type AnswerEvent,
+  type ExamQuestion,
   type Random,
 } from '../src/index.ts';
 
@@ -29,12 +30,17 @@ function ids(prefix: string, count: number): string[] {
   return Array.from({ length: count }, (_, index) => `${prefix}-${String(index + 1)}`);
 }
 
+/** Questions of one test area, each about a rule of its own, so that only the learner's answers decide the order. */
+function questions(of: readonly string[]): ExamQuestion[] {
+  return of.map((id) => ({ id, testArea: 'area-1', knowledgePoint: `rule of ${id}` }));
+}
+
 /**
  * Runs `count` questions of adaptive practice in one session. Each question is
  * answered with `isCorrect`, and its event is added to `events`.
  */
 function practise(run: {
-  scope: readonly string[];
+  scope: readonly ExamQuestion[];
   events: AnswerEvent[];
   sessionId: string;
   startAt: number;
@@ -128,55 +134,66 @@ describe('mastery estimate', () => {
 
 describe('adaptive selection', () => {
   const now = start + 10 * day;
-  const due = ids('due', 5);
+  const missed = ids('missed', 3);
+  const due = ids('due', 2);
   const low = ids('low', 5);
   const middle = ids('middle', 5);
   const mastered = ids('mastered', 25);
   const unanswered = ids('new', 25);
-  const scope = [...due, ...low, ...middle, ...mastered, ...unanswered];
+  const had = [...missed, ...due, ...low, ...middle, ...mastered];
+  const scope = questions([...had, ...unanswered]);
 
-  /** 5 due, 5 weak at 0.578125, 5 weak at 0.65625 and 50 others, all from earlier sessions. */
+  /** 3 missed, 2 due, 5 weak at 0.578125, 5 weak at 0.65625 and 25 that the learner knows, all from earlier days or hours. */
   function history(): AnswerEvent[] {
     return [
-      // Wrong in an earlier session, so due at once.
-      ...due.slice(0, 3).map((id) => answer(id, false, 'earlier', now - day)),
-      // Right twice, the last time 5 days ago, so the interval of 3 days has passed.
-      ...due
-        .slice(3)
-        .flatMap((id) => [
-          answer(id, true, 'week-before', now - 9 * day),
-          answer(id, true, 'earlier', now - 5 * day),
-        ]),
-      // Wrong, wrong and right within the hour: 0.578125, due tomorrow.
+      // Wrong yesterday, so due at once in another sitting.
+      ...missed.map((id) => answer(id, false, 'earlier', now - day)),
+      // Right at the first try 8 days ago, so the 7 days have passed.
+      ...due.map((id) => answer(id, true, 'week-before', now - 8 * day)),
+      // Wrong, wrong and right some hours ago: 0.578125, due tomorrow.
       ...low.flatMap((id) => [
-        answer(id, false, 'earlier', now - 3 * hour),
-        answer(id, false, 'earlier', now - 2 * hour),
-        answer(id, true, 'earlier', now - hour),
+        answer(id, false, 'earlier', now - 5 * hour),
+        answer(id, false, 'earlier', now - 4 * hour),
+        answer(id, true, 'earlier', now - 3 * hour),
       ]),
-      // Wrong and right within the hour: 0.65625, due tomorrow.
+      // Wrong and right some hours ago: 0.65625, due tomorrow.
       ...middle.flatMap((id) => [
-        answer(id, false, 'earlier', now - 2 * hour),
-        answer(id, true, 'earlier', now - hour),
+        answer(id, false, 'earlier', now - 4 * hour),
+        answer(id, true, 'earlier', now - 3 * hour),
       ]),
-      // Right twice: 0.90625, due in 3 days.
-      ...mastered
-        .slice(0, 15)
-        .flatMap((id) => [
-          answer(id, true, 'earlier', now - 2 * hour),
-          answer(id, true, 'earlier', now - hour),
-        ]),
-      // Right at the first try: 0.8125, due tomorrow.
-      ...mastered.slice(15).map((id) => answer(id, true, 'earlier', now - hour)),
+      // Right at the first try some hours ago: 0.8125, due in a week.
+      ...mastered.map((id) => answer(id, true, 'earlier', now - 3 * hour)),
     ];
   }
 
-  it('TC-APP-020 selects due and weak questions first, and others only when none of those are left', () => {
+  it('TC-APP-020 makes two of three questions new, and the third one that is due, a mistake before the others', () => {
+    const shown = practise({
+      scope,
+      events: history(),
+      sessionId: 'today',
+      startAt: now,
+      count: 24,
+      random: seededRandom(20),
+      isCorrect: () => true,
+    });
+    const repeats = shown.filter((id) => !unanswered.includes(id));
+    // The session begins with a new one, and the new ones just before it count too.
+    // Then every third is due, and only new ones follow once nothing is.
+    expect(shown.flatMap((id, place) => (unanswered.includes(id) ? [] : [place]))).toEqual([
+      1, 4, 7, 10, 13,
+    ]);
+    expect(repeats.slice(0, 3).toSorted()).toEqual(missed);
+    expect(repeats.slice(3).toSorted()).toEqual(due);
+    expect(new Set(shown).size).toBe(24);
+  });
+
+  it('TC-APP-020 repeats the due questions, then the weak ones and then those had longest ago, once nothing is new', () => {
     for (const [threshold, weak] of [
       [0.8, [...low, ...middle]],
       [0.6, low],
     ] as const) {
       const shown = practise({
-        scope,
+        scope: questions(had),
         events: history(),
         sessionId: 'today',
         startAt: now,
@@ -185,105 +202,105 @@ describe('adaptive selection', () => {
         isCorrect: () => true,
         threshold,
       });
-      const first = due.length + weak.length;
-      expect(shown.slice(0, first).toSorted()).toEqual([...due, ...weak].toSorted());
-      expect(shown.slice(first).every((id) => !due.includes(id) && !weak.includes(id))).toBe(true);
+      expect(shown.slice(0, 3).toSorted()).toEqual(missed);
+      expect(shown.slice(3, 5).toSorted()).toEqual(due);
+      expect(shown.slice(5, 5 + weak.length).toSorted()).toEqual([...weak].toSorted());
+      expect(shown.slice(5 + weak.length).every((id) => ![...missed, ...due].includes(id))).toBe(
+        true,
+      );
     }
   });
 
-  it('selects due questions, then weak ones, then unanswered ones before mastered ones, at random within each group', () => {
+  it('sorts the questions by why they come, and varies the choice among them', () => {
     const request = { scope, events: history(), sessionId: 'today', now };
-    expect(adaptiveGroups(request)).toEqual({
+    const groupsOf = (threshold?: number) =>
+      Object.fromEntries(
+        Object.entries(
+          adaptiveGroups({ ...request, ...(threshold !== undefined && { threshold }) }),
+        ).map(([group, inGroup]: [string, ExamQuestion[]]) => [group, inGroup.map(({ id }) => id)]),
+      );
+    expect(groupsOf()).toEqual({
+      missed,
       due,
-      weak: [...low, ...middle],
       unanswered,
+      weak: [...low, ...middle],
       mastered,
     });
-    expect(adaptiveGroups({ ...request, threshold: 0.6 })).toEqual({
+    expect(groupsOf(0.6)).toEqual({
+      missed,
       due,
-      weak: low,
       unanswered,
+      weak: low,
       mastered: [...middle, ...mastered],
     });
 
-    const shown = practise({
-      ...request,
-      events: history(),
-      startAt: now,
-      count: 20,
-      random: seededRandom(5),
-      isCorrect: () => true,
-    });
-    expect(shown.slice(15).every((id) => unanswered.includes(id))).toBe(true);
-
     const firsts = new Set(
-      [1, 2, 3, 4, 5, 6, 7, 8].map((seed) =>
-        nextAdaptiveQuestion(
-          { scope, events: history(), sessionId: 'today', now },
-          seededRandom(seed),
-        ),
-      ),
+      [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => nextAdaptiveQuestion(request, seededRandom(seed))),
     );
-    expect([...firsts].every((id) => id !== undefined && due.includes(id))).toBe(true);
-    expect(firsts.size).toBeGreaterThan(1);
+    expect([...firsts].every((id) => id !== undefined && unanswered.includes(id))).toBe(true);
+    expect(firsts.size).toBeGreaterThan(3);
   });
 
-  it('TC-APP-021 lengthens the interval after each correct answer, and brings a mistake back after 20 further questions or in the next session', () => {
-    const events: AnswerEvent[] = [];
-    const intervals: number[] = [];
-    let at = start;
-    for (const session of ['s1', 's2', 's3']) {
-      events.push(answer('q', true, session, at));
-      const intervalDays = questionRecords(events).get('q')?.intervalDays ?? 0;
-      intervals.push(intervalDays);
-      at += intervalDays * day;
-    }
-    expect(intervals).toEqual([1, 3, 8]);
+  it('TC-APP-021 repeats after a week when the first try was right, and after a day when it was wrong, and then lengthens the interval', () => {
+    const intervalsOf = (answers: readonly boolean[]) => {
+      const events: AnswerEvent[] = [];
+      let at = start;
+      return answers.map((correct, index) => {
+        events.push(answer('q', correct, `s${String(index)}`, at));
+        const intervalDays = questionRecords(events).get('q')?.intervalDays ?? Number.NaN;
+        at += Math.max(1, intervalDays) * day;
+        return intervalDays;
+      });
+    };
+    expect(intervalsOf([true, true, true])).toEqual([7, 18, 45]);
+    expect(intervalsOf([false, true, true, true])).toEqual([0, 1, 3, 8]);
+    expect(intervalsOf([true, false, true])).toEqual([7, 0, 1]);
+  });
 
-    const fillers = ids('filler', 40);
-    const random = seededRandom(21);
-    const request = (scope: readonly string[], sessionId: string, time: number) => ({
-      scope,
-      events,
-      sessionId,
-      now: time,
-    });
+  it('TC-APP-021 brings a mistake back after 20 further questions, also in a new session, or after a pause', () => {
+    const events = [answer('q', false, 's1', start)];
+    const fillers = ids('filler', 25);
     // In a scope of q alone no question is held back as a recent one, so the
     // groups show exactly when q becomes due.
-    const isDue = (sessionId: string, time: number) =>
-      adaptiveGroups(request(['q'], sessionId, time)).due.includes('q');
+    const isDue = (sessionId: string, at: number) =>
+      adaptiveGroups({ scope: questions(['q']), events, sessionId, now: at }).missed.length === 1;
 
-    events.push(answer('q', false, 's4', at));
-    fillers.slice(0, 20).forEach((filler, index) => {
-      const time = at + (index + 1) * 10 * second;
-      expect(isDue('s4', time)).toBe(false);
-      events.push(answer(filler, true, 's4', time));
-    });
-    expect(isDue('s4', at + hour)).toBe(true);
-    expect(nextAdaptiveQuestion(request(['q', ...fillers], 's4', at + hour), random)).toBe('q');
-
-    at += 2 * hour;
-    events.push(answer('q', false, 's5', at));
-    for (const [index, filler] of fillers.slice(20, 25).entries()) {
-      events.push(answer(filler, true, 's5', at + (index + 1) * 10 * second));
+    // The learner leaves the session after 11 further questions, and goes on in a new one at once.
+    let at = start;
+    for (const [index, filler] of fillers.slice(0, 20).entries()) {
+      expect(isDue(index < 11 ? 's1' : 's2', at)).toBe(false);
+      at += 20 * second;
+      events.push(answer(filler, true, index < 11 ? 's1' : 's2', at));
     }
-    expect(isDue('s5', at + 5 * 60 * second)).toBe(false);
-    expect(isDue('s6', at + hour)).toBe(true);
-    expect(nextAdaptiveQuestion(request(['q', ...fillers], 's6', at + hour), random)).toBe('q');
+    expect(isDue('s2', at + second)).toBe(true);
+
+    events.push(answer('q', false, 's2', at + 20 * second));
+    at += 20 * second;
+    expect(isDue('s3', at + hour - second)).toBe(false);
+    expect(isDue('s3', at + hour)).toBe(true);
+    // The same session goes on after a pause: q waits for the 20 questions there.
+    expect(isDue('s2', at + 2 * hour)).toBe(false);
   });
 });
 
 describe('no immediate repeats', () => {
+  /** The places where a question came again among the `gap` questions after it. */
+  const repeatsWithin = (shown: readonly string[], gap: number) =>
+    shown.flatMap((id, index) =>
+      shown.slice(Math.max(0, index - gap), index).includes(id)
+        ? [`${id} at ${String(index)}`]
+        : [],
+    );
+
   it('TC-APP-022 never repeats a question within 20 questions, and in a small scope only as often as it must', () => {
     for (const [size, gap] of [
       [50, 20],
       [20, 19],
       [12, 11],
     ] as const) {
-      const scope = ids('q', size);
       const random = seededRandom(size);
       const shown = practise({
-        scope,
+        scope: questions(ids('q', size)),
         events: [],
         sessionId: 's',
         startAt: start,
@@ -291,20 +308,42 @@ describe('no immediate repeats', () => {
         random,
         isCorrect: () => random() < 0.7,
       });
-      const repeats = shown.flatMap((id, index) =>
-        shown.slice(Math.max(0, index - gap), index).includes(id)
-          ? [`${String(size)}: ${id} at ${String(index)}`]
-          : [],
-      );
-      expect(repeats).toEqual([]);
+      expect(repeatsWithin(shown, gap)).toEqual([]);
       expect(new Set(shown).size).toBe(size);
+    }
+  });
+
+  it('TC-APP-022 keeps the gap over sessions that follow each other, also with many wrong answers', () => {
+    const scope = questions(ids('q', 60));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const random = seededRandom(seed);
+      const events: AnswerEvent[] = [];
+      let startAt = start;
+      const shown = [11, 5, 5, 5, 8, 1, 30, 20].flatMap((count, session) => {
+        const own = practise({
+          scope,
+          events,
+          sessionId: `s${String(session)}`,
+          startAt,
+          count,
+          random,
+          isCorrect: () => random() < 0.4,
+        });
+        // A few minutes on another page, and then a new session.
+        startAt += count * 10 * second + 5 * 60 * second;
+        return own;
+      });
+      expect(repeatsWithin(shown, 20)).toEqual([]);
+      // The first 16 of a learner who leaves after 11 and comes back are all new.
+      expect(new Set(shown.slice(0, 16)).size).toBe(16);
     }
   });
 
   it('offers the only question of a scope of one, and nothing for an empty scope', () => {
     const events = [answer('only', true, 's', start)];
     const request = { events, sessionId: 's', now: start + second };
-    expect(nextAdaptiveQuestion({ ...request, scope: ['only'] }, seededRandom(1))).toBe('only');
+    const only = questions(['only']);
+    expect(nextAdaptiveQuestion({ ...request, scope: only }, seededRandom(1))).toBe('only');
     expect(nextAdaptiveQuestion({ ...request, scope: [] }, seededRandom(1))).toBeUndefined();
   });
 });

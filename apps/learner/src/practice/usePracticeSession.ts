@@ -1,10 +1,10 @@
 import {
   answerEvents,
+  installedRelease,
   recordAnswer,
   savedQuestionIds,
   type StoredAnswer,
   type StoredQuestion,
-  storedQuestion,
   uuidV7,
 } from '@teoriproffs/local-store';
 import { getRandomBytes } from 'expo-crypto';
@@ -15,6 +15,7 @@ import { useStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
 
 import { openQuestionsOf, practiceQuestionsOf } from './offeredQuestions';
+import { questionInTurn, turnsOf } from './optionOrder';
 import {
   bringsNew,
   leftToAnswer,
@@ -52,6 +53,11 @@ export interface PracticeSession {
   left: () => string[];
 }
 
+/** A question as it comes up now: its options keep the order of this turn also when the answer shows (SWR-APP-298). */
+function shownNow(id: string, events: readonly StoredAnswer[]): { id: string; turn: number } {
+  return { id, turn: turnsOf(events).get(id) ?? 0 };
+}
+
 /**
  * A practice session in a package (WP-007). It chooses its questions when it
  * starts, from the questions that the learner may practise (SWR-APP-096),
@@ -76,30 +82,25 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     // Each of the free version's few questions comes once, and those that are left come first (SWR-APP-264).
     const once = offer === 'free tier';
     const questions = once && bringsNew(scope) ? leftToAnswer(chosen, events) : chosen;
-    const first = nextQuestion({ scope, questions, events, sessionId, now, once }, Math.random);
-    return { sessionId, questions, once, first };
+    const weights = installedRelease(db, packageId)?.definition.examFormat.questionsPerTestArea;
+    const session = { scope, questions, sessionId, once, ...(weights && { weights }) };
+    const first = nextQuestion({ ...session, events, now }, Math.random);
+    return { session, first: first === undefined ? undefined : shownNow(first, events) };
   });
-  const [questionId, setQuestionId] = useState(start.first);
+  const { sessionId, questions } = start.session;
+  const [shown, setShown] = useState(start.first);
   const [selected, setSelected] = useState<string>();
   const [answer, setAnswer] = useState<StoredAnswer>();
   const [last, setLast] = useState(false);
+  const questionIds = questions.map(({ id }) => id);
   const [counts, setCounts] = useState({ answered: 0, correct: 0 });
 
-  const question = questionId === undefined ? undefined : storedQuestion(db, packageId, questionId);
+  const question =
+    shown === undefined ? undefined : questionInTurn(db, packageId, shown.id, shown.turn);
 
   /** The question that follows after these answers, or undefined when the session has none left. */
   function following(events: readonly StoredAnswer[]): string | undefined {
-    return nextQuestion(
-      {
-        scope,
-        questions: start.questions,
-        events,
-        sessionId: start.sessionId,
-        now: Date.now(),
-        once: start.once,
-      },
-      Math.random,
-    );
+    return nextQuestion({ ...start.session, events, now: Date.now() }, Math.random);
   }
 
   function select(optionId: string) {
@@ -107,15 +108,14 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   }
 
   function submit(): StoredAnswer | undefined {
-    if (questionId === undefined || selected === undefined || answer !== undefined)
-      return undefined;
+    if (shown === undefined || selected === undefined || answer !== undefined) return undefined;
     const event = recordAnswer(
       db,
       {
         package: packageId,
-        questionId,
+        questionId: shown.id,
         answer: selected,
-        sessionId: start.sessionId,
+        sessionId,
         withoutAccount,
       },
       { now: Date.now(), random: getRandomBytes(idBytes) },
@@ -124,13 +124,15 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
     setSelected(undefined);
     noteChange();
     const events = answerEvents(db, packageId);
-    setCounts(sessionCounts(events, start.sessionId));
+    setCounts(sessionCounts(events, sessionId));
     setLast(following(events) === undefined);
     return event;
   }
 
   function next() {
-    setQuestionId(following(answerEvents(db, packageId)));
+    const events = answerEvents(db, packageId);
+    const id = following(events);
+    setShown(id === undefined ? undefined : shownNow(id, events));
     setSelected(undefined);
     setAnswer(undefined);
   }
@@ -138,16 +140,16 @@ export function usePracticeSession(packageId: string, scope: PracticeScope): Pra
   function left(): string[] {
     const answered = new Set(
       answerEvents(db, packageId)
-        .filter((event) => event.sessionId === start.sessionId)
+        .filter((event) => event.sessionId === sessionId)
         .map((event) => event.questionId),
     );
-    return start.questions.filter((id) => !answered.has(id));
+    return questionIds.filter((id) => !answered.has(id));
   }
 
   return {
-    sessionId: start.sessionId,
-    size: start.questions.length,
-    questions: start.questions,
+    sessionId,
+    size: questionIds.length,
+    questions: questionIds,
     question,
     selected,
     answer,

@@ -1,4 +1,5 @@
 import { inAnswerOrder, nextInterval } from './answers.ts';
+import { repeatGap, sittingPauseMs } from './mix.ts';
 import { shuffled, type Random } from './random.ts';
 
 const dayMs = 24 * 60 * 60 * 1000;
@@ -139,7 +140,10 @@ const knownInRound = 3;
  * then at most three known ones that are due; and then, half and half, the
  * ones that the learner knows one way and the new ones, in the order of
  * `scope`. When one kind runs out, the others fill the round, and when
- * nothing is left to learn, the known ones that are due next do.
+ * nothing is left to learn, the known ones that are due next do. A sign that
+ * the learner had right among the latest 20 in this sitting comes after all
+ * of these, so that a round is not about the same signs as the one just
+ * before it. A missed one keeps its place (SWR-APP-299).
  *
  * `scope` is the signs that the round may ask about, in the order of the
  * package's groups: every sign that the learner may study, or one group.
@@ -149,18 +153,21 @@ export function nextSigns<Sign extends { id: string }>(
   records: ReadonlyMap<string, SignRecord>,
   now: number,
 ): Sign[] {
+  const justAsked = signsJustAsked(records, now);
   const answered = scope.flatMap((sign) => {
     const record = records.get(sign.id);
     return record === undefined ? [] : [{ sign, record }];
   });
-  const missed = answered
-    .filter(({ record }) => record.state === 'missed')
-    .sort((a, b) => a.record.last.answeredAt - b.record.last.answeredAt);
-  const known = answered
-    .filter(({ record }) => record.state === 'known')
-    .sort((a, b) => dueAt(a.record) - dueAt(b.record));
+  const inState = (state: SignState, just: boolean) =>
+    answered.filter(
+      ({ sign, record }) => record.state === state && justAsked.has(sign.id) === just,
+    );
+  const byLastAsked = (signs: { sign: Sign; record: SignRecord }[]) =>
+    signs.sort((a, b) => a.record.last.answeredAt - b.record.last.answeredAt);
+  const missed = byLastAsked([...inState('missed', false), ...inState('missed', true)]);
+  const known = inState('known', false).sort((a, b) => dueAt(a.record) - dueAt(b.record));
   const due = known.filter(({ record }) => dueAt(record) <= now);
-  const started = answered.filter(({ record }) => record.state === 'started');
+  const started = inState('started', false);
   const fresh = scope.filter(({ id }) => !records.has(id)).map((sign) => ({ sign }));
 
   const round: Sign[] = [];
@@ -174,8 +181,26 @@ export function nextSigns<Sign extends { id: string }>(
   add(due, knownInRound, started.length + fresh.length);
   add(started, Math.ceil((signRoundSize - round.length) / 2), fresh.length);
   add(fresh);
+  add(byLastAsked(inState('started', true)));
   add(known.slice(due.length));
+  add(byLastAsked(inState('known', true)));
   return round;
+}
+
+/** The latest 20 signs that the learner was asked about without a pause of an hour. */
+function signsJustAsked(records: ReadonlyMap<string, SignRecord>, now: number): Set<string> {
+  const latest = [...records.values()]
+    .map(({ last }) => last)
+    .sort((a, b) => b.answeredAt - a.answeredAt)
+    .slice(0, repeatGap);
+  const asked = new Set<string>();
+  let next = now;
+  for (const { signId, answeredAt } of latest) {
+    if (next - answeredAt >= sittingPauseMs) break;
+    asked.add(signId);
+    next = answeredAt;
+  }
+  return asked;
 }
 
 /** One question of a round about a road sign. */
@@ -204,12 +229,20 @@ export interface SignRoundRequest {
 /**
  * A round of road sign practice: the signs of `nextSigns` in random order,
  * each asked the way that the learner needs next and with the wrong choices
- * that are hardest for this learner (SWR-APP-272 to SWR-APP-274).
+ * that are hardest for this learner (SWR-APP-272 to SWR-APP-274). Those that
+ * the learner was just asked about come last, so that a sign missed in the
+ * round before has other signs in between (SWR-APP-299).
  */
 export function signRound(request: SignRoundRequest, random: Random): SignQuestion[] {
   const { scope, pool, answers, now } = request;
   const records = signRecords(answers);
-  return shuffled(nextSigns(scope, records, now), random).map((sign) => ({
+  const justAsked = signsJustAsked(records, now);
+  const round = shuffled(nextSigns(scope, records, now), random);
+  const inOrder = [
+    ...round.filter(({ id }) => !justAsked.has(id)),
+    ...round.filter(({ id }) => justAsked.has(id)),
+  ];
+  return inOrder.map((sign) => ({
     signId: sign.id,
     direction: nextDirection(records.get(sign.id)),
     choiceIds: shuffled([sign.id, ...hardChoices(sign, pool, answers, random)], random),

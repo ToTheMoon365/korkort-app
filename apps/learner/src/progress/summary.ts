@@ -22,7 +22,7 @@ interface ReadinessInput {
 
 /**
  * The readiness estimate in percent as it was at the end of a day, from the
- * answers given until then, or null when the learner had not answered enough
+ * answers given until then, or null when the learner had not given enough
  * by then (SWR-APP-033). The app sends it with an official result.
  *
  * @param endOfDay The end of the day, in milliseconds since 1970-01-01 UTC.

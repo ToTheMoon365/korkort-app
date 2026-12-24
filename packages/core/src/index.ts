@@ -4,6 +4,7 @@ export { questionRecords, type AnswerEvent, type QuestionRecord } from './answer
 export {
   assembleExam,
   examShortfalls,
+  lastMet,
   scoreExam,
   type AssembledExam,
   type ExamFormat,
@@ -13,6 +14,7 @@ export {
   type ExamResult,
   type ExamShortfall,
 } from './exam.ts';
+export { inMixedOrder, optionsInTurn } from './mix.ts';
 export {
   adaptiveGroups,
   defaultMasteryThreshold,
@@ -27,7 +29,7 @@ export {
   likelyScoresAt,
   passProbability,
   readinessData,
-  readinessMinimumAnswered,
+  readinessMinimumAnswers,
   readinessMinimumPerArea,
   unevenRules,
   type AreaReadiness,

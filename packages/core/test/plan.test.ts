@@ -32,7 +32,7 @@ import {
   type SessionRequest,
   type StepTimes,
 } from '../src/index.ts';
-import { simulatedFormat, simulatedQuestions } from './simulated-learners.ts';
+import { defaultLearnerSettings, simulatedBank, simulatedFormat } from './simulated-learners.ts';
 
 const dayMs = 24 * 60 * 60 * 1000;
 const defaults: StepTimes = { lesson: 6, check: 2, question: 0.5, exam: 50 };
@@ -80,7 +80,7 @@ describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)
     const first = orderOfTheDay(undefined, {
       today: 1,
       moments: six,
-      answered: 10,
+      answers: 10,
       areaShares: shares(0.9, 0.5, 0.3),
     });
     expect(first.ranking).toEqual(['A1', 'B1', 'C1', 'A2', 'B2', 'C2']);
@@ -90,7 +90,7 @@ describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)
     const second = orderOfTheDay(undefined, {
       today: 1,
       moments: six,
-      answered: 20,
+      answers: 20,
       areaShares: shares(0.8, 0.6, 0.4),
     });
     expect(notDone(second.ranking, doneA1)).toEqual(['C1', 'C2', 'B1', 'B2', 'A2']);
@@ -99,7 +99,7 @@ describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)
     const sameDay = orderOfTheDay(second, {
       today: 1,
       moments: six,
-      answered: 25,
+      answers: 25,
       areaShares: shares(0.8, 0.3, 0.6),
     });
     expect(notDone(sameDay.ranking, doneA1)).toEqual(['C1', 'C2', 'B1', 'B2', 'A2']);
@@ -107,7 +107,7 @@ describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)
     const newDay = orderOfTheDay(sameDay, {
       today: 2,
       moments: six,
-      answered: 30,
+      answers: 30,
       areaShares: shares(0.8, 0.3, 0.6),
     });
     expect(notDone(newDay.ranking, doneA1)).toEqual(['B1', 'B2', 'C1', 'C2', 'A2']);
@@ -138,13 +138,13 @@ describe('the order of the plan and the moment of now (SWR-APP-166, SWR-APP-167)
     const morning = orderOfTheDay(undefined, {
       today: 1,
       moments: six,
-      answered: 0,
+      answers: 0,
       areaShares: shares(0.5, 0.5, 0.5),
     });
     const after = orderOfTheDay(morning, {
       today: 1,
       moments: six,
-      answered: 20,
+      answers: 20,
       areaShares: shares(0.8, 0.6, 0.4),
     });
     expect(after.ranking.slice(0, 2)).toEqual(['C1', 'C2']);
@@ -279,6 +279,7 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
   });
 
   it('TC-APP-133 counts the learner as provklar only with the answers that the estimate needs', () => {
+    const simulatedQuestions = simulatedBank(defaultLearnerSettings);
     const answer = (ids: readonly string[]): AnswerEvent[] =>
       ids.map((questionId, index) => ({
         questionId,
@@ -409,7 +410,8 @@ describe('the weak questions (SWR-APP-204)', () => {
     sessionId: 's',
     answeredAt,
   });
-  const scope = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+  const ids = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+  const scope = ids.map((id) => ({ id, testArea: 'a', knowledgePoint: id }));
   const events = [
     answer('q3', false, daysAgo(9)),
     answer('q4', false, daysAgo(9)),
@@ -429,32 +431,80 @@ describe('the weak questions (SWR-APP-204)', () => {
     expect(records.get('q3')?.mastery).toBe(0.7890625);
     expect(records.get('q4')?.mastery).toBe(0.578125);
     expect(records.get('q5')?.mastery).toBe(0.90625);
-    // The fifth is due for repetition: its interval of 3 days has passed.
-    expect(records.get('q5')?.intervalDays).toBe(3);
+    // The fifth was right both times, so it is no weak spot, however long ago it was.
+    expect(records.get('q5')?.intervalDays).toBe(18);
 
     expect(weakQuestions({ scope, events, now })).toEqual(['q1', 'q2', 'q4', 'q3']);
 
     const once = [...events, answer('q1', true, now)];
     expect(questionRecords(once).get('q1')?.mastery).toBe(0.65625);
-    expect(weakQuestions({ scope, events: once, now })).toEqual(['q2', 'q4', 'q1', 'q3']);
+    const tomorrow = now + dayMs;
+    expect(weakQuestions({ scope, events: once, now: tomorrow })).toEqual(['q2', 'q4', 'q1', 'q3']);
 
     const twice = [...once, answer('q1', true, now + 60_000)];
     expect(questionRecords(twice).get('q1')?.mastery).toBe(0.828125);
     expect(weakQuestions({ scope, events: twice, now: now + 60_000 })).toEqual(['q2', 'q4', 'q3']);
   });
 
+  it('TC-APP-249 puts the questions of this sitting after the others, so that two steps are not about the same ones', () => {
+    // q1 and q2 come again half an hour ago, wrong once more, and q5 is right as before.
+    const again = [
+      ...events,
+      answer('q1', false, now - 30 * 60_000),
+      answer('q2', false, now - 29 * 60_000),
+      answer('q5', true, now - 28 * 60_000),
+    ];
+    const request = { scope, events: again, now };
+    expect(weakQuestions(request)).toEqual(['q4', 'q3', 'q1', 'q2']);
+    // The warm-up takes those that were right, and q5 last. The repetition takes everything, those three last.
+    expect(warmUpQuestions(request, seededRandom(1), 2)).not.toContain('q5');
+    for (const seed of [1, 2, 3, 4]) {
+      const three = repetitionQuestions(request, seededRandom(seed), 3);
+      expect(three.toSorted()).toEqual(['q3', 'q4', 'q6']);
+      expect(repetitionQuestions(request, seededRandom(seed), 10).toSorted()).toEqual(ids);
+    }
+    // Two hours later the mistakes come first again.
+    expect(weakQuestions({ ...request, now: now + 2 * 60 * 60_000 }).slice(0, 2)).toEqual([
+      'q1',
+      'q2',
+    ]);
+  });
+
+  const area = (name: string, count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      id: `${name}${String(index)}`,
+      testArea: name,
+      knowledgePoint: `${name}-rule${String(index % 5)}`,
+    }));
+  const inArea = (picked: readonly string[], name: string) =>
+    picked.filter((id) => id.startsWith(name)).length;
+
   it('TC-APP-148 takes the 20 questions of the first step of a learner who has studied some from each test area in turn', () => {
-    const area = (name: string, count: number) =>
-      Array.from({ length: count }, (_, index) => ({
-        id: `${name}${String(index)}`,
-        testArea: name,
-      }));
     const all = [...area('a', 2), ...area('b', 5), ...area('c', 10)];
-    const picked = questionsFromAllAreas(all, seededRandom(3), 9);
-    const inArea = (name: string) => picked.filter((id) => id.startsWith(name)).length;
+    const picked = questionsFromAllAreas(all, [], seededRandom(3), 9);
     expect(new Set(picked).size).toBe(9);
-    expect([inArea('a'), inArea('b'), inArea('c')]).toEqual([2, 4, 3]);
-    expect(questionsFromAllAreas(all, seededRandom(3))).toHaveLength(17);
+    expect(['a', 'b', 'c'].map((name) => inArea(picked, name))).toEqual([2, 4, 3]);
+    expect(questionsFromAllAreas(all, [], seededRandom(3))).toHaveLength(17);
+  });
+
+  it('TC-APP-249 takes new questions for a step from all areas, and then those had longest ago, with the areas mixed', () => {
+    const all = [...area('a', 10), ...area('b', 10)];
+    // The first eight of each area have an answer, a0 and b0 longest ago.
+    const had = ['a', 'b'].flatMap((name) =>
+      Array.from({ length: 8 }, (_, index) =>
+        answer(`${name}${String(index)}`, true, daysAgo(20 - index)),
+      ),
+    );
+    const picked = questionsFromAllAreas(all, had, seededRandom(4), 8);
+    expect(picked.toSorted()).toEqual(['a0', 'a1', 'a8', 'a9', 'b0', 'b1', 'b8', 'b9']);
+    // The areas take turns.
+    const areas = picked.map((id) => id.slice(0, 1));
+    expect(areas.every((name, place) => name !== areas[place - 1])).toBe(true);
+    // Another start gives other questions while there are enough new ones.
+    const orders = [1, 2, 3, 4].map((seed) =>
+      questionsFromAllAreas(all, [], seededRandom(seed), 8).join(' '),
+    );
+    expect(new Set(orders).size).toBe(4);
   });
 
   it('fills a warm-up with questions answered right, and a repetition with as many as Din plan asks (D-168)', () => {
@@ -462,7 +512,7 @@ describe('the weak questions (SWR-APP-204)', () => {
     const request = { scope, events, now };
     expect([...warmUpQuestions(request, random)].sort()).toEqual(['q3', 'q4', 'q5']);
     expect(warmUpQuestions(request, random, 2)).toHaveLength(2);
-    expect(new Set(repetitionQuestions(request, random))).toEqual(new Set(scope));
+    expect(new Set(repetitionQuestions(request, random))).toEqual(new Set(ids));
     expect(repetitionQuestions(request, random, 4)).toHaveLength(4);
   });
 });
@@ -551,7 +601,7 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
     const elinOrder = orderOfTheDay(undefined, {
       today,
       moments: sixty,
-      answered: 20,
+      answers: 20,
       areaShares: new Map(areas.map((area) => [area, area === 'traffic-safety' ? 0.4 : 0.7])),
     });
     const elin = { ranking: elinOrder.ranking, studiedToday: 10 };
@@ -679,14 +729,14 @@ describe('the phase (SWR-APP-191)', () => {
       planPhase({
         today: 0,
         testDay: 30,
-        answered: 200,
+        answers: 200,
         provklar: false,
         likelyAtPass: false,
         allMomentsDone: false,
         ...request,
       });
     expect(phase({ testDay: 0 })).toBe('test day');
-    expect(phase({ answered: 19 })).toBe('getting started');
+    expect(phase({ answers: 19 })).toBe('getting started');
     expect(phase({ provklar: true })).toBe('keeping in form');
     expect(phase({ testDay: 14 })).toBe('exam training');
     expect(phase({ likelyAtPass: true })).toBe('exam training');

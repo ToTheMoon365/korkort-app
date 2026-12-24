@@ -469,6 +469,23 @@ describe('practice', () => {
     );
   });
 
+  it('TC-APP-174 says the share once when the session left it as it was', async () => {
+    answerForty();
+    // The learner has had both questions about the rule, so the exam asks nothing more about it.
+    const scope = 'scope=step&step=repetition&questions=test-q-1-01,test-q-1-02';
+    await renderRouter(routes, { initialUrl: `/practice/session?${scope}` });
+    await chooseShown(true);
+    await press('Avsluta');
+
+    const share = /^Alla områden: fortsatt (\d+) % rätt\. Godkänt är 80 %\.$/u.exec(
+      String(screen.getByTestId('practice-end-gain').props.accessibilityLabel),
+    )?.[1];
+    expect(screen.getByTestId('practice-end-gain-line')).toHaveTextContent(
+      `Fortsatt ${String(share)} % rätt`,
+    );
+    expect(screen.getByTestId('practice-end-gain-points')).toHaveTextContent('±0');
+  });
+
   it('TC-APP-173 goes back without an end when the learner closes a session without answers', async () => {
     await renderRouter(routes, { initialUrl: '/practice' });
     await press('Testområde 2, 30 frågor');

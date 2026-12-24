@@ -31,7 +31,9 @@ import {
 
 import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
+import { answersTowards, likelyScoreFrom } from '../home/home';
 import type { LearnerAnswers } from '../newLearner/answers';
+import { countAnswered } from '../practice/offeredQuestions';
 import { momentSignCounts } from '../signs/signFacts';
 
 import { freeVersionOf, type FreeVersion } from './freePlan';
@@ -40,8 +42,6 @@ import { keepPlan, readKeptPlan } from './keptPlan';
 const dayMs = 24 * 60 * 60 * 1000;
 /** The days of activities from which the plan takes the learner's own minutes of a step (SWR-APP-188). */
 const activityDays = 14;
-/** The answers after which the likely score counts in the plan's green, as on Home (SWR-APP-175). */
-const likelyScoreFrom = 20;
 
 /** The number of a day such as 2027-03-31: the days since 1970-01-01, in which the plan counts. */
 export function dayNumber(day: string): number {
@@ -87,6 +87,8 @@ export interface PlanFacts {
   lastStudyDay: number | undefined;
   /** The day since when the learner is provklar, while the learner is (D-168). */
   provklarSince: number | undefined;
+  /** The answers that count towards the likely score (`answersTowards`). */
+  answers: number;
   /** How deep the plan's green is, from 0 to 1, as on Home's door of Din plan. */
   share: number;
   /** The ID of the exam simulation in progress, which the button at the foot continues. */
@@ -213,8 +215,12 @@ export function planOfToday(
     }
   }
   const understood = [...states.values()].filter((state) => state === 'understood').length;
+  const counted = answersTowards(
+    { answers: plan.answers, answered: countAnswered(questions, events) },
+    offer === 'free tier',
+  );
   const ring =
-    plan.answered >= likelyScoreFrom && examShortfalls(questions, format).length === 0
+    counted >= likelyScoreFrom && examShortfalls(questions, format).length === 0
       ? Math.min(1, plan.likely.expected / format.scored)
       : 0;
   const free = freeVersionOf(db, release, offer);
@@ -234,6 +240,7 @@ export function planOfToday(
     ),
     lastStudyDay,
     provklarSince: provklarSince === '' ? undefined : dayNumber(provklarSince),
+    answers: counted,
     share: ((allMoments.length === 0 ? 0 : understood / allMoments.length) + ring) / 2,
     examInProgress: ongoing?.id,
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),

@@ -1,4 +1,4 @@
-import { readinessMinimumAnswered } from '@teoriproffs/core';
+import { readinessMinimumAnswers } from '@teoriproffs/core';
 import { useTranslation } from 'react-i18next';
 
 import { Steps } from '../design/Steps';
@@ -20,7 +20,7 @@ export function GrowCard() {
           },
           { name: t('progress.grow.daily'), line: t('progress.grow.curve') },
           {
-            name: t('progress.grow.after', { count: readinessMinimumAnswered }),
+            name: t('progress.grow.after', { count: readinessMinimumAnswers }),
             line: t('progress.grow.chance'),
           },
         ]}

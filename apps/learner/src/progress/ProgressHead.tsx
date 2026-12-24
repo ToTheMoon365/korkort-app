@@ -165,7 +165,7 @@ export function headWords(
     case 'first':
       return say({
         number: {
-          value: String(standing.answered),
+          value: String(standing.answers),
           of: t('progress.first.of', { total: likelyScoreFrom }),
         },
         status: t('progress.first.left', { count: standing.left }),
@@ -526,8 +526,8 @@ function partsOf({ standing, chance }: ProgressFacts): number | undefined {
 }
 
 /** How far the answers have come to the first picture, and then to the chance to pass, from 0 to 1. */
-function answersShare({ standing, answered, needed }: ProgressFacts): number {
-  return standing.kind === 'first' ? answered / likelyScoreFrom : answered / (answered + needed);
+function answersShare({ standing, answers, needed }: ProgressFacts): number {
+  return standing.kind === 'first' ? answers / likelyScoreFrom : answers / (answers + needed);
 }
 
 /** Where the lines of the head go out as the page scrolls, and come in as it grows out of Home. */

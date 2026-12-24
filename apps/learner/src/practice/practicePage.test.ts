@@ -13,10 +13,10 @@ const shares = (vehicle: number, environment: number, rules: number) => [
   { testArea: 'environment', expectedShare: environment },
   { testArea: 'rules', expectedShare: rules },
 ];
-const facts = (answered: number, estimate = shares(0.7, 0.9, 0.6)): PracticePageFacts => ({
+const facts = (answers: number, estimate = shares(0.7, 0.9, 0.6)): PracticePageFacts => ({
   testAreas,
   offered,
-  answered,
+  answers,
   estimate,
   pass: 0.8,
 });
@@ -24,7 +24,7 @@ const facts = (answered: number, estimate = shares(0.7, 0.9, 0.6)): PracticePage
 describe("Övning's card and test areas (SWR-APP-213, SWR-APP-214)", () => {
   it('starts with questions from every area before the 20th answer, the areas in the package order', () => {
     const page = practicePageOf(facts(12));
-    expect(page.card).toEqual({ kind: 'first', answered: 12, of: 20 });
+    expect(page.card).toEqual({ kind: 'first', answers: 12, of: 20 });
     expect(page.start).toEqual({ kind: 'all' });
     expect(page.areas).toEqual([
       { id: 'vehicle', questions: 4, share: undefined },

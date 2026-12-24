@@ -34,6 +34,7 @@ import {
 } from '../design/tokens';
 import { BarRow, CardRow, Hairline, WhiteCard } from '../design/WhiteCard';
 import { examOfferOf, type ExamOffer } from '../exam/examOffer';
+import { answersTowards } from '../home/home';
 import { PartDrawing } from '../home/PartDrawing';
 import { partColours } from '../home/parts';
 import { areaNameIn } from '../i18n/contentText';
@@ -102,7 +103,7 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
     format,
     now: Date.now(),
   };
-  const { answered } = readinessData(request);
+  const answers = answersTowards(readinessData(request), offer === 'free tier');
   // The shares are those of the likely score, which stands for an exam that the package can assemble (SWR-APP-174).
   const estimate =
     examShortfalls(questions, format).length === 0 ? estimateLikelyScore(request).areas : undefined;
@@ -110,12 +111,12 @@ function readFacts(db: ReturnType<typeof useStore>, release: InstalledRelease, o
     page: practicePageOf({
       testAreas: release.definition.testAreas.map((area) => area.id),
       offered,
-      answered,
+      answers,
       freeAnswered: offer === 'free tier' ? countAnswered(offered, request.events) : undefined,
       estimate,
       pass: format.passMark / format.scored,
     }),
-    answered,
+    answers,
     all: questions.length,
     offered: offered.length,
     mistakes: countMistakes(db, packageId, offer),
@@ -186,7 +187,7 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
             }),
           })}
         </AppText>
-        <Card page={page} answered={facts.answered} pass={pass} exam={exam} release={release} />
+        <Card page={page} answers={facts.answers} pass={pass} exam={exam} release={release} />
         {offer === 'free tier' ? (
           <UnlockRow
             title={t('practice.page.unlockAll', { number: facts.all })}
@@ -316,13 +317,13 @@ function PracticeOfPackage({ release }: { release: InstalledRelease }) {
 /** The card on top: what the page's button starts, and why (SWR-APP-213). */
 function Card({
   page,
-  answered,
+  answers,
   pass,
   exam,
   release,
 }: {
   page: PracticePage;
-  answered: number;
+  answers: number;
   pass: number;
   exam: ExamOffer;
   release: InstalledRelease;
@@ -335,17 +336,17 @@ function Card({
   const practiceArt = <PartDrawing part="practice" size={56 * fit} />;
   switch (card.kind) {
     case 'first': {
-      const figure = t('practice.page.ofCount', { done: card.answered, total: card.of });
+      const figure = t('practice.page.ofCount', { done: card.answers, total: card.of });
       const line = t('practice.page.firstLine', { number: card.of });
       return (
         <HeroCard
           label={t('practice.page.startHere')}
           title={t('practice.page.mixed')}
           art={practiceArt}
-          meter={<ProgressMeter share={card.answered / card.of} />}
+          meter={<ProgressMeter share={card.answers / card.of} />}
           figure={figure}
           line={line}
-          spoken={`${t('practice.page.startHere')}: ${t('practice.page.mixed')}. ${t('practice.page.answersSpoken', { done: card.answered, total: card.of })}. ${line}`}
+          spoken={`${t('practice.page.startHere')}: ${t('practice.page.mixed')}. ${t('practice.page.answersSpoken', { done: card.answers, total: card.of })}. ${line}`}
           testID="practice-card"
         />
       );
@@ -375,9 +376,9 @@ function Card({
           title={t('practice.page.mixed')}
           art={practiceArt}
           meter={<ProgressMeter share={1} />}
-          figure={t('practice.page.answers', { number: answered })}
+          figure={t('practice.page.answers', { number: answers })}
           line={line}
-          spoken={`${t('practice.page.next')}: ${t('practice.page.mixed')}. ${t('practice.page.answers', { number: answered })}. ${line}`}
+          spoken={`${t('practice.page.next')}: ${t('practice.page.mixed')}. ${t('practice.page.answers', { number: answers })}. ${line}`}
           testID="practice-card"
         />
       );

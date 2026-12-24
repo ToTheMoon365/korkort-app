@@ -24,7 +24,7 @@ import type { Offer } from '../access/offer';
 import { readMomentsBehind, type MissedMoment } from '../book/momentsBehind';
 import { dateOf } from '../dates';
 import { examsOf } from '../exam/exams';
-import { likelyScoreFrom, standingOf, type Standing } from '../home/home';
+import { answersTowards, likelyScoreFrom, standingOf, type Standing } from '../home/home';
 import type { LearnerAnswers } from '../newLearner/answers';
 import { dayOfNumber, planOfToday } from '../plan/planFacts';
 import { countAnswered, practiceQuestionsOf } from '../practice/offeredQuestions';
@@ -43,9 +43,10 @@ import {
 /** A test area on Framsteg (SWR-APP-032, SWR-APP-034). */
 export interface ProgressArea {
   id: string;
-  /** The published questions of the area, and how many of them have an answer. */
+  /** The published questions of the area, how many of them have an answer, and the answers to them in all. */
   questions: number;
   answered: number;
+  answers: number;
   /** The expected share of right answers, from 0 to 1, from the 20th answer on. */
   share: number | undefined;
   /** How many percentage points the share has changed by, or undefined on the first day. */
@@ -63,8 +64,8 @@ export interface ProgressFacts {
   status: Status | undefined;
   /** The chance to pass, once the learner has the answers that it needs (SWR-APP-033, SWR-APP-286). */
   chance: Chance | undefined;
-  /** The questions of the package with an answer, and how many more the chance needs. */
-  answered: number;
+  /** The answers that count towards the likely score, and how many more the chance needs. */
+  answers: number;
   needed: number;
   /** The likely score over time (SWR-APP-288). */
   development: Development | undefined;
@@ -91,14 +92,16 @@ export function readProgress(
   const events = answerEvents(db, packageId);
   const examSessionIds = submittedExamIds(db, packageId);
   const request = { questions, events, examSessionIds, format, now };
-  const { answered, answeredPerArea, needed } = readinessData(request);
+  const data = readinessData(request);
+  const { needed } = data;
+  const answers = answersTowards(data, offer === 'free tier');
   // The likely score stands for an exam that the package can assemble (SWR-APP-174).
   const likely =
-    answered >= likelyScoreFrom && examShortfalls(questions, format).length === 0
+    answers >= likelyScoreFrom && examShortfalls(questions, format).length === 0
       ? estimateLikelyScore(request)
       : undefined;
   const standing = standingOf(
-    answered,
+    answers,
     likely === undefined ? undefined : () => likely,
     format,
     offer === 'free tier',
@@ -118,7 +121,7 @@ export function readProgress(
   const practice = practicePageOf({
     testAreas: testAreas.map((area) => area.id),
     offered,
-    answered,
+    answers,
     freeAnswered: offer === 'free tier' ? countAnswered(offered, events) : undefined,
     estimate: likely?.areas,
     pass,
@@ -143,19 +146,20 @@ export function readProgress(
           )
         : undefined,
     chance: likely === undefined || needed > 0 ? undefined : chanceOf(likely.probability),
-    answered,
+    answers,
     needed,
     development,
     areas: practice.areas.map(({ id, share }): ProgressArea => {
       const inArea = questions.filter((question) => question.testArea === id);
-      const answeredHere = answeredPerArea[id] ?? 0;
+      const answersHere = data.answersPerArea[id] ?? 0;
       return {
         id,
         questions: inArea.length,
-        answered: answeredHere,
+        answered: data.answeredPerArea[id] ?? 0,
+        answers: answersHere,
         share,
         change: share === undefined ? undefined : development?.change?.areas.get(id),
-        missing: share === undefined || needed === 0 ? 0 : missingIn(answeredHere),
+        missing: share === undefined || needed === 0 ? 0 : missingIn(answersHere),
         free:
           standing.kind === 'premium'
             ? freeAnswersOf(

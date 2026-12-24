@@ -1,8 +1,10 @@
 import type { CheckQuestion, Provision } from '@teoriproffs/content-schema';
-import { momentState } from '@teoriproffs/core';
+import { momentState, optionsInTurn } from '@teoriproffs/core';
 import {
+  checksBegun,
   recordCheckAnswer,
   uuidV7,
+  type Database,
   type InstalledRelease,
   type StoredCheckAnswer,
 } from '@teoriproffs/local-store';
@@ -88,6 +90,15 @@ interface CheckProps {
   fromLesson: boolean;
 }
 
+/** The questions of a check that begins now. One that the learner takes again has its options in a new order (SWR-APP-298). */
+function questionsNow(db: Database, packageId: string, { moment, lesson }: OpenMoment) {
+  const turn = checksBegun(db, packageId, moment.id);
+  return lesson.check.map((question) => ({
+    ...question,
+    options: optionsInTurn(question.id, question.options, turn),
+  }));
+}
+
 function Check({ release, open, fromLesson }: CheckProps) {
   const { t } = useTranslation();
   const { language, direction } = useLanguage();
@@ -96,9 +107,9 @@ function Check({ release, open, fromLesson }: CheckProps) {
   const fit = useFit();
   const withoutAccount = useWithoutAccount();
   const window = useWindowDimensions();
-  const { moment, lesson } = open;
-  const questions = lesson.check;
+  const { moment } = open;
 
+  const [questions, setQuestions] = useState(() => questionsNow(db, release.package, open));
   // A moment about road signs goes on to a round of its signs (D-189).
   const [withSigns] = useState(() => momentSignCounts(db, release).has(moment.id));
   const [checkId, setCheckId] = useState(newCheckId);
@@ -148,6 +159,7 @@ function Check({ release, open, fromLesson }: CheckProps) {
 
   function again() {
     setCheckId(newCheckId());
+    setQuestions(questionsNow(db, release.package, open));
     setIndex(0);
     setSelected(undefined);
     setAnswers([]);

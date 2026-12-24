@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   answerEvents,
+  checksBegun,
   installedRelease,
   installRelease,
   latestChecks,
@@ -264,5 +265,15 @@ describe('the answers of a check (SWR-APP-178)', () => {
       false,
     ]);
     expect(latestChecks(db, 'other').size).toBe(0);
+  });
+
+  it('TC-APP-248 counts the checks of a moment that the learner has begun, whole or not', () => {
+    const db = storeWithBook();
+    expect(checksBegun(db, 'test', 'test-moment-1-1')).toBe(0);
+    takeCheck(db, 'test-moment-1-1', 'check-1', [true, false, false], start);
+    takeCheck(db, 'test-moment-1-1', 'check-2', [true], start + 10_000);
+    takeCheck(db, 'test-moment-2-1', 'check-3', [true, true, true], start + 20_000);
+    expect(checksBegun(db, 'test', 'test-moment-1-1')).toBe(2);
+    expect(checksBegun(db, 'other', 'test-moment-1-1')).toBe(0);
   });
 });

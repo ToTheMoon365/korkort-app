@@ -7,6 +7,7 @@
 
 import {
   assembleExam,
+  lastMet,
   momentState,
   planOfTheDay,
   repetitionQuestions,
@@ -136,7 +137,6 @@ const pointIndex = new Map(
 const questionIndex = new Map(planQuestions.map((question, index) => [question.id, index]));
 const questionPoint = planQuestions.map((question) => pointIndex.get(question.knowledgePoint) ?? 0);
 const momentById = new Map(planMoments.map((moment) => [moment.id, moment]));
-const scope = planQuestions.map((question) => question.id);
 
 /**
  * Each learner has a random source of their own, so that the same seed gives
@@ -266,10 +266,13 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
         break;
       }
       case 'warm-up':
-        practise(warmUpQuestions({ scope, events, now: time }, random), 'warm-up');
+        practise(warmUpQuestions({ scope: planQuestions, events, now: time }, random), 'warm-up');
         break;
       case 'repetition':
-        practise(repetitionQuestions({ scope, events, now: time }, random), 'practice');
+        practise(
+          repetitionQuestions({ scope: planQuestions, events, now: time }, random),
+          'practice',
+        );
         break;
       case 'mistakes':
         practise(step.questions, 'mistakes');
@@ -284,7 +287,7 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
         }
         break;
       case 'exam': {
-        const exam = assembleExam(planQuestions, planFormat, random);
+        const exam = assembleExam(planQuestions, planFormat, random, lastMet(events));
         const sessionId = `exam-${String(session)}`;
         examSessionIds.add(sessionId);
         for (const id of exam.paper.questionIds) answer(questionIndex.get(id) ?? 0, sessionId);
@@ -353,15 +356,19 @@ function simulatePlanLearner(settings: PlanLearnerSettings, random: Random): Pla
     }
     result.minutes.push(minutesByDay.get(day) ?? 0);
   }
-  result.truePassChance = truePassChance(chance, random);
+  result.truePassChance = truePassChance(chance, lastMet(events), random);
   return result;
 }
 
 /** The true chance to pass an exam assembled now, averaged over 20 exams. */
-function truePassChance(chance: Float64Array, random: Random): number {
+function truePassChance(
+  chance: Float64Array,
+  met: ReadonlyMap<string, number>,
+  random: Random,
+): number {
   let sum = 0;
   for (let exam = 0; exam < 20; exam += 1) {
-    const { key } = assembleExam(planQuestions, planFormat, random);
+    const { key } = assembleExam(planQuestions, planFormat, random, met);
     let scores = [1];
     for (const id of key.scoredIds) {
       const p = chance[questionPoint[questionIndex.get(id) ?? 0] ?? 0] ?? 0;

@@ -178,7 +178,29 @@ describe('TC-APP-229 the signs of a round (SWR-APP-272)', () => {
       answer('w7', 'sign-to-name', 'r1', start + 1, 'w8'),
       ...known('g2', start - 9 * dayMs),
     ];
-    expect(next(answers, start + 10).slice(0, 3)).toEqual(['w7', 'p3', 'g2']);
+    expect(next(answers, start + dayMs / 2).slice(0, 3)).toEqual(['w7', 'p3', 'g2']);
+  });
+
+  it('TC-APP-249 asks about other signs than those the learner just had right, and about the missed ones after those', () => {
+    // A round of the first ten, two of them missed.
+    const answers = ids('w', 1, 10).map((id, index) =>
+      answer(id, 'sign-to-name', 'r1', start + index * 5000, index < 2 ? 'w15' : undefined),
+    );
+    const after = start + 60_000;
+    const others = [...ids('w', 11, 15), ...ids('g', 1, 4), ...ids('p', 1, 11)];
+    expect(next(answers, after)).toEqual(['w1', 'w2', ...others.slice(0, 8)]);
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const round = signRound(
+        { scope: signs, pool: signs, answers, now: after },
+        seededRandom(seed),
+      ).map(({ signId }) => signId);
+      expect(round.slice(0, 8).sort()).toEqual(others.slice(0, 8).sort());
+      expect(round.slice(8).sort()).toEqual(['w1', 'w2']);
+    }
+    // After a pause, the signs that are known one way come back too.
+    expect(next(answers, after + 2 * 60 * 60_000)).toContain('w3');
+    // A group with no other signs asks about the same ones, those asked longest ago first.
+    expect(next(answers, after, signs.slice(0, 10))).toEqual(ids('w', 1, 10));
   });
 
   it('takes at most three known signs that are due while others are left', () => {

@@ -41,6 +41,7 @@ import { useExamStart } from '../exam/useExamStart';
 import { FirstResult } from '../home/FirstResult';
 import { Gone } from '../home/Gone';
 import {
+  answersTowards,
   likelyScoreFrom,
   nextStepOf,
   planShare,
@@ -125,13 +126,13 @@ function readFacts(
   const examSessionIds = submittedExamIds(db, packageId);
   const format = release.definition.examFormat;
   const request = { questions, events, examSessionIds, format, now: Date.now() };
-  const { answered } = readinessData(request);
+  const counted = answersTowards(readinessData(request), offer === 'free tier');
   const checks = latestChecks(db, packageId);
   // The plan of today, whose step of now Börja starts, as Din plan's does (D-172).
   const plan = planOfToday(db, release, answers, new Date(Date.now()), offer);
   // The likely score stands for an exam that the package can assemble (SWR-APP-174).
   const standing = standingOf(
-    answered,
+    counted,
     examShortfalls(questions, format).length === 0 ? () => estimateLikelyScore(request) : undefined,
     format,
     offer === 'free tier',
@@ -140,7 +141,6 @@ function readFacts(
   const firstDue =
     standing.kind === 'score' && plan !== undefined && !readKeptPlan(answers.account).firstResult;
   return {
-    answered,
     started: events.length > 0 || checks.size > 0,
     checks,
     plan,

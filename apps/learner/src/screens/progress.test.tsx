@@ -6,7 +6,7 @@
 // December 2026.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease, type ContentRelease } from '@teoriproffs/content-schema';
-import { readinessMinimumAnswered } from '@teoriproffs/core';
+import { readinessMinimumAnswers } from '@teoriproffs/core';
 import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
 import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
@@ -225,7 +225,7 @@ describe('TC-APP-239 Framsteg with a likely score (SWR-APP-286 to SWR-APP-288)',
 
     // The chance to pass, in words and on its ten parts.
     expect(standing).toMatch(
-      / Idag skulle du klara provet (?:\d gånger?|mindre än 1 gång) av 10\.$/u,
+      / Idag skulle du klara provet (?:\d gång(?:er)?|mindre än 1 gång) av 10\.$/u,
     );
     const times = Number(/provet (\d) gång/u.exec(standing)?.[1] ?? 0);
     const done = screen.queryAllByTestId('progress-part-done', hidden);
@@ -325,7 +325,7 @@ describe('TC-APP-026 the answers that the chance to pass needs (SWR-APP-033)', (
 
   it('shows the chance after 150 answers with 10 in each area', async () => {
     const counts = [71, 69, 10];
-    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(readinessMinimumAnswered);
+    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(readinessMinimumAnswers);
     areas.forEach((area, place) => {
       answer(some(area, counts[place] ?? 0), place !== 1, 3 - place);
     });

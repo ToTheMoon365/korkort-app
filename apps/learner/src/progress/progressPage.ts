@@ -69,18 +69,17 @@ const mostPoints = 10;
 /** How many days back the page compares with, once the curve is as long. */
 const window = 30;
 
-/** The day on which the learner had answered 20 questions of the package, as its number, or undefined before it. */
+/** The day of the learner's 20th answer to a question of the package, as its number, or undefined before it. */
 export function firstPictureDay(
   questions: readonly { id: string }[],
   events: readonly AnswerEvent[],
 ): number | undefined {
   const published = new Set(questions.map((question) => question.id));
-  const answered = new Set<string>();
-  for (const event of [...events].sort((a, b) => a.answeredAt - b.answeredAt)) {
-    if (published.has(event.questionId)) answered.add(event.questionId);
-    if (answered.size >= likelyScoreFrom) return dayNumber(dateOf(new Date(event.answeredAt)));
-  }
-  return undefined;
+  const twentieth = events
+    .filter((event) => published.has(event.questionId))
+    .map((event) => event.answeredAt)
+    .sort((a, b) => a - b)[likelyScoreFrom - 1];
+  return twentieth === undefined ? undefined : dayNumber(dateOf(new Date(twentieth)));
 }
 
 /** The days of the curve's points, counted from its first day to today: at most ten, spread evenly (SWR-APP-288). */
@@ -147,7 +146,7 @@ interface DevelopmentFacts {
 /** A share from 0 to 1 as a whole percentage. */
 const percentOf = (share: number) => Math.round(100 * share);
 
-/** The likely score over time, or undefined before the learner has answered 20 questions. */
+/** The likely score over time, or undefined before the learner's 20th answer. */
 export function developmentOf(facts: DevelopmentFacts): Development | undefined {
   const { questions, events, examSessionIds, format, likely, now } = facts;
   const first = firstPictureDay(questions, events);
@@ -222,6 +221,6 @@ function placeOf(time: number, first: number, days: number, now: number): number
 }
 
 /** The answers that a test area lacks before the chance to pass can show (SWR-APP-033). */
-export function missingIn(answered: number): number {
-  return Math.max(0, readinessMinimumPerArea - answered);
+export function missingIn(answers: number): number {
+  return Math.max(0, readinessMinimumPerArea - answers);
 }

@@ -277,7 +277,7 @@ function Plan({ release }: { release: InstalledRelease }) {
   function pagesOf(): PlanPage[] {
     if (facts === undefined) return [];
     const standing = standingOf(
-      facts.plan.answered,
+      facts.answers,
       () => facts.plan.likely,
       release.definition.examFormat,
       offer === 'free tier',
@@ -286,7 +286,7 @@ function Plan({ release }: { release: InstalledRelease }) {
       standing.kind === 'score'
         ? t('plan.tiles.score', { expected: standing.expected, scored: standing.scored })
         : standing.kind === 'first'
-          ? t(standing.answered === 0 ? 'plan.tiles.first' : 'plan.tiles.firstLeft', {
+          ? t(standing.answers === 0 ? 'plan.tiles.first' : 'plan.tiles.firstLeft', {
               count: standing.left,
             })
           : t('plan.tiles.noScore');

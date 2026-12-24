@@ -7,11 +7,12 @@ import {
   installedRelease,
   sessionAnswers,
   storedExam,
-  storedQuestion,
   type Database,
   type StoredAnswer,
   type StoredQuestion,
 } from '@teoriproffs/local-store';
+
+import { examQuestionsInTurn } from '../practice/optionOrder';
 
 /** A question of the exam with the learner's answer. */
 export interface ReviewItem {
@@ -45,10 +46,11 @@ export function readReview(db: Database, examId: string): ExamReview | undefined
   const outcome = examOutcome(db, examId);
   if (exam?.submittedAt === undefined || outcome === undefined) return undefined;
   const answers = new Map(sessionAnswers(db, examId).map((event) => [event.questionId, event]));
+  const questions = examQuestionsInTurn(db, exam);
   const items = exam.questionIds.map((id, index) => ({
     id,
     number: index + 1,
-    question: storedQuestion(db, exam.package, id),
+    question: questions.get(id),
     answer: answers.get(id),
   }));
   return {

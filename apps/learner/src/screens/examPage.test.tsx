@@ -69,26 +69,29 @@ function rows(): string[] {
     .map((row) => String(row.props.accessibilityLabel).replace(/, \d+ minuter$/u, ''));
 }
 
-/** Answers each question of the package right in practice, three times, so that every test area is over the pass mark. */
-function answerEverything() {
+/**
+ * Answers 26 of the 30 questions of each test area right in practice, so that
+ * every area is over the pass mark, and the learner still not provklar, which
+ * takes 150 answers.
+ */
+function answerMost() {
   let count = 0;
-  for (let round = 0; round < 3; round += 1) {
-    for (const question of testRelease?.questions ?? []) {
-      count += 1;
-      recordAnswer(
-        openStore(),
-        {
-          package: 'test',
-          questionId: question.id,
-          answer: question.options.find((option) => option.correct)?.id ?? '',
-          sessionId: 'earlier',
-        },
-        {
-          now: start - day + count * 1000,
-          random: new Uint8Array(10).map((_, place) => (count >> (8 * (place % 4))) & 255),
-        },
-      );
-    }
+  for (const question of testRelease?.questions ?? []) {
+    if (Number(question.id.slice(-2)) > 26) continue;
+    count += 1;
+    recordAnswer(
+      openStore(),
+      {
+        package: 'test',
+        questionId: question.id,
+        answer: question.options.find((option) => option.correct)?.id ?? '',
+        sessionId: 'earlier',
+      },
+      {
+        now: start - day + count * 1000,
+        random: new Uint8Array(10).map((_, place) => (count >> (8 * (place % 4))) & 255),
+      },
+    );
   }
 }
 
@@ -291,7 +294,7 @@ describe('the start of an exam (S11, SWR-APP-246)', () => {
   }
 
   it('TC-APP-202 is the same sheet from Prov, Övning, Home and Din plan, and remembers the time', async () => {
-    answerEverything();
+    answerMost();
     learnerAnswers.set({ level: 'soon' });
 
     // From Prov, where the learner chooses the first extended time.

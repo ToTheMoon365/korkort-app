@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleExam,
   examShortfalls,
+  lastMet,
   scoreExam,
   seededRandom,
   type ExamFormat,
@@ -49,6 +50,17 @@ describe('exam assembly', () => {
     expect(areas.slice(0, 4).every((area) => area === areas[0])).toBe(false);
   });
 
+  it('TC-APP-246 spreads the test areas over the whole exam, and never has two of the same in a row', () => {
+    for (const seed of seeds.slice(0, 100)) {
+      const { paper } = assembleExam(questions, format, seededRandom(seed));
+      const areas = paper.questionIds.map((id) => byId.get(id)?.testArea);
+      expect(areas.some((area, place) => area === areas[place - 1])).toBe(false);
+      for (let part = 0; part < 12; part += 6) {
+        expect(new Set(areas.slice(part, part + 6)).size).toBe(3);
+      }
+    }
+  });
+
   it('keeps the exact number of questions when a test area has too few knowledge points', () => {
     const onePoint = questions.map((question) => ({
       ...question,
@@ -90,6 +102,71 @@ describe('exam assembly', () => {
       { testArea: 'area-2', needed: 4, available: 0 },
       { testArea: 'area-3', needed: 4, available: 0 },
     ]);
+  });
+});
+
+describe('TC-APP-247 the questions of an exam are new to the learner (SWR-APP-297)', () => {
+  const hour = 60 * 60 * 1000;
+  const start = Date.UTC(2027, 0, 4);
+
+  /** Exams that follow each other, each an hour after the one before, whose questions the learner has met then. */
+  function examsInARow(count: number, seed: number): string[][] {
+    const random = seededRandom(seed);
+    const shown: { questionId: string; at: number }[] = [];
+    return Array.from({ length: count }, (_, index) => {
+      const { paper } = assembleExam(questions, format, random, lastMet([], shown));
+      for (const questionId of paper.questionIds) {
+        shown.push({ questionId, at: start + index * hour });
+      }
+      return [...paper.questionIds];
+    });
+  }
+
+  it('asks no question again until the learner has met them all, and then those met longest ago', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const exams = examsInARow(20, seed);
+      // The 90 questions are 30 in each area, so four in each last for seven exams.
+      expect(new Set(exams.slice(0, 7).flat()).size).toBe(84);
+      const again = exams.flatMap((exam, place) => {
+        const before = new Set(exams.slice(Math.max(0, place - 5), place).flat());
+        return exam.filter((id) => before.has(id));
+      });
+      expect(again).toEqual([]);
+      expect(new Set(exams.flat()).size).toBe(90);
+    }
+  });
+
+  it('counts an answer in practice as met, and a question left without an answer in an exam too', () => {
+    const inArea = questions.filter((question) => question.testArea === 'area-1');
+    // All but five of the area's questions have come up, some with an answer and some without.
+    const events = inArea.slice(0, 15).map((question, index) => ({
+      questionId: question.id,
+      correct: index % 2 === 0,
+      sessionId: 'practice',
+      answeredAt: start + index * 1000,
+    }));
+    const leftOpen = inArea
+      .slice(15, 25)
+      .map((question) => ({ questionId: question.id, at: start + hour }));
+    const met = lastMet(events, leftOpen);
+    expect(met.size).toBe(25);
+    expect(met.get(inArea[0]?.id ?? '')).toBe(start);
+    const unmet = inArea.slice(25).map(({ id }) => id);
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const { paper } = assembleExam(questions, format, seededRandom(seed), met);
+      const chosen = paper.questionIds.filter((id) => byId.get(id)?.testArea === 'area-1');
+      const rules = new Set(chosen.map((id) => byId.get(id)?.knowledgePoint));
+      expect(chosen).toHaveLength(4);
+      expect(rules.size).toBe(4);
+      // The five new ones are about three rules, and one more comes from those met longest ago.
+      expect(chosen.filter((id) => unmet.includes(id))).toHaveLength(3);
+    }
+  });
+
+  it('takes the later of two times that the learner met a question', () => {
+    const event = { questionId: 'q', correct: true, sessionId: 's', answeredAt: start };
+    expect(lastMet([event], [{ questionId: 'q', at: start - hour }]).get('q')).toBe(start);
+    expect(lastMet([event], [{ questionId: 'q', at: start + hour }]).get('q')).toBe(start + hour);
   });
 });
 

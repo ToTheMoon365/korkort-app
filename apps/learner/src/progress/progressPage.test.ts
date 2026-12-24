@@ -130,13 +130,13 @@ describe('the likely score over time', () => {
     expect(pointDays(40)).toEqual([0, 4, 9, 13, 18, 22, 27, 31, 36, 40]);
   });
 
-  it('TC-APP-238 starts on the day with 20 different questions of the package answered', () => {
+  it('TC-APP-238 starts on the day of the 20th answer to a question of the package, also one answered before', () => {
     const removed = answers(8, 'gone', [0, 30], 9);
-    const twice = [...answers(7, 'rules', [0, 12], 3), ...answers(6, 'rules', [0, 12], 3)];
-    expect(firstPictureDay(questions, [...removed, ...twice])).toBeUndefined();
-    const events = [...answers(2, 'vehicle', [0, 9], 3), ...removed, ...twice];
-    const first = firstPictureDay(questions, events);
-    expect(new Date((first ?? 0) * 86_400_000).toISOString().slice(0, 10)).toBe('2026-12-18');
+    const first = answers(7, 'rules', [0, 12], 3);
+    expect(firstPictureDay(questions, [...removed, ...first])).toBeUndefined();
+    const again = answers(6, 'rules', [0, 12], 3);
+    const day = firstPictureDay(questions, [...again, ...removed, ...first]);
+    expect(new Date((day ?? 0) * 86_400_000).toISOString().slice(0, 10)).toBe('2026-12-14');
   });
 
   it('TC-APP-238 ends with the likely score of today, and each day before it has the one of its end', () => {

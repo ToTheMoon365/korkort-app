@@ -20,22 +20,25 @@ export interface QuestionRecord {
   intervalDays: number;
   /** The learner's most recent answer to the question. */
   last: AnswerEvent;
-  /** How many answers of the same session came before the last answer. */
-  positionInSession: number;
 }
 
 /**
  * The estimate before the first answer. With it, one correct answer gives
  * 0.8125, above the default threshold of 0.8, so a question answered
- * correctly at the first try is not weak, and spaced repetition checks it on
- * the next day. A question answered wrongly needs two correct answers in a
- * row: 0.3125, then 0.65625, then 0.828125.
+ * correctly at the first try is not weak. A question answered wrongly needs
+ * two correct answers in a row: 0.3125, then 0.65625, then 0.828125.
  */
 const prior = 0.625;
 /** How far one answer moves the estimate towards 1 or 0. */
 const learningRate = 0.5;
 const firstIntervalDays = 1;
 const intervalGrowth = 2.5;
+/**
+ * The days until a question that was answered correctly at the first try
+ * comes again. The next day it would only feel like the same question, and
+ * the time goes to what the learner does not know yet (D-202).
+ */
+const knownAtOnceDays = 7;
 
 /**
  * One record per answered question, from the learner's answer events.
@@ -54,16 +57,13 @@ const intervalGrowth = 2.5;
  */
 export function questionRecords(events: readonly AnswerEvent[]): Map<string, QuestionRecord> {
   const records = new Map<string, QuestionRecord>();
-  const sessionLengths = new Map<string, number>();
   for (const event of inAnswerOrder(events)) {
-    const positionInSession = sessionLengths.get(event.sessionId) ?? 0;
-    sessionLengths.set(event.sessionId, positionInSession + 1);
     const previous = records.get(event.questionId);
+    const nextDays = previous === undefined ? knownAtOnceDays : nextInterval(previous.intervalDays);
     records.set(event.questionId, {
       mastery: masteryAfter(previous?.mastery, event.correct),
-      intervalDays: event.correct ? nextInterval(previous?.intervalDays ?? 0) : 0,
+      intervalDays: event.correct ? nextDays : 0,
       last: event,
-      positionInSession,
     });
   }
   return records;
@@ -85,7 +85,7 @@ export function masteryAfter(before: number | undefined, correct: boolean): numb
   return correct ? mastery + learningRate * (1 - mastery) : mastery * (1 - learningRate);
 }
 
-/** 1 day after the first correct answer, then 2.5 times longer each time, rounded up: 1, 3, 8, 20, 50 days. */
+/** 1 day after the first correct answer to what was wrong, then 2.5 times longer each time, rounded up: 1, 3, 8, 20, 50 days. */
 export function nextInterval(days: number): number {
   return days === 0 ? firstIntervalDays : Math.ceil(days * intervalGrowth);
 }

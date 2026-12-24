@@ -47,12 +47,15 @@ const before: AnswerEvent[] = areas.flatMap((area, place) =>
 describe('the readiness estimate on the date of an official test (SWR-APP-056)', () => {
   it('TC-APP-043 counts only the answers given until the end of the test date', () => {
     const endOfTestDay = now - day;
-    // The same questions answered wrong after the test.
-    const after = before.map((event, index) => ({
-      ...event,
-      correct: false,
-      answeredAt: endOfTestDay + (index + 1) * minute,
-    }));
+    // Twenty more questions of each area answered wrong after the test.
+    const after: AnswerEvent[] = areas.flatMap((area, place) =>
+      Array.from({ length: 20 }, (_, index) => ({
+        questionId: `${area}-${String(50 + index)}`,
+        correct: false,
+        sessionId: 'practice',
+        answeredAt: endOfTestDay + (place * 20 + index + 1) * minute,
+      })),
+    );
     const input = { questions, examSessionIds: new Set<string>(), format };
 
     const sent = readinessOn({ ...input, events: [...before, ...after] }, endOfTestDay);
