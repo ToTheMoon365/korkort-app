@@ -47,6 +47,13 @@ export const headMeasures = {
   ring: 92,
 } as const;
 
+/**
+ * How much nearer the ring a sentence in the place of the score may go than
+ * the other words, in dp, so that the one of the free version takes two lines
+ * also on the narrowest phones.
+ */
+export const sentenceRoom = 4;
+
 /** The arc's edge at rest in a head `width` wide and `height` tall, from the end side to the start side, as drawn left to right. */
 export function arcOf(width: number, height: number, fit: number): Curve {
   const [end, endControl, startControl, start] = headMeasures.arc;

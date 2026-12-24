@@ -50,6 +50,7 @@ import {
   HeadLines,
   headMeasures,
   heightsAt,
+  sentenceRoom,
   shrunk,
 } from './headField';
 import { HeadRing, type HeadLearner } from './HeadRing';
@@ -417,7 +418,11 @@ export function HomeHead({
               </>
             ) : (
               <Animated.View
-                style={[styles.line, { marginTop: 10 * fit }, lastStyle]}
+                style={[
+                  styles.line,
+                  { marginTop: 10 * fit, marginEnd: -sentenceRoom * fit },
+                  lastStyle,
+                ]}
                 onLayout={layoutOf('last')}
                 testID="standing-last"
               >

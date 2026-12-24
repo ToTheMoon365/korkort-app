@@ -57,6 +57,7 @@ import {
   heightsAt,
   heightsBetween,
   ringGreen,
+  sentenceRoom,
   shrunk,
   weightsAt,
   type Heights,
@@ -403,7 +404,10 @@ export function ProgressHead({
             </ScoreLine>
           )}
           {words.sentence === undefined ? null : (
-            <Line room={roomFrom(scoreTop)} style={{ marginTop: 10 * fit, maxWidth: besideRing }}>
+            <Line
+              room={roomFrom(scoreTop)}
+              style={{ marginTop: 10 * fit, maxWidth: besideRing + sentenceRoom * fit }}
+            >
               <AppText style={styles.sentence} testID="progress-sentence">
                 {words.sentence}
               </AppText>
@@ -839,8 +843,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   sentence: {
-    fontSize: fontSizes.question,
-    lineHeight: 27,
+    fontSize: 18,
     fontWeight: '600',
   },
   status: {
