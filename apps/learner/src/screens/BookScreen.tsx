@@ -56,6 +56,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { HeroCard, ProgressMeter } from '../practice/HeroCard';
 import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
+import { useSyncRevision } from '../sync/SyncProvider';
 
 /** The soft shadow of a card of Boken on the milk white (home.css). */
 const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.06), 0 6px 16px rgba(30, 42, 59, 0.06)';
@@ -75,10 +76,15 @@ const cardShadow = '0 1px 2px rgba(30, 42, 59, 0.06), 0 6px 16px rgba(30, 42, 59
 export function BookScreen() {
   const { t } = useTranslation();
   const release = useStudyPackage();
+  // A sync that brings checks from another device shows them at once.
+  const revision = useSyncRevision();
   if (release === undefined) return <MessageScreen message={t('book.empty')} />;
   return (
     <Fit>
-      <Book key={`${release.package}-${String(release.number)}`} release={release} />
+      <Book
+        key={`${release.package}-${String(release.number)}-${String(revision)}`}
+        release={release}
+      />
     </Fit>
   );
 }
