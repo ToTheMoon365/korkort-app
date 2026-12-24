@@ -1,9 +1,10 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import { lastDayOf } from '../access/access';
+import { lockedFunctionOf, signInFromOffer } from '../access/locks';
 import { useAccess } from '../access/useAccess';
 import { RowArt, type RowPart } from '../access/RowArt';
 import { versionsOf, type Held } from '../access/versions';
@@ -26,13 +27,13 @@ import { useEntitlements } from '../sync/SyncProvider';
 type Outcome = 'opened' | 'closed' | 'signedOut' | 'offline';
 
 /** The widths of the two columns of numbers, in dp at a fit of 1. */
-const columns = { free: 60, premium: 80 };
+const columns = { free: 60, whole: 80 };
 
 /**
- * Premium (S28), where every lock leads (D-193): what the learner has, and
- * what the free version and premium hold side by side. The button asks the
+ * Hela vägen (S28), where every lock leads (D-193): what the learner has, and
+ * what the free version and the whole package hold side by side. The button asks the
  * API for the web checkout with a token for the signed-in account and opens
- * it in the browser (SWR-APP-099), or says that premium is not for sale yet.
+ * it in the browser (SWR-APP-099), or says that it is not for sale yet.
  * The access comes only from the entitlements that the API returns, so a
  * purchase shows here after the next sync, which runs when the learner
  * returns to the app (SWR-APP-100). Its whole design comes with the launch
@@ -41,14 +42,15 @@ const columns = { free: 60, premium: 80 };
 export function PurchaseScreen() {
   return (
     <Fit>
-      <Premium />
+      <WholeWay />
     </Fit>
   );
 }
 
-function Premium() {
+function WholeWay() {
   const { t } = useTranslation();
   const router = useRouter();
+  const target = lockedFunctionOf(useLocalSearchParams());
   const { language, direction } = useLanguage();
   const { state, apiUrl, fetch } = useAccount();
   const access = useAccess();
@@ -92,7 +94,7 @@ function Premium() {
         : t('purchase.until', { date: writtenDate(lastDay, language) });
     }
     if (access === 'none') return t('purchase.none');
-    return access === 'signed out' ? t('lock.belongs') : undefined;
+    return access === 'signed out' ? t('purchase.none') : undefined;
   })();
 
   return (
@@ -131,7 +133,7 @@ function Premium() {
           <View
             style={[
               styles.ground,
-              { width: columns.premium * fit, end: 12 * fit, top: 8 * fit, bottom: 8 * fit },
+              { width: columns.whole * fit, end: 12 * fit, top: 8 * fit, bottom: 8 * fit },
               { borderRadius: 16 * fit },
             ]}
           />
@@ -142,8 +144,8 @@ function Premium() {
           >
             <View style={styles.fill} />
             <AppText style={[styles.head, { width: columns.free * fit }]}>{t('lock.free')}</AppText>
-            <AppText style={[styles.head, styles.premium, { width: columns.premium * fit }]}>
-              {t('lock.premium')}
+            <AppText style={[styles.head, styles.whole, { width: columns.whole * fit }]}>
+              {t('lock.wholeWay')}
             </AppText>
           </View>
           <Row
@@ -167,7 +169,7 @@ function Premium() {
             held={versions.moment}
           />
           <Hairline start={64} />
-          {versions.signs.premium === 0 ? null : (
+          {versions.signs.whole === 0 ? null : (
             <>
               <Row
                 part="signs"
@@ -190,7 +192,7 @@ function Premium() {
         <BookFooter
           label={t('account.signIn')}
           onPress={() => {
-            router.push('/sign-in');
+            router.push(signInFromOffer(target));
           }}
           testID="purchase-sign-in"
         />
@@ -209,7 +211,7 @@ function Premium() {
   );
 }
 
-/** What the free version and premium hold of one part, as two numbers in their columns. */
+/** What the free version and Hela vägen hold of one part, as two numbers in their columns. */
 function Row({
   part,
   name,
@@ -238,8 +240,8 @@ function Row({
         <AppText style={styles.what}>{what}</AppText>
       </View>
       <AppText style={[styles.number, { width: columns.free * fit }]}>{held.free}</AppText>
-      <AppText style={[styles.number, styles.premium, { width: columns.premium * fit }]}>
-        {held.premium}
+      <AppText style={[styles.number, styles.whole, { width: columns.whole * fit }]}>
+        {held.whole}
       </AppText>
     </View>
   );
@@ -257,7 +259,7 @@ const styles = StyleSheet.create({
   status: {
     color: colours.mutedText,
   },
-  // The column of premium stands on a soft ground, which joins its numbers to its name.
+  // The column of Hela vägen stands on a soft ground, which joins its numbers to its name.
   ground: {
     position: 'absolute',
     backgroundColor: colours.selected,
@@ -292,7 +294,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
   },
-  premium: {
+  whole: {
     color: colours.accent,
   },
 });

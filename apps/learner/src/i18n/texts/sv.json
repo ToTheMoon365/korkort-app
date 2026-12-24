@@ -17,7 +17,7 @@
     "firstPictureLeft_one": "Din första bild kommer efter {{count}} fråga till.",
     "firstPictureLeft_other": "Din första bild kommer efter {{count}}\u00a0frågor till.",
     "noScore": "Din första bild kommer när alla områden har frågor.",
-    "withPremium": "Med premium ser du hur nära godkänt du är.",
+    "withWholeWay": "Med Hela vägen ser du hur nära godkänt du är.",
     "scoreOf": "av {{scored}}",
     "scoreLine": "Trolig poäng {{low}}–{{high}} · godkänt {{passMark}}",
     "scoreSpoken": "Trolig poäng {{score}} av {{scored}}, troligen mellan {{low}} och {{high}}. Godkänt är {{passMark}}.",
@@ -86,7 +86,7 @@
       "checks": "Momenten bakom felen i provet.",
       "examTraining": "Nu övar du på hela prov.",
       "freeExam": "Så vet du hur ett helt prov går till.",
-      "withPremium": "Med premium fortsätter planen här.",
+      "withWholeWay": "Med Hela vägen fortsätter planen här.",
       "examOngoing": "Provet som du har börjat på.",
       "warmUpTestDay": "Lycka till idag. Bara frågor du kan.",
       "warmUpBack": "Välkommen tillbaka. Vi börjar med det du kunde.",
@@ -117,33 +117,33 @@
     "tagline": "Appen som hjälper dig att klara kunskapsprovet"
   },
   "access": {
-    "lockedPremium": "{{name}}. Låst, ingår i premium.",
+    "lockedWholeWay": "{{name}}. Låst, ingår i Hela vägen.",
     "lockedAccount": "{{name}}. Låst, kräver ett konto.",
     "signedOut": "Logga in med din e-postadress för att öva. Piloten är öppen för inbjudna testare.",
     "none": "Ditt konto har ingen åtkomst till övningarna just nu."
   },
   "lock": {
     "free": "Gratis",
-    "premium": "Premium",
+    "wholeWay": "Hela vägen",
     "practice": {
-      "title": "Alla frågor ingår i premium",
-      "text": "Med premium övar du på alla."
+      "title": "Alla {{number}} frågor",
+      "text": "Du får förklaringen till varje svar."
     },
     "exam": {
-      "title": "Hela provet ingår i premium",
-      "text": "Med premium är provet som det riktiga."
+      "title": "Hela provet",
+      "text": "{{questions}} frågor på {{minutes}} minuter, som det riktiga."
     },
     "moment": {
-      "title": "Momentet ingår i premium",
-      "text": "Med premium läser du alla."
+      "title": "Alla {{number}} moment",
+      "text": "Läs eller lyssna på allt som provet tar upp."
     },
     "signs": {
-      "title": "Alla skyltar ingår i premium",
-      "text": "Med premium övar du på alla."
+      "title": "Alla {{number}} vägmärken",
+      "text": "Du ser vad varje skylt betyder."
     },
     "score": {
-      "title": "Din poäng ingår i premium",
-      "text": "Den behöver fler frågor än de som är gratis."
+      "title": "Din troliga poäng",
+      "text": "Den kräver fler svar än gratisfrågorna ger."
     },
     "progress": {
       "title": "Framsteg kräver ett konto",
@@ -155,24 +155,23 @@
     },
     "practiceUsedUp": {
       "title": "Gratisfrågorna är slut",
-      "text": "Med premium får du många fler.",
+      "text": "Med Hela vägen får du många fler.",
       "again": "Öva på dem igen"
     },
     "examUsedUp": {
       "title": "Gratisprovet är gjort",
-      "text": "Med premium får du nya frågor varje gång.",
+      "text": "Med Hela vägen får du nya frågor varje gång.",
       "again": "Gör om gratisprovet"
     },
     "coachUsedUp": {
       "title": "Dagens frågor är slut",
-      "text": "Nya frågor imorgon, och fler med premium.",
+      "text": "Du får nya imorgon, eller fler redan nu.",
       "tomorrow": "Du får nya frågor imorgon.",
       "ok": "OK"
     },
-    "belongs": "Premium hör till ditt konto, så logga in.",
     "open": "Lås upp",
-    "comesWithPremium": "Ingår i premium",
-    "seePremium": "Se premium",
+    "comesWithWholeWay": "Ingår i Hela vägen",
+    "seeWholeWay": "Se Hela vägen",
     "moments_one": "{{count}} moment",
     "moments_other": "{{count}} moment",
     "aDay_one": "{{count}} om dagen",
@@ -193,22 +192,22 @@
     "coach_one": "{{count}} fråga om dagen till AI-coachen",
     "coach_other": "{{count}} frågor om dagen till AI-coachen",
     "withAccount": "Med ett konto får du framsteg och AI-coachen.",
-    "withPremium": "Med premium öppnas alla delar helt.",
+    "withWholeWay": "Med Hela vägen öppnas alla delar helt.",
     "goOn": "Fortsätt"
   },
   "purchase": {
-    "title": "Premium",
-    "until": "Du har premium till och med {{date}}.",
+    "title": "Hela vägen",
+    "until": "Du har Hela vägen till och med {{date}}.",
     "none": "Du har gratisversionen.",
     "practice": "frågor att öva på",
     "exam": "frågor i provet",
     "moment": "moment att läsa",
     "signs": "skyltar att öva på",
     "coach": "frågor om dagen",
-    "row": "{{name}}, {{what}}. Gratis {{free}}, premium {{premium}}.",
-    "buy": "Skaffa premium",
-    "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit öppnas premium.",
-    "closed": "Premium går inte att köpa än.\nKöpet öppnar när Teoriproffs lanseras.",
+    "row": "{{name}}, {{what}}. Gratis {{free}}, Hela vägen {{whole}}.",
+    "buy": "Skaffa Hela vägen",
+    "opened": "Köpet öppnades i webbläsaren. När du har betalat och kommer tillbaka hit öppnas Hela vägen.",
+    "closed": "Hela vägen går inte att köpa än.\nKöpet öppnar när Teoriproffs lanseras.",
     "signedOut": "Din inloggning har gått ut. Logga in igen för att köpa.",
     "offline": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen."
   },
@@ -838,8 +837,8 @@
     "signedOut": "Logga in för att byta e-postadress."
   },
   "sync": {
-    "endedTitle": "Premium har upphört",
-    "accessEnded": "Din premium för {{package}} gäller inte längre. Dina svar och framsteg finns kvar.",
+    "endedTitle": "Hela vägen har tagit slut",
+    "accessEnded": "Du har inte längre tillgång till {{package}}. Dina svar och framsteg finns kvar.",
     "ok": "OK"
   },
   "survey": {

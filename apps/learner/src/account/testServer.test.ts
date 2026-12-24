@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { clearStoredChoices } from '../test/device';
 
 import { requestCode, signInWithCode } from './client';
-import { createTestServer, premiumAccounts, testCodes, testServerUrl } from './testServer';
+import { createTestServer, accountsWithAccess, testCodes, testServerUrl } from './testServer';
 
 /** A test server that answers at once, on a clock that the test moves. */
 function server(start = 0) {
@@ -97,9 +97,9 @@ describe('the accounts of the test server (D-191)', () => {
     return { status: response.status, body: await response.json() };
   }
 
-  it('gives the three premium accounts every package of the build, and nobody else any', async () => {
-    expect(premiumAccounts).toEqual(['haidar@test.se', 'saif@test.se', 'test_tp@test.se']);
-    for (const email of premiumAccounts) {
+  it('gives three accounts every package of the build, and nobody else any', async () => {
+    expect(accountsWithAccess).toEqual(['haidar@test.se', 'saif@test.se', 'test_tp@test.se']);
+    for (const email of accountsWithAccess) {
       const { body } = await post('/api/sync', { events: [] }, email);
       expect(body).toMatchObject({
         entitlements: expect.arrayContaining([

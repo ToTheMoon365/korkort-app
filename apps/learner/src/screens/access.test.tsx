@@ -78,8 +78,6 @@ function expectLock(title: string, text: string, versions: readonly string[] = [
   for (const version of versions) expect(screen.getByLabelText(version)).toBeOnTheScreen();
 }
 
-const signInFirst = 'Premium hör till ditt konto, så logga in.';
-
 /**
  * What the fake API answers: whether it can be reached, and the entitlements
  * of the account. It keeps the sync requests that it took.
@@ -199,19 +197,20 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     expect(screen.getByRole('button', { name: /^Blandade frågor, / })).toBeOnTheScreen();
   });
 
-  it.each(['/practice', '/exam', '/signs'])(
-    'guards %s, wherever it is opened from',
-    async (initialUrl) => {
-      await renderRouter(appDirectory, { initialUrl });
+  it.each([
+    ['/practice', 'Du får förklaringen till varje svar.'],
+    ['/exam', '12 frågor på 10 minuter, som det riktiga.'],
+    ['/signs', 'Du ser vad varje skylt betyder.'],
+  ])('guards %s, wherever it is opened from', async (initialUrl, gives) => {
+    await renderRouter(appDirectory, { initialUrl });
 
-      expect(screen.getByTestId('locked-page')).toBeOnTheScreen();
-      expect(screen.getByTestId('lock-text')).toHaveTextContent(signInFirst);
-      // A package without a free tier has nothing to compare with.
-      expect(screen.queryByTestId('lock-versions')).toBeNull();
-      await press('Logga in');
-      expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
-    },
-  );
+    expect(screen.getByTestId('locked-page')).toBeOnTheScreen();
+    expect(screen.getByTestId('lock-text')).toHaveTextContent(gives);
+    // A package without a free tier has nothing to compare with.
+    expect(screen.queryByTestId('lock-versions')).toBeNull();
+    await press('Se Hela vägen');
+    expect(screen).toHavePathname('/purchase');
+  });
 
   it('says when the account has no access, and opens the study when a later sync brings it', async () => {
     signedIn();
@@ -237,7 +236,7 @@ describe('access to the package (SWR-APP-001, SWR-APP-100)', () => {
     jest.setSystemTime(new Date('2027-03-11T12:00:00Z'));
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     await wait(0);
-    expectLock('Alla frågor ingår i premium', 'Med premium övar du på alla.');
+    expectLock('Alla 90 frågor', 'Du får förklaringen till varje svar.');
     expect(screen.queryByRole('button', { name: /^Blandade frågor, / })).toBeNull();
   });
 
@@ -284,15 +283,16 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
   it('TC-APP-225 has the road signs of the first group free, with the way to the others (SWR-APP-267)', async () => {
     await renderRouter(appDirectory, { initialUrl: '/signs' });
 
-    const locks = ['Gratis, 6 skyltar', 'Premium, 12 skyltar'];
+    const says = 'Du ser vad varje skylt betyder.';
+    const locks = ['Gratis, 6 skyltar', 'Hela vägen, 12 skyltar'];
     expect(within(screen.getByTestId('signs-card')).getByText('0 av 6')).toBeOnTheScreen();
     await press('Lås upp alla 12 skyltar, Testkategori 1 är fria att öva på');
-    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
+    expectLock('Alla 12 vägmärken', says, locks);
     await press('Inte nu');
 
     // The first group opens, and the others say why they are locked.
-    await press('Testkategori 2, 4 skyltar. Låst, ingår i premium.');
-    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
+    await press('Testkategori 2, 4 skyltar. Låst, ingår i Hela vägen.');
+    expectLock('Alla 12 vägmärken', says, locks);
     await press('Inte nu');
     await press('Testkategori 1, du kan 0 av 6');
     expect(screen.getAllByTestId(/^sign-test-sign-\d+$/)).toHaveLength(6);
@@ -301,8 +301,8 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     // The search finds every sign, and those of the other groups are locked too.
     await press('Sök skylt');
     await fireEvent.changeText(screen.getByTestId('signs-search-field'), 'Testmärke Z7');
-    await press('Testmärke Z7, Z7 · Testkategori 2. Låst, ingår i premium.');
-    expectLock('Alla skyltar ingår i premium', signInFirst, locks);
+    await press('Testmärke Z7, Z7 · Testkategori 2. Låst, ingår i Hela vägen.');
+    expectLock('Alla 12 vägmärken', says, locks);
     await press('Inte nu');
     await press('Tillbaka');
 
@@ -325,7 +325,7 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
     expect(events.every((event) => free.has(event.questionId) && event.withoutAccount)).toBe(true);
     await screen.unmount();
 
-    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
     await signInThroughTheApp();
 
     expect(api.syncs.at(-1)?.events).toEqual(events);
@@ -359,41 +359,45 @@ describe('TC-APP-073 the free tier without an account, and the rest locked (SWR-
 });
 
 describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262, SWR-APP-152)', () => {
-  const premium: SyncResponseBody['entitlements'] = [{ package: 'test', endsOn: '2027-06-30' }];
+  const wholeWay: SyncResponseBody['entitlements'] = [{ package: 'test', endsOn: '2027-06-30' }];
 
   beforeEach(() => {
     jest.spyOn(releases, 'bundledReleases').mockReturnValue([testRelease]);
   });
 
-  it('says it over the page to an account with the free version, with the way to Premium', async () => {
-    signedIn();
+  it.each([
+    ['an account with the free version', signedIn],
+    ['a learner without an account', () => undefined],
+  ])('says it over the page to %s, with the way to the offer', async (_learner, arrive) => {
+    arrive();
     await renderRouter(appDirectory, { initialUrl: '/exam' });
     await wait(0);
 
     await fireEvent.press(screen.getByTestId('exam-unlock'));
-    expectLock('Hela provet ingår i premium', 'Med premium är provet som det riktiga.', [
+    expectLock('Hela provet', '12 frågor på 10 minuter, som det riktiga.', [
       'Gratis, 10 frågor',
-      'Premium, 12 frågor',
+      'Hela vägen, 12 frågor',
     ]);
     await press('Inte nu');
     expect(screen.queryByTestId('lock-sheet')).toBeNull();
     expect(screen).toHavePathname('/exam');
 
     await fireEvent.press(screen.getByTestId('exam-unlock'));
-    await press('Se premium');
+    await press('Se Hela vägen');
     expect(screen).toHavePathname('/purchase');
     await press('Tillbaka');
     expect(screen).toHavePathname('/exam');
   });
 
   it('opens the road signs that were locked after the sign-in', async () => {
-    api.entitlements = premium;
+    api.entitlements = wholeWay;
     await renderRouter(appDirectory, { initialUrl: '/' });
     await press(/^Vägmärken, /);
 
     await fireEvent.press(screen.getByTestId('signs-unlock'));
-    expectLock('Alla skyltar ingår i premium', signInFirst);
-    await press('Logga in');
+    expectLock('Alla 12 vägmärken', 'Du ser vad varje skylt betyder.');
+    await press('Se Hela vägen');
+    await press(/Logga in$/);
     expect(screen).toHavePathname('/sign-in');
     await signInWithCode();
 
@@ -402,7 +406,7 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
     ).toBeOnTheScreen();
     expect(screen).toHavePathname('/signs');
     expect(screen.queryByTestId('signs-unlock')).toBeNull();
-    // The sign-in is gone, so back leads to the start screen.
+    // The sign-in and the offer are gone, so back leads to the start screen.
     await press('Tillbaka');
     expect(screen).toHavePathname('/');
   });
@@ -419,16 +423,17 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
   });
 
   it('goes back to the practice after the sign-in from its lock, which then offers the whole package', async () => {
-    api.entitlements = premium;
+    api.entitlements = wholeWay;
     await renderRouter(appDirectory, { initialUrl: '/practice' });
     const all = publishedQuestions(openStore(), 'test').length;
 
     await fireEvent.press(screen.getByTestId('practice-unlock'));
-    expectLock('Alla frågor ingår i premium', signInFirst, [
+    expectLock('Alla 90 frågor', 'Du får förklaringen till varje svar.', [
       'Gratis, 5 frågor',
-      'Premium, 90 frågor',
+      'Hela vägen, 90 frågor',
     ]);
-    await press('Logga in');
+    await press('Se Hela vägen');
+    await press(/Logga in$/);
     await signInWithCode();
 
     expect(
@@ -437,17 +442,18 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
       }),
     ).toBeOnTheScreen();
     expect(screen.queryByTestId('practice-unlock')).toBeNull();
-    // Premium opened it, so no lock says anything more.
+    // The access opened it, so no lock says anything more.
     await untilPopup();
     expect(screen.queryByTestId('lock-sheet')).toBeNull();
   });
 
   it('goes back to the exam after the sign-in from its lock, which then is the whole exam', async () => {
-    api.entitlements = premium;
+    api.entitlements = wholeWay;
     await renderRouter(appDirectory, { initialUrl: '/exam' });
 
     await fireEvent.press(screen.getByTestId('exam-unlock'));
-    await press('Logga in');
+    await press('Se Hela vägen');
+    await press(/Logga in$/);
     await signInWithCode();
 
     const { examFormat } = testRelease.package;
@@ -464,17 +470,20 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
     });
   });
 
-  it('says what premium holds to an account with the free version, back on the page of the lock', async () => {
+  it('leads an account with the free version back to the offer, and from there to the lock', async () => {
     await renderRouter(appDirectory, { initialUrl: '/exam' });
 
     await fireEvent.press(screen.getByTestId('exam-unlock'));
-    await press('Logga in');
+    await press('Se Hela vägen');
+    await press(/Logga in$/);
     await signInWithCode();
     await untilPopup();
 
+    expect(screen).toHavePathname('/purchase');
+    expect(screen.queryByTestId('lock-sheet')).toBeNull();
+    await press('Tillbaka');
     expect(screen).toHavePathname('/exam');
-    expectLock('Hela provet ingår i premium', 'Med premium är provet som det riktiga.');
-    expect(screen.getByRole('button', { name: 'Se premium' })).toBeOnTheScreen();
+    expect(screen.getByTestId('exam-unlock')).toBeOnTheScreen();
   });
 
   it('opens the coach about the question after the sign-in from its lock, also with the free version', async () => {
@@ -487,7 +496,7 @@ describe('TC-APP-220 a lock says why it is locked and what opens it (SWR-APP-262
     await press(locked('Fråga coachen'));
     expectLock('AI-coachen kräver ett konto', 'Med ett gratis konto kan du fråga direkt.', [
       'Gratis, 3 om dagen',
-      'Premium, 20 om dagen',
+      'Hela vägen, 20 om dagen',
     ]);
     await press('Logga in');
     await signInWithCode();

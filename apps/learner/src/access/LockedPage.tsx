@@ -17,14 +17,14 @@ import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 
 import { LockArt, lockColours, TwoVersions } from './LockExplained';
-import { signInFor, type LockedFunction, type PremiumLock } from './locks';
+import { offerFor, signInFor, type AccessLock, type LockedFunction } from './locks';
 import { useLockWords } from './lockWords';
 import { useAccess } from './useAccess';
 import { versionsOf } from './versions';
 
 interface LockedPageProps {
-  what: PremiumLock | 'progress';
-  /** The function that the page shows, which the sign-in opens after the sign-in (SWR-APP-152). */
+  what: AccessLock | 'progress';
+  /** The function that the page shows once it is open (SWR-APP-152, SWR-APP-312). */
   target?: LockedFunction;
 }
 
@@ -57,7 +57,7 @@ function Page({ what, target }: LockedPageProps) {
     score: t('start.progress'),
     progress: t('start.progress'),
   };
-  const signedOut = access === 'signed out';
+  const signsIn = access === 'signed out' && what === 'progress';
   return (
     <View style={[styles.page, { direction }]} testID="locked-page">
       <BookBar
@@ -93,11 +93,11 @@ function Page({ what, target }: LockedPageProps) {
             {holds === undefined ? null : <TwoVersions {...holds} look={look} />}
           </ScrollView>
           <BookFooter
-            label={signedOut ? t('account.signIn') : t('lock.seePremium')}
+            label={signsIn ? t('account.signIn') : t('lock.seeWholeWay')}
             onPress={() => {
-              router.push(signedOut ? signInFor(target) : '/purchase');
+              router.push(signsIn ? signInFor(target) : offerFor(target));
             }}
-            testID={signedOut ? 'lock-sign-in' : 'lock-premium'}
+            testID={signsIn ? 'lock-sign-in' : 'lock-whole-way'}
           />
         </>
       )}

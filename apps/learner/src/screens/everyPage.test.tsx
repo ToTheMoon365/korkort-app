@@ -1,10 +1,10 @@
 // Every page of the app as each of the three kinds of learner meets it: one
-// without an account, one with a free account and one with premium
+// without an account, one with a free account and one with access
 // (SWR-APP-001, SWR-APP-096, SWR-APP-262, SWR-APP-267). The pages come from
 // the app's folder of routes, so a new page fails here until it says what
 // each learner may open. The app is the development build without the API's
-// address, as it is tried on a phone, whose test server knows the premium
-// accounts (D-191).
+// address, as it is tried on a phone, whose test server knows the
+// accounts with access (D-191).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
@@ -35,18 +35,18 @@ if (testPackage === undefined || freeTier === undefined) {
 
 /** A question outside the free tier, the first moment of the plan that is not free, and a provision. */
 const free = new Set([...freeTier.practiceQuestions, ...freeTier.examQuestions]);
-const premiumQuestion = testPackage.questions.find(({ id }) => !free.has(id));
-const premiumMoment = [...testPackage.moments].sort((a, b) => a.plan - b.plan)[3];
+const lockedQuestion = testPackage.questions.find(({ id }) => !free.has(id));
+const lockedMoment = [...testPackage.moments].sort((a, b) => a.plan - b.plan)[3];
 const [provision] = testPackage.provisions;
-if (premiumQuestion === undefined || premiumMoment === undefined || provision === undefined) {
+if (lockedQuestion === undefined || lockedMoment === undefined || provision === undefined) {
   throw new Error('The test package has too little for the locks.');
 }
 
-/** The three kinds of learner, with the address that each signs in with. The test server knows the last as premium. */
+/** The three kinds of learner, with the address that each signs in with. The test server gives the last one access. */
 const learners = {
   'without an account': undefined,
   'with a free account': 'amina@exempel.se',
-  'with premium': 'haidar@test.se',
+  'with access': 'haidar@test.se',
 } as const;
 type Learner = keyof typeof learners;
 
@@ -57,15 +57,15 @@ type Meets = () => void | Promise<void>;
 const everybody = (meets: Meets): Record<Learner, Meets> => ({
   'without an account': meets,
   'with a free account': meets,
-  'with premium': meets,
+  'with access': meets,
 });
 
-/** The same check with what each learner meets: without an account, with a free account and with premium. */
+/** The same check with what each learner meets: without an account, with a free account and with access. */
 const each = <Shown,>(
   check: (shown: Shown) => void,
   signedOut: Shown,
   freeAccount: Shown,
-  premium: Shown,
+  access: Shown,
 ): Record<Learner, Meets> => ({
   'without an account': () => {
     check(signedOut);
@@ -73,8 +73,8 @@ const each = <Shown,>(
   'with a free account': () => {
     check(freeAccount);
   },
-  'with premium': () => {
-    check(premium);
+  'with access': () => {
+    check(access);
   },
 });
 
@@ -88,22 +88,22 @@ function button(name: string | RegExp) {
   expect(screen.getByRole('button', { name })).toBeOnTheScreen();
 }
 
-/** The page says that it is locked and why, and leads to the sign-in or to Premium. */
-function locked(title: string, way: 'Logga in' | 'Se premium') {
+/** The page says that it is locked and why, and leads to the sign-in or to the offer. */
+function locked(title: string, way: 'Logga in' | 'Se Hela vägen') {
   expect(screen.getByTestId('locked-page')).toBeOnTheScreen();
   header(title);
   button(way);
 }
 
-/** The lesson or the check of a moment that comes with premium. */
-const ofPremiumMoment = (page: 'lesson' | 'check'): Record<Learner, Meets> => ({
+/** The lesson or the check of a moment that comes with Hela vägen. */
+const ofLockedMoment = (page: 'lesson' | 'check'): Record<Learner, Meets> => ({
   'without an account': () => {
-    locked('Momentet ingår i premium', 'Logga in');
+    locked('Alla 9 moment', 'Se Hela vägen');
   },
   'with a free account': () => {
-    locked('Momentet ingår i premium', 'Se premium');
+    locked('Alla 9 moment', 'Se Hela vägen');
   },
-  'with premium': () => {
+  'with access': () => {
     expect(screen.getByTestId(page)).toBeOnTheScreen();
   },
 });
@@ -137,7 +137,7 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     // The road shows the five next moments, of which three are free.
     meets: each(
       (count: number) => {
-        expect(screen.queryAllByLabelText(/Låst, ingår i premium/)).toHaveLength(count);
+        expect(screen.queryAllByLabelText(/Låst, ingår i Hela vägen/)).toHaveLength(count);
       },
       2,
       2,
@@ -156,12 +156,12 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     ),
   },
   '/book/lesson': {
-    address: () => `/book/lesson?moment=${premiumMoment.id}`,
-    meets: ofPremiumMoment('lesson'),
+    address: () => `/book/lesson?moment=${lockedMoment.id}`,
+    meets: ofLockedMoment('lesson'),
   },
   '/book/check': {
-    address: () => `/book/check?moment=${premiumMoment.id}`,
-    meets: ofPremiumMoment('check'),
+    address: () => `/book/check?moment=${lockedMoment.id}`,
+    meets: ofLockedMoment('check'),
   },
   // The laws are open to everybody.
   '/book/provision': {
@@ -179,11 +179,11 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     ),
   },
   '/practice/session': {
-    // A link cannot open a question that comes with premium.
-    address: () => `/practice/session?scope=exam&questions=${premiumQuestion.id}`,
+    // A link cannot open a question that comes with Hela vägen.
+    address: () => `/practice/session?scope=exam&questions=${lockedQuestion.id}`,
     meets: each(
       (shows: boolean) => {
-        expect(screen.queryAllByText(premiumQuestion.text.sv)).toHaveLength(shows ? 1 : 0);
+        expect(screen.queryAllByText(lockedQuestion.text.sv)).toHaveLength(shows ? 1 : 0);
       },
       false,
       false,
@@ -236,12 +236,12 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     address: () => '/signs/group?id=sign-category-2',
     meets: {
       'without an account': () => {
-        locked('Alla skyltar ingår i premium', 'Logga in');
+        locked('Alla 12 vägmärken', 'Se Hela vägen');
       },
       'with a free account': () => {
-        locked('Alla skyltar ingår i premium', 'Se premium');
+        locked('Alla 12 vägmärken', 'Se Hela vägen');
       },
-      'with premium': () => {
+      'with access': () => {
         header('Testkategori 2');
         expect(screen.getAllByTestId(/^sign-test-sign-\d+$/)).toHaveLength(4);
       },
@@ -262,23 +262,23 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
       },
       'with a free account': () => {
         header('Här står du');
-        button(/^Med premium ser du hur nära godkänt du är\./u);
+        button(/^Med Hela vägen ser du hur nära godkänt du är\./u);
       },
-      'with premium': () => {
+      'with access': () => {
         header('Här står du');
         expect(screen.queryByTestId('progress-unlock')).toBeNull();
       },
     },
   },
   '/coach': {
-    address: () => `/coach?package=test&question=${premiumQuestion.id}&language=sv`,
+    address: () => `/coach?package=test&question=${lockedQuestion.id}&language=sv`,
     meets: {
       'without an account': () => {
         text('Logga in för att fråga coachen.');
         button('Logga in');
       },
       'with a free account': coachWith('3 frågor kvar idag'),
-      'with premium': coachWith('20 frågor kvar idag'),
+      'with access': coachWith('20 frågor kvar idag'),
     },
   },
   '/coach/conversations': {
@@ -289,9 +289,9 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
   '/purchase': {
     meets: each(
       text,
-      'Premium hör till ditt konto, så logga in.',
       'Du har gratisversionen.',
-      /^Du har premium till och med /,
+      'Du har gratisversionen.',
+      /^Du har Hela vägen till och med /,
     ),
   },
   '/settings': { meets: each(button, 'Logga in', 'Logga ut', 'Logga ut') },
@@ -373,9 +373,9 @@ describe('TC-APP-219 every page to every kind of learner', () => {
         secureItems().set('session.token', `test-session:${email}`);
         secureItems().set('session.email', email);
       }
-      if (learner === 'with premium') grantAccess();
+      if (learner === 'with access') grantAccess();
       if (route.startsWith('/exam/')) {
-        exam = takeExam({ right: 9, at: Date.now(), free: learner !== 'with premium' }).id;
+        exam = takeExam({ right: 9, at: Date.now(), free: learner !== 'with access' }).id;
       }
       await renderRouter(appDirectory, { initialUrl: address?.() ?? route });
       await settle();

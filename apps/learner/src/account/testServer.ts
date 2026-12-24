@@ -14,7 +14,7 @@
 //   sign-ins find the account, until the reset in the settings. No account
 //   has a chosen name, because the server keeps nothing of the learner's
 //   (SWR-API-108).
-// - The three premium accounts have access to every package of the build.
+// - Three accounts have access to every package of the build.
 //   Every other account studies the free version.
 // - It takes the learner's answers and reports without keeping them, and
 //   sells nothing, as the API before the launch (D-145).
@@ -45,7 +45,7 @@ export const testServerUrl = 'https://test.teoriproffs.invalid';
 export const testCodes = { right: '123456', blocked: '000000', offline: '111111' } as const;
 
 /** The accounts with access to the whole package, which the PO tests with (D-191). */
-export const premiumAccounts: readonly string[] = [
+export const accountsWithAccess: readonly string[] = [
   'haidar@test.se',
   'saif@test.se',
   'test_tp@test.se',
@@ -56,7 +56,7 @@ const answerTime = 800;
 /** At most this many codes in an hour, as at the API. */
 const codesPerHour = 5;
 const hour = 60 * 60 * 1000;
-/** How many days a premium account has left, which stays the same every day. */
+/** How many days such an account has left, which stays the same every day. */
 const accessDays = 90;
 
 /** The addresses that have signed in on this phone, in the key-value store, which the reset empties. */
@@ -88,7 +88,7 @@ const tokenOf = (email: string): string => `test-session:${email}`;
 
 /** The packages of the build that the account of the session has access to, with the last day. */
 function entitlementsOf(authorization: string | undefined, now: number) {
-  if (!premiumAccounts.some((email) => authorization === `Bearer ${tokenOf(email)}`)) return [];
+  if (!accountsWithAccess.some((email) => authorization === `Bearer ${tokenOf(email)}`)) return [];
   const last = new Date(now);
   last.setDate(last.getDate() + accessDays);
   return Object.keys(developmentPackageNames()).map((id) => ({

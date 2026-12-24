@@ -241,12 +241,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
             testID: 'access-ended-ok',
           }}
           quiet={{
-            label: t('lock.seePremium'),
+            label: t('lock.seeWholeWay'),
             onPress: () => {
               setEnded([]);
               router.push('/purchase');
             },
-            testID: 'access-ended-premium',
+            testID: 'access-ended-whole-way',
           }}
           testID="access-ended"
         >

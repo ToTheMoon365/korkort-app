@@ -722,23 +722,23 @@ describe('the test coach of a development build (D-177)', () => {
     await untilPopup();
     expect(screen.getByRole('header', { name: 'Dagens frågor är slut' })).toBeOnTheScreen();
     expect(screen.getByTestId('lock-text')).toHaveTextContent(
-      'Nya frågor imorgon, och fler med premium.',
+      'Du får nya imorgon, eller fler redan nu.',
     );
     expect(screen.getByLabelText('Gratis, 3 om dagen')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Premium, 20 om dagen')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Hela vägen, 20 om dagen')).toBeOnTheScreen();
 
     await press('Inte nu');
     expect(screen.queryByText('Dagens frågor är slut')).toBeNull();
     expect(screen.getByLabelText('Vad undrar du om frågan?')).toHaveProp('editable', false);
     expect(screen.getByRole('button', { name: 'Skicka' })).toBeDisabled();
-    // The box of the limit keeps the way to premium.
-    await press('Se premium');
-    expect(screen.getByRole('header', { name: 'Premium' })).toBeOnTheScreen();
+    // The box of the limit keeps the way to the offer.
+    await press('Se Hela vägen');
+    expect(screen).toHavePathname('/purchase');
   });
 
-  it('TC-APP-188 says to a learner with premium only that new questions come tomorrow', async () => {
+  it('TC-APP-188 says to a learner with Hela vägen only that new questions come tomorrow', async () => {
     jest.useFakeTimers({ now: new Date(2026, 11, 22, 10, 0) });
-    // The test server answers for one of the premium accounts (D-191).
+    // The test server answers for one of the accounts with access (D-191).
     secureItems().set('session.token', 'test-session:haidar@test.se');
     secureItems().set('session.email', 'haidar@test.se');
     grantAccess();
@@ -750,10 +750,10 @@ describe('the test coach of a development build (D-177)', () => {
 
     expect(screen.getByTestId('lock-text')).toHaveTextContent('Du får nya frågor imorgon.');
     expect(screen.queryByTestId('lock-versions')).toBeNull();
-    expect(screen.queryByTestId('lock-premium')).toBeNull();
+    expect(screen.queryByTestId('lock-whole-way')).toBeNull();
     await press('OK');
     expect(screen.queryByText('Dagens frågor är slut')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Se premium' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Se Hela vägen' })).toBeNull();
   });
 });
 

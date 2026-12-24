@@ -1,7 +1,7 @@
 // The groups of road signs on S18 (D-196): each with its typical sign, whose
 // shape and colour the learner sees on the road, its name, and a bar of the
 // signs that the learner knows. In the free version, the groups that come
-// with premium have a lock on the corner of their tile (SWR-APP-267).
+// with Hela vägen have a lock on the corner of their tile (SWR-APP-267).
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -66,7 +66,7 @@ function GroupRow({ group, onPress }: { group: SignGroup; onPress: () => void })
       accessibilityLabel={
         open
           ? t('signs.page.groupSpoken', { group: name.text, known: counts.known, total })
-          : t('access.lockedPremium', { name: `${name.text}, ${count}` })
+          : t('access.lockedWholeWay', { name: `${name.text}, ${count}` })
       }
       onPress={onPress}
       style={[
@@ -120,7 +120,7 @@ function GroupRow({ group, onPress }: { group: SignGroup; onPress: () => void })
   );
 }
 
-/** The lock on the outer corner of the tile of a sign or a group that comes with premium. */
+/** The lock on the outer corner of the tile of a sign or a group that comes with Hela vägen. */
 export function LockCorner({ size }: { size: number }) {
   return (
     <CornerMark size={size} fill={look.pill} round={0.25}>

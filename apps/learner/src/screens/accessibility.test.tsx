@@ -296,13 +296,13 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
-  it('Premium: what the versions hold, with premium and with the free version, and the outcome of a purchase', async () => {
+  it('Hela vägen: what the versions hold, with access and with the free version, and the outcome of a purchase', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByText('Du har premium till och med 31 december 2099.');
+    await screen.findByText('Du har Hela vägen till och med 31 december 2099.');
     await checkShown();
     await screen.unmount();
 
@@ -310,8 +310,8 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
     await screen.findByText('Du har gratisversionen.');
     await checkShown();
-    await press('Skaffa premium');
-    await screen.findByText(/^Köp|^Premium går|^Det gick inte/);
+    await press('Skaffa Hela vägen');
+    await screen.findByText(/^Köp|^Hela vägen går|^Det gick inte/);
     await checkShown();
   });
 

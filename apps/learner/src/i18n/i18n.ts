@@ -7,6 +7,7 @@ import i18next, { type i18n as I18n, type Resource } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import { defaultLanguage, type Language } from './languages';
+import { numbersInTexts } from './numbers';
 import ar from './texts/ar.json';
 import en from './texts/en.json';
 import so from './texts/so.json';
@@ -24,17 +25,20 @@ const resources: Resource = Object.fromEntries(
  */
 export function createI18n(language: Language, ownTexts: Resource = resources): I18n {
   const instance = i18next.createInstance();
-  void instance.use(initReactI18next).init({
-    resources: ownTexts,
-    lng: language,
-    // The build check keeps every language complete. Should a text still be
-    // missing, Swedish is better than showing the key.
-    fallbackLng: defaultLanguage,
-    // The texts are bundled, so the translator is ready at once and the first
-    // frame already shows the right language.
-    initAsync: false,
-    // React escapes the texts itself.
-    interpolation: { escapeValue: false },
-  });
+  void instance
+    .use(initReactI18next)
+    .use(numbersInTexts)
+    .init({
+      resources: ownTexts,
+      lng: language,
+      // The build check keeps every language complete. Should a text still be
+      // missing, Swedish is better than showing the key.
+      fallbackLng: defaultLanguage,
+      // The texts are bundled, so the translator is ready at once and the first
+      // frame already shows the right language.
+      initAsync: false,
+      // React escapes the texts itself.
+      interpolation: { escapeValue: false, alwaysFormat: true },
+    });
   return instance;
 }

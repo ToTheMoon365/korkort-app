@@ -1,7 +1,6 @@
 // The parts of what explains a lock (C52, D-193), which the popup and the page
 // of a locked part share: the part's drawing with a lock as its corner mark,
-// and what the free version and premium hold, side by side as equal halves.
-import Lock from 'lucide-react-native/icons/lock';
+// and what the free version and Hela vägen hold, side by side as equal halves.
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Circle, Ellipse, Path, SvgXml } from 'react-native-svg';
@@ -9,7 +8,6 @@ import { Circle, Ellipse, Path, SvgXml } from 'react-native-svg';
 import type { CoachPart } from '../coach/coachPart';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { Icon } from '../design/Icon';
 import { colours, meaningColours } from '../design/tokens';
 import { PartDrawing, Tile } from '../home/PartDrawing';
 import { partColours, progressColours, type PartColours } from '../home/parts';
@@ -120,14 +118,14 @@ function ProgressDrawing({ size }: { size: number }) {
   );
 }
 
-/** What the free version and premium hold, side by side as equal halves, with a lock on the half that is locked. */
+/** What the free version and Hela vägen hold, side by side as equal halves. */
 export function TwoVersions({
   free,
-  premium,
+  whole,
   look,
 }: {
   free: string;
-  premium: string;
+  whole: string;
   look: PartColours;
 }) {
   const { t } = useTranslation();
@@ -135,7 +133,7 @@ export function TwoVersions({
   return (
     <View style={[styles.versions, { gap: 10 * fit, marginTop: 16 * fit }]} testID="lock-versions">
       <Version name={t('lock.free')} holds={free} />
-      <Version name={t('lock.premium')} holds={premium} look={look} />
+      <Version name={t('lock.wholeWay')} holds={whole} look={look} />
     </View>
   );
 }
@@ -158,20 +156,15 @@ function Version({ name, holds, look }: { name: string; holds: string; look?: Pa
         },
       ]}
     >
-      <View style={[styles.name, { gap: 6 * fit }]}>
-        <AppText style={[styles.nameText, { color: look?.ink ?? colours.mutedText }]}>
-          {name}
-        </AppText>
-        {look === undefined ? null : <Icon icon={Lock} colour={ink} size={13} strokeWidth={2.6} />}
-      </View>
+      <AppText style={[styles.name, { color: look?.ink ?? colours.mutedText }]}>{name}</AppText>
       <Count text={holds} colour={ink} />
     </View>
   );
 }
 
-/** A count in words, such as 304 frågor, whose number stands out. */
+/** A count in words, such as 2 140 frågor, whose number stands out. */
 function Count({ text, colour }: { text: string; colour: string }) {
-  const [, before = '', number, after = ''] = /^(\D*)(\d+)(.*)$/su.exec(text) ?? [];
+  const [, before = '', number, after = ''] = /^(\D*)(\d+(?:[\s,.]\d{3})*)(.*)$/su.exec(text) ?? [];
   if (number === undefined)
     return <AppText style={[styles.count, { color: colour }]}>{text}</AppText>;
   return (
@@ -195,10 +188,6 @@ const styles = StyleSheet.create({
     boxShadow: '0 1px 2px rgba(30, 42, 59, 0.05), 0 6px 16px rgba(30, 42, 59, 0.06)',
   },
   name: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  nameText: {
     fontSize: 14,
     fontWeight: '600',
   },

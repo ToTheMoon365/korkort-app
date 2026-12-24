@@ -10,13 +10,13 @@ import { colours } from '../design/tokens';
 import type { PartColours } from '../home/parts';
 
 interface UnlockRowProps {
-  /** What the learner gets, such as Logga in för hela provet. */
+  /** What the learner gets, such as Lås upp hela provet. */
   title: string;
   /** What it holds, or what is free meanwhile. */
   line: string;
   /** The colours of the part whose page the row stands on. */
   look: PartColours;
-  /** Opens the sign-in, or access and purchase when the account has no access. */
+  /** Opens the popup of the lock (C52). */
   onPress: () => void;
   testID: string;
 }

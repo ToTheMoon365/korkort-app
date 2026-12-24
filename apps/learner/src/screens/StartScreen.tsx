@@ -418,7 +418,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   }
   function labelOf(part: Part, name: string, line: string, flag?: string): string {
     return locks[part] === 'locked'
-      ? t('access.lockedPremium', { name })
+      ? t('access.lockedWholeWay', { name })
       : [name, line, flag].filter((words) => words !== undefined && words !== '').join(', ');
   }
   const rows = shown.flatMap((part): PartRow[] => {
@@ -618,7 +618,7 @@ interface StepView {
   label?: string;
   title: string;
   meta?: string;
-  /** Whether the step comes with premium, so that the button says why (SWR-APP-262). */
+  /** Whether the step comes with Hela vägen, so that the button says why (SWR-APP-262). */
   locked?: boolean;
   why: string;
   bring?: string | undefined;

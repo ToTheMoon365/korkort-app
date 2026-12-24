@@ -18,7 +18,7 @@ interface AccessGateProps {
   what: 'practice' | 'exam' | 'signs';
   /** Whether the page belongs to the free tier too, as practice and the exam simulation do (SWR-APP-096). */
   freeTier?: boolean;
-  /** The function that the page shows, which the sign-in opens after the sign-in (SWR-APP-152). */
+  /** The function that the page shows once it is open (SWR-APP-152, SWR-APP-312). */
   target?: LockedFunction;
 }
 
@@ -44,7 +44,7 @@ export function ProgressGate({ children }: { children: ReactNode }) {
 /**
  * Why the learner may not study now, at the foot of Home when the package has
  * no free tier, with the way to sign in when nobody is signed in, and to
- * Premium when the account has none. Nothing while the app checks.
+ * the offer when the account has none. Nothing while the app checks.
  */
 export function AccessNotice({ access }: { access: Access }) {
   const { t } = useTranslation();
@@ -55,7 +55,7 @@ export function AccessNotice({ access }: { access: Access }) {
     <View style={styles.notice} testID="access-notice">
       <AppText>{t(signedOut ? 'access.signedOut' : 'access.none')}</AppText>
       <Button
-        label={signedOut ? t('account.signIn') : t('lock.seePremium')}
+        label={signedOut ? t('account.signIn') : t('lock.seeWholeWay')}
         onPress={() => {
           router.push(signedOut ? '/sign-in' : '/purchase');
         }}

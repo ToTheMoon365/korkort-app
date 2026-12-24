@@ -43,6 +43,19 @@ describe('plural forms (SWR-APP-059)', () => {
   });
 });
 
+describe('numbers in the texts', () => {
+  it('have their thousands apart, as each language writes them', () => {
+    const written = (language: Language) =>
+      createI18n(language).t('lock.practice.title', { number: 2140 });
+
+    expect(written('sv')).toBe('Alla 2\u00a0140 frågor');
+    expect(written('en')).toBe('All 2,140 questions');
+    expect(written('ar')).toBe('كل الأسئلة الـ2,140');
+    expect(written('so')).toBe('Dhammaan 2,140 su’aalood');
+    expect(createI18n('sv').t('lock.practice.title', { number: 304 })).toBe('Alla 304 frågor');
+  });
+});
+
 describe('the interface texts', () => {
   it('are in the chosen language', () => {
     expect(createI18n('so').t('settings.title')).toBe('Dejinta');

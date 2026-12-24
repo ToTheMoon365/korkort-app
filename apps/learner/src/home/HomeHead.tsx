@@ -476,7 +476,7 @@ export function HomeHead({
 
 /**
  * What the head says without a likely score: how many answers are left until
- * the first picture, or that premium shows it.
+ * the first picture, or that Hela vägen shows it.
  */
 function beforeScore(t: TFunction, standing: Exclude<Standing, { kind: 'score' }>): string {
   switch (standing.kind) {
@@ -484,8 +484,8 @@ function beforeScore(t: TFunction, standing: Exclude<Standing, { kind: 'score' }
       return standing.answers === 0
         ? t('home.firstPicture', { count: standing.left })
         : t('home.firstPictureLeft', { count: standing.left });
-    case 'premium':
-      return t('home.withPremium');
+    case 'free':
+      return t('home.withWholeWay');
     case 'unknown':
       return t('home.noScore');
   }

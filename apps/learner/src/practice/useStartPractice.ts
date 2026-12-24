@@ -40,7 +40,7 @@ export function useStartPractice(
         explainLock({ what: 'practiceUsedUp', target, again: start, byItself });
         return;
       }
-      // Such as the mistakes of an exam that the learner took with premium.
+      // Such as the mistakes of an exam that the learner took with access.
       const open = bringsNew(scope) ? free : openQuestionsOf(db, packageId, offer);
       if (sessionQuestions(scope, open, events, savedQuestionIds(db, packageId)).length === 0) {
         explainLock({ what: 'practice', target });

@@ -362,10 +362,10 @@ describe('the sync of a signed-in device (WP-026)', () => {
     await wait(25_000);
     // It comes by itself, so it waits for half a second without another window.
     await wait(500);
-    expect(screen.getByRole('header', { name: 'Premium har upphört' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Hela vägen har tagit slut' })).toBeOnTheScreen();
     expect(
       screen.getByText(
-        'Din premium för körkort B gäller inte längre. Dina svar och framsteg finns kvar.',
+        'Du har inte längre tillgång till körkort B. Dina svar och framsteg finns kvar.',
       ),
     ).toBeOnTheScreen();
 

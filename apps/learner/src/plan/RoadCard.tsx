@@ -186,7 +186,7 @@ export function RoadCard({
               accessibilityRole="button"
               accessibilityLabel={
                 road.now.locked
-                  ? t('access.lockedPremium', { name: nameOf(road.now) })
+                  ? t('access.lockedWholeWay', { name: nameOf(road.now) })
                   : [
                       t('plan.session.now'),
                       nameOf(road.now),
@@ -231,7 +231,7 @@ export function RoadCard({
             accessibilityRole="button"
             accessibilityLabel={
               moment.locked
-                ? t('access.lockedPremium', { name: nameOf(moment) })
+                ? t('access.lockedWholeWay', { name: nameOf(moment) })
                 : `${nameOf(moment)}, ${areaName(moment.testArea)}`
             }
             accessibilityHint={moment.locked ? undefined : t('plan.sheet.hintStep')}
