@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -313,18 +313,19 @@ rationale: Trafikverket offers adapted tests with extended time, for example for
 
 ### SYS-019 One question per knowledge point
 
-The system shall not include two questions with the same knowledge point in one exam simulation.
+While the questions of a test area that are new to the learner have other knowledge points, the system shall not include two questions with the same knowledge point in one exam simulation.
 
 ```req
 id: SYS-019
 title: One question per knowledge point
 type: functional
-status: approved
+status: review
 priority: should
 phase: pilot
 parents: STK-005
+sources: D-202
 verification: test
-rationale: The competitor's final exam had two questions about the same fact, which wastes test coverage.
+rationale: The competitor's final exam had two questions about the same fact, which wastes test coverage. A question that the learner has had before wastes more of it, because the learner may know its answer by heart, so a new question goes first.
 ```
 
 ## 4. Adaptive practice and readiness
@@ -1700,3 +1701,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.8 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
 | 1.9 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 shows the likely score over time, and SYS-028 shows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. Both are in review until the PO has tested the page on the phone (WP-073). |
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
+| 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |

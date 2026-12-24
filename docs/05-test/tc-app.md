@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.87
+version: 1.88
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -724,12 +724,12 @@ status: draft
 
 ### TC-APP-247 Questions of a new exam simulation
 
-Take whole exam simulations after each other from the test package, some with questions left without an answer, after some practice, until each test area has run out of new questions. Ask the core for the likely score each time, and once more after a mistake has been put right, after a known rule went wrong, and for a rule without other questions. Expected: no question comes that the learner has met, in practice or in an exam simulation, with or without an answer, while the test area has others. After that, those met longest ago come. The likely score rests on these questions: it rises when the mistake is put right and falls when the rule goes wrong, a right answer never lowers it, and it stays as it was for the rule without other questions.
+Take whole exam simulations after each other from the test package, some with questions left without an answer, after some practice, until each test area has run out of new questions. Repeat with a test area whose questions are about fewer knowledge points than the exam has questions there. Ask the core for the likely score each time, and once more after a mistake has been put right, after a known rule went wrong, and for a rule without other questions. Expected: no question comes that the learner has met, in practice or in an exam simulation, with or without an answer, while the test area has others, and two about the same knowledge point come only when the new ones are about too few. After that, those met longest ago come, and no exam simulation shares a question with the one before it. The likely score rests on these questions: it rises when the mistake is put right and falls when the rule goes wrong, a right answer never lowers it, and it stays as it was for the rule without other questions.
 
 ```test
 id: TC-APP-247
 title: Questions of a new exam simulation
-verifies: SWR-APP-297, SWR-APP-031, SYS-012
+verifies: SWR-APP-297, SWR-APP-023, SWR-APP-031, SYS-012, SYS-019
 level: component
 status: draft
 ```
@@ -3152,3 +3152,4 @@ status: passed
 | 1.85 | 2026-12-24 | WP-073, D-199, D-200: TC-APP-237 to TC-APP-244 test the chance to pass in words, the likely score over time, Framsteg with a likely score, before the first picture and in the free version, a test area in its sheet, what the button starts, the report of the real test and how the app counts (SWR-APP-286 to SWR-APP-295). TC-APP-025 to TC-APP-027 follow the new page and the one figure of each test area, and TC-APP-220 presses the lock on Framsteg too. They are drafts until the page is built. |
 | 1.86 | 2026-12-24 | WP-073: TC-APP-239 also tests how the page grows out of the head of Home and goes back into it (D-200). TC-APP-173 ends a session that began on Home and one that began on Framsteg too, because Klar goes back to where the session began (D-175). It passed: the tests named after it in `apps/learner/src/screens/practice.test.tsx`, and the one of the button of Framsteg in `progress.test.tsx`. |
 | 1.87 | 2026-12-24 | WP-073, WP-162, D-201, D-202: TC-APP-245 to TC-APP-250 test that every answer counts, the mix of questions, the questions of a new exam simulation, the order of the answer options, steps and rounds after each other, and pages that show the study now (SWR-APP-296 to SWR-APP-300). TC-APP-020 to TC-APP-022 and TC-APP-024 follow the changed SWR-APP-025 to SWR-APP-028 and SWR-APP-031. TC-APP-026, TC-APP-027, TC-APP-174, TC-APP-238 and TC-APP-242 count answers, and TC-APP-174 also ends a session that leaves the share as it was. Their automated tests pass, and they stay drafts until the PO has tested them on the phone. TC-APP-146 passes again in the analysis of 1,000 learners at each level with the new mix: of the learners whose test is 21 days or more ahead, 91.0 % who had just begun, 94.4 % who had studied some and 96.9 % whose test was soon are provklar on the test day. That is a little less than in 1.56, because the estimate no longer counts the practised questions that the learner knows by heart. TC-APP-024 tests each fifth of the learners only with the large bank: with 300 questions that have run out, the mean holds, but the learners with the lowest estimates get up to 19 percentage points too little. |
+| 1.88 | 2026-12-24 | WP-162, D-202: TC-APP-247 also takes exam simulations from a test area with few knowledge points, and expects no question from the exam before. The preview of car B, which has 304 questions about 151 knowledge points, had shown that two in a row shared about 9 of 70 questions. TC-APP-024 and TC-APP-146 pass again after the change. In TC-APP-146, 92.5 % of the learners who had just begun, 96.8 % of those who had studied some and 97.5 % of those whose test was soon are provklar on the test day, of 1,000 at each level and with the test 21 days or more ahead. Its automated test runs 100 learners at each level, which vary by chance between 87 and 97 %, so it lets a sample be two standard errors under the target, and the analysis of 1,000 keeps the target of 90 %. In place of what 1.87 says about 300 questions that have run out: the mean estimate is 3 to 4 percentage points too low there, and up to 16 for the learners with the lowest estimates. |

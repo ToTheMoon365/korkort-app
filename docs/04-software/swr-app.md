@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.89
+version: 1.90
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -605,18 +605,19 @@ rationale: Trafikverket offers adapted tests with extended time, for example for
 
 ### SWR-APP-023 One question per knowledge point
 
-The core shall not select two questions with the same knowledge point for one exam simulation.
+While the questions of a test area that the core selects first (SWR-APP-297) have other knowledge points, the core shall not select two questions with the same knowledge point for one exam simulation.
 
 ```req
 id: SWR-APP-023
 title: One question per knowledge point
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-019
+sources: D-202
 verification: test
-rationale: Two questions about the same fact waste test coverage.
+rationale: Two questions about the same fact waste test coverage. The content checks give each test area enough knowledge points for an exam (SWR-CMS-009), so it takes two about one only when the learner has few new questions left.
 ```
 
 In SWR-APP-241 to SWR-APP-252, the learner's exams are the submitted exam simulations on the device of the kind that the learner may start: whole exams with access to the package, and free exams without it (SWR-APP-096). A missed question is one that the learner answered wrong or left without an answer.
@@ -1251,7 +1252,7 @@ rationale: Two questions about the same rule feel like the same question, also w
 
 ### SWR-APP-297 New questions in an exam simulation
 
-The core shall assemble an exam simulation (SWR-APP-012) from the questions of each test area that the learner has never met, and add those met longest ago only when these are too few. A question that the learner left without an answer in a submitted exam simulation shall count as met.
+The core shall assemble an exam simulation (SWR-APP-012) from the questions of each test area that the learner has never met. When these are too few, it shall add those met longest ago, and leave out the latest ones, as many as the exam has of the area, while there are others. A question that the learner left without an answer in a submitted exam simulation shall count as met.
 
 ```req
 id: SWR-APP-297
@@ -1263,7 +1264,7 @@ phase: pilot
 parents: SYS-012, SYS-228
 sources: D-202
 verification: test
-rationale: The real test asks questions that the learner has never met. Before D-202 an exam simulation was a random choice, so two in a row shared about 16 of 70 questions, and practised questions made the result better than the real one would be.
+rationale: The real test asks questions that the learner has never met. Before D-202 an exam simulation was a random choice, so two in a row shared about 16 of 70 questions, and practised questions made the result better than the real one would be. With the latest ones left out, two in a row share none as long as the test area has twice as many questions as the exam, also when the new ones have run out.
 ```
 
 ### SWR-APP-298 Answer options in a new order
@@ -5203,3 +5204,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). The name is Teoriproffs in place of the working name, and the state of a learner who would pass the test is named provklar (WP-159). |
 | 1.88 | 2026-12-24 | D-199, D-200, the flow and the design of Framsteg that the PO approved in chat: SWR-APP-286 to SWR-APP-295 show the chance to pass as times of ten, where the learner stands against the pass mark, the likely score over time, a test area in its sheet with the moments behind its mistakes, what the button starts, the page before the first picture and in the free version, the way to the report, and how the app counts. SWR-APP-032 shows the shares from the 20th answer on, and SWR-APP-034 follows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. They are in review until the PO has tested the page on the phone (WP-073). |
 | 1.89 | 2026-12-24 | D-201 and D-202, which the PO asked for in chat after a test on the phone. Every answer counts towards the first likely score and the chance to pass, except in the free version, where each question counts once: SWR-APP-033, SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-288, SWR-APP-292 and SWR-APP-293. The end of a session says a share that did not change once (SWR-APP-218). Practice brings new questions first and keeps the 20 questions between two of the same over the sessions of a sitting (SWR-APP-025 to SWR-APP-028), and the estimate is for the questions that an exam simulation would take now (SWR-APP-031). SWR-APP-296 to SWR-APP-300 are new: rules and test areas apart, new questions in an exam simulation, answer options in a new order, steps and rounds without what just came, which changes SWR-APP-272, and pages that show the study now. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
+| 1.90 | 2026-12-24 | D-202: SWR-APP-297 leaves out the latest questions, so that two exam simulations in a row share none when the new ones have run out, and SWR-APP-023 lets a second question about a knowledge point come when the new ones are about too few. With the preview of car B, which has 304 questions about 151 knowledge points, two in a row had shared about 9 of 70 questions, and now share none. Both are in review until the PO has tested them on the phone (WP-162). |
