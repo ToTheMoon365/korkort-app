@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.88
+version: 1.89
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -153,34 +153,34 @@ rationale: Targeted repetition of mistakes is the simplest form of adaptive prac
 
 ### SWR-APP-213 Card on top of Övning
 
-The app shall show on top of Övning (S43) the practice that the page's main button starts: questions from every test area until the learner has answered 20 questions of the package, then the test area with the lowest expected share of right answers, and an exam simulation once the expected share of every test area is at or over the pass mark's share of the scored questions. In the free version, it shall show the free questions and how many of them have an answer.
+The app shall show on top of Övning (S43) the practice that the page's main button starts: questions from every test area until the learner's 20th answer (SWR-APP-175), then the test area with the lowest expected share of right answers, and an exam simulation once the expected share of every test area is at or over the pass mark's share of the scored questions. In the free version, it shall show the free questions and how many of them have an answer.
 
 ```req
 id: SWR-APP-213
 title: Card on top of Övning
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
-sources: D-163, D-175, D-193
+sources: D-163, D-175, D-193, D-201
 verification: test
 rationale: The learner starts the practice that helps most now with one tap, and the card says why (D-175). The 20 answers are those after which Home shows the likely score (SWR-APP-175), and the shares are that estimate's.
 ```
 
 ### SWR-APP-214 Test areas on Övning
 
-The app shall list each test area of the package on Övning (S43): in the package's order with its number of questions that the learner may practise until the learner has answered 20 questions of the package, and from then on with its expected share of right answers on a bar against the pass mark, as SWR-APP-212 shows it, the lowest share first.
+The app shall list each test area of the package on Övning (S43): in the package's order with its number of questions that the learner may practise until the learner's 20th answer (SWR-APP-175), and from then on with its expected share of right answers on a bar against the pass mark, as SWR-APP-212 shows it, the lowest share first.
 
 ```req
 id: SWR-APP-214
 title: Test areas on Övning
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-028, SYS-001
-sources: D-173, D-175, D-193
+sources: D-173, D-175, D-193, D-201
 verification: test
 rationale: The learner sees the weak and the strong areas where they choose what to practise, in the colours of Här står du (D-173).
 ```
@@ -289,17 +289,17 @@ rationale: The learner sees what the session gave and where its mistakes went (D
 
 ### SWR-APP-218 Gain of a session
 
-When the learner had answered 20 questions of the package before a practice session, its end (S44) shall show the expected share of right answers before and after the session on a bar against the pass mark, with the change in percentage points, of the session's test area, or of all test areas together for a session that was not of one test area.
+When a practice session began after the learner's 20th answer (SWR-APP-175), its end (S44) shall show the expected share of right answers before and after the session on a bar against the pass mark, with the change in percentage points, of the session's test area, or of all test areas together for a session that was not of one test area. When the session left the share as it was, the end shall say the share once.
 
 ```req
 id: SWR-APP-218
 title: Gain of a session
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-020, SYS-028
-sources: D-175
+sources: D-175, D-201
 verification: test
 rationale: The learner sees that the practice moves the share that Övning and Home show (D-175). Before the 20th answer the estimate is not shown (SWR-APP-175), and the first result on Home marks the 20th answer (SWR-APP-182).
 ```
@@ -896,68 +896,70 @@ rationale: Adaptive selection and readiness both build on knowing what the learn
 
 ### SWR-APP-025 Adaptive selection
 
-In adaptive practice, the core shall select the next question from the questions due for repetition and the questions with a mastery estimate below a configured threshold, with a default of 0.8, whenever such questions are available, and from the other questions only when none are.
+In adaptive practice, while the scope of the session has questions that the learner has never answered, the core shall begin a session with one of these new questions and select at least two of them between two questions that the learner has answered before. A question answered before shall be one whose latest answer was wrong, or else one due for repetition. Once no new question is left, the core shall select these first, then the questions with a mastery estimate below a configured threshold, with a default of 0.8, and the others only when none of these are available, each time among those that the learner had longest ago.
 
 ```req
 id: SWR-APP-025
 title: Adaptive selection
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
-parents: SYS-021
-sources: D-009
+parents: SYS-021, SYS-228
+sources: D-009, D-202
 verification: test
-rationale: Practice time goes to what the learner does not yet know.
+rationale: Practice time goes to what the learner does not yet know, and that is above all the questions that the learner has not met (D-202). A mistake still comes back before a question that is only due, and one question in three leaves room for both.
 ```
 
 ### SWR-APP-026 Repetition after a correct answer
 
-After a correct answer, the core shall schedule the question for repetition after a longer interval than the previous interval for that question.
+After a correct answer, the core shall schedule the question for repetition after 7 days when it was the learner's first answer to the question, and otherwise after a longer interval than the question's previous one, which is 1 day after the first correct answer to a question that was answered wrongly.
 
 ```req
 id: SWR-APP-026
 title: Repetition after a correct answer
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-022
+sources: D-202
 verification: test
-rationale: Spaced repetition counters forgetting.
+rationale: Spaced repetition counters forgetting. A question that the learner had right at the first try would only feel like the same question the next day, so it rests a week, and then 18 and 45 days (D-202).
 ```
 
 ### SWR-APP-027 Repetition after a wrong answer
 
-After a wrong answer in adaptive practice, the core shall make the question due again after 20 further questions in the same session, or at the start of the next session if the session ends first.
+After a wrong answer in adaptive practice, the core shall make the question due again after 20 further questions, also when the learner begins a new session, or once the learner has given no answer for an hour.
 
 ```req
 id: SWR-APP-027
 title: Repetition after a wrong answer
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-022, SYS-023
+sources: D-202
 verification: test
-rationale: Mistakes come back soon, without breaking the rule against immediate repeats.
+rationale: Mistakes come back soon, without breaking the rule against immediate repeats. Until D-202 a new session began with the mistakes of the one before, so a learner who went out and in again got the same questions at once.
 ```
 
 ### SWR-APP-028 No immediate repeats
 
-In adaptive practice, the core shall not select a question that was shown among the previous N questions of the session, where N is 20, or one fewer than the number of questions in the session's scope when the scope has 20 questions or fewer.
+In adaptive practice, the core shall not select a question among the learner's previous N questions, where N is 20, or one fewer than the number of questions in the session's scope when the scope has 20 questions or fewer. The previous questions shall count over the sessions of a sitting, which lasts until the learner has given no answer for an hour.
 
 ```req
 id: SWR-APP-028
 title: No immediate repeats
 type: functional
-status: verified
+status: review
 priority: must
 phase: pilot
 parents: SYS-023
-sources: D-009
+sources: D-009, D-202
 verification: test
-rationale: Repetitive questions are the PO's main complaint about existing apps (D-009).
+rationale: Repetitive questions are the PO's main complaint about existing apps (D-009). A learner who goes out of a session and in again at once is still in the same sitting, so the rule holds from one session to the next (D-202).
 ```
 
 ### SWR-APP-029 Mark a guess
@@ -994,18 +996,19 @@ rationale: A correct guess is weaker evidence of knowledge.
 
 ### SWR-APP-031 Readiness estimate
 
-The core shall estimate the probability that the learner passes an exam assembled by the package's exam format, from the learner's mastery estimates and the results of the learner's exam simulations in the last 30 days.
+The core shall estimate the probability that the learner passes an exam simulation assembled at that time (SWR-APP-297) by the package's exam format, from the learner's first answers to new questions, the mastery estimates of the questions and of their knowledge points, and the results of the learner's exam simulations in the last 30 days.
 
 ```req
 id: SWR-APP-031
 title: Readiness estimate
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-025
+sources: D-201, D-202
 verification: test
-rationale: Learners want to know when to book the test.
+rationale: Learners want to know when to book the test. The real test asks questions that the learner has never met, and so does a new exam simulation, so the estimate rests on how the learner answers new questions and not on the practised ones that the learner knows by heart. What the learner knows about a rule counts for its other questions too, so a mistake put right or a rule forgotten moves the estimate (D-201).
 ```
 
 ### SWR-APP-032 Readiness per test area
@@ -1027,24 +1030,24 @@ rationale: The learner sees which areas hold the result back. The shares are tho
 
 ### SWR-APP-033 Minimum data for readiness
 
-The app shall show the readiness estimate only when the learner has answered at least 150 questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed, or in the free version that premium shows the estimate.
+The app shall show the readiness estimate only when the learner has given at least 150 answers to questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed, or in the free version that premium shows the estimate.
 
 ```req
 id: SWR-APP-033
 title: Minimum data for readiness
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-026
-sources: D-193
+sources: D-193, D-201
 verification: test
-rationale: An estimate based on too few answers would mislead the learner. The free questions are far fewer than 150, so the free version never promises the estimate for more answers (D-193).
+rationale: An estimate based on too few answers would mislead the learner. Every answer counts, as SWR-APP-175 says. The free questions are far fewer than 150, so the free version never promises the estimate for more answers (D-193).
 ```
 
 ### SWR-APP-034 Progress per test area
 
-For each test area, the app shall show the change in the expected share of right answers (SWR-APP-032) compared with 30 days earlier, or with the first day with 20 questions answered while that day is less than 30 days ago, and how many of the area's questions the learner has answered.
+For each test area, the app shall show the change in the expected share of right answers (SWR-APP-032) compared with 30 days earlier, or with the day of the learner's 20th answer while that day is less than 30 days ago, and how many of the area's questions the learner has answered.
 
 ```req
 id: SWR-APP-034
@@ -1054,7 +1057,7 @@ status: review
 priority: must
 phase: pilot
 parents: SYS-028
-sources: D-199, D-200
+sources: D-199, D-200, D-201
 verification: test
 rationale: Learners see where they improve and where they need more practice. Each test area has one figure in the app, the one of Övning, so that no two pages say two numbers for the same thing (D-199). A learner who began last week sees what that week gave.
 ```
@@ -1095,7 +1098,7 @@ rationale: The first question that the learner has is how far it is to the pass 
 
 ### SWR-APP-288 Likely score over time
 
-Framsteg (S16) shall show the likely score as a curve against the pass mark from the first day with 20 questions answered to today, with the learner's exam simulations of the whole format as dots, and shall say how much the score has changed in the last 30 days, or since that first day while it is less than 30 days ago. The core shall estimate each point again from the answers given by the end of its day, for at most ten days spread evenly over that time.
+Framsteg (S16) shall show the likely score as a curve against the pass mark from the day of the learner's 20th answer (SWR-APP-175) to today, with the learner's exam simulations of the whole format as dots, and shall say how much the score has changed in the last 30 days, or since that first day while it is less than 30 days ago. The core shall estimate each point again from the answers given by the end of its day, for at most ten days spread evenly over that time.
 
 ```req
 id: SWR-APP-288
@@ -1105,7 +1108,7 @@ status: review
 priority: should
 phase: pilot
 parents: SYS-227
-sources: D-199, D-200, D-167
+sources: D-199, D-200, D-167, D-201
 verification: test
 rationale: The learner sees that practice moves the score, and that an exam lies near it. The points come from the answers on the device, so the app stores nothing new, and ten are enough for the shape. The curve ends today, because the app never forecasts (D-167).
 ```
@@ -1163,7 +1166,7 @@ rationale: One rule says what helps most now, so that no two pages give two piec
 
 ### SWR-APP-292 Framsteg before the first picture
 
-Until the learner has answered 20 questions of the package, Framsteg (S16) shall show how many answers are left and about how many minutes they take, counted at half a minute an answer, what shows after 20 answers, day by day and after 150 answers, and how many questions of each test area the learner has answered.
+Until the learner's 20th answer (SWR-APP-175), Framsteg (S16) shall show how many answers are left and about how many minutes they take, counted at half a minute an answer, what shows after 20 answers, day by day and after 150 answers, and how many answers the learner has given in each test area.
 
 ```req
 id: SWR-APP-292
@@ -1173,14 +1176,14 @@ status: review
 priority: should
 phase: pilot
 parents: SYS-214, SYS-028
-sources: D-199, D-200
+sources: D-199, D-200, D-201
 verification: test
 rationale: A page without figures says when they come and how little is left, so that the learner has a reason to go on.
 ```
 
 ### SWR-APP-293 Framsteg in the free version
 
-In the free version, until the learner has answered 20 questions of the package, Framsteg (S16) shall say that premium shows the likely score, with a lock that opens the popup of SWR-APP-262, and shall show how many of the free questions of each test area have a right latest answer.
+In the free version, until the learner has answered 20 different questions of the package, Framsteg (S16) shall say that premium shows the likely score, with a lock that opens the popup of SWR-APP-262, and shall show how many of the free questions of each test area have a right latest answer.
 
 ```req
 id: SWR-APP-293
@@ -1190,7 +1193,7 @@ status: review
 priority: should
 phase: pilot
 parents: SYS-095, SYS-214
-sources: D-193, D-199, D-200
+sources: D-193, D-199, D-200, D-201
 verification: test
 rationale: The free questions are too few for a likely score, so the page never counts down to one (D-193), but it still shows what the learner has done. A learner whose premium has ended keeps the page as it was, because the progress is the learner's own (D-134).
 ```
@@ -1227,6 +1230,91 @@ parents: SYS-025
 sources: D-199, D-200
 verification: test
 rationale: A learner trusts a number that explains itself. A likely score at the pass mark passes only a little more than every second time, which is why provklar comes later.
+```
+
+### SWR-APP-296 Rules and test areas apart
+
+In adaptive practice, while other questions of the scope may come, the core shall not select a question with the knowledge point of one of the previous 10 questions or with the test area of the question just before, and shall select the test areas in proportion to their questions in the exam format. The questions of an exam simulation shall come in such an order too.
+
+```req
+id: SWR-APP-296
+title: Rules and test areas apart
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-228, SYS-012
+sources: D-202
+verification: test
+rationale: Two questions about the same rule feel like the same question, also when their words differ, and so do several in a row from one test area. The learner practises the areas as the exam asks about them. A mistake waits for another question when its rule or its area has just come up.
+```
+
+### SWR-APP-297 New questions in an exam simulation
+
+The core shall assemble an exam simulation (SWR-APP-012) from the questions of each test area that the learner has never met, and add those met longest ago only when these are too few. A question that the learner left without an answer in a submitted exam simulation shall count as met.
+
+```req
+id: SWR-APP-297
+title: New questions in an exam simulation
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-012, SYS-228
+sources: D-202
+verification: test
+rationale: The real test asks questions that the learner has never met. Before D-202 an exam simulation was a random choice, so two in a row shared about 16 of 70 questions, and practised questions made the result better than the real one would be.
+```
+
+### SWR-APP-298 Answer options in a new order
+
+Each time that a question comes up in practice, in an exam simulation or in the check of a moment, the app shall show its answer options in a new order, with the correct option at another place than the last time. The order shall stay the same until the learner has left the question, and in the review of the exam simulation.
+
+```req
+id: SWR-APP-298
+title: Answer options in a new order
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-228, SYS-002
+sources: D-202
+verification: test
+rationale: The learner has to know the right answer, and not that it was the second one. The order is worked out from the question and from how many times the learner has answered it, so the app stores nothing new and the read-aloud reads what the screen shows.
+```
+
+### SWR-APP-299 Steps and rounds without what just came
+
+When the core chooses the questions of a step of Din plan or the signs of a round of road sign practice, it shall take those that are among the learner's latest 20 of the sitting (SWR-APP-028) after all others. A road sign that the learner missed shall keep its place in the choice (SWR-APP-272), and a round shall ask about it after its other signs.
+
+```req
+id: SWR-APP-299
+title: Steps and rounds without what just came
+type: functional
+status: review
+priority: should
+phase: pilot
+parents: SYS-228, SYS-042
+sources: D-202
+verification: test
+rationale: Two steps or two rounds after each other would otherwise be about the same questions and signs. The app promises that the signs that the learner missed come back the next time, so they do, with other signs in between.
+```
+
+### SWR-APP-300 Pages that show the study now
+
+When Home, Framsteg, Övning, Din plan, Prov, Teorikunskap or Vägmärken comes into view, when a synchronisation brings data from another device while it shows, and when the learner comes back to the app on a new day, the app shall show on the page what it would show if the app started at that time.
+
+```req
+id: SWR-APP-300
+title: Pages that show the study now
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: SYS-229
+sources: D-201
+verification: test
+rationale: The app reacts to everything that the learner does, on whichever page or device, and to a new day, such as a new session in Din plan, also when the app has been open in the background since yesterday.
 ```
 
 ## 5. AI coach
@@ -1686,17 +1774,17 @@ rationale: Spaced repetition counters forgetting, with the intervals of the ques
 
 ### SWR-APP-272 Signs of a round
 
-A round of road sign practice shall ask about ten signs, or about every sign that it may ask about when they are fewer. The core shall choose first the missed signs, then at most three known signs that are due, and then started and new signs in equal parts, in the order of the package's sign categories and of the signs' codes. When one kind has too few signs, the others shall fill the round.
+A round of road sign practice shall ask about ten signs, or about every sign that it may ask about when they are fewer. The core shall choose first the missed signs, then at most three known signs that are due, and then started and new signs in equal parts, in the order of the package's sign categories and of the signs' codes. When one kind has too few signs, the others shall fill the round. The signs that the learner has just had right shall wait (SWR-APP-299).
 
 ```req
 id: SWR-APP-272
 title: Signs of a round
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-042
-sources: D-189
+sources: D-189, D-202
 verification: test
 rationale: The app chooses, so that the learner only has to start. A mistake comes back first, a few known signs keep the memory fresh, and every round brings something new while there is something new to learn.
 ```
@@ -4135,17 +4223,17 @@ rationale: The road shows how far the learner has come and what comes next, as t
 
 ### SWR-APP-166 Order of the plan
 
-The core shall order the moments that are not done by the plan's order, and once the learner has answered 20 questions of the package, first by the expected share of correct answers of their test area (SWR-APP-032), lowest first, and then by the plan's order. It shall compute the order at the first start of each day and keep it for the day.
+The core shall order the moments that are not done by the plan's order, and from the learner's 20th answer (SWR-APP-175) on, first by the expected share of correct answers of their test area (SWR-APP-032), lowest first, and then by the plan's order. It shall compute the order at the first start of each day and keep it for the day.
 
 ```req
 id: SWR-APP-166
 title: Order of the plan
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-207
-sources: D-153, D-155
+sources: D-153, D-155, D-201
 verification: test
 rationale: The approved chart of the next step lets the order follow the learner's level and answers, the weakest area first (D-153). The order of the content starts with what a beginner needs first and mixes the test areas (D-009, D-155). An order that holds for the day keeps the road still while the learner studies.
 ```
@@ -4288,19 +4376,19 @@ rationale: The likely score and the chance to pass come from one estimate, so th
 
 ### SWR-APP-175 Likely score shown
 
-The app shall show the likely score with its range once the learner has answered at least 20 questions of the package, and shall otherwise show how many more answers are needed, or in the free version that premium shows the score.
+The app shall show the likely score with its range once the learner has given 20 answers to questions of the package, and shall otherwise show how many more answers are needed, or in the free version that premium shows the score. Every answer shall count, also a new one to a question that the learner has answered before, except in the free version, where each question shall count once.
 
 ```req
 id: SWR-APP-175
 title: Likely score shown
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-214
-sources: D-155, D-193
+sources: D-155, D-193, D-201
 verification: test
-rationale: The range is wide while the score rests on few answers and narrows with more, so the score is honest from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155). The free version of car B has 15 questions, so it never counts down to a score that it cannot show (D-193).
+rationale: The range is wide while the score rests on few answers and narrows with more, so the score is honest from the 20th answer (D-153, D-155). The PO answered 16 questions and the app said 11, because it counted different questions, so now every answer counts (D-201). The free version of car B has 15 questions, so it never counts down to a score that it cannot show, however often the learner answers them (D-193).
 ```
 
 ### SWR-APP-176 Practice of a moment
@@ -4407,17 +4495,17 @@ rationale: Nobody takes the test without what Trafikverket asks for, such as a v
 
 ### SWR-APP-182 First result
 
-When the learner has answered 20 questions of the package for the first time, the app shall show where the learner stands: the likely score with its range against the pass mark, the expected share of correct answers of each test area against the pass mark, the number of rules that the learner has answered unevenly, and the daily goal. A rule is answered unevenly when the latest answers to the questions of its knowledge point are both right and wrong.
+After the learner's 20th answer (SWR-APP-175), the app shall show where the learner stands: the likely score with its range against the pass mark, the expected share of correct answers of each test area against the pass mark, the number of rules that the learner has answered unevenly, and the daily goal. A rule is answered unevenly when the latest answers to the questions of its knowledge point are both right and wrong.
 
 ```req
 id: SWR-APP-182
 title: First result
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-217
-sources: D-153, D-155, D-172
+sources: D-153, D-155, D-172, D-201
 verification: test
 rationale: "Här står du" is the first picture of where the learner stands, free for every learner, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145). The content names no rule apart from its moment, so the sheet gives their number (D-172).
 ```
@@ -4700,17 +4788,17 @@ rationale: The learner sees from Home how far the day has come, on the plan's ow
 
 ### SWR-APP-191 Phase
 
-The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner has answered 20 questions of the package; keeping in form, when the learner is provklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
+The core shall set the learner's phase as the first of these that applies: the test day, on the planned test day; getting started, before the learner's 20th answer (SWR-APP-175); keeping in form, when the learner is provklar; exam training, when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and the moments otherwise.
 
 ```req
 id: SWR-APP-191
 title: Phase
 type: functional
-status: verified
+status: review
 priority: should
 phase: pilot
 parents: SYS-207, SYS-211
-sources: D-165, D-167
+sources: D-165, D-167, D-201
 verification: test
 rationale: The phases tell the learner where the steps of SWR-APP-169 come from, in the order in which they come (D-165). The UX specification gives their Swedish names: Kom igång, Momenten, Provträning, Håll formen and Provdagen.
 ```
@@ -5114,3 +5202,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.86 | 2026-12-23 | The PO accepted SWR-APP-261 to SWR-APP-285 and the changes to SWR-APP-033, SWR-APP-096, SWR-APP-097, SWR-APP-100, SWR-APP-152, SWR-APP-175, SWR-APP-213, SWR-APP-214, SWR-APP-228, SWR-APP-229, SWR-APP-231, SWR-APP-232, SWR-APP-250 and SWR-APP-260 on 2026-12-23, after the test on the phone (D-189 to D-196). They are verified, because TC-APP-073, TC-APP-217 to TC-APP-236 and the other test cases that verify them passed. TC-APP-035 and TC-APP-142 also wait for their run on the reference devices (WP-074, WP-075, WP-155, WP-156). |
 | 1.87 | 2026-12-24 | D-198: SWR-APP-150 names the logo of Teoriproffs in place of the brand mark of D-130. The PO asked in chat for the new name, the new logo and the new launch screen. The time, the tap and the start without a blank frame stay (WP-158). The name is Teoriproffs in place of the working name, and the state of a learner who would pass the test is named provklar (WP-159). |
 | 1.88 | 2026-12-24 | D-199, D-200, the flow and the design of Framsteg that the PO approved in chat: SWR-APP-286 to SWR-APP-295 show the chance to pass as times of ten, where the learner stands against the pass mark, the likely score over time, a test area in its sheet with the moments behind its mistakes, what the button starts, the page before the first picture and in the free version, the way to the report, and how the app counts. SWR-APP-032 shows the shares from the 20th answer on, and SWR-APP-034 follows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. They are in review until the PO has tested the page on the phone (WP-073). |
+| 1.89 | 2026-12-24 | D-201 and D-202, which the PO asked for in chat after a test on the phone. Every answer counts towards the first likely score and the chance to pass, except in the free version, where each question counts once: SWR-APP-033, SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-288, SWR-APP-292 and SWR-APP-293. The end of a session says a share that did not change once (SWR-APP-218). Practice brings new questions first and keeps the 20 questions between two of the same over the sessions of a sitting (SWR-APP-025 to SWR-APP-028), and the estimate is for the questions that an exam simulation would take now (SWR-APP-031). SWR-APP-296 to SWR-APP-300 are new: rules and test areas apart, new questions in an exam simulation, answer options in a new order, steps and rounds without what just came, which changes SWR-APP-272, and pages that show the study now. They are in review until the PO has tested them on the phone (WP-073, WP-162). |

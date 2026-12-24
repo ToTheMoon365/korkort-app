@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.9
+version: 1.10
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -395,6 +395,23 @@ verification: test
 rationale: Repetitive questions are the PO's main complaint about existing apps (D-009).
 ```
 
+### SYS-228 New questions first
+
+In adaptive practice, while the chosen questions include some that the learner has never answered, the system shall make at least two of every three questions new to the learner.
+
+```req
+id: SYS-228
+title: New questions first
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: STK-006
+sources: D-202
+verification: test
+rationale: The PO on 2026-12-24: a learner must not get the same questions, or feel that they do. In a simulation with 300 questions and 40 answers a day, a learner had met 69 different questions after 200 answers before D-202, and meets about 148 with it. New questions also show best what the learner knows, as the real test asks nothing else.
+```
+
 ### SYS-024 Marking a guess
 
 The system shall let the learner mark an answer as a guess, and shall give a correct guess less weight in the mastery estimate than a correct answer that is not marked.
@@ -429,18 +446,19 @@ rationale: Learners want to know when to book the test.
 
 ### SYS-026 Minimum data for readiness
 
-The system shall show the readiness estimate only when the learner has answered at least 150 questions, including at least 10 in each test area.
+The system shall show the readiness estimate only when the learner has given at least 150 answers to questions of the package, including at least 10 in each test area.
 
 ```req
 id: SYS-026
 title: Minimum data for readiness
 type: functional
-status: approved
+status: review
 priority: should
 phase: pilot
 parents: STK-008
+sources: D-201
 verification: test
-rationale: An estimate based on too few answers would mislead the learner.
+rationale: An estimate based on too few answers would mislead the learner. Every answer counts, also a new one to a question that the learner has answered before, so that the count grows with everything that the learner does (D-201). The estimate holds its calibration on the day of the 150th answer (SYS-027).
 ```
 
 ### SYS-027 Readiness calibration
@@ -1448,24 +1466,24 @@ rationale: The forecast, such as "Provklar runt 20 januari", told the learner wh
 
 ### SYS-214 Likely score
 
-Once the learner has answered at least 20 questions of the package, the system shall show the learner's likely score in an exam simulation with the range in which the score falls with 80 % probability.
+Once the learner has given at least 20 answers to questions of the package, the system shall show the learner's likely score in an exam simulation with the range in which the score falls with 80 % probability.
 
 ```req
 id: SYS-214
 title: Likely score
 type: functional
-status: approved
+status: review
 priority: should
 phase: pilot
 parents: STK-008
-sources: D-153, D-155
+sources: D-153, D-155, D-201
 verification: analysis
 rationale: A score such as "47 av 65" next to the pass mark says more to a learner than a probability. The range keeps the score honest while it rests on few answers, so it can show from the 20th answer, as Home's approved design says: "Din första bild kommer efter 20 frågor." (D-153, D-155). The readiness estimate keeps its own minimum (SYS-026).
 ```
 
 ### SYS-227 Likely score over time
 
-The system shall show how the learner's likely score has changed against the pass mark from the first day with 20 questions answered to today.
+The system shall show how the learner's likely score has changed against the pass mark from the day of the learner's 20th answer to today.
 
 ```req
 id: SYS-227
@@ -1475,9 +1493,26 @@ status: review
 priority: should
 phase: pilot
 parents: STK-008, STK-009
-sources: D-199, D-167
+sources: D-199, D-167, D-201
 verification: test
 rationale: The learner sees that practice moves the score, which keeps a learner going. The past is a fact, so the picture ends today and never forecasts (D-167).
+```
+
+### SYS-229 Pages follow the study
+
+Every page that shows the learner's study shall show each answer, exam simulation, check, lesson and round of road signs of the learner as soon as the page comes into view.
+
+```req
+id: SYS-229
+title: Pages follow the study
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: STK-009
+sources: D-201
+verification: test
+rationale: The PO on 2026-12-24: the app shall be dynamic and adaptive, and react to everything that happens in it. A number that stands still after more practice tells the learner that the practice did not count.
 ```
 
 ### SYS-215 Sources in a lesson
@@ -1516,17 +1551,17 @@ rationale: After the check, the questions of the moment train what the lesson ta
 
 ### SYS-217 First result
 
-When the learner has answered 20 questions of the package for the first time, the system shall show the learner where they stand: the likely score with its range against the pass mark, how the learner does in each test area, the rules to understand and the plan to the test day.
+When the learner has given 20 answers to questions of the package for the first time, the system shall show the learner where they stand: the likely score with its range against the pass mark, how the learner does in each test area, the rules to understand and the plan to the test day.
 
 ```req
 id: SYS-217
 title: First result
 type: functional
-status: approved
+status: review
 priority: should
 phase: pilot
 parents: STK-008, STK-012
-sources: D-153, D-155
+sources: D-153, D-155, D-201
 verification: test
 rationale: "Här står du" gives every learner a first picture after the first session, free, as the approved chart of the next step says (D-153). The pilot takes no payments, so no offer follows it (D-145).
 ```
@@ -1664,3 +1699,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.7 | 2026-12-21 | Change request for D-167: the plan follows the learner's data and never forecasts. SYS-213, the forecast of provklar, SYS-221, moving the test, and SYS-225, the forecast's accuracy, are deprecated. SYS-220 plans the next steps again from all of the learner's answers after each step, with the weak spots before new moments, SYS-222 suggests booking the test once the learner is provklar, and SYS-224 sets its target for the learners whose test is 21 days away or more. |
 | 1.8 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
 | 1.9 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 shows the likely score over time, and SYS-028 shows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. Both are in review until the PO has tested the page on the phone (WP-073). |
+| 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |

@@ -3,7 +3,7 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.33
+version: 1.34
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -22,14 +22,14 @@ Each file holds the test cases of one subsystem and has its own change log.
 
 | File | Subsystem | Test cases |
 |---|---|---|
-| [tc-app.md](tc-app.md) | Learner app | 244 |
+| [tc-app.md](tc-app.md) | Learner app | 250 |
 | [tc-api.md](tc-api.md) | Backend | 64 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
 | [tc-cms.md](tc-cms.md) | Content system | 39 |
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 9 |
 
-The 381 test cases verify all 544 software requirements in force and 199 of the 223 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 387 test cases verify all 549 software requirements in force and 201 of the 225 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -147,3 +147,4 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.31 | 2026-12-23 | 368 test cases with TC-APP-227 to TC-APP-231 for what the learner knows of a road sign and for the rounds of practice (D-189). |
 | 1.32 | 2026-12-23 | 373 test cases with TC-APP-232 to TC-APP-236 for the pages of the road signs, Home, Din plan and the end of a check (D-196). |
 | 1.33 | 2026-12-24 | 381 test cases with TC-APP-237 to TC-APP-244 for Framsteg and a test area in its sheet (D-199, D-200). The table counts all 244 test cases of the learner app, of which it had left out the last ten. |
+| 1.34 | 2026-12-24 | 387 test cases with TC-APP-245 to TC-APP-250 for the count of answers, the mix of questions and the pages that show the study now (D-201, D-202). |
