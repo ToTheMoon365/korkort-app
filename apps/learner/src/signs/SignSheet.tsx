@@ -22,17 +22,17 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { BookFooter } from '../book/BookFooter';
 import { AppText } from '../design/AppText';
+import { Aside, skipped } from '../design/Aside';
 import { ContentText } from '../design/ContentText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { firstHalf, pageOpacity, pageScale, secondHalf, toPage } from '../design/pageMotion';
+import { firstHalf, secondHalf, toPage } from '../design/pageMotion';
 import { Pressable } from '../design/Pressable';
 import { mostSheetHeight, SheetFrame, sheetGround } from '../design/Sheet';
 import { colours, pageMargin, spacing } from '../design/tokens';
@@ -247,50 +247,6 @@ function SignTray({
         )}
       </View>
     </View>
-  );
-}
-
-/** What screen readers skip while something else shows. */
-function skipped(shown: boolean) {
-  return {
-    accessibilityElementsHidden: !shown,
-    importantForAccessibility: shown ? ('auto' as const) : ('no-hide-descendants' as const),
-  };
-}
-
-/**
- * One of two pages that lie beside each other, as `place` moves from 0 to 1.
- * It moves beside the other and never over it, and fades and shrinks a little
- * on its way (D-135). With reduced motion, it only fades.
- */
-function Aside({
-  move,
-  at,
-  shown,
-  children,
-}: {
-  move: SharedValue<number>;
-  at: number;
-  shown: boolean;
-  children: ReactNode;
-}) {
-  const { width } = useWindowDimensions();
-  const { direction } = useLanguage();
-  const reduceMotion = useReducedMotion();
-  const beside = direction === 'rtl' ? -width : width;
-  const style = useAnimatedStyle(() => {
-    const far = at - move.get();
-    return reduceMotion
-      ? { opacity: firstHalf(Math.abs(far)) }
-      : {
-          opacity: pageOpacity(far),
-          transform: [{ translateX: far * beside }, { scale: pageScale(far) }],
-        };
-  });
-  return (
-    <Animated.View {...skipped(shown)} style={[styles.page, !shown && styles.untouched, style]}>
-      {children}
-    </Animated.View>
   );
 }
 
@@ -566,9 +522,6 @@ const styles = StyleSheet.create({
   },
   tray: {
     pointerEvents: 'box-none',
-  },
-  page: {
-    ...StyleSheet.absoluteFill,
   },
   untouched: {
     pointerEvents: 'none',
