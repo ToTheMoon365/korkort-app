@@ -32,6 +32,7 @@ import { mixColours, partColours } from '../home/parts';
 import { usePlanToday } from '../home/planNext';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { signed } from '../i18n/signed';
 import { learnerAnswers } from '../newLearner/answers';
 import { Flag } from '../plan/Flag';
 import { planOfToday } from '../plan/planFacts';
@@ -299,6 +300,7 @@ function Gain({
   pass: number;
 }) {
   const { t } = useTranslation();
+  const { direction } = useLanguage();
   const fit = useFit();
   const percent = (share: number) => Math.round(100 * share);
   const points = percent(after) - percent(before);
@@ -343,7 +345,7 @@ function Gain({
             ]}
             testID="practice-end-gain-points"
           >
-            {points > 0 ? `+${String(points)}` : points < 0 ? `−${String(-points)}` : '±0'}
+            {signed(points, direction)}
           </AppText>
         </View>
         <View style={[styles.track, { height: bar, borderRadius: bar / 2, marginTop: 10 * fit }]}>

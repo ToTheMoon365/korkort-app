@@ -20,3 +20,13 @@ export function textIn(text: LocalizedText, language: Language): ShownText {
     ? { text: text.sv, language: 'sv' }
     : { text: translated, language };
 }
+
+/** The name of a test area in the learner's language, or its ID when the package does not know it. */
+export function areaNameIn(
+  testAreas: readonly { id: string; name: LocalizedText }[],
+  id: string,
+  language: Language,
+): ShownText {
+  const area = testAreas.find((candidate) => candidate.id === id);
+  return area === undefined ? { text: id, language } : textIn(area.name, language);
+}

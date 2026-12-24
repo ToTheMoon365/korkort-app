@@ -22,145 +22,41 @@ import Animated, {
   interpolate,
   useAnimatedProps,
   useAnimatedStyle,
-  useSharedValue,
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { AppText } from '../design/AppText';
-import { contours } from '../design/contours';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { Pressable } from '../design/Pressable';
-import {
-  brandColours,
-  colours,
-  fontSizes,
-  meaningColours,
-  minTouchSize,
-  partSizes,
-} from '../design/tokens';
-import { dayAndMonth } from '../dates';
+import { colours, fontSizes, minTouchSize, partSizes } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { initialOf } from '../newLearner/answers';
-import type { AvatarId } from '../newLearner/avatars';
-import { CardRing, cardInRing } from '../newLearner/CardRing';
-import { LearnerCard } from '../newLearner/LearnerCard';
 
+import {
+  arcAt,
+  arcOf,
+  bandAt,
+  barOf,
+  collarStyle,
+  fieldAt,
+  headColours,
+  HeadField,
+  HeadLines,
+  headMeasures,
+  shrunk,
+} from './headField';
+import { HeadRing, type HeadLearner } from './HeadRing';
 import type { Standing, TestDay } from './home';
-import { pointOn, type Curve } from './road';
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-
-/**
- * The head's colours: the wave's blue and its contour lines (D-131), the
- * blue ink of the lines under the greeting, 5.3 to 1 on the blue, and the
- * ring's track. Dark text has 6.6 to 1 on the blue.
- */
-const headColours = {
-  field: brandColours.wave,
-  line: brandColours.contour,
-  ink: '#1b3a60',
-  track: '#d6e4f4',
-} as const;
-
-/** The green of the ring's arc, and of the pass mark once the likely score has passed it. */
-const ringGreen = meaningColours.good.mark;
-
-/**
- * The head's measures in dp at a fit of 1, under the status bar, from
- * heads.js: the words' top, the head's least height and the room under the
- * words; the arc's ends and control points over the head's foot, where the
- * doors begin; the bar's edge, from its end side to its start side, and its
- * least height; the ring's middle from the end side, at rest and in the bar;
- * and the collar and the ring, at rest and in the bar.
- */
-const measures = {
-  wordsTop: 8,
-  least: 214,
-  underWords: 72,
-  arc: [104, 94, 24, 22],
-  bar: [0, 1, 3.5, 4],
-  barHeight: 52,
-  ringFromEnd: 71,
-  barRingFromEnd: 88,
-  collar: 102,
-  barCollar: 40,
-  ring: 92,
-} as const;
+/** The words' top, the head's least height and the room under the words, under the status bar, in dp at a fit of 1. */
+const wordMeasures = { top: 8, least: 214, under: 72 } as const;
 
 /** How large the greeting is in the bar, a fifth smaller than at rest. */
 const helloInBar = 0.78;
 
 /** The head's least height under the status bar, in dp at a fit of 1. */
-export const leastHeadHeight = measures.least;
-
-/** The arc's edge at rest in a head `width` wide and `height` tall, from the end side to the start side, as drawn left to right. */
-function arcOf(width: number, height: number, fit: number): Curve {
-  const [end, endControl, startControl, start] = measures.arc;
-  return [
-    [width, height - end * fit],
-    [(width * 296) / 393, height - endControl * fit],
-    [(width * 168) / 393, height - startControl * fit],
-    [0, height - start * fit],
-  ];
-}
-
-/** The bar's edge, `bottom` dp from the top of the screen at its end side and a little lower at its start side. */
-function barOf(width: number, bottom: number, fit: number): Curve {
-  const [end, endControl, startControl, start] = measures.bar;
-  return [
-    [width, bottom + end * fit],
-    [(width * 296) / 393, bottom + endControl * fit],
-    [(width * 168) / 393, bottom + startControl * fit],
-    [0, bottom + start * fit],
-  ];
-}
-
-/** The y of the arc at `x`, where the arc only falls from the end side to the start side. */
-function arcAt(curve: Curve, x: number): number {
-  let low = 0;
-  let high = 1;
-  for (let step = 0; step < 32; step += 1) {
-    const middle = (low + high) / 2;
-    if (pointOn(curve, middle)[0] > x) low = middle;
-    else high = middle;
-  }
-  return pointOn(curve, (low + high) / 2)[1];
-}
-
-/** How far the head has shrunk, from 0 at rest to 1 as a bar, after `scroll` dp of the `collapse` that it takes. */
-function shrunk(scroll: number, collapse: number): number {
-  'worklet';
-  return Math.min(1, Math.max(0, scroll / collapse));
-}
-
-/** The blue field down to the edge between the arc at rest and the bar, at `at` from 0 to 1. */
-function fieldAt(at: number, width: number, rest: Curve, bar: Curve): string {
-  'worklet';
-  const y = (index: 0 | 1 | 2 | 3) => rest[index][1] + (bar[index][1] - rest[index][1]) * at;
-  return (
-    `M0 0H${String(width)}V${String(y(0))}` +
-    `C${String(rest[1][0])} ${String(y(1))} ${String(rest[2][0])} ${String(y(2))} 0 ${String(y(3))}Z`
-  );
-}
-
-/**
- * The band between the edge at `at` and the edge at rest, which the contour
- * lines would still fill while they fade out, since they keep the field at
- * rest. It takes the page's colour there.
- */
-function bandAt(at: number, width: number, rest: Curve, bar: Curve): string {
-  'worklet';
-  const y = (index: 0 | 1 | 2 | 3) => rest[index][1] + (bar[index][1] - rest[index][1]) * at;
-  const x1 = String(rest[1][0]);
-  const x2 = String(rest[2][0]);
-  return (
-    `M0 ${String(y(3))}C${x2} ${String(y(2))} ${x1} ${String(y(1))} ${String(width)} ${String(y(0))}` +
-    `V${String(rest[0][1])}C${x1} ${String(rest[1][1])} ${x2} ${String(rest[2][1])} 0 ${String(rest[3][1])}Z`
-  );
-}
+export const leastHeadHeight = wordMeasures.least;
 
 /** A line of the words, as laid out at rest within them. */
 interface Line {
@@ -223,11 +119,7 @@ function lineShown(at: number, room: WordsRoom, index: number): number {
   return Math.min(1, Math.max(0, (limitOf(line, at) - bottom) / room.fade));
 }
 
-interface HomeHeadProps {
-  name: string;
-  picture: AvatarId | '';
-  /** The day of the test, such as 2027-03-14, or an empty string. */
-  test: string;
+interface HomeHeadProps extends HeadLearner {
   testDay: TestDay;
   standing: Standing;
   /** How far the ring round the card has filled, from 0 to 1. */
@@ -261,15 +153,11 @@ export function HomeHead({
   onSettings,
 }: HomeHeadProps) {
   const { t } = useTranslation();
-  const { direction, language } = useLanguage();
+  const { direction } = useLanguage();
   const rtl = direction === 'rtl';
   const fit = useFit();
   const { width } = useWindowDimensions();
   const { top } = useSafeAreaInsets();
-  const filled = useSharedValue(ring);
-  useEffect(() => {
-    filled.set(ring);
-  }, [filled, ring]);
 
   // The head grows with its words, so that the arc stays under them at any text size,
   // and the bar with the greeting.
@@ -285,26 +173,24 @@ export function HomeHead({
   const helloHeight = lines.hello.height === 0 ? 36 * fit : lines.hello.height;
   const headHeight = Math.round(
     Math.max(
-      top + measures.least * fit,
-      top + (measures.wordsTop + measures.underWords) * fit + wordsHeight,
+      top + wordMeasures.least * fit,
+      top + (wordMeasures.top + wordMeasures.under) * fit + wordsHeight,
     ),
   );
   useEffect(() => {
     onHeight(headHeight);
   }, [onHeight, headHeight]);
 
-  const barHeight = Math.max(measures.barHeight * fit, helloHeight * helloInBar + 12 * fit);
+  const barHeight = Math.max(headMeasures.barHeight * fit, helloHeight * helloInBar + 12 * fit);
   const barMiddle = top + barHeight / 2;
   const rest = arcOf(width, headHeight, fit);
   const bar = barOf(width, top + barHeight, fit);
   // The arc's low end moves up as fast as the doors, so the head follows the finger.
   const collapse = Math.max(1, rest[3][1] - bar[3][1]);
-  const ringMiddle = arcAt(rest, width - measures.ringFromEnd * fit);
-  const collar = measures.collar * fit;
-  const ringBox = measures.ring * fit;
-  const place = cardInRing(0, 0, ringBox);
-  const wordsTop = top + measures.wordsTop * fit;
-  const wordsWidth = width - (20 + measures.ringFromEnd + measures.collar / 2 + 12) * fit;
+  const ringMiddle = arcAt(rest, width - headMeasures.ringFromEnd * fit);
+  const collar = headMeasures.collar * fit;
+  const wordsTop = top + wordMeasures.top * fit;
+  const wordsWidth = width - (20 + headMeasures.ringFromEnd + headMeasures.collar / 2 + 12) * fit;
   const fade = 8 * fit;
   const roomOf = (line: Line): LineRoom => {
     if (line.height === 0) return { bottom: 0, rest: 0, bar: 0, gap: 0 };
@@ -347,12 +233,12 @@ export function HomeHead({
   }));
   const ringStyle = useAnimatedStyle(() => {
     const at = shrunk(scroll.get(), collapse);
-    const along = (measures.ringFromEnd - measures.barRingFromEnd) * fit * (rtl ? -1 : 1);
+    const along = (headMeasures.ringFromEnd - headMeasures.barRingFromEnd) * fit * (rtl ? -1 : 1);
     return {
       transform: [
         { translateX: along * at },
         { translateY: (barMiddle - ringMiddle) * at },
-        { scale: 1 + (measures.barCollar / measures.collar - 1) * at },
+        { scale: 1 + (headMeasures.barCollar / headMeasures.collar - 1) * at },
       ],
     };
   });
@@ -374,7 +260,7 @@ export function HomeHead({
     transform: [
       {
         translateY:
-          (barMiddle - (top + (measures.barHeight / 2) * fit)) * shrunk(scroll.get(), collapse),
+          (barMiddle - (top + (headMeasures.barHeight / 2) * fit)) * shrunk(scroll.get(), collapse),
       },
     ],
   }));
@@ -402,20 +288,13 @@ export function HomeHead({
           passMark: standing.passMark,
         })
       : beforeScore(t, standing);
-  const mark =
-    standing.kind === 'score'
-      ? {
-          at: standing.passMark / standing.scored,
-          colour: standing.expected >= standing.passMark ? ringGreen : headColours.ink,
-        }
-      : undefined;
   const of = standing.kind === 'score' ? ` ${t('home.scoreOf', { scored: standing.scored })}` : '';
 
   return (
     <View style={[styles.head, { height: headHeight }]} pointerEvents="box-none" testID="standing">
-      <Field width={width} height={headHeight} mirrored={rtl} fieldProps={fieldProps} />
-      <Animated.View style={[styles.field, contourStyle]} pointerEvents="none">
-        <Lines
+      <HeadField width={width} height={headHeight} mirrored={rtl} fieldProps={fieldProps} />
+      <Animated.View style={[styles.lines, contourStyle]} pointerEvents="none">
+        <HeadLines
           width={width}
           height={headHeight}
           top={top}
@@ -507,35 +386,14 @@ export function HomeHead({
               ringStyle,
               {
                 top: ringMiddle - collar / 2,
-                end: (measures.ringFromEnd - measures.collar / 2) * fit,
+                end: (headMeasures.ringFromEnd - headMeasures.collar / 2) * fit,
                 width: collar,
                 height: collar,
                 borderRadius: collar / 2,
               },
             ]}
           >
-            <View style={{ width: ringBox, height: ringBox }}>
-              <CardRing
-                size={ringBox}
-                filled={filled}
-                colours={{ disc: colours.surface, track: headColours.track, arc: ringGreen }}
-                mark={mark}
-              />
-              <View style={[styles.cardInRing, { left: place.x, top: place.y }]}>
-                <LearnerCard
-                  width={place.width}
-                  name={name}
-                  letter={initialOf(name)}
-                  picture={picture}
-                  licence={{ mark: 'B', name: t('welcome.packages.car'), vehicle: 'car' }}
-                  test={
-                    test === ''
-                      ? ''
-                      : t('newLearner.testOnCard', { day: dayAndMonth(test, language) })
-                  }
-                />
-              </View>
-            </View>
+            <HeadRing name={name} picture={picture} test={test} standing={standing} ring={ring} />
           </Animated.View>
         </Pressable>
       </Animated.View>
@@ -581,102 +439,6 @@ function beforeScore(t: TFunction, standing: Exclude<Standing, { kind: 'score' }
   }
 }
 
-/**
- * The wave's contour lines, drawn in a box of 390 by 330, moved down by
- * `shift` and scaled by `scale` into the field's own space. Their clip and
- * their fade then lie in the same space as the lines on every platform.
- */
-function linesIn(scale: number, shift: number): string {
-  let index = 0;
-  return contours.replace(/-?\d+(?:\.\d+)?/gu, (value) => {
-    const moved = Number(value) * scale + (index % 2 === 0 ? 0 : shift);
-    index += 1;
-    return String(Math.round(moved * 10) / 10);
-  });
-}
-
-/**
- * The blue field down to its edge. Mirrored when the interface reads from
- * right to left, so that the arc rises to the ring.
- */
-function Field({
-  width,
-  height,
-  mirrored,
-  fieldProps,
-}: {
-  width: number;
-  height: number;
-  mirrored: boolean;
-  fieldProps: Partial<{ d: string }>;
-}) {
-  return (
-    <Svg
-      width={width}
-      height={height}
-      style={[styles.field, mirrored && styles.mirrored]}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-    >
-      <AnimatedPath animatedProps={fieldProps} fill={headColours.field} />
-    </Svg>
-  );
-}
-
-/**
- * The wave's contour lines on the field at rest, as the sign-in's wave draws
- * them (BrandWave): inside the field, and calm behind the words, where the
- * field's blue lies over them and gives way towards the end side.
- */
-function Lines({
-  width,
-  height,
-  top,
-  fit,
-  mirrored,
-  field,
-  bandProps,
-}: {
-  width: number;
-  height: number;
-  top: number;
-  fit: number;
-  mirrored: boolean;
-  /** The field at rest, which the lines stay inside. */
-  field: string;
-  /** The band that the field has left as it shrinks, in the page's colour. */
-  bandProps: Partial<{ d: string }>;
-}) {
-  // The contour lines lie as the sheets draw them under a status bar of 26 dp.
-  const lines = linesIn(width / 393, top - 26 * fit);
-  return (
-    <Svg
-      width={width}
-      height={height}
-      style={mirrored && styles.mirrored}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-    >
-      <Defs>
-        <ClipPath id="headLinesField">
-          <Path d={field} />
-        </ClipPath>
-        <LinearGradient id="headLinesCalm" x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0.34" stopColor={headColours.field} stopOpacity={1} />
-          <Stop offset="0.66" stopColor={headColours.field} stopOpacity={0} />
-        </LinearGradient>
-      </Defs>
-      <G clipPath="url(#headLinesField)">
-        <Path d={lines} fill="none" stroke={headColours.line} strokeWidth={1.3} />
-        <Rect width={width} height={height} fill="url(#headLinesCalm)" />
-      </G>
-      <AnimatedPath animatedProps={bandProps} fill={colours.background} />
-    </Svg>
-  );
-}
-
 const styles = StyleSheet.create({
   head: {
     position: 'absolute',
@@ -684,13 +446,10 @@ const styles = StyleSheet.create({
     start: 0,
     end: 0,
   },
-  field: {
+  lines: {
     position: 'absolute',
     top: 0,
     start: 0,
-  },
-  mirrored: {
-    transform: [{ scaleX: -1 }],
   },
   pressable: {
     position: 'absolute',
@@ -739,16 +498,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: colours.text,
   },
-  collar: {
-    position: 'absolute',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colours.surface,
-    boxShadow: '0 1px 2px rgba(30, 42, 59, 0.08), 0 8px 20px rgba(30, 42, 59, 0.12)',
-  },
-  cardInRing: {
-    position: 'absolute',
-  },
+  collar: collarStyle,
   gearPlace: {
     position: 'absolute',
   },

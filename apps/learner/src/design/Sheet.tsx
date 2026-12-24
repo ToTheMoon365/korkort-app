@@ -180,6 +180,7 @@ export function Sheet({
   open,
   onClose,
   title,
+  figure,
   art,
   action,
   quiet,
@@ -191,10 +192,18 @@ export function Sheet({
   /** Closes the sheet: after a tap on the dimmed screen or the phone's Back. */
   onClose: () => void;
   title: string;
+  /** A figure at the end of the title's line, such as the share of a test area (S48). */
+  figure?: ReactNode;
   /** A drawing above the title. */
   art?: ReactNode;
-  /** The sheet's main button. */
-  action: { label: string; onPress: () => void; disabled?: boolean; testID?: string };
+  /** The sheet's main button, whose label never breaks with `oneLine`, but gets smaller. */
+  action: {
+    label: string;
+    onPress: () => void;
+    disabled?: boolean;
+    oneLine?: boolean;
+    testID?: string;
+  };
   /**
    * A quiet link under the button, where the screen below has its own: in the
    * middle in the accent, or at the start in the muted text as a skip.
@@ -227,9 +236,12 @@ export function Sheet({
         overScrollMode="never"
       >
         {art === undefined ? null : <View style={{ marginBottom: 14 * fit }}>{art}</View>}
-        <AppText variant="title" accessibilityRole="header">
-          {title}
-        </AppText>
+        <View style={[styles.head, { gap: 12 * fit }]}>
+          <AppText variant="title" accessibilityRole="header" style={styles.title}>
+            {title}
+          </AppText>
+          {figure}
+        </View>
         {children}
       </ScrollView>
       <View
@@ -242,6 +254,7 @@ export function Sheet({
           label={action.label}
           onPress={action.onPress}
           disabled={action.disabled}
+          oneLine={action.oneLine}
           testID={action.testID}
         />
         <View
@@ -305,6 +318,14 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 0,
+  },
+  head: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
+  title: {
+    flexShrink: 1,
   },
   quiet: {
     alignItems: 'center',

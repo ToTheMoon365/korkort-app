@@ -45,6 +45,17 @@ export function dayAndMonth(day: string, language: Language): string {
   }).format(new Date(`${day}T00:00:00Z`));
 }
 
+/** The same with a short month where the language has one, such as 2 dec, for a narrow place. */
+export function shortDayAndMonth(day: string, language: Language): string {
+  const text = new Intl.DateTimeFormat(dateLocales[language], {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`));
+  // Swedish ends a short month with a full stop, which would read as the end of the sentence.
+  return text.replace(/\.$/u, '');
+}
+
 /** A day such as 2027-03-31 with its weekday, such as onsdag 31 mars, as a screen reader says it. */
 export function weekdayAndDate(day: string, language: Language): string {
   return new Intl.DateTimeFormat(dateLocales[language], {

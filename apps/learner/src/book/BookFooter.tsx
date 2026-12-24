@@ -53,6 +53,8 @@ interface BookFooterProps {
   disabled?: boolean;
   /** Whether the button stands in white, as Hoppa över does until an exam's question has an answer. */
   white?: boolean;
+  /** Whether a label that is wider than the button gets smaller, and never breaks. */
+  oneLine?: boolean;
   /** A quiet line under the button, such as how long the check takes. */
   quiet?: string;
   /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
@@ -79,6 +81,7 @@ export function BookFooter({
   feel,
   disabled = false,
   white = false,
+  oneLine = false,
   quiet,
   link,
   onFeedback = false,
@@ -138,6 +141,7 @@ export function BookFooter({
         <Button
           label={label}
           variant={white ? 'white' : 'primary'}
+          oneLine={oneLine}
           feel={feel}
           onPress={onPress}
           disabled={disabled}

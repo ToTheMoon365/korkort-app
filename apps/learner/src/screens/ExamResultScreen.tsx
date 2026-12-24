@@ -2,9 +2,6 @@ import type { LocalizedText } from '@teoriproffs/content-schema';
 import {
   examOutcome,
   installedRelease,
-  latestChecks,
-  momentsWithLessons,
-  publishedMoments,
   questionOutcomes,
   storedExam,
   storedQuestion,
@@ -29,9 +26,10 @@ import type { Access } from '../access/access';
 import { useExplainLock } from '../access/LockProvider';
 import type { Offer } from '../access/offer';
 import { useAccess, useOffer } from '../access/useAccess';
-import { bookOf, type BookMoment } from '../book/book';
+import type { BookMoment } from '../book/book';
 import { BookBar, PartTag } from '../book/BookBar';
 import { BookFooter } from '../book/BookFooter';
+import { readMomentsBehind } from '../book/momentsBehind';
 import { AppText } from '../design/AppText';
 import { ContentText } from '../design/ContentText';
 import { Fit, useFit } from '../design/fit';
@@ -50,7 +48,6 @@ import {
   examsOf,
   gainOf,
   missedQuestions,
-  momentsBehind,
   readLeftToPractise,
   weakestFirst,
 } from '../exam/exams';
@@ -106,21 +103,6 @@ function readResult(db: ReturnType<typeof useStore>, examId: string, offer: Offe
   const release = installedRelease(db, packageId);
   const testAreas = release?.definition.testAreas ?? [];
   const missed = missedQuestions(outcomes);
-  // Every moment of the book with a lesson, which is where the way from a mistake leads.
-  const moments = bookOf({
-    testAreas,
-    moments: publishedMoments(db, packageId),
-    withLessons: momentsWithLessons(db, packageId),
-    checks: latestChecks(db, packageId),
-    access,
-  })
-    .chapters.flatMap((chapter) => chapter.moments)
-    .filter((item) => item.hasLesson);
-  const behind = momentsBehind(
-    missed,
-    missed.flatMap((id) => storedQuestion(db, packageId, id) ?? []),
-    moments.map((item) => item.moment),
-  );
   return {
     outcome,
     minutes: examMinutes({
@@ -136,10 +118,13 @@ function readResult(db: ReturnType<typeof useStore>, examId: string, offer: Offe
       testAreas.map((area) => area.id),
     ),
     missed,
-    behind: behind.flatMap(({ moment, missed: count }) => {
-      const item = moments.find((candidate) => candidate.moment.id === moment.id);
-      return item === undefined ? [] : [{ item, missed: count }];
-    }),
+    behind: readMomentsBehind(
+      db,
+      packageId,
+      testAreas,
+      access,
+      missed.flatMap((id) => storedQuestion(db, packageId, id) ?? []),
+    ),
     left: readLeftToPractise(db, { id: examId, package: packageId, submittedAt }, offer),
     // A free exam leads on to the whole one, as Prov does (SWR-APP-262).
     unlocks: exam.free && offer === 'free tier' ? release : undefined,
