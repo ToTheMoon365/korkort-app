@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="practice.css">
 <link rel="stylesheet" href="exam.css">
 <link rel="stylesheet" href="signs.css">
+<link rel="stylesheet" href="progress.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -47,6 +48,7 @@
 <script src="exam.js"></script>
 <script src="boost.js"></script>
 <script src="signs.js"></script>
+<script src="progress.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -1074,6 +1076,115 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
   title = 'Vägmärken'; sub = '';
   kinds.forEach((kind, i) => { framed(SIGNS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
+} else if (VIEW === 'progress') {
+  const SIDE = X(6), SIDE_W = 540, ROW2 = TOP + PH + 226;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + 480;
+  title = 'Framsteg: where the learner stands';
+  sub = `S16 for WP-073 (#203), a proposal in the flow that the PO approved on 2026-12-24 (D-199). The head of Home opens the page, so its top is that head, grown down over the page, and under it stand the white cards of Övning and Prov. Each score stands with the range and the chance that the app's estimate gives it. The learners are made up.`;
+  const phones = [
+    [PROGRESS_VIEW.noah(), 'Noah', 'before his first 20 answers',
+      `The head counts his answers in the place of the score. The bar says how long is left, and the card says what comes and when.`],
+    [PROGRESS_VIEW.noahlater(), 'Noah', 'after 54 answers',
+      `He has a likely score, and the bar shows the way to his chance: 150 answers, with ten in each area. An area with too few says how many it lacks.`],
+    [PROGRESS_VIEW.elin(), 'Elin', 'on her way',
+      `Her score, its range and the ring are those of Home, with what is left to the pass mark. Ten parts show how often she would pass today, and the line shows where she is provklar.`],
+    [PROGRESS_VIEW.elinend(), 'Elin', 'scrolled to the end',
+      `The head becomes a slim bar with the score and the ring, as on Home. The areas have the bar, the figure and the order of Övning, with how far each has moved.`],
+    [PROGRESS_VIEW.amina(), 'Amina', 'who is provklar',
+      `From nine times of ten the head says Provklar and since when. Every area is over the pass mark, so the button offers a whole exam.`],
+    [PROGRESS_VIEW.free(), 'Noah', 'in the free version',
+      `The head says what premium gives, with the lock on the ring, and a press on it opens the popup that explains the lock (C52). The areas show his free questions.`],
+  ];
+  phones.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  // The states that no learner above has, as the cards alone.
+  const small = (i, name, card) => html.push(`<div class="pgstate" style="left:${X(i)}px;top:${ROW2}px"><div class="cap2">${name}</div>${card}</div>`);
+  CURVE_STATES.forEach(([name, L], i) => small(i, `<b>Din utveckling</b> ${name}`, curveCard(L)));
+  small(3, '<b>The chance</b> in the words of the page', `<div class="hcard white prchart pgchances">${CHANCE_WORDS.map(([share, words]) => `<div><span>${share}</span><b>${words}</b></div>`).join('')}</div>`);
+  small(4, '<b>A test area (S48)</b> without mistakes left', `<div class="hcard white prchart pgbehind">${cardHead('Här sitter felen')}${nothingWrong}</div>`);
+  small(5, '<b>Dina områden</b> with too few answers in two areas', pgAreas(PG_NOAH_LATER));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol>
+      <li><b>The page grows out of Home's head.</b> The blue goes down, while the ring with the learner's card and the button stand still. The approved flow had a white card on top, as in Övning.</li>
+      <li><b>The ring is the bar of the score.</b> The flow had a bar with the pass mark under the score too, which would say the same thing twice.</li>
+      <li><b>Ten parts for the chance.</b> Each part is one time of ten, and a line shows where the learner is provklar. One time of ten is easier to picture than 9&nbsp;%.</li>
+      <li><b>A green field in the curve</b> starts at 52, so that the learner sees at once how far it is to the pass mark.</li>
+      <li><b>“Varför 9 av 10?”</b> has an answer in Så räknar vi: with a likely score of 52 the learner passes about every second time, so provklar comes later.</li>
+      <li><b>A slim bar</b> with the score and the ring stays at the top while the page scrolls, as on Home.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As in the other parts</h2>
+    <ul>
+      <li>One sentence has one row in the head of the page.</li>
+      <li>The back button, the tag, the page's button and the lock have their usual places.</li>
+      <li>An area has the bar, the figure, the colours and the order that it has in Övning.</li>
+      <li>The row about the real test is the one on Prov, from the test day on.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>What the page never does</h2>
+    <ul>
+      <li>It never says ten times of ten, because nobody can promise that.</li>
+      <li>The curve ends today. It shows no forecast, and it never advises against the test.</li>
+      <li>A fall is a fact, without a word of blame.</li>
+    </ul>`));
+} else if (VIEW === 'progressflow') {
+  const ROW2 = TOP + PH + 230, SIDE = X(5), SIDE_W = 640;
+  SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 180;
+  title = 'Framsteg: from the head of Home to a higher score';
+  sub = `WP-073 (#203), a proposal in the flow that the PO approved on 2026-12-24 (D-199). The top row is the way from Home to practice and back with a new score, and a ring marks where the learner taps. The bottom row has what else opens from the page.`;
+  const row1 = [
+    [PROGRESS_VIEW.home(), 'S01 Home', 'Elin taps the head', `The head says where she stands, and all of it is one way to Framsteg.`],
+    [PROGRESS_VIEW.growing(), 'On the way', 'at three fifths of the motion', `The blue goes down, and the white cards go with its edge. Each line comes when the blue has room for it. The ring and the button stand still.`],
+    [PROGRESS_VIEW.page(), 'S16 Framsteg', 'Elin taps Trafikregler', `The weakest area stands first. A tap on it says more, and the button goes straight to practice.`],
+    [PROGRESS_VIEW.areatap(), 'S48 The test area', 'in its sheet', `How far the share has come, how many of the area's questions she has answered, and the three moments with the most mistakes left.`],
+    [PROGRESS_VIEW.question(), 'S07 Practice', 'in Trafikregler', `A session as from Övning. The questions that she answered wrong come first.`],
+    [PROGRESS_VIEW.end(), 'S44 The end', 'of the session', `The end that every session has. Klar goes back to Framsteg, because the session started there.`],
+    [PROGRESS_VIEW.after(), 'S16 Framsteg', 'with the new score', `The score, the curve and the area have moved. The figures count up and the ring fills once, in the same moment.`],
+  ];
+  const row2 = [
+    [PROGRESS_VIEW.lesson(), 'S40 The lesson', 'from a moment in S48', `A moment behind the mistakes opens its lesson in Teorikunskap. Back returns to Framsteg.`],
+    [PROGRESS_VIEW.how(), 'Så räknar vi', 'from the link at the end of S16', `What counts, and why provklar comes at nine times of ten. The last lines say that it is an estimate and no promise.`],
+    [PROGRESS_VIEW.lock(), 'The lock', 'in the free version', `The popup that every lock has (C52), with one short row and both versions in numbers. Se premium opens the offer.`],
+    [PROGRESS_VIEW.account(), 'Without an account', 'from the head of Home', `The popup of today. Its tile gets the blue of the head in the place of green, and Logga in leads on to Framsteg.`],
+    [PROGRESS_VIEW.aminatest(), 'S16 Framsteg', 'from the test day on', `The row asks how the real test went, as on Prov, and opens the report (S21). It also shows when no test day is set.`],
+  ];
+  row1.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  row2.forEach(([state, id, text, note], i) => { framed(state, X(i), ROW2); cap(X(i), ROW2, id, text); about(X(i), ROW2 + PH + 20, PW, note); });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>How the page opens</h2>
+    <ol>
+      <li><b>Home's words and doors</b> fade out in the first third.</li>
+      <li><b>The blue goes down</b>, and the two white cards go with it and become Din utveckling and Dina områden, so that no frame is empty.</li>
+      <li><b>The ten parts</b> come from the left, one after the other, as the blue passes them.</li>
+    </ol>
+    <p style="margin-top:12px">Back runs the same way. From Din plan, and with reduced motion, the page opens as every other page does.</p>
+    <div class="gap"></div>
+    <h2>What the button starts</h2>
+    <ul>
+      <li><b>Öva blandade frågor</b> before the first 20 answers.</li>
+      <li><b>Öva</b> and the weakest area after them. A long name gets smaller, and never breaks.</li>
+      <li><b>Starta ett helt prov</b> when every area is at or over the pass mark.</li>
+      <li><b>Öva på gratisfrågorna</b> in the free version.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Where the figures come from</h2>
+    <p>From the answers on the phone, so the page works without a connection and stores nothing new. The likely score is Home's, an area's share is Övning's, and provklar is Din plan's.</p>
+    <div class="gap"></div>
+    <h2>What comes later</h2>
+    <p>The report of the real test (S21) is a plain page today and gets its design in WP-081 (#211).</p>`).replace(`top:${TOP - 34}px`, `top:${ROW2 - 34}px`));
+  // The arrows of the top row, each with what the learner taps.
+  const taps = ['the head', '', 'Trafikregler', 'Öva Trafikregler', 'twelve questions', 'Klar'], arrowY = TOP + 330;
+  html.push(`<svg style="position:absolute;left:0;top:0" width="${SHEET_W}" height="${SHEET_H}" aria-hidden="true">${taps.map((_, i) => {
+    const x1 = X(i) + PW + 16, x2 = X(i + 1) - 16;
+    return `<path d="M${x1} ${arrowY}H${x2 - 10}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${arrowY}l-12 -7v14z" fill="#7d8799"/>`;
+  }).join('')}</svg>`);
+  taps.forEach((tap, i) => tap && html.push(`<div class="alabel" style="left:${X(i) + PW + 4}px;top:${arrowY + 14}px;width:${GAP - 8}px">${tap}</div>`));
+} else if (VIEW === 'progressone') {
+  // One phone, or several beside each other: ?view=progressone&kind=elin,area.
+  const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');
+  SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
+  title = 'Framsteg'; sub = '';
+  kinds.forEach((kind, i) => { framed(PROGRESS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';

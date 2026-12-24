@@ -15,6 +15,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | Practice | S43, S07 to S10, S17, S20 and S44 | [05-practice](05-practice/README.md) | [05-practice](../../03-system/flowcharts/05-practice/README.md) |
 | The exam | S33 and S11 to S15 | [06-exam](06-exam/README.md) | [06-exam](../../03-system/flowcharts/06-exam/README.md) |
 | Road signs | S18, S46, S47, S19 and S44 | [07-road-signs](07-road-signs/README.md) | [07-road-signs](../../03-system/flowcharts/07-road-signs/README.md) |
+| Framsteg | S16 and S48 | [08-progress](08-progress/README.md) | [08-progress](../../03-system/flowcharts/08-progress/README.md) |
 | Locks, the free version and premium | C52 and C53 | [10-access-and-purchase](10-access-and-purchase/README.md) | [10-access-and-purchase](../../03-system/flowcharts/10-access-and-purchase/README.md) |
 
 ## An image without a folder
@@ -39,6 +40,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/home/practice.js` draws S43 Övning and the screens of a session with the pieces of Home, Teorikunskap and Din plan. `src/home/sheet.html?view=practice` and `?view=practiceflow` lay out their sheets in `05-practice`.
 - `src/home/exam.js` draws S33 Prov and the screens of an exam in the same way, and `src/home/boost.js` what they give the pages already built. `src/home/sheet.html?view=exam`, `?view=examflow`, `?view=examleft` and `?view=boost` lay out their sheets in `06-exam`.
 - `src/home/signs.js` draws S18 Vägmärken with its group, its sign and its round in the same way, with the pictures of `content/se-b/media`. `src/home/sheet.html?view=signs` and `?view=signsflow` lay out their sheets in `07-road-signs`.
+- `src/home/progress.js` draws S16 Framsteg with a test area in its sheet (S48) in the same way. `src/home/sheet.html?view=progress` and `?view=progressflow` lay out their sheets in `08-progress`.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:
