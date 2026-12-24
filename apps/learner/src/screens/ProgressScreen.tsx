@@ -1,9 +1,13 @@
 import type { InstalledRelease } from '@teoriproffs/local-store';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, {
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccessNotice, ProgressGate } from '../access/AccessGate';
@@ -16,7 +20,7 @@ import { Fit, useFit } from '../design/fit';
 import { MessageScreen } from '../design/MessageScreen';
 import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
-import { colours, minTouchSize, pageMargin, partSizes, spacing } from '../design/tokens';
+import { colours, minTouchSize, pageMargin, partSizes, radius, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { learnerAnswers } from '../newLearner/answers';
 import { StartFooter } from '../practice/StartFooter';
@@ -26,6 +30,8 @@ import { AreasCard } from '../progress/AreasCard';
 import { AreaSheet, type ShownArea } from '../progress/AreaSheet';
 import { DevelopmentCard } from '../progress/DevelopmentCard';
 import { GrowCard } from '../progress/GrowCard';
+import { CardGround, GrowingCard, usePageCards } from '../progress/GrowingCard';
+import { cardsIn, letsThrough, useGrowth, type GrowingPage } from '../progress/growth';
 import { HowSheet } from '../progress/HowSheet';
 import { readAreaMistakes, readProgress, type ProgressArea } from '../progress/progressFacts';
 import { headRoom, headWords, ProgressHead } from '../progress/ProgressHead';
@@ -45,6 +51,9 @@ import { useSyncRevision } from '../sync/SyncProvider';
  * page says what comes (SWR-APP-292), and in the free version what premium
  * shows (SWR-APP-293). The progress belongs to an account, so without one the
  * page says so, with the way to sign in (D-134).
+ *
+ * Opened from the head of Home, the page grows out of it, and goes back into
+ * it with Back (C57).
  */
 export function ProgressScreen() {
   return (
@@ -59,15 +68,18 @@ function ProgressOfPackage() {
   const release = useStudyPackage();
   // A sync that brings answers from another device shows them at once (WP-026).
   const revision = useSyncRevision();
+  // The page grows out of Home once, and not again as a sync shows new answers.
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const growth = useGrowth(from === 'home');
   if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
   return (
     <Fit>
-      <Progress key={revision} release={release} />
+      <Progress key={revision} release={release} growth={growth} />
     </Fit>
   );
 }
 
-function Progress({ release }: { release: InstalledRelease }) {
+function Progress({ release, growth }: { release: InstalledRelease; growth: GrowingPage }) {
   const { t } = useTranslation();
   const { direction, language } = useLanguage();
   const router = useRouter();
@@ -84,9 +96,16 @@ function Progress({ release }: { release: InstalledRelease }) {
   // each time it comes into view, in state and effects, not while rendering,
   // because the React Compiler may reuse a value computed while rendering.
   const [facts, setFacts] = useState(() => readProgress(db, release, offer, learner));
+  const read = useRef(true);
+  const again = useRef(false);
   useFocusEffect(
     useCallback(() => {
-      setFacts(readProgress(db, release, offer, learner));
+      // The page has just read them as it came in.
+      if (read.current) read.current = false;
+      else {
+        again.current = true;
+        setFacts(readProgress(db, release, offer, learner));
+      }
     }, [db, release, offer, learner]),
   );
   // The test area whose sheet is open, or going out (S48).
@@ -98,6 +117,37 @@ function Progress({ release }: { release: InstalledRelease }) {
   });
   const [room, setRoom] = useState(() => headRoom(insets.top, fit));
 
+  // The page goes back into Home, which first reads the figures that have changed since.
+  const { width } = useWindowDimensions();
+  function goBack() {
+    const shrinks = growth.leave({ width, changed: again.current }, () => {
+      router.back();
+    });
+    if (shrinks) return;
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
+  // The phone's Back does the same, by the function of the latest render.
+  const phoneBack = useRef(goBack);
+  useEffect(() => {
+    phoneBack.current = goBack;
+  });
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        phoneBack.current();
+        return true;
+      });
+      return () => {
+        subscription.remove();
+      };
+    }, []),
+  );
+  const growing = { growth, cards: usePageCards(room, scroll) };
+  const barStyle = useAnimatedStyle(() => ({ opacity: cardsIn(growth) }));
+  const coverStyle = useAnimatedStyle(() => ({ opacity: 1 - cardsIn(growth) }));
+  const pageStyle = useAnimatedStyle(() => ({ opacity: letsThrough(growth) ? 0 : 1 }));
+
   const { standing, development } = facts;
   const words = headWords(t, facts, language);
   const { passMark, scored } = release.definition.examFormat;
@@ -106,13 +156,33 @@ function Progress({ release }: { release: InstalledRelease }) {
     setSheet({ area, mistakes: readAreaMistakes(db, release, access, area.id), open: true });
   }
 
+  const top =
+    standing.kind === 'first' ? (
+      <GrowCard />
+    ) : development === undefined ? undefined : (
+      <DevelopmentCard development={development} passMark={passMark} scored={scored} />
+    );
+  // The card of the test areas is the first one when nothing stands over it, as in the free version.
+  const areas = top === undefined ? 0 : 1;
+  // A screen reader takes what begins higher first, so the standing begins just under the top of the title.
+  const title = { top: insets.top + 62 * fit, height: 36 * fit };
+  const standingPlace = [StyleSheet.absoluteFill, { top: title.top + 1 }];
+
   return (
-    <View style={[styles.screen, { direction }]} testID="progress">
+    <Animated.View
+      // On its way the page takes the touches itself, and none goes to what is on it or under it.
+      pointerEvents={growth.settled ? 'auto' : 'box-only'}
+      style={[styles.screen, { direction }, pageStyle]}
+      testID="progress"
+    >
+      <CardGround index={0} {...growing} />
+      <CardGround index={1} {...growing} />
       <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingBottom: spacing.l * fit }}
         scrollIndicatorInsets={{ top: room }}
+        showsVerticalScrollIndicator={growth.settled}
         testID="progress-scroll"
       >
         {/* The head lies over the page and takes no touch, so the page scrolls from there too. This is what it says. */}
@@ -121,7 +191,7 @@ function Progress({ release }: { release: InstalledRelease }) {
             accessible
             accessibilityRole="header"
             accessibilityLabel={t('home.first.title')}
-            style={[styles.heading, { top: insets.top + 62 * fit, height: 36 * fit }]}
+            style={[styles.heading, title]}
           />
           {standing.kind === 'premium' ? (
             <Pressable
@@ -131,48 +201,55 @@ function Progress({ release }: { release: InstalledRelease }) {
               onPress={() => {
                 explainLock({ what: 'score', target: { pathname: '/progress' } });
               }}
-              style={StyleSheet.absoluteFill}
+              style={standingPlace}
               testID="progress-unlock"
             />
           ) : (
             <View
               accessible
               accessibilityLabel={words.spoken}
-              style={StyleSheet.absoluteFill}
+              style={standingPlace}
               testID="progress-standing"
             />
           )}
         </View>
         <View style={{ paddingHorizontal: pageMargin * fit }}>
-          {standing.kind === 'first' ? <GrowCard /> : null}
-          {development === undefined ? null : (
-            <DevelopmentCard development={development} passMark={passMark} scored={scored} />
+          {top === undefined ? null : (
+            <GrowingCard index={0} {...growing}>
+              {top}
+            </GrowingCard>
           )}
-          <AreasCard areas={facts.areas} release={release} pass={facts.pass} onArea={openArea} />
-          <ReportRow />
+          <GrowingCard index={areas} {...growing}>
+            <AreasCard areas={facts.areas} release={release} pass={facts.pass} onArea={openArea} />
+          </GrowingCard>
+          <GrowingCard index={areas + 1} {...growing}>
+            <ReportRow />
+          </GrowingCard>
           {standing.kind === 'score' ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => {
-                setHowOpen(true);
-              }}
-              style={[
-                styles.how,
-                {
-                  minHeight: minTouchSize * fit,
-                  marginTop: spacing.m * fit,
-                  paddingHorizontal: spacing.m * fit,
-                },
-              ]}
-              testID="progress-how"
-            >
-              {({ pressed }) => (
-                <>
-                  <PressGround pressed={pressed} start={0} end={0} />
-                  <AppText style={styles.howText}>{t('progress.how.title')}</AppText>
-                </>
-              )}
-            </Pressable>
+            <GrowingCard index={areas + 2} {...growing}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  setHowOpen(true);
+                }}
+                style={[
+                  styles.how,
+                  {
+                    minHeight: minTouchSize * fit,
+                    marginTop: spacing.m * fit,
+                    paddingHorizontal: spacing.m * fit,
+                  },
+                ]}
+                testID="progress-how"
+              >
+                {({ pressed }) => (
+                  <>
+                    <PressGround pressed={pressed} start={0} end={0} />
+                    <AppText style={styles.howText}>{t('progress.how.title')}</AppText>
+                  </>
+                )}
+              </Pressable>
+            </GrowingCard>
           ) : null}
         </View>
       </Animated.ScrollView>
@@ -183,24 +260,17 @@ function Progress({ release }: { release: InstalledRelease }) {
         facts={facts}
         words={words}
         scroll={scroll}
+        growth={growth}
         onHeight={setRoom}
       />
-      <View style={styles.bar} pointerEvents="box-none">
-        <BookBar
-          kind="back"
-          scrolled={false}
-          clear
-          onPress={() => {
-            if (router.canGoBack()) router.back();
-            else router.replace('/');
-          }}
-        >
+      <Animated.View style={[styles.bar, barStyle]} pointerEvents="box-none">
+        <BookBar kind="back" scrolled={false} clear onPress={goBack}>
           <PartTag label={t('start.progress')} pill={look.pill} ink={look.ink} />
         </BookBar>
-      </View>
+      </Animated.View>
       {offer === 'nothing' ? (
         // The progress is the learner's own, also in a package that they may not study (D-134).
-        <View style={footRoom(insets.bottom, fit)} testID="action-bar">
+        <View style={[footRoom(insets.bottom, fit), styles.foot]} testID="action-bar">
           <AccessNotice access={access} />
         </View>
       ) : (
@@ -208,6 +278,13 @@ function Progress({ release }: { release: InstalledRelease }) {
           release={release}
           page={facts.practice}
           offered={facts.offered}
+          over={
+            // Home's button stands still without its word until the page's own comes in.
+            <Animated.View
+              pointerEvents="none"
+              style={[styles.cover, { borderRadius: radius * fit }, coverStyle]}
+            />
+          }
           testID="progress"
         />
       )}
@@ -244,7 +321,7 @@ function Progress({ release }: { release: InstalledRelease }) {
           setHowOpen(false);
         }}
       />
-    </View>
+    </Animated.View>
   );
 }
 
@@ -263,6 +340,13 @@ const styles = StyleSheet.create({
     top: 0,
     start: 0,
     end: 0,
+  },
+  foot: {
+    backgroundColor: colours.background,
+  },
+  cover: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: colours.accent,
   },
   how: {
     alignSelf: 'center',

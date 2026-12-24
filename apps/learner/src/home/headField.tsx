@@ -69,8 +69,11 @@ export function barOf(width: number, bottom: number, fit: number): Curve {
   ];
 }
 
-/** The y of the arc at `x`, where the arc only falls from the end side to the start side. */
-export function arcAt(curve: Curve, x: number): number {
+/** The heights of an edge of the blue at the four points of its curve, from the end side to the start side. */
+export type Heights = readonly [number, number, number, number];
+
+/** How much each of the four points weighs in the height of the edge at `x`, where the edge only falls from the end side to the start side. */
+export function weightsAt(curve: Curve, x: number): Heights {
   let low = 0;
   let high = 1;
   for (let step = 0; step < 32; step += 1) {
@@ -78,7 +81,25 @@ export function arcAt(curve: Curve, x: number): number {
     if (pointOn(curve, middle)[0] > x) low = middle;
     else high = middle;
   }
-  return pointOn(curve, (low + high) / 2)[1];
+  const t = (low + high) / 2;
+  const u = 1 - t;
+  return [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+}
+
+/** The height of an edge where its four points have these weights. */
+export function heightOf(edge: Heights, weights: Heights): number {
+  'worklet';
+  return edge[0] * weights[0] + edge[1] * weights[1] + edge[2] * weights[2] + edge[3] * weights[3];
+}
+
+/** The heights of a curve at its four points. */
+export function edgeOf(curve: Curve): Heights {
+  return [curve[0][1], curve[1][1], curve[2][1], curve[3][1]];
+}
+
+/** The y of the arc at `x`. */
+export function arcAt(curve: Curve, x: number): number {
+  return heightOf(edgeOf(curve), weightsAt(curve, x));
 }
 
 /** How far the head has shrunk, from 0 at rest to 1 as a bar, after `scroll` dp of the `collapse` that it takes. */
@@ -87,28 +108,54 @@ export function shrunk(scroll: number, collapse: number): number {
   return Math.min(1, Math.max(0, scroll / collapse));
 }
 
-/** The blue field down to the edge between the arc at rest and the bar, at `at` from 0 to 1. */
-export function fieldAt(at: number, width: number, rest: Curve, bar: Curve): string {
+/** The value between two others, at `share` from 0 to 1. */
+export function between(from: number, to: number, share: number): number {
   'worklet';
-  const y = (index: 0 | 1 | 2 | 3) => rest[index][1] + (bar[index][1] - rest[index][1]) * at;
+  return from + (to - from) * share;
+}
+
+/** The heights of the edge between the arc at rest and the bar, at `at` from 0 to 1. */
+export function heightsAt(at: number, rest: Curve, bar: Curve): Heights {
+  'worklet';
+  return [
+    between(rest[0][1], bar[0][1], at),
+    between(rest[1][1], bar[1][1], at),
+    between(rest[2][1], bar[2][1], at),
+    between(rest[3][1], bar[3][1], at),
+  ];
+}
+
+/** The heights between those of two edges, at `share` from 0 to 1. */
+export function heightsBetween(from: Heights, to: Heights, share: number): Heights {
+  'worklet';
+  return [
+    between(from[0], to[0], share),
+    between(from[1], to[1], share),
+    between(from[2], to[2], share),
+    between(from[3], to[3], share),
+  ];
+}
+
+/** The blue field down to an edge as wide as the arc at rest. */
+export function fieldTo(edge: Heights, rest: Curve): string {
+  'worklet';
   return (
-    `M0 0H${String(width)}V${String(y(0))}` +
-    `C${String(rest[1][0])} ${String(y(1))} ${String(rest[2][0])} ${String(y(2))} 0 ${String(y(3))}Z`
+    `M0 0H${String(rest[0][0])}V${String(edge[0])}` +
+    `C${String(rest[1][0])} ${String(edge[1])} ${String(rest[2][0])} ${String(edge[2])} 0 ${String(edge[3])}Z`
   );
 }
 
 /**
- * The band between the edge at `at` and the edge at rest, which the contour
- * lines would still fill while they fade out, since they keep the field at
- * rest. It takes the page's colour there.
+ * The band between an edge and the edge at rest, which the contour lines would
+ * still fill while they fade out, since they keep the field at rest. It takes
+ * the page's colour there.
  */
-export function bandAt(at: number, width: number, rest: Curve, bar: Curve): string {
+export function bandFrom(edge: Heights, rest: Curve): string {
   'worklet';
-  const y = (index: 0 | 1 | 2 | 3) => rest[index][1] + (bar[index][1] - rest[index][1]) * at;
   const x1 = String(rest[1][0]);
   const x2 = String(rest[2][0]);
   return (
-    `M0 ${String(y(3))}C${x2} ${String(y(2))} ${x1} ${String(y(1))} ${String(width)} ${String(y(0))}` +
+    `M0 ${String(edge[3])}C${x2} ${String(edge[2])} ${x1} ${String(edge[1])} ${String(rest[0][0])} ${String(edge[0])}` +
     `V${String(rest[0][1])}C${x1} ${String(rest[1][1])} ${x2} ${String(rest[2][1])} 0 ${String(rest[3][1])}Z`
   );
 }

@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { parseRelease, type ContentRelease } from '@teoriproffs/content-schema';
 import { readinessMinimumAnswered } from '@teoriproffs/core';
 import { answerEvents, recordAnswer } from '@teoriproffs/local-store';
-import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import RootLayout from '../../app/_layout';
@@ -131,7 +131,10 @@ async function openFromHome() {
   await renderRouter(routes, { initialUrl: '/' });
   const home = String(screen.getByTestId('standing-open').props.accessibilityLabel);
   await fireEvent.press(screen.getByTestId('standing-open'));
-  await settle();
+  // The page grows out of the head, and then takes touches (progressOverHome.test.tsx).
+  await waitFor(() => {
+    expect(screen.getByTestId('progress')).toHaveProp('pointerEvents', 'auto');
+  });
   expect(screen).toHavePathname('/progress');
   return home;
 }

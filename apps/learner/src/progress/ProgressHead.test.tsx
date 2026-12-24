@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import type { HomeFrame } from '../home/homeFrame';
 import { LanguageProvider } from '../i18n/LanguageProvider';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
 
@@ -43,9 +44,9 @@ const words: HeadWords = {
   spoken: '',
 };
 
-/** The page scrolled `y` dp down, and standing still there. */
-function scrolledTo(y: number): SharedValue<number> {
-  return { value: y, get: () => y, set: () => undefined } as unknown as SharedValue<number>;
+/** A shared value that stands still, such as the page scrolled `y` dp down. */
+function still<Value>(value: Value): SharedValue<Value> {
+  return { value, get: () => value, set: () => undefined } as unknown as SharedValue<Value>;
 }
 
 function head(y: number) {
@@ -63,7 +64,12 @@ function head(y: number) {
           test=""
           facts={facts}
           words={words}
-          scroll={scrolledTo(y)}
+          scroll={still(y)}
+          growth={{
+            home: still<HomeFrame | undefined>(undefined),
+            shape: still(1),
+            own: still(1),
+          }}
           onHeight={() => undefined}
         />
       </LanguageProvider>

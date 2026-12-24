@@ -12,9 +12,12 @@
 // reaches it, until the greeting alone is left in the bar (the PO,
 // 2026-12-22, D-171). The arc's low end keeps the same room over Din plan's
 // card until the head is a bar, and the doors then pass under the bar.
+//
+// Framsteg grows out of the head and goes back into it (C57, D-200): the
+// words go out, but not the likely score, which stands in both.
 import type { TFunction } from 'i18next';
 import Settings from 'lucide-react-native/icons/settings';
-import { useEffect, useState } from 'react';
+import { useEffect, useImperativeHandle, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import Animated, {
@@ -36,18 +39,22 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import {
   arcAt,
   arcOf,
-  bandAt,
+  bandFrom,
   barOf,
+  between,
   collarStyle,
-  fieldAt,
+  edgeOf,
+  fieldTo,
   headColours,
   HeadField,
   HeadLines,
   headMeasures,
+  heightsAt,
   shrunk,
 } from './headField';
 import { HeadRing, type HeadLearner } from './HeadRing';
 import type { Standing, TestDay } from './home';
+import { homeGone, wordsGone, type HeadFrame } from './homeFrame';
 
 /** The words' top, the head's least height and the room under the words, under the status bar, in dp at a fit of 1. */
 const wordMeasures = { top: 8, least: 214, under: 72 } as const;
@@ -119,7 +126,13 @@ function lineShown(at: number, room: WordsRoom, index: number): number {
   return Math.min(1, Math.max(0, (limitOf(line, at) - bottom) / room.fade));
 }
 
+/** Says how the head stands on the screen now, for Framsteg (C57). */
+export interface HomeHeadOnScreen {
+  frame: () => HeadFrame;
+}
+
 interface HomeHeadProps extends HeadLearner {
+  ref?: Ref<HomeHeadOnScreen>;
   testDay: TestDay;
   standing: Standing;
   /** How far the ring round the card has filled, from 0 to 1. */
@@ -140,6 +153,7 @@ interface HomeHeadProps extends HeadLearner {
  * Progress, and the gear opens Settings.
  */
 export function HomeHead({
+  ref,
   name,
   picture,
   test,
@@ -218,27 +232,30 @@ export function HomeHead({
   };
 
   const fieldProps = useAnimatedProps(() => ({
-    d: fieldAt(shrunk(scroll.get(), collapse), width, rest, bar),
+    d: fieldTo(heightsAt(shrunk(scroll.get(), collapse), rest, bar), rest),
   }));
   // The contour lines belong to the head at rest: they fade out as soon as it
   // shrinks, so the bar is plain blue, and they never lie outside the field.
   const contourStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP),
+    opacity:
+      interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP) *
+      (1 - wordsGone(homeGone.get())),
   }));
   const bandProps = useAnimatedProps(() => ({
-    d: bandAt(shrunk(scroll.get(), collapse), width, rest, bar),
+    d: bandFrom(heightsAt(shrunk(scroll.get(), collapse), rest, bar), rest),
   }));
   const pressable = useAnimatedStyle(() => ({
     height: rest[3][1] + (bar[3][1] - rest[3][1]) * shrunk(scroll.get(), collapse),
   }));
+  const ringAlong = (headMeasures.ringFromEnd - headMeasures.barRingFromEnd) * fit * (rtl ? -1 : 1);
+  const ringInBar = headMeasures.barCollar / headMeasures.collar;
   const ringStyle = useAnimatedStyle(() => {
     const at = shrunk(scroll.get(), collapse);
-    const along = (headMeasures.ringFromEnd - headMeasures.barRingFromEnd) * fit * (rtl ? -1 : 1);
     return {
       transform: [
-        { translateX: along * at },
+        { translateX: ringAlong * at },
         { translateY: (barMiddle - ringMiddle) * at },
-        { scale: 1 + (headMeasures.barCollar / headMeasures.collar - 1) * at },
+        { scale: between(1, ringInBar, at) },
       ],
     };
   });
@@ -247,22 +264,48 @@ export function HomeHead({
     const { lift, scale } = wordsAt(shrunk(scroll.get(), collapse), room);
     return { transform: [{ translateY: lift }, { scale }] };
   });
+  const helloStyle = useAnimatedStyle(() => ({ opacity: 1 - wordsGone(homeGone.get()) }));
   const daysStyle = useAnimatedStyle(() => ({
-    opacity: lineShown(shrunk(scroll.get(), collapse), room, 1),
+    opacity: lineShown(shrunk(scroll.get(), collapse), room, 1) * (1 - wordsGone(homeGone.get())),
   }));
   const scoreStyle = useAnimatedStyle(() => ({
     opacity: lineShown(shrunk(scroll.get(), collapse), room, 2),
   }));
   const lastStyle = useAnimatedStyle(() => ({
-    opacity: lineShown(shrunk(scroll.get(), collapse), room, 3),
+    opacity: lineShown(shrunk(scroll.get(), collapse), room, 3) * (1 - wordsGone(homeGone.get())),
   }));
   const gearStyle = useAnimatedStyle(() => ({
+    opacity: 1 - wordsGone(homeGone.get()),
     transform: [
       {
         translateY:
           (barMiddle - (top + (headMeasures.barHeight / 2) * fit)) * shrunk(scroll.get(), collapse),
       },
     ],
+  }));
+
+  useImperativeHandle(ref, () => ({
+    frame: () => {
+      const at = shrunk(scroll.get(), collapse);
+      const { lift, scale } = wordsAt(at, room);
+      const score = standing.kind === 'score' ? lines.score : noLine;
+      return {
+        edge: heightsAt(at, rest, bar),
+        ring: {
+          along: ringAlong * at,
+          middle: between(ringMiddle, barMiddle, at),
+          scale: between(1, ringInBar, at),
+        },
+        score:
+          score.height === 0
+            ? undefined
+            : {
+                middle: wordsTop + lift + scale * (score.y + score.height / 2),
+                scale,
+                shown: lineShown(at, room, 2),
+              },
+      };
+    },
   }));
 
   const hello = name === '' ? t('home.helloNoName') : t('home.hello', { name });
@@ -300,7 +343,7 @@ export function HomeHead({
           top={top}
           fit={fit}
           mirrored={rtl}
-          field={fieldAt(0, width, rest, bar)}
+          field={fieldTo(edgeOf(rest), rest)}
           bandProps={bandProps}
         />
       </Animated.View>
@@ -329,9 +372,13 @@ export function HomeHead({
             }}
             testID="standing-words"
           >
-            <View style={styles.line} onLayout={layoutOf('hello')} testID="standing-hello">
+            <Animated.View
+              style={[styles.line, helloStyle]}
+              onLayout={layoutOf('hello')}
+              testID="standing-hello"
+            >
               <AppText style={styles.hello}>{hello}</AppText>
-            </View>
+            </Animated.View>
             <Animated.View
               style={[styles.line, daysStyle]}
               onLayout={layoutOf('days')}
