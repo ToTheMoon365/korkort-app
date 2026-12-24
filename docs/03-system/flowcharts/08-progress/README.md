@@ -5,9 +5,9 @@ From the head of Home to what raises the score: where the learner stands, how it
 | | |
 |---|---|
 | Screens | S16 Framsteg, S48 A test area in its sheet, S21 Report an official result |
-| Design | The PO approved the flow on 2026-12-24 for WP-073 (#203) (D-199). Today S16 is a plain page with the same estimates, for testing the functions, and the app has no S48. S21 is a plain version too, and gets its design in WP-081 (#211) |
-| Requirements | SWR-APP-031 to SWR-APP-034, SWR-APP-054, SWR-APP-056, SWR-APP-152, SWR-APP-171, SWR-APP-174, SWR-APP-175, SWR-APP-212, SWR-APP-255, SWR-APP-262 |
-| Decisions | D-134, D-155, D-167, D-172, D-173, D-184, D-185, D-193, D-199 |
+| Design | S16 and S48 are built as the PO approved their flow (D-199) and their design (D-200) on 2026-12-24 for WP-073 (#203), in [the images of Framsteg](../../../06-ux/mockups/08-progress/README.md). S21 is a plain version for testing the functions, and gets its design in WP-081 (#211) |
+| Requirements | SWR-APP-031 to SWR-APP-034, SWR-APP-054, SWR-APP-056, SWR-APP-152, SWR-APP-171, SWR-APP-174, SWR-APP-175, SWR-APP-212, SWR-APP-255, SWR-APP-262, SWR-APP-286 to SWR-APP-295 |
+| Decisions | D-134, D-155, D-167, D-172, D-173, D-184, D-185, D-193, D-199, D-200 |
 
 ## The flowchart
 

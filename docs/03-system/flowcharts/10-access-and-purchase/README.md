@@ -25,7 +25,7 @@ What each learner may use, from the entitlement that the API returns and in ever
 | Teorikunskap | The first three moments of the plan | The first three moments of the plan | Every moment |
 | Vägmärken | The first group | The first group | Every group |
 | Din plan | The free steps, then a lock | The free steps, then a lock | The whole plan |
-| Framsteg | Needs an account | Open | Open |
+| Framsteg | Needs an account | The free answers, with a lock on the likely score | The whole page |
 | AI-coachen | Needs an account | 3 questions a day | 20 questions a day |
 
 The numbers come from the package's release, so a new release changes them without a new app.

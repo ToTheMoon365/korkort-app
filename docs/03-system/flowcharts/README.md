@@ -18,14 +18,14 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [05 Practice](05-practice/README.md) | Övning's page, the question, the answer with its explanation, what opens beside them: the image, the law, the error report and the coach, and the end of a session. | S43, S07 to S10, S20, S44 | Designed |
 | [06 Exam](06-exam/README.md) | Prov's page, the start of an exam with its format and time limit, the questions under time pressure, the overview and the submission, the result and the review. | S33, S11 to S15 | Designed |
 | [07 Road signs](07-road-signs/README.md) | The page of the road signs with its groups and its search, a group, a sign with the ones that it is easily taken for, and a round of ten signs to its end. | S18, S19, S46, S47, S44 | Designed |
-| [08 Progress](08-progress/README.md) | The progress before and with the readiness estimate, the progress in each test area, and the report of an official result. | S16, S21 | Test version |
+| [08 Progress](08-progress/README.md) | Framsteg: where the learner stands before and with the likely score, how it has gone, a test area with the moments behind its mistakes, and the report of an official result. | S16, S48, S21 | Designed, apart from S21 |
 | [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; the pictures of S45 come with WP-153 (#330) |
 | [10 Locks, the free version and premium](10-access-and-purchase/README.md) | What a lock says, what the free version holds and when it is used up, and S28, which compares the free version with premium and starts a purchase that the API refuses while payments are off. | C52, C53, S28 | Designed, apart from S28 |
 | [11 Settings](11-settings/README.md) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices. | S24 to S27 | Test version |
 
 ## Not in the app yet
 
-What the app and the system do not have yet, as of 2026-12-23. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
+What the app and the system do not have yet, as of 2026-12-24. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
 
 | Part | What is not there yet | IDs |
 |---|---|---|
@@ -40,6 +40,7 @@ What the app and the system do not have yet, as of 2026-12-23. Each line names t
 | 05 Practice | The time to the next question is not measured yet. | SWR-APP-128 |
 | 06 Exam | The learner's exams on another phone: the sync brings back the answers, but the exams stay on the phone where they were taken. | UX specification, S33 |
 | 07 Road signs | The check of the texts of 284 of the 324 signs, without which they are drafts and no release for users holds them (D-195). The answers about signs on another phone. The signs in English, Arabic and Somali. | WP-157, SWR-APP-276, WP-093 |
+| 08 Progress | The design of S21, the report of an official result. | WP-081 |
 | 09 Coach | The quality and safety gate, without which the running API keeps the coach off. | SWR-AI-007, SWR-AI-015 to SWR-AI-017, SWR-AI-019 to SWR-AI-021, WP-016, WP-021 |
 | 10 Locks, the free version and premium | Payments in the running API, which has no Mollie keys. They come with the launch, because the pilot takes no payments (D-145). | WP-028 |
 | 10 Locks, the free version and premium | The design of S28, with the rules of the app stores for purchases, and the extension of premium. | WP-080 |
