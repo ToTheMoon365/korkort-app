@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="exam.css">
 <link rel="stylesheet" href="signs.css">
 <link rel="stylesheet" href="progress.css">
+<link rel="stylesheet" href="way.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -49,6 +50,7 @@
 <script src="boost.js"></script>
 <script src="signs.js"></script>
 <script src="progress.js"></script>
+<script src="way.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -1185,6 +1187,149 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
   title = 'Framsteg'; sub = '';
   kinds.forEach((kind, i) => { framed(PROGRESS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
+} else if (VIEW === 'way') {
+  const SIDE = X(7), SIDE_W = 540;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + PH + 210;
+  title = 'Hela vägen: the offer';
+  sub = `S28 for WP-080 (#210), a proposal in the flow that the PO approved on 2026-12-24 (D-203). The name is the picture: the edge of the head is the learner's own road to the test. The car stands where the free version ends, at a closed barrier, and the flag stands on the test day. The learners are made up, and the numbers of the package come from its release.`;
+  const phones = [
+    ['elin', 'Elin', 'with her test in 47 days', `The package that lasts until her test is chosen from the start, with Passar dig. Under it she reads that it lasts, and its last day. The button says what she chooses and what it costs.`],
+    ['mid', 'Elin', 'scrolled to what opens', `The parts as Home has them, each with what it gives and its number in the release. The head becomes a slim bar, as on Home and Framsteg.`],
+    ['end', 'Elin', 'scrolled further', `Din plan and Framsteg say when she is ready, with the ten parts of Framsteg. Then the guarantee, on her own card, and what is good to know before she buys.`],
+    ['sure', 'Så fungerar garantin', '', `Three steps, one short row each. It holds for all three packages.`],
+    ['month', 'Elin', 'chooses 1 månad', `The road stops where the package ends, 16 days before her test, and the app says so. She can still choose it.`],
+    ['noah', 'Noah', 'without a test day', `The flag asks for the day, and the answer goes to Din plan too. Until then the app proposes 3 månader and does not claim that it lasts.`],
+    ['amina', 'Amina', 'with her test in 9 days', `The shortest package lasts, so the app proposes the cheapest one.`],
+  ];
+  phones.forEach(([kind, id, text, note], i) => { framed(WAY_VIEW[kind](), X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol>
+      <li><b>The road is the offer.</b> The car waits at a closed barrier, and the learner sees the flag of their own test beyond it.</li>
+      <li><b>Night before, day after.</b> The offer has the navy of the locks, with the headlights on the barrier. With the purchase it turns day, in the blue of Home.</li>
+      <li><b>The road is as long as the package.</b> A package that ends too early stops short of the flag, so the learner sees it before paying.</li>
+      <li><b>The flag asks for the test day.</b> The approved flow had a page of its own for the question. Here the offer opens at once, one press after the lock.</li>
+      <li><b>Only what Hela vägen gives.</b> The numbers of the free version stay in the popup of the lock (C52), where the learner has just met them.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As in the other parts</h2>
+    <ul>
+      <li>The title, its two rows, the back button, the tag and the button have the places that they have on Framsteg.</li>
+      <li>One sentence has one row in the head of the page.</li>
+      <li>The parts have their drawings, colours and order from Home.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>What the page never does</h2>
+    <ul>
+      <li>No countdown, no price crossed out, and no discount that runs out.</li>
+      <li>No “most popular”, no reviews and no promise to pass, because we cannot show that they are true.</li>
+      <li>It never proposes a longer package than the learner needs.</li>
+    </ul>`));
+} else if (VIEW === 'waybuy') {
+  const SIDE = X(7), SIDE_W = 540, ROW2 = TOP + PH + 230;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 180;
+  title = 'Hela vägen: from a lock to the opened road';
+  sub = `WP-080 (#210), a proposal in the flow that the PO approved on 2026-12-24 (D-203). The top row is Elin's way, from a lock in Övning to the opened road (S49, new). The ring shows where she presses. The bottom row is the states beside that way. The film hela-vagen-purchase.mp4 shows the same purchase in motion.`;
+  const rows = [[
+    ['lock', '1', 'A lock (C52)', `The title names what the learner gets, and one short row says why. Gratis and Hela vägen stand side by side, as before.`],
+    ['choose', '2', 'The offer (S28)', `3 månader is chosen from the start, because it lasts until her test. Without an account the title is Din väg till godkänt, and the button leads to the sign-in and back.`],
+    ['confirm', '3', 'Det här köper du', `Everything that she commits to on one sheet: how long, that it never renews, the guarantee and the price with VAT. The box is never ticked beforehand (SYS-092).`],
+    ['store', '4', 'The payment box of the phone', `Apple or Google draws it, with Face ID or the fingerprint. It is only sketched here.`],
+    ['opening', '5', 'The barrier opens', `It turns day, and the car drives on. The list of the offer goes up to the packages' place, and each part gets its check.`],
+    ['opened', '6', 'Vägen är öppen, Elin (S49)', `What the offer promised is what she has now, line by line. The button goes on with what she was about to do when the lock came.`],
+    ['already', 'Later', 'the same page (S28)', `The last day in place of the packages. Lägg till mer tid is a quiet way, and brings back the three packages, which start after the last day (SYS-087).`],
+  ], [
+    ['missed', 'The box is missed', '', `The red row of S02 under the box, and nothing else moves.`],
+    ['stopped', 'The purchase is stopped', '', `She is back with everything still chosen, and reads that nothing was charged. The same row says when the card is declined.`],
+    ['offline', 'No connection', '', `The same row, at the same place.`],
+    ['waiting', 'A parent has to approve', '', `Dawn: the barrier is still closed, and it opens by itself. She goes on with what is free.`],
+    ['pilot', 'Before the launch', '', `The whole page can be read, and it says that the purchase is not open yet (D-145).`],
+    ['lastweek', 'Seven days left', 'once, on Home', `The last day, that nothing renews, and that the progress stays.`],
+  ]];
+  rows.forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(WAY_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="6">
+      <li><b>What the learner buys is a sheet over the offer.</b> The road and the test day stay in view behind it.</li>
+      <li><b>The opened road is a moment of its own (S49).</b> In two seconds the barrier opens, it turns day, and the list of the offer becomes the list of what is hers. With reduced motion the finished page shows at once.</li>
+      <li><b>One row for everything that can stop a purchase,</b> always with what the learner wants to know first: Inget har dragits.</li>
+      <li><b>The lock names the thing.</b> “Alla 2&nbsp;140 frågor” in place of “Alla frågor ingår i premium”. The picture hela-vagen-locks.png has the words of every lock.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As the PO decided (D-203)</h2>
+    <ul>
+      <li>The account is enough. Nobody needs BankID, and at most 3 devices are signed in.</li>
+      <li>Each package is paid once and never renews.</li>
+      <li>The way back is always there: Inte nu leads to the page where the learner was.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>To check before the launch</h2>
+    <ul>
+      <li><b>The right of withdrawal.</b> The text follows SYS-092. A lawyer has to say whether the app is digital content, where the right ends when the learner agrees to start, or a digital service, where it stays for 14 days and the learner pays for the days used (lag 2005:59, 2 kap. 11 and 15 §§).</li>
+      <li><b>A button to withdraw.</b> Since 2026 the same act asks for one in the app while the right holds (2 kap. 10 a §).</li>
+    </ul>`));
+} else if (VIEW === 'waytest') {
+  const SIDE = X(6), SIDE_W = 540, ROW2 = TOP + PH + 230;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 180;
+  title = 'Hela vägen: after the real test';
+  sub = `WP-080 (#210) and WP-081 (#211), a proposal in the flow that the PO approved on 2026-12-24 (D-203), with the upload of the result that the PO added. The top row is Elin, who was provklar and did not pass this time. The bottom row is the other ways. The figures of the test are made up: Trafikverket shows how many answers were right in each area, but not which questions were wrong.`;
+  const rows = [[
+    ['ask', '1', 'The day after the test', `The app asks once. The car stands at the flag. The row on Prov and Framsteg stays until there is an answer.`],
+    ['upload', '2', 'Ladda upp ditt resultat (S21)', `The app knows that she was provklar, so it says what the picture gives before she sends it. Three steps show where the result is.`],
+    ['read', '3', 'Stämmer det här?', `The phone has read the day, the points and each area. She corrects a row by pressing it.`],
+    ['more', '4', 'The guarantee holds', `The good news first: 60 days, with the new last day. Then the areas that went worst, and the way to book again.`],
+    ['plan', '5', 'Din plan (S32)', `The plan starts with the area that went worst, and says what it goes by.`],
+    ['passed', 'Or', 'Jag klarade det', `The card that she got on her first day has its check. She can tell us how it was.`],
+  ], [
+    ['uploadleft', 'Not provklar', 'before the test', `The page promises nothing. It says what the learner gets: a plan that knows what to practise.`],
+    ['left', 'Not provklar', 'after the upload', `Kind and honest: what is left of the time, and when the guarantee holds. The help is the same.`],
+    ['hand', 'Fyll i själv', '', `Without a picture. It gives the same plan, and the page says that the guarantee needs the picture.`],
+    ['noresult', 'No result in the picture', '', `The phone says so at once, before anything is sent.`],
+    ['newpicture', 'A person found no result', 'once, on Home', `The days are open already. She has seven days to send a new picture.`],
+  ]];
+  rows.forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(WAY_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="10">
+      <li><b>The road goes on.</b> After a test that did not go well, the car is still far along the road. Nobody starts over.</li>
+      <li><b>The app says what the picture gives before it is sent.</b> It knows whether it said provklar in the last 7 days, so nobody hopes in vain.</li>
+      <li><b>The worst areas come first,</b> with the figures of the real test, both here and in Din plan.</li>
+      <li><b>The circle closes.</b> A learner who passes meets the card of the first day again, now with its check.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>The picture of the result</h2>
+    <ul>
+      <li>The phone covers the personal identity number before anything is sent.</li>
+      <li>The 60 days open at once. A person looks at the picture afterwards, and then it is deleted.</li>
+      <li>We ask for the result, and never for the sign-in to Trafikverket.</li>
+      <li>Trafikverket itself asks learners to use the result to study the areas that went badly.</li>
+    </ul>
+    <div class="gap"></div>
+    <h2>Before the guarantee is sold</h2>
+    <ul>
+      <li>WP-163 (#344) checks provklar against real results. With the uploads it gets the right answers of each area.</li>
+    </ul>`));
+} else if (VIEW === 'waylocks') {
+  const kinds = [['practice', 'Övning'], ['exam', 'Prov'], ['book', 'Teorikunskap'], ['signs', 'Vägmärken'], ['coach', 'The coach'], ['score', 'Framsteg']], H = 404;
+  SHEET_W = X(6) - GAP + M; SHEET_H = 210 + H + 60;
+  title = 'Hela vägen: the words of the locks';
+  sub = `The popup of a lock (C52) with the new name, in each part of the app. The title names what the learner gets, and one short row says why. The numbers come from the package's release.`;
+  kinds.forEach(([kind, name], i) => { html.push(`<div class="frame" style="left:${X(i)}px;top:210px;width:${PW}px;height:${H}px"><div class="phone" style="height:${H}px">${wayLockSheet(LOCKS[kind]).replace('<div class="dim"></div>', '')}</div></div>`); cap(X(i), 210, name, ''); });
+} else if (VIEW === 'wayone') {
+  // One phone, or several beside each other: ?view=wayone&kind=elin,month.
+  const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');
+  SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
+  title = 'Hela vägen'; sub = '';
+  kinds.forEach((kind, i) => { framed(WAY_VIEW[kind](), X(i), TOP); cap(X(i), TOP, kind, ''); });
+} else if (VIEW === 'wayframes' || VIEW === 'wayplay') {
+  // The motion of the purchase: every frame from ?from= to ?to= at 30 a second, eight in a row and edge to edge, for a
+  // film; or, as wayplay, one phone that plays it in a loop.
+  const query = new URLSearchParams(location.search), from = +(query.get('from') || 0), to = +(query.get('to') || 8), play = VIEW === 'wayplay';
+  title = sub = '';
+  SHEET_W = play ? PW : 8 * PW; SHEET_H = play ? PH : Math.ceil((to - from) / 8) * PH;
+  if (play) { html.push(`<div id="play" style="position:absolute;left:0;top:0">${wayAt(0)}</div>`);
+    const began = performance.now(), draw = now => { document.getElementById('play').innerHTML = wayAt((now - began) % WAY_TIMES.end); requestAnimationFrame(draw); }; requestAnimationFrame(draw);
+  } else for (let i = from; i < to; i++) html.push(`<div style="position:absolute;left:${(i - from) % 8 * PW}px;top:${Math.floor((i - from) / 8) * PH}px;width:${PW}px;height:${PH}px;overflow:hidden">${wayAt(i * 1000 / 30)}</div>`);
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';

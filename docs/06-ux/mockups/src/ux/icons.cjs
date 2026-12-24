@@ -15,7 +15,7 @@ const want = ['settings', 'chevron-right', 'chevron-left', 'chevron-down', 'arro
   'message-circle-question-mark', 'sparkles', 'send-horizontal', 'arrow-up', 'moon', 'car-front',
   'bike', 'bus-front', 'truck', 'car-taxi-front', 'user-round', 'wifi-off', 'calendar', 'maximize-2', 'copy',
   'minus', 'plus', 'shuffle', 'bookmark-check', 'message-circle', 'layout-grid', 'message-circle-exclamation-point',
-  'calendar-plus'];
+  'calendar-plus', 'pencil', 'external-link'];
 
 const out = {};
 for (const name of want) {

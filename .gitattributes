@@ -2,6 +2,7 @@
 *.png binary
 *.jpg binary
 *.pdf binary
+*.mp4 binary
 
 # Written by tools/content/dev-release.ts. GitHub folds its diff in pull requests.
 apps/learner/src/dev/test-release.json linguist-generated=true

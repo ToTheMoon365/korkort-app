@@ -1,0 +1,123 @@
+/* Hela vägen for WP-080 (#210): S28, the purchase, S49 and the pages after the test. What it adds to home.css,
+   heads.css, plan.css, practice.css, exam.css and progress.css. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* The head, whose edge is the road. */
+.hvlayer { height: auto; overflow: visible; }
+.hvhead { position: absolute; left: 0; top: 0; width: 393px; }
+.hvhead .hfield, .hvtopo, .hvroad { position: absolute; left: 0; top: 0; display: block; }
+.psub.hvsub { white-space: nowrap; }
+.hvdate { position: absolute; text-align: right; font-size: 13px; line-height: 17px; white-space: nowrap; }
+.hvdate span { display: block; opacity: .86; }
+.hvdate b { display: block; font-weight: 600; font-size: 16px; line-height: 21px; }
+.hvask { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px 0 11px; border-radius: 18px; background: #ffffff; color: var(--accent); font-style: normal; font-weight: 600; font-size: 14px;
+  box-shadow: 0 2px 8px rgba(15, 27, 44, .18); }
+.hvslim { position: absolute; left: 0; right: 0; top: 0; height: 90px; filter: drop-shadow(0 2px 6px rgba(30, 42, 59, .16)); }
+
+/* The three packages, and how far the chosen one goes. */
+.hvpacks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hvpack { position: relative; padding: 16px 12px 12px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 6px 16px rgba(30, 42, 59, .07); }
+.hvpack.on { box-shadow: 0 0 0 2px var(--accent), 0 8px 22px rgba(41, 88, 142, .2); }
+.hvpack > b { display: block; font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; }
+.hvprice { margin-top: 2px; font-weight: 600; font-size: 27px; line-height: 34px; letter-spacing: -.6px; }
+.hvprice small { margin-left: 3px; font-size: 15px; letter-spacing: 0; }
+.hvfit { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); padding: 0 10px; border-radius: 12px; background: var(--accent); color: #ffffff; font-style: normal; font-weight: 600; font-size: 13px; line-height: 24px; white-space: nowrap; }
+.hvsays { margin: 16px 0 0 2px; }
+.hvsays b { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; }
+.hvsays span { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* What opens, with its number in the release at the end of the row. */
+.hvopens { margin-top: 16px; }
+.hvopens.first { margin-top: 0; }
+.hvfig { flex: none; min-width: 52px; text-align: right; }
+.hvfig b { display: block; font-weight: 600; font-size: 17px; line-height: 22px; }
+.hvfig span { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.hvcoach { border-radius: 50%; overflow: hidden; }
+.mart .hvcoach svg { clip-path: none; }
+
+/* Provklar and the guarantee. */
+.hvready .hvten { margin: 10px 16px 0; }
+.hvten { position: relative; display: flex; gap: 5px; padding-bottom: 36px; }
+.hvten i { flex: 1; height: 11px; border-radius: 5.5px; background: #ebe5da; }
+.hvten s { position: absolute; left: calc(90% - .75px); top: -5px; width: 1.5px; height: 21px; border-radius: 1px; background: var(--text); }
+.hvten span { position: absolute; left: 90%; top: 20px; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: var(--ink); }
+.hvsure { padding-bottom: 0; }
+.hvpromise { display: flex; align-items: center; gap: 14px; margin-top: -6px; padding-bottom: 12px; }
+.hvpromise > svg { flex: none; margin-left: -8px; }
+.hvpromise p { font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+.hvlink { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0 -16px; padding: 0 14px 0 16px; border-top: 1px solid #f0ebe3; font-weight: 600; font-size: 15px; color: var(--accent); }
+.hvknow { padding-bottom: 6px; }
+.hvknow > div:not(.chead2) { padding: 10px 0; }
+.hvknow > .chead2 + div { padding-top: 0; }
+.hvknow > div:not(.chead2) + div { border-top: 1px solid #f0ebe3; }
+.hvknow > div > b { display: block; font-weight: 600; font-size: 16px; line-height: 22px; }
+.hvknow > div:not(.chead2) > span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.hvsmall { display: flex; justify-content: center; gap: 26px; margin-top: 12px; font-weight: 600; font-size: 14px; line-height: 44px; color: var(--accent); }
+
+/* The sheets: the terms of the guarantee, and what the learner buys. */
+.bsheet.hvsheet h3 { margin-top: 0; }
+.hvsteps { padding-top: 2px; padding-bottom: 0; }
+.hvsheet .hvsteps { margin-top: 12px; padding-top: 14px; padding-bottom: 8px; }
+.hvsteps .enum { background: #3b6ea8; }
+.hvsteps .estep:not(:last-child)::before { background: #c9dcf2; }
+.hvsteps .hvlink { margin-top: 8px; }
+.bsheet .hvfacts b.hvgo { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+.bsheet .hvfacts .hvtotal { min-height: 54px; font-weight: 600; color: var(--text); }
+.bsheet .hvfacts .hvtotal b { font-size: 22px; }
+.hvaccept { display: flex; gap: 12px; margin-top: 16px; align-items: flex-start; }
+.bsheet .hvaccept p { margin-top: 0; font-size: 15px; line-height: 22px; }
+.hvaccept .box { flex: none; }
+.hvbuy .btn2 { margin-top: 18px; }
+.hvnote { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: #dfeaf7; color: #1b3a60; font-weight: 600; font-size: 15px; line-height: 22px; }
+.prpage .hvnote { margin: 0 0 12px; }
+
+/* The phone's own payment box, in the phone's own type. */
+.hvstore { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 0 20px; border-radius: 34px; background: #f7f7f9; color: #111318; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; }
+.hvshead { display: flex; align-items: center; justify-content: space-between; height: 58px; font-size: 18px; }
+.hvshead span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 15px; background: #e6e7eb; }
+.hvsitem { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; background: #ffffff; }
+.hvsitem b { display: block; font-size: 16px; line-height: 21px; }
+.hvsitem span { display: block; font-size: 14px; line-height: 19px; color: #6b7280; }
+.hvlogo { flex: none; border-radius: 13px; box-shadow: 0 0 0 1px #e3e5ea; }
+.hvsrow { display: flex; justify-content: space-between; padding: 15px 14px; font-size: 16px; line-height: 21px; }
+.hvspay { height: 50px; border-radius: 25px; background: #1673e6; color: #ffffff; font-weight: 600; font-size: 17px; line-height: 50px; text-align: center; }
+.hvstore .pad2 { height: 26px; }
+
+/* A purchase that waits, and the line before the launch. */
+.hvwait { margin-top: 0; padding: 14px 16px; }
+.hvwrow { display: flex; align-items: center; justify-content: space-between; }
+.hvwrow b { display: block; font-weight: 600; font-size: 17px; line-height: 23px; }
+.hvwrow span { font-size: 15px; line-height: 21px; }
+.hvsoon.quiet { position: absolute; left: 20px; right: 20px; top: 698px; margin: 0; font-size: 15px; line-height: 48px; text-align: center; color: var(--ink); }
+/* Two words at the same place, while one gives way to the other in the motion. */
+.hvover { display: inline-grid; white-space: nowrap; }
+.hvover > span { grid-area: 1 / 1; }
+
+/* After the test. */
+.hvhalves { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.hvhalf { padding: 12px 8px 18px; border-radius: 24px; text-align: center; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.hvart { position: relative; display: flex; align-items: center; justify-content: center; height: 148px; margin: 0 4px 14px; border-radius: 16px; background: #edf3fa; }
+.hvart .tap { position: absolute; right: 24px; bottom: 26px; width: 1px; height: 1px; }
+.hvhalf b { display: block; font-weight: 600; font-size: 15px; line-height: 22px; white-space: nowrap; }
+.hvhalf span { display: block; margin-top: 3px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.hvshot { flex: none; filter: drop-shadow(0 3px 8px rgba(30, 42, 59, .12)); }
+.hvhero { position: relative; height: 310px; }
+.hvhero .hero { position: absolute; left: 0; }
+.hvresult { display: flex; align-items: center; gap: 18px; padding: 12px 16px; border-radius: 24px; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+.hvresult > div { flex: 1; }
+.hvresult > div > div { font-size: 14px; line-height: 20px; color: var(--muted); }
+.hvresult > div > div + div { margin-top: 8px; }
+.hvresult b { display: block; font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text); }
+.hvreads { padding-bottom: 4px; }
+.hvread { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 0; box-sizing: border-box; font-size: 16px; line-height: 20px; }
+.hvread + .hvread { border-top: 1px solid #f0ebe3; }
+.hvread > span { flex: 1; min-width: 0; }
+.hvread > b { flex: none; font-weight: 600; font-size: 17px; white-space: nowrap; }
+.hvread small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.hvstep { display: flex; align-items: center; gap: 4px; }
+.hvstep i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 19px; background: #edf3fa; }
+.hvstep b { width: 40px; text-align: center; font-weight: 600; font-size: 17px; line-height: 20px; }
+.hvstep small { display: block; font-size: 12px; line-height: 14px; }
+.hvfirst { margin-top: 0; }
+
+/* The finger in the motion of the purchase. */
+.hvtouch { position: absolute; width: 44px; height: 44px; border-radius: 22px; background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 2px rgba(41, 88, 142, .75), 0 4px 12px rgba(15, 27, 44, .25); }
