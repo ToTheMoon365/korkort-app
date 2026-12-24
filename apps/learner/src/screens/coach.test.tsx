@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import type { CoachEvent } from '@teoriproffs/coach/protocol';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
-import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 
 import { AppState, type AppStateStatus } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
@@ -792,8 +792,21 @@ describe('the coach unavailable (SWR-APP-042)', () => {
     await press('Klar');
     await press('Tillbaka');
     await press(/^Hej/);
-    expect(screen.getByRole('header', { name: 'Framsteg' })).toBeOnTheScreen();
+    // Framsteg grows out of the head of Home and goes back into it, and takes touches in between (C57).
+    await waitFor(
+      () => {
+        expect(screen.getByTestId('progress')).toHaveProp('pointerEvents', 'auto');
+      },
+      { timeout: 5000 },
+    );
+    expect(screen.getByRole('header', { name: 'Här står du' })).toBeOnTheScreen();
     await press('Tillbaka');
+    await waitFor(
+      () => {
+        expect(screen).toHavePathname('/');
+      },
+      { timeout: 5000 },
+    );
     await press(/^Prov, /);
     await press('Starta ett helt prov');
     await press('Starta provet');
