@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, D-203, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -668,18 +668,18 @@ rationale: A free sample lets learners judge the quality before buying (D-017). 
 
 ### STK-026 Time-limited packages
 
-The learner shall be able to buy access to one package or to all packages for 3, 6 or 12 months, without automatic renewal.
+The learner shall be able to buy access to a package for 1, 3 or 12 months, without automatic renewal.
 
 ```req
 id: STK-026
 title: Time-limited packages
 type: functional
-status: approved
+status: review
 priority: must
 phase: launch
 parents: BG-002
-sources: D-016, D-039, D-145, OPP-10
-rationale: This is the PO's pricing model for private learners (D-016). No hidden renewal builds trust. Payments wait until all functions work well, so the pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
+sources: D-016, D-039, D-145, D-203, OPP-10
+rationale: This is the PO's pricing model for private learners (D-016), with one month for a test that is near, and without a purchase of several packages until there is more than one to sell (D-203). No hidden renewal builds trust. Payments wait until all functions work well, so the pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
 ```
 
 ### STK-027 Swish and card payment
@@ -1309,3 +1309,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.9 | 2026-12-20 | Change request for D-144 to D-147: STK-065 lets the learner act in traffic situations and see the consequence, STK-066 trains hazard perception from the launch, and STK-067 names the misunderstandings that wrong answers show. STK-011 makes the theory lessons with animated scenes, STK-018 reads them aloud, and STK-025 puts traffic situations in the free tier. STK-026 and STK-027 move from the pilot to the launch, because payments wait until all functions work well (D-145). Scenario S-5 takes no payments, scenario S-6 shows the simulator, and the scope leaves out what D-147 says no to. |
 | 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): STK-068 lets the learner find out which moments of the theory they have understood, and STK-069 lets them study every goal of the authority's course plan. STK-011, the theory lessons, and STK-012, the study plan, move from the launch to the pilot, because Din plan and the book are part of the pilot's Home (D-148, D-154). Scenario S-7 follows a learner through Din plan and the book. |
 | 1.11 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
+| 1.12 | 2026-12-24 | Change request for D-203: STK-026 sells a package for 1, 3 or 12 months in place of 3, 6 or 12, and a purchase of all packages waits until there is more than one. It is in review until the PO has accepted it (WP-080). |

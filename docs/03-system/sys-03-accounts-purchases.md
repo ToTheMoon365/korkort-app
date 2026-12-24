@@ -4,7 +4,7 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.10
+version: 1.11
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -293,19 +293,19 @@ rationale: Coach conversations and personal data stay private.
 
 ### SYS-084 Package offer
 
-The system shall offer each package, and a bundle of all packages for the country, with access periods of 3, 6 and 12 months at prices set by the business owner.
+The system shall offer each package with access periods of 1, 3 and 12 months at prices set by the business owner.
 
 ```req
 id: SYS-084
 title: Package offer
 type: functional
-status: approved
+status: review
 priority: must
-phase: launch
+phase: pilot
 parents: STK-026
-sources: D-016, D-145
+sources: D-016, D-145, D-203, D-204
 verification: test
-rationale: This is the pricing model in D-016. Prices are a business setting. The pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
+rationale: This is the pricing model in D-016 with the access periods of D-203. Prices are a business setting. A bundle of several packages waits until there is more than one to sell. The pilot shows the offer and takes no payments (D-145, D-204).
 ```
 
 ### SYS-085 Access period
@@ -333,12 +333,13 @@ The system shall show the end date of each access and notify the learner 7 days 
 id: SYS-086
 title: Access end notice
 type: functional
-status: approved
+status: review
 priority: should
-phase: launch
+phase: pilot
 parents: STK-026
+sources: D-204
 verification: test
-rationale: Without renewal, learners need to know when their access ends.
+rationale: Without renewal, learners need to know when their access ends. The access of an invitation ends too, so the pilot needs it (SYS-159).
 ```
 
 ### SYS-087 Extending access
@@ -574,6 +575,57 @@ parents: STK-025
 sources: D-189, D-193
 verification: test
 rationale: A learner gets a taste of every part before signing in or buying, the road signs too (D-193). In car B, the first category is the warning signs. It follows from the order of the package's categories and needs no mark in the content.
+```
+
+### SYS-230 Recommended access period
+
+The system shall recommend one access period to the learner: one that lasts until the planned test date, or the one of 3 months when no test date is planned.
+
+```req
+id: SYS-230
+title: Recommended access period
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner buys what lasts until the test and no more than that, which is the opposite of how a subscription is sold, and costs the learner less (D-203).
+```
+
+### SYS-231 Access period against the test date
+
+For the access period that the learner chooses, the system shall show its last day and whether it lasts until the planned test date.
+
+```req
+id: SYS-231
+title: Access period against the test date
+type: functional
+status: review
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner sees before the payment, and not after it, that an access period is too short.
+```
+
+### SYS-232 Way on after a purchase
+
+After a purchase, the system shall show what the purchase opened and until when, and shall let the learner go on with what was locked.
+
+```req
+id: SYS-232
+title: Way on after a purchase
+type: functional
+status: review
+priority: should
+phase: launch
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner gets what the offer promised, line by line, and does not have to find the way back to what they were about to do.
 ```
 
 ### SYS-097 Gift codes
@@ -817,3 +869,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.8 | 2026-12-21 | Change request for D-156: SYS-219 gives the free tier the lessons and checks of the first three moments of the plan. |
 | 1.9 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 gives the free tier the road signs of the first sign category, so that it has a taste of every part. |
 | 1.10 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
+| 1.11 | 2026-12-24 | Change request for D-203 and D-204: SYS-084 offers 1, 3 and 12 months in place of 3, 6 and 12, without a bundle until there is more than one package, and moves to the pilot, which shows the offer without taking payments. SYS-086 moves to the pilot, because the access of an invitation ends too. SYS-230 recommends an access period, SYS-231 shows whether it lasts until the test, and SYS-232 leads the learner on after a purchase. They are in review until the PO has accepted them (WP-080). |
