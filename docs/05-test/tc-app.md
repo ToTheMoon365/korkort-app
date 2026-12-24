@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.88
+version: 1.89
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -515,7 +515,7 @@ id: TC-APP-020
 title: Adaptive selection
 verifies: SWR-APP-025, SYS-021, SYS-228
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-021 Repetition intervals
@@ -527,7 +527,7 @@ id: TC-APP-021
 title: Repetition intervals
 verifies: SWR-APP-026, SYS-022, SWR-APP-027, SYS-023
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-022 No immediate repeats
@@ -539,7 +539,7 @@ id: TC-APP-022
 title: No immediate repeats
 verifies: SWR-APP-028, SYS-023
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-023 Guess marking
@@ -563,7 +563,7 @@ id: TC-APP-024
 title: Readiness calibration in simulation
 verifies: SWR-APP-031, SYS-025
 level: analysis
-status: draft
+status: passed
 ```
 
 ### TC-APP-025 Readiness per test area
@@ -575,7 +575,7 @@ id: TC-APP-025
 title: Readiness per test area
 verifies: SWR-APP-032, SYS-025
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-026 Minimum data for readiness
@@ -587,7 +587,7 @@ id: TC-APP-026
 title: Minimum data for readiness
 verifies: SWR-APP-033, SYS-026
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-027 Progress per test area
@@ -599,7 +599,7 @@ id: TC-APP-027
 title: Progress per test area
 verifies: SWR-APP-034, SYS-028
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-237 Chance to pass in words
@@ -611,7 +611,7 @@ id: TC-APP-237
 title: Chance to pass in words
 verifies: SWR-APP-286, SYS-025
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-238 Likely score over time
@@ -623,7 +623,7 @@ id: TC-APP-238
 title: Likely score over time
 verifies: SWR-APP-288, SYS-227
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-239 Framsteg with a likely score
@@ -635,7 +635,7 @@ id: TC-APP-239
 title: Framsteg with a likely score
 verifies: SWR-APP-287, SWR-APP-288, SWR-APP-286, SYS-214, SYS-227
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-240 Test area in its sheet
@@ -647,7 +647,7 @@ id: TC-APP-240
 title: Test area in its sheet
 verifies: SWR-APP-289, SWR-APP-290, SWR-APP-034, SYS-028
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-241 Button of Framsteg
@@ -659,7 +659,7 @@ id: TC-APP-241
 title: Button of Framsteg
 verifies: SWR-APP-291, SWR-APP-213
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-242 Framsteg before the first picture
@@ -671,7 +671,7 @@ id: TC-APP-242
 title: Framsteg before the first picture
 verifies: SWR-APP-292, SWR-APP-175, SYS-214
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-243 Framsteg in the free version
@@ -683,7 +683,7 @@ id: TC-APP-243
 title: Framsteg in the free version
 verifies: SWR-APP-293, SWR-APP-262, SWR-APP-263
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-244 The real test and how the app counts, on Framsteg
@@ -695,7 +695,7 @@ id: TC-APP-244
 title: The real test and how the app counts, on Framsteg
 verifies: SWR-APP-294, SWR-APP-295, SWR-APP-286
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-245 Every answer counts
@@ -707,7 +707,7 @@ id: TC-APP-245
 title: Every answer counts
 verifies: SWR-APP-175, SWR-APP-033, SWR-APP-213, SWR-APP-292, SYS-026, SYS-214
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-246 The mix of questions
@@ -719,7 +719,7 @@ id: TC-APP-246
 title: The mix of questions
 verifies: SWR-APP-296, SWR-APP-025, SYS-228
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-247 Questions of a new exam simulation
@@ -731,7 +731,7 @@ id: TC-APP-247
 title: Questions of a new exam simulation
 verifies: SWR-APP-297, SWR-APP-023, SWR-APP-031, SYS-012, SYS-019
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-248 Answer options in a new order
@@ -743,7 +743,7 @@ id: TC-APP-248
 title: Answer options in a new order
 verifies: SWR-APP-298, SYS-228
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-249 Steps and rounds after each other
@@ -755,7 +755,7 @@ id: TC-APP-249
 title: Steps and rounds after each other
 verifies: SWR-APP-299, SWR-APP-272, SYS-228
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-250 Pages that show the study now
@@ -767,7 +767,7 @@ id: TC-APP-250
 title: Pages that show the study now
 verifies: SWR-APP-300, SYS-229
 level: component
-status: draft
+status: passed
 ```
 
 ## 5. AI coach
@@ -2793,7 +2793,7 @@ id: TC-APP-174
 title: Gain of a session
 verifies: SWR-APP-218, SYS-020
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-175 Dina fel and Din plan at the end of a session
@@ -3153,3 +3153,4 @@ status: passed
 | 1.86 | 2026-12-24 | WP-073: TC-APP-239 also tests how the page grows out of the head of Home and goes back into it (D-200). TC-APP-173 ends a session that began on Home and one that began on Framsteg too, because Klar goes back to where the session began (D-175). It passed: the tests named after it in `apps/learner/src/screens/practice.test.tsx`, and the one of the button of Framsteg in `progress.test.tsx`. |
 | 1.87 | 2026-12-24 | WP-073, WP-162, D-201, D-202: TC-APP-245 to TC-APP-250 test that every answer counts, the mix of questions, the questions of a new exam simulation, the order of the answer options, steps and rounds after each other, and pages that show the study now (SWR-APP-296 to SWR-APP-300). TC-APP-020 to TC-APP-022 and TC-APP-024 follow the changed SWR-APP-025 to SWR-APP-028 and SWR-APP-031. TC-APP-026, TC-APP-027, TC-APP-174, TC-APP-238 and TC-APP-242 count answers, and TC-APP-174 also ends a session that leaves the share as it was. Their automated tests pass, and they stay drafts until the PO has tested them on the phone. TC-APP-146 passes again in the analysis of 1,000 learners at each level with the new mix: of the learners whose test is 21 days or more ahead, 91.0 % who had just begun, 94.4 % who had studied some and 96.9 % whose test was soon are provklar on the test day. That is a little less than in 1.56, because the estimate no longer counts the practised questions that the learner knows by heart. TC-APP-024 tests each fifth of the learners only with the large bank: with 300 questions that have run out, the mean holds, but the learners with the lowest estimates get up to 19 percentage points too little. |
 | 1.88 | 2026-12-24 | WP-162, D-202: TC-APP-247 also takes exam simulations from a test area with few knowledge points, and expects no question from the exam before. The preview of car B, which has 304 questions about 151 knowledge points, had shown that two in a row shared about 9 of 70 questions. TC-APP-024 and TC-APP-146 pass again after the change. In TC-APP-146, 92.5 % of the learners who had just begun, 96.8 % of those who had studied some and 97.5 % of those whose test was soon are provklar on the test day, of 1,000 at each level and with the test 21 days or more ahead. Its automated test runs 100 learners at each level, which vary by chance between 87 and 97 %, so it lets a sample be two standard errors under the target, and the analysis of 1,000 keeps the target of 90 %. In place of what 1.87 says about 300 questions that have run out: the mean estimate is 3 to 4 percentage points too low there, and up to 16 for the learners with the lowest estimates. |
+| 1.89 | 2026-12-24 | TC-APP-020 to TC-APP-022, TC-APP-024 to TC-APP-027, TC-APP-174 and TC-APP-237 to TC-APP-250 passed: their automated tests pass locally and in the pipeline, and the PO approved Framsteg and the mix in chat (WP-073, WP-162). |

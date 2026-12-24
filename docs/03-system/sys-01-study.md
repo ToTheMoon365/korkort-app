@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.11
+version: 1.12
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -319,7 +319,7 @@ While the questions of a test area that are new to the learner have other knowle
 id: SYS-019
 title: One question per knowledge point
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-005
@@ -404,7 +404,7 @@ In adaptive practice, while the chosen questions include some that the learner h
 id: SYS-228
 title: New questions first
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-006
@@ -453,7 +453,7 @@ The system shall show the readiness estimate only when the learner has given at 
 id: SYS-026
 title: Minimum data for readiness
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-008
@@ -486,7 +486,7 @@ The system shall show, for each test area, the number of questions answered, the
 id: SYS-028
 title: Progress per test area
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-009
@@ -1473,7 +1473,7 @@ Once the learner has given at least 20 answers to questions of the package, the 
 id: SYS-214
 title: Likely score
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-008
@@ -1490,7 +1490,7 @@ The system shall show how the learner's likely score has changed against the pas
 id: SYS-227
 title: Likely score over time
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-008, STK-009
@@ -1507,7 +1507,7 @@ Every page that shows the learner's study shall show each answer, exam simulatio
 id: SYS-229
 title: Pages follow the study
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-009
@@ -1558,7 +1558,7 @@ When the learner has given 20 answers to questions of the package for the first 
 id: SYS-217
 title: First result
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-008, STK-012
@@ -1702,3 +1702,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.9 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 shows the likely score over time, and SYS-028 shows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. Both are in review until the PO has tested the page on the phone (WP-073). |
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |
+| 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |

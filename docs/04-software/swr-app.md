@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.90
+version: 1.91
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -159,7 +159,7 @@ The app shall show on top of Övning (S43) the practice that the page's main but
 id: SWR-APP-213
 title: Card on top of Övning
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
@@ -176,7 +176,7 @@ The app shall list each test area of the package on Övning (S43): in the packag
 id: SWR-APP-214
 title: Test areas on Övning
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028, SYS-001
@@ -295,7 +295,7 @@ When a practice session began after the learner's 20th answer (SWR-APP-175), its
 id: SWR-APP-218
 title: Gain of a session
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-020, SYS-028
@@ -611,7 +611,7 @@ While the questions of a test area that the core selects first (SWR-APP-297) hav
 id: SWR-APP-023
 title: One question per knowledge point
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-019
@@ -903,7 +903,7 @@ In adaptive practice, while the scope of the session has questions that the lear
 id: SWR-APP-025
 title: Adaptive selection
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-021, SYS-228
@@ -920,7 +920,7 @@ After a correct answer, the core shall schedule the question for repetition afte
 id: SWR-APP-026
 title: Repetition after a correct answer
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-022
@@ -937,7 +937,7 @@ After a wrong answer in adaptive practice, the core shall make the question due 
 id: SWR-APP-027
 title: Repetition after a wrong answer
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-022, SYS-023
@@ -954,7 +954,7 @@ In adaptive practice, the core shall not select a question among the learner's p
 id: SWR-APP-028
 title: No immediate repeats
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-023
@@ -1003,7 +1003,7 @@ The core shall estimate the probability that the learner passes an exam simulati
 id: SWR-APP-031
 title: Readiness estimate
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-025
@@ -1020,7 +1020,7 @@ The core shall estimate, for each test area, the expected share of correct answe
 id: SWR-APP-032
 title: Readiness per test area
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-025
@@ -1037,7 +1037,7 @@ The app shall show the readiness estimate only when the learner has given at lea
 id: SWR-APP-033
 title: Minimum data for readiness
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-026
@@ -1054,7 +1054,7 @@ For each test area, the app shall show the change in the expected share of right
 id: SWR-APP-034
 title: Progress per test area
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-028
@@ -1071,7 +1071,7 @@ The app shall show the readiness estimate on Framsteg (S16) as how many times of
 id: SWR-APP-286
 title: Chance to pass in words
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-025
@@ -1088,7 +1088,7 @@ From the learner's 20th answer on, Framsteg (S16) shall show on top the likely s
 id: SWR-APP-287
 title: Where the learner stands
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214, SYS-025
@@ -1105,7 +1105,7 @@ Framsteg (S16) shall show the likely score as a curve against the pass mark from
 id: SWR-APP-288
 title: Likely score over time
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-227
@@ -1122,7 +1122,7 @@ When the learner chooses a test area on Framsteg (S16), the app shall open a she
 id: SWR-APP-289
 title: Test area in its sheet
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028
@@ -1139,7 +1139,7 @@ The sheet of a test area (S48) shall show the moments with the most of the area'
 id: SWR-APP-290
 title: Moments behind the mistakes of an area
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-028, SYS-209
@@ -1156,7 +1156,7 @@ The main button of Framsteg (S16) shall start what the main button of Övning st
 id: SWR-APP-291
 title: Button of Framsteg
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-001, SYS-021, SYS-028
@@ -1173,7 +1173,7 @@ Until the learner's 20th answer (SWR-APP-175), Framsteg (S16) shall show how man
 id: SWR-APP-292
 title: Framsteg before the first picture
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214, SYS-028
@@ -1190,7 +1190,7 @@ In the free version, until the learner has answered 20 different questions of th
 id: SWR-APP-293
 title: Framsteg in the free version
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-095, SYS-214
@@ -1207,7 +1207,7 @@ Framsteg (S16) shall open the report of the official result (SWR-APP-056) from t
 id: SWR-APP-294
 title: Report of the real test from Framsteg
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-051
@@ -1224,7 +1224,7 @@ Framsteg (S16) shall let the learner read what the likely score and the chance t
 id: SWR-APP-295
 title: How the app counts
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-025
@@ -1241,7 +1241,7 @@ In adaptive practice, while other questions of the scope may come, the core shal
 id: SWR-APP-296
 title: Rules and test areas apart
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-228, SYS-012
@@ -1258,7 +1258,7 @@ The core shall assemble an exam simulation (SWR-APP-012) from the questions of e
 id: SWR-APP-297
 title: New questions in an exam simulation
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-012, SYS-228
@@ -1275,7 +1275,7 @@ Each time that a question comes up in practice, in an exam simulation or in the 
 id: SWR-APP-298
 title: Answer options in a new order
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-228, SYS-002
@@ -1292,7 +1292,7 @@ When the core chooses the questions of a step of Din plan or the signs of a roun
 id: SWR-APP-299
 title: Steps and rounds without what just came
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-228, SYS-042
@@ -1309,7 +1309,7 @@ When Home, Framsteg, Övning, Din plan, Prov, Teorikunskap or Vägmärken comes 
 id: SWR-APP-300
 title: Pages that show the study now
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-229
@@ -1781,7 +1781,7 @@ A round of road sign practice shall ask about ten signs, or about every sign tha
 id: SWR-APP-272
 title: Signs of a round
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-042
@@ -4230,7 +4230,7 @@ The core shall order the moments that are not done by the plan's order, and from
 id: SWR-APP-166
 title: Order of the plan
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-207
@@ -4383,7 +4383,7 @@ The app shall show the likely score with its range once the learner has given 20
 id: SWR-APP-175
 title: Likely score shown
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-214
@@ -4502,7 +4502,7 @@ After the learner's 20th answer (SWR-APP-175), the app shall show where the lear
 id: SWR-APP-182
 title: First result
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-217
@@ -4795,7 +4795,7 @@ The core shall set the learner's phase as the first of these that applies: the t
 id: SWR-APP-191
 title: Phase
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-207, SYS-211
@@ -5205,3 +5205,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.88 | 2026-12-24 | D-199, D-200, the flow and the design of Framsteg that the PO approved in chat: SWR-APP-286 to SWR-APP-295 show the chance to pass as times of ten, where the learner stands against the pass mark, the likely score over time, a test area in its sheet with the moments behind its mistakes, what the button starts, the page before the first picture and in the free version, the way to the report, and how the app counts. SWR-APP-032 shows the shares from the 20th answer on, and SWR-APP-034 follows the expected share of right answers in place of the share of the latest answers, so that each test area has one figure. They are in review until the PO has tested the page on the phone (WP-073). |
 | 1.89 | 2026-12-24 | D-201 and D-202, which the PO asked for in chat after a test on the phone. Every answer counts towards the first likely score and the chance to pass, except in the free version, where each question counts once: SWR-APP-033, SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-288, SWR-APP-292 and SWR-APP-293. The end of a session says a share that did not change once (SWR-APP-218). Practice brings new questions first and keeps the 20 questions between two of the same over the sessions of a sitting (SWR-APP-025 to SWR-APP-028), and the estimate is for the questions that an exam simulation would take now (SWR-APP-031). SWR-APP-296 to SWR-APP-300 are new: rules and test areas apart, new questions in an exam simulation, answer options in a new order, steps and rounds without what just came, which changes SWR-APP-272, and pages that show the study now. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.90 | 2026-12-24 | D-202: SWR-APP-297 leaves out the latest questions, so that two exam simulations in a row share none when the new ones have run out, and SWR-APP-023 lets a second question about a knowledge point come when the new ones are about too few. With the preview of car B, which has 304 questions about 151 knowledge points, two in a row had shared about 9 of 70 questions, and now share none. Both are in review until the PO has tested them on the phone (WP-162). |
+| 1.91 | 2026-12-24 | The PO approved Framsteg, the mix and the changed requirements in chat, and their test cases pass: SWR-APP-023, SWR-APP-025 to SWR-APP-028, SWR-APP-031 to SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-272 and SWR-APP-286 to SWR-APP-300 are verified (WP-073, WP-162). |
