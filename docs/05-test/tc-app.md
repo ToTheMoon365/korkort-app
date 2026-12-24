@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.85
+version: 1.86
 date: 2026-12-24
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -628,7 +628,7 @@ status: draft
 
 ### TC-APP-239 Framsteg with a likely score
 
-Open Framsteg from the head of Home as a learner with a likely score under the pass mark, as one over it, and as one who is provklar, each with a whole exam on the way, and as one on the first day. Expected: the page has the likely score, the range and the pass mark of Home, and how many right answers are left, how many it is over, or since when the learner is provklar, as Din plan says. The curve runs from the first day to today with the exam as a dot, says how much the score has changed and since when, and screen readers hear the same. On the first day it says that the curve grows with each day. The score stays in view in the slim bar when the page scrolls.
+Open Framsteg from the head of Home as a learner with a likely score under the pass mark, as one over it, and as one who is provklar, each with a whole exam on the way, and as one on the first day. Expected: the page has the likely score, the range and the pass mark of Home, and how many right answers are left, how many it is over, or since when the learner is provklar, as Din plan says. The curve runs from the first day to today with the exam as a dot, says how much the score has changed and since when, and screen readers hear the same. On the first day it says that the curve grows with each day. The score stays in view in the slim bar when the page scrolls. On Android and on an iPhone, the page grows out of the head of Home and takes touches once it stands still, and the back button and the phone's Back take it back the same way, also from a scrolled page and with the new figures after a session. With reduced motion it opens and closes as any other page (D-200).
 
 ```test
 id: TC-APP-239
@@ -3078,3 +3078,4 @@ status: passed
 | 1.83 | 2026-12-23 | TC-APP-073 and TC-APP-234 passed: the tests named after them passed, and the PO approved the free version without an account and the pages of the road signs, with the swipe through the signs, after the test on the phone (WP-074, WP-156). |
 | 1.84 | 2026-12-24 | D-198: TC-APP-116 expects the logo of Teoriproffs on one colour, with the check, the road and the painted name. `apps/learner/src/launch/LaunchCover.test.tsx`, `launchMotion.test.ts` and `apps/learner/src/design/logo.test.ts` run its parts without a device. The state of a learner who would pass the test is named provklar in the test cases and in the Swedish texts (WP-158, WP-159). |
 | 1.85 | 2026-12-24 | WP-073, D-199, D-200: TC-APP-237 to TC-APP-244 test the chance to pass in words, the likely score over time, Framsteg with a likely score, before the first picture and in the free version, a test area in its sheet, what the button starts, the report of the real test and how the app counts (SWR-APP-286 to SWR-APP-295). TC-APP-025 to TC-APP-027 follow the new page and the one figure of each test area, and TC-APP-220 presses the lock on Framsteg too. They are drafts until the page is built. |
+| 1.86 | 2026-12-24 | WP-073: TC-APP-239 also tests how the page grows out of the head of Home and goes back into it (D-200). TC-APP-173 ends a session that began on Home and one that began on Framsteg too, because Klar goes back to where the session began (D-175). It passed: the tests named after it in `apps/learner/src/screens/practice.test.tsx`, and the one of the button of Framsteg in `progress.test.tsx`. |
