@@ -17,7 +17,6 @@ import Animated, {
   useDerivedValue,
   useSharedValue,
   withTiming,
-  type SharedValue,
 } from 'react-native-reanimated';
 import Svg, {
   Circle,
@@ -36,8 +35,8 @@ import { between, linesIn } from '../home/headField';
 import { Car, sky } from '../home/PartDrawing';
 import { pointOn, roadColours, type Curve } from '../home/road';
 
-import { day, night, type WayLook } from './wayLook';
-import { openingSteps, settle, smooth, stepOf } from './wayMotion';
+import { barrierColours, day, night, type WayLook } from './wayLook';
+import { openingSteps, settle, smooth, stepOf, type Followed } from './wayMotion';
 import { fieldOver, placeAt, roadEnd, stretchPath, turnOn, wayMeasures } from './wayRoad';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
@@ -47,9 +46,9 @@ const roadGoes = { duration: 520, easing: Easing.inOut(Easing.quad) } as const;
 
 export interface WayDrawing {
   /** How light it is, from 0 at night to 1 by day. */
-  light: SharedValue<number>;
+  light: Followed;
   /** How far the road has opened, from 0, with the barrier closed, to 1. */
-  opening: SharedValue<number>;
+  opening: Followed;
   /** How much of the way to the test day the access lasts, from 0 to 1. */
   share: number;
   /** Whether it is day for good, so that the night needs no drawing. */
@@ -264,8 +263,8 @@ function WayRoad({
   width: number;
   height: number;
   fit: number;
-  end: SharedValue<number>;
-  car: Readonly<Pick<SharedValue<number>, 'get'>>;
+  end: Followed;
+  car: Followed;
 }) {
   const { road, asphalt } = wayMeasures;
   const whole = road * fit;
@@ -455,7 +454,7 @@ function Barrier({
   at: readonly [number, number];
   turn: number;
   fit: number;
-  opening: SharedValue<number>;
+  opening: Followed;
 }) {
   const armStyle = useAnimatedStyle(() => ({
     transform: [
@@ -502,12 +501,12 @@ function Barrier({
             <Path d={capsule} fill="#0f1b2c" opacity={0.26} />
           </G>
           <G clipPath="url(#way-arm)">
-            <Path d={capsule} fill="#fffdf6" />
+            <Path d={capsule} fill={barrierColours.arm} />
             {[0, 1, 2, 3].map((stripe) => (
               <Path
                 key={stripe}
                 d={`M-3.4 ${String(3.6 - length + stripe * 11.6)}l6.8 -2.4v6l-6.8 2.4z`}
-                fill="#eaa81c"
+                fill={barrierColours.stripe}
               />
             ))}
             <Path d={capsule} fill="url(#way-arm-light)" />

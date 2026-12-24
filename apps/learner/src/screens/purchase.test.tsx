@@ -13,6 +13,7 @@ import * as releases from '../content/releases';
 import { learnerAnswers } from '../newLearner/answers';
 import * as wayRoad from '../purchase/wayRoad';
 import { clearStoredChoices, deleteStore, secureItems, setDeviceLanguage } from '../test/device';
+import { choose, lasts, periods, press, wait } from '../test/offer';
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';
@@ -78,17 +79,6 @@ function signedIn(email = 'tester@example.org') {
   secureItems().set('session.email', email);
 }
 
-async function press(name: string | RegExp) {
-  await fireEvent.press(screen.getByRole('button', { name }));
-}
-
-/** Lets the given time pass on the device's clock and its timers. */
-async function wait(ms: number) {
-  await act(async () => {
-    await jest.advanceTimersByTimeAsync(ms);
-  });
-}
-
 /** Opens the page of Hela vägen, for the test day of the learner, such as 2027-02-05. */
 async function openOffer(test = '') {
   learnerAnswers.set({ test });
@@ -104,27 +94,6 @@ async function signInWithCode() {
   await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
   expect(await screen.findByText('Du är inloggad.')).toBeOnTheScreen();
   await wait(1000);
-}
-
-/** The access periods with their prices, and whether each is the chosen one. A price never breaks before its kr. */
-function periods(): Record<string, boolean> {
-  return Object.fromEntries(
-    screen
-      .getAllByRole('radio')
-      .map((radio) => [
-        String(radio.props.accessibilityLabel).replaceAll('\u00a0', ' '),
-        (radio.props.accessibilityState as { checked: boolean }).checked,
-      ]),
-  );
-}
-
-async function choose(name: RegExp) {
-  await fireEvent.press(screen.getByRole('radio', { name }));
-}
-
-/** What the row under the periods says about the chosen one. */
-function lasts(): unknown {
-  return screen.getByTestId('period-lasts').props.accessibilityLabel;
 }
 
 /** How much of the way to the test the road goes, from 0 to 1, as the head draws it. */

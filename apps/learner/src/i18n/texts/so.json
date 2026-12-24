@@ -268,7 +268,64 @@
     "onTest": "Taasi waa isla maalinta imtixaankaaga.",
     "beforeTest_one": "Taasi waa {{count}} maalin ka hor imtixaankaaga.",
     "beforeTest_other": "Taasi waa {{count}} maalmood ka hor imtixaankaaga.",
-    "openNoTest": "Dooro maalinta imtixaanka si aad u aragto inay ku filan tahay."
+    "openNoTest": "Dooro maalinta imtixaanka si aad u aragto inay ku filan tahay.",
+    "buy": {
+      "title": "Waxan ayaad iibsanaysaa",
+      "until": "Waxay shaqaynaysaa ilaa iyo",
+      "renews": "Cusboonaysiin",
+      "never": "Marnaba",
+      "guarantee": "Dammaanad",
+      "more_one": "{{count}} maalin oo dheeraad ah",
+      "more_other": "{{count}} maalmood oo dheeraad ah",
+      "total": "Wadarta, canshuurta VAT ku jirto",
+      "accept": "Waxaan rabaa inaan isla markiiba bilaabo, waana ogahay in xaqa ka noqoshada ee 14 maalmood markaas aanu shaqaynayn.",
+      "missing": "Calaamadee sanduuqa si aad u sii waddo.",
+      "pay": "Bixi {{price}}",
+      "paying": "Iibka waa la samaynayaa",
+      "cancelled": "Iibkii waa la joojiyay. Lacag lagama jarin.",
+      "declined": "Iibkii waa la diiday. Lacag lagama jarin.",
+      "offline": "Xiriir ma jiro. Lacag lagama jarin."
+    },
+    "trial": {
+      "title": "Iib tijaabo ah",
+      "text": "Lacag lama jarayo. Dooro sida iibku ku dhammaanayo.",
+      "paid": "Iibku waa hirgalayaa",
+      "declined": "Kaarka waa la diidayaa",
+      "waits": "Waalid ayaa oggolaan doona",
+      "offline": "Xiriir ma jiro",
+      "cancel": "Jooji iibka"
+    },
+    "waits": {
+      "title": "Iibku waa soo socdaa",
+      "approve": "Waalid ayaa u baahan inuu oggolaado.",
+      "then": "Kadib wax walba iskood ayay u furmayaan.",
+      "added": "Kadib waqtigu iskiis ayuu ugu darmayaa.",
+      "card": "Oggolaansho ayaa la sugayaa"
+    },
+    "opened": {
+      "title": "Jidku waa furan yahay",
+      "titleOf": "Jidku waa furan yahay, {{name}}",
+      "until": "Wax walba way furan yihiin ilaa iyo {{date}}.",
+      "receipt": "Rasiidka waxaad ku helaysaa iimayl.",
+      "yours": "Hadda kani waa kaaga"
+    },
+    "more": {
+      "title": "Ku dar waqti dheeraad ah",
+      "have": "Hore ayaad u haysataa ilaa iyo {{date}}.",
+      "added": "Waqtiga cusub waxaa lagu darayaa maalintaas ka dib.",
+      "add": "Ku dar {{period}}, {{price}}",
+      "done": "Hadda waqti dheeraad ah ayaad haysataa",
+      "doneOf": "Hadda waqti dheeraad ah ayaad haysataa, {{name}}"
+    },
+    "goOn": {
+      "practice": "Sii wad layliga",
+      "exam": "Sii wad imtixaanka",
+      "book": "Sii wad akhriska",
+      "signs": "Sii wad calaamadaha",
+      "coach": "U gudub tababaraha",
+      "progress": "U gudub Horumarka",
+      "home": "Sii wad"
+    }
   },
   "common": {
     "back": "Dib u noqo",

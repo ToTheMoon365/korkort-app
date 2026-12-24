@@ -163,6 +163,19 @@ export function BookFooter({
   );
 }
 
+/** The foot of a page whose only way on is a quiet one, where the other pages have their main button. */
+export function QuietFoot({ link }: { link: FooterLink }) {
+  const insets = useSafeAreaInsets();
+  const fit = useFit();
+  return (
+    <View style={[footRoom(insets.bottom, fit), styles.solid]} testID="action-bar">
+      <View style={styles.quiet}>
+        <QuietLink link={link} />
+      </View>
+    </View>
+  );
+}
+
 /** A quiet way over the button, with a touch target of its own. */
 function QuietLink({ link }: { link: FooterLink }) {
   const fit = useFit();

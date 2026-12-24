@@ -268,7 +268,64 @@
     "onTest": "That is the day of your test.",
     "beforeTest_one": "That is {{count}} day before your test.",
     "beforeTest_other": "That is {{count}} days before your test.",
-    "openNoTest": "Choose your test day to see if it lasts."
+    "openNoTest": "Choose your test day to see if it lasts.",
+    "buy": {
+      "title": "This is what you buy",
+      "until": "Valid up to and including",
+      "renews": "Renews",
+      "never": "Never",
+      "guarantee": "Guarantee",
+      "more_one": "{{count}} more day",
+      "more_other": "{{count}} more days",
+      "total": "To pay, with VAT",
+      "accept": "I want to start at once and know that the 14-day right to withdraw then does not apply.",
+      "missing": "Tick the box to go on.",
+      "pay": "Pay {{price}}",
+      "paying": "Making the purchase",
+      "cancelled": "The purchase was cancelled. Nothing was charged.",
+      "declined": "The purchase was declined. Nothing was charged.",
+      "offline": "No connection. Nothing was charged."
+    },
+    "trial": {
+      "title": "Test purchase",
+      "text": "No money is drawn. Choose how the purchase ends.",
+      "paid": "The purchase goes through",
+      "declined": "The card is declined",
+      "waits": "A parent has to approve",
+      "offline": "No connection",
+      "cancel": "Cancel the purchase"
+    },
+    "waits": {
+      "title": "Your purchase is on its way",
+      "approve": "A parent needs to approve it.",
+      "then": "Then everything opens by itself.",
+      "added": "Then the time is added by itself.",
+      "card": "Waiting for approval"
+    },
+    "opened": {
+      "title": "The road is open",
+      "titleOf": "The road is open, {{name}}",
+      "until": "Everything is unlocked up to and including {{date}}.",
+      "receipt": "You get the receipt by email.",
+      "yours": "This is yours now"
+    },
+    "more": {
+      "title": "Add more time",
+      "have": "You already have up to and including {{date}}.",
+      "added": "The new time is added after that day.",
+      "add": "Add {{period}} for {{price}}",
+      "done": "Now you have more time",
+      "doneOf": "Now you have more time, {{name}}"
+    },
+    "goOn": {
+      "practice": "Continue practising",
+      "exam": "Continue to the exam",
+      "book": "Continue reading",
+      "signs": "Continue with the signs",
+      "coach": "Continue to the coach",
+      "progress": "Continue to Progress",
+      "home": "Continue"
+    }
   },
   "common": {
     "back": "Back",

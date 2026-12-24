@@ -268,7 +268,64 @@
     "onTest": "Det är samma dag som ditt prov.",
     "beforeTest_one": "Det är {{count}} dag före ditt prov.",
     "beforeTest_other": "Det är {{count}} dagar före ditt prov.",
-    "openNoTest": "Välj provdag, så ser du om det räcker."
+    "openNoTest": "Välj provdag, så ser du om det räcker.",
+    "buy": {
+      "title": "Det här köper du",
+      "until": "Gäller till och med",
+      "renews": "Förnyas",
+      "never": "Aldrig",
+      "guarantee": "Garanti",
+      "more_one": "{{count}} dag till",
+      "more_other": "{{count}} dagar till",
+      "total": "Att betala, med moms",
+      "accept": "Jag vill börja direkt och vet att ångerrätten på 14 dagar då inte gäller.",
+      "missing": "Kryssa i rutan för att gå vidare.",
+      "pay": "Betala {{price}}",
+      "paying": "Köpet görs",
+      "cancelled": "Köpet avbröts. Inget har dragits.",
+      "declined": "Köpet nekades. Inget har dragits.",
+      "offline": "Ingen uppkoppling. Inget har dragits."
+    },
+    "trial": {
+      "title": "Testköp",
+      "text": "Inga pengar dras. Välj hur köpet slutar.",
+      "paid": "Köpet går igenom",
+      "declined": "Kortet nekas",
+      "waits": "En förälder ska godkänna",
+      "offline": "Ingen uppkoppling",
+      "cancel": "Avbryt köpet"
+    },
+    "waits": {
+      "title": "Köpet är på väg",
+      "approve": "En förälder behöver godkänna det.",
+      "then": "Sedan öppnas allt av sig självt.",
+      "added": "Sedan läggs tiden till av sig själv.",
+      "card": "Väntar på godkännande"
+    },
+    "opened": {
+      "title": "Vägen är öppen",
+      "titleOf": "Vägen är öppen, {{name}}",
+      "until": "Allt är upplåst till och med {{date}}.",
+      "receipt": "Du får kvittot på mejl.",
+      "yours": "Det här är ditt nu"
+    },
+    "more": {
+      "title": "Lägg till mer tid",
+      "have": "Du har redan till och med {{date}}.",
+      "added": "Den nya tiden läggs till efter den dagen.",
+      "add": "Lägg till {{period}} för {{price}}",
+      "done": "Nu har du mer tid",
+      "doneOf": "Nu har du mer tid, {{name}}"
+    },
+    "goOn": {
+      "practice": "Fortsätt öva",
+      "exam": "Fortsätt till provet",
+      "book": "Fortsätt läsa",
+      "signs": "Fortsätt med skyltarna",
+      "coach": "Fortsätt till coachen",
+      "progress": "Fortsätt till Framsteg",
+      "home": "Fortsätt"
+    }
   },
   "common": {
     "back": "Tillbaka",

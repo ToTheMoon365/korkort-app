@@ -320,6 +320,51 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
+  it('a purchase of Hela vägen: the sheet, how it ends, the wait, the opened road and more time', async () => {
+    jest.useFakeTimers();
+    lockAsTheApp();
+    secureItems().set('session.token', 'test-session:elin@test.se');
+    secureItems().set('session.email', 'elin@test.se');
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await wait(2000);
+    await checkShown();
+    await press(/^Välj 3 månader/);
+    await checkShown();
+    await press(/^Betala /);
+    expect(screen.getByText('Kryssa i rutan för att gå vidare.')).toBeOnTheScreen();
+    await checkShown();
+    await press('Garanti, 60 dagar till');
+    await checkShown();
+    await press('Klar');
+    await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag vill börja direkt/ }));
+    await press(/^Betala /);
+    expect(screen.getByRole('header', { name: 'Testköp' })).toBeOnTheScreen();
+    await checkShown();
+    await press('Kortet nekas');
+    await wait(1000);
+    expect(screen.getByTestId('buy-stopped')).toBeOnTheScreen();
+    await checkShown();
+
+    await press(/^Betala /);
+    await press('En förälder ska godkänna');
+    await wait(2000);
+    expect(screen.getByTestId('wait-card')).toBeOnTheScreen();
+    await checkShown();
+    await wait(30_000);
+    expect(screen.getByText(/^Vägen är öppen/)).toBeOnTheScreen();
+    await checkShown();
+    await screen.unmount();
+
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await wait(2000);
+    await checkShown();
+    await press('Lägg till mer tid');
+    await wait(1000);
+    expect(screen.getByRole('button', { name: /^Lägg till \d+ månad/ })).toBeOnTheScreen();
+    await checkShown();
+    jest.useRealTimers();
+  });
+
   it('the popups of the locks and of the free version', async () => {
     jest.useFakeTimers();
     lockAsTheApp();

@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { Path, SvgXml } from 'react-native-svg';
 
 import { countParts } from '../access/countParts';
@@ -15,7 +15,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { CornerMark, Marked } from '../practice/PracticeDrawings';
 import { coachAvatar } from '../welcome/art';
 
-import { openingSteps, settle, stepOf } from './wayMotion';
+import { openingSteps, settle, stepOf, type Followed } from './wayMotion';
 import { wayArt, WayRow } from './WayRow';
 import { WordCover } from './WordCover';
 
@@ -73,7 +73,7 @@ export function OpensCard({
   title: string;
   versions: Versions;
   /** How far the road has opened, while the title and the checks follow it. */
-  opening?: SharedValue<number>;
+  opening?: Followed | undefined;
   /** Whether each part has its check, or gets it as the road opens. */
   checked?: boolean;
 }) {
@@ -118,7 +118,7 @@ function OpenedArt({
 }: {
   part: OpenedPart;
   place: number;
-  opening: SharedValue<number> | undefined;
+  opening: Followed | undefined;
   checked: boolean;
 }) {
   const size = wayArt * useFit();
@@ -153,7 +153,7 @@ function Check({
   size: number;
   round?: number;
   place: number;
-  opening: SharedValue<number> | undefined;
+  opening: Followed | undefined;
   testID: string;
 }) {
   const { direction } = useLanguage();

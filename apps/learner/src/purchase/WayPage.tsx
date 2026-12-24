@@ -3,23 +3,30 @@
 // page's button at the foot. The head and the cards go up together as the
 // page scrolls. The words fade out as they come to the back button, and a
 // slim bar in the head's light takes over from there, as on Framsteg.
+//
+// When the page says something new, it goes back to its top, where the new
+// words come in: those of a purchase that waits at once, and those of the
+// opened road as the barrier opens (wayMotion.ts).
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
+  FadeIn,
   interpolateColor,
+  LayoutAnimationConfig,
   useAnimatedScrollHandler,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
-  type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { BookBar, PartTag } from '../book/BookBar';
 import { AppText } from '../design/AppText';
+import { skipped } from '../design/Aside';
 import { useFit } from '../design/fit';
 import { colours, pageMargin, partSizes, spacing } from '../design/tokens';
 import { barOf, edgeOf, fieldTo } from '../home/headField';
@@ -28,11 +35,11 @@ import { useLanguage } from '../i18n/LanguageProvider';
 
 import { InLight, WayHead, type WayDrawing } from './WayHead';
 import { day, night, type WayLook } from './wayLook';
-import { openingSteps, stepOf } from './wayMotion';
+import { openingSteps, stepOf, type Followed, type OpeningStage } from './wayMotion';
 import { placeAt, wayCurve, wayMeasures } from './wayRoad';
 
 /** The words of the head: a title of one line, and one or two short lines under it. */
-interface WayWords {
+export interface WayWords {
   title: string;
   lines: readonly string[];
 }
@@ -51,25 +58,28 @@ const above = 600;
 
 interface WayPageProps extends WayDrawing {
   words: WayWords;
-  /** The words of the opened road, which come as those of the offer have gone. */
-  openWords?: WayWords;
+  /** The words of the opened road, which come as the others have gone, once a purchase opens it. */
+  openWords?: WayWords | undefined;
+  /** How far the words have changed, from 0 to 1, and how far the page has come with it. */
+  change: Followed;
+  stage: OpeningStage;
   /** The test day beside the flag, in the colours of the light. */
   atFlag: (look: WayLook) => ReactNode;
   onBack: () => void;
   children: ReactNode;
   footer: ReactNode;
-  scrollRef?: RefObject<Animated.ScrollView | null>;
   testID: string;
 }
 
 export function WayPage({
   words,
   openWords,
+  change,
+  stage,
   atFlag,
   onBack,
   children,
   footer,
-  scrollRef,
   testID,
   ...drawing
 }: WayPageProps) {
@@ -81,9 +91,16 @@ export function WayPage({
   const onScroll = useAnimatedScrollHandler((event) => {
     scroll.set(event.contentOffset.y);
   });
+  const page = useRef<Animated.ScrollView>(null);
+  const reduceMotion = useReducedMotion();
+  const says = (openWords ?? words).title;
+  useEffect(() => {
+    page.current?.scrollTo({ y: 0, animated: !reduceMotion });
+  }, [says, reduceMotion]);
 
   // The head grows with its words, and with the words at the flag, at a large text size.
   const [wordsHeight, setWordsHeight] = useState(wayMeasures.wordsHeight * fit);
+  const [openWordsHeight, setOpenWordsHeight] = useState(0);
   const wordsTop = top + wayMeasures.words * fit;
   const height = Math.round(
     wordsTop + wordsHeight + (wayMeasures.underWords + 38 * Math.max(0, fontScale - 1)) * fit,
@@ -92,22 +109,23 @@ export function WayPage({
   const flagX = width - wayMeasures.flagFromEnd * fit;
   const flagY = pointOn(curve, placeAt(curve, flagX))[1];
 
-  const { light, opening, byDay } = drawing;
+  const { light, byDay } = drawing;
   const aboveStyle = useAnimatedStyle(() => ({
     backgroundColor: interpolateColor(light.get(), [0, 1], [night.top, day.top]),
   }));
   const head = { scroll, top: wayMeasures.words * fit };
-  const offerStyle = useAnimatedStyle(() => ({
-    opacity: 1 - stepOf(opening.get(), openingSteps.offerWords),
+  const goes = useAnimatedStyle(() => ({
+    opacity: 1 - stepOf(change.get(), openingSteps.offerWords),
   }));
-  const openStyle = useAnimatedStyle(() => ({
-    opacity: stepOf(opening.get(), openingSteps.openWords),
+  const comes = useAnimatedStyle(() => ({
+    opacity: stepOf(change.get(), openingSteps.openWords),
   }));
   return (
     <View style={[styles.screen, { direction }]} testID={testID}>
-      <LightStatusBar byDay={byDay} />
+      <LightStatusBar byDay={byDay || stage === 'day' || stage === 'done'} />
       <Animated.ScrollView
-        ref={scrollRef}
+        ref={page}
+        scrollEnabled={openWords === undefined || stage === 'done'}
         onScroll={onScroll}
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingBottom: spacing.l * fit }}
@@ -126,16 +144,25 @@ export function WayPage({
             mirrored={direction === 'rtl'}
           />
           <View
-            style={{ position: 'absolute', top: wordsTop, start: 0, end: 0 }}
+            style={[styles.words, { top: wordsTop, minHeight: openWordsHeight }]}
             onLayout={(event: LayoutChangeEvent) => {
               setWordsHeight(event.nativeEvent.layout.height);
             }}
           >
-            <Animated.View style={openWords === undefined ? null : offerStyle}>
-              <Words words={words} look={byDay ? day : night} {...head} testID="way-words" />
+            <Animated.View {...skipped(openWords === undefined)} style={goes}>
+              <LayoutAnimationConfig skipEntering>
+                <Animated.View key={words.title} entering={FadeIn.duration(300)}>
+                  <Words words={words} look={byDay ? day : night} {...head} testID="way-words" />
+                </Animated.View>
+              </LayoutAnimationConfig>
             </Animated.View>
             {openWords === undefined ? null : (
-              <Animated.View style={[styles.openWords, openStyle]}>
+              <Animated.View
+                style={[styles.openWords, comes]}
+                onLayout={(event: LayoutChangeEvent) => {
+                  setOpenWordsHeight(event.nativeEvent.layout.height);
+                }}
+              >
                 <Words words={openWords} look={day} {...head} testID="way-open-words" />
               </Animated.View>
             )}
@@ -182,7 +209,7 @@ function Words({
 }: {
   words: WayWords;
   look: WayLook;
-  scroll: SharedValue<number>;
+  scroll: Followed;
   top: number;
   testID: string;
 }) {
@@ -231,7 +258,7 @@ function SlimBar({
   scroll,
   light,
   byDay,
-}: { scroll: SharedValue<number> } & Pick<WayDrawing, 'light' | 'byDay'>) {
+}: { scroll: Followed } & Pick<WayDrawing, 'light' | 'byDay'>) {
   const { width } = useWindowDimensions();
   const { top } = useSafeAreaInsets();
   const { direction } = useLanguage();
@@ -308,6 +335,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: partSizes.page,
     fontWeight: '600',
+  },
+  words: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
   },
   openWords: {
     position: 'absolute',
