@@ -47,6 +47,7 @@ const uncertaintyNodes = [
   [0.9585724646138185, 0.3936193231522412],
   [2.020182870456086, 0.01995324205904591],
 ] as const;
+const uncertaintyWeight = uncertaintyNodes.reduce((sum, [, weight]) => sum + weight, 0);
 
 /** The questions of the package that the learner can get, and the learner's answers. */
 export interface ProgressRequest {
@@ -207,6 +208,16 @@ export interface LikelyScore {
   areas: AreaReadiness[];
 }
 
+/** The likely score at one time (SWR-APP-288). */
+export interface ScoreAt {
+  /** The time, in milliseconds since 1970-01-01 UTC. */
+  at: number;
+  /** The expected number of correct answers of the scored questions, as in `LikelyScore`. */
+  expected: number;
+  /** The expected share of each test area of the format, in the format's order. */
+  areas: AreaReadiness[];
+}
+
 /**
  * Estimates the score of an exam simulation that the format assembles now
  * (SWR-APP-174), from the same mastery estimates and exam simulations as
@@ -216,9 +227,9 @@ export interface LikelyScore {
  * from the 20th answer (SWR-APP-175).
  */
 export function estimateLikelyScore(request: ReadinessRequest): LikelyScore {
-  const { areas, chances } = scoreEstimate(request);
+  const { areas, expected, chances } = scoreEstimate(request);
   return {
-    expected: chances.reduce((sum, chance, score) => sum + chance * score, 0),
+    expected,
     // The whole scores whose half points lie within the 10th and 90th
     // percentiles, so that the range holds close to 8 scores in 10, where
     // whole percentiles would hold their ends' chances in full.
@@ -230,39 +241,81 @@ export function estimateLikelyScore(request: ReadinessRequest): LikelyScore {
 }
 
 /**
+ * The likely score at each of `times`, from the answers given until then, in
+ * the order of time (SWR-APP-288). Each is the score that `estimateLikelyScore`
+ * gave at that time, so the app can draw the score over time without having
+ * stored it. One pass over the answers gives them all, because ten estimates of
+ * their own would keep a phone waiting.
+ */
+export function likelyScoresAt(
+  request: Omit<ReadinessRequest, 'now'>,
+  times: readonly number[],
+): ScoreAt[] {
+  const model = learnerModel(request);
+  const events = inAnswerOrder(request.events);
+  let taken = 0;
+  return [...times]
+    .sort((a, b) => a - b)
+    .map((at) => {
+      for (let event = events[taken]; event !== undefined; event = events[taken]) {
+        if (event.answeredAt > at) break;
+        model.add(event);
+        taken += 1;
+      }
+      const outlook = model.at(at);
+      return { at, expected: expectedScore(request.format, outlook), areas: outlook.areas };
+    });
+}
+
+/**
  * Steps 1 to 5 of `estimateReadiness`: the expected share of each test area,
- * and the chances of each score of the scored questions, averaged over the
- * uncertainty of the shares.
+ * the expected score, and the chances of each score of the scored questions,
+ * averaged over the uncertainty of the shares.
  */
 function scoreEstimate(request: ReadinessRequest): {
   areas: AreaReadiness[];
+  expected: number;
   chances: number[];
 } {
   const model = learnerModel(request);
-  const byArea = questionsByArea(request.questions);
-  const areas = examAreas(request.format).map((testArea) => {
-    const inArea = byArea.get(testArea) ?? [];
-    if (inArea.length === 0) {
-      throw new Error(`Test area ${testArea} of the exam format has no questions.`);
-    }
-    const sum = inArea.reduce((total, question) => total + model.expected(question), 0);
-    return { testArea, expectedShare: clamp(sum / inArea.length + model.examShift) };
-  });
-  const spread = model.spread(areas);
+  for (const event of inAnswerOrder(request.events)) model.add(event);
+  const outlook = model.at(request.now);
   const chances = new Array<number>(request.format.scored + 1).fill(0);
-  let weights = 0;
-  for (const [node, weight] of uncertaintyNodes) {
-    const offset = node * Math.SQRT2 * spread * spreadScale;
-    const shifted = areas.map((area) => ({
-      ...area,
-      expectedShare: clamp(area.expectedShare + offset),
-    }));
-    scoreChances(request.format, shifted).forEach((chance, score) => {
+  for (const { weight, areas } of uncertainShares(outlook)) {
+    scoreChances(request.format, areas).forEach((chance, score) => {
       chances[score] = (chances[score] ?? 0) + weight * chance;
     });
-    weights += weight;
   }
-  return { areas, chances: chances.map((chance) => chance / weights) };
+  return { areas: outlook.areas, expected: expectedScore(request.format, outlook), chances };
+}
+
+/** Step 5 of `estimateReadiness`: the shares around the expected ones, each with its weight of 1 in all. */
+function uncertainShares({ areas, spread }: Outlook): { weight: number; areas: AreaReadiness[] }[] {
+  return uncertaintyNodes.map(([node, weight]) => {
+    const offset = node * Math.SQRT2 * spread * spreadScale;
+    return {
+      weight: weight / uncertaintyWeight,
+      areas: areas.map((area) => ({ ...area, expectedShare: clamp(area.expectedShare + offset) })),
+    };
+  });
+}
+
+/**
+ * The mean of the scores by their chances. The unscored questions are a random
+ * choice, so the scored ones hold the same share of correct answers as all, and
+ * the mean needs no chances.
+ */
+function expectedScore(format: ExamFormat, outlook: Outlook): number {
+  let correct = 0;
+  let questions = 0;
+  for (const { weight, areas } of uncertainShares(outlook)) {
+    for (const { testArea, expectedShare } of areas) {
+      const count = format.questionsPerTestArea[testArea] ?? 0;
+      correct += weight * count * expectedShare;
+      questions += weight * count;
+    }
+  }
+  return questions === 0 ? 0 : (correct / questions) * format.scored;
 }
 
 /**
@@ -340,31 +393,39 @@ interface Tally {
   expected: number;
 }
 
-interface LearnerModel {
-  /** The chance that the learner answers the question correctly now, before the exam correction. */
-  expected(question: ExamQuestion): number;
-  /** How far the exam simulations of the last 30 days move every area. */
-  examShift: number;
+/** What the answers until a time say about an exam simulation then: steps 1 to 4 of `estimateReadiness`. */
+interface Outlook {
+  /** The expected share of each test area of the format, in the format's order. */
+  areas: AreaReadiness[];
   /**
    * The standard deviation of the expected shares: that of the exam
    * correction, from the exam answers and the 35 that practice counts as,
    * and that of the accuracy on new questions, for the unanswered share of
    * the package.
    */
-  spread(areas: readonly AreaReadiness[]): number;
+  spread: number;
 }
 
-/** Steps 1 to 3 of `estimateReadiness`, in one pass over the answers in the order the learner gave them. */
-function learnerModel(request: ReadinessRequest): LearnerModel {
-  const { questions, events, now, examSessionIds } = request;
+interface LearnerModel {
+  /** Takes the learner's next answer. The answers come in the order the learner gave them. */
+  add(event: AnswerEvent): void;
+  /** The outlook at the time `now`, from the answers taken so far. The times never go backwards. */
+  at(now: number): Outlook;
+}
+
+/** Steps 1 to 4 of `estimateReadiness`, in one pass over the answers. */
+function learnerModel(request: Omit<ReadinessRequest, 'events' | 'now'>): LearnerModel {
+  const { questions, format, examSessionIds } = request;
   const areaOf = new Map(questions.map((question) => [question.id, question.testArea]));
-  const records = new Map<string, { mastery: number; answeredAt: number }>();
+  const questionsIn = new Map<string, number>();
+  for (const testArea of areaOf.values()) {
+    questionsIn.set(testArea, (questionsIn.get(testArea) ?? 0) + 1);
+  }
+  const records = new Map<string, { testArea: string; mastery: number; answeredAt: number }>();
   const byMastery = masteryEdges.map(emptyTally).concat(emptyTally());
   const byElapsed = byMastery.map(() => elapsedDayEdges.map(emptyTally).concat(emptyTally()));
   const firstAnswers = new FirstAnswers();
-  const since = now - windowDays * dayMs;
-  let examDifference = 0;
-  let examAnswers = 0;
+  const examAnswers: { answeredAt: number; difference: number }[] = [];
 
   const correction = (mastery: number, days: number): number => {
     const range = rangeOf(mastery, masteryEdges);
@@ -376,53 +437,77 @@ function learnerModel(request: ReadinessRequest): LearnerModel {
       (cell.answers + elapsedRangeWeight)
     );
   };
-  const expectedAt = (questionId: string, testArea: string, at: number): number => {
-    const record = records.get(questionId);
-    if (record === undefined) return firstAnswers.accuracy(testArea);
+  /** The chance that the learner answers a question correctly at the time `at`, before the exam correction. */
+  const expectedOf = (record: { mastery: number; answeredAt: number }, at: number): number => {
     const days = Math.max(0, (at - record.answeredAt) / dayMs);
     return clamp(record.mastery + correction(record.mastery, days));
   };
 
-  for (const event of inAnswerOrder(events)) {
-    const testArea = areaOf.get(event.questionId);
-    if (testArea === undefined) continue;
-    firstAnswers.ageTo(event.answeredAt);
-    if (examSessionIds.has(event.sessionId) && event.answeredAt >= since) {
-      examDifference +=
-        Number(event.correct) - expectedAt(event.questionId, testArea, event.answeredAt);
-      examAnswers += 1;
-    }
-    const record = records.get(event.questionId);
-    if (record === undefined) {
-      firstAnswers.add(testArea, event.correct);
-    } else {
-      const range = rangeOf(record.mastery, masteryEdges);
-      const days = (event.answeredAt - record.answeredAt) / dayMs;
-      for (const tally of [byMastery[range], byElapsed[range]?.[rangeOf(days, elapsedDayEdges)]]) {
-        if (tally === undefined) continue;
-        tally.answers += 1;
-        tally.correct += Number(event.correct);
-        tally.expected += record.mastery;
-      }
-    }
-    records.set(event.questionId, {
-      mastery: masteryAfter(record?.mastery, event.correct),
-      answeredAt: event.answeredAt,
-    });
-  }
-  firstAnswers.ageTo(now);
-
   return {
-    expected: (question) => expectedAt(question.id, question.testArea, now),
-    examShift: examDifference / (examAnswers + examPriorWeight),
-    spread: (areas) => {
+    add: ({ questionId, correct, sessionId, answeredAt }) => {
+      const testArea = areaOf.get(questionId);
+      if (testArea === undefined) return;
+      firstAnswers.ageTo(answeredAt);
+      const record = records.get(questionId);
+      if (examSessionIds.has(sessionId)) {
+        const expected =
+          record === undefined ? firstAnswers.accuracy(testArea) : expectedOf(record, answeredAt);
+        examAnswers.push({ answeredAt, difference: Number(correct) - expected });
+      }
+      if (record === undefined) {
+        firstAnswers.add(testArea, correct);
+      } else {
+        const range = rangeOf(record.mastery, masteryEdges);
+        const days = (answeredAt - record.answeredAt) / dayMs;
+        for (const tally of [
+          byMastery[range],
+          byElapsed[range]?.[rangeOf(days, elapsedDayEdges)],
+        ]) {
+          if (tally === undefined) continue;
+          tally.answers += 1;
+          tally.correct += Number(correct);
+          tally.expected += record.mastery;
+        }
+      }
+      records.set(questionId, {
+        testArea,
+        mastery: masteryAfter(record?.mastery, correct),
+        answeredAt,
+      });
+    },
+    at: (now) => {
+      firstAnswers.ageTo(now);
+      const recent = examAnswers.filter(({ answeredAt }) => answeredAt >= now - windowDays * dayMs);
+      const examWeight = recent.length + examPriorWeight;
+      const examShift = recent.reduce((sum, { difference }) => sum + difference, 0) / examWeight;
+
+      const answered = new Map<string, { count: number; expected: number }>();
+      for (const record of records.values()) {
+        const inArea = answered.get(record.testArea) ?? { count: 0, expected: 0 };
+        inArea.count += 1;
+        inArea.expected += expectedOf(record, now);
+        answered.set(record.testArea, inArea);
+      }
+      const areas = examAreas(format).map((testArea) => {
+        const count = questionsIn.get(testArea) ?? 0;
+        if (count === 0) {
+          throw new Error(`Test area ${testArea} of the exam format has no questions.`);
+        }
+        const inArea = answered.get(testArea) ?? { count: 0, expected: 0 };
+        const unanswered = (count - inArea.count) * firstAnswers.accuracy(testArea);
+        return {
+          testArea,
+          expectedShare: clamp((inArea.expected + unanswered) / count + examShift),
+        };
+      });
+
       const share =
         areas.reduce((sum, area) => sum + area.expectedShare, 0) / Math.max(1, areas.length);
-      const unanswered = 1 - records.size / Math.max(1, areaOf.size);
-      return Math.sqrt(
-        (share * (1 - share)) / (examAnswers + examPriorWeight) +
-          unanswered ** 2 * firstAnswers.variance(),
+      const unansweredShare = 1 - records.size / Math.max(1, areaOf.size);
+      const spread = Math.sqrt(
+        (share * (1 - share)) / examWeight + unansweredShare ** 2 * firstAnswers.variance(),
       );
+      return { areas, spread };
     },
   };
 }
@@ -481,7 +566,9 @@ function emptyTally(): Tally {
 
 /** The index of the range that `value` falls in: the number of lower edges at or below it. */
 function rangeOf(value: number, edges: readonly number[]): number {
-  return edges.filter((edge) => value >= edge).length;
+  let range = 0;
+  for (const edge of edges) if (value >= edge) range += 1;
+  return range;
 }
 
 function clamp(value: number): number {

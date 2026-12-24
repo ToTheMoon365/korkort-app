@@ -4,6 +4,7 @@ import {
   areaProgress,
   estimateLikelyScore,
   estimateReadiness,
+  likelyScoresAt,
   passProbability,
   readinessData,
   unevenRules,
@@ -390,6 +391,89 @@ describe('readiness estimate', () => {
     const [a, b] = likely.areas;
     expect([a?.testArea, b?.testArea]).toEqual(['a', 'b']);
     expect(a?.expectedShare).toBeGreaterThan(b?.expectedShare ?? 1);
+  });
+
+  it('TC-APP-238 gives the likely score at several times in one pass, each as the estimate gave it then', () => {
+    // Practice on most days of 40, where the answers get better, and an exam of
+    // half the questions on days 9 and 35. The first exam is too old after day 39.
+    const practice = Array.from({ length: 40 }, (_, day) =>
+      day % 4 === 3
+        ? []
+        : answersOn(
+            day,
+            questions
+              .filter((_question, index) => (index * 7 + day * 3) % 5 === 0)
+              .map(
+                ({ id }, index) => [id, (index + day) % 7 !== 0 && index * 3 < day + 14] as const,
+              ),
+          ),
+    ).flat();
+    const exams = [9, 35].flatMap((day) =>
+      answersOn(
+        day,
+        questions.slice(0, 20).map(({ id }, index) => [id, index % 4 !== 0 || day > 20] as const),
+        `exam-${String(day)}`,
+      ),
+    );
+    // An answer to a question that a newer release has taken away counts at no time.
+    const events = [...exams, ...answersOn(5, [['removed-q1', false]]), ...practice];
+    const request = { questions, events, format, examSessionIds: new Set(['exam-9', 'exam-35']) };
+
+    const days = [0, 1, 8, 9, 20, 34, 36, 40];
+    const times = days.map((day) => start + (day + 0.5) * dayMs);
+    const scores = likelyScoresAt(request, times);
+
+    expect(scores.map(({ at }) => at)).toEqual(times);
+    scores.forEach(({ at, expected, areas }, index) => {
+      const then = estimateLikelyScore({
+        ...request,
+        now: at,
+        events: events.filter(({ answeredAt }) => answeredAt <= at),
+      });
+      const day = `day ${String(days[index])}`;
+      expect(expected, day).toBeCloseTo(then.expected, 9);
+      areas.forEach((area, place) => {
+        expect(area.testArea, day).toBe(then.areas[place]?.testArea);
+        expect(area.expectedShare, day).toBeCloseTo(then.areas[place]?.expectedShare ?? -1, 9);
+      });
+    });
+    const now = times.at(-1) ?? 0;
+    expect(scores.at(-1)?.expected).toBe(estimateLikelyScore({ ...request, now }).expected);
+    // The scores move with the answers, or the comparison above would say little.
+    expect(new Set(scores.map(({ expected }) => expected.toFixed(3))).size).toBe(days.length);
+  });
+
+  it('TC-APP-238 gives the scores in the order of time, and none without a time', () => {
+    const request = {
+      questions,
+      events: answersOn(0, all(true)),
+      format,
+      examSessionIds: new Set<string>(),
+    };
+    const later = start + 2 * dayMs;
+    expect(likelyScoresAt(request, [later, start]).map(({ at }) => at)).toEqual([start, later]);
+    expect(likelyScoresAt(request, [])).toEqual([]);
+  });
+
+  it('gives the likely score as the mean of the scores by their chances', () => {
+    const inA = questionsOf('a', 20).map(({ id }) => id);
+    const request = {
+      questions,
+      events: [...answersOn(0, all(true, inA)), ...answersOn(1, [['b-q1', false]])],
+      now: start + 2 * dayMs,
+      // Two of the twelve questions are not scored.
+      format: { ...format, questions: 12, questionsPerTestArea: { a: 9, b: 3 } },
+      examSessionIds: new Set<string>(),
+    };
+    // The mean is the sum of the chances to reach each score from 1 up.
+    const reached = Array.from(
+      { length: format.scored },
+      (_, index) =>
+        estimateReadiness({ ...request, format: { ...request.format, passMark: index + 1 } })
+          .probability,
+    );
+    const mean = reached.reduce((sum, chance) => sum + chance, 0);
+    expect(estimateLikelyScore(request).expected).toBeCloseTo(mean, 9);
   });
 
   it('refuses a test area of the format without questions', () => {

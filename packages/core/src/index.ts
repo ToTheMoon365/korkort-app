@@ -25,6 +25,7 @@ export {
   areaProgress,
   estimateLikelyScore,
   estimateReadiness,
+  likelyScoresAt,
   passProbability,
   readinessData,
   readinessMinimumAnswered,
