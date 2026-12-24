@@ -14,6 +14,12 @@ What a lock says when the learner presses it, what the free version holds and wh
 
 [![The flowchart of the locks, the free version and premium](flowchart.drawio.svg)](flowchart.drawio.svg)
 
+## Proposed: Hela vägen
+
+A proposal of 2026-12-24 for WP-080 (#210), not approved and not built. The PO chose the name Hela vägen in place of premium, and a free extension as the guarantee. The prices, the days and the rules in the chart are proposals.
+
+[![The proposed flowchart of the offer, the purchase and the guarantee](purchase.drawio.svg)](purchase.drawio.svg)
+
 ## Three kinds of learner
 
 What each learner may use, from the entitlement that the API returns and in every build (D-191):
