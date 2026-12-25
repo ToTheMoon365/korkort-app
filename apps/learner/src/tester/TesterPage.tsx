@@ -15,6 +15,7 @@ import { cardGap } from '../design/WhiteCard';
 import { leastHeadHeight } from '../home/headField';
 import { useLanguage } from '../i18n/LanguageProvider';
 
+import { AccountCard } from './AccountCard';
 import { ChangeCard } from './ChangeCard';
 import { ResetSheet } from './ResetSheet';
 import { useTester } from './tester';
@@ -87,6 +88,7 @@ function Page() {
           />
         </View>
         <View style={{ paddingHorizontal: pageMargin * fit }}>
+          <AccountCard />
           <ChangeCard />
           <View
             style={[

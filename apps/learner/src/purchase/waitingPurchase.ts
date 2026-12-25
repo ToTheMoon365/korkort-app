@@ -48,7 +48,8 @@ export function noteWaiting(purchase: Purchase, lastDay: string | undefined): vo
   tellAll();
 }
 
-function forgetWaiting(): void {
+/** Forgets the purchase that waits, once it is over. */
+export function forgetWaiting(): void {
   learnerStorage.removeItemSync(key);
   tellAll();
 }

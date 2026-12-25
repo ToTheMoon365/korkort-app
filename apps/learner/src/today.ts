@@ -10,7 +10,8 @@ import { dateOf } from './dates';
 const listeners = new Set<() => void>();
 let stop: (() => void) | undefined;
 
-function tell() {
+/** Tells the pages that it is another day, as when a tester moves the day of the app. */
+export function noteNewDay(): void {
   listeners.forEach((listener) => {
     listener();
   });
@@ -24,7 +25,7 @@ function watch(): () => void {
     const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     timer = setTimeout(() => {
       wait();
-      tell();
+      noteNewDay();
     }, midnight.getTime() - now.getTime());
   };
   wait();
@@ -32,7 +33,7 @@ function watch(): () => void {
     if (state !== 'active') return;
     clearTimeout(timer);
     wait();
-    tell();
+    noteNewDay();
   });
   return () => {
     clearTimeout(timer);

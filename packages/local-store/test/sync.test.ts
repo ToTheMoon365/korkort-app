@@ -470,6 +470,21 @@ describe('reports and entitlements', () => {
     expect(deviceEntitlements(phone)).toEqual([{ package: 'se-b', endsOn: '2099-12-31' }]);
     expect(endedAccess(phone)).toEqual([]);
   });
+
+  it('names no package whose access the device no longer had when the answer came', async () => {
+    const phone = newDevice();
+    await sync(phone);
+    const slow: SyncConnection = {
+      ...connection(),
+      async sync(request) {
+        const response = await connection().sync(request);
+        phone.runSync('DELETE FROM entitlements', []);
+        return response === 'offline' ? response : { ...response, entitlements: [] };
+      },
+    };
+    expect((await sync(phone, undefined, slow)).endedPackages).toEqual([]);
+    expect(endedAccess(phone)).toEqual([]);
+  });
 });
 
 describe('the purchases of the account (SWR-APP-332)', () => {

@@ -17,7 +17,7 @@
 // - Three accounts have access to every package of the build.
 //   Every other account studies the free version.
 // - It sells the access periods without money (SWR-APP-315), and keeps what
-//   each account has bought until the reset (testPurchases.ts). The learner
+//   each account has bought until the reset (testAccounts.ts). The learner
 //   chooses how a purchase ends, since no store shows its own sheet here. One
 //   that waits is approved after a while, and its access then comes with the
 //   sync, as its receipt does.
@@ -26,9 +26,8 @@ import { accessPeriods } from '@teoriproffs/core';
 import Storage from 'expo-sqlite/kv-store';
 
 import type { Fetch } from '../account/client';
-import { developmentPackageNames } from '../content/releases';
 
-import { keepPurchase, lastDayAt, purchasesOf } from './testPurchases';
+import { entitlementsOf, purchasesOf, sellTo } from './testAccounts';
 
 let shared: Fetch | undefined;
 
@@ -52,9 +51,6 @@ const answerTime = 800;
 /** At most this many codes in an hour, as at the API. */
 const codesPerHour = 5;
 const hour = 60 * 60 * 1000;
-
-/** How long a purchase waits before someone approves it, so that the waiting shows. */
-const approvalTime = 20_000;
 
 /** The addresses that have signed in on this phone, in the key-value store, which the reset empties. */
 const accountsKey = 'testServer.accounts';
@@ -96,28 +92,22 @@ function accountOf(authorization: string | undefined): string | undefined {
 function hasNow(authorization: string | undefined, now: number) {
   const email = accountOf(authorization);
   if (email === undefined) return { entitlements: [], purchases: [] };
-  const entitlements = Object.keys(developmentPackageNames()).flatMap((id) => {
-    const endsOn = lastDayAt(email, id, now);
-    return endsOn === undefined ? [] : [{ package: id, endsOn }];
-  });
-  return { entitlements, purchases: purchasesOf(email, now) };
+  return { entitlements: entitlementsOf(email, now), purchases: purchasesOf(email, now) };
 }
 
 /** Sells an access period without money, with the end that the learner chose for the purchase. */
 function sell(authorization: string | undefined, body: string, now: number) {
   const email = accountOf(authorization);
   if (email === undefined) return answer(401);
-  const packageId = field(body, 'package');
   const months = accessPeriods.find((period) => period === valueOf(body, 'months'));
   // No purchase starts without the consent to immediate access (SWR-APP-105).
   if (months === undefined || valueOf(body, 'immediateAccess') !== true) return answer(400);
   const outcome = field(body, 'outcome');
   if (outcome === 'offline') throw new Error('The test server does not answer.');
   if (outcome === 'declined') return answer(402);
-  const waits = outcome === 'waits';
-  const paidAt = waits ? now + approvalTime : now;
-  keepPurchase(email, { packageId, months, orderedAt: now, paidAt });
-  return answer(waits ? 202 : 201);
+  const ends = outcome === 'waits' ? 'waits' : 'paid';
+  sellTo(email, months, { now, ends });
+  return answer(ends === 'waits' ? 202 : 201);
 }
 
 /**

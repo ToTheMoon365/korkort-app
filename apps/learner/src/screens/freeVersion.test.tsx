@@ -19,7 +19,7 @@ import {
   setDeviceLanguage,
 } from '../test/device';
 import { takeExam } from '../test/exams';
-import { accountsWithAccess } from '../tester/testPurchases';
+import { accountsWithAccess } from '../tester/testAccounts';
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';

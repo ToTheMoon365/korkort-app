@@ -284,7 +284,8 @@ export async function syncWithApi(
   now: () => number,
   profile: SettingsPort = nothing,
 ): Promise<SyncOutcome> {
-  const before = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
+  /** The packages that the device had as each response came. */
+  const before = new Set<string>();
   const pending = unconfirmedEvents(db);
   const batches: UploadedAnswer[][] = [];
   for (let start = 0; start < pending.length; start += maxEventsPerRequest) {
@@ -312,6 +313,7 @@ export async function syncWithApi(
     });
     if (response === 'offline') return outcome;
     sentSettings = true;
+    for (const entitlement of deviceEntitlements(db)) before.add(entitlement.package);
     const stored = storeResponse(db, events, response, now());
     outcome.received += stored.received;
     outcome.refused += stored.refused;

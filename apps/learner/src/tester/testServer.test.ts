@@ -1,11 +1,11 @@
 // The test server of a development build without the API's address (D-137,
 // D-191): it answers as the API does, and never reaches the network.
-import { beforeEach, describe, expect, it } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { requestCode, signInWithCode } from '../account/client';
 import { clearStoredChoices } from '../test/device';
 
-import { accountsWithAccess } from './testPurchases';
+import { accountsWithAccess } from './testAccounts';
 import { createTestServer, testCodes, testPurchaseRoute, testServerUrl } from './testServer';
 
 /** A test server that answers at once, on a clock that the test moves. */
@@ -23,8 +23,16 @@ function server(start = 0) {
   };
 }
 
+/** A day on which the phone and the server have the same time, since the 90 days of an account count from the phone's. */
+const noon = new Date(2026, 11, 23, 12, 0).getTime();
+
 beforeEach(() => {
+  jest.useFakeTimers({ now: noon });
   clearStoredChoices();
+});
+
+afterEach(() => {
+  jest.useRealTimers();
 });
 
 describe('the sign-in of the test server (D-137)', () => {
@@ -86,8 +94,6 @@ describe('the sign-in of the test server (D-137)', () => {
 });
 
 describe('the accounts of the test server (D-191)', () => {
-  const noon = new Date(2026, 11, 23, 12, 0).getTime();
-
   async function post(path: string, body: unknown, email?: string) {
     const { fetch } = server(noon);
     const response = await fetch(`${testServerUrl}${path}`, {
@@ -132,8 +138,6 @@ describe('the accounts of the test server (D-191)', () => {
 });
 
 describe('the purchases of the test server (SWR-APP-315)', () => {
-  const noon = new Date(2026, 11, 23, 12, 0).getTime();
-
   /** The account of an address on a server whose clock the test moves. */
   function account(email: string | undefined, { fetch }: ReturnType<typeof server>) {
     const headers: Record<string, string> =
@@ -228,7 +232,7 @@ describe('the purchases of the test server (SWR-APP-315)', () => {
       id: 'TEST 0001',
       number: 'TEST 0001',
       soldBy: 'Testservern',
-      packages: ['test'],
+      packages: ['se-b-preview', 'test'],
       months: 1,
       endsOn: '2027-01-23',
       amount: 19_900,

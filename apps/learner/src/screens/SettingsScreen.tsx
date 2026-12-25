@@ -44,6 +44,7 @@ import { SignOutSheet } from '../settings/SignOutSheet';
 import { SoundCard } from '../settings/SoundCard';
 import { StudyCard } from '../settings/StudyCard';
 import { WayCard } from '../settings/WayCard';
+import { useToday } from '../today';
 
 /**
  * The row that leads to the page of a tester (S50, SWR-APP-334), which only a
@@ -108,9 +109,10 @@ function Settings({ growth }: { growth: GrowingPage }) {
 
   // The page goes back into Home, which first reads its figures again when something has changed them.
   const { width } = useWindowDimensions();
-  const [opened] = useState({ learner, offer });
+  const today = useToday();
+  const [opened] = useState({ learner, offer, today });
   function goBack() {
-    const changed = opened.learner !== learner || opened.offer !== offer;
+    const changed = opened.learner !== learner || opened.offer !== offer || opened.today !== today;
     const shrinks = growth.leave({ width, changed }, () => {
       router.back();
     });

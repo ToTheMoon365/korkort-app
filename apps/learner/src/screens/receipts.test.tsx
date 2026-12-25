@@ -21,7 +21,7 @@ import {
 } from '../test/device';
 import { press, restart, signedIn, start, wait } from '../test/offer';
 import { rowSays } from '../test/settings';
-import * as testPurchases from '../tester/testPurchases';
+import * as testAccounts from '../tester/testAccounts';
 import * as testServer from '../tester/testServer';
 
 jest.mock('expo-print', () => ({ printToFileAsync: jest.fn() }));
@@ -103,7 +103,7 @@ beforeEach(() => {
   jest.useFakeTimers({ now: new Date('2026-12-25T12:00:00+01:00') });
   jest.spyOn(releases, 'bundledReleases').mockReturnValue(testPackageOnly);
   jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-  jest.spyOn(testPurchases, 'purchasesOf').mockImplementation(() => bought);
+  jest.spyOn(testAccounts, 'purchasesOf').mockImplementation(() => bought);
   clearStoredChoices();
   deleteStore();
   setDeviceLanguage('sv');

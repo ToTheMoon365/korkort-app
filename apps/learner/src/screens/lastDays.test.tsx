@@ -3,7 +3,6 @@
 // and the last day in the settings (SWR-APP-107, SWR-APP-108).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
-import Storage from 'expo-sqlite/kv-store';
 import { fireEvent, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
@@ -30,6 +29,7 @@ import {
   wait,
 } from '../test/offer';
 import { rowSays } from '../test/settings';
+import { sellTo } from '../tester/testAccounts';
 
 const testPackageOnly = releases
   .bundledReleases()
@@ -56,13 +56,7 @@ afterEach(() => {
 function bought(lastDay: string) {
   const paidAt = localDay(lastDay);
   paidAt.setMonth(paidAt.getMonth() - 1);
-  const month = {
-    packageId: 'test',
-    months: 1,
-    orderedAt: paidAt.getTime(),
-    paidAt: paidAt.getTime(),
-  };
-  Storage.setItemSync('testServer.purchases', JSON.stringify({ 'elin@test.se': [month] }));
+  sellTo('elin@test.se', 1, { now: paidAt.getTime(), ends: 'paid' });
 }
 
 const popup = () => screen.queryByTestId('last-days');

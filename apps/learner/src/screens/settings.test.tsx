@@ -24,7 +24,7 @@ import {
 } from '../test/device';
 import { takeExam } from '../test/exams';
 import { choose, leaveSettings, openSettings, rowSays } from '../test/settings';
-import { keepPurchase } from '../tester/testPurchases';
+import { sellTo } from '../tester/testAccounts';
 import * as testServer from '../tester/testServer';
 
 const appDirectory = './app';
@@ -282,8 +282,7 @@ describe('TC-APP-284 the free version or Hela vägen in the first row (SWR-APP-3
 
   it('says that a purchase waits, and that the learner has Hela vägen once it is approved', async () => {
     signedInAs(elin);
-    const now = Date.now();
-    keepPurchase(elin, { packageId: 'test', months: 3, orderedAt: now, paidAt: now + 20_000 });
+    sellTo(elin, 3, { now: Date.now(), ends: 'waits' });
     await start();
     // The first sync takes a moment.
     await wait(1500);
