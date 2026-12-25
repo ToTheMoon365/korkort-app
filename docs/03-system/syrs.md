@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.21
+version: 1.22
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.12, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, ADR-004, ADR-007, ADR-009
+sources: STRS-001 v1.12, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, D-206, D-207, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -26,11 +26,11 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-232 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, settings, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-234 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
-| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints | SYS-155 to SYS-162, SYS-168, SYS-170, SYS-204 |
+| [sys-07-pilot.md](sys-07-pilot.md) | Pilot constraints, testing | SYS-155 to SYS-162, SYS-168, SYS-170, SYS-204, SYS-235 |
 
 ## 3. System context
 
@@ -110,7 +110,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-232 system requirements, of which SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 228 in force, 161 are for the pilot, 56 for the public launch and 11 for later. 160 are must, 65 should and 3 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
+235 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 223 in force, 165 are for the pilot, 49 for the public launch and 9 for later. 153 are must, 68 should and 2 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
 
 ## Change log
 
@@ -138,3 +138,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.19 | 2026-12-24 | Change request for D-201 and D-202: SYS-228, new questions first, and SYS-229, pages that follow the study, in sys-01, where SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. The table of files and the summary count them. |
 | 1.20 | 2026-12-24 | Change request for Hela vägen (D-203, D-204): SYS-230 to SYS-232 in sys-03, and SYS-084 and SYS-086 move to the pilot. The table of files and the summary count them. |
 | 1.21 | 2026-12-25 | Change request for D-203: no eID broker among the external systems, and the launch keeps the sign-in by email. The changes are in sys-03, sys-06 and sys-07 (WP-080). |
+| 1.22 | 2026-12-25 | Change request for the settings (D-206, D-207): SYS-233 and SYS-234 in sys-03 and SYS-235 in sys-07. The table of files and the summary count them, and the summary no longer counts the requirements on eIDs that D-203 deprecated (WP-076, WP-166, WP-167). |

@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.92
+version: 1.93
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the learner app. Unit tests of the core run with Vitest, component tests with Jest and jest-expo, and system tests as Maestro flows on the Android emulator and the reference device. The [test plan](test-plan.md) describes the levels, the test package, the test learners and the environments.
 
-This file has 261 test cases: 42 unit, 105 component, 8 integration, 94 system, 6 review, 6 analysis.
+This file has 283 test cases: 42 unit, 126 component, 9 integration, 94 system, 6 review, 6 analysis.
 
 ## 1. Practice
 
@@ -1940,6 +1940,54 @@ level: component
 status: passed
 ```
 
+### TC-APP-270 Purchases and receipts
+
+With one account that has bought nothing, one with a purchase, one with two, one whose purchase waits, one with a refund and one with a purchase of the test server, open the settings and the purchases on a phone in another time zone. Expected: the first account has no row. The others see the price and the day of the latest purchase, that it waits or that it was refunded. The latest purchase stands open as a receipt with the package, the access period, the last day, the day and the time in Swedish time, the way of payment, the number, the price and the VAT, and a press on an earlier one opens that one. The refund says its day, and the test that no money was drawn.
+
+```test
+id: TC-APP-270
+title: Purchases and receipts
+verifies: SWR-APP-327, SWR-APP-328, SWR-APP-329, SYS-233
+level: component
+status: approved
+```
+
+### TC-APP-271 Receipt as a file
+
+Press Ladda ner kvitto on a paid purchase, on a refunded one and on one that waits. Expected: the phone's own sheet gets a PDF with the day in its name. The file gives the seller, the email address of the buyer, the number, the day and the time, the package with its last day, the price without VAT, the VAT and the total, and the terms that the buyer agreed to. The refund says so in the file too. A purchase that waits has no file.
+
+```test
+id: TC-APP-271
+title: Receipt as a file
+verifies: SWR-APP-330, SWR-APP-331, SYS-233
+level: component
+status: approved
+```
+
+### TC-APP-272 Purchases without a connection
+
+Sync an account with a purchase, start the app without a connection and open the receipt. Sign in with another account. Expected: the receipt opens without a connection, and the other account does not have it.
+
+```test
+id: TC-APP-272
+title: Purchases without a connection
+verifies: SWR-APP-332
+level: component
+status: approved
+```
+
+### TC-APP-273 The receipt of the store
+
+Open the receipts of a purchase in the App Store, of one in Google Play and of one on the web. Expected: the first two lead to the purchases of their store, and the third leads nowhere.
+
+```test
+id: TC-APP-273
+title: The receipt of the store
+verifies: SWR-APP-333
+level: component
+status: approved
+```
+
 ## 14. Content updates
 
 ### TC-APP-084 Pilot content through app updates
@@ -3192,6 +3240,226 @@ level: component
 status: passed
 ```
 
+## 22. Settings
+
+### TC-APP-262 Settings with what holds now
+
+Open the settings of a signed-in learner with a name, a picture, a level, a booked test and access. Without a connection, change the name, the picture, the level, the test day, both languages, the speed and the vibrations, and close each sheet with Klar, with Back or outside it. Take the test day away. Expected: every row says what holds. Each change shows on its row and in the rest of the app at once, whichever way the sheet closes, and still holds after a restart.
+
+```test
+id: TC-APP-262
+title: Settings with what holds now
+verifies: SWR-APP-316, SWR-APP-317, SWR-APP-157, SWR-APP-049, SYS-234
+level: component
+status: approved
+```
+
+### TC-APP-263 Settings without an account
+
+Open the settings with nobody signed in, sign in from there and sign out again. Expected: the head offers the sign-in, and there is neither Ditt plugg nor Konto. After the sign-in the learner is back in the settings, with the card, the answers and the account.
+
+```test
+id: TC-APP-263
+title: Settings without an account
+verifies: SWR-APP-318
+level: component
+status: approved
+```
+
+### TC-APP-264 Whole exam for "test soon"
+
+As a learner who has answered questions and checks, change the level to "test soon", then submit an exam simulation. Do the same on the planned test day, and with the weak spots of an earlier exam left. Expected: the next step is a whole exam as soon as the level has changed, also before the mistakes of the earlier exam, and stays so until an exam simulation is submitted. Then the plan goes on by its order. On the test day the warm-up stays.
+
+```test
+id: TC-APP-264
+title: Whole exam for "test soon"
+verifies: SWR-APP-319, SWR-APP-169
+level: component
+status: approved
+```
+
+### TC-APP-265 The tour again
+
+Press Se touren igen in the settings, signed in and without an account, and leave the tour from its first page, from its last page and with Back. Expected: the tour of the first start shows, and every way out of it leads back to the settings, with the study unchanged.
+
+```test
+id: TC-APP-265
+title: The tour again
+verifies: SWR-APP-320
+level: component
+status: approved
+```
+
+### TC-APP-266 Version of the app
+
+Open the version in the settings with a stand-in for the update server that has nothing new, has another version, or does not answer, with automatic updates off and on. Expected: the sheet shows the version and the day of the latest update, says that it looks, and then that the app has the latest version, that there is another one or that there is no connection, with everything in the same places. With another version, the row says so with a mark, and the update downloads and restarts the app from the sheet, in both choices.
+
+```test
+id: TC-APP-266
+title: Version of the app
+verifies: SWR-APP-321, SWR-APP-322
+level: component
+status: approved
+```
+
+### TC-APP-267 Sign-out
+
+With every answer sent, and with 12 answers waiting, press Logga ut, answer Avbryt, and then Logga ut again. Expected: the card says Allt är sparat, or that 12 answers wait. The question says that everything stays with the account, and in the second case that 12 answers are sent at the next sign-in. After Avbryt the learner is still signed in. After the sign-out the settings stay open without the account.
+
+```test
+id: TC-APP-267
+title: Sign-out
+verifies: SWR-APP-323, SWR-APP-324
+level: component
+status: approved
+```
+
+### TC-APP-268 Speed that is heard
+
+Choose each speed in the settings, in Swedish and in English, and close the sheet while a sentence is read. Expected: each choice reads the sentence of the interface language at that speed, a new choice stops the one before, and closing the sheet stops the reading.
+
+```test
+id: TC-APP-268
+title: Speed that is heard
+verifies: SWR-APP-325, SWR-APP-067
+level: component
+status: approved
+```
+
+### TC-APP-269 Own address
+
+As a signed-in learner, enter the own address as the new one, also with capital letters. Expected: the app says that it is the learner's address already, and no code is asked for.
+
+```test
+id: TC-APP-269
+title: Own address
+verifies: SWR-APP-326
+level: component
+status: approved
+```
+
+## 23. Settings of a tester
+
+### TC-APP-274 Who has the settings of a tester
+
+In a development build without the API's address, open the settings with haidar@test.se, with saif@test.se, with a new account and without an account. Then start a build with the API's address. Expected: only haidar@test.se has the row Test och utveckling, and a build with the API's address has it for nobody.
+
+```test
+id: TC-APP-274
+title: Who has the settings of a tester
+verifies: SWR-APP-334, SYS-235
+level: component
+status: approved
+```
+
+### TC-APP-275 Nothing for testers in a release
+
+Run pnpm check:licences, which exports the release bundles of both platforms. Expected: neither bundle has the page of a tester, the jumps, the moved day, the test server or the test package.
+
+```test
+id: TC-APP-275
+title: Nothing for testers in a release
+verifies: SWR-APP-335
+level: integration
+status: approved
+```
+
+### TC-APP-276 Free or bought
+
+With answers from a bought account, press Gratis, look at Home, a locked moment and Prov, and press Köpt. Then choose 7 dagar kvar and Har tagit slut. Expected: the whole app is that of a free learner at once, without a word about access that has ended, and then that of one who has bought, with the same answers and purchases. With 7 days left the popup of the last days comes on Home, and after the end the app says that the access has ended.
+
+```test
+id: TC-APP-276
+title: Free or bought
+verifies: SWR-APP-336, SWR-APP-337
+level: component
+status: approved
+```
+
+### TC-APP-277 Made-up purchase
+
+Make up a purchase of each access period, and one of each end. Expected: the receipt opens at once with the day, the time and the mark Test, and Betalt opens the package until the last day of the period. A purchase that waits is approved after 20 seconds, and a refunded one ends its access.
+
+```test
+id: TC-APP-277
+title: Made-up purchase
+verifies: SWR-APP-338
+level: component
+status: approved
+```
+
+### TC-APP-278 Jump to a moment
+
+With another test account's answers on the device, jump to each of the six moments, answer Avbryt first, and walk through Home, Din plan, Teorikunskap, Prov and Framsteg at each. Expected: the question lists what the app will hold, and Avbryt changes nothing. After each jump the pages say what the question said, with the likely score of the core from the answers themselves. The other account's answers are untouched.
+
+```test
+id: TC-APP-278
+title: Jump to a moment
+verifies: SWR-APP-339, SWR-APP-340, SWR-APP-341
+level: component
+status: approved
+```
+
+### TC-APP-279 Day of the app
+
+Move the day to tomorrow, to a week later and to the planned test day, and start the app again. Expected: the plan, today's session, the days to the test, the repetitions, the access and the receipts go by the new day everywhere and after the restart. A day before the one that holds cannot be chosen.
+
+```test
+id: TC-APP-279
+title: Day of the app
+verifies: SWR-APP-342
+level: component
+status: approved
+```
+
+### TC-APP-280 Content and update server
+
+Choose the drafts of car B and then the test package, and each answer of the update server. Expected: the whole app shows the chosen package at once. The version in the settings answers as chosen, and an update starts the app again without another version.
+
+```test
+id: TC-APP-280
+title: Content and update server
+verifies: SWR-APP-343, SWR-APP-344
+level: component
+status: approved
+```
+
+### TC-APP-281 Facts of the build
+
+Open the facts with answers that wait, without a connection, and copy them. Expected: the version, the content with its day, the number of answers and what waits are right, and the copied text has the same facts and no answer.
+
+```test
+id: TC-APP-281
+title: Facts of the build
+verifies: SWR-APP-345
+level: component
+status: approved
+```
+
+### TC-APP-282 Tag on Home
+
+Change the access, jump to a moment and move the day, one at a time, and look at Home. Reset each change. Expected: the tag says "Test: gratis", "Test: dag 14" and "Test: 5 februari", a press on it leads to the settings of a tester, and without a change there is no tag.
+
+```test
+id: TC-APP-282
+title: Tag on Home
+verifies: SWR-APP-346
+level: component
+status: approved
+```
+
+### TC-APP-283 Reset
+
+With the answers of two accounts, press Nollställ appen, answer Avbryt, and then Nollställ. Expected: Avbryt changes nothing. After the reset the app starts with the welcome tour, and neither account has anything on the device.
+
+```test
+id: TC-APP-283
+title: Reset
+verifies: SWR-APP-347
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -3289,3 +3557,4 @@ status: passed
 | 1.90 | 2026-12-24 | WP-080, D-203, D-204: TC-APP-251 to TC-APP-261 test the offer, the way through the sign-in, what the learner buys, a purchase that stops or waits, the opened road, more time, the test server's purchase and the last seven days (SWR-APP-301 to SWR-APP-315, SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108). TC-APP-073, TC-APP-220 and TC-APP-223 follow the changed SWR-APP-152, SWR-APP-262 and SWR-APP-263. TC-APP-115 is not run, because SWR-APP-099 is deprecated, and TC-APP-076 tests the web checkout without the app. Hela vägen replaces premium in the others. |
 | 1.91 | 2026-12-25 | Change request for D-203: TC-APP-069 is not run, because SWR-APP-089 is deprecated (WP-080). |
 | 1.92 | 2026-12-25 | TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 are passed (WP-080). |
+| 1.93 | 2026-12-25 | Change request for the settings (D-206, D-207): section 22 with TC-APP-262 to TC-APP-269 tests the settings of a learner, TC-APP-270 to TC-APP-273 the purchases and their receipts, and section 23 with TC-APP-274 to TC-APP-283 the settings of a tester (SWR-APP-316 to SWR-APP-347). |

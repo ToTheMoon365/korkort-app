@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.24
+version: 1.25
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The backend is one TypeScript service on Scaleway in the Paris region (ADR-003).
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 109 software requirements: 51 for the pilot, 50 for the launch and 8 for later.
+This file has 110 software requirements, of which the ten on eIDs and guardian purchases that D-203 replaced are deprecated. Of the 100 in force, 53 are for the pilot, 41 for the launch and 6 for later.
 
 ## 1. Reports from learners
 
@@ -1019,6 +1019,23 @@ verification: test
 rationale: Mollie requires order lines and the buyer's given and family name, street address, postal code, city, country and email address for Klarna. Payments by Swish and card still carry no personal data (ADR-007).
 ```
 
+### SWR-API-110 Purchases in the sync
+
+With every sync, the API shall give the signed-in account its own orders that are paid or wait for their payment, each with its number, package, access period, last day of access, price, VAT, currency, time of payment and whether money moved.
+
+```req
+id: SWR-API-110
+title: Purchases in the sync
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-233, SYS-077
+sources: D-206, D-207
+verification: test
+rationale: The receipts reach every phone of the account with the entitlements, without a request of their own. The refunds join them when the API makes refunds (SWR-API-049).
+```
+
 ## 6. Pass guarantee
 
 ### SWR-API-055 Engagement log
@@ -1892,3 +1909,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.22 | 2026-12-21 | SWR-API-106, SWR-API-107 and SWR-API-108 are verified: WP-095 keeps a new learner's answers with the account in the sync, and the answer to a right code says whether it created the account and gives the chosen name. |
 | 1.23 | 2026-12-25 | WP-080, change request for D-203: the price table of SWR-API-033 holds the access periods of 1, 3 and 12 months in place of 3, 6 and 12, and a bundle only for a country with more than one package. It stays verified, because TC-API-021 passes with the new periods. |
 | 1.24 | 2026-12-25 | Change request for D-203: no eID is needed, so SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050 and SWR-API-051 are deprecated. SWR-API-020 has no field for an identity number, SWR-API-022 takes the minimum age from the accepted terms, SWR-API-026 limits the devices of every account, SWR-API-031 signs a guardian in by email, and the gift codes of SWR-API-052 move to the launch. SWR-API-009 refines SYS-073 in place of SYS-165 (WP-080). |
+| 1.25 | 2026-12-25 | Change request for the receipts (D-206, D-207): SWR-API-110 gives the account its own purchases with every sync. The PO approved the flow and the design in chat, and the merge baselines it (WP-167). |
