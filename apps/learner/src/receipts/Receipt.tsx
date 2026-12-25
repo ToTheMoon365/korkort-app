@@ -3,16 +3,16 @@
 // white, torn off at its lower edge, with the app, the state of the purchase,
 // what it gives, when and how it was paid, and the price with the VAT in it.
 import type { DevicePurchase } from '@teoriproffs/local-store';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, LayoutAnimationConfig } from 'react-native-reanimated';
 import Svg, { Line, Path } from 'react-native-svg';
 
 import { swedishTime, writtenDate } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { colours, partSizes, type Meaning } from '../design/tokens';
+import { colours, pageMargin, partSizes, type Meaning } from '../design/tokens';
 import { f } from '../home/road';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Flag } from '../plan/Flag';
@@ -214,10 +214,10 @@ function Dashes() {
   );
 }
 
-/** The torn lower edge of the paper: a row of teeth from side to side, whole at both ends. */
+/** The torn lower edge of the paper, as wide as the page: a row of teeth from side to side, whole at both ends. */
 function TornEdge() {
   const fit = useFit();
-  const [width, setWidth] = useState(0);
+  const width = useWindowDimensions().width - 2 * pageMargin * fit;
   const depth = tooth.depth * fit;
   const teeth = Math.max(1, Math.round(width / (tooth.width * fit)));
   const each = width / teeth;
@@ -227,20 +227,14 @@ function TornEdge() {
   ).join('');
   return (
     <View
-      onLayout={(event) => {
-        setWidth(event.nativeEvent.layout.width);
-      }}
       // A hair under the paper's own edge, so that no line shows between them.
       style={{ height: depth, marginTop: -0.5 }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      testID="torn-edge"
     >
-      {width === 0 ? null : (
-        <Svg width={width} height={depth}>
-          <Path d={`M0 0${edge}Z`} fill={colours.surface} />
-        </Svg>
-      )}
+      <Svg width={width} height={depth}>
+        <Path d={`M0 0${edge}Z`} fill={colours.surface} />
+      </Svg>
     </View>
   );
 }
