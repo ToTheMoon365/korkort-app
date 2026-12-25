@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2"><title>Simulatorn, idé</title>
+<style>
+@font-face { font-family: 'Readex Pro'; font-weight: 400; src: url(fonts/ReadexPro-400Regular.woff), url(../../../../03-system/flowcharts/src/fonts/ReadexPro-400Regular.woff); }
+@font-face { font-family: 'Readex Pro'; font-weight: 600; src: url(fonts/ReadexPro-600SemiBold.woff), url(../../../../03-system/flowcharts/src/fonts/ReadexPro-600SemiBold.woff); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #faf7f2; overflow: hidden; }
+body { font-family: 'Readex Pro', sans-serif; color: #1e2a3b; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.phone { position: absolute; left: 0; top: 0; width: 393px; height: 852px; overflow: hidden; background: #faf7f2; transform-origin: 0 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.head { position: absolute; left: 0; right: 0; top: 0; height: 148px; background: linear-gradient(#faf7f2 0, #faf7f2 66%, rgba(250, 247, 242, 0)); pointer-events: none; }
+.clock { position: absolute; left: 20px; top: 6px; font-size: 13px; } .clock + svg { position: absolute; right: 18px; top: 8px; }
+.round { position: absolute; top: 34px; width: 40px; height: 40px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 3px 10px rgba(30, 42, 59, .08); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.name { position: absolute; left: 70px; top: 34px; font-size: 16px; line-height: 21px; font-weight: 600; } .name small { display: block; font-size: 13px; line-height: 18px; color: #93402b; font-weight: 600; }
+.segs { position: absolute; left: 20px; right: 20px; top: 85px; display: flex; gap: 6px; } .segs i { flex: 1; height: 5px; border-radius: 3px; background: #ece5da; } .segs i.on { background: #ec9a80; } .segs i.good { background: #16a34a; } .segs i.bad { background: #c9372c; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px 49px; border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -2px 6px rgba(30, 42, 59, .05), 0 -10px 30px rgba(30, 42, 59, .12); will-change: transform; }
+.sheet h1 { font-size: 22px; line-height: 28px; font-weight: 600; } .sheet p { font-size: 16px; line-height: 24px; margin-top: 6px; } .sheet .mut { color: #4a5568; font-size: 15px; line-height: 22px; }
+.btn { height: 48px; margin-top: 20px; border-radius: 12px; background: #29588e; color: #fff; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; } .btn.off { background: #e9e2d6; color: #8b8375; }
+.wrong { background: #fcefed; } .good { background: #eaf6ee; }
+.verdict { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 28px; font-weight: 600; } .wrong .verdict { color: #b42318; } .good .verdict { color: #166534; }
+.law { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 20px; color: #4a5568; } .law b { color: #93402b; font-weight: 600; }
+.rows { margin-top: 12px; display: grid; gap: 10px; } .rows div { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 22px; } .rows b { font-weight: 600; } .rows span { color: #3c4a5e; } .rows i { flex: none; width: 26px; height: 26px; border-radius: 13px; background: #16a34a; color: #fff; font-style: normal; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.badge { position: absolute; left: 0; top: 0; width: 38px; height: 38px; margin: -46px 0 0 -19px; transform-origin: 50% 46px; pointer-events: none; } .badge svg { position: absolute; left: -4px; top: -4px; overflow: visible; } .badge b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600; color: #fff; }
+.tag { position: absolute; left: 0; top: 0; padding: 0 11px; height: 28px; line-height: 28px; border-radius: 14px; background: #fff; color: #1e2a3b; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgba(16, 22, 32, .24); pointer-events: none; } .tag.blue { background: #29588e; color: #fff; }
+.chip { position: absolute; left: 20px; right: 20px; bottom: 49px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .97); box-shadow: 0 6px 24px rgba(16, 22, 32, .28); } .chip b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; } .chip span { font-size: 15px; line-height: 22px; color: #4a5568; }
+.touch { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 20px; background: rgba(41, 88, 142, .28); border: 2.5px solid #29588e; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); opacity: 0; pointer-events: none; }
+.nav { position: absolute; left: 50%; bottom: 9px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: #3a4353; opacity: .8; } .speed { position: absolute; left: 20px; right: 20px; bottom: 14px; text-align: center; font-size: 12px; color: #4a5568; }
+/* The film: the phone beside the steps. */
+.film { background: #e9e3d8; } .film .phone { left: 330px; top: 24px; border-radius: 40px; box-shadow: 0 0 0 1px rgba(30, 42, 59, .06), 0 24px 60px rgba(30, 42, 59, .22); }
+.side { position: absolute; left: 830px; top: 96px; width: 560px; } .side h2 { font-size: 40px; line-height: 50px; font-weight: 600; } .side > p { font-size: 18px; line-height: 28px; color: #4a5568; margin-top: 8px; }
+.steps { margin-top: 40px; } .step { position: relative; padding: 0 0 30px 62px; } .step i { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; background: #fff; color: #93402b; font-style: normal; font-weight: 600; font-size: 18px; display: flex; align-items: center; justify-content: center; } .step b { display: block; font-size: 23px; line-height: 40px; font-weight: 600; } .step span { display: block; font-size: 17px; line-height: 26px; color: #4a5568; } .step u { position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; background: #d9cfbe; } .step:last-child u { display: none; }
+.foot { position: absolute; left: 830px; bottom: 40px; font-size: 15px; color: #6b7280; }
+</style></head>
+<body>
+<div class="phone"><canvas></canvas><div class="over"></div>
+  <div class="head"><div class="clock">14:32</div><svg width="34" height="14" viewBox="0 0 34 14"><path d="M8 11.6 1.2 4.7a9.8 9.8 0 0 1 13.6 0z" fill="#1e2a3b"/><rect x="22" y="2" width="8" height="11" rx="2" fill="#1e2a3b"/><rect x="24.2" y=".6" width="3.6" height="2" rx=".8" fill="#1e2a3b"/></svg>
+    <div class="round" style="left:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2a3b" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="name">Turordning<small class="count">1 av 5</small></div>
+    <div class="round" style="right:64px">AR</div><div class="round" style="right:16px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1e2a3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.8H3v6.4h3.5L11 19zM15 9.2a4 4 0 0 1 0 5.6M17.8 6.5a8 8 0 0 1 0 11"/></svg></div>
+    <div class="segs"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="chip"><b></b><span></span></div>
+  <div class="sheet ask"><h1></h1><p class="mut"></p><div class="btn" data-do="go">Kör</div></div>
+  <div class="sheet wrong"><div class="verdict"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#b42318"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Inte riktigt</div><p></p><div class="law"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3.4 3.4 0 0 0 6 0zM19 7l-3 7a3.4 3.4 0 0 0 6 0z"/></svg><span>Trafikförordningen <b>3 kap. 18 §</b></span></div><div class="btn" data-do="see">Se rätt ordning</div></div>
+  <div class="sheet good"><div class="verdict"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#166534"/><path d="M7.4 12.4l3.1 3.1 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div><div class="rows"></div><div class="btn" data-do="next">Nästa situation</div></div>
+  <div class="nav"></div><div class="speed"></div><div class="touch"></div>
+</div>
+<div class="side" hidden><h2>Simulatorn</h2><p>En situation tar ungefär en minut.</p><div class="steps"></div></div><div class="foot" hidden>Idéfilm. Så skulle det kunna se ut, designen är inte bestämd.</div>
+<script src="geo.js"></script><script src="vehicles3d.js"></script><script src="world.js"></script><script src="traffic.js"></script><script src="gl.js"></script><script src="sim.js"></script>
+</body></html>
