@@ -25,9 +25,9 @@ window.SPEC = {
       '"Nollställ appen", which asks first',
     ], ux: 'approved' },
 
-    { id: 'hop', kind: 'screen', x: third(0), below: 's50', gap: 128, w: TW, title: '"Gratis" or "Köpt"', items: ['One press, and the whole app is that of a free learner or of one who has bought', 'A hop loses nothing: the answers and the purchases stay', '"Tid kvar" of a bought account: "Hela tiden", "7 dagar kvar" or "Har tagit slut"'], ux: 'proposed' },
-    { id: 'fake', kind: 'screen', x: third(1), alignTop: 'hop', w: TW, title: '"Simulera ett köp"', items: ['The package: 1, 3 or 12 months', 'How it ends: "Betalt", "Väntar på godkännande" or "Återbetalt"', 'No money is charged', 'The whole way, from a lock to the payment, is tested as "Gratis"'], ux: 'proposed', ids: 'SWR-APP-315' },
-    { id: 'receipt', kind: 'screen', x: third(2), alignTop: 'hop', w: TW, title: 'S51 "Ditt köp"', text: ['The receipt opens at once, with the day and the time, and says "Test". "Ladda ner kvitto" makes its PDF. After "Betalt" the account is a bought one.'], ux: 'proposed', link: 'flowchart.drawio.svg' },
+    { id: 'hop', kind: 'screen', x: third(0), below: 's50', gap: 128, w: TW, title: '"Gratis" or "Köpt"', items: ['One press, and the whole app is that of a free learner or of one who has bought', 'A hop loses nothing: the answers and the purchases stay', '"Tid kvar" of a bought account: "Hela tiden", "7 dagar kvar" or "Har tagit slut"'], ux: 'approved' },
+    { id: 'fake', kind: 'screen', x: third(1), alignTop: 'hop', w: TW, title: '"Simulera ett köp"', items: ['The package: 1, 3 or 12 months', 'How it ends: "Betalt", "Väntar på godkännande" or "Återbetalt"', 'No money is charged', 'The whole way, from a lock to the payment, is tested as "Gratis"'], ux: 'approved', ids: 'SWR-APP-315' },
+    { id: 'receipt', kind: 'screen', x: third(2), alignTop: 'hop', w: TW, title: 'S51 "Ditt köp"', text: ['The receipt opens at once, with the day and the time, and says "Test". "Ladda ner kvitto" makes its PDF. After "Betalt" the account is a bought one.'], ux: 'approved', link: 'flowchart.drawio.svg' },
 
     { id: 'm1', kind: 'step', x: step(0), below: ['hop', 'fake', 'receipt'], gap: 124, w: SW, title: '1. "Första starten"', text: ['As on a new phone: the tour, the sign-in and the five questions.'] },
     { id: 'm2', kind: 'step', x: step(1), alignTop: 'm1', w: SW, title: '2. "Dag 1"', text: ['An account with its answers, the first step and nothing studied.'] },

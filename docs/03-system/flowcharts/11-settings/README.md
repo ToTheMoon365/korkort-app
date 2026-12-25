@@ -5,9 +5,9 @@ The settings of a learner, with the account, Hela vägen, the updates and the te
 | | |
 |---|---|
 | Screens | S24 Settings, S25 Change the email address, S26 Privacy notice and terms, S27 Open-source notices, S50 Settings of a tester, S51 Purchases and receipts |
-| Design | Drawn for WP-076 to WP-079 (#206 to #209) and WP-166 (#349), and waits for the PO's approval: [the images](../../../06-ux/mockups/11-settings/README.md). Until it is built, the app has a plain version for testing the functions. S51 is WP-167 |
+| Design | Drawn for WP-076 to WP-079 (#206 to #209) and WP-166 (#349), and approved by the PO on 2026-12-25 (D-207): [the images](../../../06-ux/mockups/11-settings/README.md). Until it is built, the app has a plain version for testing the functions. S51 is WP-167 |
 | Requirements | SWR-APP-049, SWR-APP-058, SWR-APP-060, SWR-APP-062, SWR-APP-067, SWR-APP-082, SWR-APP-083, SWR-APP-088, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-268, SWR-APP-269, SWR-APP-315, SWR-API-068. SYS-093 has the receipt of a purchase outside the app stores, and S51 needs requirements of its own |
-| Decisions | D-117, D-125, D-137, D-140, D-191, D-192, D-203, D-205, D-206 |
+| Decisions | D-117, D-125, D-137, D-140, D-191, D-192, D-203, D-205, D-206, D-207 |
 
 ## The settings of a learner
 
@@ -15,13 +15,13 @@ The PO asked on 2026-12-25 for the updates over the air, the sign-out, the versi
 
 [![The flowchart of the settings](flowchart.drawio.svg)](flowchart.drawio.svg)
 
-The PO asked later the same day for the payment and a receipt to download, with the day and the time of the purchase. "Köp och kvitton" (S51) is the proposal for it, and waits for the PO's approval with the design.
+The PO asked later the same day for the payment and a receipt to download, with the day and the time of the purchase. "Köp och kvitton" (S51) came with the design, which the PO approved the same day (D-207).
 
 Today the page shows every choice of each setting in a long list. The first questions tell the learner twice that the answers can be changed in the settings, and the page cannot change them yet (SWR-APP-157).
 
 ## The settings of a tester
 
-The PO asked on the same day for settings of a tester beside those of a real learner, with haidar@test.se as the tester who tests the app from start to finish. Later that day the PO asked for a made-up purchase, so that its receipt can be seen, and for a hop between a free and a bought account. The card "Kontot" is the proposal for it, and waits for the PO's approval with the design.
+The PO asked on the same day for settings of a tester beside those of a real learner, with haidar@test.se as the tester who tests the app from start to finish. Later that day the PO asked for a made-up purchase, so that its receipt can be seen, and for a hop between a free and a bought account. The card "Kontot" came with the design (D-207).
 
 [![The flowchart of the tester's settings](tester.drawio.svg)](tester.drawio.svg)
 
