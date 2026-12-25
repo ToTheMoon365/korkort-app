@@ -23,6 +23,8 @@ const routes = {
   legal: LegalScreen,
 };
 
+const hidden = { includeHiddenElements: true };
+
 /** The routes of the API that the app called. */
 let requests: string[];
 
@@ -61,9 +63,11 @@ describe('the terms before an account is created (SWR-APP-082)', () => {
     expect(screen.getByText('Godkänn villkoren för att få en kod.')).toBeOnTheScreen();
     expect(requests).toEqual([]);
 
+    // Opened from the sign-in, the text has its own way back, without the bar of the settings.
     await fireEvent.press(screen.getByTestId('privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.12, gäller från 2026-12-24')).toBeOnTheScreen();
+    expect(screen.queryByTestId('settings-bar', hidden)).toBeNull();
+    expect(screen.getByText('Version 1.12, gäller från 24 december 2026')).toBeOnTheScreen();
     expect(
       screen.getByText(
         /Test Testsson driver piloten som privatperson och är personuppgiftsansvarig/,
@@ -96,17 +100,18 @@ describe('the privacy notice in the settings (SWR-APP-083)', () => {
 
     await fireEvent.press(screen.getByTestId('settings-privacy-notice'));
     expect(screen.getByRole('header', { name: 'Integritetsmeddelande' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.12, gäller från 2026-12-24')).toBeOnTheScreen();
+    expect(screen.getByTestId('settings-bar', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.12, gäller från 24 december 2026')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Dina rättigheter' })).toBeOnTheScreen();
     expect(
       screen.getByText(/^Skriv till pilot@example\.org för att använda dina rättigheter\./),
     ).toBeOnTheScreen();
-    expect(screen.queryByTestId('legal-only-swedish')).not.toBeOnTheScreen();
+    expect(screen.queryByTestId('reading-intro')).not.toBeOnTheScreen();
     await press('Tillbaka');
 
     await fireEvent.press(screen.getByTestId('settings-terms-of-use'));
     expect(screen.getByRole('header', { name: 'Användarvillkor' })).toBeOnTheScreen();
-    expect(screen.getByText('Version 1.1, gäller från 2026-12-24')).toBeOnTheScreen();
+    expect(screen.getByText('Version 1.1, gäller från 24 december 2026')).toBeOnTheScreen();
     expect(screen.getByText('Svensk lag gäller för de här villkoren.')).toBeOnTheScreen();
   });
 

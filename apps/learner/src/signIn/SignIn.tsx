@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
 import { useAccount } from '../account/AccountProvider';
-import { requestCode, signInWithCode, type Fetch } from '../account/client';
+import { requestCode, signInWithCode } from '../account/client';
 import { toPage } from '../design/pageMotion';
 import { learnerAnswers } from '../newLearner/answers';
 import { introduction } from '../newLearner/introduction';
@@ -116,43 +116,47 @@ export function SignIn({
   }
 
   /** The code signs in, and creates the account the first time. */
-  const serverAt = (url: string, send: Fetch): CodeServer => ({
-    request: (address) => requestCode(send, url, address),
-    check: async (address, code) => {
-      const result = await signInWithCode(send, url, address, code);
-      if ('refused' in result) return result;
-      // The account's own study opens before the app shows or asks anything about the learner (D-192).
-      await openStudyOf(address);
-      const { newAccount, chosenName } = result;
-      // An account that exists is greeted by the name that it chose, as the
-      // API gives it, also on a new phone before the restore (SWR-APP-156).
-      // Without it, such as from an older API, the name on this phone greets.
-      const known = learnerAnswers.get();
-      const local = known.account.toLowerCase() === address.toLowerCase() ? known.name.trim() : '';
-      const name = chosenName?.trim() ?? local;
-      setGreeting(!newAccount && name !== '' ? name : undefined);
-      if (newAccount) {
-        // S31 starts with no answers, so that no other account's answers show,
-        // and is drawn after S03 has shown that the code was right.
-        learnerAnswers.begin(address);
-        learnerTimers.current.push(
-          setTimeout(() => {
-            setLearnerShown(true);
-          }, 0),
-        );
-      }
-      return {
-        goOn: () => {
-          // S31 starts before the session is kept, so that the home screen waits for it.
-          if (newAccount) introduction.start();
-          void account.keep({ token: result.token, email: address }).then(() => {
-            if (newAccount) meetLearner();
-            else onSignedIn?.();
-          });
-        },
-      };
-    },
-  });
+  const server: CodeServer | undefined =
+    apiUrl === undefined
+      ? undefined
+      : {
+          request: (address) => requestCode(fetch, apiUrl, address),
+          check: async (address, code) => {
+            const result = await signInWithCode(fetch, apiUrl, address, code);
+            if ('refused' in result) return result;
+            // The account's own study opens before the app shows or asks anything about the learner (D-192).
+            await openStudyOf(address);
+            const { newAccount, chosenName } = result;
+            // An account that exists is greeted by the name that it chose, as the
+            // API gives it, also on a new phone before the restore (SWR-APP-156).
+            // Without it, such as from an older API, the name on this phone greets.
+            const known = learnerAnswers.get();
+            const local =
+              known.account.toLowerCase() === address.toLowerCase() ? known.name.trim() : '';
+            const name = chosenName?.trim() ?? local;
+            setGreeting(!newAccount && name !== '' ? name : undefined);
+            if (newAccount) {
+              // S31 starts with no answers, so that no other account's answers show,
+              // and is drawn after S03 has shown that the code was right.
+              learnerAnswers.begin(address);
+              learnerTimers.current.push(
+                setTimeout(() => {
+                  setLearnerShown(true);
+                }, 0),
+              );
+            }
+            return {
+              goOn: () => {
+                // S31 starts before the session is kept, so that the home screen waits for it.
+                if (newAccount) introduction.start();
+                void account.keep({ token: result.token, email: address }).then(() => {
+                  if (newAccount) meetLearner();
+                  else onSignedIn?.();
+                });
+              },
+            };
+          },
+        };
 
   return (
     <View style={styles.steps}>
@@ -160,7 +164,7 @@ export function SignIn({
         <View style={styles.step} pointerEvents={learnerComes ? 'none' : 'auto'}>
           <CodeSteps
             job="signIn"
-            server={apiUrl === undefined ? undefined : serverAt(apiUrl, fetch)}
+            server={server}
             onBack={onBack}
             onTryFree={freeTier || apiUrl === undefined ? onTryFree : undefined}
             handOver={handOver}

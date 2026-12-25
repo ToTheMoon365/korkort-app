@@ -841,11 +841,14 @@
   },
   "openSource": {
     "title": "Barnaamijyada il-furan",
-    "intro": "Teoriproffs waxa uu ka kooban yahay barnaamijyo il-furan ah. Halkan waxaad ka helaysaa xirmo kasta oo leh nuqulkeeda, ruqsaddeeda iyo qoraalka ruqsadda oo dhammaystiran.",
-    "originalLanguage": "Qoraallada ruqsadaha waxaa lagu muujiyaa luqaddooda asalka ah.",
-    "versionAndLicence": "Nuqulka {{version}} · Ruqsadda: {{licence}}",
-    "nativeTitle": "Maktabadaha ku jira abka Android",
-    "nativeIntro": "Nooca Android ee abka waxa kale oo uu ka kooban yahay maktabadahan, oo ay xirmooyinka kore ku dhisan yihiin."
+    "counts": "{{packages}} iyo {{libraries}}",
+    "packages_one": "{{count}} baakidh",
+    "packages_other": "{{count}} baakidh",
+    "libraries_one": "{{count}} maktabad",
+    "libraries_other": "{{count}} maktabadood",
+    "intro": "App-ku wuxuu ku dhisan yahay kuwan.\nRuqsadaha waxay ku qoran yihiin luqaddooda asalka ah.",
+    "versionAndLicence": "nuqulka {{version}}, ruqsadda {{licence}}",
+    "nativeTitle": "Maktabadaha app-ka Android"
   },
   "image": {
     "close": "Xir sawirka",

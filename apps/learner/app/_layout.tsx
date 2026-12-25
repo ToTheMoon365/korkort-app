@@ -76,9 +76,18 @@ const styles = StyleSheet.create({
 /** The pages that grow out of the head of Home (C57). */
 const growing: ReadonlySet<string> = new Set(['progress', 'settings']);
 
-/** Whether a page was opened from the head of Home, which says so in its address. */
-function isFromHome(params: object | undefined): boolean {
-  return params !== undefined && 'from' in params && params.from === 'home';
+/** Whether a page was opened from another, which says so in its address. */
+function isFrom(page: 'home' | 'settings', params: object | undefined): boolean {
+  return params !== undefined && 'from' in params && params.from === page;
+}
+
+/** Whether a page fades in over the one below, whose bar stands still in it. */
+function fades(name: string, params: object | undefined): boolean {
+  return (
+    name === 'signs/search' ||
+    name === 'open-source' ||
+    (name === 'legal' && isFrom('settings', params))
+  );
 }
 
 /**
@@ -86,7 +95,8 @@ function isFromHome(params: object | undefined): boolean {
  * screen slides in from the end edge, which is the left edge in Arabic
  * (SWR-APP-060, motion rule 10 in the tools landscape). The search of the
  * road signs fades in, because its field takes the place of the magnifier in
- * the bar of the page below (S18). Framsteg and the settings opened from the
+ * the bar of the page below (S18), and so do the texts at the foot of the
+ * settings, which have the same slim bar (S26, S27). Framsteg and the settings opened from the
  * head of Home make their own way in, because they grow out of that head
  * (C57), and on Android they let Home through, so that Home stays drawn under
  * them.
@@ -98,13 +108,13 @@ function Navigator() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={({ route }) => {
-          const grows = growing.has(route.name) && isFromHome(route.params);
+          const grows = growing.has(route.name) && isFrom('home', route.params);
           return {
             headerShown: false,
             presentation: grows && homeStaysUnder ? 'transparentModal' : 'card',
             animation: grows
               ? 'none'
-              : route.name === 'signs/search'
+              : fades(route.name, route.params)
                 ? 'fade'
                 : direction === 'rtl'
                   ? 'slide_from_left'

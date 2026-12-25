@@ -177,14 +177,14 @@ function Settings({ growth }: { growth: GrowingPage }) {
           <SmallLink
             label={t('purchase.privacy')}
             onPress={() => {
-              router.push('/legal');
+              router.push('/legal?from=settings');
             }}
             testID="settings-privacy-notice"
           />
           <SmallLink
             label={t('legal.termsOfUse')}
             onPress={() => {
-              router.push('/legal?document=terms');
+              router.push('/legal?document=terms&from=settings');
             }}
             testID="settings-terms-of-use"
           />

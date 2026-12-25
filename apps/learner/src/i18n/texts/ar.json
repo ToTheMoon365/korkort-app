@@ -1109,11 +1109,22 @@
   },
   "openSource": {
     "title": "البرمجيات مفتوحة المصدر",
-    "intro": "يحتوي Teoriproffs على برمجيات مفتوحة المصدر. تجد هنا كل حزمة مع إصدارها وترخيصها والنص الكامل للترخيص.",
-    "originalLanguage": "تُعرض نصوص التراخيص بلغتها الأصلية.",
-    "versionAndLicence": "الإصدار {{version}} · الترخيص: {{licence}}",
-    "nativeTitle": "المكتبات في تطبيق أندرويد",
-    "nativeIntro": "يحتوي إصدار أندرويد من التطبيق أيضًا على هذه المكتبات التي تعتمد عليها الحزم أعلاه."
+    "counts": "{{packages}} و{{libraries}}",
+    "packages_zero": "{{count}} حزمة",
+    "packages_one": "حزمة واحدة",
+    "packages_two": "حزمتان",
+    "packages_few": "{{count}} حزم",
+    "packages_many": "{{count}} حزمة",
+    "packages_other": "{{count}} حزمة",
+    "libraries_zero": "{{count}} مكتبة",
+    "libraries_one": "مكتبة واحدة",
+    "libraries_two": "مكتبتان",
+    "libraries_few": "{{count}} مكتبات",
+    "libraries_many": "{{count}} مكتبة",
+    "libraries_other": "{{count}} مكتبة",
+    "intro": "بُني التطبيق بهذه البرمجيات.\nالتراخيص مكتوبة بلغتها الأصلية.",
+    "versionAndLicence": "الإصدار {{version}}، الترخيص {{licence}}",
+    "nativeTitle": "المكتبات في تطبيق أندرويد"
   },
   "image": {
     "close": "إغلاق الصورة",

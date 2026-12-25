@@ -841,11 +841,14 @@
   },
   "openSource": {
     "title": "Öppen källkod",
-    "intro": "Teoriproffs innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
-    "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
-    "versionAndLicence": "Version {{version}} · Licens: {{licence}}",
-    "nativeTitle": "Bibliotek i Android-appen",
-    "nativeIntro": "Android-versionen av appen innehåller också de här biblioteken, som paketen ovan bygger på."
+    "counts": "{{packages}} och {{libraries}}",
+    "packages_one": "{{count}} paket",
+    "packages_other": "{{count}} paket",
+    "libraries_one": "{{count}} bibliotek",
+    "libraries_other": "{{count}} bibliotek",
+    "intro": "Appen är byggd med det här.\nLicenserna står på originalspråk.",
+    "versionAndLicence": "version {{version}}, licens {{licence}}",
+    "nativeTitle": "Bibliotek i Android-appen"
   },
   "image": {
     "close": "Stäng bilden",

@@ -1,7 +1,7 @@
 import { Redirect, useRouter } from 'expo-router';
 
 import { useAccount } from '../account/AccountProvider';
-import { changeEmail, requestEmailChange, type Fetch } from '../account/client';
+import { changeEmail, requestEmailChange } from '../account/client';
 import { Fit } from '../design/fit';
 import { CodeSteps, type CodeServer } from '../signIn/CodeSteps';
 
@@ -26,24 +26,19 @@ export function ChangeEmailScreen() {
     else router.replace('/settings');
   }
 
-  const serverAt = (url: string, send: Fetch): CodeServer => ({
-    request: (address) => requestEmailChange(send, url, token, address),
+  const server: CodeServer = {
+    request: (address) => requestEmailChange(fetch, apiUrl, token, address),
     check: async (address, code) => {
-      const result = await changeEmail(send, url, token, address, code);
+      const result = await changeEmail(fetch, apiUrl, token, address, code);
       if (result !== 'changed') return { refused: result };
       await account.changeEmail(address);
       return { goOn: toSettings };
     },
-  });
+  };
 
   return (
     <Fit>
-      <CodeSteps
-        job="changeEmail"
-        server={serverAt(apiUrl, fetch)}
-        current={email}
-        onBack={toSettings}
-      />
+      <CodeSteps job="changeEmail" server={server} current={email} onBack={toSettings} />
     </Fit>
   );
 }
