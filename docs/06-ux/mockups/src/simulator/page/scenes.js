@@ -47,7 +47,10 @@ export const SCENES = {
       'Väjningen är kontrollerad',
     ],
     turn: 'Håll in knappen för att köra och släpp för att bromsa. Kör in när det är din tur.',
-    good: 'Du släppte de gående och väjde för dem som redan var i rondellen.',
+    good: (feet) =>
+      feet
+        ? 'Du släppte de gående och väjde för dem som redan var i rondellen.'
+        : 'Du väjde för dem som redan var i rondellen och körde in när luckan räckte.',
     users: (plan) => {
       const you = car(plan, 'S', 'N', { id: 'you', exits: 2, v: 8.4 }),
         taxi = car(plan, 'W', 'E', { id: 'taxi', kind: 'taxi', exits: 2 }),
@@ -84,25 +87,46 @@ export const SCENES = {
       ];
     },
     until: (T) => T.by.you.s > T.by.you.way.zebraOut + 22,
+    flow: {
+      past: [
+        ['W', 'E', 2],
+        ['W', 'E', 2],
+        ['W', 'N', 3],
+        ['N', 'E', 3],
+      ],
+      beside: [
+        ['E', 'N', 1],
+        ['E', 'W', 2],
+        ['N', 'S', 2],
+        ['N', 'S', 2],
+        ['W', 'S', 1],
+        ['N', 'W', 1],
+        ['E', 'S', 3],
+      ],
+      behind: [
+        ['S', 'E', 1],
+        ['S', 'N', 2],
+      ],
+      heavy: { kind: 'bus', route: ['N', 'E', 3] },
+      bike: ['W', 'E', 2],
+      seeds: [1, 6, 7, 9, 12, 13, 21, 24, 28, 29, 30, 33],
+    },
     steps: (at) => [
       {
         at: 0,
-        view: 'above',
         title: 'Släpp de gående',
         text: 'Någon ska just gå över. Du väntar före övergångsstället.',
         law: '3 kap. 61 §',
       },
       {
         at: at('nose', (w) => w.zebraIn + 2.5),
-        view: 'seat',
         title: 'Väj för dem i rondellen',
         text: 'Bussen och taxin är redan inne. Du väntar vid triangellinjen.',
         law: '3 kap. 22 §',
-        glance: 0.46,
+        left: true,
       },
       {
         at: at('go', (w) => w.yieldAt - 3),
-        view: 'behind',
         title: 'Kör in när det är fritt',
         text: 'Alla kör motsols runt rondellen.',
         law: '3 kap. 13 §',
@@ -110,7 +134,6 @@ export const SCENES = {
       },
       {
         at: at('blink'),
-        view: 'behind',
         title: 'Blinka höger före avfarten',
         text: 'Du visar i god tid att du ska ut.',
         law: '3 kap. 65 §',
@@ -118,7 +141,6 @@ export const SCENES = {
       },
       {
         at: at('nose', (w) => w.leave + 1),
-        view: 'above',
         title: 'Gående först även här',
         text: 'Ett barn ska över. Du väntar tills barnet har gått över.',
         law: '3 kap. 61 §',
@@ -132,7 +154,7 @@ export const SCENES = {
     next: 'Kör ut vid 3:e avfarten',
     made: ['Rondell med två körfält', 'Fyra bilar och en lastbil', 'Körfälten är kontrollerade'],
     turn: 'Du ska ut vid tredje avfarten och ligger i vänster körfält. Kör in när båda körfälten är fria.',
-    good: 'Du väjde för båda körfälten och höll dig i ditt.',
+    good: () => 'Du väjde för båda körfälten och höll dig i ditt.',
     users: (plan) => {
       const you = car(plan, 'S', 'W', {
           id: 'you',
@@ -159,15 +181,36 @@ export const SCENES = {
       before(you, 34);
       before(white, 41);
       before(red, 25);
-      truck.s = truck.way.enter + 2;
+      truck.s = truck.way.enter + 11;
       before(dark, 72);
       return [you, white, red, truck, dark];
     },
     until: (T) => T.by.you.s > T.by.you.way.zebraOut + 22,
+    flow: {
+      past: [
+        ['W', 'E', 2, { lane: 0, ring: 1, out: 0 }],
+        ['W', 'E', 2, { lane: 0, ring: 1, out: 0 }],
+        ['W', 'N', 3, { lane: 0, ring: 0, out: 0 }],
+        ['N', 'E', 3, { lane: 0, ring: 0, out: 0 }],
+      ],
+      beside: [
+        ['E', 'N', 1, { lane: 0, ring: 1, out: 1 }],
+        ['N', 'S', 2, { lane: 0, ring: 0, out: 0 }],
+        ['W', 'S', 1, { lane: 0, ring: 1, out: 1 }],
+      ],
+      behind: [
+        ['S', 'N', 2, { lane: 1, ring: 1, out: 1 }],
+        ['S', 'E', 1, { lane: 1, ring: 1, out: 0 }],
+      ],
+      close: [1.9, 2.3],
+      first: 4,
+      others: 8,
+      heavy: { kind: 'truck', route: ['N', 'E', 3, { lane: 0, ring: 0, out: 0 }] },
+      seeds: [1, 3, 4, 7, 8, 9, 10, 12, 13, 14, 16, 17],
+    },
     steps: (at) => [
       {
         at: 0,
-        view: 'above',
         title: 'Välj körfält i god tid',
         text: 'Du ska till vänster, ut vid tredje avfarten. Då ligger du i vänster körfält.',
         law: '3 kap. 25 §',
@@ -175,15 +218,13 @@ export const SCENES = {
       },
       {
         at: at('nose', (w) => w.zebraIn + 1),
-        view: 'seat',
         title: 'Väj för båda körfälten',
         text: 'Den röda bilen och lastbilen är redan inne. Du väntar.',
         law: '3 kap. 22 §',
-        glance: 0.42,
+        left: true,
       },
       {
         at: at('go', (w) => w.yieldAt - 3),
-        view: 'above',
         title: 'Håll dig i ditt körfält',
         text: 'Den vita bilen ska rakt fram och kör till höger om dig.',
         law: '3 kap. 9 §',
@@ -191,7 +232,6 @@ export const SCENES = {
       },
       {
         at: at('blink'),
-        view: 'behind',
         title: 'Blinka höger och se dig om',
         text: 'Du korsar det högra körfältet när du kör ut. Kör bara om det är fritt.',
         law: '3 kap. 43 §',
@@ -266,6 +306,12 @@ SCENES.danska = {
       [32, 'green'],
     ]),
   ],
+  // The roads are too narrow for a bus to meet anyone where it turns.
+  flow: {
+    ...SCENES.rondell.flow,
+    heavy: null,
+    seeds: [3, 4, 5, 6, 8, 9, 11, 12, 15, 16, 18, 20],
+  },
   spot: 'Danska vägen, Göteborg',
   limit: 50,
   made: [

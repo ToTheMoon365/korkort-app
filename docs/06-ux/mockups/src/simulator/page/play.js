@@ -4,6 +4,7 @@ import { Actors } from './actors.js';
 import { Camera } from './camera.js';
 import { Cockpit } from './cockpit.js';
 import { clamp } from './flat.js';
+import { busy } from './flow.js';
 import { edges } from './ground.js';
 import { load, seams } from './load.js';
 import { sideMirror, useSeams } from './materials.js';
@@ -37,6 +38,11 @@ const w = new World($('canvas'), {
     step: 0,
     picked: [],
     pace: 1,
+    // The learner's own view, from above until the learner chooses another. It stays from scene to scene.
+    view: Q.get('view') || 'above',
+    // How far the learner turns the head with a finger, beyond where the scene looks.
+    turn: 0,
+    tries: Math.floor(Math.random() * 12),
   };
 let M,
   A,
@@ -44,6 +50,7 @@ let M,
   G,
   sc,
   live = null,
+  drag = null,
   marks_ = null;
 w.size(...size());
 addEventListener('resize', () => w.size(...size()));
@@ -81,9 +88,16 @@ function tell({ title = '', text = '', law = '', more = '', buttons = [], verdic
 const show = (q, on) => $(q).classList.toggle('hide', !on),
   views = () =>
     $$('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === cam.view)),
-  look = (v) => {
+  look = (v = S.view) => {
     cam.to(v);
     views();
+  },
+  /** Tells once how something works, and takes the words away again. */
+  hint = (id, seconds = 4.5) => {
+    if (S[id]) return;
+    S[id] = true;
+    show(id, true);
+    wait(seconds * 1000).then(() => show(id, false));
   },
   segs = (n) => {
     $('.segs').innerHTML = Array.from({ length: n }, () => '<i><b></b></i>').join('');
@@ -127,14 +141,15 @@ async function open(name) {
   await w.village();
   w.weather(S.kind, S.light);
   await breathe();
-  A = new Actors(w, M, sc.run.T.users);
+  A = new Actors(w, M);
+  A.cast(sc.run.T.users);
   C.place(sc.plan);
-  const you = A.by.you;
-  you.o.add(C.g, G.all);
-  you.own = you.o.children.filter(
+  const { o } = A.by.you;
+  o.add(C.g, G.all);
+  o.userData.own = o.children.filter(
     (q) => q.isMesh && ['cloth', 'glass', 'lining', 'dark', 'rubber'].includes(q.userData.material),
   );
-  you.o.children
+  o.children
     .filter((q) => q.userData.material === 'mirror')
     .forEach((q) => (q.material = C.side ||= sideMirror(C.back.texture)));
   Object.assign(S, { t: 0, name, run: sc.run, still: false, picked: [] });
@@ -142,6 +157,17 @@ async function open(name) {
   w.focus(sc.plan.mid[0], sc.plan.mid[1], sc.plan.reach + 17);
   cam.now.eye.set(0, 0, 0);
   if (w.r.compileAsync && !FILM) await w.r.compileAsync(w.s, w.cam);
+}
+/** How far to turn the head to look at a point. To the left is above zero. */
+const towards = ([x, y], at) => {
+  const a = Math.atan2(y - at.y, x - at.x) - at.a;
+  return clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.15, 1.15);
+};
+/** Where a driver would look now: ahead, or for those who come and have the right of way. */
+function facing(at) {
+  const left = live ? live.left : S.mode === 'play' && sc.steps[S.step].left;
+  if (left) return towards(sc.plan.comes('S'), at);
+  return S.mode === 'orderRun' ? S.glance || 0 : 0;
 }
 /** One picture: where everyone is, the camera, and the inside of the car when we sit in it. */
 function draw(dt) {
@@ -169,17 +195,14 @@ function draw(dt) {
     me = you.o,
     at = me.userData.at;
   if (S.frozen) at.v = S.frozen.v;
-  cam.sheet += (S.high - cam.sheet) * Math.min(1, dt * 7);
-  const inside = cam.step(dt, at, {
-    glance: live
-      ? live.glance || 0
-      : S.mode === 'play' && cam.view === 'seat'
-        ? sc.steps[S.step].glance || 0
-        : S.glance || 0,
-  });
+  // The pedal hides the lowest part of the picture, so the place stands a little higher over it.
+  const high = S.mode === 'live' && cam.view !== 'seat' && !S.sheet ? 0.13 : S.high;
+  cam.sheet += (high - cam.sheet) * Math.min(1, dt * 7);
+  if (!drag && S.clock > (S.until || 0)) S.turn *= Math.exp(-dt * 3.4);
+  const inside = cam.step(dt, at, { glance: clamp(facing(at) + S.turn, -1.7, 1.9) });
   C.g.visible = inside;
   G.all.visible = inside && (S.kind === 'rain' || S.kind === 'snow');
-  you.own.forEach((q) => (q.visible = !inside));
+  me.userData.own.forEach((q) => (q.visible = !inside));
   me.userData.driver.visible = !inside;
   if (inside) {
     G.u.much.value = 1;
@@ -204,38 +227,47 @@ function draw(dt) {
   w.draw(S.clock);
   pins();
 }
-/** The numbers over those that the learner has chosen. */
+/** The numbers over those that the learner has chosen, or a mark over the one who had the right of way. */
 function pins() {
-  const el = $('.pins');
-  if (!S.picked.length) {
+  const el = $('.pins'),
+    list = S.mark ? [S.mark] : S.picked;
+  if (!list.length) {
     if (el.childElementCount) el.innerHTML = '';
     return;
   }
-  while (el.childElementCount < S.picked.length) el.insertAdjacentHTML('beforeend', '<b></b>');
-  while (el.childElementCount > S.picked.length) el.lastChild.remove();
+  while (el.childElementCount < list.length) el.insertAdjacentHTML('beforeend', '<b></b>');
+  while (el.childElementCount > list.length) el.lastChild.remove();
   const v = new THREE.Vector3(),
     [W, H] = size();
-  S.picked.forEach((id, i) => {
+  list.forEach((id, i) => {
     const { o, u } = A.by[id];
     v.set(o.position.x, o.position.y, u.kind === 'truck' ? 4.1 : 2.1).project(w.cam);
     const b = el.children[i];
-    b.textContent = i + 1;
+    b.textContent = S.mark ? '!' : i + 1;
+    b.classList.toggle('mark', Boolean(S.mark));
     b.style.transform = `translate(${((v.x + 1) / 2) * W}px, ${((1 - v.y) / 2) * H}px)`;
     b.style.display = v.z < 1 && o.visible ? '' : 'none';
   });
 }
 
 // ---------------------------------------------------------------- a scene that explains
+/** Plays what was written down, with those who take part in it. */
+function cast(run) {
+  live = null;
+  S.run = run;
+  A.cast(run.T.users);
+}
 function goStep(i) {
   S.step = i;
   const st = sc.steps[i];
   tell(st);
-  if (!S.chosen) look(st.view);
+  if (st.left && S.view !== 'seat') hint('.sit');
 }
 function explain() {
-  Object.assign(S, { mode: 'play', chosen: false, t: 0, step: 0, run: sc.run, pause: false });
-  live = null;
+  cast(sc.run);
+  Object.assign(S, { mode: 'play', t: 0, step: 0, pause: false });
   segs(sc.steps.length);
+  look();
   goStep(0);
 }
 function drive(dt) {
@@ -246,19 +278,21 @@ function drive(dt) {
     T.step(1 / 60);
     const nose = me.s + me.size.front,
       g = me.mine.find((q) => was <= q.at + 0.3 && nose > q.at + 0.3),
-      b = g && T.free({ ...me, s: me.s - 0.3 }, g);
-    if (b && !live.bad) live.bad = { b, t: T.t };
-    const near = T.crash(0.42);
-    if (near?.some((u) => u.id === 'you')) {
-      live.bad ||= { b: near.find((u) => u.id !== 'you'), t: T.t };
-      live.done = 'wrong';
-    }
-    if (live.bad && T.t > live.bad.t + 1.6) live.done = 'wrong';
+      b = g && T.free({ ...me, s: me.s - 0.3 }, g, true);
+    if (b && !live.bad) live.bad = { b, g, t: T.t };
+    // What was wrong is what the learner did at the line. It ends before anyone is hit.
+    const hit = T.crash(live.bad ? 0.42 : 0, me);
+    if (hit) live.bad ||= { b: hit.find((u) => u !== me), g: me.mine[0], t: T.t };
+    if (live.bad && (hit || T.t > live.bad.t + 1.6)) live.done = 'wrong';
     if (!live.done && sc.until(T)) live.done = 'right';
   }
+  // At the crossing one looks ahead, for those who walk, and after it to the left.
   const left = me.mine[0].at - me.s - me.size.front;
-  live.glance =
-    left > -1 && left < (live.feet ? me.way.yieldAt - me.way.zebraIn + 0.4 : 16) ? 0.46 : 0;
+  live.left = left > -2.5 && left < (live.feet ? me.way.yieldAt - me.way.zebraIn + 0.4 : 18);
+  // Whether there was room to drive in while the learner stood and waited.
+  const room = left > 0 && left < 2.5 && me.v < 0.3 && !S.press && !T.free(me, me.mine[0]);
+  live.room = room ? (live.room || 0) + dt : 0;
+  if (live.room > 2.2) live.missed = true;
   if (live.done && S.mode === 'live') {
     S.mode = 'judged';
     press(false);
@@ -266,30 +300,24 @@ function drive(dt) {
     judge();
   }
 }
-const WHO = {
-  taxi: 'Taxin',
-  bus: 'Bussen',
-  red: 'Den röda bilen',
-  walker: 'Kvinnan',
-  kid: 'Barnet',
-  white: 'Den vita bilen',
-  dark: 'Den mörka bilen',
-  truck: 'Lastbilen',
-};
 function judge() {
   const ok = live.done === 'right',
-    b = live.bad?.b,
-    walks = b?.kind === 'walk';
+    { b, g } = live.bad || {},
+    walks = b?.kind === 'walk',
+    lane = g?.kind === 'lane';
   if (!ok) look('above');
+  S.mark = ok ? null : b.id;
   tell({
     verdict: ok ? 'good' : 'bad',
     title: ok ? 'Rätt' : 'Inte riktigt',
     text: ok
-      ? sc.good
+      ? `${sc.good(live.feet)}${live.missed ? ' Det fanns en lucka tidigare som du hade hunnit med.' : ''}`
       : walks
-        ? `${WHO[b.id]} skulle just gå över. Du väntar före övergångsstället.`
-        : `${WHO[b.id]} var redan i rondellen. Den som kör in väjer.`,
-    law: walks ? '3 kap. 61 §' : '3 kap. 22 §',
+        ? `${b.name} skulle just gå över. Du väntar före övergångsstället.`
+        : lane
+          ? `${b.name} körde i högra körfältet. Du väntar tills det är fritt.`
+          : `${b.name} var redan i rondellen. Den som kör in väjer.`,
+    law: walks ? '3 kap. 61 §' : lane ? '3 kap. 43 §' : '3 kap. 22 §',
     buttons: [
       ['Se scenen', 'again', 1],
       [ok ? 'Kör igen' : 'Försök igen', 'try'],
@@ -298,24 +326,29 @@ function judge() {
 }
 /** The learner drives: the pedal is the only thing to hold, and the car steers itself along its way. */
 function trial() {
-  const users = sc.users(sc.plan);
-  for (const u of users) if (u.kind !== 'walk') Object.assign(u, sc.gates(u, users));
-  const T = new Traffic(users),
+  // Another traffic each time.
+  const seeds = sc.flow.seeds,
+    seed = Number(Q.get('seed')) || seeds[S.tries++ % seeds.length],
+    T = new Traffic(busy(sc, sc.plan, seed)),
     me = T.by.you;
   me.mine = me.gates;
   me.gates = [];
+  me.behind = me.mine[0].at + 0.3;
   me.foot = (_, u, a) => (S.press ? a : -4.2);
-  live = { T, me, glance: 0, feet: users.some((u) => u.kind === 'walk') };
-  Object.assign(S, { mode: 'live', chosen: true, press: false });
+  live = { T, me, feet: T.users.some((u) => u.kind === 'walk' && !u.when) };
+  A.cast(T.users);
+  Object.assign(S, { mode: 'live', press: false, mark: null });
   segs(0);
-  look('seat');
+  look();
   sheet(null);
   show('.pedal', true);
+  if (S.view !== 'seat') hint('.sit');
 }
 
 // ---------------------------------------------------------------- a scene that asks who drives first
 function order() {
-  Object.assign(S, { mode: 'order', t: 0, run: sc.run, picked: [], frozen: null });
+  cast(sc.run);
+  Object.assign(S, { mode: 'order', t: 0, picked: [], frozen: null });
   segs(0);
   look('above');
   tell({ title: sc.title, text: sc.text });
@@ -348,11 +381,10 @@ function pick(x, y) {
 function runOrder() {
   const bad = mistake(sc, S.picked);
   S.bad = bad;
-  S.run = bad ? nearMiss(sc, sc.plan, bad) : playOrder(sc, sc.plan, S.picked);
-  Object.assign(S, { mode: 'orderRun', t: 0, pace: 1, picked: [] });
+  cast(bad ? nearMiss(sc, sc.plan, bad) : playOrder(sc, sc.plan, S.picked));
+  Object.assign(S, { mode: 'orderRun', t: 0, pace: 1, picked: [], glance: 0 });
   sheet(null);
-  if (!bad) look('seat');
-  S.glance = 0;
+  look(bad ? 'above' : S.view);
 }
 function orderEnd() {
   S.mode = 'judged';
@@ -366,7 +398,8 @@ function orderEnd() {
     });
   else {
     look('above');
-    Object.assign(S, { run: sc.run, t: 0, picked: [...sc.order] });
+    cast(sc.run);
+    Object.assign(S, { t: 0, picked: [...sc.order] });
     tell({
       verdict: 'good',
       title: 'Rätt',
@@ -391,7 +424,7 @@ const SURFACE = { dry: 'torr väg', rain: 'våt väg', snow: 'snö', fog: 'torr 
     `<div class="pick speeds">${[30, 40, 50].map((q) => `<button data-speed="${q}" class="${q === v ? 'on' : ''}">${q} km/h</button>`).join('')}</div>`;
 function stopScene(speed = sc.speed, asked = true) {
   S.speed = speed;
-  S.run = stopping(sc, sc.plan, speed, S.kind);
+  cast(stopping(sc, sc.plan, speed, S.kind));
   Object.assign(S, {
     mode: asked ? 'stopAsk' : 'stopRun',
     t: asked ? 0 : 0.9,
@@ -403,7 +436,7 @@ function stopScene(speed = sc.speed, asked = true) {
   lay(null);
   segs(0);
   sheet(null);
-  look('seat');
+  look();
 }
 function stopAsk() {
   S.mode = 'stopWait';
@@ -470,6 +503,7 @@ function lay(r) {
 
 // ---------------------------------------------------------------- what the learner asks
 const start = () => {
+  S.mark = null;
   show('.top', true);
   show('.views', true);
   show('.pedal', false);
@@ -529,13 +563,15 @@ async function ask(q) {
   start();
 }
 function home() {
-  live = null;
-  Object.assign(S, { mode: 'home', chosen: false, t: 0, picked: [], frozen: null, run: sc.run });
+  cast(sc.run);
+  Object.assign(S, { mode: 'home', t: 0, picked: [], frozen: null, mark: null });
   lay(null);
   show('.top', false);
   show('.views', false);
   show('.spot', false);
   show('.pedal', false);
+  show('.sit', false);
+  show('.around', false);
   cam.to('above');
   sheet('start');
 }
@@ -585,14 +621,20 @@ app.addEventListener('click', (e) => {
   if (!b) {
     if (e.target.tagName === 'CANVAS') {
       if (S.mode === 'order') pick(e.clientX, e.clientY);
-      else if (S.mode === 'play') S.pause = !S.pause;
+      else if (S.mode === 'play' && !S.dragged) S.pause = !S.pause;
     }
     return;
   }
   const d = b.dataset;
   if (d.view) {
-    S.chosen = true;
-    look(d.view);
+    S.view = d.view;
+    show('.sit', false);
+    S['.sit'] = true;
+    look();
+    if (d.view === 'seat') {
+      $('.around').style.bottom = `${S.mode === 'live' ? 112 : S.high * size()[1] + 40}px`;
+      hint('.around');
+    }
   } else if (d.ask) ask(d.ask);
   else if (d.speed) stopScene(Number(d.speed), false);
   else if (d.v) {
@@ -615,6 +657,28 @@ for (const [n, on] of [
     press(on);
   });
 $('.pedal').addEventListener('contextmenu', (e) => e.preventDefault());
+// In the car a finger that draws the picture sideways turns the head, and lets it go back after a while.
+$('canvas').addEventListener('pointerdown', (e) => {
+  S.dragged = false;
+  if (cam.view !== 'seat') return;
+  drag = { id: e.pointerId, x: e.clientX, from: S.turn };
+  e.target.setPointerCapture(e.pointerId);
+});
+$('canvas').addEventListener('pointermove', (e) => {
+  if (e.pointerId !== drag?.id) return;
+  const by = e.clientX - drag.x;
+  if (Math.abs(by) > 6) S.dragged = true;
+  if (S.dragged) {
+    S.turn = clamp(drag.from + (by / size()[0]) * 2.1, -1.9, 1.9);
+    show('.around', false);
+  }
+});
+for (const n of ['pointerup', 'pointercancel'])
+  $('canvas').addEventListener(n, (e) => {
+    if (e.pointerId !== drag?.id) return;
+    drag = null;
+    S.until = S.clock + 1.6;
+  });
 
 // ---------------------------------------------------------------- time
 /** One step in time, for the screen and for the film alike. */
@@ -637,7 +701,6 @@ function tick(dt) {
       if (S.t >= len) {
         S.t = len;
         S.mode = 'end';
-        look('above');
         tell({
           title: 'Nu är det din tur',
           text: sc.turn,
@@ -649,7 +712,7 @@ function tick(dt) {
       }
     } else if (S.mode === 'orderRun') {
       S.t = Math.min(len, S.t + dt);
-      if (!S.bad) S.glance = S.t < 3 ? -0.3 : S.t < 6 ? 0.35 : 0;
+      if (!S.bad) S.glance = S.t < 3 ? -0.75 : S.t < 6 ? 0.8 : 0;
       if (S.t >= len) orderEnd();
     } else if (S.mode === 'stopAsk') {
       S.t += dt;
@@ -720,9 +783,19 @@ try {
   useSeams(await seams());
   M = Object.fromEntries(
     await Promise.all(
-      ['car', 'bus', 'truck', 'driver', 'bike', 'rider', 'adult', 'child', 'man', 'cockpit'].map(
-        async (n) => [n, await load(n)],
-      ),
+      [
+        'car',
+        'car-far',
+        'bus',
+        'truck',
+        'driver',
+        'bike',
+        'rider',
+        'adult',
+        'child',
+        'man',
+        'cockpit',
+      ].map(async (n) => [n, await load(n)]),
     ),
   );
   C = new Cockpit(M.cockpit);

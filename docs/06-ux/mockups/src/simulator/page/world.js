@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { shine } from './lamps.js';
 import { Falling } from './weather.js';
-import { clamp, random } from './flat.js';
+import { clamp, mix, random } from './flat.js';
 import { TIME, WEATHER, groundMap, groundMaterial, kerbs, stoneMaterial } from './ground.js';
 import { SUN, forest, grass, hedge, horizon } from './green.js';
 import {
@@ -103,6 +103,22 @@ export class World {
       f.near = 4;
       f.far = 62;
     } else if (kind !== 'dry' && dark) f.far *= 0.7;
+    this.air = [f.near, f.far];
+  }
+  /**
+   * From above one looks down through a thin layer of fog, rain or snow, and the eye gets used to the
+   * dark. So the higher the camera is, the clearer the scene, and everyone on it can be seen.
+   */
+  thin() {
+    const { cam, L, kind, at, air } = this,
+      f = this.s.fog,
+      up = clamp((cam.position.z - 4) / 22, 0, 1);
+    this.r.toneMappingExposure = L.exposure * (1 + (L.above || 0) * up);
+    if (!air || !at) return;
+    const far = Math.hypot(cam.position.x - at[0], cam.position.y - at[1], cam.position.z);
+    const fog = kind === 'fog';
+    f.near = mix(air[0], Math.max(air[0], far * (fog ? 0.6 : 0.72)), up);
+    f.far = mix(air[1], Math.max(air[1], far * (fog ? 1.95 : 5)), up);
   }
   focus(x, y, reach) {
     this.at = [x, y, reach];
@@ -656,6 +672,7 @@ export class World {
     this.dome.position.copy(this.cam.position);
     this.falling.eye.value.copy(this.cam.position);
     this.falling.px.value = this.r.domElement.height;
+    this.thin();
     this.r.render(this.s, this.cam);
   }
 }

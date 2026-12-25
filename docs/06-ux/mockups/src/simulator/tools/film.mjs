@@ -63,6 +63,10 @@ const chapters = {
   async question() {
     await run(1.2);
     await ask('Hur funkar en rondell?');
+    await until('S.step === 1');
+    await tap('[data-view=seat]');
+    await until('S.step === 3');
+    await tap('[data-view=above]');
     await until("S.mode === 'end'");
     await run(1.6);
   },
@@ -86,6 +90,7 @@ const chapters = {
     await until("S.mode === 'judged'");
     await run(2.2);
     await tap('[data-do=solve]');
+    await tap('[data-view=seat]');
     await until("S.mode === 'judged'");
     await run(2.8);
   },

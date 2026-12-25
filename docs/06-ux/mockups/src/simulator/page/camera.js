@@ -13,7 +13,7 @@ export class Camera {
     this.from = null;
     this.now = { eye: new THREE.Vector3(), at: new THREE.Vector3(), fov: 45 };
     this.yaw = 0;
-    this.h = null;
+    this.turning = 0;
   }
   /** Where each view stands, for the car that is you. */
   shot(view, me, dt) {
@@ -47,16 +47,18 @@ export class Camera {
         to = q(7.5, turn * 6.5, 0.9);
       return { eye: v, at: to, fov: 50 };
     }
-    const yaw = this.yaw + clamp(me.steer * 0.9, -0.42, 0.42),
+    // The driver's eyes. Who turns the head sees wider, and looks closer to the horizon.
+    const turned = Math.min(1, Math.abs(this.yaw) / 0.75),
+      yaw = this.yaw + clamp(me.steer * 0.9, -0.42, 0.42) * (1 - turned),
       sway = Math.sin(performance.now() / 900) * 0.0025;
     return {
-      eye: q(-0.12, 0.36, 1.2 + sway * (me.v > 0.5 ? 1 : 0)),
+      eye: q(-0.12 + 0.05 * turned, 0.36 + 0.05 * this.yaw, 1.2 + sway * (me.v > 0.5 ? 1 : 0)),
       at: q(
         -0.12 + 6 * Math.cos(yaw),
         0.36 + 6 * Math.sin(yaw),
-        1.2 - 6 * (0.135 - Math.abs(this.yaw) * 0.16),
+        1.2 - 6 * mix(0.135, 0.085, turned),
       ),
-      fov: 67,
+      fov: mix(67, 78, turned),
     };
   }
   to(view) {
@@ -72,7 +74,12 @@ export class Camera {
   }
   /** Moves the camera on. The glance is how far the head turns, in the driver's seat. */
   step(dt, me, { glance = 0, cut = false } = {}) {
-    this.yaw += (glance - this.yaw) * Math.min(1, dt * 3.2);
+    // A head starts and stops softly, so it follows as a spring does.
+    for (let left = Math.min(dt, 0.1); left > 0; left -= 1 / 120) {
+      const h = Math.min(left, 1 / 120);
+      this.turning += ((glance - this.yaw) * 42 - this.turning * 11.5) * h;
+      this.yaw += this.turning * h;
+    }
     const to = this.shot(this.view, me, dt);
     if (cut) this.t = 1;
     this.t = Math.min(1, this.t + dt / 1.5);

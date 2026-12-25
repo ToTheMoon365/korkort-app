@@ -131,18 +131,38 @@ export class Way {
       k: mix(this.k[i], this.k[i + 1], t),
     };
   }
-  /** How far along the way the point is, and how far beside it. */
+  /** How far along the way the point is, and how far beside it. It goes straight on before the start and after the end. */
   near(x, y) {
+    const n = this.p.length;
     let best = 1e9,
       k = 0;
-    for (let i = 0; i < this.p.length; i++) {
-      const d = (this.p[i][0] - x) ** 2 + (this.p[i][1] - y) ** 2;
-      if (d < best) {
-        best = d;
-        k = i;
+    const look = (from, to, by) => {
+      for (let i = from; i < to; i += by) {
+        const d = (this.p[i][0] - x) ** 2 + (this.p[i][1] - y) ** 2;
+        if (d < best) {
+          best = d;
+          k = i;
+        }
+      }
+    };
+    // The nearest of every eighth point, and then of those round it.
+    look(0, n, 8);
+    look(Math.max(0, k - 7), Math.min(n, k + 8), 1);
+    let d = Math.sqrt(best),
+      at = k * this.step;
+    for (const e of [0, n - 1]) {
+      const c = Math.cos(this.a[e]),
+        v = Math.sin(this.a[e]),
+        dx = x - this.p[e][0],
+        dy = y - this.p[e][1],
+        on = dx * c + dy * v,
+        side = Math.abs(dy * c - dx * v);
+      if ((e ? on > 0 : on < 0) && side < d) {
+        d = side;
+        at = e * this.step + on;
       }
     }
-    return { s: k * this.step, d: Math.sqrt(best) };
+    return { s: at, d };
   }
 }
 /**
@@ -511,6 +531,14 @@ export function roundabout({
     w.enter = w.near(...C(a0)).s;
     return w;
   };
+  /** Where those come from who pass in front of an arm: the lane that leads in on the next road to its left. */
+  const comes = (name) => {
+    const me = arm(name),
+      before = (q) => ((((me.a - q.a) / (2 * Math.PI)) % 1) + 1) % 1,
+      [next] = A.filter((q) => q !== me).sort((p, q) => before(p) - before(q)),
+      d = outer + 7;
+    return next.P(d, gapAt(next, d) + next.lane / 2);
+  };
   /** Across an arm at the zebra: from the side of those who drive in, or from the other. */
   const across = (name, back = false) => {
     const q = arm(name),
@@ -529,6 +557,7 @@ export function roundabout({
     walk,
     way,
     across,
+    comes,
     inner,
     outer,
     island,

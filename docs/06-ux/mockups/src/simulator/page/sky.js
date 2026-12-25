@@ -64,8 +64,10 @@ export const LIGHT = {
     ground: C('#0c1017'),
     haze: C('#0f1726'),
     cloud: 0.25,
-    env: 0.75,
+    env: 0.95,
     exposure: 1.15,
+    // How much brighter it is from above, where one has to see who comes.
+    above: 0.75,
     fog: [30, 190],
     night: 1,
   },

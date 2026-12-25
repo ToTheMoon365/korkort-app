@@ -205,7 +205,7 @@ m.solid('alloy', rim(), {
   extra: { wheel: 1 },
 });
 m.solid('steel', brake, { ...w, h: 0.012, error: 0.004, extra: { wheel: 1 } });
-m.save(DIR, {
+m.together().save(DIR, {
   wheels: [
     [C.CAR.front, 0.8],
     [C.CAR.front, -0.8],

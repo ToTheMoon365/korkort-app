@@ -18,6 +18,7 @@ const TEMPER = {
   walk: [1.4, 2.5, 9],
   ball: [1, 1, 9],
 }; // how fast it gets away, how hard it brakes, and what it takes in a bend
+const temper = (u) => u.temper || TEMPER[u.kind];
 
 /** Where a road user stands when it has come s metres on its way: both axles on the line. */
 export function poseOf(u, s = u.s) {
@@ -119,7 +120,7 @@ export class Traffic {
   }
   /** The highest speed at each point: the limit, and what the bends ahead allow. */
   speeds(u) {
-    const [, brake, side] = TEMPER[u.kind],
+    const [, brake, side] = temper(u),
       n = u.way.p.length,
       V = (u.fast = new Float32Array(n)),
       top = u.top;
@@ -131,51 +132,71 @@ export class Traffic {
     for (let i = n - 2; i >= 0; i--)
       V[i] = Math.min(V[i], Math.sqrt(V[i + 1] ** 2 + 2 * brake * 0.62 * u.way.step));
   }
-  /** Whether the way past a gate is free, seen from u now. */
-  free(u, g) {
-    const [get] = TEMPER[u.kind],
-      reach = (d) => {
-        const v = Math.max(u.v, 0.01),
-          top = Math.max(4.6, Math.min(u.top, 7)),
-          t1 = Math.max(0, (top - v) / get),
-          d1 = v * t1 + 0.5 * get * t1 * t1;
-        return d <= 0
-          ? 0
-          : d < d1
-            ? (-v + Math.sqrt(v * v + 2 * get * d)) / get
-            : t1 + (d - d1) / top;
-      };
+  /** The shortest time in which someone comes d metres on, as fast as the bends of the way allow. */
+  time(u, d) {
+    const [get] = temper(u);
+    let v = Math.max(u.v, 0.6),
+      t = u.v < 0.3 && d > 0 ? 0.25 : 0;
+    for (let q = 0; q < d; q += 0.5) {
+      const i = Math.round((u.s + u.size.axle[0] + q) / u.way.step),
+        to = Math.min(Math.max(1, u.fast[clamp(i, 0, u.fast.length - 1)]), Math.sqrt(v * v + get));
+      t += 1 / (v + to);
+      v = to;
+    }
+    return t;
+  }
+  /**
+   * Who is in the way past a gate, seen from u now, or null when it is free. With care one also waits
+   * for those who are about to drive in. `strict` is how the page judges: it counts only those who are
+   * in the roundabout already, because only they have the right of way, and it asks for half a second
+   * less room than a careful driver does, so that who waited for a room is never told off for it.
+   */
+  free(u, g, strict = false) {
+    const nose_ = u.s + u.size.front,
+      line = this.time(u, g.at - nose_),
+      less = strict ? 0.5 : 0;
     for (const { id, m } of g.meets) {
-      const b = this.by[id];
-      if (b.gone || this.t < (b.seen ?? -1)) continue;
-      const back = b.s - b.size.rear,
+      const b = this.by[id],
+        back = b.s - b.size.rear,
         nose = b.s + b.size.front;
-      if (back > m.o1 + 0.2) continue;
+      if (b.gone || back > m.o1 + 0.2) continue;
       if (b.kind === 'walk') {
+        const soon = Math.min(2.4, this.time(u, m.s0 - nose_));
         if (
-          b.s > b.way.kerb - 1.3 &&
+          b.s > b.way.kerb - 1.3 - b.v * (soon - less) &&
           b.s < m.o1 + 0.9 &&
-          (b.v > 0.05 || b.s > b.way.kerb + 0.1 || b.wants)
+          (b.v > 0.05 || b.s > b.way.kerb + 0.1)
         )
           return b;
         continue;
       }
-      const stands = b.held && b.v < 0.3;
-      if (stands) continue;
-      const v = Math.max(b.v, 2.2),
-        t0 = nose >= m.o0 ? 0 : (m.o0 - nose) / v,
-        t1 = (m.o1 - back) / v,
-        in_ = reach(m.s0 - u.s - u.size.front),
-        out = reach(m.s1 - u.s + (g.kind === 'ring' ? 0 : u.size.rear));
-      if (t1 > in_ - 0.2 && t0 < out + (g.room ?? 0.9)) return b;
+      // Nobody waits for someone who stands and waits, or who is far away.
+      if ((b.held && b.v < 0.3) || nose < b.behind || m.o0 - nose > 80) continue;
+      // Who has not driven in yet yields to you as well, and only counts when they are there first.
+      const left = b.way.yieldAt - nose;
+      if ((strict || g.kind === 'lane') && left > -1) continue;
+      if (g.kind === 'ring' && left > 0 && this.time(b, left) > line + 0.7) continue;
+      // Someone behind you in your own lane waits for you, and those before you in it you follow.
+      const q = u.way.near(b.px ?? 1e9, b.py ?? 1e9);
+      if (q.d < (u.size.half + b.size.half) * 0.9 && (q.s < u.s || (b.from && b.from === u.from)))
+        continue;
+      const comes = this.time(b, m.o0 - nose),
+        out = this.time(u, m.s1 - u.s + (g.kind === 'ring' ? 0 : u.size.rear));
+      if (comes > out + 0.9 - less) continue;
+      if ((m.o1 - back) / Math.max(b.v, 2.2) > this.time(u, m.s0 - nose_) - 0.2 + less) return b;
     }
     return null;
   }
   step(dt) {
     this.t += dt;
+    for (const u of this.users)
+      if (u.when) {
+        if (u.when(this)) u.when = null;
+        else u.start = this.t + dt;
+      }
     for (const u of this.users) {
       if (u.gone || u.drive) continue;
-      const [get, brake] = TEMPER[u.kind];
+      const [get, brake] = temper(u);
       if (this.t < u.start || u.wait?.(this, u)) {
         u.next = 0;
         u.v = Math.max(0, u.v - 3 * dt);
@@ -214,7 +235,7 @@ export class Traffic {
       if (u.kind !== 'walk')
         for (const b of this.users) {
           if (b === u || b.gone || b.kind === 'walk') continue;
-          const p = poseOf(b),
+          const p = (b.pose ||= poseOf(b)),
             far = Math.hypot(p.x - (u.px ?? 1e9), p.y - (u.py ?? 1e9));
           if (far > 40) continue;
           const q = u.way.near(
@@ -235,7 +256,7 @@ export class Traffic {
       u.s = u.drive ? s : u.s + ((u.v + v) / 2) * dt;
       u.acc = u.acc + ((v - u.v) / dt - u.acc) * Math.min(1, dt * 9);
       u.v = v;
-      const p = poseOf(u);
+      const p = (u.pose = poseOf(u));
       u.px = p.x;
       u.py = p.y;
       u.blink = 0;
@@ -243,11 +264,12 @@ export class Traffic {
       if (u.s > u.way.length - u.size.front) u.gone = true;
     }
   }
-  /** The two that touch, if any do. */
-  crash(m = 0) {
+  /** The two that touch, if any do, or that come nearer than twice m. With `me` only those that I touch. */
+  crash(m = 0, me = null) {
     const L = this.users.filter((u) => !u.gone && this.t >= u.start);
     for (let i = 0; i < L.length; i++)
       for (let j = i + 1; j < L.length; j++) {
+        if (me && L[i] !== me && L[j] !== me) continue;
         const a = L[i],
           b = L[j];
         if (
@@ -264,12 +286,16 @@ export function inRoundabout(plan, u, all) {
   const w = u.way,
     ring = all.filter((b) => b !== u && b.kind !== 'walk').map((b) => b.id),
     feet = all.filter((b) => b.kind === 'walk').map((b) => b.id),
-    n = u.exits;
+    n = u.exits,
+    inner = plan.lanes > 1 && u.by?.ring === 0,
+    outer = all.filter((b) => b.by?.ring === 1).map((b) => b.id);
   return {
     gates: [
       { at: w.yieldAt, to: ring, kind: 'ring' },
       { at: w.zebraIn, to: feet, kind: 'zebra' },
       { at: w.zebraOut, to: feet, kind: 'zebra' },
+      // Who leaves from the inner lane crosses the outer one, and yields to those in it.
+      ...(inner ? [{ at: w.leave - 1, to: outer, kind: 'lane' }] : []),
     ],
     blinks: [[n === 1 ? w.yieldAt - 26 : Math.max(w.leave - 10.5, w.enter), w.zebraOut + 1, 1]],
     slow: [[w.zebraIn - 6, w.yieldAt + 1, 6.2]],

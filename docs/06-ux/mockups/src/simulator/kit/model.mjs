@@ -10,6 +10,7 @@ const { MeshoptSimplifier } = await import(
   pathToFileURL(join(process.env.OUT, 'vendor', 'meshopt_simplifier.js')).href
 );
 await MeshoptSimplifier.ready;
+export const simplifier = MeshoptSimplifier;
 
 export class Model {
   constructor(name) {
@@ -68,6 +69,22 @@ export class Model {
       A: A ? Float32Array.from(A) : new Float32Array(P.length / 3).fill(1),
       extra,
     });
+  }
+  /** Makes one part of those in the same material that move together, so that they are drawn at once. */
+  together() {
+    const groups = Map.groupBy(this.parts, (p) => p.material + JSON.stringify(p.extra ?? ''));
+    this.parts = [...groups.values()].map((list) => {
+      const { P, N, I } = joined(list),
+        A = list.flatMap((p) => [...p.A]);
+      return {
+        ...list[0],
+        P: Float32Array.from(P),
+        N: Float32Array.from(N),
+        I: Uint32Array.from(I),
+        A: Float32Array.from(A),
+      };
+    });
+    return this;
   }
   save(dir, meta = {}) {
     const head = { name: this.name, meta, parts: [] },
@@ -213,8 +230,8 @@ export const joined = (list) => {
     I = [];
   for (const m of list) {
     const b = P.length / 3;
-    P.push(...m.P);
-    N.push(...m.N);
+    for (const v of m.P) P.push(v);
+    for (const v of m.N) N.push(v);
     for (const i of m.I) I.push(i + b);
   }
   return { P, N, I };

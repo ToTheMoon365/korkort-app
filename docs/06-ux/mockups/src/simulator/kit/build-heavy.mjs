@@ -435,7 +435,7 @@ if (!which.length || which.includes('bus')) {
     error: 0.03,
   });
   wheel(m, R, false);
-  m.save(DIR, {
+  m.together().save(DIR, {
     wheels: [
       [F, 1.1],
       [F, -1.1],
@@ -797,7 +797,7 @@ if (!which.length || which.includes('truck')) {
   });
   wheel(m, R, false);
   wheel(m, R, true);
-  m.save(DIR, {
+  m.together().save(DIR, {
     wheels: [
       [F, 1.07],
       [F, -1.07],
