@@ -5,8 +5,8 @@ import { followAddress } from '../store/stores';
 
 import { signOutAtApi, type Fetch } from './client';
 import { apiUrl } from './config';
+import { developmentServer } from './developmentServer';
 import { clearSession, readSession, writeSession, type StoredSession } from './session';
-import { inDevelopment, sharedTestServer } from './testServer';
 
 export type AccountState =
   { status: 'loading' } | { status: 'signed out' } | ({ status: 'signed in' } & StoredSession);
@@ -44,7 +44,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AccountState>({ status: 'loading' });
   const openStudyOf = useOpenStudyOf();
   const address = apiUrl();
-  const test = address === undefined && inDevelopment() ? sharedTestServer() : undefined;
+  const test = address === undefined ? developmentServer() : undefined;
   const url = address ?? test?.url;
   const send = test?.fetch ?? platformFetch;
 

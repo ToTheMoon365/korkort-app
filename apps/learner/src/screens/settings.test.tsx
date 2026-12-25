@@ -11,8 +11,6 @@ import * as Speech from 'expo-speech';
 import type { TestInstance } from 'test-renderer';
 
 import * as config from '../account/config';
-import { keepPurchase } from '../account/testPurchases';
-import * as testServer from '../account/testServer';
 import * as releases from '../content/releases';
 import { learnerAnswers } from '../newLearner/answers';
 import { openStore } from '../store/StoreProvider';
@@ -26,6 +24,8 @@ import {
 } from '../test/device';
 import { takeExam } from '../test/exams';
 import { choose, leaveSettings, openSettings, rowSays } from '../test/settings';
+import { keepPurchase } from '../tester/testPurchases';
+import * as testServer from '../tester/testServer';
 
 const appDirectory = './app';
 

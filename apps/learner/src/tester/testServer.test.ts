@@ -2,9 +2,9 @@
 // D-191): it answers as the API does, and never reaches the network.
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
+import { requestCode, signInWithCode } from '../account/client';
 import { clearStoredChoices } from '../test/device';
 
-import { requestCode, signInWithCode } from './client';
 import { accountsWithAccess } from './testPurchases';
 import { createTestServer, testCodes, testPurchaseRoute, testServerUrl } from './testServer';
 

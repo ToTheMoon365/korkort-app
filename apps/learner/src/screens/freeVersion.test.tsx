@@ -9,7 +9,6 @@ import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-st
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
-import { accountsWithAccess } from '../account/testPurchases';
 import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import {
@@ -20,6 +19,7 @@ import {
   setDeviceLanguage,
 } from '../test/device';
 import { takeExam } from '../test/exams';
+import { accountsWithAccess } from '../tester/testPurchases';
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';

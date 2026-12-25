@@ -32,7 +32,7 @@ describe('test content in the bundles', () => {
     ).toEqual([]);
   });
 
-  it('finds source files of the test package and of the development release', () => {
+  it('TC-APP-275 finds source files of the test package, of the development release and of the tools of a tester', () => {
     // Metro writes the source paths relative to the repository root.
     const release = path.relative(repoRoot, developmentReleaseFile).replaceAll('\\', '/');
     expect(release).toBe('apps/learner/src/dev/test-release.json');
@@ -46,11 +46,14 @@ describe('test content in the bundles', () => {
       'packages/test-package/src/index.ts',
       'node_modules/.pnpm/node_modules/@teoriproffs/test-package/src/index.ts',
       'C:\\work\\teoriproffs\\apps\\learner\\src\\dev\\media.ts',
+      'apps/learner/src/tester/TesterPage.tsx',
+      'apps/learner/src/tester/testServer.ts',
     ];
     const appFiles = [
       'apps/learner/app/_layout.tsx',
       'apps/learner/src/content/releases.ts',
       'apps/learner/src/developer/notes.ts',
+      'apps/learner/src/screens/TesterScreen.tsx',
       'packages/local-store/src/content.ts',
       'node_modules/.pnpm/my-test-package@1.0.0/node_modules/my-test-package/index.js',
       '__prelude__',

@@ -14,11 +14,11 @@ import * as Reanimated from 'react-native-reanimated';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
+import * as server from '../account/developmentServer';
 import { thinkingTime, wordTime } from '../coach/testCoach';
 import { writeHaptics } from '../design/haptics';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
-import * as testServer from '../account/testServer';
 import { eventLines, streamedResponse, type CoachCall, type StreamPart } from '../test/coach';
 import { openStore } from '../store/StoreProvider';
 import {
@@ -280,7 +280,7 @@ describe('asking the coach (SWR-APP-035, SWR-APP-036)', () => {
 
   it("TC-APP-185 says in a release build without the API's address that the coach opens with the pilot's server (D-116)", async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-    jest.spyOn(testServer, 'inDevelopment').mockReturnValue(false);
+    jest.spyOn(server, 'developmentServer').mockReturnValue(undefined);
     await practiseOneQuestion();
     await press('Fråga coachen');
 

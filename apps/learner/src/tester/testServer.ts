@@ -25,15 +25,10 @@
 import { accessPeriods } from '@teoriproffs/core';
 import Storage from 'expo-sqlite/kv-store';
 
+import type { Fetch } from '../account/client';
 import { developmentPackageNames } from '../content/releases';
 
-import type { Fetch } from './client';
 import { keepPurchase, lastDayAt, purchasesOf } from './testPurchases';
-
-/** Whether the app is a development build, which uses the test server when it has no API address. */
-export function inDevelopment(): boolean {
-  return __DEV__;
-}
 
 let shared: Fetch | undefined;
 

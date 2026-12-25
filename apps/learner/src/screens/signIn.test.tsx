@@ -8,7 +8,7 @@ import Storage from 'expo-sqlite/kv-store';
 
 import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
-import * as testServer from '../account/testServer';
+import * as server from '../account/developmentServer';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
 import { openSettings, rowSays } from '../test/settings';
 
@@ -187,7 +187,7 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
 
   it('says that sign-in opens later while the pilot has no server (D-116)', async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-    jest.spyOn(testServer, 'inDevelopment').mockReturnValue(false);
+    jest.spyOn(server, 'developmentServer').mockReturnValue(undefined);
     await openSignIn();
     await askForCode();
 

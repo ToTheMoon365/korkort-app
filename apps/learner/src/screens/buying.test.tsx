@@ -7,7 +7,6 @@ import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import * as Reanimated from 'react-native-reanimated';
 
-import * as testServer from '../account/testServer';
 import * as releases from '../content/releases';
 import { learnerAnswers } from '../newLearner/answers';
 import {
@@ -33,6 +32,7 @@ import {
   title,
   wait,
 } from '../test/offer';
+import * as testServer from '../tester/testServer';
 
 const testPackageOnly = releases
   .bundledReleases()

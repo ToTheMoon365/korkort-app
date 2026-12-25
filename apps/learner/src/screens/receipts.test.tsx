@@ -11,8 +11,6 @@ import * as Sharing from 'expo-sharing';
 import { Linking } from 'react-native';
 
 import * as config from '../account/config';
-import * as testPurchases from '../account/testPurchases';
-import * as testServer from '../account/testServer';
 import * as releases from '../content/releases';
 import {
   clearStoredChoices,
@@ -23,6 +21,8 @@ import {
 } from '../test/device';
 import { press, restart, signedIn, start, wait } from '../test/offer';
 import { rowSays } from '../test/settings';
+import * as testPurchases from '../tester/testPurchases';
+import * as testServer from '../tester/testServer';
 
 jest.mock('expo-print', () => ({ printToFileAsync: jest.fn() }));
 jest.mock('expo-sharing', () => ({ shareAsync: jest.fn() }));
